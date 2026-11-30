@@ -1,0 +1,542 @@
+
+import {
+  Injectable,
+  NotFoundException,
+  ConflictException,
+  BadRequestException,
+  UnauthorizedException,
+  ForbiddenException,
+} from '@nestjs/common';
+
+import { InjectModel } from '@nestjs/mongoose';
+import { Model } from 'mongoose';
+import bcrypt from 'bcryptjs';
+import { randomBytes } from 'crypto';
+
+import { User, UserDocument, UserRole } from './schemas/user.schema.js';
+import { CreateUserDto } from './dto/create-user.dto.js';
+import { UpdateUserDto } from './dto/update-user.dto.js';
+import { QueryUsersDto } from './dto/query-users.dto.js';
+
+@Injectable()
+export class UsersService {
+  constructor(
+    @InjectModel(User.name)
+    private readonly userModel: Model<User>,
+  ) {}
+
+  // ----------------------------------
+  // CREATE USER
+  // ----------------------------------
+
+  async create(dto: CreateUserDto) {
+    const email = dto.email.toLowerCase().trim();
+    const username = dto.username?.trim();
+
+    this.validatePassword(dto.password);
+
+    const existingEmail = await this.userModel.findOne({ email });
+
+    if (existingEmail) {
+      throw new ConflictException('Email already exists');
+    }
+
+    if (username) {
+      const existingUsername = await this.userModel.findOne({
+        username,
+      });
+
+      if (existingUsername) {
+        throw new ConflictException('Username already exists');
+      }
+    }
+
+    const passwordHash = await bcrypt.hash(dto.password, 12);
+
+    try {
+      const user = await this.userModel.create({
+        email,
+        username,
+        passwordHash,
+        role: dto.role,
+        isActive: dto.isActive ?? true,
+      });
+
+      return this.toSafeUser(user);
+    } catch (error) {
+      if (this.isDuplicateKeyError(error)) {
+        throw new ConflictException(
+          'Email or username already exists',
+        );
+      }
+
+      throw error;
+    }
+  }
+
+
+  async createProvisionedAccount(data: {
+    username: string;
+    email?: string;
+    role: UserRole.STUDENT | UserRole.PARENT;
+  }) {
+    const username = data.username.trim().toLowerCase();
+
+    const email = data.email?.trim().toLowerCase() || undefined;
+
+    if (!username) {
+      throw new BadRequestException(
+        'Username is required',
+      );
+    }
+
+    const existingUsername = await this.userModel.findOne({
+      username,
+    });
+
+    if (existingUsername) {
+      throw new ConflictException(
+        'Username already exists',
+      );
+    }
+
+    if (email) {
+      const existingEmail = await this.userModel.findOne({
+        email,
+      });
+
+      if (existingEmail) {
+        throw new ConflictException(
+          'Email already exists',
+        );
+      }
+    }
+
+    // Generate a cryptographically secure temporary password.
+    const temporaryPassword = randomBytes(24).toString('base64url');
+
+    const passwordHash = await bcrypt.hash(
+      temporaryPassword,
+      12,
+    );
+
+    try {
+      const user = await this.userModel.create({
+        username,
+        email,
+        passwordHash,
+        role: data.role,
+        isActive: true,
+        mustChangePassword: true,
+      });
+
+      return {
+        user: this.toSafeUser(user),
+        temporaryPassword,
+      };
+    } catch (error) {
+      if (this.isDuplicateKeyError(error)) {
+        throw new ConflictException(
+          'Username or email already exists',
+        );
+      }
+
+      throw error;
+    }
+  }
+
+
+  // ----------------------------------
+  // GET ALL USERS
+  // ----------------------------------
+
+  async findAll(query: QueryUsersDto) {
+    const page = query.page || 1;
+    const limit = query.limit || 10;
+
+    const filter: Record<string, any> = {};
+
+    if (query.role) {
+      filter.role = query.role;
+    }
+
+    if (query.isActive !== undefined) {
+      filter.isActive = query.isActive;
+    }
+
+    if (query.search?.trim()) {
+      const search = query.search
+        .trim()
+        .replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+      filter.$or = [
+        { email: { $regex: search, $options: 'i' } },
+        { username: { $regex: search, $options: 'i' } },
+      ];
+    }
+
+    const skip = (page - 1) * limit;
+
+    const [users, total] = await Promise.all([
+      this.userModel
+        .find(filter)
+        .select('-passwordHash -refreshTokenHash -passwordChangedAt')
+        .sort({ createdAt: -1 })
+        .skip(skip)
+        .limit(limit)
+        .lean(),
+
+      this.userModel.countDocuments(filter),
+    ]);
+
+    return {
+      data: users,
+      pagination: {
+        total,
+        page,
+        limit,
+        totalPages: Math.ceil(total / limit),
+        hasNextPage: page * limit < total,
+        hasPreviousPage: page > 1,
+      },
+    };
+  }
+
+  // ----------------------------------
+  // GET USER BY ID
+  // ----------------------------------
+
+  async findOne(id: string) {
+    const user = await this.userModel
+      .findById(id)
+      .select('-passwordHash -refreshTokenHash -passwordChangedAt')
+      .lean();
+
+    if (!user) {
+      throw new NotFoundException('User not found');
+    }
+
+    return user;
+  }
+
+  // ----------------------------------
+  // INTERNAL: FIND USER FOR AUTH
+  // ----------------------------------
+
+    
+  async findByIdentifierForAuth(identifier: string) {
+    const normalized = identifier.trim().toLowerCase();
+
+    const escaped = normalized.replace(
+      /[.*+?^${}()|[\]\\]/g,
+      '\\$&',
+    );
+
+    return this.userModel
+      .findOne({
+        $or: [
+          { email: normalized },
+          {
+            username: {
+              $regex: `^${escaped}$`,
+              $options: 'i',
+            },
+          },
+        ],
+      })
+      .select('+passwordHash +refreshTokenHash')
+      .exec();
+  }
+
+
+  async findByIdForAuth(id: string) {
+    return this.userModel
+      .findById(id)
+      .select('+refreshTokenHash')
+      .exec();
+  }
+
+  async setRefreshTokenHash(
+    id: string,
+    refreshTokenHash: string,
+  ): Promise<void> {
+    await this.userModel.findByIdAndUpdate(
+      id,
+      {
+        $set: {
+          refreshTokenHash,
+          lastLogin: new Date(),
+        },
+      },
+    ).exec();
+  }
+
+  async clearRefreshTokenHash(id: string): Promise<void> {
+    await this.userModel.findByIdAndUpdate(
+      id,
+      {
+        $unset: {
+          refreshTokenHash: 1,
+        },
+      },
+    ).exec();
+  }
+
+  // ----------------------------------
+  // UPDATE USER
+  // ----------------------------------
+
+  async update(id: string, dto: UpdateUserDto) {
+    const user = await this.userModel.findById(id);
+
+    if (!user) {
+      throw new NotFoundException('User not found');
+    }
+
+    // Protect the only active administrator.
+    const removesAdminAccess =
+      user.role === UserRole.ADMIN &&
+      user.isActive &&
+      (
+        (dto.role !== undefined && dto.role !== UserRole.ADMIN) ||
+        dto.isActive === false
+      );
+
+    if (removesAdminAccess) {
+      await this.ensureNotLastActiveAdmin(user);
+    }
+
+    if (dto.email) {
+      const email = dto.email.toLowerCase().trim();
+
+      const existing = await this.userModel.findOne({
+        email,
+        _id: { $ne: id },
+      });
+
+      if (existing) {
+        throw new ConflictException('Email already exists');
+      }
+
+      user.email = email;
+    }
+
+    if (dto.username !== undefined) {
+      const username = dto.username.trim() || undefined;
+
+      if (username) {
+        const existing = await this.userModel.findOne({
+          username,
+          _id: { $ne: id },
+        });
+
+        if (existing) {
+          throw new ConflictException('Username already exists');
+        }
+      }
+
+      user.username = username;
+    }
+
+    if (dto.role !== undefined) {
+      user.role = dto.role;
+    }
+
+    if (dto.isActive !== undefined) {
+      user.isActive = dto.isActive;
+    }
+
+    if (dto.isEmailVerified !== undefined) {
+      user.isEmailVerified = dto.isEmailVerified;
+    }
+
+    try {
+      await user.save();
+    } catch (error) {
+      if (this.isDuplicateKeyError(error)) {
+        throw new ConflictException(
+          'Email or username already exists',
+        );
+      }
+
+      throw error;
+    }
+
+    return this.toSafeUser(user);
+  }
+
+  // ----------------------------------
+  // ACTIVATE USER
+  // ----------------------------------
+
+  async activate(id: string) {
+    return this.setActiveStatus(id, true);
+  }
+
+  // ----------------------------------
+  // DEACTIVATE USER
+  // ----------------------------------
+
+  async deactivate(id: string) {
+    return this.setActiveStatus(id, false);
+  }
+
+  private async setActiveStatus(id: string, isActive: boolean) {
+    const user = await this.userModel.findById(id);
+
+    if (!user) {
+      throw new NotFoundException('User not found');
+    }
+
+    if (!isActive && user.role === UserRole.ADMIN && user.isActive) {
+      await this.ensureNotLastActiveAdmin(user);
+    }
+
+    user.isActive = isActive;
+    await user.save();
+
+    // A deactivated user must not keep an existing refresh session.
+    if (!isActive) {
+      await this.clearRefreshTokenHash(id);
+    }
+
+    return this.toSafeUser(user);
+  }
+
+  // ----------------------------------
+  // LAST ACTIVE ADMIN PROTECTION
+  // ----------------------------------
+
+  private async ensureNotLastActiveAdmin(user: UserDocument) {
+    const activeAdminCount = await this.userModel.countDocuments({
+      role: UserRole.ADMIN,
+      isActive: true,
+    });
+
+    if (activeAdminCount <= 1) {
+      throw new ForbiddenException(
+        'You cannot deactivate or change the role of the last active administrator',
+      );
+    }
+  }
+
+  // ----------------------------------
+  // CHANGE PASSWORD
+  // ----------------------------------
+
+  async changePassword(
+    id: string,
+    currentPassword: string,
+    newPassword: string,
+  ) {
+    this.validatePassword(newPassword);
+
+    const user = await this.userModel
+      .findById(id)
+      .select('+passwordHash');
+
+    if (!user) {
+      throw new NotFoundException('User not found');
+    }
+
+    const matches = await bcrypt.compare(
+      currentPassword,
+      user.passwordHash,
+    );
+
+    if (!matches) {
+      throw new UnauthorizedException(
+        'Current password is incorrect',
+      );
+    }
+
+    const newPasswordHash = await bcrypt.hash(newPassword, 12);
+
+    // Update the password and revoke the refresh token together.
+    const result = await this.userModel.findOneAndUpdate(
+      {
+        _id: id,
+        passwordHash: user.passwordHash,
+      },
+      {
+        $set: {
+          passwordHash: newPasswordHash,
+          passwordChangedAt: new Date(),
+          mustChangePassword: false,
+        },
+        $unset: {
+          refreshTokenHash: 1,
+        },
+      },
+      {
+        new: true,
+        runValidators: true,
+      },
+    ).exec();
+
+    if (!result) {
+      throw new UnauthorizedException(
+        'Password was changed by another request. Please try again.',
+      );
+    }
+
+    return {
+      message: 'Password changed successfully. Please log in again.',
+    };
+  }
+
+  // ----------------------------------
+  // PASSWORD VALIDATION
+  // ----------------------------------
+
+  private validatePassword(password: string) {
+    if (Buffer.byteLength(password, 'utf8') > 72) {
+      throw new BadRequestException(
+        'Password must not exceed 72 bytes',
+      );
+    }
+  }
+
+  // ----------------------------------
+  // SAFE USER RESPONSE
+  // ----------------------------------
+
+  private toSafeUser(user: UserDocument) {
+    const result = user.toObject();
+
+    const {
+      passwordHash,
+      refreshTokenHash,
+      passwordChangedAt,
+      ...safeUser
+    } = result;
+
+    return safeUser;
+  }
+
+  // ----------------------------------
+  // MONGODB DUPLICATE KEY CHECK
+  // ----------------------------------
+
+  private isDuplicateKeyError(error: unknown): boolean {
+    if (!error || typeof error !== 'object') {
+      return false;
+    }
+
+    return Reflect.get(error, 'code') === 11000;
+  }
+
+  
+  async deleteProvisionedAccount(id: string): Promise<void> {
+    await this.userModel.deleteOne({
+      _id: id,
+      role: {
+        $in: [UserRole.STUDENT, UserRole.PARENT],
+      },
+    }).exec();
+  }
+
+}
+
+
+

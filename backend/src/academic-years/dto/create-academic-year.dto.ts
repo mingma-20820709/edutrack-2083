@@ -1,0 +1,38 @@
+
+import { Transform } from 'class-transformer';
+
+import {
+  IsBoolean,
+  IsDateString,
+  IsEnum,
+  IsNotEmpty,
+  IsOptional,
+  IsString,
+  MaxLength,
+} from 'class-validator';
+
+import { AcademicYearStatus } from '../schemas/academic-year.schema.js';
+
+export class CreateAcademicYearDto {
+  @Transform(({ value }) =>
+    typeof value === 'string' ? value.trim() : value,
+  )
+  @IsString()
+  @IsNotEmpty()
+  @MaxLength(50)
+  name: string;
+
+  @IsDateString()
+  startDate: string;
+
+  @IsDateString()
+  endDate: string;
+
+  @IsOptional()
+  @IsEnum(AcademicYearStatus)
+  status?: AcademicYearStatus;
+
+  @IsOptional()
+  @IsBoolean()
+  isCurrent?: boolean;
+}

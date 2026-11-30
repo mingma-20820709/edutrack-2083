@@ -1,0 +1,128 @@
+
+import {
+  Controller,
+  Get,
+  Post,
+  Body,
+  Param,
+  Patch,
+  Query,
+  UseGuards,
+} from '@nestjs/common';
+
+import {
+  ApiBearerAuth,
+  ApiOperation,
+  ApiTags,
+} from '@nestjs/swagger';
+
+import { StudentsService } from './students.service.js';
+
+import { CreateStudentDto } from './dto/create-student.dto.js';
+import { UpdateStudentDto } from './dto/update-student.dto.js';
+import { QueryStudentsDto } from './dto/query-students.dto.js';
+
+import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard.js';
+import { RolesGuard } from '../auth/guards/roles.guard.js';
+import { Roles } from '../auth/decorators/roles.decorator.js';
+import { UserRole } from '../users/schemas/user.schema.js';
+
+@ApiTags('Students')
+@ApiBearerAuth()
+@Controller('students')
+@UseGuards(JwtAuthGuard, RolesGuard)
+@Roles(UserRole.ADMIN, UserRole.TEACHER)
+export class StudentsController {
+  constructor(
+    private readonly studentsService: StudentsService,
+  ) {}
+
+  // ----------------------------------
+  // CREATE STUDENT
+  // ----------------------------------
+
+  @Post()
+  @Roles(UserRole.ADMIN)
+  @ApiOperation({ summary: 'Create a student' })
+  create(@Body() dto: CreateStudentDto) {
+    return this.studentsService.create(dto);
+  }
+
+  // ----------------------------------
+  // GET ALL STUDENTS
+  // ----------------------------------
+
+  @Get()
+  @ApiOperation({ summary: 'Get all students with filters and pagination' })
+  findAll(@Query() query: QueryStudentsDto) {
+    return this.studentsService.findAll(query);
+  }
+
+  // ----------------------------------
+  // GET STUDENT BY ID
+  // ----------------------------------
+
+  @Get(':id')
+  @ApiOperation({ summary: 'Get student by ID' })
+  findOne(@Param('id') id: string) {
+    return this.studentsService.findOne(id);
+  }
+
+  // ----------------------------------
+  // UPDATE STUDENT
+  // ----------------------------------
+
+  @Patch(':id')
+  @Roles(UserRole.ADMIN)
+  @ApiOperation({ summary: 'Update student details' })
+  update(
+    @Param('id') id: string,
+    @Body() dto: UpdateStudentDto,
+  ) {
+    return this.studentsService.update(id, dto);
+  }
+
+  // ----------------------------------
+  // ACTIVATE STUDENT
+  // ----------------------------------
+
+  @Patch(':id/activate')
+  @Roles(UserRole.ADMIN)
+  @ApiOperation({ summary: 'Activate a student' })
+  activate(@Param('id') id: string) {
+    return this.studentsService.activate(id);
+  }
+
+  // ----------------------------------
+  // DEACTIVATE STUDENT
+  // ----------------------------------
+
+  @Patch(':id/deactivate')
+  @Roles(UserRole.ADMIN)
+  @ApiOperation({ summary: 'Deactivate a student' })
+  deactivate(@Param('id') id: string) {
+    return this.studentsService.deactivate(id);
+  }
+
+  // ----------------------------------
+  // TRANSFER STUDENT
+  // ----------------------------------
+
+  @Patch(':id/transfer')
+  @Roles(UserRole.ADMIN)
+  @ApiOperation({ summary: 'Mark student as transferred' })
+  transfer(@Param('id') id: string) {
+    return this.studentsService.transfer(id);
+  }
+
+  // ----------------------------------
+  // GRADUATE STUDENT
+  // ----------------------------------
+
+  @Patch(':id/graduate')
+  @Roles(UserRole.ADMIN)
+  @ApiOperation({ summary: 'Mark student as graduated' })
+  graduate(@Param('id') id: string) {
+    return this.studentsService.graduate(id);
+  }
+}

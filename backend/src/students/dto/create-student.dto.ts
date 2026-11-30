@@ -1,0 +1,102 @@
+
+import {
+  IsString,
+  IsNotEmpty,
+  IsOptional,
+  IsEnum,
+  IsEmail,
+  IsMongoId,
+  IsDateString,
+  IsBoolean,
+  MaxLength,
+} from 'class-validator';
+
+import {
+  StudentGender,
+  StudentStatus,
+} from '../schemas/student.schema.js';
+import { ParentRelationship } from '../../parent-students/schemas/parent-student.schema.js';
+
+export class CreateStudentDto {
+  @IsString()
+  @IsNotEmpty()
+  @MaxLength(30)
+  admissionNumber: string;
+
+  @IsString()
+  @IsNotEmpty()
+  @MaxLength(50)
+  firstName: string;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(50)
+  middleName?: string;
+
+  @IsString()
+  @IsNotEmpty()
+  @MaxLength(50)
+  lastName: string;
+
+  @IsOptional()
+  @IsEnum(StudentGender)
+  gender?: StudentGender;
+
+  @IsOptional()
+  @IsDateString()
+  dateOfBirth?: string;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(100)
+  guardianName?: string;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(20)
+  guardianPhone?: string;
+
+  @IsOptional()
+  @IsEmail()
+  @MaxLength(100)
+  guardianEmail?: string;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(250)
+  address?: string;
+
+  @IsOptional()
+  @IsMongoId()
+  userId?: string;
+
+  @IsOptional()
+  @IsMongoId()
+  currentClassId?: string;
+
+  @IsOptional()
+  @IsEnum(StudentStatus)
+  status?: StudentStatus;
+
+  @IsOptional()
+  @IsDateString()
+  admissionDate?: string;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(500)
+  profileImage?: string;
+
+  // Defaults to true in StudentsService.
+  @IsOptional()
+  @IsBoolean()
+  createAccount?: boolean;
+
+  @IsOptional()
+  @IsBoolean()
+  createParentAccount?: boolean;
+
+  @IsOptional()
+  @IsEnum(ParentRelationship)
+  parentRelationship?: ParentRelationship;
+}
