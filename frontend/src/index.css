@@ -1,6 +1,6 @@
 :root {
   font-family: Inter, "Segoe UI", system-ui, -apple-system, sans-serif;
-  color: #172033;
+  color: #14204c;
   background: #f5f7fb;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -21,10 +21,57 @@ body,
 }
 
 body {
-  background: #f5f7fb;
+  position: relative;
+  isolation: isolate;
+  overflow-x: hidden;
+  color: #14204c;
+  background:
+    radial-gradient(ellipse at 12% 8%, rgba(201, 219, 255, 0.9), transparent 38%),
+    radial-gradient(ellipse at 92% 12%, rgba(220, 202, 255, 0.76), transparent 34%),
+    linear-gradient(135deg, #f3f6ff 0%, #e8edff 48%, #f5f0ff 100%);
+  background-attachment: fixed;
+}
+
+body::before {
+  position: fixed;
+  z-index: -1;
+  inset: -18%;
+  content: "";
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 18% 72%, rgba(71, 139, 255, 0.22), transparent 34%),
+    radial-gradient(ellipse at 73% 26%, rgba(170, 87, 255, 0.2), transparent 32%),
+    radial-gradient(ellipse at 78% 82%, rgba(64, 226, 204, 0.16), transparent 28%);
+  filter: blur(40px);
+  animation: aurora-drift 24s ease-in-out infinite alternate;
+}
+
+#root {
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes aurora-drift {
+  from {
+    transform: translate3d(-1.5%, -1%, 0) scale(1);
+  }
+  to {
+    transform: translate3d(1.5%, 1%, 0) scale(1.04);
+  }
 }
 
 button,
 input {
   font: inherit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

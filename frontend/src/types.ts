@@ -5,6 +5,18 @@ export interface User {
   id?: string;
   email?: string;
   username?: string;
+  displayName?: string;
+  phoneNumber?: string;
+  spouseName?: string;
+  spousePhoneNumber?: string;
+  occupation?: string;
+  employerName?: string;
+  workplaceAddress?: string;
+  permanentAddress?: string;
+  temporaryAddress?: string;
+  spouseOccupation?: string;
+  spouseEmployerName?: string;
+  spouseWorkplaceAddress?: string;
   role: UserRole;
   isActive: boolean;
   isEmailVerified?: boolean;
@@ -24,11 +36,29 @@ export interface Student {
   guardianPhone?: string;
   guardianEmail?: string;
   address?: string;
+  bloodGroup?: string;
+  hobbies?: string;
+  physicalConditions?: string;
+  mentalHealthConditions?: string;
+  permanentAddress?: string;
+  temporaryAddress?: string;
   currentClassId?: { _id: string; className: string; section: string } | string;
   status: 'active' | 'inactive' | 'transferred' | 'graduated';
   admissionDate?: string;
   userId?: { _id: string; username?: string; email?: string; isActive: boolean };
   parentLinks?: unknown[];
+}
+
+export interface SchoolClass {
+  _id: string;
+  className: string;
+  section: string;
+  academicYear: string;
+  roomNumber?: string;
+  description?: string;
+  isActive: boolean;
+  createdAt?: string;
+  updatedAt?: string;
 }
 
 export interface PaginatedResponse<T> {
@@ -41,4 +71,27 @@ export interface PaginatedResponse<T> {
     hasNextPage: boolean;
     hasPreviousPage: boolean;
   };
+}
+
+export interface FeeCharge {
+  _id: string;
+  studentId: string;
+  category: 'monthly_fee' | 'admission_fee' | 'pencil' | 'belt' | 'dress' | 'book' | 'transport' | 'other';
+  month?: string;
+  amount: number;
+  paidAmount: number;
+  status: 'due' | 'partial' | 'paid';
+  description?: string;
+  dueDate?: string;
+}
+
+export interface FeePayment {
+  _id: string;
+  feeId: string;
+  amount: number;
+  paidAt: string;
+  paymentMethod?: string;
+  receiptNumber?: string;
+  remarks?: string;
+  receivedBy?: string | { displayName?: string; username?: string };
 }

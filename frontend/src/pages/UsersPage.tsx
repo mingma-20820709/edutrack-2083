@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import {
   ActionIcon,
   Badge,
@@ -21,26 +21,47 @@ export function UsersPage() {
   const [users, setUsers] = useState<User[]>([]);
   const [pagination, setPagination] = useState({ total: 0, page: 1, limit: 10, totalPages: 1 });
   const [search, setSearch] = useState('');
+  const [query, setQuery] = useState('');
   const [role, setRole] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [createOpen, setCreateOpen] = useState(false);
   const [creating, setCreating] = useState(false);
-  const [form, setForm] = useState({ email: '', username: '', password: '', role: 'teacher' });
+  const [editOpen, setEditOpen] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [selectedUser, setSelectedUser] = useState<User | null>(null);
+  const [form, setForm] = useState({
+    email: '',
+    username: '',
+    password: '',
+    displayName: '',
+    phoneNumber: '',
+    role: 'teacher',
+  });
+  const [editForm, setEditForm] = useState({
+    email: '',
+    username: '',
+    displayName: '',
+    phoneNumber: '',
+    role: 'teacher',
+  });
 
-  const load = async (page = pagination.page) => {
+  const load = useCallback(async (page = 1) => {
     setLoading(true);
     try {
       const { data } = await api.get<PaginatedResponse<User>>('/users', {
-        params: { page, limit: 10, search: search || undefined, role: role || undefined },
+        params: { page, limit: 10, search: query || undefined, role: role || undefined },
       });
       setUsers(data.data);
       setPagination(data.pagination);
     } finally {
       setLoading(false);
     }
-  };
+  }, [query, role]);
 
-  useEffect(() => { void load(1); }, [role]);
+  useEffect(() => {
+    const timer = window.setTimeout(() => void load(1), 0);
+    return () => window.clearTimeout(timer);
+  }, [load]);
 
   const createUser = async () => {
     setCreating(true);
@@ -49,11 +70,13 @@ export function UsersPage() {
         email: form.email,
         username: form.username || undefined,
         password: form.password,
+        displayName: form.displayName || undefined,
+        phoneNumber: form.phoneNumber || undefined,
         role: form.role as UserRole,
       });
       notifications.show({ title: 'User created', message: 'The account is ready.', color: 'green' });
       setCreateOpen(false);
-      setForm({ email: '', username: '', password: '', role: 'teacher' });
+      setForm({ email: '', username: '', password: '', displayName: '', phoneNumber: '', role: 'teacher' });
       await load(1);
     } catch (err: unknown) {
       const response = err as { response?: { data?: { message?: string } } };
@@ -64,9 +87,48 @@ export function UsersPage() {
   };
 
   const toggleActive = async (user: User) => {
-    await api.patch(`/users/${user._id}/${user.isActive ? 'deactivate' : 'activate'}`);
-    notifications.show({ title: 'Account updated', message: `${user.username || user.email} was ${user.isActive ? 'deactivated' : 'activated'}.`, color: 'green' });
-    await load();
+    try {
+      await api.patch(`/users/${user._id}/${user.isActive ? 'deactivate' : 'activate'}`);
+      notifications.show({ title: 'Account updated', message: `${user.username || user.email} was ${user.isActive ? 'deactivated' : 'activated'}.`, color: 'green' });
+      await load(pagination.page);
+    } catch (err: unknown) {
+      const response = err as { response?: { data?: { message?: string } } };
+      notifications.show({ title: 'Could not update account', message: response.response?.data?.message || 'Unknown error', color: 'red' });
+    }
+  };
+
+  const openEdit = (user: User) => {
+    setSelectedUser(user);
+    setEditForm({
+      email: user.email || '',
+      username: user.username || '',
+      displayName: user.displayName || '',
+      phoneNumber: user.phoneNumber || '',
+      role: user.role,
+    });
+    setEditOpen(true);
+  };
+
+  const saveUser = async () => {
+    if (!selectedUser) return;
+    setSaving(true);
+    try {
+      await api.patch(`/users/${selectedUser._id}`, {
+        email: editForm.email || undefined,
+        username: editForm.username || undefined,
+        displayName: editForm.displayName,
+        phoneNumber: editForm.phoneNumber || undefined,
+        role: editForm.role as UserRole,
+      });
+      notifications.show({ title: 'User updated', message: 'The account details were saved.', color: 'green' });
+      setEditOpen(false);
+      await load(pagination.page);
+    } catch (err: unknown) {
+      const response = err as { response?: { data?: { message?: string } } };
+      notifications.show({ title: 'Could not update user', message: response.response?.data?.message || 'Unknown error', color: 'red' });
+    } finally {
+      setSaving(false);
+    }
   };
 
   return (
@@ -82,9 +144,12 @@ export function UsersPage() {
           placeholder="Search users"
           value={search}
           onChange={(event) => setSearch(event.currentTarget.value)}
-          onKeyDown={(event) => event.key === 'Enter' && void load(1)}
+          onKeyDown={(event) => {
+            if (event.key === 'Enter') setQuery(search.trim());
+          }}
           style={{ width: 280 }}
         />
+        <Button variant="light" onClick={() => setQuery(search.trim())}>Search</Button>
         <Select
           placeholder="All roles"
           clearable
@@ -121,9 +186,17 @@ export function UsersPage() {
                   <Table.Td>{item.isEmailVerified ? 'Verified' : 'Not verified'}</Table.Td>
                   <Table.Td>
                     <Group gap="xs" justify="flex-end">
-                      <ActionIcon variant="subtle" color="blue" aria-label="Toggle status" onClick={() => void toggleActive(item)}>
+                      <ActionIcon variant="subtle" color="blue" aria-label={`Edit ${item.username || item.email || 'user'}`} onClick={() => openEdit(item)}>
                         <IconEdit size={17} />
                       </ActionIcon>
+                      <Button
+                        size="xs"
+                        variant="light"
+                        color={item.isActive ? 'gray' : 'teal'}
+                        onClick={() => void toggleActive(item)}
+                      >
+                        {item.isActive ? 'Deactivate' : 'Activate'}
+                      </Button>
                     </Group>
                   </Table.Td>
                 </Table.Tr>
@@ -143,11 +216,36 @@ export function UsersPage() {
       <Modal opened={createOpen} onClose={() => setCreateOpen(false)} title="Create user" centered>
         <TextInput label="Email" required value={form.email} onChange={(event) => setForm({ ...form, email: event.currentTarget.value })} />
         <TextInput label="Username" value={form.username} onChange={(event) => setForm({ ...form, username: event.currentTarget.value })} mt="md" />
+        <TextInput label="Display name" value={form.displayName} onChange={(event) => setForm({ ...form, displayName: event.currentTarget.value })} mt="md" />
+        <TextInput label="Phone number" placeholder="+977..." value={form.phoneNumber} onChange={(event) => setForm({ ...form, phoneNumber: event.currentTarget.value })} mt="md" />
         <TextInput label="Password" required value={form.password} onChange={(event) => setForm({ ...form, password: event.currentTarget.value })} mt="md" />
         <Select label="Role" value={form.role} onChange={(value) => setForm({ ...form, role: value || 'teacher' })} data={[{ value: 'admin', label: 'Admin' }, { value: 'teacher', label: 'Teacher' }, { value: 'student', label: 'Student' }, { value: 'parent', label: 'Parent' }]} mt="md" />
         <Group justify="flex-end" mt="xl">
           <Button variant="default" onClick={() => setCreateOpen(false)}>Cancel</Button>
           <Button loading={creating} onClick={() => void createUser()} disabled={!form.email || form.password.length < 8}>Create</Button>
+        </Group>
+      </Modal>
+
+      <Modal opened={editOpen} onClose={() => setEditOpen(false)} title="Edit user" centered>
+        <TextInput label="Email" value={editForm.email} onChange={(event) => setEditForm({ ...editForm, email: event.currentTarget.value })} />
+        <TextInput label="Username" value={editForm.username} onChange={(event) => setEditForm({ ...editForm, username: event.currentTarget.value })} mt="md" />
+        <TextInput label="Display name" value={editForm.displayName} onChange={(event) => setEditForm({ ...editForm, displayName: event.currentTarget.value })} mt="md" />
+        <TextInput label="Phone number" placeholder="+977..." value={editForm.phoneNumber} onChange={(event) => setEditForm({ ...editForm, phoneNumber: event.currentTarget.value })} mt="md" />
+        <Select
+          label="Role"
+          value={editForm.role}
+          onChange={(value) => setEditForm({ ...editForm, role: value || 'teacher' })}
+          data={[
+            { value: 'admin', label: 'Admin' },
+            { value: 'teacher', label: 'Teacher' },
+            { value: 'student', label: 'Student' },
+            { value: 'parent', label: 'Parent' },
+          ]}
+          mt="md"
+        />
+        <Group justify="flex-end" mt="xl">
+          <Button variant="default" onClick={() => setEditOpen(false)}>Cancel</Button>
+          <Button loading={saving} onClick={() => void saveUser()} disabled={!editForm.email}>Save</Button>
         </Group>
       </Modal>
     </div>

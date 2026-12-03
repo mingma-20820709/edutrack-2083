@@ -32,6 +32,41 @@ export class CreateUserDto {
   username?: string;
 
   @IsOptional()
+  @IsString()
+  @MaxLength(100)
+  displayName?: string;
+
+  @IsOptional()
+  @IsString()
+  @Matches(/^\+[1-9]\d{7,14}$/)
+  phoneNumber?: string;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(100)
+  occupation?: string;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(100)
+  employerName?: string;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(250)
+  workplaceAddress?: string;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(250)
+  permanentAddress?: string;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(250)
+  temporaryAddress?: string;
+
+  @IsOptional()
   @IsBoolean()
   isActive?: boolean;
 }

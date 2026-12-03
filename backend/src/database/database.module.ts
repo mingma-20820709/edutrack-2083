@@ -3,6 +3,7 @@ import { Global, Module } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { MongooseModule } from '@nestjs/mongoose';
 import Joi from 'joi';
+import { schoolTenantPlugin } from '../schools/school-tenant.plugin.js';
 
 @Global()
 @Module({
@@ -30,6 +31,21 @@ import Joi from 'joi';
 
         ADMIN_USERNAME: Joi.string().min(3).max(30).required(),
 
+        SCHOOL_NAME: Joi.string().min(2).max(120).default('EduTrack'),
+
+        FRONTEND_URL: Joi.string().uri().default('http://localhost:5173'),
+
+        SMTP_HOST: Joi.string().allow('').optional(),
+        SMTP_PORT: Joi.number().default(587),
+        SMTP_SECURE: Joi.boolean().default(false),
+        SMTP_USER: Joi.string().allow('').optional(),
+        SMTP_PASS: Joi.string().allow('').optional(),
+        SMTP_FROM: Joi.string().default('EduTrack <no-reply@example.com>'),
+
+        TWILIO_ACCOUNT_SID: Joi.string().allow('').optional(),
+        TWILIO_AUTH_TOKEN: Joi.string().allow('').optional(),
+        TWILIO_FROM_NUMBER: Joi.string().allow('').optional(),
+
         NODE_ENV: Joi.string()
           .valid('development', 'production', 'test')
           .default('development'),
@@ -44,6 +60,10 @@ import Joi from 'joi';
         uri: config.getOrThrow<string>('MONGODB_URI'),
         serverSelectionTimeoutMS: 5000,
         connectTimeoutMS: 10000,
+        connectionFactory: (connection) => {
+          connection.plugin(schoolTenantPlugin);
+          return connection;
+        },
       }),
     }),
   ],

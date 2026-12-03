@@ -1,5 +1,6 @@
 
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
+import { Types } from 'mongoose';
 import type { HydratedDocument } from 'mongoose';
 
 export type UserDocument = HydratedDocument<User>;
@@ -13,6 +14,8 @@ export enum UserRole {
 
 @Schema({ timestamps: true, collection: 'users' })
 export class User {
+  schoolId: Types.ObjectId;
+
   @Prop({
     type: String,
     lowercase: true,
@@ -40,11 +43,63 @@ export class User {
   })
   username?: string;
 
+  @Prop({
+    type: String,
+    trim: true,
+    maxlength: 100,
+  })
+  displayName?: string;
+
+  @Prop({
+    type: String,
+    trim: true,
+  })
+  phoneNumber?: string;
+
+  @Prop({
+    type: String,
+    trim: true,
+  })
+  spouseName?: string;
+
+  @Prop({
+    type: String,
+    trim: true,
+  })
+  spousePhoneNumber?: string;
+
+  @Prop({ type: String, trim: true, maxlength: 100 })
+  occupation?: string;
+
+  @Prop({ type: String, trim: true, maxlength: 100 })
+  employerName?: string;
+
+  @Prop({ type: String, trim: true, maxlength: 250 })
+  workplaceAddress?: string;
+
+  @Prop({ type: String, trim: true, maxlength: 250 })
+  permanentAddress?: string;
+
+  @Prop({ type: String, trim: true, maxlength: 250 })
+  temporaryAddress?: string;
+
+  @Prop({ type: String, trim: true, maxlength: 100 })
+  spouseOccupation?: string;
+
+  @Prop({ type: String, trim: true, maxlength: 100 })
+  spouseEmployerName?: string;
+
+  @Prop({ type: String, trim: true, maxlength: 250 })
+  spouseWorkplaceAddress?: string;
+
   @Prop({ type: Boolean, default: true })
   isActive: boolean;
 
   @Prop({ type: Boolean, default: false })
   isEmailVerified: boolean;
+
+  @Prop({ type: Boolean, default: false })
+  isPhoneVerified: boolean;
 
   @Prop({ type: Boolean, default: false })
   mustChangePassword: boolean;

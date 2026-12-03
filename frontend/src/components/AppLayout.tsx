@@ -10,19 +10,33 @@ import {
   UnstyledButton,
 } from '@mantine/core';
 import { useDisclosure } from '@mantine/hooks';
+import { notifications } from '@mantine/notifications';
 import {
   IconLayoutDashboard,
   IconLogout,
+  IconCalendar,
+  IconChalkboard,
   IconSchool,
   IconUserCog,
   IconBell,
+  IconLock,
+  IconCash,
+  IconClipboardList,
+  IconUsersGroup,
 } from '@tabler/icons-react';
 import { Outlet, useLocation, useNavigate } from 'react-router-dom';
-import { useAuth } from '../lib/AuthContext';
+import { useAuth } from '../lib/useAuth';
 
 const navItems = [
   { label: 'Overview', icon: IconLayoutDashboard, path: '/dashboard', roles: ['admin', 'teacher'] },
   { label: 'Students', icon: IconSchool, path: '/students', roles: ['admin', 'teacher'] },
+  { label: 'Student roster report', icon: IconClipboardList, path: '/student-roster', roles: ['admin', 'teacher'] },
+  { label: 'Parents & guardians', icon: IconUsersGroup, path: '/parents', roles: ['admin', 'teacher'] },
+  { label: 'Academic years', icon: IconCalendar, path: '/academic-years', roles: ['admin', 'teacher'] },
+  { label: 'Classes', icon: IconChalkboard, path: '/classes', roles: ['admin', 'teacher'] },
+  { label: 'Enrollments', icon: IconClipboardList, path: '/enrollments', roles: ['admin', 'teacher'] },
+  { label: 'Fees', icon: IconCash, path: '/fees', roles: ['admin', 'teacher'] },
+  { label: 'Change password', icon: IconLock, path: '/change-password', roles: ['admin', 'teacher', 'student', 'parent'] },
   { label: 'Users', icon: IconUserCog, path: '/users', roles: ['admin'] },
 ];
 
@@ -37,8 +51,17 @@ export function AppLayout() {
   );
 
   const handleLogout = async () => {
-    await logout();
-    navigate('/login');
+    try {
+      await logout();
+    } catch {
+      notifications.show({
+        title: 'Signed out on this device',
+        message: 'The server could not confirm sign-out. Your local session has been cleared.',
+        color: 'yellow',
+      });
+    } finally {
+      navigate('/login', { replace: true });
+    }
   };
 
   return (

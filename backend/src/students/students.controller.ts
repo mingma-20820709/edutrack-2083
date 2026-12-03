@@ -58,6 +58,12 @@ export class StudentsController {
     return this.studentsService.findAll(query);
   }
 
+  @Get('roster-report')
+  @ApiOperation({ summary: 'Get latest two-year class 3 to 5 student roster' })
+  getRosterReport() {
+    return this.studentsService.getRosterReport();
+  }
+
   // ----------------------------------
   // GET STUDENT BY ID
   // ----------------------------------

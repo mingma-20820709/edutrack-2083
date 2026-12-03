@@ -26,6 +26,10 @@ import {
 } from '../parent-students/schemas/parent-student.schema.js';
 
 import { UsersModule } from '../users/users.module.js';
+import { Enrollment, EnrollmentSchema } from '../enrollments/schemas/enrollment.schema.js';
+import { Fee, FeeSchema } from '../fees/schemas/fee.schema.js';
+import { FeePayment, FeePaymentSchema } from '../fees/schemas/fee-payment.schema.js';
+import { AcademicYear, AcademicYearSchema } from '../academic-years/schemas/academic-year.schema.js';
 
 @Module({
   imports: [
@@ -46,6 +50,22 @@ import { UsersModule } from '../users/users.module.js';
       {
         name: ParentStudent.name,
         schema: ParentStudentSchema,
+      },
+      {
+        name: Enrollment.name,
+        schema: EnrollmentSchema,
+      },
+      {
+        name: Fee.name,
+        schema: FeeSchema,
+      },
+      {
+        name: FeePayment.name,
+        schema: FeePaymentSchema,
+      },
+      {
+        name: AcademicYear.name,
+        schema: AcademicYearSchema,
       },
     ]),
   ],

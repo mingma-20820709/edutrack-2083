@@ -20,7 +20,7 @@ import {
 } from '@tabler/icons-react';
 import api from '../lib/api';
 import type { PaginatedResponse, Student, User } from '../types';
-import { useAuth } from '../lib/AuthContext';
+import { useAuth } from '../lib/useAuth';
 
 export function DashboardPage() {
   const { user } = useAuth();

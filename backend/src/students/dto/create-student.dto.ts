@@ -12,6 +12,7 @@ import {
 } from 'class-validator';
 
 import {
+  StudentBloodGroup,
   StudentGender,
   StudentStatus,
 } from '../schemas/student.schema.js';
@@ -65,6 +66,85 @@ export class CreateStudentDto {
   @IsString()
   @MaxLength(250)
   address?: string;
+
+  @IsOptional()
+  @IsEnum(StudentBloodGroup)
+  bloodGroup?: StudentBloodGroup;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(500)
+  hobbies?: string;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(500)
+  physicalConditions?: string;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(500)
+  mentalHealthConditions?: string;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(250)
+  permanentAddress?: string;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(250)
+  temporaryAddress?: string;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(100)
+  parentOccupation?: string;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(100)
+  parentEmployerName?: string;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(250)
+  parentWorkplaceAddress?: string;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(250)
+  parentPermanentAddress?: string;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(250)
+  parentTemporaryAddress?: string;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(100)
+  spouseName?: string;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(20)
+  spousePhoneNumber?: string;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(100)
+  spouseOccupation?: string;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(100)
+  spouseEmployerName?: string;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(250)
+  spouseWorkplaceAddress?: string;
 
   @IsOptional()
   @IsMongoId()

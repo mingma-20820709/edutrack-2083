@@ -11,10 +11,15 @@ import {
   ApiBearerAuth,
   ApiTags,
 } from '@nestjs/swagger';
+import { Throttle } from '@nestjs/throttler';
 
 import { AuthService } from './auth.service.js';
 import { LoginDto } from './dto/login.dto.js';
 import { RefreshTokenDto } from './dto/refresh-token.dto.js';
+import {
+  CompletePasswordResetDto,
+  RequestPasswordResetDto,
+} from './dto/request-password-reset.dto.js';
 
 import { JwtAuthGuard } from './guards/jwt-auth.guard.js';
 import { CurrentUser } from './decorators/current-user.decorator.js';
@@ -27,8 +32,21 @@ export class AuthController {
   ) {}
 
   @Post('login')
+  @Throttle({ default: { limit: 10, ttl: 15 * 60 * 1000 } })
   login(@Body() dto: LoginDto) {
     return this.authService.login(dto);
+  }
+
+  @Post('password-reset/request')
+  @Throttle({ default: { limit: 5, ttl: 15 * 60 * 1000 } })
+  requestPasswordReset(@Body() dto: RequestPasswordResetDto) {
+    return this.authService.requestPasswordReset(dto);
+  }
+
+  @Post('password-reset/complete')
+  @Throttle({ default: { limit: 5, ttl: 15 * 60 * 1000 } })
+  completePasswordReset(@Body() dto: CompletePasswordResetDto) {
+    return this.authService.completePasswordReset(dto);
   }
 
   @Post('refresh')

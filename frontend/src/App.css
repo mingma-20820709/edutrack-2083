@@ -5,8 +5,8 @@
   place-items: center;
   border-radius: 12px;
   color: #fff;
-  background: linear-gradient(135deg, #2563eb, #5b8def);
-  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.22);
+  background: linear-gradient(135deg, #386bff, #7a4dff 58%, #b34df5);
+  box-shadow: 0 9px 22px rgba(85, 91, 232, 0.32), inset 1px 1px 2px rgba(255, 255, 255, 0.55);
 }
 
 .brand-mark-large {
@@ -24,24 +24,48 @@
   height: 38px;
   place-items: center;
   border-radius: 10px;
-  color: #667085;
+  color: #53628f;
+  transition: background 180ms ease, color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
 }
 
 .icon-button:hover {
-  background: #f2f4f7;
-  color: #2563eb;
+  transform: translateY(-2px);
+  color: #5334d8;
+  background: rgba(255, 255, 255, 0.76);
+  box-shadow: 4px 5px 12px rgba(76, 91, 158, 0.14), inset 1px 1px 2px #fff;
+}
+
+.mantine-AppShell-root,
+.mantine-AppShell-main {
+  background: transparent !important;
+}
+
+.mantine-AppShell-header,
+.mantine-AppShell-navbar {
+  border-color: rgba(255, 255, 255, 0.76) !important;
+  background: rgba(245, 248, 255, 0.66) !important;
+  backdrop-filter: blur(24px) saturate(165%);
+  box-shadow: 0 12px 34px rgba(62, 81, 151, 0.1), inset 1px 1px 0 rgba(255, 255, 255, 0.82);
 }
 
 .sidebar-link {
   margin-bottom: 5px;
-  border-radius: 9px;
-  color: #667085;
+  border-radius: 13px;
+  color: #53628f;
   font-weight: 600;
+  transition: transform 180ms ease, color 180ms ease, background 180ms ease, box-shadow 180ms ease;
+}
+
+.sidebar-link:hover {
+  transform: translateX(3px);
+  color: #4338ca;
+  background: rgba(255, 255, 255, 0.52);
 }
 
 .sidebar-link[data-active="true"] {
-  color: #2563eb;
-  background: #edf4ff;
+  color: #3730a3;
+  background: linear-gradient(115deg, rgba(255, 255, 255, 0.92), rgba(212, 225, 255, 0.72));
+  box-shadow: 7px 8px 18px rgba(81, 103, 180, 0.14), inset 1px 1px 2px #fff;
 }
 
 .sidebar-profile {
@@ -50,14 +74,17 @@
   bottom: 16px;
   left: 16px;
   padding: 12px;
-  border: 1px solid #eaecf0;
-  border-radius: 12px;
-  background: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.56);
+  backdrop-filter: blur(16px);
+  box-shadow: 7px 9px 22px rgba(75, 91, 155, 0.12), inset 1px 1px 2px rgba(255, 255, 255, 0.95);
 }
 
 .page {
   max-width: 1320px;
   margin: 0 auto;
+  animation: page-arrive 360ms ease both;
 }
 
 .page-heading {
@@ -67,11 +94,30 @@
   margin-bottom: 24px;
 }
 
+@keyframes page-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(7px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 .metric-card,
 .table-card {
-  border-color: #e8ecf3 !important;
-  background: #fff;
-  box-shadow: 0 4px 18px rgba(23, 32, 51, 0.035);
+  border-color: rgba(255, 255, 255, 0.82) !important;
+  background: rgba(255, 255, 255, 0.62) !important;
+  backdrop-filter: blur(20px) saturate(155%);
+  box-shadow: 11px 15px 34px rgba(69, 84, 150, 0.13), inset 1px 1px 2px rgba(255, 255, 255, 0.98);
+  transition: transform 220ms ease, box-shadow 220ms ease, background 220ms ease;
+}
+
+.metric-card:hover {
+  transform: translateY(-3px);
+  background: rgba(255, 255, 255, 0.76) !important;
+  box-shadow: 14px 20px 38px rgba(69, 84, 150, 0.17), inset 1px 1px 2px #fff;
 }
 
 .activity-chart {
@@ -103,8 +149,16 @@
 
 .table-card {
   overflow: hidden;
-  border: 1px solid #e8ecf3;
-  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.82);
+  border-radius: 19px;
+}
+
+.table-card .mantine-Table-table {
+  background: transparent;
+}
+
+.table-card .mantine-Table-thead {
+  background: rgba(226, 233, 255, 0.42);
 }
 
 .form-grid {
@@ -117,7 +171,7 @@
   display: grid;
   grid-template-columns: minmax(420px, 1.1fr) minmax(420px, 0.9fr);
   min-height: 100vh;
-  background: #fff;
+  background: transparent;
 }
 
 .login-brand {
@@ -127,8 +181,9 @@
   overflow: hidden;
   color: #fff;
   background:
-    radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.12), transparent 28%),
-    linear-gradient(145deg, #123d85 0%, #2563eb 55%, #4f8df7 100%);
+    radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.32), transparent 28%),
+    radial-gradient(circle at 15% 85%, rgba(65, 217, 222, 0.25), transparent 30%),
+    linear-gradient(145deg, #313d9d 0%, #5258d8 54%, #8a65ec 100%);
 }
 
 .login-brand::after {
@@ -210,14 +265,32 @@
   display: grid;
   place-items: center;
   padding: 40px;
-  background: #fbfcfe;
+  background: rgba(255, 255, 255, 0.28);
+  backdrop-filter: blur(18px);
 }
 
 .login-card {
   width: min(430px, 100%);
   padding: 34px;
-  border-color: #edf0f5 !important;
-  box-shadow: 0 18px 50px rgba(23, 32, 51, 0.08);
+  border-color: rgba(255, 255, 255, 0.86) !important;
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(22px) saturate(160%);
+  box-shadow: 13px 17px 40px rgba(54, 65, 134, 0.16), inset 1px 1px 2px #fff;
+}
+
+button,
+.mantine-Button-root,
+.mantine-ActionIcon-root {
+  transition: transform 170ms ease, box-shadow 170ms ease, filter 170ms ease;
+}
+
+.mantine-Button-root:hover:not(:disabled) {
+  transform: translateY(-1px);
+  filter: saturate(1.08);
+}
+
+.mantine-Button-root:active:not(:disabled) {
+  transform: translateY(1px) scale(0.99);
 }
 
 @media (max-width: 900px) {

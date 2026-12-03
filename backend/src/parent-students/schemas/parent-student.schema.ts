@@ -9,8 +9,15 @@ export type ParentStudentDocument =
 export enum ParentRelationship {
   FATHER = 'father',
   MOTHER = 'mother',
+  STEP_FATHER = 'step_father',
+  STEP_MOTHER = 'step_mother',
   GUARDIAN = 'guardian',
+  GRANDPARENT = 'grandparent',
+  UNCLE = 'uncle',
+  AUNT = 'aunt',
+  SIBLING = 'sibling',
   OTHER = 'other',
+  NEIGHBOR = 'neighbor',
 }
 
 @Schema({

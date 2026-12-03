@@ -17,6 +17,7 @@ import { User, UserDocument, UserRole } from './schemas/user.schema.js';
 import { CreateUserDto } from './dto/create-user.dto.js';
 import { UpdateUserDto } from './dto/update-user.dto.js';
 import { QueryUsersDto } from './dto/query-users.dto.js';
+import { getCurrentSchoolId } from '../schools/school-context.js';
 
 @Injectable()
 export class UsersService {
@@ -31,7 +32,7 @@ export class UsersService {
 
   async create(dto: CreateUserDto) {
     const email = dto.email.toLowerCase().trim();
-    const username = dto.username?.trim();
+    const username = dto.username?.trim().toLowerCase();
 
     this.validatePassword(dto.password);
 
@@ -52,11 +53,23 @@ export class UsersService {
     }
 
     const passwordHash = await bcrypt.hash(dto.password, 12);
+    const schoolId = getCurrentSchoolId();
+    if (!schoolId) {
+      throw new ForbiddenException('School context is required');
+    }
 
     try {
       const user = await this.userModel.create({
+        schoolId,
         email,
         username,
+        displayName: dto.displayName?.trim(),
+        phoneNumber: dto.phoneNumber?.trim(),
+        occupation: dto.occupation?.trim(),
+        employerName: dto.employerName?.trim(),
+        workplaceAddress: dto.workplaceAddress?.trim(),
+        permanentAddress: dto.permanentAddress?.trim(),
+        temporaryAddress: dto.temporaryAddress?.trim(),
         passwordHash,
         role: dto.role,
         isActive: dto.isActive ?? true,
@@ -78,6 +91,18 @@ export class UsersService {
   async createProvisionedAccount(data: {
     username: string;
     email?: string;
+    phoneNumber?: string;
+    displayName?: string;
+    occupation?: string;
+    employerName?: string;
+    workplaceAddress?: string;
+    permanentAddress?: string;
+    temporaryAddress?: string;
+    spouseName?: string;
+    spousePhoneNumber?: string;
+    spouseOccupation?: string;
+    spouseEmployerName?: string;
+    spouseWorkplaceAddress?: string;
     role: UserRole.STUDENT | UserRole.PARENT;
   }) {
     const username = data.username.trim().toLowerCase();
@@ -114,6 +139,10 @@ export class UsersService {
 
     // Generate a cryptographically secure temporary password.
     const temporaryPassword = randomBytes(24).toString('base64url');
+    const schoolId = getCurrentSchoolId();
+    if (!schoolId) {
+      throw new ForbiddenException('School context is required');
+    }
 
     const passwordHash = await bcrypt.hash(
       temporaryPassword,
@@ -122,8 +151,21 @@ export class UsersService {
 
     try {
       const user = await this.userModel.create({
+        schoolId,
         username,
         email,
+        phoneNumber: data.phoneNumber?.trim(),
+        displayName: data.displayName?.trim(),
+        occupation: data.occupation?.trim(),
+        employerName: data.employerName?.trim(),
+        workplaceAddress: data.workplaceAddress?.trim(),
+        permanentAddress: data.permanentAddress?.trim(),
+        temporaryAddress: data.temporaryAddress?.trim(),
+        spouseName: data.spouseName?.trim(),
+        spousePhoneNumber: data.spousePhoneNumber?.trim(),
+        spouseOccupation: data.spouseOccupation?.trim(),
+        spouseEmployerName: data.spouseEmployerName?.trim(),
+        spouseWorkplaceAddress: data.spouseWorkplaceAddress?.trim(),
         passwordHash,
         role: data.role,
         isActive: true,
@@ -236,6 +278,7 @@ export class UsersService {
       .findOne({
         $or: [
           { email: normalized },
+          { phoneNumber: identifier.trim() },
           {
             username: {
               $regex: `^${escaped}$`,
@@ -246,6 +289,22 @@ export class UsersService {
       })
       .select('+passwordHash +refreshTokenHash')
       .exec();
+  }
+
+  async findForPasswordRecovery(identifier: string) {
+    const normalized = identifier.trim().toLowerCase();
+    const escaped = normalized.replace(
+      /[.*+?^${}()|[\]\\]/g,
+      '\\$&',
+    );
+
+    return this.userModel.findOne({
+      $or: [
+        { email: normalized },
+        { phoneNumber: identifier.trim() },
+        { username: { $regex: `^${escaped}$`, $options: 'i' } },
+      ],
+    }).select('email phoneNumber isActive').exec();
   }
 
 
@@ -322,7 +381,7 @@ export class UsersService {
     }
 
     if (dto.username !== undefined) {
-      const username = dto.username.trim() || undefined;
+      const username = dto.username.trim().toLowerCase() || undefined;
 
       if (username) {
         const existing = await this.userModel.findOne({
@@ -340,6 +399,54 @@ export class UsersService {
 
     if (dto.role !== undefined) {
       user.role = dto.role;
+    }
+
+    if (dto.displayName !== undefined) {
+      user.displayName = dto.displayName.trim() || undefined;
+    }
+
+    if (dto.phoneNumber !== undefined) {
+      user.phoneNumber = dto.phoneNumber.trim() || undefined;
+    }
+
+    if (dto.spouseName !== undefined) {
+      user.spouseName = dto.spouseName.trim() || undefined;
+    }
+
+    if (dto.spousePhoneNumber !== undefined) {
+      user.spousePhoneNumber = dto.spousePhoneNumber.trim() || undefined;
+    }
+
+    if (dto.occupation !== undefined) {
+      user.occupation = dto.occupation.trim() || undefined;
+    }
+
+    if (dto.employerName !== undefined) {
+      user.employerName = dto.employerName.trim() || undefined;
+    }
+
+    if (dto.workplaceAddress !== undefined) {
+      user.workplaceAddress = dto.workplaceAddress.trim() || undefined;
+    }
+
+    if (dto.permanentAddress !== undefined) {
+      user.permanentAddress = dto.permanentAddress.trim() || undefined;
+    }
+
+    if (dto.temporaryAddress !== undefined) {
+      user.temporaryAddress = dto.temporaryAddress.trim() || undefined;
+    }
+
+    if (dto.spouseOccupation !== undefined) {
+      user.spouseOccupation = dto.spouseOccupation.trim() || undefined;
+    }
+
+    if (dto.spouseEmployerName !== undefined) {
+      user.spouseEmployerName = dto.spouseEmployerName.trim() || undefined;
+    }
+
+    if (dto.spouseWorkplaceAddress !== undefined) {
+      user.spouseWorkplaceAddress = dto.spouseWorkplaceAddress.trim() || undefined;
     }
 
     if (dto.isActive !== undefined) {
@@ -483,6 +590,36 @@ export class UsersService {
     return {
       message: 'Password changed successfully. Please log in again.',
     };
+  }
+
+  async resetPassword(
+    id: string,
+    newPassword: string,
+    recoveryChannel: 'email' | 'sms',
+  ) {
+    this.validatePassword(newPassword);
+    const passwordHash = await bcrypt.hash(newPassword, 12);
+    const result = await this.userModel.findByIdAndUpdate(
+      { _id: id, isActive: true },
+      {
+        $set: {
+          passwordHash,
+          passwordChangedAt: new Date(),
+          mustChangePassword: false,
+          ...(recoveryChannel === 'email'
+            ? { isEmailVerified: true }
+            : { isPhoneVerified: true }),
+        },
+        $unset: {
+          refreshTokenHash: 1,
+        },
+      },
+      { new: true, runValidators: true },
+    ).exec();
+
+    if (!result) {
+      throw new NotFoundException('User account is unavailable');
+    }
   }
 
   // ----------------------------------

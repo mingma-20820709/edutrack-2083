@@ -9,9 +9,11 @@ import { PassportStrategy } from '@nestjs/passport';
 import { ExtractJwt, Strategy } from 'passport-jwt';
 
 import { UsersService } from '../../users/users.service.js';
+import { withSchoolId } from '../../schools/school-context.js';
 
 export interface JwtPayload {
   sub: string;
+  schoolId: string;
   email?: string;
   username?: string;
   role: string;
@@ -32,28 +34,29 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
   }
 
   async validate(payload: JwtPayload) {
-    if (!payload.sub) {
+    if (!payload.sub || !payload.schoolId) {
       throw new UnauthorizedException(
         'Invalid authentication token',
       );
     }
 
-    const user = await this.usersService.findOne(
-      payload.sub,
-    );
+    return withSchoolId(payload.schoolId, async () => {
+      const user = await this.usersService.findOne(payload.sub);
 
-    if (!user || !user.isActive) {
-      throw new UnauthorizedException(
-        'User account is inactive or unavailable',
-      );
-    }
+      if (!user || !user.isActive) {
+        throw new UnauthorizedException(
+          'User account is inactive or unavailable',
+        );
+      }
 
-    return {
-      userId: payload.sub,
-      email: user.email,
-      username: user.username,
-      role: user.role,
-      mustChangePassword: user.mustChangePassword,
-    };
+      return {
+        userId: payload.sub,
+        schoolId: payload.schoolId,
+        email: user.email,
+        username: user.username,
+        role: user.role,
+        mustChangePassword: user.mustChangePassword,
+      };
+    });
   }
 }

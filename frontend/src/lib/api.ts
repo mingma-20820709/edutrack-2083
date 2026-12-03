@@ -1,45 +1,71 @@
 import axios from 'axios';
+import {
+  clearAuthSession,
+  getAccessToken,
+  getRefreshToken,
+  updateAuthTokens,
+} from './authStorage';
 
 const api = axios.create({
   baseURL: import.meta.env.VITE_API_URL || '/api',
 });
 
 api.interceptors.request.use((config) => {
-  const accessToken = localStorage.getItem('edutrack_access_token');
+  const accessToken = getAccessToken();
   if (accessToken) {
     config.headers.Authorization = `Bearer ${accessToken}`;
   }
   return config;
 });
 
+let refreshRequest: Promise<string> | null = null;
+
+function expireSession() {
+  clearAuthSession();
+  window.dispatchEvent(new Event('edutrack:logout'));
+}
+
 api.interceptors.response.use(
   (response) => response,
   async (error) => {
     const original = error.config;
-    if (error.response?.status !== 401 || original?._retry) {
+    const requestUrl: string = original?.url || '';
+    if (
+      error.response?.status !== 401
+      || !original
+      || original._retry
+      || requestUrl.includes('/auth/login')
+      || requestUrl.includes('/auth/refresh')
+    ) {
       return Promise.reject(error);
     }
 
-    const refreshToken = localStorage.getItem('edutrack_refresh_token');
+    const refreshToken = getRefreshToken();
     if (!refreshToken) {
+      expireSession();
       return Promise.reject(error);
     }
 
     original._retry = true;
     try {
-      const { data } = await axios.post(
-        `${import.meta.env.VITE_API_URL || '/api'}/auth/refresh`,
-        { refreshToken },
-      );
-      localStorage.setItem('edutrack_access_token', data.accessToken);
-      localStorage.setItem('edutrack_refresh_token', data.refreshToken);
-      original.headers.Authorization = `Bearer ${data.accessToken}`;
+      if (!refreshRequest) {
+        const baseUrl = (import.meta.env.VITE_API_URL || '/api').replace(/\/$/, '');
+        refreshRequest = axios
+          .post(`${baseUrl}/auth/refresh`, { refreshToken })
+          .then(({ data }) => {
+            updateAuthTokens(data.accessToken, data.refreshToken);
+            return data.accessToken as string;
+          })
+          .finally(() => {
+            refreshRequest = null;
+          });
+      }
+
+      const accessToken = await refreshRequest;
+      original.headers.Authorization = `Bearer ${accessToken}`;
       return api(original);
     } catch {
-      localStorage.removeItem('edutrack_access_token');
-      localStorage.removeItem('edutrack_refresh_token');
-      localStorage.removeItem('edutrack_user');
-      window.dispatchEvent(new Event('edutrack:logout'));
+      expireSession();
       return Promise.reject(error);
     }
   },

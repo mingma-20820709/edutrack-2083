@@ -10,6 +10,7 @@ import {
 } from 'class-validator';
 
 import {
+  StudentBloodGroup,
   StudentGender,
   StudentStatus,
 } from '../schemas/student.schema.js';
@@ -62,6 +63,35 @@ export class UpdateStudentDto {
   @IsString()
   @MaxLength(250)
   address?: string;
+
+  @IsOptional()
+  @IsEnum(StudentBloodGroup)
+  bloodGroup?: StudentBloodGroup | null;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(500)
+  hobbies?: string;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(500)
+  physicalConditions?: string;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(500)
+  mentalHealthConditions?: string;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(250)
+  permanentAddress?: string;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(250)
+  temporaryAddress?: string;
 
   @IsOptional()
   @IsMongoId()

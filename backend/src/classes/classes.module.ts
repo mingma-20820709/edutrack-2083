@@ -4,6 +4,8 @@ import {
   SchoolClass,
   SchoolClassSchema,
 } from './schemas/class.schema.js';
+import { ClassesController } from './classes.controller.js';
+import { ClassesService } from './classes.service.js';
 
 @Module({
   imports: [
@@ -11,6 +13,8 @@ import {
       { name: SchoolClass.name, schema: SchoolClassSchema },
     ]),
   ],
-  exports: [MongooseModule],
+  controllers: [ClassesController],
+  providers: [ClassesService],
+  exports: [MongooseModule, ClassesService],
 })
 export class ClassesModule {}

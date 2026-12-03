@@ -1,4 +1,6 @@
 import { Module } from '@nestjs/common';
+import { APP_GUARD, APP_INTERCEPTOR } from '@nestjs/core';
+import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
 import { createObserveModule } from '@nestjs/observe';
 import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
@@ -29,12 +31,19 @@ import { AcademicYearsModule } from './academic-years/academic-years.module.js';
 import { EnrollmentsModule } from './enrollments/enrollments.module.js';
 import { TeacherAssignmentsModule } from './teacher-assignments/teacher-assignments.module.js';
 import { ParentStudentsModule } from './parent-students/parent-students.module.js';
+import { SchoolsModule } from './schools/schools.module.js';
+import { SchoolTenantInterceptor } from './schools/school-tenant.interceptor.js';
+import { FeesModule } from './fees/fees.module.js';
+import { StudentHistoryModule } from './student-history/student-history.module.js';
 
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
 @Module({
   imports: [
+    ThrottlerModule.forRoot([
+      { ttl: 60_000, limit: 100 },
+    ]),
     // Distributed tracing, auto-correlated logs, request/job metrics, error
     // telemetry, alarms, and more — out of the box. Sign up at https://observe.nestjs.com,
     // then run `npx @nestjs/observe link` to write your key pair into .env.
@@ -44,6 +53,7 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
       serviceId: 'backend',
     }),
     DatabaseModule,
+    SchoolsModule,
     UsersModule,
     AuthModule,
     StudentsModule,
@@ -70,8 +80,20 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
     AcademicYearsModule,
     EnrollmentsModule,
     TeacherAssignmentsModule,
+    FeesModule,
+    StudentHistoryModule,
   ],
   controllers: [AppController],
-  providers: [AppService],
+  providers: [
+    AppService,
+    {
+      provide: APP_GUARD,
+      useClass: ThrottlerGuard,
+    },
+    {
+      provide: APP_INTERCEPTOR,
+      useClass: SchoolTenantInterceptor,
+    },
+  ],
 })
 export class AppModule {}
