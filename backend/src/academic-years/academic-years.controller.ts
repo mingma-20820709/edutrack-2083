@@ -32,20 +32,21 @@ import { UserRole } from '../users/schemas/user.schema.js';
 @ApiBearerAuth()
 @Controller('academic-years')
 @UseGuards(JwtAuthGuard, RolesGuard)
-@Roles(UserRole.ADMIN, UserRole.TEACHER)
+@Roles(UserRole.ADMIN, UserRole.ACADEMIC_COORDINATOR)
 export class AcademicYearsController {
   constructor(
     private readonly academicYearsService: AcademicYearsService,
   ) {}
 
   @Post()
-  @Roles(UserRole.ADMIN)
+  @Roles(UserRole.ADMIN, UserRole.ACADEMIC_COORDINATOR)
   @ApiOperation({ summary: 'Create an academic year' })
   create(@Body() dto: CreateAcademicYearDto) {
     return this.academicYearsService.create(dto);
   }
 
   @Get()
+  @Roles(UserRole.ADMIN, UserRole.ACADEMIC_COORDINATOR, UserRole.MANAGER)
   @ApiOperation({ summary: 'Get academic years with filters and pagination' })
   findAll(@Query() query: QueryAcademicYearsDto) {
     return this.academicYearsService.findAll(query);
@@ -64,7 +65,7 @@ export class AcademicYearsController {
   }
 
   @Patch(':id')
-  @Roles(UserRole.ADMIN)
+  @Roles(UserRole.ADMIN, UserRole.ACADEMIC_COORDINATOR)
   @ApiOperation({ summary: 'Update an academic year' })
   update(
     @Param('id') id: string,
@@ -74,14 +75,14 @@ export class AcademicYearsController {
   }
 
   @Patch(':id/set-current')
-  @Roles(UserRole.ADMIN)
+  @Roles(UserRole.ADMIN, UserRole.ACADEMIC_COORDINATOR)
   @ApiOperation({ summary: 'Set an academic year as current' })
   setCurrent(@Param('id') id: string) {
     return this.academicYearsService.setCurrent(id);
   }
 
   @Delete(':id')
-  @Roles(UserRole.ADMIN)
+  @Roles(UserRole.ADMIN, UserRole.ACADEMIC_COORDINATOR)
   @ApiOperation({ summary: 'Delete an academic year without enrollments' })
   remove(@Param('id') id: string) {
     return this.academicYearsService.remove(id);

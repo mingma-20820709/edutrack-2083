@@ -73,7 +73,7 @@ function errorMessage(error: unknown) {
 
 export function AcademicYearsPage() {
   const { user } = useAuth();
-  const isAdmin = user?.role === 'admin';
+  const canManageAcademicYears = user?.role === 'admin' || user?.role === 'academic_coordinator';
   const [years, setYears] = useState<AcademicYear[]>([]);
   const [pagination, setPagination] = useState({
     total: 0,
@@ -251,7 +251,7 @@ export function AcademicYearsPage() {
           <Text c="dimmed" size="sm">School configuration</Text>
           <Title order={2}>Academic years</Title>
         </div>
-        {isAdmin && (
+        {canManageAcademicYears && (
           <Button leftSection={<IconPlus size={18} />} onClick={openCreate}>
             Add academic year
           </Button>
@@ -308,7 +308,7 @@ export function AcademicYearsPage() {
                 <Table.Th>End date</Table.Th>
                 <Table.Th>Status</Table.Th>
                 <Table.Th>Current</Table.Th>
-                {isAdmin && <Table.Th />}
+                {canManageAcademicYears && <Table.Th />}
               </Table.Tr>
             </Table.Thead>
             <Table.Tbody>
@@ -333,7 +333,7 @@ export function AcademicYearsPage() {
                       </Badge>
                     ) : <Text size="sm" c="dimmed">—</Text>}
                   </Table.Td>
-                  {isAdmin && (
+                  {canManageAcademicYears && (
                     <Table.Td>
                       <Group gap="xs" justify="flex-end" wrap="nowrap">
                         {!year.isCurrent && year.status !== 'completed' && (
@@ -369,7 +369,7 @@ export function AcademicYearsPage() {
               ))}
               {loading && years.length === 0 && (
                 <Table.Tr>
-                  <Table.Td colSpan={isAdmin ? 6 : 5}>
+                  <Table.Td colSpan={canManageAcademicYears ? 6 : 5}>
                     <Text ta="center" c="dimmed" py="xl">
                       Loading academic years…
                     </Text>
@@ -378,7 +378,7 @@ export function AcademicYearsPage() {
               )}
               {!loading && years.length === 0 && (
                 <Table.Tr>
-                  <Table.Td colSpan={isAdmin ? 6 : 5}>
+                  <Table.Td colSpan={canManageAcademicYears ? 6 : 5}>
                     <Text ta="center" c="dimmed" py="xl">
                       No academic years found
                     </Text>

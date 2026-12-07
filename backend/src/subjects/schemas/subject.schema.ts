@@ -5,6 +5,11 @@ import type { HydratedDocument } from 'mongoose';
 
 export type SubjectDocument = HydratedDocument<Subject>;
 
+export enum SubjectType {
+  COMPULSORY = 'compulsory',
+  OPTIONAL = 'optional',
+}
+
 @Schema({ timestamps: true, collection: 'subjects' })
 export class Subject {
   @Prop({
@@ -20,6 +25,14 @@ export class Subject {
 
   @Prop({ trim: true })
   description?: string;
+
+  @Prop({
+    type: String,
+    enum: SubjectType,
+    default: SubjectType.COMPULSORY,
+    required: true,
+  })
+  subjectType: SubjectType;
 
   @Prop({
     type: [Types.ObjectId],

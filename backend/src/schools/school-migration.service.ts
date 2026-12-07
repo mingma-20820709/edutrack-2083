@@ -16,6 +16,9 @@ const tenantCollections = [
   'topics',
   'questions',
   'teachers',
+  'academic_books',
+  'academic_periods',
+  'timetables',
 ];
 
 @Injectable()
@@ -69,6 +72,31 @@ export class SchoolMigrationService implements OnApplicationBootstrap {
         this.logger.log(
           `Assigned ${result.modifiedCount} existing ${collectionName} records to the EduTrack school`,
         );
+      }
+    }
+
+    for (const [collectionName, oldIndexFields] of [
+      ['academic_periods', ['schoolId', 'academicYearId', 'periodNumber']],
+      ['timetables', ['schoolId', 'classId', 'academicYearId']],
+    ] as const) {
+      const exists = await db.listCollections(
+        { name: collectionName },
+        { nameOnly: true },
+      ).hasNext();
+      if (!exists) continue;
+
+      const collection = db.collection(collectionName);
+      await collection.updateMany(
+        { sessionType: { $exists: false } },
+        { $set: { sessionType: 'regular' } },
+      );
+      const indexes = await collection.listIndexes().toArray();
+      const oldIndexSignature = [...oldIndexFields].sort().join(',');
+      for (const index of indexes) {
+        const keySignature = Object.keys(index.key).sort().join(',');
+        if (index.unique && keySignature === oldIndexSignature) {
+          await collection.dropIndex(index.name);
+        }
       }
     }
   }

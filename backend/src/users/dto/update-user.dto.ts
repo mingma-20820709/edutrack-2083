@@ -95,4 +95,9 @@ export class UpdateUserDto {
   @IsOptional()
   @IsBoolean()
   isEmailVerified?: boolean;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(500)
+  profileImage?: string;
 }

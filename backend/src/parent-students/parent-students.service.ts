@@ -107,7 +107,7 @@ export class ParentStudentsService {
 
     const [parents, total] = await Promise.all([
       this.userModel.find(filter)
-        .select('displayName username email phoneNumber isActive createdAt')
+        .select('displayName username email phoneNumber profileImage isActive createdAt')
         .sort({ displayName: 1, _id: 1 })
         .skip((page - 1) * limit)
         .limit(limit)
@@ -205,6 +205,8 @@ export class ParentStudentsService {
           permanentAddress: dto.student.permanentAddress?.trim(),
           temporaryAddress: dto.student.temporaryAddress?.trim(),
           admissionDate: dto.student.admissionDate ? new Date(dto.student.admissionDate) : new Date(),
+          profileImage: dto.student.profileImage,
+          rollNumber: dto.student.rollNumber,
           status: StudentStatus.NEW,
         });
         createdStudent = true;
@@ -239,6 +241,7 @@ export class ParentStudentsService {
         const duplicateEnrollment = await this.enrollmentModel.findOne({
           studentId: student._id,
           academicYearId: new Types.ObjectId(dto.academicYearId),
+          rollNumber: dto.rollNumber ?? dto.student?.rollNumber,
         }).lean();
         if (duplicateEnrollment) {
           throw new ConflictException('Student is already enrolled in this academic year');
@@ -261,6 +264,8 @@ export class ParentStudentsService {
         });
         createdEnrollment = enrollment;
         student.currentClassId = new Types.ObjectId(dto.classId);
+        const rollNumber = dto.rollNumber ?? dto.student?.rollNumber;
+        if (rollNumber !== undefined) student.rollNumber = rollNumber;
         await student.save();
       }
 

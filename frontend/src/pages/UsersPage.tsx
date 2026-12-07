@@ -157,6 +157,8 @@ export function UsersPage() {
           onChange={setRole}
           data={[
             { value: 'admin', label: 'Admin' },
+            { value: 'academic_coordinator', label: 'Academic coordinator' },
+            { value: 'manager', label: 'Manager' },
             { value: 'teacher', label: 'Teacher' },
             { value: 'student', label: 'Student' },
             { value: 'parent', label: 'Parent' },
@@ -177,7 +179,7 @@ export function UsersPage() {
                     <Text fw={600}>{item.username || '—'}</Text>
                     <Text size="xs" c="dimmed">{item.email || 'No email'}</Text>
                   </Table.Td>
-                  <Table.Td><Badge variant="light" tt="capitalize">{item.role}</Badge></Table.Td>
+                  <Table.Td><Badge variant="light" tt="capitalize">{item.role.replaceAll('_', ' ')}</Badge></Table.Td>
                   <Table.Td>
                     <Badge color={item.isActive ? 'teal' : 'gray'} variant="dot">
                       {item.isActive ? 'Active' : 'Inactive'}
@@ -219,7 +221,7 @@ export function UsersPage() {
         <TextInput label="Display name" value={form.displayName} onChange={(event) => setForm({ ...form, displayName: event.currentTarget.value })} mt="md" />
         <TextInput label="Phone number" placeholder="+977..." value={form.phoneNumber} onChange={(event) => setForm({ ...form, phoneNumber: event.currentTarget.value })} mt="md" />
         <TextInput label="Password" required value={form.password} onChange={(event) => setForm({ ...form, password: event.currentTarget.value })} mt="md" />
-        <Select label="Role" value={form.role} onChange={(value) => setForm({ ...form, role: value || 'teacher' })} data={[{ value: 'admin', label: 'Admin' }, { value: 'teacher', label: 'Teacher' }, { value: 'student', label: 'Student' }, { value: 'parent', label: 'Parent' }]} mt="md" />
+        <Select label="Role" value={form.role} onChange={(value) => setForm({ ...form, role: value || 'teacher' })} data={[{ value: 'admin', label: 'Admin' }, { value: 'academic_coordinator', label: 'Academic coordinator' }, { value: 'manager', label: 'Manager' }, { value: 'teacher', label: 'Teacher' }, { value: 'student', label: 'Student' }, { value: 'parent', label: 'Parent' }]} mt="md" />
         <Group justify="flex-end" mt="xl">
           <Button variant="default" onClick={() => setCreateOpen(false)}>Cancel</Button>
           <Button loading={creating} onClick={() => void createUser()} disabled={!form.email || form.password.length < 8}>Create</Button>
@@ -237,6 +239,8 @@ export function UsersPage() {
           onChange={(value) => setEditForm({ ...editForm, role: value || 'teacher' })}
           data={[
             { value: 'admin', label: 'Admin' },
+            { value: 'academic_coordinator', label: 'Academic coordinator' },
+            { value: 'manager', label: 'Manager' },
             { value: 'teacher', label: 'Teacher' },
             { value: 'student', label: 'Student' },
             { value: 'parent', label: 'Parent' },

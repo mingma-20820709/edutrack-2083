@@ -20,6 +20,7 @@
     "axios": "^1.21.1",
     "katex": "^0.19.1",
     "mathlive": "^0.111.4",
+    "nepali-date-converter": "^3.4.2",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-router-dom": "^7.18.6",

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { Badge, Button, Group, Modal, Select, Table, Tabs, Text, TextInput, Textarea, Title } from '@mantine/core';
+import { Avatar, Badge, Button, Card, Divider, Group, Modal, NumberInput, Select, SimpleGrid, Table, Tabs, Text, TextInput, Textarea, Title } from '@mantine/core';
 import { IconArrowLeft } from '@tabler/icons-react';
 import { notifications } from '@mantine/notifications';
 import api from '../lib/api';
@@ -16,6 +16,8 @@ interface RelativeStudent {
   lastName: string;
   status: string;
   relationship: string;
+  profileImage?: string;
+  currentClassId?: { className: string; section: string; academicYear?: string } | string;
 }
 
 interface StudentParentLink {
@@ -38,6 +40,7 @@ interface StudentParentLink {
     spouseOccupation?: string;
     spouseEmployerName?: string;
     spouseWorkplaceAddress?: string;
+    profileImage?: string;
   };
   relatedStudents: RelativeStudent[];
 }
@@ -110,6 +113,8 @@ export function StudentProfilePage() {
   const [editModalOpen, setEditModalOpen] = useState(false);
   const [savingDetails, setSavingDetails] = useState(false);
   const [detailsForm, setDetailsForm] = useState({
+    profileImage: '',
+    rollNumber: 0,
     address: '',
     permanentAddress: '',
     temporaryAddress: '',
@@ -172,6 +177,8 @@ export function StudentProfilePage() {
   const openDetailsEditor = () => {
     if (!student) return;
     setDetailsForm({
+      profileImage: student.profileImage || '',
+      rollNumber: student.rollNumber || 0,
       address: student.address || '',
       permanentAddress: student.permanentAddress || '',
       temporaryAddress: student.temporaryAddress || '',
@@ -188,6 +195,7 @@ export function StudentProfilePage() {
     try {
       const { data } = await api.patch<StudentProfile>(`/students/${studentId}`, {
         ...detailsForm,
+        rollNumber: detailsForm.rollNumber || undefined,
         bloodGroup: detailsForm.bloodGroup || null,
       });
       setStudent(data);
@@ -202,7 +210,7 @@ export function StudentProfilePage() {
 
   if (!student) return <div className="page"><Text c="dimmed">Loading student profile…</Text></div>;
 
-  const className = typeof student.currentClassId === 'object'
+  const className = student.currentClassId && typeof student.currentClassId === 'object'
     ? `${student.currentClassId.className} - ${student.currentClassId.section} (${student.currentClassId.academicYear})`
     : 'Not assigned';
 
@@ -210,11 +218,16 @@ export function StudentProfilePage() {
     <div className="page">
       <Button component={Link} to="/students" variant="subtle" leftSection={<IconArrowLeft size={16} />} px={0}>All students</Button>
       <Group justify="space-between" align="flex-start" mt="md">
-        <div>
-          <Text c="dimmed" size="sm">Student profile · {student.admissionNumber}</Text>
-          <Title order={2}>{student.firstName} {student.middleName ? `${student.middleName} ` : ''}{student.lastName}</Title>
-          <Text c="dimmed">{className}</Text>
-        </div>
+        <Group align="center" gap="lg">
+          <Avatar src={student.profileImage} radius="xl" size={96} color="violet">
+            {student.firstName[0]}{student.lastName[0]}
+          </Avatar>
+          <div>
+            <Text c="dimmed" size="sm">Student profile · {student.admissionNumber}</Text>
+            <Title order={2}>{student.firstName} {student.middleName ? `${student.middleName} ` : ''}{student.lastName}</Title>
+            <Text c="dimmed">{className}</Text>
+          </div>
+        </Group>
         <Group>
           <Badge size="lg" variant="light" tt="capitalize">{student.status}</Badge>
           {user?.role === 'admin' && <Button variant="light" onClick={openDetailsEditor}>Edit student details</Button>}
@@ -242,6 +255,7 @@ export function StudentProfilePage() {
               <Table.Tr><Table.Th>Gender</Table.Th><Table.Td tt="capitalize">{student.gender || 'Not recorded'}</Table.Td></Table.Tr>
               <Table.Tr><Table.Th>Date of birth</Table.Th><Table.Td>{student.dateOfBirth ? new Date(student.dateOfBirth).toLocaleDateString() : 'Not recorded'}</Table.Td></Table.Tr>
               <Table.Tr><Table.Th>Admission date</Table.Th><Table.Td>{student.admissionDate ? new Date(student.admissionDate).toLocaleDateString() : 'Not recorded'}</Table.Td></Table.Tr>
+              <Table.Tr><Table.Th>Current class / section / roll</Table.Th><Table.Td>{className} · Roll {student.rollNumber ?? 'Not recorded'}</Table.Td></Table.Tr>
               <Table.Tr><Table.Th>Address</Table.Th><Table.Td>{student.address || 'Not recorded'}</Table.Td></Table.Tr>
               <Table.Tr><Table.Th>Permanent address</Table.Th><Table.Td>{student.permanentAddress || 'Not recorded'}</Table.Td></Table.Tr>
               <Table.Tr><Table.Th>Temporary address</Table.Th><Table.Td>{student.temporaryAddress || 'Not recorded'}</Table.Td></Table.Tr>
@@ -254,44 +268,90 @@ export function StudentProfilePage() {
           </Table>
         </Tabs.Panel>
         <Tabs.Panel value="family" pt="lg">
-          {student.parentLinks.length === 0 && <Text c="dimmed">No parent or relative accounts are linked. Contact details on the student record: {student.guardianName || 'none'}.</Text>}
+          {student.parentLinks.length === 0 && (
+            <Card className="family-empty-card" padding="xl" radius="lg" withBorder>
+              <Text fw={700}>No linked family profiles yet</Text>
+              <Text size="sm" c="dimmed" mt={4}>
+                {student.guardianName
+                  ? `Guardian on record: ${student.guardianName}${student.guardianPhone ? ` · ${student.guardianPhone}` : ''}. Link a parent or relative account to see a full family profile here.`
+                  : 'Link a parent or relative account to build this student’s family network.'}
+              </Text>
+            </Card>
+          )}
           {student.parentLinks.map((link) => (
-            <div className="table-card" key={link._id} style={{ padding: 18, marginBottom: 16 }}>
-              <Group justify="space-between" align="flex-start">
-                <div>
-                  <Button component={Link} to={`/parents/${link.parentUserId._id}`} variant="subtle" px={0}>
-                    {link.parentUserId.displayName || link.parentUserId.username || 'Parent / relative'}
-                  </Button>
-                  <Text size="sm" tt="capitalize">{link.relationship}{link.isPrimaryContact ? ' · Primary contact' : ''}</Text>
-                  <Text size="sm" c="dimmed">{link.parentUserId.email || link.parentUserId.phoneNumber || 'No contact details'}</Text>
-                  {link.parentUserId.spouseName && (
-                    <Text size="sm" c="dimmed">Spouse: {link.parentUserId.spouseName}{link.parentUserId.spousePhoneNumber ? ` · ${link.parentUserId.spousePhoneNumber}` : ''}</Text>
-                  )}
-                  {link.parentUserId.occupation && <Text size="sm" c="dimmed">Occupation: {link.parentUserId.occupation}</Text>}
-                  {link.parentUserId.employerName && <Text size="sm" c="dimmed">Employer: {link.parentUserId.employerName}</Text>}
-                  {link.parentUserId.workplaceAddress && <Text size="sm" c="dimmed">Workplace: {link.parentUserId.workplaceAddress}</Text>}
-                  {link.parentUserId.permanentAddress && <Text size="sm" c="dimmed">Permanent address: {link.parentUserId.permanentAddress}</Text>}
-                  {link.parentUserId.temporaryAddress && <Text size="sm" c="dimmed">Temporary address: {link.parentUserId.temporaryAddress}</Text>}
-                  {link.parentUserId.spouseOccupation && <Text size="sm" c="dimmed">Spouse occupation: {link.parentUserId.spouseOccupation}</Text>}
-                  {link.parentUserId.spouseEmployerName && <Text size="sm" c="dimmed">Spouse employer: {link.parentUserId.spouseEmployerName}</Text>}
-                  {link.parentUserId.spouseWorkplaceAddress && <Text size="sm" c="dimmed">Spouse workplace: {link.parentUserId.spouseWorkplaceAddress}</Text>}
-                </div>
-                <Button component={Link} to={`/parents/${link.parentUserId._id}`} variant="light" size="xs">Open family profile</Button>
-              </Group>
-              {link.relatedStudents.length > 0 && (
-                <>
-                  <Text fw={600} mt="md" mb="xs">Other students connected to this relative</Text>
-                  {link.relatedStudents.map((relative) => (
-                    <Group justify="space-between" key={relative._id} mt="xs">
-                      <Button component={Link} to={`/students/${relative._id}`} variant="subtle" px={0}>
-                        {relative.firstName} {relative.middleName ? `${relative.middleName} ` : ''}{relative.lastName}
-                      </Button>
-                      <Text size="sm" c="dimmed">{relative.admissionNumber} · {relative.relationship}</Text>
+            <Card className="family-relative-card" key={link._id} mb="lg" padding="lg" radius="lg" withBorder>
+              <Group justify="space-between" align="flex-start" wrap="wrap">
+                <Group align="center" wrap="nowrap">
+                  <Avatar src={link.parentUserId.profileImage} radius="xl" size={82} className="family-profile-avatar" color="indigo">
+                    {(link.parentUserId.displayName || link.parentUserId.username || 'P').slice(0, 2).toUpperCase()}
+                  </Avatar>
+                  <div>
+                    <Button component={Link} to={`/parents/${link.parentUserId._id}`} variant="subtle" px={0} size="lg">
+                      {link.parentUserId.displayName || link.parentUserId.username || 'Parent / relative'}
+                    </Button>
+                    <Group gap="xs">
+                      <Badge variant="light" color="violet" tt="capitalize">{link.relationship.replaceAll('_', ' ')}</Badge>
+                      {link.isPrimaryContact && <Badge variant="light" color="teal">Primary contact</Badge>}
                     </Group>
-                  ))}
-                </>
+                  </div>
+                </Group>
+                <Button component={Link} to={`/parents/${link.parentUserId._id}`} variant="light" size="sm">View family profile</Button>
+              </Group>
+
+              <SimpleGrid cols={{ base: 1, sm: 2, lg: 3 }} mt="lg" spacing="md">
+                <div className="family-detail-tile">
+                  <Text size="xs" c="dimmed" fw={700}>CONTACT</Text>
+                  <Text size="sm" fw={600} mt={6}>{link.parentUserId.phoneNumber || 'Phone not recorded'}</Text>
+                  <Text size="sm" c="dimmed" lineClamp={1}>{link.parentUserId.email || 'Email not recorded'}</Text>
+                </div>
+                <div className="family-detail-tile">
+                  <Text size="xs" c="dimmed" fw={700}>WORK</Text>
+                  <Text size="sm" fw={600} mt={6}>{link.parentUserId.occupation || 'Occupation not recorded'}</Text>
+                  <Text size="sm" c="dimmed">{link.parentUserId.employerName || 'Employer not recorded'}</Text>
+                  {link.parentUserId.workplaceAddress && <Text size="xs" c="dimmed" mt={4}>{link.parentUserId.workplaceAddress}</Text>}
+                </div>
+                <div className="family-detail-tile">
+                  <Text size="xs" c="dimmed" fw={700}>HOME & FAMILY</Text>
+                  <Text size="sm" fw={600} mt={6}>Permanent: {link.parentUserId.permanentAddress || 'Not recorded'}</Text>
+                  <Text size="sm" c="dimmed">Temporary: {link.parentUserId.temporaryAddress || 'Not recorded'}</Text>
+                  {link.parentUserId.spouseName && (
+                    <Text size="xs" c="dimmed" mt={4}>
+                      Spouse: {link.parentUserId.spouseName}{link.parentUserId.spousePhoneNumber ? ` · ${link.parentUserId.spousePhoneNumber}` : ''}
+                    </Text>
+                  )}
+                  {link.parentUserId.spouseOccupation && (
+                    <Text size="xs" c="dimmed" mt={2}>
+                      Spouse work: {link.parentUserId.spouseOccupation}{link.parentUserId.spouseEmployerName ? ` · ${link.parentUserId.spouseEmployerName}` : ''}
+                    </Text>
+                  )}
+                </div>
+              </SimpleGrid>
+
+              {link.relatedStudents.length > 0 && (
+                <div className="family-network">
+                  <Divider my="lg" />
+                  <Text fw={700} size="sm" mb="sm">Connected students in this family</Text>
+                  <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="sm">
+                    {link.relatedStudents.map((relative) => (
+                      <Card className="family-network-card" key={relative._id} padding="sm" radius="md" withBorder>
+                        <Group wrap="nowrap">
+                          <Avatar src={relative.profileImage} radius="xl" color="violet">
+                            {relative.firstName[0]}{relative.lastName[0]}
+                          </Avatar>
+                          <div style={{ minWidth: 0 }}>
+                            <Button component={Link} to={`/students/${relative._id}`} variant="subtle" size="compact-sm" px={0}>
+                              {relative.firstName} {relative.middleName ? `${relative.middleName} ` : ''}{relative.lastName}
+                            </Button>
+                            <Text size="xs" c="dimmed">{relative.admissionNumber} · {relative.relationship}</Text>
+                          </div>
+                          <Badge size="xs" variant="light" tt="capitalize" ml="auto">{relative.status}</Badge>
+                        </Group>
+                      </Card>
+                    ))}
+                  </SimpleGrid>
+                </div>
               )}
-            </div>
+            </Card>
           ))}
         </Tabs.Panel>
         <Tabs.Panel value="enrollment" pt="lg">
@@ -381,6 +441,8 @@ export function StudentProfilePage() {
         </Group>
       </Modal>
       <Modal opened={editModalOpen} onClose={() => setEditModalOpen(false)} title="Edit student details" centered size="lg">
+        <TextInput label="Profile photo URL" placeholder="https://..." maxLength={500} value={detailsForm.profileImage} onChange={(event) => setDetailsForm({ ...detailsForm, profileImage: event.currentTarget.value })} />
+        <NumberInput label="Current roll number" min={1} value={detailsForm.rollNumber || ''} onChange={(value) => setDetailsForm({ ...detailsForm, rollNumber: Number(value) || 0 })} />
         <Select label="Blood group" clearable value={detailsForm.bloodGroup || null} onChange={(value) => setDetailsForm({ ...detailsForm, bloodGroup: value || '' })}
           data={['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-']} />
         <Textarea label="Hobbies / interests" mt="md" maxLength={500} value={detailsForm.hobbies} onChange={(event) => setDetailsForm({ ...detailsForm, hobbies: event.currentTarget.value })} />

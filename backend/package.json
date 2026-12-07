@@ -9,6 +9,8 @@
   "scripts": {
     "seed:admin": "npm run build && node dist/database/seeds/admin.seed.js",
     "seed:demo-roster": "node --env-file=.env --import tsx src/database/seeds/demo-roster.seed.ts",
+    "seed:academic-setup": "node --env-file=.env --import tsx src/database/seeds/academic-setup.seed.ts",
+    "seed:weekday-timetable": "node --env-file=.env --import tsx src/database/seeds/weekday-timetable.seed.ts",
     "build": "nest build",
     "deploy": "nest deploy",
     "format": "prettier --write \"src/**/*.ts\" \"test/**/*.ts\"",

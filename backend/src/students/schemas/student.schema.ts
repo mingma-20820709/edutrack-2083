@@ -103,6 +103,9 @@ export class Student {
   })
   currentClassId?: Types.ObjectId;
 
+  @Prop({ type: Number, min: 1 })
+  rollNumber?: number;
+
   @Prop({
     type: String,
     enum: StudentStatus,

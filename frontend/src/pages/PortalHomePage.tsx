@@ -30,9 +30,14 @@ export function PortalHomePage() {
           Your account is signed in. The {user?.role} workspace is not available yet.
           Contact your school administrator if you need access to another area.
         </Text>
-        <Button mt="xl" variant="light" onClick={() => void signOut()}>
-          Sign out
-        </Button>
+        <Button.Group mt="xl">
+          <Button variant="light" onClick={() => navigate('/my-timetable')}>
+            View timetable
+          </Button>
+          <Button variant="default" onClick={() => void signOut()}>
+            Sign out
+          </Button>
+        </Button.Group>
       </Card>
     </div>
   );

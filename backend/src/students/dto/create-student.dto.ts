@@ -8,7 +8,9 @@ import {
   IsMongoId,
   IsDateString,
   IsBoolean,
+  IsInt,
   MaxLength,
+  Min,
 } from 'class-validator';
 
 import {
@@ -147,12 +149,22 @@ export class CreateStudentDto {
   spouseWorkplaceAddress?: string;
 
   @IsOptional()
+  @IsString()
+  @MaxLength(500)
+  parentProfileImage?: string;
+
+  @IsOptional()
   @IsMongoId()
   userId?: string;
 
   @IsOptional()
   @IsMongoId()
   currentClassId?: string;
+
+  @IsOptional()
+  @IsInt()
+  @Min(1)
+  rollNumber?: number;
 
   @IsOptional()
   @IsEnum(StudentStatus)

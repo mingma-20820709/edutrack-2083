@@ -1,4 +1,4 @@
-import { ConflictException } from '@nestjs/common';
+import { ConflictException, NotFoundException } from '@nestjs/common';
 import { getModelToken } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
 import { ClassesService } from './classes.service.js';
@@ -12,6 +12,9 @@ describe('ClassesService', () => {
     find: vi.fn(),
     countDocuments: vi.fn(),
   };
+  const userModel = {
+    findOne: vi.fn(),
+  };
 
   beforeEach(async () => {
     vi.clearAllMocks();
@@ -21,6 +24,10 @@ describe('ClassesService', () => {
         {
           provide: getModelToken(SchoolClass.name),
           useValue: classModel,
+        },
+        {
+          provide: getModelToken('User'),
+          useValue: userModel,
         },
       ],
     }).compile();
@@ -60,9 +67,31 @@ describe('ClassesService', () => {
     })).rejects.toBeInstanceOf(ConflictException);
   });
 
+  it('requires an active teacher account for class teacher assignment', async () => {
+    userModel.findOne.mockReturnValue({
+      select: vi.fn().mockReturnThis(),
+      lean: vi.fn().mockResolvedValue(null),
+    });
+
+    await expect(service.create({
+      className: 'Grade 5',
+      section: 'A',
+      academicYear: '2083',
+      classTeacherId: '507f1f77bcf86cd799439011',
+    })).rejects.toBeInstanceOf(NotFoundException);
+
+    expect(userModel.findOne).toHaveBeenCalledWith({
+      _id: '507f1f77bcf86cd799439011',
+      role: 'teacher',
+      isActive: true,
+    });
+    expect(classModel.create).not.toHaveBeenCalled();
+  });
+
   it('applies filters and pagination when listing classes', async () => {
     const resultRows = [{ _id: 'class-id' }];
     const queryBuilder = {
+      populate: vi.fn().mockReturnThis(),
       sort: vi.fn().mockReturnThis(),
       skip: vi.fn().mockReturnThis(),
       limit: vi.fn().mockReturnThis(),

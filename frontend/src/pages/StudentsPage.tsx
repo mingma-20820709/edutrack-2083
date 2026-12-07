@@ -1,23 +1,27 @@
 import { useCallback, useEffect, useState } from 'react';
 import {
   Accordion,
+  Avatar,
   Badge,
   Button,
+  Card,
   Checkbox,
   Group,
   Modal,
   Pagination,
+  SegmentedControl,
   Select,
+  SimpleGrid,
   Table,
   Text,
   TextInput,
   Title,
 } from '@mantine/core';
-import { IconPlus, IconSearch } from '@tabler/icons-react';
+import { IconArrowsSort, IconPlus, IconSearch } from '@tabler/icons-react';
 import { Link } from 'react-router-dom';
 import { notifications } from '@mantine/notifications';
 import api from '../lib/api';
-import type { PaginatedResponse, Student } from '../types';
+import type { PaginatedResponse, SchoolClass, Student } from '../types';
 import { useAuth } from '../lib/useAuth';
 
 const emptyForm = {
@@ -35,12 +39,14 @@ const emptyForm = {
   mentalHealthConditions: '',
   permanentAddress: '',
   temporaryAddress: '',
+  profileImage: '',
   parentRelationship: 'guardian',
   parentOccupation: '',
   parentEmployerName: '',
   parentWorkplaceAddress: '',
   parentPermanentAddress: '',
   parentTemporaryAddress: '',
+  parentProfileImage: '',
   spouseName: '',
   spousePhoneNumber: '',
   spouseOccupation: '',
@@ -50,49 +56,65 @@ const emptyForm = {
   createParentAccount: false,
 };
 
-interface ParentProfile {
-  parent: {
-    displayName?: string;
-    username?: string;
-    email?: string;
-    phoneNumber?: string;
-  };
-  spouse: { name: string; phoneNumber?: string } | null;
-  children: Array<Student & { relationship?: string }>;
-}
-
 export function StudentsPage() {
   const { user } = useAuth();
   const isAdmin = user?.role === 'admin';
   const [students, setStudents] = useState<Student[]>([]);
+  const [classes, setClasses] = useState<SchoolClass[]>([]);
   const [pagination, setPagination] = useState({ total: 0, page: 1, limit: 10, totalPages: 1 });
   const [search, setSearch] = useState('');
   const [query, setQuery] = useState('');
   const [status, setStatus] = useState<string | null>(null);
+  const [className, setClassName] = useState<string | null>(null);
+  const [section, setSection] = useState<string | null>(null);
+  const [limit, setLimit] = useState('10');
+  const [sortBy, setSortBy] = useState<'admissionNumber' | 'firstName' | 'rollNumber' | 'status'>('admissionNumber');
+  const [sortOrder, setSortOrder] = useState<'asc' | 'desc'>('asc');
+  const [viewMode, setViewMode] = useState<'table' | 'cards'>('table');
   const [loading, setLoading] = useState(false);
   const [createOpen, setCreateOpen] = useState(false);
   const [creating, setCreating] = useState(false);
   const [form, setForm] = useState(emptyForm);
-  const [parentOpen, setParentOpen] = useState(false);
-  const [parentProfile, setParentProfile] = useState<ParentProfile | null>(null);
 
   const load = useCallback(async (page = 1) => {
     setLoading(true);
     try {
       const { data } = await api.get<PaginatedResponse<Student>>('/students', {
-        params: { page, limit: 10, search: query || undefined, status: status || undefined },
+        params: {
+          page,
+          limit: Number(limit),
+          search: query || undefined,
+          status: status || undefined,
+          className: className || undefined,
+          section: section || undefined,
+          sortBy,
+          sortOrder,
+        },
       });
       setStudents(data.data);
       setPagination(data.pagination);
     } finally {
       setLoading(false);
     }
-  }, [query, status]);
+  }, [className, limit, query, section, sortBy, sortOrder, status]);
 
   useEffect(() => {
     const timer = window.setTimeout(() => void load(1), 0);
     return () => window.clearTimeout(timer);
   }, [load]);
+
+  useEffect(() => {
+    void api.get<PaginatedResponse<SchoolClass>>('/classes', { params: { page: 1, limit: 100 } })
+      .then(({ data }) => setClasses(data.data))
+      .catch((error: unknown) => {
+        const response = error as { response?: { data?: { message?: string } } };
+        notifications.show({
+          title: 'Could not load class filters',
+          message: response.response?.data?.message || 'Unknown error',
+          color: 'red',
+        });
+      });
+  }, []);
 
   const createStudent = async () => {
     setCreating(true);
@@ -154,31 +176,38 @@ export function StudentsPage() {
     }
   };
 
-  const openParents = async (student: Student) => {
-    try {
-      const { data } = await api.get(`/parent-students/student/${student._id}`);
-      if (data.length > 0) {
-        const parentId = typeof data[0].parentUserId === 'object'
-          ? data[0].parentUserId._id
-          : data[0].parentUserId;
-        const profile = await api.get(`/parent-students/parent/${parentId}/profile`);
-        setParentProfile(profile.data);
-        setParentOpen(true);
-        return;
-      }
-      notifications.show({ title: 'No linked parent', message: 'Enable Create parent account when registering this student.', color: 'yellow' });
-    } catch (err: unknown) {
-      const response = err as { response?: { data?: { message?: string } } };
-      notifications.show({ title: 'Could not load parent', message: response.response?.data?.message || 'Unknown error', color: 'red' });
-    }
-  };
-
   const statusColor = (value: string) => ({
     active: 'teal',
     inactive: 'gray',
     transferred: 'orange',
     graduated: 'blue',
   }[value] || 'gray');
+
+  const classNames = [...new Set(classes.map((schoolClass) => schoolClass.className))].sort();
+  const sections = [...new Set(
+    classes
+      .filter((schoolClass) => !className || schoolClass.className === className)
+      .map((schoolClass) => schoolClass.section),
+  )].sort();
+
+  const renderSortHeader = (label: string, field: typeof sortBy) => (
+    <Button
+      variant="subtle"
+      size="compact-sm"
+      px={0}
+      rightSection={sortBy === field ? (sortOrder === 'asc' ? '↑' : '↓') : <IconArrowsSort size={14} />}
+      onClick={() => {
+        if (sortBy === field) {
+          setSortOrder((order) => order === 'asc' ? 'desc' : 'asc');
+        } else {
+          setSortBy(field);
+          setSortOrder('asc');
+        }
+      }}
+    >
+      {label}
+    </Button>
+  );
 
   return (
     <div className="page">
@@ -189,41 +218,114 @@ export function StudentsPage() {
         )}
       </div>
 
-      <div className="table-toolbar">
-        <TextInput
-          leftSection={<IconSearch size={16} />}
-          placeholder="Search admission number or name"
-          value={search}
-          onChange={(event) => setSearch(event.currentTarget.value)}
-          onKeyDown={(event) => {
-            if (event.key === 'Enter') setQuery(search.trim());
-          }}
-          style={{ width: 320 }}
-        />
-        <Button variant="light" onClick={() => setQuery(search.trim())}>Search</Button>
-        <Select
-          placeholder="All statuses"
-          clearable
-          value={status}
-          onChange={setStatus}
-          data={[
-            { value: 'active', label: 'Active' },
-            { value: 'inactive', label: 'Inactive' },
-            { value: 'transferred', label: 'Transferred' },
-            { value: 'graduated', label: 'Graduated' },
-          ]}
-        />
-      </div>
+      <Card className="student-filter-panel" padding="lg" radius="lg" withBorder mb="lg">
+        <Group justify="space-between" align="center" mb="md">
+          <div>
+            <Text fw={700}>Find and organize students</Text>
+            <Text size="xs" c="dimmed">Filter by class and section, then sort or choose how many records to show.</Text>
+          </div>
+          <SegmentedControl
+            aria-label="Student list view"
+            value={viewMode}
+            onChange={(value) => setViewMode(value as 'table' | 'cards')}
+            data={[{ label: 'Table', value: 'table' }, { label: 'Cards', value: 'cards' }]}
+          />
+        </Group>
+        <div className="student-filter-grid">
+          <div className="student-search-control">
+            <TextInput
+              label="Search"
+              leftSection={<IconSearch size={16} />}
+              placeholder="Name or admission no."
+              value={search}
+              onChange={(event) => setSearch(event.currentTarget.value)}
+              onKeyDown={(event) => {
+                if (event.key === 'Enter') setQuery(search.trim());
+              }}
+            />
+            <Button variant="light" onClick={() => setQuery(search.trim())}>Search</Button>
+          </div>
+          <Select
+            label="Status"
+            placeholder="All statuses"
+            clearable
+            value={status}
+            onChange={setStatus}
+            data={[
+              { value: 'active', label: 'Active' },
+              { value: 'inactive', label: 'Inactive' },
+              { value: 'transferred', label: 'Transferred' },
+              { value: 'graduated', label: 'Graduated' },
+            ]}
+          />
+          <Select
+            label="Class"
+            placeholder="All classes"
+            clearable
+            value={className}
+            onChange={(value) => {
+              setClassName(value);
+              setSection(null);
+            }}
+            data={classNames}
+          />
+          <Select
+            label="Section"
+            placeholder="All sections"
+            clearable
+            value={section}
+            onChange={setSection}
+            data={sections}
+          />
+          <Select
+            label="Sort by"
+            value={sortBy}
+            onChange={(value) => {
+              if (value === 'admissionNumber' || value === 'firstName' || value === 'rollNumber' || value === 'status') {
+                setSortBy(value);
+              }
+            }}
+            data={[
+              { value: 'admissionNumber', label: 'Admission number' },
+              { value: 'firstName', label: 'Student name' },
+              { value: 'rollNumber', label: 'Roll number' },
+              { value: 'status', label: 'Status' },
+            ]}
+          />
+          <Button
+            className="student-sort-button"
+            variant="light"
+            leftSection={<IconArrowsSort size={16} />}
+            onClick={() => setSortOrder((order) => order === 'asc' ? 'desc' : 'asc')}
+          >
+            {sortOrder === 'asc' ? 'Ascending' : 'Descending'}
+          </Button>
+          <Select
+            label="Students per page"
+            value={limit}
+            onChange={(value) => value && setLimit(value)}
+            data={[
+              { value: '10', label: '10 per page' },
+              { value: '20', label: '20 per page' },
+              { value: '50', label: '50 per page' },
+              { value: '100', label: '100 per page' },
+            ]}
+          />
+        </div>
+      </Card>
 
-      <div className="table-card">
-        <Table.ScrollContainer minWidth={820}>
+      {viewMode === 'table' ? <div className="table-card">
+        <Table.ScrollContainer minWidth={980}>
           <Table verticalSpacing="md" highlightOnHover>
             <Table.Thead>
               <Table.Tr>
-                <Table.Th>Student</Table.Th>
-                <Table.Th>Admission no.</Table.Th>
-                <Table.Th>Guardian</Table.Th>
-                <Table.Th>Status</Table.Th>
+                <Table.Th>{renderSortHeader('Student', 'firstName')}</Table.Th>
+                <Table.Th>{renderSortHeader('Admission no.', 'admissionNumber')}</Table.Th>
+                <Table.Th>Class</Table.Th>
+                <Table.Th>Section</Table.Th>
+                <Table.Th>{renderSortHeader('Roll no.', 'rollNumber')}</Table.Th>
+                <Table.Th>Academic year</Table.Th>
+                <Table.Th>{renderSortHeader('Status', 'status')}</Table.Th>
                 <Table.Th>Account</Table.Th>
                 {isAdmin && <Table.Th />}
               </Table.Tr>
@@ -232,20 +334,23 @@ export function StudentsPage() {
               {students.map((student) => (
                 <Table.Tr key={student._id}>
                   <Table.Td>
-                    <Button component={Link} to={`/students/${student._id}`} variant="subtle" size="compact-sm" px={0}>
-                      {student.firstName} {student.middleName ? `${student.middleName} ` : ''}{student.lastName}
-                    </Button>
-                    <Text size="xs" c="dimmed" tt="capitalize">{student.gender || 'Gender not set'}</Text>
+                    <Group gap="sm" wrap="nowrap">
+                      <Avatar src={student.profileImage} radius="xl" size="md" color="violet">
+                        {student.firstName[0]}{student.lastName[0]}
+                      </Avatar>
+                      <div>
+                        <Button component={Link} to={`/students/${student._id}`} variant="subtle" size="compact-sm" px={0}>
+                          {student.firstName} {student.middleName ? `${student.middleName} ` : ''}{student.lastName}
+                        </Button>
+                        <Text size="xs" c="dimmed" tt="capitalize">{student.gender || 'Gender not set'}</Text>
+                      </div>
+                    </Group>
                   </Table.Td>
                   <Table.Td><Text ff="monospace" size="sm">{student.admissionNumber}</Text></Table.Td>
-                  <Table.Td>
-                    {student.guardianName ? (
-                      <Button variant="subtle" size="compact-sm" px={0} onClick={() => void openParents(student)}>
-                        {student.guardianName}
-                      </Button>
-                    ) : <Text size="sm">—</Text>}
-                    <Text size="xs" c="dimmed">{student.guardianPhone || student.guardianEmail || '—'}</Text>
-                  </Table.Td>
+                  <Table.Td>{student.currentClassId && typeof student.currentClassId === 'object' ? student.currentClassId.className : '—'}</Table.Td>
+                  <Table.Td>{student.currentClassId && typeof student.currentClassId === 'object' ? student.currentClassId.section : '—'}</Table.Td>
+                  <Table.Td>{student.rollNumber ?? '—'}</Table.Td>
+                  <Table.Td>{student.currentClassId && typeof student.currentClassId === 'object' ? student.currentClassId.academicYear || '—' : '—'}</Table.Td>
                   <Table.Td>
                     <Badge color={statusColor(student.status)} variant="dot" tt="capitalize">{student.status}</Badge>
                   </Table.Td>
@@ -279,19 +384,70 @@ export function StudentsPage() {
                 </Table.Tr>
               ))}
               {!loading && students.length === 0 && (
-                <Table.Tr><Table.Td colSpan={isAdmin ? 6 : 5}><Text ta="center" c="dimmed" py="xl">No students found</Text></Table.Td></Table.Tr>
+                <Table.Tr><Table.Td colSpan={isAdmin ? 9 : 8}><Text ta="center" c="dimmed" py="xl">No students found</Text></Table.Td></Table.Tr>
               )}
             </Table.Tbody>
           </Table>
         </Table.ScrollContainer>
-        <Group justify="space-between" p="md">
-          <Text size="sm" c="dimmed">{pagination.total} students</Text>
-          <Pagination value={pagination.page} total={pagination.totalPages} onChange={(page) => void load(page)} />
-        </Group>
-      </div>
+      </div> : (
+        <SimpleGrid cols={{ base: 1, sm: 2, xl: 3 }} spacing="lg">
+          {students.map((student) => (
+            <Card className="student-roster-card" key={student._id} padding="lg" radius="lg" withBorder>
+              <div className="student-profile-cover" />
+              <Group justify="space-between" align="flex-end" mt={-48} wrap="nowrap">
+                <Avatar src={student.profileImage} radius="xl" size={92} className="family-profile-avatar" color="violet">
+                  {student.firstName[0]}{student.lastName[0]}
+                </Avatar>
+                <Badge color={statusColor(student.status)} variant="light" tt="capitalize" mb="sm">{student.status}</Badge>
+              </Group>
+              <Button component={Link} to={`/students/${student._id}`} variant="subtle" px={0} size="md" fw={700} mt="md">
+                {student.firstName} {student.middleName ? `${student.middleName} ` : ''}{student.lastName}
+              </Button>
+              <Text size="sm" c="dimmed" lineClamp={1}>
+                Admission no. {student.admissionNumber}{student.gender ? ` · ${student.gender}` : ''}
+              </Text>
+              <div className="student-academic-summary">
+                <div><Text size="xs" c="dimmed">CLASS</Text><Text fw={700}>{student.currentClassId && typeof student.currentClassId === 'object' ? student.currentClassId.className : 'Not assigned'}</Text></div>
+                <div><Text size="xs" c="dimmed">SECTION</Text><Text fw={700}>{student.currentClassId && typeof student.currentClassId === 'object' ? student.currentClassId.section : '—'}</Text></div>
+                <div><Text size="xs" c="dimmed">ROLL</Text><Text fw={700}>{student.rollNumber ?? '—'}</Text></div>
+                <div><Text size="xs" c="dimmed">YEAR</Text><Text fw={700}>{student.currentClassId && typeof student.currentClassId === 'object' ? student.currentClassId.academicYear || '—' : '—'}</Text></div>
+              </div>
+              <Group justify="space-between" mt="md" align="center" wrap="nowrap">
+                <Button component={Link} to={`/students/${student._id}`} variant="light" size="sm">
+                  Open student profile
+                </Button>
+                {isAdmin && <Select
+                  aria-label={`Change status for ${student.firstName}`}
+                  placeholder="Update status"
+                  size="xs"
+                  value={null}
+                  onChange={(value) => value && void changeStatus(student, value)}
+                  data={[
+                    { value: 'new', label: 'New' },
+                    { value: 'active', label: 'Activate' },
+                    { value: 'inactive', label: 'Deactivate' },
+                    { value: 'promoted', label: 'Promoted / Upgraded' },
+                    { value: 'repeating', label: 'Repeated / Downgraded' },
+                    { value: 'failed', label: 'Failed' },
+                    { value: 'transferred', label: 'Transfer' },
+                    { value: 'graduated', label: 'Graduate' },
+                  ]}
+                  style={{ width: 130 }}
+                />}
+              </Group>
+            </Card>
+          ))}
+          {!loading && students.length === 0 && <Text c="dimmed" ta="center">No students found</Text>}
+        </SimpleGrid>
+      )}
+      <Group justify="space-between" p="md">
+        <Text size="sm" c="dimmed">{pagination.total} students · {pagination.limit} per page</Text>
+        <Pagination value={pagination.page} total={Math.max(1, pagination.totalPages)} onChange={(page) => void load(page)} />
+      </Group>
 
       <Modal opened={createOpen} onClose={() => setCreateOpen(false)} title="Register student" centered size="xl">
         <div className="form-grid">
+          <TextInput label="Profile photo URL" placeholder="https://..." maxLength={500} value={form.profileImage} onChange={(event) => setForm({ ...form, profileImage: event.currentTarget.value })} />
           <TextInput label="Admission number" required value={form.admissionNumber} onChange={(event) => setForm({ ...form, admissionNumber: event.currentTarget.value })} />
           <TextInput label="First name" required value={form.firstName} onChange={(event) => setForm({ ...form, firstName: event.currentTarget.value })} />
           <TextInput label="Middle name" value={form.middleName} onChange={(event) => setForm({ ...form, middleName: event.currentTarget.value })} />
@@ -320,6 +476,7 @@ export function StudentsPage() {
             <Accordion.Control>Student health, interests, and addresses</Accordion.Control>
             <Accordion.Panel>
               <div className="form-grid">
+                <TextInput label="Parent / guardian profile photo URL" placeholder="https://..." maxLength={500} value={form.parentProfileImage} onChange={(event) => setForm({ ...form, parentProfileImage: event.currentTarget.value })} />
                 <Select label="Blood group" clearable value={form.bloodGroup || null} onChange={(value) => setForm({ ...form, bloodGroup: value || '' })} data={['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-']} />
                 <TextInput label="Hobbies / interests" maxLength={500} value={form.hobbies} onChange={(event) => setForm({ ...form, hobbies: event.currentTarget.value })} />
                 <TextInput label="Physical health notes" maxLength={500} value={form.physicalConditions} onChange={(event) => setForm({ ...form, physicalConditions: event.currentTarget.value })} />
@@ -353,31 +510,6 @@ export function StudentsPage() {
         </Group>
       </Modal>
 
-      <Modal opened={parentOpen} onClose={() => setParentOpen(false)} title="Parent profile" centered size="lg">
-        {parentProfile && (
-          <>
-            <Text fw={700} size="lg">{parentProfile.parent.displayName || parentProfile.parent.username}</Text>
-            <Text size="sm" c="dimmed">{parentProfile.parent.email || parentProfile.parent.phoneNumber || 'No contact details'}</Text>
-            {parentProfile.spouse && (
-              <div style={{ marginTop: 16 }}>
-                <Text fw={600}>Spouse / relative</Text>
-                <Text size="sm">{parentProfile.spouse.name}</Text>
-                {parentProfile.spouse.phoneNumber && <Text size="sm" c="dimmed">{parentProfile.spouse.phoneNumber}</Text>}
-              </div>
-            )}
-            <Text fw={600} mt="lg">Linked students</Text>
-            {parentProfile.children.map((child: Student & { relationship?: string }) => (
-              <Group justify="space-between" key={child._id} mt="sm">
-                <div>
-                  <Text fw={600}>{child.firstName} {child.middleName ? `${child.middleName} ` : ''}{child.lastName}</Text>
-                  <Text size="xs" c="dimmed">{child.admissionNumber} · {child.relationship || 'Guardian'}</Text>
-                </div>
-                <Badge tt="capitalize">{child.status}</Badge>
-              </Group>
-            ))}
-          </>
-        )}
-      </Modal>
     </div>
   );
 }

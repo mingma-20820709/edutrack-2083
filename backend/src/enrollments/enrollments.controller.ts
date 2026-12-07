@@ -14,7 +14,7 @@ import { CurrentUser } from '../auth/decorators/current-user.decorator.js';
 @ApiBearerAuth()
 @Controller('enrollments')
 @UseGuards(JwtAuthGuard, RolesGuard)
-@Roles(UserRole.ADMIN, UserRole.TEACHER)
+@Roles(UserRole.ADMIN)
 export class EnrollmentsController {
   constructor(private readonly enrollmentsService: EnrollmentsService) {}
 

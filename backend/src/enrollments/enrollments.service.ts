@@ -5,6 +5,8 @@ import { Enrollment, EnrollmentStatus, EnrollmentType } from './schemas/enrollme
 import { Student } from '../students/schemas/student.schema.js';
 import { SchoolClass } from '../classes/schemas/class.schema.js';
 import { AcademicYear, AcademicYearStatus } from '../academic-years/schemas/academic-year.schema.js';
+import { FeesService } from '../fees/fees.service.js';
+import type { FeeCategory } from '../fees/schemas/fee.schema.js';
 
 @Injectable()
 export class EnrollmentsService {
@@ -17,16 +19,25 @@ export class EnrollmentsService {
     private readonly classModel: Model<SchoolClass>,
     @InjectModel(AcademicYear.name)
     private readonly academicYearModel: Model<AcademicYear>,
+    private readonly feesService: FeesService,
   ) {}
 
   async create(dto: {
     studentId: string;
     classId: string;
     academicYearId: string;
+    rollNumber?: number;
     previousClassId?: string;
     enrollmentType?: EnrollmentType;
     enrollmentDate?: string;
     remarks?: string;
+    admissionFeeAmount?: number;
+    monthlyFeeAmount?: number;
+    monthlyFeeMonth?: string;
+    extraFees?: Array<{ category: 'pencil' | 'belt' | 'dress' | 'book' | 'transport' | 'other'; amount: number; description?: string }>;
+    initialPaymentAmount?: number;
+    paymentMethod?: 'cash' | 'bank' | 'esewa' | 'khalti';
+    receiptNumber?: string;
   }, createdBy: string) {
     const [student, schoolClass, academicYear] = await Promise.all([
       this.studentModel.findById(dto.studentId).exec(),
@@ -57,6 +68,7 @@ export class EnrollmentsService {
         studentId: new Types.ObjectId(dto.studentId),
         classId: new Types.ObjectId(dto.classId),
         academicYearId: new Types.ObjectId(dto.academicYearId),
+        rollNumber: dto.rollNumber,
         previousClassId: previousClassId ? new Types.ObjectId(previousClassId) : undefined,
         enrollmentType,
         outcome: ['promotion', 'repetition', 'downgrade'].includes(enrollmentType)
@@ -79,8 +91,79 @@ export class EnrollmentsService {
       });
 
     student.currentClassId = schoolClass._id;
+    if (dto.rollNumber !== undefined) student.rollNumber = dto.rollNumber;
     await student.save();
-    return enrollment;
+
+    const charges: Array<{ _id: Types.ObjectId; amount: number }> = [];
+    if (dto.admissionFeeAmount && dto.admissionFeeAmount > 0) {
+      const charge = await this.feesService.createCharge({
+        studentId: dto.studentId,
+        academicYearId: dto.academicYearId,
+        classId: dto.classId,
+        category: 'admission_fee',
+        amount: dto.admissionFeeAmount,
+        description: 'Admission fee collected during enrollment',
+      });
+      charges.push(charge);
+    }
+    if (dto.monthlyFeeAmount && dto.monthlyFeeAmount > 0) {
+      const month = dto.monthlyFeeMonth || dto.enrollmentDate?.slice(0, 7)
+        || `${new Date().getUTCFullYear()}-${String(new Date().getUTCMonth() + 1).padStart(2, '0')}`;
+      const charge = await this.feesService.createCharge({
+        studentId: dto.studentId,
+        academicYearId: dto.academicYearId,
+        classId: dto.classId,
+        category: 'monthly_fee',
+        month,
+        amount: dto.monthlyFeeAmount,
+        description: `Monthly fee for ${month}`,
+      });
+      charges.push(charge);
+    }
+    for (const extra of dto.extraFees || []) {
+      if (extra.amount <= 0) continue;
+      const charge = await this.feesService.createCharge({
+        studentId: dto.studentId,
+        academicYearId: dto.academicYearId,
+        classId: dto.classId,
+        category: extra.category as FeeCategory,
+        amount: extra.amount,
+        description: extra.description?.trim() || `${extra.category} fee`,
+      });
+      charges.push(charge);
+    }
+
+    const totalCharged = charges.reduce((sum, charge) => sum + charge.amount, 0);
+    let remainingPayment = dto.initialPaymentAmount || 0;
+    if (remainingPayment > totalCharged) {
+      throw new BadRequestException('Initial payment cannot be greater than the enrollment charges');
+    }
+    let receiptAssigned = false;
+    for (const charge of charges) {
+      if (remainingPayment <= 0) break;
+      const amount = Math.min(remainingPayment, charge.amount);
+      await this.feesService.recordPayment(
+        charge._id.toString(),
+        {
+          amount,
+          paymentMethod: dto.paymentMethod,
+          receiptNumber: receiptAssigned ? undefined : dto.receiptNumber,
+          remarks: 'Initial payment at enrollment',
+        },
+        createdBy,
+      );
+      receiptAssigned = true;
+      remainingPayment -= amount;
+    }
+
+    return {
+      enrollment,
+      billing: {
+        chargesCreated: charges.length,
+        totalCharged,
+        initialPayment: dto.initialPaymentAmount || 0,
+      },
+    };
   }
 
   async transition(id: string, dto: { status: EnrollmentStatus; remarks?: string; completionDate?: string }, changedBy: string) {

@@ -1,5 +1,7 @@
+import { useState } from 'react';
 import {
   AppShell,
+  ActionIcon,
   Avatar,
   Badge,
   Box,
@@ -7,9 +9,10 @@ import {
   Group,
   NavLink,
   Text,
+  Tooltip,
   UnstyledButton,
 } from '@mantine/core';
-import { useDisclosure } from '@mantine/hooks';
+import { useDisclosure, useMediaQuery } from '@mantine/hooks';
 import { notifications } from '@mantine/notifications';
 import {
   IconLayoutDashboard,
@@ -23,32 +26,47 @@ import {
   IconCash,
   IconClipboardList,
   IconUsersGroup,
+  IconClock,
+  IconChevronLeft,
+  IconChevronRight,
+  IconClipboardCheck,
 } from '@tabler/icons-react';
 import { Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../lib/useAuth';
 
 const navItems = [
-  { label: 'Overview', icon: IconLayoutDashboard, path: '/dashboard', roles: ['admin', 'teacher'] },
-  { label: 'Students', icon: IconSchool, path: '/students', roles: ['admin', 'teacher'] },
-  { label: 'Student roster report', icon: IconClipboardList, path: '/student-roster', roles: ['admin', 'teacher'] },
-  { label: 'Parents & guardians', icon: IconUsersGroup, path: '/parents', roles: ['admin', 'teacher'] },
-  { label: 'Academic years', icon: IconCalendar, path: '/academic-years', roles: ['admin', 'teacher'] },
-  { label: 'Classes', icon: IconChalkboard, path: '/classes', roles: ['admin', 'teacher'] },
-  { label: 'Enrollments', icon: IconClipboardList, path: '/enrollments', roles: ['admin', 'teacher'] },
-  { label: 'Fees', icon: IconCash, path: '/fees', roles: ['admin', 'teacher'] },
-  { label: 'Change password', icon: IconLock, path: '/change-password', roles: ['admin', 'teacher', 'student', 'parent'] },
-  { label: 'Users', icon: IconUserCog, path: '/users', roles: ['admin'] },
+  { group: 'Overview', label: 'Overview', icon: IconLayoutDashboard, path: '/dashboard', roles: ['admin', 'teacher'] },
+  { group: 'My learning', label: 'My timetable', icon: IconCalendar, path: '/my-timetable', roles: ['teacher', 'student', 'parent'] },
+  { group: 'School operations', label: 'Attendance', icon: IconClipboardCheck, path: '/attendance', roles: ['admin', 'academic_coordinator', 'teacher'] },
+  { group: 'Students & families', label: 'Students', icon: IconSchool, path: '/students', roles: ['admin', 'teacher'] },
+  { group: 'Students & families', label: 'Parents & guardians', icon: IconUsersGroup, path: '/parents', roles: ['admin', 'teacher'] },
+  { group: 'Students & families', label: 'Student roster report', icon: IconClipboardList, path: '/student-roster', roles: ['admin'] },
+  { group: 'Academic Management', label: 'Academic years & sessions', icon: IconCalendar, path: '/academic-years', roles: ['admin', 'academic_coordinator'] },
+  { group: 'Academic Management', label: 'Classes & sections', icon: IconChalkboard, path: '/classes', roles: ['admin', 'academic_coordinator'] },
+  { group: 'Academic Management', label: 'Subjects, books & teachers', icon: IconClipboardList, path: '/academic-management', roles: ['admin', 'academic_coordinator'] },
+  { group: 'Academic Management', label: 'Period settings', icon: IconClock, path: '/period-settings', roles: ['admin', 'academic_coordinator', 'manager'] },
+  { group: 'Academic Management', label: 'Master timetable', icon: IconCalendar, path: '/master-timetable', roles: ['admin', 'academic_coordinator'] },
+  { group: 'School operations', label: 'Enrollments', icon: IconClipboardList, path: '/enrollments', roles: ['admin'] },
+  { group: 'School operations', label: 'Fees', icon: IconCash, path: '/fees', roles: ['admin'] },
+  { group: 'Account', label: 'Change password', icon: IconLock, path: '/change-password', roles: ['admin', 'academic_coordinator', 'manager', 'teacher', 'student', 'parent'] },
+  { group: 'Account', label: 'Users', icon: IconUserCog, path: '/users', roles: ['admin'] },
 ];
 
 export function AppLayout() {
   const [opened, { toggle, close }] = useDisclosure();
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const { user, logout } = useAuth();
   const location = useLocation();
   const navigate = useNavigate();
+  const isMobile = useMediaQuery('(max-width: 48em)', false);
+  const isNarrowSidebar = sidebarCollapsed && !isMobile;
 
-  const visibleItems = navItems.filter((item) =>
-    item.roles.includes(user?.role ?? ''),
-  );
+  const visibleGroups = [...new Set(navItems.map((item) => item.group))]
+    .map((group) => ({
+      label: group,
+      items: navItems.filter((item) => item.group === group && item.roles.includes(user?.role ?? '')),
+    }))
+    .filter((group) => group.items.length > 0);
 
   const handleLogout = async () => {
     try {
@@ -67,13 +85,24 @@ export function AppLayout() {
   return (
     <AppShell
       header={{ height: 72 }}
-      navbar={{ width: 260, breakpoint: 'sm', collapsed: { mobile: !opened } }}
+      navbar={{ width: isNarrowSidebar ? 82 : 260, breakpoint: 'sm', collapsed: { mobile: !opened } }}
       padding="lg"
     >
       <AppShell.Header>
         <Group h="100%" px="lg" justify="space-between">
           <Group>
             <Burger opened={opened} onClick={toggle} hiddenFrom="sm" size="sm" />
+            <Tooltip label={isNarrowSidebar ? 'Expand sidebar' : 'Collapse sidebar'} position="bottom" disabled={isMobile}>
+              <ActionIcon
+                variant="subtle"
+                color="indigo"
+                aria-label={isNarrowSidebar ? 'Expand sidebar' : 'Collapse sidebar'}
+                onClick={() => setSidebarCollapsed((collapsed) => !collapsed)}
+                visibleFrom="sm"
+              >
+                {isNarrowSidebar ? <IconChevronRight size={20} /> : <IconChevronLeft size={20} />}
+              </ActionIcon>
+            </Tooltip>
             <div className="brand-mark"><IconSchool size={22} /></div>
             <Text fw={800} size="lg">EduTrack</Text>
           </Group>
@@ -88,36 +117,48 @@ export function AppLayout() {
         </Group>
       </AppShell.Header>
 
-      <AppShell.Navbar p="md">
-        <Box mb="md" px="xs">
-          <Text size="xs" tt="uppercase" fw={700} c="dimmed">Workspace</Text>
+      <AppShell.Navbar p={isNarrowSidebar ? 'xs' : 'md'} className={`sidebar-shell${isNarrowSidebar ? ' sidebar-collapsed' : ''}`}>
+        <Box className="sidebar-navigation">
+          {visibleGroups.map((group) => (
+            <Box key={group.label} className="sidebar-group">
+              {!isNarrowSidebar && (
+                <Text className="sidebar-section-label" size="xs" tt="uppercase" fw={700} c="dimmed">
+                  {group.label}
+                </Text>
+              )}
+              {group.items.map((item) => (
+                <Tooltip key={item.path} label={item.label} position="right" withArrow disabled={!isNarrowSidebar}>
+                  <NavLink
+                    active={location.pathname.startsWith(item.path)}
+                    label={<span className="sidebar-link-label">{item.label}</span>}
+                    leftSection={<item.icon size={19} stroke={1.8} />}
+                    aria-label={item.label}
+                    className="sidebar-link"
+                    onClick={() => {
+                      navigate(item.path);
+                      close();
+                    }}
+                  />
+                </Tooltip>
+              ))}
+            </Box>
+          ))}
         </Box>
-        {visibleItems.map((item) => (
-          <NavLink
-            key={item.path}
-            active={location.pathname.startsWith(item.path)}
-            label={item.label}
-            leftSection={<item.icon size={19} stroke={1.8} />}
-            className="sidebar-link"
-            onClick={() => {
-              navigate(item.path);
-              close();
-            }}
-          />
-        ))}
 
-        <Box className="sidebar-profile">
-          <Group gap="sm">
-            <Avatar radius="xl" color="blue" size="md">
+        <Box className={`sidebar-profile${isNarrowSidebar ? ' sidebar-profile-collapsed' : ''}`}>
+          <Group gap={isNarrowSidebar ? 0 : 'sm'} style={{ flexDirection: isNarrowSidebar ? 'column' : 'row' }}>
+            <Avatar radius="xl" color="blue" size={isNarrowSidebar ? 'sm' : 'md'}>
               {(user?.username || user?.email || 'U').slice(0, 2).toUpperCase()}
             </Avatar>
-            <Box style={{ flex: 1, minWidth: 0 }}>
+            {!isNarrowSidebar && <Box style={{ flex: 1, minWidth: 0 }}>
               <Text fw={700} size="sm" truncate>{user?.username || user?.email}</Text>
-              <Badge size="xs" variant="light" tt="capitalize">{user?.role}</Badge>
-            </Box>
-            <UnstyledButton className="icon-button" aria-label="Log out" onClick={handleLogout}>
-              <IconLogout size={18} />
-            </UnstyledButton>
+              <Badge size="xs" variant="light" tt="capitalize">{user?.role?.replaceAll('_', ' ')}</Badge>
+            </Box>}
+            <Tooltip label="Log out" position="right" disabled={!isNarrowSidebar}>
+              <UnstyledButton className="icon-button" aria-label="Log out" onClick={handleLogout}>
+                <IconLogout size={18} />
+              </UnstyledButton>
+            </Tooltip>
           </Group>
         </Box>
       </AppShell.Navbar>

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Alert, Badge, Button, Group, Select, Table, Text, Title } from '@mantine/core';
+import { Alert, Badge, Button, Group, Pagination, Select, Table, Text, Title } from '@mantine/core';
 import { IconDownload, IconShieldLock } from '@tabler/icons-react';
 import { notifications } from '@mantine/notifications';
 import api from '../lib/api';
@@ -200,6 +200,8 @@ export function StudentRosterReportPage() {
   const [loading, setLoading] = useState(true);
   const [gradeFilter, setGradeFilter] = useState<string | null>(null);
   const [sectionFilter, setSectionFilter] = useState<string | null>(null);
+  const [limit, setLimit] = useState('10');
+  const [page, setPage] = useState(1);
 
   useEffect(() => {
     let active = true;
@@ -231,6 +233,8 @@ export function StudentRosterReportPage() {
     (!gradeFilter || row.className.match(/\d+/)?.[0] === gradeFilter)
     && (!activeSectionFilter || row.section === activeSectionFilter)
   )), [activeSectionFilter, gradeFilter, roster]);
+  const totalPages = Math.max(1, Math.ceil(filteredRows.length / Number(limit)));
+  const visibleRows = filteredRows.slice((page - 1) * Number(limit), page * Number(limit));
 
   return (
     <div className="page">
@@ -253,11 +257,26 @@ export function StudentRosterReportPage() {
         This report contains health, contact, address, and employment details. Use it only for authorized school purposes and keep exported files secure. Missing fields are shown as “Not recorded”; no real records are invented.
       </Alert>
 
-      <Group mt="md" mb="md">
+      <Group mt="md" mb="md" align="flex-end">
         <Badge variant="light" size="lg">Years: {roster?.academicYears.map((year) => year.name).join(' · ') || (loading ? 'Loading' : 'No years found')}</Badge>
         <Badge variant="light" size="lg">Maximum 30 rows per grade/section across both years</Badge>
-        <Select label="Class" clearable value={gradeFilter} onChange={setGradeFilter} data={['3', '4', '5'].map((grade) => ({ value: grade, label: `Class ${grade}` }))} />
-        <Select label="Section" clearable value={activeSectionFilter} onChange={setSectionFilter} data={sections} />
+        <Select label="Class" clearable value={gradeFilter} onChange={(value) => { setGradeFilter(value); setPage(1); }} data={['3', '4', '5'].map((grade) => ({ value: grade, label: `Class ${grade}` }))} />
+        <Select label="Section" clearable value={activeSectionFilter} onChange={(value) => { setSectionFilter(value); setPage(1); }} data={sections} />
+        <Select
+          label="Rows per page"
+          value={limit}
+          onChange={(value) => {
+            if (value) {
+              setLimit(value);
+              setPage(1);
+            }
+          }}
+          data={[
+            { value: '10', label: '10 per page' },
+            { value: '20', label: '20 per page' },
+            { value: '50', label: '50 per page' },
+          ]}
+        />
       </Group>
 
       <div className="table-card">
@@ -280,7 +299,7 @@ export function StudentRosterReportPage() {
               </Table.Tr>
             </Table.Thead>
             <Table.Tbody>
-              {filteredRows.map((row, index) => {
+              {visibleRows.map((row, index) => {
                 const family = familyColumns(row.parents);
                 return (
                   <Table.Tr key={`${row.student._id}-${row.academicYear}-${row.className}-${row.section}-${index}`}>
@@ -299,13 +318,18 @@ export function StudentRosterReportPage() {
                   </Table.Tr>
                 );
               })}
-              {filteredRows.length === 0 && (
+              {visibleRows.length === 0 && (
                 <Table.Tr><Table.Td colSpan={12}><Text ta="center" c="dimmed" py="xl">{loading ? 'Loading roster…' : 'No enrolled students found for these academic years and sections.'}</Text></Table.Td></Table.Tr>
               )}
             </Table.Tbody>
           </Table>
         </Table.ScrollContainer>
-        <Text size="sm" c="dimmed" p="md">{filteredRows.length} enrollment rows in this view.</Text>
+        <Group justify="space-between" p="md">
+          <Text size="sm" c="dimmed">
+            {filteredRows.length === 0 ? 0 : (page - 1) * Number(limit) + 1}–{Math.min(page * Number(limit), filteredRows.length)} of {filteredRows.length} enrollment rows
+          </Text>
+          <Pagination value={page} total={totalPages} onChange={setPage} />
+        </Group>
       </div>
     </div>
   );

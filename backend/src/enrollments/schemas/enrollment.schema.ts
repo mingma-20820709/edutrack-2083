@@ -47,6 +47,9 @@ export class Enrollment {
   @Prop({ type: Types.ObjectId, ref: 'SchoolClass' })
   previousClassId?: Types.ObjectId;
 
+  @Prop({ type: Number, min: 1 })
+  rollNumber?: number;
+
   @Prop({ type: String, enum: EnrollmentType, default: EnrollmentType.NEW })
   enrollmentType: EnrollmentType;
 

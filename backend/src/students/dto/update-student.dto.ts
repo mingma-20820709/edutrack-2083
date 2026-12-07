@@ -6,7 +6,9 @@ import {
   IsEmail,
   IsMongoId,
   IsDateString,
+  IsInt,
   MaxLength,
+  Min,
 } from 'class-validator';
 
 import {
@@ -100,6 +102,11 @@ export class UpdateStudentDto {
   @IsOptional()
   @IsMongoId()
   currentClassId?: string;
+
+  @IsOptional()
+  @IsInt()
+  @Min(1)
+  rollNumber?: number | null;
 
   @IsOptional()
   @IsEnum(StudentStatus)

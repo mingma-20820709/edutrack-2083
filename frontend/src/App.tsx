@@ -19,6 +19,11 @@ import { ParentsPage } from './pages/ParentsPage';
 import { ParentProfilePage } from './pages/ParentProfilePage';
 import { StudentProfilePage } from './pages/StudentProfilePage';
 import { StudentRosterReportPage } from './pages/StudentRosterReportPage';
+import { AcademicManagementPage } from './pages/AcademicManagementPage';
+import { MasterTimetablePage } from './pages/MasterTimetablePage';
+import { MyTimetablePage } from './pages/MyTimetablePage';
+import { PeriodSettingsPage } from './pages/PeriodSettingsPage';
+import { AttendancePage } from './pages/AttendancePage';
 import { getRoleHomePath } from './lib/authRoutes';
 import { useAuth } from './lib/useAuth';
 import './App.css';
@@ -49,14 +54,35 @@ function AppRoutes() {
           <Route element={<ProtectedRoute roles={['admin', 'teacher']} />}>
             <Route path="/dashboard" element={<DashboardPage />} />
             <Route path="/students" element={<StudentsPage />} />
-            <Route path="/student-roster" element={<StudentRosterReportPage />} />
             <Route path="/students/:studentId" element={<StudentProfilePage />} />
             <Route path="/parents" element={<ParentsPage />} />
             <Route path="/parents/:parentId" element={<ParentProfilePage />} />
-            <Route path="/academic-years" element={<AcademicYearsPage />} />
+          </Route>
+          <Route element={<ProtectedRoute roles={['teacher', 'student', 'parent']} />}>
+            <Route path="/my-timetable" element={<MyTimetablePage />} />
+          </Route>
+          <Route element={<ProtectedRoute roles={['admin', 'academic_coordinator', 'teacher']} />}>
+            <Route path="/attendance" element={<AttendancePage />} />
+          </Route>
+          <Route element={<ProtectedRoute roles={['admin', 'academic_coordinator']} />}>
+            <Route path="/master-timetable" element={<MasterTimetablePage />} />
+          </Route>
+          <Route element={<ProtectedRoute roles={['admin', 'academic_coordinator']} />}>
             <Route path="/classes" element={<ClassesPage />} />
+          </Route>
+          <Route element={<ProtectedRoute roles={['admin', 'academic_coordinator']} />}>
+            <Route path="/academic-years" element={<AcademicYearsPage />} />
+          </Route>
+          <Route element={<ProtectedRoute roles={['admin']} />}>
+            <Route path="/student-roster" element={<StudentRosterReportPage />} />
             <Route path="/fees" element={<FeesPage />} />
             <Route path="/enrollments" element={<EnrollmentsPage />} />
+          </Route>
+          <Route element={<ProtectedRoute roles={['admin', 'academic_coordinator']} />}>
+            <Route path="/academic-management" element={<AcademicManagementPage />} />
+          </Route>
+          <Route element={<ProtectedRoute roles={['admin', 'academic_coordinator', 'manager']} />}>
+            <Route path="/period-settings" element={<PeriodSettingsPage />} />
           </Route>
           <Route element={<ProtectedRoute roles={['admin']} />}>
             <Route path="/users" element={<UsersPage />} />

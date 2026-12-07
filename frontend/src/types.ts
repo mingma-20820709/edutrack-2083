@@ -1,4 +1,4 @@
-export type UserRole = 'admin' | 'teacher' | 'student' | 'parent';
+export type UserRole = 'admin' | 'academic_coordinator' | 'manager' | 'teacher' | 'student' | 'parent';
 
 export interface User {
   _id: string;
@@ -21,6 +21,7 @@ export interface User {
   isActive: boolean;
   isEmailVerified?: boolean;
   mustChangePassword?: boolean;
+  profileImage?: string;
   createdAt?: string;
 }
 
@@ -42,11 +43,12 @@ export interface Student {
   mentalHealthConditions?: string;
   permanentAddress?: string;
   temporaryAddress?: string;
-  currentClassId?: { _id: string; className: string; section: string } | string;
+  currentClassId?: { _id: string; className: string; section: string; academicYear?: string } | string | null;
+  rollNumber?: number;
   status: 'active' | 'inactive' | 'transferred' | 'graduated';
   admissionDate?: string;
+  profileImage?: string;
   userId?: { _id: string; username?: string; email?: string; isActive: boolean };
-  parentLinks?: unknown[];
 }
 
 export interface SchoolClass {
@@ -54,6 +56,7 @@ export interface SchoolClass {
   className: string;
   section: string;
   academicYear: string;
+  classTeacherId?: string | { _id: string; displayName?: string; username?: string } | null;
   roomNumber?: string;
   description?: string;
   isActive: boolean;

@@ -7,6 +7,8 @@ export type UserDocument = HydratedDocument<User>;
 
 export enum UserRole {
   ADMIN = 'admin',
+  ACADEMIC_COORDINATOR = 'academic_coordinator',
+  MANAGER = 'manager',
   TEACHER = 'teacher',
   STUDENT = 'student',
   PARENT = 'parent',
@@ -91,6 +93,9 @@ export class User {
 
   @Prop({ type: String, trim: true, maxlength: 250 })
   spouseWorkplaceAddress?: string;
+
+  @Prop({ type: String, trim: true, maxlength: 500 })
+  profileImage?: string;
 
   @Prop({ type: Boolean, default: true })
   isActive: boolean;

@@ -26,12 +26,12 @@ import { QueryClassesDto } from './dto/query-classes.dto.js';
 @ApiBearerAuth()
 @Controller('classes')
 @UseGuards(JwtAuthGuard, RolesGuard)
-@Roles(UserRole.ADMIN, UserRole.TEACHER)
+@Roles(UserRole.ADMIN, UserRole.TEACHER, UserRole.ACADEMIC_COORDINATOR)
 export class ClassesController {
   constructor(private readonly classesService: ClassesService) {}
 
   @Post()
-  @Roles(UserRole.ADMIN)
+  @Roles(UserRole.ADMIN, UserRole.ACADEMIC_COORDINATOR)
   @ApiOperation({ summary: 'Create a class' })
   create(@Body() dto: CreateClassDto) {
     return this.classesService.create(dto);
@@ -50,21 +50,21 @@ export class ClassesController {
   }
 
   @Patch(':id')
-  @Roles(UserRole.ADMIN)
+  @Roles(UserRole.ADMIN, UserRole.ACADEMIC_COORDINATOR)
   @ApiOperation({ summary: 'Update a class' })
   update(@Param('id') id: string, @Body() dto: UpdateClassDto) {
     return this.classesService.update(id, dto);
   }
 
   @Patch(':id/activate')
-  @Roles(UserRole.ADMIN)
+  @Roles(UserRole.ADMIN, UserRole.ACADEMIC_COORDINATOR)
   @ApiOperation({ summary: 'Activate a class' })
   activate(@Param('id') id: string) {
     return this.classesService.activate(id);
   }
 
   @Patch(':id/deactivate')
-  @Roles(UserRole.ADMIN)
+  @Roles(UserRole.ADMIN, UserRole.ACADEMIC_COORDINATOR)
   @ApiOperation({ summary: 'Deactivate a class' })
   deactivate(@Param('id') id: string) {
     return this.classesService.deactivate(id);

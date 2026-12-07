@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Badge, Button, Group, Modal, Pagination, Select, Table, Text, TextInput, Textarea, Title } from '@mantine/core';
+import { Badge, Button, Group, Modal, NumberInput, Pagination, Select, Table, Text, TextInput, Textarea, Title } from '@mantine/core';
 import { IconPlus } from '@tabler/icons-react';
 import { notifications } from '@mantine/notifications';
 import api from '../lib/api';
@@ -30,18 +30,44 @@ interface EnrollmentForm {
   studentId: string;
   academicYearId: string;
   classId: string;
+  rollNumber: number;
   enrollmentType: string;
   enrollmentDate: string;
   remarks: string;
+  admissionFeeAmount: number;
+  monthlyFeeAmount: number;
+  monthlyFeeMonth: string;
+  pencilAmount: number;
+  beltAmount: number;
+  dressAmount: number;
+  bookAmount: number;
+  transportAmount: number;
+  otherFeeAmount: number;
+  initialPaymentAmount: number;
+  paymentMethod: string;
+  receiptNumber: string;
 }
 
 const emptyForm: EnrollmentForm = {
   studentId: '',
   academicYearId: '',
   classId: '',
+  rollNumber: 0,
   enrollmentType: 'new',
   enrollmentDate: new Date().toISOString().slice(0, 10),
   remarks: '',
+  admissionFeeAmount: 0,
+  monthlyFeeAmount: 0,
+  monthlyFeeMonth: '',
+  pencilAmount: 0,
+  beltAmount: 0,
+  dressAmount: 0,
+  bookAmount: 0,
+  transportAmount: 0,
+  otherFeeAmount: 0,
+  initialPaymentAmount: 0,
+  paymentMethod: 'cash',
+  receiptNumber: '',
 };
 
 function errorText(error: unknown) {
@@ -110,6 +136,16 @@ export function EnrollmentsPage() {
       const currentClassId = students.find((student) => student._id === form.studentId)?.currentClassId;
       await api.post('/enrollments', {
         ...form,
+        rollNumber: form.rollNumber || undefined,
+        monthlyFeeMonth: form.monthlyFeeMonth || undefined,
+        extraFees: [
+          { category: 'pencil', amount: form.pencilAmount, description: 'Pencil and stationery charge' },
+          { category: 'belt', amount: form.beltAmount, description: 'School belt charge' },
+          { category: 'dress', amount: form.dressAmount, description: 'Uniform / dress charge' },
+          { category: 'book', amount: form.bookAmount, description: 'Book charge' },
+          { category: 'transport', amount: form.transportAmount, description: 'Transport charge' },
+          { category: 'other', amount: form.otherFeeAmount, description: 'Other enrollment charge' },
+        ].filter((fee) => fee.amount > 0),
         previousClassId: typeof currentClassId === 'string'
           ? currentClassId
           : currentClassId?._id,
@@ -150,7 +186,11 @@ export function EnrollmentsPage() {
   const availableClasses = classes.filter((schoolClass) =>
     years.find((year) => year._id === form.academicYearId)?.name === schoolClass.academicYear,
   );
-  const canSave = Boolean(form.studentId && form.academicYearId && form.classId && form.enrollmentDate);
+  const enrollmentTotal = form.admissionFeeAmount + form.monthlyFeeAmount + form.pencilAmount + form.beltAmount
+    + form.dressAmount + form.bookAmount + form.transportAmount + form.otherFeeAmount;
+  const canSave = Boolean(form.studentId && form.academicYearId && form.classId && form.enrollmentDate)
+    && form.initialPaymentAmount <= enrollmentTotal
+    && (!form.monthlyFeeAmount || form.monthlyFeeMonth);
 
   return (
     <div className="page">
@@ -209,10 +249,26 @@ export function EnrollmentsPage() {
           data={years.filter((year) => year.status !== 'completed').map((year) => ({ value: year._id, label: year.name }))} />
         <Select label="Class and section" searchable required mt="md" value={form.classId} onChange={(value) => setForm({ ...form, classId: value || '' })}
           data={availableClasses.map((schoolClass) => ({ value: schoolClass._id, label: `${schoolClass.className} - ${schoolClass.section}` }))} />
+        <NumberInput label="Roll number in this class" min={1} mt="md" value={form.rollNumber || ''} onChange={(value) => setForm({ ...form, rollNumber: Number(value) || 0 })} />
         <Select label="Enrollment type" mt="md" value={form.enrollmentType} onChange={(value) => setForm({ ...form, enrollmentType: value || 'new' })}
           data={[{ value: 'new', label: 'New admission' }, { value: 'continuing', label: 'Continuing' }, { value: 'transfer', label: 'Transfer in' }, { value: 'promotion', label: 'Promoted / upgraded' }, { value: 'repetition', label: 'Repeating / failed' }, { value: 'downgrade', label: 'Downgraded' }]} />
         <TextInput label="Enrollment date" type="date" required mt="md" value={form.enrollmentDate} onChange={(event) => setForm({ ...form, enrollmentDate: event.currentTarget.value })} />
         <Textarea label="Remarks" mt="md" maxLength={500} value={form.remarks} onChange={(event) => setForm({ ...form, remarks: event.currentTarget.value })} />
+        <Title order={5} mt="lg">Enrollment and initial billing</Title>
+        <div className="form-grid" style={{ marginTop: 12 }}>
+          <NumberInput label="Admission fee (NPR)" min={0} value={form.admissionFeeAmount} onChange={(value) => setForm({ ...form, admissionFeeAmount: Number(value) })} />
+          <NumberInput label="Monthly fee (NPR)" min={0} value={form.monthlyFeeAmount} onChange={(value) => setForm({ ...form, monthlyFeeAmount: Number(value) })} />
+          <TextInput label="Monthly fee month" placeholder="YYYY-MM" value={form.monthlyFeeMonth} onChange={(event) => setForm({ ...form, monthlyFeeMonth: event.currentTarget.value })} />
+          <NumberInput label="Pencil / stationery (NPR)" min={0} value={form.pencilAmount} onChange={(value) => setForm({ ...form, pencilAmount: Number(value) })} />
+          <NumberInput label="Belt (NPR)" min={0} value={form.beltAmount} onChange={(value) => setForm({ ...form, beltAmount: Number(value) })} />
+          <NumberInput label="Dress / uniform (NPR)" min={0} value={form.dressAmount} onChange={(value) => setForm({ ...form, dressAmount: Number(value) })} />
+          <NumberInput label="Books (NPR)" min={0} value={form.bookAmount} onChange={(value) => setForm({ ...form, bookAmount: Number(value) })} />
+          <NumberInput label="Transport (NPR)" min={0} value={form.transportAmount} onChange={(value) => setForm({ ...form, transportAmount: Number(value) })} />
+          <NumberInput label="Other extra fee (NPR)" min={0} value={form.otherFeeAmount} onChange={(value) => setForm({ ...form, otherFeeAmount: Number(value) })} />
+          <NumberInput label="Initial payment (NPR)" min={0} value={form.initialPaymentAmount} onChange={(value) => setForm({ ...form, initialPaymentAmount: Number(value) })} />
+          <Select label="Payment method" value={form.paymentMethod} onChange={(value) => setForm({ ...form, paymentMethod: value || 'cash' })} data={[{value:'cash',label:'Cash'},{value:'bank',label:'Bank'},{value:'esewa',label:'eSewa'},{value:'khalti',label:'Khalti'}]} />
+          <TextInput label="Receipt number" value={form.receiptNumber} onChange={(event) => setForm({ ...form, receiptNumber: event.currentTarget.value })} />
+        </div>
         <Group justify="flex-end" mt="xl"><Button variant="default" onClick={() => setModalOpen(false)}>Cancel</Button><Button loading={saving} disabled={!canSave} onClick={() => void saveEnrollment()}>Enroll</Button></Group>
       </Modal>
       <Modal opened={historyOpen} onClose={() => setHistoryOpen(false)} title="Student enrollment history" centered size="lg">

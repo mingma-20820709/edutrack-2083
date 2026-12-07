@@ -14,7 +14,7 @@ import { RecordFeePaymentDto } from './dto/record-fee-payment.dto.js';
 @ApiBearerAuth()
 @Controller('fees')
 @UseGuards(JwtAuthGuard, RolesGuard)
-@Roles(UserRole.ADMIN, UserRole.TEACHER)
+@Roles(UserRole.ADMIN)
 export class FeesController {
   constructor(private readonly feesService: FeesService) {}
 

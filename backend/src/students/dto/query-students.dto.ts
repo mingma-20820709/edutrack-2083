@@ -53,8 +53,21 @@ export class QueryStudentsDto {
   currentClassId?: string;
 
   @IsOptional()
+  @Transform(({ value }) => typeof value === 'string' ? value.trim() : value)
+  @IsString()
+  @MaxLength(50)
+  className?: string;
+
+  @IsOptional()
+  @Transform(({ value }) => typeof value === 'string' ? value.trim() : value)
+  @IsString()
+  @MaxLength(20)
+  section?: string;
+
+  @IsOptional()
   @IsIn([
     'admissionNumber',
+    'rollNumber',
     'firstName',
     'lastName',
     'admissionDate',
@@ -63,6 +76,7 @@ export class QueryStudentsDto {
   ])
   sortBy:
     | 'admissionNumber'
+    | 'rollNumber'
     | 'firstName'
     | 'lastName'
     | 'admissionDate'

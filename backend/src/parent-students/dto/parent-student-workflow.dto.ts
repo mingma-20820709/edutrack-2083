@@ -2,10 +2,12 @@ import { Type } from 'class-transformer';
 import {
   IsBoolean,
   IsEnum,
+  IsInt,
   IsMongoId,
   IsOptional,
   IsString,
   MaxLength,
+  Min,
   ValidateIf,
   ValidateNested,
 } from 'class-validator';
@@ -37,6 +39,11 @@ export class ParentStudentWorkflowDto {
   @IsOptional()
   @IsMongoId()
   academicYearId?: string;
+
+  @IsOptional()
+  @IsInt()
+  @Min(1)
+  rollNumber?: number;
 
   @IsOptional()
   @IsEnum(EnrollmentType)

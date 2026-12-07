@@ -103,6 +103,7 @@ export class UsersService {
     spouseOccupation?: string;
     spouseEmployerName?: string;
     spouseWorkplaceAddress?: string;
+    profileImage?: string;
     role: UserRole.STUDENT | UserRole.PARENT;
   }) {
     const username = data.username.trim().toLowerCase();
@@ -166,6 +167,7 @@ export class UsersService {
         spouseOccupation: data.spouseOccupation?.trim(),
         spouseEmployerName: data.spouseEmployerName?.trim(),
         spouseWorkplaceAddress: data.spouseWorkplaceAddress?.trim(),
+        profileImage: data.profileImage?.trim(),
         passwordHash,
         role: data.role,
         isActive: true,
@@ -447,6 +449,10 @@ export class UsersService {
 
     if (dto.spouseWorkplaceAddress !== undefined) {
       user.spouseWorkplaceAddress = dto.spouseWorkplaceAddress.trim() || undefined;
+    }
+
+    if (dto.profileImage !== undefined) {
+      user.profileImage = dto.profileImage.trim() || undefined;
     }
 
     if (dto.isActive !== undefined) {

@@ -35,6 +35,7 @@ import { SchoolsModule } from './schools/schools.module.js';
 import { SchoolTenantInterceptor } from './schools/school-tenant.interceptor.js';
 import { FeesModule } from './fees/fees.module.js';
 import { StudentHistoryModule } from './student-history/student-history.module.js';
+import { AcademicManagementModule } from './academic-management/academic-management.module.js';
 
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
@@ -82,6 +83,7 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
     TeacherAssignmentsModule,
     FeesModule,
     StudentHistoryModule,
+    AcademicManagementModule,
   ],
   controllers: [AppController],
   providers: [

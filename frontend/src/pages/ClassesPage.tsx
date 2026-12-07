@@ -24,6 +24,7 @@ interface ClassForm {
   className: string;
   section: string;
   academicYear: string;
+  classTeacherId: string;
   roomNumber: string;
   description: string;
   isActive: boolean;
@@ -33,6 +34,7 @@ const emptyForm: ClassForm = {
   className: '',
   section: '',
   academicYear: '',
+  classTeacherId: '',
   roomNumber: '',
   description: '',
   isActive: true,
@@ -46,12 +48,28 @@ function errorMessage(error: unknown) {
   return error.message;
 }
 
+interface TeacherProfile {
+  _id: string;
+  employeeId: string;
+  userId: string | { _id: string; displayName?: string; username?: string };
+}
+
+function classTeacherIdOf(reference: SchoolClass['classTeacherId']) {
+  return typeof reference === 'string' ? reference : reference?._id || '';
+}
+
+function classTeacherName(reference: SchoolClass['classTeacherId']) {
+  if (!reference || typeof reference === 'string') return '—';
+  return reference.displayName || reference.username || '—';
+}
+
 export function ClassesPage() {
   const { user } = useAuth();
-  const isAdmin = user?.role === 'admin';
+  const canManageClasses = user?.role === 'admin' || user?.role === 'academic_coordinator';
   const [classes, setClasses] = useState<SchoolClass[]>([]);
   const [pagination, setPagination] = useState({ total: 0, page: 1, limit: 10, totalPages: 1 });
   const [academicYears, setAcademicYears] = useState<string[]>([]);
+  const [teachers, setTeachers] = useState<TeacherProfile[]>([]);
   const [search, setSearch] = useState('');
   const [query, setQuery] = useState('');
   const [academicYear, setAcademicYear] = useState<string | null>(null);
@@ -70,6 +88,18 @@ export function ClassesPage() {
     }).catch((error: unknown) => {
       notifications.show({
         title: 'Could not load academic years',
+        message: errorMessage(error),
+        color: 'red',
+      });
+    });
+  }, []);
+
+  useEffect(() => {
+    void api.get<TeacherProfile[]>('/academic-management/teachers').then(({ data }) => {
+      setTeachers(data);
+    }).catch((error: unknown) => {
+      notifications.show({
+        title: 'Could not load teacher profiles',
         message: errorMessage(error),
         color: 'red',
       });
@@ -121,6 +151,7 @@ export function ClassesPage() {
       className: schoolClass.className,
       section: schoolClass.section,
       academicYear: schoolClass.academicYear,
+      classTeacherId: classTeacherIdOf(schoolClass.classTeacherId),
       roomNumber: schoolClass.roomNumber || '',
       description: schoolClass.description || '',
       isActive: schoolClass.isActive,
@@ -133,6 +164,7 @@ export function ClassesPage() {
     try {
       const payload = {
         ...form,
+        classTeacherId: form.classTeacherId || null,
         roomNumber: form.roomNumber || undefined,
         description: form.description || undefined,
       };
@@ -192,7 +224,7 @@ export function ClassesPage() {
           <Text c="dimmed" size="sm">Academic records</Text>
           <Title order={2}>Classes</Title>
         </div>
-        {isAdmin && (
+        {canManageClasses && (
           <Button leftSection={<IconPlus size={18} />} onClick={openCreate}>
             Add class
           </Button>
@@ -238,9 +270,10 @@ export function ClassesPage() {
               <Table.Tr>
                 <Table.Th>Class</Table.Th>
                 <Table.Th>Academic year</Table.Th>
+                <Table.Th>Class teacher</Table.Th>
                 <Table.Th>Room</Table.Th>
                 <Table.Th>Status</Table.Th>
-                {isAdmin && <Table.Th />}
+                {canManageClasses && <Table.Th />}
               </Table.Tr>
             </Table.Thead>
             <Table.Tbody>
@@ -253,13 +286,14 @@ export function ClassesPage() {
                     )}
                   </Table.Td>
                   <Table.Td>{schoolClass.academicYear}</Table.Td>
+                  <Table.Td>{classTeacherName(schoolClass.classTeacherId)}</Table.Td>
                   <Table.Td>{schoolClass.roomNumber || '—'}</Table.Td>
                   <Table.Td>
                     <Badge color={schoolClass.isActive ? 'teal' : 'gray'} variant="dot">
                       {schoolClass.isActive ? 'Active' : 'Inactive'}
                     </Badge>
                   </Table.Td>
-                  {isAdmin && (
+                  {canManageClasses && (
                     <Table.Td>
                       <Group gap="xs" justify="flex-end" wrap="nowrap">
                         <ActionIcon
@@ -285,14 +319,14 @@ export function ClassesPage() {
               ))}
               {loading && classes.length === 0 && (
                 <Table.Tr>
-                  <Table.Td colSpan={isAdmin ? 5 : 4}>
+                  <Table.Td colSpan={canManageClasses ? 6 : 5}>
                     <Text ta="center" c="dimmed" py="xl">Loading classes…</Text>
                   </Table.Td>
                 </Table.Tr>
               )}
               {!loading && classes.length === 0 && (
                 <Table.Tr>
-                  <Table.Td colSpan={isAdmin ? 5 : 4}>
+                  <Table.Td colSpan={canManageClasses ? 6 : 5}>
                     <Text ta="center" c="dimmed" py="xl">No classes found</Text>
                   </Table.Td>
                 </Table.Tr>
@@ -353,6 +387,22 @@ export function ClassesPage() {
             label="Room number"
             value={form.roomNumber}
             onChange={(event) => setForm({ ...form, roomNumber: event.currentTarget.value })}
+          />
+          <Select
+            label="Class teacher"
+            placeholder="Assign a class teacher"
+            clearable
+            searchable
+            value={form.classTeacherId || null}
+            onChange={(value) => setForm({ ...form, classTeacherId: value || '' })}
+            data={teachers.flatMap((teacher) => {
+              const user = typeof teacher.userId === 'string' ? null : teacher.userId;
+              if (!user) return [];
+              return [{
+                value: user._id,
+                label: `${user.displayName || user.username || teacher.employeeId} (${teacher.employeeId})`,
+              }];
+            })}
           />
         </div>
         <TextInput

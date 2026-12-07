@@ -1,5 +1,6 @@
 
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
+import { Types } from 'mongoose';
 import type { HydratedDocument } from 'mongoose';
 
 export type SchoolClassDocument = HydratedDocument<SchoolClass>;
@@ -14,6 +15,9 @@ export class SchoolClass {
 
   @Prop({ required: true, trim: true })
   academicYear: string;
+
+  @Prop({ type: Types.ObjectId, ref: 'User' })
+  classTeacherId?: Types.ObjectId;
 
   @Prop({ default: true })
   isActive: boolean;
@@ -32,3 +36,4 @@ SchoolClassSchema.index(
   { className: 1, section: 1, academicYear: 1 },
   { unique: true },
 );
+SchoolClassSchema.index({ classTeacherId: 1, isActive: 1 });

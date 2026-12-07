@@ -141,6 +141,7 @@ async create(dto: CreateStudentDto) {
         : new Date(),
       status: dto.status ?? StudentStatus.ACTIVE,
       profileImage: dto.profileImage,
+      rollNumber: dto.rollNumber,
       userId: dto.userId
         ? new Types.ObjectId(dto.userId)
         : undefined,
@@ -227,6 +228,7 @@ async create(dto: CreateStudentDto) {
           spouseOccupation: dto.spouseOccupation,
           spouseEmployerName: dto.spouseEmployerName,
           spouseWorkplaceAddress: dto.spouseWorkplaceAddress,
+          profileImage: dto.parentProfileImage,
           role: UserRole.PARENT,
         });
 
@@ -349,6 +351,17 @@ async findAll(query: QueryStudentsDto) {
     );
   }
 
+  if (query.className || query.section) {
+    const classFilter: Record<string, string | Types.ObjectId> = {};
+    if (query.className) classFilter.className = query.className;
+    if (query.section) classFilter.section = query.section;
+    if (query.currentClassId) classFilter._id = new Types.ObjectId(query.currentClassId);
+    const matchingClasses = await this.classModel.find(classFilter).select('_id').lean();
+    filter.currentClassId = {
+      $in: matchingClasses.map((schoolClass) => schoolClass._id),
+    };
+  }
+
   if (query.search?.trim()) {
     const search = query.search
       .trim()
@@ -386,38 +399,8 @@ async findAll(query: QueryStudentsDto) {
     this.studentModel.countDocuments(filter),
   ]);
 
-  // Fetch parent relationships for the current page.
-  const studentIds = students.map((student) => student._id);
-
-  const parentLinks = studentIds.length
-    ? await this.parentStudentModel
-        .find({
-          studentId: { $in: studentIds },
-          isActive: true,
-        })
-        .populate('parentUserId', 'username email role isActive')
-        .lean()
-    : [];
-
-  const parentLinksByStudent = new Map<string, any[]>();
-
-  for (const link of parentLinks) {
-    const studentId = link.studentId.toString();
-
-    const existing = parentLinksByStudent.get(studentId) ?? [];
-    existing.push(link);
-
-    parentLinksByStudent.set(studentId, existing);
-  }
-
-  const data = students.map((student) => ({
-    ...student,
-    parentLinks:
-      parentLinksByStudent.get(student._id.toString()) ?? [],
-  }));
-
   return {
-    data,
+    data: students,
     pagination: {
       total,
       page,
@@ -608,7 +591,7 @@ async findOne(id: string) {
       studentId: new Types.ObjectId(id),
       isActive: true,
     })
-    .populate('parentUserId', 'displayName username email phoneNumber spouseName spousePhoneNumber occupation employerName workplaceAddress permanentAddress temporaryAddress spouseOccupation spouseEmployerName spouseWorkplaceAddress role isActive')
+    .populate('parentUserId', 'displayName username email phoneNumber spouseName spousePhoneNumber occupation employerName workplaceAddress permanentAddress temporaryAddress spouseOccupation spouseEmployerName spouseWorkplaceAddress profileImage role isActive')
     .lean();
 
   const parentIds = parentLinks.map((link) => {
@@ -625,7 +608,7 @@ async findOne(id: string) {
           isActive: true,
         }).populate({
           path: 'studentId',
-          select: 'admissionNumber firstName middleName lastName status currentClassId',
+          select: 'admissionNumber firstName middleName lastName status currentClassId profileImage',
           populate: { path: 'currentClassId', select: 'className section academicYear' },
         })
           .populate('parentUserId', 'displayName')
@@ -794,6 +777,10 @@ async findOne(id: string) {
 
     if (dto.temporaryAddress !== undefined) {
       student.temporaryAddress = dto.temporaryAddress.trim() || undefined;
+    }
+
+    if (dto.rollNumber !== undefined) {
+      student.rollNumber = dto.rollNumber ?? undefined;
     }
 
     if (dto.status !== undefined) {

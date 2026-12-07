@@ -59,6 +59,7 @@ export class StudentsController {
   }
 
   @Get('roster-report')
+  @Roles(UserRole.ADMIN)
   @ApiOperation({ summary: 'Get latest two-year class 3 to 5 student roster' })
   getRosterReport() {
     return this.studentsService.getRosterReport();
