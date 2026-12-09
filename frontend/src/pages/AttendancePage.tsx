@@ -26,6 +26,7 @@ import {
 import { notifications } from '@mantine/notifications';
 import api from '../lib/api';
 import { useAuth } from '../lib/useAuth';
+import { StudentProfileModal } from '../components/StudentProfileModal';
 
 type AttendanceStatus = 'present' | 'absent' | 'late' | 'leave';
 const teachingRoles = ['teacher', 'eca_coordinator', 'quiz_club_coach', 'dance_coach', 'sports_coach'];
@@ -144,6 +145,7 @@ export function AttendancePage() {
   const [loadedDailyKey, setLoadedDailyKey] = useState('');
   const [loadingClasses, setLoadingClasses] = useState(true);
   const [saving, setSaving] = useState(false);
+  const [profileStudentId, setProfileStudentId] = useState<string | null>(null);
 
   useEffect(() => {
     let active = true;
@@ -389,7 +391,9 @@ export function AttendancePage() {
           {rows.some((student) => student.status === 'absent') ? (
             <Stack gap="xs" mt="sm">
               {rows.filter((student) => student.status === 'absent').map((student) => <Group key={student.studentId} justify="space-between" wrap="nowrap">
-                <Text size="sm" fw={600}>{student.rollNumber ?? '—'}. {[student.firstName, student.middleName, student.lastName].filter(Boolean).join(' ')}{student.nameNepali ? ` · ${student.nameNepali}` : ''}</Text>
+                <Button variant="subtle" size="compact-sm" px={0} onClick={() => setProfileStudentId(student.studentId)}>
+                  {student.rollNumber ?? '—'}. {[student.firstName, student.middleName, student.lastName].filter(Boolean).join(' ')}{student.nameNepali ? ` · ${student.nameNepali}` : ''}
+                </Button>
                 <Badge color="red" variant="light">Absent</Badge>
               </Group>)}
             </Stack>
@@ -400,7 +404,9 @@ export function AttendancePage() {
           <Title order={4} mt={4}>Most absent · Top 5</Title>
           {absenceRanking.length ? <Stack gap="xs" mt="sm">
             {absenceRanking.map((student) => <Group key={student.studentId} justify="space-between" wrap="nowrap">
-              <Text size="sm" fw={600}>#{student.rank} · {student.rollNumber ?? '—'}. {[student.firstName, student.middleName, student.lastName].filter(Boolean).join(' ')}{student.nameNepali ? ` · ${student.nameNepali}` : ''}</Text>
+              <Button variant="subtle" size="compact-sm" px={0} onClick={() => setProfileStudentId(student.studentId)}>
+                #{student.rank} · {student.rollNumber ?? '—'}. {[student.firstName, student.middleName, student.lastName].filter(Boolean).join(' ')}{student.nameNepali ? ` · ${student.nameNepali}` : ''}
+              </Button>
               <Badge color="orange" variant="light">{student.absentDays} days</Badge>
             </Group>)}
           </Stack> : <Text size="sm" c="dimmed" mt="sm">No absences have been recorded this month.</Text>}
@@ -537,9 +543,9 @@ export function AttendancePage() {
                     <Table.Tr key={student.studentId}>
                       <Table.Td>{student.rollNumber ?? '—'}</Table.Td>
                       <Table.Td>
-                        <Text fw={600}>
+                        <Button variant="subtle" size="compact-sm" px={0} className="attendance-student-name" onClick={() => setProfileStudentId(student.studentId)}>
                           {[student.firstName, student.middleName, student.lastName].filter(Boolean).join(' ')}
-                        </Text>
+                        </Button>
                         <Text size="xs" c="dimmed">{student.admissionNumber}</Text>
                       </Table.Td>
                       <Table.Td>
@@ -578,6 +584,8 @@ export function AttendancePage() {
         </SimpleGrid>
         </>
       )}
+      <StudentProfileModal studentId={profileStudentId} onClose={() => setProfileStudentId(null)} />
     </div>
   );
 }
+
