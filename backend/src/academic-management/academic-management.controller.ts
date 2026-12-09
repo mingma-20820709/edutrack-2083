@@ -17,7 +17,7 @@ import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard.js';
 import { RolesGuard } from '../auth/guards/roles.guard.js';
 import { Roles } from '../auth/decorators/roles.decorator.js';
 import { CurrentUser } from '../auth/decorators/current-user.decorator.js';
-import { UserRole } from '../users/schemas/user.schema.js';
+import { ACADEMIC_STAFF_ROLES, TEACHING_STAFF_ROLES, UserRole } from '../users/schemas/user.schema.js';
 import {
   CreateBookDto,
   CreatePeriodDto,
@@ -31,6 +31,7 @@ import {
   UpdatePeriodDto,
   UpdateScheduleBreakDto,
   UpdateSubjectDto,
+  UpdateTeacherProfileDto,
 } from './dto/academic-management.dto.js';
 import { AcademicManagementService } from './academic-management.service.js';
 import { AcademicSessionType } from './schemas/period.schema.js';
@@ -41,7 +42,7 @@ import { TimetableStatus } from './schemas/timetable.schema.js';
 @ApiBearerAuth()
 @Controller('academic-management')
 @UseGuards(JwtAuthGuard, RolesGuard)
-@Roles(UserRole.ADMIN, UserRole.ACADEMIC_COORDINATOR)
+@Roles(...ACADEMIC_STAFF_ROLES)
 export class AcademicManagementController {
   constructor(private readonly academicManagementService: AcademicManagementService) {}
 
@@ -55,9 +56,19 @@ export class AcademicManagementController {
     return this.academicManagementService.findTeacherProfiles();
   }
 
+  @Get('teachers/:id')
+  findTeacherProfile(@Param('id') id: string) {
+    return this.academicManagementService.findTeacherProfile(id);
+  }
+
   @Post('teachers')
   createTeacherProfile(@Body() dto: CreateTeacherProfileDto) {
     return this.academicManagementService.createTeacherProfile(dto);
+  }
+
+  @Patch('teachers/:id')
+  updateTeacherProfile(@Param('id') id: string, @Body() dto: UpdateTeacherProfileDto) {
+    return this.academicManagementService.updateTeacherProfile(id, dto);
   }
 
   @Get('subjects')
@@ -118,7 +129,7 @@ export class AcademicManagementController {
   }
 
   @Get('periods')
-  @Roles(UserRole.ADMIN, UserRole.ACADEMIC_COORDINATOR, UserRole.MANAGER)
+  @Roles(...ACADEMIC_STAFF_ROLES, UserRole.MANAGER)
   findPeriods(
     @Query('academicYearId') academicYearId: string,
     @Query('sessionType') sessionType?: string,
@@ -131,7 +142,7 @@ export class AcademicManagementController {
   }
 
   @Get('period-settings')
-  @Roles(UserRole.ADMIN, UserRole.ACADEMIC_COORDINATOR, UserRole.MANAGER)
+  @Roles(...ACADEMIC_STAFF_ROLES, UserRole.MANAGER)
   findPeriodSettings(
     @Query('academicYearId') academicYearId: string,
     @Query('sessionType') sessionType?: string,
@@ -144,13 +155,13 @@ export class AcademicManagementController {
   }
 
   @Put('period-settings')
-  @Roles(UserRole.ADMIN, UserRole.ACADEMIC_COORDINATOR, UserRole.MANAGER)
+  @Roles(...ACADEMIC_STAFF_ROLES, UserRole.MANAGER)
   updatePeriodSettings(@Body() dto: UpdatePeriodSettingsDto) {
     return this.academicManagementService.updatePeriodSettings(dto);
   }
 
   @Get('schedule-breaks')
-  @Roles(UserRole.ADMIN, UserRole.ACADEMIC_COORDINATOR, UserRole.MANAGER)
+  @Roles(...ACADEMIC_STAFF_ROLES, UserRole.MANAGER)
   findScheduleBreaks(
     @Query('academicYearId') academicYearId: string,
     @Query('sessionType') sessionType?: string,
@@ -163,19 +174,19 @@ export class AcademicManagementController {
   }
 
   @Post('schedule-breaks')
-  @Roles(UserRole.ADMIN, UserRole.ACADEMIC_COORDINATOR, UserRole.MANAGER)
+  @Roles(...ACADEMIC_STAFF_ROLES, UserRole.MANAGER)
   createScheduleBreak(@Body() dto: CreateScheduleBreakDto) {
     return this.academicManagementService.createScheduleBreak(dto);
   }
 
   @Patch('schedule-breaks/:id')
-  @Roles(UserRole.ADMIN, UserRole.ACADEMIC_COORDINATOR, UserRole.MANAGER)
+  @Roles(...ACADEMIC_STAFF_ROLES, UserRole.MANAGER)
   updateScheduleBreak(@Param('id') id: string, @Body() dto: UpdateScheduleBreakDto) {
     return this.academicManagementService.updateScheduleBreak(id, dto);
   }
 
   @Delete('schedule-breaks/:id')
-  @Roles(UserRole.ADMIN, UserRole.ACADEMIC_COORDINATOR, UserRole.MANAGER)
+  @Roles(...ACADEMIC_STAFF_ROLES, UserRole.MANAGER)
   removeScheduleBreak(@Param('id') id: string) {
     return this.academicManagementService.removeScheduleBreak(id);
   }
@@ -191,7 +202,7 @@ export class AcademicManagementController {
   }
 
   @Patch('periods/:id')
-  @Roles(UserRole.ADMIN, UserRole.ACADEMIC_COORDINATOR, UserRole.MANAGER)
+  @Roles(...ACADEMIC_STAFF_ROLES, UserRole.MANAGER)
   updatePeriod(
     @Param('id') id: string,
     @Body() dto: UpdatePeriodDto,
@@ -225,7 +236,7 @@ export class AcademicManagementController {
   }
 
   @Get('my-timetable')
-  @Roles(UserRole.TEACHER, UserRole.STUDENT, UserRole.PARENT)
+  @Roles(...TEACHING_STAFF_ROLES, UserRole.STUDENT, UserRole.PARENT)
   findMyTimetables(
     @CurrentUser('userId') userId: string,
     @CurrentUser('role') role: UserRole,

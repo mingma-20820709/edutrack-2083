@@ -24,7 +24,6 @@ interface ClassForm {
   className: string;
   section: string;
   academicYear: string;
-  classTeacherId: string;
   roomNumber: string;
   description: string;
   isActive: boolean;
@@ -34,7 +33,6 @@ const emptyForm: ClassForm = {
   className: '',
   section: '',
   academicYear: '',
-  classTeacherId: '',
   roomNumber: '',
   description: '',
   isActive: true,
@@ -48,16 +46,6 @@ function errorMessage(error: unknown) {
   return error.message;
 }
 
-interface TeacherProfile {
-  _id: string;
-  employeeId: string;
-  userId: string | { _id: string; displayName?: string; username?: string };
-}
-
-function classTeacherIdOf(reference: SchoolClass['classTeacherId']) {
-  return typeof reference === 'string' ? reference : reference?._id || '';
-}
-
 function classTeacherName(reference: SchoolClass['classTeacherId']) {
   if (!reference || typeof reference === 'string') return '—';
   return reference.displayName || reference.username || '—';
@@ -65,11 +53,10 @@ function classTeacherName(reference: SchoolClass['classTeacherId']) {
 
 export function ClassesPage() {
   const { user } = useAuth();
-  const canManageClasses = user?.role === 'admin' || user?.role === 'academic_coordinator';
+  const canManageClasses = ['admin', 'academic_coordinator', 'academic_head', 'principal'].includes(user?.role || '');
   const [classes, setClasses] = useState<SchoolClass[]>([]);
   const [pagination, setPagination] = useState({ total: 0, page: 1, limit: 10, totalPages: 1 });
   const [academicYears, setAcademicYears] = useState<string[]>([]);
-  const [teachers, setTeachers] = useState<TeacherProfile[]>([]);
   const [search, setSearch] = useState('');
   const [query, setQuery] = useState('');
   const [academicYear, setAcademicYear] = useState<string | null>(null);
@@ -88,18 +75,6 @@ export function ClassesPage() {
     }).catch((error: unknown) => {
       notifications.show({
         title: 'Could not load academic years',
-        message: errorMessage(error),
-        color: 'red',
-      });
-    });
-  }, []);
-
-  useEffect(() => {
-    void api.get<TeacherProfile[]>('/academic-management/teachers').then(({ data }) => {
-      setTeachers(data);
-    }).catch((error: unknown) => {
-      notifications.show({
-        title: 'Could not load teacher profiles',
         message: errorMessage(error),
         color: 'red',
       });
@@ -151,7 +126,6 @@ export function ClassesPage() {
       className: schoolClass.className,
       section: schoolClass.section,
       academicYear: schoolClass.academicYear,
-      classTeacherId: classTeacherIdOf(schoolClass.classTeacherId),
       roomNumber: schoolClass.roomNumber || '',
       description: schoolClass.description || '',
       isActive: schoolClass.isActive,
@@ -164,7 +138,6 @@ export function ClassesPage() {
     try {
       const payload = {
         ...form,
-        classTeacherId: form.classTeacherId || null,
         roomNumber: form.roomNumber || undefined,
         description: form.description || undefined,
       };
@@ -388,23 +361,8 @@ export function ClassesPage() {
             value={form.roomNumber}
             onChange={(event) => setForm({ ...form, roomNumber: event.currentTarget.value })}
           />
-          <Select
-            label="Class teacher"
-            placeholder="Assign a class teacher"
-            clearable
-            searchable
-            value={form.classTeacherId || null}
-            onChange={(value) => setForm({ ...form, classTeacherId: value || '' })}
-            data={teachers.flatMap((teacher) => {
-              const user = typeof teacher.userId === 'string' ? null : teacher.userId;
-              if (!user) return [];
-              return [{
-                value: user._id,
-                label: `${user.displayName || user.username || teacher.employeeId} (${teacher.employeeId})`,
-              }];
-            })}
-          />
         </div>
+        <Text size="sm" c="dimmed" mt="md">Class teacher is assigned automatically from the first period of the regular timetable.</Text>
         <TextInput
           label="Description"
           mt="md"

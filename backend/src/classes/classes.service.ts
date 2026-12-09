@@ -10,7 +10,6 @@ import { SchoolClass } from './schemas/class.schema.js';
 import { CreateClassDto } from './dto/create-class.dto.js';
 import { UpdateClassDto } from './dto/update-class.dto.js';
 import { QueryClassesDto } from './dto/query-classes.dto.js';
-import { User, UserRole } from '../users/schemas/user.schema.js';
 
 @Injectable()
 export class ClassesService {
@@ -18,22 +17,15 @@ export class ClassesService {
     @InjectModel(SchoolClass.name)
     private readonly classModel: Model<SchoolClass>,
 
-    @InjectModel(User.name)
-    private readonly userModel: Model<User>,
   ) {}
 
   async create(dto: CreateClassDto) {
-    await this.validateClassTeacher(dto.classTeacherId);
-    const { classTeacherId, ...classFields } = dto;
     try {
       return await this.classModel.create({
-        ...classFields,
+        ...dto,
         className: dto.className.trim(),
         section: dto.section.trim().toUpperCase(),
         academicYear: dto.academicYear.trim(),
-        ...(classTeacherId
-          ? { classTeacherId: new Types.ObjectId(classTeacherId) }
-          : {}),
         roomNumber: dto.roomNumber?.trim(),
         description: dto.description?.trim(),
       });
@@ -114,13 +106,6 @@ export class ClassesService {
       throw new NotFoundException('Class not found');
     }
 
-    if (dto.classTeacherId !== undefined) {
-      await this.validateClassTeacher(dto.classTeacherId);
-      schoolClass.classTeacherId = dto.classTeacherId
-        ? new Types.ObjectId(dto.classTeacherId)
-        : undefined;
-    }
-
     if (dto.className !== undefined) {
       schoolClass.className = dto.className.trim();
     }
@@ -173,20 +158,6 @@ export class ClassesService {
   private validateObjectId(id: string) {
     if (!Types.ObjectId.isValid(id)) {
       throw new BadRequestException('Invalid ID format');
-    }
-  }
-
-  private async validateClassTeacher(id?: string | null) {
-    if (!id) return;
-    if (!Types.ObjectId.isValid(id)) {
-      throw new BadRequestException('Invalid class teacher ID');
-    }
-    const teacher = await this.userModel
-      .findOne({ _id: id, role: UserRole.TEACHER, isActive: true })
-      .select('_id')
-      .lean();
-    if (!teacher) {
-      throw new NotFoundException('Active teacher account not found');
     }
   }
 

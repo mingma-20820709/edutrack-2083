@@ -5,6 +5,12 @@ import type { HydratedDocument } from 'mongoose';
 
 export type TeacherDocument = HydratedDocument<Teacher>;
 
+export enum TeacherGender {
+  FEMALE = 'female',
+  MALE = 'male',
+  OTHER = 'other',
+}
+
 @Schema({ timestamps: true, collection: 'teachers' })
 export class Teacher {
   @Prop({
@@ -29,6 +35,18 @@ export class Teacher {
 
   @Prop({ trim: true })
   address?: string;
+
+  @Prop({ type: String, enum: TeacherGender })
+  gender?: TeacherGender;
+
+  @Prop({ trim: true, maxlength: 120 })
+  birthplace?: string;
+
+  @Prop({ trim: true, maxlength: 250 })
+  permanentAddress?: string;
+
+  @Prop({ type: Date })
+  dateOfBirth?: Date;
 
   @Prop({
     type: Types.ObjectId,

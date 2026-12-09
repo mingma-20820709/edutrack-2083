@@ -52,6 +52,9 @@ export class Student {
   @Prop({ required: true, trim: true })
   lastName: string;
 
+  @Prop({ trim: true, maxlength: 120 })
+  nameNepali?: string;
+
   @Prop({ type: String, enum: StudentGender })
   gender?: StudentGender;
 
@@ -60,6 +63,9 @@ export class Student {
 
   @Prop({ trim: true })
   guardianName?: string;
+
+  @Prop({ trim: true, maxlength: 120 })
+  guardianNameNepali?: string;
 
   @Prop({ trim: true })
   guardianPhone?: string;
@@ -87,6 +93,9 @@ export class Student {
 
   @Prop({ trim: true, maxlength: 250 })
   temporaryAddress?: string;
+
+  @Prop({ trim: true, maxlength: 100 })
+  livesWith?: string;
 
   // Each student can have at most one student login account.
   @Prop({

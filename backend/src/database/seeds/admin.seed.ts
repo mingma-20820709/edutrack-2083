@@ -29,25 +29,32 @@ async function seedAdmin() {
     const username = config.getOrThrow<string>('ADMIN_USERNAME')
       .trim();
 
-    const created = await withSchoolId(school._id.toString(), async () => {
-      const existingAdmin = await userModel.findOne({
-        role: UserRole.ADMIN,
-      });
-
-      if (existingAdmin) return false;
-
+    const administrator = await withSchoolId(school._id.toString(), async () => {
       const existingEmail = await userModel.findOne({ email });
       if (existingEmail) {
-        throw new Error('This email already belongs to another user.');
+        if (
+          existingEmail.role !== UserRole.ADMIN ||
+          existingEmail.schoolId?.toString() !== school._id.toString()
+        ) {
+          throw new Error('This email already belongs to another user.');
+        }
+        return existingEmail;
       }
 
       const existingUsername = await userModel.findOne({ username });
       if (existingUsername) {
-        throw new Error('This username is already taken.');
+        if (
+          existingUsername.role !== UserRole.ADMIN ||
+          existingUsername.schoolId?.toString() !== school._id.toString()
+        ) {
+          throw new Error('This username is already taken.');
+        }
+        return existingUsername;
       }
 
       const passwordHash = await bcrypt.hash(password, 12);
-      await userModel.create({
+      return userModel.create({
+        schoolId: school._id,
         email,
         username,
         displayName: username,
@@ -56,15 +63,16 @@ async function seedAdmin() {
         isActive: true,
         isEmailVerified: true,
       });
-      return true;
     });
 
-    if (!created) {
-      console.log(`An administrator already exists in ${school.code}. No account created.`);
-      return;
+    if (school.administratorId?.toString() !== administrator._id.toString()) {
+      await schoolModel.updateOne(
+        { _id: school._id },
+        { $set: { administratorId: administrator._id } },
+      ).exec();
     }
 
-    console.log(`Initial administrator created for school code ${school.code}.`);
+    console.log(`Administrator ${administrator.email} is ready for school code ${school.code}.`);
   } finally {
     await app.close();
   }

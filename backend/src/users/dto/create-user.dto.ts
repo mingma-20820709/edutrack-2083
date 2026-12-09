@@ -10,7 +10,7 @@ import {
   Matches,
 } from 'class-validator';
 
-import { UserRole } from '../schemas/user.schema.js';
+import { AttendanceLevel, UserRole } from '../schemas/user.schema.js';
 
 export class CreateUserDto {
   @IsEmail()
@@ -25,6 +25,10 @@ export class CreateUserDto {
   role: UserRole;
 
   @IsOptional()
+  @IsEnum(AttendanceLevel)
+  attendanceLevel?: AttendanceLevel;
+
+  @IsOptional()
   @IsString()
   @MinLength(3)
   @MaxLength(30)
@@ -35,6 +39,11 @@ export class CreateUserDto {
   @IsString()
   @MaxLength(100)
   displayName?: string;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(120)
+  displayNameNepali?: string;
 
   @IsOptional()
   @IsString()

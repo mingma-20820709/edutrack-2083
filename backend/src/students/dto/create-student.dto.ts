@@ -42,6 +42,11 @@ export class CreateStudentDto {
   lastName: string;
 
   @IsOptional()
+  @IsString()
+  @MaxLength(120)
+  nameNepali?: string;
+
+  @IsOptional()
   @IsEnum(StudentGender)
   gender?: StudentGender;
 
@@ -53,6 +58,11 @@ export class CreateStudentDto {
   @IsString()
   @MaxLength(100)
   guardianName?: string;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(120)
+  guardianNameNepali?: string;
 
   @IsOptional()
   @IsString()
@@ -97,6 +107,11 @@ export class CreateStudentDto {
   @IsString()
   @MaxLength(250)
   temporaryAddress?: string;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(100)
+  livesWith?: string;
 
   @IsOptional()
   @IsString()

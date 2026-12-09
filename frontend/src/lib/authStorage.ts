@@ -65,7 +65,11 @@ export function getStoredUser(): User | null {
       user
       && typeof user === 'object'
       && 'role' in user
-      && ['admin', 'teacher', 'student', 'parent'].includes(String(user.role))
+      && [
+        'admin', 'academic_coordinator', 'eca_coordinator', 'academic_head',
+        'principal', 'exam_coordinator', 'quiz_club_coach', 'dance_coach',
+        'sports_coach', 'manager', 'teacher', 'student', 'parent',
+      ].includes(String(user.role))
     ) {
       return user as User;
     }

@@ -24,6 +24,7 @@ import { notifications } from '@mantine/notifications';
 import api from '../lib/api';
 import type { PaginatedResponse, SchoolClass, Student } from '../types';
 import { useAuth } from '../lib/useAuth';
+import { formatNepaliDateFromEnglish } from '../lib/calendarDates';
 
 interface AcademicYear {
   _id: string;
@@ -75,6 +76,7 @@ interface ParentProfile {
   parent: {
     _id: string;
     displayName?: string;
+    displayNameNepali?: string;
     username?: string;
     email?: string;
     phoneNumber?: string;
@@ -116,8 +118,10 @@ const emptyStudent = {
   firstName: '',
   middleName: '',
   lastName: '',
+  nameNepali: '',
   gender: '',
   dateOfBirth: '',
+  livesWith: '',
   address: '',
   bloodGroup: '',
   hobbies: '',
@@ -146,6 +150,7 @@ export function ParentProfilePage() {
   const [profileForm, setProfileForm] = useState({
     profileImage: '',
     displayName: '',
+    displayNameNepali: '',
     phoneNumber: '',
     occupation: '',
     employerName: '',
@@ -176,6 +181,7 @@ export function ParentProfilePage() {
     setProfileForm({
       profileImage: data.parent.profileImage || '',
       displayName: data.parent.displayName || '',
+      displayNameNepali: data.parent.displayNameNepali || '',
       phoneNumber: data.parent.phoneNumber || '',
       occupation: data.parent.occupation || '',
       employerName: data.parent.employerName || '',
@@ -401,6 +407,7 @@ export function ParentProfilePage() {
                 <Button component={Link} to={`/students/${child._id}`} variant="subtle" px={0} size="lg">
                   {child.firstName} {child.middleName ? `${child.middleName} ` : ''}{child.lastName}
                 </Button>
+                {child.nameNepali && <Text size="sm" c="dimmed">{child.nameNepali}</Text>}
                 <Text size="sm" c="dimmed">{child.admissionNumber} · {child.gender || 'Gender not set'} · {child.status}</Text>
                 <Text size="sm" mt="xs">
                   Current class: {child.currentClassId && typeof child.currentClassId === 'object' ? `${child.currentClassId.className} - ${child.currentClassId.section}` : 'Not assigned'}
@@ -499,9 +506,12 @@ export function ParentProfilePage() {
             <TextInput label="First name" required value={studentForm.firstName} onChange={(event) => setStudentForm({ ...studentForm, firstName: event.currentTarget.value })} />
             <TextInput label="Middle name" value={studentForm.middleName} onChange={(event) => setStudentForm({ ...studentForm, middleName: event.currentTarget.value })} />
             <TextInput label="Last name" required value={studentForm.lastName} onChange={(event) => setStudentForm({ ...studentForm, lastName: event.currentTarget.value })} />
+            <TextInput label="Student name in Nepali" value={studentForm.nameNepali} onChange={(event) => setStudentForm({ ...studentForm, nameNepali: event.currentTarget.value })} />
             <Select label="Gender" clearable value={studentForm.gender} onChange={(value) => setStudentForm({ ...studentForm, gender: value || '' })} data={[{ value: 'male', label: 'Male' }, { value: 'female', label: 'Female' }, { value: 'other', label: 'Other' }]} />
             <TextInput label="Date of birth" type="date" value={studentForm.dateOfBirth} onChange={(event) => setStudentForm({ ...studentForm, dateOfBirth: event.currentTarget.value })} />
+            {studentForm.dateOfBirth && <Text size="sm" c="dimmed">Nepali / BS: {formatNepaliDateFromEnglish(studentForm.dateOfBirth)}</Text>}
             <TextInput label="Address" value={studentForm.address} onChange={(event) => setStudentForm({ ...studentForm, address: event.currentTarget.value })} />
+            <TextInput label="Currently lives with" value={studentForm.livesWith} maxLength={100} onChange={(event) => setStudentForm({ ...studentForm, livesWith: event.currentTarget.value })} />
             <Select label="Blood group" clearable value={studentForm.bloodGroup || null} onChange={(value) => setStudentForm({ ...studentForm, bloodGroup: value || '' })} data={['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-']} />
             <TextInput label="Hobbies / interests" maxLength={500} value={studentForm.hobbies} onChange={(event) => setStudentForm({ ...studentForm, hobbies: event.currentTarget.value })} />
             <TextInput label="Physical health notes" maxLength={500} value={studentForm.physicalConditions} onChange={(event) => setStudentForm({ ...studentForm, physicalConditions: event.currentTarget.value })} />
@@ -533,6 +543,7 @@ export function ParentProfilePage() {
         <div className="form-grid">
           <TextInput label="Profile photo URL" placeholder="https://..." maxLength={500} value={profileForm.profileImage} onChange={(event) => setProfileForm({ ...profileForm, profileImage: event.currentTarget.value })} />
           <TextInput label="Parent / guardian name" required value={profileForm.displayName} onChange={(event) => setProfileForm({ ...profileForm, displayName: event.currentTarget.value })} />
+          <TextInput label="Parent / guardian name in Nepali" value={profileForm.displayNameNepali} onChange={(event) => setProfileForm({ ...profileForm, displayNameNepali: event.currentTarget.value })} />
           <TextInput label="Parent phone" value={profileForm.phoneNumber} onChange={(event) => setProfileForm({ ...profileForm, phoneNumber: event.currentTarget.value })} />
           <TextInput label="Occupation" value={profileForm.occupation} onChange={(event) => setProfileForm({ ...profileForm, occupation: event.currentTarget.value })} />
           <TextInput label="Employer / organization" value={profileForm.employerName} onChange={(event) => setProfileForm({ ...profileForm, employerName: event.currentTarget.value })} />

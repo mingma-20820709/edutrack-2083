@@ -1,4 +1,18 @@
-export type UserRole = 'admin' | 'academic_coordinator' | 'manager' | 'teacher' | 'student' | 'parent';
+export type UserRole =
+  | 'admin'
+  | 'academic_coordinator'
+  | 'eca_coordinator'
+  | 'academic_head'
+  | 'principal'
+  | 'exam_coordinator'
+  | 'quiz_club_coach'
+  | 'dance_coach'
+  | 'sports_coach'
+  | 'level_coordinator'
+  | 'manager'
+  | 'teacher'
+  | 'student'
+  | 'parent';
 
 export interface User {
   _id: string;
@@ -6,6 +20,7 @@ export interface User {
   email?: string;
   username?: string;
   displayName?: string;
+  displayNameNepali?: string;
   phoneNumber?: string;
   spouseName?: string;
   spousePhoneNumber?: string;
@@ -18,6 +33,7 @@ export interface User {
   spouseEmployerName?: string;
   spouseWorkplaceAddress?: string;
   role: UserRole;
+  attendanceLevel?: 'nursery_to_3' | 'grades_4_to_7' | 'grades_8_to_10';
   isActive: boolean;
   isEmailVerified?: boolean;
   mustChangePassword?: boolean;
@@ -31,9 +47,11 @@ export interface Student {
   firstName: string;
   middleName?: string;
   lastName: string;
+  nameNepali?: string;
   gender?: 'male' | 'female' | 'other';
   dateOfBirth?: string;
   guardianName?: string;
+  guardianNameNepali?: string;
   guardianPhone?: string;
   guardianEmail?: string;
   address?: string;
@@ -43,6 +61,7 @@ export interface Student {
   mentalHealthConditions?: string;
   permanentAddress?: string;
   temporaryAddress?: string;
+  livesWith?: string;
   currentClassId?: { _id: string; className: string; section: string; academicYear?: string } | string | null;
   rollNumber?: number;
   status: 'active' | 'inactive' | 'transferred' | 'graduated';

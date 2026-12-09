@@ -31,7 +31,7 @@ import { UserRole } from '../users/schemas/user.schema.js';
 @ApiBearerAuth()
 @Controller('students')
 @UseGuards(JwtAuthGuard, RolesGuard)
-@Roles(UserRole.ADMIN, UserRole.TEACHER)
+@Roles(UserRole.ADMIN, UserRole.TEACHER, UserRole.ACADEMIC_HEAD, UserRole.PRINCIPAL)
 export class StudentsController {
   constructor(
     private readonly studentsService: StudentsService,

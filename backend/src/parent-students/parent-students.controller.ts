@@ -13,7 +13,7 @@ import { QueryParentsDto } from './dto/query-parents.dto.js';
 @ApiBearerAuth()
 @Controller('parent-students')
 @UseGuards(JwtAuthGuard, RolesGuard)
-@Roles(UserRole.ADMIN, UserRole.TEACHER)
+@Roles(UserRole.ADMIN, UserRole.TEACHER, UserRole.ACADEMIC_HEAD, UserRole.PRINCIPAL)
 export class ParentStudentsController {
   constructor(private readonly parentService: ParentStudentsService) {}
 
@@ -23,7 +23,7 @@ export class ParentStudentsController {
   }
 
   @Get('parent/:parentId/profile')
-  @Roles(UserRole.ADMIN, UserRole.TEACHER)
+  @Roles(UserRole.ADMIN, UserRole.TEACHER, UserRole.ACADEMIC_HEAD, UserRole.PRINCIPAL)
   getProfile(@Param('parentId') parentId: string) {
     return this.parentService.getProfile(parentId);
   }

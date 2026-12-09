@@ -11,7 +11,7 @@ import { StudentHistoryService } from './student-history.service.js';
 @ApiBearerAuth()
 @Controller('student-history')
 @UseGuards(JwtAuthGuard, RolesGuard)
-@Roles(UserRole.ADMIN, UserRole.TEACHER)
+@Roles(UserRole.ADMIN, UserRole.TEACHER, UserRole.ACADEMIC_HEAD, UserRole.PRINCIPAL)
 export class StudentHistoryController {
   constructor(private readonly historyService: StudentHistoryService) {}
 

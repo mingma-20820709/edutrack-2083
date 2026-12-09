@@ -122,11 +122,13 @@ async create(dto: CreateStudentDto) {
       firstName: dto.firstName.trim(),
       middleName: dto.middleName?.trim() ?? '',
       lastName: dto.lastName.trim(),
+      nameNepali: dto.nameNepali?.trim(),
       gender: dto.gender,
       dateOfBirth: dto.dateOfBirth
         ? new Date(dto.dateOfBirth)
         : undefined,
       guardianName: dto.guardianName,
+      guardianNameNepali: dto.guardianNameNepali?.trim(),
       guardianPhone: dto.guardianPhone,
       guardianEmail: dto.guardianEmail?.trim().toLowerCase(),
       address: dto.address,
@@ -136,6 +138,7 @@ async create(dto: CreateStudentDto) {
       mentalHealthConditions: dto.mentalHealthConditions?.trim(),
       permanentAddress: dto.permanentAddress?.trim(),
       temporaryAddress: dto.temporaryAddress?.trim(),
+      livesWith: dto.livesWith?.trim(),
       admissionDate: dto.admissionDate
         ? new Date(dto.admissionDate)
         : new Date(),
@@ -218,6 +221,7 @@ async create(dto: CreateStudentDto) {
           email: guardianEmail,
           phoneNumber: guardianPhone,
           displayName: dto.guardianName,
+          displayNameNepali: dto.guardianNameNepali,
           occupation: dto.parentOccupation,
           employerName: dto.parentEmployerName,
           workplaceAddress: dto.parentWorkplaceAddress,
@@ -469,7 +473,7 @@ async getRosterReport() {
     .find({ academicYearId: { $in: yearIds }, classId: { $in: classIds } })
     .populate<{ studentId: (Student & { _id: Types.ObjectId }) | null }>(
       'studentId',
-      'admissionNumber firstName middleName lastName gender dateOfBirth status bloodGroup hobbies physicalConditions mentalHealthConditions address permanentAddress temporaryAddress guardianName guardianPhone guardianEmail',
+      'admissionNumber firstName middleName lastName nameNepali gender dateOfBirth status bloodGroup hobbies physicalConditions mentalHealthConditions address permanentAddress temporaryAddress guardianName guardianNameNepali guardianPhone guardianEmail livesWith',
     )
     .populate<{ classId: SchoolClass | null }>('classId', 'className section academicYear')
     .populate<{ academicYearId: AcademicYear | null }>('academicYearId', 'name')
@@ -517,7 +521,7 @@ async getRosterReport() {
         .find({ studentId: { $in: studentIds }, isActive: true })
         .populate<{ parentUserId: User | null }>(
           'parentUserId',
-          'displayName username email phoneNumber spouseName spousePhoneNumber occupation employerName workplaceAddress permanentAddress temporaryAddress spouseOccupation spouseEmployerName spouseWorkplaceAddress',
+          'displayName displayNameNepali username email phoneNumber spouseName spousePhoneNumber occupation employerName workplaceAddress permanentAddress temporaryAddress spouseOccupation spouseEmployerName spouseWorkplaceAddress',
         )
         .lean()
     : [];
@@ -591,7 +595,7 @@ async findOne(id: string) {
       studentId: new Types.ObjectId(id),
       isActive: true,
     })
-    .populate('parentUserId', 'displayName username email phoneNumber spouseName spousePhoneNumber occupation employerName workplaceAddress permanentAddress temporaryAddress spouseOccupation spouseEmployerName spouseWorkplaceAddress profileImage role isActive')
+    .populate('parentUserId', 'displayName displayNameNepali username email phoneNumber spouseName spousePhoneNumber occupation employerName workplaceAddress permanentAddress temporaryAddress spouseOccupation spouseEmployerName spouseWorkplaceAddress profileImage role isActive')
     .lean();
 
   const parentIds = parentLinks.map((link) => {
@@ -729,6 +733,10 @@ async findOne(id: string) {
       student.lastName = dto.lastName.trim();
     }
 
+    if (dto.nameNepali !== undefined) {
+      student.nameNepali = dto.nameNepali.trim() || undefined;
+    }
+
     if (dto.gender !== undefined) {
       student.gender = dto.gender;
     }
@@ -739,6 +747,10 @@ async findOne(id: string) {
 
     if (dto.guardianName !== undefined) {
       student.guardianName = dto.guardianName.trim();
+    }
+
+    if (dto.guardianNameNepali !== undefined) {
+      student.guardianNameNepali = dto.guardianNameNepali.trim() || undefined;
     }
 
     if (dto.guardianPhone !== undefined) {
@@ -777,6 +789,10 @@ async findOne(id: string) {
 
     if (dto.temporaryAddress !== undefined) {
       student.temporaryAddress = dto.temporaryAddress.trim() || undefined;
+    }
+
+    if (dto.livesWith !== undefined) {
+      student.livesWith = dto.livesWith.trim() || undefined;
     }
 
     if (dto.rollNumber !== undefined) {

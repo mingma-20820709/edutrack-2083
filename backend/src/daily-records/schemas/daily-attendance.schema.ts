@@ -1,6 +1,7 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
 import { Types } from 'mongoose';
 import type { HydratedDocument } from 'mongoose';
+import { skipSchoolTenant } from '../../schools/school-tenant.plugin.js';
 
 export enum AttendanceStatus {
   PRESENT = 'present',
@@ -23,6 +24,7 @@ export class DailyAttendanceEntry {
 
 export const DailyAttendanceEntrySchema =
   SchemaFactory.createForClass(DailyAttendanceEntry);
+skipSchoolTenant(DailyAttendanceEntrySchema);
 
 @Schema({ timestamps: true, collection: 'dailyattendances' })
 export class DailyAttendance {

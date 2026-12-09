@@ -49,4 +49,8 @@ export class MonthlyAttendanceQueryDto {
 
   @IsDateString()
   to: string;
+
+  @IsOptional()
+  @IsDateString()
+  yearFrom?: string;
 }

@@ -10,7 +10,7 @@ import {
   Matches,
 } from 'class-validator';
 
-import { UserRole } from '../schemas/user.schema.js';
+import { AttendanceLevel, UserRole } from '../schemas/user.schema.js';
 
 export class UpdateUserDto {
   @IsOptional()
@@ -20,6 +20,10 @@ export class UpdateUserDto {
   @IsOptional()
   @IsEnum(UserRole)
   role?: UserRole;
+
+  @IsOptional()
+  @IsEnum(AttendanceLevel)
+  attendanceLevel?: AttendanceLevel;
 
   @IsOptional()
   @IsString()
@@ -32,6 +36,11 @@ export class UpdateUserDto {
   @IsString()
   @MaxLength(100)
   displayName?: string;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(120)
+  displayNameNepali?: string;
 
   @IsOptional()
   @IsString()

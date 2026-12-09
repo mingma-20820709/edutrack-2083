@@ -4,6 +4,7 @@ import { Avatar, Badge, Button, Card, Divider, Group, Modal, NumberInput, Select
 import { IconArrowLeft } from '@tabler/icons-react';
 import { notifications } from '@mantine/notifications';
 import api from '../lib/api';
+import { formatDualCalendarDate, formatNepaliDateFromEnglish } from '../lib/calendarDates';
 import type { Student } from '../types';
 import type { PaginatedResponse, User } from '../types';
 import { useAuth } from '../lib/useAuth';
@@ -27,6 +28,7 @@ interface StudentParentLink {
   parentUserId: {
     _id: string;
     displayName?: string;
+    displayNameNepali?: string;
     username?: string;
     email?: string;
     phoneNumber?: string;
@@ -122,6 +124,10 @@ export function StudentProfilePage() {
     hobbies: '',
     physicalConditions: '',
     mentalHealthConditions: '',
+    nameNepali: '',
+    gender: '',
+    dateOfBirth: '',
+    livesWith: '',
   });
   const [parentId, setParentId] = useState<string | null>(null);
   const [relationship, setRelationship] = useState<string | null>('guardian');
@@ -186,6 +192,10 @@ export function StudentProfilePage() {
       hobbies: student.hobbies || '',
       physicalConditions: student.physicalConditions || '',
       mentalHealthConditions: student.mentalHealthConditions || '',
+      nameNepali: student.nameNepali || '',
+      gender: student.gender || '',
+      dateOfBirth: student.dateOfBirth ? new Date(student.dateOfBirth).toISOString().slice(0, 10) : '',
+      livesWith: student.livesWith || '',
     });
     setEditModalOpen(true);
   };
@@ -196,6 +206,8 @@ export function StudentProfilePage() {
       const { data } = await api.patch<StudentProfile>(`/students/${studentId}`, {
         ...detailsForm,
         rollNumber: detailsForm.rollNumber || undefined,
+        gender: detailsForm.gender || undefined,
+        dateOfBirth: detailsForm.dateOfBirth || undefined,
         bloodGroup: detailsForm.bloodGroup || null,
       });
       setStudent(data);
@@ -225,6 +237,7 @@ export function StudentProfilePage() {
           <div>
             <Text c="dimmed" size="sm">Student profile · {student.admissionNumber}</Text>
             <Title order={2}>{student.firstName} {student.middleName ? `${student.middleName} ` : ''}{student.lastName}</Title>
+            {student.nameNepali && <Text>{student.nameNepali}</Text>}
             <Text c="dimmed">{className}</Text>
           </div>
         </Group>
@@ -253,17 +266,18 @@ export function StudentProfilePage() {
           <Table>
             <Table.Tbody>
               <Table.Tr><Table.Th>Gender</Table.Th><Table.Td tt="capitalize">{student.gender || 'Not recorded'}</Table.Td></Table.Tr>
-              <Table.Tr><Table.Th>Date of birth</Table.Th><Table.Td>{student.dateOfBirth ? new Date(student.dateOfBirth).toLocaleDateString() : 'Not recorded'}</Table.Td></Table.Tr>
+              <Table.Tr><Table.Th>Date of birth</Table.Th><Table.Td>{formatDualCalendarDate(student.dateOfBirth)}</Table.Td></Table.Tr>
               <Table.Tr><Table.Th>Admission date</Table.Th><Table.Td>{student.admissionDate ? new Date(student.admissionDate).toLocaleDateString() : 'Not recorded'}</Table.Td></Table.Tr>
               <Table.Tr><Table.Th>Current class / section / roll</Table.Th><Table.Td>{className} · Roll {student.rollNumber ?? 'Not recorded'}</Table.Td></Table.Tr>
               <Table.Tr><Table.Th>Address</Table.Th><Table.Td>{student.address || 'Not recorded'}</Table.Td></Table.Tr>
               <Table.Tr><Table.Th>Permanent address</Table.Th><Table.Td>{student.permanentAddress || 'Not recorded'}</Table.Td></Table.Tr>
               <Table.Tr><Table.Th>Temporary address</Table.Th><Table.Td>{student.temporaryAddress || 'Not recorded'}</Table.Td></Table.Tr>
+              <Table.Tr><Table.Th>Currently lives with</Table.Th><Table.Td>{student.livesWith || 'Not recorded'}</Table.Td></Table.Tr>
               <Table.Tr><Table.Th>Blood group</Table.Th><Table.Td>{student.bloodGroup || 'Not recorded'}</Table.Td></Table.Tr>
               <Table.Tr><Table.Th>Hobbies / interests</Table.Th><Table.Td>{student.hobbies || 'Not recorded'}</Table.Td></Table.Tr>
               <Table.Tr><Table.Th>Physical health notes</Table.Th><Table.Td>{student.physicalConditions || 'Not recorded'}</Table.Td></Table.Tr>
               <Table.Tr><Table.Th>Mental health notes</Table.Th><Table.Td>{student.mentalHealthConditions || 'Not recorded'}</Table.Td></Table.Tr>
-              <Table.Tr><Table.Th>Guardian record</Table.Th><Table.Td>{student.guardianName || 'Not recorded'}{student.guardianPhone ? ` · ${student.guardianPhone}` : ''}{student.guardianEmail ? ` · ${student.guardianEmail}` : ''}</Table.Td></Table.Tr>
+              <Table.Tr><Table.Th>Guardian record</Table.Th><Table.Td>{student.guardianName || 'Not recorded'}{student.guardianNameNepali ? ` · ${student.guardianNameNepali}` : ''}{student.guardianPhone ? ` · ${student.guardianPhone}` : ''}{student.guardianEmail ? ` · ${student.guardianEmail}` : ''}</Table.Td></Table.Tr>
             </Table.Tbody>
           </Table>
         </Tabs.Panel>
@@ -289,6 +303,7 @@ export function StudentProfilePage() {
                     <Button component={Link} to={`/parents/${link.parentUserId._id}`} variant="subtle" px={0} size="lg">
                       {link.parentUserId.displayName || link.parentUserId.username || 'Parent / relative'}
                     </Button>
+                    {link.parentUserId.displayNameNepali && <Text size="sm" c="dimmed">{link.parentUserId.displayNameNepali}</Text>}
                     <Group gap="xs">
                       <Badge variant="light" color="violet" tt="capitalize">{link.relationship.replaceAll('_', ' ')}</Badge>
                       {link.isPrimaryContact && <Badge variant="light" color="teal">Primary contact</Badge>}
@@ -441,6 +456,11 @@ export function StudentProfilePage() {
         </Group>
       </Modal>
       <Modal opened={editModalOpen} onClose={() => setEditModalOpen(false)} title="Edit student details" centered size="lg">
+        <TextInput label="Name in Nepali" value={detailsForm.nameNepali} onChange={(event) => setDetailsForm({ ...detailsForm, nameNepali: event.currentTarget.value })} />
+        <Select label="Gender" mt="md" clearable value={detailsForm.gender || null} onChange={(value) => setDetailsForm({ ...detailsForm, gender: value || '' })} data={[{ value: 'male', label: 'Male' }, { value: 'female', label: 'Female' }, { value: 'other', label: 'Other' }]} />
+        <TextInput label="Date of birth (English / AD)" type="date" mt="md" value={detailsForm.dateOfBirth} onChange={(event) => setDetailsForm({ ...detailsForm, dateOfBirth: event.currentTarget.value })} />
+        {detailsForm.dateOfBirth && <Text size="sm" c="dimmed" mt={4}>Nepali / BS: {formatNepaliDateFromEnglish(detailsForm.dateOfBirth)}</Text>}
+        <TextInput label="Currently lives with" mt="md" maxLength={100} value={detailsForm.livesWith} onChange={(event) => setDetailsForm({ ...detailsForm, livesWith: event.currentTarget.value })} />
         <TextInput label="Profile photo URL" placeholder="https://..." maxLength={500} value={detailsForm.profileImage} onChange={(event) => setDetailsForm({ ...detailsForm, profileImage: event.currentTarget.value })} />
         <NumberInput label="Current roll number" min={1} value={detailsForm.rollNumber || ''} onChange={(value) => setDetailsForm({ ...detailsForm, rollNumber: Number(value) || 0 })} />
         <Select label="Blood group" clearable value={detailsForm.bloodGroup || null} onChange={(value) => setDetailsForm({ ...detailsForm, bloodGroup: value || '' })}

@@ -1,14 +1,23 @@
 import { useEffect, useMemo, useState } from 'react';
+import NepaliDate from 'nepali-date-converter';
 import {
   Alert,
+  Avatar,
   Badge,
+  Button,
   Card,
+  Divider,
+  Drawer,
   Group,
+  Loader,
   Select,
   SimpleGrid,
+  Stack,
   Table,
   Text,
   Title,
+  TextInput,
+  UnstyledButton,
 } from '@mantine/core';
 import { notifications } from '@mantine/notifications';
 import api from '../lib/api';
@@ -27,6 +36,7 @@ interface SchoolClass {
   className: string;
   section: string;
   academicYear: string;
+  classTeacherId?: Reference | string | null;
 }
 
 interface Reference {
@@ -75,6 +85,50 @@ interface ScheduleBreak {
   endTime: string;
 }
 
+interface TeacherDetail {
+  _id: string;
+  firstName: string;
+  middleName?: string;
+  lastName: string;
+  employeeId: string;
+  gender?: 'female' | 'male' | 'other';
+  birthplace?: string;
+  permanentAddress?: string;
+  dateOfBirth?: string;
+  phone?: string;
+  address?: string;
+  qualification?: string;
+  joiningDate?: string;
+  isActive: boolean;
+  userId: {
+    _id: string;
+    displayName?: string;
+    username?: string;
+    email?: string;
+    phoneNumber?: string;
+    occupation?: string;
+    employerName?: string;
+    workplaceAddress?: string;
+    permanentAddress?: string;
+    temporaryAddress?: string;
+    profileImage?: string;
+  };
+  assignments: Array<{
+    _id: string;
+    classId: { className: string; section: string; academicYear: string } | string;
+    subjectId: { name: string; code: string } | string;
+    academicYearId: { name: string } | string;
+  }>;
+  periods: Array<{
+    sessionType: SessionType;
+    dayOfWeek: TimetableDay;
+    period: { periodNumber: number; startTime: string; endTime: string } | string;
+    subject: { name: string; code: string } | string;
+    class: { className: string; section: string; academicYear: string } | string;
+    academicYear: { name: string } | string;
+  }>;
+}
+
 const days: Array<{ value: TimetableDay; label: string }> = [
   { value: 'sunday', label: 'Sunday' },
   { value: 'monday', label: 'Monday' },
@@ -112,6 +166,33 @@ function classLabel(reference: SchoolClass | string) {
     : `${reference.className} · ${reference.section}`;
 }
 
+function classTeacherName(reference: Reference | string | null | undefined) {
+  if (!reference || typeof reference === 'string') return 'Not assigned';
+  return reference.displayName || reference.username || 'Not assigned';
+}
+
+function dualCalendarDate(value?: string) {
+  if (!value) return 'Not recorded';
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return 'Not recorded';
+  const englishDate = new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC' }).format(date);
+  try {
+    const localCalendarDate = new Date(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate(), 12);
+    const nepaliDate = new NepaliDate(localCalendarDate).format('YYYY-MM-DD');
+    return `${nepaliDate} BS · ${englishDate} AD`;
+  } catch {
+    return `Nepali date unavailable · ${englishDate} AD`;
+  }
+}
+
+function nepaliDateFromEnglish(value: string) {
+  try {
+    return new NepaliDate(new Date(`${value}T12:00:00`)).format('YYYY-MM-DD');
+  } catch {
+    return 'Outside supported Nepali date range';
+  }
+}
+
 export function MasterTimetablePage() {
   const [years, setYears] = useState<AcademicYear[]>([]);
   const [selectedYearId, setSelectedYearId] = useState('');
@@ -126,6 +207,14 @@ export function MasterTimetablePage() {
   const [timetables, setTimetables] = useState<TimetableRecord[]>([]);
   const [loadingYears, setLoadingYears] = useState(true);
   const [loadedScheduleKey, setLoadedScheduleKey] = useState('');
+  const [selectedTeacherId, setSelectedTeacherId] = useState<string | null>(null);
+  const [teacherDetail, setTeacherDetail] = useState<TeacherDetail | null>(null);
+  const [loadingTeacher, setLoadingTeacher] = useState(false);
+  const [editingTeacherDetails, setEditingTeacherDetails] = useState(false);
+  const [savingTeacherDetails, setSavingTeacherDetails] = useState(false);
+  const [teacherProfileForm, setTeacherProfileForm] = useState({
+    gender: '', birthplace: '', permanentAddress: '', dateOfBirth: '',
+  });
 
   const selectedYear = years.find((year) => year._id === selectedYearId);
   const scheduleKey = `${selectedYearId}:${sessionType}:${dayOfWeek}`;
@@ -134,6 +223,17 @@ export function MasterTimetablePage() {
     () => new Map(timetables.map((timetable) => [idOf(timetable.classId), timetable])),
     [timetables],
   );
+  const teacherProfileByUserId = useMemo(() => {
+    const profiles = new Map<string, string>();
+    for (const timetable of timetables) {
+      for (const entry of timetable.entries) {
+        if (typeof entry.teacherId === 'string') continue;
+        const userId = idOf(entry.teacherId.userId);
+        if (userId) profiles.set(userId, entry.teacherId._id);
+      }
+    }
+    return profiles;
+  }, [timetables]);
   const sortedClasses = useMemo(
     () => [...classes].sort((a, b) => a.className.localeCompare(b.className, undefined, { numeric: true })
       || a.section.localeCompare(b.section)),
@@ -252,6 +352,81 @@ export function MasterTimetablePage() {
     };
   }, [dayOfWeek, scheduleKey, selectedYear, selectedYearId, sessionType]);
 
+  useEffect(() => {
+    if (!selectedTeacherId) {
+      setTeacherDetail(null);
+      return;
+    }
+    let active = true;
+    setLoadingTeacher(true);
+    void api.get<TeacherDetail>(`/academic-management/teachers/${selectedTeacherId}`)
+      .then(({ data }) => {
+        if (active) {
+          setTeacherDetail(data);
+          setEditingTeacherDetails(false);
+          setTeacherProfileForm({
+            gender: data.gender || '',
+            birthplace: data.birthplace || '',
+            permanentAddress: data.permanentAddress || '',
+            dateOfBirth: data.dateOfBirth ? new Date(data.dateOfBirth).toISOString().slice(0, 10) : '',
+          });
+        }
+      })
+      .catch((error: unknown) => {
+        if (active) notifications.show({
+          title: 'Could not load teacher details',
+          message: error instanceof Error ? error.message : 'Unknown error',
+          color: 'red',
+        });
+      })
+      .finally(() => {
+        if (active) setLoadingTeacher(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [selectedTeacherId]);
+
+  const teacherNameButton = (teacher: Reference | string, profileId = idOf(teacher)) => (
+    <UnstyledButton
+      type="button"
+      onClick={() => profileId && setSelectedTeacherId(profileId)}
+      disabled={!profileId}
+      style={{ color: 'var(--mantine-color-blue-7)', textAlign: 'left' }}
+      aria-label={`View ${teacherName(teacher)} details`}
+    >
+      <Text size="sm" c="blue.7" td="underline">{teacherName(teacher)}</Text>
+    </UnstyledButton>
+  );
+
+  const saveTeacherDetails = async () => {
+    if (!teacherDetail) return;
+    setSavingTeacherDetails(true);
+    try {
+      const payload = {
+        ...teacherProfileForm,
+        gender: teacherProfileForm.gender || undefined,
+        dateOfBirth: teacherProfileForm.dateOfBirth || undefined,
+      };
+      await api.patch(
+        `/academic-management/teachers/${teacherDetail._id}`,
+        payload,
+      );
+      const { data } = await api.get<TeacherDetail>(`/academic-management/teachers/${teacherDetail._id}`);
+      setTeacherDetail(data);
+      setEditingTeacherDetails(false);
+      notifications.show({ title: 'Teacher profile updated', message: 'Teacher personal details were saved.', color: 'teal' });
+    } catch (error: unknown) {
+      notifications.show({
+        title: 'Could not update teacher details',
+        message: error instanceof Error ? error.message : 'Unknown error',
+        color: 'red',
+      });
+    } finally {
+      setSavingTeacherDetails(false);
+    }
+  };
+
   return (
     <div className="page">
       <div className="page-heading">
@@ -359,7 +534,18 @@ export function MasterTimetablePage() {
                 const configuredCount = periodCountByClass.get(schoolClass.className) ?? defaultCount;
                 return (
                   <Table.Tr key={schoolClass._id}>
-                    <Table.Td fw={700}>{classLabel(schoolClass)}</Table.Td>
+                    <Table.Td>
+                      <Text fw={700}>{classLabel(schoolClass)}</Text>
+                      <Group gap={4} wrap="nowrap">
+                        <Text size="xs" c="dimmed">Class teacher:</Text>
+                        {schoolClass.classTeacherId && typeof schoolClass.classTeacherId !== 'string'
+                          ? teacherNameButton(
+                            schoolClass.classTeacherId,
+                            teacherProfileByUserId.get(schoolClass.classTeacherId._id) || '',
+                          )
+                          : <Text size="xs" c="dimmed">{classTeacherName(schoolClass.classTeacherId)}</Text>}
+                      </Group>
+                    </Table.Td>
                     {timelineColumns.map((column) => {
                       if (column.kind === 'break') {
                         return (
@@ -378,7 +564,7 @@ export function MasterTimetablePage() {
                           {entry ? (
                             <>
                               <Text fw={600}>{subjectName(entry.subjectId)}</Text>
-                              <Text size="sm" c="dimmed">{teacherName(entry.teacherId)}</Text>
+                              {teacherNameButton(entry.teacherId)}
                             </>
                           ) : (
                             <Text size="sm" c="dimmed">
@@ -404,6 +590,128 @@ export function MasterTimetablePage() {
           </Table>
         </Table.ScrollContainer>
       </Card>
+      <Drawer
+        opened={Boolean(selectedTeacherId)}
+        onClose={() => setSelectedTeacherId(null)}
+        position="right"
+        size="md"
+        title="Teacher details"
+        classNames={{ content: 'teacher-details-drawer', header: 'teacher-details-drawer-header', body: 'teacher-details-drawer-body' }}
+      >
+        {loadingTeacher && <Group justify="center" py="xl"><Loader /></Group>}
+        {!loadingTeacher && teacherDetail && (
+          <Stack gap="md">
+            <Group wrap="nowrap" align="center">
+              <Avatar src={teacherDetail.userId.profileImage} size={64} radius="xl">
+                {teacherDetail.firstName?.[0]}{teacherDetail.lastName?.[0]}
+              </Avatar>
+              <div>
+                <Text fw={700} size="lg">
+                  {teacherDetail.userId.displayName || `${teacherDetail.firstName} ${teacherDetail.lastName}`}
+                </Text>
+                <Text c="dimmed" size="sm">Employee ID: {teacherDetail.employeeId}</Text>
+                <Badge mt={4} color={teacherDetail.isActive ? 'teal' : 'gray'}>
+                  {teacherDetail.isActive ? 'Active' : 'Inactive'}
+                </Badge>
+              </div>
+            </Group>
+            <Divider />
+            <Stack gap="xs">
+              <Group justify="space-between">
+                <Text fw={600}>Contact and profile</Text>
+                <Button size="compact-xs" variant="light" onClick={() => setEditingTeacherDetails((value) => !value)}>
+                  {editingTeacherDetails ? 'Cancel edit' : 'Edit personal details'}
+                </Button>
+              </Group>
+              <Text size="sm">Email: {teacherDetail.userId.email || 'Not provided'}</Text>
+              <Text size="sm">Phone: {teacherDetail.phone || teacherDetail.userId.phoneNumber || 'Not provided'}</Text>
+              <Text size="sm">Username: {teacherDetail.userId.username || 'Not provided'}</Text>
+              <Text size="sm">Gender: {teacherDetail.gender ? teacherDetail.gender[0].toUpperCase() + teacherDetail.gender.slice(1) : 'Not recorded'}</Text>
+              <Text size="sm">Birthplace: {teacherDetail.birthplace || 'Not recorded'}</Text>
+              <Text size="sm">Date of birth: {dualCalendarDate(teacherDetail.dateOfBirth)}</Text>
+              <Text size="sm">Qualification: {teacherDetail.qualification || 'Not provided'}</Text>
+              <Text size="sm">Joined: {teacherDetail.joiningDate ? new Date(teacherDetail.joiningDate).toLocaleDateString() : 'Not recorded'}</Text>
+              <Text size="sm">Occupation: {teacherDetail.userId.occupation || 'Not provided'}</Text>
+              <Text size="sm">Employer: {teacherDetail.userId.employerName || 'Not provided'}</Text>
+              <Text size="sm">Workplace: {teacherDetail.address || teacherDetail.userId.workplaceAddress || 'Not provided'}</Text>
+              <Text size="sm">Permanent address: {teacherDetail.permanentAddress || teacherDetail.userId.permanentAddress || 'Not provided'}</Text>
+              <Text size="sm">Temporary address: {teacherDetail.userId.temporaryAddress || 'Not provided'}</Text>
+            </Stack>
+            {editingTeacherDetails && (
+              <Stack gap="sm">
+                <Select
+                  label="Gender"
+                  clearable
+                  value={teacherProfileForm.gender || null}
+                  onChange={(gender) => setTeacherProfileForm({ ...teacherProfileForm, gender: gender || '' })}
+                  data={[{ value: 'female', label: 'Female' }, { value: 'male', label: 'Male' }, { value: 'other', label: 'Other' }]}
+                />
+                <TextInput label="Birthplace" value={teacherProfileForm.birthplace} onChange={(event) => setTeacherProfileForm({ ...teacherProfileForm, birthplace: event.currentTarget.value })} />
+                <TextInput label="Permanent address" value={teacherProfileForm.permanentAddress} onChange={(event) => setTeacherProfileForm({ ...teacherProfileForm, permanentAddress: event.currentTarget.value })} />
+                <TextInput
+                  label="Date of birth (English / AD)"
+                  type="date"
+                  value={teacherProfileForm.dateOfBirth}
+                  onChange={(event) => setTeacherProfileForm({ ...teacherProfileForm, dateOfBirth: event.currentTarget.value })}
+                />
+                {teacherProfileForm.dateOfBirth && (
+                  <Text size="sm" c="dimmed">
+                    Nepali / BS: {nepaliDateFromEnglish(teacherProfileForm.dateOfBirth)}
+                  </Text>
+                )}
+                <Button onClick={() => void saveTeacherDetails()} loading={savingTeacherDetails}>Save personal details</Button>
+              </Stack>
+            )}
+            <Divider />
+            <Stack gap="xs">
+              <Text fw={600}>Published timetable periods</Text>
+              {teacherDetail.periods.length ? teacherDetail.periods.map((item, index) => {
+                const period = typeof item.period === 'string' ? null : item.period;
+                const subject = typeof item.subject === 'string' ? null : item.subject;
+                const schoolClass = typeof item.class === 'string' ? null : item.class;
+                const year = typeof item.academicYear === 'string' ? '' : item.academicYear.name;
+                return (
+                  <Card key={`${item.dayOfWeek}:${period?.periodNumber || index}:${schoolClass?.className || ''}`} className="teacher-assignment-card" withBorder padding="sm" radius="md">
+                    <Text size="sm" fw={600}>
+                      {item.dayOfWeek[0].toUpperCase() + item.dayOfWeek.slice(1)} · {sessions.find((session) => session.value === item.sessionType)?.label} · Period {period?.periodNumber ?? '—'}
+                    </Text>
+                    <Text size="xs" c="dimmed">
+                      {subject?.name || 'Subject'} · {schoolClass
+                        ? `${schoolClass.className} ${schoolClass.section}`
+                        : 'Class section'} · {year || schoolClass?.academicYear || 'Academic year'}
+                    </Text>
+                    {period && <Text size="xs" c="dimmed">{period.startTime}–{period.endTime}</Text>}
+                  </Card>
+                );
+              }) : <Text size="sm" c="dimmed">No published timetable periods found.</Text>}
+            </Stack>
+            <Divider />
+            <Stack gap="xs">
+              <Text fw={600}>Teaching assignments</Text>
+              {teacherDetail.assignments.length ? teacherDetail.assignments.map((assignment) => {
+                const schoolClass = typeof assignment.classId === 'string' ? null : assignment.classId;
+                const subject = typeof assignment.subjectId === 'string' ? null : assignment.subjectId;
+                const year = typeof assignment.academicYearId === 'string'
+                  ? ''
+                  : assignment.academicYearId.name;
+                return (
+                  <Card key={assignment._id} className="teacher-assignment-card" withBorder padding="sm" radius="md">
+                    <Text size="sm" fw={600}>
+                      {subject?.name || 'Subject'} · {schoolClass
+                        ? `${schoolClass.className} ${schoolClass.section}`
+                        : 'Class section'}
+                    </Text>
+                    <Text size="xs" c="dimmed">
+                      {year || schoolClass?.academicYear || 'Academic year'}
+                      {subject?.code ? ` · ${subject.code}` : ''}
+                    </Text>
+                  </Card>
+                );
+              }) : <Text size="sm" c="dimmed">No active teaching allocations.</Text>}
+            </Stack>
+          </Stack>
+        )}
+      </Drawer>
     </div>
   );
 }

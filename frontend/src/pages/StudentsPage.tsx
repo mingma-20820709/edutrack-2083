@@ -23,14 +23,20 @@ import { notifications } from '@mantine/notifications';
 import api from '../lib/api';
 import type { PaginatedResponse, SchoolClass, Student } from '../types';
 import { useAuth } from '../lib/useAuth';
+import { formatNepaliDateFromEnglish } from '../lib/calendarDates';
 
 const emptyForm = {
   admissionNumber: '',
   firstName: '',
   middleName: '',
   lastName: '',
+  nameNepali: '',
   gender: '',
+  dateOfBirth: '',
+  livesWith: '',
+  address: '',
   guardianName: '',
+  guardianNameNepali: '',
   guardianPhone: '',
   guardianEmail: '',
   bloodGroup: '',
@@ -122,6 +128,7 @@ export function StudentsPage() {
       const { data } = await api.post('/students', {
         ...form,
         gender: form.gender || undefined,
+        dateOfBirth: form.dateOfBirth || undefined,
         bloodGroup: form.bloodGroup || undefined,
       });
       notifications.show({
@@ -342,6 +349,7 @@ export function StudentsPage() {
                         <Button component={Link} to={`/students/${student._id}`} variant="subtle" size="compact-sm" px={0}>
                           {student.firstName} {student.middleName ? `${student.middleName} ` : ''}{student.lastName}
                         </Button>
+                        {student.nameNepali && <Text size="xs" c="dimmed">{student.nameNepali}</Text>}
                         <Text size="xs" c="dimmed" tt="capitalize">{student.gender || 'Gender not set'}</Text>
                       </div>
                     </Group>
@@ -403,6 +411,7 @@ export function StudentsPage() {
               <Button component={Link} to={`/students/${student._id}`} variant="subtle" px={0} size="md" fw={700} mt="md">
                 {student.firstName} {student.middleName ? `${student.middleName} ` : ''}{student.lastName}
               </Button>
+              {student.nameNepali && <Text size="sm" c="dimmed">{student.nameNepali}</Text>}
               <Text size="sm" c="dimmed" lineClamp={1}>
                 Admission no. {student.admissionNumber}{student.gender ? ` · ${student.gender}` : ''}
               </Text>
@@ -452,8 +461,12 @@ export function StudentsPage() {
           <TextInput label="First name" required value={form.firstName} onChange={(event) => setForm({ ...form, firstName: event.currentTarget.value })} />
           <TextInput label="Middle name" value={form.middleName} onChange={(event) => setForm({ ...form, middleName: event.currentTarget.value })} />
           <TextInput label="Last name" required value={form.lastName} onChange={(event) => setForm({ ...form, lastName: event.currentTarget.value })} />
+          <TextInput label="Student name in Nepali" value={form.nameNepali} onChange={(event) => setForm({ ...form, nameNepali: event.currentTarget.value })} />
           <Select label="Gender" clearable value={form.gender} onChange={(value) => setForm({ ...form, gender: value || '' })} data={[{ value: 'male', label: 'Male' }, { value: 'female', label: 'Female' }, { value: 'other', label: 'Other' }]} />
+          <TextInput label="Date of birth (English / AD)" type="date" value={form.dateOfBirth} onChange={(event) => setForm({ ...form, dateOfBirth: event.currentTarget.value })} />
+          {form.dateOfBirth && <Text size="sm" c="dimmed">Nepali / BS: {formatNepaliDateFromEnglish(form.dateOfBirth)}</Text>}
           <TextInput label="Guardian name" value={form.guardianName} onChange={(event) => setForm({ ...form, guardianName: event.currentTarget.value })} />
+          <TextInput label="Guardian name in Nepali" value={form.guardianNameNepali} onChange={(event) => setForm({ ...form, guardianNameNepali: event.currentTarget.value })} />
           <TextInput label="Guardian phone" value={form.guardianPhone} onChange={(event) => setForm({ ...form, guardianPhone: event.currentTarget.value })} />
           <TextInput label="Guardian email" value={form.guardianEmail} onChange={(event) => setForm({ ...form, guardianEmail: event.currentTarget.value })} />
           <Select label="Guardian relationship" value={form.parentRelationship} onChange={(value) => setForm({ ...form, parentRelationship: value || 'guardian' })}
@@ -481,6 +494,8 @@ export function StudentsPage() {
                 <TextInput label="Hobbies / interests" maxLength={500} value={form.hobbies} onChange={(event) => setForm({ ...form, hobbies: event.currentTarget.value })} />
                 <TextInput label="Physical health notes" maxLength={500} value={form.physicalConditions} onChange={(event) => setForm({ ...form, physicalConditions: event.currentTarget.value })} />
                 <TextInput label="Mental health / support notes" maxLength={500} value={form.mentalHealthConditions} onChange={(event) => setForm({ ...form, mentalHealthConditions: event.currentTarget.value })} />
+                <TextInput label="Current address" maxLength={250} value={form.address} onChange={(event) => setForm({ ...form, address: event.currentTarget.value })} />
+                <TextInput label="Currently lives with" maxLength={100} value={form.livesWith} onChange={(event) => setForm({ ...form, livesWith: event.currentTarget.value })} />
                 <TextInput label="Permanent address" maxLength={250} value={form.permanentAddress} onChange={(event) => setForm({ ...form, permanentAddress: event.currentTarget.value })} />
                 <TextInput label="Temporary address" maxLength={250} value={form.temporaryAddress} onChange={(event) => setForm({ ...form, temporaryAddress: event.currentTarget.value })} />
               </div>

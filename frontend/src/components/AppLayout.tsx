@@ -30,25 +30,29 @@ import {
   IconChevronLeft,
   IconChevronRight,
   IconClipboardCheck,
+  IconChartLine,
 } from '@tabler/icons-react';
 import { Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../lib/useAuth';
 
+const academicRoles = ['admin', 'academic_coordinator', 'academic_head', 'principal', 'exam_coordinator'];
+const teachingRoles = ['teacher', 'eca_coordinator', 'quiz_club_coach', 'dance_coach', 'sports_coach'];
 const navItems = [
-  { group: 'Overview', label: 'Overview', icon: IconLayoutDashboard, path: '/dashboard', roles: ['admin', 'teacher'] },
-  { group: 'My learning', label: 'My timetable', icon: IconCalendar, path: '/my-timetable', roles: ['teacher', 'student', 'parent'] },
-  { group: 'School operations', label: 'Attendance', icon: IconClipboardCheck, path: '/attendance', roles: ['admin', 'academic_coordinator', 'teacher'] },
-  { group: 'Students & families', label: 'Students', icon: IconSchool, path: '/students', roles: ['admin', 'teacher'] },
-  { group: 'Students & families', label: 'Parents & guardians', icon: IconUsersGroup, path: '/parents', roles: ['admin', 'teacher'] },
+  { group: 'Overview', label: 'Overview', icon: IconLayoutDashboard, path: '/dashboard', roles: ['admin', 'teacher', 'principal', 'academic_head'] },
+  { group: 'My learning', label: 'My timetable', icon: IconCalendar, path: '/my-timetable', roles: [...teachingRoles, 'student', 'parent'] },
+  { group: 'School operations', label: 'Attendance', icon: IconClipboardCheck, path: '/attendance', roles: ['admin', 'level_coordinator', ...academicRoles, ...teachingRoles] },
+  { group: 'School operations', label: 'Monthly attendance', icon: IconChartLine, path: '/attendance/monthly', roles: ['admin', 'level_coordinator', ...academicRoles, ...teachingRoles] },
+  { group: 'Students & families', label: 'Students', icon: IconSchool, path: '/students', roles: ['admin', 'teacher', 'principal', 'academic_head'] },
+  { group: 'Students & families', label: 'Parents & guardians', icon: IconUsersGroup, path: '/parents', roles: ['admin', 'teacher', 'principal', 'academic_head'] },
   { group: 'Students & families', label: 'Student roster report', icon: IconClipboardList, path: '/student-roster', roles: ['admin'] },
-  { group: 'Academic Management', label: 'Academic years & sessions', icon: IconCalendar, path: '/academic-years', roles: ['admin', 'academic_coordinator'] },
-  { group: 'Academic Management', label: 'Classes & sections', icon: IconChalkboard, path: '/classes', roles: ['admin', 'academic_coordinator'] },
-  { group: 'Academic Management', label: 'Subjects, books & teachers', icon: IconClipboardList, path: '/academic-management', roles: ['admin', 'academic_coordinator'] },
-  { group: 'Academic Management', label: 'Period settings', icon: IconClock, path: '/period-settings', roles: ['admin', 'academic_coordinator', 'manager'] },
-  { group: 'Academic Management', label: 'Master timetable', icon: IconCalendar, path: '/master-timetable', roles: ['admin', 'academic_coordinator'] },
+  { group: 'Academic Management', label: 'Academic years & sessions', icon: IconCalendar, path: '/academic-years', roles: academicRoles },
+  { group: 'Academic Management', label: 'Classes & sections', icon: IconChalkboard, path: '/classes', roles: ['admin', 'academic_coordinator', 'academic_head', 'principal'] },
+  { group: 'Academic Management', label: 'Subjects, books & teachers', icon: IconClipboardList, path: '/academic-management', roles: academicRoles },
+  { group: 'Academic Management', label: 'Period settings', icon: IconClock, path: '/period-settings', roles: [...academicRoles, 'manager'] },
+  { group: 'Academic Management', label: 'Master timetable', icon: IconCalendar, path: '/master-timetable', roles: academicRoles },
   { group: 'School operations', label: 'Enrollments', icon: IconClipboardList, path: '/enrollments', roles: ['admin'] },
   { group: 'School operations', label: 'Fees', icon: IconCash, path: '/fees', roles: ['admin'] },
-  { group: 'Account', label: 'Change password', icon: IconLock, path: '/change-password', roles: ['admin', 'academic_coordinator', 'manager', 'teacher', 'student', 'parent'] },
+  { group: 'Account', label: 'Change password', icon: IconLock, path: '/change-password', roles: ['admin', ...academicRoles, 'manager', 'level_coordinator', ...teachingRoles, 'student', 'parent'] },
   { group: 'Account', label: 'Users', icon: IconUserCog, path: '/users', roles: ['admin'] },
 ];
 

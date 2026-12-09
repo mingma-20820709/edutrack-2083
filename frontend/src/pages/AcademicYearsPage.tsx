@@ -73,7 +73,7 @@ function errorMessage(error: unknown) {
 
 export function AcademicYearsPage() {
   const { user } = useAuth();
-  const canManageAcademicYears = user?.role === 'admin' || user?.role === 'academic_coordinator';
+  const canManageAcademicYears = ['admin', 'academic_coordinator', 'academic_head', 'principal', 'exam_coordinator'].includes(user?.role || '');
   const [years, setYears] = useState<AcademicYear[]>([]);
   const [pagination, setPagination] = useState({
     total: 0,

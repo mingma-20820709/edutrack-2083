@@ -1,7 +1,9 @@
 import type { UserRole } from '../types';
 
 export function getRoleHomePath(role: UserRole) {
-  if (role === 'academic_coordinator') return '/academic-management';
+  if (role === 'level_coordinator') return '/attendance';
+  if (['academic_coordinator', 'academic_head', 'exam_coordinator'].includes(role)) return '/academic-management';
+  if (['eca_coordinator', 'quiz_club_coach', 'dance_coach', 'sports_coach'].includes(role)) return '/my-timetable';
   if (role === 'manager') return '/period-settings';
-  return role === 'admin' || role === 'teacher' ? '/dashboard' : '/portal';
+  return ['admin', 'principal', 'teacher'].includes(role) ? '/dashboard' : '/portal';
 }

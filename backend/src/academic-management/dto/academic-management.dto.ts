@@ -10,6 +10,7 @@ import {
   IsNotEmpty,
   IsOptional,
   IsString,
+  IsDateString,
   Matches,
   Max,
   MaxLength,
@@ -20,6 +21,7 @@ import { BookDesignation } from '../schemas/book.schema.js';
 import { TimetableDay } from '../schemas/timetable.schema.js';
 import { AcademicSessionType } from '../schemas/period.schema.js';
 import { SubjectType } from '../../subjects/schemas/subject.schema.js';
+import { TeacherGender } from '../../teachers/schemas/teacher.schema.js';
 
 const gradeNames = [
   'Nursery',
@@ -208,6 +210,44 @@ export class CreateTeacherProfileDto {
   @IsString()
   @MaxLength(150)
   qualification?: string;
+
+  @IsOptional()
+  @IsEnum(TeacherGender)
+  gender?: TeacherGender;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(120)
+  birthplace?: string;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(250)
+  permanentAddress?: string;
+
+  @IsOptional()
+  @IsDateString({ strict: true })
+  dateOfBirth?: string;
+}
+
+export class UpdateTeacherProfileDto {
+  @IsOptional()
+  @IsEnum(TeacherGender)
+  gender?: TeacherGender;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(120)
+  birthplace?: string;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(250)
+  permanentAddress?: string;
+
+  @IsOptional()
+  @IsDateString({ strict: true })
+  dateOfBirth?: string;
 }
 
 export class CreatePeriodDto {

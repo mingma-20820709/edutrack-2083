@@ -13,7 +13,11 @@ import { Student } from '../students/schemas/student.schema.js';
 import { Subject, SubjectType } from '../subjects/schemas/subject.schema.js';
 import { Teacher } from '../teachers/schemas/teacher.schema.js';
 import { TeacherAssignment } from '../teacher-assignments/schemas/teacher-assignment.schema.js';
-import { User, UserRole } from '../users/schemas/user.schema.js';
+import {
+  TEACHING_STAFF_ROLES,
+  User,
+  UserRole,
+} from '../users/schemas/user.schema.js';
 import {
   CreateBookDto,
   CreatePeriodDto,
@@ -24,6 +28,7 @@ import {
   SaveTimetableDto,
   UpdatePeriodSettingsDto,
   UpdateScheduleBreakDto,
+  UpdateTeacherProfileDto,
   UpdateBookDto,
   UpdatePeriodDto,
   UpdateSubjectDto,
@@ -56,6 +61,16 @@ const gradeNames = [
   'Class 9',
   'Class 10',
 ] as const;
+
+const timetableDayOrder = [
+  TimetableDay.SUNDAY,
+  TimetableDay.MONDAY,
+  TimetableDay.TUESDAY,
+  TimetableDay.WEDNESDAY,
+  TimetableDay.THURSDAY,
+  TimetableDay.FRIDAY,
+  TimetableDay.SATURDAY,
+];
 
 export interface CurrentClassReference {
   _id: Types.ObjectId;
@@ -284,7 +299,7 @@ export class AcademicManagementService {
 
   async findTeacherAccounts() {
     const [accounts, profiles] = await Promise.all([
-      this.userModel.find({ role: UserRole.TEACHER, isActive: true })
+      this.userModel.find({ role: { $in: TEACHING_STAFF_ROLES }, isActive: true })
         .select('displayName username email')
         .sort({ displayName: 1, username: 1 })
         .lean(),
@@ -303,16 +318,67 @@ export class AcademicManagementService {
 
   async findTeacherProfiles() {
     const profiles = await this.teacherModel.find({ isActive: true })
-      .populate({ path: 'userId', select: 'displayName username email isActive role', match: { isActive: true, role: UserRole.TEACHER } })
+      .populate({ path: 'userId', select: 'displayName username email isActive role', match: { isActive: true, role: { $in: TEACHING_STAFF_ROLES } } })
       .sort({ employeeId: 1 })
       .lean();
     return profiles.filter((profile) => profile.userId);
   }
 
+  async findTeacherProfile(id: string) {
+    const teacherId = this.objectId(id, 'teacher');
+    const teacher = await this.teacherModel.findOne({ _id: teacherId, isActive: true })
+      .populate({
+        path: 'userId',
+        select: 'displayName username email phoneNumber occupation employerName workplaceAddress permanentAddress temporaryAddress profileImage isActive role',
+        match: { isActive: true, role: { $in: TEACHING_STAFF_ROLES } },
+      })
+      .lean();
+    if (!teacher?.userId) throw new NotFoundException('Active teacher profile not found');
+
+    const assignments = await this.assignmentModel.find({
+      teacherId,
+      isActive: true,
+    })
+      .populate('classId', 'className section academicYear')
+      .populate('subjectId', 'name code subjectType')
+      .populate('academicYearId', 'name')
+      .sort({ academicYearId: -1, classId: 1, subjectId: 1 })
+      .lean();
+
+    const schedules = await this.timetableModel.find({
+      status: TimetableStatus.PUBLISHED,
+      'entries.teacherId': teacherId,
+    })
+      .populate('classId', 'className section academicYear')
+      .populate('academicYearId', 'name')
+      .populate('entries.periodId', 'periodNumber startTime endTime')
+      .populate('entries.subjectId', 'name code')
+      .lean();
+    const periods = schedules.flatMap((schedule) => schedule.entries
+      .filter((entry) => entry.teacherId.toString() === teacherId.toString())
+      .map((entry) => ({
+        sessionType: schedule.sessionType,
+        dayOfWeek: entry.dayOfWeek,
+        period: entry.periodId,
+        subject: entry.subjectId,
+        class: schedule.classId,
+        academicYear: schedule.academicYearId,
+      })))
+      .sort((first, second) => {
+        const firstPeriodNumber = (first.period as unknown as { periodNumber?: number }).periodNumber ?? 0;
+        const secondPeriodNumber = (second.period as unknown as { periodNumber?: number }).periodNumber ?? 0;
+        return timetableDayOrder.indexOf(first.dayOfWeek)
+          - timetableDayOrder.indexOf(second.dayOfWeek)
+          || firstPeriodNumber - secondPeriodNumber;
+      });
+
+    return { ...teacher, assignments, periods };
+  }
+
   async createTeacherProfile(dto: CreateTeacherProfileDto) {
     const userId = this.objectId(dto.userId, 'teacher account');
     const user = await this.userModel.findById(userId).lean();
-    if (!user || user.role !== UserRole.TEACHER || !user.isActive) {
+    if (!user || !TEACHING_STAFF_ROLES.includes(user.role as (typeof TEACHING_STAFF_ROLES)[number]) || !user.isActive) {
       throw new NotFoundException('Active teacher account not found');
     }
     if (await this.teacherModel.findOne({ userId }).lean()) {
@@ -331,11 +397,25 @@ export class AcademicManagementService {
         middleName: nameParts.join(' '),
         lastName,
         qualification: dto.qualification?.trim(),
+        gender: dto.gender,
+        birthplace: dto.birthplace?.trim(),
+        permanentAddress: dto.permanentAddress?.trim(),
+        dateOfBirth: dto.dateOfBirth ? new Date(dto.dateOfBirth) : undefined,
         isActive: true,
       });
     } catch (error) {
       this.throwDuplicate(error, 'This employee ID is already in use');
     }
+  }
+
+  async updateTeacherProfile(id: string, dto: UpdateTeacherProfileDto) {
+    const teacher = await this.teacherModel.findById(this.objectId(id, 'teacher'));
+    if (!teacher) throw new NotFoundException('Teacher profile not found');
+    if (dto.gender !== undefined) teacher.gender = dto.gender;
+    if (dto.birthplace !== undefined) teacher.birthplace = dto.birthplace.trim();
+    if (dto.permanentAddress !== undefined) teacher.permanentAddress = dto.permanentAddress.trim();
+    if (dto.dateOfBirth !== undefined) teacher.dateOfBirth = new Date(dto.dateOfBirth);
+    return teacher.save();
   }
 
   async findAllocations(className: string, academicYearId: string) {
@@ -383,7 +463,7 @@ export class AcademicManagementService {
     if (!teacher || !teacher.isActive) throw new NotFoundException('Active teacher profile not found');
     const teacherAccount = await this.userModel.findOne({
       _id: teacher.userId,
-      role: UserRole.TEACHER,
+      role: { $in: TEACHING_STAFF_ROLES },
       isActive: true,
     }).lean();
     if (!teacherAccount) throw new NotFoundException('Active teacher account not found');
@@ -727,7 +807,7 @@ export class AcademicManagementService {
     if (sessionType) Object.assign(filter, this.sessionTypeFilter(sessionType));
     if (dayOfWeek) filter['entries.dayOfWeek'] = dayOfWeek;
 
-    if (role === UserRole.TEACHER) {
+    if (TEACHING_STAFF_ROLES.includes(role as (typeof TEACHING_STAFF_ROLES)[number])) {
       const teacher = await this.teacherModel.findOne({ userId, isActive: true }).lean();
       if (!teacher) return { role, schedules: [] };
       filter['entries.teacherId'] = teacher._id;
@@ -918,7 +998,7 @@ export class AcademicManagementService {
       dto.entries,
       existing?._id,
     );
-    return this.timetableModel.findOneAndUpdate(
+    const savedTimetable = await this.timetableModel.findOneAndUpdate(
       timetableFilter,
       {
         $set: {
@@ -935,6 +1015,37 @@ export class AcademicManagementService {
       },
       { upsert: true, new: true, setDefaultsOnInsert: true },
     );
+
+    if (sessionType === AcademicSessionType.REGULAR) {
+      const periodRecords = await this.periodModel.find({
+        academicYearId: yearId,
+        ...this.sessionTypeFilter(AcademicSessionType.REGULAR),
+      }).select('_id periodNumber').lean();
+      const firstPeriod = periodRecords.find((period) => period.periodNumber === 1);
+      if (firstPeriod) {
+        const firstPeriodTeacher = dto.entries
+          .filter((entry) => entry.periodId === firstPeriod._id.toString())
+          .sort((a, b) => timetableDayOrder.indexOf(a.dayOfWeek)
+            - timetableDayOrder.indexOf(b.dayOfWeek))[0];
+
+        let firstPeriodTeacherUserId: Types.ObjectId | undefined;
+        if (firstPeriodTeacher) {
+          const teacher = await this.teacherModel.findById(firstPeriodTeacher.teacherId)
+            .select('userId').lean();
+          firstPeriodTeacherUserId = teacher?.userId;
+        }
+        await this.classModel.updateOne(
+          { _id: classId },
+          firstPeriodTeacherUserId
+            ? { $set: { classTeacherId: firstPeriodTeacherUserId } }
+            : { $unset: { classTeacherId: 1 } },
+        ).exec();
+      } else {
+        await this.classModel.updateOne({ _id: classId }, { $unset: { classTeacherId: 1 } }).exec();
+      }
+    }
+
+    return savedTimetable;
   }
 
   async publishTimetable(id: string) {
@@ -1073,7 +1184,7 @@ export class AcademicManagementService {
           isActive: true,
         }).lean(),
         this.teacherModel.findOne({ _id: current.teacherId, isActive: true })
-          .populate({ path: 'userId', select: 'isActive role', match: { isActive: true, role: UserRole.TEACHER } })
+          .populate({ path: 'userId', select: 'isActive role', match: { isActive: true, role: { $in: TEACHING_STAFF_ROLES } } })
           .lean(),
       ]);
       if (!subject) throw new BadRequestException('Every timetable entry must use an active subject offered to this section');

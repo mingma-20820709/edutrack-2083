@@ -711,6 +711,20 @@ async function seedWeekdayTimetable() {
         seedKey,
         updatedAt: now,
       };
+      const firstPeriodEntry = actualEntries
+        .filter((entry) => entry.periodId.toString() === periodIds.get(1)?.toString())
+        .sort((first, second) => days.indexOf(first.dayOfWeek) - days.indexOf(second.dayOfWeek))[0];
+      const classTeacher = firstPeriodEntry
+        ? teacherRoster.find((teacher) => teacher._id.toString() === firstPeriodEntry.teacherId.toString())
+        : undefined;
+      if (!classTeacher) {
+        throw new Error(`Could not determine the first-period class teacher for ${schoolClass.className} ${schoolClass.section}.`);
+      }
+      await classes.updateOne(
+        { _id: schoolClass._id, schoolId },
+        { $set: { classTeacherId: classTeacher.userId, updatedAt: now } },
+      );
+
       const existing = timetableByClassId.get(classId);
       if (existing) {
         await timetables.updateOne(

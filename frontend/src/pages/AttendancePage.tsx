@@ -11,6 +11,7 @@ import {
   Group,
   Select,
   SimpleGrid,
+  Switch,
   Stack,
   Table,
   Text,
@@ -27,6 +28,7 @@ import api from '../lib/api';
 import { useAuth } from '../lib/useAuth';
 
 type AttendanceStatus = 'present' | 'absent' | 'late' | 'leave';
+const teachingRoles = ['teacher', 'eca_coordinator', 'quiz_club_coach', 'dance_coach', 'sports_coach'];
 
 interface AttendanceClass {
   _id: string;
@@ -41,6 +43,7 @@ interface AttendanceStudent {
   firstName: string;
   middleName?: string;
   lastName: string;
+  nameNepali?: string;
   rollNumber?: number;
   status?: AttendanceStatus;
   remarks?: string;
@@ -60,6 +63,18 @@ interface AttendanceDaySummary {
   absent: number;
   late: number;
   leave: number;
+}
+
+interface AbsenceRanking {
+  rank: number;
+  studentId: string;
+  admissionNumber: string;
+  firstName: string;
+  middleName?: string;
+  lastName: string;
+  nameNepali?: string;
+  rollNumber?: number;
+  absentDays: number;
 }
 
 interface NepaliMonth {
@@ -112,7 +127,7 @@ function statusColor(status: AttendanceStatus) {
 
 export function AttendancePage() {
   const { user } = useAuth();
-  const canEdit = user?.role === 'teacher';
+  const canEdit = teachingRoles.includes(user?.role || '');
   const today = new NepaliDate();
   const [classes, setClasses] = useState<AttendanceClass[]>([]);
   const [classId, setClassId] = useState<string | null>(null);
@@ -122,8 +137,10 @@ export function AttendancePage() {
   });
   const [selectedDate, setSelectedDate] = useState(dateKey(today.toJsDate()));
   const [daily, setDaily] = useState<DailyAttendance | null>(null);
+  const [attendanceStarted, setAttendanceStarted] = useState(false);
   const [rows, setRows] = useState<AttendanceStudent[]>([]);
   const [monthRecords, setMonthRecords] = useState<AttendanceDaySummary[]>([]);
+  const [absenceRanking, setAbsenceRanking] = useState<AbsenceRanking[]>([]);
   const [loadedDailyKey, setLoadedDailyKey] = useState('');
   const [loadingClasses, setLoadingClasses] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -157,6 +174,16 @@ export function AttendancePage() {
     return data;
   }, [classId, month]);
 
+  const fetchAbsenceRanking = useCallback(async () => {
+    if (!classId) return [];
+    const first = new NepaliDate(month.year, month.month, 1);
+    const last = new NepaliDate(month.year, month.month, monthDayCount(month.year, month.month));
+    const { data } = await api.get<AbsenceRanking[]>(`/daily-records/classes/${classId}/absence-ranking`, {
+      params: { from: dateKey(first.toJsDate()), to: dateKey(last.toJsDate()) },
+    });
+    return data;
+  }, [classId, month]);
+
   useEffect(() => {
     let active = true;
     void fetchMonth().then((records) => {
@@ -174,19 +201,30 @@ export function AttendancePage() {
   }, [fetchMonth]);
 
   useEffect(() => {
+    let active = true;
+    void fetchAbsenceRanking().then((data) => { if (active) setAbsenceRanking(data); }).catch((error: unknown) => {
+      if (active) notifications.show({ title: 'Could not load absence ranking', message: errorMessage(error), color: 'red' });
+    });
+    return () => { active = false; };
+  }, [fetchAbsenceRanking]);
+
+  useEffect(() => {
     if (!classId) {
+      setAttendanceStarted(false);
       return;
     }
     let active = true;
     const requestKey = `${classId}:${selectedDate}`;
+    setAttendanceStarted(false);
     void api.get<DailyAttendance>(`/daily-records/classes/${classId}`, {
       params: { date: selectedDate },
     }).then(({ data }) => {
       if (!active) return;
       setDaily(data);
+      setAttendanceStarted(data.isMarked);
       setRows(data.students.map((student) => ({
         ...student,
-        status: student.status || (canEdit ? 'present' : undefined),
+        status: student.status,
       })));
     }).catch((error: unknown) => {
       if (!active) return;
@@ -196,6 +234,7 @@ export function AttendancePage() {
         color: 'red',
       });
       setDaily(null);
+      setAttendanceStarted(false);
       setRows([]);
     }).finally(() => {
       if (active) setLoadedDailyKey(requestKey);
@@ -247,25 +286,40 @@ export function AttendancePage() {
     )));
   };
 
+  const makeAttendance = () => {
+    if (!canEdit || loadingDaily || rows.length === 0) return;
+    setRows((current) => current.map((student) => ({
+      ...student,
+      status: student.status || 'absent',
+    })));
+    setAttendanceStarted(true);
+  };
+
   const saveAttendance = async () => {
-    if (!classId || !canEdit) return;
+    if (!classId || !canEdit || !attendanceStarted) return;
+    const entries = rows.map(({ studentId, status, remarks }) => ({
+      studentId,
+      status: (status || 'absent') as AttendanceStatus,
+      remarks,
+    }));
+    if (!entries.length || entries.some((entry) => !entry.studentId)) {
+      notifications.show({ title: 'Attendance could not be saved', message: 'The class roster is empty or incomplete. Reload the register and try again.', color: 'red' });
+      return;
+    }
     setSaving(true);
     try {
       const { data } = await api.put<DailyAttendance>(
         `/daily-records/classes/${classId}`,
         {
           date: selectedDate,
-          entries: rows.map(({ studentId, status, remarks }) => ({
-            studentId,
-            status,
-            remarks,
-          })),
+          entries,
         },
       );
       setDaily(data);
+      setAttendanceStarted(true);
       setRows(data.students.map((student) => ({
         ...student,
-        status: student.status || (canEdit ? 'present' : undefined),
+        status: student.status,
       })));
       notifications.show({
         title: 'Attendance saved',
@@ -274,6 +328,7 @@ export function AttendancePage() {
       });
       try {
         setMonthRecords(await fetchMonth());
+        setAbsenceRanking(await fetchAbsenceRanking());
       } catch (error: unknown) {
         notifications.show({
           title: 'Attendance saved; monthly view could not refresh',
@@ -304,7 +359,7 @@ export function AttendancePage() {
         </Badge>
       </div>
 
-      <Card withBorder radius="md" mb="md">
+      <Card className="table-card attendance-filter-card" padding="lg" radius="lg" withBorder mb="md">
         <Group justify="space-between" align="end">
           <Select
             label="Class and section"
@@ -327,17 +382,43 @@ export function AttendancePage() {
         </Group>
       </Card>
 
+      {classId && <SimpleGrid cols={{ base: 1, md: 2 }} spacing="md" mb="md">
+        <Card className="table-card attendance-summary-card" padding="lg" radius="lg" withBorder>
+          <Text size="xs" c="dimmed">ABSENT · {selectedNepaliDate.format('DD MMM YYYY', 'np')}</Text>
+          <Title order={4} mt={4}>Absent students ({rows.filter((student) => student.status === 'absent').length})</Title>
+          {rows.some((student) => student.status === 'absent') ? (
+            <Stack gap="xs" mt="sm">
+              {rows.filter((student) => student.status === 'absent').map((student) => <Group key={student.studentId} justify="space-between" wrap="nowrap">
+                <Text size="sm" fw={600}>{student.rollNumber ?? '—'}. {[student.firstName, student.middleName, student.lastName].filter(Boolean).join(' ')}{student.nameNepali ? ` · ${student.nameNepali}` : ''}</Text>
+                <Badge color="red" variant="light">Absent</Badge>
+              </Group>)}
+            </Stack>
+          ) : <Text size="sm" c="dimmed" mt="sm">No absent students for the selected date.</Text>}
+        </Card>
+        <Card className="table-card attendance-summary-card" padding="lg" radius="lg" withBorder>
+          <Text size="xs" c="dimmed">CURRENT NEPALI MONTH</Text>
+          <Title order={4} mt={4}>Most absent · Top 5</Title>
+          {absenceRanking.length ? <Stack gap="xs" mt="sm">
+            {absenceRanking.map((student) => <Group key={student.studentId} justify="space-between" wrap="nowrap">
+              <Text size="sm" fw={600}>#{student.rank} · {student.rollNumber ?? '—'}. {[student.firstName, student.middleName, student.lastName].filter(Boolean).join(' ')}{student.nameNepali ? ` · ${student.nameNepali}` : ''}</Text>
+              <Badge color="orange" variant="light">{student.absentDays} days</Badge>
+            </Group>)}
+          </Stack> : <Text size="sm" c="dimmed" mt="sm">No absences have been recorded this month.</Text>}
+        </Card>
+      </SimpleGrid>}
+
       {!loadingClasses && classes.length === 0 && (
         <Alert color="yellow" title="No classes available">
           {canEdit
-            ? 'An administrator or academic coordinator needs to assign you as a class teacher.'
+            ? 'Your regular timetable must assign you to the first period of a class section.'
             : 'There are no classes to display attendance for.'}
         </Alert>
       )}
 
       {classes.length > 0 && (
+        <>
         <SimpleGrid cols={{ base: 1, xl: 2 }} spacing="md">
-          <Card withBorder radius="md">
+          <Card className="table-card attendance-panel" padding="lg" radius="lg" withBorder>
             <Group justify="space-between" mb="md">
               <ActionIcon
                 variant="light"
@@ -403,7 +484,7 @@ export function AttendancePage() {
             </Group>
           </Card>
 
-          <Card withBorder radius="md">
+          <Card className="table-card attendance-panel" padding="lg" radius="lg" withBorder>
             <Group justify="space-between" align="flex-start" mb="md">
               <div>
                 <Text size="xs" c="dimmed">Daily register</Text>
@@ -416,33 +497,33 @@ export function AttendancePage() {
               </div>
               {canEdit ? (
                 <Button
-                  leftSection={<IconDeviceFloppy size={16} />}
+                  leftSection={attendanceStarted ? <IconDeviceFloppy size={16} /> : undefined}
                   loading={saving}
                   disabled={loadingDaily || rows.length === 0}
-                  onClick={() => void saveAttendance()}
+                  onClick={() => attendanceStarted ? void saveAttendance() : makeAttendance()}
                 >
-                  Save attendance
+                  {attendanceStarted ? 'Save attendance' : 'Make attendance'}
                 </Button>
               ) : (
                 <Badge color="gray" variant="light">View only</Badge>
               )}
             </Group>
 
-            {canEdit && !daily?.isMarked && (
+            {canEdit && !attendanceStarted && (
               <Alert color="blue" mb="md">
-                New attendance starts with every student marked present. Update exceptions before saving.
+                Click “Make attendance” to start. All students will begin as absent; switch on each student who is present, then save.
               </Alert>
             )}
             <SimpleGrid cols={{ base: 2, sm: 4 }} mb="md">
               {statusOptions.map((option) => (
-                <Card key={option.value} withBorder padding="xs" radius="sm">
+                <Card key={option.value} className="attendance-status-card" withBorder padding="sm" radius="md">
                   <Text size="xs" c="dimmed">{option.label}</Text>
                   <Text fw={700} c={statusColor(option.value)}>{selectedTotals[option.value]}</Text>
                 </Card>
               ))}
             </SimpleGrid>
 
-            <Table.ScrollContainer minWidth={520}>
+            <Table.ScrollContainer minWidth={660}>
               <Table verticalSpacing="sm" highlightOnHover>
                 <Table.Thead>
                   <Table.Tr>
@@ -462,14 +543,13 @@ export function AttendancePage() {
                         <Text size="xs" c="dimmed">{student.admissionNumber}</Text>
                       </Table.Td>
                       <Table.Td>
-                        {canEdit ? (
-                          <Select
-                            aria-label={`Attendance for ${student.firstName} ${student.lastName}`}
-                            value={student.status || 'present'}
-                            onChange={(value) => updateStudentStatus(student.studentId, value)}
-                            data={statusOptions}
-                            allowDeselect={false}
-                            w={130}
+                        {canEdit && attendanceStarted ? (
+                          <Switch
+                            aria-label={`Mark ${student.firstName} ${student.lastName} present`}
+                            checked={student.status === 'present'}
+                            onChange={(event) => updateStudentStatus(student.studentId, event.currentTarget.checked ? 'present' : 'absent')}
+                            color="teal"
+                            label={student.status === 'present' ? 'Present' : student.status === 'late' ? 'Late' : student.status === 'leave' ? 'Leave' : 'Absent'}
                           />
                         ) : (
                           student.status ? (
@@ -496,6 +576,7 @@ export function AttendancePage() {
             </Table.ScrollContainer>
           </Card>
         </SimpleGrid>
+        </>
       )}
     </div>
   );

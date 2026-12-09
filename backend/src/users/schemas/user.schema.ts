@@ -8,11 +8,41 @@ export type UserDocument = HydratedDocument<User>;
 export enum UserRole {
   ADMIN = 'admin',
   ACADEMIC_COORDINATOR = 'academic_coordinator',
+  ECA_COORDINATOR = 'eca_coordinator',
+  ACADEMIC_HEAD = 'academic_head',
+  PRINCIPAL = 'principal',
+  EXAM_COORDINATOR = 'exam_coordinator',
+  QUIZ_CLUB_COACH = 'quiz_club_coach',
+  DANCE_COACH = 'dance_coach',
+  SPORTS_COACH = 'sports_coach',
+  LEVEL_COORDINATOR = 'level_coordinator',
   MANAGER = 'manager',
   TEACHER = 'teacher',
   STUDENT = 'student',
   PARENT = 'parent',
 }
+
+export enum AttendanceLevel {
+  NURSERY_TO_3 = 'nursery_to_3',
+  GRADES_4_TO_7 = 'grades_4_to_7',
+  GRADES_8_TO_10 = 'grades_8_to_10',
+}
+
+export const TEACHING_STAFF_ROLES = [
+  UserRole.TEACHER,
+  UserRole.ECA_COORDINATOR,
+  UserRole.QUIZ_CLUB_COACH,
+  UserRole.DANCE_COACH,
+  UserRole.SPORTS_COACH,
+] as const;
+
+export const ACADEMIC_STAFF_ROLES = [
+  UserRole.ADMIN,
+  UserRole.ACADEMIC_COORDINATOR,
+  UserRole.ACADEMIC_HEAD,
+  UserRole.PRINCIPAL,
+  UserRole.EXAM_COORDINATOR,
+] as const;
 
 @Schema({ timestamps: true, collection: 'users' })
 export class User {
@@ -39,6 +69,9 @@ export class User {
   })
   role: UserRole;
 
+  @Prop({ type: String, enum: AttendanceLevel })
+  attendanceLevel?: AttendanceLevel;
+
   @Prop({
     type: String,
     trim: true,
@@ -51,6 +84,9 @@ export class User {
     maxlength: 100,
   })
   displayName?: string;
+
+  @Prop({ type: String, trim: true, maxlength: 120 })
+  displayNameNepali?: string;
 
   @Prop({
     type: String,

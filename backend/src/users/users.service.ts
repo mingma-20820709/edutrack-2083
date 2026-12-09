@@ -31,6 +31,9 @@ export class UsersService {
   // ----------------------------------
 
   async create(dto: CreateUserDto) {
+    if (dto.role === UserRole.LEVEL_COORDINATOR && !dto.attendanceLevel) {
+      throw new BadRequestException('Choose the attendance level for this coordinator');
+    }
     const email = dto.email.toLowerCase().trim();
     const username = dto.username?.trim().toLowerCase();
 
@@ -64,6 +67,7 @@ export class UsersService {
         email,
         username,
         displayName: dto.displayName?.trim(),
+        displayNameNepali: dto.displayNameNepali?.trim(),
         phoneNumber: dto.phoneNumber?.trim(),
         occupation: dto.occupation?.trim(),
         employerName: dto.employerName?.trim(),
@@ -72,6 +76,7 @@ export class UsersService {
         temporaryAddress: dto.temporaryAddress?.trim(),
         passwordHash,
         role: dto.role,
+        attendanceLevel: dto.attendanceLevel,
         isActive: dto.isActive ?? true,
       });
 
@@ -93,6 +98,7 @@ export class UsersService {
     email?: string;
     phoneNumber?: string;
     displayName?: string;
+    displayNameNepali?: string;
     occupation?: string;
     employerName?: string;
     workplaceAddress?: string;
@@ -157,6 +163,7 @@ export class UsersService {
         email,
         phoneNumber: data.phoneNumber?.trim(),
         displayName: data.displayName?.trim(),
+        displayNameNepali: data.displayNameNepali?.trim(),
         occupation: data.occupation?.trim(),
         employerName: data.employerName?.trim(),
         workplaceAddress: data.workplaceAddress?.trim(),
@@ -403,8 +410,19 @@ export class UsersService {
       user.role = dto.role;
     }
 
+    if (dto.attendanceLevel !== undefined) {
+      user.attendanceLevel = dto.attendanceLevel;
+    }
+    if (user.role === UserRole.LEVEL_COORDINATOR && !user.attendanceLevel) {
+      throw new BadRequestException('Choose the attendance level for this coordinator');
+    }
+
     if (dto.displayName !== undefined) {
       user.displayName = dto.displayName.trim() || undefined;
+    }
+
+    if (dto.displayNameNepali !== undefined) {
+      user.displayNameNepali = dto.displayNameNepali.trim() || undefined;
     }
 
     if (dto.phoneNumber !== undefined) {

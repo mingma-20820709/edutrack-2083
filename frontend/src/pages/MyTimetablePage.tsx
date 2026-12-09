@@ -18,6 +18,7 @@ import api from '../lib/api';
 import { useAuth } from '../lib/useAuth';
 
 type SessionType = 'morning_coaching' | 'regular' | 'evening_coaching';
+const teachingRoles = ['teacher', 'eca_coordinator', 'quiz_club_coach', 'dance_coach', 'sports_coach'];
 type TimetableDay = 'sunday' | 'monday' | 'tuesday' | 'wednesday' | 'thursday' | 'friday' | 'saturday';
 type ViewMode = 'today' | 'week';
 
@@ -110,7 +111,7 @@ interface ScheduleBreakRow {
 }
 
 interface MyTimetableResponse {
-  role: 'teacher' | 'student' | 'parent';
+  role: string;
   schedules: TimetableSchedule[];
   freePeriods?: TeacherFreePeriod[];
   scheduleBreaks?: ScheduleBreakRow[];
@@ -366,7 +367,7 @@ export function MyTimetablePage() {
     })),
   ].sort((a, b) => a.startTime.localeCompare(b.startTime));
 
-  const isTeacher = user?.role === 'teacher';
+  const isTeacher = teachingRoles.includes(user?.role || '');
   const noScheduleMessage = user?.role === 'parent' && !students.length
     ? 'No linked student with a current class was found.'
     : 'No published timetable is available for these filters.';
@@ -471,13 +472,15 @@ export function MyTimetablePage() {
                   return (
                     <Table.Tr key={row.key}>
                       <Table.Td>
-                        <Text fw={600}>{row.period.periodNumber}. Period {row.period.periodNumber}</Text>
-                        <Text size="xs" c="dimmed">{row.period.startTime}–{row.period.endTime}</Text>
+                        <Text fw={600}>{row.period ? `${row.period.periodNumber}. Period ${row.period.periodNumber}` : row.label}</Text>
+                        <Text size="xs" c="dimmed">{row.startTime}–{row.endTime}</Text>
                       </Table.Td>
-                      <Table.Td>{row.isLeisure ? 'Free period' : displayClass(row.schedule!.classId)}</Table.Td>
-                      <Table.Td>{row.isLeisure ? <Text c="dimmed">Leisure</Text> : renderSlot(row.slot!)}</Table.Td>
+                      <Table.Td>{row.scheduleBreak ? 'School break' : row.isLeisure ? 'Free period' : displayClass(row.schedule!.classId)}</Table.Td>
+                      <Table.Td>{row.scheduleBreak ? row.scheduleBreak.name : row.isLeisure ? <Text c="dimmed">Leisure</Text> : renderSlot(row.slot!)}</Table.Td>
                       <Table.Td>
-                        {row.isLeisure
+                        {row.scheduleBreak
+                          ? 'Break'
+                          : row.isLeisure
                           ? sessions.find((session) => session.value === row.sessionType)?.label
                           : isTeacher
                             ? sessions.find((session) => session.value === row.schedule!.sessionType)?.label
@@ -502,23 +505,25 @@ export function MyTimetablePage() {
                 </Table.Tr>
               </Table.Thead>
               <Table.Tbody>
-                {periodRows.map(({ key, period, sessionType: rowSession }) => (
+                {periodRows.map((row) => {
+                  const { key, period, sessionType: rowSession } = row;
+                  return (
                   <Table.Tr key={key}>
                     <Table.Td>
-                      <Text fw={600}>{period.periodNumber}. Period {period.periodNumber}</Text>
-                      <Text size="xs" c="dimmed">{period.startTime}–{period.endTime}</Text>
+                      <Text fw={600}>{period ? `${period.periodNumber}. Period ${period.periodNumber}` : row.label}</Text>
+                      <Text size="xs" c="dimmed">{row.startTime}–{row.endTime}</Text>
                       <Text size="xs" c="dimmed">{sessions.find((session) => session.value === rowSession)?.label}</Text>
                     </Table.Td>
                     {days.map((day) => {
                       const slot = slots.find(({ schedule, entry }) => (
                         schedule.sessionType === rowSession
                         && entry.dayOfWeek === day.value
-                        && idOf(entry.periodId) === period._id
+                        && idOf(entry.periodId) === period?._id
                       ));
                       const freePeriod = visibleFreePeriods.find((item) => (
                         item.sessionType === rowSession
                         && item.dayOfWeek === day.value
-                        && item.period._id === period._id
+                        && item.period._id === period?._id
                       ));
                       return (
                         <Table.Td key={day.value}>
@@ -531,7 +536,8 @@ export function MyTimetablePage() {
                       );
                     })}
                   </Table.Tr>
-                ))}
+                  );
+                })}
                 {!loading && !periodRows.length && (
                   <Table.Tr><Table.Td colSpan={8}><Text ta="center" c="dimmed" py="xl">{noScheduleMessage}</Text></Table.Td></Table.Tr>
                 )}

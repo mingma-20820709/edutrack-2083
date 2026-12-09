@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import NepaliDate from 'nepali-date-converter';
 import {
   ActionIcon,
   Alert,
@@ -46,6 +47,14 @@ const sessionTypes: Array<{ value: SessionType; label: string }> = [
   { value: 'regular', label: 'Regular school' },
   { value: 'evening_coaching', label: 'Evening coaching' },
 ];
+
+function nepaliDateFromEnglish(value: string) {
+  try {
+    return new NepaliDate(new Date(`${value}T12:00:00`)).format('YYYY-MM-DD');
+  } catch {
+    return 'Outside supported Nepali date range';
+  }
+}
 
 interface AcademicYear {
   _id: string;
@@ -106,6 +115,10 @@ interface TeacherProfile {
   _id: string;
   employeeId: string;
   qualification?: string;
+  gender?: 'female' | 'male' | 'other';
+  birthplace?: string;
+  permanentAddress?: string;
+  dateOfBirth?: string;
   userId: EntityRef | string;
 }
 
@@ -259,7 +272,15 @@ export function AcademicManagementPage() {
   const [editingBook, setEditingBook] = useState<BookRecord | null>(null);
   const [bookForm, setBookForm] = useState<BookForm>(emptyBookForm);
   const [teacherModalOpen, setTeacherModalOpen] = useState(false);
-  const [teacherForm, setTeacherForm] = useState({ userId: '', employeeId: '', qualification: '' });
+  const [teacherForm, setTeacherForm] = useState({
+    userId: '',
+    employeeId: '',
+    qualification: '',
+    gender: '',
+    birthplace: '',
+    permanentAddress: '',
+    dateOfBirth: '',
+  });
   const selectedYear = years.find((year) => year._id === selectedYearId);
   const yearClasses = useMemo(
     () => classes.filter((schoolClass) => schoolClass.academicYear === selectedYear?.name && schoolClass.isActive),
@@ -508,10 +529,14 @@ export function AcademicManagementPage() {
 
   const createTeacherProfile = async () => {
     try {
-      await api.post('/academic-management/teachers', teacherForm);
+      await api.post('/academic-management/teachers', {
+        ...teacherForm,
+        gender: teacherForm.gender || undefined,
+        dateOfBirth: teacherForm.dateOfBirth || undefined,
+      });
       notifications.show({ title: 'Teacher profile created', message: 'The teacher can now be allocated to class sections', color: 'teal' });
       setTeacherModalOpen(false);
-      setTeacherForm({ userId: '', employeeId: '', qualification: '' });
+      setTeacherForm({ userId: '', employeeId: '', qualification: '', gender: '', birthplace: '', permanentAddress: '', dateOfBirth: '' });
       await loadBaseData();
     } catch (error: unknown) {
       notifyError('Could not create teacher profile', error);
@@ -1106,6 +1131,30 @@ export function AcademicManagementPage() {
           />
           <TextInput label="Employee ID" required value={teacherForm.employeeId} onChange={(event) => setTeacherForm({ ...teacherForm, employeeId: event.currentTarget.value.toUpperCase() })} />
           <TextInput label="Qualification" value={teacherForm.qualification} onChange={(event) => setTeacherForm({ ...teacherForm, qualification: event.currentTarget.value })} />
+          <Select
+            label="Gender"
+            clearable
+            value={teacherForm.gender || null}
+            onChange={(gender) => setTeacherForm({ ...teacherForm, gender: gender || '' })}
+            data={[
+              { value: 'female', label: 'Female' },
+              { value: 'male', label: 'Male' },
+              { value: 'other', label: 'Other' },
+            ]}
+          />
+          <TextInput label="Birthplace" value={teacherForm.birthplace} onChange={(event) => setTeacherForm({ ...teacherForm, birthplace: event.currentTarget.value })} />
+          <TextInput label="Permanent address" value={teacherForm.permanentAddress} onChange={(event) => setTeacherForm({ ...teacherForm, permanentAddress: event.currentTarget.value })} />
+          <TextInput
+            label="Date of birth (English / AD)"
+            type="date"
+            value={teacherForm.dateOfBirth}
+            onChange={(event) => setTeacherForm({ ...teacherForm, dateOfBirth: event.currentTarget.value })}
+          />
+          {teacherForm.dateOfBirth && (
+            <Text size="sm" c="dimmed">
+              Nepali / BS: {nepaliDateFromEnglish(teacherForm.dateOfBirth)}
+            </Text>
+          )}
           <Group justify="flex-end">
             <Button variant="default" onClick={() => setTeacherModalOpen(false)}>Cancel</Button>
             <Button onClick={() => void createTeacherProfile()} disabled={!teacherForm.userId || !teacherForm.employeeId.trim()}>Create profile</Button>

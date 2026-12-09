@@ -17,6 +17,23 @@ import { notifications } from '@mantine/notifications';
 import api from '../lib/api';
 import type { PaginatedResponse, User, UserRole } from '../types';
 
+const roleOptions: Array<{ value: UserRole; label: string }> = [
+  { value: 'admin', label: 'Admin' },
+  { value: 'academic_coordinator', label: 'Academic coordinator' },
+  { value: 'eca_coordinator', label: 'ECA coordinator' },
+  { value: 'academic_head', label: 'Academic head' },
+  { value: 'principal', label: 'Principal' },
+  { value: 'exam_coordinator', label: 'Exam coordinator' },
+  { value: 'quiz_club_coach', label: 'Quiz club coach' },
+  { value: 'dance_coach', label: 'Dance coach' },
+  { value: 'sports_coach', label: 'Sports coach' },
+  { value: 'level_coordinator', label: 'Level coordinator' },
+  { value: 'manager', label: 'Manager' },
+  { value: 'teacher', label: 'Teacher' },
+  { value: 'student', label: 'Student' },
+  { value: 'parent', label: 'Parent' },
+];
+
 export function UsersPage() {
   const [users, setUsers] = useState<User[]>([]);
   const [pagination, setPagination] = useState({ total: 0, page: 1, limit: 10, totalPages: 1 });
@@ -36,6 +53,7 @@ export function UsersPage() {
     displayName: '',
     phoneNumber: '',
     role: 'teacher',
+    attendanceLevel: '',
   });
   const [editForm, setEditForm] = useState({
     email: '',
@@ -43,6 +61,7 @@ export function UsersPage() {
     displayName: '',
     phoneNumber: '',
     role: 'teacher',
+    attendanceLevel: '',
   });
 
   const load = useCallback(async (page = 1) => {
@@ -73,10 +92,11 @@ export function UsersPage() {
         displayName: form.displayName || undefined,
         phoneNumber: form.phoneNumber || undefined,
         role: form.role as UserRole,
+        attendanceLevel: form.attendanceLevel || undefined,
       });
       notifications.show({ title: 'User created', message: 'The account is ready.', color: 'green' });
       setCreateOpen(false);
-      setForm({ email: '', username: '', password: '', displayName: '', phoneNumber: '', role: 'teacher' });
+      setForm({ email: '', username: '', password: '', displayName: '', phoneNumber: '', role: 'teacher', attendanceLevel: '' });
       await load(1);
     } catch (err: unknown) {
       const response = err as { response?: { data?: { message?: string } } };
@@ -105,6 +125,7 @@ export function UsersPage() {
       displayName: user.displayName || '',
       phoneNumber: user.phoneNumber || '',
       role: user.role,
+      attendanceLevel: user.attendanceLevel || '',
     });
     setEditOpen(true);
   };
@@ -119,6 +140,7 @@ export function UsersPage() {
         displayName: editForm.displayName,
         phoneNumber: editForm.phoneNumber || undefined,
         role: editForm.role as UserRole,
+        attendanceLevel: editForm.attendanceLevel || undefined,
       });
       notifications.show({ title: 'User updated', message: 'The account details were saved.', color: 'green' });
       setEditOpen(false);
@@ -155,14 +177,7 @@ export function UsersPage() {
           clearable
           value={role}
           onChange={setRole}
-          data={[
-            { value: 'admin', label: 'Admin' },
-            { value: 'academic_coordinator', label: 'Academic coordinator' },
-            { value: 'manager', label: 'Manager' },
-            { value: 'teacher', label: 'Teacher' },
-            { value: 'student', label: 'Student' },
-            { value: 'parent', label: 'Parent' },
-          ]}
+          data={roleOptions}
         />
       </div>
 
@@ -221,10 +236,11 @@ export function UsersPage() {
         <TextInput label="Display name" value={form.displayName} onChange={(event) => setForm({ ...form, displayName: event.currentTarget.value })} mt="md" />
         <TextInput label="Phone number" placeholder="+977..." value={form.phoneNumber} onChange={(event) => setForm({ ...form, phoneNumber: event.currentTarget.value })} mt="md" />
         <TextInput label="Password" required value={form.password} onChange={(event) => setForm({ ...form, password: event.currentTarget.value })} mt="md" />
-        <Select label="Role" value={form.role} onChange={(value) => setForm({ ...form, role: value || 'teacher' })} data={[{ value: 'admin', label: 'Admin' }, { value: 'academic_coordinator', label: 'Academic coordinator' }, { value: 'manager', label: 'Manager' }, { value: 'teacher', label: 'Teacher' }, { value: 'student', label: 'Student' }, { value: 'parent', label: 'Parent' }]} mt="md" />
+        <Select label="Role" value={form.role} onChange={(value) => setForm({ ...form, role: value || 'teacher' })} data={roleOptions} mt="md" />
+        {form.role === 'level_coordinator' && <Select label="Attendance level" required value={form.attendanceLevel || null} onChange={(value) => setForm({ ...form, attendanceLevel: value || '' })} data={[{ value: 'nursery_to_3', label: 'Nursery–Class 3' }, { value: 'grades_4_to_7', label: 'Classes 4–7' }, { value: 'grades_8_to_10', label: 'Classes 8–10' }]} mt="md" />}
         <Group justify="flex-end" mt="xl">
           <Button variant="default" onClick={() => setCreateOpen(false)}>Cancel</Button>
-          <Button loading={creating} onClick={() => void createUser()} disabled={!form.email || form.password.length < 8}>Create</Button>
+          <Button loading={creating} onClick={() => void createUser()} disabled={!form.email || form.password.length < 8 || (form.role === 'level_coordinator' && !form.attendanceLevel)}>Create</Button>
         </Group>
       </Modal>
 
@@ -237,19 +253,13 @@ export function UsersPage() {
           label="Role"
           value={editForm.role}
           onChange={(value) => setEditForm({ ...editForm, role: value || 'teacher' })}
-          data={[
-            { value: 'admin', label: 'Admin' },
-            { value: 'academic_coordinator', label: 'Academic coordinator' },
-            { value: 'manager', label: 'Manager' },
-            { value: 'teacher', label: 'Teacher' },
-            { value: 'student', label: 'Student' },
-            { value: 'parent', label: 'Parent' },
-          ]}
+          data={roleOptions}
           mt="md"
         />
+        {editForm.role === 'level_coordinator' && <Select label="Attendance level" required value={editForm.attendanceLevel || null} onChange={(value) => setEditForm({ ...editForm, attendanceLevel: value || '' })} data={[{ value: 'nursery_to_3', label: 'Nursery–Class 3' }, { value: 'grades_4_to_7', label: 'Classes 4–7' }, { value: 'grades_8_to_10', label: 'Classes 8–10' }]} mt="md" />}
         <Group justify="flex-end" mt="xl">
           <Button variant="default" onClick={() => setEditOpen(false)}>Cancel</Button>
-          <Button loading={saving} onClick={() => void saveUser()} disabled={!editForm.email}>Save</Button>
+          <Button loading={saving} onClick={() => void saveUser()} disabled={!editForm.email || (editForm.role === 'level_coordinator' && !editForm.attendanceLevel)}>Save</Button>
         </Group>
       </Modal>
     </div>
