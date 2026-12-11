@@ -86,7 +86,7 @@ export function QuizDashboardPage() {
 
   if (loading) {
     return (
-      <Stack gap="xl">
+      <Stack gap="xl" className="quiz-page">
         <Text c="dimmed">Loading Quiz & Event Management…</Text>
       </Stack>
     );
@@ -94,7 +94,7 @@ export function QuizDashboardPage() {
 
   if (eventId && !event) {
     return (
-      <Stack gap="xl">
+      <Stack gap="xl" className="quiz-page">
         <Group>
           <Button variant="subtle" leftSection={<IconArrowLeft size={16} />} onClick={() => navigate('/events')}>
             Back to Event Manager
@@ -114,7 +114,7 @@ export function QuizDashboardPage() {
 
   if (event) {
     return (
-      <Stack gap="xl">
+      <Stack gap="xl" className="quiz-page">
         <Group justify="space-between">
           <Button variant="subtle" leftSection={<IconArrowLeft size={16} />} onClick={() => navigate('/events')}>
             Back to Event Manager
@@ -169,7 +169,7 @@ export function QuizDashboardPage() {
   }
 
   return (
-    <Stack gap="xl">
+    <Stack gap="xl" className="quiz-page">
       <Group justify="space-between" align="flex-end">
         <div>
           <Text size="sm" c="dimmed" fw={600} mb={4}>QUIZ & EVENT MANAGEMENT</Text>
