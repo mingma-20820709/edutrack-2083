@@ -1,4 +1,3 @@
-
 import {
   Body,
   Controller,
@@ -39,6 +38,22 @@ export class UsersController {
     private readonly usersService: UsersService,
   ) {}
 
+  // Keep this static route before PATCH ':id' so Express does not match
+  // "change-password" as an id and run the ordinary temporary-password guard.
+  @Patch('change-password')
+  @UseGuards(JwtAuthGuard)
+  @AllowPasswordChange()
+  changePassword(
+    @CurrentUser('userId') userId: string,
+    @Body() dto: ChangePasswordDto,
+  ) {
+    return this.usersService.changePassword(
+      userId,
+      dto.currentPassword,
+      dto.newPassword,
+    );
+  }
+
   @Get()
   @Roles(UserRole.ADMIN)
   findAll(@Query() query: QueryUsersDto) {
@@ -76,19 +91,5 @@ export class UsersController {
   @Roles(UserRole.ADMIN)
   deactivate(@Param('id') id: string) {
     return this.usersService.deactivate(id);
-  }
-
-  @Patch('change-password')
-  @UseGuards(JwtAuthGuard)
-  @AllowPasswordChange()
-  changePassword(
-    @CurrentUser('userId') userId: string,
-    @Body() dto: ChangePasswordDto,
-  ) {
-    return this.usersService.changePassword(
-      userId,
-      dto.currentPassword,
-      dto.newPassword,
-    );
   }
 }
