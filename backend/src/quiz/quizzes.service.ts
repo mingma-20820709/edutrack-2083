@@ -352,6 +352,10 @@ export class QuizzesService {
     }
 
     const now = new Date();
+    await this.attemptModel.updateMany(
+      { quizId: quiz._id, status: 'registered' },
+      { $set: { status: 'in_progress', startedAt: now, maxScore: quiz.totalMarks } },
+    );
     quiz.status = 'live';
     if (!quiz.startedAt) quiz.startedAt = now;
 
@@ -618,7 +622,7 @@ export class QuizzesService {
         userId: student.userId,
         houseId: student.houseId,
         participantName: name,
-        status: 'in_progress',
+        status: quiz.status === 'draft' ? 'registered' : 'in_progress',
         maxScore: quiz.totalMarks,
         startedAt: new Date(),
       });
