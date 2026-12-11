@@ -550,7 +550,7 @@ async function seedWeekdayTimetable() {
     );
   }
 
-  const credentials: Array<{ username: string; temporaryPassword: string }> =
+  const credentials: Array<{ username: string; password: string }> =
     [];
   let newProfiles = 0;
   let periodCount = 0;
