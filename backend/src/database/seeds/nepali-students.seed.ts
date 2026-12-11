@@ -3,7 +3,6 @@ import type { AnyBulkWriteOperation } from 'mongodb';
 import mongoose, { Types } from 'mongoose';
 
 // Synthetic Nepali sample data for portal walkthroughs. These are not real people.
-const initialPassword = 'NepalRoster!2083';
 const studentsPerSection = 30;
 const givenNames = [
   { first: 'Aarav', np: 'आरव', last: 'Shrestha', lastNp: 'श्रेष्ठ' },
@@ -86,8 +85,12 @@ async function seed() {
     return;
   }
 
+  const seedPassword = process.env.SEED_DEFAULT_PASSWORD;
+  if (!seedPassword || seedPassword.length < 12) {
+    throw new Error('Set SEED_DEFAULT_PASSWORD to a password of at least 12 characters for local seed runs.');
+  }
   const now = new Date();
-  const passwordHash = await bcrypt.hash(initialPassword, 12);
+  const passwordHash = await bcrypt.hash(seedPassword, 12);
   const plans = Array.from({ length: totalTarget }, (_, index) => {
     const personIndex = index % givenNames.length;
     const person = givenNames[personIndex];
@@ -194,7 +197,7 @@ async function seed() {
     school: school.name,
     academicYear: year.name,
     sampleData: true,
-    initialPassword,
+    password: 'SEED_DEFAULT_PASSWORD (shared)',
     accountRole: 'student / parent',
     loginPath: '/login',
     sections: classList.length,
