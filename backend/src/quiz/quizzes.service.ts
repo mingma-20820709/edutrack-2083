@@ -51,8 +51,12 @@ export class QuizzesService {
       throw new ForbiddenException('Only administrators or academic coordinators can grant a subject/class exception');
     }
 
-    // Rule: Subject-wise classroom quiz must match teacher's assigned subject/period unless adminException
-    if (dto.programmeType === 'subject_classroom' && role === UserRole.TEACHER && !dto.adminException) {
+    // Teachers can create period-based quizzes only from their own published subject timetable slots.
+    // Individual, group, and house are participation modes within this classroom programme.
+    if (role === UserRole.TEACHER && !dto.adminException) {
+      if (dto.programmeType !== 'subject_classroom') {
+        throw new ForbiddenException('Teachers must create classroom quizzes from their assigned subject periods');
+      }
       await this.assertTeacherTimetableAccess(userId, role, dto.timetableSlot, dto.classId, dto.subjectId);
     }
 
