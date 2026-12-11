@@ -160,7 +160,7 @@ export class QuizService {
     };
   }
 
-  async findOne(id: string, schoolId: string) {
+  async findOne(id: string, schoolId: string, userId?: string, role?: UserRole) {
     if (!isValidObjectId(id)) {
       throw new BadRequestException('Invalid question ID');
     }
@@ -170,6 +170,9 @@ export class QuizService {
     });
     if (!question) {
       throw new NotFoundException('Question not found');
+    }
+    if (role === UserRole.TEACHER && userId) {
+      await this.assertTeacherQuestionAccess(userId, question.subject, question.classLevel);
     }
     return question;
   }
