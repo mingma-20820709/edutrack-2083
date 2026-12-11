@@ -83,15 +83,16 @@ export class QuizzesService {
       (id) => new Types.ObjectId(id),
     );
 
-    let selectedStudents: Student[] = [];
+    const selectedStudents = dto.studentIds?.length
+      ? await this.studentModel.find({
+          _id: { $in: dto.studentIds.map((id) => new Types.ObjectId(id)) },
+          status: StudentStatus.ACTIVE,
+        }).lean()
+      : [];
     if (dto.studentIds?.length) {
       if ((dto.participationMode ?? 'individual') !== 'individual') {
         throw new BadRequestException('Preselected students are supported in individual participation mode');
       }
-      selectedStudents = await this.studentModel.find({
-        _id: { $in: dto.studentIds.map((id) => new Types.ObjectId(id)) },
-        status: StudentStatus.ACTIVE,
-      }).lean();
       if (selectedStudents.length !== new Set(dto.studentIds).size) {
         throw new BadRequestException('One or more selected students are invalid or inactive');
       }
