@@ -1,4 +1,3 @@
-import { randomBytes } from 'node:crypto';
 import bcrypt from 'bcryptjs';
 import mongoose, { Types } from 'mongoose';
 
@@ -361,8 +360,11 @@ async function seedAcademicSetup() {
 
   const credentials: Array<{ username: string; temporaryPassword: string }> = [];
   for (const teacher of newAccounts) {
-    const temporaryPassword = randomBytes(24).toString('base64url');
-    const passwordHash = await bcrypt.hash(temporaryPassword, 12);
+    const seedPassword = process.env.SEED_DEFAULT_PASSWORD;
+    if (!seedPassword || seedPassword.length < 12) {
+      throw new Error('Set SEED_DEFAULT_PASSWORD to a password of at least 12 characters for local seed runs.');
+    }
+    const passwordHash = await bcrypt.hash(seedPassword, 12);
     await users.insertOne({
       _id: teacher.userId,
       schoolId,
@@ -377,7 +379,7 @@ async function seedAcademicSetup() {
       createdAt: now,
       updatedAt: now,
     });
-    credentials.push({ username: teacher.username, temporaryPassword });
+    credentials.push({ username: teacher.username, password: 'SEED_DEFAULT_PASSWORD (shared)' });
   }
 
   for (const teacher of newProfiles) {
