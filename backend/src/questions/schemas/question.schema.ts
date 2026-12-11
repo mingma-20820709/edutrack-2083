@@ -265,19 +265,19 @@ export const CurriculumQuestionSchema =
 // DATABASE INDEXES
 // -------------------------------------
 
-CurriculumQuestionSchema.index({
+CurriculumCurriculumQuestionSchema.index({
   subjectId: 1,
   topicId: 1,
   difficulty: 1,
   status: 1,
 });
 
-QuestionSchema.index({
+CurriculumQuestionSchema.index({
   classIds: 1,
   subjectId: 1,
   difficulty: 1,
 });
 
-QuestionSchema.index({
+CurriculumQuestionSchema.index({
   tags: 1,
 });
