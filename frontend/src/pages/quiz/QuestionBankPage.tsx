@@ -271,7 +271,7 @@ export function QuestionBankPage() {
   };
 
   return (
-    <div className="page">
+    <div className="page quiz-page">
       <div className="page-heading">
         <div>
           <Text c="dimmed" size="sm">Quiz & Event Management</Text>
