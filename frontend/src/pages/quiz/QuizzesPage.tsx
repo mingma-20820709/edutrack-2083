@@ -44,6 +44,7 @@ import type {
   QuizParticipationMode,
   QuizProgrammeType,
   SchoolClass,
+  Student,
 } from '../../types';
 
 type TeacherSlot = {
@@ -110,6 +111,7 @@ export function QuizzesPage() {
   const [groups, setGroups] = useState<CompetitionGroup[]>([]);
   const [events, setEvents] = useState<EventItem[]>([]);
   const [bankQuestions, setBankQuestions] = useState<Question[]>([]);
+  const [students, setStudents] = useState<Student[]>([]);
   const [teacherSlots, setTeacherSlots] = useState<TeacherSlot[]>([]);
   const [staffUsers, setStaffUsers] = useState<StaffUser[]>([]);
 
@@ -120,6 +122,9 @@ export function QuizzesPage() {
     initialEventId ? 'competition_event' : 'subject_classroom',
   );
   const [participationMode, setParticipationMode] = useState<QuizParticipationMode>('individual');
+  const [quizPurpose, setQuizPurpose] = useState<'subject' | 'gk_growth'>('subject');
+  const [selectedStudentIds, setSelectedStudentIds] = useState<string[]>([]);
+  const [addQuestionsNow, setAddQuestionsNow] = useState(false);
   const [subject, setSubject] = useState('');
   const [classId, setClassId] = useState<string | null>(null);
   const [selectedSlotIdx, setSelectedSlotIdx] = useState<string | null>(null);
@@ -171,18 +176,20 @@ export function QuizzesPage() {
   const loadModalRefs = async () => {
     if (!isStaff) return;
     try {
-      const [classesRes, housesRes, groupsRes, eventsRes, questionsRes] = await Promise.all([
+      const [classesRes, housesRes, groupsRes, eventsRes, questionsRes, studentsRes] = await Promise.all([
         api.get<{ data: SchoolClass[] }>('/classes', { params: { page: 1, limit: 100, isActive: true } }).catch(() => ({ data: { data: [] } })),
         api.get<House[]>('/houses').catch(() => ({ data: [] })),
         api.get<CompetitionGroup[]>('/houses/groups').catch(() => ({ data: [] })),
         api.get<EventItem[]>('/events').catch(() => ({ data: [] })),
         api.get<PaginatedResponse<Question>>('/quiz/questions', { params: { page: 1, limit: 100 } }).catch(() => ({ data: { data: [] } })),
+        api.get<PaginatedResponse<Student>>('/students', { params: { page: 1, limit: 500, status: 'active' } }).catch(() => ({ data: { data: [] } })),
       ]);
       setClasses(classesRes.data.data);
       setHouses(housesRes.data);
       setGroups(groupsRes.data);
       setEvents(eventsRes.data);
       setBankQuestions(questionsRes.data.data);
+      setStudents(studentsRes.data.data);
 
       if (isAcademicStaff) {
         api
@@ -248,6 +255,9 @@ export function QuizzesPage() {
     setDescription('');
     setProgrammeType(initialEventId ? 'competition_event' : 'subject_classroom');
     setParticipationMode('individual');
+    setQuizPurpose('subject');
+    setSelectedStudentIds([]);
+    setAddQuestionsNow(false);
     setSubject('');
     setClassId(null);
     setSelectedSlotIdx(null);
@@ -265,8 +275,11 @@ export function QuizzesPage() {
 
   const createQuiz = async () => {
     if (!title.trim()) return notifications.show({ title: 'Quiz title required', message: 'Enter a title for this quiz.', color: 'red' });
-    if (pickMode === 'manual' && selectedQuestionIds.length === 0) {
-      return notifications.show({ title: 'Questions required', message: 'Select at least one question from the bank.', color: 'red' });
+    if (addQuestionsNow && pickMode === 'manual' && selectedQuestionIds.length === 0) {
+      return notifications.show({ title: 'Select questions', message: 'Choose at least one question or turn off Add questions now.', color: 'yellow' });
+    }
+    if (participationMode !== 'individual' && selectedStudentIds.length) {
+      return notifications.show({ title: 'Participant mode mismatch', message: 'Select individual students only for Individual mode. Houses and groups are selected separately.', color: 'yellow' });
     }
 
     const slot = selectedSlotIdx !== null ? teacherSlots[Number(selectedSlotIdx)] : undefined;
@@ -284,7 +297,9 @@ export function QuizzesPage() {
         title: title.trim(),
         description: description.trim() || undefined,
         programmeType,
+        purpose: programmeType === 'subject_classroom' ? quizPurpose : 'subject',
         participationMode,
+        studentIds: selectedStudentIds.length ? selectedStudentIds : undefined,
         subject: (slot?.subjectName || subject).trim() || undefined,
         classId: slot?.classId || classId || undefined,
         timetableSlot: slot || undefined,
@@ -303,13 +318,14 @@ export function QuizzesPage() {
         scheduledAt: scheduledAt ? new Date(scheduledAt).toISOString() : undefined,
       };
 
-      if (pickMode === 'manual') {
+      if (addQuestionsNow && pickMode === 'manual') {
         payload.questions = selectedQuestionIds.map((qId) => ({ questionId: qId }));
-      } else {
+      } else if (addQuestionsNow && pickMode === 'auto') {
         payload.autoPick = {
           subject: (slot?.subjectName || subject).trim() || undefined,
           classLevel: autoClassLevel.trim() || undefined,
           difficulty: autoDifficulty,
+          category: quizPurpose === 'gk_growth' ? 'general_knowledge' : undefined,
           count: autoCount,
           includeEventSpecific: Boolean(eventId),
           eventId: eventId || undefined,
@@ -569,6 +585,19 @@ export function QuizzesPage() {
               />
             </Grid.Col>
 
+            {programmeType === 'subject_classroom' && (
+              <Grid.Col span={6}>
+                <Select
+                  label="Quiz purpose"
+                  value={quizPurpose}
+                  onChange={(value) => value && setQuizPurpose(value as 'subject' | 'gk_growth')}
+                  data={[
+                    { value: 'subject', label: 'Subject quiz' },
+                    { value: 'gk_growth', label: 'GK Growth practice' },
+                  ]}
+                />
+              </Grid.Col>
+            )}
             {programmeType === 'subject_classroom' && user?.role === 'teacher' && (
               <Grid.Col span={12}>
                 <Select
@@ -631,6 +660,23 @@ export function QuizzesPage() {
               </>
             )}
 
+            {participationMode === 'individual' && (
+              <Grid.Col span={12}>
+                <MultiSelect
+                  label="Select individual students (optional — you can add them later)"
+                  searchable
+                  clearable
+                  data={students
+                    .filter((student) => !classId || (typeof student.currentClassId === 'object' && student.currentClassId?._id === classId))
+                    .map((student) => ({
+                      value: student._id,
+                      label: `${student.firstName} ${student.middleName ? student.middleName + ' ' : ''}${student.lastName} · ${student.admissionNumber}`,
+                    }))}
+                  value={selectedStudentIds}
+                  onChange={setSelectedStudentIds}
+                />
+              </Grid.Col>
+            )}
             {participationMode === 'house' && (
               <Grid.Col span={12}>
                 <MultiSelect
@@ -721,6 +767,12 @@ export function QuizzesPage() {
             </Grid.Col>
           </Grid>
 
+          <Switch
+            label="Add questions now (optional — you can add them later)"
+            checked={addQuestionsNow}
+            onChange={(event) => setAddQuestionsNow(event.currentTarget.checked)}
+          />
+          {addQuestionsNow && (
           <Card withBorder radius="md" padding="sm" mt="xs">
             <Group justify="space-between" mb="xs">
               <Text fw={700} size="sm">Select questions from Question Bank</Text>
@@ -772,6 +824,7 @@ export function QuizzesPage() {
               </SimpleGrid>
             )}
           </Card>
+          )}
 
           <Group justify="flex-end" mt="md">
             <Button variant="default" onClick={() => setOpened(false)}>Cancel</Button>
