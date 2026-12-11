@@ -104,6 +104,11 @@ export function QuizzesPage() {
 
   const [opened, setOpened] = useState(false);
   const [saving, setSaving] = useState(false);
+  const [participantQuiz, setParticipantQuiz] = useState<Quiz | null>(null);
+  const [participantStudentIds, setParticipantStudentIds] = useState<string[]>([]);
+  const [participantHouseIds, setParticipantHouseIds] = useState<string[]>([]);
+  const [participantGroupIds, setParticipantGroupIds] = useState<string[]>([]);
+
 
   // Reference data for modal
   const [classes, setClasses] = useState<SchoolClass[]>([]);
@@ -283,7 +288,7 @@ export function QuizzesPage() {
     }
 
     const slot = selectedSlotIdx !== null ? teacherSlots[Number(selectedSlotIdx)] : undefined;
-    if (user?.role === 'teacher' && programmeType === 'subject_classroom' && !adminException && !slot && !classId) {
+    if (user?.role === 'teacher' && programmeType === 'subject_classroom' && !adminException && !slot) {
       return notifications.show({
         title: 'Assigned period required',
         message: 'Select one of your published timetable periods.',
@@ -340,6 +345,43 @@ export function QuizzesPage() {
       notifications.show({ title: 'Could not create quiz', message: errMsg(error), color: 'red' });
     } finally {
       setSaving(false);
+    }
+  };
+
+  const openParticipants = (quiz: Quiz) => {
+    setParticipantQuiz(quiz);
+    setParticipantStudentIds([]);
+    setParticipantHouseIds((quiz.houseIds ?? []).map((item) => typeof item === 'string' ? item : item._id));
+    setParticipantGroupIds((quiz.groupIds ?? []).map((item) => typeof item === 'string' ? item : item._id));
+    void loadModalRefs();
+  };
+
+  const saveParticipants = async () => {
+    if (!participantQuiz) return;
+    try {
+      if (participantQuiz.participationMode === 'individual') {
+        if (!participantStudentIds.length) {
+          return notifications.show({ title: 'Select students', message: 'Choose at least one student to register.', color: 'yellow' });
+        }
+        await Promise.all(participantStudentIds.map((studentId) =>
+          api.post(`/quiz/quizzes/${participantQuiz._id}/join`, { participantType: 'student', studentId }),
+        ));
+      } else if (participantQuiz.participationMode === 'house') {
+        if (!participantHouseIds.length) {
+          return notifications.show({ title: 'Select houses', message: 'Choose at least one house.', color: 'yellow' });
+        }
+        await api.patch(`/quiz/quizzes/${participantQuiz._id}`, { houseIds: participantHouseIds });
+      } else if (participantQuiz.participationMode === 'group') {
+        if (!participantGroupIds.length) {
+          return notifications.show({ title: 'Select groups', message: 'Choose at least one competition group.', color: 'yellow' });
+        }
+        await api.patch(`/quiz/quizzes/${participantQuiz._id}`, { groupIds: participantGroupIds });
+      }
+      notifications.show({ title: 'Participants updated', message: 'The quiz participant list has been saved.', color: 'green' });
+      setParticipantQuiz(null);
+      await load();
+    } catch (error) {
+      notifications.show({ title: 'Could not update participants', message: errMsg(error), color: 'red' });
     }
   };
 
@@ -537,6 +579,11 @@ export function QuizzesPage() {
                           >
                             Results
                           </Button>
+                          {isStaff && ['draft', 'scheduled'].includes(quiz.status) && (
+                            <Button size="xs" variant="light" onClick={() => openParticipants(quiz)}>
+                              Participants
+                            </Button>
+                          )}
                           {isStaff && quiz.status !== 'live' && (
                             <Button size="xs" variant="subtle" color="red" onClick={() => void deleteQuiz(quiz)}>
                               <IconTrash size={14} />
@@ -552,6 +599,66 @@ export function QuizzesPage() {
           </Table.ScrollContainer>
         </Card>
       )}
+
+      <Modal
+        opened={Boolean(participantQuiz)}
+        onClose={() => setParticipantQuiz(null)}
+        title={<Title order={3}>Manage quiz participants</Title>}
+        centered
+      >
+        <Stack gap="md">
+          <Text size="sm" c="dimmed">
+            {participantQuiz?.title} · {participantQuiz?.participationMode}
+          </Text>
+          {participantQuiz?.participationMode === 'individual' && (
+            <MultiSelect
+              label="Add students"
+              placeholder="Search by student name or admission number"
+              searchable
+              clearable
+              data={students
+                .filter((student) => {
+                  const quizClass = typeof participantQuiz.classId === 'object' && participantQuiz.classId
+                    ? participantQuiz.classId._id
+                    : participantQuiz.classId;
+                  if (!quizClass) return true;
+                  return typeof student.currentClassId === 'string'
+                    ? student.currentClassId === quizClass
+                    : student.currentClassId?._id === quizClass;
+                })
+                .map((student) => ({
+                  value: student._id,
+                  label: `${student.firstName} ${student.middleName ? student.middleName + ' ' : ''}${student.lastName} · ${student.admissionNumber}`,
+                }))}
+              value={participantStudentIds}
+              onChange={setParticipantStudentIds}
+            />
+          )}
+          {participantQuiz?.participationMode === 'house' && (
+            <MultiSelect
+              label="Participating houses"
+              data={houses.map((house) => ({ value: house._id, label: house.name }))}
+              value={participantHouseIds}
+              onChange={setParticipantHouseIds}
+            />
+          )}
+          {participantQuiz?.participationMode === 'group' && (
+            <MultiSelect
+              label="Competition groups"
+              data={groups.map((group) => ({ value: group._id, label: group.name }))}
+              value={participantGroupIds}
+              onChange={setParticipantGroupIds}
+            />
+          )}
+          {participantQuiz?.participationMode === 'team' && (
+            <Text size="sm" c="dimmed">Team registration is available from the live quiz console.</Text>
+          )}
+          <Group justify="flex-end">
+            <Button variant="default" onClick={() => setParticipantQuiz(null)}>Cancel</Button>
+            <Button onClick={() => void saveParticipants()}>Save participants</Button>
+          </Group>
+        </Stack>
+      </Modal>
 
       <Modal opened={opened} onClose={() => setOpened(false)} title={<Title order={3}>Create quiz</Title>} size="xl" centered>
         <Stack gap="sm">
