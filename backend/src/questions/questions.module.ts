@@ -3,16 +3,16 @@ import { Module } from '@nestjs/common';
 import { MongooseModule } from '@nestjs/mongoose';
 
 import {
-  Question,
-  QuestionSchema,
+  CurriculumQuestion,
+  CurriculumQuestionSchema,
 } from './schemas/question.schema.js';
 
 @Module({
   imports: [
     MongooseModule.forFeature([
       {
-        name: Question.name,
-        schema: QuestionSchema,
+        name: CurriculumQuestion.name,
+        schema: CurriculumQuestionSchema,
       },
     ]),
   ],
