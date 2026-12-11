@@ -8,6 +8,7 @@ import { InjectModel } from '@nestjs/mongoose';
 import { isValidObjectId, Model, Types } from 'mongoose';
 import { ACADEMIC_STAFF_ROLES, UserRole } from '../users/schemas/user.schema.js';
 import { Question } from './schemas/question.schema.js';
+import { AcademicManagementService } from '../academic-management/academic-management.service.js';
 import {
   ApproveQuestionDto,
   CreateQuestionDto,
@@ -20,6 +21,7 @@ export class QuizService {
   constructor(
     @InjectModel(Question.name)
     private readonly questionModel: Model<Question>,
+    private readonly academicManagement: AcademicManagementService,
   ) {}
 
   private resolveCorrectAnswer(
@@ -36,11 +38,22 @@ export class QuizService {
     throw new BadRequestException('Provide a correct answer or mark at least one option as correct');
   }
 
+  private async assertTeacherQuestionAccess(userId: string, subject: string, classLevel: string) {
+    const scope = await this.academicManagement.findTeacherQuestionScope(userId);
+    if (!scope.some((item) => item.subject === subject && item.classLevel === classLevel)) {
+      throw new ForbiddenException('Teachers can manage questions only for their currently assigned subjects and classes');
+    }
+  }
+
   async create(
     dto: CreateQuestionDto,
     userId: string,
     schoolId: string,
+    role?: UserRole,
   ) {
+    if (role === UserRole.TEACHER) {
+      await this.assertTeacherQuestionAccess(userId, dto.subject, dto.classLevel);
+    }
     const correctAnswer = this.resolveCorrectAnswer(dto.type, dto.options, dto.correctAnswer);
     const approvalStatus = dto.approvalStatus === 'draft' ? 'draft' : 'pending';
     const question = new this.questionModel({
@@ -86,21 +99,31 @@ export class QuizService {
       ];
     }
 
-    // Private questions are visible only to their creator or academic staff
+    // Teachers see only the subject/class combinations assigned to them
+    // in the current academic year. The browser's filters are never trusted
+    // as an authorization boundary.
+    const andFilters: Record<string, unknown>[] = [];
+    if (role === UserRole.TEACHER && userId) {
+      const scope = await this.academicManagement.findTeacherQuestionScope(userId);
+      andFilters.push(scope.length
+        ? { $or: scope.map((item) => ({ subject: item.subject, classLevel: item.classLevel })) }
+        : { _id: { $exists: false } });
+    }
+
+    // Private questions are visible only to their creator or academic staff.
     if (
       userId &&
       role &&
       !(ACADEMIC_STAFF_ROLES as readonly UserRole[]).includes(role)
     ) {
-      filter.$and = [
-        {
-          $or: [
-            { visibility: { $ne: 'private' } },
-            { createdBy: new Types.ObjectId(userId) },
-          ],
-        },
-      ];
+      andFilters.push({
+        $or: [
+          { visibility: { $ne: 'private' } },
+          { createdBy: new Types.ObjectId(userId) },
+        ],
+      });
     }
+    if (andFilters.length) filter.$and = andFilters;
 
     const page = Math.max(parseInt(String(query.page ?? 1), 10) || 1, 1);
     const limit = Math.min(
@@ -159,6 +182,10 @@ export class QuizService {
     role?: UserRole,
   ) {
     const question = await this.findOne(id, schoolId);
+
+    if (role === UserRole.TEACHER) {
+      await this.assertTeacherQuestionAccess(userId, question.subject, question.classLevel);
+    }
 
     if (
       role &&
