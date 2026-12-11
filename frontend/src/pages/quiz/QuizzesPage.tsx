@@ -127,7 +127,7 @@ export function QuizzesPage() {
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
   const [programmeType, setProgrammeType] = useState<QuizProgrammeType>(
-    initialEventId ? 'competition_event' : 'subject_classroom',
+    initialEventId ? 'competition_event' : user?.role === 'teacher' ? 'subject_classroom' : 'class_house',
   );
   const [participationMode, setParticipationMode] = useState<QuizParticipationMode>('individual');
   const [quizPurpose, setQuizPurpose] = useState<'subject' | 'gk_growth'>('subject');
@@ -261,7 +261,7 @@ export function QuizzesPage() {
   const openCreateModal = () => {
     setTitle('');
     setDescription('');
-    setProgrammeType(initialEventId ? 'competition_event' : 'subject_classroom');
+    setProgrammeType(initialEventId ? 'competition_event' : user?.role === 'teacher' ? 'subject_classroom' : 'class_house');
     setParticipationMode('individual');
     setQuizPurpose('subject');
     setSelectedStudentIds([]);
@@ -768,7 +768,7 @@ export function QuizzesPage() {
                   setParticipationMode(next === 'class_house' ? 'house' : 'individual');
                 }}
                 data={Object.entries(programmeLabels)
-                  .filter(([value]) => user?.role !== 'teacher' || value === 'subject_classroom')
+                  .filter(([value]) => user?.role === 'teacher' ? value === 'subject_classroom' : value !== 'subject_classroom')
                   .map(([value, label]) => ({ value, label }))}
               />
             </Grid.Col>
