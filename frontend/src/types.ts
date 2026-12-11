@@ -217,6 +217,7 @@ export interface QuestionForm {
 }
 
 export type QuizProgrammeType = 'subject_classroom' | 'class_house' | 'competition_event';
+export type QuizPurpose = 'subject' | 'gk_growth';
 export type QuizParticipationMode = 'individual' | 'team' | 'house' | 'group';
 export type QuizStatus = 'draft' | 'scheduled' | 'live' | 'paused' | 'completed' | 'cancelled';
 export type QuizDeliveryMode = 'self_paced' | 'host_controlled';
@@ -243,6 +244,7 @@ export interface Quiz {
   title: string;
   description?: string;
   programmeType: QuizProgrammeType;
+  purpose?: QuizPurpose;
   participationMode: QuizParticipationMode;
   subject?: string;
   classId?: { _id: string; className: string; section: string; academicYear?: string } | string;
