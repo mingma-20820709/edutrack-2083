@@ -685,6 +685,7 @@ export function QuizzesPage() {
               <Select
                 label="Programme type"
                 required
+                disabled={user?.role === 'teacher'}
                 value={programmeType}
                 onChange={(v) => {
                   if (!v) return;
@@ -692,7 +693,9 @@ export function QuizzesPage() {
                   setProgrammeType(next);
                   setParticipationMode(next === 'class_house' ? 'house' : 'individual');
                 }}
-                data={Object.entries(programmeLabels).map(([value, label]) => ({ value, label }))}
+                data={Object.entries(programmeLabels)
+                  .filter(([value]) => user?.role !== 'teacher' || value === 'subject_classroom')
+                  .map(([value, label]) => ({ value, label }))}
               />
             </Grid.Col>
             <Grid.Col span={6}>
