@@ -20,6 +20,8 @@ import {
   QUIZ_DELIVERY_MODES,
   QUIZ_PARTICIPATION_MODES,
   QUIZ_PROGRAMME_TYPES,
+  QUIZ_PURPOSES,
+  type QuizPurpose,
   QUIZ_STATUSES,
   type QuizDeliveryMode,
   type QuizParticipationMode,
@@ -80,6 +82,8 @@ export class CreateQuizDto {
   @IsEnum(QUIZ_PROGRAMME_TYPES)
   programmeType: QuizProgrammeType;
 
+  @IsOptional() @IsEnum(QUIZ_PURPOSES) purpose?: QuizPurpose;
+
   @IsOptional()
   @IsEnum(QUIZ_PARTICIPATION_MODES)
   participationMode?: QuizParticipationMode;
@@ -102,6 +106,7 @@ export class CreateQuizDto {
   @IsOptional() @IsInt() @Min(0) roundIndex?: number;
   @IsOptional() @IsString() @MaxLength(80) roundName?: string;
 
+  @IsOptional() @IsArray() @IsMongoId({ each: true }) studentIds?: string[];
   @IsOptional() @IsArray() @IsMongoId({ each: true }) houseIds?: string[];
   @IsOptional() @IsArray() @IsMongoId({ each: true }) groupIds?: string[];
   @IsOptional() @IsArray() @IsMongoId({ each: true }) organizerIds?: string[];
