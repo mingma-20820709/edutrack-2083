@@ -93,9 +93,6 @@ export function QuizzesPage() {
   const initialEventId = searchParams.get('eventId') || '';
 
   const isStaff = !['student', 'parent'].includes(user?.role || '');
-  const isAcademicStaff = ['admin', 'academic_coordinator', 'academic_head', 'principal', 'exam_coordinator'].includes(
-    user?.role || '',
-  );
 
   const [quizzes, setQuizzes] = useState<Quiz[]>([]);
   const [loading, setLoading] = useState(true);
@@ -136,7 +133,6 @@ export function QuizzesPage() {
   const [subject, setSubject] = useState('');
   const [classId, setClassId] = useState<string | null>(null);
   const [selectedSlotIdx, setSelectedSlotIdx] = useState<string | null>(null);
-  const [adminException, setAdminException] = useState(false);
   const [eventId, setEventId] = useState<string | null>(initialEventId || null);
   const [roundName, setRoundName] = useState('');
   const [houseIds, setHouseIds] = useState<string[]>([]);
@@ -269,7 +265,6 @@ export function QuizzesPage() {
     setSubject('');
     setClassId(null);
     setSelectedSlotIdx(null);
-    setAdminException(false);
     setEventId(initialEventId || null);
     setRoundName('');
     setHouseIds([]);
@@ -291,7 +286,7 @@ export function QuizzesPage() {
     }
 
     const slot = selectedSlotIdx !== null ? teacherSlots[Number(selectedSlotIdx)] : undefined;
-    if (user?.role === 'teacher' && programmeType === 'subject_classroom' && !adminException && !slot) {
+    if (user?.role === 'teacher' && programmeType === 'subject_classroom' && !slot) {
       return notifications.show({
         title: 'Assigned period required',
         message: 'Select one of your published timetable periods.',
@@ -311,7 +306,6 @@ export function QuizzesPage() {
         subject: (slot?.subjectName || subject).trim() || undefined,
         classId: slot?.classId || classId || undefined,
         timetableSlot: slot || undefined,
-        adminException: isAcademicStaff ? adminException : undefined,
         eventId: eventId || undefined,
         roundName: roundName.trim() || undefined,
         houseIds: houseIds.length ? houseIds : undefined,
@@ -963,13 +957,6 @@ export function QuizzesPage() {
                   checked={showLeaderboardLive}
                   onChange={(e) => setShowLeaderboardLive(e.currentTarget.checked)}
                 />
-                {isAcademicStaff && (
-                  <Switch
-                    label="Admin timetable exception"
-                    checked={adminException}
-                    onChange={(e) => setAdminException(e.currentTarget.checked)}
-                  />
-                )}
               </Group>
             </Grid.Col>
           </Grid>
