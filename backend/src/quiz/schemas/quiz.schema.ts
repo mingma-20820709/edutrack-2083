@@ -11,6 +11,9 @@ export const QUIZ_PROGRAMME_TYPES = [
 ] as const;
 export type QuizProgrammeType = (typeof QUIZ_PROGRAMME_TYPES)[number];
 
+export const QUIZ_PURPOSES = ['subject', 'gk_growth'] as const;
+export type QuizPurpose = (typeof QUIZ_PURPOSES)[number];
+
 export const QUIZ_PARTICIPATION_MODES = [
   'individual',
   'team',
@@ -106,6 +109,9 @@ export class Quiz {
 
   @Prop({ type: String, required: true, enum: QUIZ_PROGRAMME_TYPES })
   programmeType: QuizProgrammeType;
+
+  @Prop({ type: String, enum: QUIZ_PURPOSES, default: 'subject' })
+  purpose: QuizPurpose;
 
   @Prop({ type: String, required: true, enum: QUIZ_PARTICIPATION_MODES, default: 'individual' })
   participationMode: QuizParticipationMode;
