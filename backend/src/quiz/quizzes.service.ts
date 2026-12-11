@@ -71,7 +71,7 @@ export class QuizzesService {
       schoolId,
       userId,
       dto.questions,
-      dto.autoPick,
+      dto.autoPick ? { ...dto.autoPick, ...(dto.purpose === 'gk_growth' ? { category: 'general_knowledge' as const } : {}) } : undefined,
     );
 
     const totalMarks = questions.reduce((sum, q) => sum + q.marks, 0);
@@ -82,7 +82,7 @@ export class QuizzesService {
     const status = dto.scheduledAt ? 'scheduled' : 'draft';
     const approvalStatus = isAcademicStaff || dto.programmeType === 'subject_classroom' ? 'approved' : 'pending';
 
-    return this.quizModel.create({
+    const quiz = await this.quizModel.create({
       title: dto.title.trim(),
       description: dto.description?.trim(),
       programmeType: dto.programmeType,
@@ -125,7 +125,35 @@ export class QuizzesService {
       createdBy: new Types.ObjectId(userId),
       approvedBy: approvalStatus === 'approved' ? new Types.ObjectId(userId) : undefined,
       approvedAt: approvalStatus === 'approved' ? new Date() : undefined,
+      purpose: dto.purpose ?? 'subject',
     });
+
+    if (dto.studentIds?.length) {
+      if ((dto.participationMode ?? 'individual') !== 'individual') {
+        throw new BadRequestException('Preselected students are supported in individual participation mode');
+      }
+      const students = await this.studentModel.find({
+        _id: { $in: dto.studentIds.map((id) => new Types.ObjectId(id)) },
+        status: StudentStatus.ACTIVE,
+      }).lean();
+      if (students.length !== new Set(dto.studentIds).size) {
+        throw new BadRequestException('One or more selected students are invalid or inactive');
+      }
+      if (resolvedClassId && students.some((student) => String(student.currentClassId || '') !== resolvedClassId)) {
+        throw new BadRequestException('Selected students must belong to the quiz class and section');
+      }
+      await this.attemptModel.insertMany(students.map((student) => ({
+        quizId: quiz._id,
+        participantType: 'student',
+        studentId: student._id,
+        userId: student.userId,
+        houseId: student.houseId,
+        participantName: [student.firstName, student.middleName, student.lastName].filter(Boolean).join(' '),
+        status: 'registered',
+        maxScore: quiz.totalMarks,
+      })));
+    }
+    return quiz;
   }
 
   async findAll(query: QueryQuizzesDto, userId: string, role: UserRole) {
@@ -305,6 +333,12 @@ export class QuizzesService {
     this.assertCanManageQuiz(quiz, userId, role);
     if (!quiz.questions.length) {
       throw new BadRequestException('Add at least one question before starting the quiz');
+    }
+    const registeredCount = await this.attemptModel.countDocuments({ quizId: quiz._id });
+    const configuredTeams = quiz.participationMode === 'house' ? quiz.houseIds.length
+      : quiz.participationMode === 'group' ? quiz.groupIds.length : 0;
+    if (registeredCount === 0 && configuredTeams === 0) {
+      throw new BadRequestException('Add at least one student, house, or group before starting the quiz');
     }
     if (quiz.approvalStatus === 'rejected') {
       throw new BadRequestException('Rejected quizzes cannot be started');
@@ -530,7 +564,7 @@ export class QuizzesService {
 
   async join(id: string, dto: JoinQuizDto, userId: string, role: UserRole) {
     const quiz = await this.findDoc(id);
-    if (quiz.status !== 'live' && quiz.status !== 'scheduled') {
+    if (quiz.status !== 'live' && quiz.status !== 'scheduled' && !(quiz.status === 'draft' && role !== UserRole.STUDENT)) {
       throw new BadRequestException('This quiz is not open for joining');
     }
 
