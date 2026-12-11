@@ -375,6 +375,9 @@ export function QuizzesPage() {
   };
 
   const filteredBankQuestions = bankQuestions.filter((q) => {
+    if (programmeType === 'subject_classroom' && quizPurpose === 'gk_growth') {
+      return q.category === 'general_knowledge' || q.subject.toLowerCase() === 'general knowledge';
+    }
     if (!subject.trim()) return true;
     return q.subject.toLowerCase() === subject.trim().toLowerCase() || q.subject.toLowerCase() === 'general knowledge';
   });
@@ -667,7 +670,12 @@ export function QuizzesPage() {
                   searchable
                   clearable
                   data={students
-                    .filter((student) => !classId || (typeof student.currentClassId === 'object' && student.currentClassId?._id === classId))
+                    .filter((student) => {
+                      if (!classId) return true;
+                      return typeof student.currentClassId === 'string'
+                        ? student.currentClassId === classId
+                        : student.currentClassId?._id === classId;
+                    })
                     .map((student) => ({
                       value: student._id,
                       label: `${student.firstName} ${student.middleName ? student.middleName + ' ' : ''}${student.lastName} · ${student.admissionNumber}`,
