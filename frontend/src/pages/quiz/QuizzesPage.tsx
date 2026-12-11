@@ -328,7 +328,7 @@ export function QuizzesPage() {
         payload.questions = selectedQuestionIds.map((qId) => ({ questionId: qId }));
       } else if (addQuestionsNow && pickMode === 'auto') {
         payload.autoPick = {
-          subject: (slot?.subjectName || subject).trim() || undefined,
+          subject: quizPurpose === 'gk_growth' ? undefined : ((slot?.subjectName || subject).trim() || undefined),
           classLevel: autoClassLevel.trim() || undefined,
           difficulty: autoDifficulty,
           category: quizPurpose === 'gk_growth' ? 'general_knowledge' : undefined,
