@@ -364,7 +364,7 @@ export function QuizzesPage() {
   });
 
   return (
-    <Stack gap="xl">
+    <Stack gap="xl" className="quiz-page">
       <Group justify="space-between" align="flex-end">
         <div>
           <Text size="sm" c="dimmed" fw={600} mb={4}>QUIZ & EVENT MANAGEMENT</Text>
