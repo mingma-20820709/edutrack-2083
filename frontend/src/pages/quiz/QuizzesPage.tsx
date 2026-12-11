@@ -108,6 +108,7 @@ export function QuizzesPage() {
   const [participantStudentIds, setParticipantStudentIds] = useState<string[]>([]);
   const [participantHouseIds, setParticipantHouseIds] = useState<string[]>([]);
   const [participantGroupIds, setParticipantGroupIds] = useState<string[]>([]);
+  const [participantTeamName, setParticipantTeamName] = useState('');
 
 
   // Reference data for modal
@@ -351,6 +352,7 @@ export function QuizzesPage() {
   const openParticipants = (quiz: Quiz) => {
     setParticipantQuiz(quiz);
     setParticipantStudentIds([]);
+    setParticipantTeamName('');
     setParticipantHouseIds((quiz.houseIds ?? []).map((item) => typeof item === 'string' ? item : item._id));
     setParticipantGroupIds((quiz.groupIds ?? []).map((item) => typeof item === 'string' ? item : item._id));
     void loadModalRefs();
@@ -376,6 +378,14 @@ export function QuizzesPage() {
           return notifications.show({ title: 'Select groups', message: 'Choose at least one competition group.', color: 'yellow' });
         }
         await api.patch(`/quiz/quizzes/${participantQuiz._id}`, { groupIds: participantGroupIds });
+      } else if (participantQuiz.participationMode === 'team') {
+        if (!participantTeamName.trim()) {
+          return notifications.show({ title: 'Team name required', message: 'Enter a name for the team.', color: 'yellow' });
+        }
+        await api.post(`/quiz/quizzes/${participantQuiz._id}/join`, {
+          participantType: 'team',
+          participantName: participantTeamName.trim(),
+        });
       }
       notifications.show({ title: 'Participants updated', message: 'The quiz participant list has been saved.', color: 'green' });
       setParticipantQuiz(null);
@@ -651,7 +661,12 @@ export function QuizzesPage() {
             />
           )}
           {participantQuiz?.participationMode === 'team' && (
-            <Text size="sm" c="dimmed">Team registration is available from the live quiz console.</Text>
+            <TextInput
+              label="Team name"
+              placeholder="Enter team name"
+              value={participantTeamName}
+              onChange={(event) => setParticipantTeamName(event.currentTarget.value)}
+            />
           )}
           <Group justify="flex-end">
             <Button variant="default" onClick={() => setParticipantQuiz(null)}>Cancel</Button>
