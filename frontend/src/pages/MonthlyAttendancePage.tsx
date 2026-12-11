@@ -1,19 +1,12 @@
 import { useEffect, useMemo, useState } from 'react';
 import NepaliDate from 'nepali-date-converter';
 import axios from 'axios';
-<<<<<<< HEAD
 import { ActionIcon, Badge, Button, Card, Group, Select, SimpleGrid, Table, Text, Title } from '@mantine/core';
-=======
-import { ActionIcon, Badge, Card, Group, Select, SimpleGrid, Table, Text, Title } from '@mantine/core';
->>>>>>> ef0744f (feat: expand school operations workflows)
 import { IconCalendarStats, IconChevronLeft, IconChevronRight } from '@tabler/icons-react';
 import { CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { notifications } from '@mantine/notifications';
 import api from '../lib/api';
-<<<<<<< HEAD
 import { StudentProfileModal } from '../components/StudentProfileModal';
-=======
->>>>>>> ef0744f (feat: expand school operations workflows)
 
 type AttendanceStatus = 'present' | 'absent' | 'late' | 'leave';
 
@@ -78,10 +71,7 @@ export function MonthlyAttendancePage() {
   const [month, setMonth] = useState(today.getMonth());
   const [analytics, setAnalytics] = useState<AttendanceAnalytics>({ days: [], students: [] });
   const [todayStats, setTodayStats] = useState({ present: 0, absent: 0, total: 0 });
-<<<<<<< HEAD
   const [profileStudentId, setProfileStudentId] = useState<string | null>(null);
-=======
->>>>>>> ef0744f (feat: expand school operations workflows)
 
   useEffect(() => {
     let active = true;
@@ -196,11 +186,7 @@ export function MonthlyAttendancePage() {
               <Table.Tbody>
                 {analytics.students.map((student) => <Table.Tr key={student.studentId}>
                   <Table.Td className="attendance-sticky-col attendance-sticky-roll">{student.rollNumber ?? '—'}</Table.Td>
-<<<<<<< HEAD
                   <Table.Td className="attendance-sticky-col attendance-sticky-name"><Button variant="subtle" size="compact-sm" px={0} className="attendance-student-name" onClick={() => setProfileStudentId(student.studentId)}>{[student.firstName, student.middleName, student.lastName].filter(Boolean).join(' ')}</Button>{student.nameNepali && <Text size="xs" c="dimmed" className="attendance-student-name">{student.nameNepali}</Text>}</Table.Td>
-=======
-                  <Table.Td className="attendance-sticky-col attendance-sticky-name"><Text size="sm" fw={600} className="attendance-student-name">{[student.firstName, student.middleName, student.lastName].filter(Boolean).join(' ')}</Text>{student.nameNepali && <Text size="xs" c="dimmed" className="attendance-student-name">{student.nameNepali}</Text>}</Table.Td>
->>>>>>> ef0744f (feat: expand school operations workflows)
                   {dateKeys.map((key) => {
                     const status = student.statuses[key];
                     const mark = status === 'present' || status === 'late' ? 'P' : status === 'absent' ? 'A' : status === 'leave' ? 'L' : '·';
@@ -227,14 +213,7 @@ export function MonthlyAttendancePage() {
           </Card>
         </SimpleGrid>
       </>}
-<<<<<<< HEAD
       <StudentProfileModal studentId={profileStudentId} onClose={() => setProfileStudentId(null)} />
     </div>
   );
 }
-
-=======
-    </div>
-  );
-}
->>>>>>> ef0744f (feat: expand school operations workflows)

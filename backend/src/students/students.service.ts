@@ -355,6 +355,10 @@ async findAll(query: QueryStudentsDto) {
     );
   }
 
+  if (query.houseId) {
+    filter.houseId = new Types.ObjectId(query.houseId);
+  }
+
   if (query.className || query.section) {
     const classFilter: Record<string, string | Types.ObjectId> = {};
     if (query.className) classFilter.className = query.className;

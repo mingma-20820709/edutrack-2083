@@ -1,0 +1,1182 @@
+import {
+  BadRequestException,
+  ForbiddenException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
+import { InjectModel } from '@nestjs/mongoose';
+import { isValidObjectId, Model, Types } from 'mongoose';
+import { ACADEMIC_STAFF_ROLES, TEACHING_STAFF_ROLES, UserRole } from '../users/schemas/user.schema.js';
+import { AcademicManagementService } from '../academic-management/academic-management.service.js';
+import { Student, StudentStatus } from '../students/schemas/student.schema.js';
+import { ParentStudent } from '../parent-students/schemas/parent-student.schema.js';
+import { SchoolClass } from '../classes/schemas/class.schema.js';
+import { House } from '../houses/schemas/house.schema.js';
+import { CompetitionGroup } from '../houses/schemas/competition-group.schema.js';
+import { QuizEvent } from '../events/schemas/event.schema.js';
+import { Question } from './schemas/question.schema.js';
+import { Quiz, QuizQuestionItem } from './schemas/quiz.schema.js';
+import { QuizAttempt } from './schemas/quiz-attempt.schema.js';
+import {
+  ApproveQuizDto,
+  AutoPickQuestionsDto,
+  CreateQuizDto,
+  FinishAttemptDto,
+  GradeAttemptDto,
+  JoinQuizDto,
+  QueryQuizzesDto,
+  QuizQuestionConfigDto,
+  SubmitAnswerDto,
+  UpdateQuizDto,
+} from './dto/quizzes.dto.js';
+
+@Injectable()
+export class QuizzesService {
+  constructor(
+    @InjectModel(Quiz.name) private readonly quizModel: Model<Quiz>,
+    @InjectModel(QuizAttempt.name) private readonly attemptModel: Model<QuizAttempt>,
+    @InjectModel(Question.name) private readonly questionModel: Model<Question>,
+    @InjectModel(Student.name) private readonly studentModel: Model<Student>,
+    @InjectModel(ParentStudent.name) private readonly parentStudentModel: Model<ParentStudent>,
+    @InjectModel(SchoolClass.name) private readonly classModel: Model<SchoolClass>,
+    @InjectModel(House.name) private readonly houseModel: Model<House>,
+    @InjectModel(CompetitionGroup.name) private readonly groupModel: Model<CompetitionGroup>,
+    @InjectModel(QuizEvent.name) private readonly eventModel: Model<QuizEvent>,
+    private readonly academicManagement: AcademicManagementService,
+  ) {}
+
+  async create(dto: CreateQuizDto, userId: string, role: UserRole, schoolId: string) {
+    const isAcademicStaff = (ACADEMIC_STAFF_ROLES as readonly UserRole[]).includes(role);
+    if (dto.adminException && !isAcademicStaff) {
+      throw new ForbiddenException('Only administrators or academic coordinators can grant a subject/class exception');
+    }
+
+    // Rule: Subject-wise classroom quiz must match teacher's assigned subject/period unless adminException
+    if (dto.programmeType === 'subject_classroom' && role === UserRole.TEACHER && !dto.adminException) {
+      await this.assertTeacherTimetableAccess(userId, role, dto.timetableSlot, dto.classId, dto.subjectId);
+    }
+
+    let resolvedClassName = dto.className;
+    let resolvedSection = dto.section;
+    let resolvedClassId = dto.classId || dto.timetableSlot?.classId;
+    if (resolvedClassId && (!resolvedClassName || !resolvedSection)) {
+      const schoolClass = await this.classModel.findById(resolvedClassId).lean();
+      if (schoolClass) {
+        resolvedClassName = schoolClass.className;
+        resolvedSection = schoolClass.section;
+      }
+    }
+
+    const questions = await this.buildQuizQuestions(
+      schoolId,
+      userId,
+      dto.questions,
+      dto.autoPick,
+    );
+
+    const totalMarks = questions.reduce((sum, q) => sum + q.marks, 0);
+    const organizerIds = Array.from(new Set([...(dto.organizerIds ?? []), userId])).map(
+      (id) => new Types.ObjectId(id),
+    );
+
+    const status = dto.scheduledAt ? 'scheduled' : 'draft';
+    const approvalStatus = isAcademicStaff || dto.programmeType === 'subject_classroom' ? 'approved' : 'pending';
+
+    return this.quizModel.create({
+      title: dto.title.trim(),
+      description: dto.description?.trim(),
+      programmeType: dto.programmeType,
+      participationMode: dto.participationMode ?? (dto.programmeType === 'class_house' ? 'house' : 'individual'),
+      subject: dto.subject?.trim() || dto.timetableSlot?.subjectName,
+      subjectId: dto.subjectId
+        ? new Types.ObjectId(dto.subjectId)
+        : dto.timetableSlot?.subjectId
+          ? new Types.ObjectId(dto.timetableSlot.subjectId)
+          : undefined,
+      academicYearId: dto.academicYearId
+        ? new Types.ObjectId(dto.academicYearId)
+        : dto.timetableSlot?.academicYearId
+          ? new Types.ObjectId(dto.timetableSlot.academicYearId)
+          : undefined,
+      classId: resolvedClassId ? new Types.ObjectId(resolvedClassId) : undefined,
+      className: resolvedClassName || dto.timetableSlot?.className,
+      section: resolvedSection || dto.timetableSlot?.section,
+      timetableSlot: dto.timetableSlot,
+      adminException: Boolean(dto.adminException),
+      eventId: dto.eventId ? new Types.ObjectId(dto.eventId) : undefined,
+      roundIndex: dto.roundIndex,
+      roundName: dto.roundName?.trim(),
+      houseIds: (dto.houseIds ?? []).map((id) => new Types.ObjectId(id)),
+      groupIds: (dto.groupIds ?? []).map((id) => new Types.ObjectId(id)),
+      organizerIds,
+      durationMinutes: dto.durationMinutes ?? 20,
+      perQuestionSeconds: dto.perQuestionSeconds ?? 30,
+      totalMarks,
+      passingMarks: dto.passingMarks ?? 0,
+      negativeMarkingEnabled: Boolean(dto.negativeMarkingEnabled),
+      shuffleQuestions: Boolean(dto.shuffleQuestions),
+      shuffleOptions: Boolean(dto.shuffleOptions),
+      showLeaderboardLive: dto.showLeaderboardLive ?? true,
+      liveDeliveryMode: dto.liveDeliveryMode ?? 'self_paced',
+      questions,
+      status,
+      approvalStatus,
+      scheduledAt: dto.scheduledAt ? new Date(dto.scheduledAt) : undefined,
+      createdBy: new Types.ObjectId(userId),
+      approvedBy: approvalStatus === 'approved' ? new Types.ObjectId(userId) : undefined,
+      approvedAt: approvalStatus === 'approved' ? new Date() : undefined,
+    });
+  }
+
+  async findAll(query: QueryQuizzesDto, userId: string, role: UserRole) {
+    const filter: Record<string, unknown> = {};
+    if (query.programmeType) filter.programmeType = query.programmeType;
+    if (query.status) filter.status = query.status;
+    if (query.classId) filter.classId = new Types.ObjectId(query.classId);
+    if (query.eventId) filter.eventId = new Types.ObjectId(query.eventId);
+    if (query.subject) filter.subject = query.subject;
+    if (query.search?.trim()) {
+      const escaped = query.search.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      filter.$or = [
+        { title: { $regex: escaped, $options: 'i' } },
+        { subject: { $regex: escaped, $options: 'i' } },
+      ];
+    }
+
+    if (role === UserRole.STUDENT) {
+      const student = await this.studentModel.findOne({ userId: new Types.ObjectId(userId) }).lean();
+      if (!student) return { data: [], pagination: { total: 0, page: 1, limit: 20, totalPages: 1, hasNextPage: false, hasPreviousPage: false } };
+      const groups = await this.groupModel
+        .find({ 'applicants.studentId': student._id, 'applicants.status': 'selected' })
+        .select('_id')
+        .lean();
+      const groupIds = groups.map((g) => g._id);
+      const visibilityOr: Record<string, unknown>[] = [
+        { programmeType: 'subject_classroom', classId: student.currentClassId },
+        { programmeType: 'class_house', classId: student.currentClassId },
+        { programmeType: 'competition_event' },
+      ];
+      if (student.houseId) visibilityOr.push({ houseIds: student.houseId });
+      if (groupIds.length) visibilityOr.push({ groupIds: { $in: groupIds } });
+
+      filter.status = query.status ?? { $in: ['scheduled', 'live', 'paused', 'completed'] };
+      filter.$and = [{ $or: visibilityOr }];
+    } else if (role === UserRole.PARENT) {
+      const links = await this.parentStudentModel
+        .find({ parentUserId: new Types.ObjectId(userId), isActive: true, canViewResults: true })
+        .select('studentId')
+        .lean();
+      const studentIds = links.map((l) => l.studentId);
+      const attempts = await this.attemptModel.find({ studentId: { $in: studentIds } }).select('quizId').lean();
+      const attemptedQuizIds = attempts.map((a) => a.quizId);
+      const children = await this.studentModel.find({ _id: { $in: studentIds } }).select('currentClassId houseId').lean();
+      const classIds = children.map((c) => c.currentClassId).filter(Boolean);
+      filter.$and = [
+        {
+          $or: [
+            { _id: { $in: attemptedQuizIds } },
+            { classId: { $in: classIds }, status: { $in: ['scheduled', 'live', 'completed'] } },
+          ],
+        },
+      ];
+    }
+
+    const page = Math.max(parseInt(String(query.page ?? 1), 10) || 1, 1);
+    const limit = Math.min(Math.max(parseInt(String(query.limit ?? 20), 10) || 20, 1), 100);
+    const skip = (page - 1) * limit;
+
+    const [quizzes, total] = await Promise.all([
+      this.quizModel
+        .find(filter)
+        .select(role === UserRole.STUDENT || role === UserRole.PARENT ? '-questions.correctAnswer -questions.options.isCorrect' : '')
+        .populate('classId', 'className section academicYear')
+        .populate('eventId', 'name type status')
+        .populate('houseIds', 'name color')
+        .populate('groupIds', 'name color')
+        .populate('organizerIds', 'displayName username role')
+        .populate('createdBy', 'displayName username')
+        .sort({ scheduledAt: -1, createdAt: -1 })
+        .skip(skip)
+        .limit(limit)
+        .lean(),
+      this.quizModel.countDocuments(filter),
+    ]);
+
+    const quizIds = quizzes.map((q) => q._id);
+    const attemptCounts = quizIds.length
+      ? await this.attemptModel.aggregate([
+          { $match: { quizId: { $in: quizIds } } },
+          { $group: { _id: '$quizId', count: { $sum: 1 } } },
+        ])
+      : [];
+    const countMap = new Map(attemptCounts.map((c: { _id: Types.ObjectId; count: number }) => [String(c._id), c.count]));
+
+    const data = quizzes.map((q) => ({
+      ...q,
+      attemptCount: countMap.get(String(q._id)) ?? 0,
+    }));
+
+    return {
+      data,
+      pagination: {
+        total,
+        page,
+        limit,
+        totalPages: Math.ceil(total / limit) || 1,
+        hasNextPage: skip + data.length < total,
+        hasPreviousPage: page > 1,
+      },
+    };
+  }
+
+  async findOne(id: string, role: UserRole) {
+    const quiz = await this.quizModel
+      .findById(this.objectId(id, 'quiz'))
+      .populate('classId', 'className section academicYear')
+      .populate('eventId', 'name type status')
+      .populate('houseIds', 'name color')
+      .populate('groupIds', 'name color maxMembers applicants')
+      .populate('organizerIds', 'displayName username role')
+      .populate('createdBy', 'displayName username')
+      .lean();
+    if (!quiz) throw new NotFoundException('Quiz not found');
+
+    if (role === UserRole.STUDENT || role === UserRole.PARENT) {
+      return this.redactQuizAnswers(quiz);
+    }
+    return quiz;
+  }
+
+  async update(id: string, dto: UpdateQuizDto, userId: string, role: UserRole, schoolId: string) {
+    const quiz = await this.findDoc(id);
+    this.assertCanManageQuiz(quiz, userId, role);
+
+    if (dto.adminException !== undefined && !(ACADEMIC_STAFF_ROLES as readonly UserRole[]).includes(role)) {
+      throw new ForbiddenException('Only administrators or academic coordinators can change exception status');
+    }
+    if (quiz.status === 'live' && dto.questions) {
+      throw new BadRequestException('Cannot replace questions while a quiz is live');
+    }
+
+    const { questions: questionConfigs, houseIds, groupIds, organizerIds, eventId, classId, scheduledAt, ...rest } = dto;
+    Object.assign(quiz, rest);
+
+    if (scheduledAt !== undefined) quiz.scheduledAt = scheduledAt ? new Date(scheduledAt) : undefined;
+    if (eventId !== undefined) quiz.eventId = eventId ? new Types.ObjectId(eventId) : undefined;
+    if (classId !== undefined) quiz.classId = classId ? new Types.ObjectId(classId) : undefined;
+    if (houseIds !== undefined) quiz.houseIds = houseIds.map((h) => new Types.ObjectId(h));
+    if (groupIds !== undefined) quiz.groupIds = groupIds.map((g) => new Types.ObjectId(g));
+    if (organizerIds !== undefined) quiz.organizerIds = organizerIds.map((o) => new Types.ObjectId(o));
+
+    if (questionConfigs) {
+      quiz.questions = await this.buildQuizQuestions(schoolId, userId, questionConfigs);
+      quiz.totalMarks = quiz.questions.reduce((sum, q) => sum + q.marks, 0);
+    }
+
+    return quiz.save();
+  }
+
+  async approve(id: string, dto: ApproveQuizDto, userId: string) {
+    const quiz = await this.findDoc(id);
+    quiz.approvalStatus = dto.approvalStatus;
+    if (dto.approvalStatus === 'approved') {
+      quiz.approvedBy = new Types.ObjectId(userId);
+      quiz.approvedAt = new Date();
+    }
+    return quiz.save();
+  }
+
+  async remove(id: string, userId: string, role: UserRole) {
+    const quiz = await this.findDoc(id);
+    this.assertCanManageQuiz(quiz, userId, role);
+    if (quiz.status === 'live') {
+      throw new BadRequestException('Complete or cancel a live quiz before deleting');
+    }
+    await this.attemptModel.deleteMany({ quizId: quiz._id });
+    return quiz.deleteOne();
+  }
+
+  // ---------------------------------------------------------------------------
+  // Live Quiz Engine
+  // ---------------------------------------------------------------------------
+
+  async start(id: string, userId: string, role: UserRole) {
+    const quiz = await this.findDoc(id);
+    this.assertCanManageQuiz(quiz, userId, role);
+    if (!quiz.questions.length) {
+      throw new BadRequestException('Add at least one question before starting the quiz');
+    }
+    if (quiz.approvalStatus === 'rejected') {
+      throw new BadRequestException('Rejected quizzes cannot be started');
+    }
+    if (quiz.status === 'completed' || quiz.status === 'cancelled') {
+      throw new BadRequestException('Completed or cancelled quizzes cannot be restarted');
+    }
+
+    const now = new Date();
+    quiz.status = 'live';
+    if (!quiz.startedAt) quiz.startedAt = now;
+
+    const firstQ = quiz.questions[0];
+    const limitSec = firstQ?.timeLimitSeconds ?? quiz.perQuestionSeconds ?? 30;
+    quiz.liveState = {
+      currentQuestionIndex: 0,
+      questionStartedAt: now,
+      questionEndsAt: new Date(now.getTime() + limitSec * 1000),
+      revealedAnswer: false,
+    };
+
+    // Pre-register houses or groups if team/house/group mode
+    if (quiz.participationMode === 'house' && quiz.houseIds.length) {
+      const houses = await this.houseModel.find({ _id: { $in: quiz.houseIds } }).lean();
+      for (const house of houses) {
+        const exists = await this.attemptModel.findOne({ quizId: quiz._id, houseId: house._id }).lean();
+        if (!exists) {
+          await this.attemptModel.create({
+            quizId: quiz._id,
+            participantType: 'house',
+            houseId: house._id,
+            participantName: house.name,
+            status: 'in_progress',
+            maxScore: quiz.totalMarks,
+            startedAt: now,
+          });
+        }
+      }
+    } else if (quiz.participationMode === 'group' && quiz.groupIds.length) {
+      const groups = await this.groupModel.find({ _id: { $in: quiz.groupIds } }).lean();
+      for (const group of groups) {
+        const exists = await this.attemptModel.findOne({ quizId: quiz._id, groupId: group._id }).lean();
+        if (!exists) {
+          await this.attemptModel.create({
+            quizId: quiz._id,
+            participantType: 'group',
+            groupId: group._id,
+            participantName: group.name,
+            status: 'in_progress',
+            maxScore: quiz.totalMarks,
+            startedAt: now,
+          });
+        }
+      }
+    }
+
+    return quiz.save();
+  }
+
+  async nextQuestion(id: string, userId: string, role: UserRole) {
+    const quiz = await this.findDoc(id);
+    this.assertCanManageQuiz(quiz, userId, role);
+    if (quiz.status !== 'live') throw new BadRequestException('Quiz is not currently live');
+
+    const nextIndex = (quiz.liveState?.currentQuestionIndex ?? 0) + 1;
+    if (nextIndex >= quiz.questions.length) {
+      throw new BadRequestException('Already at the last question. Complete the quiz to finalize scores.');
+    }
+
+    const now = new Date();
+    const q = quiz.questions[nextIndex];
+    const limitSec = q?.timeLimitSeconds ?? quiz.perQuestionSeconds ?? 30;
+    quiz.liveState = {
+      currentQuestionIndex: nextIndex,
+      questionStartedAt: now,
+      questionEndsAt: new Date(now.getTime() + limitSec * 1000),
+      revealedAnswer: false,
+    };
+    return quiz.save();
+  }
+
+  async revealAnswer(id: string, userId: string, role: UserRole) {
+    const quiz = await this.findDoc(id);
+    this.assertCanManageQuiz(quiz, userId, role);
+    if (quiz.status !== 'live') throw new BadRequestException('Quiz is not currently live');
+    quiz.liveState.revealedAnswer = true;
+    return quiz.save();
+  }
+
+  async pause(id: string, userId: string, role: UserRole) {
+    const quiz = await this.findDoc(id);
+    this.assertCanManageQuiz(quiz, userId, role);
+    if (quiz.status === 'live') {
+      quiz.status = 'paused';
+    } else if (quiz.status === 'paused') {
+      quiz.status = 'live';
+    } else {
+      throw new BadRequestException('Only a live or paused quiz can be toggled');
+    }
+    return quiz.save();
+  }
+
+  async complete(id: string, userId: string, role: UserRole) {
+    const quiz = await this.findDoc(id);
+    this.assertCanManageQuiz(quiz, userId, role);
+
+    quiz.status = 'completed';
+    quiz.endedAt = new Date();
+    quiz.liveState.revealedAnswer = true;
+    await quiz.save();
+
+    // Mark in-progress attempts as submitted & recompute ranks
+    const attempts = await this.attemptModel.find({ quizId: quiz._id });
+    for (const attempt of attempts) {
+      if (attempt.status === 'in_progress' || attempt.status === 'registered') {
+        attempt.status = 'submitted';
+        attempt.submittedAt = attempt.submittedAt ?? new Date();
+      }
+      attempt.unansweredCount = Math.max(0, quiz.questions.length - attempt.answers.length);
+      await attempt.save();
+    }
+    await this.recomputeRanks(quiz._id);
+
+    // Sync scores to linked QuizEvent if applicable
+    if (quiz.eventId) {
+      await this.syncScoresToEvent(quiz);
+    }
+
+    return this.findOne(id, role);
+  }
+
+  async getLiveState(id: string, userId: string, role: UserRole) {
+    const quiz = await this.quizModel
+      .findById(this.objectId(id, 'quiz'))
+      .populate('houseIds', 'name color')
+      .populate('groupIds', 'name color')
+      .lean();
+    if (!quiz) throw new NotFoundException('Quiz not found');
+
+    const isStaff = role !== UserRole.STUDENT && role !== UserRole.PARENT;
+    const activeIndex = quiz.liveState?.currentQuestionIndex ?? 0;
+    const rawQuestion = quiz.questions[activeIndex];
+    const shouldReveal = isStaff || quiz.status === 'completed' || quiz.liveState?.revealedAnswer;
+
+    const currentQuestion = rawQuestion
+      ? {
+          ...rawQuestion,
+          correctAnswer: shouldReveal ? rawQuestion.correctAnswer : undefined,
+          explanation: shouldReveal ? rawQuestion.explanation : undefined,
+          options: rawQuestion.options?.map((opt) => ({
+            text: opt.text,
+            ...(shouldReveal ? { isCorrect: opt.isCorrect } : {}),
+          })),
+        }
+      : null;
+
+    const nowMs = Date.now();
+    const endsMs = quiz.liveState?.questionEndsAt ? new Date(quiz.liveState.questionEndsAt).getTime() : 0;
+    const remainingSeconds = endsMs > nowMs ? Math.ceil((endsMs - nowMs) / 1000) : 0;
+
+    const attempts = await this.attemptModel
+      .find({ quizId: quiz._id })
+      .sort({ totalScore: -1, submittedAt: 1 })
+      .lean();
+
+    const myAttempt =
+      role === UserRole.STUDENT
+        ? attempts.find((a) => String(a.userId || '') === userId) ?? null
+        : null;
+
+    return {
+      quizId: quiz._id,
+      title: quiz.title,
+      programmeType: quiz.programmeType,
+      participationMode: quiz.participationMode,
+      liveDeliveryMode: quiz.liveDeliveryMode,
+      status: quiz.status,
+      totalQuestions: quiz.questions.length,
+      totalMarks: quiz.totalMarks,
+      durationMinutes: quiz.durationMinutes,
+      perQuestionSeconds: quiz.perQuestionSeconds,
+      negativeMarkingEnabled: quiz.negativeMarkingEnabled,
+      currentQuestionIndex: activeIndex,
+      revealedAnswer: Boolean(quiz.liveState?.revealedAnswer),
+      remainingSeconds,
+      currentQuestion,
+      questions: isStaff || quiz.status === 'completed'
+        ? quiz.questions
+        : quiz.questions.map((q) => ({
+            questionId: q.questionId,
+            order: q.order,
+            marks: q.marks,
+            negativeMarks: q.negativeMarks,
+            timeLimitSeconds: q.timeLimitSeconds,
+            text: q.text,
+            type: q.type,
+            mediaUrl: q.mediaUrl,
+            mediaType: q.mediaType,
+            options: q.options?.map((o) => ({ text: o.text })),
+          })),
+      participantCount: attempts.length,
+      myAttempt,
+      standings: isStaff || quiz.showLeaderboardLive || quiz.status === 'completed'
+        ? attempts.map((a, idx) => ({
+            _id: a._id,
+            participantName: a.participantName,
+            participantType: a.participantType,
+            houseId: a.houseId,
+            groupId: a.groupId,
+            studentId: a.studentId,
+            totalScore: a.totalScore,
+            maxScore: a.maxScore,
+            correctCount: a.correctCount,
+            wrongCount: a.wrongCount,
+            answeredCount: a.answers.length,
+            percentage: a.percentage,
+            status: a.status,
+            rank: a.rank ?? idx + 1,
+          }))
+        : [],
+    };
+  }
+
+  async join(id: string, dto: JoinQuizDto, userId: string, role: UserRole) {
+    const quiz = await this.findDoc(id);
+    if (quiz.status !== 'live' && quiz.status !== 'scheduled') {
+      throw new BadRequestException('This quiz is not open for joining');
+    }
+
+    if (role === UserRole.STUDENT) {
+      const student = await this.studentModel
+        .findOne({ userId: new Types.ObjectId(userId), status: StudentStatus.ACTIVE })
+        .lean();
+      if (!student) throw new BadRequestException('Active student profile not found');
+
+      if (quiz.programmeType === 'subject_classroom' && quiz.classId) {
+        if (String(student.currentClassId || '') !== String(quiz.classId)) {
+          throw new ForbiddenException('This classroom quiz is restricted to students of the assigned class section');
+        }
+      }
+
+      const existing = await this.attemptModel.findOne({ quizId: quiz._id, studentId: student._id });
+      if (existing) return existing;
+
+      const participantName = [student.firstName, student.middleName, student.lastName].filter(Boolean).join(' ');
+      return this.attemptModel.create({
+        quizId: quiz._id,
+        participantType: 'student',
+        studentId: student._id,
+        userId: new Types.ObjectId(userId),
+        houseId: student.houseId,
+        participantName,
+        status: 'in_progress',
+        maxScore: quiz.totalMarks,
+        startedAt: new Date(),
+      });
+    }
+
+    // Staff/organizer registering a participant/house/group/student manually
+    this.assertCanManageQuiz(quiz, userId, role);
+
+    const pType = dto.participantType ?? 'team';
+    if (dto.studentId) {
+      const student = await this.studentModel.findById(dto.studentId).lean();
+      if (!student) throw new NotFoundException('Student not found');
+      const existing = await this.attemptModel.findOne({ quizId: quiz._id, studentId: student._id });
+      if (existing) return existing;
+      const name = dto.participantName?.trim() || [student.firstName, student.middleName, student.lastName].filter(Boolean).join(' ');
+      return this.attemptModel.create({
+        quizId: quiz._id,
+        participantType: 'student',
+        studentId: student._id,
+        userId: student.userId,
+        houseId: student.houseId,
+        participantName: name,
+        status: 'in_progress',
+        maxScore: quiz.totalMarks,
+        startedAt: new Date(),
+      });
+    }
+
+    if (dto.houseId) {
+      const house = await this.houseModel.findById(dto.houseId).lean();
+      if (!house) throw new NotFoundException('House not found');
+      const existing = await this.attemptModel.findOne({ quizId: quiz._id, houseId: house._id });
+      if (existing) return existing;
+      return this.attemptModel.create({
+        quizId: quiz._id,
+        participantType: 'house',
+        houseId: house._id,
+        participantName: dto.participantName?.trim() || house.name,
+        status: 'in_progress',
+        maxScore: quiz.totalMarks,
+        startedAt: new Date(),
+      });
+    }
+
+    if (dto.groupId) {
+      const group = await this.groupModel.findById(dto.groupId).lean();
+      if (!group) throw new NotFoundException('Competition group not found');
+      const existing = await this.attemptModel.findOne({ quizId: quiz._id, groupId: group._id });
+      if (existing) return existing;
+      return this.attemptModel.create({
+        quizId: quiz._id,
+        participantType: 'group',
+        groupId: group._id,
+        participantName: dto.participantName?.trim() || group.name,
+        status: 'in_progress',
+        maxScore: quiz.totalMarks,
+        startedAt: new Date(),
+      });
+    }
+
+    if (!dto.participantName?.trim()) {
+      throw new BadRequestException('Provide a participant name, student, house, or group');
+    }
+
+    return this.attemptModel.create({
+      quizId: quiz._id,
+      participantType: pType,
+      participantName: dto.participantName.trim(),
+      status: 'in_progress',
+      maxScore: quiz.totalMarks,
+      startedAt: new Date(),
+    });
+  }
+
+  async submitAnswer(id: string, dto: SubmitAnswerDto, userId: string, role: UserRole) {
+    const quiz = await this.findDoc(id);
+    if (quiz.status !== 'live') {
+      throw new BadRequestException('Answers can only be submitted while the quiz is live');
+    }
+
+    const question = quiz.questions.find((q) => String(q.questionId) === dto.questionId);
+    if (!question) throw new NotFoundException('Question is not part of this quiz');
+
+    let attempt;
+    if (dto.attemptId) {
+      attempt = await this.attemptModel.findOne({ _id: new Types.ObjectId(dto.attemptId), quizId: quiz._id });
+    } else if (role === UserRole.STUDENT) {
+      attempt = await this.attemptModel.findOne({ quizId: quiz._id, userId: new Types.ObjectId(userId) });
+    }
+    if (!attempt) {
+      throw new NotFoundException('Join the quiz before submitting answers');
+    }
+    if (role === UserRole.STUDENT && String(attempt.userId || '') !== userId) {
+      throw new ForbiddenException('You can only submit answers for your own attempt');
+    }
+    if (attempt.status === 'submitted' || attempt.status === 'graded') {
+      throw new BadRequestException('This attempt has already been submitted');
+    }
+
+    const evaluated = this.evaluateAnswer(question, dto.answer ?? '', dto.selectedOptions ?? [], quiz.negativeMarkingEnabled);
+
+    const existingIdx = attempt.answers.findIndex((a) => String(a.questionId) === dto.questionId);
+    const record = {
+      questionId: question.questionId,
+      answer: dto.answer ?? (dto.selectedOptions?.join(', ') || ''),
+      selectedOptions: dto.selectedOptions ?? [],
+      isCorrect: evaluated.isCorrect,
+      marksAwarded: evaluated.marksAwarded,
+      timeTakenSeconds: dto.timeTakenSeconds,
+      answeredAt: new Date(),
+    };
+
+    if (existingIdx >= 0) {
+      attempt.answers[existingIdx] = record;
+    } else {
+      attempt.answers.push(record);
+    }
+
+    this.recalculateAttemptTotals(attempt, quiz);
+    return attempt.save();
+  }
+
+  async finishAttempt(id: string, dto: FinishAttemptDto, userId: string, role: UserRole) {
+    const quiz = await this.findDoc(id);
+    const attempt = dto.attemptId
+      ? await this.attemptModel.findOne({ _id: new Types.ObjectId(dto.attemptId), quizId: quiz._id })
+      : await this.attemptModel.findOne({ quizId: quiz._id, userId: new Types.ObjectId(userId) });
+
+    if (!attempt) throw new NotFoundException('Quiz attempt not found');
+    if (role === UserRole.STUDENT && String(attempt.userId || '') !== userId) {
+      throw new ForbiddenException('You can finish only your own attempt');
+    }
+
+    attempt.status = 'submitted';
+    attempt.submittedAt = new Date();
+    this.recalculateAttemptTotals(attempt, quiz);
+    await attempt.save();
+    await this.recomputeRanks(quiz._id);
+    return this.attemptModel.findById(attempt._id).lean();
+  }
+
+  async gradeAttempt(id: string, attemptId: string, dto: GradeAttemptDto, userId: string, role: UserRole) {
+    const quiz = await this.findDoc(id);
+    this.assertCanManageQuiz(quiz, userId, role);
+
+    const attempt = await this.attemptModel.findOne({
+      _id: this.objectId(attemptId, 'attempt'),
+      quizId: quiz._id,
+    });
+    if (!attempt) throw new NotFoundException('Attempt not found');
+
+    for (const grade of dto.grades) {
+      const answer = attempt.answers.find((a) => String(a.questionId) === grade.questionId);
+      if (answer) {
+        answer.marksAwarded = grade.marksAwarded;
+        if (grade.isCorrect !== undefined) answer.isCorrect = grade.isCorrect;
+        if (grade.feedback !== undefined) answer.feedback = grade.feedback;
+        answer.gradedBy = new Types.ObjectId(userId);
+      } else {
+        attempt.answers.push({
+          questionId: new Types.ObjectId(grade.questionId),
+          answer: '',
+          selectedOptions: [],
+          isCorrect: grade.isCorrect ?? grade.marksAwarded > 0,
+          marksAwarded: grade.marksAwarded,
+          answeredAt: new Date(),
+          gradedBy: new Types.ObjectId(userId),
+          feedback: grade.feedback,
+        });
+      }
+    }
+
+    attempt.status = 'graded';
+    this.recalculateAttemptTotals(attempt, quiz);
+    await attempt.save();
+    await this.recomputeRanks(quiz._id);
+    return this.attemptModel.findById(attempt._id).lean();
+  }
+
+  // ---------------------------------------------------------------------------
+  // Results, Leaderboards & Analytics
+  // ---------------------------------------------------------------------------
+
+  async getResults(id: string, userId: string, role: UserRole) {
+    const quiz = await this.quizModel
+      .findById(this.objectId(id, 'quiz'))
+      .populate('classId', 'className section academicYear')
+      .populate('eventId', 'name type status')
+      .populate('houseIds', 'name color')
+      .populate('groupIds', 'name color')
+      .lean();
+    if (!quiz) throw new NotFoundException('Quiz not found');
+
+    const attempts = await this.attemptModel
+      .find({ quizId: quiz._id })
+      .populate('studentId', 'firstName middleName lastName admissionNumber currentClassId houseId')
+      .populate('houseId', 'name color')
+      .populate('groupId', 'name color')
+      .sort({ totalScore: -1, submittedAt: 1 })
+      .lean();
+
+    // Aggregate house standings from attempts (either house attempts or student attempts with houseId)
+    const houseTotals = new Map<string, { houseId: string; houseName: string; color?: string; score: number; participants: number }>();
+    for (const attempt of attempts) {
+      const houseObj = attempt.houseId as { _id?: Types.ObjectId; name?: string; color?: string } | undefined;
+      if (houseObj && typeof houseObj === 'object' && houseObj._id) {
+        const key = String(houseObj._id);
+        const existing = houseTotals.get(key) ?? {
+          houseId: key,
+          houseName: houseObj.name ?? 'House',
+          color: houseObj.color,
+          score: 0,
+          participants: 0,
+        };
+        existing.score += attempt.totalScore;
+        existing.participants += 1;
+        houseTotals.set(key, existing);
+      }
+    }
+
+    const questionStats = quiz.questions.map((q) => {
+      const qId = String(q.questionId);
+      let answered = 0;
+      let correct = 0;
+      for (const a of attempts) {
+        const ans = a.answers.find((item) => String(item.questionId) === qId);
+        if (ans) {
+          answered += 1;
+          if (ans.isCorrect) correct += 1;
+        }
+      }
+      return {
+        questionId: q.questionId,
+        order: q.order,
+        text: q.text,
+        type: q.type,
+        marks: q.marks,
+        answeredCount: answered,
+        correctCount: correct,
+        accuracyPercent: answered > 0 ? Math.round((correct / answered) * 100) : 0,
+      };
+    });
+
+    const isStaff = role !== UserRole.STUDENT && role !== UserRole.PARENT;
+
+    return {
+      quiz: isStaff ? quiz : this.redactQuizAnswers(quiz),
+      leaderboard: attempts.map((a, idx) => ({
+        ...a,
+        rank: a.rank ?? idx + 1,
+        passed: a.totalScore >= (quiz.passingMarks ?? 0),
+        answers: isStaff || quiz.status === 'completed' || String(a.userId || '') === userId ? a.answers : [],
+      })),
+      houseStandings: [...houseTotals.values()].sort((a, b) => b.score - a.score),
+      questionStats,
+      summary: {
+        totalParticipants: attempts.length,
+        averageScore: attempts.length
+          ? Math.round((attempts.reduce((s, a) => s + a.totalScore, 0) / attempts.length) * 100) / 100
+          : 0,
+        highestScore: attempts.length ? Math.max(...attempts.map((a) => a.totalScore)) : 0,
+        passCount: attempts.filter((a) => a.totalScore >= (quiz.passingMarks ?? 0)).length,
+      },
+    };
+  }
+
+  async getMyResults(userId: string, role: UserRole) {
+    let studentFilter: Types.ObjectId[] = [];
+    if (role === UserRole.STUDENT) {
+      const student = await this.studentModel.findOne({ userId: new Types.ObjectId(userId) }).select('_id').lean();
+      if (student) studentFilter = [student._id];
+    } else if (role === UserRole.PARENT) {
+      const links = await this.parentStudentModel
+        .find({ parentUserId: new Types.ObjectId(userId), isActive: true, canViewResults: true })
+        .select('studentId')
+        .lean();
+      studentFilter = links.map((l) => l.studentId);
+    } else {
+      return [];
+    }
+
+    if (!studentFilter.length) return [];
+
+    return this.attemptModel
+      .find({ studentId: { $in: studentFilter } })
+      .populate('quizId', 'title programmeType subject totalMarks passingMarks scheduledAt status className section')
+      .populate('studentId', 'firstName middleName lastName admissionNumber')
+      .populate('houseId', 'name color')
+      .sort({ createdAt: -1 })
+      .lean();
+  }
+
+  async getAnalytics(schoolId: string) {
+    const schoolObjId = new Types.ObjectId(schoolId);
+    const [
+      totalQuizzes,
+      liveQuizzes,
+      scheduledQuizzes,
+      completedQuizzes,
+      totalQuestions,
+      approvedQuestions,
+      totalAttempts,
+      recentQuizzes,
+    ] = await Promise.all([
+      this.quizModel.countDocuments({}),
+      this.quizModel.countDocuments({ status: 'live' }),
+      this.quizModel.countDocuments({ status: 'scheduled' }),
+      this.quizModel.countDocuments({ status: 'completed' }),
+      this.questionModel.countDocuments({ schoolId: schoolObjId }),
+      this.questionModel.countDocuments({ schoolId: schoolObjId, isApproved: true }),
+      this.attemptModel.countDocuments({}),
+      this.quizModel
+        .find({})
+        .select('title programmeType subject status totalMarks scheduledAt className section')
+        .sort({ createdAt: -1 })
+        .limit(6)
+        .lean(),
+    ]);
+
+    return {
+      totalQuizzes,
+      liveQuizzes,
+      scheduledQuizzes,
+      completedQuizzes,
+      totalQuestions,
+      approvedQuestions,
+      pendingQuestions: Math.max(0, totalQuestions - approvedQuestions),
+      totalAttempts,
+      recentQuizzes,
+    };
+  }
+
+  // ---------------------------------------------------------------------------
+  // Private Helpers
+  // ---------------------------------------------------------------------------
+
+  private async assertTeacherTimetableAccess(
+    userId: string,
+    role: UserRole,
+    timetableSlot?: CreateQuizDto['timetableSlot'],
+    classId?: string,
+    subjectId?: string,
+  ) {
+    const { schedules } = await this.academicManagement.findMyTimetables(userId, role);
+    if (!schedules.length) {
+      throw new ForbiddenException(
+        'You do not have a published timetable assignment. Ask an administrator to grant an exception or assign a period.',
+      );
+    }
+
+    if (timetableSlot) {
+      const matched = schedules.some((schedule) => {
+        const sClassId = typeof schedule.classId === 'string' ? schedule.classId : schedule.classId._id.toString();
+        const sYearId = typeof schedule.academicYearId === 'string' ? schedule.academicYearId : schedule.academicYearId._id.toString();
+        return (
+          sClassId === timetableSlot.classId &&
+          sYearId === timetableSlot.academicYearId &&
+          schedule.sessionType === timetableSlot.sessionType &&
+          schedule.entries.some((entry) => {
+            const ePeriodId = typeof entry.periodId === 'string' ? entry.periodId : entry.periodId._id.toString();
+            const eSubjectId = typeof entry.subjectId === 'string' ? entry.subjectId : entry.subjectId._id.toString();
+            return (
+              ePeriodId === timetableSlot.periodId &&
+              eSubjectId === timetableSlot.subjectId &&
+              entry.dayOfWeek === timetableSlot.dayOfWeek
+            );
+          })
+        );
+      });
+      if (!matched) {
+        throw new ForbiddenException('You can conduct subject-period quizzes only for your assigned class, subject, and timetable period');
+      }
+      return;
+    }
+
+    if (classId && subjectId) {
+      const matched = schedules.some((schedule) => {
+        const sClassId = typeof schedule.classId === 'string' ? schedule.classId : schedule.classId._id.toString();
+        return (
+          sClassId === classId &&
+          schedule.entries.some((entry) => {
+            const eSubjectId = typeof entry.subjectId === 'string' ? entry.subjectId : entry.subjectId._id.toString();
+            return eSubjectId === subjectId;
+          })
+        );
+      });
+      if (!matched) {
+        throw new ForbiddenException('Selected class and subject are not in your assigned timetable');
+      }
+      return;
+    }
+
+    throw new BadRequestException('Select one of your assigned timetable periods for a subject-wise classroom quiz');
+  }
+
+  private async buildQuizQuestions(
+    schoolId: string,
+    userId: string,
+    configs?: QuizQuestionConfigDto[],
+    autoPick?: AutoPickQuestionsDto,
+  ): Promise<QuizQuestionItem[]> {
+    const items: QuizQuestionItem[] = [];
+
+    if (configs?.length) {
+      const ids = configs.map((c) => new Types.ObjectId(c.questionId));
+      const docs = await this.questionModel
+        .find({ _id: { $in: ids }, schoolId: new Types.ObjectId(schoolId) })
+        .lean();
+      const docMap = new Map(docs.map((d) => [String(d._id), d]));
+
+      configs.forEach((cfg, idx) => {
+        const q = docMap.get(cfg.questionId);
+        if (!q) throw new NotFoundException(`Question ${cfg.questionId} not found in school bank`);
+        if (q.visibility === 'private' && String(q.createdBy) !== userId) {
+          throw new ForbiddenException('Cannot use another teacher’s private question');
+        }
+        items.push({
+          questionId: q._id,
+          order: idx + 1,
+          marks: cfg.marks ?? q.marks ?? 1,
+          negativeMarks: cfg.negativeMarks ?? q.negativeMarks ?? 0,
+          timeLimitSeconds: cfg.timeLimitSeconds ?? q.timeLimitSeconds,
+          text: q.text,
+          type: q.type,
+          options: q.options ?? [],
+          correctAnswer: q.correctAnswer,
+          explanation: q.explanation,
+          mediaUrl: q.mediaUrl,
+          mediaType: q.mediaType,
+          subject: q.subject,
+          difficulty: q.difficulty,
+        });
+      });
+    } else if (autoPick) {
+      const filter: Record<string, unknown> = {
+        schoolId: new Types.ObjectId(schoolId),
+        $or: [{ isApproved: true }],
+      };
+      if (autoPick.includeEventSpecific && autoPick.eventId) {
+        (filter.$or as Record<string, unknown>[]).push({
+          visibility: 'event_specific',
+          eventId: new Types.ObjectId(autoPick.eventId),
+        });
+      }
+      if (autoPick.subject) filter.subject = autoPick.subject;
+      if (autoPick.classLevel) filter.classLevel = autoPick.classLevel;
+      if (autoPick.difficulty && autoPick.difficulty !== 'mixed') filter.difficulty = autoPick.difficulty;
+      if (autoPick.category) filter.category = autoPick.category;
+
+      const candidates = await this.questionModel.find(filter).limit(autoPick.count * 3).lean();
+      if (!candidates.length) {
+        throw new BadRequestException('No matching approved questions found in the Question Bank');
+      }
+      for (let i = candidates.length - 1; i > 0; i -= 1) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [candidates[i], candidates[j]] = [candidates[j], candidates[i]];
+      }
+      candidates.slice(0, autoPick.count).forEach((q, idx) => {
+        items.push({
+          questionId: q._id,
+          order: idx + 1,
+          marks: q.marks ?? 1,
+          negativeMarks: q.negativeMarks ?? 0,
+          timeLimitSeconds: q.timeLimitSeconds,
+          text: q.text,
+          type: q.type,
+          options: q.options ?? [],
+          correctAnswer: q.correctAnswer,
+          explanation: q.explanation,
+          mediaUrl: q.mediaUrl,
+          mediaType: q.mediaType,
+          subject: q.subject,
+          difficulty: q.difficulty,
+        });
+      });
+    }
+
+    return items;
+  }
+
+  private evaluateAnswer(
+    question: QuizQuestionItem,
+    rawAnswer: string,
+    selectedOptions: string[],
+    negativeMarkingEnabled: boolean,
+  ): { isCorrect?: boolean; marksAwarded: number } {
+    const normalized = rawAnswer.trim().toLowerCase();
+
+    if (question.type === 'short_answer' || question.type === 'essay' || question.type === 'matching') {
+      // Exact case-insensitive match awards full marks immediately; otherwise leaves 0 for teacher review
+      if (normalized && normalized === question.correctAnswer.trim().toLowerCase()) {
+        return { isCorrect: true, marksAwarded: question.marks };
+      }
+      return { isCorrect: undefined, marksAwarded: 0 };
+    }
+
+    let isCorrect = false;
+    if (question.type === 'multiple_choice' && question.options?.length) {
+      const expected = question.options
+        .filter((o) => o.isCorrect)
+        .map((o) => o.text.trim().toLowerCase())
+        .sort();
+      const given = (selectedOptions.length ? selectedOptions : rawAnswer.split(','))
+        .map((s) => s.trim().toLowerCase())
+        .filter(Boolean)
+        .sort();
+      isCorrect =
+        expected.length > 0 &&
+        expected.length === given.length &&
+        expected.every((val, i) => val === given[i]);
+    } else if ((question.type === 'mcq' || question.type === 'image_based' || question.type === 'audio_based') && question.options?.length) {
+      const correctOpts = question.options
+        .filter((o) => o.isCorrect)
+        .map((o) => o.text.trim().toLowerCase());
+      const picked = (selectedOptions[0] ?? rawAnswer).trim().toLowerCase();
+      isCorrect = correctOpts.includes(picked) || picked === question.correctAnswer.trim().toLowerCase();
+    } else if (question.type === 'numerical') {
+      const expectedNum = Number(question.correctAnswer.trim());
+      const givenNum = Number(normalized);
+      isCorrect = !Number.isNaN(expectedNum) && !Number.isNaN(givenNum) && Math.abs(expectedNum - givenNum) < 1e-4;
+    } else {
+      // true_false, fill_blank
+      isCorrect = normalized !== '' && normalized === question.correctAnswer.trim().toLowerCase();
+    }
+
+    const marksAwarded = isCorrect
+      ? question.marks
+      : negativeMarkingEnabled && (normalized || selectedOptions.length)
+        ? -(question.negativeMarks ?? 0)
+        : 0;
+
+    return { isCorrect, marksAwarded };
+  }
+
+  private recalculateAttemptTotals(attempt: QuizAttempt, quiz: Quiz) {
+    let totalScore = 0;
+    let correctCount = 0;
+    let wrongCount = 0;
+
+    for (const ans of attempt.answers) {
+      totalScore += ans.marksAwarded ?? 0;
+      if (ans.isCorrect === true) correctCount += 1;
+      else if (ans.isCorrect === false) wrongCount += 1;
+    }
+
+    attempt.totalScore = Math.round(totalScore * 100) / 100;
+    attempt.maxScore = quiz.totalMarks;
+    attempt.correctCount = correctCount;
+    attempt.wrongCount = wrongCount;
+    attempt.unansweredCount = Math.max(0, quiz.questions.length - attempt.answers.length);
+    attempt.percentage = quiz.totalMarks > 0
+      ? Math.max(0, Math.round((attempt.totalScore / quiz.totalMarks) * 10000) / 100)
+      : 0;
+  }
+
+  private async recomputeRanks(quizId: Types.ObjectId) {
+    const attempts = await this.attemptModel
+      .find({ quizId })
+      .sort({ totalScore: -1, submittedAt: 1, startedAt: 1 });
+    let currentRank = 0;
+    let prevScore: number | null = null;
+    for (let i = 0; i < attempts.length; i += 1) {
+      const attempt = attempts[i];
+      if (prevScore === null || attempt.totalScore < prevScore) {
+        currentRank = i + 1;
+        prevScore = attempt.totalScore;
+      }
+      attempt.rank = currentRank;
+      await attempt.save();
+    }
+  }
+
+  private async syncScoresToEvent(quiz: Quiz & { _id: Types.ObjectId }) {
+    const event = await this.eventModel.findById(quiz.eventId);
+    if (!event) return;
+    const attempts = await this.attemptModel.find({ quizId: quiz._id }).lean();
+    for (const attempt of attempts) {
+      const match = event.participants.find((p) =>
+        (attempt.studentId && String(p.studentId || '') === String(attempt.studentId)) ||
+        (attempt.houseId && String(p.houseId || '') === String(attempt.houseId)) ||
+        p.name.toLowerCase() === attempt.participantName.toLowerCase(),
+      );
+      if (match) {
+        match.score = Math.max(0, Math.round(attempt.totalScore));
+      }
+    }
+    await event.save();
+  }
+
+  private redactQuizAnswers<T extends { status?: string; questions?: QuizQuestionItem[] }>(quiz: T) {
+    if (quiz.status === 'completed') return quiz;
+    return {
+      ...quiz,
+      questions: (quiz.questions ?? []).map((q) => ({
+        ...q,
+        correctAnswer: '',
+        explanation: undefined,
+        options: q.options?.map((o) => ({ text: o.text })),
+      })),
+    };
+  }
+
+  private assertCanManageQuiz(quiz: Quiz, userId: string, role: UserRole) {
+    if ((ACADEMIC_STAFF_ROLES as readonly UserRole[]).includes(role)) return;
+    if (role === UserRole.ECA_COORDINATOR || role === UserRole.QUIZ_CLUB_COACH) return;
+    if (String(quiz.createdBy) === userId) return;
+    if (quiz.organizerIds?.some((id) => String(id) === userId)) return;
+    if ((TEACHING_STAFF_ROLES as readonly UserRole[]).includes(role) && String(quiz.createdBy) === userId) return;
+    throw new ForbiddenException('You do not have permission to manage this quiz');
+  }
+
+  private async findDoc(id: string) {
+    const quiz = await this.quizModel.findById(this.objectId(id, 'quiz'));
+    if (!quiz) throw new NotFoundException('Quiz not found');
+    return quiz;
+  }
+
+  private objectId(value: string, label: string) {
+    if (!isValidObjectId(value)) throw new BadRequestException(`Invalid ${label} ID`);
+    return new Types.ObjectId(value);
+  }
+}

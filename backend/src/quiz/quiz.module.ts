@@ -1,0 +1,37 @@
+import { Module } from '@nestjs/common';
+import { MongooseModule } from '@nestjs/mongoose';
+import { AcademicManagementModule } from '../academic-management/academic-management.module.js';
+import { Student, StudentSchema } from '../students/schemas/student.schema.js';
+import { ParentStudent, ParentStudentSchema } from '../parent-students/schemas/parent-student.schema.js';
+import { SchoolClass, SchoolClassSchema } from '../classes/schemas/class.schema.js';
+import { House, HouseSchema } from '../houses/schemas/house.schema.js';
+import { CompetitionGroup, CompetitionGroupSchema } from '../houses/schemas/competition-group.schema.js';
+import { QuizEvent, QuizEventSchema } from '../events/schemas/event.schema.js';
+import { Question, QuestionSchema } from './schemas/question.schema.js';
+import { Quiz, QuizSchema } from './schemas/quiz.schema.js';
+import { QuizAttempt, QuizAttemptSchema } from './schemas/quiz-attempt.schema.js';
+import { QuizController } from './quiz.controller.js';
+import { QuizService } from './quiz.service.js';
+import { QuizzesController } from './quizzes.controller.js';
+import { QuizzesService } from './quizzes.service.js';
+
+@Module({
+  imports: [
+    MongooseModule.forFeature([
+      { name: Question.name, schema: QuestionSchema },
+      { name: Quiz.name, schema: QuizSchema },
+      { name: QuizAttempt.name, schema: QuizAttemptSchema },
+      { name: Student.name, schema: StudentSchema },
+      { name: ParentStudent.name, schema: ParentStudentSchema },
+      { name: SchoolClass.name, schema: SchoolClassSchema },
+      { name: House.name, schema: HouseSchema },
+      { name: CompetitionGroup.name, schema: CompetitionGroupSchema },
+      { name: QuizEvent.name, schema: QuizEventSchema },
+    ]),
+    AcademicManagementModule,
+  ],
+  controllers: [QuizController, QuizzesController],
+  providers: [QuizService, QuizzesService],
+  exports: [QuizService, QuizzesService],
+})
+export class QuizModule {}

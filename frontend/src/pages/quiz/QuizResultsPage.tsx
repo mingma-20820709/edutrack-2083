@@ -1,0 +1,337 @@
+import { useCallback, useEffect, useState } from 'react';
+import { useNavigate, useParams } from 'react-router-dom';
+import axios from 'axios';
+import {
+  Badge,
+  Button,
+  Card,
+  Group,
+  Modal,
+  Progress,
+  SimpleGrid,
+  Stack,
+  Table,
+  Text,
+  Title,
+} from '@mantine/core';
+import { IconArrowLeft, IconAward, IconPrinter, IconTrophy } from '@tabler/icons-react';
+import { notifications } from '@mantine/notifications';
+import api from '../../lib/api';
+import { useAuth } from '../../lib/useAuth';
+import type { PaginatedResponse, Quiz, QuizAttempt } from '../../types';
+
+type QuizResultsPayload = {
+  quiz: Quiz;
+  leaderboard: QuizAttempt[];
+  houseStandings: Array<{ houseId: string; houseName: string; color?: string; score: number; participants: number }>;
+  questionStats: Array<{
+    questionId: string;
+    order: number;
+    text: string;
+    type: string;
+    marks: number;
+    answeredCount: number;
+    correctCount: number;
+    accuracyPercent: number;
+  }>;
+  summary: {
+    totalParticipants: number;
+    averageScore: number;
+    highestScore: number;
+    passCount: number;
+  };
+};
+
+function errMsg(err: unknown) {
+  if (!axios.isAxiosError(err)) return 'Something went wrong';
+  const msg = err.response?.data?.message;
+  return Array.isArray(msg) ? msg.join(', ') : typeof msg === 'string' ? msg : err.message;
+}
+
+export function QuizResultsPage() {
+  const { quizId } = useParams<{ quizId?: string }>();
+  const { user } = useAuth();
+  const navigate = useNavigate();
+
+  const isStudentOrParent = user?.role === 'student' || user?.role === 'parent';
+  const [results, setResults] = useState<QuizResultsPayload | null>(null);
+  const [myResults, setMyResults] = useState<QuizAttempt[]>([]);
+  const [quizzes, setQuizzes] = useState<Quiz[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [certificateEntry, setCertificateEntry] = useState<{ name: string; quizTitle: string; rank?: number; score: number; maxScore: number } | null>(null);
+
+  const load = useCallback(async () => {
+    setLoading(true);
+    try {
+      if (quizId) {
+        const { data } = await api.get<QuizResultsPayload>(`/quiz/quizzes/${quizId}/results`);
+        setResults(data);
+      } else if (isStudentOrParent) {
+        const { data } = await api.get<QuizAttempt[]>('/quiz/my-results');
+        setMyResults(data);
+      } else {
+        const { data } = await api.get<PaginatedResponse<Quiz>>('/quiz/quizzes', { params: { limit: 50 } });
+        setQuizzes(data.data);
+      }
+    } catch (error) {
+      notifications.show({ title: 'Could not load results', message: errMsg(error), color: 'red' });
+    } finally {
+      setLoading(false);
+    }
+  }, [quizId, isStudentOrParent]);
+
+  useEffect(() => {
+    const t = window.setTimeout(() => void load(), 0);
+    return () => window.clearTimeout(t);
+  }, [load]);
+
+  if (loading) {
+    return <Text c="dimmed">Loading results…</Text>;
+  }
+
+  if (quizId && results) {
+    return (
+      <Stack gap="xl">
+        <Group justify="space-between">
+          <Group>
+            <Button variant="subtle" leftSection={<IconArrowLeft size={16} />} onClick={() => navigate('/quiz/results')}>
+              All results
+            </Button>
+            <div>
+              <Title order={2}>{results.quiz.title} — Results</Title>
+              <Text size="sm" c="dimmed">
+                {results.quiz.subject || 'General'} · {results.quiz.totalMarks} total marks · {results.summary.totalParticipants} participants
+              </Text>
+            </div>
+          </Group>
+          <Badge size="lg" color={results.quiz.status === 'completed' ? 'teal' : 'indigo'}>
+            {results.quiz.status.toUpperCase()}
+          </Badge>
+        </Group>
+
+        <SimpleGrid cols={{ base: 2, sm: 4 }}>
+          <Card withBorder radius="md" padding="md">
+            <Text size="xs" c="dimmed">Participants</Text>
+            <Title order={2}>{results.summary.totalParticipants}</Title>
+          </Card>
+          <Card withBorder radius="md" padding="md">
+            <Text size="xs" c="dimmed">Highest score</Text>
+            <Title order={2}>{results.summary.highestScore} / {results.quiz.totalMarks}</Title>
+          </Card>
+          <Card withBorder radius="md" padding="md">
+            <Text size="xs" c="dimmed">Average score</Text>
+            <Title order={2}>{results.summary.averageScore}</Title>
+          </Card>
+          <Card withBorder radius="md" padding="md">
+            <Text size="xs" c="dimmed">Qualified / Passed</Text>
+            <Title order={2}>{results.summary.passCount}</Title>
+          </Card>
+        </SimpleGrid>
+
+        {results.houseStandings.length > 0 && (
+          <Card withBorder radius="md" padding="lg">
+            <Title order={4} mb="sm">House Standings</Title>
+            <SimpleGrid cols={{ base: 1, sm: 2, lg: 4 }}>
+              {results.houseStandings.map((h, idx) => (
+                <Card key={h.houseId} withBorder radius="md" padding="sm">
+                  <Group justify="space-between">
+                    <Text fw={700}>{idx + 1}. {h.houseName}</Text>
+                    <Badge color={h.color || 'indigo'}>{h.score} pts</Badge>
+                  </Group>
+                  <Text size="xs" c="dimmed">{h.participants} participant(s)</Text>
+                </Card>
+              ))}
+            </SimpleGrid>
+          </Card>
+        )}
+
+        <Card withBorder radius="md" padding="lg">
+          <Title order={4} mb="md">Leaderboard</Title>
+          {results.leaderboard.length === 0 ? (
+            <Text c="dimmed">No attempts recorded for this quiz yet.</Text>
+          ) : (
+            <Table striped withTableBorder>
+              <Table.Thead>
+                <Table.Tr>
+                  <Table.Th>Rank</Table.Th>
+                  <Table.Th>Participant</Table.Th>
+                  <Table.Th>Score</Table.Th>
+                  <Table.Th>Accuracy</Table.Th>
+                  <Table.Th>Status</Table.Th>
+                  <Table.Th>Certificate</Table.Th>
+                </Table.Tr>
+              </Table.Thead>
+              <Table.Tbody>
+                {results.leaderboard.map((entry) => (
+                  <Table.Tr key={entry._id}>
+                    <Table.Td>
+                      <Badge color={entry.rank === 1 ? 'yellow' : entry.rank === 2 ? 'gray' : entry.rank === 3 ? 'orange' : 'blue'}>
+                        #{entry.rank ?? '—'}
+                      </Badge>
+                    </Table.Td>
+                    <Table.Td>
+                      <Text fw={600} size="sm">{entry.participantName}</Text>
+                      <Text size="xs" c="dimmed" tt="capitalize">{entry.participantType}</Text>
+                    </Table.Td>
+                    <Table.Td>{entry.totalScore} / {entry.maxScore} ({entry.percentage}%)</Table.Td>
+                    <Table.Td>{entry.correctCount} correct · {entry.wrongCount} wrong</Table.Td>
+                    <Table.Td>
+                      <Badge color={entry.passed ? 'green' : 'gray'} variant="light">
+                        {entry.passed ? 'Qualified' : 'Participated'}
+                      </Badge>
+                    </Table.Td>
+                    <Table.Td>
+                      <Button
+                        size="xs"
+                        variant="light"
+                        leftSection={<IconAward size={14} />}
+                        onClick={() =>
+                          setCertificateEntry({
+                            name: entry.participantName,
+                            quizTitle: results.quiz.title,
+                            rank: entry.rank,
+                            score: entry.totalScore,
+                            maxScore: entry.maxScore,
+                          })
+                        }
+                      >
+                        Certificate
+                      </Button>
+                    </Table.Td>
+                  </Table.Tr>
+                ))}
+              </Table.Tbody>
+            </Table>
+          )}
+        </Card>
+
+        <Card withBorder radius="md" padding="lg">
+          <Title order={4} mb="md">Question Accuracy Analytics</Title>
+          <Stack gap="sm">
+            {results.questionStats.map((q) => (
+              <div key={q.questionId}>
+                <Group justify="space-between" mb={4}>
+                  <Text size="sm">Q{q.order}. {q.text}</Text>
+                  <Text size="xs" c="dimmed">{q.correctCount}/{q.answeredCount} correct ({q.accuracyPercent}%)</Text>
+                </Group>
+                <Progress value={q.accuracyPercent} color={q.accuracyPercent >= 70 ? 'teal' : q.accuracyPercent >= 40 ? 'blue' : 'red'} />
+              </div>
+            ))}
+          </Stack>
+        </Card>
+
+        <Modal opened={certificateEntry !== null} onClose={() => setCertificateEntry(null)} title="Certificate of Achievement" size="lg" centered>
+          {certificateEntry && (
+            <Card withBorder padding="xl" radius="md" style={{ textAlign: 'center', borderStyle: 'double', borderWidth: 4 }}>
+              <IconTrophy size={44} color="var(--mantine-color-yellow-6)" />
+              <Text size="xs" tt="uppercase" fw={700} c="dimmed" mt="xs">EduTrack 2083 · Quiz & Event Management</Text>
+              <Title order={2} mt="sm">Certificate of Achievement</Title>
+              <Text mt="md">This is proudly presented to</Text>
+              <Title order={1} c="indigo" my="xs">{certificateEntry.name}</Title>
+              <Text>
+                for securing <strong>Rank #{certificateEntry.rank ?? '—'}</strong> with a score of{' '}
+                <strong>{certificateEntry.score} / {certificateEntry.maxScore}</strong> in
+              </Text>
+              <Title order={4} mt="xs">{certificateEntry.quizTitle}</Title>
+              <Group justify="center" mt="xl">
+                <Button leftSection={<IconPrinter size={16} />} onClick={() => window.print()}>Print certificate</Button>
+              </Group>
+            </Card>
+          )}
+        </Modal>
+      </Stack>
+    );
+  }
+
+  if (isStudentOrParent) {
+    return (
+      <Stack gap="xl">
+        <div>
+          <Text size="sm" c="dimmed" fw={600} mb={4}>PERFORMANCE & ACHIEVEMENTS</Text>
+          <Title order={1}>{user?.role === 'parent' ? "Child's Quiz Performance" : 'My Quiz Results'}</Title>
+          <Text c="dimmed" mt={6}>View quiz scores, ranks, and achievement history.</Text>
+        </div>
+        {myResults.length === 0 ? (
+          <Card withBorder radius="md" padding="xl">
+            <Text ta="center" c="dimmed">No quiz results recorded yet.</Text>
+          </Card>
+        ) : (
+          <Card withBorder radius="md" padding="lg">
+            <Table striped withTableBorder>
+              <Table.Thead>
+                <Table.Tr>
+                  <Table.Th>Quiz</Table.Th>
+                  <Table.Th>Student</Table.Th>
+                  <Table.Th>Score</Table.Th>
+                  <Table.Th>Rank</Table.Th>
+                  <Table.Th>Details</Table.Th>
+                </Table.Tr>
+              </Table.Thead>
+              <Table.Tbody>
+                {myResults.map((a) => {
+                  const q = typeof a.quizId === 'object' ? a.quizId : null;
+                  return (
+                    <Table.Tr key={a._id}>
+                      <Table.Td>
+                        <Text fw={600} size="sm">{q?.title || 'Quiz'}</Text>
+                        <Text size="xs" c="dimmed">{q?.subject || 'General'}</Text>
+                      </Table.Td>
+                      <Table.Td>{a.participantName}</Table.Td>
+                      <Table.Td>{a.totalScore} / {a.maxScore} ({a.percentage}%)</Table.Td>
+                      <Table.Td><Badge>#{a.rank ?? '—'}</Badge></Table.Td>
+                      <Table.Td>
+                        {q && (
+                          <Button size="xs" variant="light" onClick={() => navigate(`/quiz/results/${q._id}`)}>
+                            View Leaderboard
+                          </Button>
+                        )}
+                      </Table.Td>
+                    </Table.Tr>
+                  );
+                })}
+              </Table.Tbody>
+            </Table>
+          </Card>
+        )}
+      </Stack>
+    );
+  }
+
+  return (
+    <Stack gap="xl">
+      <div>
+        <Text size="sm" c="dimmed" fw={600} mb={4}>RESULTS & REPORTS</Text>
+        <Title order={1}>Quiz Results & Leaderboards</Title>
+        <Text c="dimmed" mt={6}>Select a quiz to inspect standings, house totals, question accuracy, and printable certificates.</Text>
+      </div>
+      <Card withBorder radius="md" padding="lg">
+        <Table striped withTableBorder highlightOnHover>
+          <Table.Thead>
+            <Table.Tr>
+              <Table.Th>Quiz</Table.Th>
+              <Table.Th>Subject</Table.Th>
+              <Table.Th>Status</Table.Th>
+              <Table.Th>Participants</Table.Th>
+              <Table.Th>Report</Table.Th>
+            </Table.Tr>
+          </Table.Thead>
+          <Table.Tbody>
+            {quizzes.map((q) => (
+              <Table.Tr key={q._id}>
+                <Table.Td><Text fw={600} size="sm">{q.title}</Text></Table.Td>
+                <Table.Td>{q.subject || 'General'}</Table.Td>
+                <Table.Td><Badge variant="light">{q.status}</Badge></Table.Td>
+                <Table.Td>{q.attemptCount ?? 0}</Table.Td>
+                <Table.Td>
+                  <Button size="xs" variant="light" leftSection={<IconTrophy size={14} />} onClick={() => navigate(`/quiz/results/${q._id}`)}>
+                    Open Results
+                  </Button>
+                </Table.Td>
+              </Table.Tr>
+            ))}
+          </Table.Tbody>
+        </Table>
+      </Card>
+    </Stack>
+  );
+}

@@ -25,13 +25,13 @@ import { QueryStudentsDto } from './dto/query-students.dto.js';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard.js';
 import { RolesGuard } from '../auth/guards/roles.guard.js';
 import { Roles } from '../auth/decorators/roles.decorator.js';
-import { UserRole } from '../users/schemas/user.schema.js';
+import { ACADEMIC_STAFF_ROLES, UserRole } from '../users/schemas/user.schema.js';
 
 @ApiTags('Students')
 @ApiBearerAuth()
 @Controller('students')
 @UseGuards(JwtAuthGuard, RolesGuard)
-@Roles(UserRole.ADMIN, UserRole.TEACHER, UserRole.ACADEMIC_HEAD, UserRole.PRINCIPAL)
+@Roles(...ACADEMIC_STAFF_ROLES, UserRole.TEACHER, UserRole.ECA_COORDINATOR, UserRole.QUIZ_CLUB_COACH, UserRole.HOUSE_COORDINATOR)
 export class StudentsController {
   constructor(
     private readonly studentsService: StudentsService,

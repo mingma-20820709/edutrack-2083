@@ -112,6 +112,9 @@ export class Student {
   })
   currentClassId?: Types.ObjectId;
 
+  @Prop({ type: Types.ObjectId, ref: 'House' })
+  houseId?: Types.ObjectId;
+
   @Prop({ type: Number, min: 1 })
   rollNumber?: number;
 

@@ -31,6 +31,7 @@ import {
   IconTrash,
   IconUserPlus,
   IconUsers,
+  IconHome,
 } from '@tabler/icons-react';
 import { Link } from 'react-router-dom';
 import { notifications } from '@mantine/notifications';
@@ -60,6 +61,29 @@ interface AcademicYear {
   _id: string;
   name: string;
   isCurrent?: boolean;
+}
+
+interface HouseRecord {
+  _id: string;
+  color: 'red' | 'blue' | 'green' | 'yellow';
+  name: string;
+  studentCount: number;
+  coordinatorId?: string | EntityRef | null;
+}
+
+interface HouseCoordinatorOption {
+  _id: string;
+  displayName?: string;
+  username?: string;
+}
+
+interface HouseStudentOption {
+  _id: string;
+  firstName: string;
+  middleName?: string;
+  lastName: string;
+  admissionNumber: string;
+  currentClassId?: EntityRef | string | null;
 }
 
 interface SchoolClass {
@@ -254,6 +278,13 @@ export function AcademicManagementPage() {
   const [loading, setLoading] = useState(true);
   const [activeTab, setActiveTab] = useState<string | null>('subjects-books');
   const [subjects, setSubjects] = useState<SubjectRecord[]>([]);
+  const [houses, setHouses] = useState<HouseRecord[]>([]);
+  const [houseCoordinators, setHouseCoordinators] = useState<HouseCoordinatorOption[]>([]);
+  const [activeHouse, setActiveHouse] = useState<HouseRecord | null>(null);
+  const [houseStudentOptions, setHouseStudentOptions] = useState<HouseStudentOption[]>([]);
+  const [houseStudentIds, setHouseStudentIds] = useState<string[]>([]);
+  const [houseModalLoading, setHouseModalLoading] = useState(false);
+  const [savingHouseMembers, setSavingHouseMembers] = useState(false);
   const [books, setBooks] = useState<BookRecord[]>([]);
   const [teachers, setTeachers] = useState<TeacherProfile[]>([]);
   const [teacherAccounts, setTeacherAccounts] = useState<TeacherAccount[]>([]);
@@ -322,6 +353,45 @@ export function AcademicManagementPage() {
     const timer = window.setTimeout(() => void loadBaseData(), 0);
     return () => window.clearTimeout(timer);
   }, [loadBaseData]);
+
+  useEffect(() => {
+    Promise.all([api.get<HouseRecord[]>('/houses'), api.get<HouseCoordinatorOption[]>('/houses/coordinators')])
+      .then(([houseResponse, coordinatorResponse]) => { setHouses(houseResponse.data); setHouseCoordinators(coordinatorResponse.data); })
+      .catch((error: unknown) => notifyError('Could not load houses', error));
+  }, []);
+
+  const openHouseMembers = async (house: HouseRecord) => {
+    setActiveHouse(house);
+    setHouseModalLoading(true);
+    try {
+      const [studentResponse, memberResponse] = await Promise.all([
+        api.get<{ data: HouseStudentOption[] }>('/students', { params: { page: 1, limit: 100, status: 'active', sortBy: 'firstName', sortOrder: 'asc' } }),
+        api.get<HouseStudentOption[]>(`/houses/${house._id}/members`),
+      ]);
+      setHouseStudentOptions(studentResponse.data.data);
+      setHouseStudentIds(memberResponse.data.map((student) => student._id));
+    } catch (error: unknown) {
+      notifyError('Could not load house members', error);
+    } finally {
+      setHouseModalLoading(false);
+    }
+  };
+
+  const saveHouseMembers = async () => {
+    if (!activeHouse) return;
+    setSavingHouseMembers(true);
+    try {
+      await api.put(`/houses/${activeHouse._id}/members`, { studentIds: houseStudentIds });
+      const { data } = await api.get<HouseRecord[]>('/houses');
+      setHouses(data);
+      setActiveHouse(null);
+      notifications.show({ title: 'House membership saved', message: `${activeHouse.name} now has ${houseStudentIds.length} assigned students.`, color: 'teal' });
+    } catch (error: unknown) {
+      notifyError('Could not save house members', error);
+    } finally {
+      setSavingHouseMembers(false);
+    }
+  };
 
   const loadSubjectsAndBooks = useCallback(async () => {
     if (!activeClassId) {
@@ -709,6 +779,7 @@ export function AcademicManagementPage() {
           <Tabs.Tab value="periods" leftSection={<IconClock size={16} />}>Periods</Tabs.Tab>
           <Tabs.Tab value="timetable" leftSection={<IconCalendar size={16} />}>Timetable builder</Tabs.Tab>
           <Tabs.Tab value="published" leftSection={<IconSchool size={16} />}>Published timetables</Tabs.Tab>
+          <Tabs.Tab value="houses" leftSection={<IconHome size={16} />}>Houses</Tabs.Tab>
         </Tabs.List>
 
         <Tabs.Panel value="subjects-books">
@@ -1045,7 +1116,49 @@ export function AcademicManagementPage() {
             </Table.ScrollContainer>
           </Card>
         </Tabs.Panel>
+        <Tabs.Panel value="houses">
+          <Card className="table-card" padding="lg" radius="lg" withBorder>
+            <Group justify="space-between" mb="md">
+              <div><Title order={4}>School houses</Title><Text size="sm" c="dimmed" mt={4}>Assign students and a house coordinator, then select a house in quiz competitions.</Text></div>
+              <Badge variant="light">{houses.length} houses</Badge>
+            </Group>
+            <SimpleGrid cols={{ base: 1, sm: 2, lg: 4 }}>
+              {houses.map((house) => <Card key={house._id} withBorder radius="md" padding="lg">
+                <Group gap="sm"><span style={{ width: 14, height: 14, borderRadius: 99, background: `var(--mantine-color-${house.color}-6)` }} /><Title order={5}>{house.name}</Title></Group>
+                <Text size="sm" c="dimmed" mt="sm">{house.studentCount} students assigned</Text>
+                <Select label="House coordinator" placeholder="Assign coordinator" clearable mt="sm" value={typeof house.coordinatorId === 'string' ? house.coordinatorId : house.coordinatorId?._id || null} data={houseCoordinators.map((coordinator) => ({ value: coordinator._id, label: coordinator.displayName || coordinator.username || 'House coordinator' }))} onChange={(coordinatorId) => void api.patch(`/houses/${house._id}/coordinator`, { coordinatorId }).then(async () => { const { data } = await api.get<HouseRecord[]>('/houses'); setHouses(data); }).catch((error: unknown) => notifyError('Could not assign house coordinator', error))} />
+                <Button size="xs" variant="light" mt="md" onClick={() => void openHouseMembers(house)}>Assign students</Button>
+              </Card>)}
+            </SimpleGrid>
+            {!houses.length && <Text c="dimmed" ta="center" py="xl">The four school houses will appear here.</Text>}
+          </Card>
+        </Tabs.Panel>
       </Tabs>
+
+      <Modal opened={activeHouse !== null} onClose={() => setActiveHouse(null)} title={activeHouse ? `Manage ${activeHouse.name}` : 'House members'} centered>
+        <Stack>
+          <Text size="sm" c="dimmed">Choose active students for this house. A student can belong to one house at a time.</Text>
+          <MultiSelect
+            label="House members"
+            placeholder={houseModalLoading ? 'Loading students…' : 'Search by name or admission number'}
+            searchable
+            clearable
+            data={houseStudentOptions.map((student) => {
+              const classRef = student.currentClassId;
+              const classLabel = classRef && typeof classRef !== 'string' ? ` · ${classRef.className || ''} ${classRef.section || ''}` : '';
+              return { value: student._id, label: `${student.firstName} ${student.middleName ? `${student.middleName} ` : ''}${student.lastName} · ${student.admissionNumber}${classLabel}` };
+            })}
+            value={houseStudentIds}
+            onChange={setHouseStudentIds}
+            disabled={houseModalLoading}
+            nothingFoundMessage="No active students found"
+          />
+          <Group justify="flex-end">
+            <Button variant="default" onClick={() => setActiveHouse(null)}>Cancel</Button>
+            <Button loading={savingHouseMembers} disabled={houseModalLoading} onClick={() => void saveHouseMembers()}>Save members</Button>
+          </Group>
+        </Stack>
+      </Modal>
 
       <Modal opened={subjectModalOpen} onClose={() => setSubjectModalOpen(false)} title={editingSubject ? 'Edit subject' : 'Add subject'} centered>
         <Stack>

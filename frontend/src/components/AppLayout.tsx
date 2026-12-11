@@ -18,6 +18,7 @@ import {
   IconLayoutDashboard,
   IconLogout,
   IconCalendar,
+  IconCalendarEvent,
   IconChalkboard,
   IconSchool,
   IconUserCog,
@@ -31,17 +32,30 @@ import {
   IconChevronRight,
   IconClipboardCheck,
   IconChartLine,
+  IconBook,
+  IconPlayerPlay,
+  IconShieldCheck,
+  IconTrophy,
 } from '@tabler/icons-react';
 import { Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../lib/useAuth';
 
 const academicRoles = ['admin', 'academic_coordinator', 'academic_head', 'principal', 'exam_coordinator'];
 const teachingRoles = ['teacher', 'eca_coordinator', 'quiz_club_coach', 'dance_coach', 'sports_coach'];
+const quizStaffRoles = [...academicRoles, ...teachingRoles, 'house_coordinator'];
+const allQuizRoles = [...quizStaffRoles, 'student', 'parent'];
+
 const navItems = [
   { group: 'Overview', label: 'Overview', icon: IconLayoutDashboard, path: '/dashboard', roles: ['admin', 'teacher', 'principal', 'academic_head'] },
   { group: 'My learning', label: 'My timetable', icon: IconCalendar, path: '/my-timetable', roles: [...teachingRoles, 'student', 'parent'] },
   { group: 'School operations', label: 'Attendance', icon: IconClipboardCheck, path: '/attendance', roles: ['admin', 'level_coordinator', ...academicRoles, ...teachingRoles] },
   { group: 'School operations', label: 'Monthly attendance', icon: IconChartLine, path: '/attendance/monthly', roles: ['admin', 'level_coordinator', ...academicRoles, ...teachingRoles] },
+  { group: 'Quiz & Events', label: 'Quiz & Event Hub', icon: IconLayoutDashboard, path: '/quiz', roles: allQuizRoles },
+  { group: 'Quiz & Events', label: 'Question bank', icon: IconBook, path: '/quiz/questions', roles: [...academicRoles, 'teacher', 'eca_coordinator', 'quiz_club_coach'] },
+  { group: 'Quiz & Events', label: 'Quizzes', icon: IconPlayerPlay, path: '/quiz/manage', roles: allQuizRoles },
+  { group: 'Quiz & Events', label: 'Houses & groups', icon: IconShieldCheck, path: '/houses-groups', roles: quizStaffRoles },
+  { group: 'Quiz & Events', label: 'Quiz events', icon: IconCalendarEvent, path: '/events', roles: allQuizRoles },
+  { group: 'Quiz & Events', label: 'Results & reports', icon: IconTrophy, path: '/quiz/results', roles: allQuizRoles },
   { group: 'Students & families', label: 'Students', icon: IconSchool, path: '/students', roles: ['admin', 'teacher', 'principal', 'academic_head'] },
   { group: 'Students & families', label: 'Parents & guardians', icon: IconUsersGroup, path: '/parents', roles: ['admin', 'teacher', 'principal', 'academic_head'] },
   { group: 'Students & families', label: 'Student roster report', icon: IconClipboardList, path: '/student-roster', roles: ['admin'] },
@@ -52,7 +66,7 @@ const navItems = [
   { group: 'Academic Management', label: 'Master timetable', icon: IconCalendar, path: '/master-timetable', roles: academicRoles },
   { group: 'School operations', label: 'Enrollments', icon: IconClipboardList, path: '/enrollments', roles: ['admin'] },
   { group: 'School operations', label: 'Fees', icon: IconCash, path: '/fees', roles: ['admin'] },
-  { group: 'Account', label: 'Change password', icon: IconLock, path: '/change-password', roles: ['admin', ...academicRoles, 'manager', 'level_coordinator', ...teachingRoles, 'student', 'parent'] },
+  { group: 'Account', label: 'Change password', icon: IconLock, path: '/change-password', roles: ['admin', ...academicRoles, 'manager', 'level_coordinator', ...teachingRoles, 'house_coordinator', 'student', 'parent'] },
   { group: 'Account', label: 'Users', icon: IconUserCog, path: '/users', roles: ['admin'] },
 ];
 
@@ -133,7 +147,7 @@ export function AppLayout() {
               {group.items.map((item) => (
                 <Tooltip key={item.path} label={item.label} position="right" withArrow disabled={!isNarrowSidebar}>
                   <NavLink
-                    active={location.pathname.startsWith(item.path)}
+                    active={item.path === '/quiz' ? location.pathname === '/quiz' : location.pathname.startsWith(item.path)}
                     label={<span className="sidebar-link-label">{item.label}</span>}
                     leftSection={<item.icon size={19} stroke={1.8} />}
                     aria-label={item.label}
@@ -154,10 +168,12 @@ export function AppLayout() {
             <Avatar radius="xl" color="blue" size={isNarrowSidebar ? 'sm' : 'md'}>
               {(user?.username || user?.email || 'U').slice(0, 2).toUpperCase()}
             </Avatar>
-            {!isNarrowSidebar && <Box style={{ flex: 1, minWidth: 0 }}>
-              <Text fw={700} size="sm" truncate>{user?.username || user?.email}</Text>
-              <Badge size="xs" variant="light" tt="capitalize">{user?.role?.replaceAll('_', ' ')}</Badge>
-            </Box>}
+            {!isNarrowSidebar && (
+              <Box style={{ flex: 1, minWidth: 0 }}>
+                <Text fw={700} size="sm" truncate>{user?.username || user?.email}</Text>
+                <Badge size="xs" variant="light" tt="capitalize">{user?.role?.replaceAll('_', ' ')}</Badge>
+              </Box>
+            )}
             <Tooltip label="Log out" position="right" disabled={!isNarrowSidebar}>
               <UnstyledButton className="icon-button" aria-label="Log out" onClick={handleLogout}>
                 <IconLogout size={18} />

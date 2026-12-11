@@ -99,15 +99,23 @@ export const schoolTenantPlugin = (schema: Schema): void => {
     this.pipeline().unshift({ $match: { schoolId } });
   });
 
+  // Mongoose runs document validation before `pre('save')` hooks. Populate
+  // the tenant key before validation so required schoolId fields pass on create.
+  schema.pre('validate', function (this: HydratedDocument<Record<string, unknown>>) {
+    if (!this.isNew) return;
+    const schoolId = getCurrentSchoolId();
+    if (!schoolId) {
+      throw new ForbiddenException('School context is required');
+    }
+    this.set('schoolId', schoolId);
+  });
+
   schema.pre('save', function (this: HydratedDocument<Record<string, unknown>>) {
     const schoolId = getCurrentSchoolId();
     if (!schoolId) {
       throw new ForbiddenException('School context is required');
     }
-    if (this.isNew) {
-      this.set('schoolId', schoolId);
-      return;
-    }
+    if (this.isNew) return;
     if (String(this.get('schoolId')) !== schoolId) {
       throw new ForbiddenException('Cannot move a record between schools');
     }

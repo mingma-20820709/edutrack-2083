@@ -25,6 +25,7 @@ const roleOptions: Array<{ value: UserRole; label: string }> = [
   { value: 'principal', label: 'Principal' },
   { value: 'exam_coordinator', label: 'Exam coordinator' },
   { value: 'quiz_club_coach', label: 'Quiz club coach' },
+  { value: 'house_coordinator', label: 'House coordinator' },
   { value: 'dance_coach', label: 'Dance coach' },
   { value: 'sports_coach', label: 'Sports coach' },
   { value: 'level_coordinator', label: 'Level coordinator' },

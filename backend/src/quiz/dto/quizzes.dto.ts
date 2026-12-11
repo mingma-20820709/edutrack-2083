@@ -1,0 +1,224 @@
+import { Transform, Type } from 'class-transformer';
+import {
+  IsArray,
+  IsBoolean,
+  IsDateString,
+  IsEnum,
+  IsInt,
+  IsMongoId,
+  IsNotEmpty,
+  IsNumber,
+  IsOptional,
+  IsString,
+  Max,
+  MaxLength,
+  Min,
+  ValidateNested,
+} from 'class-validator';
+import { EventTimetableSlotDto } from '../../events/dto/events.dto.js';
+import {
+  QUIZ_DELIVERY_MODES,
+  QUIZ_PARTICIPATION_MODES,
+  QUIZ_PROGRAMME_TYPES,
+  QUIZ_STATUSES,
+  type QuizDeliveryMode,
+  type QuizParticipationMode,
+  type QuizProgrammeType,
+  type QuizStatus,
+} from '../schemas/quiz.schema.js';
+import {
+  QUESTION_CATEGORIES,
+  QUESTION_DIFFICULTIES,
+  type QuestionCategory,
+  type QuestionDifficulty,
+} from '../schemas/question.schema.js';
+
+export class QuizQuestionConfigDto {
+  @IsMongoId()
+  questionId: string;
+
+  @IsOptional()
+  @IsNumber()
+  @Min(0.25)
+  @Max(100)
+  marks?: number;
+
+  @IsOptional()
+  @IsNumber()
+  @Min(0)
+  @Max(50)
+  negativeMarks?: number;
+
+  @IsOptional()
+  @IsInt()
+  @Min(5)
+  @Max(3600)
+  timeLimitSeconds?: number;
+}
+
+export class AutoPickQuestionsDto {
+  @IsOptional() @IsString() subject?: string;
+  @IsOptional() @IsString() classLevel?: string;
+  @IsOptional() @IsEnum(QUESTION_DIFFICULTIES) difficulty?: QuestionDifficulty;
+  @IsOptional() @IsEnum(QUESTION_CATEGORIES) category?: QuestionCategory;
+  @IsInt() @Min(1) @Max(100) count: number;
+  @IsOptional() @IsBoolean() includeEventSpecific?: boolean;
+  @IsOptional() @IsMongoId() eventId?: string;
+}
+
+export class CreateQuizDto {
+  @IsString()
+  @IsNotEmpty()
+  @MaxLength(140)
+  title: string;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(1000)
+  description?: string;
+
+  @IsEnum(QUIZ_PROGRAMME_TYPES)
+  programmeType: QuizProgrammeType;
+
+  @IsOptional()
+  @IsEnum(QUIZ_PARTICIPATION_MODES)
+  participationMode?: QuizParticipationMode;
+
+  @IsOptional() @IsString() @MaxLength(80) subject?: string;
+  @IsOptional() @IsMongoId() subjectId?: string;
+  @IsOptional() @IsMongoId() academicYearId?: string;
+  @IsOptional() @IsMongoId() classId?: string;
+  @IsOptional() @IsString() @MaxLength(60) className?: string;
+  @IsOptional() @IsString() @MaxLength(20) section?: string;
+
+  @IsOptional()
+  @ValidateNested()
+  @Type(() => EventTimetableSlotDto)
+  timetableSlot?: EventTimetableSlotDto;
+
+  @IsOptional() @IsBoolean() adminException?: boolean;
+
+  @IsOptional() @IsMongoId() eventId?: string;
+  @IsOptional() @IsInt() @Min(0) roundIndex?: number;
+  @IsOptional() @IsString() @MaxLength(80) roundName?: string;
+
+  @IsOptional() @IsArray() @IsMongoId({ each: true }) houseIds?: string[];
+  @IsOptional() @IsArray() @IsMongoId({ each: true }) groupIds?: string[];
+  @IsOptional() @IsArray() @IsMongoId({ each: true }) organizerIds?: string[];
+
+  @IsOptional() @IsInt() @Min(1) @Max(300) durationMinutes?: number;
+  @IsOptional() @IsInt() @Min(5) @Max(600) perQuestionSeconds?: number;
+  @IsOptional() @IsNumber() @Min(0) passingMarks?: number;
+  @IsOptional() @IsBoolean() negativeMarkingEnabled?: boolean;
+  @IsOptional() @IsBoolean() shuffleQuestions?: boolean;
+  @IsOptional() @IsBoolean() shuffleOptions?: boolean;
+  @IsOptional() @IsBoolean() showLeaderboardLive?: boolean;
+  @IsOptional() @IsEnum(QUIZ_DELIVERY_MODES) liveDeliveryMode?: QuizDeliveryMode;
+
+  @IsOptional() @IsDateString() scheduledAt?: string;
+
+  @IsOptional()
+  @IsArray()
+  @ValidateNested({ each: true })
+  @Type(() => QuizQuestionConfigDto)
+  questions?: QuizQuestionConfigDto[];
+
+  @IsOptional()
+  @ValidateNested()
+  @Type(() => AutoPickQuestionsDto)
+  autoPick?: AutoPickQuestionsDto;
+}
+
+export class UpdateQuizDto {
+  @IsOptional() @IsString() @IsNotEmpty() @MaxLength(140) title?: string;
+  @IsOptional() @IsString() @MaxLength(1000) description?: string;
+  @IsOptional() @IsEnum(QUIZ_PARTICIPATION_MODES) participationMode?: QuizParticipationMode;
+  @IsOptional() @IsString() @MaxLength(80) subject?: string;
+  @IsOptional() @IsMongoId() classId?: string;
+  @IsOptional() @IsString() @MaxLength(60) className?: string;
+  @IsOptional() @IsString() @MaxLength(20) section?: string;
+  @IsOptional() @IsBoolean() adminException?: boolean;
+  @IsOptional() @IsMongoId() eventId?: string;
+  @IsOptional() @IsInt() @Min(0) roundIndex?: number;
+  @IsOptional() @IsString() @MaxLength(80) roundName?: string;
+  @IsOptional() @IsArray() @IsMongoId({ each: true }) houseIds?: string[];
+  @IsOptional() @IsArray() @IsMongoId({ each: true }) groupIds?: string[];
+  @IsOptional() @IsArray() @IsMongoId({ each: true }) organizerIds?: string[];
+  @IsOptional() @IsInt() @Min(1) @Max(300) durationMinutes?: number;
+  @IsOptional() @IsInt() @Min(5) @Max(600) perQuestionSeconds?: number;
+  @IsOptional() @IsNumber() @Min(0) passingMarks?: number;
+  @IsOptional() @IsBoolean() negativeMarkingEnabled?: boolean;
+  @IsOptional() @IsBoolean() shuffleQuestions?: boolean;
+  @IsOptional() @IsBoolean() shuffleOptions?: boolean;
+  @IsOptional() @IsBoolean() showLeaderboardLive?: boolean;
+  @IsOptional() @IsEnum(QUIZ_DELIVERY_MODES) liveDeliveryMode?: QuizDeliveryMode;
+  @IsOptional() @IsDateString() scheduledAt?: string;
+  @IsOptional() @IsEnum(QUIZ_STATUSES) status?: QuizStatus;
+
+  @IsOptional()
+  @IsArray()
+  @ValidateNested({ each: true })
+  @Type(() => QuizQuestionConfigDto)
+  questions?: QuizQuestionConfigDto[];
+}
+
+export class QueryQuizzesDto {
+  @IsOptional() @IsEnum(QUIZ_PROGRAMME_TYPES) programmeType?: QuizProgrammeType;
+  @IsOptional() @IsEnum(QUIZ_STATUSES) status?: QuizStatus;
+  @IsOptional() @IsMongoId() classId?: string;
+  @IsOptional() @IsMongoId() eventId?: string;
+  @IsOptional() @IsString() subject?: string;
+  @IsOptional() @IsString() search?: string;
+
+  @IsOptional()
+  @Transform(({ value }) => parseInt(String(value), 10))
+  @IsInt()
+  @Min(1)
+  page?: number;
+
+  @IsOptional()
+  @Transform(({ value }) => parseInt(String(value), 10))
+  @IsInt()
+  @Min(1)
+  @Max(100)
+  limit?: number;
+}
+
+export class ApproveQuizDto {
+  @IsEnum(['approved', 'rejected', 'pending'])
+  approvalStatus: 'approved' | 'rejected' | 'pending';
+}
+
+export class JoinQuizDto {
+  @IsOptional() @IsEnum(['student', 'house', 'group', 'team']) participantType?: 'student' | 'house' | 'group' | 'team';
+  @IsOptional() @IsMongoId() studentId?: string;
+  @IsOptional() @IsMongoId() houseId?: string;
+  @IsOptional() @IsMongoId() groupId?: string;
+  @IsOptional() @IsString() @MaxLength(140) participantName?: string;
+}
+
+export class SubmitAnswerDto {
+  @IsOptional() @IsMongoId() attemptId?: string;
+  @IsMongoId() questionId: string;
+  @IsOptional() @IsString() @MaxLength(2000) answer?: string;
+  @IsOptional() @IsArray() @IsString({ each: true }) selectedOptions?: string[];
+  @IsOptional() @IsNumber() @Min(0) timeTakenSeconds?: number;
+}
+
+export class FinishAttemptDto {
+  @IsOptional() @IsMongoId() attemptId?: string;
+}
+
+export class GradeAnswerItemDto {
+  @IsMongoId() questionId: string;
+  @IsNumber() @Min(-50) @Max(100) marksAwarded: number;
+  @IsOptional() @IsBoolean() isCorrect?: boolean;
+  @IsOptional() @IsString() @MaxLength(300) feedback?: string;
+}
+
+export class GradeAttemptDto {
+  @IsArray()
+  @ValidateNested({ each: true })
+  @Type(() => GradeAnswerItemDto)
+  grades: GradeAnswerItemDto[];
+}

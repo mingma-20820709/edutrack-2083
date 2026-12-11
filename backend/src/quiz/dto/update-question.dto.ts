@@ -1,0 +1,128 @@
+import { Type } from 'class-transformer';
+import {
+  IsArray,
+  IsEnum,
+  IsInt,
+  IsMongoId,
+  IsNotEmpty,
+  IsNumber,
+  IsOptional,
+  IsString,
+  Max,
+  MaxLength,
+  Min,
+  ValidateNested,
+} from 'class-validator';
+import {
+  QUESTION_APPROVAL_STATUSES,
+  QUESTION_CATEGORIES,
+  QUESTION_DIFFICULTIES,
+  QUESTION_LANGUAGES,
+  QUESTION_TYPES,
+  QUESTION_VISIBILITIES,
+  type QuestionApprovalStatus,
+  type QuestionCategory,
+  type QuestionDifficulty,
+  type QuestionLanguage,
+  type QuestionType,
+  type QuestionVisibility,
+} from '../schemas/question.schema.js';
+import { QuestionOptionDto } from './create-question.dto.js';
+
+export class UpdateQuestionDto {
+  @IsOptional()
+  @IsString()
+  @IsNotEmpty()
+  @MaxLength(1000)
+  text?: string;
+
+  @IsOptional()
+  @IsEnum(QUESTION_TYPES)
+  type?: QuestionType;
+
+  @IsOptional()
+  @IsArray()
+  @ValidateNested({ each: true })
+  @Type(() => QuestionOptionDto)
+  options?: QuestionOptionDto[];
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(1000)
+  correctAnswer?: string;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(1000)
+  explanation?: string;
+
+  @IsOptional()
+  @IsEnum(QUESTION_CATEGORIES)
+  category?: QuestionCategory;
+
+  @IsOptional()
+  @IsString()
+  @IsNotEmpty()
+  subject?: string;
+
+  @IsOptional()
+  @IsString()
+  @IsNotEmpty()
+  classLevel?: string;
+
+  @IsOptional()
+  @IsString()
+  topic?: string;
+
+  @IsOptional()
+  @IsEnum(QUESTION_DIFFICULTIES)
+  difficulty?: QuestionDifficulty;
+
+  @IsOptional()
+  @IsEnum(QUESTION_LANGUAGES)
+  language?: QuestionLanguage;
+
+  @IsOptional()
+  @IsNumber()
+  @Min(0.25)
+  @Max(100)
+  marks?: number;
+
+  @IsOptional()
+  @IsNumber()
+  @Min(0)
+  @Max(50)
+  negativeMarks?: number;
+
+  @IsOptional()
+  @IsInt()
+  @Min(5)
+  @Max(3600)
+  timeLimitSeconds?: number;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(500)
+  mediaUrl?: string;
+
+  @IsOptional()
+  @IsEnum(['image', 'audio'])
+  mediaType?: 'image' | 'audio';
+
+  @IsOptional()
+  @IsEnum(QUESTION_VISIBILITIES)
+  visibility?: QuestionVisibility;
+
+  @IsOptional()
+  @IsMongoId()
+  eventId?: string;
+
+  @IsOptional()
+  @IsEnum(QUESTION_APPROVAL_STATUSES)
+  approvalStatus?: QuestionApprovalStatus;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(300)
+  revisionNote?: string;
+}

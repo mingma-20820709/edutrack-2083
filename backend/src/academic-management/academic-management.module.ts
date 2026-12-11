@@ -36,5 +36,6 @@ import { ScheduleBreak, ScheduleBreakSchema } from './schemas/schedule-break.sch
   ],
   controllers: [AcademicManagementController],
   providers: [AcademicManagementService],
+  exports: [AcademicManagementService],
 })
 export class AcademicManagementModule {}

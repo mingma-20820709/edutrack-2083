@@ -195,4 +195,3 @@ export function StudentProfileModal({ studentId, onClose }: Props) {
     </Modal>
   );
 }
-

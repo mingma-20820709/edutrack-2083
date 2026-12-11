@@ -1,0 +1,216 @@
+import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
+import { Types } from 'mongoose';
+import { skipSchoolTenant } from '../../schools/school-tenant.plugin.js';
+import { EventTimetableSlot, EventTimetableSlotSchema } from '../../events/schemas/event.schema.js';
+import { QUESTION_TYPES, QuestionOption, type QuestionType } from './question.schema.js';
+
+export const QUIZ_PROGRAMME_TYPES = [
+  'subject_classroom',
+  'class_house',
+  'competition_event',
+] as const;
+export type QuizProgrammeType = (typeof QUIZ_PROGRAMME_TYPES)[number];
+
+export const QUIZ_PARTICIPATION_MODES = [
+  'individual',
+  'team',
+  'house',
+  'group',
+] as const;
+export type QuizParticipationMode = (typeof QUIZ_PARTICIPATION_MODES)[number];
+
+export const QUIZ_STATUSES = [
+  'draft',
+  'scheduled',
+  'live',
+  'paused',
+  'completed',
+  'cancelled',
+] as const;
+export type QuizStatus = (typeof QUIZ_STATUSES)[number];
+
+export const QUIZ_DELIVERY_MODES = ['self_paced', 'host_controlled'] as const;
+export type QuizDeliveryMode = (typeof QUIZ_DELIVERY_MODES)[number];
+
+@Schema({ _id: false })
+export class QuizQuestionItem {
+  @Prop({ required: true, type: Types.ObjectId, ref: 'Question' })
+  questionId: Types.ObjectId;
+
+  @Prop({ required: true, min: 1 })
+  order: number;
+
+  @Prop({ required: true, min: 0.25, default: 1 })
+  marks: number;
+
+  @Prop({ min: 0, default: 0 })
+  negativeMarks: number;
+
+  @Prop({ min: 5, max: 3600 })
+  timeLimitSeconds?: number;
+
+  @Prop({ required: true, trim: true })
+  text: string;
+
+  @Prop({ type: String, required: true, enum: QUESTION_TYPES })
+  type: QuestionType;
+
+  @Prop({ type: [Object], default: [] })
+  options?: QuestionOption[];
+
+  @Prop({ required: true, trim: true })
+  correctAnswer: string;
+
+  @Prop({ trim: true })
+  explanation?: string;
+
+  @Prop({ trim: true })
+  mediaUrl?: string;
+
+  @Prop({ type: String, enum: ['image', 'audio'] })
+  mediaType?: 'image' | 'audio';
+
+  @Prop({ trim: true })
+  subject?: string;
+
+  @Prop({ trim: true })
+  difficulty?: string;
+}
+export const QuizQuestionItemSchema = SchemaFactory.createForClass(QuizQuestionItem);
+skipSchoolTenant(QuizQuestionItemSchema);
+
+@Schema({ _id: false })
+export class QuizLiveState {
+  @Prop({ default: 0, min: 0 })
+  currentQuestionIndex: number;
+
+  @Prop()
+  questionStartedAt?: Date;
+
+  @Prop()
+  questionEndsAt?: Date;
+
+  @Prop({ default: false })
+  revealedAnswer: boolean;
+}
+export const QuizLiveStateSchema = SchemaFactory.createForClass(QuizLiveState);
+skipSchoolTenant(QuizLiveStateSchema);
+
+@Schema({ timestamps: true, collection: 'quizzes' })
+export class Quiz {
+  @Prop({ required: true, trim: true, maxlength: 140 })
+  title: string;
+
+  @Prop({ trim: true, maxlength: 1000 })
+  description?: string;
+
+  @Prop({ type: String, required: true, enum: QUIZ_PROGRAMME_TYPES })
+  programmeType: QuizProgrammeType;
+
+  @Prop({ type: String, required: true, enum: QUIZ_PARTICIPATION_MODES, default: 'individual' })
+  participationMode: QuizParticipationMode;
+
+  @Prop({ trim: true, maxlength: 80 })
+  subject?: string;
+
+  @Prop({ type: Types.ObjectId, ref: 'Subject' })
+  subjectId?: Types.ObjectId;
+
+  @Prop({ type: Types.ObjectId, ref: 'AcademicYear' })
+  academicYearId?: Types.ObjectId;
+
+  @Prop({ type: Types.ObjectId, ref: 'SchoolClass' })
+  classId?: Types.ObjectId;
+
+  @Prop({ trim: true, maxlength: 60 })
+  className?: string;
+
+  @Prop({ trim: true, maxlength: 20 })
+  section?: string;
+
+  @Prop({ type: EventTimetableSlotSchema })
+  timetableSlot?: EventTimetableSlot;
+
+  @Prop({ default: false })
+  adminException: boolean;
+
+  @Prop({ type: Types.ObjectId, ref: 'QuizEvent' })
+  eventId?: Types.ObjectId;
+
+  @Prop({ min: 0 })
+  roundIndex?: number;
+
+  @Prop({ trim: true, maxlength: 80 })
+  roundName?: string;
+
+  @Prop({ type: [Types.ObjectId], ref: 'House', default: [] })
+  houseIds: Types.ObjectId[];
+
+  @Prop({ type: [Types.ObjectId], ref: 'CompetitionGroup', default: [] })
+  groupIds: Types.ObjectId[];
+
+  @Prop({ type: [Types.ObjectId], ref: 'User', default: [] })
+  organizerIds: Types.ObjectId[];
+
+  @Prop({ min: 1, max: 300, default: 20 })
+  durationMinutes: number;
+
+  @Prop({ min: 5, max: 600, default: 30 })
+  perQuestionSeconds: number;
+
+  @Prop({ min: 0, default: 0 })
+  totalMarks: number;
+
+  @Prop({ min: 0, default: 0 })
+  passingMarks: number;
+
+  @Prop({ default: false })
+  negativeMarkingEnabled: boolean;
+
+  @Prop({ default: false })
+  shuffleQuestions: boolean;
+
+  @Prop({ default: false })
+  shuffleOptions: boolean;
+
+  @Prop({ default: true })
+  showLeaderboardLive: boolean;
+
+  @Prop({ type: String, enum: QUIZ_DELIVERY_MODES, default: 'self_paced' })
+  liveDeliveryMode: QuizDeliveryMode;
+
+  @Prop({ type: [QuizQuestionItemSchema], default: [] })
+  questions: QuizQuestionItem[];
+
+  @Prop({ type: String, enum: QUIZ_STATUSES, default: 'draft' })
+  status: QuizStatus;
+
+  @Prop({ type: String, enum: ['draft', 'pending', 'approved', 'rejected'], default: 'approved' })
+  approvalStatus: 'draft' | 'pending' | 'approved' | 'rejected';
+
+  @Prop()
+  scheduledAt?: Date;
+
+  @Prop()
+  startedAt?: Date;
+
+  @Prop()
+  endedAt?: Date;
+
+  @Prop({ type: QuizLiveStateSchema, default: () => ({ currentQuestionIndex: 0, revealedAnswer: false }) })
+  liveState: QuizLiveState;
+
+  @Prop({ required: true, type: Types.ObjectId, ref: 'User' })
+  createdBy: Types.ObjectId;
+
+  @Prop({ type: Types.ObjectId, ref: 'User' })
+  approvedBy?: Types.ObjectId;
+
+  @Prop()
+  approvedAt?: Date;
+}
+
+export const QuizSchema = SchemaFactory.createForClass(Quiz);
+QuizSchema.index({ programmeType: 1, status: 1, scheduledAt: 1 });
+QuizSchema.index({ classId: 1, status: 1 });
+QuizSchema.index({ eventId: 1 });

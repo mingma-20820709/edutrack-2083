@@ -1,0 +1,246 @@
+import {
+  BadRequestException,
+  ForbiddenException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
+import { InjectModel } from '@nestjs/mongoose';
+import { isValidObjectId, Model, Types } from 'mongoose';
+import { ACADEMIC_STAFF_ROLES, UserRole } from '../users/schemas/user.schema.js';
+import { Question } from './schemas/question.schema.js';
+import {
+  ApproveQuestionDto,
+  CreateQuestionDto,
+  QueryQuestionsDto,
+  UpdateQuestionDto,
+} from './dto/index.js';
+
+@Injectable()
+export class QuizService {
+  constructor(
+    @InjectModel(Question.name)
+    private readonly questionModel: Model<Question>,
+  ) {}
+
+  private resolveCorrectAnswer(
+    type: string,
+    options?: Array<{ text: string; isCorrect?: boolean }>,
+    correctAnswer?: string,
+  ): string {
+    const trimmed = correctAnswer?.trim();
+    if (trimmed) return trimmed;
+    if ((type === 'mcq' || type === 'multiple_choice' || type === 'image_based' || type === 'audio_based') && options?.length) {
+      const correct = options.filter((o) => o.isCorrect).map((o) => o.text.trim()).filter(Boolean);
+      if (correct.length) return correct.join(', ');
+    }
+    throw new BadRequestException('Provide a correct answer or mark at least one option as correct');
+  }
+
+  async create(
+    dto: CreateQuestionDto,
+    userId: string,
+    schoolId: string,
+  ) {
+    const correctAnswer = this.resolveCorrectAnswer(dto.type, dto.options, dto.correctAnswer);
+    const approvalStatus = dto.approvalStatus === 'draft' ? 'draft' : 'pending';
+    const question = new this.questionModel({
+      ...dto,
+      correctAnswer,
+      schoolId: new Types.ObjectId(schoolId),
+      eventId: dto.eventId ? new Types.ObjectId(dto.eventId) : undefined,
+      createdBy: new Types.ObjectId(userId),
+      isApproved: false,
+      approvalStatus,
+      version: 1,
+      revisions: [],
+    });
+    return question.save();
+  }
+
+  async findAll(
+    schoolId: string,
+    query: QueryQuestionsDto,
+    userId?: string,
+    role?: UserRole,
+  ) {
+    const filter: Record<string, unknown> = { schoolId: new Types.ObjectId(schoolId) };
+
+    if (query.subject) filter.subject = query.subject;
+    if (query.classLevel) filter.classLevel = query.classLevel;
+    if (query.topic) filter.topic = query.topic;
+    if (query.category) filter.category = query.category;
+    if (query.type) filter.type = query.type;
+    if (query.difficulty) filter.difficulty = query.difficulty;
+    if (query.language) filter.language = query.language;
+    if (query.visibility) filter.visibility = query.visibility;
+    if (query.approvalStatus) filter.approvalStatus = query.approvalStatus;
+    if (query.eventId) filter.eventId = new Types.ObjectId(query.eventId);
+    if (query.isApproved !== undefined) filter.isApproved = query.isApproved;
+
+    if (query.search?.trim()) {
+      const escaped = query.search.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      filter.$or = [
+        { text: { $regex: escaped, $options: 'i' } },
+        { topic: { $regex: escaped, $options: 'i' } },
+        { subject: { $regex: escaped, $options: 'i' } },
+      ];
+    }
+
+    // Private questions are visible only to their creator or academic staff
+    if (
+      userId &&
+      role &&
+      !(ACADEMIC_STAFF_ROLES as readonly UserRole[]).includes(role)
+    ) {
+      filter.$and = [
+        {
+          $or: [
+            { visibility: { $ne: 'private' } },
+            { createdBy: new Types.ObjectId(userId) },
+          ],
+        },
+      ];
+    }
+
+    const page = Math.max(parseInt(String(query.page ?? 1), 10) || 1, 1);
+    const limit = Math.min(
+      Math.max(parseInt(String(query.limit ?? 20), 10) || 20, 1),
+      100,
+    );
+    const skip = (page - 1) * limit;
+
+    const sortField = query.sortBy ?? 'createdAt';
+    const sortDir = query.sortOrder === 'asc' ? 1 : -1;
+
+    const [data, total] = await Promise.all([
+      this.questionModel
+        .find(filter)
+        .sort({ [sortField]: sortDir, _id: -1 })
+        .skip(skip)
+        .limit(limit)
+        .populate('createdBy', 'displayName username')
+        .populate('approvedBy', 'displayName username')
+        .lean(),
+      this.questionModel.countDocuments(filter),
+    ]);
+
+    return {
+      data,
+      pagination: {
+        total,
+        page,
+        limit,
+        totalPages: Math.ceil(total / limit),
+        hasNextPage: skip + data.length < total,
+        hasPreviousPage: page > 1,
+      },
+    };
+  }
+
+  async findOne(id: string, schoolId: string) {
+    if (!isValidObjectId(id)) {
+      throw new BadRequestException('Invalid question ID');
+    }
+    const question = await this.questionModel.findOne({
+      _id: new Types.ObjectId(id),
+      schoolId: new Types.ObjectId(schoolId),
+    });
+    if (!question) {
+      throw new NotFoundException('Question not found');
+    }
+    return question;
+  }
+
+  async update(
+    id: string,
+    dto: UpdateQuestionDto,
+    userId: string,
+    schoolId: string,
+    role?: UserRole,
+  ) {
+    const question = await this.findOne(id, schoolId);
+
+    if (
+      role &&
+      !(ACADEMIC_STAFF_ROLES as readonly UserRole[]).includes(role) &&
+      String(question.createdBy) !== userId
+    ) {
+      throw new ForbiddenException('You can edit only questions you created');
+    }
+
+    const contentChanged =
+      dto.text !== undefined ||
+      dto.correctAnswer !== undefined ||
+      dto.type !== undefined ||
+      dto.options !== undefined ||
+      dto.marks !== undefined ||
+      dto.negativeMarks !== undefined;
+
+    if (contentChanged) {
+      question.revisions = question.revisions || [];
+      question.revisions.push({
+        version: question.version ?? 1,
+        text: question.text,
+        type: question.type,
+        options: question.options,
+        correctAnswer: question.correctAnswer,
+        explanation: question.explanation,
+        marks: question.marks ?? 1,
+        negativeMarks: question.negativeMarks ?? 0,
+        editedBy: new Types.ObjectId(userId),
+        editedAt: new Date(),
+        note: dto.revisionNote,
+      });
+      question.version = (question.version ?? 1) + 1;
+    }
+
+    if (question.isApproved && contentChanged) {
+      question.isApproved = false;
+      question.approvalStatus = 'pending';
+      question.approvedBy = undefined;
+      question.approvedAt = undefined;
+    }
+
+    const { revisionNote: _note, eventId, approvalStatus, ...rest } = dto;
+    Object.assign(question, rest);
+    if (eventId !== undefined) {
+      question.eventId = eventId ? new Types.ObjectId(eventId) : undefined;
+    }
+
+    const nextType = dto.type ?? question.type;
+    const nextOptions = dto.options ?? question.options;
+    const nextCorrect = dto.correctAnswer !== undefined ? dto.correctAnswer : question.correctAnswer;
+    question.correctAnswer = this.resolveCorrectAnswer(nextType, nextOptions, nextCorrect);
+
+    if (approvalStatus && !question.isApproved) {
+      question.approvalStatus = approvalStatus;
+    }
+
+    return question.save();
+  }
+
+  async approve(
+    id: string,
+    dto: ApproveQuestionDto,
+    approverId: string,
+    schoolId: string,
+  ) {
+    const question = await this.findOne(id, schoolId);
+    question.isApproved = dto.isApproved;
+    question.approvalStatus = dto.isApproved ? 'approved' : (dto.rejectionReason ? 'rejected' : 'pending');
+    question.rejectionReason = dto.isApproved ? undefined : dto.rejectionReason;
+    question.approvedBy = new Types.ObjectId(approverId);
+    question.approvedAt = new Date();
+    return question.save();
+  }
+
+  async remove(id: string, schoolId: string) {
+    const question = await this.findOne(id, schoolId);
+    if (question.isApproved) {
+      throw new BadRequestException(
+        'Cannot delete an approved question. Revoke approval first.',
+      );
+    }
+    return question.deleteOne();
+  }
+}

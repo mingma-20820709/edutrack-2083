@@ -1,0 +1,553 @@
+import { useCallback, useEffect, useState } from 'react';
+import { useNavigate, useParams } from 'react-router-dom';
+import axios from 'axios';
+import {
+  Badge,
+  Button,
+  Card,
+  Checkbox,
+  Grid,
+  Group,
+  Modal,
+  NumberInput,
+  Progress,
+  Radio,
+  Select,
+  Stack,
+  Table,
+  Text,
+  TextInput,
+  Title,
+} from '@mantine/core';
+import {
+  IconArrowLeft,
+  IconArrowRight,
+  IconCheck,
+  IconClock,
+  IconEye,
+  IconFlag,
+  IconPlayerPause,
+  IconPlayerPlay,
+  IconTrophy,
+} from '@tabler/icons-react';
+import { notifications } from '@mantine/notifications';
+import api from '../../lib/api';
+import { useAuth } from '../../lib/useAuth';
+import type { House, QuizAttempt, QuizQuestionSnapshot } from '../../types';
+
+type LiveState = {
+  quizId: string;
+  title: string;
+  programmeType: string;
+  participationMode: string;
+  liveDeliveryMode: 'self_paced' | 'host_controlled';
+  status: string;
+  totalQuestions: number;
+  totalMarks: number;
+  durationMinutes: number;
+  perQuestionSeconds: number;
+  negativeMarkingEnabled: boolean;
+  currentQuestionIndex: number;
+  revealedAnswer: boolean;
+  remainingSeconds: number;
+  currentQuestion: QuizQuestionSnapshot | null;
+  questions: QuizQuestionSnapshot[];
+  participantCount: number;
+  myAttempt: QuizAttempt | null;
+  standings: Array<{
+    _id: string;
+    participantName: string;
+    participantType: string;
+    totalScore: number;
+    maxScore: number;
+    correctCount: number;
+    wrongCount: number;
+    answeredCount: number;
+    percentage: number;
+    status: string;
+    rank: number;
+  }>;
+};
+
+function errMsg(err: unknown) {
+  if (!axios.isAxiosError(err)) return 'Something went wrong';
+  const msg = err.response?.data?.message;
+  return Array.isArray(msg) ? msg.join(', ') : typeof msg === 'string' ? msg : err.message;
+}
+
+export function LiveQuizPage() {
+  const { quizId } = useParams<{ quizId: string }>();
+  const { user } = useAuth();
+  const navigate = useNavigate();
+
+  const isStaff = !['student', 'parent'].includes(user?.role || '');
+
+  const [state, setState] = useState<LiveState | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [countdown, setCountdown] = useState(0);
+
+  // Participant answer state
+  const [activeIdx, setActiveIdx] = useState(0);
+  const [answerText, setAnswerText] = useState('');
+  const [selectedOpts, setSelectedOpts] = useState<string[]>([]);
+  const [submitting, setSubmitting] = useState(false);
+
+  // Host team registration & grading state
+  const [houses, setHouses] = useState<House[]>([]);
+  const [teamModal, setTeamModal] = useState(false);
+  const [teamType, setTeamType] = useState<'team' | 'house'>('team');
+  const [teamName, setTeamName] = useState('');
+  const [teamHouseId, setTeamHouseId] = useState<string | null>(null);
+
+  // Host team score submission (for stage/buzzer quizzes)
+  const [selectedAttemptId, setSelectedAttemptId] = useState<string | null>(null);
+  const [gradeModalAttemptId, setGradeModalAttemptId] = useState<string | null>(null);
+  const [gradeQuestionId, setGradeQuestionId] = useState<string | null>(null);
+  const [gradeMarks, setGradeMarks] = useState(1);
+
+  const loadState = useCallback(async () => {
+    if (!quizId) return;
+    try {
+      const { data } = await api.get<LiveState>(`/quiz/quizzes/${quizId}/live`);
+      setState(data);
+      setCountdown(data.remainingSeconds);
+      if (data.liveDeliveryMode === 'host_controlled') {
+        setActiveIdx(data.currentQuestionIndex);
+      }
+    } catch (error) {
+      notifications.show({ title: 'Could not load live quiz', message: errMsg(error), color: 'red' });
+    } finally {
+      setLoading(false);
+    }
+  }, [quizId]);
+
+  useEffect(() => {
+    const initial = window.setTimeout(() => void loadState(), 0);
+    const poll = window.setInterval(() => {
+      void loadState();
+    }, 5000);
+    return () => {
+      window.clearTimeout(initial);
+      window.clearInterval(poll);
+    };
+  }, [loadState]);
+
+  useEffect(() => {
+    if (isStaff) {
+      api.get<House[]>('/houses').then(({ data }) => setHouses(data)).catch(() => {});
+    }
+  }, [isStaff]);
+
+  useEffect(() => {
+    if (countdown <= 0) return;
+    const t = window.setInterval(() => setCountdown((c) => Math.max(0, c - 1)), 1000);
+    return () => window.clearInterval(t);
+  }, [countdown]);
+
+  const hostAction = async (action: 'start' | 'next-question' | 'reveal' | 'pause' | 'complete') => {
+    if (!quizId) return;
+    try {
+      await api.post(`/quiz/quizzes/${quizId}/${action}`);
+      await loadState();
+      if (action === 'complete') {
+        notifications.show({ title: 'Quiz completed & ranked!', message: 'Final leaderboard is ready.', color: 'green' });
+        navigate(`/quiz/results/${quizId}`);
+      }
+    } catch (error) {
+      notifications.show({ title: 'Action failed', message: errMsg(error), color: 'red' });
+    }
+  };
+
+  const joinAsStudent = async () => {
+    if (!quizId) return;
+    try {
+      await api.post(`/quiz/quizzes/${quizId}/join`, {});
+      await loadState();
+      notifications.show({ title: 'Joined quiz!', message: 'You can now answer the questions.', color: 'green' });
+    } catch (error) {
+      notifications.show({ title: 'Could not join quiz', message: errMsg(error), color: 'red' });
+    }
+  };
+
+  const registerTeam = async () => {
+    if (!quizId) return;
+    try {
+      await api.post(`/quiz/quizzes/${quizId}/join`, {
+        participantType: teamType,
+        houseId: teamType === 'house' ? teamHouseId || undefined : undefined,
+        participantName: teamType === 'team' ? teamName.trim() : undefined,
+      });
+      setTeamModal(false);
+      setTeamName('');
+      await loadState();
+      notifications.show({ title: 'Participant registered', message: 'Ready for scoring.', color: 'green' });
+    } catch (error) {
+      notifications.show({ title: 'Registration failed', message: errMsg(error), color: 'red' });
+    }
+  };
+
+  const displayedQuestion = state
+    ? state.liveDeliveryMode === 'host_controlled'
+      ? state.currentQuestion
+      : state.questions[activeIdx] || state.currentQuestion
+    : null;
+
+  const submitAnswer = async (overrideAttemptId?: string) => {
+    if (!quizId || !displayedQuestion) return;
+    setSubmitting(true);
+    try {
+      await api.post(`/quiz/quizzes/${quizId}/submit-answer`, {
+        attemptId: overrideAttemptId || state?.myAttempt?._id,
+        questionId: displayedQuestion.questionId,
+        answer: answerText,
+        selectedOptions: selectedOpts,
+      });
+      notifications.show({ title: 'Answer recorded', message: 'Your response was saved.', color: 'teal' });
+      setAnswerText('');
+      setSelectedOpts([]);
+      await loadState();
+      if (state && state.liveDeliveryMode === 'self_paced' && activeIdx + 1 < state.questions.length) {
+        setActiveIdx((i) => i + 1);
+      }
+    } catch (error) {
+      notifications.show({ title: 'Submit failed', message: errMsg(error), color: 'red' });
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const finishAttempt = async () => {
+    if (!quizId) return;
+    try {
+      await api.post(`/quiz/quizzes/${quizId}/finish`, { attemptId: state?.myAttempt?._id });
+      notifications.show({ title: 'Quiz submitted!', message: 'Viewing results.', color: 'green' });
+      navigate(`/quiz/results/${quizId}`);
+    } catch (error) {
+      notifications.show({ title: 'Could not submit quiz', message: errMsg(error), color: 'red' });
+    }
+  };
+
+  const submitManualGrade = async () => {
+    if (!quizId || !gradeModalAttemptId || !gradeQuestionId) return;
+    try {
+      await api.patch(`/quiz/quizzes/${quizId}/attempts/${gradeModalAttemptId}/grade`, {
+        grades: [{ questionId: gradeQuestionId, marksAwarded: gradeMarks, isCorrect: gradeMarks > 0 }],
+      });
+      setGradeModalAttemptId(null);
+      await loadState();
+      notifications.show({ title: 'Score updated', message: 'Leaderboard recalculated.', color: 'green' });
+    } catch (error) {
+      notifications.show({ title: 'Grading failed', message: errMsg(error), color: 'red' });
+    }
+  };
+
+  if (loading || !state) {
+    return <Text c="dimmed">Loading live quiz engine…</Text>;
+  }
+
+  const isMultiChoice = displayedQuestion?.type === 'multiple_choice';
+  const hasOptions = Boolean(displayedQuestion?.options?.length);
+  const activeQuestionNumber =
+    (state.liveDeliveryMode === 'host_controlled' ? state.currentQuestionIndex : activeIdx) + 1;
+
+  return (
+    <Stack gap="lg">
+      <Group justify="space-between" align="center">
+        <Group>
+          <Button variant="subtle" leftSection={<IconArrowLeft size={16} />} onClick={() => navigate('/quiz/manage')}>
+            Back
+          </Button>
+          <div>
+            <Group gap="xs">
+              <Title order={2}>{state.title}</Title>
+              <Badge color={state.status === 'live' ? 'green' : 'indigo'} size="lg">{state.status.toUpperCase()}</Badge>
+            </Group>
+            <Text size="xs" c="dimmed">
+              Question {activeQuestionNumber} of {state.totalQuestions} · {state.totalMarks} total marks ·{' '}
+              {state.negativeMarkingEnabled ? 'Negative marking ON' : 'No negative marking'}
+            </Text>
+          </div>
+        </Group>
+        <Group>
+          <Badge size="lg" variant="light" leftSection={<IconClock size={14} />}>
+            {countdown > 0 ? `${countdown}s` : `${state.perQuestionSeconds}s / Q`}
+          </Badge>
+          <Button variant="light" leftSection={<IconTrophy size={15} />} onClick={() => navigate(`/quiz/results/${quizId}`)}>
+            Leaderboard
+          </Button>
+        </Group>
+      </Group>
+
+      <Progress value={(activeQuestionNumber / Math.max(1, state.totalQuestions)) * 100} size="sm" radius="xl" />
+
+      {isStaff && (
+        <Card withBorder radius="md" padding="md">
+          <Group justify="space-between" wrap="wrap">
+            <Group gap="xs">
+              {state.status !== 'live' && state.status !== 'completed' && (
+                <Button color="green" leftSection={<IconPlayerPlay size={15} />} onClick={() => void hostAction('start')}>
+                  {state.status === 'paused' ? 'Resume quiz' : 'Start quiz'}
+                </Button>
+              )}
+              {state.status === 'live' && (
+                <>
+                  <Button variant="light" leftSection={<IconEye size={15} />} onClick={() => void hostAction('reveal')}>
+                    Reveal answer
+                  </Button>
+                  <Button
+                    variant="light"
+                    rightSection={<IconArrowRight size={15} />}
+                    disabled={state.currentQuestionIndex + 1 >= state.totalQuestions}
+                    onClick={() => void hostAction('next-question')}
+                  >
+                    Next question
+                  </Button>
+                  <Button variant="subtle" color="yellow" leftSection={<IconPlayerPause size={15} />} onClick={() => void hostAction('pause')}>
+                    Pause
+                  </Button>
+                  <Button color="teal" leftSection={<IconFlag size={15} />} onClick={() => void hostAction('complete')}>
+                    Finish & finalize ranks
+                  </Button>
+                </>
+              )}
+            </Group>
+            <Button variant="default" size="xs" onClick={() => setTeamModal(true)}>
+              + Register team / house
+            </Button>
+          </Group>
+        </Card>
+      )}
+
+      <Grid>
+        <Grid.Col span={{ base: 12, md: 7 }}>
+          {!isStaff && !state.myAttempt && state.status === 'live' ? (
+            <Card withBorder radius="md" padding="xl">
+              <Stack align="center" py="lg">
+                <Title order={3}>Ready to begin?</Title>
+                <Text c="dimmed" ta="center">Click below to start your attempt for {state.title}.</Text>
+                <Button size="md" onClick={() => void joinAsStudent()}>Join & Start Quiz</Button>
+              </Stack>
+            </Card>
+          ) : displayedQuestion ? (
+            <Card withBorder radius="md" padding="lg">
+              <Group justify="space-between" mb="sm">
+                <Badge variant="light">
+                  Q{activeQuestionNumber} · {displayedQuestion.marks} marks
+                  {state.negativeMarkingEnabled && displayedQuestion.negativeMarks > 0
+                    ? ` (-${displayedQuestion.negativeMarks})`
+                    : ''}
+                </Badge>
+                <Badge variant="outline" tt="uppercase">{displayedQuestion.type.replaceAll('_', ' ')}</Badge>
+              </Group>
+
+              <Title order={3} mb="md">{displayedQuestion.text}</Title>
+
+              {displayedQuestion.mediaUrl && displayedQuestion.mediaType === 'image' && (
+                <img
+                  src={displayedQuestion.mediaUrl}
+                  alt="Question visual"
+                  style={{ maxWidth: '100%', maxHeight: 240, borderRadius: 8, marginBottom: 12 }}
+                />
+              )}
+              {displayedQuestion.mediaUrl && displayedQuestion.mediaType === 'audio' && (
+                <audio controls src={displayedQuestion.mediaUrl} style={{ width: '100%', marginBottom: 12 }} />
+              )}
+
+              {hasOptions ? (
+                isMultiChoice ? (
+                  <Stack gap="xs">
+                    {displayedQuestion.options?.map((opt, idx) => (
+                      <Checkbox
+                        key={idx}
+                        label={opt.text}
+                        checked={selectedOpts.includes(opt.text)}
+                        onChange={(e) => {
+                          const checked = e.currentTarget.checked;
+                          setSelectedOpts((prev) => (checked ? [...prev, opt.text] : prev.filter((x) => x !== opt.text)));
+                        }}
+                      />
+                    ))}
+                  </Stack>
+                ) : (
+                  <Radio.Group value={answerText} onChange={setAnswerText}>
+                    <Stack gap="xs">
+                      {displayedQuestion.options?.map((opt, idx) => (
+                        <Radio key={idx} value={opt.text} label={opt.text} />
+                      ))}
+                    </Stack>
+                  </Radio.Group>
+                )
+              ) : (
+                <TextInput
+                  label="Your answer"
+                  placeholder={displayedQuestion.type === 'true_false' ? 'True or False' : 'Type your answer'}
+                  value={answerText}
+                  onChange={(e) => setAnswerText(e.currentTarget.value)}
+                />
+              )}
+
+              {(state.revealedAnswer || isStaff) && displayedQuestion.correctAnswer && (
+                <Card withBorder mt="md" padding="sm" bg="teal.0">
+                  <Text size="sm" fw={700} c="teal.9">Correct answer: {displayedQuestion.correctAnswer}</Text>
+                  {displayedQuestion.explanation && <Text size="xs" c="teal.8" mt={4}>{displayedQuestion.explanation}</Text>}
+                </Card>
+              )}
+
+              <Group justify="space-between" mt="lg">
+                {!isStaff && state.liveDeliveryMode === 'self_paced' ? (
+                  <Group>
+                    <Button
+                      variant="default"
+                      size="xs"
+                      disabled={activeIdx === 0}
+                      onClick={() => setActiveIdx((i) => Math.max(0, i - 1))}
+                    >
+                      Previous
+                    </Button>
+                    <Button
+                      variant="default"
+                      size="xs"
+                      disabled={activeIdx + 1 >= state.questions.length}
+                      onClick={() => setActiveIdx((i) => Math.min(state.questions.length - 1, i + 1))}
+                    >
+                      Next
+                    </Button>
+                  </Group>
+                ) : (
+                  isStaff && state.standings.length > 0 && (
+                    <Select
+                      placeholder="Score for team/house..."
+                      size="xs"
+                      w={220}
+                      data={state.standings.map((s) => ({ value: s._id, label: s.participantName }))}
+                      value={selectedAttemptId}
+                      onChange={setSelectedAttemptId}
+                    />
+                  )
+                )}
+
+                <Group>
+                  {state.status === 'live' && (
+                    <Button
+                      loading={submitting}
+                      leftSection={<IconCheck size={15} />}
+                      disabled={isStaff && !selectedAttemptId}
+                      onClick={() => void submitAnswer(isStaff ? selectedAttemptId || undefined : undefined)}
+                    >
+                      {isStaff ? 'Record team answer' : 'Save answer'}
+                    </Button>
+                  )}
+                  {!isStaff && state.myAttempt && state.myAttempt.status === 'in_progress' && (
+                    <Button color="teal" onClick={() => void finishAttempt()}>
+                      Submit & Finish
+                    </Button>
+                  )}
+                </Group>
+              </Group>
+            </Card>
+          ) : (
+            <Card withBorder radius="md" padding="lg">
+              <Text c="dimmed">No question active yet.</Text>
+            </Card>
+          )}
+        </Grid.Col>
+
+        <Grid.Col span={{ base: 12, md: 5 }}>
+          <Card withBorder radius="md" padding="lg">
+            <Group justify="space-between" mb="sm">
+              <Title order={4}>Live Standings</Title>
+              <Badge variant="light">{state.participantCount} participants</Badge>
+            </Group>
+            {state.standings.length === 0 ? (
+              <Text size="sm" c="dimmed">Participants will appear here as they join.</Text>
+            ) : (
+              <Table striped withTableBorder>
+                <Table.Thead>
+                  <Table.Tr>
+                    <Table.Th>#</Table.Th>
+                    <Table.Th>Participant</Table.Th>
+                    <Table.Th>Score</Table.Th>
+                    {isStaff && <Table.Th>Grade</Table.Th>}
+                  </Table.Tr>
+                </Table.Thead>
+                <Table.Tbody>
+                  {state.standings.map((s) => (
+                    <Table.Tr key={s._id}>
+                      <Table.Td>{s.rank}</Table.Td>
+                      <Table.Td>
+                        <Text size="sm" fw={500}>{s.participantName}</Text>
+                        <Text size="xs" c="dimmed">{s.correctCount}✓ · {s.wrongCount}✗</Text>
+                      </Table.Td>
+                      <Table.Td>
+                        <Badge color="indigo">{s.totalScore} / {s.maxScore}</Badge>
+                      </Table.Td>
+                      {isStaff && (
+                        <Table.Td>
+                          <Button
+                            size="xs"
+                            variant="subtle"
+                            onClick={() => {
+                              setGradeModalAttemptId(s._id);
+                              setGradeQuestionId(displayedQuestion?.questionId || state.questions[0]?.questionId || null);
+                              setGradeMarks(displayedQuestion?.marks ?? 1);
+                            }}
+                          >
+                            Adjust
+                          </Button>
+                        </Table.Td>
+                      )}
+                    </Table.Tr>
+                  ))}
+                </Table.Tbody>
+              </Table>
+            )}
+          </Card>
+        </Grid.Col>
+      </Grid>
+
+      <Modal opened={teamModal} onClose={() => setTeamModal(false)} title="Register participant / team / house" centered>
+        <Stack>
+          <Select
+            label="Participant type"
+            value={teamType}
+            onChange={(v) => v && setTeamType(v as 'team' | 'house')}
+            data={[
+              { value: 'team', label: 'Team / Group' },
+              { value: 'house', label: 'School House' },
+            ]}
+          />
+          {teamType === 'house' ? (
+            <Select
+              label="House"
+              data={houses.map((h) => ({ value: h._id, label: h.name }))}
+              value={teamHouseId}
+              onChange={setTeamHouseId}
+            />
+          ) : (
+            <TextInput label="Team name" placeholder="e.g. Team Alpha" value={teamName} onChange={(e) => setTeamName(e.currentTarget.value)} />
+          )}
+          <Group justify="flex-end">
+            <Button variant="default" onClick={() => setTeamModal(false)}>Cancel</Button>
+            <Button onClick={() => void registerTeam()}>Register</Button>
+          </Group>
+        </Stack>
+      </Modal>
+
+      <Modal opened={gradeModalAttemptId !== null} onClose={() => setGradeModalAttemptId(null)} title="Manual grading / score adjustment" centered>
+        <Stack>
+          <Select
+            label="Question"
+            data={state.questions.map((q) => ({ value: q.questionId, label: `Q${q.order}: ${q.text.slice(0, 50)}` }))}
+            value={gradeQuestionId}
+            onChange={setGradeQuestionId}
+          />
+          <NumberInput label="Marks awarded" step={0.5} value={gradeMarks} onChange={(v) => setGradeMarks(Number(v) || 0)} />
+          <Group justify="flex-end">
+            <Button variant="default" onClick={() => setGradeModalAttemptId(null)}>Cancel</Button>
+            <Button onClick={() => void submitManualGrade()}>Save grade</Button>
+          </Group>
+        </Stack>
+      </Modal>
+    </Stack>
+  );
+}

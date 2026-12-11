@@ -5,10 +5,12 @@ import { AcademicYearsPage } from './pages/AcademicYearsPage';
 import { ClassesPage } from './pages/ClassesPage';
 import { ChangePasswordPage } from './pages/ChangePasswordPage';
 import { DashboardPage } from './pages/DashboardPage';
+import { EventsPage } from './pages/EventsPage';
 import { ForgotPasswordPage } from './pages/ForgotPasswordPage';
 import { LoginPage } from './pages/LoginPage';
 import { PortalHomePage } from './pages/PortalHomePage';
 import { ProtectedRoute } from './pages/ProtectedRoute';
+import { QuizDashboardPage } from './pages/QuizDashboardPage';
 import { RegisterSchoolPage } from './pages/RegisterSchoolPage';
 import { ResetPasswordPage } from './pages/ResetPasswordPage';
 import { StudentsPage } from './pages/StudentsPage';
@@ -25,9 +27,32 @@ import { MyTimetablePage } from './pages/MyTimetablePage';
 import { PeriodSettingsPage } from './pages/PeriodSettingsPage';
 import { AttendancePage } from './pages/AttendancePage';
 import { MonthlyAttendancePage } from './pages/MonthlyAttendancePage';
+import { QuestionBankPage } from './pages/quiz/QuestionBankPage';
+import { QuizzesPage } from './pages/quiz/QuizzesPage';
+import { LiveQuizPage } from './pages/quiz/LiveQuizPage';
+import { QuizResultsPage } from './pages/quiz/QuizResultsPage';
+import { HousesGroupsPage } from './pages/quiz/HousesGroupsPage';
 import { getRoleHomePath } from './lib/authRoutes';
 import { useAuth } from './lib/useAuth';
 import './App.css';
+
+import type { UserRole } from './types';
+
+const quizStaffRoles: UserRole[] = [
+  'admin',
+  'academic_coordinator',
+  'academic_head',
+  'principal',
+  'exam_coordinator',
+  'teacher',
+  'eca_coordinator',
+  'quiz_club_coach',
+  'dance_coach',
+  'sports_coach',
+  'house_coordinator',
+];
+
+const allQuizParticipantRoles: UserRole[] = [...quizStaffRoles, 'student', 'parent'];
 
 function App() {
   return (
@@ -64,32 +89,39 @@ function AppRoutes() {
           </Route>
           <Route element={<ProtectedRoute roles={['admin', 'level_coordinator', 'academic_coordinator', 'academic_head', 'principal', 'exam_coordinator', 'teacher', 'eca_coordinator', 'quiz_club_coach', 'dance_coach', 'sports_coach']} />}>
             <Route path="/attendance" element={<AttendancePage />} />
-          </Route>
-          <Route element={<ProtectedRoute roles={['admin', 'level_coordinator', 'academic_coordinator', 'academic_head', 'principal', 'exam_coordinator', 'teacher', 'eca_coordinator', 'quiz_club_coach', 'dance_coach', 'sports_coach']} />}>
             <Route path="/attendance/monthly" element={<MonthlyAttendancePage />} />
+          </Route>
+          <Route element={<ProtectedRoute roles={['admin', 'academic_coordinator', 'academic_head', 'principal', 'exam_coordinator', 'teacher', 'eca_coordinator', 'quiz_club_coach']} />}>
+            <Route path="/quiz/questions" element={<QuestionBankPage />} />
+          </Route>
+          <Route element={<ProtectedRoute roles={allQuizParticipantRoles} />}>
+            <Route path="/quiz" element={<QuizDashboardPage />} />
+            <Route path="/quiz-dashboard/:eventId" element={<QuizDashboardPage />} />
+            <Route path="/quiz/manage" element={<QuizzesPage />} />
+            <Route path="/quiz/live/:quizId" element={<LiveQuizPage />} />
+            <Route path="/quiz/results" element={<QuizResultsPage />} />
+            <Route path="/quiz/results/:quizId" element={<QuizResultsPage />} />
+            <Route path="/events" element={<EventsPage />} />
+          </Route>
+          <Route element={<ProtectedRoute roles={quizStaffRoles} />}>
+            <Route path="/houses-groups" element={<HousesGroupsPage />} />
           </Route>
           <Route element={<ProtectedRoute roles={['admin', 'academic_coordinator', 'academic_head', 'principal', 'exam_coordinator']} />}>
             <Route path="/master-timetable" element={<MasterTimetablePage />} />
+            <Route path="/academic-years" element={<AcademicYearsPage />} />
+            <Route path="/academic-management" element={<AcademicManagementPage />} />
           </Route>
           <Route element={<ProtectedRoute roles={['admin', 'academic_coordinator', 'academic_head', 'principal']} />}>
             <Route path="/classes" element={<ClassesPage />} />
-          </Route>
-          <Route element={<ProtectedRoute roles={['admin', 'academic_coordinator', 'academic_head', 'principal', 'exam_coordinator']} />}>
-            <Route path="/academic-years" element={<AcademicYearsPage />} />
           </Route>
           <Route element={<ProtectedRoute roles={['admin']} />}>
             <Route path="/student-roster" element={<StudentRosterReportPage />} />
             <Route path="/fees" element={<FeesPage />} />
             <Route path="/enrollments" element={<EnrollmentsPage />} />
-          </Route>
-          <Route element={<ProtectedRoute roles={['admin', 'academic_coordinator', 'academic_head', 'principal', 'exam_coordinator']} />}>
-            <Route path="/academic-management" element={<AcademicManagementPage />} />
+            <Route path="/users" element={<UsersPage />} />
           </Route>
           <Route element={<ProtectedRoute roles={['admin', 'academic_coordinator', 'academic_head', 'principal', 'exam_coordinator', 'manager']} />}>
             <Route path="/period-settings" element={<PeriodSettingsPage />} />
-          </Route>
-          <Route element={<ProtectedRoute roles={['admin']} />}>
-            <Route path="/users" element={<UsersPage />} />
           </Route>
           <Route element={<ProtectedRoute roles={['student', 'parent']} />}>
             <Route path="/portal" element={<PortalHomePage />} />

@@ -53,6 +53,10 @@ export class QueryStudentsDto {
   currentClassId?: string;
 
   @IsOptional()
+  @IsMongoId()
+  houseId?: string;
+
+  @IsOptional()
   @Transform(({ value }) => typeof value === 'string' ? value.trim() : value)
   @IsString()
   @MaxLength(50)
