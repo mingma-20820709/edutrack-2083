@@ -251,7 +251,7 @@ export function LiveQuizPage() {
     (state.liveDeliveryMode === 'host_controlled' ? state.currentQuestionIndex : activeIdx) + 1;
 
   return (
-    <Stack gap="lg">
+    <Stack gap="lg" className="quiz-page">
       <Group justify="space-between" align="center">
         <Group>
           <Button variant="subtle" leftSection={<IconArrowLeft size={16} />} onClick={() => navigate('/quiz/manage')}>
