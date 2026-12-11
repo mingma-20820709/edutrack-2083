@@ -1,4 +1,3 @@
-import { randomBytes } from 'node:crypto';
 import bcrypt from 'bcryptjs';
 import mongoose, { Types } from 'mongoose';
 
@@ -563,13 +562,16 @@ async function seedWeekdayTimetable() {
       (teacher) => !teacher.accountExists,
     );
     for (const teacher of newAccountPlans) {
-      const temporaryPassword = randomBytes(24).toString('base64url');
+      const seedPassword = process.env.SEED_DEFAULT_PASSWORD;
+      if (!seedPassword || seedPassword.length < 12) {
+        throw new Error('Set SEED_DEFAULT_PASSWORD to a password of at least 12 characters for local seed runs.');
+      }
       await users.insertOne({
         _id: teacher.userId,
         schoolId,
         username: teacher.username,
         displayName: teacher.displayName,
-        passwordHash: await bcrypt.hash(temporaryPassword, 12),
+        passwordHash: await bcrypt.hash(seedPassword, 12),
         role: 'teacher',
         isActive: true,
         isEmailVerified: false,
@@ -578,7 +580,7 @@ async function seedWeekdayTimetable() {
         createdAt: now,
         updatedAt: now,
       });
-      credentials.push({ username: teacher.username, temporaryPassword });
+      credentials.push({ username: teacher.username, password: 'SEED_DEFAULT_PASSWORD (shared)' });
     }
 
     for (const teacher of teacherPlans.filter((item) => !item.profileExists)) {
