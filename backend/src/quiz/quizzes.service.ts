@@ -79,6 +79,23 @@ export class QuizzesService {
       (id) => new Types.ObjectId(id),
     );
 
+    let selectedStudents: Student[] = [];
+    if (dto.studentIds?.length) {
+      if ((dto.participationMode ?? 'individual') !== 'individual') {
+        throw new BadRequestException('Preselected students are supported in individual participation mode');
+      }
+      selectedStudents = await this.studentModel.find({
+        _id: { $in: dto.studentIds.map((id) => new Types.ObjectId(id)) },
+        status: StudentStatus.ACTIVE,
+      }).lean();
+      if (selectedStudents.length !== new Set(dto.studentIds).size) {
+        throw new BadRequestException('One or more selected students are invalid or inactive');
+      }
+      if (resolvedClassId && selectedStudents.some((student) => String(student.currentClassId || '') !== resolvedClassId)) {
+        throw new BadRequestException('Selected students must belong to the quiz class and section');
+      }
+    }
+
     const status = dto.scheduledAt ? 'scheduled' : 'draft';
     const approvalStatus = isAcademicStaff || dto.programmeType === 'subject_classroom' ? 'approved' : 'pending';
 
@@ -128,21 +145,8 @@ export class QuizzesService {
       purpose: dto.purpose ?? 'subject',
     });
 
-    if (dto.studentIds?.length) {
-      if ((dto.participationMode ?? 'individual') !== 'individual') {
-        throw new BadRequestException('Preselected students are supported in individual participation mode');
-      }
-      const students = await this.studentModel.find({
-        _id: { $in: dto.studentIds.map((id) => new Types.ObjectId(id)) },
-        status: StudentStatus.ACTIVE,
-      }).lean();
-      if (students.length !== new Set(dto.studentIds).size) {
-        throw new BadRequestException('One or more selected students are invalid or inactive');
-      }
-      if (resolvedClassId && students.some((student) => String(student.currentClassId || '') !== resolvedClassId)) {
-        throw new BadRequestException('Selected students must belong to the quiz class and section');
-      }
-      await this.attemptModel.insertMany(students.map((student) => ({
+    if (selectedStudents.length) {
+      await this.attemptModel.insertMany(selectedStudents.map((student) => ({
         quizId: quiz._id,
         participantType: 'student',
         studentId: student._id,
