@@ -51,13 +51,18 @@ export class QuizzesService {
       throw new ForbiddenException('Only administrators or academic coordinators can grant a subject/class exception');
     }
 
-    // Teachers can create period-based quizzes only from their own published subject timetable slots.
-    // Individual, group, and house are participation modes within this classroom programme.
-    if (role === UserRole.TEACHER && !dto.adminException) {
-      if (dto.programmeType !== 'subject_classroom') {
-        throw new ForbiddenException('Teachers must create classroom quizzes from their assigned subject periods');
+    // Subject-period quizzes (including GK Growth) are exclusively for teachers
+    // and must match one of their own published timetable assignments.
+    if (dto.programmeType === 'subject_classroom') {
+      if (role !== UserRole.TEACHER) {
+        throw new ForbiddenException('Only teachers can create subject-period or GK Growth quizzes');
+      }
+      if (dto.adminException) {
+        throw new ForbiddenException('Subject-period quizzes must use the teacher’s assigned timetable period');
       }
       await this.assertTeacherTimetableAccess(userId, role, dto.timetableSlot, dto.classId, dto.subjectId);
+    } else if (role === UserRole.TEACHER) {
+      throw new ForbiddenException('Teachers can create quizzes only from their assigned subject periods');
     }
 
     let resolvedClassName = dto.className;
@@ -1220,6 +1225,14 @@ export class QuizzesService {
   }
 
   private assertCanManageQuiz(quiz: Quiz, userId: string, role: UserRole) {
+    // Subject-period and GK Growth quizzes are controlled only by the teacher
+    // who created them; academic/admin roles cannot start or operate them.
+    if (quiz.programmeType === 'subject_classroom') {
+      if (role !== UserRole.TEACHER || String(quiz.createdBy) !== userId) {
+        throw new ForbiddenException('Only the assigned teacher who created this subject-period quiz can manage it');
+      }
+      return;
+    }
     if ((ACADEMIC_STAFF_ROLES as readonly UserRole[]).includes(role)) return;
     if (role === UserRole.ECA_COORDINATOR || role === UserRole.QUIZ_CLUB_COACH) return;
     if (String(quiz.createdBy) === userId) return;
