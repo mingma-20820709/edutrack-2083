@@ -319,7 +319,7 @@ export function QuestionBankPage() {
             clearable
             value={subject}
             onChange={setSubject}
-            data={['Mathematics', 'Science', 'English', 'Nepali', 'Social Studies', 'Computer Science', 'General Knowledge'].map(
+            data={['Nepali', 'English', 'Mathematics', 'Science and Environment', 'Science and Technology', 'Social Studies', 'Health and Physical Education', 'Computer Science', 'Optional Mathematics', 'General Knowledge'].map(
               (v) => ({ value: v, label: v }),
             )}
           />
@@ -329,7 +329,7 @@ export function QuestionBankPage() {
             clearable
             value={classLevel}
             onChange={setClassLevel}
-            data={['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12'].map((v) => ({ value: v, label: `Class ${v}` }))}
+            data={['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12'].map((v) => ({ value: `Class ${v}`, label: `Class ${v}` }))}
           />
           <Select
             label="Difficulty"
@@ -519,7 +519,7 @@ export function QuestionBankPage() {
               searchable
               value={form.subject}
               onChange={(value) => value && setForm({ ...form, subject: value })}
-              data={['Mathematics', 'Science', 'English', 'Nepali', 'Social Studies', 'Computer Science', 'General Knowledge'].map(
+              data={['Nepali', 'English', 'Mathematics', 'Science and Environment', 'Science and Technology', 'Social Studies', 'Health and Physical Education', 'Computer Science', 'Optional Mathematics', 'General Knowledge'].map(
                 (v) => ({ value: v, label: v }),
               )}
             />
