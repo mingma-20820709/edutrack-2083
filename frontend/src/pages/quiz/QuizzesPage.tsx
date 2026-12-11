@@ -93,6 +93,9 @@ export function QuizzesPage() {
   const initialEventId = searchParams.get('eventId') || '';
 
   const isStaff = !['student', 'parent'].includes(user?.role || '');
+  const isAcademicStaff = ['admin', 'academic_coordinator', 'academic_head', 'principal', 'exam_coordinator'].includes(
+    user?.role || '',
+  );
 
   const [quizzes, setQuizzes] = useState<Quiz[]>([]);
   const [loading, setLoading] = useState(true);
