@@ -358,7 +358,7 @@ async function seedAcademicSetup() {
     });
   }
 
-  const credentials: Array<{ username: string; temporaryPassword: string }> = [];
+  const credentials: Array<{ username: string; password: string }> = [];
   for (const teacher of newAccounts) {
     const seedPassword = process.env.SEED_DEFAULT_PASSWORD;
     if (!seedPassword || seedPassword.length < 12) {
