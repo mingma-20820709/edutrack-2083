@@ -105,6 +105,8 @@ export function QuizzesPage() {
   const [opened, setOpened] = useState(false);
   const [saving, setSaving] = useState(false);
   const [participantQuiz, setParticipantQuiz] = useState<Quiz | null>(null);
+  const [questionQuiz, setQuestionQuiz] = useState<Quiz | null>(null);
+  const [questionSelectionIds, setQuestionSelectionIds] = useState<string[]>([]);
   const [participantStudentIds, setParticipantStudentIds] = useState<string[]>([]);
   const [participantHouseIds, setParticipantHouseIds] = useState<string[]>([]);
   const [participantGroupIds, setParticipantGroupIds] = useState<string[]>([]);
@@ -358,6 +360,29 @@ export function QuizzesPage() {
     void loadModalRefs();
   };
 
+  const openQuestionManager = (quiz: Quiz) => {
+    setQuestionQuiz(quiz);
+    setQuestionSelectionIds((quiz.questions ?? []).map((question) => question.questionId));
+    void loadModalRefs();
+  };
+
+  const saveQuizQuestions = async () => {
+    if (!questionQuiz) return;
+    if (!questionSelectionIds.length) {
+      return notifications.show({ title: 'Select questions', message: 'A quiz needs at least one question before it can start.', color: 'yellow' });
+    }
+    try {
+      await api.patch(`/quiz/quizzes/${questionQuiz._id}`, {
+        questions: questionSelectionIds.map((questionId) => ({ questionId })),
+      });
+      notifications.show({ title: 'Questions saved', message: 'The quiz question list has been updated.', color: 'green' });
+      setQuestionQuiz(null);
+      await load();
+    } catch (error) {
+      notifications.show({ title: 'Could not save questions', message: errMsg(error), color: 'red' });
+    }
+  };
+
   const saveParticipants = async () => {
     if (!participantQuiz) return;
     try {
@@ -590,6 +615,11 @@ export function QuizzesPage() {
                             Results
                           </Button>
                           {isStaff && ['draft', 'scheduled'].includes(quiz.status) && (
+                            <Button size="xs" variant="light" onClick={() => openQuestionManager(quiz)}>
+                              Questions
+                            </Button>
+                          )}
+                          {isStaff && ['draft', 'scheduled'].includes(quiz.status) && (
                             <Button size="xs" variant="light" onClick={() => openParticipants(quiz)}>
                               Participants
                             </Button>
@@ -609,6 +639,50 @@ export function QuizzesPage() {
           </Table.ScrollContainer>
         </Card>
       )}
+
+      <Modal
+        opened={Boolean(questionQuiz)}
+        onClose={() => setQuestionQuiz(null)}
+        title={<Title order={3}>Manage quiz questions</Title>}
+        size="lg"
+        centered
+      >
+        <Stack gap="md">
+          <Text size="sm" c="dimmed">{questionQuiz?.title} · select questions from the school Question Bank</Text>
+          <Stack gap="xs" mah={360} style={{ overflowY: 'auto' }}>
+            {bankQuestions
+              .filter((question) => questionQuiz?.purpose !== 'gk_growth'
+                || question.category === 'general_knowledge'
+                || question.subject.toLowerCase() === 'general knowledge')
+              .map((question) => (
+                <Checkbox
+                  key={question._id}
+                  checked={questionSelectionIds.includes(question._id)}
+                  onChange={(event) => {
+                    const checked = event.currentTarget.checked;
+                    setQuestionSelectionIds((previous) => checked
+                      ? [...previous, question._id]
+                      : previous.filter((id) => id !== question._id));
+                  }}
+                  label={
+                    <Group gap="xs">
+                      <Text size="xs" fw={500}>{question.text}</Text>
+                      <Badge size="xs" variant="light">{question.subject}</Badge>
+                      <Badge size="xs" color={question.isApproved ? 'teal' : 'yellow'}>
+                        {question.isApproved ? 'Approved' : 'Pending'}
+                      </Badge>
+                    </Group>
+                  }
+                />
+              ))}
+          </Stack>
+          <Text size="xs" c="dimmed">{questionSelectionIds.length} question(s) selected. Saving replaces the quiz's question list with this selection.</Text>
+          <Group justify="flex-end">
+            <Button variant="default" onClick={() => setQuestionQuiz(null)}>Cancel</Button>
+            <Button onClick={() => void saveQuizQuestions()}>Save questions</Button>
+          </Group>
+        </Stack>
+      </Modal>
 
       <Modal
         opened={Boolean(participantQuiz)}
