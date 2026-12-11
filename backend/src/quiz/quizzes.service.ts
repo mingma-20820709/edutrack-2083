@@ -76,6 +76,7 @@ export class QuizzesService {
       userId,
       dto.questions,
       dto.autoPick ? { ...dto.autoPick, ...(dto.purpose === 'gk_growth' ? { category: 'general_knowledge' as const } : {}) } : undefined,
+      dto.purpose === 'gk_growth',
     );
 
     const totalMarks = questions.reduce((sum, q) => sum + q.marks, 0);
@@ -1005,19 +1006,30 @@ export class QuizzesService {
     userId: string,
     configs?: QuizQuestionConfigDto[],
     autoPick?: AutoPickQuestionsDto,
+    gkOnly = false,
   ): Promise<QuizQuestionItem[]> {
     const items: QuizQuestionItem[] = [];
 
     if (configs?.length) {
       const ids = configs.map((c) => new Types.ObjectId(c.questionId));
       const docs = await this.questionModel
-        .find({ _id: { $in: ids }, schoolId: new Types.ObjectId(schoolId) })
+        .find({
+          _id: { $in: ids },
+          schoolId: new Types.ObjectId(schoolId),
+          ...(gkOnly ? { $or: [{ category: 'general_knowledge' }, { subject: /^general knowledge$/i }] } : {}),
+        })
         .lean();
       const docMap = new Map(docs.map((d) => [String(d._id), d]));
 
       configs.forEach((cfg, idx) => {
         const q = docMap.get(cfg.questionId);
-        if (!q) throw new NotFoundException(`Question ${cfg.questionId} not found in school bank`);
+        if (!q) {
+          throw new NotFoundException(
+            gkOnly
+              ? `Question ${cfg.questionId} is not an eligible General Knowledge question in this school bank`
+              : `Question ${cfg.questionId} not found in school bank`,
+          );
+        }
         if (q.visibility === 'private' && String(q.createdBy) !== userId) {
           throw new ForbiddenException('Cannot use another teacher’s private question');
         }
