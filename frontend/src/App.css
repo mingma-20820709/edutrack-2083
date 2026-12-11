@@ -758,3 +758,154 @@ button,
 .timetable-cell:hover {
   color: var(--mantine-color-blue-7);
 }
+
+
+/* --------------------------------------------------------------------------
+   Quiz & event management — shared EduTrack glassmorphism theme
+   Scoped to quiz routes so existing school-management screens remain unchanged.
+   -------------------------------------------------------------------------- */
+.quiz-page {
+  --quiz-surface: rgba(255, 255, 255, 0.68);
+  --quiz-surface-strong: rgba(255, 255, 255, 0.82);
+  --quiz-border: rgba(255, 255, 255, 0.88);
+  --quiz-muted-border: rgba(120, 132, 184, 0.16);
+  --quiz-shadow: 10px 14px 32px rgba(69, 84, 150, 0.11), inset 1px 1px 2px rgba(255, 255, 255, 0.94);
+  min-width: 0;
+  color: #14204c;
+}
+
+.quiz-page .mantine-Card-root {
+  border: 1px solid var(--quiz-border);
+  border-radius: 18px;
+  background:
+    radial-gradient(ellipse at 100% 0, rgba(210, 218, 255, 0.16), transparent 40%),
+    var(--quiz-surface);
+  box-shadow: var(--quiz-shadow);
+  backdrop-filter: blur(18px) saturate(150%);
+  transition: background 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
+
+.quiz-page .mantine-Card-root:hover {
+  border-color: rgba(255, 255, 255, 0.96);
+}
+
+.quiz-page .mantine-Card-root .mantine-Card-root {
+  background: rgba(248, 249, 255, 0.72);
+  border-color: var(--quiz-muted-border);
+  box-shadow: 0 5px 16px rgba(69, 84, 150, 0.07), inset 1px 1px 1px rgba(255, 255, 255, 0.9);
+}
+
+.quiz-page .mantine-Table-table {
+  background: transparent;
+}
+
+.quiz-page .mantine-Table-thead {
+  background: rgba(226, 233, 255, 0.48);
+}
+
+.quiz-page .mantine-Table-th {
+  color: #4b5682;
+  font-size: 0.72rem;
+  font-weight: 750;
+  letter-spacing: 0.045em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.quiz-page .mantine-Table-td,
+.quiz-page .mantine-Table-th {
+  border-color: rgba(120, 132, 184, 0.13);
+}
+
+.quiz-page .mantine-Table-tbody .mantine-Table-tr {
+  transition: background 140ms ease;
+}
+
+.quiz-page .mantine-Table-tbody .mantine-Table-tr:hover {
+  background: rgba(225, 232, 255, 0.34);
+}
+
+.quiz-page .mantine-Tabs-list {
+  border-bottom-color: rgba(120, 132, 184, 0.18);
+}
+
+.quiz-page .mantine-Tabs-tab {
+  border-radius: 11px 11px 0 0;
+  font-weight: 650;
+}
+
+.quiz-page .mantine-Tabs-tab[data-active] {
+  color: #4338ca;
+  background: rgba(255, 255, 255, 0.62);
+  border-color: rgba(120, 132, 184, 0.16);
+}
+
+.quiz-page .mantine-Input-input,
+.quiz-page .mantine-Select-input,
+.quiz-page .mantine-MultiSelect-input,
+.quiz-page .mantine-Textarea-input,
+.quiz-page .mantine-NumberInput-input,
+.quiz-page .mantine-DateInput-input,
+.quiz-page .mantine-DateTimePicker-input,
+.quiz-page .mantine-TimeInput-input {
+  border-color: rgba(120, 132, 184, 0.22);
+  background: rgba(255, 255, 255, 0.72);
+  border-radius: 11px;
+}
+
+.quiz-page .mantine-Input-input:focus,
+.quiz-page .mantine-Select-input:focus,
+.quiz-page .mantine-MultiSelect-input:focus,
+.quiz-page .mantine-Textarea-input:focus,
+.quiz-page .mantine-NumberInput-input:focus {
+  border-color: rgba(91, 87, 214, 0.62);
+  box-shadow: 0 0 0 2px rgba(91, 87, 214, 0.1);
+}
+
+.quiz-page .mantine-Modal-content,
+.quiz-page .mantine-Popover-dropdown {
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 20px;
+  background: rgba(249, 250, 255, 0.94);
+  box-shadow: 14px 20px 44px rgba(54, 65, 134, 0.18);
+  backdrop-filter: blur(22px) saturate(160%);
+}
+
+.quiz-page .mantine-Modal-header {
+  background: transparent;
+}
+
+.quiz-page .mantine-Badge-root {
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.quiz-page .mantine-Progress-root {
+  background: rgba(215, 222, 247, 0.72);
+}
+
+.quiz-page .mantine-Button-root,
+.quiz-page .mantine-ActionIcon-root {
+  border-radius: 11px;
+}
+
+.quiz-page .mantine-Table-scrollContainer {
+  border-radius: 13px;
+}
+
+@media (max-width: 640px) {
+  .quiz-page .mantine-Card-root {
+    border-radius: 15px;
+  }
+
+  .quiz-page .mantine-Card-root[data-with-border] {
+    padding-inline: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .quiz-page .mantine-Card-root,
+  .quiz-page .mantine-Table-tbody .mantine-Table-tr {
+    transition-duration: 0.01ms !important;
+  }
+}
