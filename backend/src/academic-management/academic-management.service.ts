@@ -1357,4 +1357,35 @@ export class AcademicManagementService {
     }
     throw error;
   }
+
+  async findTeacherQuestionScope(userId: string) {
+    const teacher = await this.teacherModel.findOne({
+      userId: new Types.ObjectId(userId),
+      isActive: true,
+    }).select('_id').lean();
+    if (!teacher) return [];
+
+    const currentYear = await this.academicYearModel.findOne({
+      isCurrent: true,
+    }).select('_id').lean();
+    if (!currentYear) return [];
+
+    const assignments = await this.assignmentModel.find({
+      teacherId: teacher._id,
+      academicYearId: currentYear._id,
+      isActive: true,
+    })
+      .populate({ path: 'subjectId', select: 'name', match: { isActive: true } })
+      .populate({ path: 'classId', select: 'className', match: { isActive: true } })
+      .lean();
+
+    return assignments.flatMap((assignment) => {
+      const subject = assignment.subjectId as unknown as { name?: string } | null;
+      const schoolClass = assignment.classId as unknown as { className?: string } | null;
+      return subject?.name && schoolClass?.className
+        ? [{ subject: subject.name, classLevel: schoolClass.className }]
+        : [];
+    });
+  }
+
 }
