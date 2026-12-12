@@ -120,6 +120,7 @@ type EventForm = Pick<
   groupSetupMode: 'select_existing' | 'create_new' | 'configure_later';
   groupIds: string[];
   newGroupNames: string[];
+  houseIds: string[];
 };
 
 const blank: EventForm = {
@@ -138,6 +139,7 @@ const blank: EventForm = {
   groupSetupMode: 'configure_later',
   groupIds: [],
   newGroupNames: [],
+  houseIds: [],
 };
 
 const eventTypes = [
@@ -965,7 +967,7 @@ export function EventsPage() {
                 data={eventTypes}
                 value={form.type}
                 onChange={(value) =>
-                  value && setForm({ ...form, type: value, timetableSlot: value === 'classroom' ? form.timetableSlot : null, groupSetupMode: 'configure_later', groupIds: [], newGroupNames: [] })
+                  value && setForm({ ...form, type: value, timetableSlot: value === 'classroom' ? form.timetableSlot : null, groupSetupMode: 'configure_later', groupIds: [], newGroupNames: [], houseIds: [] })
                 }
               />
             </Grid.Col>
@@ -1026,6 +1028,20 @@ export function EventsPage() {
                 onChange={(v) => setForm({ ...form, membersPerGroup: Number(v) || 4 })}
               />
             </Grid.Col>
+            {form.type === 'house' && (
+              <Grid.Col span={12}>
+                <MultiSelect
+                  label="Select existing houses (optional)"
+                  description={`Choose up to ${form.groupCount} houses now, or leave empty to configure participation later.`}
+                  placeholder="All houses are available if none are selected"
+                  searchable
+                  data={houses.map((house) => ({ value: house._id, label: house.name }))}
+                  value={form.houseIds}
+                  onChange={(houseIds) => setForm({ ...form, houseIds })}
+                  maxValues={form.groupCount}
+                />
+              </Grid.Col>
+            )}
             {form.type === 'group' && (
               <Grid.Col span={12}>
                 <Select
