@@ -169,7 +169,11 @@ export class EventsService {
     const event = await this.eventModel
       .findById(id)
       .populate('participants.recommendedBy', 'displayName username')
+      .populate('participants.studentId', 'firstName middleName lastName admissionNumber profileImage currentClassId')
       .populate('participants.houseId', 'name color')
+      .populate('groupIds', 'name code maxMembers applicants captainId')
+      .populate('houseIds', 'name color')
+      .populate('groupIds.applicants.studentId', 'firstName middleName lastName admissionNumber profileImage currentClassId')
       .populate('organizerIds', 'displayName username role')
       .lean();
     if (!event) throw new NotFoundException('Event not found');
