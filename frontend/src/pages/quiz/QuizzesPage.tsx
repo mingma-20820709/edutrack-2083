@@ -405,15 +405,15 @@ export function QuizzesPage() {
         candidateStudentIds: participantStudentIds,
       };
       if (participantQuiz.participationMode === 'house') {
-        if (!participantHouseIds.length) {
+        if (participantHouseIds.length) payload.houseIds = participantHouseIds;
+        else if (user?.role !== 'teacher') {
           return notifications.show({ title: 'Select houses', message: 'Choose at least one participating house.', color: 'yellow' });
         }
-        payload.houseIds = participantHouseIds;
       } else if (participantQuiz.participationMode === 'group') {
-        if (!participantGroupIds.length) {
+        if (participantGroupIds.length) payload.groupIds = participantGroupIds;
+        else if (user?.role !== 'teacher') {
           return notifications.show({ title: 'Select groups', message: 'Choose at least one competition group.', color: 'yellow' });
         }
-        payload.groupIds = participantGroupIds;
       } else if (participantQuiz.participationMode === 'team' && !participantTeamName.trim()) {
         return notifications.show({ title: 'Team name required', message: 'Enter a name for the team.', color: 'yellow' });
       }
