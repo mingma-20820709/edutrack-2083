@@ -1015,7 +1015,7 @@ export function EventsPage() {
                 value={form.groupCount}
                 onChange={(v) => {
                   const groupCount = Number(v) || 4;
-                  setForm({ ...form, groupCount, groupIds: form.groupIds.slice(0, groupCount), newGroupNames: form.newGroupNames.slice(0, groupCount) });
+                  setForm({ ...form, groupCount, groupIds: form.groupIds.slice(0, groupCount), newGroupNames: form.newGroupNames.slice(0, groupCount), houseIds: form.houseIds.slice(0, groupCount) });
                 }}
               />
             </Grid.Col>
