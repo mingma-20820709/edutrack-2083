@@ -60,6 +60,7 @@ export class HousesService {
     @InjectModel(Student.name) private readonly studentModel: Model<Student>,
     @InjectModel(SchoolClass.name) private readonly classModel: Model<SchoolClass>,
     @InjectModel(User.name) private readonly userModel: Model<User>,
+    @InjectModel(QuizEvent.name) private readonly eventModel: Model<QuizEvent>,
   ) {}
 
   async findAll() {
@@ -413,7 +414,23 @@ export class HousesService {
     const max = dto.maxMembers ?? 8;
     if (min > max) throw new BadRequestException('Minimum members cannot exceed maximum members');
 
-    return this.groupModel.create({
+    let event: QuizEvent | null = null;
+    if (dto.eventId) {
+      if (!isValidObjectId(dto.eventId)) throw new BadRequestException('Invalid event ID');
+      event = await this.eventModel.findById(dto.eventId);
+      if (!event || event.type !== 'group') {
+        throw new BadRequestException('Choose an existing group competition event');
+      }
+      const linkedGroupIds = (event.groupIds ?? []).map((id) => String(id));
+      if (linkedGroupIds.length >= event.groupCount) {
+        throw new BadRequestException('The event has reached its maximum number of groups');
+      }
+      if (max > event.membersPerGroup) {
+        throw new BadRequestException('Group maximum members cannot exceed the event setting');
+      }
+    }
+
+    const group = await this.groupModel.create({
       ...dto,
       eventId: dto.eventId ? new Types.ObjectId(dto.eventId) : undefined,
       academicYearId: dto.academicYearId ? new Types.ObjectId(dto.academicYearId) : undefined,
@@ -421,6 +438,11 @@ export class HousesService {
       createdBy: new Types.ObjectId(userId),
       applicants: [],
     });
+    if (event) {
+      event.groupIds = [...(event.groupIds ?? []), group._id];
+      await event.save();
+    }
+    return group;
   }
 
   async findGroups(eventId?: string) {
