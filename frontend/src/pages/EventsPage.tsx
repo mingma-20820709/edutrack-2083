@@ -37,6 +37,7 @@ type Participant = {
   houseId?: { _id: string; name: string; color: string } | string;
 };
 type HouseChoice = { _id: string; name: string; color: string; coordinatorId?: string | { _id: string } | null };
+type CompetitionGroupChoice = { _id: string; name: string; color?: string; maxMembers: number; eventId?: string | { _id: string } | null; isActive?: boolean };
 type RosterStudent = {
   _id: string;
   firstName: string;
@@ -96,6 +97,9 @@ type EventForm = Pick<
   scheduledAt: Date | string | null;
   timetableSlot: TeacherSlot | null;
   organizerIds: string[];
+  houseIds: string[];
+  groupIds: string[];
+  configureGroupsLater: boolean;
 };
 
 const blank: EventForm = {
@@ -111,6 +115,9 @@ const blank: EventForm = {
   membersPerGroup: 4,
   timetableSlot: null,
   organizerIds: [],
+  houseIds: [],
+  groupIds: [],
+  configureGroupsLater: false,
 };
 
 const eventTypes = [
@@ -150,6 +157,7 @@ export function EventsPage() {
   const [recommendationHouseId, setRecommendationHouseId] = useState<string | null>(null);
   const [students, setStudents] = useState<RosterStudent[]>([]);
   const [houses, setHouses] = useState<HouseChoice[]>([]);
+  const [competitionGroups, setCompetitionGroups] = useState<CompetitionGroupChoice[]>([]);
   const [studentSearch, setStudentSearch] = useState('');
   const [classes, setClasses] = useState<RosterClass[]>([]);
   const [selectedClassId, setSelectedClassId] = useState<string | null>(null);
@@ -160,12 +168,14 @@ export function EventsPage() {
 
   const load = useCallback(async () => {
     try {
-      const [eventsRes, housesRes] = await Promise.all([
+      const [eventsRes, housesRes, groupsRes] = await Promise.all([
         api.get<QuizEvent[]>('/events'),
         api.get<HouseChoice[]>('/houses').catch(() => ({ data: [] as HouseChoice[] })),
+        api.get<CompetitionGroupChoice[]>('/houses/groups').catch(() => ({ data: [] as CompetitionGroupChoice[] })),
       ]);
       setEvents(eventsRes.data);
       setHouses(housesRes.data);
+      setCompetitionGroups(groupsRes.data.filter((group) => group.isActive !== false && !group.eventId));
     } catch (error) {
       notifications.show({ title: 'Could not load events', message: errorMessage(error), color: 'red' });
     } finally {
@@ -805,6 +815,46 @@ export function EventsPage() {
                 onChange={(v) => setForm({ ...form, groupCount: Number(v) || 4 })}
               />
             </Grid.Col>
+            {form.type === 'house' && (
+              <Grid.Col span={12}>
+                <MultiSelect
+                  label="Select existing houses (optional)"
+                  description="Leave empty to use available active school houses, up to the configured maximum."
+                  data={houses.map((house) => ({ value: house._id, label: house.name }))}
+                  value={form.houseIds}
+                  maxValues={Math.min(form.groupCount, 4)}
+                  onChange={(houseIds) => setForm({ ...form, houseIds })}
+                  searchable
+                  clearable
+                />
+              </Grid.Col>
+            )}
+            {form.type === 'group' && (
+              <>
+                <Grid.Col span={12}>
+                  <Switch
+                    label="Configure groups later"
+                    description="Create the event now and add groups afterward."
+                    checked={form.configureGroupsLater}
+                    onChange={(event) => setForm({ ...form, configureGroupsLater: event.currentTarget.checked, groupIds: [] })}
+                  />
+                </Grid.Col>
+                {!form.configureGroupsLater && (
+                  <Grid.Col span={12}>
+                    <MultiSelect
+                      label="Select existing competition groups"
+                      description="Only unassigned active groups are available. Member limits must fit the event limit."
+                      data={competitionGroups.map((group) => ({ value: group._id, label: group.name + ' · up to ' + group.maxMembers + ' members' }))}
+                      value={form.groupIds}
+                      maxValues={form.groupCount}
+                      onChange={(groupIds) => setForm({ ...form, groupIds })}
+                      searchable
+                      clearable
+                    />
+                  </Grid.Col>
+                )}
+              </>
+            )}
             <Grid.Col span={4}>
               <NumberInput
                 label="Members per group"
