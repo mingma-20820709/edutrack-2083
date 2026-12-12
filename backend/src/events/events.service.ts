@@ -358,6 +358,72 @@ export class EventsService {
     return event.save();
   }
 
+  async selectRecommendedParticipants(id: string, userId: string, role: UserRole) {
+    const event = await this.find(id);
+    this.assertCanManageEvent(event, userId, role);
+    if (!event.applicationsOpen) throw new BadRequestException('Close recommendations before running automatic selection');
+
+    const candidates = event.participants.filter(
+      (participant) => participant.status === 'registered' && participant.type === 'student' && participant.studentId,
+    );
+    const alreadySelected = event.participants.filter((participant) => participant.status === 'selected');
+    const selectedByGroup = new Map<number, number>();
+    const selectedByHouse = new Map<string, number>();
+    const selectedHouseIds = new Set<string>();
+
+    for (const participant of alreadySelected) {
+      if (participant.groupNumber) selectedByGroup.set(participant.groupNumber, (selectedByGroup.get(participant.groupNumber) ?? 0) + 1);
+      if (participant.houseId) {
+        const houseId = String(participant.houseId);
+        selectedHouseIds.add(houseId);
+        selectedByHouse.set(houseId, (selectedByHouse.get(houseId) ?? 0) + 1);
+      }
+    }
+
+    let selectedCount = 0;
+    for (const participant of candidates) {
+      if (event.type === 'house') {
+        if (!participant.houseId) continue;
+        const houseId = String(participant.houseId);
+        if (!selectedHouseIds.has(houseId) && selectedHouseIds.size >= event.groupCount) continue;
+        const count = selectedByHouse.get(houseId) ?? 0;
+        if (count >= event.membersPerGroup) continue;
+        participant.status = 'selected';
+        selectedHouseIds.add(houseId);
+        selectedByHouse.set(houseId, count + 1);
+        if (!event.participants.some((other) => other !== participant && other.status === 'selected'
+          && String(other.houseId || '') === houseId && other.isCaptain)) participant.isCaptain = true;
+        selectedCount += 1;
+        continue;
+      }
+      if (event.type === 'group') {
+        let assignedGroup: number | undefined;
+        for (let groupNumber = 1; groupNumber <= event.groupCount; groupNumber += 1) {
+          if ((selectedByGroup.get(groupNumber) ?? 0) < event.membersPerGroup) { assignedGroup = groupNumber; break; }
+        }
+        if (!assignedGroup) continue;
+        participant.status = 'selected';
+        participant.groupNumber = assignedGroup;
+        selectedByGroup.set(assignedGroup, (selectedByGroup.get(assignedGroup) ?? 0) + 1);
+        if (!event.participants.some((other) => other !== participant && other.status === 'selected'
+          && other.groupNumber === assignedGroup && other.isCaptain)) participant.isCaptain = true;
+        selectedCount += 1;
+        continue;
+      }
+      if (event.capacity > 0 && alreadySelected.length + selectedCount >= event.capacity) continue;
+      participant.status = 'selected';
+      selectedCount += 1;
+    }
+
+    await event.save();
+    return {
+      message: 'Recommended participants processed',
+      selectedCount,
+      remainingApplicants: candidates.length - selectedCount,
+      totalSelected: alreadySelected.length + selectedCount,
+    };
+  }
+
   async randomizeGroups(id: string, userId?: string, role?: UserRole) {
     const event = await this.find(id);
     if (userId && role) this.assertCanManageEvent(event, userId, role);
