@@ -359,6 +359,12 @@ export class QuizzesService {
     if (!quiz.questions.length) {
       throw new BadRequestException('Add at least one question before starting the quiz');
     }
+    if (quiz.approvalStatus === 'rejected') {
+      throw new BadRequestException('Rejected quizzes cannot be started');
+    }
+    if (quiz.status === 'completed' || quiz.status === 'cancelled') {
+      throw new BadRequestException('Completed or cancelled quizzes cannot be restarted');
+    }
     let registeredCount = await this.attemptModel.countDocuments({ quizId: quiz._id });
     if (quiz.participationMode === 'individual' && quiz.candidateStudentIds?.length) {
       const existingAttempts = await this.attemptModel.find({
@@ -390,13 +396,6 @@ export class QuizzesService {
     if (registeredCount === 0 && configuredTeams === 0) {
       throw new BadRequestException('Add at least one student, house, or group before starting the quiz');
     }
-    if (quiz.approvalStatus === 'rejected') {
-      throw new BadRequestException('Rejected quizzes cannot be started');
-    }
-    if (quiz.status === 'completed' || quiz.status === 'cancelled') {
-      throw new BadRequestException('Completed or cancelled quizzes cannot be restarted');
-    }
-
     const now = new Date();
     await this.attemptModel.updateMany(
       { quizId: quiz._id, status: 'registered' },
