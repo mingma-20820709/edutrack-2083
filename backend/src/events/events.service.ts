@@ -293,7 +293,37 @@ export class EventsService {
       if (event.type === 'house' && !student.houseId) {
         throw new BadRequestException('Assign the student to a house before recommending them for a house event');
       }
-      if (role === UserRole.TEACHER) {
+      const participantSlot = dto.timetableSlot ?? event.timetableSlot;
+      if (role === UserRole.TEACHER && event.type === 'classroom') {
+        if (!participantSlot || String(student.currentClassId) !== participantSlot.classId) {
+          throw new BadRequestException('Choose a student from the class section assigned to the selected timetable period');
+        }
+        if (event.academicYearId && String(event.academicYearId) !== participantSlot.academicYearId) {
+          throw new BadRequestException('The selected timetable period must belong to this event academic year');
+        }
+        const { schedules } = await this.academicManagement.findMyTimetables(
+          recommendedBy,
+          role,
+          participantSlot.academicYearId,
+          participantSlot.sessionType as never,
+          participantSlot.dayOfWeek as never,
+        );
+        const isAssigned = schedules.some((schedule) => {
+          const classId = typeof schedule.classId === 'string' ? schedule.classId : schedule.classId._id.toString();
+          const yearId = typeof schedule.academicYearId === 'string' ? schedule.academicYearId : schedule.academicYearId._id.toString();
+          return classId === participantSlot.classId && yearId === participantSlot.academicYearId
+            && schedule.sessionType === participantSlot.sessionType
+            && schedule.entries.some((entry) => {
+              const periodId = typeof entry.periodId === 'string' ? entry.periodId : entry.periodId._id.toString();
+              const subjectId = typeof entry.subjectId === 'string' ? entry.subjectId : entry.subjectId._id.toString();
+              return periodId === participantSlot.periodId && subjectId === participantSlot.subjectId
+                && entry.dayOfWeek === participantSlot.dayOfWeek;
+            });
+        });
+        if (!isAssigned) {
+          throw new ForbiddenException('You can recommend students only from your assigned subject and period');
+        }
+      } else if (role === UserRole.TEACHER) {
         const schoolClass = await this.classModel.findById(student.currentClassId).lean();
         if (!schoolClass || String(schoolClass.classTeacherId) !== recommendedBy) {
           throw new BadRequestException('Class teachers can recommend only students from their assigned sections');
@@ -313,6 +343,7 @@ export class EventsService {
       type: dto.type,
       studentId: dto.studentId ? new Types.ObjectId(dto.studentId) : undefined,
       houseId: dto.houseId ? new Types.ObjectId(dto.houseId) : studentHouseId,
+      timetableSlot: dto.timetableSlot ?? (event.type === 'classroom' ? event.timetableSlot : undefined),
       recommendedBy: new Types.ObjectId(recommendedBy),
       score: 0,
       status: 'registered',
