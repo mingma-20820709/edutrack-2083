@@ -581,33 +581,25 @@ export class UsersService {
       );
     }
 
-    const newPasswordHash = await bcrypt.hash(newPassword, 12);
+    // Persist all password-state fields on the same tenant-scoped document.
+    // This avoids relying on query-update middleware for the mustChangePassword
+    // flag and makes the change explicit before the user is logged out.
+    user.passwordHash = await bcrypt.hash(newPassword, 12);
+    user.passwordChangedAt = new Date();
+    user.mustChangePassword = false;
+    user.refreshTokenHash = undefined;
+    await user.save();
 
-    // Update the password and revoke the refresh token together.
-    const result = await this.userModel.findOneAndUpdate(
-      {
-        _id: id,
-        passwordHash: user.passwordHash,
-      },
-      {
-        $set: {
-          passwordHash: newPasswordHash,
-          passwordChangedAt: new Date(),
-          mustChangePassword: false,
-        },
-        $unset: {
-          refreshTokenHash: 1,
-        },
-      },
-      {
-        new: true,
-        runValidators: true,
-      },
-    ).exec();
+    // Read the persisted value back so we never report success while the
+    // account would still be forced through the temporary-password flow.
+    const persistedUser = await this.userModel
+      .findById(id)
+      .select('+passwordHash')
+      .exec();
 
-    if (!result) {
-      throw new UnauthorizedException(
-        'Password was changed by another request. Please try again.',
+    if (!persistedUser || persistedUser.mustChangePassword !== false) {
+      throw new BadRequestException(
+        'The password was updated, but the account security status could not be confirmed. Please contact your school administrator.',
       );
     }
 
