@@ -769,7 +769,7 @@ export function EventsPage() {
                               </Button>
                             )}
                             {event.type === 'group' && (
-                              <Button size="xs" variant="light" onClick={() => void createGroupForEvent(event)}>
+                              <Button size="xs" variant="light" disabled={(event.groupIds?.length ?? 0) >= event.groupCount} onClick={() => void createGroupForEvent(event)}>
                                 Add group
                               </Button>
                             )}
