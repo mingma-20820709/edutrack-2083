@@ -33,6 +33,7 @@ type Participant = {
   status: string;
   groupNumber?: number;
   isCaptain?: boolean;
+  timetableSlot?: TeacherSlot;
   recommendedBy?: { displayName?: string; username?: string } | string;
   houseId?: { _id: string; name: string; color: string } | string;
 };
@@ -676,6 +677,23 @@ export function EventsPage() {
                         )}
                         {canOrganize && (
                           <>
+                            {event.participants.some((person) => person.status === 'registered' && person.type === 'student') && (
+                              <Button size="xs" color="green" variant="light" onClick={async () => {
+                                try {
+                                  const { data } = await api.post<{ selectedCount: number; remainingApplicants: number }>(`/events/${event._id}/select-recommended`);
+                                  await load();
+                                  notifications.show({
+                                    title: 'Automatic selection complete',
+                                    message: `${data.selectedCount} students selected; ${data.remainingApplicants} remain as applicants.`,
+                                    color: 'green',
+                                  });
+                                } catch (error) {
+                                  notifications.show({ title: 'Automatic selection failed', message: errorMessage(error), color: 'red' });
+                                }
+                              }}>
+                                Auto-select recommended
+                              </Button>
+                            )}
                             <Switch
                               size="sm"
                               label="Applications open"
@@ -703,7 +721,8 @@ export function EventsPage() {
                           <Table.Tr>
                             <Table.Th>Participant</Table.Th>
                             <Table.Th>Type</Table.Th>
-                            <Table.Th>Group</Table.Th>
+                            <Table.Th>Day / period / class</Table.Th>
+                            <Table.Th>Group / captain</Table.Th>
                             <Table.Th>Score</Table.Th>
                             <Table.Th>Status</Table.Th>
                             {canOrganize && <Table.Th>Action</Table.Th>}
@@ -714,7 +733,15 @@ export function EventsPage() {
                             <Table.Tr key={`${person.name}-${person.originalIndex}`}>
                               <Table.Td>{person.name}</Table.Td>
                               <Table.Td>{pretty(person.type)}</Table.Td>
-                              <Table.Td>{person.groupNumber ? `Group ${person.groupNumber}` : '—'}</Table.Td>
+                              <Table.Td>
+                                {person.timetableSlot
+                                  ? `${pretty(person.timetableSlot.dayOfWeek)} · P${person.timetableSlot.periodNumber} · ${person.timetableSlot.subjectName} · ${person.timetableSlot.className} ${person.timetableSlot.section}`
+                                  : '—'}
+                              </Table.Td>
+                              <Table.Td>
+                                {person.groupNumber ? `Group ${person.groupNumber}` : person.houseId ? 'House' : '—'}
+                                {person.isCaptain ? ' · Captain' : ''}
+                              </Table.Td>
                               <Table.Td>{person.score}</Table.Td>
                               <Table.Td>
                                 <Badge
