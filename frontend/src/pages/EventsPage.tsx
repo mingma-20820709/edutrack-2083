@@ -173,6 +173,7 @@ export function EventsPage() {
   const [studentId, setStudentId] = useState<string | null>(null);
   const [participantName, setParticipantName] = useState('');
   const [participantHouseId, setParticipantHouseId] = useState<string | null>(null);
+  const [participantGroupId, setParticipantGroupId] = useState<string | null>(null);
   const [recommendationSource, setRecommendationSource] = useState<'class' | 'house'>('class');
   const [recommendationHouseId, setRecommendationHouseId] = useState<string | null>(null);
   const [students, setStudents] = useState<RosterStudent[]>([]);
@@ -373,6 +374,8 @@ export function EventsPage() {
     setStudentId(null);
     setParticipantName('');
     setParticipantHouseId(null);
+    const existingGroup = (event.groupIds ?? []).find((group) => typeof group !== 'string') as CompetitionGroupChoice | undefined;
+    setParticipantGroupId(existingGroup?._id ?? null);
     setStudentSearch('');
     setSelectedClassId(null);
     const defaultSource: 'class' | 'house' =
@@ -451,8 +454,18 @@ export function EventsPage() {
     if (!name) {
       return notifications.show({ title: 'Choose a student or enter a name', message: 'A participant name is required.', color: 'yellow' });
     }
+    if (participantEvent.type === 'group' && (!student || !participantGroupId)) {
+      return notifications.show({ title: 'Choose a group and student', message: 'Select a competition group and a student to recommend.', color: 'yellow' });
+    }
     setSavingParticipant(true);
     try {
+      if (participantEvent.type === 'group' && student && participantGroupId) {
+        await api.post(`/houses/groups/${participantGroupId}/apply`, { studentId: student._id });
+        setParticipantEvent(null);
+        await load();
+        notifications.show({ title: 'Student recommended', message: `${name} was recommended to the selected competition group.`, color: 'green' });
+        return;
+      }
       await api.post(`/events/${participantEvent._id}/participants`, {
         name,
         type: participantType,
@@ -721,7 +734,7 @@ export function EventsPage() {
                         )}
                         {canOrganize && (
                           <>
-                            {event.participants.some((person) => person.status === 'registered' && person.type === 'student') && (
+                            {event.type !== 'group' && event.participants.some((person) => person.status === 'registered' && person.type === 'student') && (
                               <Button size="xs" color="green" variant="light" onClick={async () => {
                                 try {
                                   const { data } = await api.post<{ selectedCount: number; remainingApplicants: number }>(`/events/${event._id}/select-recommended`);
@@ -744,7 +757,7 @@ export function EventsPage() {
                               checked={event.applicationsOpen}
                               onChange={(e) => void patchEvent(event, { applicationsOpen: e.currentTarget.checked })}
                             />
-                            {event.type !== 'house' && (
+                            {event.type !== 'house' && event.type !== 'group' && (
                               <Button
                                 size="xs"
                                 variant="filled"
@@ -1129,6 +1142,18 @@ export function EventsPage() {
                 }}
               />
             )}
+
+          {participantEvent?.type === 'group' && (
+            <Select
+              label="Competition group"
+              placeholder="Choose a group"
+              data={(participantEvent.groupIds ?? [])
+                .filter((group): group is CompetitionGroupChoice => typeof group !== 'string')
+                .map((group) => ({ value: group._id, label: group.name }))}
+              value={participantGroupId}
+              onChange={setParticipantGroupId}
+            />
+          )}
 
           {participantType === 'student' && (
             <>
