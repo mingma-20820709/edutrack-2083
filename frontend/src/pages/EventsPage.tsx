@@ -821,7 +821,7 @@ export function EventsPage() {
                                         {selectedMembers.length}/{group.maxMembers ?? event.membersPerGroup} selected
                                       </Text>
                                     </div>
-                                    <Button size="xs" variant="light" onClick={() => void autoSelectGroupApplicants(group)}>
+                                    <Button size="xs" variant="light" disabled={event.applicationsOpen} onClick={() => void autoSelectGroupApplicants(group)}>
                                       Auto-select
                                     </Button>
                                   </Group>
