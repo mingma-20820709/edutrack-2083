@@ -281,6 +281,7 @@ export function EventsPage() {
       });
       setOpened(false);
       setForm(blank);
+      setNewGroupNamesText('');
       await load();
       notifications.show({ title: 'Event created', message: 'Your event is ready to organize.', color: 'green' });
     } catch (error) {
@@ -829,7 +830,10 @@ export function EventsPage() {
                 min={1}
                 max={form.type === 'house' ? 4 : 50}
                 value={form.groupCount}
-                onChange={(v) => setForm({ ...form, groupCount: Number(v) || 4 })}
+                onChange={(v) => {
+                  const groupCount = Number(v) || 4;
+                  setForm({ ...form, groupCount, groupIds: form.groupIds.slice(0, groupCount), newGroupNames: form.newGroupNames.slice(0, groupCount) });
+                }}
               />
             </Grid.Col>
             <Grid.Col span={4}>
@@ -867,7 +871,7 @@ export function EventsPage() {
                   label="Existing competition groups"
                   placeholder="Choose groups for this event"
                   searchable
-                  data={competitionGroups.filter((group) => !group.eventId || group.eventId === '').map((group) => ({
+                  data={competitionGroups.filter((group) => group.isActive !== false && (!group.eventId || group.eventId === '')).map((group) => ({
                     value: group._id,
                     label: group.code ? `${group.name} (${group.code})` : group.name,
                   }))}
