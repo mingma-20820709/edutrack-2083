@@ -71,10 +71,15 @@ export class EventsService {
 
     const houses = selectedHouseIds.length
       ? await this.houseModel.find({ _id: { $in: selectedHouseIds }, isActive: true }).select('_id').lean()
-      : [];
-    if (houses.length !== selectedHouseIds.length) {
+      : dto.type === 'house'
+        ? await this.houseModel.find({ isActive: true }).select('_id').sort({ color: 1 }).limit(dto.groupCount).lean()
+        : [];
+    if (houses.length !== selectedHouseIds.length && selectedHouseIds.length > 0) {
       throw new BadRequestException('One or more selected houses are unavailable');
     }
+    const resolvedHouseIds = selectedHouseIds.length
+      ? selectedHouseIds
+      : houses.map((house) => house._id.toString());
 
     const groups = selectedGroupIds.length
       ? await this.groupModel.find({ _id: { $in: selectedGroupIds }, isActive: true }).select('_id eventId maxMembers').lean()
@@ -95,7 +100,7 @@ export class EventsService {
 
     const event = await this.eventModel.create({
       ...dto,
-      houseIds: selectedHouseIds.map((id) => new Types.ObjectId(id)),
+      houseIds: resolvedHouseIds.map((id) => new Types.ObjectId(id)),
       groupIds: selectedGroupIds.map((id) => new Types.ObjectId(id)),
       configureGroupsLater: Boolean(dto.configureGroupsLater),
       academicYearId: dto.academicYearId ? new Types.ObjectId(dto.academicYearId) : undefined,
