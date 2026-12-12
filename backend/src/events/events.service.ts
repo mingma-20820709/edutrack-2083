@@ -4,6 +4,8 @@ import { isValidObjectId, Model, Types } from 'mongoose';
 import { QuizEvent } from './schemas/event.schema.js';
 import { ACADEMIC_STAFF_ROLES, UserRole } from '../users/schemas/user.schema.js';
 import { AcademicManagementService } from '../academic-management/academic-management.service.js';
+import { AcademicSessionType } from '../academic-management/schemas/period.schema.js';
+import { TimetableDay } from '../academic-management/schemas/timetable.schema.js';
 import { Student } from '../students/schemas/student.schema.js';
 import { SchoolClass } from '../classes/schemas/class.schema.js';
 import { House } from '../houses/schemas/house.schema.js';
@@ -93,7 +95,11 @@ export class EventsService {
       ...dto,
       groupSetupMode,
       groupIds: [],
-      academicYearId: dto.academicYearId ? new Types.ObjectId(dto.academicYearId) : undefined,
+      academicYearId: dto.academicYearId
+        ? new Types.ObjectId(dto.academicYearId)
+        : dto.timetableSlot?.academicYearId
+          ? new Types.ObjectId(dto.timetableSlot.academicYearId)
+          : undefined,
       createdBy: new Types.ObjectId(userId),
       organizerIds,
       scheduledAt: new Date(dto.scheduledAt),
@@ -130,6 +136,7 @@ export class EventsService {
     return this.eventModel
       .find()
       .populate('participants.recommendedBy', 'displayName username')
+      .populate('participants.studentId', 'firstName middleName lastName admissionNumber profileImage currentClassId')
       .populate('participants.houseId', 'name color')
       .populate('groupIds', 'name code maxMembers applicants captainId')
       .populate('groupIds.applicants.studentId', 'firstName middleName lastName admissionNumber profileImage currentClassId')
@@ -305,8 +312,8 @@ export class EventsService {
           recommendedBy,
           role,
           participantSlot.academicYearId,
-          participantSlot.sessionType as never,
-          participantSlot.dayOfWeek as never,
+          participantSlot.sessionType as AcademicSessionType,
+          participantSlot.dayOfWeek as TimetableDay,
         );
         const isAssigned = schedules.some((schedule) => {
           const classId = typeof schedule.classId === 'string' ? schedule.classId : schedule.classId._id.toString();
