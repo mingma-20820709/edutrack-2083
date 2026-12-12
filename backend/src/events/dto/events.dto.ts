@@ -46,6 +46,10 @@ export class CreateEventDto {
   @IsOptional() @IsInt() @Min(0) capacity?: number;
   @IsInt() @Min(1) @Max(50) groupCount: number;
   @IsInt() @Min(1) @Max(30) membersPerGroup: number;
+  @IsOptional() @IsIn(['select_existing', 'create_new', 'configure_later'])
+  groupSetupMode?: 'select_existing' | 'create_new' | 'configure_later';
+  @IsOptional() @IsArray() @IsMongoId({ each: true }) groupIds?: string[];
+  @IsOptional() @IsArray() @IsString({ each: true }) newGroupNames?: string[];
   @IsOptional() @IsArray() @IsMongoId({ each: true }) organizerIds?: string[];
 }
 
@@ -63,6 +67,10 @@ export class UpdateEventDto {
   @IsOptional() @IsInt() @Min(0) capacity?: number;
   @IsOptional() @IsInt() @Min(1) @Max(50) groupCount?: number;
   @IsOptional() @IsInt() @Min(1) @Max(30) membersPerGroup?: number;
+  @IsOptional() @IsIn(['select_existing', 'create_new', 'configure_later'])
+  groupSetupMode?: 'select_existing' | 'create_new' | 'configure_later';
+  @IsOptional() @IsArray() @IsMongoId({ each: true }) groupIds?: string[];
+  @IsOptional() @IsArray() @IsString({ each: true }) newGroupNames?: string[];
   @IsOptional() @IsBoolean() applicationsOpen?: boolean;
   @IsOptional() @IsIn(['draft', 'upcoming', 'live', 'completed', 'cancelled']) status?: string;
   @IsOptional() @IsArray() @IsMongoId({ each: true }) organizerIds?: string[];
