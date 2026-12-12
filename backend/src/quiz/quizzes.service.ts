@@ -96,9 +96,6 @@ export class QuizzesService {
         }).lean()
       : [];
     if (dto.studentIds?.length) {
-      if ((dto.participationMode ?? 'individual') !== 'individual') {
-        throw new BadRequestException('Preselected students are supported in individual participation mode');
-      }
       if (selectedStudents.length !== new Set(dto.studentIds).size) {
         throw new BadRequestException('One or more selected students are invalid or inactive');
       }
@@ -136,6 +133,7 @@ export class QuizzesService {
       roundName: dto.roundName?.trim(),
       houseIds: (dto.houseIds ?? []).map((id) => new Types.ObjectId(id)),
       groupIds: (dto.groupIds ?? []).map((id) => new Types.ObjectId(id)),
+      candidateStudentIds: selectedStudents.map((student) => student._id),
       organizerIds,
       durationMinutes: dto.durationMinutes ?? 20,
       perQuestionSeconds: dto.perQuestionSeconds ?? 30,
@@ -156,18 +154,6 @@ export class QuizzesService {
       purpose: dto.purpose ?? 'subject',
     });
 
-    if (selectedStudents.length) {
-      await this.attemptModel.insertMany(selectedStudents.map((student) => ({
-        quizId: quiz._id,
-        participantType: 'student',
-        studentId: student._id,
-        userId: student.userId,
-        houseId: student.houseId,
-        participantName: [student.firstName, student.middleName, student.lastName].filter(Boolean).join(' '),
-        status: 'registered',
-        maxScore: quiz.totalMarks,
-      })));
-    }
     return quiz;
   }
 
@@ -301,7 +287,7 @@ export class QuizzesService {
       throw new BadRequestException('Cannot replace questions while a quiz is live');
     }
 
-    const { questions: questionConfigs, houseIds, groupIds, organizerIds, eventId, classId, scheduledAt, ...rest } = dto;
+    const { questions: questionConfigs, houseIds, groupIds, candidateStudentIds, organizerIds, eventId, classId, scheduledAt, ...rest } = dto;
     Object.assign(quiz, rest);
 
     if (scheduledAt !== undefined) quiz.scheduledAt = scheduledAt ? new Date(scheduledAt) : undefined;
@@ -309,6 +295,30 @@ export class QuizzesService {
     if (classId !== undefined) quiz.classId = classId ? new Types.ObjectId(classId) : undefined;
     if (houseIds !== undefined) quiz.houseIds = houseIds.map((h) => new Types.ObjectId(h));
     if (groupIds !== undefined) quiz.groupIds = groupIds.map((g) => new Types.ObjectId(g));
+    if (candidateStudentIds !== undefined) {
+      const uniqueIds = [...new Set(candidateStudentIds)];
+      const candidates = uniqueIds.length
+        ? await this.studentModel.find({
+            _id: { $in: uniqueIds.map((studentId) => new Types.ObjectId(studentId)) },
+            status: StudentStatus.ACTIVE,
+          }).select('_id currentClassId').lean()
+        : [];
+      if (candidates.length !== uniqueIds.length) {
+        throw new BadRequestException('One or more selected students are invalid or inactive');
+      }
+      const targetClassId = classId !== undefined ? classId : quiz.classId?.toString();
+      if (targetClassId && candidates.some((student) => String(student.currentClassId || '') !== targetClassId)) {
+        throw new BadRequestException('Selected students must belong to the quiz class and section');
+      }
+      if (role === UserRole.TEACHER) {
+        const { schedules } = await this.academicManagement.findMyTimetables(userId, role);
+        const assignedClassIds = new Set(schedules.map((schedule) => schedule.classId._id.toString()));
+        if (candidates.some((student) => !assignedClassIds.has(String(student.currentClassId || '')))) {
+          throw new ForbiddenException('You can shortlist only students from classes in your published timetable');
+        }
+      }
+      quiz.candidateStudentIds = candidates.map((student) => student._id);
+    }
     if (organizerIds !== undefined) quiz.organizerIds = organizerIds.map((o) => new Types.ObjectId(o));
 
     if (questionConfigs) {
@@ -349,7 +359,32 @@ export class QuizzesService {
     if (!quiz.questions.length) {
       throw new BadRequestException('Add at least one question before starting the quiz');
     }
-    const registeredCount = await this.attemptModel.countDocuments({ quizId: quiz._id });
+    let registeredCount = await this.attemptModel.countDocuments({ quizId: quiz._id });
+    if (quiz.participationMode === 'individual' && quiz.candidateStudentIds?.length) {
+      const existingAttempts = await this.attemptModel.find({
+        quizId: quiz._id,
+        studentId: { $in: quiz.candidateStudentIds },
+      }).select('studentId').lean();
+      const existingStudentIds = new Set(existingAttempts.map((attempt) => String(attempt.studentId)));
+      const candidates = await this.studentModel.find({
+        _id: { $in: quiz.candidateStudentIds },
+        status: StudentStatus.ACTIVE,
+      }).lean();
+      const pendingCandidates = candidates.filter((student) => !existingStudentIds.has(String(student._id)));
+      if (pendingCandidates.length) {
+        await this.attemptModel.insertMany(pendingCandidates.map((student) => ({
+          quizId: quiz._id,
+          participantType: 'student',
+          studentId: student._id,
+          userId: student.userId,
+          houseId: student.houseId,
+          participantName: [student.firstName, student.middleName, student.lastName].filter(Boolean).join(' '),
+          status: 'registered',
+          maxScore: quiz.totalMarks,
+        })));
+      }
+      registeredCount = await this.attemptModel.countDocuments({ quizId: quiz._id });
+    }
     const configuredTeams = quiz.participationMode === 'house' ? quiz.houseIds.length
       : quiz.participationMode === 'group' ? quiz.groupIds.length : 0;
     if (registeredCount === 0 && configuredTeams === 0) {
