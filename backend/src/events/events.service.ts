@@ -59,7 +59,23 @@ export class EventsService {
 
     const groupSetupMode = dto.groupSetupMode ?? 'configure_later';
     const requestedGroupIds = [...new Set(dto.groupIds ?? [])];
+    const requestedHouseIds = [...new Set(dto.houseIds ?? [])];
     const newGroupNames = [...new Set((dto.newGroupNames ?? []).map((name) => name.trim()).filter(Boolean))];
+    if (dto.type !== 'house' && requestedHouseIds.length) {
+      throw new BadRequestException('Existing houses can only be selected for house events');
+    }
+    if (requestedHouseIds.length > dto.groupCount) {
+      throw new BadRequestException('Selected houses exceed the configured maximum group count');
+    }
+    if (requestedHouseIds.length) {
+      const selectedHouses = await this.houseModel.find({
+        _id: { $in: requestedHouseIds.map((id) => new Types.ObjectId(id)) },
+        isActive: true,
+      }).lean();
+      if (selectedHouses.length !== requestedHouseIds.length) {
+        throw new BadRequestException('One or more selected houses are inactive or unavailable');
+      }
+    }
 
     if (dto.type !== 'group' && (requestedGroupIds.length || newGroupNames.length || groupSetupMode !== 'configure_later')) {
       throw new BadRequestException('Competition groups can only be configured for group events');
@@ -96,6 +112,7 @@ export class EventsService {
       ...dto,
       groupSetupMode,
       groupIds: [],
+      houseIds: requestedHouseIds.map((id) => new Types.ObjectId(id)),
       academicYearId: dto.academicYearId
         ? new Types.ObjectId(dto.academicYearId)
         : dto.timetableSlot?.academicYearId
@@ -166,11 +183,22 @@ export class EventsService {
     if ((dto.type ?? event.type) === 'house' && (dto.groupCount ?? event.groupCount) > 4) {
       throw new BadRequestException('A house event can include at most the four school houses');
     }
-    const { organizerIds, academicYearId, scheduledAt, groupIds, newGroupNames, ...rest } = dto;
+    const { organizerIds, academicYearId, scheduledAt, groupIds, houseIds, newGroupNames, ...rest } = dto;
     Object.assign(event, rest);
     if (scheduledAt) event.scheduledAt = new Date(scheduledAt);
     if (academicYearId) event.academicYearId = new Types.ObjectId(academicYearId);
     if (organizerIds) event.organizerIds = organizerIds.map((oid) => new Types.ObjectId(oid));
+    if (houseIds !== undefined) {
+      if (event.type !== 'house' && houseIds.length) throw new BadRequestException('Existing houses can only be selected for house events');
+      if (houseIds.length > event.groupCount) throw new BadRequestException('Selected houses exceed the configured maximum group count');
+      const uniqueHouseIds = [...new Set(houseIds)];
+      const selectedHouses = uniqueHouseIds.length ? await this.houseModel.find({
+        _id: { $in: uniqueHouseIds.map((id) => new Types.ObjectId(id)) },
+        isActive: true,
+      }).lean() : [];
+      if (selectedHouses.length !== uniqueHouseIds.length) throw new BadRequestException('One or more selected houses are unavailable');
+      event.houseIds = uniqueHouseIds.map((id) => new Types.ObjectId(id));
+    }
 
     if (groupIds === undefined && event.groupIds?.length && event.groupCount < event.groupIds.length) {
       throw new BadRequestException('Maximum group count cannot be lower than the number of groups already assigned');
@@ -335,6 +363,9 @@ export class EventsService {
       if (event.type === 'house' && !student.houseId) {
         throw new BadRequestException('Assign the student to a house before recommending them for a house event');
       }
+      if (event.type === 'house' && event.houseIds?.length && !event.houseIds.some((houseId) => String(houseId) === String(student.houseId))) {
+        throw new BadRequestException('This student belongs to a house that was not selected for the event');
+      }
       const participantSlot = dto.timetableSlot ?? event.timetableSlot;
       if (role === UserRole.TEACHER && event.type === 'classroom') {
         if (!participantSlot || String(student.currentClassId) !== participantSlot.classId) {
@@ -421,6 +452,7 @@ export class EventsService {
       if (event.type === 'house') {
         if (!participant.houseId) continue;
         const houseId = String(participant.houseId);
+        if (event.houseIds?.length && !event.houseIds.some((selectedHouseId) => String(selectedHouseId) === houseId)) continue;
         if (!selectedHouseIds.has(houseId) && selectedHouseIds.size >= event.groupCount) continue;
         const count = selectedByHouse.get(houseId) ?? 0;
         if (count >= event.membersPerGroup) continue;
