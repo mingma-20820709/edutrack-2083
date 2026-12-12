@@ -794,9 +794,12 @@ export function QuizzesPage() {
                               <Group key={student._id} justify="space-between" wrap="nowrap">
                                 <Checkbox
                                   checked={selected}
-                                  onChange={(event) => setParticipantStudentIds((current) => event.currentTarget.checked
-                                    ? [...new Set([...current, student._id])]
-                                    : current.filter((id) => id !== student._id))}
+                                  onChange={(event) => {
+                                    const checked = event.currentTarget.checked;
+                                    setParticipantStudentIds((current) => checked
+                                      ? [...new Set([...current, student._id])]
+                                      : current.filter((id) => id !== student._id));
+                                  }}
                                   label={`${studentName} · ${student.admissionNumber}`}
                                   style={{ flex: 1 }}
                                 />
