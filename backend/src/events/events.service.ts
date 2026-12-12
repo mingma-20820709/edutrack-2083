@@ -249,6 +249,9 @@ export class EventsService {
     if (event.type !== 'group') throw new BadRequestException('Competition groups can only be added to group events');
     const currentCount = await this.groupModel.countDocuments({ eventId: event._id, isActive: true });
     if (currentCount >= event.groupCount) throw new BadRequestException(`This event allows a maximum of ${event.groupCount} groups`);
+    if ((dto.minMembers ?? 1) > event.membersPerGroup) {
+      throw new BadRequestException(`Minimum group size cannot exceed the event limit of ${event.membersPerGroup} members`);
+    }
 
     const group = await this.groupModel.create({
       name: dto.name.trim(),
