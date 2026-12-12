@@ -281,8 +281,8 @@ export class EventsService {
     if (event.type === 'house' && dto.type !== 'student') {
       throw new BadRequestException('House events select student members from each house');
     }
-    if (event.type === 'group' && dto.type !== 'student') {
-      throw new BadRequestException('Group competitions are formed from selected students');
+    if (event.type === 'group') {
+      throw new BadRequestException('Recommend students directly to a competition group');
     }
     if (dto.houseId) {
       const house = await this.houseModel.findById(dto.houseId).lean();
@@ -361,6 +361,7 @@ export class EventsService {
   async selectRecommendedParticipants(id: string, userId: string, role: UserRole) {
     const event = await this.find(id);
     this.assertCanManageEvent(event, userId, role);
+    if (event.type === 'group') throw new BadRequestException('Use the selection workflow on each competition group');
     if (!event.applicationsOpen) throw new BadRequestException('Close recommendations before running automatic selection');
 
     const candidates = event.participants.filter(
@@ -429,6 +430,9 @@ export class EventsService {
     if (userId && role) this.assertCanManageEvent(event, userId, role);
     if (event.type === 'house') {
       throw new BadRequestException('House events use each student’s assigned house instead of random groups');
+    }
+    if (event.type === 'group') {
+      throw new BadRequestException('Group competitions use their assigned CompetitionGroup rosters');
     }
     if (event.applicationsOpen) {
       throw new BadRequestException('Close recommendations before assigning groups');
