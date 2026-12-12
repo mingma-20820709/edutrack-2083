@@ -423,7 +423,7 @@ export class HousesService {
     }
     if (min > max) throw new BadRequestException('Minimum members cannot exceed maximum members');
 
-    return this.groupModel.create({
+    const group = await this.groupModel.create({
       ...dto,
       maxMembers: max,
       eventId: dto.eventId ? new Types.ObjectId(dto.eventId) : undefined,
@@ -432,6 +432,13 @@ export class HousesService {
       createdBy: new Types.ObjectId(userId),
       applicants: [],
     });
+    if (dto.eventId) {
+      await this.eventModel.updateOne(
+        { _id: new Types.ObjectId(dto.eventId) },
+        { $addToSet: { groupIds: group._id }, $set: { groupSetupMode: 'create_new' } },
+      );
+    }
+    return group;
   }
 
   async findGroups(eventId?: string) {
