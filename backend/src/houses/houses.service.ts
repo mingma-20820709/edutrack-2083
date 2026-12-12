@@ -484,6 +484,8 @@ export class HousesService {
 
     const previousEventId = group.eventId;
     Object.assign(group, rest);
+    group.minMembers = min;
+    group.maxMembers = max;
     if (eventId !== undefined) group.eventId = eventId ? new Types.ObjectId(eventId) : undefined;
     if (selectionQuizId !== undefined) group.selectionQuizId = selectionQuizId ? new Types.ObjectId(selectionQuizId) : undefined;
     if (eventId !== undefined) {
