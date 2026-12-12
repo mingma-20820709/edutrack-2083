@@ -7,6 +7,7 @@ import { AcademicManagementService } from '../academic-management/academic-manag
 import { Student } from '../students/schemas/student.schema.js';
 import { SchoolClass } from '../classes/schemas/class.schema.js';
 import { House } from '../houses/schemas/house.schema.js';
+import { CompetitionGroup } from '../houses/schemas/competition-group.schema.js';
 import {
   CreateEventDto,
   EventParticipantDto,
@@ -24,6 +25,7 @@ export class EventsService {
     @InjectModel(Student.name) private readonly studentModel: Model<Student>,
     @InjectModel(SchoolClass.name) private readonly classModel: Model<SchoolClass>,
     @InjectModel(House.name) private readonly houseModel: Model<House>,
+    @InjectModel(CompetitionGroup.name) private readonly groupModel: Model<CompetitionGroup>,
     private readonly academicManagement: AcademicManagementService,
   ) {}
 
@@ -52,12 +54,50 @@ export class EventsService {
       }
     }
 
+    const selectedHouseIds = [...new Set(dto.houseIds ?? [])];
+    const selectedGroupIds = [...new Set(dto.groupIds ?? [])];
+    if (dto.type !== 'house' && selectedHouseIds.length) {
+      throw new BadRequestException('Only house events can select school houses');
+    }
+    if (dto.type !== 'group' && selectedGroupIds.length) {
+      throw new BadRequestException('Only group events can select competition groups');
+    }
+    if (selectedHouseIds.length > 4 || (dto.type === 'house' && selectedHouseIds.length > dto.groupCount)) {
+      throw new BadRequestException('Selected houses exceed this event’s configured maximum');
+    }
+    if (selectedGroupIds.length > dto.groupCount) {
+      throw new BadRequestException('Selected groups exceed this event’s configured maximum');
+    }
+
+    const houses = selectedHouseIds.length
+      ? await this.houseModel.find({ _id: { $in: selectedHouseIds }, isActive: true }).select('_id').lean()
+      : [];
+    if (houses.length !== selectedHouseIds.length) {
+      throw new BadRequestException('One or more selected houses are unavailable');
+    }
+
+    const groups = selectedGroupIds.length
+      ? await this.groupModel.find({ _id: { $in: selectedGroupIds }, isActive: true }).select('_id eventId maxMembers').lean()
+      : [];
+    if (groups.length !== selectedGroupIds.length) {
+      throw new BadRequestException('One or more selected competition groups are unavailable');
+    }
+    if (groups.some((group) => group.eventId)) {
+      throw new BadRequestException('A selected competition group is already linked to another event');
+    }
+    if (groups.some((group) => group.maxMembers > dto.membersPerGroup)) {
+      throw new BadRequestException('A selected group exceeds the event’s maximum members per group');
+    }
+
     const organizerIds = Array.from(
       new Set([...(dto.organizerIds ?? []), userId]),
     ).map((id) => new Types.ObjectId(id));
 
-    return this.eventModel.create({
+    const event = await this.eventModel.create({
       ...dto,
+      houseIds: selectedHouseIds.map((id) => new Types.ObjectId(id)),
+      groupIds: selectedGroupIds.map((id) => new Types.ObjectId(id)),
+      configureGroupsLater: Boolean(dto.configureGroupsLater),
       academicYearId: dto.academicYearId ? new Types.ObjectId(dto.academicYearId) : undefined,
       createdBy: new Types.ObjectId(userId),
       organizerIds,
@@ -65,6 +105,14 @@ export class EventsService {
       status: 'upcoming',
       rounds: [{ name: 'Preliminary', status: 'scheduled' }],
     });
+
+    if (selectedGroupIds.length) {
+      await this.groupModel.updateMany(
+        { _id: { $in: selectedGroupIds.map((id) => new Types.ObjectId(id)) }, eventId: { $exists: false } },
+        { $set: { eventId: event._id } },
+      );
+    }
+    return event;
   }
 
   async findAll() {
@@ -72,6 +120,8 @@ export class EventsService {
       .find()
       .populate('participants.recommendedBy', 'displayName username')
       .populate('participants.houseId', 'name color')
+      .populate('houseIds', 'name color')
+      .populate('groupIds', 'name color maxMembers')
       .populate('organizerIds', 'displayName username role')
       .sort({ scheduledAt: 1 })
       .lean();
