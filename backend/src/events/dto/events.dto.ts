@@ -93,6 +93,7 @@ export class EventParticipantDto {
   @IsIn(['student', 'house', 'group', 'teacher', 'school']) type: string;
   @ValidateIf((dto: EventParticipantDto) => dto.type === 'student') @IsMongoId() studentId?: string;
   @ValidateIf((dto: EventParticipantDto) => dto.type === 'house') @IsMongoId() houseId?: string;
+  @IsOptional() @ValidateNested() @Type(() => EventTimetableSlotDto) timetableSlot?: EventTimetableSlotDto;
 }
 
 export class EventScoreDto {
