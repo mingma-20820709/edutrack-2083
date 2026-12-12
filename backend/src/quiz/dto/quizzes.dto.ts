@@ -109,7 +109,6 @@ export class CreateQuizDto {
   @IsOptional() @IsArray() @IsMongoId({ each: true }) studentIds?: string[];
   @IsOptional() @IsArray() @IsMongoId({ each: true }) houseIds?: string[];
   @IsOptional() @IsArray() @IsMongoId({ each: true }) groupIds?: string[];
-  @IsOptional() @IsArray() @IsMongoId({ each: true }) candidateStudentIds?: string[];
   @IsOptional() @IsArray() @IsMongoId({ each: true }) organizerIds?: string[];
 
   @IsOptional() @IsInt() @Min(1) @Max(300) durationMinutes?: number;
