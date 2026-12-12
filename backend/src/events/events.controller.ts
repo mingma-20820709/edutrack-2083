@@ -101,6 +101,16 @@ export class EventsController {
   }
 
   @Roles(...organizers)
+  @Roles(...organizers)
+  @Post(':id/select-recommended')
+  selectRecommendedParticipants(
+    @Param('id') id: string,
+    @CurrentUser('userId') userId: string,
+    @CurrentUser('role') role: UserRole,
+  ) {
+    return this.events.selectRecommendedParticipants(id, userId, role);
+  }
+
   @Post(':id/randomize-groups')
   randomizeGroups(
     @Param('id') id: string,
