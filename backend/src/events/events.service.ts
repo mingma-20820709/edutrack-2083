@@ -68,6 +68,9 @@ export class EventsService {
     if (selectedGroupIds.length > dto.groupCount) {
       throw new BadRequestException('Selected groups exceed this event’s configured maximum');
     }
+    if (dto.type === 'group' && selectedGroupIds.length === 0 && !dto.configureGroupsLater) {
+      throw new BadRequestException('Select existing groups or enable “Configure groups later”');
+    }
 
     const houses = selectedHouseIds.length
       ? await this.houseModel.find({ _id: { $in: selectedHouseIds }, isActive: true }).select('_id').lean()
