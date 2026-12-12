@@ -9,6 +9,7 @@ import { CompetitionGroup } from './schemas/competition-group.schema.js';
 import { Student, StudentStatus } from '../students/schemas/student.schema.js';
 import { SchoolClass } from '../classes/schemas/class.schema.js';
 import { User } from '../users/schemas/user.schema.js';
+import { QuizEvent } from '../events/schemas/event.schema.js';
 
 describe('HousesService (Recommendations & Competition Groups)', () => {
   const houseModel = { findById: vi.fn(), findOne: vi.fn(), find: vi.fn() };
@@ -17,6 +18,7 @@ describe('HousesService (Recommendations & Competition Groups)', () => {
   const studentModel = { findById: vi.fn(), countDocuments: vi.fn(), findOne: vi.fn() };
   const classModel = { findById: vi.fn() };
   const userModel = { findOne: vi.fn() };
+  const eventModel = { findById: vi.fn() };
 
   let service: HousesService;
 
@@ -29,6 +31,7 @@ describe('HousesService (Recommendations & Competition Groups)', () => {
       studentModel as unknown as Model<Student>,
       classModel as unknown as Model<SchoolClass>,
       userModel as unknown as Model<User>,
+      eventModel as unknown as Model<QuizEvent>,
     );
   });
 
