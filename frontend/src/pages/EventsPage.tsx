@@ -191,6 +191,7 @@ export function EventsPage() {
   useEffect(() => {
     if (user?.role !== 'teacher') return;
     type TimetableResponse = {
+      currentAcademicYearId?: string;
       schedules: Array<{
         classId: { _id: string; className: string; section: string } | string;
         academicYearId: { _id: string } | string;
@@ -206,7 +207,13 @@ export function EventsPage() {
       .get<TimetableResponse>('/academic-management/my-timetable')
       .then(({ data }) =>
         setTeacherSlots(
-          data.schedules.flatMap((schedule) => {
+          data.schedules
+            .filter((schedule) => {
+              if (!data.currentAcademicYearId) return true;
+              const yearRef = schedule.academicYearId;
+              return typeof yearRef !== 'string' && yearRef._id === data.currentAcademicYearId;
+            })
+            .flatMap((schedule) => {
             const classRef = schedule.classId;
             const yearRef = schedule.academicYearId;
             if (typeof classRef === 'string' || typeof yearRef === 'string') return [];
