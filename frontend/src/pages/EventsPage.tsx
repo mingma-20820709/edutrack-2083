@@ -38,7 +38,24 @@ type Participant = {
   houseId?: { _id: string; name: string; color: string } | string;
 };
 type HouseChoice = { _id: string; name: string; color: string; coordinatorId?: string | { _id: string } | null };
-type CompetitionGroupChoice = { _id: string; name: string; code?: string; eventId?: string | null; isActive?: boolean; maxMembers?: number };
+type CompetitionGroupApplicant = {
+  studentId: string | { _id: string };
+  studentName: string;
+  className?: string;
+  status: 'applied' | 'selected' | 'waitlisted' | 'rejected';
+  score?: number;
+  isCaptain?: boolean;
+};
+type CompetitionGroupChoice = {
+  _id: string;
+  name: string;
+  code?: string;
+  eventId?: string | null | { _id: string };
+  isActive?: boolean;
+  maxMembers?: number;
+  captainId?: string | { _id: string };
+  applicants?: CompetitionGroupApplicant[];
+};
 type RosterStudent = {
   _id: string;
   firstName: string;
@@ -455,6 +472,29 @@ export function EventsPage() {
     }
   };
 
+  const updateGroupApplicant = async (
+    groupId: string,
+    studentId: string,
+    patch: { status: 'selected' | 'rejected'; isCaptain?: boolean },
+  ) => {
+    try {
+      await api.patch(`/houses/groups/${groupId}/applicants/${studentId}`, patch);
+      await load();
+    } catch (error) {
+      notifications.show({ title: 'Group member update failed', message: errorMessage(error), color: 'red' });
+    }
+  };
+
+  const autoSelectGroupApplicants = async (group: CompetitionGroupChoice) => {
+    try {
+      await api.post(`/houses/groups/${group._id}/finalize-selection`);
+      await load();
+      notifications.show({ title: 'Group selection complete', message: `Recommended students processed for ${group.name}.`, color: 'green' });
+    } catch (error) {
+      notifications.show({ title: 'Automatic group selection failed', message: errorMessage(error), color: 'red' });
+    }
+  };
+
   const updateParticipantStatus = async (eventId: string, idx: number, status: string) => {
     try {
       await api.patch(`/events/${eventId}/participants/${idx}`, { status });
@@ -537,6 +577,10 @@ export function EventsPage() {
               .map((person, originalIndex) => ({ ...person, originalIndex }))
               .filter((person) => person.status !== 'withdrawn')
               .sort((a, b) => b.score - a.score);
+
+            const eventGroups = (event.groupIds ?? []).filter(
+              (group): group is CompetitionGroupChoice => typeof group !== 'string',
+            );
 
             const houseStandings = houses
               .map((house) => {
@@ -714,6 +758,78 @@ export function EventsPage() {
                         )}
                       </Group>
                     </Group>
+
+                    {event.type === 'group' && eventGroups.length > 0 && (
+                      <Stack gap="sm">
+                        <Title order={4}>Competition groups and member selection</Title>
+                        <Grid>
+                          {eventGroups.map((group) => {
+                            const applicants = group.applicants ?? [];
+                            const selectedMembers = applicants.filter((applicant) => applicant.status === 'selected');
+                            return (
+                              <Grid.Col span={{ base: 12, md: 6 }} key={group._id}>
+                                <Card withBorder padding="md" radius="md">
+                                  <Group justify="space-between" align="center">
+                                    <div>
+                                      <Text fw={600}>{group.name}</Text>
+                                      <Text size="xs" c="dimmed">
+                                        {selectedMembers.length}/{group.maxMembers ?? event.membersPerGroup} selected
+                                      </Text>
+                                    </div>
+                                    <Button size="xs" variant="light" onClick={() => void autoSelectGroupApplicants(group)}>
+                                      Auto-select
+                                    </Button>
+                                  </Group>
+                                  {applicants.length === 0 ? (
+                                    <Text size="sm" c="dimmed" mt="sm">No students recommended yet.</Text>
+                                  ) : (
+                                    <Stack gap={6} mt="sm">
+                                      {applicants.map((applicant) => {
+                                        const studentId = typeof applicant.studentId === 'string'
+                                          ? applicant.studentId
+                                          : applicant.studentId._id;
+                                        return (
+                                          <Group key={studentId} justify="space-between" align="center" wrap="nowrap">
+                                            <div>
+                                              <Text size="sm" fw={500}>
+                                                {applicant.studentName}{applicant.isCaptain ? ' · Captain' : ''}
+                                              </Text>
+                                              <Text size="xs" c="dimmed">
+                                                {applicant.className || 'Class not recorded'} · {applicant.status}
+                                              </Text>
+                                            </div>
+                                            <Group gap={4} wrap="nowrap">
+                                              {applicant.status !== 'selected' && (
+                                                <Button size="xs" color="green" variant="light"
+                                                  onClick={() => void updateGroupApplicant(group._id, studentId, { status: 'selected' })}>
+                                                  Select
+                                                </Button>
+                                              )}
+                                              {applicant.status === 'selected' && (
+                                                <Button size="xs" variant="light"
+                                                  onClick={() => void updateGroupApplicant(group._id, studentId, { status: 'selected', isCaptain: true })}>
+                                                  Make captain
+                                                </Button>
+                                              )}
+                                              {applicant.status !== 'rejected' && (
+                                                <Button size="xs" color="red" variant="subtle"
+                                                  onClick={() => void updateGroupApplicant(group._id, studentId, { status: 'rejected' })}>
+                                                  Cancel
+                                                </Button>
+                                              )}
+                                            </Group>
+                                          </Group>
+                                        );
+                                      })}
+                                    </Stack>
+                                  )}
+                                </Card>
+                              </Grid.Col>
+                            );
+                          })}
+                        </Grid>
+                      </Stack>
+                    )}
 
                     {ranked.length > 0 && (
                       <Table striped withTableBorder>
