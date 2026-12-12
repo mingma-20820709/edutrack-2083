@@ -128,6 +128,7 @@ export class EventsService {
       .find()
       .populate('participants.recommendedBy', 'displayName username')
       .populate('participants.houseId', 'name color')
+      .populate('groupIds', 'name code maxMembers applicants captainId')
       .populate('organizerIds', 'displayName username role')
       .sort({ scheduledAt: 1 })
       .lean();
@@ -159,7 +160,20 @@ export class EventsService {
     if (academicYearId) event.academicYearId = new Types.ObjectId(academicYearId);
     if (organizerIds) event.organizerIds = organizerIds.map((oid) => new Types.ObjectId(oid));
 
+    if (event.groupIds?.length && event.groupCount < event.groupIds.length) {
+      throw new BadRequestException('Maximum group count cannot be lower than the number of groups already assigned');
+    }
+    if (dto.membersPerGroup !== undefined && event.groupIds?.length) {
+      const selectedGroupIds = event.groupIds.map((id) => new Types.ObjectId(String(id)));
+      const selectedGroups = await this.groupModel.find({ _id: { $in: selectedGroupIds } }).lean();
+      if (selectedGroups.some((group) => group.applicants.filter((applicant) => applicant.status === 'selected').length > dto.membersPerGroup)) {
+        throw new BadRequestException('Members per group cannot be reduced below the current selected member count');
+      }
+      await this.groupModel.updateMany({ _id: { $in: selectedGroupIds } }, { $set: { maxMembers: dto.membersPerGroup } });
+    }
+
     if (groupIds !== undefined || newGroupNames !== undefined || dto.groupSetupMode !== undefined) {
+      const previousGroupIds = (event.groupIds ?? []).map((id) => new Types.ObjectId(String(id)));
       const mode = dto.groupSetupMode ?? event.groupSetupMode ?? 'configure_later';
       const ids = [...new Set(groupIds ?? [])];
       const names = [...new Set((newGroupNames ?? []).map((name) => name.trim()).filter(Boolean))];
@@ -190,6 +204,12 @@ export class EventsService {
         })));
         event.groupIds = createdGroups.map((group) => group._id);
       } else {
+        if (previousGroupIds.length) {
+          await this.groupModel.updateMany(
+            { _id: { $in: previousGroupIds }, eventId: event._id },
+            { $unset: { eventId: 1 } },
+          );
+        }
         event.groupIds = [];
       }
       event.groupSetupMode = mode;
