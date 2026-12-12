@@ -463,21 +463,40 @@ export class HousesService {
     if (!group) throw new NotFoundException('Competition group not found');
 
     const min = dto.minMembers ?? group.minMembers;
-    const max = dto.maxMembers ?? group.maxMembers;
-    if (min > max) throw new BadRequestException('Minimum members cannot exceed maximum members');
-    if (group.eventId) {
-      const event = await this.eventModel.findById(group.eventId).lean();
-      if (event && max > event.membersPerGroup) {
-        throw new BadRequestException(`This event limits each group to ${event.membersPerGroup} members`);
-      }
-      const selectedCount = group.applicants.filter((applicant) => applicant.status === 'selected').length;
-      if (selectedCount > max) throw new BadRequestException('Maximum members cannot be lower than the current selected member count');
-    }
-
+    let max = dto.maxMembers ?? group.maxMembers;
     const { captainId, viceCaptainId, eventId, selectionQuizId, ...rest } = dto;
+    const nextEventId = eventId !== undefined ? eventId : group.eventId?.toString();
+    let linkedEvent: QuizEvent | null = null;
+    if (nextEventId) {
+      linkedEvent = await this.eventModel.findById(nextEventId);
+      if (!linkedEvent || linkedEvent.type !== 'group') throw new BadRequestException('Choose a valid group competition event');
+      const otherGroupCount = await this.groupModel.countDocuments({
+        _id: { $ne: group._id },
+        eventId: linkedEvent._id,
+        isActive: true,
+      });
+      if (otherGroupCount >= linkedEvent.groupCount) throw new BadRequestException('The event has reached its maximum group count');
+      max = linkedEvent.membersPerGroup;
+    }
+    if (min > max) throw new BadRequestException('Minimum members cannot exceed maximum members');
+    const selectedCount = group.applicants.filter((applicant) => applicant.status === 'selected').length;
+    if (selectedCount > max) throw new BadRequestException('Maximum members cannot be lower than the current selected member count');
+
+    const previousEventId = group.eventId;
     Object.assign(group, rest);
     if (eventId !== undefined) group.eventId = eventId ? new Types.ObjectId(eventId) : undefined;
     if (selectionQuizId !== undefined) group.selectionQuizId = selectionQuizId ? new Types.ObjectId(selectionQuizId) : undefined;
+    if (eventId !== undefined) {
+      if (previousEventId) {
+        await this.eventModel.updateOne({ _id: previousEventId }, { $pull: { groupIds: group._id } });
+      }
+      if (group.eventId) {
+        await this.eventModel.updateOne(
+          { _id: group.eventId },
+          { $addToSet: { groupIds: group._id }, $set: { groupSetupMode: 'create_new' } },
+        );
+      }
+    }
     if (captainId !== undefined) group.captainId = captainId ? new Types.ObjectId(captainId) : undefined;
     if (viceCaptainId !== undefined) group.viceCaptainId = viceCaptainId ? new Types.ObjectId(viceCaptainId) : undefined;
 
