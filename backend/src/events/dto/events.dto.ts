@@ -49,7 +49,7 @@ export class CreateEventDto {
   @IsOptional() @IsIn(['select_existing', 'create_new', 'configure_later'])
   groupSetupMode?: 'select_existing' | 'create_new' | 'configure_later';
   @IsOptional() @IsArray() @IsMongoId({ each: true }) groupIds?: string[];
-  @IsOptional() @IsArray() @IsString({ each: true }) newGroupNames?: string[];
+  @IsOptional() @IsArray() @IsString({ each: true }) @MaxLength(100, { each: true }) newGroupNames?: string[];
   @IsOptional() @IsArray() @IsMongoId({ each: true }) organizerIds?: string[];
 }
 
