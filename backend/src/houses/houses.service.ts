@@ -455,6 +455,14 @@ export class HousesService {
     const min = dto.minMembers ?? group.minMembers;
     const max = dto.maxMembers ?? group.maxMembers;
     if (min > max) throw new BadRequestException('Minimum members cannot exceed maximum members');
+    if (group.eventId) {
+      const event = await this.eventModel.findById(group.eventId).lean();
+      if (event && max > event.membersPerGroup) {
+        throw new BadRequestException(`This event limits each group to ${event.membersPerGroup} members`);
+      }
+      const selectedCount = group.applicants.filter((applicant) => applicant.status === 'selected').length;
+      if (selectedCount > max) throw new BadRequestException('Maximum members cannot be lower than the current selected member count');
+    }
 
     const { captainId, viceCaptainId, eventId, selectionQuizId, ...rest } = dto;
     Object.assign(group, rest);
