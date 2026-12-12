@@ -164,6 +164,8 @@ export function EventsPage() {
   const [studentSearch, setStudentSearch] = useState('');
   const [classes, setClasses] = useState<RosterClass[]>([]);
   const [selectedClassId, setSelectedClassId] = useState<string | null>(null);
+  const [participantDay, setParticipantDay] = useState<string | null>(null);
+  const [participantSlotKey, setParticipantSlotKey] = useState<string | null>(null);
   const [loadingStudents, setLoadingStudents] = useState(false);
   const [savingParticipant, setSavingParticipant] = useState(false);
 
@@ -359,6 +361,23 @@ export function EventsPage() {
     setRecommendationSource(defaultSource);
     setRecommendationHouseId(null);
     let initialClassId: string | undefined;
+    const eventYearId = event.timetableSlot?.academicYearId;
+    const availableTeacherSlots = teacherSlots
+      .map((slot, index) => ({ slot, index }))
+      .filter(({ slot }) => !eventYearId || slot.academicYearId === eventYearId);
+    if (user?.role === 'teacher' && event.type === 'classroom') {
+      const initial = availableTeacherSlots.find(({ slot }) =>
+        event.timetableSlot && slot.classId === event.timetableSlot.classId
+        && slot.periodId === event.timetableSlot.periodId
+        && slot.dayOfWeek === event.timetableSlot.dayOfWeek,
+      ) ?? availableTeacherSlots[0];
+      if (initial) {
+        setParticipantDay(initial.slot.dayOfWeek);
+        setParticipantSlotKey(String(initial.index));
+        initialClassId = initial.slot.classId;
+        setSelectedClassId(initialClassId);
+      }
+    }
 
     if (user?.role !== 'house_coordinator' && (event.type !== 'house' || user?.role === 'teacher')) {
       try {
@@ -372,9 +391,11 @@ export function EventsPage() {
               )
             : data.data;
         setClasses(availableClasses);
-        if (availableClasses.length === 1) {
-          initialClassId = availableClasses[0]._id;
-          setSelectedClassId(initialClassId);
+        if (user?.role !== 'teacher' || event.type !== 'classroom') {
+          if (availableClasses.length === 1) {
+            initialClassId = availableClasses[0]._id;
+            setSelectedClassId(initialClassId);
+          }
         }
       } catch (error) {
         notifications.show({ title: 'Could not load class sections', message: errorMessage(error), color: 'red' });
@@ -978,7 +999,62 @@ export function EventsPage() {
                   }}
                 />
               )}
-              {recommendationSource === 'class' ? (
+              {user?.role === 'teacher' && participantEvent?.type === 'classroom' && (
+                <>
+                  <Select
+                    label="Timetable day"
+                    placeholder="Choose a day"
+                    data={[...new Set(teacherSlots
+                      .filter((slot) => !participantEvent.timetableSlot || slot.academicYearId === participantEvent.timetableSlot.academicYearId)
+                      .map((slot) => slot.dayOfWeek))].map((day) => ({ value: day, label: pretty(day) }))}
+                    value={participantDay}
+                    onChange={(day) => {
+                      if (!day) return;
+                      setParticipantDay(day);
+                      const next = teacherSlots.findIndex((slot) =>
+                        slot.dayOfWeek === day && (!participantEvent.timetableSlot || slot.academicYearId === participantEvent.timetableSlot.academicYearId),
+                      );
+                      if (next >= 0) {
+                        const slot = teacherSlots[next];
+                        setParticipantSlotKey(String(next));
+                        setSelectedClassId(slot.classId);
+                        setStudentId(null);
+                        void searchStudents(studentSearch, slot.classId, undefined, 'class');
+                      }
+                    }}
+                  />
+                  <Select
+                    label="Period · subject · class-section"
+                    placeholder="Choose a timetable period"
+                    data={teacherSlots
+                      .map((slot, index) => ({ slot, index }))
+                      .filter(({ slot }) => slot.dayOfWeek === participantDay
+                        && (!participantEvent.timetableSlot || slot.academicYearId === participantEvent.timetableSlot.academicYearId))
+                      .map(({ slot, index }) => ({
+                        value: String(index),
+                        label: `Period ${slot.periodNumber} · ${slot.subjectName} · ${slot.className} ${slot.section}`,
+                      }))}
+                    value={participantSlotKey}
+                    onChange={(key) => {
+                      if (!key) return;
+                      const slot = teacherSlots[Number(key)];
+                      if (!slot) return;
+                      setParticipantSlotKey(key);
+                      setSelectedClassId(slot.classId);
+                      setStudentId(null);
+                      void searchStudents(studentSearch, slot.classId, undefined, 'class');
+                    }}
+                  />
+                  {participantSlotKey !== null && teacherSlots[Number(participantSlotKey)] && (
+                    <Text size="sm" c="indigo">
+                      Students will be listed from {teacherSlots[Number(participantSlotKey)].className} {teacherSlots[Number(participantSlotKey)].section}
+                      {' · '}{teacherSlots[Number(participantSlotKey)].subjectName}
+                      {' · '}Period {teacherSlots[Number(participantSlotKey)].periodNumber}
+                    </Text>
+                  )}
+                </>
+              )}
+              {recommendationSource === 'class' && !(user?.role === 'teacher' && participantEvent?.type === 'classroom') ? (
                 <Select
                   label="Class and section"
                   placeholder="Choose a class section"
