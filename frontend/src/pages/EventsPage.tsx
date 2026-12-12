@@ -440,6 +440,9 @@ export function EventsPage() {
         type: participantType,
         ...(participantType === 'student' && student ? { studentId: student._id } : {}),
         ...(participantType === 'house' && house ? { houseId: house._id } : {}),
+        ...(user?.role === 'teacher' && participantEvent.type === 'classroom' && participantSlotKey !== null && teacherSlots[Number(participantSlotKey)]
+          ? { timetableSlot: teacherSlots[Number(participantSlotKey)] }
+          : {}),
       });
       setParticipantEvent(null);
       await load();
