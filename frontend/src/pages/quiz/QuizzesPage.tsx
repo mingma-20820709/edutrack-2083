@@ -126,6 +126,7 @@ export function QuizzesPage() {
   const [bankQuestions, setBankQuestions] = useState<Question[]>([]);
   const [students, setStudents] = useState<Student[]>([]);
   const [teacherSlots, setTeacherSlots] = useState<TeacherSlot[]>([]);
+  const [teacherAcademicYearName, setTeacherAcademicYearName] = useState('');
   const [staffUsers, setStaffUsers] = useState<StaffUser[]>([]);
 
   // Form state
@@ -233,6 +234,7 @@ export function QuizzesPage() {
       if (user?.role === 'teacher') {
         type TT = {
           currentAcademicYearId?: string | { _id: string };
+          currentAcademicYearName?: string;
           schedules: Array<{
             classId: { _id: string; className: string; section: string } | string;
             academicYearId: { _id: string } | string;
@@ -250,12 +252,17 @@ export function QuizzesPage() {
             const currentYearId = typeof data.currentAcademicYearId === 'string'
               ? data.currentAcademicYearId
               : data.currentAcademicYearId?._id;
-            const currentRegularSchedules = data.schedules.filter((schedule) => {
-              const yearId = typeof schedule.academicYearId === 'string'
-                ? schedule.academicYearId
-                : schedule.academicYearId._id;
-              return schedule.sessionType === 'regular' && (!currentYearId || yearId === currentYearId);
-            });
+            setTeacherAcademicYearName(data.currentAcademicYearName || '');
+            // Never mix historical timetable entries into the participant roster.
+            // If the school has not marked an academic year as current, show no slots.
+            const currentRegularSchedules = currentYearId
+              ? data.schedules.filter((schedule) => {
+                  const yearId = typeof schedule.academicYearId === 'string'
+                    ? schedule.academicYearId
+                    : schedule.academicYearId._id;
+                  return schedule.sessionType === 'regular' && yearId === currentYearId;
+                })
+              : [];
             setTeacherSlots(
               currentRegularSchedules.flatMap((schedule) => {
                 const cRef = schedule.classId;
@@ -744,8 +751,12 @@ export function QuizzesPage() {
           {user?.role === 'teacher' ? (
             <Stack gap="sm">
               <Text fw={600}>Period-wise student selection</Text>
+              <Group gap="xs">
+                <Badge color="blue" variant="light">Academic year: {teacherAcademicYearName || 'Not configured'}</Badge>
+                <Badge color="teal" variant="light">Regular timetable</Badge>
+              </Group>
               <Text size="xs" c="dimmed">
-                Filter your current-year regular timetable by day and period. Students are listed by their class and section. Select directly or mark a student as recommended, then accept or cancel that recommendation.
+                Each timetable period is shown separately with its assigned class and section. Only active students currently enrolled in that class section for the selected academic year are listed. Select students directly or recommend them for review, then accept or cancel the recommendation.
               </Text>
               <Group grow align="flex-end">
                 <Select
