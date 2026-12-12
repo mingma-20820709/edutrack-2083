@@ -60,6 +60,7 @@ export class HousesService {
     @InjectModel(Student.name) private readonly studentModel: Model<Student>,
     @InjectModel(SchoolClass.name) private readonly classModel: Model<SchoolClass>,
     @InjectModel(User.name) private readonly userModel: Model<User>,
+    @InjectModel(QuizEvent.name) private readonly eventModel: Model<QuizEvent>,
   ) {}
 
   async findAll() {
@@ -410,7 +411,14 @@ export class HousesService {
 
   async createGroup(dto: CreateCompetitionGroupDto, userId: string) {
     const min = dto.minMembers ?? 1;
-    const max = dto.maxMembers ?? 8;
+    let max = dto.maxMembers ?? 8;
+    if (dto.eventId) {
+      const event = await this.eventModel.findById(dto.eventId).lean();
+      if (!event || event.type !== 'group') throw new BadRequestException('Choose a valid group competition event');
+      const currentCount = await this.groupModel.countDocuments({ eventId: event._id, isActive: true });
+      if (currentCount >= event.groupCount) throw new BadRequestException(`This event allows a maximum of ${event.groupCount} groups`);
+      max = event.membersPerGroup;
+    }
     if (min > max) throw new BadRequestException('Minimum members cannot exceed maximum members');
 
     return this.groupModel.create({
@@ -462,6 +470,12 @@ export class HousesService {
     if (!isValidObjectId(groupId)) throw new BadRequestException('Invalid group ID');
     const group = await this.groupModel.findById(groupId);
     if (!group || !group.isActive) throw new NotFoundException('Active competition group not found');
+    if (group.eventId) {
+      const event = await this.eventModel.findById(group.eventId).lean();
+      if (!event || !event.applicationsOpen) {
+        throw new BadRequestException('Recommendations are closed for this competition event');
+      }
+    }
 
     let student;
     if (role === UserRole.STUDENT) {
