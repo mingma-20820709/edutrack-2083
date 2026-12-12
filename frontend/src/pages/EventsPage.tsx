@@ -1054,7 +1054,8 @@ export function EventsPage() {
                   )}
                 </>
               )}
-              {recommendationSource === 'class' && !(user?.role === 'teacher' && participantEvent?.type === 'classroom') ? (
+              {recommendationSource === 'class' ? (
+                user?.role === 'teacher' && participantEvent?.type === 'classroom' ? null : (
                 <Select
                   label="Class and section"
                   placeholder="Choose a class section"
@@ -1070,6 +1071,7 @@ export function EventsPage() {
                     void searchStudents(studentSearch, value || undefined, undefined, 'class');
                   }}
                 />
+                )
               ) : (
                 <Select
                   label="House"
