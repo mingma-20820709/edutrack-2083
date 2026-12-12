@@ -112,6 +112,8 @@ interface ScheduleBreakRow {
 
 interface MyTimetableResponse {
   role: string;
+  currentAcademicYearId?: string | { _id: string };
+  message?: string;
   schedules: TimetableSchedule[];
   freePeriods?: TeacherFreePeriod[];
   scheduleBreaks?: ScheduleBreakRow[];
@@ -206,10 +208,11 @@ export function MyTimetablePage() {
   const [freePeriods, setFreePeriods] = useState<TeacherFreePeriod[]>([]);
   const [scheduleBreaks, setScheduleBreaks] = useState<ScheduleBreakRow[]>([]);
   const [loading, setLoading] = useState(true);
+  const [timetableMessage, setTimetableMessage] = useState('');
   const [viewMode, setViewMode] = useState<ViewMode>('today');
   const [selectedDay, setSelectedDay] = useState<TimetableDay>(dayOfToday);
-  const [selectedYearId, setSelectedYearId] = useState('all');
-  const [sessionType, setSessionType] = useState<SessionType | 'all'>('all');
+  const [selectedYearId, setSelectedYearId] = useState('');
+  const [sessionType, setSessionType] = useState<SessionType | 'all'>('regular');
   const [selectedStudentId, setSelectedStudentId] = useState('');
   const [activeSlot, setActiveSlot] = useState<ScheduleSlot | null>(null);
 
@@ -219,6 +222,14 @@ export function MyTimetablePage() {
       .then(({ data }) => {
         if (!active) return;
         setSchedules(data.schedules);
+        setTimetableMessage(data.message || '');
+        const currentYearId = typeof data.currentAcademicYearId === 'string'
+          ? data.currentAcademicYearId
+          : data.currentAcademicYearId?._id || '';
+        const firstScheduleYear = data.schedules[0]
+          ? idOf(data.schedules[0].academicYearId)
+          : '';
+        setSelectedYearId((selected) => selected || currentYearId || firstScheduleYear || 'all');
         setFreePeriods(data.freePeriods || []);
         setScheduleBreaks(data.scheduleBreaks || []);
         const currentStudentId = data.schedules.flatMap((schedule) => schedule.students)
@@ -368,9 +379,9 @@ export function MyTimetablePage() {
   ].sort((a, b) => a.startTime.localeCompare(b.startTime));
 
   const isTeacher = teachingRoles.includes(user?.role || '');
-  const noScheduleMessage = user?.role === 'parent' && !students.length
+  const noScheduleMessage = timetableMessage || (user?.role === 'parent' && !students.length
     ? 'No linked student with a current class was found.'
-    : 'No published timetable is available for these filters.';
+    : 'No published timetable is available for these filters.');
 
   const renderSlot = (slot: ScheduleSlot) => {
     const subject = subjectOf(slot.entry.subjectId);
