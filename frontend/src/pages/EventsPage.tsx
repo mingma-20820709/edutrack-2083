@@ -752,7 +752,7 @@ export function EventsPage() {
                         {canOrganize && (
                           <>
                             {event.type !== 'group' && event.participants.some((person) => person.status === 'registered' && person.type === 'student') && (
-                              <Button size="xs" color="green" variant="light" onClick={async () => {
+                              <Button size="xs" color="green" variant="light" disabled={event.applicationsOpen} onClick={async () => {
                                 try {
                                   const { data } = await api.post<{ selectedCount: number; remainingApplicants: number }>(`/events/${event._id}/select-recommended`);
                                   await load();
@@ -1037,12 +1037,16 @@ export function EventsPage() {
                     { value: 'configure_later', label: 'Choose or create groups later' },
                   ]}
                   value={form.groupSetupMode}
-                  onChange={(value) => value && setForm({
-                    ...form,
-                    groupSetupMode: value as EventForm['groupSetupMode'],
-                    groupIds: [],
-                    newGroupNames: [],
-                  })}
+                  onChange={(value) => {
+                    if (!value) return;
+                    setNewGroupNamesText('');
+                    setForm({
+                      ...form,
+                      groupSetupMode: value as EventForm['groupSetupMode'],
+                      groupIds: [],
+                      newGroupNames: [],
+                    });
+                  }}
                 />
               </Grid.Col>
             )}
