@@ -160,7 +160,7 @@ export class EventsService {
     if (academicYearId) event.academicYearId = new Types.ObjectId(academicYearId);
     if (organizerIds) event.organizerIds = organizerIds.map((oid) => new Types.ObjectId(oid));
 
-    if (event.groupIds?.length && event.groupCount < event.groupIds.length) {
+    if (groupIds === undefined && event.groupIds?.length && event.groupCount < event.groupIds.length) {
       throw new BadRequestException('Maximum group count cannot be lower than the number of groups already assigned');
     }
     if (dto.membersPerGroup !== undefined && event.groupIds?.length) {
@@ -177,6 +177,14 @@ export class EventsService {
       const mode = dto.groupSetupMode ?? event.groupSetupMode ?? 'configure_later';
       const ids = [...new Set(groupIds ?? [])];
       const names = [...new Set((newGroupNames ?? []).map((name) => name.trim()).filter(Boolean))];
+      const retainedGroupIds = mode === 'select_existing' ? new Set(ids) : new Set<string>();
+      const releasedGroupIds = previousGroupIds.filter((id) => !retainedGroupIds.has(id.toString()));
+      if (releasedGroupIds.length) {
+        await this.groupModel.updateMany(
+          { _id: { $in: releasedGroupIds }, eventId: event._id },
+          { $unset: { eventId: 1 } },
+        );
+      }
       if (event.type !== 'group' && (ids.length || names.length || mode !== 'configure_later')) {
         throw new BadRequestException('Competition groups can only be configured for group events');
       }
@@ -204,12 +212,6 @@ export class EventsService {
         })));
         event.groupIds = createdGroups.map((group) => group._id);
       } else {
-        if (previousGroupIds.length) {
-          await this.groupModel.updateMany(
-            { _id: { $in: previousGroupIds }, eventId: event._id },
-            { $unset: { eventId: 1 } },
-          );
-        }
         event.groupIds = [];
       }
       event.groupSetupMode = mode;
