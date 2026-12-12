@@ -181,14 +181,6 @@ export class EventsService {
       const mode = dto.groupSetupMode ?? event.groupSetupMode ?? 'configure_later';
       const ids = [...new Set(groupIds ?? [])];
       const names = [...new Set((newGroupNames ?? []).map((name) => name.trim()).filter(Boolean))];
-      const retainedGroupIds = mode === 'select_existing' ? new Set(ids) : new Set<string>();
-      const releasedGroupIds = previousGroupIds.filter((id) => !retainedGroupIds.has(id.toString()));
-      if (releasedGroupIds.length) {
-        await this.groupModel.updateMany(
-          { _id: { $in: releasedGroupIds }, eventId: event._id },
-          { $unset: { eventId: 1 } },
-        );
-      }
       if (event.type !== 'group' && (ids.length || names.length || mode !== 'configure_later')) {
         throw new BadRequestException('Competition groups can only be configured for group events');
       }
@@ -201,6 +193,14 @@ export class EventsService {
           $or: [{ eventId: { $exists: false } }, { eventId: null }, { eventId: event._id }],
         }).lean();
         if (groups.length !== ids.length) throw new BadRequestException('One or more selected groups are unavailable');
+        const retained = new Set(ids);
+        const released = previousGroupIds.filter((id) => !retained.has(id.toString()));
+        if (released.length) {
+          await this.groupModel.updateMany(
+            { _id: { $in: released }, eventId: event._id },
+            { $unset: { eventId: 1 } },
+          );
+        }
         await this.groupModel.updateMany({ _id: { $in: ids.map((id) => new Types.ObjectId(id)) } }, {
           $set: { eventId: event._id, academicYearId: event.academicYearId, maxMembers: event.membersPerGroup },
         });
@@ -208,6 +208,12 @@ export class EventsService {
       } else if (mode === 'create_new') {
         if (!names.length) throw new BadRequestException('Enter at least one name for the new competition groups');
         if (names.length > event.groupCount) throw new BadRequestException('New group names exceed the configured maximum group count');
+        if (previousGroupIds.length) {
+          await this.groupModel.updateMany(
+            { _id: { $in: previousGroupIds }, eventId: event._id },
+            { $unset: { eventId: 1 } },
+          );
+        }
         const createdGroups = await this.groupModel.insertMany(names.map((name, index) => ({
           name, code: `EVT-${String(event._id).slice(-6)}-${Date.now().toString().slice(-4)}-${index + 1}`,
           eventId: event._id, academicYearId: event.academicYearId, competitionCategory: event.competitionCategory,
@@ -216,6 +222,12 @@ export class EventsService {
         })));
         event.groupIds = createdGroups.map((group) => group._id);
       } else {
+        if (previousGroupIds.length) {
+          await this.groupModel.updateMany(
+            { _id: { $in: previousGroupIds }, eventId: event._id },
+            { $unset: { eventId: 1 } },
+          );
+        }
         event.groupIds = [];
       }
       event.groupSetupMode = mode;
