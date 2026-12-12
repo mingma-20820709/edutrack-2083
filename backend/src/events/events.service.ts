@@ -157,6 +157,7 @@ export class EventsService {
       .populate('participants.studentId', 'firstName middleName lastName admissionNumber profileImage currentClassId')
       .populate('participants.houseId', 'name color')
       .populate('groupIds', 'name code maxMembers applicants captainId')
+      .populate('houseIds', 'name color')
       .populate('groupIds.applicants.studentId', 'firstName middleName lastName admissionNumber profileImage currentClassId')
       .populate('organizerIds', 'displayName username role')
       .sort({ scheduledAt: 1 })
@@ -200,6 +201,9 @@ export class EventsService {
       event.houseIds = uniqueHouseIds.map((id) => new Types.ObjectId(id));
     }
 
+    if (event.houseIds?.length && event.groupCount < event.houseIds.length) {
+      throw new BadRequestException('Maximum group count cannot be lower than the number of selected houses');
+    }
     if (groupIds === undefined && event.groupIds?.length && event.groupCount < event.groupIds.length) {
       throw new BadRequestException('Maximum group count cannot be lower than the number of groups already assigned');
     }
