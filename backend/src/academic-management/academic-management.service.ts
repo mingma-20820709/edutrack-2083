@@ -9,7 +9,7 @@ import { Model, Types } from 'mongoose';
 import { AcademicYear } from '../academic-years/schemas/academic-year.schema.js';
 import { SchoolClass } from '../classes/schemas/class.schema.js';
 import { ParentStudent } from '../parent-students/schemas/parent-student.schema.js';
-import { Student } from '../students/schemas/student.schema.js';
+import { Student, StudentStatus } from '../students/schemas/student.schema.js';
 import { Subject, SubjectType } from '../subjects/schemas/subject.schema.js';
 import { Teacher } from '../teachers/schemas/teacher.schema.js';
 import { TeacherAssignment } from '../teacher-assignments/schemas/teacher-assignment.schema.js';
@@ -844,7 +844,7 @@ export class AcademicManagementService {
       const roster = timetableClassIds.length
         ? await this.studentModel.find({
             currentClassId: { $in: timetableClassIds },
-            status: 'active',
+            status: StudentStatus.ACTIVE,
           }).select('firstName middleName lastName profileImage currentClassId').lean<ScheduleStudent[]>()
         : [];
       const studentsByClass = new Map<string, ScheduleStudent[]>();
