@@ -603,7 +603,12 @@ export class HousesService {
       }
     }
 
-    this.rankAndSelectApplicants(group, dto.runAutoSelect ?? group.autoSelect);
+    const shouldAutoSelect = dto.runAutoSelect ?? group.autoSelect;
+    if (shouldAutoSelect && group.eventId) {
+      const event = await this.eventModel.findById(group.eventId).lean();
+      if (!event || event.applicationsOpen) throw new BadRequestException('Close event recommendations before automatic group selection');
+    }
+    this.rankAndSelectApplicants(group, shouldAutoSelect);
     return group.save();
   }
 
@@ -611,6 +616,10 @@ export class HousesService {
     if (!isValidObjectId(groupId)) throw new BadRequestException('Invalid group ID');
     const group = await this.groupModel.findById(groupId);
     if (!group) throw new NotFoundException('Competition group not found');
+    if (group.eventId) {
+      const event = await this.eventModel.findById(group.eventId).lean();
+      if (!event || event.applicationsOpen) throw new BadRequestException('Close event recommendations before automatic group selection');
+    }
     this.rankAndSelectApplicants(group, true);
     return group.save();
   }
