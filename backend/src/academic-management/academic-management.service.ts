@@ -116,6 +116,7 @@ export interface PopulatedTimetable {
 export interface MyTimetableResponse {
   role: UserRole;
   currentAcademicYearId?: Types.ObjectId;
+  currentAcademicYearName?: string;
   message?: string;
   schedules: Array<PopulatedTimetable & {
     students: Array<{
@@ -804,7 +805,7 @@ export class AcademicManagementService {
     dayOfWeek?: TimetableDay,
   ): Promise<MyTimetableResponse> {
     const userId = this.objectId(userIdValue, 'user');
-    const currentAcademicYear = await this.academicYearModel.findOne({ isCurrent: true }).select('_id').lean();
+    const currentAcademicYear = await this.academicYearModel.findOne({ isCurrent: true }).select('_id name').lean();
     const filter: Record<string, unknown> = { status: TimetableStatus.PUBLISHED };
     if (academicYearId) filter.academicYearId = this.objectId(academicYearId, 'academic year');
     if (sessionType) Object.assign(filter, this.sessionTypeFilter(sessionType));
@@ -817,6 +818,7 @@ export class AcademicManagementService {
           role,
           schedules: [],
           currentAcademicYearId: currentAcademicYear?._id,
+          currentAcademicYearName: currentAcademicYear?.name,
           message: 'No active teacher profile is linked to this login. Ask the school administrator to link or activate your teacher profile.',
         };
       }
@@ -829,10 +831,10 @@ export class AcademicManagementService {
         .populate({ path: 'entries.teacherId', select: 'employeeId userId', populate: { path: 'userId', select: 'displayName username' } })
         .sort({ academicYearId: -1, classId: 1 })
         .lean<PopulatedTimetable[]>();
-      const schedules = timetables.map((timetable) => ({
+      const schedules: MyTimetableResponse['schedules'] = timetables.map((timetable) => ({
         ...timetable,
         entries: timetable.entries.filter((entry) => (
-          entry.teacherId._id.toString() === teacher._id.toString()
+          Boolean(entry.teacherId) && entry.teacherId._id.toString() === teacher._id.toString()
           && (!dayOfWeek || entry.dayOfWeek === dayOfWeek)
         )),
         students: [],
@@ -913,6 +915,7 @@ export class AcademicManagementService {
       return {
         role,
         currentAcademicYearId: currentAcademicYear?._id,
+        currentAcademicYearName: currentAcademicYear?.name,
         message: schedules.length ? undefined : 'No published timetable entries were found for your active teacher profile. Check that your periods are assigned to your teacher profile and the timetable is published.',
         schedules,
         freePeriods,
@@ -956,7 +959,7 @@ export class AcademicManagementService {
       studentsByClass.set(key, [...(studentsByClass.get(key) || []), student]);
     }
     const classIds = [...studentsByClass.keys()].map((id) => new Types.ObjectId(id));
-    if (!classIds.length) return { role, schedules: [], currentAcademicYearId: currentAcademicYear?._id };
+    if (!classIds.length) return { role, schedules: [], currentAcademicYearId: currentAcademicYear?._id, currentAcademicYearName: currentAcademicYear?.name };
 
     filter.classId = { $in: classIds };
     const timetables = await this.timetableModel.find(filter)
@@ -982,6 +985,7 @@ export class AcademicManagementService {
     return {
       role,
       currentAcademicYearId: currentAcademicYear?._id,
+      currentAcademicYearName: currentAcademicYear?.name,
       schedules,
       scheduleBreaks: await this.findScheduleBreaksForTimetables(schedules),
     };
