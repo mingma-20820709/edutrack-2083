@@ -72,6 +72,9 @@ export class EventsService {
       if (existingGroups.length !== requestedGroupIds.length) {
         throw new BadRequestException('One or more groups are inactive, unavailable, or already assigned to another event');
       }
+      if (existingGroups.some((group) => group.applicants.filter((applicant) => applicant.status === 'selected').length > dto.membersPerGroup)) {
+        throw new BadRequestException('Configured members per group is lower than the number of members already selected in an existing group');
+      }
     } else if (requestedGroupIds.length) {
       throw new BadRequestException('Existing group IDs are allowed only when selecting existing groups');
     }
@@ -129,6 +132,7 @@ export class EventsService {
       .populate('participants.recommendedBy', 'displayName username')
       .populate('participants.houseId', 'name color')
       .populate('groupIds', 'name code maxMembers applicants captainId')
+      .populate('groupIds.applicants.studentId', 'firstName middleName lastName admissionNumber profileImage currentClassId')
       .populate('organizerIds', 'displayName username role')
       .sort({ scheduledAt: 1 })
       .lean();
