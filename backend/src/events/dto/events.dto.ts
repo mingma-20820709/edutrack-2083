@@ -71,6 +71,7 @@ export class UpdateEventDto {
   @IsOptional() @IsIn(['select_existing', 'create_new', 'configure_later'])
   groupSetupMode?: 'select_existing' | 'create_new' | 'configure_later';
   @IsOptional() @IsArray() @IsMongoId({ each: true }) groupIds?: string[];
+  @IsOptional() @IsArray() @IsMongoId({ each: true }) houseIds?: string[];
   @IsOptional() @IsArray() @IsString({ each: true }) newGroupNames?: string[];
   @IsOptional() @IsBoolean() applicationsOpen?: boolean;
   @IsOptional() @IsIn(['draft', 'upcoming', 'live', 'completed', 'cancelled']) status?: string;
