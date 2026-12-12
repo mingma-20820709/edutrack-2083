@@ -339,20 +339,30 @@ export function EventsPage() {
     setRecommendationHouseId(null);
     let initialClassId: string | undefined;
 
-    if (user?.role !== 'house_coordinator' && (event.type !== 'house' || user?.role === 'teacher')) {
+    if (user?.role === 'teacher' && event.type === 'classroom') {
+      // Use actual timetable assignments, not classTeacherId: subject teachers
+      // may teach a section without being its class teacher.
+      const eventClassId = event.timetableSlot?.classId;
+      const assignedSlots = teacherSlots.filter((slot) =>
+        !eventClassId || slot.classId === eventClassId,
+      );
+      const uniqueClasses = Array.from(
+        new Map(assignedSlots.map((slot) => [slot.classId, {
+          _id: slot.classId,
+          className: slot.className,
+          section: slot.section,
+          academicYear: slot.academicYearId,
+        }])).values(),
+      );
+      setClasses(uniqueClasses);
+      initialClassId = eventClassId || uniqueClasses[0]?._id;
+      if (initialClassId) setSelectedClassId(initialClassId);
+    } else if (user?.role !== 'house_coordinator' && event.type !== 'house') {
       try {
         const { data } = await api.get<{ data: RosterClass[] }>('/classes', { params: { page: 1, limit: 100, isActive: true } });
-        const availableClasses =
-          user?.role === 'teacher'
-            ? data.data.filter(
-                (schoolClass) =>
-                  (typeof schoolClass.classTeacherId === 'string' ? schoolClass.classTeacherId : schoolClass.classTeacherId?._id) ===
-                  user._id,
-              )
-            : data.data;
-        setClasses(availableClasses);
-        if (availableClasses.length === 1) {
-          initialClassId = availableClasses[0]._id;
+        setClasses(data.data);
+        if (data.data.length === 1) {
+          initialClassId = data.data[0]._id;
           setSelectedClassId(initialClassId);
         }
       } catch (error) {
