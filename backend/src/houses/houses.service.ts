@@ -412,19 +412,22 @@ export class HousesService {
   async createGroup(dto: CreateCompetitionGroupDto, userId: string) {
     const min = dto.minMembers ?? 1;
     let max = dto.maxMembers ?? 8;
+    let eventAcademicYearId: Types.ObjectId | undefined;
     if (dto.eventId) {
       const event = await this.eventModel.findById(dto.eventId).lean();
       if (!event || event.type !== 'group') throw new BadRequestException('Choose a valid group competition event');
       const currentCount = await this.groupModel.countDocuments({ eventId: event._id, isActive: true });
       if (currentCount >= event.groupCount) throw new BadRequestException(`This event allows a maximum of ${event.groupCount} groups`);
       max = event.membersPerGroup;
+      eventAcademicYearId = event.academicYearId;
     }
     if (min > max) throw new BadRequestException('Minimum members cannot exceed maximum members');
 
     return this.groupModel.create({
       ...dto,
+      maxMembers: max,
       eventId: dto.eventId ? new Types.ObjectId(dto.eventId) : undefined,
-      academicYearId: dto.academicYearId ? new Types.ObjectId(dto.academicYearId) : undefined,
+      academicYearId: dto.academicYearId ? new Types.ObjectId(dto.academicYearId) : eventAcademicYearId,
       selectionQuizId: dto.selectionQuizId ? new Types.ObjectId(dto.selectionQuizId) : undefined,
       createdBy: new Types.ObjectId(userId),
       applicants: [],
