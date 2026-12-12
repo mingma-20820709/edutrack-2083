@@ -5,8 +5,8 @@ import { RolesGuard } from '../auth/guards/roles.guard.js';
 import { Roles } from '../auth/decorators/roles.decorator.js';
 import { CurrentUser } from '../auth/decorators/current-user.decorator.js';
 import { UserRole } from '../users/schemas/user.schema.js';
+import { CreateCompetitionGroupDto } from '../houses/dto/houses-groups.dto.js';
 import {
-  CreateCompetitionGroupDto,
   CreateEventDto,
   EventParticipantDto,
   EventParticipantStatusDto,
