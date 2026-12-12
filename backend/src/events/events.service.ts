@@ -164,9 +164,33 @@ export class EventsService {
         throw new BadRequestException('Assign the student to a house before recommending them for a house event');
       }
       if (role === UserRole.TEACHER) {
-        const schoolClass = await this.classModel.findById(student.currentClassId).lean();
-        if (!schoolClass || String(schoolClass.classTeacherId) !== recommendedBy) {
-          throw new BadRequestException('Class teachers can recommend only students from their assigned sections');
+        // Classroom recommendations are tied to the exact timetable slot saved
+        // on the event: class-section + academic year + subject + day + period.
+        // A teacher must not recommend students from another class or period.
+        const slot = event.timetableSlot;
+        if (event.type !== 'classroom' || !slot) {
+          throw new ForbiddenException('Teachers can recommend students only for their assigned classroom period');
+        }
+        if (String(student.currentClassId) !== String(slot.classId)) {
+          throw new ForbiddenException('You can recommend only students from the class-section assigned to this period');
+        }
+        const { schedules } = await this.academicManagement.findMyTimetables(recommendedBy, role);
+        const hasExactAssignment = schedules.some((schedule) => {
+          const classId = typeof schedule.classId === 'string' ? schedule.classId : schedule.classId._id.toString();
+          const yearId = typeof schedule.academicYearId === 'string' ? schedule.academicYearId : schedule.academicYearId._id.toString();
+          return classId === slot.classId
+            && yearId === slot.academicYearId
+            && schedule.sessionType === slot.sessionType
+            && schedule.entries.some((entry) => {
+              const periodId = typeof entry.periodId === 'string' ? entry.periodId : entry.periodId._id.toString();
+              const subjectId = typeof entry.subjectId === 'string' ? entry.subjectId : entry.subjectId._id.toString();
+              return periodId === slot.periodId
+                && subjectId === slot.subjectId
+                && entry.dayOfWeek === slot.dayOfWeek;
+            });
+        });
+        if (!hasExactAssignment) {
+          throw new ForbiddenException('Your timetable assignment for this subject and period could not be verified');
         }
       }
       if (role === UserRole.HOUSE_COORDINATOR) {
