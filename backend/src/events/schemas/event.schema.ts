@@ -125,6 +125,9 @@ export class QuizEvent {
   @Prop({ type: [Types.ObjectId], ref: 'CompetitionGroup', default: [] })
   groupIds: Types.ObjectId[];
 
+  @Prop({ type: [Types.ObjectId], ref: 'House', default: [] })
+  houseIds: Types.ObjectId[];
+
   @Prop({ default: true })
   applicationsOpen: boolean;
 
