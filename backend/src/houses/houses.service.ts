@@ -6,7 +6,7 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
-import { isValidObjectId, Model, Types } from 'mongoose';
+import { HydratedDocument, isValidObjectId, Model, Types } from 'mongoose';
 import { House } from './schemas/house.schema.js';
 import { HouseRecommendation } from './schemas/house-recommendation.schema.js';
 import { CompetitionGroup } from './schemas/competition-group.schema.js';
@@ -415,7 +415,7 @@ export class HousesService {
     const max = dto.maxMembers ?? 8;
     if (min > max) throw new BadRequestException('Minimum members cannot exceed maximum members');
 
-    let event: QuizEvent | null = null;
+    let event: HydratedDocument<QuizEvent> | null = null;
     if (dto.eventId) {
       if (!isValidObjectId(dto.eventId)) throw new BadRequestException('Invalid event ID');
       event = await this.eventModel.findById(dto.eventId);
