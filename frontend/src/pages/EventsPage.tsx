@@ -319,6 +319,23 @@ export function EventsPage() {
     }
   };
 
+  const createGroupForEvent = async (event: QuizEvent) => {
+    const name = window.prompt(`New group name (maximum ${event.groupCount} groups)`);
+    if (!name?.trim()) return;
+    try {
+      await api.post(`/events/${event._id}/groups`, {
+        name: name.trim(),
+        maxMembers: event.membersPerGroup,
+        selectionMethod: 'teacher_selection',
+        autoSelect: false,
+      });
+      await load();
+      notifications.show({ title: 'Competition group created', message: `${name.trim()} is ready for student recommendations.`, color: 'green' });
+    } catch (error) {
+      notifications.show({ title: 'Could not create group', message: errorMessage(error), color: 'red' });
+    }
+  };
+
   const addRound = async (event: QuizEvent) => {
     const name = window.prompt('Round name (for example, Semifinal)');
     if (!name?.trim()) return;
@@ -749,6 +766,11 @@ export function EventsPage() {
                                 }
                               }}>
                                 Auto-select recommended
+                              </Button>
+                            )}
+                            {event.type === 'group' && (
+                              <Button size="xs" variant="light" onClick={() => void createGroupForEvent(event)}>
+                                Add group
                               </Button>
                             )}
                             <Switch
