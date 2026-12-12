@@ -37,6 +37,7 @@ type Participant = {
   houseId?: { _id: string; name: string; color: string } | string;
 };
 type HouseChoice = { _id: string; name: string; color: string; coordinatorId?: string | { _id: string } | null };
+type CompetitionGroupChoice = { _id: string; name: string; code?: string; eventId?: string | null; isActive?: boolean; maxMembers?: number };
 type RosterStudent = {
   _id: string;
   firstName: string;
@@ -84,6 +85,8 @@ type QuizEvent = {
   capacity: number;
   groupCount: number;
   membersPerGroup: number;
+  groupSetupMode?: 'select_existing' | 'create_new' | 'configure_later';
+  groupIds?: string[] | CompetitionGroupChoice[];
   applicationsOpen: boolean;
   organizerIds?: Array<StaffUser | string>;
   participants: Participant[];
@@ -96,6 +99,9 @@ type EventForm = Pick<
   scheduledAt: Date | string | null;
   timetableSlot: TeacherSlot | null;
   organizerIds: string[];
+  groupSetupMode: 'select_existing' | 'create_new' | 'configure_later';
+  groupIds: string[];
+  newGroupNames: string[];
 };
 
 const blank: EventForm = {
@@ -111,6 +117,9 @@ const blank: EventForm = {
   membersPerGroup: 4,
   timetableSlot: null,
   organizerIds: [],
+  groupSetupMode: 'configure_later',
+  groupIds: [],
+  newGroupNames: [],
 };
 
 const eventTypes = [
@@ -150,6 +159,8 @@ export function EventsPage() {
   const [recommendationHouseId, setRecommendationHouseId] = useState<string | null>(null);
   const [students, setStudents] = useState<RosterStudent[]>([]);
   const [houses, setHouses] = useState<HouseChoice[]>([]);
+  const [competitionGroups, setCompetitionGroups] = useState<CompetitionGroupChoice[]>([]);
+  const [newGroupNamesText, setNewGroupNamesText] = useState('');
   const [studentSearch, setStudentSearch] = useState('');
   const [classes, setClasses] = useState<RosterClass[]>([]);
   const [selectedClassId, setSelectedClassId] = useState<string | null>(null);
@@ -160,12 +171,14 @@ export function EventsPage() {
 
   const load = useCallback(async () => {
     try {
-      const [eventsRes, housesRes] = await Promise.all([
+      const [eventsRes, housesRes, groupsRes] = await Promise.all([
         api.get<QuizEvent[]>('/events'),
         api.get<HouseChoice[]>('/houses').catch(() => ({ data: [] as HouseChoice[] })),
+        api.get<CompetitionGroupChoice[]>('/houses/groups').catch(() => ({ data: [] as CompetitionGroupChoice[] })),
       ]);
       setEvents(eventsRes.data);
       setHouses(housesRes.data);
+      setCompetitionGroups(groupsRes.data);
     } catch (error) {
       notifications.show({ title: 'Could not load events', message: errorMessage(error), color: 'red' });
     } finally {
@@ -243,6 +256,12 @@ export function EventsPage() {
     if (!form.scheduledAt) {
       return notifications.show({ title: 'Choose a date', message: 'Set when the event will take place.', color: 'yellow' });
     }
+    if (form.type === 'group' && form.groupSetupMode === 'select_existing' && form.groupIds.length === 0) {
+      return notifications.show({ title: 'Select existing groups', message: 'Choose at least one existing competition group.', color: 'yellow' });
+    }
+    if (form.type === 'group' && form.groupSetupMode === 'create_new' && form.newGroupNames.length === 0) {
+      return notifications.show({ title: 'Enter group names', message: 'Add at least one new competition group name.', color: 'yellow' });
+    }
     if (form.type === 'classroom' && !form.timetableSlot) {
       return notifications.show({
         title: 'Choose a lesson period',
@@ -254,6 +273,8 @@ export function EventsPage() {
     try {
       await api.post('/events', {
         ...form,
+        groupIds: form.type === 'group' && form.groupSetupMode === 'select_existing' ? form.groupIds : undefined,
+        newGroupNames: form.type === 'group' && form.groupSetupMode === 'create_new' ? form.newGroupNames : undefined,
         scheduledAt: new Date(form.scheduledAt).toISOString(),
       });
       setOpened(false);
@@ -436,6 +457,7 @@ export function EventsPage() {
             leftSection={<IconPlus size={17} />}
             onClick={() => {
               setForm({ ...blank, type: user?.role === 'teacher' ? 'classroom' : 'school' });
+              setNewGroupNamesText('');
               setOpened(true);
             }}
           >
@@ -473,6 +495,7 @@ export function EventsPage() {
               <Button
                 onClick={() => {
                   setForm({ ...blank, type: user?.role === 'teacher' ? 'classroom' : 'school' });
+                  setNewGroupNamesText('');
                   setOpened(true);
                 }}
               >
@@ -739,7 +762,7 @@ export function EventsPage() {
                 data={eventTypes}
                 value={form.type}
                 onChange={(value) =>
-                  value && setForm({ ...form, type: value, timetableSlot: value === 'classroom' ? form.timetableSlot : null })
+                  value && setForm({ ...form, type: value, timetableSlot: value === 'classroom' ? form.timetableSlot : null, groupSetupMode: 'configure_later', groupIds: [], newGroupNames: [] })
                 }
               />
             </Grid.Col>
@@ -797,6 +820,59 @@ export function EventsPage() {
                 onChange={(v) => setForm({ ...form, membersPerGroup: Number(v) || 4 })}
               />
             </Grid.Col>
+            {form.type === 'group' && (
+              <Grid.Col span={12}>
+                <Select
+                  label="Competition group setup"
+                  description="Choose existing groups, create groups now, or leave group setup until after the event is created."
+                  data={[
+                    { value: 'select_existing', label: 'Select existing groups now' },
+                    { value: 'create_new', label: 'Create new groups now' },
+                    { value: 'configure_later', label: 'Choose or create groups later' },
+                  ]}
+                  value={form.groupSetupMode}
+                  onChange={(value) => value && setForm({
+                    ...form,
+                    groupSetupMode: value as EventForm['groupSetupMode'],
+                    groupIds: [],
+                    newGroupNames: [],
+                  })}
+                />
+              </Grid.Col>
+            )}
+            {form.type === 'group' && form.groupSetupMode === 'select_existing' && (
+              <Grid.Col span={12}>
+                <MultiSelect
+                  label="Existing competition groups"
+                  placeholder="Choose groups for this event"
+                  searchable
+                  data={competitionGroups.filter((group) => !group.eventId || group.eventId === '').map((group) => ({
+                    value: group._id,
+                    label: group.code ? `${group.name} (${group.code})` : group.name,
+                  }))}
+                  value={form.groupIds}
+                  onChange={(groupIds) => setForm({ ...form, groupIds })}
+                  maxValues={form.groupCount}
+                  nothingFoundMessage="No unassigned competition groups available"
+                />
+                <Text size="xs" c="dimmed" mt={4}>Maximum groups: {form.groupCount}. Maximum members in each group: {form.membersPerGroup}.</Text>
+              </Grid.Col>
+            )}
+            {form.type === 'group' && form.groupSetupMode === 'create_new' && (
+              <Grid.Col span={12}>
+                <TextInput
+                  label="New group names"
+                  placeholder="e.g. Everest, Annapurna, Makalu"
+                  description={`Enter up to ${form.groupCount} names, separated by commas.`}
+                  value={newGroupNamesText}
+                  onChange={(e) => {
+                    const value = e.currentTarget.value;
+                    setNewGroupNamesText(value);
+                    setForm({ ...form, newGroupNames: value.split(',').map((name) => name.trim()).filter(Boolean) });
+                  }}
+                />
+              </Grid.Col>
+            )}
             <Grid.Col span={12}>
               <DateTimePicker
                 label="Scheduled date & time"
