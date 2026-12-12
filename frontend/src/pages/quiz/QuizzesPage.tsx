@@ -110,6 +110,9 @@ export function QuizzesPage() {
   const [participantStudentIds, setParticipantStudentIds] = useState<string[]>([]);
   const [manualParticipantSlotIndex, setManualParticipantSlotIndex] = useState<string | null>(null);
   const [manualParticipantStudentIds, setManualParticipantStudentIds] = useState<string[]>([]);
+  const [participantDayFilter, setParticipantDayFilter] = useState<string | null>(null);
+  const [participantPeriodFilter, setParticipantPeriodFilter] = useState<string | null>(null);
+  const [recommendedStudentIds, setRecommendedStudentIds] = useState<string[]>([]);
   const [participantHouseIds, setParticipantHouseIds] = useState<string[]>([]);
   const [participantGroupIds, setParticipantGroupIds] = useState<string[]>([]);
   const [participantTeamName, setParticipantTeamName] = useState('');
@@ -386,6 +389,9 @@ export function QuizzesPage() {
     setParticipantStudentIds(savedCandidates.map((student) => typeof student === 'string' ? student : student._id));
     setManualParticipantSlotIndex(null);
     setManualParticipantStudentIds([]);
+    setParticipantDayFilter(null);
+    setParticipantPeriodFilter(null);
+    setRecommendedStudentIds([]);
     setParticipantTeamName('');
     setParticipantHouseIds((quiz.houseIds ?? []).map((item) => typeof item === 'string' ? item : item._id));
     setParticipantGroupIds((quiz.groupIds ?? []).map((item) => typeof item === 'string' ? item : item._id));
@@ -737,127 +743,106 @@ export function QuizzesPage() {
           </Text>
           {user?.role === 'teacher' ? (
             <Stack gap="sm">
-              <Text fw={600}>Students by timetable period and class section</Text>
+              <Text fw={600}>Period-wise student selection</Text>
               <Text size="xs" c="dimmed">
-                Select students from the classes assigned to your current-year regular timetable. Repeated periods share the same student selection.
+                Filter your current-year regular timetable by day and period. Students are listed by their class and section. Select directly or mark a student as recommended, then accept or cancel that recommendation.
               </Text>
+              <Group grow align="flex-end">
+                <Select
+                  label="Filter by day"
+                  placeholder="All days"
+                  clearable
+                  searchable
+                  data={[...new Set(teacherSlots.map((slot) => slot.dayOfWeek))].map((day) => ({ value: day, label: day }))}
+                  value={participantDayFilter}
+                  onChange={setParticipantDayFilter}
+                />
+                <Select
+                  label="Filter by period"
+                  placeholder="All periods"
+                  clearable
+                  data={[...new Set(teacherSlots.map((slot) => slot.periodNumber))].sort((a, b) => a - b).map((period) => ({ value: String(period), label: `Period ${period}` }))}
+                  value={participantPeriodFilter}
+                  onChange={setParticipantPeriodFilter}
+                />
+              </Group>
               {teacherSlots
-                .filter((slot) => {
-                  const quizClassId = typeof participantQuiz?.classId === 'object' && participantQuiz.classId
-                    ? participantQuiz.classId._id
-                    : participantQuiz?.classId;
-                  return !quizClassId || slot.classId === quizClassId;
-                })
+                .filter((slot) => (!participantDayFilter || slot.dayOfWeek === participantDayFilter)
+                  && (!participantPeriodFilter || slot.periodNumber === Number(participantPeriodFilter)))
                 .map((slot, index) => {
-                const slotStudents = students.filter((student) => (
-                  typeof student.currentClassId === 'string'
-                    ? student.currentClassId === slot.classId
-                    : student.currentClassId?._id === slot.classId
-                ));
-                return (
-                  <Card key={`${slot.periodId}:${slot.dayOfWeek}:${index}`} withBorder radius="md" padding="sm">
-                    <Group justify="space-between" mb="xs">
-                      <div>
-                        <Text fw={600} size="sm">{slot.dayOfWeek} · Period {slot.periodNumber}</Text>
-                        <Text size="xs" c="dimmed">{slot.startTime}–{slot.endTime} · {slot.subjectName}</Text>
-                      </div>
-                      <Badge variant="light">{slot.className} · {slot.section}</Badge>
-                    </Group>
-                    {slotStudents.length ? (
-                      <Checkbox.Group value={participantStudentIds} onChange={setParticipantStudentIds}>
-                        <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="xs">
-                          {slotStudents.map((student) => (
-                            <Checkbox
-                              key={student._id}
-                              value={student._id}
-                              label={`${student.firstName} ${student.middleName ? student.middleName + ' ' : ''}${student.lastName} · ${student.admissionNumber}`}
-                            />
-                          ))}
-                        </SimpleGrid>
-                      </Checkbox.Group>
-                    ) : (
-                      <Text size="xs" c="dimmed">No active students found in this class section.</Text>
-                    )}
-                  </Card>
-                );
-              })}
+                  const slotStudents = students.filter((student) => (
+                    typeof student.currentClassId === 'string'
+                      ? student.currentClassId === slot.classId
+                      : student.currentClassId?._id === slot.classId
+                  ));
+                  return (
+                    <Card key={`${slot.classId}:${slot.periodId}:${slot.dayOfWeek}:${index}`} withBorder radius="md" padding="sm">
+                      <Group justify="space-between" mb="xs">
+                        <div>
+                          <Text fw={600} size="sm">{slot.dayOfWeek} · Period {slot.periodNumber}</Text>
+                          <Text size="xs" c="dimmed">{slot.startTime}–{slot.endTime} · {slot.subjectName}</Text>
+                        </div>
+                        <Badge variant="light">{slot.className} · {slot.section}</Badge>
+                      </Group>
+                      {slotStudents.length ? (
+                        <Stack gap={6}>
+                          {slotStudents.map((student) => {
+                            const studentName = `${student.firstName} ${student.middleName ? student.middleName + ' ' : ''}${student.lastName}`;
+                            const selected = participantStudentIds.includes(student._id);
+                            const recommended = recommendedStudentIds.includes(student._id);
+                            return (
+                              <Group key={student._id} justify="space-between" wrap="nowrap">
+                                <Checkbox
+                                  checked={selected}
+                                  onChange={(event) => setParticipantStudentIds((current) => event.currentTarget.checked
+                                    ? [...new Set([...current, student._id])]
+                                    : current.filter((id) => id !== student._id))}
+                                  label={`${studentName} · ${student.admissionNumber}`}
+                                  style={{ flex: 1 }}
+                                />
+                                {recommended ? (
+                                  <Group gap={6} wrap="nowrap">
+                                    <Badge color="yellow" variant="light">Recommended</Badge>
+                                    <Button size="xs" color="teal" onClick={() => {
+                                      setParticipantStudentIds((current) => [...new Set([...current, student._id])]);
+                                      setRecommendedStudentIds((current) => current.filter((id) => id !== student._id));
+                                    }}>Select</Button>
+                                    <Button size="xs" variant="default" onClick={() => setRecommendedStudentIds((current) => current.filter((id) => id !== student._id))}>Cancel</Button>
+                                  </Group>
+                                ) : (
+                                  <Button
+                                    size="xs"
+                                    variant="light"
+                                    color={selected ? 'gray' : 'indigo'}
+                                    disabled={selected}
+                                    onClick={() => setRecommendedStudentIds((current) => [...new Set([...current, student._id])])}
+                                  >
+                                    Recommend
+                                  </Button>
+                                )}
+                              </Group>
+                            );
+                          })}
+                        </Stack>
+                      ) : (
+                        <Text size="xs" c="dimmed">No active students found in this class section.</Text>
+                      )}
+                    </Card>
+                  );
+                })}
               {!teacherSlots.length && (
                 <Text c="dimmed" size="sm">No current-year regular timetable periods were found for your teacher account.</Text>
               )}
               <Card withBorder radius="md" padding="sm">
-                <Text fw={600} size="sm">Manual addition · another day, period or class section</Text>
-                <Text size="xs" c="dimmed">
-                  This option is available even when today has no school periods (for example, Saturday). Choose any other day and period from your current-year regular timetable, then add students from that class section.
-                </Text>
-                <Select
-                  mt="sm"
-                  label="Choose day / period / class section"
-                  placeholder="Select another timetable period"
-                  searchable
-                  clearable
-                  data={teacherSlots.map((slot, index) => ({
-                    value: String(index),
-                    label: `${slot.dayOfWeek} · Period ${slot.periodNumber} · ${slot.className} ${slot.section} · ${slot.subjectName} (${slot.startTime}–${slot.endTime})`,
-                  }))}
-                  value={manualParticipantSlotIndex}
-                  onChange={(value) => {
-                    setManualParticipantSlotIndex(value);
-                    setManualParticipantStudentIds([]);
-                  }}
-                />
-                {manualParticipantSlotIndex !== null && teacherSlots[Number(manualParticipantSlotIndex)] && (() => {
-                  const manualSlot = teacherSlots[Number(manualParticipantSlotIndex)];
-                  const manualStudents = students.filter((student) => (
-                    typeof student.currentClassId === 'string'
-                      ? student.currentClassId === manualSlot.classId
-                      : student.currentClassId?._id === manualSlot.classId
-                  ));
-                  return (
-                    <Stack gap="xs" mt="sm">
-                      <Text size="xs" c="dimmed">
-                        {manualSlot.dayOfWeek} · Period {manualSlot.periodNumber} · {manualSlot.className} {manualSlot.section}
-                      </Text>
-                      <MultiSelect
-                        label="Select students from this section"
-                        placeholder="Search student name or admission number"
-                        searchable
-                        clearable
-                        data={manualStudents.map((student) => ({
-                          value: student._id,
-                          label: `${student.firstName} ${student.middleName ? student.middleName + ' ' : ''}${student.lastName} · ${student.admissionNumber}`,
-                        }))}
-                        value={manualParticipantStudentIds}
-                        onChange={setManualParticipantStudentIds}
-                      />
-                      <Group justify="flex-end">
-                        <Button
-                          size="sm"
-                          variant="light"
-                          disabled={!manualParticipantStudentIds.length}
-                          onClick={() => {
-                            setParticipantStudentIds((current) => [...new Set([...current, ...manualParticipantStudentIds])]);
-                            setManualParticipantStudentIds([]);
-                            notifications.show({
-                              title: 'Students added to competition list',
-                              message: 'The selected students have been added. Save the list to keep the changes.',
-                              color: 'green',
-                            });
-                          }}
-                        >
-                          Add selected students
-                        </Button>
-                      </Group>
-                    </Stack>
-                  );
-                })()}
-              </Card>
-              <Card withBorder radius="md" padding="sm">
-                <Text fw={600}>Competition list · {participantStudentIds.length} selected</Text>
+                <Text fw={600}>Competition shortlist · {participantStudentIds.length} selected</Text>
                 <Text size="xs" c="dimmed">
                   {students.filter((student) => participantStudentIds.includes(student._id))
                     .map((student) => `${student.firstName} ${student.middleName ? student.middleName + ' ' : ''}${student.lastName}`)
                     .join(', ') || 'No students selected yet.'}
                 </Text>
+                {recommendedStudentIds.length > 0 && (
+                  <Text size="xs" c="yellow.8" mt="xs">{recommendedStudentIds.length} recommendation(s) awaiting Select or Cancel.</Text>
+                )}
               </Card>
             </Stack>
           ) : participantQuiz?.participationMode === 'individual' ? (
