@@ -108,6 +108,8 @@ export function QuizzesPage() {
   const [questionQuiz, setQuestionQuiz] = useState<Quiz | null>(null);
   const [questionSelectionIds, setQuestionSelectionIds] = useState<string[]>([]);
   const [participantStudentIds, setParticipantStudentIds] = useState<string[]>([]);
+  const [manualParticipantSlotIndex, setManualParticipantSlotIndex] = useState<string | null>(null);
+  const [manualParticipantStudentIds, setManualParticipantStudentIds] = useState<string[]>([]);
   const [participantHouseIds, setParticipantHouseIds] = useState<string[]>([]);
   const [participantGroupIds, setParticipantGroupIds] = useState<string[]>([]);
   const [participantTeamName, setParticipantTeamName] = useState('');
@@ -382,6 +384,8 @@ export function QuizzesPage() {
     setParticipantQuiz(quiz);
     const savedCandidates = (quiz as Quiz & { candidateStudentIds?: Array<string | { _id: string }> }).candidateStudentIds || [];
     setParticipantStudentIds(savedCandidates.map((student) => typeof student === 'string' ? student : student._id));
+    setManualParticipantSlotIndex(null);
+    setManualParticipantStudentIds([]);
     setParticipantTeamName('');
     setParticipantHouseIds((quiz.houseIds ?? []).map((item) => typeof item === 'string' ? item : item._id));
     setParticipantGroupIds((quiz.groupIds ?? []).map((item) => typeof item === 'string' ? item : item._id));
@@ -780,6 +784,73 @@ export function QuizzesPage() {
               {!teacherSlots.length && (
                 <Text c="dimmed" size="sm">No current-year regular timetable periods were found for your teacher account.</Text>
               )}
+              <Card withBorder radius="md" padding="sm">
+                <Text fw={600} size="sm">Manual addition · another day, period or class section</Text>
+                <Text size="xs" c="dimmed">
+                  This option is available even when today has no school periods (for example, Saturday). Choose any other day and period from your current-year regular timetable, then add students from that class section.
+                </Text>
+                <Select
+                  mt="sm"
+                  label="Choose day / period / class section"
+                  placeholder="Select another timetable period"
+                  searchable
+                  clearable
+                  data={teacherSlots.map((slot, index) => ({
+                    value: String(index),
+                    label: `${slot.dayOfWeek} · Period ${slot.periodNumber} · ${slot.className} ${slot.section} · ${slot.subjectName} (${slot.startTime}–${slot.endTime})`,
+                  }))}
+                  value={manualParticipantSlotIndex}
+                  onChange={(value) => {
+                    setManualParticipantSlotIndex(value);
+                    setManualParticipantStudentIds([]);
+                  }}
+                />
+                {manualParticipantSlotIndex !== null && teacherSlots[Number(manualParticipantSlotIndex)] && (() => {
+                  const manualSlot = teacherSlots[Number(manualParticipantSlotIndex)];
+                  const manualStudents = students.filter((student) => (
+                    typeof student.currentClassId === 'string'
+                      ? student.currentClassId === manualSlot.classId
+                      : student.currentClassId?._id === manualSlot.classId
+                  ));
+                  return (
+                    <Stack gap="xs" mt="sm">
+                      <Text size="xs" c="dimmed">
+                        {manualSlot.dayOfWeek} · Period {manualSlot.periodNumber} · {manualSlot.className} {manualSlot.section}
+                      </Text>
+                      <MultiSelect
+                        label="Select students from this section"
+                        placeholder="Search student name or admission number"
+                        searchable
+                        clearable
+                        data={manualStudents.map((student) => ({
+                          value: student._id,
+                          label: `${student.firstName} ${student.middleName ? student.middleName + ' ' : ''}${student.lastName} · ${student.admissionNumber}`,
+                        }))}
+                        value={manualParticipantStudentIds}
+                        onChange={setManualParticipantStudentIds}
+                      />
+                      <Group justify="flex-end">
+                        <Button
+                          size="sm"
+                          variant="light"
+                          disabled={!manualParticipantStudentIds.length}
+                          onClick={() => {
+                            setParticipantStudentIds((current) => [...new Set([...current, ...manualParticipantStudentIds])]);
+                            setManualParticipantStudentIds([]);
+                            notifications.show({
+                              title: 'Students added to competition list',
+                              message: 'The selected students have been added. Save the list to keep the changes.',
+                              color: 'green',
+                            });
+                          }}
+                        >
+                          Add selected students
+                        </Button>
+                      </Group>
+                    </Stack>
+                  );
+                })()}
+              </Card>
               <Card withBorder radius="md" padding="sm">
                 <Text fw={600}>Competition list · {participantStudentIds.length} selected</Text>
                 <Text size="xs" c="dimmed">
