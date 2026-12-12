@@ -10,6 +10,7 @@ import { isValidObjectId, Model, Types } from 'mongoose';
 import { House } from './schemas/house.schema.js';
 import { HouseRecommendation } from './schemas/house-recommendation.schema.js';
 import { CompetitionGroup } from './schemas/competition-group.schema.js';
+import { QuizEvent } from '../events/schemas/event.schema.js';
 import { Student, StudentStatus } from '../students/schemas/student.schema.js';
 import { SchoolClass } from '../classes/schemas/class.schema.js';
 import { ACADEMIC_STAFF_ROLES, User, UserRole } from '../users/schemas/user.schema.js';
