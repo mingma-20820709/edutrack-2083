@@ -7,6 +7,7 @@ import { AcademicManagementService } from '../academic-management/academic-manag
 import { Student } from '../students/schemas/student.schema.js';
 import { SchoolClass } from '../classes/schemas/class.schema.js';
 import { House } from '../houses/schemas/house.schema.js';
+import { CompetitionGroup } from '../houses/schemas/competition-group.schema.js';
 import {
   CreateEventDto,
   EventParticipantDto,
@@ -24,6 +25,7 @@ export class EventsService {
     @InjectModel(Student.name) private readonly studentModel: Model<Student>,
     @InjectModel(SchoolClass.name) private readonly classModel: Model<SchoolClass>,
     @InjectModel(House.name) private readonly houseModel: Model<House>,
+    @InjectModel(CompetitionGroup.name) private readonly groupModel: Model<CompetitionGroup>,
     private readonly academicManagement: AcademicManagementService,
   ) {}
 
@@ -52,12 +54,42 @@ export class EventsService {
       }
     }
 
+    const groupSetupMode = dto.groupSetupMode ?? 'configure_later';
+    const requestedGroupIds = [...new Set(dto.groupIds ?? [])];
+    const newGroupNames = [...new Set((dto.newGroupNames ?? []).map((name) => name.trim()).filter(Boolean))];
+
+    if (dto.type !== 'group' && (requestedGroupIds.length || newGroupNames.length || groupSetupMode !== 'configure_later')) {
+      throw new BadRequestException('Competition groups can only be configured for group events');
+    }
+    if (groupSetupMode === 'select_existing') {
+      if (!requestedGroupIds.length) throw new BadRequestException('Select at least one existing competition group');
+      if (requestedGroupIds.length > dto.groupCount) throw new BadRequestException('Selected groups exceed the configured maximum group count');
+      const existingGroups = await this.groupModel.find({
+        _id: { $in: requestedGroupIds.map((id) => new Types.ObjectId(id)) },
+        isActive: true,
+        $or: [{ eventId: { $exists: false } }, { eventId: null }],
+      }).lean();
+      if (existingGroups.length !== requestedGroupIds.length) {
+        throw new BadRequestException('One or more groups are inactive, unavailable, or already assigned to another event');
+      }
+    } else if (requestedGroupIds.length) {
+      throw new BadRequestException('Existing group IDs are allowed only when selecting existing groups');
+    }
+    if (groupSetupMode === 'create_new') {
+      if (!newGroupNames.length) throw new BadRequestException('Enter at least one name for the new competition groups');
+      if (newGroupNames.length > dto.groupCount) throw new BadRequestException('New group names exceed the configured maximum group count');
+    } else if (newGroupNames.length) {
+      throw new BadRequestException('New group names are allowed only when create new groups is selected');
+    }
+
     const organizerIds = Array.from(
       new Set([...(dto.organizerIds ?? []), userId]),
     ).map((id) => new Types.ObjectId(id));
 
-    return this.eventModel.create({
+    const event = await this.eventModel.create({
       ...dto,
+      groupSetupMode,
+      groupIds: [],
       academicYearId: dto.academicYearId ? new Types.ObjectId(dto.academicYearId) : undefined,
       createdBy: new Types.ObjectId(userId),
       organizerIds,
@@ -65,6 +97,30 @@ export class EventsService {
       status: 'upcoming',
       rounds: [{ name: 'Preliminary', status: 'scheduled' }],
     });
+
+    if (groupSetupMode === 'select_existing') {
+      await this.groupModel.updateMany(
+        { _id: { $in: requestedGroupIds.map((id) => new Types.ObjectId(id)) } },
+        { $set: { eventId: event._id, academicYearId: event.academicYearId, maxMembers: event.membersPerGroup } },
+      );
+      event.groupIds = requestedGroupIds.map((id) => new Types.ObjectId(id));
+    } else if (groupSetupMode === 'create_new') {
+      const createdGroups = await this.groupModel.insertMany(newGroupNames.map((name, index) => ({
+        name,
+        code: `EVT-${String(event._id).slice(-6)}-${index + 1}`,
+        eventId: event._id,
+        academicYearId: event.academicYearId,
+        competitionCategory: event.competitionCategory,
+        minMembers: 1,
+        maxMembers: event.membersPerGroup,
+        selectionMethod: 'teacher_selection',
+        autoSelect: false,
+        createdBy: new Types.ObjectId(userId),
+        applicants: [],
+      })));
+      event.groupIds = createdGroups.map((group) => group._id);
+    }
+    return event.save();
   }
 
   async findAll() {
@@ -97,11 +153,47 @@ export class EventsService {
     if ((dto.type ?? event.type) === 'house' && (dto.groupCount ?? event.groupCount) > 4) {
       throw new BadRequestException('A house event can include at most the four school houses');
     }
-    const { organizerIds, academicYearId, scheduledAt, ...rest } = dto;
+    const { organizerIds, academicYearId, scheduledAt, groupIds, newGroupNames, ...rest } = dto;
     Object.assign(event, rest);
     if (scheduledAt) event.scheduledAt = new Date(scheduledAt);
     if (academicYearId) event.academicYearId = new Types.ObjectId(academicYearId);
     if (organizerIds) event.organizerIds = organizerIds.map((oid) => new Types.ObjectId(oid));
+
+    if (groupIds !== undefined || newGroupNames !== undefined || dto.groupSetupMode !== undefined) {
+      const mode = dto.groupSetupMode ?? event.groupSetupMode ?? 'configure_later';
+      const ids = [...new Set(groupIds ?? [])];
+      const names = [...new Set((newGroupNames ?? []).map((name) => name.trim()).filter(Boolean))];
+      if (event.type !== 'group' && (ids.length || names.length || mode !== 'configure_later')) {
+        throw new BadRequestException('Competition groups can only be configured for group events');
+      }
+      if (mode === 'select_existing') {
+        if (!ids.length) throw new BadRequestException('Select at least one existing competition group');
+        if (ids.length > event.groupCount) throw new BadRequestException('Selected groups exceed the configured maximum group count');
+        const groups = await this.groupModel.find({
+          _id: { $in: ids.map((id) => new Types.ObjectId(id)) },
+          isActive: true,
+          $or: [{ eventId: { $exists: false } }, { eventId: null }, { eventId: event._id }],
+        }).lean();
+        if (groups.length !== ids.length) throw new BadRequestException('One or more selected groups are unavailable');
+        await this.groupModel.updateMany({ _id: { $in: ids.map((id) => new Types.ObjectId(id)) } }, {
+          $set: { eventId: event._id, academicYearId: event.academicYearId, maxMembers: event.membersPerGroup },
+        });
+        event.groupIds = ids.map((id) => new Types.ObjectId(id));
+      } else if (mode === 'create_new') {
+        if (!names.length) throw new BadRequestException('Enter at least one name for the new competition groups');
+        if (names.length > event.groupCount) throw new BadRequestException('New group names exceed the configured maximum group count');
+        const createdGroups = await this.groupModel.insertMany(names.map((name, index) => ({
+          name, code: `EVT-${String(event._id).slice(-6)}-${Date.now().toString().slice(-4)}-${index + 1}`,
+          eventId: event._id, academicYearId: event.academicYearId, competitionCategory: event.competitionCategory,
+          minMembers: 1, maxMembers: event.membersPerGroup, selectionMethod: 'teacher_selection',
+          autoSelect: false, createdBy: new Types.ObjectId(userId), applicants: [],
+        })));
+        event.groupIds = createdGroups.map((group) => group._id);
+      } else {
+        event.groupIds = [];
+      }
+      event.groupSetupMode = mode;
+    }
     return event.save();
   }
 
