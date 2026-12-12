@@ -766,7 +766,14 @@ export function EventsPage() {
                 data={eventTypes}
                 value={form.type}
                 onChange={(value) =>
-                  value && setForm({ ...form, type: value, timetableSlot: value === 'classroom' ? form.timetableSlot : null })
+                  value && setForm({
+                    ...form,
+                    type: value,
+                    timetableSlot: value === 'classroom' ? form.timetableSlot : null,
+                    houseIds: value === 'house' ? form.houseIds : [],
+                    groupIds: value === 'group' ? form.groupIds : [],
+                    configureGroupsLater: value === 'group' ? form.configureGroupsLater : false,
+                  })
                 }
               />
             </Grid.Col>
