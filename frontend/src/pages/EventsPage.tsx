@@ -105,6 +105,7 @@ type QuizEvent = {
   membersPerGroup: number;
   groupSetupMode?: 'select_existing' | 'create_new' | 'configure_later';
   groupIds?: string[] | CompetitionGroupChoice[];
+  houseIds?: string[] | HouseChoice[];
   applicationsOpen: boolean;
   organizerIds?: Array<StaffUser | string>;
   participants: Participant[];
@@ -651,6 +652,13 @@ export function EventsPage() {
                     <Text c="dimmed" size="sm">
                       {event.groupCount} groups · up to {event.membersPerGroup} members each
                     </Text>
+                    {event.type === 'house' && event.houseIds?.length ? (
+                      <Text size="sm" c="dimmed">
+                        Selected houses: {event.houseIds.map((house) => typeof house === 'string'
+                          ? houses.find((item) => item._id === house)?.name || house
+                          : house.name).join(', ')}
+                      </Text>
+                    ) : null}
                     {event.description && <Text size="sm" mt="xs">{event.description}</Text>}
                   </Grid.Col>
                   <Grid.Col span={{ base: 12, md: 5 }}>
