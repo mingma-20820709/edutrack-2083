@@ -108,8 +108,6 @@ export function QuizzesPage() {
   const [questionQuiz, setQuestionQuiz] = useState<Quiz | null>(null);
   const [questionSelectionIds, setQuestionSelectionIds] = useState<string[]>([]);
   const [participantStudentIds, setParticipantStudentIds] = useState<string[]>([]);
-  const [manualParticipantSlotIndex, setManualParticipantSlotIndex] = useState<string | null>(null);
-  const [manualParticipantStudentIds, setManualParticipantStudentIds] = useState<string[]>([]);
   const [participantDayFilter, setParticipantDayFilter] = useState<string | null>(null);
   const [participantPeriodFilter, setParticipantPeriodFilter] = useState<string | null>(null);
   const [recommendedStudentIds, setRecommendedStudentIds] = useState<string[]>([]);
