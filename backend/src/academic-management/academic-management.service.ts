@@ -845,7 +845,7 @@ export class AcademicManagementService {
         ? await this.studentModel.find({
             currentClassId: { $in: timetableClassIds },
             status: StudentStatus.ACTIVE,
-          }).select('firstName middleName lastName profileImage currentClassId').lean<ScheduleStudent[]>()
+          } as any).select('firstName middleName lastName profileImage currentClassId').lean<ScheduleStudent[]>()
         : [];
       const studentsByClass = new Map<string, ScheduleStudent[]>();
       for (const student of roster) {
