@@ -10,6 +10,7 @@ import { Student } from '../students/schemas/student.schema.js';
 import { SchoolClass } from '../classes/schemas/class.schema.js';
 import { House } from '../houses/schemas/house.schema.js';
 import { CompetitionGroup } from '../houses/schemas/competition-group.schema.js';
+import { CreateCompetitionGroupDto } from '../houses/dto/houses-groups.dto.js';
 import {
   CreateEventDto,
   EventParticipantDto,
@@ -240,6 +241,37 @@ export class EventsService {
       event.groupSetupMode = mode;
     }
     return event.save();
+  }
+
+  async createGroupForEvent(id: string, dto: CreateCompetitionGroupDto, userId: string, role: UserRole) {
+    const event = await this.find(id);
+    this.assertCanManageEvent(event, userId, role);
+    if (event.type !== 'group') throw new BadRequestException('Competition groups can only be added to group events');
+    const currentCount = await this.groupModel.countDocuments({ eventId: event._id, isActive: true });
+    if (currentCount >= event.groupCount) throw new BadRequestException(`This event allows a maximum of ${event.groupCount} groups`);
+
+    const group = await this.groupModel.create({
+      name: dto.name.trim(),
+      code: dto.code?.trim().toUpperCase(),
+      description: dto.description?.trim(),
+      color: dto.color,
+      eventId: event._id,
+      academicYearId: event.academicYearId,
+      competitionCategory: event.competitionCategory,
+      minMembers: dto.minMembers ?? 1,
+      maxMembers: event.membersPerGroup,
+      selectionMethod: dto.selectionMethod ?? 'teacher_selection',
+      tieBreakerRule: dto.tieBreakerRule ?? 'earliest_submission',
+      minQualifyingMarks: dto.minQualifyingMarks ?? 0,
+      autoSelect: dto.autoSelect ?? false,
+      selectionQuizId: dto.selectionQuizId ? new Types.ObjectId(dto.selectionQuizId) : undefined,
+      createdBy: new Types.ObjectId(userId),
+      applicants: [],
+    });
+    event.groupIds = [...(event.groupIds ?? []), group._id];
+    event.groupSetupMode = 'create_new';
+    await event.save();
+    return group;
   }
 
   async addRound(id: string, dto: EventRoundDto, userId?: string, role?: UserRole) {
