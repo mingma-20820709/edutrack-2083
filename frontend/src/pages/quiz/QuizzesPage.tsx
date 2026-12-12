@@ -207,6 +207,7 @@ export function QuizzesPage() {
 
       if (user?.role === 'teacher') {
         type TT = {
+          currentAcademicYearId?: string | { _id: string };
           schedules: Array<{
             classId: { _id: string; className: string; section: string } | string;
             academicYearId: { _id: string } | string;
@@ -220,9 +221,18 @@ export function QuizzesPage() {
         };
         api
           .get<TT>('/academic-management/my-timetable')
-          .then(({ data }) =>
+          .then(({ data }) => {
+            const currentYearId = typeof data.currentAcademicYearId === 'string'
+              ? data.currentAcademicYearId
+              : data.currentAcademicYearId?._id;
+            const currentRegularSchedules = data.schedules.filter((schedule) => {
+              const yearId = typeof schedule.academicYearId === 'string'
+                ? schedule.academicYearId
+                : schedule.academicYearId._id;
+              return schedule.sessionType === 'regular' && (!currentYearId || yearId === currentYearId);
+            });
             setTeacherSlots(
-              data.schedules.flatMap((schedule) => {
+              currentRegularSchedules.flatMap((schedule) => {
                 const cRef = schedule.classId;
                 const yRef = schedule.academicYearId;
                 if (typeof cRef === 'string' || typeof yRef === 'string') return [];
@@ -248,8 +258,8 @@ export function QuizzesPage() {
                   ];
                 });
               }),
-            ),
-          )
+            );
+          })
           .catch(() => {});
       }
     } catch {
@@ -350,7 +360,8 @@ export function QuizzesPage() {
 
   const openParticipants = (quiz: Quiz) => {
     setParticipantQuiz(quiz);
-    setParticipantStudentIds([]);
+    const savedCandidates = (quiz as Quiz & { candidateStudentIds?: Array<string | { _id: string }> }).candidateStudentIds || [];
+    setParticipantStudentIds(savedCandidates.map((student) => typeof student === 'string' ? student : student._id));
     setParticipantTeamName('');
     setParticipantHouseIds((quiz.houseIds ?? []).map((item) => typeof item === 'string' ? item : item._id));
     setParticipantGroupIds((quiz.groupIds ?? []).map((item) => typeof item === 'string' ? item : item._id));
@@ -383,33 +394,42 @@ export function QuizzesPage() {
   const saveParticipants = async () => {
     if (!participantQuiz) return;
     try {
-      if (participantQuiz.participationMode === 'individual') {
-        if (!participantStudentIds.length) {
-          return notifications.show({ title: 'Select students', message: 'Choose at least one student to register.', color: 'yellow' });
-        }
-        await Promise.all(participantStudentIds.map((studentId) =>
-          api.post(`/quiz/quizzes/${participantQuiz._id}/join`, { participantType: 'student', studentId }),
-        ));
-      } else if (participantQuiz.participationMode === 'house') {
+      if (user?.role === 'teacher' && !participantStudentIds.length) {
+        return notifications.show({
+          title: 'Select students',
+          message: 'Choose students for the competition list. You can assign them to houses or groups later.',
+          color: 'yellow',
+        });
+      }
+      const payload: Record<string, unknown> = {
+        candidateStudentIds: participantStudentIds,
+      };
+      if (participantQuiz.participationMode === 'house') {
         if (!participantHouseIds.length) {
-          return notifications.show({ title: 'Select houses', message: 'Choose at least one house.', color: 'yellow' });
+          return notifications.show({ title: 'Select houses', message: 'Choose at least one participating house.', color: 'yellow' });
         }
-        await api.patch(`/quiz/quizzes/${participantQuiz._id}`, { houseIds: participantHouseIds });
+        payload.houseIds = participantHouseIds;
       } else if (participantQuiz.participationMode === 'group') {
         if (!participantGroupIds.length) {
           return notifications.show({ title: 'Select groups', message: 'Choose at least one competition group.', color: 'yellow' });
         }
-        await api.patch(`/quiz/quizzes/${participantQuiz._id}`, { groupIds: participantGroupIds });
-      } else if (participantQuiz.participationMode === 'team') {
-        if (!participantTeamName.trim()) {
-          return notifications.show({ title: 'Team name required', message: 'Enter a name for the team.', color: 'yellow' });
-        }
+        payload.groupIds = participantGroupIds;
+      } else if (participantQuiz.participationMode === 'team' && !participantTeamName.trim()) {
+        return notifications.show({ title: 'Team name required', message: 'Enter a name for the team.', color: 'yellow' });
+      }
+
+      await api.patch(`/quiz/quizzes/${participantQuiz._id}`, payload);
+      if (participantQuiz.participationMode === 'team') {
         await api.post(`/quiz/quizzes/${participantQuiz._id}/join`, {
           participantType: 'team',
           participantName: participantTeamName.trim(),
         });
       }
-      notifications.show({ title: 'Participants updated', message: 'The quiz participant list has been saved.', color: 'green' });
+      notifications.show({
+        title: 'Competition list saved',
+        message: 'Selected students are shortlisted. Assign them to houses or groups separately when ready.',
+        color: 'green',
+      });
       setParticipantQuiz(null);
       await load();
     } catch (error) {
@@ -691,9 +711,60 @@ export function QuizzesPage() {
           <Text size="sm" c="dimmed">
             {participantQuiz?.title} · {participantQuiz?.participationMode}
           </Text>
-          {participantQuiz?.participationMode === 'individual' && (
+          {user?.role === 'teacher' ? (
+            <Stack gap="sm">
+              <Text fw={600}>Students by timetable period and class section</Text>
+              <Text size="xs" c="dimmed">
+                Select students from the classes assigned to your current-year regular timetable. Repeated periods share the same student selection.
+              </Text>
+              {teacherSlots.map((slot, index) => {
+                const slotStudents = students.filter((student) => (
+                  typeof student.currentClassId === 'string'
+                    ? student.currentClassId === slot.classId
+                    : student.currentClassId?._id === slot.classId
+                ));
+                return (
+                  <Card key={`${slot.periodId}:${slot.dayOfWeek}:${index}`} withBorder radius="md" padding="sm">
+                    <Group justify="space-between" mb="xs">
+                      <div>
+                        <Text fw={600} size="sm">{slot.dayOfWeek} · Period {slot.periodNumber}</Text>
+                        <Text size="xs" c="dimmed">{slot.startTime}–{slot.endTime} · {slot.subjectName}</Text>
+                      </div>
+                      <Badge variant="light">{slot.className} · {slot.section}</Badge>
+                    </Group>
+                    {slotStudents.length ? (
+                      <Checkbox.Group value={participantStudentIds} onChange={setParticipantStudentIds}>
+                        <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="xs">
+                          {slotStudents.map((student) => (
+                            <Checkbox
+                              key={student._id}
+                              value={student._id}
+                              label={`${student.firstName} ${student.middleName ? student.middleName + ' ' : ''}${student.lastName} · ${student.admissionNumber}`}
+                            />
+                          ))}
+                        </SimpleGrid>
+                      </Checkbox.Group>
+                    ) : (
+                      <Text size="xs" c="dimmed">No active students found in this class section.</Text>
+                    )}
+                  </Card>
+                );
+              })}
+              {!teacherSlots.length && (
+                <Text c="dimmed" size="sm">No current-year regular timetable periods were found for your teacher account.</Text>
+              )}
+              <Card withBorder radius="md" padding="sm">
+                <Text fw={600}>Competition list · {participantStudentIds.length} selected</Text>
+                <Text size="xs" c="dimmed">
+                  {students.filter((student) => participantStudentIds.includes(student._id))
+                    .map((student) => `${student.firstName} ${student.middleName ? student.middleName + ' ' : ''}${student.lastName}`)
+                    .join(', ') || 'No students selected yet.'}
+                </Text>
+              </Card>
+            </Stack>
+          ) : participantQuiz?.participationMode === 'individual' ? (
             <MultiSelect
-              label="Add students"
+              label="Add students to competition list"
               placeholder="Search by student name or admission number"
               searchable
               clearable
@@ -714,7 +785,7 @@ export function QuizzesPage() {
               value={participantStudentIds}
               onChange={setParticipantStudentIds}
             />
-          )}
+          ) : null}
           {participantQuiz?.participationMode === 'house' && (
             <MultiSelect
               label="Participating houses"
