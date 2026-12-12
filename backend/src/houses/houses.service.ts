@@ -477,6 +477,14 @@ export class HousesService {
     }
     if (!student) throw new BadRequestException('Choose an active student');
 
+    if (role === UserRole.TEACHER) {
+      if (!student.currentClassId) throw new BadRequestException('Student is not assigned to a class section');
+      const schoolClass = await this.classModel.findById(student.currentClassId).lean();
+      if (!schoolClass || String(schoolClass.classTeacherId || '') !== userId) {
+        throw new ForbiddenException('Teachers can recommend only students from their assigned class sections');
+      }
+    }
+
     if (group.applicants.some((a) => String(a.studentId) === String(student._id))) {
       throw new ConflictException('Student has already applied to this group');
     }
