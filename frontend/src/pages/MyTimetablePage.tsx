@@ -422,6 +422,12 @@ export function MyTimetablePage() {
         <Badge size="lg" variant="light" color="teal">Read only</Badge>
       </div>
 
+      {timetableMessage && (
+        <Alert color="yellow" title="Timetable needs attention">
+          {timetableMessage}
+        </Alert>
+      )}
+
       <Card className="student-filter-panel" padding="lg" radius="lg" withBorder mb="lg">
         <SimpleGrid cols={{ base: 1, sm: 2, lg: user?.role === 'parent' ? 4 : 3 }} spacing="md">
           <Select
