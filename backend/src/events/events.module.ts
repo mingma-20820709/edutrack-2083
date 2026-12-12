@@ -7,9 +7,10 @@ import { AcademicManagementModule } from '../academic-management/academic-manage
 import { Student, StudentSchema } from '../students/schemas/student.schema.js';
 import { SchoolClass, SchoolClassSchema } from '../classes/schemas/class.schema.js';
 import { House, HouseSchema } from '../houses/schemas/house.schema.js';
+import { CompetitionGroup, CompetitionGroupSchema } from '../houses/schemas/competition-group.schema.js';
 
 @Module({
-  imports: [MongooseModule.forFeature([{ name: QuizEvent.name, schema: QuizEventSchema }, { name: Student.name, schema: StudentSchema }, { name: SchoolClass.name, schema: SchoolClassSchema }, { name: House.name, schema: HouseSchema }]), AcademicManagementModule],
+  imports: [MongooseModule.forFeature([{ name: QuizEvent.name, schema: QuizEventSchema }, { name: Student.name, schema: StudentSchema }, { name: SchoolClass.name, schema: SchoolClassSchema }, { name: House.name, schema: HouseSchema }, { name: CompetitionGroup.name, schema: CompetitionGroupSchema }]), AcademicManagementModule],
   controllers: [EventsController],
   providers: [EventsService],
 })
