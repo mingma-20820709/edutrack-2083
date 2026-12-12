@@ -777,23 +777,30 @@ export function QuizzesPage() {
                   onChange={setParticipantPeriodFilter}
                 />
               </Group>
+              <Text size="xs" fw={600}>Matching timetable periods and class sections</Text>
               {teacherSlots
                 .filter((slot) => (!participantDayFilter || slot.dayOfWeek === participantDayFilter)
                   && (!participantPeriodFilter || slot.periodNumber === Number(participantPeriodFilter)))
                 .map((slot, index) => {
-                  const slotStudents = students.filter((student) => (
-                    typeof student.currentClassId === 'string'
-                      ? student.currentClassId === slot.classId
-                      : student.currentClassId?._id === slot.classId
-                  ));
+                  // Compare both populated and unpopulated Mongoose references consistently.
+                  const slotStudents = students.filter((student) => {
+                    const currentClassId = typeof student.currentClassId === 'object' && student.currentClassId
+                      ? student.currentClassId._id
+                      : student.currentClassId;
+                    return String(currentClassId || '') === String(slot.classId);
+                  });
                   return (
                     <Card key={`${slot.classId}:${slot.periodId}:${slot.dayOfWeek}:${index}`} withBorder radius="md" padding="sm">
                       <Group justify="space-between" mb="xs">
                         <div>
-                          <Text fw={600} size="sm">{slot.dayOfWeek} · Period {slot.periodNumber}</Text>
-                          <Text size="xs" c="dimmed">{slot.startTime}–{slot.endTime} · {slot.subjectName}</Text>
+                          <Text fw={700} size="sm">{slot.dayOfWeek} · Period {slot.periodNumber}</Text>
+                          <Text size="sm" fw={600}>Subject: {slot.subjectName}</Text>
+                          <Text size="xs" c="dimmed">{slot.startTime}–{slot.endTime}</Text>
                         </div>
-                        <Badge variant="light">{slot.className} · {slot.section}</Badge>
+                        <Stack gap={2} align="flex-end">
+                          <Badge variant="filled" color="blue">Class: {slot.className}</Badge>
+                          <Badge variant="light" color="cyan">Section: {slot.section}</Badge>
+                        </Stack>
                       </Group>
                       {slotStudents.length ? (
                         <Stack gap={6}>
@@ -844,8 +851,14 @@ export function QuizzesPage() {
                     </Card>
                   );
                 })}
+              {teacherSlots.length > 0 && teacherSlots.filter((slot) =>
+                (!participantDayFilter || slot.dayOfWeek === participantDayFilter)
+                && (!participantPeriodFilter || slot.periodNumber === Number(participantPeriodFilter))
+              ).length === 0 && (
+                <Text c="dimmed" size="sm">No class section is assigned for this day and period in your current-year regular timetable.</Text>
+              )}
               {!teacherSlots.length && (
-                <Text c="dimmed" size="sm">No current-year regular timetable periods were found for your teacher account.</Text>
+                <Text c="dimmed" size="sm">No current-year regular timetable periods were found for your teacher account. Ask the administrator to check the published timetable, teacher assignment, and current academic year.</Text>
               )}
               <Card withBorder radius="md" padding="sm">
                 <Text fw={600}>Competition shortlist · {participantStudentIds.length} selected</Text>
