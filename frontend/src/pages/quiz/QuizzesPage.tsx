@@ -717,7 +717,14 @@ export function QuizzesPage() {
               <Text size="xs" c="dimmed">
                 Select students from the classes assigned to your current-year regular timetable. Repeated periods share the same student selection.
               </Text>
-              {teacherSlots.map((slot, index) => {
+              {teacherSlots
+                .filter((slot) => {
+                  const quizClassId = typeof participantQuiz?.classId === 'object' && participantQuiz.classId
+                    ? participantQuiz.classId._id
+                    : participantQuiz?.classId;
+                  return !quizClassId || slot.classId === quizClassId;
+                })
+                .map((slot, index) => {
                 const slotStudents = students.filter((student) => (
                   typeof student.currentClassId === 'string'
                     ? student.currentClassId === slot.classId
