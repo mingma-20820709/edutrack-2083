@@ -155,6 +155,10 @@ export class Quiz {
   @Prop({ type: [Types.ObjectId], ref: 'CompetitionGroup', default: [] })
   groupIds: Types.ObjectId[];
 
+  // Students shortlisted for this competition before the teacher assigns them to houses or groups.
+  @Prop({ type: [Types.ObjectId], ref: 'Student', default: [] })
+  candidateStudentIds: Types.ObjectId[];
+
   @Prop({ type: [Types.ObjectId], ref: 'User', default: [] })
   organizerIds: Types.ObjectId[];
 
