@@ -116,6 +116,12 @@ export class QuizEvent {
   @Prop({ required: true, min: 1, max: 30, default: 4 })
   membersPerGroup: number;
 
+  @Prop({ type: String, enum: ['select_existing', 'create_new', 'configure_later'], default: 'configure_later' })
+  groupSetupMode: 'select_existing' | 'create_new' | 'configure_later';
+
+  @Prop({ type: [Types.ObjectId], ref: 'CompetitionGroup', default: [] })
+  groupIds: Types.ObjectId[];
+
   @Prop({ default: true })
   applicationsOpen: boolean;
 
