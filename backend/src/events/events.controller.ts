@@ -113,7 +113,6 @@ export class EventsController {
   }
 
   @Roles(...organizers)
-  @Roles(...organizers)
   @Post(':id/select-recommended')
   selectRecommendedParticipants(
     @Param('id') id: string,
@@ -123,6 +122,7 @@ export class EventsController {
     return this.events.selectRecommendedParticipants(id, userId, role);
   }
 
+  @Roles(...organizers)
   @Post(':id/randomize-groups')
   randomizeGroups(
     @Param('id') id: string,
