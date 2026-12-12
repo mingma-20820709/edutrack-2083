@@ -421,8 +421,8 @@ export class HousesService {
       if (!event || event.type !== 'group') {
         throw new BadRequestException('Choose an existing group competition event');
       }
-      const linkedGroupIds = (event.groupIds ?? []).map((id) => String(id));
-      if (linkedGroupIds.length >= event.groupCount) {
+      const linkedGroupCount = await this.groupModel.countDocuments({ eventId: event._id });
+      if (linkedGroupCount >= event.groupCount) {
         throw new BadRequestException('The event has reached its maximum number of groups');
       }
       if (max > event.membersPerGroup) {
