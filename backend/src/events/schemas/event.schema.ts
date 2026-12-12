@@ -116,6 +116,15 @@ export class QuizEvent {
   @Prop({ required: true, min: 1, max: 30, default: 4 })
   membersPerGroup: number;
 
+  @Prop({ type: [Types.ObjectId], ref: 'House', default: [] })
+  houseIds: Types.ObjectId[];
+
+  @Prop({ type: [Types.ObjectId], ref: 'CompetitionGroup', default: [] })
+  groupIds: Types.ObjectId[];
+
+  @Prop({ type: Boolean, default: false })
+  configureGroupsLater: boolean;
+
   @Prop({ default: true })
   applicationsOpen: boolean;
 
