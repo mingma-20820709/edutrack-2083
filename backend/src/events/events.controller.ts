@@ -6,6 +6,7 @@ import { Roles } from '../auth/decorators/roles.decorator.js';
 import { CurrentUser } from '../auth/decorators/current-user.decorator.js';
 import { UserRole } from '../users/schemas/user.schema.js';
 import {
+  CreateCompetitionGroupDto,
   CreateEventDto,
   EventParticipantDto,
   EventParticipantStatusDto,
@@ -64,6 +65,17 @@ export class EventsController {
     @CurrentUser('role') role: UserRole,
   ) {
     return this.events.update(id, dto, userId, role);
+  }
+
+  @Roles(...organizers)
+  @Post(':id/groups')
+  createGroupForEvent(
+    @Param('id') id: string,
+    @Body() dto: CreateCompetitionGroupDto,
+    @CurrentUser('userId') userId: string,
+    @CurrentUser('role') role: UserRole,
+  ) {
+    return this.events.createGroupForEvent(id, dto, userId, role);
   }
 
   @Roles(...organizers)
