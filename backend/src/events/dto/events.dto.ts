@@ -46,6 +46,9 @@ export class CreateEventDto {
   @IsOptional() @IsInt() @Min(0) capacity?: number;
   @IsInt() @Min(1) @Max(50) groupCount: number;
   @IsInt() @Min(1) @Max(30) membersPerGroup: number;
+  @IsOptional() @IsArray() @IsMongoId({ each: true }) houseIds?: string[];
+  @IsOptional() @IsArray() @IsMongoId({ each: true }) groupIds?: string[];
+  @IsOptional() @IsBoolean() configureGroupsLater?: boolean;
   @IsOptional() @IsArray() @IsMongoId({ each: true }) organizerIds?: string[];
 }
 
@@ -63,6 +66,9 @@ export class UpdateEventDto {
   @IsOptional() @IsInt() @Min(0) capacity?: number;
   @IsOptional() @IsInt() @Min(1) @Max(50) groupCount?: number;
   @IsOptional() @IsInt() @Min(1) @Max(30) membersPerGroup?: number;
+  @IsOptional() @IsArray() @IsMongoId({ each: true }) houseIds?: string[];
+  @IsOptional() @IsArray() @IsMongoId({ each: true }) groupIds?: string[];
+  @IsOptional() @IsBoolean() configureGroupsLater?: boolean;
   @IsOptional() @IsBoolean() applicationsOpen?: boolean;
   @IsOptional() @IsIn(['draft', 'upcoming', 'live', 'completed', 'cancelled']) status?: string;
   @IsOptional() @IsArray() @IsMongoId({ each: true }) organizerIds?: string[];
