@@ -189,14 +189,34 @@ export function QuizzesPage() {
         api.get<CompetitionGroup[]>('/houses/groups').catch(() => ({ data: [] })),
         api.get<EventItem[]>('/events').catch(() => ({ data: [] })),
         api.get<PaginatedResponse<Question>>('/quiz/questions', { params: { page: 1, limit: 100 } }).catch(() => ({ data: { data: [] } })),
-        api.get<PaginatedResponse<Student>>('/students', { params: { page: 1, limit: 500, status: 'active' } }).catch(() => ({ data: { data: [] } })),
+        api.get<PaginatedResponse<Student>>('/students', { params: { page: 1, limit: 100, status: 'active' } }).catch(() => ({
+          data: {
+            data: [],
+            pagination: { total: 0, page: 1, limit: 100, totalPages: 1, hasNextPage: false, hasPreviousPage: false },
+          },
+        })),
       ]);
       setClasses(classesRes.data.data);
       setHouses(housesRes.data);
       setGroups(groupsRes.data);
       setEvents(eventsRes.data);
       setBankQuestions(questionsRes.data.data);
-      setStudents(studentsRes.data.data);
+      const remainingStudentPages = studentsRes.data.pagination.totalPages > 1
+        ? await Promise.all(Array.from(
+            { length: studentsRes.data.pagination.totalPages - 1 },
+            async (_, index) => {
+              try {
+                const response = await api.get<PaginatedResponse<Student>>('/students', {
+                  params: { page: index + 2, limit: 100, status: 'active' },
+                });
+                return response.data.data;
+              } catch {
+                return [] as Student[];
+              }
+            },
+          ))
+        : [];
+      setStudents([...studentsRes.data.data, ...remainingStudentPages.flat()]);
 
       if (isAcademicStaff) {
         api
