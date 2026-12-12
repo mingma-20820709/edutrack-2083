@@ -113,6 +113,7 @@ interface ScheduleBreakRow {
 interface MyTimetableResponse {
   role: string;
   currentAcademicYearId?: string | { _id: string };
+  currentAcademicYearName?: string;
   message?: string;
   schedules: TimetableSchedule[];
   freePeriods?: TeacherFreePeriod[];
@@ -209,6 +210,7 @@ export function MyTimetablePage() {
   const [scheduleBreaks, setScheduleBreaks] = useState<ScheduleBreakRow[]>([]);
   const [loading, setLoading] = useState(true);
   const [timetableMessage, setTimetableMessage] = useState('');
+  const [currentAcademicYearOption, setCurrentAcademicYearOption] = useState<{ value: string; label: string } | null>(null);
   const [viewMode, setViewMode] = useState<ViewMode>('today');
   const [selectedDay, setSelectedDay] = useState<TimetableDay>(dayOfToday);
   const [selectedYearId, setSelectedYearId] = useState('');
@@ -229,6 +231,10 @@ export function MyTimetablePage() {
         const firstScheduleYear = data.schedules[0]
           ? idOf(data.schedules[0].academicYearId)
           : '';
+        setCurrentAcademicYearOption(currentYearId ? {
+          value: currentYearId,
+          label: data.currentAcademicYearName || 'Current academic year',
+        } : null);
         setSelectedYearId((selected) => selected || currentYearId || firstScheduleYear || 'all');
         setFreePeriods(data.freePeriods || []);
         setScheduleBreaks(data.scheduleBreaks || []);
@@ -257,9 +263,12 @@ export function MyTimetablePage() {
       const year = academicYearOf(schedule.academicYearId);
       if (year._id) map.set(year._id, year.name);
     }
+    if (currentAcademicYearOption && !map.has(currentAcademicYearOption.value)) {
+      map.set(currentAcademicYearOption.value, currentAcademicYearOption.label);
+    }
     return [...map.entries()].map(([value, label]) => ({ value, label }))
       .sort((a, b) => b.label.localeCompare(a.label));
-  }, [schedules]);
+  }, [schedules, currentAcademicYearOption]);
 
   const students = useMemo(() => {
     const map = new Map<string, LinkedStudent>();
