@@ -56,6 +56,7 @@ const emptyForm: QuestionForm = {
 
 const typeLabels: Record<QuestionType, string> = {
   mcq: 'Single choice (MCQ)',
+  single_choice: 'Single choice',
   multiple_choice: 'Multiple correct answers',
   true_false: 'True / False',
   fill_blank: 'Fill in the blanks',
@@ -63,6 +64,7 @@ const typeLabels: Record<QuestionType, string> = {
   essay: 'Essay',
   image_based: 'Image-based',
   audio_based: 'Audio-based',
+  video_based: 'Video-based',
   matching: 'Matching',
   numerical: 'Numerical answer',
 };
@@ -83,7 +85,7 @@ const difficultyColor: Record<QuestionDifficulty, string> = {
   mixed: 'indigo',
 };
 
-const choiceTypes: QuestionType[] = ['mcq', 'multiple_choice', 'image_based', 'audio_based'];
+const choiceTypes: QuestionType[] = ['mcq', 'single_choice', 'multiple_choice', 'image_based', 'audio_based', 'video_based'];
 
 export function QuestionBankPage() {
   const { user } = useAuth();
@@ -567,7 +569,7 @@ export function QuestionBankPage() {
             />
           </Group>
 
-          {(form.type === 'image_based' || form.type === 'audio_based' || form.mediaUrl) && (
+          {(['image_based', 'audio_based', 'video_based'].includes(form.type) || form.mediaUrl) && (
             <Group grow>
               <TextInput
                 label="Media URL"
@@ -579,10 +581,11 @@ export function QuestionBankPage() {
                 label="Media type"
                 clearable
                 value={form.mediaType || null}
-                onChange={(v) => setForm({ ...form, mediaType: (v as 'image' | 'audio') || '' })}
+                onChange={(v) => setForm({ ...form, mediaType: (v as 'image' | 'audio' | 'video') || '' })}
                 data={[
                   { value: 'image', label: 'Image' },
                   { value: 'audio', label: 'Audio' },
+                  { value: 'video', label: 'Video' },
                 ]}
               />
             </Group>
