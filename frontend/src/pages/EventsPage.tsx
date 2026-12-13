@@ -684,6 +684,7 @@ export function EventsPage() {
       ) : (
         <Stack gap="md">
           {events.map((event) => {
+            const canManageEvent = canManageEvent && (user?.role !== 'teacher' || event.scope === 'period');
             const ranked = [...event.participants]
               .map((person, originalIndex) => ({ ...person, originalIndex }))
               .filter((person) => person.status !== 'withdrawn')
@@ -759,7 +760,7 @@ export function EventsPage() {
                       >
                         Quizzes
                       </Button>
-                      {canOrganize && (
+                      {canManageEvent && (
                         <Select
                           aria-label="Event status"
                           w={140}
@@ -780,7 +781,7 @@ export function EventsPage() {
                         <Text fw={700}>Rounds</Text>
                         <Badge variant="light">{event.rounds.length}</Badge>
                       </Group>
-                      {canOrganize && (
+                      {canManageEvent && (
                         <Button size="xs" variant="light" leftSection={<IconPlus size={14} />} onClick={() => void addRound(event)}>
                           Add round
                         </Button>
@@ -795,7 +796,7 @@ export function EventsPage() {
                             </Badge>
                             <Text size="xs" c="dimmed">{pretty(round.format || 'standard_qa')} · {pretty(round.answerMode || 'direct')}</Text>
                           </Stack>
-                          {canOrganize && (
+                          {canManageEvent && (
                             <Select
                               aria-label={`Status for ${round.name}`}
                               size="xs"
@@ -847,7 +848,7 @@ export function EventsPage() {
                             Add / recommend participant
                           </Button>
                         )}
-                        {canOrganize && (
+                        {canManageEvent && (
                           <Switch
                             size="sm"
                             label="Applications open"
@@ -855,7 +856,7 @@ export function EventsPage() {
                             onChange={(e) => void patchEvent(event, { applicationsOpen: e.currentTarget.checked })}
                           />
                         )}
-                        {(canOrganize || user?.role === 'house_coordinator') &&
+                        {(canManageEvent || user?.role === 'house_coordinator') &&
                           (event.participationMode === 'house' || event.type === 'house') && (
                             <Button
                               size="xs"
@@ -866,7 +867,7 @@ export function EventsPage() {
                               Select top-ranked house members
                             </Button>
                           )}
-                        {canOrganize && (event.participationMode === 'group' || event.type === 'group') && (
+                        {canManageEvent && (event.participationMode === 'group' || event.type === 'group') && (
                           <Button
                             size="xs"
                             variant="filled"
@@ -889,7 +890,7 @@ export function EventsPage() {
                             <Table.Th>Group / House</Table.Th>
                             <Table.Th>Score</Table.Th>
                             <Table.Th>Status</Table.Th>
-                            {canOrganize && <Table.Th>Action</Table.Th>}
+                            {canManageEvent && <Table.Th>Action</Table.Th>}
                           </Table.Tr>
                         </Table.Thead>
                         <Table.Tbody>
@@ -910,7 +911,7 @@ export function EventsPage() {
                                 {person.isCaptain && <Badge ml={6} size="xs" color="yellow">Captain</Badge>}
                               </Table.Td>
                               <Table.Td>
-                                {canOrganize || (
+                                {canManageEvent || (
                                   user?.role === 'house_coordinator' &&
                                   (event.participationMode === 'house' || event.type === 'house') &&
                                   houses.some((house) => {
@@ -942,7 +943,7 @@ export function EventsPage() {
                                   {person.status}
                                 </Badge>
                               </Table.Td>
-                              {canOrganize && (
+                              {canManageEvent && (
                                 <Table.Td>
                                   <Group gap="xs">
                                     {person.status !== 'selected' && (
