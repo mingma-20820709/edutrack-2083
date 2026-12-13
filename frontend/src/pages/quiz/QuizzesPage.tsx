@@ -392,8 +392,6 @@ export function QuizzesPage() {
     setParticipantQuiz(quiz);
     const savedCandidates = (quiz as Quiz & { candidateStudentIds?: Array<string | { _id: string }> }).candidateStudentIds || [];
     setParticipantStudentIds(savedCandidates.map((student) => typeof student === 'string' ? student : student._id));
-    setManualParticipantSlotIndex(null);
-    setManualParticipantStudentIds([]);
     setParticipantDayFilter(null);
     setParticipantPeriodFilter(null);
     setRecommendedStudentIds([]);
