@@ -618,6 +618,7 @@ export class EventsService {
           group.applicants.push({
             studentId: participant.studentId,
             studentName: participant.name,
+            className: `${participant.className || ''} ${participant.section || ''}`.trim() || undefined,
             appliedAt: new Date(),
             score: participant.score,
             status: 'selected',
