@@ -855,7 +855,7 @@ export function EventsPage() {
               <Select
                 label="Competition scope"
                 data={[
-                  { value: 'period', label: 'Period-wise classroom quiz' },
+                  ...(user?.role === 'teacher' ? [{ value: 'period', label: 'Period-wise classroom quiz' }] : []),
                   { value: 'subject', label: 'Subject-wise competition' },
                   { value: 'class', label: 'Class / section competition' },
                   { value: 'level', label: 'Level-wise competition' },
@@ -1062,7 +1062,13 @@ export function EventsPage() {
                   value={form.timetableSlot ? String(teacherSlots.indexOf(form.timetableSlot)) : null}
                   onChange={(value) => {
                     const slot = value === null ? null : teacherSlots[Number(value)] || null;
-                    setForm({ ...form, timetableSlot: slot, subject: slot?.subjectName || '' });
+                    setForm({
+                      ...form,
+                      timetableSlot: slot,
+                      subject: slot?.subjectName || '',
+                      classRange: slot ? `${slot.className} ${slot.section}` : form.classRange,
+                      classIds: slot ? [slot.classId] : [],
+                    });
                   }}
                   nothingFoundMessage="No published teaching periods found"
                 />
