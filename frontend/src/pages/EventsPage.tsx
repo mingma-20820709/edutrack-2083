@@ -815,35 +815,34 @@ export function EventsPage() {
                             Add / recommend participant
                           </Button>
                         )}
-                        {(canOrganize || user?.role === 'house_coordinator') && (
-                          <>
-                            <Switch
-                              size="sm"
-                              label="Applications open"
-                              checked={event.applicationsOpen}
-                              onChange={(e) => void patchEvent(event, { applicationsOpen: e.currentTarget.checked })}
-                            />
-                            {(event.participationMode === 'house' || event.type === 'house') && (
-                              <Button
-                                size="xs"
-                                variant="filled"
-                                disabled={event.applicationsOpen || !event.participants.some((person) => person.status !== 'withdrawn' && person.houseId)}
-                                onClick={() => void selectRankedHouseMembers(event)}
-                              >
-                                Select top-ranked house members
-                              </Button>
-                            )}
-                            {(event.participationMode === 'group' || event.type === 'group') && (
-                              <Button
-                                size="xs"
-                                variant="filled"
-                                disabled={event.applicationsOpen || !event.participants.some((person) => person.status !== 'withdrawn')}
-                                onClick={() => void randomizeEventGroups(event)}
-                              >
-                                Select top-ranked & assign groups
-                              </Button>
-                            )}
-                          </>
+                        {canOrganize && (
+                          <Switch
+                            size="sm"
+                            label="Applications open"
+                            checked={event.applicationsOpen}
+                            onChange={(e) => void patchEvent(event, { applicationsOpen: e.currentTarget.checked })}
+                          />
+                        )}
+                        {(canOrganize || user?.role === 'house_coordinator') &&
+                          (event.participationMode === 'house' || event.type === 'house') && (
+                            <Button
+                              size="xs"
+                              variant="filled"
+                              disabled={event.applicationsOpen || !event.participants.some((person) => person.status !== 'withdrawn' && person.houseId)}
+                              onClick={() => void selectRankedHouseMembers(event)}
+                            >
+                              Select top-ranked house members
+                            </Button>
+                          )}
+                        {canOrganize && (event.participationMode === 'group' || event.type === 'group') && (
+                          <Button
+                            size="xs"
+                            variant="filled"
+                            disabled={event.applicationsOpen || !event.participants.some((person) => person.status !== 'withdrawn')}
+                            onClick={() => void randomizeEventGroups(event)}
+                          >
+                            Select top-ranked & assign groups
+                          </Button>
                         )}
                       </Group>
                     </Group>
@@ -886,8 +885,8 @@ export function EventsPage() {
                                     min={0}
                                     max={1000}
                                     defaultValue={person.score}
-                                    onBlur={(event) => {
-                                      const score = Number(event.currentTarget.value);
+                                    onBlur={(blurEvent) => {
+                                      const score = Number(blurEvent.currentTarget.value);
                                       if (Number.isFinite(score) && score !== person.score) {
                                         void updateParticipantScore(event._id, person.originalIndex, score);
                                       }
