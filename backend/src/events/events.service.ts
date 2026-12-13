@@ -399,9 +399,53 @@ export class EventsService {
     return event.save();
   }
 
+  async selectRankedHouseMembers(id: string, userId: string, role: UserRole) {
+    const event = await this.find(id);
+    if (event.participationMode !== 'house') {
+      throw new BadRequestException('Ranked house selection is available only for house competitions');
+    }
+    if (event.applicationsOpen) {
+      throw new BadRequestException('Close recommendations before final house selection');
+    }
+    let eligibleHouseIds: string[];
+    if (role === UserRole.HOUSE_COORDINATOR) {
+      const assignedHouse = await this.houseModel.findOne({ coordinatorId: userId }).select('_id').lean();
+      if (!assignedHouse) throw new ForbiddenException('No house is assigned to your coordinator account');
+      if (event.houseIds?.length && !event.houseIds.some((houseId) => String(houseId) === String(assignedHouse._id))) {
+        throw new ForbiddenException('Your house is not participating in this event');
+      }
+      eligibleHouseIds = [String(assignedHouse._id)];
+    } else {
+      this.assertCanManageEvent(event, userId, role);
+      eligibleHouseIds = (event.houseIds || []).map((houseId) => String(houseId));
+    }
+    if (!eligibleHouseIds.length) throw new BadRequestException('No houses are configured for this event');
+
+    for (const houseId of eligibleHouseIds) {
+      const candidates = event.participants
+        .filter((participant) => String(participant.houseId || '') === houseId && participant.studentId && participant.status !== 'withdrawn')
+        .sort((a, b) => (b.score ?? 0) - (a.score ?? 0));
+      candidates.forEach((participant, index) => {
+        participant.status = index < event.membersPerGroup ? 'selected' : 'registered';
+        participant.groupNumber = undefined;
+        participant.isCaptain = false;
+      });
+    }
+    return event.save();
+  }
+
   async updateScore(id: string, participantIndex: number, dto: EventScoreDto, userId?: string, role?: UserRole) {
     const event = await this.find(id);
-    if (userId && role) this.assertCanManageEvent(event, userId, role);
+    if (userId && role === UserRole.HOUSE_COORDINATOR) {
+      if (event.participationMode !== 'house') throw new ForbiddenException('House coordinators can score only house competitions');
+      const assignedHouse = await this.houseModel.findOne({ coordinatorId: userId }).select('_id').lean();
+      const participantHouseId = event.participants[participantIndex]?.houseId;
+      if (!assignedHouse || String(participantHouseId || '') !== String(assignedHouse._id)) {
+        throw new ForbiddenException('You can score candidates only in your assigned house');
+      }
+    } else if (userId && role) {
+      this.assertCanManageEvent(event, userId, role);
+    }
     if (!Number.isInteger(participantIndex) || participantIndex < 0 || participantIndex >= event.participants.length) {
       throw new NotFoundException('Participant not found');
     }
