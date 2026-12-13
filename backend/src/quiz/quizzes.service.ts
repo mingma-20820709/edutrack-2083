@@ -440,6 +440,8 @@ export class QuizzesService {
       questionStartedAt: now,
       questionEndsAt: new Date(now.getTime() + limitSec * 1000),
       revealedAnswer: false,
+      activeParticipantIndex: 0,
+      rotationDirection: 1,
     };
 
     // Pre-register houses or groups if team/house/group mode
@@ -493,11 +495,39 @@ export class QuizzesService {
     const now = new Date();
     const q = quiz.questions[nextIndex];
     const limitSec = q?.timeLimitSeconds ?? quiz.perQuestionSeconds ?? 30;
+    const rotationParticipants = await this.attemptModel
+      .find({ quizId: quiz._id })
+      .sort({ createdAt: 1, _id: 1 })
+      .select('_id')
+      .lean();
+    const participantCount = rotationParticipants.length;
+    let activeParticipantIndex = quiz.liveState?.activeParticipantIndex ?? 0;
+    let rotationDirection = quiz.liveState?.rotationDirection ?? 1;
+    if (participantCount > 1) {
+      if (quiz.rotationType === 'bidirectional') {
+        activeParticipantIndex += rotationDirection;
+        if (activeParticipantIndex >= participantCount) {
+          rotationDirection = -1;
+          activeParticipantIndex = participantCount - 2;
+        } else if (activeParticipantIndex < 0) {
+          rotationDirection = 1;
+          activeParticipantIndex = 1;
+        }
+      } else {
+        activeParticipantIndex = (activeParticipantIndex + 1) % participantCount;
+        rotationDirection = 1;
+      }
+    } else {
+      activeParticipantIndex = 0;
+      rotationDirection = 1;
+    }
     quiz.liveState = {
       currentQuestionIndex: nextIndex,
       questionStartedAt: now,
       questionEndsAt: new Date(now.getTime() + limitSec * 1000),
       revealedAnswer: false,
+      activeParticipantIndex,
+      rotationDirection,
     };
     return quiz.save();
   }
@@ -590,6 +620,12 @@ export class QuizzesService {
       role === UserRole.STUDENT
         ? attempts.find((a) => String(a.userId || '') === userId) ?? null
         : null;
+    const rotationParticipants = [...attempts].sort((a, b) => {
+      const aTime = a.createdAt ? new Date(a.createdAt).getTime() : 0;
+      const bTime = b.createdAt ? new Date(b.createdAt).getTime() : 0;
+      return aTime - bTime || String(a._id).localeCompare(String(b._id));
+    });
+    const activeParticipant = rotationParticipants[quiz.liveState?.activeParticipantIndex ?? 0] ?? null;
 
     return {
       quizId: quiz._id,
@@ -597,6 +633,12 @@ export class QuizzesService {
       programmeType: quiz.programmeType,
       participationMode: quiz.participationMode,
       rotationType: quiz.rotationType,
+      activeParticipantIndex: quiz.liveState?.activeParticipantIndex ?? 0,
+      activeParticipant: activeParticipant ? {
+        attemptId: activeParticipant._id,
+        participantName: activeParticipant.participantName,
+        participantType: activeParticipant.participantType,
+      } : null,
       liveDeliveryMode: quiz.liveDeliveryMode,
       status: quiz.status,
       totalQuestions: quiz.questions.length,
