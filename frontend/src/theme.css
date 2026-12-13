@@ -753,3 +753,182 @@ h1,h2,h3,h4,h5,h6,.mantine-Title-root { color:#f4f8ff !important; }
   box-shadow:0 18px 48px rgba(45,65,105,.18) !important;
 }
 :root[data-edu-mode="light"] .sidebar-dropdown-panel .mantine-Menu-item { color:var(--edu-text); }
+
+
+/* Unified runtime theme layer: these final rules intentionally override older
+   component-specific declarations so theme and mode apply consistently. */
+:root {
+  --edu-font-body: "DM Sans", "Segoe UI", sans-serif;
+  --edu-font-heading: "Manrope", "Segoe UI", sans-serif;
+  --edu-font-display: "Space Grotesk", "DM Sans", sans-serif;
+  --edu-card-bg: rgba(14, 29, 53, .66);
+  --edu-card-bg-2: rgba(23, 43, 73, .78);
+  --edu-card-shadow: 0 14px 36px rgba(0,0,0,.24), 0 0 24px rgba(var(--edu-accent-rgb),.10);
+  --edu-page-bg: #081426;
+}
+:root[data-edu-mode="light"] {
+  --edu-card-bg: rgba(255,255,255,.70);
+  --edu-card-bg-2: rgba(255,255,255,.88);
+  --edu-card-shadow: 0 14px 36px rgba(42,60,95,.12), 0 0 22px rgba(var(--edu-accent-rgb),.09);
+  --edu-page-bg: #edf2fb;
+}
+:root[data-edu-theme="midnight"] { --edu-card-tint: 112,165,255; }
+:root[data-edu-theme="violet"] { --edu-card-tint: 182,154,255; }
+:root[data-edu-theme="emerald"] { --edu-card-tint: 85,214,174; }
+:root[data-edu-theme="sunset"] { --edu-card-tint: 255,157,186; }
+:root[data-edu-theme="ocean"] { --edu-card-tint: 85,185,245; }
+
+html, body, #root { min-height:100%; }
+body, button, input, textarea, select, .mantine-Text-root, .mantine-Input-input,
+.mantine-Button-root, .mantine-Menu-item, .mantine-Table-root {
+  font-family:var(--edu-font-body) !important;
+}
+h1, h2, h3, h4, h5, h6, .mantine-Title-root, .page-title {
+  font-family:var(--edu-font-heading) !important;
+  font-weight:800 !important;letter-spacing:-.035em !important;
+}
+.metric-card .mantine-Title-root, .kpi-value, .tabular-nums,
+.mantine-RingProgress-label, .profile-stat-value {
+  font-family:var(--edu-font-display) !important;font-variant-numeric:tabular-nums;
+}
+:root[data-edu-mode="dark"] body {
+  color:var(--edu-text) !important;background-color:var(--edu-page-bg) !important;
+}
+:root[data-edu-mode="light"] body {
+  color:var(--edu-text) !important;background-color:var(--edu-page-bg) !important;
+}
+:root[data-edu-mode] .mantine-AppShell-root,
+:root[data-edu-mode] .mantine-AppShell-main,
+:root[data-edu-mode] .mantine-Container-root { background:transparent !important; }
+:root[data-edu-mode] .mantine-Card-root,
+:root[data-edu-mode] .mantine-Paper-root,
+:root[data-edu-mode] .mantine-Accordion-item,
+:root[data-edu-mode] .mantine-Modal-content,
+:root[data-edu-mode] .mantine-Drawer-content,
+:root[data-edu-mode] .mantine-Popover-dropdown,
+:root[data-edu-mode] .mantine-Menu-dropdown,
+:root[data-edu-mode] .mantine-Combobox-dropdown,
+:root[data-edu-mode] .mantine-Spotlight-content,
+:root[data-edu-mode] .metric-card,
+:root[data-edu-mode] .table-card,
+:root[data-edu-mode] .family-profile-card,
+:root[data-edu-mode] .family-detail-hero,
+:root[data-edu-mode] .family-info-card,
+:root[data-edu-mode] .family-child-card,
+:root[data-edu-mode] .family-empty-card,
+:root[data-edu-mode] .family-relative-card,
+:root[data-edu-mode] .teacher-assignment-card,
+:root[data-edu-mode] .student-roster-card,
+:root[data-edu-mode] .student-filter-panel,
+:root[data-edu-mode] .attendance-panel,
+:root[data-edu-mode] .attendance-summary-card,
+:root[data-edu-mode] .attendance-status-card,
+:root[data-edu-mode] .visual-card,
+:root[data-edu-mode] .login-card,
+:root[data-edu-mode] .family-network-card,
+:root[data-edu-mode] .user-profile-card {
+  color:var(--edu-text) !important;
+  border:1px solid var(--edu-border) !important;
+  background:linear-gradient(135deg,var(--edu-card-bg-2),var(--edu-card-bg)) !important;
+  box-shadow:var(--edu-card-shadow) !important;
+  -webkit-backdrop-filter:blur(24px) saturate(155%) !important;
+  backdrop-filter:blur(24px) saturate(155%) !important;
+}
+:root[data-edu-mode="light"] .mantine-Card-root,
+:root[data-edu-mode="light"] .mantine-Paper-root,
+:root[data-edu-mode="light"] .mantine-Modal-content,
+:root[data-edu-mode="light"] .mantine-Drawer-content,
+:root[data-edu-mode="light"] .mantine-Popover-dropdown,
+:root[data-edu-mode="light"] .mantine-Menu-dropdown,
+:root[data-edu-mode="light"] .mantine-Combobox-dropdown,
+:root[data-edu-mode="light"] .user-profile-card {
+  color:var(--edu-text) !important;
+}
+:root[data-edu-mode="dark"] .mantine-Text-root,
+:root[data-edu-mode="dark"] .mantine-Title-root,
+:root[data-edu-mode="dark"] .mantine-Input-label,
+:root[data-edu-mode="dark"] .mantine-Checkbox-label,
+:root[data-edu-mode="dark"] .mantine-Radio-label,
+:root[data-edu-mode="dark"] .mantine-Switch-label,
+:root[data-edu-mode="dark"] .mantine-Table-td,
+:root[data-edu-mode="dark"] .mantine-Table-th { color:var(--edu-text); }
+:root[data-edu-mode="light"] .mantine-Text-root,
+:root[data-edu-mode="light"] .mantine-Title-root,
+:root[data-edu-mode="light"] .mantine-Input-label,
+:root[data-edu-mode="light"] .mantine-Checkbox-label,
+:root[data-edu-mode="light"] .mantine-Radio-label,
+:root[data-edu-mode="light"] .mantine-Switch-label,
+:root[data-edu-mode="light"] .mantine-Table-td { color:var(--edu-text) !important; }
+:root[data-edu-mode="light"] .mantine-Text-root[data-dimmed="true"],
+:root[data-edu-mode="light"] .mantine-Input-description,
+:root[data-edu-mode="light"] .mantine-Table-th { color:var(--edu-muted) !important; }
+
+:root[data-edu-mode="dark"] .mantine-Input-input,
+:root[data-edu-mode="dark"] .mantine-Select-input,
+:root[data-edu-mode="dark"] .mantine-MultiSelect-input,
+:root[data-edu-mode="dark"] .mantine-Textarea-input,
+:root[data-edu-mode="dark"] .mantine-NumberInput-input,
+:root[data-edu-mode="dark"] .mantine-DateInput-input,
+:root[data-edu-mode="dark"] .mantine-PasswordInput-input,
+:root[data-edu-mode="dark"] .mantine-Combobox-input {
+  color:var(--edu-text) !important;background:rgba(9,22,42,.62) !important;border-color:var(--edu-border) !important;
+}
+:root[data-edu-mode="light"] .mantine-Input-input,
+:root[data-edu-mode="light"] .mantine-Select-input,
+:root[data-edu-mode="light"] .mantine-MultiSelect-input,
+:root[data-edu-mode="light"] .mantine-Textarea-input,
+:root[data-edu-mode="light"] .mantine-NumberInput-input,
+:root[data-edu-mode="light"] .mantine-DateInput-input,
+:root[data-edu-mode="light"] .mantine-PasswordInput-input,
+:root[data-edu-mode="light"] .mantine-Combobox-input {
+  color:var(--edu-text) !important;background:rgba(255,255,255,.84) !important;border-color:var(--edu-border-strong) !important;
+}
+:root[data-edu-mode="light"] .mantine-Input-input::placeholder,
+:root[data-edu-mode="light"] .mantine-Textarea-input::placeholder,
+:root[data-edu-mode="light"] .mantine-Select-placeholder { color:var(--edu-subtle) !important; }
+:root[data-edu-mode="dark"] .mantine-Table-thead,
+:root[data-edu-mode="dark"] .mantine-Table-th { background:rgba(var(--edu-card-tint),.10) !important; }
+:root[data-edu-mode="light"] .mantine-Table-thead,
+:root[data-edu-mode="light"] .mantine-Table-th { background:rgba(var(--edu-card-tint),.10) !important; }
+:root[data-edu-mode] .mantine-Table-td,
+:root[data-edu-mode] .mantine-Table-th { border-color:var(--edu-border) !important; }
+:root[data-edu-mode] .mantine-Table-tbody .mantine-Table-tr:hover { background:rgba(var(--edu-card-tint),.10) !important; }
+:root[data-edu-mode="light"] .mantine-Button-root[data-variant="light"],
+:root[data-edu-mode="light"] .mantine-Button-root[data-variant="subtle"],
+:root[data-edu-mode="light"] .mantine-ActionIcon-root[data-variant="subtle"] {
+  color:var(--edu-text) !important;background:rgba(var(--edu-card-tint),.12) !important;border-color:var(--edu-border) !important;
+}
+:root[data-edu-mode="light"] .mantine-Badge-root { color:var(--edu-text) !important; }
+:root[data-edu-mode] .mantine-Menu-item:hover,
+:root[data-edu-mode] .mantine-Select-option:hover { background:rgba(var(--edu-card-tint),.16) !important; }
+:root[data-edu-mode="light"] .mantine-Menu-item { color:var(--edu-text) !important; }
+:root[data-edu-mode="light"] .mantine-AppShell-header,
+:root[data-edu-mode="light"] .mantine-AppShell-navbar { background:rgba(255,255,255,.76) !important; }
+:root[data-edu-mode="dark"] .mantine-AppShell-header,
+:root[data-edu-mode="dark"] .mantine-AppShell-navbar { background:rgba(8,20,39,.72) !important; }
+
+.user-profile-page { max-width:1180px;margin:0 auto; }
+.eyebrow-label { color:var(--edu-accent) !important;font-size:.72rem !important;font-weight:800 !important;letter-spacing:.16em !important; }
+.user-profile-hero {
+  position:relative;overflow:hidden;
+  background:linear-gradient(115deg,rgba(var(--edu-accent-rgb),.22),rgba(var(--edu-accent-2-rgb),.13),var(--edu-card-bg)) !important;
+  border:1px solid rgba(var(--edu-accent-rgb),.36) !important;
+  box-shadow:0 18px 48px rgba(0,0,0,.18),0 0 32px rgba(var(--edu-accent-rgb),.12) !important;
+}
+.user-profile-hero::after {
+  content:"";position:absolute;width:260px;height:260px;right:-90px;top:-150px;border-radius:50%;
+  background:radial-gradient(circle,rgba(var(--edu-accent-rgb),.22),transparent 70%);pointer-events:none;
+}
+.user-profile-card { min-height:100%; }
+.user-profile-card .mantine-Title-root { font-size:1.08rem !important;letter-spacing:-.02em !important; }
+.profile-detail-row { padding:3px 0; }
+.profile-detail-icon {
+  width:36px;height:36px;display:grid;place-items:center;flex:0 0 36px;
+  color:var(--edu-accent);border:1px solid rgba(var(--edu-accent-rgb),.25);
+  border-radius:11px;background:rgba(var(--edu-accent-rgb),.10);
+}
+@media(max-width:640px) {
+  .user-profile-page { padding:0 2px; }
+  .user-profile-hero { padding:16px !important; }
+  .user-profile-hero .mantine-Avatar-root { width:76px;height:76px; }
+}
