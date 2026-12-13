@@ -95,6 +95,12 @@ export class QuizLiveState {
 
   @Prop({ default: false })
   revealedAnswer: boolean;
+
+  @Prop({ default: 0, min: 0 })
+  activeParticipantIndex: number;
+
+  @Prop({ type: Number, enum: [-1, 1], default: 1 })
+  rotationDirection: -1 | 1;
 }
 export const QuizLiveStateSchema = SchemaFactory.createForClass(QuizLiveState);
 skipSchoolTenant(QuizLiveStateSchema);
@@ -216,7 +222,7 @@ export class Quiz {
   @Prop()
   endedAt?: Date;
 
-  @Prop({ type: QuizLiveStateSchema, default: () => ({ currentQuestionIndex: 0, revealedAnswer: false }) })
+  @Prop({ type: QuizLiveStateSchema, default: () => ({ currentQuestionIndex: 0, revealedAnswer: false, activeParticipantIndex: 0, rotationDirection: 1 }) })
   liveState: QuizLiveState;
 
   @Prop({ required: true, type: Types.ObjectId, ref: 'User' })
