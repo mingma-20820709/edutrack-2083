@@ -79,10 +79,14 @@ export class QuizzesService {
     const linkedEvent = dto.eventId ? await this.eventModel.findById(dto.eventId).lean() : null;
     if (dto.eventId && !linkedEvent) throw new NotFoundException('Linked quiz event not found');
     const linkedRound = linkedEvent?.rounds?.[dto.roundIndex ?? 0];
-    const inheritedCategoryMode = linkedRound?.questionCategoryMode ?? dto.questionCategoryMode ?? 'mixed';
+    const inheritedCategoryMode = linkedEvent?.scope === 'category'
+      ? 'category_based'
+      : linkedRound?.questionCategoryMode ?? dto.questionCategoryMode ?? 'mixed';
     const inheritedCategories = linkedRound?.questionCategories?.length
       ? linkedRound.questionCategories
-      : dto.questionCategories ?? [];
+      : linkedEvent?.competitionCategories?.length
+        ? linkedEvent.competitionCategories
+        : dto.questionCategories ?? [];
     if (inheritedCategoryMode === 'category_based' && inheritedCategories.length === 0) {
       throw new BadRequestException('Choose one or more question categories for this category-based round');
     }
@@ -347,7 +351,7 @@ export class QuizzesService {
     if (organizerIds !== undefined) quiz.organizerIds = organizerIds.map((o) => new Types.ObjectId(o));
 
     if (questionConfigs) {
-      quiz.questions = await this.buildQuizQuestions(schoolId, userId, questionConfigs, undefined, quiz.purpose === 'gk_growth');
+      quiz.questions = await this.buildQuizQuestions(schoolId, userId, questionConfigs, undefined, quiz.purpose === 'gk_growth', quiz.questionCategoryMode === 'category_based' ? quiz.questionCategories : []);
       quiz.totalMarks = quiz.questions.reduce((sum, q) => sum + q.marks, 0);
     }
 
