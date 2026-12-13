@@ -199,6 +199,7 @@ export function StudentProfileModal({ studentId, onClose }: Props) {
             </Table.Tbody></Table></Table.ScrollContainer>
           </Tabs.Panel>
         </Tabs>
+        </Card>
       </Stack>}
     </Modal>
   );
