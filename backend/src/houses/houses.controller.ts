@@ -37,6 +37,8 @@ const staffAndCoordinators = [
   ...ACADEMIC_STAFF_ROLES,
   ...TEACHING_STAFF_ROLES,
   UserRole.HOUSE_COORDINATOR,
+  UserRole.QUIZ_COORDINATOR,
+  UserRole.QUIZ_ORGANIZER,
 ];
 
 @ApiTags('Houses & Groups')
@@ -68,7 +70,7 @@ export class HousesController {
   }
 
   @Post('recommendations')
-  @Roles(...ACADEMIC_STAFF_ROLES, UserRole.TEACHER, UserRole.ECA_COORDINATOR, UserRole.QUIZ_CLUB_COACH)
+  @Roles(...ACADEMIC_STAFF_ROLES, UserRole.TEACHER, UserRole.ECA_COORDINATOR, UserRole.QUIZ_CLUB_COACH, UserRole.QUIZ_COORDINATOR, UserRole.QUIZ_ORGANIZER)
   recommendForHouse(
     @Body() dto: CreateHouseRecommendationDto,
     @CurrentUser('userId') userId: string,
