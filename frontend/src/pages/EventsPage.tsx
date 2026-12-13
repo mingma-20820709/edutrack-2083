@@ -703,6 +703,9 @@ export function EventsPage() {
                   return Boolean(houseId && ownHouseIds.has(houseId));
                 })
               : ranked;
+            const participantPlaces = event.participationMode === 'individual'
+              ? (event.capacity > 0 ? String(event.capacity) : 'No fixed limit')
+              : String((event.groupIds?.length || event.groupCount) * event.membersPerGroup);
 
             const houseStandings = houses
               .map((house) => {
@@ -835,7 +838,7 @@ export function EventsPage() {
                         <Text fw={700}>Participants & teams</Text>
                         <Badge variant="light">
                           {visibleRanked.filter((person) => person.status === 'selected').length} selected ·{' '}
-                          {event.groupCount * event.membersPerGroup} places
+                          {participantPlaces} places
                         </Badge>
                       </Group>
                       <Group>
