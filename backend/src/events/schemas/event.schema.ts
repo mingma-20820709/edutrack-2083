@@ -17,7 +17,7 @@ export type EventParticipationMode = (typeof EVENT_PARTICIPATION_MODES)[number];
 // These are reusable round mechanics. Tournament stages (preliminary, semifinal,
 // final, league, knockout) remain event/round ordering decisions, not answer formats.
 export const EVENT_ROUND_FORMATS = [
-  'standard_qa', 'mcq', 'written', 'true_false', 'fill_blank', 'one_word',
+  'standard_qa', 'direct_answer', 'mcq', 'written', 'true_false', 'fill_blank', 'one_word',
   'matching', 'multiple_select', 'odd_one_out', 'complete_statement', 'question_chain',
   'buzzer', 'early_buzzer', 'rapid_fire', 'fastest_finger', 'lightning',
   'knockout_buzzer', 'head_to_head', 'sudden_death', 'continuous_buzzer',
@@ -43,13 +43,13 @@ export const EVENT_ROUND_FORMATS = [
 export type EventRoundFormat = (typeof EVENT_ROUND_FORMATS)[number];
 
 export const EVENT_QUESTION_FORMATS = [
-  'mixed', 'mcq', 'true_false', 'fill_blank', 'short_answer', 'written',
+  'mixed', 'mcq', 'single_choice', 'true_false', 'fill_blank', 'short_answer', 'written',
   'matching', 'multiple_select', 'numerical', 'image', 'audio', 'video', 'puzzle',
 ] as const;
 export type EventQuestionFormat = (typeof EVENT_QUESTION_FORMATS)[number];
 
 export const EVENT_ANSWER_MODES = [
-  'direct', 'buzzer', 'early_buzzer', 'written_submission', 'simultaneous',
+  'direct', 'direct_answer', 'mcq_selection', 'oral_direct', 'written', 'buzzer', 'early_buzzer', 'written_submission', 'simultaneous',
   'rapid_fire', 'relay', 'captain_only', 'team_consensus', 'audience_vote',
 ] as const;
 export type EventAnswerMode = (typeof EVENT_ANSWER_MODES)[number];
