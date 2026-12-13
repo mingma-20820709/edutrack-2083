@@ -128,7 +128,11 @@ export class QuizzesService {
     }
 
     const status = dto.scheduledAt ? 'scheduled' : 'draft';
-    const approvalStatus = isAcademicStaff || dto.programmeType === 'subject_classroom' ? 'approved' : 'pending';
+    const canRunSchoolCompetition = role === UserRole.ECA_COORDINATOR || role === UserRole.QUIZ_CLUB_COACH
+      || role === UserRole.QUIZ_COORDINATOR || role === UserRole.QUIZ_ORGANIZER;
+    const approvalStatus = isAcademicStaff || canRunSchoolCompetition || dto.programmeType === 'subject_classroom'
+      ? 'approved'
+      : 'pending';
 
     const quiz = await this.quizModel.create({
       title: dto.title.trim(),
