@@ -134,6 +134,7 @@ export function StudentProfileModal({ studentId, onClose }: Props) {
           </div>
           <Badge variant="light" tt="capitalize">{student.status}</Badge>
         </Group>
+        </Card>
 
         <SimpleGrid cols={{ base: 1, sm: 3 }} mb="lg">
           <Card withBorder padding="sm" radius="md"><Text size="xs" c="dimmed">TOTAL FEES</Text><Text fw={700}>NPR {student.feeSummary.total}</Text></Card>
@@ -199,7 +200,6 @@ export function StudentProfileModal({ studentId, onClose }: Props) {
             </Table.Tbody></Table></Table.ScrollContainer>
           </Tabs.Panel>
         </Tabs>
-        </Card>
       </Stack>}
     </Modal>
   );
