@@ -2,6 +2,7 @@ import { Type } from 'class-transformer';
 import {
   EVENT_ANSWER_MODES,
   EVENT_QUESTION_CATEGORY_MODES,
+  EVENT_ROTATION_TYPES,
   EVENT_PARTICIPATION_MODES,
   EVENT_QUESTION_FORMATS,
   EVENT_ROUND_FORMATS,
@@ -83,12 +84,14 @@ export class UpdateEventDto {
   @IsOptional() @IsIn(['classroom', 'house', 'group', 'teacher', 'school']) type?: string;
   @IsOptional() @IsEnum(EVENT_SCOPES) scope?: EventScope;
   @IsOptional() @IsEnum(EVENT_PARTICIPATION_MODES) participationMode?: EventParticipationMode;
+  @IsOptional() @IsEnum(EVENT_ROTATION_TYPES) rotationType?: EventRotationType;
   @IsOptional() @IsArray() @IsMongoId({ each: true }) classIds?: string[];
   @IsOptional() @IsArray() @IsMongoId({ each: true }) subjectIds?: string[];
   @IsOptional() @IsString() @MaxLength(40) levelRange?: string;
   @IsOptional() @IsString() @MaxLength(80) subject?: string;
   @IsOptional() @IsString() @MaxLength(40) classRange?: string;
   @IsOptional() @IsString() @MaxLength(80) competitionCategory?: string;
+  @IsOptional() @IsArray() @IsString({ each: true }) competitionCategories?: string[];
   @IsOptional() @IsMongoId() academicYearId?: string;
   @IsOptional() @IsIn(['easy', 'medium', 'hard', 'mixed']) difficulty?: string;
   @IsOptional() @IsInt() @Min(1) @Max(200) questionCount?: number;
