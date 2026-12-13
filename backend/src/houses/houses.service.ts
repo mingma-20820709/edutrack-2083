@@ -533,8 +533,7 @@ export class HousesService {
         throw new ForbiddenException('This group is not linked to a group-participation event');
       }
       if (event.scope === 'period') {
-        const isAssignedTeacher = String(event.createdBy || '') === userId
-          || event.organizerIds?.some((organizerId) => String(organizerId) === userId);
+        const isAssignedTeacher = String(event.createdBy || '') === userId;
         if (!isAssignedTeacher || String(event.timetableSlot?.classId || '') !== studentClassId) {
           throw new ForbiddenException('Only the assigned subject teacher can recommend students from this event period and class section');
         }
@@ -701,8 +700,7 @@ export class HousesService {
     role: UserRole,
   ) {
     if (role === UserRole.TEACHER) {
-      const assigned = String(event.createdBy || '') === userId
-        || event.organizerIds?.some((organizerId) => String(organizerId) === userId);
+      const assigned = String(event.createdBy || '') === userId;
       if (event.scope !== 'period' || event.participationMode !== 'group' || !assigned) {
         throw new ForbiddenException('Teachers can manage competition groups only for their own assigned timetable-period events');
       }
