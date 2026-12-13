@@ -31,7 +31,18 @@ export class EventsService {
 
   async create(dto: CreateEventDto, role: UserRole, userId: string) {
     const participationMode = dto.participationMode ?? (dto.type === 'house' ? 'house' : dto.type === 'group' ? 'group' : 'individual');
-    if (role === UserRole.TEACHER && (dto.type !== 'classroom' || (dto.scope && dto.scope !== 'period') || participationMode !== 'individual')) {
+    const scope = dto.scope ?? (dto.type === 'classroom' ? 'period' : 'school');
+    const requestedClassIds = [...new Set(dto.classIds ?? [])];
+    if (scope === 'period' && !dto.timetableSlot) {
+      throw new BadRequestException('Period-wise competitions must be linked to a specific timetable period');
+    }
+    if (['subject', 'class', 'level'].includes(scope) && requestedClassIds.length === 0) {
+      throw new BadRequestException('Select at least one eligible class section for this competition scope');
+    }
+    if (scope === 'level' && !dto.levelRange?.trim()) {
+      throw new BadRequestException('Enter the grade range for a level-wise competition');
+    }
+    if (role === UserRole.TEACHER && (dto.type !== 'classroom' || scope !== 'period' || participationMode !== 'individual')) {
       throw new ForbiddenException('Teachers can create only individual quizzes for their assigned timetable periods');
     }
     if (participationMode === 'house' && dto.groupCount > 4) {
@@ -57,6 +68,18 @@ export class EventsService {
         throw new BadRequestException('Choose a subject and period from your published timetable');
       }
     }
+
+    const selectedClassDocs = requestedClassIds.length
+      ? await this.classModel.find({ _id: { $in: requestedClassIds }, isActive: true }).select('_id').lean()
+      : [];
+    if (selectedClassDocs.length !== requestedClassIds.length) {
+      throw new BadRequestException('One or more selected class sections are unavailable or inactive');
+    }
+    const resolvedClassIds = requestedClassIds.length
+      ? requestedClassIds
+      : scope === 'period' && dto.timetableSlot
+        ? [dto.timetableSlot.classId]
+        : [];
 
     const selectedHouseIds = [...new Set(dto.houseIds ?? [])];
     const selectedGroupIds = [...new Set(dto.groupIds ?? [])];
@@ -111,9 +134,9 @@ export class EventsService {
       groupIds: selectedGroupIds.map((id) => new Types.ObjectId(id)),
       configureGroupsLater: Boolean(dto.configureGroupsLater),
       academicYearId: dto.academicYearId ? new Types.ObjectId(dto.academicYearId) : undefined,
-      scope: dto.scope ?? (dto.type === 'classroom' ? 'period' : 'school'),
+      scope,
       participationMode,
-      classIds: (dto.classIds ?? []).map((id) => new Types.ObjectId(id)),
+      classIds: resolvedClassIds.map((id) => new Types.ObjectId(id)),
       subjectIds: (dto.subjectIds ?? []).map((id) => new Types.ObjectId(id)),
       createdBy: new Types.ObjectId(userId),
       organizerIds,
@@ -254,6 +277,12 @@ export class EventsService {
       const student = await this.studentModel.findById(dto.studentId).lean();
       if (!student || student.status !== 'active' || !student.currentClassId) {
         throw new BadRequestException('Choose an active student assigned to a class section');
+      }
+      if (event.scope === 'period' && event.timetableSlot && String(student.currentClassId) !== String(event.timetableSlot.classId)) {
+        throw new ForbiddenException('Only students from the class section assigned to this period can participate');
+      }
+      if (event.classIds?.length && !event.classIds.some((classId) => String(classId) === String(student.currentClassId))) {
+        throw new ForbiddenException('This student is not in an eligible class section for the competition');
       }
       if ((event.participationMode === 'house' || event.type === 'house') && !student.houseId) {
         throw new BadRequestException('Assign the student to a house before recommending them for a house event');
