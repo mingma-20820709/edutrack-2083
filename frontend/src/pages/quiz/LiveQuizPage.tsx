@@ -269,7 +269,7 @@ export function LiveQuizPage() {
               Question {activeQuestionNumber} of {state.totalQuestions} · {state.totalMarks} total marks ·{' '}
               {state.negativeMarkingEnabled ? 'Negative marking ON' : 'No negative marking'}
             </Text>
-            {state.rotationType && (
+            {state.rotationType && state.liveDeliveryMode === 'host_controlled' && (
               <Text size="xs" c="dimmed" mt={4}>
                 {state.rotationType === 'bidirectional' ? 'Bidirectional' : 'Unidirectional'} turn rotation
                 {state.activeParticipant ? ` · Current turn: ${state.activeParticipant.participantName}` : ''}
