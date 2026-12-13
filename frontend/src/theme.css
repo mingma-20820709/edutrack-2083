@@ -644,3 +644,190 @@ body {
     transition-duration: .01ms !important;
   }
 }
+
+
+/* Glass + neon only: remove all raised, pressed, inset and skeuomorphic styling. */
+:root {
+  --edu-glass-clear: rgba(12, 22, 43, .42);
+  --edu-glass-frost: rgba(19, 33, 59, .56);
+  --edu-glass-blur: 30px;
+  --edu-glass-stroke: rgba(176, 205, 255, .19);
+}
+html, body {
+  font-family: "Inter", "Aptos", "Segoe UI", sans-serif;
+  font-weight: 400;
+  letter-spacing: .005em;
+}
+body {
+  background:
+    radial-gradient(ellipse at 8% 5%, rgba(var(--edu-accent-rgb), .17), transparent 38%),
+    radial-gradient(ellipse at 92% 8%, color-mix(in srgb, var(--edu-accent-2) 19%, transparent), transparent 36%),
+    radial-gradient(ellipse at 50% 100%, rgba(49, 87, 160, .13), transparent 44%),
+    linear-gradient(135deg, #050916, #0a1428 55%, #070d1b) !important;
+  background-attachment: fixed !important;
+}
+/* Distinct typography by information role: expressive headings, neutral body,
+   compact technical numerals and uppercase utility labels. */
+.mantine-Title-root, h1, h2, h3, h4, h5, h6 {
+  font-family: "Space Grotesk", "Trebuchet MS", "Segoe UI", sans-serif !important;
+  font-weight: 650;
+  letter-spacing: -.035em;
+}
+.mantine-Text-root, p, .mantine-Input-input, .mantine-Select-input,
+.mantine-Textarea-input, .mantine-Button-root, .mantine-NavLink-label {
+  font-family: "Inter", "Aptos", "Segoe UI", sans-serif;
+}
+.mantine-Table-th, .mantine-Badge-root, .sidebar-section-label,
+.mantine-Input-label, .mantine-Checkbox-label, .mantine-Radio-label {
+  font-family: "Inter", "Arial", sans-serif;
+  letter-spacing: .055em;
+}
+.mantine-Title-root, .metric-card .mantine-Title-root,
+.mantine-RingProgress-label, .mantine-Progress-label {
+  font-variant-numeric: tabular-nums;
+  font-family: "Bahnschrift", "DIN Alternate", "Arial", sans-serif !important;
+  letter-spacing: -.045em;
+}
+.mantine-Table-td, code, pre, .tabular-nums {
+  font-family: "IBM Plex Mono", "Cascadia Code", "Consolas", monospace;
+  font-variant-numeric: tabular-nums;
+}
+/* Keep a little breathing room around text without creating bulky controls. */
+.mantine-Text-root { padding: 1px 3px; line-height: 1.58; }
+.mantine-Title-root { padding: 1px 2px; line-height: 1.22; }
+.mantine-Table-th, .mantine-Table-td { padding: 11px 13px !important; }
+.mantine-Input-label, .mantine-Checkbox-label, .mantine-Radio-label { padding: 1px 2px; }
+.mantine-Button-label, .mantine-NavLink-label { padding-inline: 2px; }
+
+/* Truly translucent surfaces with blur and fine luminous edges. */
+.mantine-Card-root, .mantine-Paper-root, .metric-card, .table-card,
+.family-profile-card, .family-detail-hero, .family-info-card, .family-child-card,
+.family-empty-card, .family-relative-card, .teacher-assignment-card,
+.student-roster-card, .student-filter-panel, .attendance-panel,
+.attendance-summary-card, .attendance-status-card,
+.visual-card, .login-card {
+  border: 1px solid var(--edu-glass-stroke) !important;
+  background: linear-gradient(135deg, rgba(22, 38, 68, .48), rgba(8, 17, 35, .34)) !important;
+  -webkit-backdrop-filter: blur(var(--edu-glass-blur)) saturate(175%);
+  backdrop-filter: blur(var(--edu-glass-blur)) saturate(175%);
+  box-shadow: 0 12px 42px rgba(0, 0, 0, .16), 0 0 22px rgba(var(--edu-accent-rgb), .045) !important;
+  transform: none;
+}
+.mantine-Card-root::before, .metric-card::before, .table-card::before {
+  height: 1px;
+  opacity: .7;
+  filter: drop-shadow(0 0 5px var(--edu-accent));
+}
+.mantine-Card-root:hover, .metric-card:hover, .table-card:hover,
+.student-roster-card:hover, .family-profile-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(var(--edu-accent-rgb), .52) !important;
+  background: linear-gradient(135deg, rgba(27, 47, 81, .58), rgba(10, 20, 41, .46)) !important;
+  box-shadow: 0 16px 48px rgba(0,0,0,.2), 0 0 24px rgba(var(--edu-accent-rgb),.13) !important;
+}
+.mantine-AppShell-header, .mantine-AppShell-navbar {
+  background: rgba(7, 14, 29, .48) !important;
+  border: 1px solid var(--edu-glass-stroke) !important;
+  -webkit-backdrop-filter: blur(34px) saturate(180%);
+  backdrop-filter: blur(34px) saturate(180%);
+  box-shadow: 0 12px 40px rgba(0,0,0,.18), 0 0 20px rgba(var(--edu-accent-rgb),.055) !important;
+}
+.mantine-Modal-content, .mantine-Drawer-content, .mantine-Popover-dropdown,
+.mantine-Menu-dropdown, .mantine-Combobox-dropdown, .mantine-Spotlight-content {
+  background: rgba(8, 17, 35, .72) !important;
+  border: 1px solid var(--edu-glass-stroke) !important;
+  -webkit-backdrop-filter: blur(36px) saturate(180%);
+  backdrop-filter: blur(36px) saturate(180%);
+  box-shadow: 0 20px 65px rgba(0,0,0,.28), 0 0 26px rgba(var(--edu-accent-rgb),.08) !important;
+}
+.mantine-Modal-header, .mantine-Drawer-header {
+  background: rgba(255,255,255,.025) !important;
+  border-color: var(--edu-glass-stroke) !important;
+}
+/* Flat translucent controls: no bevels, inset wells or tactile press effects. */
+.mantine-Button-root, .mantine-ActionIcon-root,
+.mantine-Pagination-control, .mantine-SegmentedControl-root,
+.mantine-SegmentedControl-indicator {
+  box-shadow: none !important;
+  transition: color 180ms ease, background 180ms ease, border-color 180ms ease,
+    box-shadow 180ms ease, transform 180ms ease !important;
+}
+.mantine-Button-root {
+  border: 1px solid rgba(var(--edu-accent-rgb), .22) !important;
+  background: rgba(255,255,255,.045);
+}
+.mantine-Button-root[data-variant="filled"] {
+  color: #07111d !important;
+  background: linear-gradient(110deg, var(--edu-accent), var(--edu-accent-2)) !important;
+  border-color: transparent !important;
+  box-shadow: 0 0 18px rgba(var(--edu-accent-rgb),.18) !important;
+}
+.mantine-Button-root[data-variant="filled"]:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 0 24px rgba(var(--edu-accent-rgb),.32), 0 0 38px color-mix(in srgb, var(--edu-accent-2) 18%, transparent) !important;
+}
+.mantine-Button-root:active:not(:disabled), .mantine-ActionIcon-root:active:not(:disabled) {
+  transform: scale(.985);
+}
+.mantine-Button-root[data-variant="light"], .mantine-ActionIcon-root[data-variant="light"] {
+  color: var(--edu-accent) !important;
+  background: rgba(var(--edu-accent-rgb), .075) !important;
+  border: 1px solid rgba(var(--edu-accent-rgb), .18) !important;
+}
+.mantine-Input-input, .mantine-Select-input, .mantine-MultiSelect-input,
+.mantine-Textarea-input, .mantine-NumberInput-input, .mantine-DateInput-input,
+.mantine-DateTimePicker-input, .mantine-TimeInput-input, .mantine-PasswordInput-input {
+  border: 1px solid rgba(170, 198, 238, .2) !important;
+  border-radius: 11px;
+  background: rgba(5, 13, 28, .32) !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+.mantine-Input-input:focus, .mantine-Select-input:focus,
+.mantine-MultiSelect-input:focus, .mantine-Textarea-input:focus,
+.mantine-NumberInput-input:focus, .mantine-DateInput-input:focus,
+.mantine-DateTimePicker-input:focus, .mantine-TimeInput-input:focus,
+.mantine-PasswordInput-input:focus {
+  border-color: rgba(var(--edu-accent-rgb), .78) !important;
+  box-shadow: 0 0 0 2px rgba(var(--edu-accent-rgb), .1),
+    0 0 18px rgba(var(--edu-accent-rgb), .17) !important;
+}
+.mantine-Table-scrollContainer {
+  background: rgba(8, 17, 35, .28) !important;
+  border: 1px solid var(--edu-glass-stroke);
+  -webkit-backdrop-filter: blur(22px);
+  backdrop-filter: blur(22px);
+}
+.mantine-Table-thead, .mantine-Table-th { background: rgba(255,255,255,.035) !important; }
+.mantine-Table-tbody .mantine-Table-tr:hover { background: rgba(var(--edu-accent-rgb),.055) !important; }
+.mantine-NavLink-root[data-active="true"] {
+  background: linear-gradient(100deg, rgba(var(--edu-accent-rgb),.13), color-mix(in srgb, var(--edu-accent-2) 9%, transparent)) !important;
+  box-shadow: inset 2px 0 var(--edu-accent), 0 0 18px rgba(var(--edu-accent-rgb),.08) !important;
+}
+.mantine-Notification-root {
+  background: rgba(10, 20, 40, .66) !important;
+  border: 1px solid rgba(var(--edu-accent-rgb), .34) !important;
+  -webkit-backdrop-filter: blur(30px) saturate(175%);
+  backdrop-filter: blur(30px) saturate(175%);
+  box-shadow: 0 14px 44px rgba(0,0,0,.22), 0 0 20px rgba(var(--edu-accent-rgb),.12) !important;
+}
+/* Fine neon edge highlights replace bevels and heavy depth. */
+.mantine-Badge-root {
+  box-shadow: none !important;
+  border: 1px solid rgba(var(--edu-accent-rgb), .2);
+}
+.mantine-Progress-section { filter: drop-shadow(0 0 5px rgba(var(--edu-accent-rgb),.42)); }
+.mantine-RingProgress-root { filter: drop-shadow(0 0 10px rgba(var(--edu-accent-rgb),.16)); }
+.mantine-Avatar-root { box-shadow: none !important; border: 1px solid var(--edu-glass-stroke); }
+.mantine-Pagination-control { background: rgba(255,255,255,.035); border: 1px solid var(--edu-glass-stroke); }
+.mantine-Pagination-control[data-active] {
+  color: var(--edu-accent) !important;
+  background: rgba(var(--edu-accent-rgb),.12) !important;
+  border-color: rgba(var(--edu-accent-rgb),.38) !important;
+  box-shadow: 0 0 14px rgba(var(--edu-accent-rgb),.12) !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .mantine-Card-root, .mantine-Paper-root, .mantine-Button-root,
+  .mantine-ActionIcon-root, .page { animation: none !important; transition: none !important; }
+}
