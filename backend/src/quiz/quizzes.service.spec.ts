@@ -235,6 +235,70 @@ describe('QuizService & QuizzesService', () => {
     }));
   });
 
+  it('limits manually selected teacher quiz questions to assigned subject and class', async () => {
+    const qId = new Types.ObjectId();
+    academicManagement.findMyTimetables.mockResolvedValue({
+      schedules: [{
+        classId,
+        academicYearId: yearId,
+        sessionType: 'regular',
+        entries: [{ periodId, subjectId, dayOfWeek: 'sunday' }],
+      }],
+    });
+    academicManagement.findTeacherQuestionScope.mockResolvedValue([
+      { subject: 'Science and Environment', classLevel: '7' },
+    ]);
+    questionModel.find.mockReturnValue({
+      lean: vi.fn().mockResolvedValue([{
+        _id: qId,
+        text: 'Which gas do plants absorb during photosynthesis?',
+        type: 'mcq',
+        options: [{ text: 'Carbon dioxide', isCorrect: true }, { text: 'Oxygen', isCorrect: false }],
+        correctAnswer: 'Carbon dioxide',
+        marks: 1,
+        subject: 'Science and Environment',
+        classLevel: '7',
+        difficulty: 'easy',
+        visibility: 'school_wide',
+        createdBy: new Types.ObjectId(userId),
+      }]),
+    });
+    quizModel.create.mockImplementation((payload: unknown) => Promise.resolve(payload));
+
+    await quizzesService.create({
+      title: 'Period Science Quiz',
+      programmeType: 'subject_classroom',
+      classId,
+      className: '7',
+      section: 'A',
+      subjectId,
+      subject: 'Science and Environment',
+      timetableSlot: {
+        classId,
+        className: '7',
+        section: 'A',
+        academicYearId: yearId,
+        sessionType: 'regular',
+        subjectId,
+        subjectName: 'Science and Environment',
+        periodId,
+        periodNumber: 2,
+        dayOfWeek: 'sunday',
+        startTime: '10:45',
+        endTime: '11:30',
+      },
+      questions: [{ questionId: qId.toString() }],
+    }, userId, UserRole.TEACHER, schoolId);
+
+    expect(questionModel.find).toHaveBeenCalledWith(expect.objectContaining({
+      _id: { $in: [qId] },
+      schoolId: new Types.ObjectId(schoolId),
+      $and: [{
+        $or: [{ subject: 'Science and Environment', classLevel: '7' }],
+      }],
+    }));
+  });
+
   it('rejects non-admin users trying to set adminException', async () => {
     await expect(
       quizzesService.create(
