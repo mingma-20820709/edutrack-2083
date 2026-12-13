@@ -124,7 +124,17 @@ export class EventsController {
     return this.events.updateParticipantStatus(id, index, dto, userId, role);
   }
 
-  @Roles(...organizers)
+  @Roles(...organizers, UserRole.HOUSE_COORDINATOR)
+  @Post(':id/select-ranked-house')
+  selectRankedHouseMembers(
+    @Param('id') id: string,
+    @CurrentUser('userId') userId: string,
+    @CurrentUser('role') role: UserRole,
+  ) {
+    return this.events.selectRankedHouseMembers(id, userId, role);
+  }
+
+  @Roles(...organizers, UserRole.HOUSE_COORDINATOR)
   @Patch(':id/participants/:participantIndex/score')
   score(
     @Param('id') id: string,
