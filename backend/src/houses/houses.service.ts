@@ -630,11 +630,22 @@ export class HousesService {
         throw new BadRequestException(`Maximum group capacity (${group.maxMembers}) reached`);
       }
     }
+    if ((dto.isCaptain || dto.isViceCaptain) && dto.status !== 'selected') {
+      throw new BadRequestException('Only selected group members can be assigned as captain or vice-captain');
+    }
+    if (dto.isCaptain && String(group.viceCaptainId || '') === studentId) {
+      throw new BadRequestException('A student cannot be both captain and vice-captain');
+    }
+    if (dto.isViceCaptain && String(group.captainId || '') === studentId) {
+      throw new BadRequestException('A student cannot be both captain and vice-captain');
+    }
 
     applicant.status = dto.status;
     if (dto.status !== 'selected') {
       applicant.isCaptain = false;
       applicant.isViceCaptain = false;
+      if (String(group.captainId || '') === studentId) group.captainId = undefined;
+      if (String(group.viceCaptainId || '') === studentId) group.viceCaptainId = undefined;
     }
     if (dto.isCaptain !== undefined) {
       if (dto.isCaptain) {
@@ -740,7 +751,14 @@ export class HousesService {
       } else {
         applicant.status = 'rejected';
       }
+      if (applicant.status !== 'selected') {
+        applicant.isCaptain = false;
+        applicant.isViceCaptain = false;
+      }
     }
+    const selectedIds = new Set(group.applicants.filter((applicant) => applicant.status === 'selected').map((applicant) => String(applicant.studentId)));
+    if (group.captainId && !selectedIds.has(String(group.captainId))) group.captainId = undefined;
+    if (group.viceCaptainId && !selectedIds.has(String(group.viceCaptainId))) group.viceCaptainId = undefined;
   }
 
   private shuffleArray<T>(array: T[]): T[] {
