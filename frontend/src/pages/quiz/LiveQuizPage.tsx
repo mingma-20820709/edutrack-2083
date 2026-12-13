@@ -45,6 +45,8 @@ type LiveState = {
   roundFormat?: string;
   questionFormat?: string;
   answerMode?: string;
+  questionCategoryMode?: 'category_based' | 'mixed';
+  questionCategories?: string[];
   roundQuestionLimit?: number;
   roundTimeLimitSeconds?: number;
   activeParticipantIndex?: number;
@@ -276,7 +278,7 @@ export function LiveQuizPage() {
               {state.negativeMarkingEnabled ? 'Negative marking ON' : 'No negative marking'}
             </Text>
             <Text size="xs" c="dimmed" mt={4}>
-              Round: {state.roundFormat?.replaceAll('_', ' ') || 'standard QA'} · Questions: {state.roundQuestionLimit ?? state.totalQuestions} · Question time: {state.roundTimeLimitSeconds ?? state.perQuestionSeconds}s · Answer: {state.answerMode?.replaceAll('_', ' ') || 'direct'}
+              Round: {state.roundFormat?.replaceAll('_', ' ') || 'standard QA'} · Format: {state.questionFormat?.replaceAll('_', ' ') || 'mixed'} · Questions: {state.roundQuestionLimit ?? state.totalQuestions} · Question time: {state.roundTimeLimitSeconds ?? state.perQuestionSeconds}s · Answer: {state.answerMode?.replaceAll('_', ' ') || 'direct'}{state.questionCategories?.length ? ` · Categories: ${state.questionCategories.join(', ')}` : ''}
             </Text>
             {state.rotationType && state.liveDeliveryMode === 'host_controlled' && (
               <Text size="xs" c="dimmed" mt={4}>
