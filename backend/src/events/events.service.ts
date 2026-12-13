@@ -238,6 +238,8 @@ export class EventsService {
       format: dto.format ?? 'standard_qa',
       questionFormat: dto.questionFormat ?? 'mixed',
       answerMode: dto.answerMode ?? 'direct',
+      questionCategoryMode: dto.questionCategoryMode ?? 'mixed',
+      questionCategories: dto.questionCategories ?? [],
       teamMechanics: dto.teamMechanics ?? [],
       timeLimitSeconds: dto.timeLimitSeconds ?? 30,
       correctPoints: dto.correctPoints ?? 10,
