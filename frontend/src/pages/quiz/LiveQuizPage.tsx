@@ -17,6 +17,7 @@ import {
   Table,
   Text,
   TextInput,
+  Textarea,
   Title,
 } from '@mantine/core';
 import {
@@ -397,6 +398,15 @@ export function LiveQuizPage() {
                     </Stack>
                   </Radio.Group>
                 )
+              ) : displayedQuestion.type === 'essay' || state.answerMode === 'written' || state.answerMode === 'written_submission' ? (
+                <Textarea
+                  label="Written answer"
+                  placeholder="Write your answer"
+                  minRows={4}
+                  autosize
+                  value={answerText}
+                  onChange={(e) => setAnswerText(e.currentTarget.value)}
+                />
               ) : (
                 <TextInput
                   label="Your answer"
