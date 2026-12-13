@@ -251,6 +251,18 @@ export class Quiz {
 }
 
 export const QuizSchema = SchemaFactory.createForClass(Quiz);
+
+// Normalize legacy/incomplete quiz documents before Mongoose validates any save.
+// This covers every save path, including old records loaded outside QuizzesService.
+QuizSchema.pre('validate', function () {
+  const quiz = this as unknown as Quiz;
+  if (!quiz.title?.trim()) {
+    quiz.title = quiz.subject?.trim() || quiz.className?.trim() || 'Untitled Quiz';
+  }
+  if (!quiz.participationMode) {
+    quiz.participationMode = quiz.programmeType === 'class_house' ? 'house' : 'individual';
+  }
+});
 QuizSchema.index({ programmeType: 1, status: 1, scheduledAt: 1 });
 QuizSchema.index({ classId: 1, status: 1 });
 QuizSchema.index({ eventId: 1 });
