@@ -238,6 +238,9 @@ export class EventsService {
   async addRound(id: string, dto: EventRoundDto, userId?: string, role?: UserRole) {
     const event = await this.find(id);
     if (userId && role) this.assertCanManageEvent(event, userId, role);
+    if (dto.questionCategoryMode === 'category_based' && !dto.questionCategories?.length) {
+      throw new BadRequestException('Choose at least one question category for a category-based round');
+    }
     event.rounds.push({
       name: dto.name.trim(),
       status: 'scheduled',
@@ -269,6 +272,11 @@ export class EventsService {
       throw new NotFoundException('Round not found');
     }
     const { status, scheduledAt, quizId, ...roundConfig } = dto;
+    const nextCategoryMode = dto.questionCategoryMode ?? event.rounds[roundIndex].questionCategoryMode;
+    const nextCategories = dto.questionCategories ?? event.rounds[roundIndex].questionCategories ?? [];
+    if (nextCategoryMode === 'category_based' && !nextCategories.length) {
+      throw new BadRequestException('Choose at least one question category for a category-based round');
+    }
     if (status) event.rounds[roundIndex].status = status;
     if (scheduledAt) event.rounds[roundIndex].scheduledAt = new Date(scheduledAt);
     if (quizId) event.rounds[roundIndex].quizId = new Types.ObjectId(quizId);
