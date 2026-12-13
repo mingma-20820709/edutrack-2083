@@ -5,7 +5,7 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
-import { isValidObjectId, Model, Types } from 'mongoose';
+import { FilterQuery, isValidObjectId, Model, Types } from 'mongoose';
 import { ACADEMIC_STAFF_ROLES, TEACHING_STAFF_ROLES, UserRole } from '../users/schemas/user.schema.js';
 import { AcademicManagementService } from '../academic-management/academic-management.service.js';
 import { Student, StudentStatus } from '../students/schemas/student.schema.js';
@@ -1167,22 +1167,21 @@ export class QuizzesService {
     configs?: QuizQuestionConfigDto[],
     autoPick?: AutoPickQuestionsDto,
     gkOnly = false,
-    allowedCategories: string[] = [],
+    allowedCategories: QuestionCategory[] = [],
     allowedQuestionTypes: QuestionType[] = [],
   ): Promise<QuizQuestionItem[]> {
     const items: QuizQuestionItem[] = [];
 
     if (configs?.length) {
       const ids = configs.map((c) => new Types.ObjectId(c.questionId));
-      const docs = await this.questionModel
-        .find({
+      const questionFilter: FilterQuery<Question> = {
           _id: { $in: ids },
           schoolId: new Types.ObjectId(schoolId),
           ...(gkOnly ? { $or: [{ category: 'general_knowledge' }, { subject: /^general knowledge$/i }] } : {}),
           ...(allowedCategories.length ? { category: { $in: allowedCategories } } : {}),
           ...(allowedQuestionTypes.length ? { type: { $in: allowedQuestionTypes } } : {}),
-        })
-        .lean();
+      };
+      const docs = await this.questionModel.find(questionFilter).lean();
       const docMap = new Map(docs.map((d) => [String(d._id), d]));
 
       configs.forEach((cfg, idx) => {
