@@ -1075,3 +1075,183 @@ h1, h2, h3, h4, h5, h6, .mantine-Title-root, .page-title {
   background:var(--edu-surface-a) !important;
   border-color:var(--edu-surface-border) !important;
 }
+
+
+/* LIGHT MODE — full glass palette, readable contrast across the entire app. */
+:root[data-edu-mode="light"] {
+  color-scheme: light;
+  --edu-text: #17213d;
+  --edu-muted: #52617d;
+  --edu-subtle: #71809b;
+  --edu-page-a: #f7f9ff;
+  --edu-page-b: #e8efff;
+  --edu-page-c: #f4eaff;
+  --edu-surface-a: rgba(255,255,255,.82);
+  --edu-surface-b: rgba(255,255,255,.58);
+  --edu-surface-border: rgba(91,111,160,.24);
+  --edu-surface-glow: 112,132,205;
+  --edu-border: rgba(91,111,160,.24);
+  --edu-border-strong: rgba(91,111,160,.42);
+  --edu-glass: rgba(255,255,255,.72);
+  --edu-glass-strong: rgba(255,255,255,.88);
+  --edu-glass-soft: rgba(255,255,255,.52);
+  --edu-shadow: 0 12px 34px rgba(49,67,117,.10);
+  --mantine-color-body: #edf2ff;
+  --mantine-color-text: #17213d;
+}
+:root[data-edu-mode="light"][data-edu-theme="midnight"] { --edu-page-a:#edf2ff; --edu-page-b:#dce8ff; --edu-page-c:#f1eaff; --edu-surface-glow:104,132,210; }
+:root[data-edu-mode="light"][data-edu-theme="violet"] { --edu-page-a:#f7efff; --edu-page-b:#e9e4ff; --edu-page-c:#fff0f8; --edu-surface-glow:166,117,220; }
+:root[data-edu-mode="light"][data-edu-theme="emerald"] { --edu-page-a:#eafaf5; --edu-page-b:#e2f2ff; --edu-page-c:#f2fff9; --edu-surface-glow:83,174,151; }
+:root[data-edu-mode="light"][data-edu-theme="sunset"] { --edu-page-a:#fff2ed; --edu-page-b:#ffe8ef; --edu-page-c:#fff7df; --edu-surface-glow:220,133,129; }
+:root[data-edu-mode="light"][data-edu-theme="ocean"] { --edu-page-a:#e9f8ff; --edu-page-b:#e2f0ff; --edu-page-c:#e9fbf7; --edu-surface-glow:75,157,196; }
+
+:root[data-edu-mode="light"] html,
+:root[data-edu-mode="light"] body { color-scheme:light; }
+:root[data-edu-mode="light"] body {
+  color:var(--edu-text) !important;
+  background:
+    radial-gradient(ellipse at 8% 5%,rgba(var(--edu-surface-glow),.20),transparent 38%),
+    radial-gradient(ellipse at 92% 12%,rgba(var(--edu-accent-2-rgb),.15),transparent 40%),
+    radial-gradient(ellipse at 78% 92%,rgba(var(--edu-surface-glow),.13),transparent 38%),
+    linear-gradient(128deg,var(--edu-page-a),var(--edu-page-b) 56%,var(--edu-page-c)) !important;
+  background-attachment:fixed !important;
+}
+:root[data-edu-mode="light"] body::before { opacity:.28; }
+:root[data-edu-mode="light"] h1,
+:root[data-edu-mode="light"] h2,
+:root[data-edu-mode="light"] h3,
+:root[data-edu-mode="light"] h4,
+:root[data-edu-mode="light"] h5,
+:root[data-edu-mode="light"] h6,
+:root[data-edu-mode="light"] .mantine-Title-root,
+:root[data-edu-mode="light"] .mantine-Text-root,
+:root[data-edu-mode="light"] p,
+:root[data-edu-mode="light"] label,
+:root[data-edu-mode="light"] .mantine-Input-label,
+:root[data-edu-mode="light"] .mantine-Checkbox-label,
+:root[data-edu-mode="light"] .mantine-Radio-label,
+:root[data-edu-mode="light"] .mantine-Switch-label,
+:root[data-edu-mode="light"] .mantine-Button-root,
+:root[data-edu-mode="light"] .page,
+:root[data-edu-mode="light"] .quiz-page { color:var(--edu-text) !important; }
+:root[data-edu-mode="light"] .mantine-Card-root,
+:root[data-edu-mode="light"] .mantine-Paper-root,
+:root[data-edu-mode="light"] .mantine-AppShell-header,
+:root[data-edu-mode="light"] .mantine-AppShell-navbar,
+:root[data-edu-mode="light"] .metric-card,
+:root[data-edu-mode="light"] .table-card,
+:root[data-edu-mode="light"] .family-profile-card,
+:root[data-edu-mode="light"] .family-detail-hero,
+:root[data-edu-mode="light"] .family-info-card,
+:root[data-edu-mode="light"] .family-child-card,
+:root[data-edu-mode="light"] .family-empty-card,
+:root[data-edu-mode="light"] .family-relative-card,
+:root[data-edu-mode="light"] .teacher-assignment-card,
+:root[data-edu-mode="light"] .student-roster-card,
+:root[data-edu-mode="light"] .student-filter-panel,
+:root[data-edu-mode="light"] .attendance-panel,
+:root[data-edu-mode="light"] .attendance-summary-card,
+:root[data-edu-mode="light"] .attendance-status-card,
+:root[data-edu-mode="light"] .visual-card,
+:root[data-edu-mode="light"] .login-card,
+:root[data-edu-mode="light"] .family-network-card,
+:root[data-edu-mode="light"] .user-profile-card {
+  color:var(--edu-text) !important;
+  background:linear-gradient(145deg,var(--edu-surface-a),var(--edu-surface-b)) !important;
+  border-color:var(--edu-surface-border) !important;
+  box-shadow:0 12px 34px rgba(49,67,117,.10),0 0 20px rgba(var(--edu-surface-glow),.08) !important;
+}
+:root[data-edu-mode="light"] .mantine-Modal-content,
+:root[data-edu-mode="light"] .mantine-Drawer-content,
+:root[data-edu-mode="light"] .mantine-Popover-dropdown,
+:root[data-edu-mode="light"] .mantine-Menu-dropdown,
+:root[data-edu-mode="light"] .mantine-Combobox-dropdown,
+:root[data-edu-mode="light"] .mantine-Spotlight-content,
+:root[data-edu-mode="light"] .mantine-DatePicker-calendar,
+:root[data-edu-mode="light"] .mantine-DatePickerInput-calendar,
+:root[data-edu-mode="light"] .teacher-details-drawer {
+  color:var(--edu-text) !important;
+  background:rgba(250,252,255,.96) !important;
+  border-color:var(--edu-surface-border) !important;
+  box-shadow:0 20px 55px rgba(49,67,117,.16) !important;
+}
+:root[data-edu-mode="light"] .mantine-Modal-header,
+:root[data-edu-mode="light"] .mantine-Drawer-header,
+:root[data-edu-mode="light"] .teacher-details-drawer-header { color:var(--edu-text) !important; }
+:root[data-edu-mode="light"] .mantine-Menu-item,
+:root[data-edu-mode="light"] .mantine-Combobox-option,
+:root[data-edu-mode="light"] .mantine-Tabs-tab,
+:root[data-edu-mode="light"] .mantine-NavLink-root,
+:root[data-edu-mode="light"] .sidebar-link { color:#263653 !important; }
+:root[data-edu-mode="light"] .mantine-Menu-item:hover,
+:root[data-edu-mode="light"] .mantine-Combobox-option:hover,
+:root[data-edu-mode="light"] .mantine-Combobox-option[data-combobox-selected],
+:root[data-edu-mode="light"] .mantine-Tabs-tab:hover,
+:root[data-edu-mode="light"] .sidebar-link:hover,
+:root[data-edu-mode="light"] .mantine-NavLink-root:hover { background:rgba(var(--edu-surface-glow),.13) !important; color:#17213d !important; }
+:root[data-edu-mode="light"] .mantine-Input-input,
+:root[data-edu-mode="light"] .mantine-Select-input,
+:root[data-edu-mode="light"] .mantine-MultiSelect-input,
+:root[data-edu-mode="light"] .mantine-Textarea-input,
+:root[data-edu-mode="light"] .mantine-NumberInput-input,
+:root[data-edu-mode="light"] .mantine-DateInput-input,
+:root[data-edu-mode="light"] .mantine-DateTimePicker-input,
+:root[data-edu-mode="light"] .mantine-TimeInput-input,
+:root[data-edu-mode="light"] .mantine-PasswordInput-input,
+:root[data-edu-mode="light"] .mantine-Combobox-input {
+  color:#17213d !important;
+  background:rgba(255,255,255,.76) !important;
+  border-color:rgba(91,111,160,.32) !important;
+}
+:root[data-edu-mode="light"] .mantine-Input-input::placeholder,
+:root[data-edu-mode="light"] .mantine-Textarea-input::placeholder,
+:root[data-edu-mode="light"] .mantine-Select-placeholder,
+:root[data-edu-mode="light"] .mantine-Input-placeholder { color:#7a879f !important; }
+:root[data-edu-mode="light"] .mantine-Table-table { color:#263653 !important; }
+:root[data-edu-mode="light"] .mantine-Table-thead,
+:root[data-edu-mode="light"] .mantine-Table-th { color:#52617d !important; background:rgba(var(--edu-surface-glow),.10) !important; }
+:root[data-edu-mode="light"] .mantine-Table-td { color:#263653 !important; border-color:rgba(91,111,160,.18) !important; }
+:root[data-edu-mode="light"] .mantine-Table-tbody .mantine-Table-tr:hover { background:rgba(var(--edu-surface-glow),.09) !important; }
+:root[data-edu-mode="light"] .mantine-Divider-root { border-color:rgba(91,111,160,.2) !important; }
+:root[data-edu-mode="light"] .mantine-Badge-root { color:#34415e !important; border-color:rgba(91,111,160,.22); background:rgba(255,255,255,.55); }
+:root[data-edu-mode="light"] .sidebar-section-label { color:#64728c !important; }
+:root[data-edu-mode="light"] .sidebar-dropdown-trigger,
+:root[data-edu-mode="light"] .header-profile-trigger,
+:root[data-edu-mode="light"] .sidebar-profile,
+:root[data-edu-mode="light"] .sidebar-dropdown-panel {
+  color:var(--edu-text) !important;
+  background:rgba(255,255,255,.68) !important;
+  border-color:var(--edu-surface-border) !important;
+}
+:root[data-edu-mode="light"] .icon-button,
+:root[data-edu-mode="light"] .mantine-ActionIcon-root { color:#34415e !important; }
+:root[data-edu-mode="light"] .mantine-Button-root[data-variant="light"],
+:root[data-edu-mode="light"] .mantine-Button-root[data-variant="subtle"],
+:root[data-edu-mode="light"] .mantine-ActionIcon-root[data-variant="light"],
+:root[data-edu-mode="light"] .mantine-ActionIcon-root[data-variant="subtle"] {
+  color:#34415e !important; background:rgba(255,255,255,.58) !important; border-color:var(--edu-surface-border) !important;
+}
+:root[data-edu-mode="light"] .mantine-Tooltip-tooltip,
+:root[data-edu-mode="light"] .mantine-Notification-root { color:#17213d !important; background:rgba(250,252,255,.96) !important; border-color:var(--edu-surface-border) !important; }
+:root[data-edu-mode="light"] .mantine-Alert-root { color:#263653 !important; background:rgba(255,255,255,.72) !important; border-color:var(--edu-surface-border) !important; }
+:root[data-edu-mode="light"] .mantine-Progress-root { background:rgba(91,111,160,.14) !important; }
+:root[data-edu-mode="light"] .mantine-Checkbox-input,
+:root[data-edu-mode="light"] .mantine-Radio-radio,
+:root[data-edu-mode="light"] .mantine-Switch-track { border-color:rgba(91,111,160,.38) !important; background-color:rgba(255,255,255,.8) !important; }
+:root[data-edu-mode="light"] .mantine-Checkbox-input:checked,
+:root[data-edu-mode="light"] .mantine-Radio-radio:checked { background:linear-gradient(120deg,var(--edu-accent),var(--edu-accent-2)) !important; }
+:root[data-edu-mode="light"] .quiz-page .mantine-Card-root,
+:root[data-edu-mode="light"] .quiz-page .mantine-Paper-root,
+:root[data-edu-mode="light"] .quiz-page .mantine-Table-td,
+:root[data-edu-mode="light"] .quiz-page .mantine-Table-th,
+:root[data-edu-mode="light"] .quiz-page .mantine-Text-root,
+:root[data-edu-mode="light"] .quiz-page .mantine-Title-root { color:var(--edu-text) !important; }
+:root[data-edu-mode="light"] .attendance-matrix-table thead th,
+:root[data-edu-mode="light"] .attendance-matrix-table .attendance-sticky-col,
+:root[data-edu-mode="light"] .attendance-matrix-table thead .attendance-sticky-col { color:#263653 !important; background:rgba(225,234,250,.96) !important; }
+:root[data-edu-mode="light"] .attendance-matrix-table td { color:#263653 !important; background:rgba(255,255,255,.72) !important; }
+:root[data-edu-mode="light"] .family-card-info,
+:root[data-edu-mode="light"] .family-detail-tile { color:#263653 !important; background:rgba(255,255,255,.72) !important; border-color:var(--edu-surface-border) !important; }
+:root[data-edu-mode="light"] .login-page,
+:root[data-edu-mode="light"] .login-card .mantine-Text-root,
+:root[data-edu-mode="light"] .login-card .mantine-Title-root { color:var(--edu-text) !important; }
