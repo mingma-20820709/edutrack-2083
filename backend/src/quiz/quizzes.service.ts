@@ -112,14 +112,19 @@ export class QuizzesService {
       (id) => new Types.ObjectId(id),
     );
 
-    const selectedStudents = dto.studentIds?.length
+    const requestedStudentIds = dto.studentIds?.length
+      ? [...new Set(dto.studentIds)]
+      : (linkedEvent?.participants ?? [])
+          .filter((participant) => participant.status === 'selected' && participant.studentId)
+          .map((participant) => String(participant.studentId));
+    const selectedStudents = requestedStudentIds.length
       ? await this.studentModel.find({
-          _id: { $in: dto.studentIds.map((id) => new Types.ObjectId(id)) },
+          _id: { $in: requestedStudentIds.map((id) => new Types.ObjectId(id)) },
           status: StudentStatus.ACTIVE,
         }).lean()
       : [];
-    if (dto.studentIds?.length) {
-      if (selectedStudents.length !== new Set(dto.studentIds).size) {
+    if (requestedStudentIds.length) {
+      if (selectedStudents.length !== new Set(requestedStudentIds).size) {
         throw new BadRequestException('One or more selected students are invalid or inactive');
       }
       if (resolvedClassId && selectedStudents.some((student) => String(student.currentClassId || '') !== resolvedClassId)) {
@@ -138,7 +143,7 @@ export class QuizzesService {
       title: dto.title.trim(),
       description: dto.description?.trim(),
       programmeType: dto.programmeType,
-      participationMode: dto.participationMode ?? (dto.programmeType === 'class_house' ? 'house' : 'individual'),
+      participationMode: linkedEvent?.participationMode ?? dto.participationMode ?? (dto.programmeType === 'class_house' ? 'house' : 'individual'),
       rotationType: linkedEvent?.rotationType ?? dto.rotationType ?? 'unidirectional',
       questionCategoryMode: inheritedCategoryMode,
       questionCategories: inheritedCategories,
@@ -161,8 +166,8 @@ export class QuizzesService {
       eventId: dto.eventId ? new Types.ObjectId(dto.eventId) : undefined,
       roundIndex: dto.roundIndex,
       roundName: dto.roundName?.trim(),
-      houseIds: (dto.houseIds ?? []).map((id) => new Types.ObjectId(id)),
-      groupIds: (dto.groupIds ?? []).map((id) => new Types.ObjectId(id)),
+      houseIds: (dto.houseIds?.length ? dto.houseIds : linkedEvent?.houseIds?.map((id) => String(id)) ?? []).map((id) => new Types.ObjectId(id)),
+      groupIds: (dto.groupIds?.length ? dto.groupIds : linkedEvent?.groupIds?.map((id) => String(id)) ?? []).map((id) => new Types.ObjectId(id)),
       candidateStudentIds: selectedStudents.map((student) => student._id),
       organizerIds,
       durationMinutes: dto.durationMinutes ?? 20,
