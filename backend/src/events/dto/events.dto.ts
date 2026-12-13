@@ -2,12 +2,10 @@ import { Type } from 'class-transformer';
 import {
   EVENT_ANSWER_MODES,
   EVENT_QUESTION_CATEGORY_MODES,
-  EVENT_ROTATION_TYPES,
   EVENT_PARTICIPATION_MODES,
   EVENT_QUESTION_FORMATS,
   EVENT_ROUND_FORMATS,
   EVENT_SCOPES,
-  EVENT_ROTATION_TYPES,
   EVENT_TEAM_MECHANICS,
   type EventAnswerMode,
   type EventQuestionCategoryMode,
@@ -16,7 +14,6 @@ import {
   type EventQuestionFormat,
   type EventRoundFormat,
   type EventScope,
-  type EventRotationType,
   type EventTeamMechanic,
 } from '../schemas/event.schema.js';
 import {
@@ -58,7 +55,6 @@ export class CreateEventDto {
   @IsIn(['classroom', 'house', 'group', 'teacher', 'school']) type: string;
   @IsOptional() @IsEnum(EVENT_SCOPES) scope?: EventScope;
   @IsOptional() @IsEnum(EVENT_PARTICIPATION_MODES) participationMode?: EventParticipationMode;
-  @IsOptional() @IsEnum(EVENT_ROTATION_TYPES) rotationType?: EventRotationType;
   @IsOptional() @IsEnum(EVENT_ROTATION_TYPES) rotationType?: EventRotationType;
   @IsOptional() @IsArray() @IsMongoId({ each: true }) classIds?: string[];
   @IsOptional() @IsArray() @IsMongoId({ each: true }) subjectIds?: string[];
@@ -115,8 +111,6 @@ export class EventRoundDto {
   @IsOptional() @IsEnum(EVENT_ANSWER_MODES) answerMode?: EventAnswerMode;
   @IsOptional() @IsEnum(EVENT_QUESTION_CATEGORY_MODES) questionCategoryMode?: EventQuestionCategoryMode;
   @IsOptional() @IsArray() @IsString({ each: true }) questionCategories?: string[];
-  @IsOptional() @IsEnum(EVENT_QUESTION_CATEGORY_MODES) questionCategoryMode?: EventQuestionCategoryMode;
-  @IsOptional() @IsArray() @IsString({ each: true }) questionCategories?: string[];
   @IsOptional() @IsArray() @IsEnum(EVENT_TEAM_MECHANICS, { each: true }) teamMechanics?: EventTeamMechanic[];
   @IsOptional() @IsInt() @Min(1) @Max(3600) timeLimitSeconds?: number;
   @IsOptional() @IsInt() @Min(0) @Max(1000) correctPoints?: number;
@@ -136,6 +130,8 @@ export class UpdateEventRoundDto {
   @IsOptional() @IsEnum(EVENT_ROUND_FORMATS) format?: EventRoundFormat;
   @IsOptional() @IsEnum(EVENT_QUESTION_FORMATS) questionFormat?: EventQuestionFormat;
   @IsOptional() @IsEnum(EVENT_ANSWER_MODES) answerMode?: EventAnswerMode;
+  @IsOptional() @IsEnum(EVENT_QUESTION_CATEGORY_MODES) questionCategoryMode?: EventQuestionCategoryMode;
+  @IsOptional() @IsArray() @IsString({ each: true }) questionCategories?: string[];
   @IsOptional() @IsArray() @IsEnum(EVENT_TEAM_MECHANICS, { each: true }) teamMechanics?: EventTeamMechanic[];
   @IsOptional() @IsInt() @Min(1) @Max(3600) timeLimitSeconds?: number;
   @IsOptional() @IsInt() @Min(0) @Max(1000) correctPoints?: number;
