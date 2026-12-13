@@ -24,6 +24,8 @@ const organizers = [
   UserRole.EXAM_COORDINATOR,
   UserRole.ECA_COORDINATOR,
   UserRole.QUIZ_CLUB_COACH,
+  UserRole.QUIZ_COORDINATOR,
+  UserRole.QUIZ_ORGANIZER,
   UserRole.TEACHER,
 ];
 
