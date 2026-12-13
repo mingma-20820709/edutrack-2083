@@ -248,7 +248,7 @@ export function LiveQuizPage() {
     return <Text c="dimmed">Loading live quiz engine…</Text>;
   }
 
-  const isMultiChoice = ['multiple_choice', 'mcq', 'single_choice', 'image_based', 'audio_based', 'video_based'].includes(displayedQuestion?.type || '');
+  const isMultiChoice = displayedQuestion?.type === 'multiple_choice';
   const hasOptions = Boolean(displayedQuestion?.options?.length);
   const activeQuestionNumber =
     (state.liveDeliveryMode === 'host_controlled' ? state.currentQuestionIndex : activeIdx) + 1;
@@ -360,6 +360,9 @@ export function LiveQuizPage() {
               )}
               {displayedQuestion.mediaUrl && displayedQuestion.mediaType === 'audio' && (
                 <audio controls src={displayedQuestion.mediaUrl} style={{ width: '100%', marginBottom: 12 }} />
+              )}
+              {displayedQuestion.mediaUrl && displayedQuestion.mediaType === 'video' && (
+                <video controls src={displayedQuestion.mediaUrl} style={{ width: '100%', maxHeight: 320, borderRadius: 8, marginBottom: 12 }} />
               )}
 
               {hasOptions ? (
