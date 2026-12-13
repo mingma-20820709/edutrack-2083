@@ -38,7 +38,7 @@ export function HousesGroupsPage() {
     user?.role || '',
   );
   const canReviewHouse = isAcademicStaff || user?.role === 'house_coordinator';
-  const canManageGroups = isAcademicStaff || ['eca_coordinator', 'quiz_club_coach', 'quiz_coordinator', 'quiz_organizer'].includes(user?.role || '');
+  const canManageGroups = isAcademicStaff || ['teacher', 'eca_coordinator', 'quiz_club_coach', 'quiz_coordinator', 'quiz_organizer'].includes(user?.role || '');
 
   const [houses, setHouses] = useState<House[]>([]);
   const [recommendations, setRecommendations] = useState<HouseRecommendation[]>([]);
