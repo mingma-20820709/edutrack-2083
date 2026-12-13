@@ -42,7 +42,7 @@ import { useAuth } from '../lib/useAuth';
 
 const academicRoles = ['admin', 'academic_coordinator', 'academic_head', 'principal', 'exam_coordinator'];
 const teachingRoles = ['teacher', 'eca_coordinator', 'quiz_club_coach', 'dance_coach', 'sports_coach'];
-const quizStaffRoles = [...academicRoles, ...teachingRoles, 'house_coordinator'];
+const quizStaffRoles = [...academicRoles, ...teachingRoles, 'house_coordinator', 'quiz_coordinator', 'quiz_organizer'];
 const allQuizRoles = [...quizStaffRoles, 'student', 'parent'];
 
 const navItems = [
@@ -51,7 +51,7 @@ const navItems = [
   { group: 'School operations', label: 'Attendance', icon: IconClipboardCheck, path: '/attendance', roles: ['admin', 'level_coordinator', ...academicRoles, ...teachingRoles] },
   { group: 'School operations', label: 'Monthly attendance', icon: IconChartLine, path: '/attendance/monthly', roles: ['admin', 'level_coordinator', ...academicRoles, ...teachingRoles] },
   { group: 'Quiz & Events', label: 'Quiz & Event Hub', icon: IconLayoutDashboard, path: '/quiz', roles: allQuizRoles },
-  { group: 'Quiz & Events', label: 'Question bank', icon: IconBook, path: '/quiz/questions', roles: [...academicRoles, 'teacher', 'eca_coordinator', 'quiz_club_coach'] },
+  { group: 'Quiz & Events', label: 'Question bank', icon: IconBook, path: '/quiz/questions', roles: [...academicRoles, 'teacher', 'eca_coordinator', 'quiz_club_coach', 'quiz_coordinator', 'quiz_organizer'] },
   { group: 'Quiz & Events', label: 'Quizzes', icon: IconPlayerPlay, path: '/quiz/manage', roles: allQuizRoles },
   { group: 'Quiz & Events', label: 'Houses & groups', icon: IconShieldCheck, path: '/houses-groups', roles: quizStaffRoles },
   { group: 'Quiz & Events', label: 'Quiz events', icon: IconCalendarEvent, path: '/events', roles: allQuizRoles },
@@ -66,7 +66,7 @@ const navItems = [
   { group: 'Academic Management', label: 'Master timetable', icon: IconCalendar, path: '/master-timetable', roles: academicRoles },
   { group: 'School operations', label: 'Enrollments', icon: IconClipboardList, path: '/enrollments', roles: ['admin'] },
   { group: 'School operations', label: 'Fees', icon: IconCash, path: '/fees', roles: ['admin'] },
-  { group: 'Account', label: 'Change password', icon: IconLock, path: '/change-password', roles: ['admin', ...academicRoles, 'manager', 'level_coordinator', ...teachingRoles, 'house_coordinator', 'student', 'parent'] },
+  { group: 'Account', label: 'Change password', icon: IconLock, path: '/change-password', roles: ['admin', ...academicRoles, 'manager', 'level_coordinator', ...teachingRoles, 'house_coordinator', 'quiz_coordinator', 'quiz_organizer', 'student', 'parent'] },
   { group: 'Account', label: 'Users', icon: IconUserCog, path: '/users', roles: ['admin'] },
 ];
 
