@@ -938,7 +938,7 @@ export function EventsPage() {
                 label="Subject"
                 placeholder="General knowledge"
                 required
-                disabled={user?.role === 'teacher' && form.type === 'classroom'}
+                disabled={(user?.role === 'teacher' && form.type === 'classroom') || form.scope === 'subject'}
                 value={form.subject}
                 onChange={(e) => setForm({ ...form, subject: e.currentTarget.value })}
               />
@@ -968,7 +968,7 @@ export function EventsPage() {
               <Grid.Col span={12}>
                 <MultiSelect
                   label="Eligible class sections"
-                  description="Select one or more current class sections. Leave empty only when the competition covers the whole school."
+                  description="Select the current academic-year class sections eligible for this competition."
                   searchable
                   clearable
                   data={classes.map((item) => ({
