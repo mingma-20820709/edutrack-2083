@@ -16,6 +16,7 @@ import {
   ValidateNested,
 } from 'class-validator';
 import { EventTimetableSlotDto } from '../../events/dto/events.dto.js';
+import { EVENT_QUESTION_CATEGORY_MODES, EVENT_ROTATION_TYPES, type EventQuestionCategoryMode, type EventRotationType } from '../../events/schemas/event.schema.js';
 import {
   QUIZ_DELIVERY_MODES,
   QUIZ_PARTICIPATION_MODES,
@@ -63,6 +64,7 @@ export class AutoPickQuestionsDto {
   @IsOptional() @IsString() classLevel?: string;
   @IsOptional() @IsEnum(QUESTION_DIFFICULTIES) difficulty?: QuestionDifficulty;
   @IsOptional() @IsEnum(QUESTION_CATEGORIES) category?: QuestionCategory;
+  @IsOptional() @IsArray() @IsEnum(QUESTION_CATEGORIES, { each: true }) categories?: QuestionCategory[];
   @IsInt() @Min(1) @Max(100) count: number;
   @IsOptional() @IsBoolean() includeEventSpecific?: boolean;
   @IsOptional() @IsMongoId() eventId?: string;
@@ -138,6 +140,9 @@ export class UpdateQuizDto {
   @IsOptional() @IsString() @IsNotEmpty() @MaxLength(140) title?: string;
   @IsOptional() @IsString() @MaxLength(1000) description?: string;
   @IsOptional() @IsEnum(QUIZ_PARTICIPATION_MODES) participationMode?: QuizParticipationMode;
+  @IsOptional() @IsEnum(EVENT_ROTATION_TYPES) rotationType?: EventRotationType;
+  @IsOptional() @IsEnum(EVENT_QUESTION_CATEGORY_MODES) questionCategoryMode?: EventQuestionCategoryMode;
+  @IsOptional() @IsArray() @IsEnum(QUESTION_CATEGORIES, { each: true }) questionCategories?: QuestionCategory[];
   @IsOptional() @IsString() @MaxLength(80) subject?: string;
   @IsOptional() @IsMongoId() classId?: string;
   @IsOptional() @IsString() @MaxLength(60) className?: string;
