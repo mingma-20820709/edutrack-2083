@@ -545,7 +545,7 @@ export class EventsService {
 
   private assertCanManageEvent(event: QuizEvent, userId: string, role: UserRole) {
     if ((ACADEMIC_STAFF_ROLES as readonly UserRole[]).includes(role)) return;
-    if ([UserRole.ECA_COORDINATOR, UserRole.QUIZ_CLUB_COACH, UserRole.QUIZ_COORDINATOR, UserRole.QUIZ_ORGANIZER].includes(role)) return;
+    if (role === UserRole.ECA_COORDINATOR || role === UserRole.QUIZ_CLUB_COACH || role === UserRole.QUIZ_COORDINATOR || role === UserRole.QUIZ_ORGANIZER) return;
     if (String(event.createdBy || '') === userId) return;
     if (event.organizerIds?.some((id) => String(id) === userId)) return;
     throw new ForbiddenException('You are not an assigned organizer for this event');
