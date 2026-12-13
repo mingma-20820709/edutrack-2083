@@ -38,6 +38,7 @@ export function HousesGroupsPage() {
     user?.role || '',
   );
   const canReviewHouse = isAcademicStaff || user?.role === 'house_coordinator';
+  const canManageGroups = isAcademicStaff || ['eca_coordinator', 'quiz_club_coach', 'quiz_coordinator', 'quiz_organizer'].includes(user?.role || '');
 
   const [houses, setHouses] = useState<House[]>([]);
   const [recommendations, setRecommendations] = useState<HouseRecommendation[]>([]);
@@ -215,9 +216,11 @@ export function HousesGroupsPage() {
           <Button variant="light" leftSection={<IconPlus size={16} />} onClick={() => setRecOpen(true)}>
             Recommend for house
           </Button>
-          <Button leftSection={<IconPlus size={16} />} onClick={() => setGroupOpen(true)}>
-            Create competition group
-          </Button>
+          {canManageGroups && (
+            <Button leftSection={<IconPlus size={16} />} onClick={() => setGroupOpen(true)}>
+              Create competition group
+            </Button>
+          )}
         </Group>
       </Group>
 
@@ -336,11 +339,12 @@ export function HousesGroupsPage() {
                     {typeof g.eventId === 'object' && g.eventId && (
                       <Text size="xs" c="indigo" mt="xs">Event: {g.eventId.name}</Text>
                     )}
-                    <Group justify="flex-end" mt="md">
-                      <Button
-                        size="xs"
-                        variant="light"
-                        onClick={() => {
+                    {canManageGroups && (
+                      <Group justify="flex-end" mt="md">
+                        <Button
+                          size="xs"
+                          variant="light"
+                          onClick={() => {
                           setActiveGroup(g);
                           const init: Record<string, number> = {};
                           g.applicants.forEach((a) => {
@@ -349,9 +353,10 @@ export function HousesGroupsPage() {
                           setScoreInputs(init);
                         }}
                       >
-                        Manage applicants & selection
-                      </Button>
-                    </Group>
+                          Manage applicants & selection
+                        </Button>
+                      </Group>
+                    )}
                   </Card>
                 );
               })}
