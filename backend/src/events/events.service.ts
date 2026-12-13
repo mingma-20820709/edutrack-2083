@@ -287,9 +287,6 @@ export class EventsService {
   async addParticipant(id: string, dto: EventParticipantDto, recommendedBy: string, role: UserRole) {
     const event = await this.find(id);
     if (!event.applicationsOpen) throw new BadRequestException('Applications are closed for this event');
-    if (event.capacity > 0 && event.participants.filter((p) => p.status !== 'withdrawn').length >= event.capacity) {
-      throw new BadRequestException('Event capacity has been reached');
-    }
     if (event.participants.some((p) => p.name.toLowerCase() === dto.name.trim().toLowerCase())) {
       throw new BadRequestException('Participant is already registered');
     }
