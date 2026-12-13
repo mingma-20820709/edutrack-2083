@@ -14,7 +14,7 @@ import { SchoolClass } from '../classes/schemas/class.schema.js';
 import { House } from '../houses/schemas/house.schema.js';
 import { CompetitionGroup } from '../houses/schemas/competition-group.schema.js';
 import { QuizEvent } from '../events/schemas/event.schema.js';
-import { Question } from './schemas/question.schema.js';
+import { Question, type QuestionCategory } from './schemas/question.schema.js';
 import { Quiz, QuizQuestionItem } from './schemas/quiz.schema.js';
 import { QuizAttempt } from './schemas/quiz-attempt.schema.js';
 import {
@@ -82,11 +82,11 @@ export class QuizzesService {
     const inheritedCategoryMode = linkedEvent?.scope === 'category'
       ? 'category_based'
       : linkedRound?.questionCategoryMode ?? dto.questionCategoryMode ?? 'mixed';
-    const inheritedCategories = linkedRound?.questionCategories?.length
+    const inheritedCategories = (linkedRound?.questionCategories?.length
       ? linkedRound.questionCategories
       : linkedEvent?.competitionCategories?.length
         ? linkedEvent.competitionCategories
-        : dto.questionCategories ?? [];
+        : dto.questionCategories ?? []) as QuestionCategory[];
     if (inheritedCategoryMode === 'category_based' && inheritedCategories.length === 0) {
       throw new BadRequestException('Choose one or more question categories for this category-based round');
     }
