@@ -24,7 +24,7 @@ import api from '../../lib/api';
 import { useAuth } from '../../lib/useAuth';
 import type { CompetitionGroup, House, HouseRecommendation, Student } from '../../types';
 
-type EventItem = { _id: string; name: string; type: string; scope?: string; participationMode?: string; groupCount?: number; membersPerGroup?: number };
+type EventItem = { _id: string; name: string; type: string; scope?: string; participationMode?: string; groupCount?: number; membersPerGroup?: number; createdBy?: string };
 
 function errMsg(err: unknown) {
   if (!axios.isAxiosError(err)) return 'Something went wrong';
@@ -437,7 +437,7 @@ export function HousesGroupsPage() {
               label={user?.role === 'teacher' ? 'Assigned period-wise event' : 'Link to event (optional)'}
               placeholder={user?.role === 'teacher' ? 'Choose your group event' : 'Create a reusable group or link an event'}
               clearable={user?.role !== 'teacher'}
-              data={events.filter((event) => event.participationMode === 'group' && (user?.role !== 'teacher' || event.scope === 'period')).map((event) => ({ value: event._id, label: `${event.name} · ${event.scope || 'school'} · ${event.groupCount || 0} groups` }))}
+              data={events.filter((event) => event.participationMode === 'group' && (user?.role !== 'teacher' || (event.scope === 'period' && event.createdBy === user?._id))).map((event) => ({ value: event._id, label: `${event.name} · ${event.scope || 'school'} · ${event.groupCount || 0} groups` }))}
               value={groupEventId}
               onChange={setGroupEventId}
               required={user?.role === 'teacher'}
