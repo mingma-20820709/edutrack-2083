@@ -458,6 +458,25 @@ export function HousesGroupsPage() {
               <Button onClick={() => void applyStudentToGroup()} disabled={!applyStudentId}>Apply</Button>
             </Group>
 
+            <Card withBorder radius="md" padding="sm">
+              <Group justify="space-between" wrap="wrap">
+                <div>
+                  <Text fw={700}>{activeGroup.applicants.length} candidates</Text>
+                  <Text size="xs" c="dimmed">Enter each selection-round score, then rank candidates to fill available places.</Text>
+                </div>
+                <Group gap="xs">
+                  <Badge color="green" variant="light">
+                    {activeGroup.applicants.filter((a) => a.status === 'selected').length} selected
+                  </Badge>
+                  <Badge color="yellow" variant="light">
+                    {Math.max(0, activeGroup.maxMembers - activeGroup.applicants.filter((a) => a.status === 'selected').length)} seats remaining
+                  </Badge>
+                  <Badge color="gray" variant="light">Limit: {activeGroup.maxMembers}</Badge>
+                </Group>
+              </Group>
+            </Card>
+
+            <Table.ScrollContainer minWidth={720}>
             <Table striped withTableBorder>
               <Table.Thead>
                 <Table.Tr>
@@ -500,11 +519,12 @@ export function HousesGroupsPage() {
                 ))}
               </Table.Tbody>
             </Table>
+            </Table.ScrollContainer>
 
             <Group justify="space-between">
-              <Text size="xs" c="dimmed">Max members: {activeGroup.maxMembers} · Min qualifying marks: {activeGroup.minQualifyingMarks}</Text>
+              <Text size="xs" c="dimmed">Maximum roster: {activeGroup.maxMembers} · Minimum qualifying score: {activeGroup.minQualifyingMarks}</Text>
               <Button onClick={() => void saveGroupScores()} disabled={activeGroup.applicants.length === 0}>
-                Rank scores & auto-select
+                Rank scores & select top {activeGroup.maxMembers}
               </Button>
             </Group>
           </Stack>
