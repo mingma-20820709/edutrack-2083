@@ -91,7 +91,7 @@ export class EventsController {
     return this.events.updateRound(id, index, dto, userId, role);
   }
 
-  @Roles(...organizers, UserRole.HOUSE_COORDINATOR)
+  @Roles(...organizers)
   @Post(':id/participants')
   addParticipant(
     @Param('id') id: string,
