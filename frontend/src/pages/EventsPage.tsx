@@ -836,7 +836,7 @@ export function EventsPage() {
                         </Badge>
                       </Group>
                       <Group>
-                        {user?.role !== 'student' && user?.role !== 'parent' && (
+                        {user?.role !== 'student' && user?.role !== 'parent' && user?.role !== 'house_coordinator' && (
                           <Button size="xs" variant="light" leftSection={<IconPlus size={14} />} onClick={() => void openAddParticipant(event)}>
                             Add / recommend participant
                           </Button>
