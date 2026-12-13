@@ -752,7 +752,7 @@ export function EventsPage() {
                               checked={event.applicationsOpen}
                               onChange={(e) => void patchEvent(event, { applicationsOpen: e.currentTarget.checked })}
                             />
-                            {(event.participationMode !== 'house' && event.type !== 'house') && (
+                            {(event.participationMode === 'group' || event.type === 'group') && (
                               <Button
                                 size="xs"
                                 variant="filled"
@@ -890,7 +890,6 @@ export function EventsPage() {
                   { value: 'class', label: 'Class / section teams' },
                 ]}
                 value={form.participationMode}
-                disabled={user?.role === 'teacher'}
                 onChange={(participationMode) => {
                   if (!participationMode) return;
                   const type = eventTypeFor(form.scope, participationMode);
