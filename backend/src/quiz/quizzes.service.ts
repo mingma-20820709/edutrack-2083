@@ -78,6 +78,12 @@ export class QuizzesService {
 
     const linkedEvent = dto.eventId ? await this.eventModel.findById(dto.eventId).lean() : null;
     if (dto.eventId && !linkedEvent) throw new NotFoundException('Linked quiz event not found');
+    if (
+      linkedEvent && (linkedEvent.scope === 'period' || linkedEvent.scope === 'subject')
+      && (role === UserRole.ECA_COORDINATOR || role === UserRole.QUIZ_CLUB_COACH || role === UserRole.QUIZ_COORDINATOR || role === UserRole.QUIZ_ORGANIZER)
+    ) {
+      throw new ForbiddenException('ECA and quiz coordinators/organizers cannot create quizzes for period/subject-teacher events');
+    }
     const linkedRound = linkedEvent?.rounds?.[dto.roundIndex ?? 0];
     const inheritedCategoryMode = linkedRound?.questionCategoryMode ?? dto.questionCategoryMode
       ?? (linkedEvent?.scope === 'category' ? 'category_based' : 'mixed');
