@@ -33,8 +33,8 @@ type Participant = {
   status: string;
   groupNumber?: number;
   isCaptain?: boolean;
-  recommendedBy?: { displayName?: string; username?: string } | string;
   houseId?: { _id: string; name: string; color: string } | string;
+  recommendedBy?: { displayName?: string; username?: string } | string;
 };
 type HouseChoice = { _id: string; name: string; color: string; coordinatorId?: string | { _id: string } | null };
 type CompetitionGroupChoice = { _id: string; name: string; color?: string; maxMembers: number; eventId?: string | { _id: string } | null; isActive?: boolean };
@@ -553,12 +553,12 @@ export function EventsPage() {
     }
   };
 
-  const updateParticipantStatus = async (eventId: string, idx: number, status: string) => {
+  const updateParticipant = async (eventId: string, idx: number, patch: { status?: string; groupNumber?: number | null; isCaptain?: boolean }) => {
     try {
-      await api.patch(`/events/${eventId}/participants/${idx}`, { status });
+      await api.patch(`/events/${eventId}/participants/${idx}`, patch);
       await load();
     } catch (error) {
-      notifications.show({ title: 'Status update failed', message: errorMessage(error), color: 'red' });
+      notifications.show({ title: 'Participant update failed', message: errorMessage(error), color: 'red' });
     }
   };
 
@@ -814,7 +814,12 @@ export function EventsPage() {
                             <Table.Tr key={`${person.name}-${person.originalIndex}`}>
                               <Table.Td>{person.name}</Table.Td>
                               <Table.Td>{pretty(person.type)}</Table.Td>
-                              <Table.Td>{person.groupNumber ? `Group ${person.groupNumber}` : '—'}</Table.Td>
+                              <Table.Td>
+                                {(event.participationMode === 'house' || event.type === 'house')
+                                  ? (typeof person.houseId === 'object' && person.houseId ? person.houseId.name : 'Unassigned house')
+                                  : person.groupNumber ? `Group ${person.groupNumber}` : '—'}
+                                {person.isCaptain && <Badge ml={6} size="xs" color="yellow">Captain</Badge>}
+                              </Table.Td>
                               <Table.Td>{person.score}</Table.Td>
                               <Table.Td>
                                 <Badge
@@ -832,9 +837,38 @@ export function EventsPage() {
                                         size="xs"
                                         variant="light"
                                         color="green"
-                                        onClick={() => void updateParticipantStatus(event._id, person.originalIndex, 'selected')}
+                                        onClick={() => void updateParticipant(event._id, person.originalIndex, { status: 'selected' })}
                                       >
                                         Select
+                                      </Button>
+                                    )}
+                                    {person.status === 'selected' && (event.participationMode === 'group' || event.type === 'group') && (
+                                      <Select
+                                        aria-label={`Group assignment for ${person.name}`}
+                                        size="xs"
+                                        w={112}
+                                        placeholder="Assign group"
+                                        clearable
+                                        value={person.groupNumber ? String(person.groupNumber) : null}
+                                        data={Array.from({ length: event.groupCount }, (_, index) => ({
+                                          value: String(index + 1),
+                                          label: `Group ${index + 1}`,
+                                        }))}
+                                        onChange={(value) => void updateParticipant(event._id, person.originalIndex, {
+                                          groupNumber: value ? Number(value) : null,
+                                          ...(person.isCaptain && !value ? { isCaptain: false } : {}),
+                                        })}
+                                      />
+                                    )}
+                                    {person.status === 'selected' && (event.participationMode === 'group' || event.type === 'group' || event.participationMode === 'house' || event.type === 'house') && (
+                                      <Button
+                                        size="xs"
+                                        variant={person.isCaptain ? 'filled' : 'light'}
+                                        color="yellow"
+                                        disabled={!((event.participationMode === 'house' || event.type === 'house') || person.groupNumber)}
+                                        onClick={() => void updateParticipant(event._id, person.originalIndex, { isCaptain: !person.isCaptain })}
+                                      >
+                                        {person.isCaptain ? 'Captain ✓' : 'Make captain'}
                                       </Button>
                                     )}
                                     {person.status !== 'withdrawn' && (
@@ -842,7 +876,7 @@ export function EventsPage() {
                                         size="xs"
                                         variant="subtle"
                                         color="red"
-                                        onClick={() => void updateParticipantStatus(event._id, person.originalIndex, 'withdrawn')}
+                                        onClick={() => void updateParticipant(event._id, person.originalIndex, { status: 'withdrawn' })}
                                       >
                                         Withdraw
                                       </Button>
