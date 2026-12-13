@@ -451,6 +451,15 @@ export class EventsService {
       if (dto.groupNumber !== null && (dto.groupNumber < 1 || dto.groupNumber > event.groupCount)) {
         throw new BadRequestException('Choose a group within the configured group limit');
       }
+      if (dto.groupNumber !== null) {
+        const groupMemberCount = event.participants.filter(
+          (item, index) => index !== participantIndex && item.status === 'selected' && item.groupNumber === dto.groupNumber,
+        ).length;
+        if (groupMemberCount >= event.membersPerGroup) {
+          throw new BadRequestException('This group has reached its member limit');
+        }
+      }
+      if (participant.groupNumber !== dto.groupNumber && participant.isCaptain) participant.isCaptain = false;
       participant.groupNumber = dto.groupNumber ?? undefined;
     }
     if (dto.status !== undefined) participant.status = dto.status;
