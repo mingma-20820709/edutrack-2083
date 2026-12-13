@@ -112,7 +112,7 @@ export class EventsController {
     return this.events.randomizeGroups(id, userId, role);
   }
 
-  @Roles(...organizers)
+  @Roles(...organizers, UserRole.HOUSE_COORDINATOR)
   @Patch(':id/participants/:participantIndex')
   updateParticipantStatus(
     @Param('id') id: string,
