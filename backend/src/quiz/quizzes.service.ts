@@ -378,12 +378,18 @@ export class QuizzesService {
         throw new BadRequestException('One or more selected students are invalid or inactive');
       }
       if (role === UserRole.TEACHER) {
-        // Teachers may add students from any day/period/class in their own published timetable,
-        // even when the quiz itself was originally created for a different period.
-        const { schedules } = await this.academicManagement.findMyTimetables(userId, role);
-        const assignedClassIds = new Set(schedules.map((schedule) => schedule.classId._id.toString()));
-        if (candidates.some((student) => !assignedClassIds.has(String(student.currentClassId || '')))) {
-          throw new ForbiddenException('You can shortlist only students from classes in your published timetable');
+        if (quiz.programmeType !== 'subject_classroom' || !quiz.timetableSlot || !quiz.classId) {
+          throw new ForbiddenException('Teacher participant selection requires a quiz linked to one of your assigned timetable periods');
+        }
+        await this.assertTeacherTimetableAccess(
+          userId,
+          role,
+          quiz.timetableSlot,
+          String(quiz.classId),
+          quiz.timetableSlot.subjectId,
+        );
+        if (candidates.some((student) => String(student.currentClassId || '') !== String(quiz.classId))) {
+          throw new ForbiddenException('You can shortlist only students from the class section assigned to this quiz period');
         }
       } else {
         const targetClassId = classId !== undefined ? classId : quiz.classId?.toString();
