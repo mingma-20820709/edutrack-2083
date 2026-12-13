@@ -9,7 +9,15 @@ import App from './App.tsx'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <MantineProvider>
+    <MantineProvider
+      theme={{
+        primaryColor: 'indigo',
+        primaryShade: 6,
+        defaultRadius: 'md',
+        fontFamily: 'Inter, "Segoe UI", system-ui, sans-serif',
+        headings: { fontFamily: 'Inter, "Segoe UI", system-ui, sans-serif' },
+      }}
+    >
       <Notifications position="top-right" />
       <App />
     </MantineProvider>
