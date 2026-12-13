@@ -372,12 +372,21 @@ export class EventsService {
         }
       }
       studentHouseId = student.houseId;
+      if (student.currentClassId) {
+        studentClassId = new Types.ObjectId(String(student.currentClassId));
+        const studentClass = await this.classModel.findById(studentClassId).select('className section').lean();
+        studentClassName = studentClass?.className;
+        studentSection = studentClass?.section;
+      }
     }
 
     event.participants.push({
       name: dto.name.trim(),
       type: dto.type,
       studentId: dto.studentId ? new Types.ObjectId(dto.studentId) : undefined,
+      classId: studentClassId,
+      className: studentClassName,
+      section: studentSection,
       houseId: dto.houseId ? new Types.ObjectId(dto.houseId) : studentHouseId,
       recommendedBy: new Types.ObjectId(recommendedBy),
       score: 0,
@@ -432,6 +441,7 @@ export class EventsService {
         group.applicants = groupMembers.map((participant, rank) => ({
           studentId: participant.studentId!,
           studentName: participant.name,
+          className: `${participant.className || ''} ${participant.section || ''}`.trim() || undefined,
           appliedAt: new Date(),
           score: participant.score,
           rank: rank + 1,
