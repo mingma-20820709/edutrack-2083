@@ -128,6 +128,49 @@ type EventForm = Pick<
   levelRange: string;
 };
 
+type RoundForm = {
+  name: string;
+  format: string;
+  questionFormat: string;
+  answerMode: string;
+  teamMechanics: string[];
+  timeLimitSeconds: number;
+  correctPoints: number;
+  wrongPenalty: number;
+  timeBonusPoints: number;
+  negativeMarkingEnabled: boolean;
+  allowPass: boolean;
+  allowSteal: boolean;
+  maxAttempts: number;
+  questionCount: number;
+};
+const blankRound: RoundForm = {
+  name: '',
+  format: 'standard_qa',
+  questionFormat: 'mixed',
+  answerMode: 'direct',
+  teamMechanics: [],
+  timeLimitSeconds: 30,
+  correctPoints: 10,
+  wrongPenalty: 0,
+  timeBonusPoints: 0,
+  negativeMarkingEnabled: false,
+  allowPass: false,
+  allowSteal: false,
+  maxAttempts: 1,
+  questionCount: 10,
+};
+
+const roundFormatOptions = 'standard_qa,mcq,written,true_false,fill_blank,one_word,matching,multiple_select,odd_one_out,complete_statement,question_chain,buzzer,early_buzzer,rapid_fire,fastest_finger,lightning,knockout_buzzer,head_to_head,sudden_death,continuous_buzzer,pass,bounce_back,steal,team_discussion,captain_only,individual_representative,relay,challenge_answer,team_consensus,picture,map,audio,video,logo,silhouette,zoom_in,picture_connect,quote_completion,video_observation,what_happens_next,spot_difference,emoji_symbol,connect,mystery_person,mystery_place,who_am_i,riddle,pattern,number_puzzle,logical_reasoning,sequence,code_breaking,anagram,word_association,missing_link,category_choice,subject_specialist,general_knowledge,current_affairs,geography,history,science,mathematics,technology,sports,literature_language,culture_heritage,local_knowledge,wager,double_or_nothing,jackpot,mystery_points,auction,power_up,lifeline,risk_reward,closest_answer,ranking,confidence,audience_poll,ask_audience,audience_challenge,team_vs_audience,live_online,qr_code,multiplayer,jeopardy_style,survey_top_answers,millionaire_ladder,treasure_hunt,escape_room,question_grid,progressive_clue,reverse_quiz,peer_question,practical_experiment,debate_defend,memory'
+  .split(',')
+  .map((value) => ({ value, label: pretty(value) }));
+const questionFormatOptions = ['mixed', 'mcq', 'true_false', 'fill_blank', 'short_answer', 'written', 'matching', 'multiple_select', 'numerical', 'image', 'audio', 'video', 'puzzle']
+  .map((value) => ({ value, label: pretty(value) }));
+const answerModeOptions = ['direct', 'buzzer', 'early_buzzer', 'written_submission', 'simultaneous', 'rapid_fire', 'relay', 'captain_only', 'team_consensus', 'audience_vote']
+  .map((value) => ({ value, label: pretty(value) }));
+const teamMechanicOptions = ['pass', 'bounce_back', 'steal', 'challenge', 'wager', 'double_or_nothing', 'lifeline', 'power_up', 'auction', 'confidence']
+  .map((value) => ({ value, label: pretty(value) }));
+
 const blank: EventForm = {
   name: '',
   description: '',
@@ -166,6 +209,9 @@ export function EventsPage() {
   const [loading, setLoading] = useState(true);
   const [opened, setOpened] = useState(false);
   const [saving, setSaving] = useState(false);
+  const [roundEvent, setRoundEvent] = useState<QuizEvent | null>(null);
+  const [roundOpened, setRoundOpened] = useState(false);
+  const [roundForm, setRoundForm] = useState<RoundForm>(blankRound);
   const [teacherSlots, setTeacherSlots] = useState<TeacherSlot[]>([]);
   const [staffOptions, setStaffOptions] = useState<StaffUser[]>([]);
   const [form, setForm] = useState<EventForm>(blank);
@@ -326,12 +372,21 @@ export function EventsPage() {
     }
   };
 
-  const addRound = async (event: QuizEvent) => {
-    const name = window.prompt('Round name (for example, Semifinal)');
-    if (!name?.trim()) return;
+  const addRound = (event: QuizEvent) => {
+    setRoundEvent(event);
+    setRoundForm({ ...blankRound, name: `Round ${event.rounds.length + 1}` });
+    setRoundOpened(true);
+  };
+
+  const saveRound = async () => {
+    if (!roundEvent || !roundForm.name.trim()) return;
     try {
-      await api.post(`/events/${event._id}/rounds`, { name: name.trim() });
+      await api.post(`/events/${roundEvent._id}/rounds`, roundForm);
+      setRoundOpened(false);
+      setRoundEvent(null);
+      setRoundForm(blankRound);
       await load();
+      notifications.show({ title: 'Round configured', message: 'The round and its answering/scoring rules have been saved.', color: 'green' });
     } catch (error) {
       notifications.show({ title: 'Could not add round', message: errorMessage(error), color: 'red' });
     }
@@ -631,9 +686,12 @@ export function EventsPage() {
                     <Group gap="xs">
                       {event.rounds.map((round, index) => (
                         <Group key={`${round.name}-${index}`} gap={5}>
-                          <Badge size="lg" variant={round.status === 'completed' ? 'filled' : 'light'}>
-                            {round.name}
-                          </Badge>
+                          <Stack gap={2}>
+                            <Badge size="lg" variant={round.status === 'completed' ? 'filled' : 'light'}>
+                              {round.name}
+                            </Badge>
+                            <Text size="xs" c="dimmed">{pretty(round.format || 'standard_qa')} · {pretty(round.answerMode || 'direct')}</Text>
+                          </Stack>
                           {canOrganize && (
                             <Select
                               aria-label={`Status for ${round.name}`}
@@ -1025,6 +1083,86 @@ export function EventsPage() {
             >
               {form.type === 'classroom' && !form.timetableSlot ? 'Choose a period first' : 'Create event'}
             </Button>
+          </Group>
+        </Stack>
+      </Modal>
+
+      <Modal opened={roundOpened} onClose={() => setRoundOpened(false)} title={<Title order={3}>Configure competition round</Title>} size="lg" centered>
+        <Stack>
+          <TextInput
+            label="Round name"
+            required
+            value={roundForm.name}
+            onChange={(e) => setRoundForm({ ...roundForm, name: e.currentTarget.value })}
+          />
+          <Grid>
+            <Grid.Col span={6}>
+              <Select
+                label="Round format"
+                searchable
+                data={roundFormatOptions}
+                value={roundForm.format}
+                onChange={(value) => value && setRoundForm({ ...roundForm, format: value })}
+              />
+            </Grid.Col>
+            <Grid.Col span={6}>
+              <Select
+                label="Question format"
+                data={questionFormatOptions}
+                value={roundForm.questionFormat}
+                onChange={(value) => value && setRoundForm({ ...roundForm, questionFormat: value })}
+              />
+            </Grid.Col>
+            <Grid.Col span={6}>
+              <Select
+                label="Answer mechanism"
+                data={answerModeOptions}
+                value={roundForm.answerMode}
+                onChange={(value) => value && setRoundForm({ ...roundForm, answerMode: value })}
+              />
+            </Grid.Col>
+            <Grid.Col span={6}>
+              <MultiSelect
+                label="Team mechanics"
+                description="Optional rules for passing, bouncing, stealing, wagers and lifelines."
+                data={teamMechanicOptions}
+                value={roundForm.teamMechanics}
+                onChange={(teamMechanics) => setRoundForm({ ...roundForm, teamMechanics })}
+                searchable
+                clearable
+              />
+            </Grid.Col>
+            <Grid.Col span={4}>
+              <NumberInput label="Questions" min={0} max={200} value={roundForm.questionCount} onChange={(v) => setRoundForm({ ...roundForm, questionCount: Number(v) || 0 })}/>
+            </Grid.Col>
+            <Grid.Col span={4}>
+              <NumberInput label="Time per question (sec)" min={1} max={3600} value={roundForm.timeLimitSeconds} onChange={(v) => setRoundForm({ ...roundForm, timeLimitSeconds: Number(v) || 1 })}/>
+            </Grid.Col>
+            <Grid.Col span={4}>
+              <NumberInput label="Maximum attempts" min={1} max={20} value={roundForm.maxAttempts} onChange={(v) => setRoundForm({ ...roundForm, maxAttempts: Number(v) || 1 })}/>
+            </Grid.Col>
+            <Grid.Col span={4}>
+              <NumberInput label="Correct points" min={0} max={1000} value={roundForm.correctPoints} onChange={(v) => setRoundForm({ ...roundForm, correctPoints: Number(v) || 0 })}/>
+            </Grid.Col>
+            <Grid.Col span={4}>
+              <NumberInput label="Wrong-answer penalty" min={0} max={1000} value={roundForm.wrongPenalty} onChange={(v) => setRoundForm({ ...roundForm, wrongPenalty: Number(v) || 0 })}/>
+            </Grid.Col>
+            <Grid.Col span={4}>
+              <NumberInput label="Time bonus points" min={0} max={1000} value={roundForm.timeBonusPoints} onChange={(v) => setRoundForm({ ...roundForm, timeBonusPoints: Number(v) || 0 })}/>
+            </Grid.Col>
+            <Grid.Col span={4}>
+              <Switch label="Negative marking" checked={roundForm.negativeMarkingEnabled} onChange={(e) => setRoundForm({ ...roundForm, negativeMarkingEnabled: e.currentTarget.checked })}/>
+            </Grid.Col>
+            <Grid.Col span={4}>
+              <Switch label="Allow passing" checked={roundForm.allowPass} onChange={(e) => setRoundForm({ ...roundForm, allowPass: e.currentTarget.checked })}/>
+            </Grid.Col>
+            <Grid.Col span={4}>
+              <Switch label="Allow stealing" checked={roundForm.allowSteal} onChange={(e) => setRoundForm({ ...roundForm, allowSteal: e.currentTarget.checked })}/>
+            </Grid.Col>
+          </Grid>
+          <Group justify="flex-end">
+            <Button variant="default" onClick={() => setRoundOpened(false)}>Cancel</Button>
+            <Button onClick={() => void saveRound()} disabled={!roundForm.name.trim()}>Save round</Button>
           </Group>
         </Stack>
       </Modal>
