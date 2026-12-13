@@ -816,7 +816,9 @@ export function EventsPage() {
                               <Table.Td>{pretty(person.type)}</Table.Td>
                               <Table.Td>
                                 {(event.participationMode === 'house' || event.type === 'house')
-                                  ? (typeof person.houseId === 'object' && person.houseId ? person.houseId.name : 'Unassigned house')
+                                  ? (typeof person.houseId === 'object' && person.houseId
+                                    ? person.houseId.name
+                                    : houses.find((house) => house._id === person.houseId)?.name || 'Unassigned house')
                                   : person.groupNumber ? `Group ${person.groupNumber}` : '—'}
                                 {person.isCaptain && <Badge ml={6} size="xs" color="yellow">Captain</Badge>}
                               </Table.Td>
