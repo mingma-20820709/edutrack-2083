@@ -2,8 +2,14 @@ import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
 import { Types } from 'mongoose';
 import { skipSchoolTenant } from '../../schools/school-tenant.plugin.js';
 
-export const EVENT_SCOPES = ['period', 'subject', 'class', 'level', 'school'] as const;
+export const EVENT_SCOPES = ['period', 'subject', 'class', 'level', 'category', 'school'] as const;
 export type EventScope = (typeof EVENT_SCOPES)[number];
+
+export const EVENT_ROTATION_TYPES = ['unidirectional', 'bidirectional'] as const;
+export type EventRotationType = (typeof EVENT_ROTATION_TYPES)[number];
+
+export const EVENT_QUESTION_CATEGORY_MODES = ['category_based', 'mixed'] as const;
+export type EventQuestionCategoryMode = (typeof EVENT_QUESTION_CATEGORY_MODES)[number];
 
 export const EVENT_PARTICIPATION_MODES = ['individual', 'group', 'house'] as const;
 export type EventParticipationMode = (typeof EVENT_PARTICIPATION_MODES)[number];
@@ -73,6 +79,12 @@ export class EventRound {
 
   @Prop({ type: String, enum: EVENT_ANSWER_MODES, default: 'direct' })
   answerMode: EventAnswerMode;
+
+  @Prop({ type: String, enum: EVENT_QUESTION_CATEGORY_MODES, default: 'mixed' })
+  questionCategoryMode: EventQuestionCategoryMode;
+
+  @Prop({ type: [String], default: [] })
+  questionCategories: string[];
 
   @Prop({ type: [String], enum: EVENT_TEAM_MECHANICS, default: [] })
   teamMechanics: EventTeamMechanic[];
@@ -177,6 +189,9 @@ export class QuizEvent {
   @Prop({ type: String, enum: EVENT_PARTICIPATION_MODES, default: 'individual' })
   participationMode: EventParticipationMode;
 
+  @Prop({ type: String, enum: EVENT_ROTATION_TYPES, default: 'unidirectional' })
+  rotationType: EventRotationType;
+
   @Prop({ type: [Types.ObjectId], ref: 'SchoolClass', default: [] })
   classIds: Types.ObjectId[];
 
@@ -194,6 +209,9 @@ export class QuizEvent {
 
   @Prop({ trim: true, maxlength: 80 })
   competitionCategory?: string;
+
+  @Prop({ type: [String], default: [] })
+  competitionCategories: string[];
 
   @Prop({ type: Types.ObjectId, ref: 'AcademicYear' })
   academicYearId?: Types.ObjectId;
