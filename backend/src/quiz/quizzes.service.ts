@@ -76,12 +76,31 @@ export class QuizzesService {
       }
     }
 
+    const linkedEvent = dto.eventId ? await this.eventModel.findById(dto.eventId).lean() : null;
+    if (dto.eventId && !linkedEvent) throw new NotFoundException('Linked quiz event not found');
+    const linkedRound = linkedEvent?.rounds?.[dto.roundIndex ?? 0];
+    const inheritedCategoryMode = linkedRound?.questionCategoryMode ?? dto.questionCategoryMode ?? 'mixed';
+    const inheritedCategories = linkedRound?.questionCategories?.length
+      ? linkedRound.questionCategories
+      : dto.questionCategories ?? [];
+    if (inheritedCategoryMode === 'category_based' && inheritedCategories.length === 0) {
+      throw new BadRequestException('Choose one or more question categories for this category-based round');
+    }
+    const categoryFilter = inheritedCategoryMode === 'category_based' ? inheritedCategories : [];
+    const autoPickConfig = dto.autoPick
+      ? {
+          ...dto.autoPick,
+          ...(categoryFilter.length ? { categories: categoryFilter, category: undefined } : {}),
+          ...(dto.purpose === 'gk_growth' ? { category: 'general_knowledge' as const, categories: undefined } : {}),
+        }
+      : undefined;
     const questions = await this.buildQuizQuestions(
       schoolId,
       userId,
       dto.questions,
-      dto.autoPick ? { ...dto.autoPick, ...(dto.purpose === 'gk_growth' ? { category: 'general_knowledge' as const } : {}) } : undefined,
+      autoPickConfig,
       dto.purpose === 'gk_growth',
+      categoryFilter,
     );
 
     const totalMarks = questions.reduce((sum, q) => sum + q.marks, 0);
@@ -112,6 +131,9 @@ export class QuizzesService {
       description: dto.description?.trim(),
       programmeType: dto.programmeType,
       participationMode: dto.participationMode ?? (dto.programmeType === 'class_house' ? 'house' : 'individual'),
+      rotationType: linkedEvent?.rotationType ?? dto.rotationType ?? 'unidirectional',
+      questionCategoryMode: inheritedCategoryMode,
+      questionCategories: inheritedCategories,
       subject: dto.subject?.trim() || dto.timetableSlot?.subjectName,
       subjectId: dto.subjectId
         ? new Types.ObjectId(dto.subjectId)
@@ -570,6 +592,7 @@ export class QuizzesService {
       title: quiz.title,
       programmeType: quiz.programmeType,
       participationMode: quiz.participationMode,
+      rotationType: quiz.rotationType,
       liveDeliveryMode: quiz.liveDeliveryMode,
       status: quiz.status,
       totalQuestions: quiz.questions.length,
@@ -1049,6 +1072,7 @@ export class QuizzesService {
     configs?: QuizQuestionConfigDto[],
     autoPick?: AutoPickQuestionsDto,
     gkOnly = false,
+    allowedCategories: string[] = [],
   ): Promise<QuizQuestionItem[]> {
     const items: QuizQuestionItem[] = [];
 
@@ -1059,6 +1083,7 @@ export class QuizzesService {
           _id: { $in: ids },
           schoolId: new Types.ObjectId(schoolId),
           ...(gkOnly ? { $or: [{ category: 'general_knowledge' }, { subject: /^general knowledge$/i }] } : {}),
+          ...(allowedCategories.length ? { category: { $in: allowedCategories } } : {}),
         })
         .lean();
       const docMap = new Map(docs.map((d) => [String(d._id), d]));
@@ -1106,7 +1131,8 @@ export class QuizzesService {
       if (autoPick.subject) filter.subject = autoPick.subject;
       if (autoPick.classLevel) filter.classLevel = autoPick.classLevel;
       if (autoPick.difficulty && autoPick.difficulty !== 'mixed') filter.difficulty = autoPick.difficulty;
-      if (autoPick.category) filter.category = autoPick.category;
+      if (autoPick.categories?.length) filter.category = { $in: autoPick.categories };
+      else if (autoPick.category) filter.category = autoPick.category;
 
       const candidates = await this.questionModel.find(filter).limit(autoPick.count * 3).lean();
       if (!candidates.length) {
@@ -1169,7 +1195,7 @@ export class QuizzesService {
         expected.length > 0 &&
         expected.length === given.length &&
         expected.every((val, i) => val === given[i]);
-    } else if ((question.type === 'mcq' || question.type === 'image_based' || question.type === 'audio_based') && question.options?.length) {
+    } else if ((question.type === 'mcq' || question.type === 'single_choice' || question.type === 'image_based' || question.type === 'audio_based' || question.type === 'video_based') && question.options?.length) {
       const correctOpts = question.options
         .filter((o) => o.isCorrect)
         .map((o) => o.text.trim().toLowerCase());
