@@ -138,6 +138,8 @@ export class EventsService {
       .populate('participants.houseId', 'name color')
       .populate('houseIds', 'name color')
       .populate('groupIds', 'name color maxMembers')
+      .populate('classIds', 'className section academicYear')
+      .populate('subjectIds', 'name code')
       .populate('organizerIds', 'displayName username role')
       .sort({ scheduledAt: 1 })
       .lean();
@@ -167,11 +169,16 @@ export class EventsService {
     if ((dto.type ?? event.type) === 'house' && (dto.groupCount ?? event.groupCount) > 4) {
       throw new BadRequestException('A house event can include at most the four school houses');
     }
-    const { organizerIds, academicYearId, scheduledAt, ...rest } = dto;
+    const { organizerIds, academicYearId, scheduledAt, classIds, subjectIds, ...rest } = dto;
     Object.assign(event, rest);
     if (scheduledAt) event.scheduledAt = new Date(scheduledAt);
     if (academicYearId) event.academicYearId = new Types.ObjectId(academicYearId);
     if (organizerIds) event.organizerIds = organizerIds.map((oid) => new Types.ObjectId(oid));
+    if (classIds) event.classIds = classIds.map((id) => new Types.ObjectId(id));
+    if (subjectIds) event.subjectIds = subjectIds.map((id) => new Types.ObjectId(id));
+    if ((event.participationMode === 'house' || event.type === 'house') && (dto.groupCount ?? event.groupCount) > 4) {
+      throw new BadRequestException('A house event can include at most the four school houses');
+    }
     return event.save();
   }
 
@@ -302,7 +309,7 @@ export class EventsService {
   async randomizeGroups(id: string, userId?: string, role?: UserRole) {
     const event = await this.find(id);
     if (userId && role) this.assertCanManageEvent(event, userId, role);
-    if (event.participationMode === 'house' || (event.participationMode === 'house' || event.type === 'house')) {
+    if (event.participationMode === 'house' || event.type === 'house') {
       throw new BadRequestException('House events use each student’s assigned house instead of random groups');
     }
     if (event.applicationsOpen) {
@@ -364,7 +371,7 @@ export class EventsService {
     if (nextStatus === 'selected' && participant.status !== 'selected' && event.participationMode !== 'house' && event.type !== 'house' && selectedCount >= totalPlaces) {
       throw new BadRequestException('All group places have been filled');
     }
-    if (nextStatus === 'selected' && participant.status !== 'selected' && event.type === 'house') {
+    if (nextStatus === 'selected' && participant.status !== 'selected' && (event.participationMode === 'house' || event.type === 'house')) {
       if (!participant.houseId) {
         throw new BadRequestException('Assign this student to a house before selecting them');
       }
