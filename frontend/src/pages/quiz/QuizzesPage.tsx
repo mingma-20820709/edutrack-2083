@@ -518,6 +518,24 @@ export function QuizzesPage() {
     return q.subject.toLowerCase() === subject.trim().toLowerCase() || q.subject.toLowerCase() === 'general knowledge';
   });
 
+  const participantQuizSlot = (participantQuiz as (Quiz & { timetableSlot?: TeacherSlot }) | null)?.timetableSlot;
+  const participantQuizClassId = participantQuiz
+    ? (typeof participantQuiz.classId === 'object' && participantQuiz.classId
+        ? participantQuiz.classId._id
+        : participantQuiz.classId)
+    : undefined;
+  const participantTeacherSlots = teacherSlots.filter((slot) => {
+    if (participantQuizSlot) {
+      return slot.classId === participantQuizSlot.classId
+        && slot.academicYearId === participantQuizSlot.academicYearId
+        && slot.sessionType === participantQuizSlot.sessionType
+        && slot.subjectId === participantQuizSlot.subjectId
+        && slot.periodId === participantQuizSlot.periodId
+        && slot.dayOfWeek === participantQuizSlot.dayOfWeek;
+    }
+    return Boolean(participantQuizClassId && slot.classId === participantQuizClassId);
+  });
+
   return (
     <Stack gap="xl" className="quiz-page">
       <Group justify="space-between" align="flex-end">
@@ -783,7 +801,7 @@ export function QuizzesPage() {
                 />
               </Group>
               <Text size="xs" fw={600}>Matching timetable periods and class sections</Text>
-              {teacherSlots
+              {participantTeacherSlots
                 .filter((slot) => (!participantDayFilter || slot.dayOfWeek === participantDayFilter)
                   && (!participantPeriodFilter || slot.periodNumber === Number(participantPeriodFilter)))
                 .map((slot, index) => {
@@ -856,14 +874,18 @@ export function QuizzesPage() {
                     </Card>
                   );
                 })}
-              {teacherSlots.length > 0 && teacherSlots.filter((slot) =>
+              {participantTeacherSlots.length > 0 && participantTeacherSlots.filter((slot) =>
                 (!participantDayFilter || slot.dayOfWeek === participantDayFilter)
                 && (!participantPeriodFilter || slot.periodNumber === Number(participantPeriodFilter))
               ).length === 0 && (
                 <Text c="dimmed" size="sm">No class section is assigned for this day and period in your current-year regular timetable.</Text>
               )}
-              {!teacherSlots.length && (
-                <Text c="dimmed" size="sm">No current-year regular timetable periods were found for your teacher account. Ask the administrator to check the published timetable, teacher assignment, and current academic year.</Text>
+              {!participantTeacherSlots.length && (
+                <Text c="dimmed" size="sm">
+                  {teacherSlots.length
+                    ? 'No timetable slot matches this quiz’s assigned class, subject, and period. Reopen the quiz created for the correct period or ask an administrator to verify its timetable assignment.'
+                    : 'No current-year regular timetable periods were found for your teacher account. Ask the administrator to check the published timetable, teacher assignment, and current academic year.'}
+                </Text>
               )}
               <Card withBorder radius="md" padding="sm">
                 <Text fw={600}>Competition shortlist · {participantStudentIds.length} selected</Text>
