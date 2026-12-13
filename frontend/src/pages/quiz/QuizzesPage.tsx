@@ -117,7 +117,6 @@ export function QuizzesPage() {
   const [participantStudentIds, setParticipantStudentIds] = useState<string[]>([]);
   const [participantDayFilter, setParticipantDayFilter] = useState<string | null>(null);
   const [participantPeriodFilter, setParticipantPeriodFilter] = useState<string | null>(null);
-  const [recommendedStudentIds, setRecommendedStudentIds] = useState<string[]>([]);
   const [participantHouseIds, setParticipantHouseIds] = useState<string[]>([]);
   const [participantGroupIds, setParticipantGroupIds] = useState<string[]>([]);
   const [participantTeamName, setParticipantTeamName] = useState('');
@@ -403,7 +402,6 @@ export function QuizzesPage() {
     setParticipantStudentIds(savedCandidates.map((student) => typeof student === 'string' ? student : student._id));
     setParticipantDayFilter(null);
     setParticipantPeriodFilter(null);
-    setRecommendedStudentIds([]);
     setParticipantTeamName('');
     setParticipantHouseIds((quiz.houseIds ?? []).map((item) => typeof item === 'string' ? item : item._id));
     setParticipantGroupIds((quiz.groupIds ?? []).map((item) => typeof item === 'string' ? item : item._id));
@@ -779,7 +777,7 @@ export function QuizzesPage() {
                 <Badge color="teal" variant="light">Regular timetable</Badge>
               </Group>
               <Text size="xs" c="dimmed">
-                Each timetable period is shown separately with its assigned class and section. Only active students currently enrolled in that class section for the selected academic year are listed. Select students directly or recommend them for review, then accept or cancel the recommendation.
+                Each timetable period is shown separately with its assigned class, section, and subject. Only active students currently enrolled in that class section for the selected academic year are listed. Select or deselect students directly; period-wise subject quizzes do not use a recommendation step.
               </Text>
               <Group grow align="flex-end">
                 <Select
@@ -830,7 +828,6 @@ export function QuizzesPage() {
                           {slotStudents.map((student) => {
                             const studentName = `${student.firstName} ${student.middleName ? student.middleName + ' ' : ''}${student.lastName}`;
                             const selected = participantStudentIds.includes(student._id);
-                            const recommended = recommendedStudentIds.includes(student._id);
                             return (
                               <Group key={student._id} justify="space-between" wrap="nowrap">
                                 <Checkbox
@@ -844,26 +841,9 @@ export function QuizzesPage() {
                                   label={`${studentName} · ${student.admissionNumber}`}
                                   style={{ flex: 1 }}
                                 />
-                                {recommended ? (
-                                  <Group gap={6} wrap="nowrap">
-                                    <Badge color="yellow" variant="light">Recommended</Badge>
-                                    <Button size="xs" color="teal" onClick={() => {
-                                      setParticipantStudentIds((current) => [...new Set([...current, student._id])]);
-                                      setRecommendedStudentIds((current) => current.filter((id) => id !== student._id));
-                                    }}>Select</Button>
-                                    <Button size="xs" variant="default" onClick={() => setRecommendedStudentIds((current) => current.filter((id) => id !== student._id))}>Cancel</Button>
-                                  </Group>
-                                ) : (
-                                  <Button
-                                    size="xs"
-                                    variant="light"
-                                    color={selected ? 'gray' : 'indigo'}
-                                    disabled={selected}
-                                    onClick={() => setRecommendedStudentIds((current) => [...new Set([...current, student._id])])}
-                                  >
-                                    Recommend
-                                  </Button>
-                                )}
+                                <Badge color={selected ? 'teal' : 'gray'} variant="light">
+                                  {selected ? 'Selected' : 'Not selected'}
+                                </Badge>
                               </Group>
                             );
                           })}
@@ -894,9 +874,6 @@ export function QuizzesPage() {
                     .map((student) => `${student.firstName} ${student.middleName ? student.middleName + ' ' : ''}${student.lastName}`)
                     .join(', ') || 'No students selected yet.'}
                 </Text>
-                {recommendedStudentIds.length > 0 && (
-                  <Text size="xs" c="yellow.8" mt="xs">{recommendedStudentIds.length} recommendation(s) awaiting Select or Cancel.</Text>
-                )}
               </Card>
             </Stack>
           ) : participantQuiz?.participationMode === 'individual' ? (
