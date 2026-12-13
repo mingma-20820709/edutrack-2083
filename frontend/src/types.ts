@@ -251,6 +251,11 @@ export interface Quiz {
   purpose?: QuizPurpose;
   participationMode: QuizParticipationMode;
   rotationType?: 'unidirectional' | 'bidirectional';
+  roundFormat?: string;
+  questionFormat?: string;
+  answerMode?: string;
+  roundQuestionLimit?: number;
+  roundTimeLimitSeconds?: number;
   questionCategoryMode?: 'category_based' | 'mixed';
   questionCategories?: QuestionCategory[];
   subject?: string;
