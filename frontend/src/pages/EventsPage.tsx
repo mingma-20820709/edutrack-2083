@@ -93,7 +93,7 @@ type QuizEvent = {
   description?: string;
   type: string;
   scope: 'period' | 'subject' | 'class' | 'level' | 'school';
-  participationMode: 'individual' | 'group' | 'house' | 'class';
+  participationMode: 'individual' | 'group' | 'house';
   classIds?: string[];
   subjectIds?: string[];
   levelRange?: string;
@@ -887,7 +887,6 @@ export function EventsPage() {
                   { value: 'individual', label: 'Individual students' },
                   { value: 'group', label: 'Competition groups' },
                   { value: 'house', label: 'School houses' },
-                  { value: 'class', label: 'Class / section teams' },
                 ]}
                 value={form.participationMode}
                 onChange={(participationMode) => {
