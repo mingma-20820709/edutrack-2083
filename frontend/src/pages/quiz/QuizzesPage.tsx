@@ -1063,6 +1063,14 @@ export function QuizzesPage() {
                 </Grid.Col>
               </>
             )}
+            <Grid.Col span={12}>
+              <TextInput
+                label="Quiz round name (optional)"
+                placeholder="Preliminary / Final"
+                value={roundName}
+                onChange={(e) => setRoundName(e.currentTarget.value)}
+              />
+            </Grid.Col>
 
             {participationMode === 'individual' && (
               <Grid.Col span={12}>
