@@ -42,8 +42,8 @@ export class EventsService {
     if (scope === 'level' && !dto.levelRange?.trim()) {
       throw new BadRequestException('Enter the grade range for a level-wise competition');
     }
-    if (role === UserRole.TEACHER && (dto.type !== 'classroom' || scope !== 'period' || participationMode !== 'individual')) {
-      throw new ForbiddenException('Teachers can create only individual quizzes for their assigned timetable periods');
+    if (role === UserRole.TEACHER && (dto.type !== 'classroom' || scope !== 'period')) {
+      throw new ForbiddenException('Teachers can create competitions only for their assigned timetable periods');
     }
     if (participationMode === 'house' && dto.groupCount > 4) {
       throw new BadRequestException('A house event can include at most the four school houses');
@@ -343,6 +343,9 @@ export class EventsService {
     if (userId && role) this.assertCanManageEvent(event, userId, role);
     if (event.participationMode === 'house' || event.type === 'house') {
       throw new BadRequestException('House events use each student’s assigned house instead of random groups');
+    }
+    if (event.participationMode !== 'group' && event.type !== 'group') {
+      throw new BadRequestException('Random group assignment is available only for group competitions');
     }
     if (event.applicationsOpen) {
       throw new BadRequestException('Close recommendations before assigning groups');
