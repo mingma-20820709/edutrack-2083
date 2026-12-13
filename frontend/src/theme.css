@@ -503,3 +503,74 @@ h1,h2,h3,h4,h5,h6,.mantine-Title-root { color:#f4f8ff !important; }
 .login-page { background:transparent !important;color:var(--edu-text) !important; }
 .login-card,.login-form-wrap { background:rgba(9,25,47,.78) !important; }
 @media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important; } }
+
+
+/* Consistent theme coverage for less-common Mantine surfaces and controls. */
+.mantine-AppShell-main,.mantine-Container-root { color:var(--edu-text); }
+.mantine-List-item,.mantine-Accordion-control,.mantine-Accordion-content,
+.mantine-Fieldset-legend,.mantine-Input-label,.mantine-Input-description,
+.mantine-Checkbox-label,.mantine-Radio-label,.mantine-Switch-label,
+.mantine-Tabs-panel,.mantine-Stepper-stepLabel,.mantine-Stepper-stepDescription {
+  color:var(--edu-text) !important;
+}
+.mantine-Input-description,.mantine-Text-root[data-dimmed] { color:var(--edu-muted) !important; }
+.mantine-Fieldset-root,.mantine-Alert-root,.mantine-Blockquote-root {
+  color:var(--edu-text) !important;
+  background:rgba(9,25,47,.5) !important;
+  border-color:var(--edu-border) !important;
+}
+.mantine-Accordion-item { border-color:var(--edu-border) !important; }
+.mantine-Accordion-control:hover { background:rgba(var(--edu-accent-rgb),.08) !important; }
+.mantine-Select-dropdown,.mantine-MultiSelect-dropdown,.mantine-Autocomplete-dropdown,
+.mantine-DatePickerInput-dropdown,.mantine-TimePicker-dropdown {
+  color:var(--edu-text) !important;background:rgba(7,20,39,.97) !important;
+  border:1px solid var(--edu-border) !important;backdrop-filter:blur(24px);
+}
+.mantine-Select-option,.mantine-MultiSelect-option,.mantine-Autocomplete-option { color:var(--edu-text) !important; }
+.mantine-Select-option:hover,.mantine-MultiSelect-option:hover,.mantine-Autocomplete-option:hover,
+.mantine-Select-option[data-combobox-selected],.mantine-MultiSelect-option[data-combobox-selected] {
+  background:rgba(var(--edu-accent-rgb),.16) !important;
+}
+.mantine-Table-caption { color:var(--edu-muted) !important; }
+.mantine-Pagination-control { color:var(--edu-text) !important; }
+.mantine-Tabs-list::before { border-color:var(--edu-border) !important; }
+.mantine-Tooltip-tooltip { color:var(--edu-text) !important;background:rgba(5,17,34,.97) !important;border:1px solid var(--edu-border); }
+.mantine-LoadingOverlay-overlay { background:rgba(4,14,28,.62) !important;backdrop-filter:blur(5px); }
+.mantine-LoadingOverlay-loader { color:var(--edu-accent) !important; }
+
+/* Student profile modal: contained scrolling, readable hierarchy, responsive tabs/tables. */
+.student-profile-modal {
+  width:min(960px,calc(100vw - 28px)) !important;max-width:calc(100vw - 28px) !important;
+  color:var(--edu-text) !important;border:1px solid rgba(var(--edu-accent-rgb),.34) !important;
+  border-radius:18px !important;
+  background:linear-gradient(145deg,rgba(13,32,57,.98),rgba(6,18,36,.99)) !important;
+  box-shadow:0 28px 90px rgba(0,0,0,.52),0 0 28px rgba(var(--edu-accent-rgb),.1) !important;
+}
+.student-profile-modal__body { color:var(--edu-text) !important;scrollbar-width:thin;scrollbar-color:rgba(var(--edu-accent-rgb),.5) transparent; }
+.student-profile-modal .mantine-Modal-header { background:rgba(15,37,65,.96) !important;border-bottom:1px solid var(--edu-border) !important; }
+.student-profile-modal .mantine-Modal-title { color:#f1f6ff !important;font-size:1.08rem; }
+.student-profile-modal .mantine-Modal-close { color:#dceaff !important; }
+.student-profile-modal .mantine-Modal-close:hover { background:rgba(var(--edu-accent-rgb),.16) !important; }
+.student-profile-modal .student-profile-hero {
+  background:linear-gradient(115deg,rgba(var(--edu-accent-rgb),.14),rgba(var(--edu-accent-2-rgb),.08),rgba(12,30,54,.72)) !important;
+  border:1px solid rgba(var(--edu-accent-rgb),.25) !important;box-shadow:none !important;
+}
+.student-profile-modal .student-profile-hero .mantine-Title-root { color:#f4f8ff !important; }
+.student-profile-modal .mantine-Card-root { background:rgba(15,36,63,.72) !important;border:1px solid rgba(125,166,212,.2) !important;box-shadow:none !important; }
+.student-profile-modal .mantine-Text-root { color:#e2ecfb;overflow-wrap:anywhere; }
+.student-profile-modal .mantine-Text-root[data-dimmed] { color:#aebfd8 !important; }
+.student-profile-modal .mantine-Tabs-list { display:flex;flex-wrap:nowrap;gap:4px;overflow-x:auto;scrollbar-width:thin;border-bottom:1px solid var(--edu-border); }
+.student-profile-modal .mantine-Tabs-tab { flex:0 0 auto;color:#b7c9e3 !important;white-space:nowrap;padding:10px 13px; }
+.student-profile-modal .mantine-Tabs-tab[data-active] { color:#fff !important;background:rgba(var(--edu-accent-rgb),.15) !important;border-color:rgba(var(--edu-accent-rgb),.42) !important; }
+.student-profile-modal .mantine-Tabs-panel { padding-top:16px;color:var(--edu-text) !important; }
+.student-profile-modal .mantine-Table-th { width:34%;color:#aebfd8 !important;white-space:normal;background:rgba(15,35,61,.78) !important; }
+.student-profile-modal .mantine-Table-td { color:#e2ecfb !important;overflow-wrap:anywhere;white-space:normal; }
+.student-profile-modal .mantine-Table-tr { border-color:rgba(125,166,212,.16) !important; }
+.student-profile-modal .mantine-Table-scrollContainer { max-width:100%;overflow-x:auto; }
+@media(max-width:640px) {
+  .student-profile-modal { width:calc(100vw - 16px) !important;max-width:calc(100vw - 16px) !important;max-height:calc(100dvh - 16px) !important;border-radius:14px !important; }
+  .student-profile-modal .mantine-Modal-header { padding:13px 15px !important; }
+  .student-profile-modal__body { padding:14px !important; }
+  .student-profile-modal .mantine-Table-th { width:40%;min-width:108px; }
+  .student-profile-modal .mantine-Table-td { min-width:140px; }
+}
