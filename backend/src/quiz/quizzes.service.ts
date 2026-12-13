@@ -79,9 +79,8 @@ export class QuizzesService {
     const linkedEvent = dto.eventId ? await this.eventModel.findById(dto.eventId).lean() : null;
     if (dto.eventId && !linkedEvent) throw new NotFoundException('Linked quiz event not found');
     const linkedRound = linkedEvent?.rounds?.[dto.roundIndex ?? 0];
-    const inheritedCategoryMode = linkedEvent?.scope === 'category'
-      ? 'category_based'
-      : linkedRound?.questionCategoryMode ?? dto.questionCategoryMode ?? 'mixed';
+    const inheritedCategoryMode = linkedRound?.questionCategoryMode ?? dto.questionCategoryMode
+      ?? (linkedEvent?.scope === 'category' ? 'category_based' : 'mixed');
     const inheritedCategories = (linkedRound?.questionCategories?.length
       ? linkedRound.questionCategories
       : linkedEvent?.competitionCategories?.length
@@ -90,7 +89,9 @@ export class QuizzesService {
     if (inheritedCategoryMode === 'category_based' && inheritedCategories.length === 0) {
       throw new BadRequestException('Choose one or more question categories for this category-based round');
     }
-    const categoryFilter = inheritedCategoryMode === 'category_based' ? inheritedCategories : [];
+    const categoryFilter = linkedEvent?.scope === 'category' || inheritedCategoryMode === 'category_based'
+      ? inheritedCategories
+      : [];
     const questionTypeFilter = this.questionTypesForFormat(linkedRound?.questionFormat ?? dto.questionFormat ?? 'mixed');
     const questionLimit = linkedRound?.questionCount ?? dto.roundQuestionLimit ?? 100;
     if (dto.questions?.length && dto.questions.length > questionLimit) {
