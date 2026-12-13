@@ -124,6 +124,7 @@ export interface FeePayment {
 
 export type QuestionType =
   | 'mcq'
+  | 'single_choice'
   | 'multiple_choice'
   | 'true_false'
   | 'fill_blank'
@@ -131,6 +132,7 @@ export type QuestionType =
   | 'essay'
   | 'image_based'
   | 'audio_based'
+  | 'video_based'
   | 'matching'
   | 'numerical';
 
@@ -183,7 +185,7 @@ export interface Question {
   negativeMarks?: number;
   timeLimitSeconds?: number;
   mediaUrl?: string;
-  mediaType?: 'image' | 'audio';
+  mediaType?: 'image' | 'audio' | 'video';
   visibility?: QuestionVisibility;
   eventId?: string;
   isApproved: boolean;
@@ -248,6 +250,9 @@ export interface Quiz {
   programmeType: QuizProgrammeType;
   purpose?: QuizPurpose;
   participationMode: QuizParticipationMode;
+  rotationType?: 'unidirectional' | 'bidirectional';
+  questionCategoryMode?: 'category_based' | 'mixed';
+  questionCategories?: QuestionCategory[];
   subject?: string;
   classId?: { _id: string; className: string; section: string; academicYear?: string } | string;
   className?: string;
