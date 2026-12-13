@@ -309,7 +309,7 @@ export function EventsPage() {
   }, [opened, form.scope, form.classIds]);
 
   useEffect(() => {
-    if (!['admin', 'academic_coordinator', 'academic_head', 'principal'].includes(user?.role || '')) return;
+    if (!['admin', 'academic_coordinator', 'academic_head', 'principal', 'eca_coordinator', 'quiz_club_coach', 'quiz_coordinator', 'quiz_organizer'].includes(user?.role || '')) return;
     api
       .get<{ data: StaffUser[] }>('/users', { params: { page: 1, limit: 100, isActive: true } })
       .then(({ data }) => {
@@ -492,7 +492,7 @@ export function EventsPage() {
     setRecommendationHouseId(null);
     let initialClassId: string | undefined;
 
-    if (user?.role === 'teacher' && event.type === 'classroom') {
+    if (user?.role === 'teacher' && event.scope === 'period') {
       // Use actual timetable assignments, not classTeacherId: subject teachers
       // may teach a section without being its class teacher.
       const eventClassId = event.timetableSlot?.classId;
