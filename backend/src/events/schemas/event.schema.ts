@@ -130,6 +130,15 @@ export class EventParticipant {
   @Prop({ type: Types.ObjectId, ref: 'Student' })
   studentId?: Types.ObjectId;
 
+  @Prop({ type: Types.ObjectId, ref: 'SchoolClass' })
+  classId?: Types.ObjectId;
+
+  @Prop({ trim: true, maxlength: 40 })
+  className?: string;
+
+  @Prop({ trim: true, maxlength: 20 })
+  section?: string;
+
   @Prop({ type: Types.ObjectId, ref: 'User' })
   recommendedBy?: Types.ObjectId;
 
