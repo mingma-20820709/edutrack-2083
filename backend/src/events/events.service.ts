@@ -332,7 +332,7 @@ export class EventsService {
         throw new ForbiddenException('This student belongs to a house that is not participating in this event');
       }
       if (role === UserRole.TEACHER) {
-        if (event.scope === 'class') {
+        if (event.scope !== 'period') {
           const schoolClass = await this.classModel.findById(student.currentClassId).select('classTeacherId').lean();
           if (!schoolClass || String(schoolClass.classTeacherId || '') !== recommendedBy) {
             throw new ForbiddenException('Only the class teacher assigned to this section can recommend its students');
@@ -363,8 +363,6 @@ export class EventsService {
           if (!hasExactAssignment) {
             throw new ForbiddenException('Your timetable assignment for this subject and period could not be verified');
           }
-        } else {
-          throw new ForbiddenException('Teachers can recommend students only for their own class-wise events or assigned timetable periods');
         }
       }
       if (role === UserRole.HOUSE_COORDINATOR) {
