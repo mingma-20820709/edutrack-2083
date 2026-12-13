@@ -501,9 +501,10 @@ export class HousesService {
     if (!student) throw new BadRequestException('Choose an active student');
 
     if (role === UserRole.TEACHER) {
-      const studentClassId = student.currentClassId && typeof student.currentClassId === 'object'
-        ? String(student.currentClassId._id)
-        : String(student.currentClassId || '');
+      const currentClassRef = student.currentClassId as Types.ObjectId | string | { _id?: Types.ObjectId | string } | null | undefined;
+      const studentClassId = currentClassRef && typeof currentClassRef === 'object' && '_id' in currentClassRef
+        ? String(currentClassRef._id)
+        : String(currentClassRef || '');
       if (!studentClassId) throw new BadRequestException('The student must belong to an active class section');
       const schoolClass = await this.classModel.findById(studentClassId).select('classTeacherId').lean();
       if (!schoolClass || String(schoolClass.classTeacherId || '') !== userId) {
