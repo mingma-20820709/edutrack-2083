@@ -1,8 +1,9 @@
 import { Avatar, Badge, Card, Divider, Group, SimpleGrid, Stack, Text, Title } from '@mantine/core';
+import type { ReactNode } from 'react';
 import { IconAt, IconCalendar, IconId, IconMapPin, IconPhone, IconBriefcase, IconShieldCheck, IconUserCircle } from '@tabler/icons-react';
 import { useAuth } from '../lib/useAuth';
 
-function Detail({ icon, label, value }: { icon: React.ReactNode; label: string; value?: string | null }) {
+function Detail({ icon, label, value }: { icon: ReactNode; label: string; value?: string | null }) {
   return (
     <Group gap="sm" wrap="nowrap" align="flex-start" className="profile-detail-row">
       <span className="profile-detail-icon">{icon}</span>
