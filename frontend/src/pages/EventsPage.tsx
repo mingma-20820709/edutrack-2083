@@ -392,7 +392,7 @@ export function EventsPage() {
     if (form.scope === 'category' && form.competitionCategories.length === 0) {
       return notifications.show({ title: 'Choose categories', message: 'Select at least one competition category.', color: 'yellow' });
     }
-    if (form.type === 'classroom' && !form.timetableSlot) {
+    if (form.scope === 'period' && !form.timetableSlot) {
       return notifications.show({
         title: 'Choose a lesson period',
         message: 'Classroom quizzes must be linked to one of your assigned subjects and periods.',
@@ -1104,7 +1104,7 @@ export function EventsPage() {
                 label="Subject"
                 placeholder="General knowledge"
                 required
-                disabled={(user?.role === 'teacher' && form.type === 'classroom') || form.scope === 'subject'}
+                disabled={(user?.role === 'teacher' && form.scope === 'period') || form.scope === 'subject'}
                 value={form.subject}
                 onChange={(e) => setForm({ ...form, subject: e.currentTarget.value })}
               />
@@ -1294,7 +1294,7 @@ export function EventsPage() {
                 />
               </Grid.Col>
             )}
-            {user?.role === 'teacher' && form.type === 'classroom' && (
+            {user?.role === 'teacher' && form.scope === 'period' && (
               <Grid.Col span={12}>
                 <Select
                   label="Assigned class, subject and period"
@@ -1331,7 +1331,7 @@ export function EventsPage() {
               onClick={() => void create()}
               disabled={!form.name.trim() || !form.subject.trim() || !form.classRange.trim() || !form.scheduledAt}
             >
-              {form.type === 'classroom' && !form.timetableSlot ? 'Choose a period first' : 'Create event'}
+              {form.scope === 'period' && !form.timetableSlot ? 'Choose a period first' : 'Create event'}
             </Button>
           </Group>
         </Stack>
