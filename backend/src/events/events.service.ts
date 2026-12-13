@@ -8,6 +8,7 @@ import { Student } from '../students/schemas/student.schema.js';
 import { SchoolClass } from '../classes/schemas/class.schema.js';
 import { House } from '../houses/schemas/house.schema.js';
 import { CompetitionGroup } from '../houses/schemas/competition-group.schema.js';
+import { Subject } from '../subjects/schemas/subject.schema.js';
 import {
   CreateEventDto,
   EventParticipantDto,
@@ -26,6 +27,7 @@ export class EventsService {
     @InjectModel(SchoolClass.name) private readonly classModel: Model<SchoolClass>,
     @InjectModel(House.name) private readonly houseModel: Model<House>,
     @InjectModel(CompetitionGroup.name) private readonly groupModel: Model<CompetitionGroup>,
+    @InjectModel(Subject.name) private readonly subjectModel: Model<Subject>,
     private readonly academicManagement: AcademicManagementService,
   ) {}
 
@@ -38,6 +40,10 @@ export class EventsService {
     }
     if (['subject', 'class', 'level'].includes(scope) && requestedClassIds.length === 0) {
       throw new BadRequestException('Select at least one eligible class section for this competition scope');
+    }
+    const requestedSubjectIds = [...new Set(dto.subjectIds ?? [])];
+    if (scope === 'subject' && requestedSubjectIds.length === 0) {
+      throw new BadRequestException('Select at least one active subject for a subject-wise competition');
     }
     if (scope === 'level' && !dto.levelRange?.trim()) {
       throw new BadRequestException('Enter the grade range for a level-wise competition');
@@ -80,6 +86,17 @@ export class EventsService {
       : scope === 'period' && dto.timetableSlot
         ? [dto.timetableSlot.classId]
         : [];
+
+    const selectedSubjectDocs = requestedSubjectIds.length
+      ? await this.subjectModel.find({
+          _id: { $in: requestedSubjectIds },
+          isActive: true,
+          classIds: { $in: resolvedClassIds.map((id) => new Types.ObjectId(id)) },
+        }).select('_id').lean()
+      : [];
+    if (selectedSubjectDocs.length !== requestedSubjectIds.length) {
+      throw new BadRequestException('One or more selected subjects are inactive or are not offered to the eligible class sections');
+    }
 
     const selectedHouseIds = [...new Set(dto.houseIds ?? [])];
     const selectedGroupIds = [...new Set(dto.groupIds ?? [])];
@@ -137,7 +154,7 @@ export class EventsService {
       scope,
       participationMode,
       classIds: resolvedClassIds.map((id) => new Types.ObjectId(id)),
-      subjectIds: (dto.subjectIds ?? []).map((id) => new Types.ObjectId(id)),
+      subjectIds: requestedSubjectIds.map((id) => new Types.ObjectId(id)),
       createdBy: new Types.ObjectId(userId),
       organizerIds,
       scheduledAt: new Date(dto.scheduledAt),
