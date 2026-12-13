@@ -468,3 +468,179 @@ body::before {
 }
 .login-form-wrap { background: rgba(5,10,22,.68) !important; }
 .login-card .mantine-Text-root, .login-card .mantine-Title-root { color: var(--edu-text) !important; }
+
+
+/* ToolVista-inspired finish: animated dark glass, tactile depth and theme-aware neon. */
+:root {
+  --edu-gradient: linear-gradient(115deg, var(--edu-accent), var(--edu-accent-2));
+  --edu-panel-gradient: linear-gradient(145deg, rgba(22,35,62,.92), rgba(9,17,34,.88));
+  --edu-panel-highlight: rgba(255,255,255,.075);
+  --edu-elevation: 0 18px 42px rgba(0,0,0,.28), inset 0 1px rgba(255,255,255,.075);
+}
+body {
+  min-height: 100vh;
+  background-size: 160% 160%, 160% 160%, 160% 160%, 100% 100% !important;
+  animation: edu-ambient-drift 24s ease-in-out infinite alternate;
+}
+@keyframes edu-ambient-drift {
+  0% { background-position: 0% 0%, 100% 0%, 50% 100%, 0 0; }
+  100% { background-position: 12% 8%, 88% 16%, 60% 90%, 0 0; }
+}
+.page {
+  position: relative;
+  animation: edu-page-enter 420ms cubic-bezier(.2,.75,.25,1) both;
+}
+@keyframes edu-page-enter {
+  from { opacity: 0; transform: translate3d(0,12px,0) scale(.995); filter: blur(3px); }
+  to { opacity: 1; transform: translate3d(0,0,0) scale(1); filter: blur(0); }
+}
+.mantine-Card-root, .mantine-Paper-root, .metric-card, .table-card,
+.family-profile-card, .family-detail-hero, .family-info-card, .family-child-card,
+.family-empty-card, .family-relative-card, .teacher-assignment-card,
+.student-roster-card, .student-filter-panel, .attendance-panel,
+.attendance-summary-card, .attendance-status-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid var(--edu-border) !important;
+  border-radius: 18px;
+  background: var(--edu-panel-gradient) !important;
+  box-shadow: var(--edu-elevation), 0 0 22px rgba(var(--edu-accent-rgb),.055);
+  transition: transform 220ms cubic-bezier(.2,.75,.25,1), border-color 220ms ease, box-shadow 220ms ease, filter 220ms ease;
+}
+.mantine-Card-root::before, .metric-card::before, .table-card::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 auto;
+  height: 2px;
+  opacity: .78;
+  background: linear-gradient(90deg, transparent, var(--edu-accent), var(--edu-accent-2), transparent);
+  background-size: 220% 100%;
+  animation: edu-gradient-flow 7s linear infinite;
+}
+@keyframes edu-gradient-flow { to { background-position: 220% 0; } }
+.mantine-Card-root:hover, .metric-card:hover, .table-card:hover,
+.student-roster-card:hover, .family-profile-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(var(--edu-accent-rgb),.55) !important;
+  box-shadow: 0 22px 48px rgba(0,0,0,.32), 0 0 22px rgba(var(--edu-accent-rgb),.16),
+    0 0 38px color-mix(in srgb, var(--edu-accent-2) 10%, transparent), inset 0 1px rgba(255,255,255,.09);
+}
+.mantine-Card-root:active, .metric-card:active { transform: translateY(-1px) scale(.997); }
+.mantine-AppShell-header, .mantine-AppShell-navbar {
+  border: 1px solid var(--edu-border) !important;
+  box-shadow: 0 16px 42px rgba(0,0,0,.32), inset 0 1px rgba(255,255,255,.08),
+    0 0 24px rgba(var(--edu-accent-rgb),.08);
+}
+.mantine-AppShell-header { border-radius: 0 0 18px 18px; }
+.mantine-AppShell-navbar { border-radius: 0 18px 18px 0; }
+.sidebar-group { padding: 5px 0 10px; }
+.sidebar-section-label { color: var(--edu-muted-text) !important; letter-spacing: .12em; }
+.sidebar-link {
+  margin-block: 4px;
+  border: 1px solid transparent;
+}
+.sidebar-link[data-active="true"] {
+  border-color: rgba(var(--edu-accent-rgb),.28) !important;
+  background: linear-gradient(105deg, rgba(var(--edu-accent-rgb),.19), color-mix(in srgb, var(--edu-accent-2) 13%, transparent)) !important;
+  box-shadow: inset 0 1px rgba(255,255,255,.08), 0 0 18px rgba(var(--edu-accent-rgb),.1);
+}
+.mantine-Button-root {
+  border: 1px solid rgba(var(--edu-accent-rgb),.24);
+  box-shadow: 0 6px 16px rgba(0,0,0,.22), inset 0 1px rgba(255,255,255,.2);
+}
+.mantine-Button-root[data-variant="filled"] {
+  color: #07111f !important;
+  background: var(--edu-gradient) !important;
+  border-color: rgba(var(--edu-accent-rgb),.52) !important;
+  box-shadow: 0 7px 18px rgba(var(--edu-accent-rgb),.17), 0 0 18px rgba(var(--edu-accent-rgb),.12),
+    inset 0 1px rgba(255,255,255,.38);
+}
+.mantine-Button-root:hover:not(:disabled) {
+  transform: translateY(-2px);
+  filter: brightness(1.08) saturate(1.12);
+  box-shadow: 0 10px 24px rgba(var(--edu-accent-rgb),.2), 0 0 22px rgba(var(--edu-accent-rgb),.2),
+    inset 0 1px rgba(255,255,255,.4);
+}
+.mantine-ActionIcon-root:hover:not(:disabled) {
+  color: var(--edu-accent) !important;
+  background: rgba(var(--edu-accent-rgb),.12) !important;
+  box-shadow: 0 0 16px rgba(var(--edu-accent-rgb),.18);
+}
+.mantine-Input-input, .mantine-Select-input, .mantine-MultiSelect-input,
+.mantine-Textarea-input, .mantine-NumberInput-input, .mantine-DateInput-input,
+.mantine-DateTimePicker-input, .mantine-TimeInput-input, .mantine-PasswordInput-input {
+  min-height: 40px;
+  padding-inline: 13px;
+  border-radius: 12px;
+  box-shadow: inset 0 3px 8px rgba(0,0,0,.24), inset 0 1px rgba(255,255,255,.035);
+}
+.mantine-Text-root { line-height: 1.6; }
+.mantine-Title-root { letter-spacing: -.025em; text-shadow: 0 0 20px rgba(var(--edu-accent-rgb),.075); }
+.mantine-Badge-root {
+  border: 1px solid rgba(var(--edu-accent-rgb),.2);
+  box-shadow: inset 0 1px rgba(255,255,255,.06);
+}
+.mantine-Progress-section {
+  filter: drop-shadow(0 0 5px rgba(var(--edu-accent-rgb),.38));
+}
+.mantine-RingProgress-root { filter: drop-shadow(0 0 12px rgba(var(--edu-accent-rgb),.18)); }
+.mantine-Table-scrollContainer {
+  border: 1px solid var(--edu-border);
+  border-radius: 14px;
+  background: rgba(8,15,30,.35);
+}
+.mantine-Table-th { padding: 13px 14px !important; }
+.mantine-Table-td { padding: 12px 14px !important; }
+.mantine-Table-tbody .mantine-Table-tr { transition: background 160ms ease, transform 160ms ease; }
+.mantine-Table-tbody .mantine-Table-tr:hover { background: rgba(var(--edu-accent-rgb),.075) !important; }
+.mantine-Modal-content, .mantine-Drawer-content {
+  box-shadow: 0 28px 80px rgba(0,0,0,.48), 0 0 28px rgba(var(--edu-accent-rgb),.09), inset 0 1px rgba(255,255,255,.07) !important;
+}
+.mantine-Notification-root {
+  border: 1px solid rgba(var(--edu-accent-rgb),.38) !important;
+  background: linear-gradient(135deg, rgba(19,32,56,.97), rgba(9,17,34,.97)) !important;
+  box-shadow: 0 12px 36px rgba(0,0,0,.34), 0 0 22px rgba(var(--edu-accent-rgb),.14);
+  animation: edu-notification-in 280ms cubic-bezier(.2,.75,.25,1) both;
+}
+@keyframes edu-notification-in {
+  from { opacity: 0; transform: translate3d(18px,-6px,0) scale(.97); }
+  to { opacity: 1; transform: translate3d(0,0,0) scale(1); }
+}
+.mantine-Spotlight-content { border: 1px solid var(--edu-border); background: rgba(9,17,34,.97); }
+.theme-switcher .mantine-Select-input {
+  padding-inline: 14px;
+  border: 1px solid rgba(var(--edu-accent-rgb),.36) !important;
+  background: linear-gradient(120deg, rgba(var(--edu-accent-rgb),.11), color-mix(in srgb, var(--edu-accent-2) 12%, transparent)) !important;
+}
+.brand-mark { position: relative; overflow: hidden; }
+.brand-mark::after {
+  content: "";
+  position: absolute;
+  inset: -80%;
+  background: linear-gradient(110deg, transparent 42%, rgba(255,255,255,.42) 50%, transparent 58%);
+  transform: translateX(-60%) rotate(18deg);
+  animation: edu-logo-shine 6s ease-in-out infinite;
+}
+@keyframes edu-logo-shine {
+  0%, 65% { transform: translateX(-65%) rotate(18deg); }
+  90%, 100% { transform: translateX(65%) rotate(18deg); }
+}
+.metric-card .mantine-Title-root { font-size: clamp(1.8rem, 3vw, 2.35rem); }
+.chart-row .mantine-Progress-root { height: 13px; border: 1px solid var(--edu-border); background: rgba(4,10,22,.8); }
+.page-heading { gap: 16px; }
+.page-heading .mantine-Badge-root { padding: 9px 13px; }
+@media (max-width: 640px) {
+  .mantine-AppShell-header { border-radius: 0 0 14px 14px; }
+  .mantine-AppShell-navbar { border-radius: 0 14px 14px 0; }
+  .mantine-Card-root, .metric-card, .table-card { border-radius: 15px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
