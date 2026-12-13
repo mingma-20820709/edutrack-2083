@@ -31,6 +31,9 @@ export class EventsService {
 
   async create(dto: CreateEventDto, role: UserRole, userId: string) {
     const participationMode = dto.participationMode ?? (dto.type === 'house' ? 'house' : dto.type === 'group' ? 'group' : 'individual');
+    if (role === UserRole.TEACHER && (dto.type !== 'classroom' || (dto.scope && dto.scope !== 'period') || participationMode !== 'individual')) {
+      throw new ForbiddenException('Teachers can create only individual quizzes for their assigned timetable periods');
+    }
     if (participationMode === 'house' && dto.groupCount > 4) {
       throw new BadRequestException('A house event can include at most the four school houses');
     }
