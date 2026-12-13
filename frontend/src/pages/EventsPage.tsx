@@ -684,7 +684,7 @@ export function EventsPage() {
       ) : (
         <Stack gap="md">
           {events.map((event) => {
-            const canManageEvent = canManageEvent && (user?.role !== 'teacher' || event.scope === 'period');
+            const canManageEvent = canOrganize && (user?.role !== 'teacher' || event.scope === 'period');
             const ranked = [...event.participants]
               .map((person, originalIndex) => ({ ...person, originalIndex }))
               .filter((person) => person.status !== 'withdrawn')
