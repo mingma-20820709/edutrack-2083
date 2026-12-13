@@ -500,6 +500,26 @@ export class HousesService {
     }
     if (!student) throw new BadRequestException('Choose an active student');
 
+    if (role === UserRole.TEACHER) {
+      const studentClassId = student.currentClassId && typeof student.currentClassId === 'object'
+        ? String(student.currentClassId._id)
+        : String(student.currentClassId || '');
+      if (!studentClassId) throw new BadRequestException('The student must belong to an active class section');
+      const schoolClass = await this.classModel.findById(studentClassId).select('classTeacherId').lean();
+      if (!schoolClass || String(schoolClass.classTeacherId || '') !== userId) {
+        throw new ForbiddenException('Class teachers can recommend only students from their assigned class section');
+      }
+      if (group.eventId) {
+        const event = await this.eventModel.findById(group.eventId).select('scope classIds').lean();
+        if (!event || event.scope === 'period') {
+          throw new ForbiddenException('Class teachers can recommend group members only for non-period events');
+        }
+        if (event.classIds?.length && !event.classIds.some((classId) => String(classId) === studentClassId)) {
+          throw new ForbiddenException('This student is not in an eligible class section for the group event');
+        }
+      }
+    }
+
     if (group.applicants.some((a) => String(a.studentId) === String(student._id))) {
       throw new ConflictException('Student has already applied to this group');
     }
