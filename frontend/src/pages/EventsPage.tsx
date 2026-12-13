@@ -54,7 +54,25 @@ type RosterClass = {
   classTeacherId?: string | { _id: string } | null;
 };
 type StaffUser = { _id: string; displayName?: string; username?: string; role: string };
-type Round = { name: string; status: string; scheduledAt?: string; quizId?: string };
+type Round = {
+  name: string;
+  status: string;
+  format?: string;
+  questionFormat?: string;
+  answerMode?: string;
+  teamMechanics?: string[];
+  timeLimitSeconds?: number;
+  correctPoints?: number;
+  wrongPenalty?: number;
+  timeBonusPoints?: number;
+  negativeMarkingEnabled?: boolean;
+  allowPass?: boolean;
+  allowSteal?: boolean;
+  maxAttempts?: number;
+  questionCount?: number;
+  scheduledAt?: string;
+  quizId?: string;
+};
 type TeacherSlot = {
   classId: string;
   className: string;
@@ -74,6 +92,11 @@ type QuizEvent = {
   name: string;
   description?: string;
   type: string;
+  scope: 'period' | 'subject' | 'class' | 'level' | 'school';
+  participationMode: 'individual' | 'group' | 'house' | 'class';
+  classIds?: string[];
+  subjectIds?: string[];
+  levelRange?: string;
   subject: string;
   classRange: string;
   competitionCategory?: string;
@@ -92,7 +115,7 @@ type QuizEvent = {
 };
 type EventForm = Pick<
   QuizEvent,
-  'name' | 'description' | 'type' | 'subject' | 'classRange' | 'difficulty' | 'questionCount' | 'groupCount' | 'membersPerGroup'
+  'name' | 'description' | 'type' | 'scope' | 'participationMode' | 'subject' | 'classRange' | 'difficulty' | 'questionCount' | 'groupCount' | 'membersPerGroup'
 > & {
   scheduledAt: Date | string | null;
   timetableSlot: TeacherSlot | null;
@@ -100,12 +123,17 @@ type EventForm = Pick<
   houseIds: string[];
   groupIds: string[];
   configureGroupsLater: boolean;
+  classIds: string[];
+  subjectIds: string[];
+  levelRange: string;
 };
 
 const blank: EventForm = {
   name: '',
   description: '',
   type: 'school',
+  scope: 'school',
+  participationMode: 'individual',
   subject: '',
   classRange: '4-10',
   difficulty: 'mixed',
@@ -118,6 +146,9 @@ const blank: EventForm = {
   houseIds: [],
   groupIds: [],
   configureGroupsLater: false,
+  classIds: [],
+  subjectIds: [],
+  levelRange: '4-10',
 };
 
 const eventTypes = [
@@ -126,7 +157,6 @@ const eventTypes = [
   { value: 'group', label: 'Group competition' },
   { value: 'teacher', label: 'Teacher competition' },
   { value: 'school', label: 'School wide' },
-  { value: 'inter_school', label: 'Inter-school' },
 ];
 
 const pretty = (value: string) => value.replaceAll('_', ' ').replace(/\b\w/g, (letter) => letter.toUpperCase());
@@ -271,6 +301,7 @@ export function EventsPage() {
     try {
       await api.post('/events', {
         ...form,
+        type: eventTypeFor(form.scope, form.participationMode),
         scheduledAt: new Date(form.scheduledAt).toISOString(),
       });
       setOpened(false);
@@ -462,7 +493,7 @@ export function EventsPage() {
           <Button
             leftSection={<IconPlus size={17} />}
             onClick={() => {
-              setForm({ ...blank, type: user?.role === 'teacher' ? 'classroom' : 'school' });
+              setForm({ ...blank, scope: user?.role === 'teacher' ? 'period' : 'school', type: user?.role === 'teacher' ? 'classroom' : 'school' });
               setOpened(true);
             }}
           >
@@ -499,7 +530,7 @@ export function EventsPage() {
             {canOrganize && (
               <Button
                 onClick={() => {
-                  setForm({ ...blank, type: user?.role === 'teacher' ? 'classroom' : 'school' });
+                  setForm({ ...blank, scope: user?.role === 'teacher' ? 'period' : 'school', type: user?.role === 'teacher' ? 'classroom' : 'school' });
                   setOpened(true);
                 }}
               >
@@ -762,19 +793,56 @@ export function EventsPage() {
           <Grid>
             <Grid.Col span={6}>
               <Select
-                label="Competition type"
-                data={eventTypes}
-                value={form.type}
-                onChange={(value) =>
-                  value && setForm({
+                label="Competition scope"
+                data={[
+                  { value: 'period', label: 'Period-wise classroom quiz' },
+                  { value: 'subject', label: 'Subject-wise competition' },
+                  { value: 'class', label: 'Class / section competition' },
+                  { value: 'level', label: 'Level-wise competition' },
+                  { value: 'school', label: 'Whole-school competition' },
+                ]}
+                value={form.scope}
+                disabled={user?.role === 'teacher'}
+                onChange={(scope) => {
+                  if (!scope) return;
+                  const participationMode = scope === 'period' ? 'individual' : form.participationMode;
+                  const type = eventTypeFor(scope, participationMode);
+                  setForm({
                     ...form,
-                    type: value,
-                    timetableSlot: value === 'classroom' ? form.timetableSlot : null,
-                    houseIds: value === 'house' ? form.houseIds : [],
-                    groupIds: value === 'group' ? form.groupIds : [],
-                    configureGroupsLater: value === 'group' ? form.configureGroupsLater : false,
-                  })
-                }
+                    scope: scope as EventForm['scope'],
+                    participationMode: participationMode as EventForm['participationMode'],
+                    type,
+                    timetableSlot: scope === 'period' ? form.timetableSlot : null,
+                    houseIds: type === 'house' ? form.houseIds : [],
+                    groupIds: type === 'group' ? form.groupIds : [],
+                    configureGroupsLater: type === 'group' ? form.configureGroupsLater : false,
+                  });
+                }}
+              />
+            </Grid.Col>
+            <Grid.Col span={6}>
+              <Select
+                label="Participation mode"
+                data={[
+                  { value: 'individual', label: 'Individual students' },
+                  { value: 'group', label: 'Competition groups' },
+                  { value: 'house', label: 'School houses' },
+                  { value: 'class', label: 'Class / section teams' },
+                ]}
+                value={form.participationMode}
+                disabled={user?.role === 'teacher'}
+                onChange={(participationMode) => {
+                  if (!participationMode) return;
+                  const type = eventTypeFor(form.scope, participationMode);
+                  setForm({
+                    ...form,
+                    participationMode: participationMode as EventForm['participationMode'],
+                    type,
+                    houseIds: type === 'house' ? form.houseIds : [],
+                    groupIds: type === 'group' ? form.groupIds : [],
+                    configureGroupsLater: type === 'group' ? form.configureGroupsLater : false,
+                  });
+                }}
               />
             </Grid.Col>
             <Grid.Col span={6}>
