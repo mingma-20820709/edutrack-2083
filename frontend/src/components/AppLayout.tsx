@@ -8,7 +8,6 @@ import {
   Box,
   Burger,
   Group,
-  NavLink,
   Select,
   Text,
   Tooltip,
