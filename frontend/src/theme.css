@@ -447,3 +447,24 @@ body::before {
   box-shadow: 0 0 22px rgba(var(--edu-accent-rgb),.3) !important;
 }
 :focus-visible { outline-color: rgba(var(--edu-accent-rgb),.75) !important; }
+
+
+/* Authentication screens use the same dark glass language as the signed-in app. */
+.login-page { background: transparent !important; }
+.login-brand {
+  background:
+    radial-gradient(circle at 78% 18%, rgba(var(--edu-accent-rgb),.25), transparent 30%),
+    radial-gradient(circle at 14% 86%, color-mix(in srgb, var(--edu-accent-2) 22%, transparent), transparent 34%),
+    linear-gradient(145deg, #070d1c 0%, #101b35 56%, #0a1021 100%) !important;
+}
+.login-brand h1, .login-brand p { color: #f1f6ff !important; }
+.visual-card, .login-card {
+  color: var(--edu-text) !important;
+  border: 1px solid var(--edu-border) !important;
+  background: rgba(12,22,43,.78) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  backdrop-filter: blur(22px) saturate(150%);
+  box-shadow: 0 16px 38px rgba(0,0,0,.3), 0 0 22px rgba(var(--edu-accent-rgb),.09), inset 0 1px rgba(255,255,255,.07);
+}
+.login-form-wrap { background: rgba(5,10,22,.68) !important; }
+.login-card .mantine-Text-root, .login-card .mantine-Title-root { color: var(--edu-text) !important; }
