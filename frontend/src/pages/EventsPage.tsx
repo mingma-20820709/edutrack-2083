@@ -1026,7 +1026,9 @@ export function EventsPage() {
                 label="Competition scope"
                 data={[
                   ...(user?.role === 'teacher' ? [{ value: 'period', label: 'Period-wise classroom quiz' }] : []),
-                  { value: 'subject', label: 'Subject-wise competition' },
+                  ...(!['eca_coordinator', 'quiz_club_coach', 'quiz_coordinator', 'quiz_organizer'].includes(user?.role || '')
+                    ? [{ value: 'subject', label: 'Subject-wise competition' }]
+                    : []),
                   { value: 'class', label: 'Class / section competition' },
                   { value: 'level', label: 'Level-wise competition' },
                   { value: 'category', label: 'Category-wise competition' },
