@@ -5,6 +5,7 @@ import {
   Badge,
   Button,
   Card,
+  Divider,
   Grid,
   Group,
   Modal,
@@ -1014,8 +1015,9 @@ export function EventsPage() {
         </Stack>
       )}
 
-      <Modal opened={opened} onClose={() => setOpened(false)} title={<Title order={3}>Create quiz event</Title>} size="lg" centered>
-        <Stack>
+      <Modal opened={opened} onClose={() => setOpened(false)} title={<Title order={3}>Create quiz event</Title>} size="xl" centered>
+        <Stack gap="md">
+          <Text fw={700}>1. Event details</Text>
           <TextInput
             label="Event name"
             placeholder="Annual inter-house quiz"
@@ -1031,6 +1033,8 @@ export function EventsPage() {
             value={form.description}
             onChange={(e) => setForm({ ...form, description: e.currentTarget.value })}
           />
+          <Divider />
+          <Text fw={700}>2. Competition scope and participants</Text>
           <Grid>
             <Grid.Col span={6}>
               <Select
@@ -1049,7 +1053,7 @@ export function EventsPage() {
                 disabled={user?.role === 'teacher'}
                 onChange={(scope) => {
                   if (!scope) return;
-                  const participationMode = scope === 'period' ? 'individual' : form.participationMode;
+                  const participationMode = form.participationMode;
                   const type = eventTypeFor(scope, participationMode);
                   setForm({
                     ...form,
@@ -1204,15 +1208,15 @@ export function EventsPage() {
                 />
               </Grid.Col>
             )}
-            <Grid.Col span={4}>
+            {form.participationMode !== 'individual' && <Grid.Col span={4}>
               <NumberInput
-                label="Groups / Houses"
+                label={form.participationMode === 'house' ? 'Existing houses to compete' : 'Competition groups'}
                 min={1}
                 max={form.participationMode === 'house' ? 4 : 50}
                 value={form.groupCount}
                 onChange={(v) => setForm({ ...form, groupCount: Number(v) || 4 })}
               />
-            </Grid.Col>
+            </Grid.Col>}
             {form.participationMode === 'house' && (
               <Grid.Col span={12}>
                 <MultiSelect
@@ -1253,16 +1257,21 @@ export function EventsPage() {
                 )}
               </>
             )}
-            <Grid.Col span={4}>
+            {form.participationMode !== 'individual' && <Grid.Col span={4}>
               <NumberInput
-                label="Members per group"
+                label="Maximum members per team"
                 min={1}
                 max={30}
                 value={form.membersPerGroup}
                 onChange={(v) => setForm({ ...form, membersPerGroup: Number(v) || 4 })}
               />
+            </Grid.Col>}
+            <Grid.Col span={12}>
+              <Text size="xs" c="dimmed">{form.participationMode === 'individual' ? 'Each selected student competes separately. Set a maximum participant count above; zero means unlimited.' : form.participationMode === 'house' ? 'Use the school’s existing houses. New permanent houses cannot be created from a quiz event.' : 'Choose existing groups or configure new event groups later. Class teachers recommend students; competition coordinators manage selection.'}</Text>
             </Grid.Col>
             <Grid.Col span={12}>
+              <Divider my="xs" />
+              <Text fw={700} mb="xs">3. Schedule and organizers</Text>
               <DateTimePicker
                 label="Scheduled date & time"
                 required
@@ -1328,14 +1337,17 @@ export function EventsPage() {
         </Stack>
       </Modal>
 
-      <Modal opened={roundOpened} onClose={() => setRoundOpened(false)} title={<Title order={3}>Configure competition round</Title>} size="lg" centered>
-        <Stack>
+      <Modal opened={roundOpened} onClose={() => setRoundOpened(false)} title={<Title order={3}>Configure competition round</Title>} size="xl" centered>
+        <Stack gap="md">
+          <Text fw={700}>Round identity and question mix</Text>
           <TextInput
             label="Round name"
             required
             value={roundForm.name}
             onChange={(e) => setRoundForm({ ...roundForm, name: e.currentTarget.value })}
           />
+          <Divider />
+          <Text fw={700}>Question delivery and answer rules</Text>
           <Grid>
             <Grid.Col span={6}>
               <Select
@@ -1392,6 +1404,7 @@ export function EventsPage() {
                 clearable
               />
             </Grid.Col>
+            <Grid.Col span={12}><Divider my="xs" /><Text fw={700} mb="xs">Time and scoring</Text></Grid.Col>
             <Grid.Col span={4}>
               <NumberInput label="Questions" min={0} max={200} value={roundForm.questionCount} onChange={(v) => setRoundForm({ ...roundForm, questionCount: Number(v) || 0 })}/>
             </Grid.Col>
