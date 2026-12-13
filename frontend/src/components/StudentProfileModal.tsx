@@ -120,7 +120,7 @@ export function StudentProfileModal({ studentId, onClose }: Props) {
       }}
     >
       {loading && <Group justify="center" py="xl"><Loader /><Text c="dimmed">Loading student profile…</Text></Group>}
-      {!loading && student && <>
+      {!loading && student && <Stack gap="md">
         <Card className="student-profile-hero" withBorder radius="lg" p="md" mb="lg">
         <Group align="center" gap="md" wrap="nowrap">
           <Avatar src={student.profileImage} radius="xl" size={76} color="violet">
@@ -199,7 +199,7 @@ export function StudentProfileModal({ studentId, onClose }: Props) {
             </Table.Tbody></Table></Table.ScrollContainer>
           </Tabs.Panel>
         </Tabs>
-      </>}
+      </Stack>}
     </Modal>
   );
 }
