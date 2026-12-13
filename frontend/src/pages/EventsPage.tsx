@@ -684,6 +684,21 @@ export function EventsPage() {
               .filter((person) => person.status !== 'withdrawn')
               .sort((a, b) => b.score - a.score);
 
+            const ownHouseIds = new Set(
+              houses
+                .filter((house) => {
+                  const coordinatorId = typeof house.coordinatorId === 'string' ? house.coordinatorId : house.coordinatorId?._id;
+                  return coordinatorId === user?._id;
+                })
+                .map((house) => house._id),
+            );
+            const visibleRanked = user?.role === 'house_coordinator'
+              ? ranked.filter((person) => {
+                  const houseId = typeof person.houseId === 'object' && person.houseId ? person.houseId._id : person.houseId;
+                  return Boolean(houseId && ownHouseIds.has(houseId));
+                })
+              : ranked;
+
             const houseStandings = houses
               .map((house) => {
                 const members = event.participants.filter((person) => {
@@ -692,7 +707,7 @@ export function EventsPage() {
                 });
                 return { house, members, score: members.reduce((total, member) => total + member.score, 0) };
               })
-              .filter((standing) => standing.members.length > 0)
+              .filter((standing) => standing.members.length > 0 && (user?.role !== 'house_coordinator' || ownHouseIds.has(standing.house._id)))
               .sort((a, b) => b.score - a.score);
 
             return (
@@ -814,7 +829,7 @@ export function EventsPage() {
                       <Group>
                         <Text fw={700}>Participants & teams</Text>
                         <Badge variant="light">
-                          {ranked.filter((person) => person.status === 'selected').length} selected ·{' '}
+                          {visibleRanked.filter((person) => person.status === 'selected').length} selected ·{' '}
                           {event.groupCount * event.membersPerGroup} places
                         </Badge>
                       </Group>
@@ -837,7 +852,7 @@ export function EventsPage() {
                             <Button
                               size="xs"
                               variant="filled"
-                              disabled={event.applicationsOpen || !event.participants.some((person) => person.status !== 'withdrawn' && person.houseId)}
+                              disabled={event.applicationsOpen || !visibleRanked.some((person) => person.status !== 'withdrawn' && person.houseId)}
                               onClick={() => void selectRankedHouseMembers(event)}
                             >
                               Select top-ranked house members
@@ -856,7 +871,7 @@ export function EventsPage() {
                       </Group>
                     </Group>
 
-                    {ranked.length > 0 && (
+                    {visibleRanked.length > 0 && (
                       <Table striped withTableBorder>
                         <Table.Thead>
                           <Table.Tr>
@@ -869,7 +884,7 @@ export function EventsPage() {
                           </Table.Tr>
                         </Table.Thead>
                         <Table.Tbody>
-                          {ranked.map((person) => (
+                          {visibleRanked.map((person) => (
                             <Table.Tr key={`${person.name}-${person.originalIndex}`}>
                               <Table.Td>{person.name}</Table.Td>
                               <Table.Td>{pretty(person.type)}</Table.Td>
