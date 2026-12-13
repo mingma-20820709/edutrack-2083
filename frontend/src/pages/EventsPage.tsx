@@ -29,6 +29,9 @@ import { useAuth } from '../lib/useAuth';
 type Participant = {
   name: string;
   type: string;
+  studentId?: string;
+  className?: string;
+  section?: string;
   score: number;
   status: string;
   groupNumber?: number;
@@ -878,8 +881,9 @@ export function EventsPage() {
                         <Table.Thead>
                           <Table.Tr>
                             <Table.Th>Participant</Table.Th>
+                            <Table.Th>Class / Section</Table.Th>
                             <Table.Th>Type</Table.Th>
-                            <Table.Th>Group</Table.Th>
+                            <Table.Th>Group / House</Table.Th>
                             <Table.Th>Score</Table.Th>
                             <Table.Th>Status</Table.Th>
                             {canOrganize && <Table.Th>Action</Table.Th>}
@@ -889,6 +893,7 @@ export function EventsPage() {
                           {visibleRanked.map((person) => (
                             <Table.Tr key={`${person.name}-${person.originalIndex}`}>
                               <Table.Td>{person.name}</Table.Td>
+                              <Table.Td>{person.className ? `${person.className} ${person.section || ''}`.trim() : '—'}</Table.Td>
                               <Table.Td>{pretty(person.type)}</Table.Td>
                               <Table.Td>
                                 {(event.participationMode === 'house' || event.type === 'house')
