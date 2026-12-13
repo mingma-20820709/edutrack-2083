@@ -369,7 +369,7 @@ export class QuizzesService {
     if (organizerIds !== undefined) quiz.organizerIds = organizerIds.map((o) => new Types.ObjectId(o));
 
     if (questionConfigs) {
-      quiz.questions = await this.buildQuizQuestions(schoolId, userId, questionConfigs, undefined, quiz.purpose === 'gk_growth', quiz.questionCategoryMode === 'category_based' ? quiz.questionCategories : []);
+      quiz.questions = await this.buildQuizQuestions(schoolId, userId, questionConfigs, undefined, quiz.purpose === 'gk_growth', quiz.questionCategoryMode === 'category_based' ? quiz.questionCategories : [], this.questionTypesForFormat(quiz.questionFormat));
       quiz.totalMarks = quiz.questions.reduce((sum, q) => sum + q.marks, 0);
     }
 
