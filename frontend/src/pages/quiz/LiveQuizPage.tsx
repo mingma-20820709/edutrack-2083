@@ -41,6 +41,11 @@ type LiveState = {
   programmeType: string;
   participationMode: string;
   rotationType?: 'unidirectional' | 'bidirectional';
+  roundFormat?: string;
+  questionFormat?: string;
+  answerMode?: string;
+  roundQuestionLimit?: number;
+  roundTimeLimitSeconds?: number;
   activeParticipantIndex?: number;
   activeParticipant?: { attemptId: string; participantName: string; participantType: string } | null;
   liveDeliveryMode: 'self_paced' | 'host_controlled';
@@ -268,6 +273,9 @@ export function LiveQuizPage() {
             <Text size="xs" c="dimmed">
               Question {activeQuestionNumber} of {state.totalQuestions} · {state.totalMarks} total marks ·{' '}
               {state.negativeMarkingEnabled ? 'Negative marking ON' : 'No negative marking'}
+            </Text>
+            <Text size="xs" c="dimmed" mt={4}>
+              Round: {state.roundFormat?.replaceAll('_', ' ') || 'standard QA'} · Questions: {state.roundQuestionLimit ?? state.totalQuestions} · Question time: {state.roundTimeLimitSeconds ?? state.perQuestionSeconds}s · Answer: {state.answerMode?.replaceAll('_', ' ') || 'direct'}
             </Text>
             {state.rotationType && state.liveDeliveryMode === 'host_controlled' && (
               <Text size="xs" c="dimmed" mt={4}>
