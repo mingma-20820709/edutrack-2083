@@ -38,6 +38,7 @@ export function HousesGroupsPage() {
     user?.role || '',
   );
   const canReviewHouse = isAcademicStaff || user?.role === 'house_coordinator';
+  const canRecommendHouse = isAcademicStaff || user?.role === 'teacher';
   const canManageGroups = isAcademicStaff || ['teacher', 'eca_coordinator', 'quiz_club_coach', 'quiz_coordinator', 'quiz_organizer'].includes(user?.role || '');
 
   const [houses, setHouses] = useState<House[]>([]);
@@ -209,13 +210,19 @@ export function HousesGroupsPage() {
           <Text size="sm" c="dimmed" fw={600} mb={4}>QUIZ & EVENT MANAGEMENT</Text>
           <Title order={1}>Houses & Competition Groups</Title>
           <Text c="dimmed" mt={6}>
-            Permanent school houses (Red, Blue, Green, Yellow) and temporary event-specific competition groups are managed separately.
+            {user?.role === 'house_coordinator'
+              ? 'Review candidates assigned to your house, enter selection-round scores and select members by rank. Permanent houses cannot be created here.'
+              : user?.role === 'teacher'
+                ? 'Recommend eligible students from your class sections for their permanent houses. Competition groups are managed separately.'
+                : 'Permanent school houses and temporary event-specific competition groups are managed separately.'}
           </Text>
         </div>
         <Group>
-          <Button variant="light" leftSection={<IconPlus size={16} />} onClick={() => setRecOpen(true)}>
-            Recommend for house
-          </Button>
+          {canRecommendHouse && (
+            <Button variant="light" leftSection={<IconPlus size={16} />} onClick={() => setRecOpen(true)}>
+              Recommend for house
+            </Button>
+          )}
           {canManageGroups && (
             <Button leftSection={<IconPlus size={16} />} onClick={() => setGroupOpen(true)}>
               Create competition group
