@@ -97,7 +97,7 @@ type QuizEvent = {
   type: string;
   scope: 'period' | 'subject' | 'class' | 'level' | 'category' | 'school';
   participationMode: 'individual' | 'group' | 'house';
-  classIds?: string[];
+  classIds?: Array<string | { _id: string }>;
   subjectIds?: string[];
   levelRange?: string;
   subject: string;
@@ -517,7 +517,9 @@ export function EventsPage() {
           const classTeacherId = typeof schoolClass.classTeacherId === 'string'
             ? schoolClass.classTeacherId
             : schoolClass.classTeacherId?._id;
-          const allowedByEvent = !event.classIds?.length || event.classIds.includes(schoolClass._id);
+          const allowedByEvent = !event.classIds?.length || event.classIds.some((classRef) =>
+            (typeof classRef === 'string' ? classRef : classRef._id) === schoolClass._id,
+          );
           return allowedByEvent && (user?.role !== 'teacher' || classTeacherId === user._id);
         });
         setClasses(eligibleClasses);
