@@ -5,7 +5,7 @@ import { skipSchoolTenant } from '../../schools/school-tenant.plugin.js';
 export const EVENT_SCOPES = ['period', 'subject', 'class', 'level', 'school'] as const;
 export type EventScope = (typeof EVENT_SCOPES)[number];
 
-export const EVENT_PARTICIPATION_MODES = ['individual', 'group', 'house', 'class'] as const;
+export const EVENT_PARTICIPATION_MODES = ['individual', 'group', 'house'] as const;
 export type EventParticipationMode = (typeof EVENT_PARTICIPATION_MODES)[number];
 
 // These are reusable round mechanics. Tournament stages (preliminary, semifinal,
