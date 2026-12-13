@@ -151,14 +151,6 @@ const blank: EventForm = {
   levelRange: '4-10',
 };
 
-const eventTypes = [
-  { value: 'classroom', label: 'Classroom quiz' },
-  { value: 'house', label: 'House competition' },
-  { value: 'group', label: 'Group competition' },
-  { value: 'teacher', label: 'Teacher competition' },
-  { value: 'school', label: 'School wide' },
-];
-
 const pretty = (value: string) => value.replaceAll('_', ' ').replace(/\b\w/g, (letter) => letter.toUpperCase());
 
 function errorMessage(error: unknown) {
