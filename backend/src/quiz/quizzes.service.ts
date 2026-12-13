@@ -177,7 +177,7 @@ export class QuizzesService {
       candidateStudentIds: selectedStudents.map((student) => student._id),
       organizerIds,
       durationMinutes: dto.durationMinutes ?? 20,
-      perQuestionSeconds: dto.perQuestionSeconds ?? linkedRound?.timeLimitSeconds ?? 30,
+      perQuestionSeconds: linkedRound?.timeLimitSeconds ?? dto.perQuestionSeconds ?? 30,
       totalMarks,
       passingMarks: dto.passingMarks ?? 0,
       negativeMarkingEnabled: Boolean(dto.negativeMarkingEnabled),
