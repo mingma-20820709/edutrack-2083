@@ -51,6 +51,12 @@ export class EventsService {
     if (scope === 'category' && !(dto.competitionCategories?.length || dto.competitionCategory?.trim())) {
       throw new BadRequestException('Select at least one competition category for a category-wise event');
     }
+    if (
+      [UserRole.ECA_COORDINATOR, UserRole.QUIZ_CLUB_COACH, UserRole.QUIZ_COORDINATOR, UserRole.QUIZ_ORGANIZER].includes(role as never)
+      && (scope === 'period' || scope === 'subject')
+    ) {
+      throw new ForbiddenException('ECA and quiz coordinators/organizers can create class-wise, level-wise, category-wise or whole-school events, not period/subject-teacher events');
+    }
     if (role === UserRole.TEACHER && (dto.type !== 'classroom' || scope !== 'period')) {
       throw new ForbiddenException('Teachers can create competitions only for their assigned timetable periods');
     }
