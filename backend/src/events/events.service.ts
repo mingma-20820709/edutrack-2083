@@ -107,6 +107,10 @@ export class EventsService {
       groupIds: selectedGroupIds.map((id) => new Types.ObjectId(id)),
       configureGroupsLater: Boolean(dto.configureGroupsLater),
       academicYearId: dto.academicYearId ? new Types.ObjectId(dto.academicYearId) : undefined,
+      scope: dto.scope ?? (dto.type === 'classroom' ? 'period' : 'school'),
+      participationMode: dto.participationMode ?? (dto.type === 'house' ? 'house' : dto.type === 'group' ? 'group' : 'individual'),
+      classIds: (dto.classIds ?? []).map((id) => new Types.ObjectId(id)),
+      subjectIds: (dto.subjectIds ?? []).map((id) => new Types.ObjectId(id)),
       createdBy: new Types.ObjectId(userId),
       organizerIds,
       scheduledAt: new Date(dto.scheduledAt),
@@ -116,7 +120,10 @@ export class EventsService {
 
     if (selectedGroupIds.length) {
       await this.groupModel.updateMany(
-        { _id: { $in: selectedGroupIds.map((id) => new Types.ObjectId(id)) }, eventId: { $exists: false } },
+        {
+          _id: { $in: selectedGroupIds.map((id) => new Types.ObjectId(id)) },
+          $or: [{ eventId: { $exists: false } }, { eventId: null }],
+        },
         { $set: { eventId: event._id } },
       );
     }
@@ -141,6 +148,10 @@ export class EventsService {
       .findById(id)
       .populate('participants.recommendedBy', 'displayName username')
       .populate('participants.houseId', 'name color')
+      .populate('houseIds', 'name color')
+      .populate('groupIds', 'name color maxMembers')
+      .populate('classIds', 'className section academicYear')
+      .populate('subjectIds', 'name code')
       .populate('organizerIds', 'displayName username role')
       .lean();
     if (!event) throw new NotFoundException('Event not found');
@@ -169,6 +180,19 @@ export class EventsService {
     event.rounds.push({
       name: dto.name.trim(),
       status: 'scheduled',
+      format: dto.format ?? 'standard_qa',
+      questionFormat: dto.questionFormat ?? 'mixed',
+      answerMode: dto.answerMode ?? 'direct',
+      teamMechanics: dto.teamMechanics ?? [],
+      timeLimitSeconds: dto.timeLimitSeconds ?? 30,
+      correctPoints: dto.correctPoints ?? 10,
+      wrongPenalty: dto.wrongPenalty ?? 0,
+      timeBonusPoints: dto.timeBonusPoints ?? 0,
+      negativeMarkingEnabled: dto.negativeMarkingEnabled ?? false,
+      allowPass: dto.allowPass ?? false,
+      allowSteal: dto.allowSteal ?? false,
+      maxAttempts: dto.maxAttempts ?? 1,
+      questionCount: dto.questionCount ?? 10,
       ...(dto.scheduledAt ? { scheduledAt: new Date(dto.scheduledAt) } : {}),
       ...(dto.quizId ? { quizId: new Types.ObjectId(dto.quizId) } : {}),
     } as never);
@@ -181,9 +205,11 @@ export class EventsService {
     if (!Number.isInteger(roundIndex) || roundIndex < 0 || roundIndex >= event.rounds.length) {
       throw new NotFoundException('Round not found');
     }
-    if (dto.status) event.rounds[roundIndex].status = dto.status;
-    if (dto.scheduledAt) event.rounds[roundIndex].scheduledAt = new Date(dto.scheduledAt);
-    if (dto.quizId) event.rounds[roundIndex].quizId = new Types.ObjectId(dto.quizId);
+    const { status, scheduledAt, quizId, ...roundConfig } = dto;
+    if (status) event.rounds[roundIndex].status = status;
+    if (scheduledAt) event.rounds[roundIndex].scheduledAt = new Date(scheduledAt);
+    if (quizId) event.rounds[roundIndex].quizId = new Types.ObjectId(quizId);
+    Object.assign(event.rounds[roundIndex], roundConfig);
     return event.save();
   }
 
