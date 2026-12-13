@@ -48,13 +48,12 @@ const allQuizRoles = [...quizStaffRoles, 'student', 'parent'];
 
 const themeOptions = [
   { value: 'midnight', label: 'Midnight Blue' },
-  { value: 'cyan', label: 'Cyan Neon' },
   { value: 'violet', label: 'Violet Pulse' },
   { value: 'emerald', label: 'Emerald Glow' },
   { value: 'sunset', label: 'Sunset Neon' },
   { value: 'ocean', label: 'Ocean Blue' },
 ];
-type EduTheme = 'midnight' | 'cyan' | 'violet' | 'emerald' | 'sunset' | 'ocean';
+type EduTheme = 'midnight' | 'violet' | 'emerald' | 'sunset' | 'ocean';
 
 const navItems = [
   { group: 'Overview', label: 'Overview', icon: IconLayoutDashboard, path: '/dashboard', roles: ['admin', 'teacher', 'principal', 'academic_head'] },
