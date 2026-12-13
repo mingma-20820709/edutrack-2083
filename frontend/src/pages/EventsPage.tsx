@@ -211,6 +211,16 @@ export function EventsPage() {
   }, [load]);
 
   useEffect(() => {
+    if (!opened || user?.role === 'teacher') return;
+    api
+      .get<{ data: RosterClass[] }>('/classes', { params: { page: 1, limit: 100, isActive: true } })
+      .then(({ data }) => setClasses(data.data))
+      .catch((error: unknown) =>
+        notifications.show({ title: 'Could not load class sections', message: errorMessage(error), color: 'red' }),
+      );
+  }, [opened, user?.role]);
+
+  useEffect(() => {
     if (!['admin', 'academic_coordinator', 'academic_head', 'principal'].includes(user?.role || '')) return;
     api
       .get<{ data: StaffUser[] }>('/users', { params: { page: 1, limit: 100, isActive: true } })
@@ -374,7 +384,7 @@ export function EventsPage() {
     setStudentSearch('');
     setSelectedClassId(null);
     const defaultSource: 'class' | 'house' =
-      user?.role === 'house_coordinator' || (event.type === 'house' && user?.role !== 'teacher') ? 'house' : 'class';
+      user?.role === 'house_coordinator' || ((event.participationMode === 'house' || event.type === 'house') && user?.role !== 'teacher') ? 'house' : 'class';
     setRecommendationSource(defaultSource);
     setRecommendationHouseId(null);
     let initialClassId: string | undefined;
@@ -397,7 +407,7 @@ export function EventsPage() {
       setClasses(uniqueClasses);
       initialClassId = eventClassId || uniqueClasses[0]?._id;
       if (initialClassId) setSelectedClassId(initialClassId);
-    } else if (user?.role !== 'house_coordinator' && event.type !== 'house') {
+    } else if (user?.role !== 'house_coordinator' && (event.participationMode !== 'house' && event.type !== 'house')) {
       try {
         const { data } = await api.get<{ data: RosterClass[] }>('/classes', { params: { page: 1, limit: 100, isActive: true } });
         setClasses(data.data);
@@ -646,7 +656,7 @@ export function EventsPage() {
                       ))}
                     </Group>
 
-                    {event.type === 'house' && houseStandings.length > 0 && (
+                    {(event.participationMode === 'house' || event.type === 'house') && houseStandings.length > 0 && (
                       <SimpleGrid cols={{ base: 1, sm: 2, lg: 4 }}>
                         {houseStandings.map(({ house, members, score }, index) => (
                           <Card key={house._id} withBorder radius="md" padding="sm">
@@ -684,7 +694,7 @@ export function EventsPage() {
                               checked={event.applicationsOpen}
                               onChange={(e) => void patchEvent(event, { applicationsOpen: e.currentTarget.checked })}
                             />
-                            {event.type !== 'house' && (
+                            {(event.participationMode !== 'house' && event.type !== 'house') && (
                               <Button
                                 size="xs"
                                 variant="filled"
@@ -847,15 +857,43 @@ export function EventsPage() {
                 onChange={(e) => setForm({ ...form, subject: e.currentTarget.value })}
               />
             </Grid.Col>
-            <Grid.Col span={6}>
-              <TextInput
-                label="Class range"
-                placeholder="e.g. 6-8 or 7A"
-                required
-                value={form.classRange}
-                onChange={(e) => setForm({ ...form, classRange: e.currentTarget.value })}
-              />
-            </Grid.Col>
+            {form.scope === 'level' ? (
+              <Grid.Col span={6}>
+                <TextInput
+                  label="Level / grade range"
+                  placeholder="e.g. Grades 4-5, 6-8 or 9-10"
+                  required
+                  value={form.levelRange}
+                  onChange={(e) => setForm({ ...form, levelRange: e.currentTarget.value, classRange: e.currentTarget.value })}
+                />
+              </Grid.Col>
+            ) : (
+              <Grid.Col span={6}>
+                <TextInput
+                  label="Class range / target"
+                  placeholder="e.g. 6-8 or 7A"
+                  required
+                  value={form.classRange}
+                  onChange={(e) => setForm({ ...form, classRange: e.currentTarget.value })}
+                />
+              </Grid.Col>
+            )}
+            {['subject', 'class', 'level'].includes(form.scope) && (
+              <Grid.Col span={12}>
+                <MultiSelect
+                  label="Eligible class sections"
+                  description="Select one or more current class sections. Leave empty only when the competition covers the whole school."
+                  searchable
+                  clearable
+                  data={classes.map((item) => ({
+                    value: item._id,
+                    label: `${item.className} ${item.section} · ${item.academicYear}`,
+                  }))}
+                  value={form.classIds}
+                  onChange={(classIds) => setForm({ ...form, classIds })}
+                />
+              </Grid.Col>
+            )}
             <Grid.Col span={6}>
               <Select
                 label="Difficulty"
@@ -877,12 +915,12 @@ export function EventsPage() {
               <NumberInput
                 label="Groups / Houses"
                 min={1}
-                max={form.type === 'house' ? 4 : 50}
+                max={form.participationMode === 'house' ? 4 : 50}
                 value={form.groupCount}
                 onChange={(v) => setForm({ ...form, groupCount: Number(v) || 4 })}
               />
             </Grid.Col>
-            {form.type === 'house' && (
+            {form.participationMode === 'house' && (
               <Grid.Col span={12}>
                 <MultiSelect
                   label="Select existing houses (optional)"
@@ -896,7 +934,7 @@ export function EventsPage() {
                 />
               </Grid.Col>
             )}
-            {form.type === 'group' && (
+            {form.participationMode === 'group' && (
               <>
                 <Grid.Col span={12}>
                   <Switch
