@@ -519,11 +519,19 @@ export class EventsService {
     role?: UserRole,
   ) {
     const event = await this.find(id);
-    if (userId && role) this.assertCanManageEvent(event, userId, role);
     if (!Number.isInteger(participantIndex) || participantIndex < 0 || participantIndex >= event.participants.length) {
       throw new NotFoundException('Participant not found');
     }
     const participant = event.participants[participantIndex];
+    if (userId && role === UserRole.HOUSE_COORDINATOR) {
+      if (event.participationMode !== 'house') throw new ForbiddenException('House coordinators can manage only house event participants');
+      const assignedHouse = await this.houseModel.findOne({ coordinatorId: userId }).select('_id').lean();
+      if (!assignedHouse || String(participant.houseId || '') !== String(assignedHouse._id)) {
+        throw new ForbiddenException('You can manage only candidates in your assigned house');
+      }
+    } else if (userId && role) {
+      this.assertCanManageEvent(event, userId, role);
+    }
     const previousGroupNumber = participant.groupNumber;
     const nextStatus = dto.status ?? participant.status;
     const activeGroupCount = event.groupIds?.length || event.groupCount;
