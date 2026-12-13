@@ -1463,7 +1463,21 @@ export class QuizzesService {
   private async findDoc(id: string) {
     const quiz = await this.quizModel.findById(this.objectId(id, 'quiz'));
     if (!quiz) throw new NotFoundException('Quiz not found');
-    return quiz;
+
+    // Backward compatibility for quiz records created before title and
+    // participationMode became required schema fields.
+    const legacyQuiz = quiz as typeof quiz & { name?: string };
+    if (!legacyQuiz.title?.trim()) {
+      legacyQuiz.title = legacyQuiz.name?.trim()
+        || legacyQuiz.subject?.trim()
+        || 'Untitled Quiz';
+    }
+    if (!legacyQuiz.participationMode) {
+      legacyQuiz.participationMode = legacyQuiz.programmeType === 'class_house'
+        ? 'house'
+        : 'individual';
+    }
+    return legacyQuiz;
   }
 
   private objectId(value: string, label: string) {
