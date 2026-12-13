@@ -16,7 +16,7 @@ import {
   ValidateNested,
 } from 'class-validator';
 import { EventTimetableSlotDto } from '../../events/dto/events.dto.js';
-import { EVENT_QUESTION_CATEGORY_MODES, EVENT_ROTATION_TYPES, type EventQuestionCategoryMode, type EventRotationType } from '../../events/schemas/event.schema.js';
+import { EVENT_ANSWER_MODES, EVENT_QUESTION_CATEGORY_MODES, EVENT_QUESTION_FORMATS, EVENT_ROTATION_TYPES, EVENT_ROUND_FORMATS, type EventAnswerMode, type EventQuestionCategoryMode, type EventQuestionFormat, type EventRotationType, type EventRoundFormat } from '../../events/schemas/event.schema.js';
 import {
   QUIZ_DELIVERY_MODES,
   QUIZ_PARTICIPATION_MODES,
@@ -91,6 +91,11 @@ export class CreateQuizDto {
   participationMode?: QuizParticipationMode;
 
   @IsOptional() @IsEnum(EVENT_ROTATION_TYPES) rotationType?: EventRotationType;
+  @IsOptional() @IsEnum(EVENT_ROUND_FORMATS) roundFormat?: EventRoundFormat;
+  @IsOptional() @IsEnum(EVENT_QUESTION_FORMATS) questionFormat?: EventQuestionFormat;
+  @IsOptional() @IsEnum(EVENT_ANSWER_MODES) answerMode?: EventAnswerMode;
+  @IsOptional() @IsInt() @Min(1) @Max(100) roundQuestionLimit?: number;
+  @IsOptional() @IsInt() @Min(5) @Max(3600) roundTimeLimitSeconds?: number;
   @IsOptional() @IsEnum(EVENT_QUESTION_CATEGORY_MODES) questionCategoryMode?: EventQuestionCategoryMode;
   @IsOptional() @IsArray() @IsEnum(QUESTION_CATEGORIES, { each: true }) questionCategories?: QuestionCategory[];
 
