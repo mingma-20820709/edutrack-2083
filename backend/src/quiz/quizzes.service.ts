@@ -52,7 +52,12 @@ export class QuizzesService {
     }
 
     // Subject-period quizzes (including GK Growth) are exclusively for teachers
-    // and must match one of their own published timetable assignments.
+    // and must match one of their own published timetable assignments. The same
+    // assignment scope is also enforced when selecting questions, not just when
+    // opening the quiz.
+    const teacherQuestionScope = role === UserRole.TEACHER
+      ? await this.academicManagement.findTeacherQuestionScope(userId)
+      : undefined;
     if (dto.programmeType === 'subject_classroom') {
       if (role !== UserRole.TEACHER) {
         throw new ForbiddenException('Only teachers can create subject-period or GK Growth quizzes');
@@ -118,6 +123,7 @@ export class QuizzesService {
       dto.purpose === 'gk_growth',
       categoryFilter,
       questionTypeFilter,
+      teacherQuestionScope,
     );
 
     const totalMarks = questions.reduce((sum, q) => sum + q.marks, 0);
@@ -1169,18 +1175,36 @@ export class QuizzesService {
     gkOnly = false,
     allowedCategories: QuestionCategory[] = [],
     allowedQuestionTypes: QuestionType[] = [],
+    allowedTeacherQuestionScope?: Array<{ subject: string; classLevel: string }>,
   ): Promise<QuizQuestionItem[]> {
     const items: QuizQuestionItem[] = [];
 
     if (configs?.length) {
       const ids = configs.map((c) => new Types.ObjectId(c.questionId));
-      const questionFilter = {
-          _id: { $in: ids },
-          schoolId: new Types.ObjectId(schoolId),
-          ...(gkOnly ? { $or: [{ category: 'general_knowledge' }, { subject: /^general knowledge$/i }] } : {}),
-          ...(allowedCategories.length ? { category: { $in: allowedCategories } } : {}),
-          ...(allowedQuestionTypes.length ? { type: { $in: allowedQuestionTypes } } : {}),
+      const questionFilter: Record<string, unknown> = {
+        _id: { $in: ids },
+        schoolId: new Types.ObjectId(schoolId),
+        ...(allowedCategories.length ? { category: { $in: allowedCategories } } : {}),
+        ...(allowedQuestionTypes.length ? { type: { $in: allowedQuestionTypes } } : {}),
       };
+      const eligibilityFilters: Record<string, unknown>[] = [];
+      if (gkOnly) {
+        eligibilityFilters.push({
+          $or: [{ category: 'general_knowledge' }, { subject: /^general knowledge$/i }],
+        });
+      }
+      if (allowedTeacherQuestionScope) {
+        if (!allowedTeacherQuestionScope.length) {
+          throw new ForbiddenException('No active subject/class assignments are available for this teacher');
+        }
+        eligibilityFilters.push({
+          $or: allowedTeacherQuestionScope.map((item) => ({
+            subject: item.subject,
+            classLevel: item.classLevel,
+          })),
+        });
+      }
+      if (eligibilityFilters.length) questionFilter.$and = eligibilityFilters;
       const docs = await this.questionModel.find(questionFilter as never).lean();
       const docMap = new Map(docs.map((d) => [String(d._id), d]));
 
@@ -1226,6 +1250,17 @@ export class QuizzesService {
       }
       if (autoPick.subject) filter.subject = autoPick.subject;
       if (autoPick.classLevel) filter.classLevel = autoPick.classLevel;
+      if (allowedTeacherQuestionScope) {
+        if (!allowedTeacherQuestionScope.length) {
+          throw new ForbiddenException('No active subject/class assignments are available for this teacher');
+        }
+        filter.$and = [{
+          $or: allowedTeacherQuestionScope.map((item) => ({
+            subject: item.subject,
+            classLevel: item.classLevel,
+          })),
+        }];
+      }
       if (autoPick.difficulty && autoPick.difficulty !== 'mixed') filter.difficulty = autoPick.difficulty;
       if (autoPick.types?.length) filter.type = { $in: autoPick.types };
       if (autoPick.categories?.length) filter.category = { $in: autoPick.categories };
