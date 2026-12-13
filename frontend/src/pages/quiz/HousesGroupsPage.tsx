@@ -195,6 +195,18 @@ export function HousesGroupsPage() {
     }
   };
 
+  const finalizeGroupRoster = async () => {
+    if (!activeGroup) return;
+    try {
+      const { data } = await api.post<CompetitionGroup>(`/houses/groups/${activeGroup._id}/finalize-selection`);
+      setActiveGroup(data);
+      await load();
+      notifications.show({ title: 'Group roster finalized', message: 'Selected members and leadership are now confirmed.', color: 'green' });
+    } catch (error) {
+      notifications.show({ title: 'Could not finalize roster', message: errMsg(error), color: 'red' });
+    }
+  };
+
   const decideApplicant = async (
     studentId: string,
     status: 'selected' | 'waitlisted' | 'rejected',
@@ -563,10 +575,20 @@ export function HousesGroupsPage() {
             </Table.ScrollContainer>
 
             <Group justify="space-between">
-              <Text size="xs" c="dimmed">Maximum roster: {activeGroup.maxMembers} · Minimum qualifying score: {activeGroup.minQualifyingMarks}</Text>
-              <Button onClick={() => void saveGroupScores()} disabled={activeGroup.applicants.length === 0}>
-                Rank scores & select top {activeGroup.maxMembers}
-              </Button>
+              <Text size="xs" c="dimmed">
+                Roster: {activeGroup.minMembers}–{activeGroup.maxMembers} members · Minimum qualifying score: {activeGroup.minQualifyingMarks}
+              </Text>
+              <Group gap="xs">
+                <Button variant="light" onClick={() => void saveGroupScores()} disabled={activeGroup.applicants.length === 0}>
+                  Rank scores & select top {activeGroup.maxMembers}
+                </Button>
+                <Button
+                  onClick={() => void finalizeGroupRoster()}
+                  disabled={activeGroup.applicants.filter((applicant) => applicant.status === 'selected').length < activeGroup.minMembers}
+                >
+                  Finalize group roster
+                </Button>
+              </Group>
             </Group>
           </Stack>
         )}
