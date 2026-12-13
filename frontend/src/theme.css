@@ -947,3 +947,131 @@ h1, h2, h3, h4, h5, h6, .mantine-Title-root, .page-title {
   box-shadow:0 18px 42px rgba(0,0,0,.18),0 0 28px rgba(var(--edu-card-tint),.16) !important;
   transition:box-shadow .22s ease,border-color .22s ease,background .22s ease;
 }
+
+
+/* TRUE PALETTE SURFACES — each theme changes the page and component surfaces,
+   not merely the accent color. Keep these rules last to override legacy styles. */
+:root[data-edu-theme="midnight"] {
+  --edu-page-a:#07152d; --edu-page-b:#10294a; --edu-page-c:#183d68;
+  --edu-surface-a:rgba(17,39,69,.88); --edu-surface-b:rgba(25,55,91,.78);
+  --edu-surface-border:rgba(117,174,255,.30); --edu-surface-glow:112,165,255;
+  --edu-text:#f1f6ff; --edu-muted:#b7c9e5; --edu-subtle:#91a8c9;
+}
+:root[data-edu-theme="violet"] {
+  --edu-page-a:#160d32; --edu-page-b:#30205c; --edu-page-c:#4a286d;
+  --edu-surface-a:rgba(42,27,76,.90); --edu-surface-b:rgba(62,39,99,.80);
+  --edu-surface-border:rgba(195,157,255,.32); --edu-surface-glow:182,154,255;
+  --edu-text:#fbf5ff; --edu-muted:#d4c4eb; --edu-subtle:#ad98ca;
+}
+:root[data-edu-theme="emerald"] {
+  --edu-page-a:#061f24; --edu-page-b:#0c3b3b; --edu-page-c:#15534b;
+  --edu-surface-a:rgba(12,49,48,.91); --edu-surface-b:rgba(18,68,61,.82);
+  --edu-surface-border:rgba(117,231,197,.30); --edu-surface-glow:85,214,174;
+  --edu-text:#effff9; --edu-muted:#b9e4d7; --edu-subtle:#8fc5b4;
+}
+:root[data-edu-theme="sunset"] {
+  --edu-page-a:#321322; --edu-page-b:#56243d; --edu-page-c:#713a42;
+  --edu-surface-a:rgba(67,31,48,.91); --edu-surface-b:rgba(91,42,57,.82);
+  --edu-surface-border:rgba(255,169,185,.32); --edu-surface-glow:255,157,186;
+  --edu-text:#fff6f4; --edu-muted:#f0cbd0; --edu-subtle:#d9aab4;
+}
+:root[data-edu-theme="ocean"] {
+  --edu-page-a:#061c32; --edu-page-b:#0c3855; --edu-page-c:#15516a;
+  --edu-surface-a:rgba(10,46,70,.91); --edu-surface-b:rgba(15,65,89,.82);
+  --edu-surface-border:rgba(112,207,255,.32); --edu-surface-glow:85,185,245;
+  --edu-text:#f0fbff; --edu-muted:#b9dce9; --edu-subtle:#8fb9cc;
+}
+:root[data-edu-mode="light"] {
+  --edu-page-a:#f4f7ff; --edu-page-b:#e9effa; --edu-page-c:#f8f2ff;
+  --edu-surface-a:rgba(255,255,255,.94); --edu-surface-b:rgba(255,255,255,.78);
+  --edu-surface-border:rgba(var(--edu-surface-glow),.28);
+  --edu-text:#17243b; --edu-muted:#52627a; --edu-subtle:#718099;
+}
+:root[data-edu-theme="midnight"][data-edu-mode="light"] { --edu-page-a:#eaf2ff;--edu-page-b:#dce9fa;--edu-page-c:#f2f6ff;--edu-surface-glow:62,119,205; }
+:root[data-edu-theme="violet"][data-edu-mode="light"] { --edu-page-a:#f4edff;--edu-page-b:#e9ddff;--edu-page-c:#fbf3ff;--edu-surface-glow:137,91,201; }
+:root[data-edu-theme="emerald"][data-edu-mode="light"] { --edu-page-a:#e9f8f2;--edu-page-b:#d8f0e7;--edu-page-c:#f1fbf6;--edu-surface-glow:48,145,116; }
+:root[data-edu-theme="sunset"][data-edu-mode="light"] { --edu-page-a:#fff0f0;--edu-page-b:#ffe2e5;--edu-page-c:#fff7ec;--edu-surface-glow:202,104,130; }
+:root[data-edu-theme="ocean"][data-edu-mode="light"] { --edu-page-a:#e9f6ff;--edu-page-b:#d9eff8;--edu-page-c:#f1faff;--edu-surface-glow:49,133,177; }
+
+:root[data-edu-theme] body,
+:root[data-edu-mode] body {
+  background:
+    radial-gradient(ellipse at 8% 5%,rgba(var(--edu-surface-glow),.32),transparent 38%),
+    radial-gradient(ellipse at 92% 12%,rgba(var(--edu-accent-2-rgb),.24),transparent 40%),
+    radial-gradient(ellipse at 78% 92%,rgba(var(--edu-surface-glow),.18),transparent 38%),
+    linear-gradient(128deg,var(--edu-page-a),var(--edu-page-b) 56%,var(--edu-page-c)) !important;
+  background-attachment:fixed !important;
+}
+:root[data-edu-theme] .mantine-Card-root,
+:root[data-edu-theme] .mantine-Paper-root,
+:root[data-edu-theme] .mantine-Modal-content,
+:root[data-edu-theme] .mantine-Drawer-content,
+:root[data-edu-theme] .mantine-Popover-dropdown,
+:root[data-edu-theme] .mantine-Menu-dropdown,
+:root[data-edu-theme] .mantine-Combobox-dropdown,
+:root[data-edu-theme] .mantine-Spotlight-content,
+:root[data-edu-theme] .metric-card,
+:root[data-edu-theme] .table-card,
+:root[data-edu-theme] .family-profile-card,
+:root[data-edu-theme] .family-detail-hero,
+:root[data-edu-theme] .family-info-card,
+:root[data-edu-theme] .family-child-card,
+:root[data-edu-theme] .family-empty-card,
+:root[data-edu-theme] .family-relative-card,
+:root[data-edu-theme] .teacher-assignment-card,
+:root[data-edu-theme] .student-roster-card,
+:root[data-edu-theme] .student-filter-panel,
+:root[data-edu-theme] .attendance-panel,
+:root[data-edu-theme] .attendance-summary-card,
+:root[data-edu-theme] .attendance-status-card,
+:root[data-edu-theme] .visual-card,
+:root[data-edu-theme] .login-card,
+:root[data-edu-theme] .family-network-card,
+:root[data-edu-theme] .user-profile-card {
+  color:var(--edu-text) !important;
+  background:linear-gradient(145deg,var(--edu-surface-a),var(--edu-surface-b)) !important;
+  border:1px solid var(--edu-surface-border) !important;
+  box-shadow:0 16px 42px rgba(0,0,0,.18),0 0 26px rgba(var(--edu-surface-glow),.12) !important;
+  -webkit-backdrop-filter:blur(24px) saturate(155%) !important;
+  backdrop-filter:blur(24px) saturate(155%) !important;
+}
+:root[data-edu-theme] .mantine-AppShell-header,
+:root[data-edu-theme] .mantine-AppShell-navbar {
+  color:var(--edu-text) !important;
+  background:linear-gradient(145deg,var(--edu-surface-a),var(--edu-surface-b)) !important;
+  border-color:var(--edu-surface-border) !important;
+  box-shadow:0 12px 34px rgba(0,0,0,.14),0 0 20px rgba(var(--edu-surface-glow),.08) !important;
+}
+:root[data-edu-theme] .mantine-Input-input,
+:root[data-edu-theme] .mantine-Select-input,
+:root[data-edu-theme] .mantine-MultiSelect-input,
+:root[data-edu-theme] .mantine-Textarea-input,
+:root[data-edu-theme] .mantine-NumberInput-input,
+:root[data-edu-theme] .mantine-DateInput-input,
+:root[data-edu-theme] .mantine-PasswordInput-input,
+:root[data-edu-theme] .mantine-Combobox-input {
+  color:var(--edu-text) !important;
+  background:var(--edu-surface-b) !important;
+  border-color:var(--edu-surface-border) !important;
+}
+:root[data-edu-theme] .mantine-Text-root,
+:root[data-edu-theme] .mantine-Title-root,
+:root[data-edu-theme] .mantine-Input-label,
+:root[data-edu-theme] .mantine-Table-td { color:var(--edu-text) !important; }
+:root[data-edu-theme] .mantine-Text-root[data-dimmed="true"],
+:root[data-edu-theme] .mantine-Input-description,
+:root[data-edu-theme] .mantine-Table-th { color:var(--edu-muted) !important; }
+:root[data-edu-theme] .mantine-Table-th { background:rgba(var(--edu-surface-glow),.13) !important; }
+:root[data-edu-theme] .mantine-Table-td,
+:root[data-edu-theme] .mantine-Table-th { border-color:var(--edu-surface-border) !important; }
+:root[data-edu-theme] .sidebar-dropdown-trigger,
+:root[data-edu-theme] .header-profile-trigger {
+  color:var(--edu-text) !important;
+  background:linear-gradient(120deg,var(--edu-surface-b),rgba(var(--edu-surface-glow),.10)) !important;
+  border-color:var(--edu-surface-border) !important;
+}
+:root[data-edu-theme] .sidebar-dropdown-panel {
+  color:var(--edu-text) !important;
+  background:var(--edu-surface-a) !important;
+  border-color:var(--edu-surface-border) !important;
+}
