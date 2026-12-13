@@ -513,9 +513,16 @@ export function EventsPage() {
     } else if (user?.role !== 'house_coordinator' && (event.participationMode !== 'house' && event.type !== 'house')) {
       try {
         const { data } = await api.get<{ data: RosterClass[] }>('/classes', { params: { page: 1, limit: 100, isActive: true } });
-        setClasses(data.data);
-        if (data.data.length === 1) {
-          initialClassId = data.data[0]._id;
+        const eligibleClasses = data.data.filter((schoolClass) => {
+          const classTeacherId = typeof schoolClass.classTeacherId === 'string'
+            ? schoolClass.classTeacherId
+            : schoolClass.classTeacherId?._id;
+          const allowedByEvent = !event.classIds?.length || event.classIds.includes(schoolClass._id);
+          return allowedByEvent && (user?.role !== 'teacher' || classTeacherId === user._id);
+        });
+        setClasses(eligibleClasses);
+        if (eligibleClasses.length === 1) {
+          initialClassId = eligibleClasses[0]._id;
           setSelectedClassId(initialClassId);
         }
       } catch (error) {
