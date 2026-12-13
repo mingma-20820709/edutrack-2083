@@ -31,8 +31,10 @@ import {
 } from '../schemas/quiz.schema.js';
 import {
   QUESTION_CATEGORIES,
+  QUESTION_TYPES,
   QUESTION_DIFFICULTIES,
   type QuestionCategory,
+  type QuestionType,
   type QuestionDifficulty,
 } from '../schemas/question.schema.js';
 
@@ -65,6 +67,7 @@ export class AutoPickQuestionsDto {
   @IsOptional() @IsEnum(QUESTION_DIFFICULTIES) difficulty?: QuestionDifficulty;
   @IsOptional() @IsEnum(QUESTION_CATEGORIES) category?: QuestionCategory;
   @IsOptional() @IsArray() @IsEnum(QUESTION_CATEGORIES, { each: true }) categories?: QuestionCategory[];
+  @IsOptional() @IsArray() @IsEnum(QUESTION_TYPES, { each: true }) types?: QuestionType[];
   @IsInt() @Min(1) @Max(100) count: number;
   @IsOptional() @IsBoolean() includeEventSpecific?: boolean;
   @IsOptional() @IsMongoId() eventId?: string;
