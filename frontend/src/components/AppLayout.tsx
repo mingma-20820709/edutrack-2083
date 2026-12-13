@@ -47,13 +47,14 @@ const quizStaffRoles = [...academicRoles, ...teachingRoles, 'house_coordinator',
 const allQuizRoles = [...quizStaffRoles, 'student', 'parent'];
 
 const themeOptions = [
+  { value: 'midnight', label: 'Midnight Blue' },
   { value: 'cyan', label: 'Cyan Neon' },
   { value: 'violet', label: 'Violet Pulse' },
   { value: 'emerald', label: 'Emerald Glow' },
   { value: 'sunset', label: 'Sunset Neon' },
   { value: 'ocean', label: 'Ocean Blue' },
 ];
-type EduTheme = 'cyan' | 'violet' | 'emerald' | 'sunset' | 'ocean';
+type EduTheme = 'midnight' | 'cyan' | 'violet' | 'emerald' | 'sunset' | 'ocean';
 
 const navItems = [
   { group: 'Overview', label: 'Overview', icon: IconLayoutDashboard, path: '/dashboard', roles: ['admin', 'teacher', 'principal', 'academic_head'] },
@@ -85,7 +86,7 @@ export function AppLayout() {
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [theme, setTheme] = useState<EduTheme>(() => {
     const saved = window.localStorage.getItem('edutrack-theme');
-    return themeOptions.some((option) => option.value === saved) ? saved as EduTheme : 'cyan';
+    return themeOptions.some((option) => option.value === saved) ? saved as EduTheme : 'midnight';
   });
   useEffect(() => {
     document.documentElement.dataset.eduTheme = theme;
