@@ -35,6 +35,7 @@ import { HousesGroupsPage } from './pages/quiz/HousesGroupsPage';
 import { getRoleHomePath } from './lib/authRoutes';
 import { useAuth } from './lib/useAuth';
 import './App.css';
+import './theme.css';
 
 import type { UserRole } from './types';
 
