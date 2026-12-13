@@ -82,6 +82,7 @@ const navItems = [
   { group: 'Academic Management', label: 'Master timetable', icon: IconCalendar, path: '/master-timetable', roles: academicRoles },
   { group: 'School operations', label: 'Enrollments', icon: IconClipboardList, path: '/enrollments', roles: ['admin'] },
   { group: 'School operations', label: 'Fees', icon: IconCash, path: '/fees', roles: ['admin'] },
+  { group: 'Account', label: 'My profile', icon: IconUserCircle, path: '/my-profile', roles: ['admin', ...academicRoles, 'manager', 'level_coordinator', ...teachingRoles, 'house_coordinator', 'quiz_coordinator', 'quiz_organizer', 'student', 'parent'] },
   { group: 'Account', label: 'Change password', icon: IconLock, path: '/change-password', roles: ['admin', ...academicRoles, 'manager', 'level_coordinator', ...teachingRoles, 'house_coordinator', 'quiz_coordinator', 'quiz_organizer', 'student', 'parent'] },
   { group: 'Account', label: 'Users', icon: IconUserCog, path: '/users', roles: ['admin'] },
 ];
@@ -187,7 +188,8 @@ export function AppLayout() {
               </Menu.Target>
               <Menu.Dropdown>
                 <Menu.Label>My account</Menu.Label>
-                {(user?.role === 'student' || user?.role === 'parent') && <Menu.Item leftSection={<IconUserCircle size={16} />} onClick={() => navigate('/portal')}>My portal</Menu.Item>}
+                <Menu.Item leftSection={<IconUserCircle size={16} />} onClick={() => navigate('/my-profile')}>My profile</Menu.Item>
+                {(user?.role === 'student' || user?.role === 'parent') && <Menu.Item leftSection={<IconSchool size={16} />} onClick={() => navigate('/portal')}>My portal</Menu.Item>}
                 <Menu.Item leftSection={<IconSettings size={16} />} onClick={() => navigate('/change-password')}>Account settings</Menu.Item>
                 {user?.role === 'admin' && <Menu.Item leftSection={<IconUserCircle size={16} />} onClick={() => navigate('/users')}>User management</Menu.Item>}
                 <Menu.Divider />
