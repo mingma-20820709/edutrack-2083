@@ -410,7 +410,7 @@ export class HousesService {
   // Temporary Competition Groups (separate collection from Permanent Houses)
   // ---------------------------------------------------------------------------
 
-  async createGroup(dto: CreateCompetitionGroupDto, userId: string) {
+  async createGroup(dto: CreateCompetitionGroupDto, userId: string, role: UserRole) {
     const min = dto.minMembers ?? 1;
     const max = dto.maxMembers ?? 8;
     if (min > max) throw new BadRequestException('Minimum members cannot exceed maximum members');
@@ -419,15 +419,19 @@ export class HousesService {
     if (dto.eventId) {
       if (!isValidObjectId(dto.eventId)) throw new BadRequestException('Invalid event ID');
       event = await this.eventModel.findById(dto.eventId);
-      if (!event || event.type !== 'group') {
-        throw new BadRequestException('Choose an existing group competition event');
+      if (!event || event.participationMode !== 'group') {
+        throw new BadRequestException('Choose an event configured for group participation');
       }
+      this.assertCanManageGroupEvent(event, userId, role);
       const linkedGroupCount = await this.groupModel.countDocuments({ eventId: event._id });
       if (linkedGroupCount >= event.groupCount) {
         throw new BadRequestException('The event has reached its maximum number of groups');
       }
       if (max > event.membersPerGroup) {
         throw new BadRequestException('Group maximum members cannot exceed the event setting');
+      }
+      if ((event.groupIds?.length ?? 0) >= event.groupCount) {
+        throw new BadRequestException('The event has reached its maximum number of groups');
       }
     }
 
@@ -462,10 +466,11 @@ export class HousesService {
       .lean();
   }
 
-  async updateGroup(id: string, dto: UpdateCompetitionGroupDto) {
+  async updateGroup(id: string, dto: UpdateCompetitionGroupDto, userId: string, role: UserRole) {
     if (!isValidObjectId(id)) throw new BadRequestException('Invalid group ID');
     const group = await this.groupModel.findById(id);
     if (!group) throw new NotFoundException('Competition group not found');
+    await this.assertCanManageGroup(group, userId, role);
 
     const min = dto.minMembers ?? group.minMembers;
     const max = dto.maxMembers ?? group.maxMembers;
@@ -511,13 +516,21 @@ export class HousesService {
         throw new ForbiddenException('Class teachers can recommend only students from their assigned class section');
       }
       if (group.eventId) {
-        const event = await this.eventModel.findById(group.eventId).select('scope classIds').lean();
-        if (!event || event.scope === 'period') {
-          throw new ForbiddenException('Class teachers can recommend group members only for non-period events');
+        const event = await this.eventModel.findById(group.eventId).select('scope classIds participationMode timetableSlot createdBy organizerIds').lean();
+        if (!event || event.participationMode !== 'group') {
+          throw new ForbiddenException('This group is not linked to an active group-participation event');
         }
-        if (event.classIds?.length && !event.classIds.some((classId) => String(classId) === studentClassId)) {
+        if (event.scope === 'period') {
+          const canManagePeriod = String(event.createdBy || '') === userId
+            || event.organizerIds?.some((organizerId) => String(organizerId) === userId);
+          if (!canManagePeriod || String(event.timetableSlot?.classId || '') !== studentClassId) {
+            throw new ForbiddenException('Teachers can recommend group members only from their own assigned class and timetable period');
+          }
+        } else if (event.classIds?.length && !event.classIds.some((classId) => String(classId) === studentClassId)) {
           throw new ForbiddenException('This student is not in an eligible class section for the group event');
         }
+      } else {
+        throw new ForbiddenException('Class teachers can recommend students only to an event-linked competition group');
       }
     }
 
@@ -571,10 +584,11 @@ export class HousesService {
     };
   }
 
-  async scoreGroupApplicants(groupId: string, dto: ScoreGroupApplicantsDto) {
+  async scoreGroupApplicants(groupId: string, dto: ScoreGroupApplicantsDto, userId: string, role: UserRole) {
     if (!isValidObjectId(groupId)) throw new BadRequestException('Invalid group ID');
     const group = await this.groupModel.findById(groupId);
     if (!group) throw new NotFoundException('Competition group not found');
+    await this.assertCanManageGroup(group, userId, role);
 
     const byStudent = new Map(dto.entries.map((entry) => [entry.studentId, entry]));
     for (const applicant of group.applicants) {
@@ -590,20 +604,22 @@ export class HousesService {
     return group.save();
   }
 
-  async finalizeGroupSelection(groupId: string) {
+  async finalizeGroupSelection(groupId: string, userId: string, role: UserRole) {
     if (!isValidObjectId(groupId)) throw new BadRequestException('Invalid group ID');
     const group = await this.groupModel.findById(groupId);
     if (!group) throw new NotFoundException('Competition group not found');
+    await this.assertCanManageGroup(group, userId, role);
     this.rankAndSelectApplicants(group, true);
     return group.save();
   }
 
-  async decideGroupApplicant(groupId: string, studentId: string, dto: DecideGroupApplicantDto) {
+  async decideGroupApplicant(groupId: string, studentId: string, dto: DecideGroupApplicantDto, userId: string, role: UserRole) {
     if (!isValidObjectId(groupId) || !isValidObjectId(studentId)) {
       throw new BadRequestException('Invalid ID');
     }
     const group = await this.groupModel.findById(groupId);
     if (!group) throw new NotFoundException('Competition group not found');
+    await this.assertCanManageGroup(group, userId, role);
 
     const applicant = group.applicants.find((a) => String(a.studentId) === studentId);
     if (!applicant) throw new NotFoundException('Applicant not found in group');
@@ -644,6 +660,51 @@ export class HousesService {
     }
 
     return group.save();
+  }
+
+
+  private async assertCanManageGroupEvent(
+    event: HydratedDocument<QuizEvent>,
+    userId: string,
+    role: UserRole,
+  ) {
+    if (role === UserRole.TEACHER) {
+      const assigned = String(event.createdBy || '') === userId
+        || event.organizerIds?.some((organizerId) => String(organizerId) === userId);
+      if (event.scope !== 'period' || event.participationMode !== 'group' || !assigned) {
+        throw new ForbiddenException('Teachers can manage competition groups only for their own assigned timetable-period events');
+      }
+      return;
+    }
+    if (
+      [UserRole.ECA_COORDINATOR, UserRole.QUIZ_CLUB_COACH, UserRole.QUIZ_COORDINATOR, UserRole.QUIZ_ORGANIZER].includes(role)
+      && (event.scope === 'period' || event.scope === 'subject')
+    ) {
+      throw new ForbiddenException('ECA and quiz coordinators/organizers cannot manage period or subject-teacher events');
+    }
+    if (!(ACADEMIC_STAFF_ROLES as readonly UserRole[]).includes(role)
+      && ![UserRole.ECA_COORDINATOR, UserRole.QUIZ_CLUB_COACH, UserRole.QUIZ_COORDINATOR, UserRole.QUIZ_ORGANIZER].includes(role)) {
+      throw new ForbiddenException('You are not allowed to manage this competition group');
+    }
+  }
+
+  private async assertCanManageGroup(group: CompetitionGroup, userId: string, role: UserRole) {
+    if (!group.eventId) {
+      if (role === UserRole.TEACHER) {
+        throw new ForbiddenException('Teachers can manage groups only when linked to their assigned period-wise event');
+      }
+      if (!(ACADEMIC_STAFF_ROLES as readonly UserRole[]).includes(role)
+        && ![UserRole.ECA_COORDINATOR, UserRole.QUIZ_CLUB_COACH, UserRole.QUIZ_COORDINATOR, UserRole.QUIZ_ORGANIZER].includes(role)) {
+        throw new ForbiddenException('You are not allowed to manage this competition group');
+      }
+      return;
+    }
+    const event = await this.eventModel.findById(group.eventId);
+    if (!event) throw new NotFoundException('Linked competition event not found');
+    if (event.participationMode !== 'group') {
+      throw new BadRequestException('This group is not linked to a group-participation event');
+    }
+    await this.assertCanManageGroupEvent(event, userId, role);
   }
 
   private rankAndSelectApplicants(group: CompetitionGroup, applySelection: boolean) {
