@@ -416,6 +416,34 @@ export class EventsService {
     selected.forEach((participant, index) => {
       participant.groupNumber = (index % activeGroupCount) + 1;
     });
+
+    // When the event uses pre-created CompetitionGroup records, synchronize
+    // the ranked event roster into those event-specific group rosters.
+    if (event.groupIds?.length) {
+      const groups = await this.groupModel.find({ _id: { $in: event.groupIds } });
+      const groupById = new Map(groups.map((group) => [String(group._id), group]));
+      if (groups.length !== event.groupIds.length) {
+        throw new BadRequestException('One or more linked competition groups could not be found');
+      }
+      for (let groupIndex = 0; groupIndex < event.groupIds.length; groupIndex += 1) {
+        const group = groupById.get(String(event.groupIds[groupIndex]));
+        if (!group) continue;
+        const groupMembers = selected.filter((participant) => participant.groupNumber === groupIndex + 1);
+        group.applicants = groupMembers.map((participant, rank) => ({
+          studentId: participant.studentId!,
+          studentName: participant.name,
+          appliedAt: new Date(),
+          score: participant.score,
+          rank: rank + 1,
+          status: 'selected',
+          isCaptain: false,
+          isViceCaptain: false,
+        })) as never;
+        group.captainId = undefined;
+        group.viceCaptainId = undefined;
+        await group.save();
+      }
+    }
     return event.save();
   }
 
