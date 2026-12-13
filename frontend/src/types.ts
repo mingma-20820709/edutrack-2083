@@ -6,6 +6,8 @@ export type UserRole =
   | 'principal'
   | 'exam_coordinator'
   | 'quiz_club_coach'
+  | 'quiz_coordinator'
+  | 'quiz_organizer'
   | 'house_coordinator'
   | 'dance_coach'
   | 'sports_coach'
