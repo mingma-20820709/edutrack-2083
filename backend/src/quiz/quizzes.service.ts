@@ -89,9 +89,7 @@ export class QuizzesService {
     if (inheritedCategoryMode === 'category_based' && inheritedCategories.length === 0) {
       throw new BadRequestException('Choose one or more question categories for this category-based round');
     }
-    const categoryFilter = linkedEvent?.scope === 'category' || inheritedCategoryMode === 'category_based'
-      ? inheritedCategories
-      : [];
+    const categoryFilter = inheritedCategories;
     const questionTypeFilter = this.questionTypesForFormat(linkedRound?.questionFormat ?? dto.questionFormat ?? 'mixed');
     const questionLimit = linkedRound?.questionCount ?? dto.roundQuestionLimit ?? 100;
     if (dto.questions?.length && dto.questions.length > questionLimit) {
@@ -381,7 +379,7 @@ export class QuizzesService {
       if (questionConfigs.length > quiz.roundQuestionLimit) {
         throw new BadRequestException(`This round allows at most ${quiz.roundQuestionLimit} questions`);
       }
-      quiz.questions = await this.buildQuizQuestions(schoolId, userId, questionConfigs, undefined, quiz.purpose === 'gk_growth', quiz.questionCategoryMode === 'category_based' ? quiz.questionCategories : [], this.questionTypesForFormat(quiz.questionFormat));
+      quiz.questions = await this.buildQuizQuestions(schoolId, userId, questionConfigs, undefined, quiz.purpose === 'gk_growth', quiz.questionCategories ?? [], this.questionTypesForFormat(quiz.questionFormat));
       quiz.totalMarks = quiz.questions.reduce((sum, q) => sum + q.marks, 0);
     }
 
