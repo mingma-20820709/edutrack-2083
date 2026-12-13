@@ -511,26 +511,29 @@ export class HousesService {
         ? String(currentClassRef._id)
         : String(currentClassRef || '');
       if (!studentClassId) throw new BadRequestException('The student must belong to an active class section');
-      const schoolClass = await this.classModel.findById(studentClassId).select('classTeacherId').lean();
-      if (!schoolClass || String(schoolClass.classTeacherId || '') !== userId) {
-        throw new ForbiddenException('Class teachers can recommend only students from their assigned class section');
+      if (!group.eventId) {
+        throw new ForbiddenException('Teachers can recommend students only to an event-linked competition group');
       }
-      if (group.eventId) {
-        const event = await this.eventModel.findById(group.eventId).select('scope classIds participationMode timetableSlot createdBy organizerIds').lean();
-        if (!event || event.participationMode !== 'group') {
-          throw new ForbiddenException('This group is not linked to an active group-participation event');
-        }
-        if (event.scope === 'period') {
-          const canManagePeriod = String(event.createdBy || '') === userId
-            || event.organizerIds?.some((organizerId) => String(organizerId) === userId);
-          if (!canManagePeriod || String(event.timetableSlot?.classId || '') !== studentClassId) {
-            throw new ForbiddenException('Teachers can recommend group members only from their own assigned class and timetable period');
-          }
-        } else if (event.classIds?.length && !event.classIds.some((classId) => String(classId) === studentClassId)) {
-          throw new ForbiddenException('This student is not in an eligible class section for the group event');
+      const event = await this.eventModel.findById(group.eventId)
+        .select('scope classIds participationMode timetableSlot createdBy organizerIds')
+        .lean();
+      if (!event || event.participationMode !== 'group') {
+        throw new ForbiddenException('This group is not linked to a group-participation event');
+      }
+      if (event.scope === 'period') {
+        const isAssignedTeacher = String(event.createdBy || '') === userId
+          || event.organizerIds?.some((organizerId) => String(organizerId) === userId);
+        if (!isAssignedTeacher || String(event.timetableSlot?.classId || '') !== studentClassId) {
+          throw new ForbiddenException('Only the assigned subject teacher can recommend students from this event period and class section');
         }
       } else {
-        throw new ForbiddenException('Class teachers can recommend students only to an event-linked competition group');
+        const schoolClass = await this.classModel.findById(studentClassId).select('classTeacherId').lean();
+        if (!schoolClass || String(schoolClass.classTeacherId || '') !== userId) {
+          throw new ForbiddenException('Class teachers can recommend only students from their assigned class section');
+        }
+        if (event.classIds?.length && !event.classIds.some((classId) => String(classId) === studentClassId)) {
+          throw new ForbiddenException('This student is not in an eligible class section for the group event');
+        }
       }
     }
 
