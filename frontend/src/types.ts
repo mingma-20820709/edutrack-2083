@@ -238,7 +238,7 @@ export interface QuizQuestionSnapshot {
   correctAnswer?: string;
   explanation?: string;
   mediaUrl?: string;
-  mediaType?: 'image' | 'audio';
+  mediaType?: 'image' | 'audio' | 'video';
   subject?: string;
   difficulty?: string;
 }
