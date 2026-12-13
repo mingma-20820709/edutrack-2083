@@ -574,3 +574,126 @@ h1,h2,h3,h4,h5,h6,.mantine-Title-root { color:#f4f8ff !important; }
   .student-profile-modal .mantine-Table-th { width:40%;min-width:108px; }
   .student-profile-modal .mantine-Table-td { min-width:140px; }
 }
+
+
+/* Complete theme palettes: each color theme changes surfaces, backgrounds and text. */
+:root[data-edu-mode="dark"] {
+  --edu-page: #091426;
+  --edu-surface: rgba(16, 29, 51, .68);
+  --edu-surface-strong: rgba(20, 36, 62, .86);
+  --edu-text: #f5f7ff;
+  --edu-muted: #c0cbe0;
+  --edu-subtle: #96a6c2;
+  --edu-border: rgba(210, 226, 255, .19);
+  --edu-border-strong: rgba(220, 235, 255, .34);
+  --mantine-color-body: var(--edu-page);
+  --mantine-color-text: var(--edu-text);
+}
+:root[data-edu-mode="light"] {
+  color-scheme: light;
+  --edu-page: #edf2fb;
+  --edu-surface: rgba(255, 255, 255, .62);
+  --edu-surface-strong: rgba(255, 255, 255, .86);
+  --edu-text: #18243a;
+  --edu-muted: #43536c;
+  --edu-subtle: #64748b;
+  --edu-border: rgba(57, 76, 112, .18);
+  --edu-border-strong: rgba(57, 76, 112, .3);
+  --mantine-color-body: var(--edu-page);
+  --mantine-color-text: var(--edu-text);
+}
+:root[data-edu-theme="midnight"] { --edu-accent:#70a5ff; --edu-accent-rgb:112,165,255; --edu-accent-2:#55e4dc; --edu-accent-2-rgb:85,228,220; }
+:root[data-edu-theme="cyan"] { --edu-accent:#67cfff; --edu-accent-rgb:103,207,255; --edu-accent-2:#a78bfa; --edu-accent-2-rgb:167,139,250; }
+:root[data-edu-theme="violet"] { --edu-accent:#b69aff; --edu-accent-rgb:182,154,255; --edu-accent-2:#6f9dff; --edu-accent-2-rgb:111,157,255; }
+:root[data-edu-theme="emerald"] { --edu-accent:#55d6ae; --edu-accent-rgb:85,214,174; --edu-accent-2:#68c9ff; --edu-accent-2-rgb:104,201,255; }
+:root[data-edu-theme="sunset"] { --edu-accent:#ff9dba; --edu-accent-rgb:255,157,186; --edu-accent-2:#ffc078; --edu-accent-2-rgb:255,192,120; }
+:root[data-edu-theme="ocean"] { --edu-accent:#55b9f5; --edu-accent-rgb:85,185,245; --edu-accent-2:#55d9cc; --edu-accent-2-rgb:85,217,204; }
+
+:root[data-edu-mode="dark"] body {
+  background:
+    radial-gradient(ellipse at 12% 8%, rgba(var(--edu-accent-rgb), .24), transparent 38%),
+    radial-gradient(ellipse at 90% 12%, rgba(var(--edu-accent-2-rgb), .18), transparent 38%),
+    radial-gradient(ellipse at 80% 90%, rgba(var(--edu-accent-rgb), .12), transparent 40%),
+    linear-gradient(135deg, #07101f, #101c32 55%, #0b1428) !important;
+  color: var(--edu-text) !important;
+}
+:root[data-edu-mode="light"] body {
+  background:
+    radial-gradient(ellipse at 10% 8%, rgba(var(--edu-accent-rgb), .24), transparent 38%),
+    radial-gradient(ellipse at 90% 12%, rgba(var(--edu-accent-2-rgb), .22), transparent 38%),
+    linear-gradient(135deg, #f8faff, #e9effa 58%, #f4f0ff) !important;
+  color: var(--edu-text) !important;
+}
+:root[data-edu-mode="light"] body::before { opacity: .2; }
+:root[data-edu-mode="light"] h1,
+:root[data-edu-mode="light"] h2,
+:root[data-edu-mode="light"] h3,
+:root[data-edu-mode="light"] h4,
+:root[data-edu-mode="light"] h5,
+:root[data-edu-mode="light"] h6,
+:root[data-edu-mode="light"] .mantine-Title-root,
+:root[data-edu-mode="light"] .mantine-Text-root,
+:root[data-edu-mode="light"] p,
+:root[data-edu-mode="light"] label,
+:root[data-edu-mode="light"] .mantine-Input-label,
+:root[data-edu-mode="light"] .mantine-Checkbox-label,
+:root[data-edu-mode="light"] .mantine-Radio-label,
+:root[data-edu-mode="light"] .mantine-Switch-label { color: var(--edu-text) !important; }
+:root[data-edu-mode="light"] .mantine-Text-root[data-dimmed="true"],
+:root[data-edu-mode="light"] .mantine-Input-description { color: var(--edu-muted) !important; }
+:root[data-edu-mode="light"] .mantine-Card-root,
+:root[data-edu-mode="light"] .mantine-Paper-root,
+:root[data-edu-mode="light"] .mantine-Accordion-item,
+:root[data-edu-mode="light"] .metric-card,
+:root[data-edu-mode="light"] .table-card {
+  color: var(--edu-text) !important;
+  border-color: var(--edu-border) !important;
+  background: linear-gradient(135deg, rgba(255,255,255,.84), rgba(255,255,255,.48)) !important;
+  box-shadow: 0 12px 32px rgba(45,65,105,.09), 0 0 18px rgba(var(--edu-accent-rgb),.08) !important;
+}
+:root[data-edu-mode="light"] .mantine-AppShell-header,
+:root[data-edu-mode="light"] .mantine-AppShell-navbar {
+  color: var(--edu-text) !important;
+  border-color: var(--edu-border) !important;
+  background: rgba(255,255,255,.62) !important;
+  box-shadow: 0 12px 32px rgba(45,65,105,.09) !important;
+}
+:root[data-edu-mode="light"] .sidebar-link,
+:root[data-edu-mode="light"] .mantine-NavLink-root,
+:root[data-edu-mode="light"] .sidebar-section-label,
+:root[data-edu-mode="light"] .sidebar-accordion-control .mantine-Accordion-control,
+:root[data-edu-mode="light"] .mantine-NavLink-label { color: var(--edu-text) !important; }
+:root[data-edu-mode="light"] .sidebar-link:hover,
+:root[data-edu-mode="light"] .mantine-NavLink-root:hover { background: rgba(var(--edu-accent-rgb),.12) !important; }
+:root[data-edu-mode="light"] .mantine-Input-input,
+:root[data-edu-mode="light"] .mantine-Select-input,
+:root[data-edu-mode="light"] .mantine-MultiSelect-input,
+:root[data-edu-mode="light"] .mantine-Textarea-input,
+:root[data-edu-mode="light"] .mantine-NumberInput-input,
+:root[data-edu-mode="light"] .mantine-DateInput-input,
+:root[data-edu-mode="light"] .mantine-Combobox-input {
+  color: var(--edu-text) !important;
+  background: rgba(255,255,255,.76) !important;
+  border-color: var(--edu-border-strong) !important;
+}
+:root[data-edu-mode="light"] .mantine-Input-input::placeholder,
+:root[data-edu-mode="light"] .mantine-Textarea-input::placeholder,
+:root[data-edu-mode="light"] .mantine-Select-placeholder { color: var(--edu-subtle) !important; }
+:root[data-edu-mode="light"] .mantine-Table-root { color: var(--edu-text) !important; }
+:root[data-edu-mode="light"] .mantine-Table-th { color: var(--edu-muted) !important; }
+:root[data-edu-mode="light"] .mantine-Table-td { color: var(--edu-text) !important; }
+:root[data-edu-mode="light"] .mantine-Menu-dropdown,
+:root[data-edu-mode="light"] .mantine-Select-dropdown,
+:root[data-edu-mode="light"] .mantine-Popover-dropdown,
+:root[data-edu-mode="light"] .mantine-Modal-content { color: var(--edu-text) !important; background: rgba(250,252,255,.94) !important; }
+:root[data-edu-mode="light"] .mantine-Menu-item { color: var(--edu-text) !important; }
+:root[data-edu-mode="light"] .mantine-Badge-root { color: var(--edu-text) !important; background: rgba(var(--edu-accent-rgb),.14) !important; border-color: var(--edu-border) !important; }
+
+.sidebar-accordion .mantine-Accordion-item { margin: 0 0 8px; border-radius: 13px !important; overflow: hidden; }
+.sidebar-accordion .mantine-Accordion-control { min-height: 40px; padding: 8px 12px; color: inherit; font-size: .78rem; font-weight: 750; letter-spacing: .035em; }
+.sidebar-accordion .mantine-Accordion-control:hover { background: rgba(var(--edu-accent-rgb),.12) !important; }
+.sidebar-accordion .mantine-Accordion-panel { padding: 0 8px 8px; }
+.sidebar-accordion .mantine-Accordion-chevron { color: var(--edu-accent) !important; }
+.header-profile-trigger { padding: 4px 8px; border: 1px solid var(--edu-border); border-radius: 14px; background: var(--edu-surface); transition: background .2s, border-color .2s, box-shadow .2s; }
+.header-profile-trigger:hover { background: var(--edu-surface-strong); border-color: var(--edu-accent); box-shadow: 0 0 18px rgba(var(--edu-accent-rgb),.18); }
+:root[data-edu-mode="light"] .header-profile-trigger { color: var(--edu-text); }
