@@ -443,17 +443,37 @@ export class EventsService {
       }
     }
 
-    if (dto.status !== undefined) participant.status = dto.status;
-    if (dto.groupNumber !== undefined) participant.groupNumber = dto.groupNumber;
-    if (dto.isCaptain !== undefined) {
-      if (dto.isCaptain && participant.groupNumber) {
-        event.participants.forEach((p, idx) => {
-          if (idx !== participantIndex && p.groupNumber === participant.groupNumber) {
-            p.isCaptain = false;
-          }
-        });
+    const isHouseEvent = event.participationMode === 'house' || event.type === 'house';
+    const isGroupEvent = event.participationMode === 'group' || event.type === 'group';
+
+    if (dto.groupNumber !== undefined) {
+      if (!isGroupEvent) throw new BadRequestException('Group numbers can be assigned only in group competitions');
+      if (dto.groupNumber !== null && (dto.groupNumber < 1 || dto.groupNumber > event.groupCount)) {
+        throw new BadRequestException('Choose a group within the configured group limit');
       }
-      participant.isCaptain = dto.isCaptain;
+      participant.groupNumber = dto.groupNumber ?? undefined;
+    }
+    if (dto.status !== undefined) participant.status = dto.status;
+    if (dto.isCaptain === true) {
+      if (nextStatus !== 'selected') {
+        throw new BadRequestException('Only selected participants can be assigned as captain');
+      }
+      if (isHouseEvent) {
+        if (!participant.houseId) throw new BadRequestException('This student must belong to a house before becoming captain');
+        event.participants.forEach((item, index) => {
+          if (index !== participantIndex && String(item.houseId || '') === String(participant.houseId || '')) item.isCaptain = false;
+        });
+      } else if (isGroupEvent) {
+        if (!participant.groupNumber) throw new BadRequestException('Assign this student to a group before making them captain');
+        event.participants.forEach((item, index) => {
+          if (index !== participantIndex && item.groupNumber === participant.groupNumber) item.isCaptain = false;
+        });
+      } else {
+        throw new BadRequestException('Captain assignment is available only for group or house competitions');
+      }
+      participant.isCaptain = true;
+    } else if (dto.isCaptain === false) {
+      participant.isCaptain = false;
     }
     if (nextStatus !== 'selected') {
       participant.isCaptain = false;
