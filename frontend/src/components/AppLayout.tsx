@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   AppShell,
   ActionIcon,
@@ -8,6 +8,7 @@ import {
   Burger,
   Group,
   NavLink,
+  Select,
   Text,
   Tooltip,
   UnstyledButton,
@@ -45,6 +46,15 @@ const teachingRoles = ['teacher', 'eca_coordinator', 'quiz_club_coach', 'dance_c
 const quizStaffRoles = [...academicRoles, ...teachingRoles, 'house_coordinator', 'quiz_coordinator', 'quiz_organizer'];
 const allQuizRoles = [...quizStaffRoles, 'student', 'parent'];
 
+const themeOptions = [
+  { value: 'cyan', label: 'Cyan Neon' },
+  { value: 'violet', label: 'Violet Pulse' },
+  { value: 'emerald', label: 'Emerald Glow' },
+  { value: 'sunset', label: 'Sunset Neon' },
+  { value: 'ocean', label: 'Ocean Blue' },
+];
+type EduTheme = 'cyan' | 'violet' | 'emerald' | 'sunset' | 'ocean';
+
 const navItems = [
   { group: 'Overview', label: 'Overview', icon: IconLayoutDashboard, path: '/dashboard', roles: ['admin', 'teacher', 'principal', 'academic_head'] },
   { group: 'My learning', label: 'My timetable', icon: IconCalendar, path: '/my-timetable', roles: [...teachingRoles, 'student', 'parent'] },
@@ -73,6 +83,14 @@ const navItems = [
 export function AppLayout() {
   const [opened, { toggle, close }] = useDisclosure();
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  const [theme, setTheme] = useState<EduTheme>(() => {
+    const saved = window.localStorage.getItem('edutrack-theme');
+    return themeOptions.some((option) => option.value === saved) ? saved as EduTheme : 'cyan';
+  });
+  useEffect(() => {
+    document.documentElement.dataset.eduTheme = theme;
+    window.localStorage.setItem('edutrack-theme', theme);
+  }, [theme]);
   const { user, logout } = useAuth();
   const location = useLocation();
   const navigate = useNavigate();
@@ -128,6 +146,17 @@ export function AppLayout() {
             <UnstyledButton className="icon-button" aria-label="Notifications">
               <IconBell size={20} />
             </UnstyledButton>
+            <Select
+              aria-label="Choose color theme"
+              title="Choose color theme"
+              size="xs"
+              w={142}
+              value={theme}
+              onChange={(value) => { if (value) setTheme(value as EduTheme); }}
+              data={themeOptions}
+              allowDeselect={false}
+              className="theme-switcher"
+            />
             <Avatar radius="xl" color="blue">
               {(user?.username || user?.email || 'U').slice(0, 2).toUpperCase()}
             </Avatar>
