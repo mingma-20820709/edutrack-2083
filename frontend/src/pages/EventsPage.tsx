@@ -704,6 +704,8 @@ export function EventsPage() {
                   return Boolean(houseId && ownHouseIds.has(houseId));
                 })
               : ranked;
+            const isHouseEvent = event.participationMode === 'house' || event.type === 'house';
+            const canManageParticipants = canManageEvent || (user?.role === 'house_coordinator' && isHouseEvent);
             const participantPlaces = event.participationMode === 'individual'
               ? (event.capacity > 0 ? String(event.capacity) : 'No fixed limit')
               : String((event.groupIds?.length || event.groupCount) * event.membersPerGroup);
@@ -890,7 +892,7 @@ export function EventsPage() {
                             <Table.Th>Group / House</Table.Th>
                             <Table.Th>Score</Table.Th>
                             <Table.Th>Status</Table.Th>
-                            {canManageEvent && <Table.Th>Action</Table.Th>}
+                            {canManageParticipants && <Table.Th>Action</Table.Th>}
                           </Table.Tr>
                         </Table.Thead>
                         <Table.Tbody>
@@ -943,7 +945,7 @@ export function EventsPage() {
                                   {person.status}
                                 </Badge>
                               </Table.Td>
-                              {canManageEvent && (
+                              {canManageParticipants && (
                                 <Table.Td>
                                   <Group gap="xs">
                                     {person.status !== 'selected' && (
