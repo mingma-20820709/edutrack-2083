@@ -571,6 +571,29 @@ export function EventsPage() {
     }
   };
 
+  const updateParticipantScore = async (eventId: string, idx: number, score: number) => {
+    try {
+      await api.patch(`/events/${eventId}/participants/${idx}/score`, { score });
+      await load();
+    } catch (error) {
+      notifications.show({ title: 'Could not save selection score', message: errorMessage(error), color: 'red' });
+    }
+  };
+
+  const selectRankedHouseMembers = async (event: QuizEvent) => {
+    try {
+      await api.post(`/events/${event._id}/select-ranked-house`);
+      await load();
+      notifications.show({
+        title: 'House selection completed',
+        message: `Top ${event.membersPerGroup} ranked candidates in the permitted house roster have been selected.`,
+        color: 'green',
+      });
+    } catch (error) {
+      notifications.show({ title: 'House selection failed', message: errorMessage(error), color: 'red' });
+    }
+  };
+
   const updateParticipant = async (eventId: string, idx: number, patch: { status?: string; groupNumber?: number | null; isCaptain?: boolean }) => {
     try {
       await api.patch(`/events/${eventId}/participants/${idx}`, patch);
@@ -792,7 +815,7 @@ export function EventsPage() {
                             Add / recommend participant
                           </Button>
                         )}
-                        {canOrganize && (
+                        {(canOrganize || user?.role === 'house_coordinator') && (
                           <>
                             <Switch
                               size="sm"
@@ -800,6 +823,16 @@ export function EventsPage() {
                               checked={event.applicationsOpen}
                               onChange={(e) => void patchEvent(event, { applicationsOpen: e.currentTarget.checked })}
                             />
+                            {(event.participationMode === 'house' || event.type === 'house') && (
+                              <Button
+                                size="xs"
+                                variant="filled"
+                                disabled={event.applicationsOpen || !event.participants.some((person) => person.status !== 'withdrawn' && person.houseId)}
+                                onClick={() => void selectRankedHouseMembers(event)}
+                              >
+                                Select top-ranked house members
+                              </Button>
+                            )}
                             {(event.participationMode === 'group' || event.type === 'group') && (
                               <Button
                                 size="xs"
@@ -840,7 +873,28 @@ export function EventsPage() {
                                   : person.groupNumber ? `Group ${person.groupNumber}` : '—'}
                                 {person.isCaptain && <Badge ml={6} size="xs" color="yellow">Captain</Badge>}
                               </Table.Td>
-                              <Table.Td>{person.score}</Table.Td>
+                              <Table.Td>
+                                {user?.role === 'house_coordinator' && (event.participationMode === 'house' || event.type === 'house') &&
+                                  houses.some((house) => {
+                                    const houseId = typeof person.houseId === 'object' && person.houseId ? person.houseId._id : person.houseId;
+                                    const coordinatorId = typeof house.coordinatorId === 'string' ? house.coordinatorId : house.coordinatorId?._id;
+                                    return house._id === houseId && coordinatorId === user._id;
+                                  }) ? (
+                                  <NumberInput
+                                    size="xs"
+                                    w={88}
+                                    min={0}
+                                    max={1000}
+                                    defaultValue={person.score}
+                                    onBlur={(event) => {
+                                      const score = Number(event.currentTarget.value);
+                                      if (Number.isFinite(score) && score !== person.score) {
+                                        void updateParticipantScore(event._id, person.originalIndex, score);
+                                      }
+                                    }}
+                                  />
+                                ) : person.score}
+                              </Table.Td>
                               <Table.Td>
                                 <Badge
                                   variant="light"
