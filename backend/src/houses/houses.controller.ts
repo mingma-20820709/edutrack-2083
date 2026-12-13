@@ -101,13 +101,13 @@ export class HousesController {
   }
 
   @Post('groups')
-  @Roles(...ACADEMIC_STAFF_ROLES, UserRole.TEACHER, UserRole.ECA_COORDINATOR, UserRole.QUIZ_CLUB_COACH)
+  @Roles(...ACADEMIC_STAFF_ROLES, UserRole.TEACHER, UserRole.ECA_COORDINATOR, UserRole.QUIZ_CLUB_COACH, UserRole.QUIZ_COORDINATOR, UserRole.QUIZ_ORGANIZER)
   createGroup(@Body() dto: CreateCompetitionGroupDto, @CurrentUser('userId') userId: string) {
     return this.housesService.createGroup(dto, userId);
   }
 
   @Patch('groups/:id')
-  @Roles(...ACADEMIC_STAFF_ROLES, UserRole.TEACHER, UserRole.ECA_COORDINATOR, UserRole.QUIZ_CLUB_COACH)
+  @Roles(...ACADEMIC_STAFF_ROLES, UserRole.TEACHER, UserRole.ECA_COORDINATOR, UserRole.QUIZ_CLUB_COACH, UserRole.QUIZ_COORDINATOR, UserRole.QUIZ_ORGANIZER)
   updateGroup(@Param('id') id: string, @Body() dto: UpdateCompetitionGroupDto) {
     return this.housesService.updateGroup(id, dto);
   }
@@ -124,19 +124,19 @@ export class HousesController {
   }
 
   @Post('groups/:id/score')
-  @Roles(...ACADEMIC_STAFF_ROLES, UserRole.TEACHER, UserRole.ECA_COORDINATOR, UserRole.QUIZ_CLUB_COACH)
+  @Roles(...ACADEMIC_STAFF_ROLES, UserRole.TEACHER, UserRole.ECA_COORDINATOR, UserRole.QUIZ_CLUB_COACH, UserRole.QUIZ_COORDINATOR, UserRole.QUIZ_ORGANIZER)
   scoreGroupApplicants(@Param('id') id: string, @Body() dto: ScoreGroupApplicantsDto) {
     return this.housesService.scoreGroupApplicants(id, dto);
   }
 
   @Post('groups/:id/finalize-selection')
-  @Roles(...ACADEMIC_STAFF_ROLES, UserRole.TEACHER, UserRole.ECA_COORDINATOR, UserRole.QUIZ_CLUB_COACH)
+  @Roles(...ACADEMIC_STAFF_ROLES, UserRole.TEACHER, UserRole.ECA_COORDINATOR, UserRole.QUIZ_CLUB_COACH, UserRole.QUIZ_COORDINATOR, UserRole.QUIZ_ORGANIZER)
   finalizeGroupSelection(@Param('id') id: string) {
     return this.housesService.finalizeGroupSelection(id);
   }
 
   @Patch('groups/:id/applicants/:studentId')
-  @Roles(...ACADEMIC_STAFF_ROLES, UserRole.TEACHER, UserRole.ECA_COORDINATOR, UserRole.QUIZ_CLUB_COACH)
+  @Roles(...ACADEMIC_STAFF_ROLES, UserRole.TEACHER, UserRole.ECA_COORDINATOR, UserRole.QUIZ_CLUB_COACH, UserRole.QUIZ_COORDINATOR, UserRole.QUIZ_ORGANIZER)
   decideGroupApplicant(
     @Param('id') id: string,
     @Param('studentId') studentId: string,
