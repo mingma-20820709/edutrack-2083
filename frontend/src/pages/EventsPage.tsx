@@ -93,7 +93,7 @@ type QuizEvent = {
   name: string;
   description?: string;
   type: string;
-  scope: 'period' | 'subject' | 'class' | 'level' | 'school';
+  scope: 'period' | 'subject' | 'class' | 'level' | 'category' | 'school';
   participationMode: 'individual' | 'group' | 'house';
   classIds?: string[];
   subjectIds?: string[];
@@ -101,6 +101,8 @@ type QuizEvent = {
   subject: string;
   classRange: string;
   competitionCategory?: string;
+  competitionCategories?: string[];
+  rotationType?: 'unidirectional' | 'bidirectional';
   timetableSlot?: TeacherSlot;
   difficulty: string;
   questionCount: number;
@@ -116,7 +118,7 @@ type QuizEvent = {
 };
 type EventForm = Pick<
   QuizEvent,
-  'name' | 'description' | 'type' | 'scope' | 'participationMode' | 'subject' | 'classRange' | 'difficulty' | 'questionCount' | 'groupCount' | 'membersPerGroup'
+  'name' | 'description' | 'type' | 'scope' | 'participationMode' | 'subject' | 'classRange' | 'difficulty' | 'questionCount' | 'groupCount' | 'membersPerGroup' | 'capacity' | 'rotationType' | 'competitionCategory' | 'competitionCategories'
 > & {
   scheduledAt: Date | string | null;
   timetableSlot: TeacherSlot | null;
@@ -144,6 +146,8 @@ type RoundForm = {
   allowSteal: boolean;
   maxAttempts: number;
   questionCount: number;
+  questionCategoryMode: 'category_based' | 'mixed';
+  questionCategories: string[];
 };
 const blankRound: RoundForm = {
   name: '',
@@ -160,6 +164,8 @@ const blankRound: RoundForm = {
   allowSteal: false,
   maxAttempts: 1,
   questionCount: 10,
+  questionCategoryMode: 'mixed',
+  questionCategories: [],
 };
 
 const roundFormatOptions = 'standard_qa,mcq,written,true_false,fill_blank,one_word,matching,multiple_select,odd_one_out,complete_statement,question_chain,buzzer,early_buzzer,rapid_fire,fastest_finger,lightning,knockout_buzzer,head_to_head,sudden_death,continuous_buzzer,pass,bounce_back,steal,team_discussion,captain_only,individual_representative,relay,challenge_answer,team_consensus,picture,map,audio,video,logo,silhouette,zoom_in,picture_connect,quote_completion,video_observation,what_happens_next,spot_difference,emoji_symbol,connect,mystery_person,mystery_place,who_am_i,riddle,pattern,number_puzzle,logical_reasoning,sequence,code_breaking,anagram,word_association,missing_link,category_choice,subject_specialist,general_knowledge,current_affairs,geography,history,science,mathematics,technology,sports,literature_language,culture_heritage,local_knowledge,wager,double_or_nothing,jackpot,mystery_points,auction,power_up,lifeline,risk_reward,closest_answer,ranking,confidence,audience_poll,ask_audience,audience_challenge,team_vs_audience,live_online,qr_code,multiplayer,jeopardy_style,survey_top_answers,millionaire_ladder,treasure_hunt,escape_room,question_grid,progressive_clue,reverse_quiz,peer_question,practical_experiment,debate_defend,memory'
@@ -178,10 +184,14 @@ const blank: EventForm = {
   type: 'school',
   scope: 'school',
   participationMode: 'individual',
+  rotationType: 'unidirectional',
   subject: '',
+  competitionCategory: '',
+  competitionCategories: [],
   classRange: '4-10',
   difficulty: 'mixed',
   questionCount: 20,
+  capacity: 0,
   scheduledAt: null,
   groupCount: 4,
   membersPerGroup: 4,
@@ -367,6 +377,9 @@ export function EventsPage() {
     }
     if (form.scope === 'subject' && form.subjectIds.length === 0) {
       return notifications.show({ title: 'Choose subjects', message: 'Select at least one active subject offered to the chosen class sections.', color: 'yellow' });
+    }
+    if (form.scope === 'category' && form.competitionCategories.length === 0) {
+      return notifications.show({ title: 'Choose categories', message: 'Select at least one competition category.', color: 'yellow' });
     }
     if (form.type === 'classroom' && !form.timetableSlot) {
       return notifications.show({
@@ -786,10 +799,10 @@ export function EventsPage() {
                               <Button
                                 size="xs"
                                 variant="filled"
-                                disabled={event.applicationsOpen || !event.participants.some((person) => person.status === 'selected')}
+                                disabled={event.applicationsOpen || !event.participants.some((person) => person.status !== 'withdrawn')}
                                 onClick={() => void randomizeEventGroups(event)}
                               >
-                                Assign random groups
+                                Select top-ranked & assign groups
                               </Button>
                             )}
                           </>
@@ -925,6 +938,7 @@ export function EventsPage() {
                   { value: 'subject', label: 'Subject-wise competition' },
                   { value: 'class', label: 'Class / section competition' },
                   { value: 'level', label: 'Level-wise competition' },
+                  { value: 'category', label: 'Category-wise competition' },
                   { value: 'school', label: 'Whole-school competition' },
                 ]}
                 value={form.scope}
@@ -967,6 +981,14 @@ export function EventsPage() {
                     configureGroupsLater: type === 'group' ? form.configureGroupsLater : false,
                   });
                 }}
+              />
+            </Grid.Col>
+            <Grid.Col span={6}>
+              <Select
+                label="Participant rotation"
+                data={[{ value: 'unidirectional', label: 'Unidirectional' }, { value: 'bidirectional', label: 'Bidirectional' }]}
+                value={form.rotationType}
+                onChange={(rotationType) => rotationType && setForm({ ...form, rotationType: rotationType as EventForm['rotationType'] })}
               />
             </Grid.Col>
             <Grid.Col span={6}>
@@ -1016,6 +1038,19 @@ export function EventsPage() {
                 />
               </Grid.Col>
             )}
+            {form.scope === 'category' && (
+              <Grid.Col span={12}>
+                <MultiSelect
+                  label="Competition categories"
+                  description="Select the real quiz categories this event will cover."
+                  data={['subject_wise', 'general_knowledge', 'computer_technology', 'sports', 'religion_culture', 'health_environment'].map((value) => ({ value, label: pretty(value) }))}
+                  value={form.competitionCategories}
+                  onChange={(competitionCategories) => setForm({ ...form, competitionCategories, competitionCategory: competitionCategories.join(', ') })}
+                  searchable
+                  clearable
+                />
+              </Grid.Col>
+            )}
             {form.scope === 'subject' && (
               <Grid.Col span={12}>
                 <MultiSelect
@@ -1053,6 +1088,18 @@ export function EventsPage() {
                 onChange={(v) => setForm({ ...form, questionCount: Number(v) || 20 })}
               />
             </Grid.Col>
+            {form.participationMode === 'individual' && (
+              <Grid.Col span={4}>
+                <NumberInput
+                  label="Maximum individual participants"
+                  description="0 means no fixed limit."
+                  min={0}
+                  max={500}
+                  value={form.capacity}
+                  onChange={(v) => setForm({ ...form, capacity: Number(v) || 0 })}
+                />
+              </Grid.Col>
+            )}
             <Grid.Col span={4}>
               <NumberInput
                 label="Groups / Houses"
@@ -1193,6 +1240,25 @@ export function EventsPage() {
                 data={roundFormatOptions}
                 value={roundForm.format}
                 onChange={(value) => value && setRoundForm({ ...roundForm, format: value })}
+              />
+            </Grid.Col>
+            <Grid.Col span={6}>
+              <Select
+                label="Question category mix"
+                data={[{ value: 'mixed', label: 'Mixed categories' }, { value: 'category_based', label: 'Category based' }]}
+                value={roundForm.questionCategoryMode}
+                onChange={(value) => value && setRoundForm({ ...roundForm, questionCategoryMode: value as RoundForm['questionCategoryMode'] })}
+              />
+            </Grid.Col>
+            <Grid.Col span={6}>
+              <MultiSelect
+                label="Question categories"
+                description="Optional category filter for this round. Leave empty for all selected categories."
+                data={['subject_wise', 'general_knowledge', 'computer_technology', 'sports', 'religion_culture', 'health_environment'].map((value) => ({ value, label: pretty(value) }))}
+                value={roundForm.questionCategories}
+                onChange={(questionCategories) => setRoundForm({ ...roundForm, questionCategories })}
+                searchable
+                clearable
               />
             </Grid.Col>
             <Grid.Col span={6}>
