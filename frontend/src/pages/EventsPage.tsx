@@ -882,7 +882,7 @@ export function EventsPage() {
                                 {person.isCaptain && <Badge ml={6} size="xs" color="yellow">Captain</Badge>}
                               </Table.Td>
                               <Table.Td>
-                                {user?.role === 'house_coordinator' && (event.participationMode === 'house' || event.type === 'house') &&
+                                {(canOrganize || (user?.role === 'house_coordinator' && (event.participationMode === 'house' || event.type === 'house'))) &&
                                   houses.some((house) => {
                                     const houseId = typeof person.houseId === 'object' && person.houseId ? person.houseId._id : person.houseId;
                                     const coordinatorId = typeof house.coordinatorId === 'string' ? house.coordinatorId : house.coordinatorId?._id;
