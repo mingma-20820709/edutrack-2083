@@ -321,6 +321,13 @@ export class EventsService {
       if ((event.participationMode === 'house' || event.type === 'house') && !student.houseId) {
         throw new BadRequestException('Assign the student to a house before recommending them for a house event');
       }
+      if (
+        (event.participationMode === 'house' || event.type === 'house')
+        && event.houseIds?.length
+        && !event.houseIds.some((houseId) => String(houseId) === String(student.houseId))
+      ) {
+        throw new ForbiddenException('This student belongs to a house that is not participating in this event');
+      }
       if (role === UserRole.TEACHER) {
         if (event.scope === 'class') {
           const schoolClass = await this.classModel.findById(student.currentClassId).select('classTeacherId').lean();
