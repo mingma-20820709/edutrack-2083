@@ -290,6 +290,9 @@ export class EventsService {
     if (event.participants.some((p) => p.name.toLowerCase() === dto.name.trim().toLowerCase())) {
       throw new BadRequestException('Participant is already registered');
     }
+    if (role === UserRole.HOUSE_COORDINATOR && event.participationMode === 'house') {
+      throw new ForbiddenException('House competition candidates must be recommended by their class teachers before house selection');
+    }
     if (role === UserRole.TEACHER && dto.type !== 'student') {
       throw new BadRequestException('Class teachers can recommend students only');
     }
