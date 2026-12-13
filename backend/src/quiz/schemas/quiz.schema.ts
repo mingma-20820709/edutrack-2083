@@ -1,7 +1,7 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
 import { Types } from 'mongoose';
 import { skipSchoolTenant } from '../../schools/school-tenant.plugin.js';
-import { EventTimetableSlot, EventTimetableSlotSchema } from '../../events/schemas/event.schema.js';
+import { EVENT_QUESTION_CATEGORY_MODES, EVENT_ROTATION_TYPES, EventTimetableSlot, EventTimetableSlotSchema, type EventQuestionCategoryMode, type EventRotationType } from '../../events/schemas/event.schema.js';
 import { QUESTION_TYPES, QuestionOption, type QuestionType } from './question.schema.js';
 
 export const QUIZ_PROGRAMME_TYPES = [
@@ -115,6 +115,15 @@ export class Quiz {
 
   @Prop({ type: String, required: true, enum: QUIZ_PARTICIPATION_MODES, default: 'individual' })
   participationMode: QuizParticipationMode;
+
+  @Prop({ type: String, enum: EVENT_ROTATION_TYPES, default: 'unidirectional' })
+  rotationType: EventRotationType;
+
+  @Prop({ type: String, enum: EVENT_QUESTION_CATEGORY_MODES, default: 'mixed' })
+  questionCategoryMode: EventQuestionCategoryMode;
+
+  @Prop({ type: [String], default: [] })
+  questionCategories: string[];
 
   @Prop({ trim: true, maxlength: 80 })
   subject?: string;
