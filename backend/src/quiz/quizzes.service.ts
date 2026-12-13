@@ -678,6 +678,8 @@ export class QuizzesService {
       roundFormat: quiz.roundFormat,
       questionFormat: quiz.questionFormat,
       answerMode: quiz.answerMode,
+      questionCategoryMode: quiz.questionCategoryMode,
+      questionCategories: quiz.questionCategories,
       roundQuestionLimit: quiz.roundQuestionLimit,
       roundTimeLimitSeconds: quiz.roundTimeLimitSeconds,
       activeParticipantIndex: quiz.liveState?.activeParticipantIndex ?? 0,
