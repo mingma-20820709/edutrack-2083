@@ -932,3 +932,18 @@ h1, h2, h3, h4, h5, h6, .mantine-Title-root, .page-title {
   .user-profile-hero { padding:16px !important; }
   .user-profile-hero .mantine-Avatar-root { width:76px;height:76px; }
 }
+
+
+/* Each named palette carries its own heading typography character. */
+:root[data-edu-theme="midnight"] { --edu-font-heading:"Space Grotesk","DM Sans",sans-serif; }
+:root[data-edu-theme="violet"] { --edu-font-heading:"Manrope","DM Sans",sans-serif; }
+:root[data-edu-theme="emerald"] { --edu-font-heading:"DM Sans","Segoe UI",sans-serif; }
+:root[data-edu-theme="sunset"] { --edu-font-heading:"Manrope","Segoe UI",sans-serif; }
+:root[data-edu-theme="ocean"] { --edu-font-heading:"Space Grotesk","DM Sans",sans-serif; }
+:root[data-edu-theme] .mantine-Card-root:hover,
+:root[data-edu-theme] .mantine-Paper-root:hover,
+:root[data-edu-theme] .user-profile-card:hover {
+  border-color:rgba(var(--edu-card-tint),.42) !important;
+  box-shadow:0 18px 42px rgba(0,0,0,.18),0 0 28px rgba(var(--edu-card-tint),.16) !important;
+  transition:box-shadow .22s ease,border-color .22s ease,background .22s ease;
+}
