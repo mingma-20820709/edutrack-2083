@@ -397,7 +397,8 @@ export class EventsService {
       .filter((participant) => participant.studentId && participant.status !== 'withdrawn')
       .sort((a, b) => (b.score ?? 0) - (a.score ?? 0));
     if (!candidates.length) throw new BadRequestException('Add candidates and record their selection-round scores first');
-    const capacity = event.groupCount * event.membersPerGroup;
+    const activeGroupCount = event.groupIds?.length || event.groupCount;
+    const capacity = activeGroupCount * event.membersPerGroup;
     const selected = candidates.slice(0, capacity);
     const selectedSet = new Set(selected);
     event.participants.forEach((participant) => {
@@ -408,7 +409,7 @@ export class EventsService {
     // Distribute by rank in round-robin order so the highest-ranked students
     // are spread across groups rather than clustered in the same group.
     selected.forEach((participant, index) => {
-      participant.groupNumber = (index % event.groupCount) + 1;
+      participant.groupNumber = (index % activeGroupCount) + 1;
     });
     return event.save();
   }
@@ -481,9 +482,10 @@ export class EventsService {
     }
     const participant = event.participants[participantIndex];
     const nextStatus = dto.status ?? participant.status;
+    const activeGroupCount = event.groupIds?.length || event.groupCount;
     const totalPlaces = event.participationMode === 'individual'
       ? (event.capacity > 0 ? event.capacity : Number.POSITIVE_INFINITY)
-      : event.groupCount * event.membersPerGroup;
+      : activeGroupCount * event.membersPerGroup;
     const selectedCount = event.participants.filter((item, index) => index !== participantIndex && item.status === 'selected').length;
 
     if (nextStatus === 'selected' && participant.status !== 'selected' && event.participationMode !== 'house' && event.type !== 'house' && selectedCount >= totalPlaces) {
@@ -514,7 +516,7 @@ export class EventsService {
 
     if (dto.groupNumber !== undefined) {
       if (!isGroupEvent) throw new BadRequestException('Group numbers can be assigned only in group competitions');
-      if (dto.groupNumber !== null && (dto.groupNumber < 1 || dto.groupNumber > event.groupCount)) {
+      if (dto.groupNumber !== null && (dto.groupNumber < 1 || dto.groupNumber > activeGroupCount)) {
         throw new BadRequestException('Choose a group within the configured group limit');
       }
       if (dto.groupNumber !== null) {
