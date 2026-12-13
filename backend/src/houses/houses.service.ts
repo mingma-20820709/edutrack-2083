@@ -411,6 +411,9 @@ export class HousesService {
   // ---------------------------------------------------------------------------
 
   async createGroup(dto: CreateCompetitionGroupDto, userId: string, role: UserRole) {
+    if (role === UserRole.TEACHER && !dto.eventId) {
+      throw new ForbiddenException('Teachers must create groups inside their own period-wise group event');
+    }
     const min = dto.minMembers ?? 1;
     const max = dto.maxMembers ?? 8;
     if (min > max) throw new BadRequestException('Minimum members cannot exceed maximum members');
@@ -477,8 +480,17 @@ export class HousesService {
     if (min > max) throw new BadRequestException('Minimum members cannot exceed maximum members');
 
     const { captainId, viceCaptainId, eventId, selectionQuizId, ...rest } = dto;
+    if (eventId !== undefined && eventId !== String(group.eventId || '')) {
+      throw new BadRequestException('Competition groups cannot be reassigned after creation; create or select the group from the target event instead');
+    }
+    if (group.eventId) {
+      const linkedEvent = await this.eventModel.findById(group.eventId).select('membersPerGroup').lean();
+      if (!linkedEvent) throw new NotFoundException('Linked competition event not found');
+      if (max > linkedEvent.membersPerGroup) {
+        throw new BadRequestException('Group maximum members cannot exceed the linked event setting');
+      }
+    }
     Object.assign(group, rest);
-    if (eventId !== undefined) group.eventId = eventId ? new Types.ObjectId(eventId) : undefined;
     if (selectionQuizId !== undefined) group.selectionQuizId = selectionQuizId ? new Types.ObjectId(selectionQuizId) : undefined;
     if (captainId !== undefined) group.captainId = captainId ? new Types.ObjectId(captainId) : undefined;
     if (viceCaptainId !== undefined) group.viceCaptainId = viceCaptainId ? new Types.ObjectId(viceCaptainId) : undefined;
