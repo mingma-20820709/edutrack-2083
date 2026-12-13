@@ -277,14 +277,25 @@ export function LiveQuizPage() {
               Question {activeQuestionNumber} of {state.totalQuestions} · {state.totalMarks} total marks ·{' '}
               {state.negativeMarkingEnabled ? 'Negative marking ON' : 'No negative marking'}
             </Text>
-            <Text size="xs" c="dimmed" mt={4}>
-              Round: {state.roundFormat?.replaceAll('_', ' ') || 'standard QA'} · Format: {state.questionFormat?.replaceAll('_', ' ') || 'mixed'} · Questions: {state.roundQuestionLimit ?? state.totalQuestions} · Question time: {state.roundTimeLimitSeconds ?? state.perQuestionSeconds}s · Answer: {state.answerMode?.replaceAll('_', ' ') || 'direct'}{state.questionCategories?.length ? ` · Categories: ${state.questionCategories.join(', ')}` : ''}
-            </Text>
+            <Group gap="xs" mt={6} wrap="wrap">
+              <Badge size="sm" variant="light">Round: {state.roundFormat?.replaceAll('_', ' ') || 'standard QA'}</Badge>
+              <Badge size="sm" variant="light">Question: {state.questionFormat?.replaceAll('_', ' ') || 'mixed'}</Badge>
+              <Badge size="sm" variant="light">Answer: {state.answerMode?.replaceAll('_', ' ') || 'direct'}</Badge>
+              <Badge size="sm" variant="light">{state.roundQuestionLimit ?? state.totalQuestions} questions</Badge>
+              <Badge size="sm" variant="light">{state.roundTimeLimitSeconds ?? state.perQuestionSeconds}s / question</Badge>
+              {state.questionCategories?.map((category) => (
+                <Badge key={category} size="sm" color="gray" variant="outline">{category.replaceAll('_', ' ')}</Badge>
+              ))}
+            </Group>
             {state.rotationType && state.liveDeliveryMode === 'host_controlled' && (
-              <Text size="xs" c="dimmed" mt={4}>
-                {state.rotationType === 'bidirectional' ? 'Bidirectional' : 'Unidirectional'} turn rotation
-                {state.activeParticipant ? ` · Current turn: ${state.activeParticipant.participantName}` : ''}
-              </Text>
+              <Group gap="xs" mt={4}>
+                <Badge color="indigo" variant="light">
+                  {state.rotationType === 'bidirectional' ? 'Bidirectional rotation' : 'Unidirectional rotation'}
+                </Badge>
+                {state.activeParticipant && (
+                  <Badge color="green" variant="filled">Current turn: {state.activeParticipant.participantName}</Badge>
+                )}
+              </Group>
             )}
           </div>
         </Group>
