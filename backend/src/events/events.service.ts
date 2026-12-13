@@ -48,6 +48,9 @@ export class EventsService {
     if (scope === 'level' && !dto.levelRange?.trim()) {
       throw new BadRequestException('Enter the grade range for a level-wise competition');
     }
+    if (scope === 'category' && !(dto.competitionCategories?.length || dto.competitionCategory?.trim())) {
+      throw new BadRequestException('Select at least one competition category for a category-wise event');
+    }
     if (role === UserRole.TEACHER && (dto.type !== 'classroom' || scope !== 'period')) {
       throw new ForbiddenException('Teachers can create competitions only for their assigned timetable periods');
     }
@@ -147,6 +150,7 @@ export class EventsService {
 
     const event = await this.eventModel.create({
       ...dto,
+      competitionCategories: [...new Set(dto.competitionCategories?.length ? dto.competitionCategories : dto.competitionCategory ? [dto.competitionCategory] : [])],
       houseIds: resolvedHouseIds.map((id) => new Types.ObjectId(id)),
       groupIds: selectedGroupIds.map((id) => new Types.ObjectId(id)),
       configureGroupsLater: Boolean(dto.configureGroupsLater),
@@ -359,36 +363,30 @@ export class EventsService {
     const event = await this.find(id);
     if (userId && role) this.assertCanManageEvent(event, userId, role);
     if (event.participationMode === 'house' || event.type === 'house') {
-      throw new BadRequestException('House events use each student’s assigned house instead of random groups');
+      throw new BadRequestException('House events select ranked members separately within each existing house');
     }
     if (event.participationMode !== 'group' && event.type !== 'group') {
-      throw new BadRequestException('Random group assignment is available only for group competitions');
+      throw new BadRequestException('Automatic group assignment is available only for group competitions');
     }
     if (event.applicationsOpen) {
-      throw new BadRequestException('Close recommendations before assigning groups');
+      throw new BadRequestException('Close recommendations before assigning ranked groups');
     }
-    const selected = event.participants.filter((participant) => participant.status === 'selected' && participant.studentId);
-    const allSelected = event.participants.filter((participant) => participant.status === 'selected');
-    if (selected.length !== allSelected.length) {
-      throw new BadRequestException('Only selected students can be assigned to random groups');
-    }
-    if (!selected.length) throw new BadRequestException('Select students before assigning groups');
-    if (selected.length > event.groupCount * event.membersPerGroup) {
-      throw new BadRequestException('Selected students exceed the configured group capacity');
-    }
-    for (let index = selected.length - 1; index > 0; index -= 1) {
-      const randomIndex = Math.floor(Math.random() * (index + 1));
-      [selected[index], selected[randomIndex]] = [selected[randomIndex], selected[index]];
-    }
-    event.participants
-      .filter((participant) => participant.status !== 'selected' || !participant.studentId)
-      .forEach((participant) => {
-        participant.groupNumber = undefined;
-        participant.isCaptain = false;
-      });
+    const candidates = event.participants
+      .filter((participant) => participant.studentId && participant.status !== 'withdrawn')
+      .sort((a, b) => (b.score ?? 0) - (a.score ?? 0));
+    if (!candidates.length) throw new BadRequestException('Add candidates and record their selection-round scores first');
+    const capacity = event.groupCount * event.membersPerGroup;
+    const selected = candidates.slice(0, capacity);
+    const selectedSet = new Set(selected);
+    event.participants.forEach((participant) => {
+      participant.status = selectedSet.has(participant) ? 'selected' : 'registered';
+      participant.groupNumber = undefined;
+      participant.isCaptain = false;
+    });
+    // Distribute by rank in round-robin order so the highest-ranked students
+    // are spread across groups rather than clustered in the same group.
     selected.forEach((participant, index) => {
       participant.groupNumber = (index % event.groupCount) + 1;
-      participant.isCaptain = false;
     });
     return event.save();
   }
@@ -417,7 +415,9 @@ export class EventsService {
     }
     const participant = event.participants[participantIndex];
     const nextStatus = dto.status ?? participant.status;
-    const totalPlaces = event.groupCount * event.membersPerGroup;
+    const totalPlaces = event.participationMode === 'individual'
+      ? (event.capacity > 0 ? event.capacity : Number.POSITIVE_INFINITY)
+      : event.groupCount * event.membersPerGroup;
     const selectedCount = event.participants.filter((item, index) => index !== participantIndex && item.status === 'selected').length;
 
     if (nextStatus === 'selected' && participant.status !== 'selected' && event.participationMode !== 'house' && event.type !== 'house' && selectedCount >= totalPlaces) {
