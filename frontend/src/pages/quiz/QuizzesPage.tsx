@@ -62,7 +62,13 @@ type TeacherSlot = {
   endTime: string;
 };
 
-type EventItem = { _id: string; name: string; type: string; status: string };
+type EventItem = {
+  _id: string;
+  name: string;
+  type: string;
+  status: string;
+  rounds?: Array<{ name: string; format?: string; questionCount?: number; timeLimitSeconds?: number }>;
+};
 type StaffUser = { _id: string; displayName?: string; username?: string; role: string };
 
 const programmeLabels: Record<QuizProgrammeType, string> = {
@@ -141,6 +147,7 @@ export function QuizzesPage() {
   const [classId, setClassId] = useState<string | null>(null);
   const [selectedSlotIdx, setSelectedSlotIdx] = useState<string | null>(null);
   const [eventId, setEventId] = useState<string | null>(initialEventId || null);
+  const [roundIndex, setRoundIndex] = useState(0);
   const [roundName, setRoundName] = useState('');
   const [houseIds, setHouseIds] = useState<string[]>([]);
   const [groupIds, setGroupIds] = useState<string[]>([]);
@@ -350,6 +357,7 @@ export function QuizzesPage() {
         classId: slot?.classId || classId || undefined,
         timetableSlot: slot || undefined,
         eventId: eventId || undefined,
+        roundIndex: eventId ? roundIndex : undefined,
         roundName: roundName.trim() || undefined,
         houseIds: houseIds.length ? houseIds : undefined,
         groupIds: groupIds.length ? groupIds : undefined,
@@ -1027,11 +1035,31 @@ export function QuizzesPage() {
                     searchable
                     data={events.map((ev) => ({ value: ev._id, label: ev.name }))}
                     value={eventId}
-                    onChange={setEventId}
+                    onChange={(value) => {
+                      setEventId(value);
+                      setRoundIndex(0);
+                      const selectedEvent = events.find((item) => item._id === value);
+                      setRoundName(selectedEvent?.rounds?.[0]?.name || '');
+                    }}
                   />
                 </Grid.Col>
                 <Grid.Col span={6}>
-                  <TextInput label="Round name (optional)" placeholder="Preliminary / Final" value={roundName} onChange={(e) => setRoundName(e.currentTarget.value)} />
+                  <Select
+                    label="Event round"
+                    placeholder="Choose a round"
+                    disabled={!eventId || !(events.find((item) => item._id === eventId)?.rounds?.length)}
+                    data={(events.find((item) => item._id === eventId)?.rounds || []).map((round, index) => ({
+                      value: String(index),
+                      label: `${round.name} · ${round.questionCount ?? 10} questions · ${round.timeLimitSeconds ?? 30}s`,
+                    }))}
+                    value={eventId ? String(roundIndex) : null}
+                    onChange={(value) => {
+                      if (value === null) return;
+                      const index = Number(value);
+                      setRoundIndex(index);
+                      setRoundName(events.find((item) => item._id === eventId)?.rounds?.[index]?.name || '');
+                    }}
+                  />
                 </Grid.Col>
               </>
             )}
