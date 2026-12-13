@@ -54,6 +54,7 @@ type RosterClass = {
   classTeacherId?: string | { _id: string } | null;
 };
 type StaffUser = { _id: string; displayName?: string; username?: string; role: string };
+type SubjectChoice = { _id: string; name: string; code: string; isActive?: boolean };
 type Round = {
   name: string;
   status: string;
@@ -228,6 +229,8 @@ export function EventsPage() {
   const [competitionGroups, setCompetitionGroups] = useState<CompetitionGroupChoice[]>([]);
   const [studentSearch, setStudentSearch] = useState('');
   const [classes, setClasses] = useState<RosterClass[]>([]);
+  const [subjectChoices, setSubjectChoices] = useState<SubjectChoice[]>([]);
+  const [loadingSubjects, setLoadingSubjects] = useState(false);
   const [selectedClassId, setSelectedClassId] = useState<string | null>(null);
   const [loadingStudents, setLoadingStudents] = useState(false);
   const [savingParticipant, setSavingParticipant] = useState(false);
@@ -265,6 +268,30 @@ export function EventsPage() {
         notifications.show({ title: 'Could not load class sections', message: errorMessage(error), color: 'red' }),
       );
   }, [opened, user?.role]);
+
+  useEffect(() => {
+    if (!opened || !['subject', 'class', 'level'].includes(form.scope) || form.classIds.length === 0) {
+      setSubjectChoices([]);
+      return;
+    }
+    let active = true;
+    setLoadingSubjects(true);
+    Promise.all(form.classIds.map((classId) =>
+      api.get<SubjectChoice[]>('/academic-management/subjects', { params: { classId } }),
+    ))
+      .then((responses) => {
+        if (!active) return;
+        const unique = new Map<string, SubjectChoice>();
+        responses.flatMap((response) => response.data).filter((subject) => subject.isActive !== false)
+          .forEach((subject) => unique.set(subject._id, subject));
+        setSubjectChoices(Array.from(unique.values()).sort((a, b) => a.name.localeCompare(b.name)));
+      })
+      .catch((error: unknown) => {
+        if (active) notifications.show({ title: 'Could not load subjects', message: errorMessage(error), color: 'red' });
+      })
+      .finally(() => { if (active) setLoadingSubjects(false); });
+    return () => { active = false; };
+  }, [opened, form.scope, form.classIds]);
 
   useEffect(() => {
     if (!['admin', 'academic_coordinator', 'academic_head', 'principal'].includes(user?.role || '')) return;
@@ -337,6 +364,9 @@ export function EventsPage() {
   const create = async () => {
     if (!form.scheduledAt) {
       return notifications.show({ title: 'Choose a date', message: 'Set when the event will take place.', color: 'yellow' });
+    }
+    if (form.scope === 'subject' && form.subjectIds.length === 0) {
+      return notifications.show({ title: 'Choose subjects', message: 'Select at least one active subject offered to the chosen class sections.', color: 'yellow' });
     }
     if (form.type === 'classroom' && !form.timetableSlot) {
       return notifications.show({
@@ -946,8 +976,28 @@ export function EventsPage() {
                     label: `${item.className} ${item.section} · ${item.academicYear}`,
                   }))}
                   value={form.classIds}
-                  onChange={(classIds) => setForm({ ...form, classIds })}
+                  onChange={(classIds) => setForm({ ...form, classIds, subjectIds: [], subject: '' })}
                 />
+              </Grid.Col>
+            )}
+            {form.scope === 'subject' && (
+              <Grid.Col span={12}>
+                <MultiSelect
+                  label="Subjects for this competition"
+                  description="Only active subjects offered to the selected class sections are listed."
+                  placeholder={form.classIds.length ? 'Choose one or more subjects' : 'Select eligible class sections first'}
+                  searchable
+                  clearable
+                  disabled={!form.classIds.length || loadingSubjects}
+                  data={subjectChoices.map((subject) => ({ value: subject._id, label: `${subject.name} (${subject.code})` }))}
+                  value={form.subjectIds}
+                  onChange={(subjectIds) => setForm({
+                    ...form,
+                    subjectIds,
+                    subject: subjectChoices.filter((subject) => subjectIds.includes(subject._id)).map((subject) => subject.name).join(', '),
+                  })}
+                />
+                {!form.classIds.length && <Text size="xs" c="dimmed">Choose eligible class sections above to load their subjects.</Text>}
               </Grid.Col>
             )}
             <Grid.Col span={6}>
