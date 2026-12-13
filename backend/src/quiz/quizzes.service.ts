@@ -171,7 +171,7 @@ export class QuizzesService {
       adminException: Boolean(dto.adminException),
       eventId: dto.eventId ? new Types.ObjectId(dto.eventId) : undefined,
       roundIndex: dto.roundIndex,
-      roundName: dto.roundName?.trim(),
+      roundName: dto.roundName?.trim() || linkedRound?.name,
       houseIds: (dto.houseIds?.length ? dto.houseIds : linkedEvent?.houseIds?.map((id) => String(id)) ?? []).map((id) => new Types.ObjectId(id)),
       groupIds: (dto.groupIds?.length ? dto.groupIds : linkedEvent?.groupIds?.map((id) => String(id)) ?? []).map((id) => new Types.ObjectId(id)),
       candidateStudentIds: selectedStudents.map((student) => student._id),
