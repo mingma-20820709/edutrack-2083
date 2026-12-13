@@ -205,6 +205,14 @@ export class QuizzesService {
       purpose: dto.purpose ?? 'subject',
     });
 
+    if (dto.eventId && linkedEvent) {
+      const eventDocument = await this.eventModel.findById(dto.eventId);
+      const targetRound = eventDocument?.rounds?.[dto.roundIndex ?? 0];
+      if (targetRound) {
+        targetRound.quizId = quiz._id;
+        await eventDocument.save();
+      }
+    }
     return quiz;
   }
 
