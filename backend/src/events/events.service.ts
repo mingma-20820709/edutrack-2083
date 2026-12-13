@@ -514,6 +514,7 @@ export class EventsService {
       throw new NotFoundException('Participant not found');
     }
     const participant = event.participants[participantIndex];
+    const previousGroupNumber = participant.groupNumber;
     const nextStatus = dto.status ?? participant.status;
     const activeGroupCount = event.groupIds?.length || event.groupCount;
     const totalPlaces = event.participationMode === 'individual'
@@ -589,7 +590,53 @@ export class EventsService {
       participant.isCaptain = false;
       participant.groupNumber = undefined;
     }
-    return event.save();
+    const savedEvent = await event.save();
+    if (isGroupEvent && event.groupIds?.length && participant.studentId) {
+      const syncGroup = async (groupNumber: number, shouldInclude: boolean) => {
+        const groupId = event.groupIds[groupNumber - 1];
+        if (!groupId) return;
+        const group = await this.groupModel.findById(groupId);
+        if (!group) return;
+        const applicant = group.applicants.find((item) => String(item.studentId) === String(participant.studentId));
+        if (!shouldInclude) {
+          if (applicant) group.applicants = group.applicants.filter((item) => String(item.studentId) !== String(participant.studentId)) as never;
+          if (String(group.captainId || '') === String(participant.studentId)) group.captainId = undefined;
+          await group.save();
+          return;
+        }
+        if (!applicant) {
+          group.applicants.push({
+            studentId: participant.studentId,
+            studentName: participant.name,
+            appliedAt: new Date(),
+            score: participant.score,
+            status: 'selected',
+            isCaptain: Boolean(participant.isCaptain),
+            isViceCaptain: false,
+          } as never);
+        } else {
+          applicant.status = participant.status === 'selected' ? 'selected' : 'waitlisted';
+          applicant.score = participant.score;
+          applicant.isCaptain = Boolean(participant.isCaptain && participant.status === 'selected');
+        }
+        if (participant.isCaptain && participant.status === 'selected') {
+          group.applicants.forEach((item) => {
+            if (String(item.studentId) !== String(participant.studentId)) item.isCaptain = false;
+          });
+          group.captainId = participant.studentId;
+        } else if (String(group.captainId || '') === String(participant.studentId)) {
+          group.captainId = undefined;
+        }
+        await group.save();
+      };
+      if (previousGroupNumber && previousGroupNumber !== participant.groupNumber) {
+        await syncGroup(previousGroupNumber, false);
+      }
+      if (participant.groupNumber) {
+        await syncGroup(participant.groupNumber, participant.status === 'selected');
+      }
+    }
+    return savedEvent;
   }
 
   private assertCanManageEvent(event: QuizEvent, userId: string, role: UserRole) {
