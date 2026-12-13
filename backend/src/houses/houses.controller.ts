@@ -102,14 +102,23 @@ export class HousesController {
 
   @Post('groups')
   @Roles(...ACADEMIC_STAFF_ROLES, UserRole.TEACHER, UserRole.ECA_COORDINATOR, UserRole.QUIZ_CLUB_COACH, UserRole.QUIZ_COORDINATOR, UserRole.QUIZ_ORGANIZER)
-  createGroup(@Body() dto: CreateCompetitionGroupDto, @CurrentUser('userId') userId: string) {
-    return this.housesService.createGroup(dto, userId);
+  createGroup(
+    @Body() dto: CreateCompetitionGroupDto,
+    @CurrentUser('userId') userId: string,
+    @CurrentUser('role') role: UserRole,
+  ) {
+    return this.housesService.createGroup(dto, userId, role);
   }
 
   @Patch('groups/:id')
   @Roles(...ACADEMIC_STAFF_ROLES, UserRole.TEACHER, UserRole.ECA_COORDINATOR, UserRole.QUIZ_CLUB_COACH, UserRole.QUIZ_COORDINATOR, UserRole.QUIZ_ORGANIZER)
-  updateGroup(@Param('id') id: string, @Body() dto: UpdateCompetitionGroupDto) {
-    return this.housesService.updateGroup(id, dto);
+  updateGroup(
+    @Param('id') id: string,
+    @Body() dto: UpdateCompetitionGroupDto,
+    @CurrentUser('userId') userId: string,
+    @CurrentUser('role') role: UserRole,
+  ) {
+    return this.housesService.updateGroup(id, dto, userId, role);
   }
 
   @Post('groups/:id/apply')
@@ -125,14 +134,23 @@ export class HousesController {
 
   @Post('groups/:id/score')
   @Roles(...ACADEMIC_STAFF_ROLES, UserRole.TEACHER, UserRole.ECA_COORDINATOR, UserRole.QUIZ_CLUB_COACH, UserRole.QUIZ_COORDINATOR, UserRole.QUIZ_ORGANIZER)
-  scoreGroupApplicants(@Param('id') id: string, @Body() dto: ScoreGroupApplicantsDto) {
-    return this.housesService.scoreGroupApplicants(id, dto);
+  scoreGroupApplicants(
+    @Param('id') id: string,
+    @Body() dto: ScoreGroupApplicantsDto,
+    @CurrentUser('userId') userId: string,
+    @CurrentUser('role') role: UserRole,
+  ) {
+    return this.housesService.scoreGroupApplicants(id, dto, userId, role);
   }
 
   @Post('groups/:id/finalize-selection')
   @Roles(...ACADEMIC_STAFF_ROLES, UserRole.TEACHER, UserRole.ECA_COORDINATOR, UserRole.QUIZ_CLUB_COACH, UserRole.QUIZ_COORDINATOR, UserRole.QUIZ_ORGANIZER)
-  finalizeGroupSelection(@Param('id') id: string) {
-    return this.housesService.finalizeGroupSelection(id);
+  finalizeGroupSelection(
+    @Param('id') id: string,
+    @CurrentUser('userId') userId: string,
+    @CurrentUser('role') role: UserRole,
+  ) {
+    return this.housesService.finalizeGroupSelection(id, userId, role);
   }
 
   @Patch('groups/:id/applicants/:studentId')
@@ -141,8 +159,10 @@ export class HousesController {
     @Param('id') id: string,
     @Param('studentId') studentId: string,
     @Body() dto: DecideGroupApplicantDto,
+    @CurrentUser('userId') userId: string,
+    @CurrentUser('role') role: UserRole,
   ) {
-    return this.housesService.decideGroupApplicant(id, studentId, dto);
+    return this.housesService.decideGroupApplicant(id, studentId, dto, userId, role);
   }
 
   // ---------------------------------------------------------------------------
