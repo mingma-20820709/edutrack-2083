@@ -92,6 +92,10 @@ export class QuizzesService {
     }
     const categoryFilter = inheritedCategoryMode === 'category_based' ? inheritedCategories : [];
     const questionTypeFilter = this.questionTypesForFormat(linkedRound?.questionFormat ?? dto.questionFormat ?? 'mixed');
+    const questionLimit = linkedRound?.questionCount ?? dto.roundQuestionLimit ?? 100;
+    if (dto.questions?.length && dto.questions.length > questionLimit) {
+      throw new BadRequestException(`This round allows at most ${questionLimit} questions`);
+    }
     const autoPickConfig = dto.autoPick
       ? {
           ...dto.autoPick,
@@ -369,6 +373,9 @@ export class QuizzesService {
     if (organizerIds !== undefined) quiz.organizerIds = organizerIds.map((o) => new Types.ObjectId(o));
 
     if (questionConfigs) {
+      if (questionConfigs.length > quiz.roundQuestionLimit) {
+        throw new BadRequestException(`This round allows at most ${quiz.roundQuestionLimit} questions`);
+      }
       quiz.questions = await this.buildQuizQuestions(schoolId, userId, questionConfigs, undefined, quiz.purpose === 'gk_growth', quiz.questionCategoryMode === 'category_based' ? quiz.questionCategories : [], this.questionTypesForFormat(quiz.questionFormat));
       quiz.totalMarks = quiz.questions.reduce((sum, q) => sum + q.marks, 0);
     }
