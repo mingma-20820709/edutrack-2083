@@ -90,6 +90,10 @@ export class CreateQuizDto {
   @IsEnum(QUIZ_PARTICIPATION_MODES)
   participationMode?: QuizParticipationMode;
 
+  @IsOptional() @IsEnum(EVENT_ROTATION_TYPES) rotationType?: EventRotationType;
+  @IsOptional() @IsEnum(EVENT_QUESTION_CATEGORY_MODES) questionCategoryMode?: EventQuestionCategoryMode;
+  @IsOptional() @IsArray() @IsEnum(QUESTION_CATEGORIES, { each: true }) questionCategories?: QuestionCategory[];
+
   @IsOptional() @IsString() @MaxLength(80) subject?: string;
   @IsOptional() @IsMongoId() subjectId?: string;
   @IsOptional() @IsMongoId() academicYearId?: string;
