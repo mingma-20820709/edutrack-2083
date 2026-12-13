@@ -3,6 +3,7 @@ import { useNavigate, useSearchParams } from 'react-router-dom';
 import axios from 'axios';
 import {
   Badge,
+  Divider,
   Button,
   Card,
   Checkbox,
@@ -67,7 +68,7 @@ type EventItem = {
   name: string;
   type: string;
   status: string;
-  rounds?: Array<{ name: string; format?: string; questionCount?: number; timeLimitSeconds?: number }>;
+  rounds?: Array<{ name: string; format?: string; questionFormat?: string; answerMode?: string; questionCategoryMode?: string; questionCount?: number; timeLimitSeconds?: number }>;
 };
 type StaffUser = { _id: string; displayName?: string; username?: string; role: string };
 
@@ -932,10 +933,13 @@ export function QuizzesPage() {
       </Modal>
 
       <Modal opened={opened} onClose={() => setOpened(false)} title={<Title order={3}>Create quiz</Title>} size="xl" centered>
-        <Stack gap="sm">
+        <Stack gap="md">
+          <Text fw={700}>1. Quiz details</Text>
           <TextInput label="Quiz title" required placeholder="e.g. Class 7A Mathematics Period Quiz" value={title} onChange={(e) => setTitle(e.currentTarget.value)} />
           <Textarea label="Description" autosize minRows={2} value={description} onChange={(e) => setDescription(e.currentTarget.value)} />
 
+          <Divider />
+          <Text fw={700}>2. Competition and participants</Text>
           <Grid>
             <Grid.Col span={6}>
               <Select
@@ -1050,7 +1054,7 @@ export function QuizzesPage() {
                     disabled={!eventId || !(events.find((item) => item._id === eventId)?.rounds?.length)}
                     data={(events.find((item) => item._id === eventId)?.rounds || []).map((round, index) => ({
                       value: String(index),
-                      label: `${round.name} · ${round.questionCount ?? 10} questions · ${round.timeLimitSeconds ?? 30}s`,
+                      label: `${round.name} · ${round.format?.replaceAll('_', ' ') || 'standard'} · ${round.questionCount ?? 10} Q · ${round.timeLimitSeconds ?? 30}s`,
                     }))}
                     value={eventId ? String(roundIndex) : null}
                     onChange={(value) => {
@@ -1060,6 +1064,11 @@ export function QuizzesPage() {
                       setRoundName(events.find((item) => item._id === eventId)?.rounds?.[index]?.name || '');
                     }}
                   />
+                  {eventId && events.find((item) => item._id === eventId)?.rounds?.[roundIndex] && (
+                    <Text size="xs" c="dimmed" mt={5}>
+                      Inherited settings: {events.find((item) => item._id === eventId)?.rounds?.[roundIndex]?.questionFormat?.replaceAll('_', ' ') || 'mixed'} questions · {events.find((item) => item._id === eventId)?.rounds?.[roundIndex]?.answerMode?.replaceAll('_', ' ') || 'direct'} answers · {events.find((item) => item._id === eventId)?.rounds?.[roundIndex]?.questionCategoryMode?.replaceAll('_', ' ') || 'mixed'} categories.
+                    </Text>
+                  )}
                 </Grid.Col>
               </>
             )}
@@ -1072,6 +1081,7 @@ export function QuizzesPage() {
               />
             </Grid.Col>
 
+            <Grid.Col span={12}><Divider my="xs" /><Text fw={700} mb="xs">3. Participant selection</Text></Grid.Col>
             {participationMode === 'individual' && (
               <Grid.Col span={12}>
                 <MultiSelect
@@ -1131,6 +1141,7 @@ export function QuizzesPage() {
               </Grid.Col>
             )}
 
+            <Grid.Col span={12}><Divider my="xs" /><Text fw={700} mb="xs">4. Delivery, timing and scoring</Text></Grid.Col>
             <Grid.Col span={3}>
               <NumberInput label="Duration (min)" min={1} max={300} value={durationMinutes} onChange={(v) => setDurationMinutes(Number(v) || 20)} />
             </Grid.Col>
@@ -1177,6 +1188,8 @@ export function QuizzesPage() {
             </Grid.Col>
           </Grid>
 
+          <Divider />
+          <Text fw={700}>5. Question setup</Text>
           <Switch
             label="Add questions now (optional — you can add them later)"
             checked={addQuestionsNow}
