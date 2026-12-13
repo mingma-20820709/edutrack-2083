@@ -307,6 +307,9 @@ export class EventsService {
       if (!house) throw new BadRequestException('Choose an existing school house');
     }
     let studentHouseId: Types.ObjectId | undefined;
+    let studentClassId: Types.ObjectId | undefined;
+    let studentClassName: string | undefined;
+    let studentSection: string | undefined;
     if (dto.studentId) {
       if (event.participants.some((participant) => String(participant.studentId) === dto.studentId)) {
         throw new BadRequestException('This student has already been recommended');
