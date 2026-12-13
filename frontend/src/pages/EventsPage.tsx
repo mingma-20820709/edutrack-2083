@@ -194,7 +194,7 @@ const blank: EventForm = {
   levelRange: '4-10',
 };
 
-const pretty = (value: string) => value.replaceAll('_', ' ').replace(/\b\w/g, (letter) => letter.toUpperCase());
+function pretty(value: string) { return value.replaceAll('_', ' ').replace(/\b\w/g, (letter) => letter.toUpperCase()); }
 
 function errorMessage(error: unknown) {
   if (!axios.isAxiosError(error)) return 'Something went wrong.';
@@ -626,7 +626,7 @@ export function EventsPage() {
                       </Badge>
                     </Group>
                     <Text c="dimmed" size="sm" mt={6}>
-                      {pretty(event.type)} · {event.subject} · Classes {event.classRange}
+                      {pretty(event.scope)} · {pretty(event.participationMode)} · {event.subject} · Classes {event.classRange}
                     </Text>
                     <Text c="dimmed" size="sm">
                       {new Date(event.scheduledAt).toLocaleString()} · {event.questionCount} questions · {pretty(event.difficulty)}
@@ -1169,8 +1169,8 @@ export function EventsPage() {
 
       <Modal opened={participantEvent !== null} onClose={() => setParticipantEvent(null)} title={<Title order={3}>Add participant</Title>} centered>
         <Stack>
-          {participantEvent?.type !== 'house' &&
-            participantEvent?.type !== 'group' &&
+          {participantEvent?.participationMode !== 'house' && participantEvent?.type !== 'house' &&
+            participantEvent?.participationMode !== 'group' && participantEvent?.type !== 'group' &&
             !['teacher', 'house_coordinator'].includes(user?.role || '') && (
               <Select
                 label="Participant type"
