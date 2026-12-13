@@ -70,8 +70,8 @@ export class QuizQuestionItem {
   @Prop({ trim: true })
   mediaUrl?: string;
 
-  @Prop({ type: String, enum: ['image', 'audio'] })
-  mediaType?: 'image' | 'audio';
+  @Prop({ type: String, enum: ['image', 'audio', 'video'] })
+  mediaType?: 'image' | 'audio' | 'video';
 
   @Prop({ trim: true })
   subject?: string;
