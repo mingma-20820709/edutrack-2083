@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react';
 import {
   AppShell,
   ActionIcon,
+  Accordion,
+  Menu,
   Avatar,
   Badge,
   Box,
@@ -37,6 +39,11 @@ import {
   IconPlayerPlay,
   IconShieldCheck,
   IconTrophy,
+  IconChevronDown,
+  IconUserCircle,
+  IconSettings,
+  IconSun,
+  IconMoon,
 } from '@tabler/icons-react';
 import { Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../lib/useAuth';
@@ -83,6 +90,7 @@ const navItems = [
 export function AppLayout() {
   const [opened, { toggle, close }] = useDisclosure();
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  const [colorMode, setColorMode] = useState<'dark' | 'light'>(() => window.localStorage.getItem('edutrack-mode') === 'light' ? 'light' : 'dark');
   const [theme, setTheme] = useState<EduTheme>(() => {
     const saved = window.localStorage.getItem('edutrack-theme');
     return themeOptions.some((option) => option.value === saved) ? saved as EduTheme : 'midnight';
@@ -91,6 +99,11 @@ export function AppLayout() {
     document.documentElement.dataset.eduTheme = theme;
     window.localStorage.setItem('edutrack-theme', theme);
   }, [theme]);
+  useEffect(() => {
+    document.documentElement.dataset.eduMode = colorMode;
+    document.documentElement.style.colorScheme = colorMode;
+    window.localStorage.setItem('edutrack-mode', colorMode);
+  }, [colorMode]);
   const { user, logout } = useAuth();
   const location = useLocation();
   const navigate = useNavigate();
@@ -157,39 +170,60 @@ export function AppLayout() {
               allowDeselect={false}
               className="theme-switcher"
             />
-            <Avatar radius="xl" color="blue">
-              {(user?.username || user?.email || 'U').slice(0, 2).toUpperCase()}
-            </Avatar>
+            <ActionIcon variant="subtle" aria-label={colorMode === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'} onClick={() => setColorMode((mode) => mode === 'dark' ? 'light' : 'dark')}>
+              {colorMode === 'dark' ? <IconSun size={19} /> : <IconMoon size={19} />}
+            </ActionIcon>
+            <Menu position="bottom-end" shadow="lg" width={230} withinPortal>
+              <Menu.Target>
+                <UnstyledButton className="header-profile-trigger" aria-label="Open profile and account menu">
+                  <Group gap={8} wrap="nowrap">
+                    <Avatar radius="xl" color="blue">{(user?.username || user?.email || 'U').slice(0, 2).toUpperCase()}</Avatar>
+                    <Box visibleFrom="sm" style={{ textAlign: 'left', minWidth: 0 }}>
+                      <Text size="sm" fw={700} truncate>{user?.username || user?.email || 'My account'}</Text>
+                      <Text size="xs" c="dimmed" tt="capitalize">{user?.role?.replaceAll('_', ' ')}</Text>
+                    </Box>
+                    <IconChevronDown size={16} />
+                  </Group>
+                </UnstyledButton>
+              </Menu.Target>
+              <Menu.Dropdown>
+                <Menu.Label>My account</Menu.Label>
+                {(user?.role === 'student' || user?.role === 'parent') && <Menu.Item leftSection={<IconUserCircle size={16} />} onClick={() => navigate('/portal')}>My portal</Menu.Item>}
+                <Menu.Item leftSection={<IconSettings size={16} />} onClick={() => navigate('/change-password')}>Account settings</Menu.Item>
+                {user?.role === 'admin' && <Menu.Item leftSection={<IconUserCircle size={16} />} onClick={() => navigate('/users')}>User management</Menu.Item>}
+                <Menu.Divider />
+                <Menu.Item color="red" leftSection={<IconLogout size={16} />} onClick={handleLogout}>Sign out</Menu.Item>
+              </Menu.Dropdown>
+            </Menu>
           </Group>
         </Group>
       </AppShell.Header>
 
       <AppShell.Navbar p={isNarrowSidebar ? 'xs' : 'md'} className={`sidebar-shell${isNarrowSidebar ? ' sidebar-collapsed' : ''}`}>
         <Box className="sidebar-navigation">
-          {visibleGroups.map((group) => (
-            <Box key={group.label} className="sidebar-group">
-              {!isNarrowSidebar && (
-                <Text className="sidebar-section-label" size="xs" tt="uppercase" fw={700} c="dimmed">
-                  {group.label}
-                </Text>
-              )}
-              {group.items.map((item) => (
-                <Tooltip key={item.path} label={item.label} position="right" withArrow disabled={!isNarrowSidebar}>
-                  <NavLink
-                    active={item.path === '/quiz' ? location.pathname === '/quiz' : location.pathname.startsWith(item.path)}
-                    label={<span className="sidebar-link-label">{item.label}</span>}
-                    leftSection={<item.icon size={19} stroke={1.8} />}
-                    aria-label={item.label}
-                    className="sidebar-link"
-                    onClick={() => {
-                      navigate(item.path);
-                      close();
-                    }}
-                  />
-                </Tooltip>
-              ))}
-            </Box>
-          ))}
+          <Accordion multiple defaultValue={visibleGroups.map((group) => group.label)} className="sidebar-accordion">
+            {visibleGroups.map((group) => (
+              <Accordion.Item key={group.label} value={group.label}>
+                <Accordion.Control disabled={isNarrowSidebar} className="sidebar-accordion-control">
+                  {!isNarrowSidebar ? group.label : <span aria-label={group.label}>•</span>}
+                </Accordion.Control>
+                <Accordion.Panel>
+                  {group.items.map((item) => (
+                    <Tooltip key={item.path} label={item.label} position="right" withArrow disabled={!isNarrowSidebar}>
+                      <NavLink
+                        active={item.path === '/quiz' ? location.pathname === '/quiz' : location.pathname.startsWith(item.path)}
+                        label={<span className="sidebar-link-label">{item.label}</span>}
+                        leftSection={<item.icon size={19} stroke={1.8} />}
+                        aria-label={item.label}
+                        className="sidebar-link"
+                        onClick={() => { navigate(item.path); close(); }}
+                      />
+                    </Tooltip>
+                  ))}
+                </Accordion.Panel>
+              </Accordion.Item>
+            ))}
+          </Accordion>
         </Box>
 
         <Box className={`sidebar-profile${isNarrowSidebar ? ' sidebar-profile-collapsed' : ''}`}>
