@@ -40,6 +40,9 @@ type LiveState = {
   title: string;
   programmeType: string;
   participationMode: string;
+  rotationType?: 'unidirectional' | 'bidirectional';
+  activeParticipantIndex?: number;
+  activeParticipant?: { attemptId: string; participantName: string; participantType: string } | null;
   liveDeliveryMode: 'self_paced' | 'host_controlled';
   status: string;
   totalQuestions: number;
@@ -245,7 +248,7 @@ export function LiveQuizPage() {
     return <Text c="dimmed">Loading live quiz engine…</Text>;
   }
 
-  const isMultiChoice = displayedQuestion?.type === 'multiple_choice';
+  const isMultiChoice = ['multiple_choice', 'mcq', 'single_choice', 'image_based', 'audio_based', 'video_based'].includes(displayedQuestion?.type || '');
   const hasOptions = Boolean(displayedQuestion?.options?.length);
   const activeQuestionNumber =
     (state.liveDeliveryMode === 'host_controlled' ? state.currentQuestionIndex : activeIdx) + 1;
@@ -266,6 +269,12 @@ export function LiveQuizPage() {
               Question {activeQuestionNumber} of {state.totalQuestions} · {state.totalMarks} total marks ·{' '}
               {state.negativeMarkingEnabled ? 'Negative marking ON' : 'No negative marking'}
             </Text>
+            {state.rotationType && (
+              <Text size="xs" c="dimmed" mt={4}>
+                {state.rotationType === 'bidirectional' ? 'Bidirectional' : 'Unidirectional'} turn rotation
+                {state.activeParticipant ? ` · Current turn: ${state.activeParticipant.participantName}` : ''}
+              </Text>
+            )}
           </div>
         </Group>
         <Group>
