@@ -31,6 +31,8 @@ const quizStaffRoles = [
   ...ACADEMIC_STAFF_ROLES,
   ...TEACHING_STAFF_ROLES,
   UserRole.HOUSE_COORDINATOR,
+  UserRole.QUIZ_COORDINATOR,
+  UserRole.QUIZ_ORGANIZER,
 ];
 
 const allQuizRoles = [...quizStaffRoles, UserRole.STUDENT, UserRole.PARENT];
