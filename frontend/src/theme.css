@@ -247,3 +247,46 @@ button:disabled, [aria-disabled="true"] { cursor: not-allowed; }
 }
 ::-webkit-scrollbar-thumb:hover { background: rgba(76,91,168,.82); }
 hr { border: 0; border-top: 1px solid var(--edu-line); }
+
+
+/* Neon-accented glass finish: restrained glow on interactive and elevated surfaces. */
+:root {
+  --edu-neon-cyan: #42e8ff;
+  --edu-neon-violet: #9b7bff;
+  --edu-neon-blue: #657dff;
+}
+.mantine-Card-root,
+.mantine-Paper-root {
+  box-shadow: var(--edu-shadow), 0 0 0 1px rgba(101,125,255,.035);
+  transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
+.mantine-Card-root:hover {
+  border-color: rgba(101,125,255,.42);
+  box-shadow: var(--edu-shadow), 0 0 16px rgba(101,125,255,.12), 0 0 30px rgba(66,232,255,.055);
+}
+.mantine-Button-root[data-variant="filled"] {
+  box-shadow: 0 5px 14px rgba(65,76,151,.2), 0 0 12px rgba(101,125,255,.12), inset 1px 1px 1px rgba(255,255,255,.34);
+}
+.mantine-Button-root[data-variant="filled"]:hover:not(:disabled) {
+  box-shadow: 0 7px 18px rgba(65,76,151,.22), 0 0 16px rgba(66,232,255,.2), 0 0 24px rgba(155,123,255,.14);
+}
+.mantine-Input-input:focus,
+.mantine-Select-input:focus,
+.mantine-MultiSelect-input:focus,
+.mantine-Textarea-input:focus,
+.mantine-NumberInput-input:focus,
+.mantine-DateInput-input:focus,
+.mantine-DateTimePicker-input:focus,
+.mantine-TimeInput-input:focus,
+.mantine-PasswordInput-input:focus {
+  border-color: rgba(66,232,255,.78);
+  box-shadow: 0 0 0 3px rgba(66,232,255,.12), 0 0 14px rgba(66,232,255,.16), inset 1px 1px 3px rgba(77,91,150,.05);
+}
+/* Improve readability by giving text a little breathing room. */
+.mantine-Text-root {
+  padding: 2px 4px;
+  line-height: 1.55;
+}
+@media (prefers-reduced-motion: reduce) {
+  .mantine-Card-root, .mantine-Paper-root { transition: none !important; }
+}
