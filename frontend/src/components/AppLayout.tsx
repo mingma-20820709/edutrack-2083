@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react';
 import {
   AppShell,
   ActionIcon,
-  Accordion,
   Menu,
   Avatar,
   Badge,
@@ -201,29 +200,43 @@ export function AppLayout() {
 
       <AppShell.Navbar p={isNarrowSidebar ? 'xs' : 'md'} className={`sidebar-shell${isNarrowSidebar ? ' sidebar-collapsed' : ''}`}>
         <Box className="sidebar-navigation">
-          <Accordion multiple defaultValue={visibleGroups.map((group) => group.label)} className="sidebar-accordion">
-            {visibleGroups.map((group) => (
-              <Accordion.Item key={group.label} value={group.label}>
-                <Accordion.Control disabled={isNarrowSidebar} className="sidebar-accordion-control">
-                  {!isNarrowSidebar ? group.label : <span aria-label={group.label}>•</span>}
-                </Accordion.Control>
-                <Accordion.Panel>
-                  {group.items.map((item) => (
-                    <Tooltip key={item.path} label={item.label} position="right" withArrow disabled={!isNarrowSidebar}>
-                      <NavLink
-                        active={item.path === '/quiz' ? location.pathname === '/quiz' : location.pathname.startsWith(item.path)}
-                        label={<span className="sidebar-link-label">{item.label}</span>}
-                        leftSection={<item.icon size={19} stroke={1.8} />}
-                        aria-label={item.label}
-                        className="sidebar-link"
+          <Box className="sidebar-dropdown-list">
+            {visibleGroups.map((group) => {
+              const groupIsActive = group.items.some((item) =>
+                item.path === '/quiz' ? location.pathname === '/quiz' : location.pathname.startsWith(item.path)
+              );
+              return (
+                <Menu key={group.label} position="bottom-start" width={isNarrowSidebar ? 230 : 244} shadow="xl" withinPortal={false} offset={6}>
+                  <Menu.Target>
+                    <UnstyledButton
+                      className={`sidebar-dropdown-trigger${groupIsActive ? ' is-active' : ''}`}
+                      aria-label={`Open ${group.label} menu`}
+                      title={group.label}
+                    >
+                      <Group justify="space-between" gap="xs" wrap="nowrap">
+                        <Text size="sm" fw={650} truncate>{isNarrowSidebar ? group.label.slice(0, 1) : group.label}</Text>
+                        <IconChevronDown size={15} className="sidebar-dropdown-chevron" />
+                      </Group>
+                    </UnstyledButton>
+                  </Menu.Target>
+                  <Menu.Dropdown className="sidebar-dropdown-panel">
+                    <Menu.Label>{group.label}</Menu.Label>
+                    {group.items.map((item) => (
+                      <Menu.Item
+                        key={item.path}
+                        leftSection={<item.icon size={18} stroke={1.8} />}
+                        className="sidebar-dropdown-item"
+                        data-active={item.path === '/quiz' ? location.pathname === '/quiz' : location.pathname.startsWith(item.path) || undefined}
                         onClick={() => { navigate(item.path); close(); }}
-                      />
-                    </Tooltip>
-                  ))}
-                </Accordion.Panel>
-              </Accordion.Item>
-            ))}
-          </Accordion>
+                      >
+                        {item.label}
+                      </Menu.Item>
+                    ))}
+                  </Menu.Dropdown>
+                </Menu>
+              );
+            })}
+          </Box>
         </Box>
 
         <Box className={`sidebar-profile${isNarrowSidebar ? ' sidebar-profile-collapsed' : ''}`}>
