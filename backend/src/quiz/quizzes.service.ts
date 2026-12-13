@@ -14,7 +14,7 @@ import { SchoolClass } from '../classes/schemas/class.schema.js';
 import { House } from '../houses/schemas/house.schema.js';
 import { CompetitionGroup } from '../houses/schemas/competition-group.schema.js';
 import { QuizEvent } from '../events/schemas/event.schema.js';
-import { Question, type QuestionCategory } from './schemas/question.schema.js';
+import { Question, type QuestionCategory, type QuestionType } from './schemas/question.schema.js';
 import { Quiz, QuizQuestionItem } from './schemas/quiz.schema.js';
 import { QuizAttempt } from './schemas/quiz-attempt.schema.js';
 import {
@@ -91,11 +91,13 @@ export class QuizzesService {
       throw new BadRequestException('Choose one or more question categories for this category-based round');
     }
     const categoryFilter = inheritedCategoryMode === 'category_based' ? inheritedCategories : [];
+    const questionTypeFilter = this.questionTypesForFormat(linkedRound?.questionFormat ?? dto.questionFormat ?? 'mixed');
     const autoPickConfig = dto.autoPick
       ? {
           ...dto.autoPick,
           ...(linkedRound?.questionCount ? { count: linkedRound.questionCount } : {}),
           ...(categoryFilter.length ? { categories: categoryFilter, category: undefined } : {}),
+          ...(questionTypeFilter.length ? { types: questionTypeFilter } : {}),
           ...(dto.purpose === 'gk_growth' ? { category: 'general_knowledge' as const, categories: undefined } : {}),
         }
       : undefined;
@@ -106,6 +108,7 @@ export class QuizzesService {
       autoPickConfig,
       dto.purpose === 'gk_growth',
       categoryFilter,
+      questionTypeFilter,
     );
 
     const totalMarks = questions.reduce((sum, q) => sum + q.marks, 0);
@@ -1139,6 +1142,7 @@ export class QuizzesService {
     autoPick?: AutoPickQuestionsDto,
     gkOnly = false,
     allowedCategories: string[] = [],
+    allowedQuestionTypes: QuestionType[] = [],
   ): Promise<QuizQuestionItem[]> {
     const items: QuizQuestionItem[] = [];
 
@@ -1150,6 +1154,7 @@ export class QuizzesService {
           schoolId: new Types.ObjectId(schoolId),
           ...(gkOnly ? { $or: [{ category: 'general_knowledge' }, { subject: /^general knowledge$/i }] } : {}),
           ...(allowedCategories.length ? { category: { $in: allowedCategories } } : {}),
+          ...(allowedQuestionTypes.length ? { type: { $in: allowedQuestionTypes } } : {}),
         })
         .lean();
       const docMap = new Map(docs.map((d) => [String(d._id), d]));
@@ -1197,6 +1202,7 @@ export class QuizzesService {
       if (autoPick.subject) filter.subject = autoPick.subject;
       if (autoPick.classLevel) filter.classLevel = autoPick.classLevel;
       if (autoPick.difficulty && autoPick.difficulty !== 'mixed') filter.difficulty = autoPick.difficulty;
+      if (autoPick.types?.length) filter.type = { $in: autoPick.types };
       if (autoPick.categories?.length) filter.category = { $in: autoPick.categories };
       else if (autoPick.category) filter.category = autoPick.category;
 
@@ -1229,6 +1235,24 @@ export class QuizzesService {
     }
 
     return items;
+  }
+
+  private questionTypesForFormat(format?: string): QuestionType[] {
+    switch (format) {
+      case 'mcq': return ['mcq', 'single_choice'];
+      case 'single_choice': return ['single_choice', 'mcq'];
+      case 'true_false': return ['true_false'];
+      case 'fill_blank': return ['fill_blank'];
+      case 'short_answer': return ['short_answer'];
+      case 'written': return ['short_answer', 'essay'];
+      case 'matching': return ['matching'];
+      case 'multiple_select': return ['multiple_choice'];
+      case 'numerical': return ['numerical'];
+      case 'image': return ['image_based'];
+      case 'audio': return ['audio_based'];
+      case 'video': return ['video_based'];
+      default: return [];
+    }
   }
 
   private evaluateAnswer(
