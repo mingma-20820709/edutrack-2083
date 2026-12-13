@@ -94,6 +94,7 @@ export class QuizzesService {
     const autoPickConfig = dto.autoPick
       ? {
           ...dto.autoPick,
+          ...(linkedRound?.questionCount ? { count: linkedRound.questionCount } : {}),
           ...(categoryFilter.length ? { categories: categoryFilter, category: undefined } : {}),
           ...(dto.purpose === 'gk_growth' ? { category: 'general_knowledge' as const, categories: undefined } : {}),
         }
@@ -145,6 +146,11 @@ export class QuizzesService {
       programmeType: dto.programmeType,
       participationMode: linkedEvent?.participationMode ?? dto.participationMode ?? (dto.programmeType === 'class_house' ? 'house' : 'individual'),
       rotationType: linkedEvent?.rotationType ?? dto.rotationType ?? 'unidirectional',
+      roundFormat: linkedRound?.format ?? dto.roundFormat ?? 'standard_qa',
+      questionFormat: linkedRound?.questionFormat ?? dto.questionFormat ?? 'mixed',
+      answerMode: linkedRound?.answerMode ?? dto.answerMode ?? 'direct',
+      roundQuestionLimit: linkedRound?.questionCount ?? dto.roundQuestionLimit ?? questions.length || 10,
+      roundTimeLimitSeconds: linkedRound?.timeLimitSeconds ?? dto.roundTimeLimitSeconds ?? dto.perQuestionSeconds ?? 30,
       questionCategoryMode: inheritedCategoryMode,
       questionCategories: inheritedCategories,
       subject: dto.subject?.trim() || dto.timetableSlot?.subjectName,
@@ -171,7 +177,7 @@ export class QuizzesService {
       candidateStudentIds: selectedStudents.map((student) => student._id),
       organizerIds,
       durationMinutes: dto.durationMinutes ?? 20,
-      perQuestionSeconds: dto.perQuestionSeconds ?? 30,
+      perQuestionSeconds: dto.perQuestionSeconds ?? linkedRound?.timeLimitSeconds ?? 30,
       totalMarks,
       passingMarks: dto.passingMarks ?? 0,
       negativeMarkingEnabled: Boolean(dto.negativeMarkingEnabled),
@@ -642,6 +648,11 @@ export class QuizzesService {
       programmeType: quiz.programmeType,
       participationMode: quiz.participationMode,
       rotationType: quiz.rotationType,
+      roundFormat: quiz.roundFormat,
+      questionFormat: quiz.questionFormat,
+      answerMode: quiz.answerMode,
+      roundQuestionLimit: quiz.roundQuestionLimit,
+      roundTimeLimitSeconds: quiz.roundTimeLimitSeconds,
       activeParticipantIndex: quiz.liveState?.activeParticipantIndex ?? 0,
       activeParticipant: activeParticipant ? {
         attemptId: activeParticipant._id,
