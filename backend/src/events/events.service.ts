@@ -52,7 +52,7 @@ export class EventsService {
       throw new BadRequestException('Select at least one competition category for a category-wise event');
     }
     if (
-      [UserRole.ECA_COORDINATOR, UserRole.QUIZ_CLUB_COACH, UserRole.QUIZ_COORDINATOR, UserRole.QUIZ_ORGANIZER].includes(role as never)
+      (role === UserRole.ECA_COORDINATOR || role === UserRole.QUIZ_CLUB_COACH || role === UserRole.QUIZ_COORDINATOR || role === UserRole.QUIZ_ORGANIZER)
       && (scope === 'period' || scope === 'subject')
     ) {
       throw new ForbiddenException('ECA and quiz coordinators/organizers can create class-wise, level-wise, category-wise or whole-school events, not period/subject-teacher events');
