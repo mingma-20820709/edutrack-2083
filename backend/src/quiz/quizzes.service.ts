@@ -138,6 +138,10 @@ export class QuizzesService {
       if (resolvedClassId && selectedStudents.some((student) => String(student.currentClassId || '') !== resolvedClassId)) {
         throw new BadRequestException('Selected students must belong to the quiz class and section');
       }
+      const eligibleEventClassIds = (linkedEvent?.classIds ?? []).map((classId) => String(classId));
+      if (eligibleEventClassIds.length && selectedStudents.some((student) => !eligibleEventClassIds.includes(String(student.currentClassId || '')))) {
+        throw new BadRequestException('Selected students must belong to a class section included in the linked event');
+      }
     }
 
     const status = dto.scheduledAt ? 'scheduled' : 'draft';
