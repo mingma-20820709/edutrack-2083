@@ -613,6 +613,10 @@ export class HousesService {
     if (!group) throw new NotFoundException('Competition group not found');
     await this.assertCanManageGroup(group, userId, role);
     this.rankAndSelectApplicants(group, true);
+    const selectedCount = group.applicants.filter((applicant) => applicant.status === 'selected').length;
+    if (selectedCount < group.minMembers) {
+      throw new BadRequestException(`Select at least ${group.minMembers} members before finalizing this group roster`);
+    }
     return group.save();
   }
 
@@ -636,12 +640,6 @@ export class HousesService {
     if ((dto.isCaptain || dto.isViceCaptain) && dto.status !== 'selected') {
       throw new BadRequestException('Only selected group members can be assigned as captain or vice-captain');
     }
-    if (dto.isCaptain && String(group.viceCaptainId || '') === studentId) {
-      throw new BadRequestException('A student cannot be both captain and vice-captain');
-    }
-    if (dto.isViceCaptain && String(group.captainId || '') === studentId) {
-      throw new BadRequestException('A student cannot be both captain and vice-captain');
-    }
 
     applicant.status = dto.status;
     if (dto.status !== 'selected') {
@@ -655,6 +653,10 @@ export class HousesService {
         group.applicants.forEach((a) => {
           if (String(a.studentId) !== studentId) a.isCaptain = false;
         });
+        if (String(group.viceCaptainId || '') === studentId) {
+          group.viceCaptainId = undefined;
+          applicant.isViceCaptain = false;
+        }
         group.captainId = new Types.ObjectId(studentId);
       } else if (String(group.captainId || '') === studentId) {
         group.captainId = undefined;
@@ -666,6 +668,10 @@ export class HousesService {
         group.applicants.forEach((a) => {
           if (String(a.studentId) !== studentId) a.isViceCaptain = false;
         });
+        if (String(group.captainId || '') === studentId) {
+          group.captainId = undefined;
+          applicant.isCaptain = false;
+        }
         group.viceCaptainId = new Types.ObjectId(studentId);
       } else if (String(group.viceCaptainId || '') === studentId) {
         group.viceCaptainId = undefined;
