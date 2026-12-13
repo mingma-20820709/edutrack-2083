@@ -172,3 +172,78 @@ button:disabled, [aria-disabled="true"] { cursor: not-allowed; }
 @media (prefers-reduced-motion: reduce) {
   .mantine-Button-root, .mantine-ActionIcon-root, .mantine-Input-input { transition: none !important; }
 }
+
+
+/* Remaining shared widgets and browser-native elements */
+.mantine-Tooltip-tooltip {
+  color: #fff;
+  border: 1px solid rgba(255,255,255,.22);
+  border-radius: 9px;
+  background: rgba(34,43,91,.94);
+  box-shadow: 0 7px 18px rgba(24,34,78,.2);
+  backdrop-filter: blur(12px);
+}
+.mantine-Menu-item,
+.mantine-Combobox-option {
+  border-radius: 9px;
+  transition: color 130ms ease, background 130ms ease, transform 130ms ease;
+}
+.mantine-Menu-item:hover,
+.mantine-Combobox-option[data-combobox-selected],
+.mantine-Combobox-option:hover {
+  background: rgba(220,228,255,.68);
+}
+.mantine-Accordion-item {
+  overflow: hidden;
+  border: 1px solid var(--edu-glass-border);
+  border-radius: 14px;
+}
+.mantine-Accordion-control:hover { background: rgba(232,237,255,.38); }
+.mantine-Progress-root,
+.mantine-RingProgress-root {
+  filter: drop-shadow(0 2px 3px rgba(65,76,151,.1));
+}
+.mantine-Skeleton-root {
+  background: linear-gradient(105deg, rgba(210,218,242,.48), rgba(255,255,255,.72), rgba(210,218,242,.48));
+  background-size: 220% 100%;
+}
+.mantine-Pagination-control {
+  border-color: var(--edu-line);
+  border-radius: 10px;
+  background: rgba(255,255,255,.58);
+  box-shadow: 0 3px 8px rgba(56,70,132,.07), inset 1px 1px 1px rgba(255,255,255,.9);
+}
+.mantine-Pagination-control[data-active] {
+  color: white;
+  border-color: transparent;
+  background: linear-gradient(145deg, #6572e5, #4855c7);
+  box-shadow: 0 5px 12px rgba(65,76,151,.22), inset 1px 1px 1px rgba(255,255,255,.28);
+}
+.mantine-Checkbox-input,
+.mantine-Radio-radio,
+.mantine-Switch-track {
+  box-shadow: inset 1px 2px 4px rgba(65,76,151,.1);
+}
+.mantine-Checkbox-input:checked,
+.mantine-Radio-radio:checked {
+  box-shadow: 0 3px 8px rgba(65,76,151,.2), inset 1px 1px 1px rgba(255,255,255,.24);
+}
+.mantine-Avatar-root {
+  border: 1px solid rgba(255,255,255,.82);
+  box-shadow: 0 4px 10px rgba(56,70,132,.12), inset 1px 1px 1px rgba(255,255,255,.8);
+}
+.mantine-Indicator-indicator { box-shadow: 0 0 0 2px rgba(255,255,255,.9); }
+.mantine-Table-scrollContainer,
+.mantine-ScrollArea-viewport {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(97,111,178,.42) rgba(232,236,250,.55);
+}
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: rgba(232,236,250,.42); border-radius: 10px; }
+::-webkit-scrollbar-thumb {
+  border: 2px solid rgba(245,247,255,.72);
+  border-radius: 10px;
+  background: linear-gradient(180deg, rgba(133,145,211,.72), rgba(91,105,184,.72));
+}
+::-webkit-scrollbar-thumb:hover { background: rgba(76,91,168,.82); }
+hr { border: 0; border-top: 1px solid var(--edu-line); }
