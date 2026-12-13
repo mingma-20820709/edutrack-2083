@@ -110,11 +110,19 @@ export function StudentProfileModal({ studentId, onClose }: Props) {
       padding="lg"
       overlayProps={{ backgroundOpacity: 0.45, blur: 3 }}
       transitionProps={{ transition: 'slide-down', duration: 250 }}
-      styles={{ body: { maxHeight: '78vh', overflowY: 'auto' } }}
+      classNames={{ content: 'student-profile-modal', body: 'student-profile-modal__body' }}
+      styles={{
+        content: { display: 'flex', flexDirection: 'column', maxHeight: '90dvh', overflow: 'hidden' },
+        header: { flex: '0 0 auto', padding: '18px 22px', borderBottom: '1px solid var(--edu-border)' },
+        title: { color: 'var(--edu-text)', fontWeight: 700, letterSpacing: '-0.02em' },
+        body: { minHeight: 0, overflowY: 'auto', padding: '20px 22px 24px', overscrollBehavior: 'contain' },
+        close: { color: 'var(--edu-text)' },
+      }}
     >
       {loading && <Group justify="center" py="xl"><Loader /><Text c="dimmed">Loading student profile…</Text></Group>}
       {!loading && student && <>
-        <Group align="center" gap="md" mb="lg" wrap="nowrap">
+        <Card className="student-profile-hero" withBorder radius="lg" p="md" mb="lg">
+        <Group align="center" gap="md" wrap="nowrap">
           <Avatar src={student.profileImage} radius="xl" size={76} color="violet">
             {student.firstName[0]}{student.lastName[0]}
           </Avatar>
