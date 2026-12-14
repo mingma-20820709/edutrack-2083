@@ -15,6 +15,13 @@ import { ResponsesService } from './responses.service.js';
 export class ResponsesController {
   constructor(private readonly responses: ResponsesService) {}
 
+  @Get('assigned')
+  @Roles(UserRole.STUDENT)
+  @ApiOperation({ summary: 'List published classwork and homework assigned to the current student' })
+  assigned(@CurrentUser('userId') userId: string) {
+    return this.responses.assignedActivities(userId);
+  }
+
   @Post(':assignmentId/submit')
   @Roles(UserRole.STUDENT)
   @ApiOperation({ summary: 'Submit or resubmit answers to an assigned activity' })
