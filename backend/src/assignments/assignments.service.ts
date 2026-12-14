@@ -32,6 +32,12 @@ export class AssignmentsService {
 
   async create(kind: AssignmentKind, dto: CreateAssignmentDto, userId: string, role: UserRole) {
     await this.assertCanManageClassSubject(userId, role, dto.classId, dto.subjectId);
+    if (kind === AssignmentKind.HOMEWORK && !dto.dueAt) {
+      throw new BadRequestException('Homework requires a due date');
+    }
+    if (kind === AssignmentKind.CLASSWORK && !dto.sessionDate) {
+      throw new BadRequestException('Classwork requires a class session date');
+    }
     const [schoolClass, subject, topic] = await Promise.all([
       this.classModel.findById(dto.classId).lean(),
       this.subjectModel.findById(dto.subjectId).lean(),
@@ -56,7 +62,7 @@ export class AssignmentsService {
         { classIds: new Types.ObjectId(dto.classId) },
       ],
       ...(dto.topicId ? { topicId: new Types.ObjectId(dto.topicId) } : {}),
-    }).select('_id version marks').lean();
+    }).select('_id version marks questionText questionType questionLatex options media difficulty').lean();
     if (questions.length !== questionIds.length) {
       throw new BadRequestException('Every question must be published, belong to the selected subject/topic, and be available to this class');
     }
@@ -64,9 +70,9 @@ export class AssignmentsService {
     const students = await this.studentModel.find({
       currentClassId: new Types.ObjectId(dto.classId),
       status: StudentStatus.ACTIVE,
-      ...(dto.studentIds.length ? { _id: { $in: dto.studentIds.map((id) => new Types.ObjectId(id)) } } : {}),
+      ...((dto.studentIds ?? []).length ? { _id: { $in: dto.studentIds.map((id) => new Types.ObjectId(id)) } } : {}),
     }).select('_id').lean();
-    if (dto.studentIds.length && students.length !== questionUniqueCount(dto.studentIds)) {
+    if ((dto.studentIds ?? []).length && students.length !== questionUniqueCount(dto.studentIds)) {
       throw new BadRequestException('Every selected student must be active and belong to the selected class section');
     }
 
@@ -82,6 +88,12 @@ export class AssignmentsService {
         questionVersion: question.version,
         marks: question.marks,
         order,
+        questionText: question.questionText,
+        questionType: question.questionType,
+        questionLatex: question.questionLatex,
+        options: question.options,
+        media: question.media,
+        difficulty: question.difficulty,
       } as AssignmentQuestion;
     });
 
@@ -150,7 +162,6 @@ export class AssignmentsService {
       { path: 'classId', select: 'className section' },
       { path: 'subjectId', select: 'code name' },
       { path: 'topicId', select: 'title' },
-      { path: 'questions.questionId', select: 'questionText questionType questionLatex options difficulty marks version' },
     ]);
   }
 
