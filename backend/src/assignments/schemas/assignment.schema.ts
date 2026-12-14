@@ -1,6 +1,7 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
 import { Types } from 'mongoose';
 import type { HydratedDocument } from 'mongoose';
+import { skipSchoolTenant } from '../../schools/school-tenant.plugin.js';
 
 export type AssignmentDocument = HydratedDocument<Assignment>;
 
@@ -31,6 +32,7 @@ export class AssignmentQuestion {
   order: number;
 }
 export const AssignmentQuestionSchema = SchemaFactory.createForClass(AssignmentQuestion);
+skipSchoolTenant(AssignmentQuestionSchema);
 
 @Schema({ timestamps: true, collection: 'assignments' })
 export class Assignment {
