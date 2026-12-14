@@ -579,10 +579,11 @@ export function QuestionBankPage() {
                 label="Media type"
                 clearable
                 value={form.mediaType || null}
-                onChange={(v) => setForm({ ...form, mediaType: (v as 'image' | 'audio') || '' })}
+                onChange={(v) => setForm({ ...form, mediaType: (v as 'image' | 'audio' | 'video') || '' })}
                 data={[
                   { value: 'image', label: 'Image' },
                   { value: 'audio', label: 'Audio' },
+                  { value: 'video', label: 'Video' },
                 ]}
               />
             </Group>
