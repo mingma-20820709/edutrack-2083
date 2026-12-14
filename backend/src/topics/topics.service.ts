@@ -164,6 +164,36 @@ export class TopicsService {
 
     await this.validateParent(parentTopicId, subjectId, nodeType, id);
 
+    const hasChildren = await this.topicModel.exists({ parentTopicId: topic._id });
+    if (hasChildren && dto.subjectId && dto.subjectId !== String(topic.subjectId)) {
+      throw new BadRequestException(
+        'A curriculum node with children cannot be moved to another subject. Move its children first.',
+      );
+    }
+
+    if (hasChildren && dto.nodeType && dto.nodeType !== topic.nodeType) {
+      const allowedChildType =
+        dto.nodeType === TopicNodeType.CHAPTER
+          ? TopicNodeType.UNIT
+          : dto.nodeType === TopicNodeType.UNIT
+            ? TopicNodeType.TOPIC
+            : null;
+      if (!allowedChildType) {
+        throw new BadRequestException(
+          'A node with children cannot be changed to a type that cannot contain them',
+        );
+      }
+      const invalidChild = await this.topicModel.exists({
+        parentTopicId: topic._id,
+        nodeType: { $ne: allowedChildType },
+      });
+      if (invalidChild) {
+        throw new BadRequestException(
+          'The new node type is incompatible with one or more existing children',
+        );
+      }
+    }
+
     const title = dto.title?.trim() ?? topic.title;
     if (
       dto.title !== undefined ||
@@ -197,6 +227,15 @@ export class TopicsService {
     this.validateObjectId(id);
     const topic = await this.topicModel.findById(id);
     if (!topic) throw new NotFoundException('Topic not found');
+    const activeChild = await this.topicModel.exists({
+      parentTopicId: topic._id,
+      isActive: true,
+    });
+    if (activeChild) {
+      throw new ConflictException(
+        'Deactivate or move the child curriculum nodes before deactivating this node',
+      );
+    }
     topic.isActive = false;
     await topic.save();
     return { message: 'Topic deactivated', id: String(topic._id) };
