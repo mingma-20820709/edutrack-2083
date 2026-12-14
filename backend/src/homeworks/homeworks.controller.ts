@@ -5,7 +5,7 @@ import { RolesGuard } from '../auth/guards/roles.guard.js';
 import { Roles } from '../auth/decorators/roles.decorator.js';
 import { CurrentUser } from '../auth/decorators/current-user.decorator.js';
 import { ACADEMIC_STAFF_ROLES, UserRole } from '../users/schemas/user.schema.js';
-import { CreateAssignmentDto } from '../assignments/dto/create-assignment.dto.js';
+import { CreateHomeworkDto } from './dto/create-homework.dto.js';
 import { QueryAssignmentsDto } from '../assignments/dto/query-assignments.dto.js';
 import { UpdateAssignmentDto } from '../assignments/dto/update-assignment.dto.js';
 import { AssignmentKind } from '../assignments/schemas/assignment.schema.js';
@@ -20,8 +20,8 @@ export class HomeworksController {
   constructor(private readonly assignments: AssignmentsService) {}
 
   @Post()
-  @ApiOperation({ summary: 'Create a draft homework activity with an optional due date' })
-  create(@Body() dto: CreateAssignmentDto, @CurrentUser('userId') userId: string, @CurrentUser('role') role: UserRole) {
+  @ApiOperation({ summary: 'Create a draft homework activity with a required due date' })
+  create(@Body() dto: CreateHomeworkDto, @CurrentUser('userId') userId: string, @CurrentUser('role') role: UserRole) {
     return this.assignments.create(AssignmentKind.HOMEWORK, dto, userId, role);
   }
 
