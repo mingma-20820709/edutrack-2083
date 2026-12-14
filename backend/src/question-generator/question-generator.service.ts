@@ -88,9 +88,12 @@ export class QuestionGeneratorService {
   async findOne(id: string, userId: string, role: UserRole) {
     const set = await this.findSet(id);
     this.assertOwnerOrAcademic(set, userId, role);
-    return set.populate('subjectId', 'code name')
-      .populate('topicId', 'title nodeType')
-      .populate('classId', 'className section');
+    await set.populate([
+      { path: 'subjectId', select: 'code name' },
+      { path: 'topicId', select: 'title nodeType' },
+      { path: 'classId', select: 'className section' },
+    ]);
+    return set;
   }
 
   async replaceQuestion(setId: string, oldQuestionId: string, userId: string, role: UserRole) {
