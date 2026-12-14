@@ -1,6 +1,7 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
 import { Types } from 'mongoose';
 import type { HydratedDocument } from 'mongoose';
+import { skipSchoolTenant } from '../../schools/school-tenant.plugin.js';
 
 export type ResponseDocument = HydratedDocument<StudentResponse>;
 
@@ -28,6 +29,7 @@ export class StudentAnswer {
   mediaUrls: string[];
 }
 export const StudentAnswerSchema = SchemaFactory.createForClass(StudentAnswer);
+skipSchoolTenant(StudentAnswerSchema);
 
 @Schema({ _id: false })
 export class SubmissionAttempt {
