@@ -103,7 +103,15 @@ export class ResponsesService {
       studentId: student._id,
     }).populate('latestEvaluationId').lean();
     if (!response) return null;
-    return response;
+    const latestEvaluation = response.latestEvaluationId as unknown as { submissionAttempt?: number } | undefined;
+    return {
+      ...response,
+      evaluationStatus: latestEvaluation && latestEvaluation.submissionAttempt === response.attemptCount
+        ? 'evaluated'
+        : response.status === ResponseStatus.SUBMITTED || response.status === ResponseStatus.RETURNED
+          ? 'awaiting_evaluation'
+          : 'not_submitted',
+    };
   }
 
   async assignedActivities(userId: string) {
