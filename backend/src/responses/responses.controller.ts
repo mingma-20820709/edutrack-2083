@@ -39,6 +39,17 @@ export class ResponsesController {
     return this.responses.myResponse(id, userId);
   }
 
+  @Get(':assignmentId/summary')
+  @Roles(...ACADEMIC_STAFF_ROLES, UserRole.TEACHER)
+  @ApiOperation({ summary: 'Get assignment completion, missing work and evaluated-score summary' })
+  summary(
+    @Param('assignmentId') id: string,
+    @CurrentUser('userId') userId: string,
+    @CurrentUser('role') role: UserRole,
+  ) {
+    return this.responses.summaryForAssignment(id, userId, role);
+  }
+
   @Get(':assignmentId/submissions')
   @Roles(...ACADEMIC_STAFF_ROLES, UserRole.TEACHER)
   listForAssignment(
