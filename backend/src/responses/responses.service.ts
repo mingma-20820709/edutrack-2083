@@ -185,6 +185,54 @@ export class ResponsesService {
     });
   }
 
+  async summaryForAssignment(assignmentId: string, userId: string, role: UserRole) {
+    const roster = await this.listForAssignment(assignmentId, userId, role);
+    const summary = {
+      totalAssigned: roster.length,
+      submitted: 0,
+      evaluated: 0,
+      awaitingEvaluation: 0,
+      late: 0,
+      missing: 0,
+      pending: 0,
+      averageMarks: 0,
+      averagePercentage: 0,
+    };
+    let evaluatedMarks = 0;
+    let evaluatedTotal = 0;
+
+    for (const item of roster) {
+      if (item.submissionStatus === 'missing') {
+        summary.missing += 1;
+        continue;
+      }
+      if (item.submissionStatus === 'pending') {
+        summary.pending += 1;
+        continue;
+      }
+      summary.submitted += 1;
+      if (item.submissionStatus === 'submitted_late') summary.late += 1;
+      const response = item.response as unknown as {
+        latestEvaluationId?: { marksAwarded?: number; totalMarks?: number; submissionAttempt?: number };
+        attemptCount?: number;
+      } | null;
+      const evaluation = response?.latestEvaluationId;
+      if (evaluation && evaluation.submissionAttempt === response?.attemptCount) {
+        summary.evaluated += 1;
+        evaluatedMarks += evaluation.marksAwarded ?? 0;
+        evaluatedTotal += evaluation.totalMarks ?? 0;
+      } else {
+        summary.awaitingEvaluation += 1;
+      }
+    }
+
+    summary.averageMarks = summary.evaluated ? Number((evaluatedMarks / summary.evaluated).toFixed(2)) : 0;
+    summary.averagePercentage = evaluatedTotal
+      ? Number((evaluatedMarks / evaluatedTotal * 100).toFixed(2))
+      : 0;
+    return summary;
+  }
+
   async listForAssignment(assignmentId: string, userId: string, role: UserRole) {
     const assignment = await this.assignmentsService.findAssignment(assignmentId);
     await this.assignmentsService.assertCanManageClassSubject(
