@@ -1,6 +1,5 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
 import { Types } from 'mongoose';
-import { skipSchoolTenant } from '../../schools/school-tenant.plugin.js';
 @Schema({ timestamps: true, collection: 'handwritingobservations' })
 export class HandwritingObservation {
   @Prop({ type: Types.ObjectId, ref: 'Student', required: true }) studentId: Types.ObjectId;
@@ -13,5 +12,4 @@ export class HandwritingObservation {
   @Prop({ trim: true, maxlength: 1000 }) practiceSuggestion?: string;
 }
 export const HandwritingObservationSchema = SchemaFactory.createForClass(HandwritingObservation);
-skipSchoolTenant(HandwritingObservationSchema);
 HandwritingObservationSchema.index({ studentId: 1, observedAt: -1 });
