@@ -1,6 +1,7 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
 import { Types } from 'mongoose';
 import type { HydratedDocument } from 'mongoose';
+import { skipSchoolTenant } from '../../schools/school-tenant.plugin.js';
 
 export type EvaluationDocument = HydratedDocument<Evaluation>;
 
@@ -22,6 +23,7 @@ export class QuestionEvaluation {
   strengths: string[];
 }
 export const QuestionEvaluationSchema = SchemaFactory.createForClass(QuestionEvaluation);
+skipSchoolTenant(QuestionEvaluationSchema);
 
 @Schema({ timestamps: true, collection: 'evaluations' })
 export class Evaluation {
