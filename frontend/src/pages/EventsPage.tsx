@@ -179,15 +179,29 @@ const blankRound: RoundForm = {
   questionCategories: [],
 };
 
+
+const pretty = (value: string) =>
+  value.replaceAll('_', ' ').replace(/\b\w/g, (letter) => letter.toUpperCase());
+
 const roundFormatOptions = 'standard_qa,direct_answer,mcq,written,true_false,fill_blank,one_word,matching,multiple_select,odd_one_out,complete_statement,question_chain,buzzer,early_buzzer,rapid_fire,fastest_finger,lightning,knockout_buzzer,head_to_head,sudden_death,continuous_buzzer,pass,bounce_back,steal,team_discussion,captain_only,individual_representative,relay,challenge_answer,team_consensus,picture,map,audio,video,logo,silhouette,zoom_in,picture_connect,quote_completion,video_observation,what_happens_next,spot_difference,emoji_symbol,connect,mystery_person,mystery_place,who_am_i,riddle,pattern,number_puzzle,logical_reasoning,sequence,code_breaking,anagram,word_association,missing_link,category_choice,subject_specialist,general_knowledge,current_affairs,geography,history,science,mathematics,technology,sports,literature_language,culture_heritage,local_knowledge,wager,double_or_nothing,jackpot,mystery_points,auction,power_up,lifeline,risk_reward,closest_answer,ranking,confidence,audience_poll,ask_audience,audience_challenge,team_vs_audience,live_online,qr_code,multiplayer,jeopardy_style,survey_top_answers,millionaire_ladder,treasure_hunt,escape_room,question_grid,progressive_clue,reverse_quiz,peer_question,practical_experiment,debate_defend,memory'
   .split(',')
   .map((value) => ({ value, label: pretty(value) }));
+
 const questionFormatOptions = ['mixed', 'mcq', 'single_choice', 'true_false', 'fill_blank', 'short_answer', 'written', 'matching', 'multiple_select', 'numerical', 'image', 'audio', 'video', 'puzzle']
   .map((value) => ({ value, label: pretty(value) }));
+
 const answerModeOptions = ['direct', 'direct_answer', 'mcq_selection', 'oral_direct', 'written', 'buzzer', 'early_buzzer', 'written_submission', 'simultaneous', 'rapid_fire', 'relay', 'captain_only', 'team_consensus', 'audience_vote']
   .map((value) => ({ value, label: pretty(value) }));
+
 const teamMechanicOptions = ['pass', 'bounce_back', 'steal', 'challenge', 'wager', 'double_or_nothing', 'lifeline', 'power_up', 'auction', 'confidence']
   .map((value) => ({ value, label: pretty(value) }));
+
+function eventTypeFor(scope: string, participationMode: string): string {
+  if (participationMode === 'house') return 'house';
+  if (participationMode === 'group') return 'group';
+  if (scope === 'period' || scope === 'subject' || scope === 'class') return 'classroom';
+  return 'school';
+}
 
 const blank: EventForm = {
   name: '',
@@ -213,10 +227,9 @@ const blank: EventForm = {
   configureGroupsLater: false,
   classIds: [],
   subjectIds: [],
-  levelRange: '4-10',
+  levelRange: '',
 };
 
-function pretty(value: string) { return value.replaceAll('_', ' ').replace(/\b\w/g, (letter) => letter.toUpperCase()); }
 
 function errorMessage(error: unknown) {
   if (!axios.isAxiosError(error)) return 'Something went wrong.';

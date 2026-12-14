@@ -216,7 +216,7 @@ export interface QuestionForm {
   negativeMarks: number;
   timeLimitSeconds: number | '';
   mediaUrl: string;
-  mediaType: 'image' | 'audio' | '';
+  mediaType: 'image' | 'audio' | 'video' | '';
   visibility: QuestionVisibility;
 }
 
