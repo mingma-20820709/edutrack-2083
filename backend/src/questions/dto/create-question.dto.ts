@@ -54,6 +54,12 @@ export class QuestionMediaDto {
 }
 
 export class CreateQuestionDto {
+  @ApiPropertyOptional({ example: 'MATH-ALG-001' })
+  @IsOptional()
+  @IsString()
+  @MaxLength(40)
+  questionCode?: string;
+
   @ApiProperty()
   @IsMongoId()
   subjectId: string;
