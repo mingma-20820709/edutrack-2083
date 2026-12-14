@@ -35,6 +35,7 @@ export class CreateAssignmentDto {
   academicYearId: string;
 
   @ApiProperty({ type: [String], description: 'Leave empty to assign to every active student in the class' })
+  @IsOptional()
   @IsArray()
   @ArrayMaxSize(200)
   @ArrayUnique()
