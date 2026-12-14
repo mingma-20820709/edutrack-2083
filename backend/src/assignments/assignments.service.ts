@@ -14,6 +14,7 @@ import { Teacher } from '../teachers/schemas/teacher.schema.js';
 import { TeacherAssignment } from '../teacher-assignments/schemas/teacher-assignment.schema.js';
 import { CreateAssignmentDto } from './dto/create-assignment.dto.js';
 import { QueryAssignmentsDto } from './dto/query-assignments.dto.js';
+import { UpdateAssignmentDto } from './dto/update-assignment.dto.js';
 import {
   Assignment, AssignmentKind, AssignmentQuestion, AssignmentStatus,
 } from './schemas/assignment.schema.js';
@@ -174,6 +175,37 @@ export class AssignmentsService {
       { path: 'subjectId', select: 'code name' },
       { path: 'topicId', select: 'title' },
     ]);
+  }
+
+  async update(id: string, dto: UpdateAssignmentDto, userId: string, role: UserRole) {
+    const assignment = await this.findAssignment(id);
+    await this.assertCanManageClassSubject(
+      userId, role, String(assignment.classId), String(assignment.subjectId), String(assignment.academicYearId),
+    );
+    if (assignment.status !== AssignmentStatus.DRAFT) {
+      throw new BadRequestException('Only draft activities can be edited');
+    }
+
+    const assignedAt = dto.assignedAt ? new Date(dto.assignedAt) : assignment.assignedAt;
+    const dueAt = dto.dueAt ? new Date(dto.dueAt) : assignment.dueAt;
+    if (dueAt && dueAt < assignedAt) {
+      throw new BadRequestException('Due date cannot be earlier than the assigned date');
+    }
+    if (assignment.kind === AssignmentKind.HOMEWORK && !dueAt) {
+      throw new BadRequestException('Homework requires a due date');
+    }
+    if (assignment.kind === AssignmentKind.CLASSWORK && !(dto.sessionDate || assignment.sessionDate)) {
+      throw new BadRequestException('Classwork requires a class session date');
+    }
+
+    if (dto.title !== undefined) assignment.title = dto.title;
+    if (dto.instructions !== undefined) assignment.instructions = dto.instructions;
+    assignment.assignedAt = assignedAt;
+    if (dto.dueAt) assignment.dueAt = dueAt;
+    if (dto.sessionDate) assignment.sessionDate = new Date(dto.sessionDate);
+    if (dto.allowLateSubmission !== undefined) assignment.allowLateSubmission = dto.allowLateSubmission;
+    if (dto.maxAttempts !== undefined) assignment.maxAttempts = dto.maxAttempts;
+    return assignment.save();
   }
 
   async publish(id: string, userId: string, role: UserRole) {
