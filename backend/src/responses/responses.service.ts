@@ -170,7 +170,7 @@ export class ResponsesService {
       const isOverdue = Boolean(assignment.dueAt && now > assignment.dueAt);
       const submissionStatus = response
         ? response.isLate ? 'submitted_late' : 'submitted'
-        : isOverdue ? 'missing' : 'pending';
+        : assignment.status === AssignmentStatus.CLOSED || isOverdue ? 'missing' : 'pending';
       return {
         ...assignment,
         questions: assignment.questions.map((question) => ({
@@ -254,7 +254,7 @@ export class ResponsesService {
       const isEvaluated = Boolean(latestEvaluation && latestEvaluation.submissionAttempt === response?.attemptCount);
       const submissionStatus = response
         ? isEvaluated ? 'evaluated' : response.isLate ? 'submitted_late' : 'submitted'
-        : assignment.dueAt && now > assignment.dueAt ? 'missing' : 'pending';
+        : assignment.status === AssignmentStatus.CLOSED || (assignment.dueAt && now > assignment.dueAt) ? 'missing' : 'pending';
       return { student, response: response ?? null, submissionStatus };
     });
   }
