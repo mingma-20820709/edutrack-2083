@@ -1,17 +1,8 @@
-
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
-import {
-  Schema as MongooseSchema,
-  Types,
-} from 'mongoose';
-
+import { Schema as MongooseSchema, Types } from 'mongoose';
 import type { HydratedDocument } from 'mongoose';
 
 export type QuestionDocument = HydratedDocument<Question>;
-
-// -------------------------------------
-// QUESTION TYPES
-// -------------------------------------
 
 export enum QuestionType {
   MCQ = 'mcq',
@@ -24,29 +15,17 @@ export enum QuestionType {
   PRACTICAL = 'practical',
 }
 
-// -------------------------------------
-// DIFFICULTY
-// -------------------------------------
-
 export enum QuestionDifficulty {
   EASY = 'easy',
   MEDIUM = 'medium',
   HARD = 'hard',
 }
 
-// -------------------------------------
-// QUESTION STATUS
-// -------------------------------------
-
 export enum QuestionStatus {
   DRAFT = 'draft',
   PUBLISHED = 'published',
   ARCHIVED = 'archived',
 }
-
-// -------------------------------------
-// QUESTION OPTION INTERFACE
-// -------------------------------------
 
 export interface QuestionOption {
   key: string;
@@ -55,10 +34,6 @@ export interface QuestionOption {
   imageUrl?: string;
 }
 
-// -------------------------------------
-// QUESTION MEDIA INTERFACE
-// -------------------------------------
-
 export interface QuestionMedia {
   type: 'image' | 'diagram';
   url: string;
@@ -66,218 +41,135 @@ export interface QuestionMedia {
   caption?: string;
 }
 
-// -------------------------------------
-// MAIN QUESTION SCHEMA
-// -------------------------------------
+@Schema({ _id: false })
+export class QuestionRevision {
+  @Prop({ required: true, min: 1 })
+  version: number;
 
-@Schema({
-  timestamps: true,
-  collection: 'questions',
-})
-export class Question {
-
-  // Unique optional question code
-  @Prop({
-    trim: true,
-    uppercase: true,
-  })
-  questionCode?: string;
-
-  // Question subject
-  @Prop({
-    type: Types.ObjectId,
-    ref: 'Subject',
-    required: true,
-  })
-  subjectId: Types.ObjectId;
-
-  // Related topic or chapter
-  @Prop({
-    type: Types.ObjectId,
-    ref: 'Topic',
-    required: true,
-  })
-  topicId: Types.ObjectId;
-
-  // Applicable classes.
-  // Empty array means no class-specific restriction.
-  @Prop({
-    type: [Types.ObjectId],
-    ref: 'SchoolClass',
-    default: [],
-  })
-  classIds: Types.ObjectId[];
-
-  // Question type
-  @Prop({
-    type: String,
-    enum: QuestionType,
-    required: true,
-  })
-  questionType: QuestionType;
-
-  // Main question text
-  @Prop({
-    required: true,
-    trim: true,
-  })
+  @Prop({ required: true })
   questionText: string;
 
-  // Mathematical LaTeX expression
+  @Prop({ type: String, enum: QuestionType, required: true })
+  questionType: QuestionType;
+
   @Prop()
   questionLatex?: string;
 
-  // Options for MCQ questions
+  @Prop({ type: [Object], default: [] })
+  options: QuestionOption[];
+
+  @Prop({ type: MongooseSchema.Types.Mixed })
+  answerKey?: Record<string, unknown>;
+
+  @Prop()
+  explanation?: string;
+
+  @Prop({ type: MongooseSchema.Types.Mixed })
+  markingRubric?: Record<string, unknown>;
+
+  @Prop({ required: true, type: Types.ObjectId, ref: 'User' })
+  editedBy: Types.ObjectId;
+
+  @Prop({ required: true })
+  editedAt: Date;
+
+  @Prop({ trim: true, maxlength: 300 })
+  changeNote?: string;
+}
+export const QuestionRevisionSchema = SchemaFactory.createForClass(QuestionRevision);
+
+@Schema({ timestamps: true, collection: 'questions' })
+export class Question {
+  @Prop({ trim: true, uppercase: true, maxlength: 40 })
+  questionCode?: string;
+
+  @Prop({ type: Types.ObjectId, ref: 'Subject', required: true })
+  subjectId: Types.ObjectId;
+
+  @Prop({ type: Types.ObjectId, ref: 'Topic', required: true })
+  topicId: Types.ObjectId;
+
+  @Prop({ type: [Types.ObjectId], ref: 'SchoolClass', default: [] })
+  classIds: Types.ObjectId[];
+
+  @Prop({ type: String, enum: QuestionType, required: true })
+  questionType: QuestionType;
+
+  @Prop({ required: true, trim: true, maxlength: 5000 })
+  questionText: string;
+
+  @Prop({ trim: true, maxlength: 5000 })
+  questionLatex?: string;
+
   @Prop({
-    type: [
-      {
-        key: { type: String, required: true },
-        text: { type: String, required: true },
-        latex: { type: String },
-        imageUrl: { type: String },
-      },
-    ],
+    type: [{
+      key: { type: String, required: true, trim: true },
+      text: { type: String, required: true, trim: true },
+      latex: { type: String },
+      imageUrl: { type: String },
+    }],
     default: [],
   })
   options: QuestionOption[];
 
-  // Question images and diagrams
-  @Prop({
-    type: [
-      {
-        type: {
-          type: String,
-          enum: ['image', 'diagram'],
-          required: true,
-        },
-        url: { type: String, required: true },
-        altText: { type: String },
-        caption: { type: String },
-      },
-    ],
-    default: [],
-  })
+  @Prop({ type: [Object], default: [] })
   media: QuestionMedia[];
 
-  // Correct answer.
-  // Hidden by default to prevent accidental exposure to students.
-  @Prop({
-    type: MongooseSchema.Types.Mixed,
-    select: false,
-  })
+  @Prop({ type: MongooseSchema.Types.Mixed, select: false })
   answerKey?: Record<string, unknown>;
 
-  // Explanation of the correct answer.
-  @Prop({
-    type: String,
-    select: false,
-  })
+  @Prop({ type: String, select: false, maxlength: 5000 })
   explanation?: string;
 
-  // Evaluation rubric for subjective questions.
-  @Prop({
-    type: MongooseSchema.Types.Mixed,
-    select: false,
-  })
+  @Prop({ type: MongooseSchema.Types.Mixed, select: false })
   markingRubric?: Record<string, unknown>;
 
-  // Difficulty level
-  @Prop({
-    type: String,
-    enum: QuestionDifficulty,
-    default: QuestionDifficulty.MEDIUM,
-  })
+  @Prop({ type: String, enum: QuestionDifficulty, default: QuestionDifficulty.MEDIUM })
   difficulty: QuestionDifficulty;
 
-  // Maximum marks
-  @Prop({
-    required: true,
-    min: 0.1,
-    default: 1,
-  })
+  @Prop({ required: true, min: 0.1, max: 1000, default: 1 })
   marks: number;
 
-  // Optional negative marks
-  @Prop({
-    min: 0,
-    default: 0,
-  })
+  @Prop({ min: 0, max: 1000, default: 0 })
   negativeMarks: number;
 
-  // Search tags
-  @Prop({
-    type: [String],
-    default: [],
-  })
+  @Prop({ type: [String], default: [] })
   tags: string[];
 
-  // Estimated completion time in minutes
-  @Prop({
-    min: 1,
-  })
+  @Prop({ min: 1, max: 600 })
   estimatedMinutes?: number;
 
-  // Question status
-  @Prop({
-    type: String,
-    enum: QuestionStatus,
-    default: QuestionStatus.DRAFT,
-  })
+  @Prop({ type: String, enum: QuestionStatus, default: QuestionStatus.DRAFT })
   status: QuestionStatus;
 
-  // Allow automatic question generation
-  @Prop({
-    default: true,
-  })
+  @Prop({ default: true })
   isRandomizable: boolean;
 
-  // Question version
-  @Prop({
-    default: 1,
-    min: 1,
-  })
+  @Prop({ default: 1, min: 1 })
   version: number;
 
-  // Question creator
-  @Prop({
-    type: Types.ObjectId,
-    ref: 'User',
-    required: true,
-  })
+  @Prop({ type: [QuestionRevisionSchema], default: [], select: false })
+  revisions: QuestionRevision[];
+
+  @Prop({ required: true, type: Types.ObjectId, ref: 'User' })
   createdBy: Types.ObjectId;
 
-  // Last editor
-  @Prop({
-    type: Types.ObjectId,
-    ref: 'User',
-  })
+  @Prop({ type: Types.ObjectId, ref: 'User' })
   updatedBy?: Types.ObjectId;
+
+  @Prop({ type: Types.ObjectId, ref: 'User' })
+  publishedBy?: Types.ObjectId;
+
+  @Prop()
+  publishedAt?: Date;
 }
 
-// -------------------------------------
-// CREATE MONGOOSE SCHEMA
-// -------------------------------------
-
-export const QuestionSchema =
-  SchemaFactory.createForClass(Question);
-
-// -------------------------------------
-// DATABASE INDEXES
-// -------------------------------------
-
-QuestionSchema.index({
-  subjectId: 1,
-  topicId: 1,
-  difficulty: 1,
-  status: 1,
-});
-
-QuestionSchema.index({
-  classIds: 1,
-  subjectId: 1,
-  difficulty: 1,
-});
-
-QuestionSchema.index({
-  tags: 1,
-});
+export const QuestionSchema = SchemaFactory.createForClass(Question);
+QuestionSchema.index({ subjectId: 1, topicId: 1, difficulty: 1, status: 1 });
+QuestionSchema.index({ classIds: 1, subjectId: 1, difficulty: 1 });
+QuestionSchema.index({ tags: 1 });
+QuestionSchema.index({ createdBy: 1, status: 1, updatedAt: -1 });
+QuestionSchema.index(
+  { questionCode: 1 },
+  { unique: true, partialFilterExpression: { questionCode: { $type: 'string' } } },
+);
