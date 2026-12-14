@@ -34,7 +34,7 @@ export type QuizDeliveryMode = (typeof QUIZ_DELIVERY_MODES)[number];
 
 @Schema({ _id: false })
 export class QuizQuestionItem {
-  @Prop({ required: true, type: Types.ObjectId, ref: 'Question' })
+  @Prop({ required: true, type: Types.ObjectId, ref: 'QuizBankQuestion' })
   questionId: Types.ObjectId;
 
   @Prop({ required: true, min: 1 })
