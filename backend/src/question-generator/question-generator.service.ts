@@ -202,6 +202,10 @@ export class QuestionGeneratorService {
       { path: 'topicId', select: 'title nodeType' },
       { path: 'classId', select: 'className section' },
       { path: 'studentId', select: 'firstName middleName lastName admissionNumber' },
+      {
+        path: 'questions.questionId',
+        select: 'questionText questionType questionLatex options difficulty marks version +answerKey +explanation +markingRubric',
+      },
     ]);
     return set;
   }
