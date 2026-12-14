@@ -1,5 +1,6 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
 import { Types } from 'mongoose';
+import { QuestionType, QuestionDifficulty } from '../../questions/schemas/question.schema.js';
 import type { HydratedDocument } from 'mongoose';
 import { skipSchoolTenant } from '../../schools/school-tenant.plugin.js';
 
@@ -30,6 +31,24 @@ export class AssignmentQuestion {
 
   @Prop({ required: true, min: 0 })
   order: number;
+
+  @Prop({ required: true, maxlength: 5000 })
+  questionText: string;
+
+  @Prop({ type: String, enum: QuestionType, required: true })
+  questionType: QuestionType;
+
+  @Prop({ maxlength: 5000 })
+  questionLatex?: string;
+
+  @Prop({ type: [Object], default: [] })
+  options: Array<{ key: string; text: string; latex?: string; imageUrl?: string }>;
+
+  @Prop({ type: [Object], default: [] })
+  media: Array<{ type: 'image' | 'diagram'; url: string; altText?: string; caption?: string }>;
+
+  @Prop({ type: String, enum: QuestionDifficulty })
+  difficulty?: QuestionDifficulty;
 }
 export const AssignmentQuestionSchema = SchemaFactory.createForClass(AssignmentQuestion);
 skipSchoolTenant(AssignmentQuestionSchema);
