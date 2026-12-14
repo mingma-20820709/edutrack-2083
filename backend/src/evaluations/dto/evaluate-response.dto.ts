@@ -10,12 +10,13 @@ export class QuestionEvaluationDto {
   @IsMongoId()
   questionId: string;
 
-  @ApiProperty({ minimum: 0 })
+  @ApiPropertyOptional({ minimum: 0, description: 'Optional for multiple-choice and true/false questions; those can be auto-marked' })
+  @IsOptional()
   @Type(() => Number)
   @IsNumber()
   @Min(0)
   @Max(1000)
-  marksAwarded: number;
+  marksAwarded?: number;
 
   @ApiPropertyOptional()
   @IsOptional()
