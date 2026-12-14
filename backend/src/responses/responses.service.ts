@@ -5,6 +5,7 @@ import { InjectModel } from '@nestjs/mongoose';
 import { Model, Types } from 'mongoose';
 import { Student, StudentStatus } from '../students/schemas/student.schema.js';
 import { Assignment, AssignmentStatus } from '../assignments/schemas/assignment.schema.js';
+import { QuestionType } from '../questions/schemas/question.schema.js';
 import { AssignmentsService } from '../assignments/assignments.service.js';
 import { UserRole } from '../users/schemas/user.schema.js';
 import { SubmitResponseDto } from './dto/submit-response.dto.js';
@@ -52,6 +53,33 @@ export class ResponsesService {
     }
     if (allowedQuestionIds.size !== answerIds.length) {
       throw new BadRequestException('Submit an answer for every question in the assignment');
+    }
+
+    const assignmentQuestionById = new Map(
+      assignment.questions.map((question) => [String(question.questionId), question]),
+    );
+    for (const answer of dto.answers) {
+      const question = assignmentQuestionById.get(answer.questionId)!;
+      const selectedKeys = answer.selectedOptionKeys ?? [];
+      if (question.questionType === QuestionType.MCQ) {
+        const validKeys = new Set(question.options.map((option) => option.key.toUpperCase()));
+        if (!selectedKeys.length || selectedKeys.some((key) => !validKeys.has(key.toUpperCase()))) {
+          throw new BadRequestException('Select one or more valid options for every multiple-choice question');
+        }
+      } else if (question.questionType === QuestionType.TRUE_FALSE) {
+        const value = answer.answerText?.trim().toLowerCase();
+        const selectedValue = selectedKeys[0]?.toLowerCase();
+        if (!['true', 'false'].includes(value ?? '') && !['true', 'false'].includes(selectedValue ?? '')) {
+          throw new BadRequestException('Provide true or false for every true/false question');
+        }
+      } else if (
+        !answer.answerText?.trim() &&
+        !answer.answerLatex?.trim() &&
+        !selectedKeys.length &&
+        !(answer.mediaUrls?.length)
+      ) {
+        throw new BadRequestException('Provide an answer or attachment for every question');
+      }
     }
 
     let response = await this.responseModel.findOne({
