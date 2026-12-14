@@ -7,6 +7,7 @@ import { CurrentUser } from '../auth/decorators/current-user.decorator.js';
 import { ACADEMIC_STAFF_ROLES, UserRole } from '../users/schemas/user.schema.js';
 import { CreateAssignmentDto } from './dto/create-assignment.dto.js';
 import { QueryAssignmentsDto } from './dto/query-assignments.dto.js';
+import { UpdateAssignmentDto } from './dto/update-assignment.dto.js';
 import { AssignmentKind } from './schemas/assignment.schema.js';
 import { AssignmentsService } from './assignments.service.js';
 
@@ -40,6 +41,12 @@ export class AssignmentsController {
   @Get(':id')
   findOne(@Param('id') id: string, @CurrentUser('userId') userId: string, @CurrentUser('role') role: UserRole) {
     return this.assignments.findOne(id, userId, role);
+  }
+
+  @Patch(':id')
+  @ApiOperation({ summary: 'Edit a draft assignment before publishing' })
+  update(@Param('id') id: string, @Body() dto: UpdateAssignmentDto, @CurrentUser('userId') userId: string, @CurrentUser('role') role: UserRole) {
+    return this.assignments.update(id, dto, userId, role);
   }
 
   @Patch(':id/publish')
