@@ -18,7 +18,7 @@ import {
 @Injectable()
 export class QuizService {
   constructor(
-    @InjectModel(Question.name)
+    @InjectModel('QuizBankQuestion')
     private readonly questionModel: Model<Question>,
   ) {}
 
