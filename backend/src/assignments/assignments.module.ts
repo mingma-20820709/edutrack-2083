@@ -1,6 +1,7 @@
 import { Module } from '@nestjs/common';
 import { MongooseModule } from '@nestjs/mongoose';
 import { SchoolClass, SchoolClassSchema } from '../classes/schemas/class.schema.js';
+import { AcademicYear, AcademicYearSchema } from '../academic-years/schemas/academic-year.schema.js';
 import { Subject, SubjectSchema } from '../subjects/schemas/subject.schema.js';
 import { Topic, TopicSchema } from '../topics/schemas/topic.schema.js';
 import { Question, QuestionSchema } from '../questions/schemas/question.schema.js';
@@ -16,6 +17,7 @@ import { AssignmentsService } from './assignments.service.js';
     MongooseModule.forFeature([
       { name: Assignment.name, schema: AssignmentSchema },
       { name: SchoolClass.name, schema: SchoolClassSchema },
+      { name: AcademicYear.name, schema: AcademicYearSchema },
       { name: Subject.name, schema: SubjectSchema },
       { name: Topic.name, schema: TopicSchema },
       { name: Question.name, schema: QuestionSchema },
