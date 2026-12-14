@@ -10,7 +10,7 @@ describe('HomeworksController', () => {
       controllers: [HomeworksController],
       providers: [{
         provide: AssignmentsService,
-        useValue: { create: vi.fn(), findAll: vi.fn(), publish: vi.fn(), close: vi.fn() },
+        useValue: { create: vi.fn(), findAll: vi.fn(), update: vi.fn(), publish: vi.fn(), close: vi.fn() },
       }],
     }).compile();
 
