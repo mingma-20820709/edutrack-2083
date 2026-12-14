@@ -181,7 +181,7 @@ export interface Question {
   negativeMarks?: number;
   timeLimitSeconds?: number;
   mediaUrl?: string;
-  mediaType?: 'image' | 'audio';
+  mediaType?: 'image' | 'audio' | 'video';
   visibility?: QuestionVisibility;
   eventId?: string;
   isApproved: boolean;
@@ -212,7 +212,7 @@ export interface QuestionForm {
   negativeMarks: number;
   timeLimitSeconds: number | '';
   mediaUrl: string;
-  mediaType: 'image' | 'audio' | '';
+  mediaType: 'image' | 'audio' | 'video' | '';
   visibility: QuestionVisibility;
 }
 
@@ -233,7 +233,7 @@ export interface QuizQuestionSnapshot {
   correctAnswer?: string;
   explanation?: string;
   mediaUrl?: string;
-  mediaType?: 'image' | 'audio';
+  mediaType?: 'image' | 'audio' | 'video';
   subject?: string;
   difficulty?: string;
 }
