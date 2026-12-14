@@ -24,6 +24,11 @@ export class QueryAssignmentsDto {
   @IsMongoId()
   subjectId?: string;
 
+  @ApiPropertyOptional()
+  @IsOptional()
+  @IsMongoId()
+  academicYearId?: string;
+
   @ApiPropertyOptional({ minimum: 1, default: 1 })
   @IsOptional()
   @Type(() => Number)
