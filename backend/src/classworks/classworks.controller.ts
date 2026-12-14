@@ -7,6 +7,7 @@ import { CurrentUser } from '../auth/decorators/current-user.decorator.js';
 import { ACADEMIC_STAFF_ROLES, UserRole } from '../users/schemas/user.schema.js';
 import { CreateAssignmentDto } from '../assignments/dto/create-assignment.dto.js';
 import { QueryAssignmentsDto } from '../assignments/dto/query-assignments.dto.js';
+import { UpdateAssignmentDto } from '../assignments/dto/update-assignment.dto.js';
 import { AssignmentKind } from '../assignments/schemas/assignment.schema.js';
 import { AssignmentsService } from '../assignments/assignments.service.js';
 
@@ -27,6 +28,12 @@ export class ClassworksController {
   @Get()
   findAll(@Query() query: QueryAssignmentsDto, @CurrentUser('userId') userId: string, @CurrentUser('role') role: UserRole) {
     return this.assignments.findAll({ ...query, kind: AssignmentKind.CLASSWORK }, userId, role);
+  }
+
+  @Patch(':id')
+  @ApiOperation({ summary: 'Edit a draft activity before publishing' })
+  update(@Param('id') id: string, @Body() dto: UpdateAssignmentDto, @CurrentUser('userId') userId: string, @CurrentUser('role') role: UserRole) {
+    return this.assignments.update(id, dto, userId, role);
   }
 
   @Patch(':id/close')
