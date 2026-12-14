@@ -151,7 +151,7 @@ export class ResponsesService {
   async listForAssignment(assignmentId: string, userId: string, role: UserRole) {
     const assignment = await this.assignmentsService.findAssignment(assignmentId);
     await this.assignmentsService.assertCanManageClassSubject(
-      userId, role, String(assignment.classId), String(assignment.subjectId),
+      userId, role, String(assignment.classId), String(assignment.subjectId), String(assignment.academicYearId),
     );
     const [students, responses] = await Promise.all([
       this.studentModel.find({
