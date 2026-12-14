@@ -35,7 +35,7 @@ export class QuizzesService {
   constructor(
     @InjectModel(Quiz.name) private readonly quizModel: Model<Quiz>,
     @InjectModel(QuizAttempt.name) private readonly attemptModel: Model<QuizAttempt>,
-    @InjectModel(Question.name) private readonly questionModel: Model<Question>,
+    @InjectModel('QuizBankQuestion') private readonly questionModel: Model<Question>,
     @InjectModel(Student.name) private readonly studentModel: Model<Student>,
     @InjectModel(ParentStudent.name) private readonly parentStudentModel: Model<ParentStudent>,
     @InjectModel(SchoolClass.name) private readonly classModel: Model<SchoolClass>,
