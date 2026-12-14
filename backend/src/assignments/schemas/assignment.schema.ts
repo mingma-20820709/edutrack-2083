@@ -49,6 +49,15 @@ export class AssignmentQuestion {
 
   @Prop({ type: String, enum: QuestionDifficulty })
   difficulty?: QuestionDifficulty;
+
+  @Prop({ type: Object, select: false })
+  answerKey?: Record<string, unknown>;
+
+  @Prop({ type: String, select: false, maxlength: 5000 })
+  explanation?: string;
+
+  @Prop({ type: Object, select: false })
+  markingRubric?: Record<string, unknown>;
 }
 export const AssignmentQuestionSchema = SchemaFactory.createForClass(AssignmentQuestion);
 skipSchoolTenant(AssignmentQuestionSchema);
