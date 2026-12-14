@@ -153,9 +153,22 @@ export class ResponsesService {
     await this.assignmentsService.assertCanManageClassSubject(
       userId, role, String(assignment.classId), String(assignment.subjectId),
     );
-    return this.responseModel.find({ assignmentId: new Types.ObjectId(assignmentId) })
-      .populate('studentId', 'admissionNumber firstName middleName lastName')
-      .populate('latestEvaluationId')
-      .sort({ submittedAt: -1 }).lean();
+    const [students, responses] = await Promise.all([
+      this.studentModel.find({
+        _id: { $in: assignment.studentIds },
+      }).select('admissionNumber firstName middleName lastName').lean(),
+      this.responseModel.find({ assignmentId: new Types.ObjectId(assignmentId) })
+        .populate('latestEvaluationId')
+        .sort({ submittedAt: -1 }).lean(),
+    ]);
+    const responseByStudent = new Map(responses.map((item) => [String(item.studentId), item]));
+    const now = new Date();
+    return students.map((student) => {
+      const response = responseByStudent.get(String(student._id));
+      const submissionStatus = response
+        ? response.isLate ? 'submitted_late' : 'submitted'
+        : assignment.dueAt && now > assignment.dueAt ? 'missing' : 'pending';
+      return { student, response: response ?? null, submissionStatus };
+    });
   }
 }
