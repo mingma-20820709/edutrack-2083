@@ -34,6 +34,12 @@ export class GeneratedQuestionSet {
   @Prop({ type: Types.ObjectId, ref: 'SchoolClass' })
   classId?: Types.ObjectId;
 
+  @Prop({ type: Types.ObjectId, ref: 'Student' })
+  studentId?: Types.ObjectId;
+
+  @Prop({ type: Types.ObjectId, index: true })
+  batchId?: Types.ObjectId;
+
   @Prop({ type: String, enum: QuestionType })
   questionType?: QuestionType;
 
@@ -59,3 +65,4 @@ export class GeneratedQuestionSet {
 export const GeneratedQuestionSetSchema = SchemaFactory.createForClass(GeneratedQuestionSet);
 GeneratedQuestionSetSchema.index({ subjectId: 1, status: 1, createdAt: -1 });
 GeneratedQuestionSetSchema.index({ createdBy: 1, createdAt: -1 });
+GeneratedQuestionSetSchema.index({ batchId: 1, studentId: 1 });
