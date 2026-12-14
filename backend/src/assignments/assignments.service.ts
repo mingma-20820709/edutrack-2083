@@ -2,7 +2,7 @@ import {
   BadRequestException, ForbiddenException, Injectable, NotFoundException,
 } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
-import { Model, Types } from 'mongoose';
+import { Model, Types, type QueryFilter } from 'mongoose';
 import { ACADEMIC_STAFF_ROLES, UserRole } from '../users/schemas/user.schema.js';
 import { SchoolClass } from '../classes/schemas/class.schema.js';
 import { AcademicYear, AcademicYearStatus } from '../academic-years/schemas/academic-year.schema.js';
@@ -129,7 +129,7 @@ export class AssignmentsService {
   }
 
   async findAll(query: QueryAssignmentsDto, userId: string, role: UserRole) {
-    const filter: Record<string, unknown> = {};
+    const filter: QueryFilter<Assignment> = {};
     if (query.kind) filter.kind = query.kind;
     if (query.status) filter.status = query.status;
     if (query.classId) filter.classId = new Types.ObjectId(query.classId);
