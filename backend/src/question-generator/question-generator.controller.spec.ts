@@ -12,6 +12,7 @@ describe('QuestionGeneratorController', () => {
         provide: QuestionGeneratorService,
         useValue: {
           generate: vi.fn(),
+          generateForStudents: vi.fn(),
           findOne: vi.fn(),
           replaceQuestion: vi.fn(),
           save: vi.fn(),
