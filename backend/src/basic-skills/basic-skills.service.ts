@@ -16,8 +16,14 @@ export class BasicSkillsService {
     return this.observationModel.create({ studentId: student._id, skillCode: dto.skillCode, level: dto.level, subjectId: dto.subjectId ? new Types.ObjectId(dto.subjectId) : undefined, topicId: dto.topicId ? new Types.ObjectId(dto.topicId) : undefined, observedAt: new Date(dto.observedAt), observedBy: new Types.ObjectId(userId), evidence: dto.evidence?.trim(), nextStep: dto.nextStep?.trim() });
   }
   async history(studentId: string, userId: string, role: UserRole, skillCode?: string) {
-    await this.authorizeStudent(studentId, userId, role);
-    return this.observationModel.find({ studentId: new Types.ObjectId(studentId), ...(skillCode ? { skillCode } : {}) }).populate('subjectId', 'code name').populate('topicId', 'title').populate('observedBy', 'displayName username').sort({ observedAt: -1, _id: -1 }).limit(200).lean();
+    const student = await this.authorizeStudent(studentId, userId, role);
+    const filter: Record<string, unknown> = { studentId: new Types.ObjectId(studentId), ...(skillCode ? { skillCode } : {}) };
+    if (role === UserRole.TEACHER && student.currentClassId) {
+      const teacher = await this.teacherModel.findOne({ userId: new Types.ObjectId(userId), isActive: true }).select('_id').lean();
+      const allocations = teacher ? await this.teacherAssignmentModel.find({ teacherId: teacher._id, classId: student.currentClassId, isActive: true }).select('subjectId').lean() : [];
+      filter.$or = [{ subjectId: { $in: allocations.map((item) => item.subjectId) } }, { subjectId: { $exists: false } }];
+    }
+    return this.observationModel.find(filter).populate('subjectId', 'code name').populate('topicId', 'title').populate('observedBy', 'displayName username').sort({ observedAt: -1, _id: -1 }).limit(200).lean();
   }
   private async authorizeStudent(studentId: string, userId: string, role: UserRole, subjectId?: string) {
     if (!Types.ObjectId.isValid(studentId)) throw new BadRequestException('Invalid student ID');
