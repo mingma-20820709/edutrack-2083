@@ -122,6 +122,13 @@ const eventTypes = [
   { value: 'inter_school', label: 'Inter-school' },
 ];
 
+function eventTypeFor(scope: string, participationMode: string): string {
+  if (participationMode === 'house') return 'house';
+  if (participationMode === 'group') return 'group';
+  if (scope === 'period' || scope === 'subject' || scope === 'class') return 'classroom';
+  return 'school';
+}
+
 const pretty = (value: string) => value.replaceAll('_', ' ').replace(/\b\w/g, (letter) => letter.toUpperCase());
 
 function errorMessage(error: unknown) {
