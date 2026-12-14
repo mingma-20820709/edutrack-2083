@@ -1,4 +1,4 @@
-import { Body, Controller, Get, Patch, Query, UseGuards } from '@nestjs/common';
+import { Body, Controller, Get, Param, Patch, Post, Query, UseGuards } from '@nestjs/common';
 import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard.js';
 import { RolesGuard } from '../auth/guards/roles.guard.js';
@@ -29,9 +29,9 @@ export class HomeworksController {
     return this.assignments.findAll({ ...query, kind: AssignmentKind.HOMEWORK }, userId, role);
   }
 
-  @Patch('publish')
+  @Patch(':id/publish')
   @ApiOperation({ summary: 'Publish a homework activity' })
-  publish(@Query('id') id: string, @CurrentUser('userId') userId: string, @CurrentUser('role') role: UserRole) {
+  publish(@Param('id') id: string, @CurrentUser('userId') userId: string, @CurrentUser('role') role: UserRole) {
     return this.assignments.publish(id, userId, role);
   }
 }
