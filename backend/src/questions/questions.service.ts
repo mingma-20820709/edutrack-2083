@@ -233,7 +233,12 @@ export class QuestionsService {
     this.validateObjectId(id);
     const question = await this.questionModel.findById(id).select('+answerKey');
     if (!question) throw new NotFoundException('Question not found');
-    this.validateQuestionShape(question.questionType, question.options, question.answerKey);
+    this.validateQuestionShape(question.questionType, question.options, question.answerKey, true);
+    await this.validateCurriculum(
+      String(question.subjectId),
+      String(question.topicId),
+      question.classIds.map(String),
+    );
     question.status = QuestionStatus.PUBLISHED;
     question.publishedBy = new Types.ObjectId(userId);
     question.publishedAt = new Date();
@@ -311,23 +316,40 @@ export class QuestionsService {
     type: QuestionType,
     options: Array<{ key: string; text: string }>,
     answerKey?: Record<string, unknown>,
+    requireComplete = false,
   ) {
     if (type === QuestionType.MCQ) {
-      if (options.length < 2) throw new BadRequestException('MCQ questions require at least two options');
+      if (options.length === 1 || (requireComplete && options.length < 2)) {
+        throw new BadRequestException('MCQ questions require at least two options');
+      }
       const keys = options.map((option) => option.key.trim().toUpperCase());
-      if (new Set(keys).size !== keys.length) throw new BadRequestException('MCQ option keys must be unique');
+      if (new Set(keys).size !== keys.length) {
+        throw new BadRequestException('MCQ option keys must be unique');
+      }
       const selected = answerKey?.optionKeys;
-      if (!Array.isArray(selected) || !selected.length || selected.some((key) => !keys.includes(String(key).toUpperCase()))) {
-        throw new BadRequestException('MCQ answerKey.optionKeys must identify one or more existing option keys');
+      if (selected !== undefined && (
+        !Array.isArray(selected) ||
+        !selected.length ||
+        selected.some((key) => !keys.includes(String(key).toUpperCase()))
+      )) {
+        throw new BadRequestException('MCQ answerKey.optionKeys must identify existing option keys');
+      }
+      if (requireComplete && (!Array.isArray(selected) || !selected.length)) {
+        throw new BadRequestException('Set at least one correct MCQ option before publishing');
       }
     }
-    if (type === QuestionType.TRUE_FALSE) {
-      const value = answerKey?.value;
+
+    if (type === QuestionType.TRUE_FALSE && answerKey) {
+      const value = answerKey.value;
       if (typeof value !== 'boolean' && value !== 'true' && value !== 'false') {
-        throw new BadRequestException('True/false questions require answerKey.value');
+        throw new BadRequestException('True/false answerKey.value must be true or false');
       }
+    }
+    if (type === QuestionType.TRUE_FALSE && requireComplete && !answerKey) {
+      throw new BadRequestException('Set the true/false answer before publishing');
     }
     if (
+      requireComplete &&
       type !== QuestionType.MCQ &&
       type !== QuestionType.TRUE_FALSE &&
       (!answerKey || Object.keys(answerKey).length === 0)
