@@ -216,6 +216,13 @@ const blank: EventForm = {
   levelRange: '4-10',
 };
 
+function eventTypeFor(scope: EventForm['scope'], participationMode: EventForm['participationMode']): string {
+  if (participationMode === 'house') return 'house';
+  if (participationMode === 'group') return 'group';
+  if (scope === 'period' || scope === 'subject' || scope === 'class') return 'classroom';
+  return 'school';
+}
+
 function pretty(value: string) { return value.replaceAll('_', ' ').replace(/\b\w/g, (letter) => letter.toUpperCase()); }
 
 function errorMessage(error: unknown) {
