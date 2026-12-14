@@ -117,7 +117,7 @@ export class ResponsesService {
     const assignments = await this.assignmentModel.find({
       classId: student.currentClassId,
       studentIds: student._id,
-      status: AssignmentStatus.PUBLISHED,
+      status: { $in: [AssignmentStatus.PUBLISHED, AssignmentStatus.CLOSED] },
       assignedAt: { $lte: now },
     }).populate('subjectId', 'code name')
       .populate('topicId', 'title')
@@ -143,7 +143,8 @@ export class ResponsesService {
         })),
         submissionStatus,
         response: response ?? null,
-        evaluationStatus: response?.latestEvaluationId ? 'evaluated' : response ? 'awaiting_evaluation' : 'not_submitted',
+        evaluationStatus: response?.latestEvaluationId && (response.latestEvaluationId as unknown as { submissionAttempt?: number }).submissionAttempt === response.attemptCount
+          ? 'evaluated' : response ? 'awaiting_evaluation' : 'not_submitted',
       };
     });
   }
@@ -165,8 +166,10 @@ export class ResponsesService {
     const now = new Date();
     return students.map((student) => {
       const response = responseByStudent.get(String(student._id));
+      const latestEvaluation = response?.latestEvaluationId as unknown as { submissionAttempt?: number } | undefined;
+      const isEvaluated = Boolean(latestEvaluation && latestEvaluation.submissionAttempt === response?.attemptCount);
       const submissionStatus = response
-        ? response.isLate ? 'submitted_late' : 'submitted'
+        ? isEvaluated ? 'evaluated' : response.isLate ? 'submitted_late' : 'submitted'
         : assignment.dueAt && now > assignment.dueAt ? 'missing' : 'pending';
       return { student, response: response ?? null, submissionStatus };
     });
