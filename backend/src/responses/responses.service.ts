@@ -20,6 +20,7 @@ export class ResponsesService {
   ) {}
 
   async submit(assignmentId: string, dto: SubmitResponseDto, userId: string) {
+    if (!Types.ObjectId.isValid(assignmentId)) throw new BadRequestException('Invalid assignment ID');
     const student = await this.studentModel.findOne({
       userId: new Types.ObjectId(userId),
       status: StudentStatus.ACTIVE,
@@ -48,6 +49,9 @@ export class ResponsesService {
     const answerIds = dto.answers.map((answer) => answer.questionId);
     if (answerIds.some((id) => !allowedQuestionIds.has(id))) {
       throw new BadRequestException('Answers may only be submitted for questions in this assignment');
+    }
+    if (allowedQuestionIds.size !== answerIds.length) {
+      throw new BadRequestException('Submit an answer for every question in the assignment');
     }
 
     let response = await this.responseModel.findOne({
@@ -91,6 +95,7 @@ export class ResponsesService {
   }
 
   async myResponse(assignmentId: string, userId: string) {
+    if (!Types.ObjectId.isValid(assignmentId)) throw new BadRequestException('Invalid assignment ID');
     const student = await this.studentModel.findOne({ userId: new Types.ObjectId(userId) }).select('_id').lean();
     if (!student) throw new ForbiddenException('Student profile not found');
     const response = await this.responseModel.findOne({
@@ -99,6 +104,48 @@ export class ResponsesService {
     }).populate('latestEvaluationId').lean();
     if (!response) return null;
     return response;
+  }
+
+  async assignedActivities(userId: string) {
+    const student = await this.studentModel.findOne({
+      userId: new Types.ObjectId(userId),
+      status: StudentStatus.ACTIVE,
+    }).select('_id currentClassId').lean();
+    if (!student) throw new ForbiddenException('An active student profile linked to this login is required');
+
+    const now = new Date();
+    const assignments = await this.assignmentModel.find({
+      classId: student.currentClassId,
+      studentIds: student._id,
+      status: AssignmentStatus.PUBLISHED,
+      assignedAt: { $lte: now },
+    }).populate('subjectId', 'code name')
+      .populate('topicId', 'title')
+      .sort({ assignedAt: -1 }).lean();
+
+    const responses = await this.responseModel.find({
+      studentId: student._id,
+      assignmentId: { $in: assignments.map((item) => item._id) },
+    }).populate('latestEvaluationId').lean();
+    const byAssignment = new Map(responses.map((item) => [String(item.assignmentId), item]));
+
+    return assignments.map((assignment) => {
+      const response = byAssignment.get(String(assignment._id));
+      const isOverdue = Boolean(assignment.dueAt && now > assignment.dueAt);
+      const submissionStatus = response
+        ? response.isLate ? 'submitted_late' : 'submitted'
+        : isOverdue ? 'missing' : 'pending';
+      return {
+        ...assignment,
+        questions: assignment.questions.map((question) => ({
+          ...question,
+          questionId: String(question.questionId),
+        })),
+        submissionStatus,
+        response: response ?? null,
+        evaluationStatus: response?.latestEvaluationId ? 'evaluated' : response ? 'awaiting_evaluation' : 'not_submitted',
+      };
+    });
   }
 
   async listForAssignment(assignmentId: string, userId: string, role: UserRole) {
