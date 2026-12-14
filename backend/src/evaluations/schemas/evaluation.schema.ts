@@ -21,6 +21,9 @@ export class QuestionEvaluation {
 
   @Prop({ type: [String], default: [] })
   strengths: string[];
+
+  @Prop({ default: false })
+  autoMarked: boolean;
 }
 export const QuestionEvaluationSchema = SchemaFactory.createForClass(QuestionEvaluation);
 skipSchoolTenant(QuestionEvaluationSchema);
