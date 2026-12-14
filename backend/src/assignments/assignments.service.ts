@@ -5,6 +5,7 @@ import { InjectModel } from '@nestjs/mongoose';
 import { Model, Types } from 'mongoose';
 import { ACADEMIC_STAFF_ROLES, UserRole } from '../users/schemas/user.schema.js';
 import { SchoolClass } from '../classes/schemas/class.schema.js';
+import { AcademicYear, AcademicYearStatus } from '../academic-years/schemas/academic-year.schema.js';
 import { Subject } from '../subjects/schemas/subject.schema.js';
 import { Topic } from '../topics/schemas/topic.schema.js';
 import { Question, QuestionStatus } from '../questions/schemas/question.schema.js';
@@ -22,6 +23,7 @@ export class AssignmentsService {
   constructor(
     @InjectModel(Assignment.name) private readonly assignmentModel: Model<Assignment>,
     @InjectModel(SchoolClass.name) private readonly classModel: Model<SchoolClass>,
+    @InjectModel(AcademicYear.name) private readonly academicYearModel: Model<AcademicYear>,
     @InjectModel(Subject.name) private readonly subjectModel: Model<Subject>,
     @InjectModel(Topic.name) private readonly topicModel: Model<Topic>,
     @InjectModel(Question.name) private readonly questionModel: Model<Question>,
@@ -38,13 +40,20 @@ export class AssignmentsService {
     if (kind === AssignmentKind.CLASSWORK && !dto.sessionDate) {
       throw new BadRequestException('Classwork requires a class session date');
     }
-    const [schoolClass, subject, topic] = await Promise.all([
+    const [schoolClass, subject, topic, academicYear] = await Promise.all([
       this.classModel.findById(dto.classId).lean(),
       this.subjectModel.findById(dto.subjectId).lean(),
       dto.topicId ? this.topicModel.findById(dto.topicId).lean() : Promise.resolve(null),
+      this.academicYearModel.findById(dto.academicYearId).lean(),
     ]);
     if (!schoolClass || !schoolClass.isActive) throw new BadRequestException('Select an active class section');
     if (!subject || !subject.isActive) throw new BadRequestException('Select an active subject');
+    if (!academicYear || academicYear.status === AcademicYearStatus.COMPLETED) {
+      throw new BadRequestException('Select an upcoming or active academic year');
+    }
+    if (schoolClass.academicYear !== academicYear.name) {
+      throw new BadRequestException('The academic year must match the selected class section');
+    }
     if (!subject.classIds.some((id) => String(id) === dto.classId)) {
       throw new BadRequestException('The selected subject is not allocated to this class section');
     }
