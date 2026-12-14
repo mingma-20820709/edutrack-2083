@@ -18,7 +18,7 @@ import { QuizzesService } from './quizzes.service.js';
 @Module({
   imports: [
     MongooseModule.forFeature([
-      { name: Question.name, schema: QuestionSchema },
+      { name: 'QuizBankQuestion', schema: QuestionSchema },
       { name: Quiz.name, schema: QuizSchema },
       { name: QuizAttempt.name, schema: QuizAttemptSchema },
       { name: Student.name, schema: StudentSchema },
