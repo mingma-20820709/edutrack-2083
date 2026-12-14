@@ -24,6 +24,7 @@ describe('QuestionGeneratorService', () => {
           provide: QuestionsService,
           useValue: { findAll: vi.fn() },
         },
+        { provide: getModelToken(Student.name), useValue: { find: vi.fn() } },
       ],
     }).compile();
 
