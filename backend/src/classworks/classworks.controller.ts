@@ -29,6 +29,12 @@ export class ClassworksController {
     return this.assignments.findAll({ ...query, kind: AssignmentKind.CLASSWORK }, userId, role);
   }
 
+  @Patch(':id/close')
+  @ApiOperation({ summary: 'Close this activity and stop further submissions' })
+  close(@Param('id') id: string, @CurrentUser('userId') userId: string, @CurrentUser('role') role: UserRole) {
+    return this.assignments.close(id, userId, role);
+  }
+
   @Patch(':id/publish')
   @ApiOperation({ summary: 'Publish a classwork activity' })
   publish(@Param('id') id: string, @CurrentUser('userId') userId: string, @CurrentUser('role') role: UserRole) {
