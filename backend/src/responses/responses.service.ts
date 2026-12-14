@@ -197,6 +197,8 @@ export class ResponsesService {
       pending: 0,
       averageMarks: 0,
       averagePercentage: 0,
+      completionRate: 0,
+      evaluationRate: 0,
     };
     let evaluatedMarks = 0;
     let evaluatedTotal = 0;
@@ -211,11 +213,11 @@ export class ResponsesService {
         continue;
       }
       summary.submitted += 1;
-      if (item.submissionStatus === 'submitted_late') summary.late += 1;
       const response = item.response as unknown as {
         latestEvaluationId?: { marksAwarded?: number; totalMarks?: number; submissionAttempt?: number };
         attemptCount?: number;
       } | null;
+      if (response?.isLate) summary.late += 1;
       const evaluation = response?.latestEvaluationId;
       if (evaluation && evaluation.submissionAttempt === response?.attemptCount) {
         summary.evaluated += 1;
@@ -229,6 +231,12 @@ export class ResponsesService {
     summary.averageMarks = summary.evaluated ? Number((evaluatedMarks / summary.evaluated).toFixed(2)) : 0;
     summary.averagePercentage = evaluatedTotal
       ? Number((evaluatedMarks / evaluatedTotal * 100).toFixed(2))
+      : 0;
+    summary.completionRate = summary.totalAssigned
+      ? Number((summary.submitted / summary.totalAssigned * 100).toFixed(2))
+      : 0;
+    summary.evaluationRate = summary.totalAssigned
+      ? Number((summary.evaluated / summary.totalAssigned * 100).toFixed(2))
       : 0;
     return summary;
   }
