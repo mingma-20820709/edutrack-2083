@@ -1,4 +1,4 @@
-import { Body, Controller, Get, Param, Patch, Post, Query, UseGuards } from '@nestjs/common';
+import { BadRequestException, Body, Controller, Get, Param, Patch, Post, Query, UseGuards } from '@nestjs/common';
 import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard.js';
 import { RolesGuard } from '../auth/guards/roles.guard.js';
@@ -27,7 +27,7 @@ export class AssignmentsController {
     @CurrentUser('role') role: UserRole,
   ) {
     if (!Object.values(AssignmentKind).includes(kind)) {
-      throw new Error('Query kind must be classwork or homework');
+      throw new BadRequestException('Query kind must be classwork or homework');
     }
     return this.assignments.create(kind, dto, userId, role);
   }
