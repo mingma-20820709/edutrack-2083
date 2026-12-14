@@ -17,10 +17,13 @@ async function bootstrap() {
 
   app.setGlobalPrefix('api');
 
+  const frontendUrl = config.get<string>('FRONTEND_URL');
+
   app.enableCors({
     origin: [
       'http://localhost:5173',
       'http://localhost:4173',
+      ...(frontendUrl ? [frontendUrl] : []),
     ],
     methods: [
       'GET',
@@ -63,7 +66,7 @@ async function bootstrap() {
 
   const port = config.get<number>('PORT', 3000);
 
-  await app.listen(port);
+  await app.listen(port, '0.0.0.0');
 
   console.log('-----------------------------------');
   console.log('       EDUTRACK BACKEND');
