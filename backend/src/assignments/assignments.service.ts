@@ -81,6 +81,7 @@ export class AssignmentsService {
       status: StudentStatus.ACTIVE,
       ...((dto.studentIds ?? []).length ? { _id: { $in: dto.studentIds.map((id) => new Types.ObjectId(id)) } } : {}),
     }).select('_id').lean();
+    if (!students.length) throw new BadRequestException('No active students are enrolled in the selected class section');
     if ((dto.studentIds ?? []).length && students.length !== questionUniqueCount(dto.studentIds)) {
       throw new BadRequestException('Every selected student must be active and belong to the selected class section');
     }
