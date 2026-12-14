@@ -3,6 +3,7 @@ import { useNavigate, useSearchParams } from 'react-router-dom';
 import axios from 'axios';
 import {
   Badge,
+  Divider,
   Button,
   Card,
   Checkbox,
@@ -44,6 +45,7 @@ import type {
   QuizParticipationMode,
   QuizProgrammeType,
   SchoolClass,
+  Student,
 } from '../../types';
 
 type TeacherSlot = {
@@ -61,7 +63,13 @@ type TeacherSlot = {
   endTime: string;
 };
 
-type EventItem = { _id: string; name: string; type: string; status: string };
+type EventItem = {
+  _id: string;
+  name: string;
+  type: string;
+  status: string;
+  rounds?: Array<{ name: string; format?: string; questionFormat?: string; answerMode?: string; questionCategoryMode?: string; questionCount?: number; timeLimitSeconds?: number }>;
+};
 type StaffUser = { _id: string; displayName?: string; username?: string; role: string };
 
 const programmeLabels: Record<QuizProgrammeType, string> = {
@@ -103,6 +111,16 @@ export function QuizzesPage() {
 
   const [opened, setOpened] = useState(false);
   const [saving, setSaving] = useState(false);
+  const [participantQuiz, setParticipantQuiz] = useState<Quiz | null>(null);
+  const [questionQuiz, setQuestionQuiz] = useState<Quiz | null>(null);
+  const [questionSelectionIds, setQuestionSelectionIds] = useState<string[]>([]);
+  const [participantStudentIds, setParticipantStudentIds] = useState<string[]>([]);
+  const [participantDayFilter, setParticipantDayFilter] = useState<string | null>(null);
+  const [participantPeriodFilter, setParticipantPeriodFilter] = useState<string | null>(null);
+  const [participantHouseIds, setParticipantHouseIds] = useState<string[]>([]);
+  const [participantGroupIds, setParticipantGroupIds] = useState<string[]>([]);
+  const [participantTeamName, setParticipantTeamName] = useState('');
+
 
   // Reference data for modal
   const [classes, setClasses] = useState<SchoolClass[]>([]);
@@ -110,21 +128,26 @@ export function QuizzesPage() {
   const [groups, setGroups] = useState<CompetitionGroup[]>([]);
   const [events, setEvents] = useState<EventItem[]>([]);
   const [bankQuestions, setBankQuestions] = useState<Question[]>([]);
+  const [students, setStudents] = useState<Student[]>([]);
   const [teacherSlots, setTeacherSlots] = useState<TeacherSlot[]>([]);
+  const [teacherAcademicYearName, setTeacherAcademicYearName] = useState('');
   const [staffUsers, setStaffUsers] = useState<StaffUser[]>([]);
 
   // Form state
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
   const [programmeType, setProgrammeType] = useState<QuizProgrammeType>(
-    initialEventId ? 'competition_event' : 'subject_classroom',
+    initialEventId ? 'competition_event' : user?.role === 'teacher' ? 'subject_classroom' : 'class_house',
   );
   const [participationMode, setParticipationMode] = useState<QuizParticipationMode>('individual');
+  const [quizPurpose, setQuizPurpose] = useState<'subject' | 'gk_growth'>('subject');
+  const [selectedStudentIds, setSelectedStudentIds] = useState<string[]>([]);
+  const [addQuestionsNow, setAddQuestionsNow] = useState(false);
   const [subject, setSubject] = useState('');
   const [classId, setClassId] = useState<string | null>(null);
   const [selectedSlotIdx, setSelectedSlotIdx] = useState<string | null>(null);
-  const [adminException, setAdminException] = useState(false);
   const [eventId, setEventId] = useState<string | null>(initialEventId || null);
+  const [roundIndex, setRoundIndex] = useState(0);
   const [roundName, setRoundName] = useState('');
   const [houseIds, setHouseIds] = useState<string[]>([]);
   const [groupIds, setGroupIds] = useState<string[]>([]);
@@ -171,18 +194,40 @@ export function QuizzesPage() {
   const loadModalRefs = async () => {
     if (!isStaff) return;
     try {
-      const [classesRes, housesRes, groupsRes, eventsRes, questionsRes] = await Promise.all([
+      const [classesRes, housesRes, groupsRes, eventsRes, questionsRes, studentsRes] = await Promise.all([
         api.get<{ data: SchoolClass[] }>('/classes', { params: { page: 1, limit: 100, isActive: true } }).catch(() => ({ data: { data: [] } })),
         api.get<House[]>('/houses').catch(() => ({ data: [] })),
         api.get<CompetitionGroup[]>('/houses/groups').catch(() => ({ data: [] })),
         api.get<EventItem[]>('/events').catch(() => ({ data: [] })),
         api.get<PaginatedResponse<Question>>('/quiz/questions', { params: { page: 1, limit: 100 } }).catch(() => ({ data: { data: [] } })),
+        api.get<PaginatedResponse<Student>>('/students', { params: { page: 1, limit: 100, status: 'active' } }).catch(() => ({
+          data: {
+            data: [],
+            pagination: { total: 0, page: 1, limit: 100, totalPages: 1, hasNextPage: false, hasPreviousPage: false },
+          },
+        })),
       ]);
       setClasses(classesRes.data.data);
       setHouses(housesRes.data);
       setGroups(groupsRes.data);
       setEvents(eventsRes.data);
       setBankQuestions(questionsRes.data.data);
+      const remainingStudentPages = studentsRes.data.pagination.totalPages > 1
+        ? await Promise.all(Array.from(
+            { length: studentsRes.data.pagination.totalPages - 1 },
+            async (_, index) => {
+              try {
+                const response = await api.get<PaginatedResponse<Student>>('/students', {
+                  params: { page: index + 2, limit: 100, status: 'active' },
+                });
+                return response.data.data;
+              } catch {
+                return [] as Student[];
+              }
+            },
+          ))
+        : [];
+      setStudents([...studentsRes.data.data, ...remainingStudentPages.flat()]);
 
       if (isAcademicStaff) {
         api
@@ -193,6 +238,8 @@ export function QuizzesPage() {
 
       if (user?.role === 'teacher') {
         type TT = {
+          currentAcademicYearId?: string | { _id: string };
+          currentAcademicYearName?: string;
           schedules: Array<{
             classId: { _id: string; className: string; section: string } | string;
             academicYearId: { _id: string } | string;
@@ -206,9 +253,23 @@ export function QuizzesPage() {
         };
         api
           .get<TT>('/academic-management/my-timetable')
-          .then(({ data }) =>
+          .then(({ data }) => {
+            const currentYearId = typeof data.currentAcademicYearId === 'string'
+              ? data.currentAcademicYearId
+              : data.currentAcademicYearId?._id;
+            setTeacherAcademicYearName(data.currentAcademicYearName || '');
+            // Never mix historical timetable entries into the participant roster.
+            // If the school has not marked an academic year as current, show no slots.
+            const currentRegularSchedules = currentYearId
+              ? data.schedules.filter((schedule) => {
+                  const yearId = typeof schedule.academicYearId === 'string'
+                    ? schedule.academicYearId
+                    : schedule.academicYearId._id;
+                  return schedule.sessionType === 'regular' && yearId === currentYearId;
+                })
+              : [];
             setTeacherSlots(
-              data.schedules.flatMap((schedule) => {
+              currentRegularSchedules.flatMap((schedule) => {
                 const cRef = schedule.classId;
                 const yRef = schedule.academicYearId;
                 if (typeof cRef === 'string' || typeof yRef === 'string') return [];
@@ -234,8 +295,8 @@ export function QuizzesPage() {
                   ];
                 });
               }),
-            ),
-          )
+            );
+          })
           .catch(() => {});
       }
     } catch {
@@ -246,12 +307,14 @@ export function QuizzesPage() {
   const openCreateModal = () => {
     setTitle('');
     setDescription('');
-    setProgrammeType(initialEventId ? 'competition_event' : 'subject_classroom');
+    setProgrammeType(initialEventId ? 'competition_event' : user?.role === 'teacher' ? 'subject_classroom' : 'class_house');
     setParticipationMode('individual');
+    setQuizPurpose('subject');
+    setSelectedStudentIds([]);
+    setAddQuestionsNow(false);
     setSubject('');
     setClassId(null);
     setSelectedSlotIdx(null);
-    setAdminException(false);
     setEventId(initialEventId || null);
     setRoundName('');
     setHouseIds([]);
@@ -265,12 +328,15 @@ export function QuizzesPage() {
 
   const createQuiz = async () => {
     if (!title.trim()) return notifications.show({ title: 'Quiz title required', message: 'Enter a title for this quiz.', color: 'red' });
-    if (pickMode === 'manual' && selectedQuestionIds.length === 0) {
-      return notifications.show({ title: 'Questions required', message: 'Select at least one question from the bank.', color: 'red' });
+    if (addQuestionsNow && pickMode === 'manual' && selectedQuestionIds.length === 0) {
+      return notifications.show({ title: 'Select questions', message: 'Choose at least one question or turn off Add questions now.', color: 'yellow' });
+    }
+    if (participationMode !== 'individual' && selectedStudentIds.length) {
+      return notifications.show({ title: 'Participant mode mismatch', message: 'Select individual students only for Individual mode. Houses and groups are selected separately.', color: 'yellow' });
     }
 
     const slot = selectedSlotIdx !== null ? teacherSlots[Number(selectedSlotIdx)] : undefined;
-    if (user?.role === 'teacher' && programmeType === 'subject_classroom' && !adminException && !slot && !classId) {
+    if (user?.role === 'teacher' && programmeType === 'subject_classroom' && !slot) {
       return notifications.show({
         title: 'Assigned period required',
         message: 'Select one of your published timetable periods.',
@@ -284,12 +350,14 @@ export function QuizzesPage() {
         title: title.trim(),
         description: description.trim() || undefined,
         programmeType,
+        purpose: programmeType === 'subject_classroom' ? quizPurpose : 'subject',
         participationMode,
+        studentIds: selectedStudentIds.length ? selectedStudentIds : undefined,
         subject: (slot?.subjectName || subject).trim() || undefined,
         classId: slot?.classId || classId || undefined,
         timetableSlot: slot || undefined,
-        adminException: isAcademicStaff ? adminException : undefined,
         eventId: eventId || undefined,
+        roundIndex: eventId ? roundIndex : undefined,
         roundName: roundName.trim() || undefined,
         houseIds: houseIds.length ? houseIds : undefined,
         groupIds: groupIds.length ? groupIds : undefined,
@@ -303,13 +371,14 @@ export function QuizzesPage() {
         scheduledAt: scheduledAt ? new Date(scheduledAt).toISOString() : undefined,
       };
 
-      if (pickMode === 'manual') {
+      if (addQuestionsNow && pickMode === 'manual') {
         payload.questions = selectedQuestionIds.map((qId) => ({ questionId: qId }));
-      } else {
+      } else if (addQuestionsNow && pickMode === 'auto') {
         payload.autoPick = {
-          subject: (slot?.subjectName || subject).trim() || undefined,
+          subject: quizPurpose === 'gk_growth' ? undefined : ((slot?.subjectName || subject).trim() || undefined),
           classLevel: autoClassLevel.trim() || undefined,
           difficulty: autoDifficulty,
+          category: quizPurpose === 'gk_growth' ? 'general_knowledge' : undefined,
           count: autoCount,
           includeEventSpecific: Boolean(eventId),
           eventId: eventId || undefined,
@@ -324,6 +393,87 @@ export function QuizzesPage() {
       notifications.show({ title: 'Could not create quiz', message: errMsg(error), color: 'red' });
     } finally {
       setSaving(false);
+    }
+  };
+
+  const openParticipants = (quiz: Quiz) => {
+    setParticipantQuiz(quiz);
+    const savedCandidates = (quiz as Quiz & { candidateStudentIds?: Array<string | { _id: string }> }).candidateStudentIds || [];
+    setParticipantStudentIds(savedCandidates.map((student) => typeof student === 'string' ? student : student._id));
+    setParticipantDayFilter(null);
+    setParticipantPeriodFilter(null);
+    setParticipantTeamName('');
+    setParticipantHouseIds((quiz.houseIds ?? []).map((item) => typeof item === 'string' ? item : item._id));
+    setParticipantGroupIds((quiz.groupIds ?? []).map((item) => typeof item === 'string' ? item : item._id));
+    void loadModalRefs();
+  };
+
+  const openQuestionManager = (quiz: Quiz) => {
+    setQuestionQuiz(quiz);
+    setQuestionSelectionIds((quiz.questions ?? []).map((question) => question.questionId));
+    void loadModalRefs();
+  };
+
+  const saveQuizQuestions = async () => {
+    if (!questionQuiz) return;
+    if (!questionSelectionIds.length) {
+      return notifications.show({ title: 'Select questions', message: 'A quiz needs at least one question before it can start.', color: 'yellow' });
+    }
+    try {
+      await api.patch(`/quiz/quizzes/${questionQuiz._id}`, {
+        questions: questionSelectionIds.map((questionId) => ({ questionId })),
+      });
+      notifications.show({ title: 'Questions saved', message: 'The quiz question list has been updated.', color: 'green' });
+      setQuestionQuiz(null);
+      await load();
+    } catch (error) {
+      notifications.show({ title: 'Could not save questions', message: errMsg(error), color: 'red' });
+    }
+  };
+
+  const saveParticipants = async () => {
+    if (!participantQuiz) return;
+    try {
+      if (user?.role === 'teacher' && !participantStudentIds.length) {
+        return notifications.show({
+          title: 'Select students',
+          message: 'Choose students for the competition list. You can assign them to houses or groups later.',
+          color: 'yellow',
+        });
+      }
+      const payload: Record<string, unknown> = {
+        candidateStudentIds: participantStudentIds,
+      };
+      if (participantQuiz.participationMode === 'house') {
+        if (participantHouseIds.length) payload.houseIds = participantHouseIds;
+        else if (user?.role !== 'teacher') {
+          return notifications.show({ title: 'Select houses', message: 'Choose at least one participating house.', color: 'yellow' });
+        }
+      } else if (participantQuiz.participationMode === 'group') {
+        if (participantGroupIds.length) payload.groupIds = participantGroupIds;
+        else if (user?.role !== 'teacher') {
+          return notifications.show({ title: 'Select groups', message: 'Choose at least one competition group.', color: 'yellow' });
+        }
+      } else if (participantQuiz.participationMode === 'team' && !participantTeamName.trim()) {
+        return notifications.show({ title: 'Team name required', message: 'Enter a name for the team.', color: 'yellow' });
+      }
+
+      await api.patch(`/quiz/quizzes/${participantQuiz._id}`, payload);
+      if (participantQuiz.participationMode === 'team') {
+        await api.post(`/quiz/quizzes/${participantQuiz._id}/join`, {
+          participantType: 'team',
+          participantName: participantTeamName.trim(),
+        });
+      }
+      notifications.show({
+        title: 'Competition list saved',
+        message: 'Selected students are shortlisted. Assign them to houses or groups separately when ready.',
+        color: 'green',
+      });
+      setParticipantQuiz(null);
+      await load();
+    } catch (error) {
+      notifications.show({ title: 'Could not update participants', message: errMsg(error), color: 'red' });
     }
   };
 
@@ -359,12 +509,33 @@ export function QuizzesPage() {
   };
 
   const filteredBankQuestions = bankQuestions.filter((q) => {
+    if (programmeType === 'subject_classroom' && quizPurpose === 'gk_growth') {
+      return q.category === 'general_knowledge' || q.subject.toLowerCase() === 'general knowledge';
+    }
     if (!subject.trim()) return true;
     return q.subject.toLowerCase() === subject.trim().toLowerCase() || q.subject.toLowerCase() === 'general knowledge';
   });
 
+  const participantQuizSlot = (participantQuiz as (Quiz & { timetableSlot?: TeacherSlot }) | null)?.timetableSlot;
+  const participantQuizClassId = participantQuiz
+    ? (typeof participantQuiz.classId === 'object' && participantQuiz.classId
+        ? participantQuiz.classId._id
+        : participantQuiz.classId)
+    : undefined;
+  const participantTeacherSlots = teacherSlots.filter((slot) => {
+    if (participantQuizSlot) {
+      return slot.classId === participantQuizSlot.classId
+        && slot.academicYearId === participantQuizSlot.academicYearId
+        && slot.sessionType === participantQuizSlot.sessionType
+        && slot.subjectId === participantQuizSlot.subjectId
+        && slot.periodId === participantQuizSlot.periodId
+        && slot.dayOfWeek === participantQuizSlot.dayOfWeek;
+    }
+    return Boolean(participantQuizClassId && slot.classId === participantQuizClassId);
+  });
+
   return (
-    <Stack gap="xl">
+    <Stack gap="xl" className="quiz-page">
       <Group justify="space-between" align="flex-end">
         <div>
           <Text size="sm" c="dimmed" fw={600} mb={4}>QUIZ & EVENT MANAGEMENT</Text>
@@ -518,6 +689,16 @@ export function QuizzesPage() {
                           >
                             Results
                           </Button>
+                          {isStaff && ['draft', 'scheduled'].includes(quiz.status) && (
+                            <Button size="xs" variant="light" onClick={() => openQuestionManager(quiz)}>
+                              Questions
+                            </Button>
+                          )}
+                          {isStaff && ['draft', 'scheduled'].includes(quiz.status) && (
+                            <Button size="xs" variant="light" onClick={() => openParticipants(quiz)}>
+                              Participants
+                            </Button>
+                          )}
                           {isStaff && quiz.status !== 'live' && (
                             <Button size="xs" variant="subtle" color="red" onClick={() => void deleteQuiz(quiz)}>
                               <IconTrash size={14} />
@@ -534,16 +715,236 @@ export function QuizzesPage() {
         </Card>
       )}
 
+      <Modal
+        opened={Boolean(questionQuiz)}
+        onClose={() => setQuestionQuiz(null)}
+        title={<Title order={3}>Manage quiz questions</Title>}
+        size="lg"
+        centered
+      >
+        <Stack gap="md">
+          <Text size="sm" c="dimmed">{questionQuiz?.title} · select questions from the school Question Bank</Text>
+          <Stack gap="xs" mah={360} style={{ overflowY: 'auto' }}>
+            {bankQuestions
+              .filter((question) => questionQuiz?.purpose !== 'gk_growth'
+                || question.category === 'general_knowledge'
+                || question.subject.toLowerCase() === 'general knowledge')
+              .map((question) => (
+                <Checkbox
+                  key={question._id}
+                  checked={questionSelectionIds.includes(question._id)}
+                  onChange={(event) => {
+                    const checked = event.currentTarget.checked;
+                    setQuestionSelectionIds((previous) => checked
+                      ? [...previous, question._id]
+                      : previous.filter((id) => id !== question._id));
+                  }}
+                  label={
+                    <Group gap="xs">
+                      <Text size="xs" fw={500}>{question.text}</Text>
+                      <Badge size="xs" variant="light">{question.subject}</Badge>
+                      <Badge size="xs" color={question.isApproved ? 'teal' : 'yellow'}>
+                        {question.isApproved ? 'Approved' : 'Pending'}
+                      </Badge>
+                    </Group>
+                  }
+                />
+              ))}
+          </Stack>
+          <Text size="xs" c="dimmed">{questionSelectionIds.length} question(s) selected. Saving replaces the quiz's question list with this selection.</Text>
+          <Group justify="flex-end">
+            <Button variant="default" onClick={() => setQuestionQuiz(null)}>Cancel</Button>
+            <Button onClick={() => void saveQuizQuestions()}>Save questions</Button>
+          </Group>
+        </Stack>
+      </Modal>
+
+      <Modal
+        opened={Boolean(participantQuiz)}
+        onClose={() => setParticipantQuiz(null)}
+        title={<Title order={3}>Manage quiz participants</Title>}
+        centered
+      >
+        <Stack gap="md">
+          <Text size="sm" c="dimmed">
+            {participantQuiz?.title} · {participantQuiz?.participationMode}
+          </Text>
+          {user?.role === 'teacher' ? (
+            <Stack gap="sm">
+              <Text fw={600}>Period-wise student selection</Text>
+              <Group gap="xs">
+                <Badge color="blue" variant="light">Academic year: {teacherAcademicYearName || 'Not configured'}</Badge>
+                <Badge color="teal" variant="light">Regular timetable</Badge>
+              </Group>
+              <Text size="xs" c="dimmed">
+                Each timetable period is shown separately with its assigned class, section, and subject. Only active students currently enrolled in that class section for the selected academic year are listed. Select or deselect students directly; period-wise subject quizzes do not use a recommendation step.
+              </Text>
+              <Group grow align="flex-end">
+                <Select
+                  label="Filter by day"
+                  placeholder="All days"
+                  clearable
+                  searchable
+                  data={[...new Set(teacherSlots.map((slot) => slot.dayOfWeek))].map((day) => ({ value: day, label: day }))}
+                  value={participantDayFilter}
+                  onChange={setParticipantDayFilter}
+                />
+                <Select
+                  label="Filter by period"
+                  placeholder="All periods"
+                  clearable
+                  data={[...new Set(teacherSlots.map((slot) => slot.periodNumber))].sort((a, b) => a - b).map((period) => ({ value: String(period), label: `Period ${period}` }))}
+                  value={participantPeriodFilter}
+                  onChange={setParticipantPeriodFilter}
+                />
+              </Group>
+              <Text size="xs" fw={600}>Matching timetable periods and class sections</Text>
+              {participantTeacherSlots
+                .filter((slot) => (!participantDayFilter || slot.dayOfWeek === participantDayFilter)
+                  && (!participantPeriodFilter || slot.periodNumber === Number(participantPeriodFilter)))
+                .map((slot, index) => {
+                  // Compare both populated and unpopulated Mongoose references consistently.
+                  const slotStudents = students.filter((student) => {
+                    const currentClassId = typeof student.currentClassId === 'object' && student.currentClassId
+                      ? student.currentClassId._id
+                      : student.currentClassId;
+                    return String(currentClassId || '') === String(slot.classId);
+                  });
+                  return (
+                    <Card key={`${slot.classId}:${slot.periodId}:${slot.dayOfWeek}:${index}`} withBorder radius="md" padding="sm">
+                      <Group justify="space-between" mb="xs">
+                        <div>
+                          <Text fw={700} size="sm">{slot.dayOfWeek} · Period {slot.periodNumber}</Text>
+                          <Text size="sm" fw={600}>Subject: {slot.subjectName}</Text>
+                          <Text size="xs" c="dimmed">{slot.startTime}–{slot.endTime}</Text>
+                        </div>
+                        <Stack gap={2} align="flex-end">
+                          <Badge variant="filled" color="blue">Class: {slot.className}</Badge>
+                          <Badge variant="light" color="cyan">Section: {slot.section}</Badge>
+                        </Stack>
+                      </Group>
+                      {slotStudents.length ? (
+                        <Stack gap={6}>
+                          {slotStudents.map((student) => {
+                            const studentName = `${student.firstName} ${student.middleName ? student.middleName + ' ' : ''}${student.lastName}`;
+                            const selected = participantStudentIds.includes(student._id);
+                            return (
+                              <Group key={student._id} justify="space-between" wrap="nowrap">
+                                <Checkbox
+                                  checked={selected}
+                                  onChange={(event) => {
+                                    const checked = event.currentTarget.checked;
+                                    setParticipantStudentIds((current) => checked
+                                      ? [...new Set([...current, student._id])]
+                                      : current.filter((id) => id !== student._id));
+                                  }}
+                                  label={`${studentName} · ${student.admissionNumber}`}
+                                  style={{ flex: 1 }}
+                                />
+                                <Badge color={selected ? 'teal' : 'gray'} variant="light">
+                                  {selected ? 'Selected' : 'Not selected'}
+                                </Badge>
+                              </Group>
+                            );
+                          })}
+                        </Stack>
+                      ) : (
+                        <Text size="xs" c="dimmed">No active students found in this class section.</Text>
+                      )}
+                    </Card>
+                  );
+                })}
+              {participantTeacherSlots.length > 0 && participantTeacherSlots.filter((slot) =>
+                (!participantDayFilter || slot.dayOfWeek === participantDayFilter)
+                && (!participantPeriodFilter || slot.periodNumber === Number(participantPeriodFilter))
+              ).length === 0 && (
+                <Text c="dimmed" size="sm">No class section is assigned for this day and period in your current-year regular timetable.</Text>
+              )}
+              {!participantTeacherSlots.length && (
+                <Text c="dimmed" size="sm">
+                  {teacherSlots.length
+                    ? 'No timetable slot matches this quiz’s assigned class, subject, and period. Reopen the quiz created for the correct period or ask an administrator to verify its timetable assignment.'
+                    : 'No current-year regular timetable periods were found for your teacher account. Ask the administrator to check the published timetable, teacher assignment, and current academic year.'}
+                </Text>
+              )}
+              <Card withBorder radius="md" padding="sm">
+                <Text fw={600}>Competition shortlist · {participantStudentIds.length} selected</Text>
+                <Text size="xs" c="dimmed">
+                  {students.filter((student) => participantStudentIds.includes(student._id))
+                    .map((student) => `${student.firstName} ${student.middleName ? student.middleName + ' ' : ''}${student.lastName}`)
+                    .join(', ') || 'No students selected yet.'}
+                </Text>
+              </Card>
+            </Stack>
+          ) : participantQuiz?.participationMode === 'individual' ? (
+            <MultiSelect
+              label="Add students to competition list"
+              placeholder="Search by student name or admission number"
+              searchable
+              clearable
+              data={students
+                .filter((student) => {
+                  const quizClass = typeof participantQuiz.classId === 'object' && participantQuiz.classId
+                    ? participantQuiz.classId._id
+                    : participantQuiz.classId;
+                  if (!quizClass) return true;
+                  return typeof student.currentClassId === 'string'
+                    ? student.currentClassId === quizClass
+                    : student.currentClassId?._id === quizClass;
+                })
+                .map((student) => ({
+                  value: student._id,
+                  label: `${student.firstName} ${student.middleName ? student.middleName + ' ' : ''}${student.lastName} · ${student.admissionNumber}`,
+                }))}
+              value={participantStudentIds}
+              onChange={setParticipantStudentIds}
+            />
+          ) : null}
+          {participantQuiz?.participationMode === 'house' && (
+            <MultiSelect
+              label="Participating houses"
+              data={houses.map((house) => ({ value: house._id, label: house.name }))}
+              value={participantHouseIds}
+              onChange={setParticipantHouseIds}
+            />
+          )}
+          {participantQuiz?.participationMode === 'group' && (
+            <MultiSelect
+              label="Competition groups"
+              data={groups.map((group) => ({ value: group._id, label: group.name }))}
+              value={participantGroupIds}
+              onChange={setParticipantGroupIds}
+            />
+          )}
+          {participantQuiz?.participationMode === 'team' && (
+            <TextInput
+              label="Team name"
+              placeholder="Enter team name"
+              value={participantTeamName}
+              onChange={(event) => setParticipantTeamName(event.currentTarget.value)}
+            />
+          )}
+          <Group justify="flex-end">
+            <Button variant="default" onClick={() => setParticipantQuiz(null)}>Cancel</Button>
+            <Button onClick={() => void saveParticipants()}>Save participants</Button>
+          </Group>
+        </Stack>
+      </Modal>
+
       <Modal opened={opened} onClose={() => setOpened(false)} title={<Title order={3}>Create quiz</Title>} size="xl" centered>
-        <Stack gap="sm">
+        <Stack gap="md">
+          <Text fw={700}>1. Quiz details</Text>
           <TextInput label="Quiz title" required placeholder="e.g. Class 7A Mathematics Period Quiz" value={title} onChange={(e) => setTitle(e.currentTarget.value)} />
           <Textarea label="Description" autosize minRows={2} value={description} onChange={(e) => setDescription(e.currentTarget.value)} />
 
+          <Divider />
+          <Text fw={700}>2. Competition and participants</Text>
           <Grid>
             <Grid.Col span={6}>
               <Select
                 label="Programme type"
                 required
+                disabled={user?.role === 'teacher'}
                 value={programmeType}
                 onChange={(v) => {
                   if (!v) return;
@@ -551,7 +952,9 @@ export function QuizzesPage() {
                   setProgrammeType(next);
                   setParticipationMode(next === 'class_house' ? 'house' : 'individual');
                 }}
-                data={Object.entries(programmeLabels).map(([value, label]) => ({ value, label }))}
+                data={Object.entries(programmeLabels)
+                  .filter(([value]) => user?.role === 'teacher' ? value === 'subject_classroom' : value !== 'subject_classroom')
+                  .map(([value, label]) => ({ value, label }))}
               />
             </Grid.Col>
             <Grid.Col span={6}>
@@ -569,6 +972,19 @@ export function QuizzesPage() {
               />
             </Grid.Col>
 
+            {programmeType === 'subject_classroom' && (
+              <Grid.Col span={6}>
+                <Select
+                  label="Quiz purpose"
+                  value={quizPurpose}
+                  onChange={(value) => value && setQuizPurpose(value as 'subject' | 'gk_growth')}
+                  data={[
+                    { value: 'subject', label: 'Subject quiz' },
+                    { value: 'gk_growth', label: 'GK Growth practice' },
+                  ]}
+                />
+              </Grid.Col>
+            )}
             {programmeType === 'subject_classroom' && user?.role === 'teacher' && (
               <Grid.Col span={12}>
                 <Select
@@ -622,15 +1038,71 @@ export function QuizzesPage() {
                     searchable
                     data={events.map((ev) => ({ value: ev._id, label: ev.name }))}
                     value={eventId}
-                    onChange={setEventId}
+                    onChange={(value) => {
+                      setEventId(value);
+                      setRoundIndex(0);
+                      const selectedEvent = events.find((item) => item._id === value);
+                      setRoundName(selectedEvent?.rounds?.[0]?.name || '');
+                    }}
                   />
                 </Grid.Col>
                 <Grid.Col span={6}>
-                  <TextInput label="Round name (optional)" placeholder="Preliminary / Final" value={roundName} onChange={(e) => setRoundName(e.currentTarget.value)} />
+                  <Select
+                    label="Event round"
+                    placeholder="Choose a round"
+                    disabled={!eventId || !(events.find((item) => item._id === eventId)?.rounds?.length)}
+                    data={(events.find((item) => item._id === eventId)?.rounds || []).map((round, index) => ({
+                      value: String(index),
+                      label: `${round.name} · ${round.format?.replaceAll('_', ' ') || 'standard'} · ${round.questionCount ?? 10} Q · ${round.timeLimitSeconds ?? 30}s`,
+                    }))}
+                    value={eventId ? String(roundIndex) : null}
+                    onChange={(value) => {
+                      if (value === null) return;
+                      const index = Number(value);
+                      setRoundIndex(index);
+                      setRoundName(events.find((item) => item._id === eventId)?.rounds?.[index]?.name || '');
+                    }}
+                  />
+                  {eventId && events.find((item) => item._id === eventId)?.rounds?.[roundIndex] && (
+                    <Text size="xs" c="dimmed" mt={5}>
+                      Inherited settings: {events.find((item) => item._id === eventId)?.rounds?.[roundIndex]?.questionFormat?.replaceAll('_', ' ') || 'mixed'} questions · {events.find((item) => item._id === eventId)?.rounds?.[roundIndex]?.answerMode?.replaceAll('_', ' ') || 'direct'} answers · {events.find((item) => item._id === eventId)?.rounds?.[roundIndex]?.questionCategoryMode?.replaceAll('_', ' ') || 'mixed'} categories.
+                    </Text>
+                  )}
                 </Grid.Col>
               </>
             )}
+            <Grid.Col span={12}>
+              <TextInput
+                label="Quiz round name (optional)"
+                placeholder="Preliminary / Final"
+                value={roundName}
+                onChange={(e) => setRoundName(e.currentTarget.value)}
+              />
+            </Grid.Col>
 
+            <Grid.Col span={12}><Divider my="xs" /><Text fw={700} mb="xs">3. Participant selection</Text></Grid.Col>
+            {participationMode === 'individual' && (
+              <Grid.Col span={12}>
+                <MultiSelect
+                  label="Select individual students (optional — you can add them later)"
+                  searchable
+                  clearable
+                  data={students
+                    .filter((student) => {
+                      if (!classId) return true;
+                      return typeof student.currentClassId === 'string'
+                        ? student.currentClassId === classId
+                        : student.currentClassId?._id === classId;
+                    })
+                    .map((student) => ({
+                      value: student._id,
+                      label: `${student.firstName} ${student.middleName ? student.middleName + ' ' : ''}${student.lastName} · ${student.admissionNumber}`,
+                    }))}
+                  value={selectedStudentIds}
+                  onChange={setSelectedStudentIds}
+                />
+              </Grid.Col>
+            )}
             {participationMode === 'house' && (
               <Grid.Col span={12}>
                 <MultiSelect
@@ -668,6 +1140,7 @@ export function QuizzesPage() {
               </Grid.Col>
             )}
 
+            <Grid.Col span={12}><Divider my="xs" /><Text fw={700} mb="xs">4. Delivery, timing and scoring</Text></Grid.Col>
             <Grid.Col span={3}>
               <NumberInput label="Duration (min)" min={1} max={300} value={durationMinutes} onChange={(v) => setDurationMinutes(Number(v) || 20)} />
             </Grid.Col>
@@ -710,17 +1183,18 @@ export function QuizzesPage() {
                   checked={showLeaderboardLive}
                   onChange={(e) => setShowLeaderboardLive(e.currentTarget.checked)}
                 />
-                {isAcademicStaff && (
-                  <Switch
-                    label="Admin timetable exception"
-                    checked={adminException}
-                    onChange={(e) => setAdminException(e.currentTarget.checked)}
-                  />
-                )}
               </Group>
             </Grid.Col>
           </Grid>
 
+          <Divider />
+          <Text fw={700}>5. Question setup</Text>
+          <Switch
+            label="Add questions now (optional — you can add them later)"
+            checked={addQuestionsNow}
+            onChange={(event) => setAddQuestionsNow(event.currentTarget.checked)}
+          />
+          {addQuestionsNow && (
           <Card withBorder radius="md" padding="sm" mt="xs">
             <Group justify="space-between" mb="xs">
               <Text fw={700} size="sm">Select questions from Question Bank</Text>
@@ -772,6 +1246,7 @@ export function QuizzesPage() {
               </SimpleGrid>
             )}
           </Card>
+          )}
 
           <Group justify="flex-end" mt="md">
             <Button variant="default" onClick={() => setOpened(false)}>Cancel</Button>

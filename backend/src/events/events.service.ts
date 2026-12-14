@@ -7,6 +7,8 @@ import { AcademicManagementService } from '../academic-management/academic-manag
 import { Student } from '../students/schemas/student.schema.js';
 import { SchoolClass } from '../classes/schemas/class.schema.js';
 import { House } from '../houses/schemas/house.schema.js';
+import { CompetitionGroup } from '../houses/schemas/competition-group.schema.js';
+import { Subject } from '../subjects/schemas/subject.schema.js';
 import {
   CreateEventDto,
   EventParticipantDto,
@@ -24,11 +26,41 @@ export class EventsService {
     @InjectModel(Student.name) private readonly studentModel: Model<Student>,
     @InjectModel(SchoolClass.name) private readonly classModel: Model<SchoolClass>,
     @InjectModel(House.name) private readonly houseModel: Model<House>,
+    @InjectModel(CompetitionGroup.name) private readonly groupModel: Model<CompetitionGroup>,
+    @InjectModel(Subject.name) private readonly subjectModel: Model<Subject>,
     private readonly academicManagement: AcademicManagementService,
   ) {}
 
   async create(dto: CreateEventDto, role: UserRole, userId: string) {
-    if (dto.type === 'house' && dto.groupCount > 4) {
+    const participationMode = dto.participationMode ?? (dto.type === 'house' ? 'house' : dto.type === 'group' ? 'group' : 'individual');
+    const scope = dto.scope ?? (dto.type === 'classroom' ? 'period' : 'school');
+    const requestedClassIds = [...new Set(dto.classIds ?? [])];
+    if (scope === 'period' && !dto.timetableSlot) {
+      throw new BadRequestException('Period-wise competitions must be linked to a specific timetable period');
+    }
+    if (['subject', 'class', 'level'].includes(scope) && requestedClassIds.length === 0) {
+      throw new BadRequestException('Select at least one eligible class section for this competition scope');
+    }
+    const requestedSubjectIds = [...new Set(dto.subjectIds ?? [])];
+    if (scope === 'subject' && requestedSubjectIds.length === 0) {
+      throw new BadRequestException('Select at least one active subject for a subject-wise competition');
+    }
+    if (scope === 'level' && !dto.levelRange?.trim()) {
+      throw new BadRequestException('Enter the grade range for a level-wise competition');
+    }
+    if (scope === 'category' && !(dto.competitionCategories?.length || dto.competitionCategory?.trim())) {
+      throw new BadRequestException('Select at least one competition category for a category-wise event');
+    }
+    if (
+      (role === UserRole.ECA_COORDINATOR || role === UserRole.QUIZ_CLUB_COACH || role === UserRole.QUIZ_COORDINATOR || role === UserRole.QUIZ_ORGANIZER)
+      && (scope === 'period' || scope === 'subject')
+    ) {
+      throw new ForbiddenException('ECA and quiz coordinators/organizers can create class-wise, level-wise, category-wise or whole-school events, not period/subject-teacher events');
+    }
+    if (role === UserRole.TEACHER && (dto.type !== 'classroom' || scope !== 'period')) {
+      throw new ForbiddenException('Teachers can create competitions only for their assigned timetable periods');
+    }
+    if (participationMode === 'house' && dto.groupCount > 4) {
       throw new BadRequestException('A house event can include at most the four school houses');
     }
     if (role === UserRole.TEACHER && dto.type === 'classroom' && !dto.timetableSlot) {
@@ -52,19 +84,104 @@ export class EventsService {
       }
     }
 
+    const selectedClassDocs = requestedClassIds.length
+      ? await this.classModel.find({ _id: { $in: requestedClassIds }, isActive: true }).select('_id').lean()
+      : [];
+    if (selectedClassDocs.length !== requestedClassIds.length) {
+      throw new BadRequestException('One or more selected class sections are unavailable or inactive');
+    }
+    const resolvedClassIds = requestedClassIds.length
+      ? requestedClassIds
+      : scope === 'period' && dto.timetableSlot
+        ? [dto.timetableSlot.classId]
+        : [];
+
+    const selectedSubjectDocs = requestedSubjectIds.length
+      ? await this.subjectModel.find({
+          _id: { $in: requestedSubjectIds },
+          isActive: true,
+          classIds: { $in: resolvedClassIds.map((id) => new Types.ObjectId(id)) },
+        }).select('_id').lean()
+      : [];
+    if (selectedSubjectDocs.length !== requestedSubjectIds.length) {
+      throw new BadRequestException('One or more selected subjects are inactive or are not offered to the eligible class sections');
+    }
+
+    const selectedHouseIds = [...new Set(dto.houseIds ?? [])];
+    const selectedGroupIds = [...new Set(dto.groupIds ?? [])];
+    if (participationMode !== 'house' && selectedHouseIds.length) {
+      throw new BadRequestException('Only house events can select school houses');
+    }
+    if (participationMode !== 'group' && selectedGroupIds.length) {
+      throw new BadRequestException('Only group events can select competition groups');
+    }
+    if (selectedHouseIds.length > 4 || (participationMode === 'house' && selectedHouseIds.length > dto.groupCount)) {
+      throw new BadRequestException('Selected houses exceed this event’s configured maximum');
+    }
+    if (selectedGroupIds.length > dto.groupCount) {
+      throw new BadRequestException('Selected groups exceed this event’s configured maximum');
+    }
+    if (participationMode === 'group' && selectedGroupIds.length === 0 && !dto.configureGroupsLater) {
+      throw new BadRequestException('Select existing groups or enable “Configure groups later”');
+    }
+
+    const houses = selectedHouseIds.length
+      ? await this.houseModel.find({ _id: { $in: selectedHouseIds }, isActive: true }).select('_id').lean()
+      : participationMode === 'house'
+        ? await this.houseModel.find({ isActive: true }).select('_id').sort({ color: 1 }).limit(dto.groupCount).lean()
+        : [];
+    if (houses.length !== selectedHouseIds.length && selectedHouseIds.length > 0) {
+      throw new BadRequestException('One or more selected houses are unavailable');
+    }
+    const resolvedHouseIds = selectedHouseIds.length
+      ? selectedHouseIds
+      : houses.map((house) => house._id.toString());
+
+    const groups = selectedGroupIds.length
+      ? await this.groupModel.find({ _id: { $in: selectedGroupIds }, isActive: true }).select('_id eventId maxMembers').lean()
+      : [];
+    if (groups.length !== selectedGroupIds.length) {
+      throw new BadRequestException('One or more selected competition groups are unavailable');
+    }
+    if (groups.some((group) => group.eventId)) {
+      throw new BadRequestException('A selected competition group is already linked to another event');
+    }
+    if (groups.some((group) => group.maxMembers > dto.membersPerGroup)) {
+      throw new BadRequestException('A selected group exceeds the event’s maximum members per group');
+    }
+
     const organizerIds = Array.from(
       new Set([...(dto.organizerIds ?? []), userId]),
     ).map((id) => new Types.ObjectId(id));
 
-    return this.eventModel.create({
+    const event = await this.eventModel.create({
       ...dto,
+      competitionCategories: [...new Set(dto.competitionCategories?.length ? dto.competitionCategories : dto.competitionCategory ? [dto.competitionCategory] : [])],
+      houseIds: resolvedHouseIds.map((id) => new Types.ObjectId(id)),
+      groupIds: selectedGroupIds.map((id) => new Types.ObjectId(id)),
+      configureGroupsLater: Boolean(dto.configureGroupsLater),
       academicYearId: dto.academicYearId ? new Types.ObjectId(dto.academicYearId) : undefined,
+      scope,
+      participationMode,
+      classIds: resolvedClassIds.map((id) => new Types.ObjectId(id)),
+      subjectIds: requestedSubjectIds.map((id) => new Types.ObjectId(id)),
       createdBy: new Types.ObjectId(userId),
       organizerIds,
       scheduledAt: new Date(dto.scheduledAt),
       status: 'upcoming',
       rounds: [{ name: 'Preliminary', status: 'scheduled' }],
     });
+
+    if (selectedGroupIds.length) {
+      await this.groupModel.updateMany(
+        {
+          _id: { $in: selectedGroupIds.map((id) => new Types.ObjectId(id)) },
+          $or: [{ eventId: { $exists: false } }, { eventId: null }],
+        },
+        { $set: { eventId: event._id } },
+      );
+    }
+    return event;
   }
 
   async findAll() {
@@ -72,6 +189,10 @@ export class EventsService {
       .find()
       .populate('participants.recommendedBy', 'displayName username')
       .populate('participants.houseId', 'name color')
+      .populate('houseIds', 'name color')
+      .populate('groupIds', 'name color maxMembers')
+      .populate('classIds', 'className section academicYear')
+      .populate('subjectIds', 'name code')
       .populate('organizerIds', 'displayName username role')
       .sort({ scheduledAt: 1 })
       .lean();
@@ -83,6 +204,10 @@ export class EventsService {
       .findById(id)
       .populate('participants.recommendedBy', 'displayName username')
       .populate('participants.houseId', 'name color')
+      .populate('houseIds', 'name color')
+      .populate('groupIds', 'name color maxMembers')
+      .populate('classIds', 'className section academicYear')
+      .populate('subjectIds', 'name code')
       .populate('organizerIds', 'displayName username role')
       .lean();
     if (!event) throw new NotFoundException('Event not found');
@@ -97,20 +222,43 @@ export class EventsService {
     if ((dto.type ?? event.type) === 'house' && (dto.groupCount ?? event.groupCount) > 4) {
       throw new BadRequestException('A house event can include at most the four school houses');
     }
-    const { organizerIds, academicYearId, scheduledAt, ...rest } = dto;
+    const { organizerIds, academicYearId, scheduledAt, classIds, subjectIds, ...rest } = dto;
     Object.assign(event, rest);
     if (scheduledAt) event.scheduledAt = new Date(scheduledAt);
     if (academicYearId) event.academicYearId = new Types.ObjectId(academicYearId);
     if (organizerIds) event.organizerIds = organizerIds.map((oid) => new Types.ObjectId(oid));
+    if (classIds) event.classIds = classIds.map((id) => new Types.ObjectId(id));
+    if (subjectIds) event.subjectIds = subjectIds.map((id) => new Types.ObjectId(id));
+    if ((event.participationMode === 'house' || event.type === 'house') && (dto.groupCount ?? event.groupCount) > 4) {
+      throw new BadRequestException('A house event can include at most the four school houses');
+    }
     return event.save();
   }
 
   async addRound(id: string, dto: EventRoundDto, userId?: string, role?: UserRole) {
     const event = await this.find(id);
     if (userId && role) this.assertCanManageEvent(event, userId, role);
+    if (dto.questionCategoryMode === 'category_based' && !dto.questionCategories?.length) {
+      throw new BadRequestException('Choose at least one question category for a category-based round');
+    }
     event.rounds.push({
       name: dto.name.trim(),
       status: 'scheduled',
+      format: dto.format ?? 'standard_qa',
+      questionFormat: dto.questionFormat ?? 'mixed',
+      answerMode: dto.answerMode ?? 'direct',
+      questionCategoryMode: dto.questionCategoryMode ?? 'mixed',
+      questionCategories: dto.questionCategories ?? [],
+      teamMechanics: dto.teamMechanics ?? [],
+      timeLimitSeconds: dto.timeLimitSeconds ?? 30,
+      correctPoints: dto.correctPoints ?? 10,
+      wrongPenalty: dto.wrongPenalty ?? 0,
+      timeBonusPoints: dto.timeBonusPoints ?? 0,
+      negativeMarkingEnabled: dto.negativeMarkingEnabled ?? false,
+      allowPass: dto.allowPass ?? false,
+      allowSteal: dto.allowSteal ?? false,
+      maxAttempts: dto.maxAttempts ?? 1,
+      questionCount: dto.questionCount ?? 10,
       ...(dto.scheduledAt ? { scheduledAt: new Date(dto.scheduledAt) } : {}),
       ...(dto.quizId ? { quizId: new Types.ObjectId(dto.quizId) } : {}),
     } as never);
@@ -123,28 +271,35 @@ export class EventsService {
     if (!Number.isInteger(roundIndex) || roundIndex < 0 || roundIndex >= event.rounds.length) {
       throw new NotFoundException('Round not found');
     }
-    if (dto.status) event.rounds[roundIndex].status = dto.status;
-    if (dto.scheduledAt) event.rounds[roundIndex].scheduledAt = new Date(dto.scheduledAt);
-    if (dto.quizId) event.rounds[roundIndex].quizId = new Types.ObjectId(dto.quizId);
+    const { status, scheduledAt, quizId, ...roundConfig } = dto;
+    const nextCategoryMode = dto.questionCategoryMode ?? event.rounds[roundIndex].questionCategoryMode;
+    const nextCategories = dto.questionCategories ?? event.rounds[roundIndex].questionCategories ?? [];
+    if (nextCategoryMode === 'category_based' && !nextCategories.length) {
+      throw new BadRequestException('Choose at least one question category for a category-based round');
+    }
+    if (status) event.rounds[roundIndex].status = status;
+    if (scheduledAt) event.rounds[roundIndex].scheduledAt = new Date(scheduledAt);
+    if (quizId) event.rounds[roundIndex].quizId = new Types.ObjectId(quizId);
+    Object.assign(event.rounds[roundIndex], roundConfig);
     return event.save();
   }
 
   async addParticipant(id: string, dto: EventParticipantDto, recommendedBy: string, role: UserRole) {
     const event = await this.find(id);
     if (!event.applicationsOpen) throw new BadRequestException('Applications are closed for this event');
-    if (event.capacity > 0 && event.participants.filter((p) => p.status !== 'withdrawn').length >= event.capacity) {
-      throw new BadRequestException('Event capacity has been reached');
-    }
     if (event.participants.some((p) => p.name.toLowerCase() === dto.name.trim().toLowerCase())) {
       throw new BadRequestException('Participant is already registered');
+    }
+    if (role === UserRole.HOUSE_COORDINATOR && event.participationMode === 'house') {
+      throw new ForbiddenException('House competition candidates must be recommended by their class teachers before house selection');
     }
     if (role === UserRole.TEACHER && dto.type !== 'student') {
       throw new BadRequestException('Class teachers can recommend students only');
     }
-    if (event.type === 'house' && dto.type !== 'student') {
+    if ((event.participationMode === 'house' || event.type === 'house') && dto.type !== 'student') {
       throw new BadRequestException('House events select student members from each house');
     }
-    if (event.type === 'group' && dto.type !== 'student') {
+    if ((event.participationMode === 'group' || event.type === 'group') && dto.type !== 'student') {
       throw new BadRequestException('Group competitions are formed from selected students');
     }
     if (dto.houseId) {
@@ -152,6 +307,9 @@ export class EventsService {
       if (!house) throw new BadRequestException('Choose an existing school house');
     }
     let studentHouseId: Types.ObjectId | undefined;
+    let studentClassId: Types.ObjectId | undefined;
+    let studentClassName: string | undefined;
+    let studentSection: string | undefined;
     if (dto.studentId) {
       if (event.participants.some((participant) => String(participant.studentId) === dto.studentId)) {
         throw new BadRequestException('This student has already been recommended');
@@ -160,13 +318,54 @@ export class EventsService {
       if (!student || student.status !== 'active' || !student.currentClassId) {
         throw new BadRequestException('Choose an active student assigned to a class section');
       }
-      if (event.type === 'house' && !student.houseId) {
+      if (event.scope === 'period' && event.timetableSlot && String(student.currentClassId) !== String(event.timetableSlot.classId)) {
+        throw new ForbiddenException('Only students from the class section assigned to this period can participate');
+      }
+      if (event.classIds?.length && !event.classIds.some((classId) => String(classId) === String(student.currentClassId))) {
+        throw new ForbiddenException('This student is not in an eligible class section for the competition');
+      }
+      if ((event.participationMode === 'house' || event.type === 'house') && !student.houseId) {
         throw new BadRequestException('Assign the student to a house before recommending them for a house event');
       }
+      if (
+        (event.participationMode === 'house' || event.type === 'house')
+        && event.houseIds?.length
+        && !event.houseIds.some((houseId) => String(houseId) === String(student.houseId))
+      ) {
+        throw new ForbiddenException('This student belongs to a house that is not participating in this event');
+      }
       if (role === UserRole.TEACHER) {
-        const schoolClass = await this.classModel.findById(student.currentClassId).lean();
-        if (!schoolClass || String(schoolClass.classTeacherId) !== recommendedBy) {
-          throw new BadRequestException('Class teachers can recommend only students from their assigned sections');
+        if (event.scope !== 'period') {
+          const schoolClass = await this.classModel.findById(student.currentClassId).select('classTeacherId').lean();
+          if (!schoolClass || String(schoolClass.classTeacherId || '') !== recommendedBy) {
+            throw new ForbiddenException('Only the class teacher assigned to this section can recommend its students');
+          }
+        } else if (event.scope === 'period') {
+          const slot = event.timetableSlot;
+          if (event.type !== 'classroom' || !slot) {
+            throw new ForbiddenException('Teachers can recommend students only for their assigned classroom period');
+          }
+          if (String(student.currentClassId) !== String(slot.classId)) {
+            throw new ForbiddenException('You can recommend only students from the class-section assigned to this period');
+          }
+          const { schedules } = await this.academicManagement.findMyTimetables(recommendedBy, role);
+          const hasExactAssignment = schedules.some((schedule) => {
+            const classId = typeof schedule.classId === 'string' ? schedule.classId : schedule.classId._id.toString();
+            const yearId = typeof schedule.academicYearId === 'string' ? schedule.academicYearId : schedule.academicYearId._id.toString();
+            return classId === slot.classId
+              && yearId === slot.academicYearId
+              && schedule.sessionType === slot.sessionType
+              && schedule.entries.some((entry) => {
+                const periodId = typeof entry.periodId === 'string' ? entry.periodId : entry.periodId._id.toString();
+                const subjectId = typeof entry.subjectId === 'string' ? entry.subjectId : entry.subjectId._id.toString();
+                return periodId === slot.periodId
+                  && subjectId === slot.subjectId
+                  && entry.dayOfWeek === slot.dayOfWeek;
+              });
+          });
+          if (!hasExactAssignment) {
+            throw new ForbiddenException('Your timetable assignment for this subject and period could not be verified');
+          }
         }
       }
       if (role === UserRole.HOUSE_COORDINATOR) {
@@ -176,12 +375,21 @@ export class EventsService {
         }
       }
       studentHouseId = student.houseId;
+      if (student.currentClassId) {
+        studentClassId = new Types.ObjectId(String(student.currentClassId));
+        const studentClass = await this.classModel.findById(studentClassId).select('className section').lean();
+        studentClassName = studentClass?.className;
+        studentSection = studentClass?.section;
+      }
     }
 
     event.participants.push({
       name: dto.name.trim(),
       type: dto.type,
       studentId: dto.studentId ? new Types.ObjectId(dto.studentId) : undefined,
+      classId: studentClassId,
+      className: studentClassName,
+      section: studentSection,
       houseId: dto.houseId ? new Types.ObjectId(dto.houseId) : studentHouseId,
       recommendedBy: new Types.ObjectId(recommendedBy),
       score: 0,
@@ -193,41 +401,112 @@ export class EventsService {
   async randomizeGroups(id: string, userId?: string, role?: UserRole) {
     const event = await this.find(id);
     if (userId && role) this.assertCanManageEvent(event, userId, role);
-    if (event.type === 'house') {
-      throw new BadRequestException('House events use each student’s assigned house instead of random groups');
+    if (event.participationMode === 'house' || event.type === 'house') {
+      throw new BadRequestException('House events select ranked members separately within each existing house');
+    }
+    if (event.participationMode !== 'group' && event.type !== 'group') {
+      throw new BadRequestException('Automatic group assignment is available only for group competitions');
     }
     if (event.applicationsOpen) {
-      throw new BadRequestException('Close recommendations before assigning groups');
+      throw new BadRequestException('Close recommendations before assigning ranked groups');
     }
-    const selected = event.participants.filter((participant) => participant.status === 'selected' && participant.studentId);
-    const allSelected = event.participants.filter((participant) => participant.status === 'selected');
-    if (selected.length !== allSelected.length) {
-      throw new BadRequestException('Only selected students can be assigned to random groups');
+    const candidates = event.participants
+      .filter((participant) => participant.studentId && participant.status !== 'withdrawn')
+      .sort((a, b) => (b.score ?? 0) - (a.score ?? 0));
+    if (!candidates.length) throw new BadRequestException('Add candidates and record their selection-round scores first');
+    const activeGroupCount = event.groupIds?.length || event.groupCount;
+    const capacity = activeGroupCount * event.membersPerGroup;
+    const selected = candidates.slice(0, capacity);
+    const selectedSet = new Set(selected);
+    event.participants.forEach((participant) => {
+      participant.status = selectedSet.has(participant) ? 'selected' : 'registered';
+      participant.groupNumber = undefined;
+      participant.isCaptain = false;
+    });
+    // Distribute by rank in round-robin order so the highest-ranked students
+    // are spread across groups rather than clustered in the same group.
+    selected.forEach((participant, index) => {
+      participant.groupNumber = (index % activeGroupCount) + 1;
+    });
+
+    // When the event uses pre-created CompetitionGroup records, synchronize
+    // the ranked event roster into those event-specific group rosters.
+    if (event.groupIds?.length) {
+      const groups = await this.groupModel.find({ _id: { $in: event.groupIds } });
+      const groupById = new Map(groups.map((group) => [String(group._id), group]));
+      if (groups.length !== event.groupIds.length) {
+        throw new BadRequestException('One or more linked competition groups could not be found');
+      }
+      for (let groupIndex = 0; groupIndex < event.groupIds.length; groupIndex += 1) {
+        const group = groupById.get(String(event.groupIds[groupIndex]));
+        if (!group) continue;
+        const groupMembers = selected.filter((participant) => participant.groupNumber === groupIndex + 1);
+        group.applicants = groupMembers.map((participant, rank) => ({
+          studentId: participant.studentId!,
+          studentName: participant.name,
+          className: `${participant.className || ''} ${participant.section || ''}`.trim() || undefined,
+          appliedAt: new Date(),
+          score: participant.score,
+          rank: rank + 1,
+          status: 'selected',
+          isCaptain: false,
+          isViceCaptain: false,
+        })) as never;
+        group.captainId = undefined;
+        group.viceCaptainId = undefined;
+        await group.save();
+      }
     }
-    if (!selected.length) throw new BadRequestException('Select students before assigning groups');
-    if (selected.length > event.groupCount * event.membersPerGroup) {
-      throw new BadRequestException('Selected students exceed the configured group capacity');
+    return event.save();
+  }
+
+  async selectRankedHouseMembers(id: string, userId: string, role: UserRole) {
+    const event = await this.find(id);
+    if (event.participationMode !== 'house') {
+      throw new BadRequestException('Ranked house selection is available only for house competitions');
     }
-    for (let index = selected.length - 1; index > 0; index -= 1) {
-      const randomIndex = Math.floor(Math.random() * (index + 1));
-      [selected[index], selected[randomIndex]] = [selected[randomIndex], selected[index]];
+    if (event.applicationsOpen) {
+      throw new BadRequestException('Close recommendations before final house selection');
     }
-    event.participants
-      .filter((participant) => participant.status !== 'selected' || !participant.studentId)
-      .forEach((participant) => {
+    let eligibleHouseIds: string[];
+    if (role === UserRole.HOUSE_COORDINATOR) {
+      const assignedHouse = await this.houseModel.findOne({ coordinatorId: userId }).select('_id').lean();
+      if (!assignedHouse) throw new ForbiddenException('No house is assigned to your coordinator account');
+      if (event.houseIds?.length && !event.houseIds.some((houseId) => String(houseId) === String(assignedHouse._id))) {
+        throw new ForbiddenException('Your house is not participating in this event');
+      }
+      eligibleHouseIds = [String(assignedHouse._id)];
+    } else {
+      this.assertCanManageEvent(event, userId, role);
+      eligibleHouseIds = (event.houseIds || []).map((houseId) => String(houseId));
+    }
+    if (!eligibleHouseIds.length) throw new BadRequestException('No houses are configured for this event');
+
+    for (const houseId of eligibleHouseIds) {
+      const candidates = event.participants
+        .filter((participant) => String(participant.houseId || '') === houseId && participant.studentId && participant.status !== 'withdrawn')
+        .sort((a, b) => (b.score ?? 0) - (a.score ?? 0));
+      candidates.forEach((participant, index) => {
+        participant.status = index < event.membersPerGroup ? 'selected' : 'registered';
         participant.groupNumber = undefined;
         participant.isCaptain = false;
       });
-    selected.forEach((participant, index) => {
-      participant.groupNumber = (index % event.groupCount) + 1;
-      participant.isCaptain = false;
-    });
+    }
     return event.save();
   }
 
   async updateScore(id: string, participantIndex: number, dto: EventScoreDto, userId?: string, role?: UserRole) {
     const event = await this.find(id);
-    if (userId && role) this.assertCanManageEvent(event, userId, role);
+    if (userId && role === UserRole.HOUSE_COORDINATOR) {
+      if (event.participationMode !== 'house') throw new ForbiddenException('House coordinators can score only house competitions');
+      const assignedHouse = await this.houseModel.findOne({ coordinatorId: userId }).select('_id').lean();
+      const participantHouseId = event.participants[participantIndex]?.houseId;
+      if (!assignedHouse || String(participantHouseId || '') !== String(assignedHouse._id)) {
+        throw new ForbiddenException('You can score candidates only in your assigned house');
+      }
+    } else if (userId && role) {
+      this.assertCanManageEvent(event, userId, role);
+    }
     if (!Number.isInteger(participantIndex) || participantIndex < 0 || participantIndex >= event.participants.length) {
       throw new NotFoundException('Participant not found');
     }
@@ -243,19 +522,31 @@ export class EventsService {
     role?: UserRole,
   ) {
     const event = await this.find(id);
-    if (userId && role) this.assertCanManageEvent(event, userId, role);
     if (!Number.isInteger(participantIndex) || participantIndex < 0 || participantIndex >= event.participants.length) {
       throw new NotFoundException('Participant not found');
     }
     const participant = event.participants[participantIndex];
+    if (userId && role === UserRole.HOUSE_COORDINATOR) {
+      if (event.participationMode !== 'house') throw new ForbiddenException('House coordinators can manage only house event participants');
+      const assignedHouse = await this.houseModel.findOne({ coordinatorId: userId }).select('_id').lean();
+      if (!assignedHouse || String(participant.houseId || '') !== String(assignedHouse._id)) {
+        throw new ForbiddenException('You can manage only candidates in your assigned house');
+      }
+    } else if (userId && role) {
+      this.assertCanManageEvent(event, userId, role);
+    }
+    const previousGroupNumber = participant.groupNumber;
     const nextStatus = dto.status ?? participant.status;
-    const totalPlaces = event.groupCount * event.membersPerGroup;
+    const activeGroupCount = event.groupIds?.length || event.groupCount;
+    const totalPlaces = event.participationMode === 'individual'
+      ? (event.capacity > 0 ? event.capacity : Number.POSITIVE_INFINITY)
+      : activeGroupCount * event.membersPerGroup;
     const selectedCount = event.participants.filter((item, index) => index !== participantIndex && item.status === 'selected').length;
 
-    if (nextStatus === 'selected' && participant.status !== 'selected' && event.type !== 'house' && selectedCount >= totalPlaces) {
+    if (nextStatus === 'selected' && participant.status !== 'selected' && event.participationMode !== 'house' && event.type !== 'house' && selectedCount >= totalPlaces) {
       throw new BadRequestException('All group places have been filled');
     }
-    if (nextStatus === 'selected' && participant.status !== 'selected' && event.type === 'house') {
+    if (nextStatus === 'selected' && participant.status !== 'selected' && (event.participationMode === 'house' || event.type === 'house')) {
       if (!participant.houseId) {
         throw new BadRequestException('Assign this student to a house before selecting them');
       }
@@ -275,28 +566,109 @@ export class EventsService {
       }
     }
 
-    if (dto.status !== undefined) participant.status = dto.status;
-    if (dto.groupNumber !== undefined) participant.groupNumber = dto.groupNumber;
-    if (dto.isCaptain !== undefined) {
-      if (dto.isCaptain && participant.groupNumber) {
-        event.participants.forEach((p, idx) => {
-          if (idx !== participantIndex && p.groupNumber === participant.groupNumber) {
-            p.isCaptain = false;
-          }
-        });
+    const isHouseEvent = event.participationMode === 'house' || event.type === 'house';
+    const isGroupEvent = event.participationMode === 'group' || event.type === 'group';
+
+    if (dto.groupNumber !== undefined) {
+      if (!isGroupEvent) throw new BadRequestException('Group numbers can be assigned only in group competitions');
+      if (dto.groupNumber !== null && (dto.groupNumber < 1 || dto.groupNumber > activeGroupCount)) {
+        throw new BadRequestException('Choose a group within the configured group limit');
       }
-      participant.isCaptain = dto.isCaptain;
+      if (dto.groupNumber !== null) {
+        const groupMemberCount = event.participants.filter(
+          (item, index) => index !== participantIndex && item.status === 'selected' && item.groupNumber === dto.groupNumber,
+        ).length;
+        if (groupMemberCount >= event.membersPerGroup) {
+          throw new BadRequestException('This group has reached its member limit');
+        }
+      }
+      if (participant.groupNumber !== dto.groupNumber && participant.isCaptain) participant.isCaptain = false;
+      participant.groupNumber = dto.groupNumber ?? undefined;
+    }
+    if (dto.status !== undefined) participant.status = dto.status;
+    if (dto.isCaptain === true) {
+      if (nextStatus !== 'selected') {
+        throw new BadRequestException('Only selected participants can be assigned as captain');
+      }
+      if (isHouseEvent) {
+        if (!participant.houseId) throw new BadRequestException('This student must belong to a house before becoming captain');
+        event.participants.forEach((item, index) => {
+          if (index !== participantIndex && String(item.houseId || '') === String(participant.houseId || '')) item.isCaptain = false;
+        });
+      } else if (isGroupEvent) {
+        if (!participant.groupNumber) throw new BadRequestException('Assign this student to a group before making them captain');
+        event.participants.forEach((item, index) => {
+          if (index !== participantIndex && item.groupNumber === participant.groupNumber) item.isCaptain = false;
+        });
+      } else {
+        throw new BadRequestException('Captain assignment is available only for group or house competitions');
+      }
+      participant.isCaptain = true;
+    } else if (dto.isCaptain === false) {
+      participant.isCaptain = false;
     }
     if (nextStatus !== 'selected') {
       participant.isCaptain = false;
       participant.groupNumber = undefined;
     }
-    return event.save();
+    const savedEvent = await event.save();
+    if (isGroupEvent && event.groupIds?.length && participant.studentId) {
+      const syncGroup = async (groupNumber: number, shouldInclude: boolean) => {
+        const groupId = event.groupIds[groupNumber - 1];
+        if (!groupId) return;
+        const group = await this.groupModel.findById(groupId);
+        if (!group) return;
+        const applicant = group.applicants.find((item) => String(item.studentId) === String(participant.studentId));
+        if (!shouldInclude) {
+          if (applicant) group.applicants = group.applicants.filter((item) => String(item.studentId) !== String(participant.studentId)) as never;
+          if (String(group.captainId || '') === String(participant.studentId)) group.captainId = undefined;
+          await group.save();
+          return;
+        }
+        if (!applicant) {
+          group.applicants.push({
+            studentId: participant.studentId,
+            studentName: participant.name,
+            className: `${participant.className || ''} ${participant.section || ''}`.trim() || undefined,
+            appliedAt: new Date(),
+            score: participant.score,
+            status: 'selected',
+            isCaptain: Boolean(participant.isCaptain),
+            isViceCaptain: false,
+          } as never);
+        } else {
+          applicant.status = participant.status === 'selected' ? 'selected' : 'waitlisted';
+          applicant.score = participant.score;
+          applicant.isCaptain = Boolean(participant.isCaptain && participant.status === 'selected');
+        }
+        if (participant.isCaptain && participant.status === 'selected') {
+          group.applicants.forEach((item) => {
+            if (String(item.studentId) !== String(participant.studentId)) item.isCaptain = false;
+          });
+          group.captainId = participant.studentId;
+        } else if (String(group.captainId || '') === String(participant.studentId)) {
+          group.captainId = undefined;
+        }
+        await group.save();
+      };
+      if (previousGroupNumber && previousGroupNumber !== participant.groupNumber) {
+        await syncGroup(previousGroupNumber, false);
+      }
+      if (participant.groupNumber) {
+        await syncGroup(participant.groupNumber, participant.status === 'selected');
+      }
+    }
+    return savedEvent;
   }
 
   private assertCanManageEvent(event: QuizEvent, userId: string, role: UserRole) {
     if ((ACADEMIC_STAFF_ROLES as readonly UserRole[]).includes(role)) return;
-    if (role === UserRole.ECA_COORDINATOR || role === UserRole.QUIZ_CLUB_COACH) return;
+    if (role === UserRole.ECA_COORDINATOR || role === UserRole.QUIZ_CLUB_COACH || role === UserRole.QUIZ_COORDINATOR || role === UserRole.QUIZ_ORGANIZER) {
+      if (event.scope === 'period' || event.scope === 'subject') {
+        throw new ForbiddenException('ECA and quiz coordinators/organizers cannot manage period/subject-teacher events');
+      }
+      return;
+    }
     if (String(event.createdBy || '') === userId) return;
     if (event.organizerIds?.some((id) => String(id) === userId)) return;
     throw new ForbiddenException('You are not an assigned organizer for this event');

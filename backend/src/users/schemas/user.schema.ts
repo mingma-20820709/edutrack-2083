@@ -13,6 +13,8 @@ export enum UserRole {
   PRINCIPAL = 'principal',
   EXAM_COORDINATOR = 'exam_coordinator',
   QUIZ_CLUB_COACH = 'quiz_club_coach',
+  QUIZ_COORDINATOR = 'quiz_coordinator',
+  QUIZ_ORGANIZER = 'quiz_organizer',
   HOUSE_COORDINATOR = 'house_coordinator',
   DANCE_COACH = 'dance_coach',
   SPORTS_COACH = 'sports_coach',

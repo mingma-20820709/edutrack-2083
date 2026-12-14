@@ -91,7 +91,7 @@ export function QuizResultsPage() {
 
   if (quizId && results) {
     return (
-      <Stack gap="xl">
+      <Stack gap="xl" className="quiz-page">
         <Group justify="space-between">
           <Group>
             <Button variant="subtle" leftSection={<IconArrowLeft size={16} />} onClick={() => navigate('/quiz/results')}>
@@ -245,7 +245,7 @@ export function QuizResultsPage() {
 
   if (isStudentOrParent) {
     return (
-      <Stack gap="xl">
+      <Stack gap="xl" className="quiz-page">
         <div>
           <Text size="sm" c="dimmed" fw={600} mb={4}>PERFORMANCE & ACHIEVEMENTS</Text>
           <Title order={1}>{user?.role === 'parent' ? "Child's Quiz Performance" : 'My Quiz Results'}</Title>
@@ -298,7 +298,7 @@ export function QuizResultsPage() {
   }
 
   return (
-    <Stack gap="xl">
+    <Stack gap="xl" className="quiz-page">
       <div>
         <Text size="sm" c="dimmed" fw={600} mb={4}>RESULTS & REPORTS</Text>
         <Title order={1}>Quiz Results & Leaderboards</Title>

@@ -14,7 +14,7 @@ import { SchoolClass } from '../classes/schemas/class.schema.js';
 import { House } from '../houses/schemas/house.schema.js';
 import { CompetitionGroup } from '../houses/schemas/competition-group.schema.js';
 import { QuizEvent } from '../events/schemas/event.schema.js';
-import { Question } from './schemas/question.schema.js';
+import { Question, type QuestionCategory, type QuestionType } from './schemas/question.schema.js';
 import { Quiz, QuizQuestionItem } from './schemas/quiz.schema.js';
 import { QuizAttempt } from './schemas/quiz-attempt.schema.js';
 import {
@@ -51,9 +51,23 @@ export class QuizzesService {
       throw new ForbiddenException('Only administrators or academic coordinators can grant a subject/class exception');
     }
 
-    // Rule: Subject-wise classroom quiz must match teacher's assigned subject/period unless adminException
-    if (dto.programmeType === 'subject_classroom' && role === UserRole.TEACHER && !dto.adminException) {
+    // Subject-period quizzes (including GK Growth) are exclusively for teachers
+    // and must match one of their own published timetable assignments. The same
+    // assignment scope is also enforced when selecting questions, not just when
+    // opening the quiz.
+    const teacherQuestionScope = role === UserRole.TEACHER
+      ? await this.academicManagement.findTeacherQuestionScope(userId)
+      : undefined;
+    if (dto.programmeType === 'subject_classroom') {
+      if (role !== UserRole.TEACHER) {
+        throw new ForbiddenException('Only teachers can create subject-period or GK Growth quizzes');
+      }
+      if (dto.adminException) {
+        throw new ForbiddenException('Subject-period quizzes must use the teacher’s assigned timetable period');
+      }
       await this.assertTeacherTimetableAccess(userId, role, dto.timetableSlot, dto.classId, dto.subjectId);
+    } else if (role === UserRole.TEACHER) {
+      throw new ForbiddenException('Teachers can create quizzes only from their assigned subject periods');
     }
 
     let resolvedClassName = dto.className;
@@ -67,11 +81,49 @@ export class QuizzesService {
       }
     }
 
+    const linkedEvent = dto.eventId ? await this.eventModel.findById(dto.eventId).lean() : null;
+    if (dto.eventId && !linkedEvent) throw new NotFoundException('Linked quiz event not found');
+    if (
+      linkedEvent && (linkedEvent.scope === 'period' || linkedEvent.scope === 'subject')
+      && (role === UserRole.ECA_COORDINATOR || role === UserRole.QUIZ_CLUB_COACH || role === UserRole.QUIZ_COORDINATOR || role === UserRole.QUIZ_ORGANIZER)
+    ) {
+      throw new ForbiddenException('ECA and quiz coordinators/organizers cannot create quizzes for period/subject-teacher events');
+    }
+    const linkedRound = linkedEvent?.rounds?.[dto.roundIndex ?? 0];
+    const inheritedCategoryMode = linkedRound?.questionCategoryMode ?? dto.questionCategoryMode
+      ?? (linkedEvent?.scope === 'category' ? 'category_based' : 'mixed');
+    const inheritedCategories = (linkedRound?.questionCategories?.length
+      ? linkedRound.questionCategories
+      : linkedEvent?.competitionCategories?.length
+        ? linkedEvent.competitionCategories
+        : dto.questionCategories ?? []) as QuestionCategory[];
+    if (inheritedCategoryMode === 'category_based' && inheritedCategories.length === 0) {
+      throw new BadRequestException('Choose one or more question categories for this category-based round');
+    }
+    const categoryFilter = inheritedCategories;
+    const questionTypeFilter = this.questionTypesForFormat(linkedRound?.questionFormat ?? dto.questionFormat ?? 'mixed');
+    const questionLimit = linkedRound?.questionCount ?? dto.roundQuestionLimit ?? 100;
+    if (dto.questions?.length && dto.questions.length > questionLimit) {
+      throw new BadRequestException(`This round allows at most ${questionLimit} questions`);
+    }
+    const autoPickConfig = dto.autoPick
+      ? {
+          ...dto.autoPick,
+          ...(linkedRound?.questionCount ? { count: linkedRound.questionCount } : {}),
+          ...(categoryFilter.length ? { categories: categoryFilter, category: undefined } : {}),
+          ...(questionTypeFilter.length ? { types: questionTypeFilter } : {}),
+          ...(dto.purpose === 'gk_growth' ? { category: 'general_knowledge' as const, categories: undefined } : {}),
+        }
+      : undefined;
     const questions = await this.buildQuizQuestions(
       schoolId,
       userId,
       dto.questions,
-      dto.autoPick,
+      autoPickConfig,
+      dto.purpose === 'gk_growth',
+      categoryFilter,
+      questionTypeFilter,
+      teacherQuestionScope,
     );
 
     const totalMarks = questions.reduce((sum, q) => sum + q.marks, 0);
@@ -79,14 +131,50 @@ export class QuizzesService {
       (id) => new Types.ObjectId(id),
     );
 
-    const status = dto.scheduledAt ? 'scheduled' : 'draft';
-    const approvalStatus = isAcademicStaff || dto.programmeType === 'subject_classroom' ? 'approved' : 'pending';
+    const requestedStudentIds = dto.studentIds?.length
+      ? [...new Set(dto.studentIds)]
+      : (linkedEvent?.participants ?? [])
+          .filter((participant) => participant.status === 'selected' && participant.studentId)
+          .map((participant) => String(participant.studentId));
+    const selectedStudents = requestedStudentIds.length
+      ? await this.studentModel.find({
+          _id: { $in: requestedStudentIds.map((id) => new Types.ObjectId(id)) },
+          status: StudentStatus.ACTIVE,
+        }).lean()
+      : [];
+    if (requestedStudentIds.length) {
+      if (selectedStudents.length !== new Set(requestedStudentIds).size) {
+        throw new BadRequestException('One or more selected students are invalid or inactive');
+      }
+      if (resolvedClassId && selectedStudents.some((student) => String(student.currentClassId || '') !== resolvedClassId)) {
+        throw new BadRequestException('Selected students must belong to the quiz class and section');
+      }
+      const eligibleEventClassIds = (linkedEvent?.classIds ?? []).map((classId) => String(classId));
+      if (eligibleEventClassIds.length && selectedStudents.some((student) => !eligibleEventClassIds.includes(String(student.currentClassId || '')))) {
+        throw new BadRequestException('Selected students must belong to a class section included in the linked event');
+      }
+    }
 
-    return this.quizModel.create({
+    const status = dto.scheduledAt ? 'scheduled' : 'draft';
+    const canRunSchoolCompetition = role === UserRole.ECA_COORDINATOR || role === UserRole.QUIZ_CLUB_COACH
+      || role === UserRole.QUIZ_COORDINATOR || role === UserRole.QUIZ_ORGANIZER;
+    const approvalStatus = isAcademicStaff || canRunSchoolCompetition || dto.programmeType === 'subject_classroom'
+      ? 'approved'
+      : 'pending';
+
+    const quiz = await this.quizModel.create({
       title: dto.title.trim(),
       description: dto.description?.trim(),
       programmeType: dto.programmeType,
-      participationMode: dto.participationMode ?? (dto.programmeType === 'class_house' ? 'house' : 'individual'),
+      participationMode: linkedEvent?.participationMode ?? dto.participationMode ?? (dto.programmeType === 'class_house' ? 'house' : 'individual'),
+      rotationType: linkedEvent?.rotationType ?? dto.rotationType ?? 'unidirectional',
+      roundFormat: linkedRound?.format ?? dto.roundFormat ?? 'standard_qa',
+      questionFormat: linkedRound?.questionFormat ?? dto.questionFormat ?? 'mixed',
+      answerMode: linkedRound?.answerMode ?? dto.answerMode ?? 'direct',
+      roundQuestionLimit: linkedRound?.questionCount ?? dto.roundQuestionLimit ?? (questions.length || 10),
+      roundTimeLimitSeconds: linkedRound?.timeLimitSeconds ?? dto.roundTimeLimitSeconds ?? dto.perQuestionSeconds ?? 30,
+      questionCategoryMode: inheritedCategoryMode,
+      questionCategories: inheritedCategories,
       subject: dto.subject?.trim() || dto.timetableSlot?.subjectName,
       subjectId: dto.subjectId
         ? new Types.ObjectId(dto.subjectId)
@@ -105,12 +193,13 @@ export class QuizzesService {
       adminException: Boolean(dto.adminException),
       eventId: dto.eventId ? new Types.ObjectId(dto.eventId) : undefined,
       roundIndex: dto.roundIndex,
-      roundName: dto.roundName?.trim(),
-      houseIds: (dto.houseIds ?? []).map((id) => new Types.ObjectId(id)),
-      groupIds: (dto.groupIds ?? []).map((id) => new Types.ObjectId(id)),
+      roundName: dto.roundName?.trim() || linkedRound?.name,
+      houseIds: (dto.houseIds?.length ? dto.houseIds : linkedEvent?.houseIds?.map((id) => String(id)) ?? []).map((id) => new Types.ObjectId(id)),
+      groupIds: (dto.groupIds?.length ? dto.groupIds : linkedEvent?.groupIds?.map((id) => String(id)) ?? []).map((id) => new Types.ObjectId(id)),
+      candidateStudentIds: selectedStudents.map((student) => student._id),
       organizerIds,
       durationMinutes: dto.durationMinutes ?? 20,
-      perQuestionSeconds: dto.perQuestionSeconds ?? 30,
+      perQuestionSeconds: linkedRound?.timeLimitSeconds ?? dto.perQuestionSeconds ?? 30,
       totalMarks,
       passingMarks: dto.passingMarks ?? 0,
       negativeMarkingEnabled: Boolean(dto.negativeMarkingEnabled),
@@ -125,7 +214,18 @@ export class QuizzesService {
       createdBy: new Types.ObjectId(userId),
       approvedBy: approvalStatus === 'approved' ? new Types.ObjectId(userId) : undefined,
       approvedAt: approvalStatus === 'approved' ? new Date() : undefined,
+      purpose: dto.purpose ?? 'subject',
     });
+
+    if (dto.eventId && linkedEvent) {
+      const eventDocument = await this.eventModel.findById(dto.eventId);
+      const targetRound = eventDocument?.rounds?.[dto.roundIndex ?? 0];
+      if (targetRound) {
+        targetRound.quizId = quiz._id;
+        await eventDocument.save();
+      }
+    }
+    return quiz;
   }
 
   async findAll(query: QueryQuizzesDto, userId: string, role: UserRole) {
@@ -258,7 +358,7 @@ export class QuizzesService {
       throw new BadRequestException('Cannot replace questions while a quiz is live');
     }
 
-    const { questions: questionConfigs, houseIds, groupIds, organizerIds, eventId, classId, scheduledAt, ...rest } = dto;
+    const { questions: questionConfigs, houseIds, groupIds, candidateStudentIds, organizerIds, eventId, classId, scheduledAt, ...rest } = dto;
     Object.assign(quiz, rest);
 
     if (scheduledAt !== undefined) quiz.scheduledAt = scheduledAt ? new Date(scheduledAt) : undefined;
@@ -266,10 +366,46 @@ export class QuizzesService {
     if (classId !== undefined) quiz.classId = classId ? new Types.ObjectId(classId) : undefined;
     if (houseIds !== undefined) quiz.houseIds = houseIds.map((h) => new Types.ObjectId(h));
     if (groupIds !== undefined) quiz.groupIds = groupIds.map((g) => new Types.ObjectId(g));
+    if (candidateStudentIds !== undefined) {
+      const uniqueIds = [...new Set(candidateStudentIds)];
+      const candidates = uniqueIds.length
+        ? await this.studentModel.find({
+            _id: { $in: uniqueIds.map((studentId) => new Types.ObjectId(studentId)) },
+            status: StudentStatus.ACTIVE,
+          }).select('_id currentClassId').lean()
+        : [];
+      if (candidates.length !== uniqueIds.length) {
+        throw new BadRequestException('One or more selected students are invalid or inactive');
+      }
+      if (role === UserRole.TEACHER) {
+        if (quiz.programmeType !== 'subject_classroom' || !quiz.timetableSlot || !quiz.classId) {
+          throw new ForbiddenException('Teacher participant selection requires a quiz linked to one of your assigned timetable periods');
+        }
+        await this.assertTeacherTimetableAccess(
+          userId,
+          role,
+          quiz.timetableSlot,
+          String(quiz.classId),
+          quiz.timetableSlot.subjectId,
+        );
+        if (candidates.some((student) => String(student.currentClassId || '') !== String(quiz.classId))) {
+          throw new ForbiddenException('You can shortlist only students from the class section assigned to this quiz period');
+        }
+      } else {
+        const targetClassId = classId !== undefined ? classId : quiz.classId?.toString();
+        if (targetClassId && candidates.some((student) => String(student.currentClassId || '') !== targetClassId)) {
+          throw new BadRequestException('Selected students must belong to the quiz class and section');
+        }
+      }
+      quiz.candidateStudentIds = candidates.map((student) => student._id);
+    }
     if (organizerIds !== undefined) quiz.organizerIds = organizerIds.map((o) => new Types.ObjectId(o));
 
     if (questionConfigs) {
-      quiz.questions = await this.buildQuizQuestions(schoolId, userId, questionConfigs);
+      if (questionConfigs.length > quiz.roundQuestionLimit) {
+        throw new BadRequestException(`This round allows at most ${quiz.roundQuestionLimit} questions`);
+      }
+      quiz.questions = await this.buildQuizQuestions(schoolId, userId, questionConfigs, undefined, quiz.purpose === 'gk_growth', (quiz.questionCategories ?? []) as QuestionCategory[], this.questionTypesForFormat(quiz.questionFormat));
       quiz.totalMarks = quiz.questions.reduce((sum, q) => sum + q.marks, 0);
     }
 
@@ -312,8 +448,42 @@ export class QuizzesService {
     if (quiz.status === 'completed' || quiz.status === 'cancelled') {
       throw new BadRequestException('Completed or cancelled quizzes cannot be restarted');
     }
-
+    let registeredCount = await this.attemptModel.countDocuments({ quizId: quiz._id });
+    if (quiz.participationMode === 'individual' && quiz.candidateStudentIds?.length) {
+      const existingAttempts = await this.attemptModel.find({
+        quizId: quiz._id,
+        studentId: { $in: quiz.candidateStudentIds },
+      }).select('studentId').lean();
+      const existingStudentIds = new Set(existingAttempts.map((attempt) => String(attempt.studentId)));
+      const candidates = await this.studentModel.find({
+        _id: { $in: quiz.candidateStudentIds },
+        status: StudentStatus.ACTIVE,
+      }).lean();
+      const pendingCandidates = candidates.filter((student) => !existingStudentIds.has(String(student._id)));
+      if (pendingCandidates.length) {
+        await this.attemptModel.insertMany(pendingCandidates.map((student) => ({
+          quizId: quiz._id,
+          participantType: 'student',
+          studentId: student._id,
+          userId: student.userId,
+          houseId: student.houseId,
+          participantName: [student.firstName, student.middleName, student.lastName].filter(Boolean).join(' '),
+          status: 'registered',
+          maxScore: quiz.totalMarks,
+        })));
+      }
+      registeredCount = await this.attemptModel.countDocuments({ quizId: quiz._id });
+    }
+    const configuredTeams = quiz.participationMode === 'house' ? quiz.houseIds.length
+      : quiz.participationMode === 'group' ? quiz.groupIds.length : 0;
+    if (registeredCount === 0 && configuredTeams === 0) {
+      throw new BadRequestException('Add at least one student, house, or group before starting the quiz');
+    }
     const now = new Date();
+    await this.attemptModel.updateMany(
+      { quizId: quiz._id, status: 'registered' },
+      { $set: { status: 'in_progress', startedAt: now, maxScore: quiz.totalMarks } },
+    );
     quiz.status = 'live';
     if (!quiz.startedAt) quiz.startedAt = now;
 
@@ -324,6 +494,8 @@ export class QuizzesService {
       questionStartedAt: now,
       questionEndsAt: new Date(now.getTime() + limitSec * 1000),
       revealedAnswer: false,
+      activeParticipantIndex: 0,
+      rotationDirection: 1,
     };
 
     // Pre-register houses or groups if team/house/group mode
@@ -377,11 +549,39 @@ export class QuizzesService {
     const now = new Date();
     const q = quiz.questions[nextIndex];
     const limitSec = q?.timeLimitSeconds ?? quiz.perQuestionSeconds ?? 30;
+    const rotationParticipants = await this.attemptModel
+      .find({ quizId: quiz._id })
+      .sort({ createdAt: 1, _id: 1 })
+      .select('_id')
+      .lean();
+    const participantCount = rotationParticipants.length;
+    let activeParticipantIndex = quiz.liveState?.activeParticipantIndex ?? 0;
+    let rotationDirection = quiz.liveState?.rotationDirection ?? 1;
+    if (participantCount > 1) {
+      if (quiz.rotationType === 'bidirectional') {
+        activeParticipantIndex += rotationDirection;
+        if (activeParticipantIndex >= participantCount) {
+          rotationDirection = -1;
+          activeParticipantIndex = participantCount - 2;
+        } else if (activeParticipantIndex < 0) {
+          rotationDirection = 1;
+          activeParticipantIndex = 1;
+        }
+      } else {
+        activeParticipantIndex = (activeParticipantIndex + 1) % participantCount;
+        rotationDirection = 1;
+      }
+    } else {
+      activeParticipantIndex = 0;
+      rotationDirection = 1;
+    }
     quiz.liveState = {
       currentQuestionIndex: nextIndex,
       questionStartedAt: now,
       questionEndsAt: new Date(now.getTime() + limitSec * 1000),
       revealedAnswer: false,
+      activeParticipantIndex,
+      rotationDirection,
     };
     return quiz.save();
   }
@@ -474,12 +674,32 @@ export class QuizzesService {
       role === UserRole.STUDENT
         ? attempts.find((a) => String(a.userId || '') === userId) ?? null
         : null;
+    const rotationParticipants = [...attempts].sort((a, b) => {
+      const aTime = a.createdAt ? new Date(a.createdAt).getTime() : 0;
+      const bTime = b.createdAt ? new Date(b.createdAt).getTime() : 0;
+      return aTime - bTime || String(a._id).localeCompare(String(b._id));
+    });
+    const activeParticipant = rotationParticipants[quiz.liveState?.activeParticipantIndex ?? 0] ?? null;
 
     return {
       quizId: quiz._id,
       title: quiz.title,
       programmeType: quiz.programmeType,
       participationMode: quiz.participationMode,
+      rotationType: quiz.rotationType,
+      roundFormat: quiz.roundFormat,
+      questionFormat: quiz.questionFormat,
+      answerMode: quiz.answerMode,
+      questionCategoryMode: quiz.questionCategoryMode,
+      questionCategories: quiz.questionCategories,
+      roundQuestionLimit: quiz.roundQuestionLimit,
+      roundTimeLimitSeconds: quiz.roundTimeLimitSeconds,
+      activeParticipantIndex: quiz.liveState?.activeParticipantIndex ?? 0,
+      activeParticipant: activeParticipant ? {
+        attemptId: activeParticipant._id,
+        participantName: activeParticipant.participantName,
+        participantType: activeParticipant.participantType,
+      } : null,
       liveDeliveryMode: quiz.liveDeliveryMode,
       status: quiz.status,
       totalQuestions: quiz.questions.length,
@@ -530,7 +750,7 @@ export class QuizzesService {
 
   async join(id: string, dto: JoinQuizDto, userId: string, role: UserRole) {
     const quiz = await this.findDoc(id);
-    if (quiz.status !== 'live' && quiz.status !== 'scheduled') {
+    if (quiz.status !== 'live' && quiz.status !== 'scheduled' && !(quiz.status === 'draft' && role !== UserRole.STUDENT)) {
       throw new BadRequestException('This quiz is not open for joining');
     }
 
@@ -580,7 +800,7 @@ export class QuizzesService {
         userId: student.userId,
         houseId: student.houseId,
         participantName: name,
-        status: 'in_progress',
+        status: quiz.status === 'draft' ? 'registered' : 'in_progress',
         maxScore: quiz.totalMarks,
         startedAt: new Date(),
       });
@@ -958,19 +1178,51 @@ export class QuizzesService {
     userId: string,
     configs?: QuizQuestionConfigDto[],
     autoPick?: AutoPickQuestionsDto,
+    gkOnly = false,
+    allowedCategories: QuestionCategory[] = [],
+    allowedQuestionTypes: QuestionType[] = [],
+    allowedTeacherQuestionScope?: Array<{ subject: string; classLevel: string }>,
   ): Promise<QuizQuestionItem[]> {
     const items: QuizQuestionItem[] = [];
 
     if (configs?.length) {
       const ids = configs.map((c) => new Types.ObjectId(c.questionId));
-      const docs = await this.questionModel
-        .find({ _id: { $in: ids }, schoolId: new Types.ObjectId(schoolId) })
-        .lean();
+      const questionFilter: Record<string, unknown> = {
+        _id: { $in: ids },
+        schoolId: new Types.ObjectId(schoolId),
+        ...(allowedCategories.length ? { category: { $in: allowedCategories } } : {}),
+        ...(allowedQuestionTypes.length ? { type: { $in: allowedQuestionTypes } } : {}),
+      };
+      const eligibilityFilters: Record<string, unknown>[] = [];
+      if (gkOnly) {
+        eligibilityFilters.push({
+          $or: [{ category: 'general_knowledge' }, { subject: /^general knowledge$/i }],
+        });
+      }
+      if (allowedTeacherQuestionScope) {
+        if (!allowedTeacherQuestionScope.length) {
+          throw new ForbiddenException('No active subject/class assignments are available for this teacher');
+        }
+        eligibilityFilters.push({
+          $or: allowedTeacherQuestionScope.map((item) => ({
+            subject: item.subject,
+            classLevel: item.classLevel,
+          })),
+        });
+      }
+      if (eligibilityFilters.length) questionFilter.$and = eligibilityFilters;
+      const docs = await this.questionModel.find(questionFilter as never).lean();
       const docMap = new Map(docs.map((d) => [String(d._id), d]));
 
       configs.forEach((cfg, idx) => {
         const q = docMap.get(cfg.questionId);
-        if (!q) throw new NotFoundException(`Question ${cfg.questionId} not found in school bank`);
+        if (!q) {
+          throw new NotFoundException(
+            gkOnly
+              ? `Question ${cfg.questionId} is not an eligible General Knowledge question in this school bank`
+              : `Question ${cfg.questionId} not found in school bank`,
+          );
+        }
         if (q.visibility === 'private' && String(q.createdBy) !== userId) {
           throw new ForbiddenException('Cannot use another teacher’s private question');
         }
@@ -1004,8 +1256,21 @@ export class QuizzesService {
       }
       if (autoPick.subject) filter.subject = autoPick.subject;
       if (autoPick.classLevel) filter.classLevel = autoPick.classLevel;
+      if (allowedTeacherQuestionScope) {
+        if (!allowedTeacherQuestionScope.length) {
+          throw new ForbiddenException('No active subject/class assignments are available for this teacher');
+        }
+        filter.$and = [{
+          $or: allowedTeacherQuestionScope.map((item) => ({
+            subject: item.subject,
+            classLevel: item.classLevel,
+          })),
+        }];
+      }
       if (autoPick.difficulty && autoPick.difficulty !== 'mixed') filter.difficulty = autoPick.difficulty;
-      if (autoPick.category) filter.category = autoPick.category;
+      if (autoPick.types?.length) filter.type = { $in: autoPick.types };
+      if (autoPick.categories?.length) filter.category = { $in: autoPick.categories };
+      else if (autoPick.category) filter.category = autoPick.category;
 
       const candidates = await this.questionModel.find(filter).limit(autoPick.count * 3).lean();
       if (!candidates.length) {
@@ -1038,6 +1303,24 @@ export class QuizzesService {
     return items;
   }
 
+  private questionTypesForFormat(format?: string): QuestionType[] {
+    switch (format) {
+      case 'mcq': return ['mcq', 'single_choice'];
+      case 'single_choice': return ['single_choice', 'mcq'];
+      case 'true_false': return ['true_false'];
+      case 'fill_blank': return ['fill_blank'];
+      case 'short_answer': return ['short_answer'];
+      case 'written': return ['short_answer', 'essay'];
+      case 'matching': return ['matching'];
+      case 'multiple_select': return ['multiple_choice'];
+      case 'numerical': return ['numerical'];
+      case 'image': return ['image_based'];
+      case 'audio': return ['audio_based'];
+      case 'video': return ['video_based'];
+      default: return [];
+    }
+  }
+
   private evaluateAnswer(
     question: QuizQuestionItem,
     rawAnswer: string,
@@ -1068,7 +1351,7 @@ export class QuizzesService {
         expected.length > 0 &&
         expected.length === given.length &&
         expected.every((val, i) => val === given[i]);
-    } else if ((question.type === 'mcq' || question.type === 'image_based' || question.type === 'audio_based') && question.options?.length) {
+    } else if ((question.type === 'mcq' || question.type === 'single_choice' || question.type === 'image_based' || question.type === 'audio_based' || question.type === 'video_based') && question.options?.length) {
       const correctOpts = question.options
         .filter((o) => o.isCorrect)
         .map((o) => o.text.trim().toLowerCase());
@@ -1161,8 +1444,16 @@ export class QuizzesService {
   }
 
   private assertCanManageQuiz(quiz: Quiz, userId: string, role: UserRole) {
+    // Subject-period and GK Growth quizzes are controlled only by the teacher
+    // who created them; academic/admin roles cannot start or operate them.
+    if (quiz.programmeType === 'subject_classroom') {
+      if (role !== UserRole.TEACHER || String(quiz.createdBy) !== userId) {
+        throw new ForbiddenException('Only the assigned teacher who created this subject-period quiz can manage it');
+      }
+      return;
+    }
     if ((ACADEMIC_STAFF_ROLES as readonly UserRole[]).includes(role)) return;
-    if (role === UserRole.ECA_COORDINATOR || role === UserRole.QUIZ_CLUB_COACH) return;
+    if (role === UserRole.ECA_COORDINATOR || role === UserRole.QUIZ_CLUB_COACH || role === UserRole.QUIZ_COORDINATOR || role === UserRole.QUIZ_ORGANIZER) return;
     if (String(quiz.createdBy) === userId) return;
     if (quiz.organizerIds?.some((id) => String(id) === userId)) return;
     if ((TEACHING_STAFF_ROLES as readonly UserRole[]).includes(role) && String(quiz.createdBy) === userId) return;
@@ -1172,7 +1463,21 @@ export class QuizzesService {
   private async findDoc(id: string) {
     const quiz = await this.quizModel.findById(this.objectId(id, 'quiz'));
     if (!quiz) throw new NotFoundException('Quiz not found');
-    return quiz;
+
+    // Backward compatibility for quiz records created before title and
+    // participationMode became required schema fields.
+    const legacyQuiz = quiz as typeof quiz & { name?: string };
+    if (!legacyQuiz.title?.trim()) {
+      legacyQuiz.title = legacyQuiz.name?.trim()
+        || legacyQuiz.subject?.trim()
+        || 'Untitled Quiz';
+    }
+    if (!legacyQuiz.participationMode) {
+      legacyQuiz.participationMode = legacyQuiz.programmeType === 'class_house'
+        ? 'house'
+        : 'individual';
+    }
+    return legacyQuiz;
   }
 
   private objectId(value: string, label: string) {

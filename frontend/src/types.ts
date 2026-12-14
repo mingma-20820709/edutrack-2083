@@ -6,6 +6,8 @@ export type UserRole =
   | 'principal'
   | 'exam_coordinator'
   | 'quiz_club_coach'
+  | 'quiz_coordinator'
+  | 'quiz_organizer'
   | 'house_coordinator'
   | 'dance_coach'
   | 'sports_coach'
@@ -122,6 +124,7 @@ export interface FeePayment {
 
 export type QuestionType =
   | 'mcq'
+  | 'single_choice'
   | 'multiple_choice'
   | 'true_false'
   | 'fill_blank'
@@ -129,6 +132,7 @@ export type QuestionType =
   | 'essay'
   | 'image_based'
   | 'audio_based'
+  | 'video_based'
   | 'matching'
   | 'numerical';
 
@@ -181,7 +185,7 @@ export interface Question {
   negativeMarks?: number;
   timeLimitSeconds?: number;
   mediaUrl?: string;
-  mediaType?: 'image' | 'audio';
+  mediaType?: 'image' | 'audio' | 'video';
   visibility?: QuestionVisibility;
   eventId?: string;
   isApproved: boolean;
@@ -217,6 +221,7 @@ export interface QuestionForm {
 }
 
 export type QuizProgrammeType = 'subject_classroom' | 'class_house' | 'competition_event';
+export type QuizPurpose = 'subject' | 'gk_growth';
 export type QuizParticipationMode = 'individual' | 'team' | 'house' | 'group';
 export type QuizStatus = 'draft' | 'scheduled' | 'live' | 'paused' | 'completed' | 'cancelled';
 export type QuizDeliveryMode = 'self_paced' | 'host_controlled';
@@ -233,7 +238,7 @@ export interface QuizQuestionSnapshot {
   correctAnswer?: string;
   explanation?: string;
   mediaUrl?: string;
-  mediaType?: 'image' | 'audio';
+  mediaType?: 'image' | 'audio' | 'video';
   subject?: string;
   difficulty?: string;
 }
@@ -243,7 +248,16 @@ export interface Quiz {
   title: string;
   description?: string;
   programmeType: QuizProgrammeType;
+  purpose?: QuizPurpose;
   participationMode: QuizParticipationMode;
+  rotationType?: 'unidirectional' | 'bidirectional';
+  roundFormat?: string;
+  questionFormat?: string;
+  answerMode?: string;
+  roundQuestionLimit?: number;
+  roundTimeLimitSeconds?: number;
+  questionCategoryMode?: 'category_based' | 'mixed';
+  questionCategories?: QuestionCategory[];
   subject?: string;
   classId?: { _id: string; className: string; section: string; academicYear?: string } | string;
   className?: string;

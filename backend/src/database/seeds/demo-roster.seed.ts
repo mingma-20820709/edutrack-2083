@@ -1,4 +1,3 @@
-import { randomBytes } from 'node:crypto';
 import bcrypt from 'bcryptjs';
 import mongoose, { Types } from 'mongoose';
 
@@ -183,7 +182,11 @@ async function seedDemoRoster() {
     }
   }
 
-  const demoPasswordHash = await bcrypt.hash(randomBytes(32).toString('hex'), 12);
+  const seedPassword = process.env.SEED_DEFAULT_PASSWORD;
+  if (!seedPassword || seedPassword.length < 12) {
+    throw new Error('Set SEED_DEFAULT_PASSWORD to a password of at least 12 characters for local seed runs.');
+  }
+  const demoPasswordHash = await bcrypt.hash(seedPassword, 12);
   const demoStudentIds: Types.ObjectId[] = [];
 
   for (const plan of plans) {

@@ -112,6 +112,9 @@ interface ScheduleBreakRow {
 
 interface MyTimetableResponse {
   role: string;
+  currentAcademicYearId?: string | { _id: string };
+  currentAcademicYearName?: string;
+  message?: string;
   schedules: TimetableSchedule[];
   freePeriods?: TeacherFreePeriod[];
   scheduleBreaks?: ScheduleBreakRow[];
@@ -206,10 +209,12 @@ export function MyTimetablePage() {
   const [freePeriods, setFreePeriods] = useState<TeacherFreePeriod[]>([]);
   const [scheduleBreaks, setScheduleBreaks] = useState<ScheduleBreakRow[]>([]);
   const [loading, setLoading] = useState(true);
+  const [timetableMessage, setTimetableMessage] = useState('');
+  const [currentAcademicYearOption, setCurrentAcademicYearOption] = useState<{ value: string; label: string } | null>(null);
   const [viewMode, setViewMode] = useState<ViewMode>('today');
   const [selectedDay, setSelectedDay] = useState<TimetableDay>(dayOfToday);
-  const [selectedYearId, setSelectedYearId] = useState('all');
-  const [sessionType, setSessionType] = useState<SessionType | 'all'>('all');
+  const [selectedYearId, setSelectedYearId] = useState('');
+  const [sessionType, setSessionType] = useState<SessionType | 'all'>('regular');
   const [selectedStudentId, setSelectedStudentId] = useState('');
   const [activeSlot, setActiveSlot] = useState<ScheduleSlot | null>(null);
 
@@ -219,6 +224,18 @@ export function MyTimetablePage() {
       .then(({ data }) => {
         if (!active) return;
         setSchedules(data.schedules);
+        setTimetableMessage(data.message || '');
+        const currentYearId = typeof data.currentAcademicYearId === 'string'
+          ? data.currentAcademicYearId
+          : data.currentAcademicYearId?._id || '';
+        const firstScheduleYear = data.schedules[0]
+          ? idOf(data.schedules[0].academicYearId)
+          : '';
+        setCurrentAcademicYearOption(currentYearId ? {
+          value: currentYearId,
+          label: data.currentAcademicYearName || 'Current academic year',
+        } : null);
+        setSelectedYearId((selected) => selected || currentYearId || firstScheduleYear || 'all');
         setFreePeriods(data.freePeriods || []);
         setScheduleBreaks(data.scheduleBreaks || []);
         const currentStudentId = data.schedules.flatMap((schedule) => schedule.students)
@@ -246,9 +263,12 @@ export function MyTimetablePage() {
       const year = academicYearOf(schedule.academicYearId);
       if (year._id) map.set(year._id, year.name);
     }
+    if (currentAcademicYearOption && !map.has(currentAcademicYearOption.value)) {
+      map.set(currentAcademicYearOption.value, currentAcademicYearOption.label);
+    }
     return [...map.entries()].map(([value, label]) => ({ value, label }))
       .sort((a, b) => b.label.localeCompare(a.label));
-  }, [schedules]);
+  }, [schedules, currentAcademicYearOption]);
 
   const students = useMemo(() => {
     const map = new Map<string, LinkedStudent>();
@@ -368,9 +388,9 @@ export function MyTimetablePage() {
   ].sort((a, b) => a.startTime.localeCompare(b.startTime));
 
   const isTeacher = teachingRoles.includes(user?.role || '');
-  const noScheduleMessage = user?.role === 'parent' && !students.length
+  const noScheduleMessage = timetableMessage || (user?.role === 'parent' && !students.length
     ? 'No linked student with a current class was found.'
-    : 'No published timetable is available for these filters.';
+    : 'No published timetable is available for these filters.');
 
   const renderSlot = (slot: ScheduleSlot) => {
     const subject = subjectOf(slot.entry.subjectId);
@@ -401,6 +421,12 @@ export function MyTimetablePage() {
         </div>
         <Badge size="lg" variant="light" color="teal">Read only</Badge>
       </div>
+
+      {timetableMessage && (
+        <Alert color="yellow" title="Timetable needs attention">
+          {timetableMessage}
+        </Alert>
+      )}
 
       <Card className="student-filter-panel" padding="lg" radius="lg" withBorder mb="lg">
         <SimpleGrid cols={{ base: 1, sm: 2, lg: user?.role === 'parent' ? 4 : 3 }} spacing="md">

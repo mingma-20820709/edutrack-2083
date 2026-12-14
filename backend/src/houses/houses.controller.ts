@@ -37,6 +37,8 @@ const staffAndCoordinators = [
   ...ACADEMIC_STAFF_ROLES,
   ...TEACHING_STAFF_ROLES,
   UserRole.HOUSE_COORDINATOR,
+  UserRole.QUIZ_COORDINATOR,
+  UserRole.QUIZ_ORGANIZER,
 ];
 
 @ApiTags('Houses & Groups')
@@ -68,7 +70,7 @@ export class HousesController {
   }
 
   @Post('recommendations')
-  @Roles(...ACADEMIC_STAFF_ROLES, UserRole.TEACHER, UserRole.ECA_COORDINATOR, UserRole.QUIZ_CLUB_COACH)
+  @Roles(...ACADEMIC_STAFF_ROLES, UserRole.TEACHER, UserRole.ECA_COORDINATOR, UserRole.QUIZ_CLUB_COACH, UserRole.QUIZ_COORDINATOR, UserRole.QUIZ_ORGANIZER)
   recommendForHouse(
     @Body() dto: CreateHouseRecommendationDto,
     @CurrentUser('userId') userId: string,
@@ -99,15 +101,24 @@ export class HousesController {
   }
 
   @Post('groups')
-  @Roles(...ACADEMIC_STAFF_ROLES, UserRole.TEACHER, UserRole.ECA_COORDINATOR, UserRole.QUIZ_CLUB_COACH)
-  createGroup(@Body() dto: CreateCompetitionGroupDto, @CurrentUser('userId') userId: string) {
-    return this.housesService.createGroup(dto, userId);
+  @Roles(...ACADEMIC_STAFF_ROLES, UserRole.TEACHER, UserRole.ECA_COORDINATOR, UserRole.QUIZ_CLUB_COACH, UserRole.QUIZ_COORDINATOR, UserRole.QUIZ_ORGANIZER)
+  createGroup(
+    @Body() dto: CreateCompetitionGroupDto,
+    @CurrentUser('userId') userId: string,
+    @CurrentUser('role') role: UserRole,
+  ) {
+    return this.housesService.createGroup(dto, userId, role);
   }
 
   @Patch('groups/:id')
-  @Roles(...ACADEMIC_STAFF_ROLES, UserRole.TEACHER, UserRole.ECA_COORDINATOR, UserRole.QUIZ_CLUB_COACH)
-  updateGroup(@Param('id') id: string, @Body() dto: UpdateCompetitionGroupDto) {
-    return this.housesService.updateGroup(id, dto);
+  @Roles(...ACADEMIC_STAFF_ROLES, UserRole.TEACHER, UserRole.ECA_COORDINATOR, UserRole.QUIZ_CLUB_COACH, UserRole.QUIZ_COORDINATOR, UserRole.QUIZ_ORGANIZER)
+  updateGroup(
+    @Param('id') id: string,
+    @Body() dto: UpdateCompetitionGroupDto,
+    @CurrentUser('userId') userId: string,
+    @CurrentUser('role') role: UserRole,
+  ) {
+    return this.housesService.updateGroup(id, dto, userId, role);
   }
 
   @Post('groups/:id/apply')
@@ -122,25 +133,36 @@ export class HousesController {
   }
 
   @Post('groups/:id/score')
-  @Roles(...ACADEMIC_STAFF_ROLES, UserRole.TEACHER, UserRole.ECA_COORDINATOR, UserRole.QUIZ_CLUB_COACH)
-  scoreGroupApplicants(@Param('id') id: string, @Body() dto: ScoreGroupApplicantsDto) {
-    return this.housesService.scoreGroupApplicants(id, dto);
+  @Roles(...ACADEMIC_STAFF_ROLES, UserRole.TEACHER, UserRole.ECA_COORDINATOR, UserRole.QUIZ_CLUB_COACH, UserRole.QUIZ_COORDINATOR, UserRole.QUIZ_ORGANIZER)
+  scoreGroupApplicants(
+    @Param('id') id: string,
+    @Body() dto: ScoreGroupApplicantsDto,
+    @CurrentUser('userId') userId: string,
+    @CurrentUser('role') role: UserRole,
+  ) {
+    return this.housesService.scoreGroupApplicants(id, dto, userId, role);
   }
 
   @Post('groups/:id/finalize-selection')
-  @Roles(...ACADEMIC_STAFF_ROLES, UserRole.TEACHER, UserRole.ECA_COORDINATOR, UserRole.QUIZ_CLUB_COACH)
-  finalizeGroupSelection(@Param('id') id: string) {
-    return this.housesService.finalizeGroupSelection(id);
+  @Roles(...ACADEMIC_STAFF_ROLES, UserRole.TEACHER, UserRole.ECA_COORDINATOR, UserRole.QUIZ_CLUB_COACH, UserRole.QUIZ_COORDINATOR, UserRole.QUIZ_ORGANIZER)
+  finalizeGroupSelection(
+    @Param('id') id: string,
+    @CurrentUser('userId') userId: string,
+    @CurrentUser('role') role: UserRole,
+  ) {
+    return this.housesService.finalizeGroupSelection(id, userId, role);
   }
 
   @Patch('groups/:id/applicants/:studentId')
-  @Roles(...ACADEMIC_STAFF_ROLES, UserRole.TEACHER, UserRole.ECA_COORDINATOR, UserRole.QUIZ_CLUB_COACH)
+  @Roles(...ACADEMIC_STAFF_ROLES, UserRole.TEACHER, UserRole.ECA_COORDINATOR, UserRole.QUIZ_CLUB_COACH, UserRole.QUIZ_COORDINATOR, UserRole.QUIZ_ORGANIZER)
   decideGroupApplicant(
     @Param('id') id: string,
     @Param('studentId') studentId: string,
     @Body() dto: DecideGroupApplicantDto,
+    @CurrentUser('userId') userId: string,
+    @CurrentUser('role') role: UserRole,
   ) {
-    return this.housesService.decideGroupApplicant(id, studentId, dto);
+    return this.housesService.decideGroupApplicant(id, studentId, dto, userId, role);
   }
 
   // ---------------------------------------------------------------------------

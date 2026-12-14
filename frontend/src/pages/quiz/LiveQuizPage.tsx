@@ -17,6 +17,7 @@ import {
   Table,
   Text,
   TextInput,
+  Textarea,
   Title,
 } from '@mantine/core';
 import {
@@ -40,6 +41,16 @@ type LiveState = {
   title: string;
   programmeType: string;
   participationMode: string;
+  rotationType?: 'unidirectional' | 'bidirectional';
+  roundFormat?: string;
+  questionFormat?: string;
+  answerMode?: string;
+  questionCategoryMode?: 'category_based' | 'mixed';
+  questionCategories?: string[];
+  roundQuestionLimit?: number;
+  roundTimeLimitSeconds?: number;
+  activeParticipantIndex?: number;
+  activeParticipant?: { attemptId: string; participantName: string; participantType: string } | null;
   liveDeliveryMode: 'self_paced' | 'host_controlled';
   status: string;
   totalQuestions: number;
@@ -251,7 +262,7 @@ export function LiveQuizPage() {
     (state.liveDeliveryMode === 'host_controlled' ? state.currentQuestionIndex : activeIdx) + 1;
 
   return (
-    <Stack gap="lg">
+    <Stack gap="lg" className="quiz-page">
       <Group justify="space-between" align="center">
         <Group>
           <Button variant="subtle" leftSection={<IconArrowLeft size={16} />} onClick={() => navigate('/quiz/manage')}>
@@ -266,6 +277,26 @@ export function LiveQuizPage() {
               Question {activeQuestionNumber} of {state.totalQuestions} · {state.totalMarks} total marks ·{' '}
               {state.negativeMarkingEnabled ? 'Negative marking ON' : 'No negative marking'}
             </Text>
+            <Group gap="xs" mt={6} wrap="wrap">
+              <Badge size="sm" variant="light">Round: {state.roundFormat?.replaceAll('_', ' ') || 'standard QA'}</Badge>
+              <Badge size="sm" variant="light">Question: {state.questionFormat?.replaceAll('_', ' ') || 'mixed'}</Badge>
+              <Badge size="sm" variant="light">Answer: {state.answerMode?.replaceAll('_', ' ') || 'direct'}</Badge>
+              <Badge size="sm" variant="light">{state.roundQuestionLimit ?? state.totalQuestions} questions</Badge>
+              <Badge size="sm" variant="light">{state.roundTimeLimitSeconds ?? state.perQuestionSeconds}s / question</Badge>
+              {state.questionCategories?.map((category) => (
+                <Badge key={category} size="sm" color="gray" variant="outline">{category.replaceAll('_', ' ')}</Badge>
+              ))}
+            </Group>
+            {state.rotationType && state.liveDeliveryMode === 'host_controlled' && (
+              <Group gap="xs" mt={4}>
+                <Badge color="indigo" variant="light">
+                  {state.rotationType === 'bidirectional' ? 'Bidirectional rotation' : 'Unidirectional rotation'}
+                </Badge>
+                {state.activeParticipant && (
+                  <Badge color="green" variant="filled">Current turn: {state.activeParticipant.participantName}</Badge>
+                )}
+              </Group>
+            )}
           </div>
         </Group>
         <Group>
@@ -352,6 +383,9 @@ export function LiveQuizPage() {
               {displayedQuestion.mediaUrl && displayedQuestion.mediaType === 'audio' && (
                 <audio controls src={displayedQuestion.mediaUrl} style={{ width: '100%', marginBottom: 12 }} />
               )}
+              {displayedQuestion.mediaUrl && displayedQuestion.mediaType === 'video' && (
+                <video controls src={displayedQuestion.mediaUrl} style={{ width: '100%', maxHeight: 320, borderRadius: 8, marginBottom: 12 }} />
+              )}
 
               {hasOptions ? (
                 isMultiChoice ? (
@@ -377,6 +411,15 @@ export function LiveQuizPage() {
                     </Stack>
                   </Radio.Group>
                 )
+              ) : displayedQuestion.type === 'essay' || state.answerMode === 'written' || state.answerMode === 'written_submission' ? (
+                <Textarea
+                  label="Written answer"
+                  placeholder="Write your answer"
+                  minRows={4}
+                  autosize
+                  value={answerText}
+                  onChange={(e) => setAnswerText(e.currentTarget.value)}
+                />
               ) : (
                 <TextInput
                   label="Your answer"

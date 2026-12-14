@@ -112,8 +112,8 @@ export class CreateQuestionDto {
   mediaUrl?: string;
 
   @IsOptional()
-  @IsEnum(['image', 'audio'])
-  mediaType?: 'image' | 'audio';
+  @IsEnum(['image', 'audio', 'video'])
+  mediaType?: 'image' | 'audio' | 'video';
 
   @IsOptional()
   @IsEnum(QUESTION_VISIBILITIES)

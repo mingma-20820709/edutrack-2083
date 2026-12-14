@@ -4,6 +4,7 @@ import { skipSchoolTenant } from '../../schools/school-tenant.plugin.js';
 
 export const QUESTION_TYPES = [
   'mcq',
+  'single_choice',
   'multiple_choice',
   'true_false',
   'fill_blank',
@@ -11,7 +12,7 @@ export const QUESTION_TYPES = [
   'essay',
   'image_based',
   'audio_based',
-  'matching',
+  'video_based',  'matching',
   'numerical',
 ] as const;
 export type QuestionType = (typeof QUESTION_TYPES)[number];
@@ -133,8 +134,8 @@ export class Question {
   @Prop({ trim: true, maxlength: 500 })
   mediaUrl?: string;
 
-  @Prop({ type: String, enum: ['image', 'audio'] })
-  mediaType?: 'image' | 'audio';
+  @Prop({ type: String, enum: ['image', 'audio', 'video'] })
+  mediaType?: 'image' | 'audio' | 'video';
 
   @Prop({ type: String, enum: QUESTION_VISIBILITIES, default: 'school_wide' })
   visibility: QuestionVisibility;

@@ -9,7 +9,7 @@ import { Model, Types } from 'mongoose';
 import { AcademicYear } from '../academic-years/schemas/academic-year.schema.js';
 import { SchoolClass } from '../classes/schemas/class.schema.js';
 import { ParentStudent } from '../parent-students/schemas/parent-student.schema.js';
-import { Student } from '../students/schemas/student.schema.js';
+import { Student, StudentStatus } from '../students/schemas/student.schema.js';
 import { Subject, SubjectType } from '../subjects/schemas/subject.schema.js';
 import { Teacher } from '../teachers/schemas/teacher.schema.js';
 import { TeacherAssignment } from '../teacher-assignments/schemas/teacher-assignment.schema.js';
@@ -115,6 +115,9 @@ export interface PopulatedTimetable {
 
 export interface MyTimetableResponse {
   role: UserRole;
+  currentAcademicYearId?: Types.ObjectId;
+  currentAcademicYearName?: string;
+  message?: string;
   schedules: Array<PopulatedTimetable & {
     students: Array<{
       _id: Types.ObjectId;
@@ -802,6 +805,7 @@ export class AcademicManagementService {
     dayOfWeek?: TimetableDay,
   ): Promise<MyTimetableResponse> {
     const userId = this.objectId(userIdValue, 'user');
+    const currentAcademicYear = await this.academicYearModel.findOne({ isCurrent: true }).select('_id name').lean();
     const filter: Record<string, unknown> = { status: TimetableStatus.PUBLISHED };
     if (academicYearId) filter.academicYearId = this.objectId(academicYearId, 'academic year');
     if (sessionType) Object.assign(filter, this.sessionTypeFilter(sessionType));
@@ -809,7 +813,15 @@ export class AcademicManagementService {
 
     if (TEACHING_STAFF_ROLES.includes(role as (typeof TEACHING_STAFF_ROLES)[number])) {
       const teacher = await this.teacherModel.findOne({ userId, isActive: true }).lean();
-      if (!teacher) return { role, schedules: [] };
+      if (!teacher) {
+        return {
+          role,
+          schedules: [],
+          currentAcademicYearId: currentAcademicYear?._id,
+          currentAcademicYearName: currentAcademicYear?.name,
+          message: 'No active teacher profile is linked to this login. Ask the school administrator to link or activate your teacher profile.',
+        };
+      }
       filter['entries.teacherId'] = teacher._id;
       const timetables = await this.timetableModel.find(filter)
         .populate('classId', 'className section academicYear')
@@ -819,14 +831,37 @@ export class AcademicManagementService {
         .populate({ path: 'entries.teacherId', select: 'employeeId userId', populate: { path: 'userId', select: 'displayName username' } })
         .sort({ academicYearId: -1, classId: 1 })
         .lean<PopulatedTimetable[]>();
-      const schedules = timetables.map((timetable) => ({
+      const schedules: MyTimetableResponse['schedules'] = timetables.map((timetable) => ({
         ...timetable,
         entries: timetable.entries.filter((entry) => (
-          entry.teacherId._id.toString() === teacher._id.toString()
+          Boolean(entry.teacherId) && entry.teacherId._id.toString() === teacher._id.toString()
           && (!dayOfWeek || entry.dayOfWeek === dayOfWeek)
         )),
         students: [],
       }));
+      const timetableClassIds = [...new Set(schedules.map((schedule) => schedule.classId._id.toString()))]
+        .map((id) => new Types.ObjectId(id));
+      const roster = timetableClassIds.length
+        ? await this.studentModel.find({
+            currentClassId: { $in: timetableClassIds },
+            status: StudentStatus.ACTIVE,
+          } as any).select('firstName middleName lastName profileImage currentClassId').lean<ScheduleStudent[]>()
+        : [];
+      const studentsByClass = new Map<string, ScheduleStudent[]>();
+      for (const student of roster) {
+        const classId = student.currentClassId instanceof Types.ObjectId
+          ? student.currentClassId.toString()
+          : student.currentClassId?._id.toString();
+        if (!classId) continue;
+        studentsByClass.set(classId, [...(studentsByClass.get(classId) || []), student]);
+      }
+      for (const schedule of schedules) {
+        schedule.students = (studentsByClass.get(schedule.classId._id.toString()) || []).map((student) => ({
+          _id: student._id,
+          displayName: [student.firstName, student.middleName, student.lastName].filter(Boolean).join(' '),
+          profileImage: student.profileImage,
+        }));
+      }
       const yearSessions = new Map<string, {
         academicYearId: PopulatedTimetable['academicYearId'];
         sessionType: AcademicSessionType;
@@ -879,6 +914,9 @@ export class AcademicManagementService {
       const scheduleBreaks = await this.findScheduleBreaksForTimetables(schedules);
       return {
         role,
+        currentAcademicYearId: currentAcademicYear?._id,
+        currentAcademicYearName: currentAcademicYear?.name,
+        message: schedules.length ? undefined : 'No published timetable entries were found for your active teacher profile. Check that your periods are assigned to your teacher profile and the timetable is published.',
         schedules,
         freePeriods,
         scheduleBreaks,
@@ -921,7 +959,7 @@ export class AcademicManagementService {
       studentsByClass.set(key, [...(studentsByClass.get(key) || []), student]);
     }
     const classIds = [...studentsByClass.keys()].map((id) => new Types.ObjectId(id));
-    if (!classIds.length) return { role, schedules: [] };
+    if (!classIds.length) return { role, schedules: [], currentAcademicYearId: currentAcademicYear?._id, currentAcademicYearName: currentAcademicYear?.name };
 
     filter.classId = { $in: classIds };
     const timetables = await this.timetableModel.find(filter)
@@ -946,6 +984,8 @@ export class AcademicManagementService {
       }));
     return {
       role,
+      currentAcademicYearId: currentAcademicYear?._id,
+      currentAcademicYearName: currentAcademicYear?.name,
       schedules,
       scheduleBreaks: await this.findScheduleBreaksForTimetables(schedules),
     };
@@ -1357,4 +1397,35 @@ export class AcademicManagementService {
     }
     throw error;
   }
+
+  async findTeacherQuestionScope(userId: string) {
+    const teacher = await this.teacherModel.findOne({
+      userId: new Types.ObjectId(userId),
+      isActive: true,
+    }).select('_id').lean();
+    if (!teacher) return [];
+
+    const currentYear = await this.academicYearModel.findOne({
+      isCurrent: true,
+    }).select('_id').lean();
+    if (!currentYear) return [];
+
+    const assignments = await this.assignmentModel.find({
+      teacherId: teacher._id,
+      academicYearId: currentYear._id,
+      isActive: true,
+    })
+      .populate({ path: 'subjectId', select: 'name', match: { isActive: true } })
+      .populate({ path: 'classId', select: 'className', match: { isActive: true } })
+      .lean();
+
+    return assignments.flatMap((assignment) => {
+      const subject = assignment.subjectId as unknown as { name?: string } | null;
+      const schoolClass = assignment.classId as unknown as { className?: string } | null;
+      return subject?.name && schoolClass?.className
+        ? [{ subject: subject.name, classLevel: schoolClass.className }]
+        : [];
+    });
+  }
+
 }

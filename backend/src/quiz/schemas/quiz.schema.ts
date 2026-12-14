@@ -1,7 +1,7 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
 import { Types } from 'mongoose';
 import { skipSchoolTenant } from '../../schools/school-tenant.plugin.js';
-import { EventTimetableSlot, EventTimetableSlotSchema } from '../../events/schemas/event.schema.js';
+import { EVENT_ANSWER_MODES, EVENT_QUESTION_CATEGORY_MODES, EVENT_QUESTION_FORMATS, EVENT_ROTATION_TYPES, EVENT_ROUND_FORMATS, EventTimetableSlot, EventTimetableSlotSchema, type EventAnswerMode, type EventQuestionCategoryMode, type EventQuestionFormat, type EventRotationType, type EventRoundFormat } from '../../events/schemas/event.schema.js';
 import { QUESTION_TYPES, QuestionOption, type QuestionType } from './question.schema.js';
 
 export const QUIZ_PROGRAMME_TYPES = [
@@ -10,6 +10,9 @@ export const QUIZ_PROGRAMME_TYPES = [
   'competition_event',
 ] as const;
 export type QuizProgrammeType = (typeof QUIZ_PROGRAMME_TYPES)[number];
+
+export const QUIZ_PURPOSES = ['subject', 'gk_growth'] as const;
+export type QuizPurpose = (typeof QUIZ_PURPOSES)[number];
 
 export const QUIZ_PARTICIPATION_MODES = [
   'individual',
@@ -67,8 +70,8 @@ export class QuizQuestionItem {
   @Prop({ trim: true })
   mediaUrl?: string;
 
-  @Prop({ type: String, enum: ['image', 'audio'] })
-  mediaType?: 'image' | 'audio';
+  @Prop({ type: String, enum: ['image', 'audio', 'video'] })
+  mediaType?: 'image' | 'audio' | 'video';
 
   @Prop({ trim: true })
   subject?: string;
@@ -92,6 +95,12 @@ export class QuizLiveState {
 
   @Prop({ default: false })
   revealedAnswer: boolean;
+
+  @Prop({ default: 0, min: 0 })
+  activeParticipantIndex: number;
+
+  @Prop({ type: Number, enum: [-1, 1], default: 1 })
+  rotationDirection: -1 | 1;
 }
 export const QuizLiveStateSchema = SchemaFactory.createForClass(QuizLiveState);
 skipSchoolTenant(QuizLiveStateSchema);
@@ -107,8 +116,35 @@ export class Quiz {
   @Prop({ type: String, required: true, enum: QUIZ_PROGRAMME_TYPES })
   programmeType: QuizProgrammeType;
 
+  @Prop({ type: String, enum: QUIZ_PURPOSES, default: 'subject' })
+  purpose: QuizPurpose;
+
   @Prop({ type: String, required: true, enum: QUIZ_PARTICIPATION_MODES, default: 'individual' })
   participationMode: QuizParticipationMode;
+
+  @Prop({ type: String, enum: EVENT_ROTATION_TYPES, default: 'unidirectional' })
+  rotationType: EventRotationType;
+
+  @Prop({ type: String, enum: EVENT_ROUND_FORMATS, default: 'standard_qa' })
+  roundFormat: EventRoundFormat;
+
+  @Prop({ type: String, enum: EVENT_QUESTION_FORMATS, default: 'mixed' })
+  questionFormat: EventQuestionFormat;
+
+  @Prop({ type: String, enum: EVENT_ANSWER_MODES, default: 'direct' })
+  answerMode: EventAnswerMode;
+
+  @Prop({ type: Number, min: 1, default: 10 })
+  roundQuestionLimit: number;
+
+  @Prop({ type: Number, min: 5, default: 30 })
+  roundTimeLimitSeconds: number;
+
+  @Prop({ type: String, enum: EVENT_QUESTION_CATEGORY_MODES, default: 'mixed' })
+  questionCategoryMode: EventQuestionCategoryMode;
+
+  @Prop({ type: [String], default: [] })
+  questionCategories: string[];
 
   @Prop({ trim: true, maxlength: 80 })
   subject?: string;
@@ -148,6 +184,10 @@ export class Quiz {
 
   @Prop({ type: [Types.ObjectId], ref: 'CompetitionGroup', default: [] })
   groupIds: Types.ObjectId[];
+
+  // Students shortlisted for this competition before the teacher assigns them to houses or groups.
+  @Prop({ type: [Types.ObjectId], ref: 'Student', default: [] })
+  candidateStudentIds: Types.ObjectId[];
 
   @Prop({ type: [Types.ObjectId], ref: 'User', default: [] })
   organizerIds: Types.ObjectId[];
@@ -197,7 +237,7 @@ export class Quiz {
   @Prop()
   endedAt?: Date;
 
-  @Prop({ type: QuizLiveStateSchema, default: () => ({ currentQuestionIndex: 0, revealedAnswer: false }) })
+  @Prop({ type: QuizLiveStateSchema, default: () => ({ currentQuestionIndex: 0, revealedAnswer: false, activeParticipantIndex: 0, rotationDirection: 1 }) })
   liveState: QuizLiveState;
 
   @Prop({ required: true, type: Types.ObjectId, ref: 'User' })
@@ -211,6 +251,18 @@ export class Quiz {
 }
 
 export const QuizSchema = SchemaFactory.createForClass(Quiz);
+
+// Normalize legacy/incomplete quiz documents before Mongoose validates any save.
+// This covers every save path, including old records loaded outside QuizzesService.
+QuizSchema.pre('validate', function () {
+  const quiz = this as unknown as Quiz;
+  if (!quiz.title?.trim()) {
+    quiz.title = quiz.subject?.trim() || quiz.className?.trim() || 'Untitled Quiz';
+  }
+  if (!quiz.participationMode) {
+    quiz.participationMode = quiz.programmeType === 'class_house' ? 'house' : 'individual';
+  }
+});
 QuizSchema.index({ programmeType: 1, status: 1, scheduledAt: 1 });
 QuizSchema.index({ classId: 1, status: 1 });
 QuizSchema.index({ eventId: 1 });

@@ -8,6 +8,7 @@ import { HousesService } from './houses.service.js';
 import { Student, StudentSchema } from '../students/schemas/student.schema.js';
 import { SchoolClass, SchoolClassSchema } from '../classes/schemas/class.schema.js';
 import { User, UserSchema } from '../users/schemas/user.schema.js';
+import { QuizEvent, QuizEventSchema } from '../events/schemas/event.schema.js';
 
 @Module({
   imports: [
@@ -18,6 +19,7 @@ import { User, UserSchema } from '../users/schemas/user.schema.js';
       { name: Student.name, schema: StudentSchema },
       { name: SchoolClass.name, schema: SchoolClassSchema },
       { name: User.name, schema: UserSchema },
+      { name: QuizEvent.name, schema: QuizEventSchema },
     ]),
   ],
   controllers: [HousesController],

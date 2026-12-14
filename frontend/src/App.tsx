@@ -4,6 +4,7 @@ import { AuthProvider } from './lib/AuthProvider';
 import { AcademicYearsPage } from './pages/AcademicYearsPage';
 import { ClassesPage } from './pages/ClassesPage';
 import { ChangePasswordPage } from './pages/ChangePasswordPage';
+import { UserProfilePage } from './pages/UserProfilePage';
 import { DashboardPage } from './pages/DashboardPage';
 import { EventsPage } from './pages/EventsPage';
 import { ForgotPasswordPage } from './pages/ForgotPasswordPage';
@@ -35,6 +36,7 @@ import { HousesGroupsPage } from './pages/quiz/HousesGroupsPage';
 import { getRoleHomePath } from './lib/authRoutes';
 import { useAuth } from './lib/useAuth';
 import './App.css';
+import './theme.css';
 
 import type { UserRole } from './types';
 
@@ -75,6 +77,7 @@ function AppRoutes() {
       <Route path="/reset-password" element={<ResetPasswordPage />} />
       <Route element={<ProtectedRoute />}>
         <Route path="/change-password" element={<ChangePasswordPage />} />
+        <Route path="/my-profile" element={<UserProfilePage />} />
         <Route element={<AppLayout />}>
           <Route index element={<Navigate to={user ? getRoleHomePath(user.role) : '/login'} replace />} />
           <Route element={<ProtectedRoute roles={['admin', 'teacher', 'principal', 'academic_head']} />}>

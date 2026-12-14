@@ -1,13 +1,14 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   AppShell,
   ActionIcon,
+  Menu,
   Avatar,
   Badge,
   Box,
   Burger,
   Group,
-  NavLink,
+  Select,
   Text,
   Tooltip,
   UnstyledButton,
@@ -36,14 +37,28 @@ import {
   IconPlayerPlay,
   IconShieldCheck,
   IconTrophy,
+  IconChevronDown,
+  IconUserCircle,
+  IconSettings,
+  IconSun,
+  IconMoon,
 } from '@tabler/icons-react';
 import { Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../lib/useAuth';
 
 const academicRoles = ['admin', 'academic_coordinator', 'academic_head', 'principal', 'exam_coordinator'];
 const teachingRoles = ['teacher', 'eca_coordinator', 'quiz_club_coach', 'dance_coach', 'sports_coach'];
-const quizStaffRoles = [...academicRoles, ...teachingRoles, 'house_coordinator'];
+const quizStaffRoles = [...academicRoles, ...teachingRoles, 'house_coordinator', 'quiz_coordinator', 'quiz_organizer'];
 const allQuizRoles = [...quizStaffRoles, 'student', 'parent'];
+
+const themeOptions = [
+  { value: 'midnight', label: 'Midnight Blue' },
+  { value: 'violet', label: 'Violet Pulse' },
+  { value: 'emerald', label: 'Emerald Glow' },
+  { value: 'sunset', label: 'Sunset Neon' },
+  { value: 'ocean', label: 'Ocean Blue' },
+];
+type EduTheme = 'midnight' | 'violet' | 'emerald' | 'sunset' | 'ocean';
 
 const navItems = [
   { group: 'Overview', label: 'Overview', icon: IconLayoutDashboard, path: '/dashboard', roles: ['admin', 'teacher', 'principal', 'academic_head'] },
@@ -51,7 +66,7 @@ const navItems = [
   { group: 'School operations', label: 'Attendance', icon: IconClipboardCheck, path: '/attendance', roles: ['admin', 'level_coordinator', ...academicRoles, ...teachingRoles] },
   { group: 'School operations', label: 'Monthly attendance', icon: IconChartLine, path: '/attendance/monthly', roles: ['admin', 'level_coordinator', ...academicRoles, ...teachingRoles] },
   { group: 'Quiz & Events', label: 'Quiz & Event Hub', icon: IconLayoutDashboard, path: '/quiz', roles: allQuizRoles },
-  { group: 'Quiz & Events', label: 'Question bank', icon: IconBook, path: '/quiz/questions', roles: [...academicRoles, 'teacher', 'eca_coordinator', 'quiz_club_coach'] },
+  { group: 'Quiz & Events', label: 'Question bank', icon: IconBook, path: '/quiz/questions', roles: [...academicRoles, 'teacher', 'eca_coordinator', 'quiz_club_coach', 'quiz_coordinator', 'quiz_organizer'] },
   { group: 'Quiz & Events', label: 'Quizzes', icon: IconPlayerPlay, path: '/quiz/manage', roles: allQuizRoles },
   { group: 'Quiz & Events', label: 'Houses & groups', icon: IconShieldCheck, path: '/houses-groups', roles: quizStaffRoles },
   { group: 'Quiz & Events', label: 'Quiz events', icon: IconCalendarEvent, path: '/events', roles: allQuizRoles },
@@ -66,13 +81,28 @@ const navItems = [
   { group: 'Academic Management', label: 'Master timetable', icon: IconCalendar, path: '/master-timetable', roles: academicRoles },
   { group: 'School operations', label: 'Enrollments', icon: IconClipboardList, path: '/enrollments', roles: ['admin'] },
   { group: 'School operations', label: 'Fees', icon: IconCash, path: '/fees', roles: ['admin'] },
-  { group: 'Account', label: 'Change password', icon: IconLock, path: '/change-password', roles: ['admin', ...academicRoles, 'manager', 'level_coordinator', ...teachingRoles, 'house_coordinator', 'student', 'parent'] },
+  { group: 'Account', label: 'My profile', icon: IconUserCircle, path: '/my-profile', roles: ['admin', ...academicRoles, 'manager', 'level_coordinator', ...teachingRoles, 'house_coordinator', 'quiz_coordinator', 'quiz_organizer', 'student', 'parent'] },
+  { group: 'Account', label: 'Change password', icon: IconLock, path: '/change-password', roles: ['admin', ...academicRoles, 'manager', 'level_coordinator', ...teachingRoles, 'house_coordinator', 'quiz_coordinator', 'quiz_organizer', 'student', 'parent'] },
   { group: 'Account', label: 'Users', icon: IconUserCog, path: '/users', roles: ['admin'] },
 ];
 
 export function AppLayout() {
   const [opened, { toggle, close }] = useDisclosure();
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  const [colorMode, setColorMode] = useState<'dark' | 'light'>(() => window.localStorage.getItem('edutrack-mode') === 'light' ? 'light' : 'dark');
+  const [theme, setTheme] = useState<EduTheme>(() => {
+    const saved = window.localStorage.getItem('edutrack-theme');
+    return themeOptions.some((option) => option.value === saved) ? saved as EduTheme : 'midnight';
+  });
+  useEffect(() => {
+    document.documentElement.dataset.eduTheme = theme;
+    window.localStorage.setItem('edutrack-theme', theme);
+  }, [theme]);
+  useEffect(() => {
+    document.documentElement.dataset.eduMode = colorMode;
+    document.documentElement.style.colorScheme = colorMode;
+    window.localStorage.setItem('edutrack-mode', colorMode);
+  }, [colorMode]);
   const { user, logout } = useAuth();
   const location = useLocation();
   const navigate = useNavigate();
@@ -128,39 +158,86 @@ export function AppLayout() {
             <UnstyledButton className="icon-button" aria-label="Notifications">
               <IconBell size={20} />
             </UnstyledButton>
-            <Avatar radius="xl" color="blue">
-              {(user?.username || user?.email || 'U').slice(0, 2).toUpperCase()}
-            </Avatar>
+            <Select
+              aria-label="Choose color theme"
+              title="Choose color theme"
+              size="xs"
+              w={142}
+              value={theme}
+              onChange={(value) => { if (value) setTheme(value as EduTheme); }}
+              data={themeOptions}
+              allowDeselect={false}
+              className="theme-switcher"
+            />
+            <ActionIcon variant="subtle" aria-label={colorMode === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'} onClick={() => setColorMode((mode) => mode === 'dark' ? 'light' : 'dark')}>
+              {colorMode === 'dark' ? <IconSun size={19} /> : <IconMoon size={19} />}
+            </ActionIcon>
+            <Menu position="bottom-end" shadow="lg" width={230} withinPortal>
+              <Menu.Target>
+                <UnstyledButton className="header-profile-trigger" aria-label="Open profile and account menu">
+                  <Group gap={8} wrap="nowrap">
+                    <Avatar radius="xl" color="blue">{(user?.username || user?.email || 'U').slice(0, 2).toUpperCase()}</Avatar>
+                    <Box visibleFrom="sm" style={{ textAlign: 'left', minWidth: 0 }}>
+                      <Text size="sm" fw={700} truncate>{user?.username || user?.email || 'My account'}</Text>
+                      <Text size="xs" c="dimmed" tt="capitalize">{user?.role?.replaceAll('_', ' ')}</Text>
+                    </Box>
+                    <IconChevronDown size={16} />
+                  </Group>
+                </UnstyledButton>
+              </Menu.Target>
+              <Menu.Dropdown>
+                <Menu.Label>My account</Menu.Label>
+                <Menu.Item leftSection={<IconUserCircle size={16} />} onClick={() => navigate('/my-profile')}>My profile</Menu.Item>
+                {(user?.role === 'student' || user?.role === 'parent') && <Menu.Item leftSection={<IconSchool size={16} />} onClick={() => navigate('/portal')}>My portal</Menu.Item>}
+                <Menu.Item leftSection={<IconSettings size={16} />} onClick={() => navigate('/change-password')}>Account settings</Menu.Item>
+                {user?.role === 'admin' && <Menu.Item leftSection={<IconUserCircle size={16} />} onClick={() => navigate('/users')}>User management</Menu.Item>}
+                <Menu.Divider />
+                <Menu.Item color="red" leftSection={<IconLogout size={16} />} onClick={handleLogout}>Sign out</Menu.Item>
+              </Menu.Dropdown>
+            </Menu>
           </Group>
         </Group>
       </AppShell.Header>
 
       <AppShell.Navbar p={isNarrowSidebar ? 'xs' : 'md'} className={`sidebar-shell${isNarrowSidebar ? ' sidebar-collapsed' : ''}`}>
         <Box className="sidebar-navigation">
-          {visibleGroups.map((group) => (
-            <Box key={group.label} className="sidebar-group">
-              {!isNarrowSidebar && (
-                <Text className="sidebar-section-label" size="xs" tt="uppercase" fw={700} c="dimmed">
-                  {group.label}
-                </Text>
-              )}
-              {group.items.map((item) => (
-                <Tooltip key={item.path} label={item.label} position="right" withArrow disabled={!isNarrowSidebar}>
-                  <NavLink
-                    active={item.path === '/quiz' ? location.pathname === '/quiz' : location.pathname.startsWith(item.path)}
-                    label={<span className="sidebar-link-label">{item.label}</span>}
-                    leftSection={<item.icon size={19} stroke={1.8} />}
-                    aria-label={item.label}
-                    className="sidebar-link"
-                    onClick={() => {
-                      navigate(item.path);
-                      close();
-                    }}
-                  />
-                </Tooltip>
-              ))}
-            </Box>
-          ))}
+          <Box className="sidebar-dropdown-list">
+            {visibleGroups.map((group) => {
+              const groupIsActive = group.items.some((item) =>
+                item.path === '/quiz' ? location.pathname === '/quiz' : location.pathname.startsWith(item.path)
+              );
+              return (
+                <Menu key={group.label} position="bottom-start" width={isNarrowSidebar ? 230 : 244} shadow="xl" withinPortal={false} offset={6}>
+                  <Menu.Target>
+                    <UnstyledButton
+                      className={`sidebar-dropdown-trigger${groupIsActive ? ' is-active' : ''}`}
+                      aria-label={`Open ${group.label} menu`}
+                      title={group.label}
+                    >
+                      <Group justify="space-between" gap="xs" wrap="nowrap">
+                        <Text size="sm" fw={650} truncate>{isNarrowSidebar ? group.label.slice(0, 1) : group.label}</Text>
+                        <IconChevronDown size={15} className="sidebar-dropdown-chevron" />
+                      </Group>
+                    </UnstyledButton>
+                  </Menu.Target>
+                  <Menu.Dropdown className="sidebar-dropdown-panel">
+                    <Menu.Label>{group.label}</Menu.Label>
+                    {group.items.map((item) => (
+                      <Menu.Item
+                        key={item.path}
+                        leftSection={<item.icon size={18} stroke={1.8} />}
+                        className="sidebar-dropdown-item"
+                        data-active={item.path === '/quiz' ? location.pathname === '/quiz' : location.pathname.startsWith(item.path) || undefined}
+                        onClick={() => { navigate(item.path); close(); }}
+                      >
+                        {item.label}
+                      </Menu.Item>
+                    ))}
+                  </Menu.Dropdown>
+                </Menu>
+              );
+            })}
+          </Box>
         </Box>
 
         <Box className={`sidebar-profile${isNarrowSidebar ? ' sidebar-profile-collapsed' : ''}`}>

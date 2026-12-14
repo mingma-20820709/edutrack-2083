@@ -24,7 +24,7 @@ import api from '../../lib/api';
 import { useAuth } from '../../lib/useAuth';
 import type { CompetitionGroup, House, HouseRecommendation, Student } from '../../types';
 
-type EventItem = { _id: string; name: string; type: string };
+type EventItem = { _id: string; name: string; type: string; scope?: string; participationMode?: string; groupCount?: number; membersPerGroup?: number; createdBy?: string };
 
 function errMsg(err: unknown) {
   if (!axios.isAxiosError(err)) return 'Something went wrong';
@@ -38,6 +38,8 @@ export function HousesGroupsPage() {
     user?.role || '',
   );
   const canReviewHouse = isAcademicStaff || user?.role === 'house_coordinator';
+  const canRecommendHouse = isAcademicStaff || user?.role === 'teacher';
+  const canManageGroups = isAcademicStaff || ['teacher', 'eca_coordinator', 'quiz_club_coach', 'quiz_coordinator', 'quiz_organizer'].includes(user?.role || '');
 
   const [houses, setHouses] = useState<House[]>([]);
   const [recommendations, setRecommendations] = useState<HouseRecommendation[]>([]);
@@ -58,6 +60,7 @@ export function HousesGroupsPage() {
   const [groupCode, setGroupCode] = useState('');
   const [groupColor, setGroupColor] = useState('indigo');
   const [groupEventId, setGroupEventId] = useState<string | null>(null);
+  const [groupMin, setGroupMin] = useState(1);
   const [groupMax, setGroupMax] = useState(8);
   const [groupSelectionMethod, setGroupSelectionMethod] = useState<'registration' | 'written_test' | 'teacher_selection'>('registration');
   const [groupTieBreaker, setGroupTieBreaker] = useState<'earliest_submission' | 'higher_accuracy' | 'manual'>('earliest_submission');
@@ -126,13 +129,14 @@ export function HousesGroupsPage() {
   };
 
   const createGroup = async () => {
-    if (!groupName.trim()) return;
+    if (!groupName.trim() || (user?.role === 'teacher' && !groupEventId)) return;
     try {
       await api.post('/houses/groups', {
         name: groupName.trim(),
         code: groupCode.trim() || undefined,
         color: groupColor,
         eventId: groupEventId || undefined,
+        minMembers: groupMin,
         maxMembers: groupMax,
         selectionMethod: groupSelectionMethod,
         tieBreakerRule: groupTieBreaker,
@@ -142,6 +146,9 @@ export function HousesGroupsPage() {
       setGroupOpen(false);
       setGroupName('');
       setGroupCode('');
+      setGroupMin(1);
+      setGroupMax(8);
+      setGroupEventId(null);
       await load();
       notifications.show({ title: 'Competition group created', message: 'Group is ready for applicants.', color: 'green' });
     } catch (error) {
@@ -188,10 +195,32 @@ export function HousesGroupsPage() {
     }
   };
 
-  const decideApplicant = async (studentId: string, status: 'selected' | 'waitlisted' | 'rejected') => {
+  const finalizeGroupRoster = async () => {
     if (!activeGroup) return;
     try {
-      const { data } = await api.patch<CompetitionGroup>(`/houses/groups/${activeGroup._id}/applicants/${studentId}`, { status });
+      const { data } = await api.post<CompetitionGroup>(`/houses/groups/${activeGroup._id}/finalize-selection`);
+      setActiveGroup(data);
+      await load();
+      notifications.show({ title: 'Group roster finalized', message: 'Selected members and leadership are now confirmed.', color: 'green' });
+    } catch (error) {
+      notifications.show({ title: 'Could not finalize roster', message: errMsg(error), color: 'red' });
+    }
+  };
+
+  const decideApplicant = async (
+    studentId: string,
+    status: 'selected' | 'waitlisted' | 'rejected',
+    leadership?: 'captain' | 'viceCaptain',
+  ) => {
+    if (!activeGroup) return;
+    const applicant = activeGroup.applicants.find((item) => item.studentId === studentId);
+    const leadershipPayload = leadership === 'captain'
+      ? { isCaptain: !applicant?.isCaptain }
+      : leadership === 'viceCaptain'
+        ? { isViceCaptain: !applicant?.isViceCaptain }
+        : {};
+    try {
+      const { data } = await api.patch<CompetitionGroup>(`/houses/groups/${activeGroup._id}/applicants/${studentId}`, { status, ...leadershipPayload });
       setActiveGroup(data);
       await load();
     } catch (error) {
@@ -202,22 +231,30 @@ export function HousesGroupsPage() {
   if (loading) return <Text c="dimmed">Loading houses and groups…</Text>;
 
   return (
-    <Stack gap="xl">
+    <Stack gap="xl" className="quiz-page">
       <Group justify="space-between" align="flex-end">
         <div>
           <Text size="sm" c="dimmed" fw={600} mb={4}>QUIZ & EVENT MANAGEMENT</Text>
           <Title order={1}>Houses & Competition Groups</Title>
           <Text c="dimmed" mt={6}>
-            Permanent school houses (Red, Blue, Green, Yellow) and temporary event-specific competition groups are managed separately.
+            {user?.role === 'house_coordinator'
+              ? 'Review candidates assigned to your house, enter selection-round scores and select members by rank. Permanent houses cannot be created here.'
+              : user?.role === 'teacher'
+                ? 'Recommend eligible students from your class sections for their permanent houses. Competition groups are managed separately.'
+                : 'Permanent school houses and temporary event-specific competition groups are managed separately.'}
           </Text>
         </div>
         <Group>
-          <Button variant="light" leftSection={<IconPlus size={16} />} onClick={() => setRecOpen(true)}>
-            Recommend for house
-          </Button>
-          <Button leftSection={<IconPlus size={16} />} onClick={() => setGroupOpen(true)}>
-            Create competition group
-          </Button>
+          {canRecommendHouse && (
+            <Button variant="light" leftSection={<IconPlus size={16} />} onClick={() => setRecOpen(true)}>
+              Recommend for house
+            </Button>
+          )}
+          {canManageGroups && (
+            <Button leftSection={<IconPlus size={16} />} onClick={() => setGroupOpen(true)}>
+              Create competition group
+            </Button>
+          )}
         </Group>
       </Group>
 
@@ -336,11 +373,12 @@ export function HousesGroupsPage() {
                     {typeof g.eventId === 'object' && g.eventId && (
                       <Text size="xs" c="indigo" mt="xs">Event: {g.eventId.name}</Text>
                     )}
-                    <Group justify="flex-end" mt="md">
-                      <Button
-                        size="xs"
-                        variant="light"
-                        onClick={() => {
+                    {canManageGroups && (
+                      <Group justify="flex-end" mt="md">
+                        <Button
+                          size="xs"
+                          variant="light"
+                          onClick={() => {
                           setActiveGroup(g);
                           const init: Record<string, number> = {};
                           g.applicants.forEach((a) => {
@@ -349,9 +387,10 @@ export function HousesGroupsPage() {
                           setScoreInputs(init);
                         }}
                       >
-                        Manage applicants & selection
-                      </Button>
-                    </Group>
+                          Manage applicants & selection
+                        </Button>
+                      </Group>
+                    )}
                   </Card>
                 );
               })}
@@ -394,10 +433,19 @@ export function HousesGroupsPage() {
             <Select label="Color" data={['indigo', 'teal', 'orange', 'grape', 'blue', 'red']} value={groupColor} onChange={(v) => v && setGroupColor(v)} />
           </Group>
           <Group grow>
-            <Select label="Event (optional)" clearable data={events.map((e) => ({ value: e._id, label: e.name }))} value={groupEventId} onChange={setGroupEventId} />
+            <Select
+              label={user?.role === 'teacher' ? 'Assigned period-wise event' : 'Link to event (optional)'}
+              placeholder={user?.role === 'teacher' ? 'Choose your group event' : 'Create a reusable group or link an event'}
+              clearable={user?.role !== 'teacher'}
+              data={events.filter((event) => event.participationMode === 'group' && (user?.role !== 'teacher' || (event.scope === 'period' && event.createdBy === user?._id))).map((event) => ({ value: event._id, label: `${event.name} · ${event.scope || 'school'} · ${event.groupCount || 0} groups` }))}
+              value={groupEventId}
+              onChange={setGroupEventId}
+              required={user?.role === 'teacher'}
+            />
             <NumberInput label="Max members" min={1} max={100} value={groupMax} onChange={(v) => setGroupMax(Number(v) || 8)} />
           </Group>
           <Group grow>
+            <NumberInput label="Minimum members" min={1} max={100} value={groupMin} onChange={(v) => setGroupMin(Number(v) || 1)} />
             <Select
               label="Selection method"
               value={groupSelectionMethod}
@@ -423,7 +471,7 @@ export function HousesGroupsPage() {
           <Switch label="Auto-select top scoring applicants up to capacity" checked={groupAutoSelect} onChange={(e) => setGroupAutoSelect(e.currentTarget.checked)} />
           <Group justify="flex-end">
             <Button variant="default" onClick={() => setGroupOpen(false)}>Cancel</Button>
-            <Button onClick={() => void createGroup()} disabled={!groupName.trim()}>Create group</Button>
+            <Button onClick={() => void createGroup()} disabled={!groupName.trim() || groupMin > groupMax || (user?.role === 'teacher' && !groupEventId)}>Create group</Button>
           </Group>
         </Stack>
       </Modal>
@@ -453,6 +501,25 @@ export function HousesGroupsPage() {
               <Button onClick={() => void applyStudentToGroup()} disabled={!applyStudentId}>Apply</Button>
             </Group>
 
+            <Card withBorder radius="md" padding="sm">
+              <Group justify="space-between" wrap="wrap">
+                <div>
+                  <Text fw={700}>{activeGroup.applicants.length} candidates</Text>
+                  <Text size="xs" c="dimmed">Enter each selection-round score, then rank candidates to fill available places.</Text>
+                </div>
+                <Group gap="xs">
+                  <Badge color="green" variant="light">
+                    {activeGroup.applicants.filter((a) => a.status === 'selected').length} selected
+                  </Badge>
+                  <Badge color="yellow" variant="light">
+                    {Math.max(0, activeGroup.maxMembers - activeGroup.applicants.filter((a) => a.status === 'selected').length)} seats remaining
+                  </Badge>
+                  <Badge color="gray" variant="light">Limit: {activeGroup.maxMembers}</Badge>
+                </Group>
+              </Group>
+            </Card>
+
+            <Table.ScrollContainer minWidth={720}>
             <Table striped withTableBorder>
               <Table.Thead>
                 <Table.Tr>
@@ -460,6 +527,7 @@ export function HousesGroupsPage() {
                   <Table.Th>Student</Table.Th>
                   <Table.Th>Selection Score</Table.Th>
                   <Table.Th>Status</Table.Th>
+                  <Table.Th>Leadership</Table.Th>
                   <Table.Th>Decision</Table.Th>
                 </Table.Tr>
               </Table.Thead>
@@ -486,8 +554,17 @@ export function HousesGroupsPage() {
                       </Badge>
                     </Table.Td>
                     <Table.Td>
-                      <Group gap="xs">
+                      {a.status === 'selected' ? (
+                        <Group gap={4} wrap="nowrap">
+                          <Button size="xs" variant={a.isCaptain ? 'filled' : 'light'} color="indigo" onClick={() => void decideApplicant(a.studentId, 'selected', 'captain')}>Captain</Button>
+                          <Button size="xs" variant={a.isViceCaptain ? 'filled' : 'light'} color="violet" onClick={() => void decideApplicant(a.studentId, 'selected', 'viceCaptain')}>Vice</Button>
+                        </Group>
+                      ) : <Text size="xs" c="dimmed">Select first</Text>}
+                    </Table.Td>
+                    <Table.Td>
+                      <Group gap="xs" wrap="nowrap">
                         <Button size="xs" variant="light" color="green" onClick={() => void decideApplicant(a.studentId, 'selected')}>Select</Button>
+                        <Button size="xs" variant="subtle" color="yellow" onClick={() => void decideApplicant(a.studentId, 'waitlisted')}>Waitlist</Button>
                         <Button size="xs" variant="subtle" color="red" onClick={() => void decideApplicant(a.studentId, 'rejected')}>Reject</Button>
                       </Group>
                     </Table.Td>
@@ -495,12 +572,23 @@ export function HousesGroupsPage() {
                 ))}
               </Table.Tbody>
             </Table>
+            </Table.ScrollContainer>
 
             <Group justify="space-between">
-              <Text size="xs" c="dimmed">Max members: {activeGroup.maxMembers} · Min qualifying marks: {activeGroup.minQualifyingMarks}</Text>
-              <Button onClick={() => void saveGroupScores()} disabled={activeGroup.applicants.length === 0}>
-                Rank scores & auto-select
-              </Button>
+              <Text size="xs" c="dimmed">
+                Roster: {activeGroup.minMembers}–{activeGroup.maxMembers} members · Minimum qualifying score: {activeGroup.minQualifyingMarks}
+              </Text>
+              <Group gap="xs">
+                <Button variant="light" onClick={() => void saveGroupScores()} disabled={activeGroup.applicants.length === 0}>
+                  Rank scores & select top {activeGroup.maxMembers}
+                </Button>
+                <Button
+                  onClick={() => void finalizeGroupRoster()}
+                  disabled={activeGroup.applicants.filter((applicant) => applicant.status === 'selected').length < activeGroup.minMembers}
+                >
+                  Finalize group roster
+                </Button>
+              </Group>
             </Group>
           </Stack>
         )}

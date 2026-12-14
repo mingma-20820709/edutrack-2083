@@ -89,6 +89,10 @@ export class QuizAttempt {
 
   @Prop({ min: 1 })
   rank?: number;
+
+  // Mongoose timestamps enabled by the schema decorator.
+  createdAt?: Date;
+  updatedAt?: Date;
 }
 
 export const QuizAttemptSchema = SchemaFactory.createForClass(QuizAttempt);

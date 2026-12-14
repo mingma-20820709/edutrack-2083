@@ -16,10 +16,13 @@ import {
   ValidateNested,
 } from 'class-validator';
 import { EventTimetableSlotDto } from '../../events/dto/events.dto.js';
+import { EVENT_ANSWER_MODES, EVENT_QUESTION_CATEGORY_MODES, EVENT_QUESTION_FORMATS, EVENT_ROTATION_TYPES, EVENT_ROUND_FORMATS, type EventAnswerMode, type EventQuestionCategoryMode, type EventQuestionFormat, type EventRotationType, type EventRoundFormat } from '../../events/schemas/event.schema.js';
 import {
   QUIZ_DELIVERY_MODES,
   QUIZ_PARTICIPATION_MODES,
   QUIZ_PROGRAMME_TYPES,
+  QUIZ_PURPOSES,
+  type QuizPurpose,
   QUIZ_STATUSES,
   type QuizDeliveryMode,
   type QuizParticipationMode,
@@ -28,8 +31,10 @@ import {
 } from '../schemas/quiz.schema.js';
 import {
   QUESTION_CATEGORIES,
+  QUESTION_TYPES,
   QUESTION_DIFFICULTIES,
   type QuestionCategory,
+  type QuestionType,
   type QuestionDifficulty,
 } from '../schemas/question.schema.js';
 
@@ -61,6 +66,8 @@ export class AutoPickQuestionsDto {
   @IsOptional() @IsString() classLevel?: string;
   @IsOptional() @IsEnum(QUESTION_DIFFICULTIES) difficulty?: QuestionDifficulty;
   @IsOptional() @IsEnum(QUESTION_CATEGORIES) category?: QuestionCategory;
+  @IsOptional() @IsArray() @IsEnum(QUESTION_CATEGORIES, { each: true }) categories?: QuestionCategory[];
+  @IsOptional() @IsArray() @IsEnum(QUESTION_TYPES, { each: true }) types?: QuestionType[];
   @IsInt() @Min(1) @Max(100) count: number;
   @IsOptional() @IsBoolean() includeEventSpecific?: boolean;
   @IsOptional() @IsMongoId() eventId?: string;
@@ -80,9 +87,20 @@ export class CreateQuizDto {
   @IsEnum(QUIZ_PROGRAMME_TYPES)
   programmeType: QuizProgrammeType;
 
+  @IsOptional() @IsEnum(QUIZ_PURPOSES) purpose?: QuizPurpose;
+
   @IsOptional()
   @IsEnum(QUIZ_PARTICIPATION_MODES)
   participationMode?: QuizParticipationMode;
+
+  @IsOptional() @IsEnum(EVENT_ROTATION_TYPES) rotationType?: EventRotationType;
+  @IsOptional() @IsEnum(EVENT_ROUND_FORMATS) roundFormat?: EventRoundFormat;
+  @IsOptional() @IsEnum(EVENT_QUESTION_FORMATS) questionFormat?: EventQuestionFormat;
+  @IsOptional() @IsEnum(EVENT_ANSWER_MODES) answerMode?: EventAnswerMode;
+  @IsOptional() @IsInt() @Min(1) @Max(100) roundQuestionLimit?: number;
+  @IsOptional() @IsInt() @Min(5) @Max(3600) roundTimeLimitSeconds?: number;
+  @IsOptional() @IsEnum(EVENT_QUESTION_CATEGORY_MODES) questionCategoryMode?: EventQuestionCategoryMode;
+  @IsOptional() @IsArray() @IsEnum(QUESTION_CATEGORIES, { each: true }) questionCategories?: QuestionCategory[];
 
   @IsOptional() @IsString() @MaxLength(80) subject?: string;
   @IsOptional() @IsMongoId() subjectId?: string;
@@ -102,6 +120,7 @@ export class CreateQuizDto {
   @IsOptional() @IsInt() @Min(0) roundIndex?: number;
   @IsOptional() @IsString() @MaxLength(80) roundName?: string;
 
+  @IsOptional() @IsArray() @IsMongoId({ each: true }) studentIds?: string[];
   @IsOptional() @IsArray() @IsMongoId({ each: true }) houseIds?: string[];
   @IsOptional() @IsArray() @IsMongoId({ each: true }) groupIds?: string[];
   @IsOptional() @IsArray() @IsMongoId({ each: true }) organizerIds?: string[];
@@ -133,6 +152,14 @@ export class UpdateQuizDto {
   @IsOptional() @IsString() @IsNotEmpty() @MaxLength(140) title?: string;
   @IsOptional() @IsString() @MaxLength(1000) description?: string;
   @IsOptional() @IsEnum(QUIZ_PARTICIPATION_MODES) participationMode?: QuizParticipationMode;
+  @IsOptional() @IsEnum(EVENT_ROTATION_TYPES) rotationType?: EventRotationType;
+  @IsOptional() @IsEnum(EVENT_ROUND_FORMATS) roundFormat?: EventRoundFormat;
+  @IsOptional() @IsEnum(EVENT_QUESTION_FORMATS) questionFormat?: EventQuestionFormat;
+  @IsOptional() @IsEnum(EVENT_ANSWER_MODES) answerMode?: EventAnswerMode;
+  @IsOptional() @IsInt() @Min(1) @Max(100) roundQuestionLimit?: number;
+  @IsOptional() @IsInt() @Min(5) @Max(3600) roundTimeLimitSeconds?: number;
+  @IsOptional() @IsEnum(EVENT_QUESTION_CATEGORY_MODES) questionCategoryMode?: EventQuestionCategoryMode;
+  @IsOptional() @IsArray() @IsEnum(QUESTION_CATEGORIES, { each: true }) questionCategories?: QuestionCategory[];
   @IsOptional() @IsString() @MaxLength(80) subject?: string;
   @IsOptional() @IsMongoId() classId?: string;
   @IsOptional() @IsString() @MaxLength(60) className?: string;
@@ -143,6 +170,7 @@ export class UpdateQuizDto {
   @IsOptional() @IsString() @MaxLength(80) roundName?: string;
   @IsOptional() @IsArray() @IsMongoId({ each: true }) houseIds?: string[];
   @IsOptional() @IsArray() @IsMongoId({ each: true }) groupIds?: string[];
+  @IsOptional() @IsArray() @IsMongoId({ each: true }) candidateStudentIds?: string[];
   @IsOptional() @IsArray() @IsMongoId({ each: true }) organizerIds?: string[];
   @IsOptional() @IsInt() @Min(1) @Max(300) durationMinutes?: number;
   @IsOptional() @IsInt() @Min(5) @Max(600) perQuestionSeconds?: number;

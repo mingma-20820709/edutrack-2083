@@ -24,6 +24,8 @@ const organizers = [
   UserRole.EXAM_COORDINATOR,
   UserRole.ECA_COORDINATOR,
   UserRole.QUIZ_CLUB_COACH,
+  UserRole.QUIZ_COORDINATOR,
+  UserRole.QUIZ_ORGANIZER,
   UserRole.TEACHER,
 ];
 
@@ -89,7 +91,7 @@ export class EventsController {
     return this.events.updateRound(id, index, dto, userId, role);
   }
 
-  @Roles(...organizers, UserRole.HOUSE_COORDINATOR)
+  @Roles(...organizers)
   @Post(':id/participants')
   addParticipant(
     @Param('id') id: string,
@@ -110,7 +112,7 @@ export class EventsController {
     return this.events.randomizeGroups(id, userId, role);
   }
 
-  @Roles(...organizers)
+  @Roles(...organizers, UserRole.HOUSE_COORDINATOR)
   @Patch(':id/participants/:participantIndex')
   updateParticipantStatus(
     @Param('id') id: string,
@@ -122,7 +124,17 @@ export class EventsController {
     return this.events.updateParticipantStatus(id, index, dto, userId, role);
   }
 
-  @Roles(...organizers)
+  @Roles(...organizers, UserRole.HOUSE_COORDINATOR)
+  @Post(':id/select-ranked-house')
+  selectRankedHouseMembers(
+    @Param('id') id: string,
+    @CurrentUser('userId') userId: string,
+    @CurrentUser('role') role: UserRole,
+  ) {
+    return this.events.selectRankedHouseMembers(id, userId, role);
+  }
+
+  @Roles(...organizers, UserRole.HOUSE_COORDINATOR)
   @Patch(':id/participants/:participantIndex/score')
   score(
     @Param('id') id: string,

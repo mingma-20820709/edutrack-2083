@@ -47,8 +47,9 @@ export class QuizController {
     @Body() dto: CreateQuestionDto,
     @CurrentUser('userId') userId: string,
     @CurrentUser('schoolId') schoolId: string,
+    @CurrentUser('role') role: UserRole,
   ) {
-    return this.quiz.create(dto, userId, schoolId);
+    return this.quiz.create(dto, userId, schoolId, role);
   }
 
   @Roles(...questionRoles)
@@ -67,8 +68,10 @@ export class QuizController {
   findOne(
     @Param('id') id: string,
     @CurrentUser('schoolId') schoolId: string,
+    @CurrentUser('userId') userId: string,
+    @CurrentUser('role') role: UserRole,
   ) {
-    return this.quiz.findOne(id, schoolId);
+    return this.quiz.findOne(id, schoolId, userId, role);
   }
 
   @Roles(...questionRoles)

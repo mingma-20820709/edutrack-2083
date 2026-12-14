@@ -56,6 +56,7 @@ const emptyForm: QuestionForm = {
 
 const typeLabels: Record<QuestionType, string> = {
   mcq: 'Single choice (MCQ)',
+  single_choice: 'Single choice',
   multiple_choice: 'Multiple correct answers',
   true_false: 'True / False',
   fill_blank: 'Fill in the blanks',
@@ -63,6 +64,7 @@ const typeLabels: Record<QuestionType, string> = {
   essay: 'Essay',
   image_based: 'Image-based',
   audio_based: 'Audio-based',
+  video_based: 'Video-based',
   matching: 'Matching',
   numerical: 'Numerical answer',
 };
@@ -83,7 +85,7 @@ const difficultyColor: Record<QuestionDifficulty, string> = {
   mixed: 'indigo',
 };
 
-const choiceTypes: QuestionType[] = ['mcq', 'multiple_choice', 'image_based', 'audio_based'];
+const choiceTypes: QuestionType[] = ['mcq', 'single_choice', 'multiple_choice', 'image_based', 'audio_based', 'video_based'];
 
 export function QuestionBankPage() {
   const { user } = useAuth();
@@ -271,7 +273,7 @@ export function QuestionBankPage() {
   };
 
   return (
-    <div className="page">
+    <div className="page quiz-page">
       <div className="page-heading">
         <div>
           <Text c="dimmed" size="sm">Quiz & Event Management</Text>
@@ -319,7 +321,7 @@ export function QuestionBankPage() {
             clearable
             value={subject}
             onChange={setSubject}
-            data={['Mathematics', 'Science', 'English', 'Nepali', 'Social Studies', 'Computer Science', 'General Knowledge'].map(
+            data={['Nepali', 'English', 'Mathematics', 'Science and Environment', 'Science and Technology', 'Social Studies', 'Health and Physical Education', 'Computer Science', 'Optional Mathematics', 'General Knowledge'].map(
               (v) => ({ value: v, label: v }),
             )}
           />
@@ -329,7 +331,7 @@ export function QuestionBankPage() {
             clearable
             value={classLevel}
             onChange={setClassLevel}
-            data={['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12'].map((v) => ({ value: v, label: `Class ${v}` }))}
+            data={['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12'].map((v) => ({ value: `Class ${v}`, label: `Class ${v}` }))}
           />
           <Select
             label="Difficulty"
@@ -519,7 +521,7 @@ export function QuestionBankPage() {
               searchable
               value={form.subject}
               onChange={(value) => value && setForm({ ...form, subject: value })}
-              data={['Mathematics', 'Science', 'English', 'Nepali', 'Social Studies', 'Computer Science', 'General Knowledge'].map(
+              data={['Nepali', 'English', 'Mathematics', 'Science and Environment', 'Science and Technology', 'Social Studies', 'Health and Physical Education', 'Computer Science', 'Optional Mathematics', 'General Knowledge'].map(
                 (v) => ({ value: v, label: v }),
               )}
             />
@@ -567,7 +569,7 @@ export function QuestionBankPage() {
             />
           </Group>
 
-          {(form.type === 'image_based' || form.type === 'audio_based' || form.mediaUrl) && (
+          {(['image_based', 'audio_based', 'video_based'].includes(form.type) || form.mediaUrl) && (
             <Group grow>
               <TextInput
                 label="Media URL"
@@ -579,10 +581,11 @@ export function QuestionBankPage() {
                 label="Media type"
                 clearable
                 value={form.mediaType || null}
-                onChange={(v) => setForm({ ...form, mediaType: (v as 'image' | 'audio') || '' })}
+                onChange={(v) => setForm({ ...form, mediaType: (v as 'image' | 'audio' | 'video') || '' })}
                 data={[
                   { value: 'image', label: 'Image' },
                   { value: 'audio', label: 'Audio' },
+                  { value: 'video', label: 'Video' },
                 ]}
               />
             </Group>

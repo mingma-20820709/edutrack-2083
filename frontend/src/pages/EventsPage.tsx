@@ -5,6 +5,7 @@ import {
   Badge,
   Button,
   Card,
+  Divider,
   Grid,
   Group,
   Modal,
@@ -29,14 +30,18 @@ import { useAuth } from '../lib/useAuth';
 type Participant = {
   name: string;
   type: string;
+  studentId?: string;
+  className?: string;
+  section?: string;
   score: number;
   status: string;
   groupNumber?: number;
   isCaptain?: boolean;
-  recommendedBy?: { displayName?: string; username?: string } | string;
   houseId?: { _id: string; name: string; color: string } | string;
+  recommendedBy?: { displayName?: string; username?: string } | string;
 };
 type HouseChoice = { _id: string; name: string; color: string; coordinatorId?: string | { _id: string } | null };
+type CompetitionGroupChoice = { _id: string; name: string; color?: string; maxMembers: number; eventId?: string | { _id: string } | null; isActive?: boolean };
 type RosterStudent = {
   _id: string;
   firstName: string;
@@ -53,7 +58,28 @@ type RosterClass = {
   classTeacherId?: string | { _id: string } | null;
 };
 type StaffUser = { _id: string; displayName?: string; username?: string; role: string };
-type Round = { name: string; status: string; scheduledAt?: string; quizId?: string };
+type SubjectChoice = { _id: string; name: string; code: string; isActive?: boolean };
+type Round = {
+  name: string;
+  status: string;
+  format?: string;
+  questionFormat?: string;
+  answerMode?: string;
+  questionCategoryMode?: 'category_based' | 'mixed';
+  questionCategories?: string[];
+  teamMechanics?: string[];
+  timeLimitSeconds?: number;
+  correctPoints?: number;
+  wrongPenalty?: number;
+  timeBonusPoints?: number;
+  negativeMarkingEnabled?: boolean;
+  allowPass?: boolean;
+  allowSteal?: boolean;
+  maxAttempts?: number;
+  questionCount?: number;
+  scheduledAt?: string;
+  quizId?: string;
+};
 type TeacherSlot = {
   classId: string;
   className: string;
@@ -73,9 +99,18 @@ type QuizEvent = {
   name: string;
   description?: string;
   type: string;
+  scope: 'period' | 'subject' | 'class' | 'level' | 'category' | 'school';
+  participationMode: 'individual' | 'group' | 'house';
+  classIds?: Array<string | { _id: string }>;
+  subjectIds?: string[];
+  groupIds?: Array<string | { _id: string; name: string }>;
+  houseIds?: Array<string | { _id: string; name: string; color?: string }>;
+  levelRange?: string;
   subject: string;
   classRange: string;
   competitionCategory?: string;
+  competitionCategories?: string[];
+  rotationType?: 'unidirectional' | 'bidirectional';
   timetableSlot?: TeacherSlot;
   difficulty: string;
   questionCount: number;
@@ -91,38 +126,97 @@ type QuizEvent = {
 };
 type EventForm = Pick<
   QuizEvent,
-  'name' | 'description' | 'type' | 'subject' | 'classRange' | 'difficulty' | 'questionCount' | 'groupCount' | 'membersPerGroup'
+  'name' | 'description' | 'type' | 'scope' | 'participationMode' | 'subject' | 'classRange' | 'difficulty' | 'questionCount' | 'groupCount' | 'membersPerGroup' | 'capacity' | 'rotationType' | 'competitionCategory' | 'competitionCategories'
 > & {
   scheduledAt: Date | string | null;
   timetableSlot: TeacherSlot | null;
   organizerIds: string[];
+  houseIds: string[];
+  groupIds: string[];
+  configureGroupsLater: boolean;
+  classIds: string[];
+  subjectIds: string[];
+  levelRange: string;
+  competitionCategory: string;
+  competitionCategories: string[];
+  rotationType: 'unidirectional' | 'bidirectional';
 };
+
+type RoundForm = {
+  name: string;
+  format: string;
+  questionFormat: string;
+  answerMode: string;
+  teamMechanics: string[];
+  timeLimitSeconds: number;
+  correctPoints: number;
+  wrongPenalty: number;
+  timeBonusPoints: number;
+  negativeMarkingEnabled: boolean;
+  allowPass: boolean;
+  allowSteal: boolean;
+  maxAttempts: number;
+  questionCount: number;
+  questionCategoryMode: 'category_based' | 'mixed';
+  questionCategories: string[];
+};
+const blankRound: RoundForm = {
+  name: '',
+  format: 'standard_qa',
+  questionFormat: 'mixed',
+  answerMode: 'direct',
+  teamMechanics: [],
+  timeLimitSeconds: 30,
+  correctPoints: 10,
+  wrongPenalty: 0,
+  timeBonusPoints: 0,
+  negativeMarkingEnabled: false,
+  allowPass: false,
+  allowSteal: false,
+  maxAttempts: 1,
+  questionCount: 10,
+  questionCategoryMode: 'mixed',
+  questionCategories: [],
+};
+
+const roundFormatOptions = 'standard_qa,direct_answer,mcq,written,true_false,fill_blank,one_word,matching,multiple_select,odd_one_out,complete_statement,question_chain,buzzer,early_buzzer,rapid_fire,fastest_finger,lightning,knockout_buzzer,head_to_head,sudden_death,continuous_buzzer,pass,bounce_back,steal,team_discussion,captain_only,individual_representative,relay,challenge_answer,team_consensus,picture,map,audio,video,logo,silhouette,zoom_in,picture_connect,quote_completion,video_observation,what_happens_next,spot_difference,emoji_symbol,connect,mystery_person,mystery_place,who_am_i,riddle,pattern,number_puzzle,logical_reasoning,sequence,code_breaking,anagram,word_association,missing_link,category_choice,subject_specialist,general_knowledge,current_affairs,geography,history,science,mathematics,technology,sports,literature_language,culture_heritage,local_knowledge,wager,double_or_nothing,jackpot,mystery_points,auction,power_up,lifeline,risk_reward,closest_answer,ranking,confidence,audience_poll,ask_audience,audience_challenge,team_vs_audience,live_online,qr_code,multiplayer,jeopardy_style,survey_top_answers,millionaire_ladder,treasure_hunt,escape_room,question_grid,progressive_clue,reverse_quiz,peer_question,practical_experiment,debate_defend,memory'
+  .split(',')
+  .map((value) => ({ value, label: pretty(value) }));
+const questionFormatOptions = ['mixed', 'mcq', 'single_choice', 'true_false', 'fill_blank', 'short_answer', 'written', 'matching', 'multiple_select', 'numerical', 'image', 'audio', 'video', 'puzzle']
+  .map((value) => ({ value, label: pretty(value) }));
+const answerModeOptions = ['direct', 'direct_answer', 'mcq_selection', 'oral_direct', 'written', 'buzzer', 'early_buzzer', 'written_submission', 'simultaneous', 'rapid_fire', 'relay', 'captain_only', 'team_consensus', 'audience_vote']
+  .map((value) => ({ value, label: pretty(value) }));
+const teamMechanicOptions = ['pass', 'bounce_back', 'steal', 'challenge', 'wager', 'double_or_nothing', 'lifeline', 'power_up', 'auction', 'confidence']
+  .map((value) => ({ value, label: pretty(value) }));
 
 const blank: EventForm = {
   name: '',
   description: '',
   type: 'school',
+  scope: 'school',
+  participationMode: 'individual',
+  rotationType: 'unidirectional',
   subject: '',
+  competitionCategory: '',
+  competitionCategories: [],
   classRange: '4-10',
   difficulty: 'mixed',
   questionCount: 20,
+  capacity: 0,
   scheduledAt: null,
   groupCount: 4,
   membersPerGroup: 4,
   timetableSlot: null,
   organizerIds: [],
+  houseIds: [],
+  groupIds: [],
+  configureGroupsLater: false,
+  classIds: [],
+  subjectIds: [],
+  levelRange: '4-10',
 };
 
-const eventTypes = [
-  { value: 'classroom', label: 'Classroom quiz' },
-  { value: 'house', label: 'House competition' },
-  { value: 'group', label: 'Group competition' },
-  { value: 'teacher', label: 'Teacher competition' },
-  { value: 'school', label: 'School wide' },
-  { value: 'inter_school', label: 'Inter-school' },
-];
-
-const pretty = (value: string) => value.replaceAll('_', ' ').replace(/\b\w/g, (letter) => letter.toUpperCase());
+function pretty(value: string) { return value.replaceAll('_', ' ').replace(/\b\w/g, (letter) => letter.toUpperCase()); }
 
 function errorMessage(error: unknown) {
   if (!axios.isAxiosError(error)) return 'Something went wrong.';
@@ -137,6 +231,9 @@ export function EventsPage() {
   const [loading, setLoading] = useState(true);
   const [opened, setOpened] = useState(false);
   const [saving, setSaving] = useState(false);
+  const [roundEvent, setRoundEvent] = useState<QuizEvent | null>(null);
+  const [roundOpened, setRoundOpened] = useState(false);
+  const [roundForm, setRoundForm] = useState<RoundForm>(blankRound);
   const [teacherSlots, setTeacherSlots] = useState<TeacherSlot[]>([]);
   const [staffOptions, setStaffOptions] = useState<StaffUser[]>([]);
   const [form, setForm] = useState<EventForm>(blank);
@@ -150,8 +247,11 @@ export function EventsPage() {
   const [recommendationHouseId, setRecommendationHouseId] = useState<string | null>(null);
   const [students, setStudents] = useState<RosterStudent[]>([]);
   const [houses, setHouses] = useState<HouseChoice[]>([]);
+  const [competitionGroups, setCompetitionGroups] = useState<CompetitionGroupChoice[]>([]);
   const [studentSearch, setStudentSearch] = useState('');
   const [classes, setClasses] = useState<RosterClass[]>([]);
+  const [subjectChoices, setSubjectChoices] = useState<SubjectChoice[]>([]);
+  const [loadingSubjects, setLoadingSubjects] = useState(false);
   const [selectedClassId, setSelectedClassId] = useState<string | null>(null);
   const [loadingStudents, setLoadingStudents] = useState(false);
   const [savingParticipant, setSavingParticipant] = useState(false);
@@ -160,12 +260,14 @@ export function EventsPage() {
 
   const load = useCallback(async () => {
     try {
-      const [eventsRes, housesRes] = await Promise.all([
+      const [eventsRes, housesRes, groupsRes] = await Promise.all([
         api.get<QuizEvent[]>('/events'),
         api.get<HouseChoice[]>('/houses').catch(() => ({ data: [] as HouseChoice[] })),
+        api.get<CompetitionGroupChoice[]>('/houses/groups').catch(() => ({ data: [] as CompetitionGroupChoice[] })),
       ]);
       setEvents(eventsRes.data);
       setHouses(housesRes.data);
+      setCompetitionGroups(groupsRes.data.filter((group) => group.isActive !== false && !group.eventId));
     } catch (error) {
       notifications.show({ title: 'Could not load events', message: errorMessage(error), color: 'red' });
     } finally {
@@ -179,7 +281,41 @@ export function EventsPage() {
   }, [load]);
 
   useEffect(() => {
-    if (!['admin', 'academic_coordinator', 'academic_head', 'principal'].includes(user?.role || '')) return;
+    if (!opened || user?.role === 'teacher') return;
+    api
+      .get<{ data: RosterClass[] }>('/classes', { params: { page: 1, limit: 100, isActive: true } })
+      .then(({ data }) => setClasses(data.data))
+      .catch((error: unknown) =>
+        notifications.show({ title: 'Could not load class sections', message: errorMessage(error), color: 'red' }),
+      );
+  }, [opened, user?.role]);
+
+  useEffect(() => {
+    if (!opened || !['subject', 'class', 'level'].includes(form.scope) || form.classIds.length === 0) {
+      setSubjectChoices([]);
+      return;
+    }
+    let active = true;
+    setLoadingSubjects(true);
+    Promise.all(form.classIds.map((classId) =>
+      api.get<SubjectChoice[]>('/academic-management/subjects', { params: { classId } }),
+    ))
+      .then((responses) => {
+        if (!active) return;
+        const unique = new Map<string, SubjectChoice>();
+        responses.flatMap((response) => response.data).filter((subject) => subject.isActive !== false)
+          .forEach((subject) => unique.set(subject._id, subject));
+        setSubjectChoices(Array.from(unique.values()).sort((a, b) => a.name.localeCompare(b.name)));
+      })
+      .catch((error: unknown) => {
+        if (active) notifications.show({ title: 'Could not load subjects', message: errorMessage(error), color: 'red' });
+      })
+      .finally(() => { if (active) setLoadingSubjects(false); });
+    return () => { active = false; };
+  }, [opened, form.scope, form.classIds]);
+
+  useEffect(() => {
+    if (!['admin', 'academic_coordinator', 'academic_head', 'principal', 'eca_coordinator', 'quiz_club_coach', 'quiz_coordinator', 'quiz_organizer'].includes(user?.role || '')) return;
     api
       .get<{ data: StaffUser[] }>('/users', { params: { page: 1, limit: 100, isActive: true } })
       .then(({ data }) => {
@@ -191,6 +327,7 @@ export function EventsPage() {
   useEffect(() => {
     if (user?.role !== 'teacher') return;
     type TimetableResponse = {
+      currentAcademicYearId?: string;
       schedules: Array<{
         classId: { _id: string; className: string; section: string } | string;
         academicYearId: { _id: string } | string;
@@ -206,7 +343,13 @@ export function EventsPage() {
       .get<TimetableResponse>('/academic-management/my-timetable')
       .then(({ data }) =>
         setTeacherSlots(
-          data.schedules.flatMap((schedule) => {
+          data.schedules
+            .filter((schedule) => {
+              if (!data.currentAcademicYearId) return true;
+              const yearRef = schedule.academicYearId;
+              return typeof yearRef !== 'string' && yearRef._id === data.currentAcademicYearId;
+            })
+            .flatMap((schedule) => {
             const classRef = schedule.classId;
             const yearRef = schedule.academicYearId;
             if (typeof classRef === 'string' || typeof yearRef === 'string') return [];
@@ -243,7 +386,13 @@ export function EventsPage() {
     if (!form.scheduledAt) {
       return notifications.show({ title: 'Choose a date', message: 'Set when the event will take place.', color: 'yellow' });
     }
-    if (form.type === 'classroom' && !form.timetableSlot) {
+    if (form.scope === 'subject' && form.subjectIds.length === 0) {
+      return notifications.show({ title: 'Choose subjects', message: 'Select at least one active subject offered to the chosen class sections.', color: 'yellow' });
+    }
+    if (form.scope === 'category' && form.competitionCategories.length === 0) {
+      return notifications.show({ title: 'Choose categories', message: 'Select at least one competition category.', color: 'yellow' });
+    }
+    if (form.scope === 'period' && !form.timetableSlot) {
       return notifications.show({
         title: 'Choose a lesson period',
         message: 'Classroom quizzes must be linked to one of your assigned subjects and periods.',
@@ -254,6 +403,7 @@ export function EventsPage() {
     try {
       await api.post('/events', {
         ...form,
+        type: eventTypeFor(form.scope, form.participationMode),
         scheduledAt: new Date(form.scheduledAt).toISOString(),
       });
       setOpened(false);
@@ -276,12 +426,21 @@ export function EventsPage() {
     }
   };
 
-  const addRound = async (event: QuizEvent) => {
-    const name = window.prompt('Round name (for example, Semifinal)');
-    if (!name?.trim()) return;
+  const addRound = (event: QuizEvent) => {
+    setRoundEvent(event);
+    setRoundForm({ ...blankRound, name: `Round ${event.rounds.length + 1}` });
+    setRoundOpened(true);
+  };
+
+  const saveRound = async () => {
+    if (!roundEvent || !roundForm.name.trim()) return;
     try {
-      await api.post(`/events/${event._id}/rounds`, { name: name.trim() });
+      await api.post(`/events/${roundEvent._id}/rounds`, roundForm);
+      setRoundOpened(false);
+      setRoundEvent(null);
+      setRoundForm(blankRound);
       await load();
+      notifications.show({ title: 'Round configured', message: 'The round and its answering/scoring rules have been saved.', color: 'green' });
     } catch (error) {
       notifications.show({ title: 'Could not add round', message: errorMessage(error), color: 'red' });
     }
@@ -334,25 +493,44 @@ export function EventsPage() {
     setStudentSearch('');
     setSelectedClassId(null);
     const defaultSource: 'class' | 'house' =
-      user?.role === 'house_coordinator' || (event.type === 'house' && user?.role !== 'teacher') ? 'house' : 'class';
+      user?.role === 'house_coordinator' || ((event.participationMode === 'house' || event.type === 'house') && user?.role !== 'teacher') ? 'house' : 'class';
     setRecommendationSource(defaultSource);
     setRecommendationHouseId(null);
     let initialClassId: string | undefined;
 
-    if (user?.role !== 'house_coordinator' && (event.type !== 'house' || user?.role === 'teacher')) {
+    if (user?.role === 'teacher' && event.scope === 'period') {
+      // Use actual timetable assignments, not classTeacherId: subject teachers
+      // may teach a section without being its class teacher.
+      const eventClassId = event.timetableSlot?.classId;
+      const assignedSlots = teacherSlots.filter((slot) =>
+        !eventClassId || slot.classId === eventClassId,
+      );
+      const uniqueClasses = Array.from(
+        new Map(assignedSlots.map((slot) => [slot.classId, {
+          _id: slot.classId,
+          className: slot.className,
+          section: slot.section,
+          academicYear: slot.academicYearId,
+        }])).values(),
+      );
+      setClasses(uniqueClasses);
+      initialClassId = eventClassId || uniqueClasses[0]?._id;
+      if (initialClassId) setSelectedClassId(initialClassId);
+    } else if (user?.role !== 'house_coordinator' && (event.participationMode !== 'house' && event.type !== 'house')) {
       try {
         const { data } = await api.get<{ data: RosterClass[] }>('/classes', { params: { page: 1, limit: 100, isActive: true } });
-        const availableClasses =
-          user?.role === 'teacher'
-            ? data.data.filter(
-                (schoolClass) =>
-                  (typeof schoolClass.classTeacherId === 'string' ? schoolClass.classTeacherId : schoolClass.classTeacherId?._id) ===
-                  user._id,
-              )
-            : data.data;
-        setClasses(availableClasses);
-        if (availableClasses.length === 1) {
-          initialClassId = availableClasses[0]._id;
+        const eligibleClasses = data.data.filter((schoolClass) => {
+          const classTeacherId = typeof schoolClass.classTeacherId === 'string'
+            ? schoolClass.classTeacherId
+            : schoolClass.classTeacherId?._id;
+          const allowedByEvent = !event.classIds?.length || event.classIds.some((classRef) =>
+            (typeof classRef === 'string' ? classRef : classRef._id) === schoolClass._id,
+          );
+          return allowedByEvent && (user?.role !== 'teacher' || classTeacherId === user._id);
+        });
+        setClasses(eligibleClasses);
+        if (eligibleClasses.length === 1) {
+          initialClassId = eligibleClasses[0]._id;
           setSelectedClassId(initialClassId);
         }
       } catch (error) {
@@ -408,12 +586,35 @@ export function EventsPage() {
     }
   };
 
-  const updateParticipantStatus = async (eventId: string, idx: number, status: string) => {
+  const updateParticipantScore = async (eventId: string, idx: number, score: number) => {
     try {
-      await api.patch(`/events/${eventId}/participants/${idx}`, { status });
+      await api.patch(`/events/${eventId}/participants/${idx}/score`, { score });
       await load();
     } catch (error) {
-      notifications.show({ title: 'Status update failed', message: errorMessage(error), color: 'red' });
+      notifications.show({ title: 'Could not save selection score', message: errorMessage(error), color: 'red' });
+    }
+  };
+
+  const selectRankedHouseMembers = async (event: QuizEvent) => {
+    try {
+      await api.post(`/events/${event._id}/select-ranked-house`);
+      await load();
+      notifications.show({
+        title: 'House selection completed',
+        message: `Top ${event.membersPerGroup} ranked candidates in the permitted house roster have been selected.`,
+        color: 'green',
+      });
+    } catch (error) {
+      notifications.show({ title: 'House selection failed', message: errorMessage(error), color: 'red' });
+    }
+  };
+
+  const updateParticipant = async (eventId: string, idx: number, patch: { status?: string; groupNumber?: number | null; isCaptain?: boolean }) => {
+    try {
+      await api.patch(`/events/${eventId}/participants/${idx}`, patch);
+      await load();
+    } catch (error) {
+      notifications.show({ title: 'Participant update failed', message: errorMessage(error), color: 'red' });
     }
   };
 
@@ -435,7 +636,7 @@ export function EventsPage() {
           <Button
             leftSection={<IconPlus size={17} />}
             onClick={() => {
-              setForm({ ...blank, type: user?.role === 'teacher' ? 'classroom' : 'school' });
+              setForm({ ...blank, scope: user?.role === 'teacher' ? 'period' : 'school', type: user?.role === 'teacher' ? 'classroom' : 'school' });
               setOpened(true);
             }}
           >
@@ -472,7 +673,7 @@ export function EventsPage() {
             {canOrganize && (
               <Button
                 onClick={() => {
-                  setForm({ ...blank, type: user?.role === 'teacher' ? 'classroom' : 'school' });
+                  setForm({ ...blank, scope: user?.role === 'teacher' ? 'period' : 'school', type: user?.role === 'teacher' ? 'classroom' : 'school' });
                   setOpened(true);
                 }}
               >
@@ -484,10 +685,31 @@ export function EventsPage() {
       ) : (
         <Stack gap="md">
           {events.map((event) => {
+            const canManageEvent = canOrganize && (user?.role !== 'teacher' || event.scope === 'period');
             const ranked = [...event.participants]
               .map((person, originalIndex) => ({ ...person, originalIndex }))
               .filter((person) => person.status !== 'withdrawn')
               .sort((a, b) => b.score - a.score);
+
+            const ownHouseIds = new Set(
+              houses
+                .filter((house) => {
+                  const coordinatorId = typeof house.coordinatorId === 'string' ? house.coordinatorId : house.coordinatorId?._id;
+                  return coordinatorId === user?._id;
+                })
+                .map((house) => house._id),
+            );
+            const visibleRanked = user?.role === 'house_coordinator'
+              ? ranked.filter((person) => {
+                  const houseId = typeof person.houseId === 'object' && person.houseId ? person.houseId._id : person.houseId;
+                  return Boolean(houseId && ownHouseIds.has(houseId));
+                })
+              : ranked;
+            const isHouseEvent = event.participationMode === 'house' || event.type === 'house';
+            const canManageParticipants = canManageEvent || (user?.role === 'house_coordinator' && isHouseEvent);
+            const participantPlaces = event.participationMode === 'individual'
+              ? (event.capacity > 0 ? String(event.capacity) : 'No fixed limit')
+              : String((event.groupIds?.length || event.groupCount) * event.membersPerGroup);
 
             const houseStandings = houses
               .map((house) => {
@@ -497,7 +719,7 @@ export function EventsPage() {
                 });
                 return { house, members, score: members.reduce((total, member) => total + member.score, 0) };
               })
-              .filter((standing) => standing.members.length > 0)
+              .filter((standing) => standing.members.length > 0 && (user?.role !== 'house_coordinator' || ownHouseIds.has(standing.house._id)))
               .sort((a, b) => b.score - a.score);
 
             return (
@@ -511,7 +733,7 @@ export function EventsPage() {
                       </Badge>
                     </Group>
                     <Text c="dimmed" size="sm" mt={6}>
-                      {pretty(event.type)} · {event.subject} · Classes {event.classRange}
+                      {pretty(event.scope)} · {pretty(event.participationMode)} · {event.subject} · Classes {event.classRange}
                     </Text>
                     <Text c="dimmed" size="sm">
                       {new Date(event.scheduledAt).toLocaleString()} · {event.questionCount} questions · {pretty(event.difficulty)}
@@ -524,7 +746,7 @@ export function EventsPage() {
                       </Text>
                     )}
                     <Text c="dimmed" size="sm">
-                      {event.groupCount} groups · up to {event.membersPerGroup} members each
+                      {event.groupCount} groups/houses · up to {event.membersPerGroup} members each · {pretty(event.rotationType || 'unidirectional')} rotation
                     </Text>
                     {event.description && <Text size="sm" mt="xs">{event.description}</Text>}
                   </Grid.Col>
@@ -541,7 +763,7 @@ export function EventsPage() {
                       >
                         Quizzes
                       </Button>
-                      {canOrganize && (
+                      {canManageEvent && (
                         <Select
                           aria-label="Event status"
                           w={140}
@@ -562,7 +784,7 @@ export function EventsPage() {
                         <Text fw={700}>Rounds</Text>
                         <Badge variant="light">{event.rounds.length}</Badge>
                       </Group>
-                      {canOrganize && (
+                      {canManageEvent && (
                         <Button size="xs" variant="light" leftSection={<IconPlus size={14} />} onClick={() => void addRound(event)}>
                           Add round
                         </Button>
@@ -571,10 +793,13 @@ export function EventsPage() {
                     <Group gap="xs">
                       {event.rounds.map((round, index) => (
                         <Group key={`${round.name}-${index}`} gap={5}>
-                          <Badge size="lg" variant={round.status === 'completed' ? 'filled' : 'light'}>
-                            {round.name}
-                          </Badge>
-                          {canOrganize && (
+                          <Stack gap={2}>
+                            <Badge size="lg" variant={round.status === 'completed' ? 'filled' : 'light'}>
+                              {round.name}
+                            </Badge>
+                            <Text size="xs" c="dimmed">{pretty(round.format || 'standard_qa')} · {pretty(round.answerMode || 'direct')}</Text>
+                          </Stack>
+                          {canManageEvent && (
                             <Select
                               aria-label={`Status for ${round.name}`}
                               size="xs"
@@ -596,7 +821,7 @@ export function EventsPage() {
                       ))}
                     </Group>
 
-                    {event.type === 'house' && houseStandings.length > 0 && (
+                    {(event.participationMode === 'house' || event.type === 'house') && houseStandings.length > 0 && (
                       <SimpleGrid cols={{ base: 1, sm: 2, lg: 4 }}>
                         {houseStandings.map(({ house, members, score }, index) => (
                           <Card key={house._id} withBorder radius="md" padding="sm">
@@ -616,58 +841,103 @@ export function EventsPage() {
                       <Group>
                         <Text fw={700}>Participants & teams</Text>
                         <Badge variant="light">
-                          {ranked.filter((person) => person.status === 'selected').length} selected ·{' '}
-                          {event.groupCount * event.membersPerGroup} places
+                          {visibleRanked.filter((person) => person.status === 'selected').length} selected ·{' '}
+                          {participantPlaces} places
                         </Badge>
                       </Group>
                       <Group>
-                        {user?.role !== 'student' && user?.role !== 'parent' && (
+                        {user?.role !== 'student' && user?.role !== 'parent' && user?.role !== 'house_coordinator' && (
                           <Button size="xs" variant="light" leftSection={<IconPlus size={14} />} onClick={() => void openAddParticipant(event)}>
                             Add / recommend participant
                           </Button>
                         )}
-                        {canOrganize && (
-                          <>
-                            <Switch
-                              size="sm"
-                              label="Applications open"
-                              checked={event.applicationsOpen}
-                              onChange={(e) => void patchEvent(event, { applicationsOpen: e.currentTarget.checked })}
-                            />
-                            {event.type !== 'house' && (
-                              <Button
-                                size="xs"
-                                variant="filled"
-                                disabled={event.applicationsOpen || !event.participants.some((person) => person.status === 'selected')}
-                                onClick={() => void randomizeEventGroups(event)}
-                              >
-                                Assign random groups
-                              </Button>
-                            )}
-                          </>
+                        {canManageEvent && (
+                          <Switch
+                            size="sm"
+                            label="Applications open"
+                            checked={event.applicationsOpen}
+                            onChange={(e) => void patchEvent(event, { applicationsOpen: e.currentTarget.checked })}
+                          />
+                        )}
+                        {(canManageEvent || user?.role === 'house_coordinator') &&
+                          (event.participationMode === 'house' || event.type === 'house') && (
+                            <Button
+                              size="xs"
+                              variant="filled"
+                              disabled={event.applicationsOpen || !visibleRanked.some((person) => person.status !== 'withdrawn' && person.houseId)}
+                              onClick={() => void selectRankedHouseMembers(event)}
+                            >
+                              Select top-ranked house members
+                            </Button>
+                          )}
+                        {canManageEvent && (event.participationMode === 'group' || event.type === 'group') && (
+                          <Button
+                            size="xs"
+                            variant="filled"
+                            disabled={event.applicationsOpen || !event.participants.some((person) => person.status !== 'withdrawn')}
+                            onClick={() => void randomizeEventGroups(event)}
+                          >
+                            Select top-ranked & assign groups
+                          </Button>
                         )}
                       </Group>
                     </Group>
 
-                    {ranked.length > 0 && (
+                    {visibleRanked.length > 0 && (
                       <Table striped withTableBorder>
                         <Table.Thead>
                           <Table.Tr>
                             <Table.Th>Participant</Table.Th>
+                            <Table.Th>Class / Section</Table.Th>
                             <Table.Th>Type</Table.Th>
-                            <Table.Th>Group</Table.Th>
+                            <Table.Th>Group / House</Table.Th>
                             <Table.Th>Score</Table.Th>
                             <Table.Th>Status</Table.Th>
-                            {canOrganize && <Table.Th>Action</Table.Th>}
+                            {canManageParticipants && <Table.Th>Action</Table.Th>}
                           </Table.Tr>
                         </Table.Thead>
                         <Table.Tbody>
-                          {ranked.map((person) => (
+                          {visibleRanked.map((person) => (
                             <Table.Tr key={`${person.name}-${person.originalIndex}`}>
                               <Table.Td>{person.name}</Table.Td>
+                              <Table.Td>{person.className ? `${person.className} ${person.section || ''}`.trim() : '—'}</Table.Td>
                               <Table.Td>{pretty(person.type)}</Table.Td>
-                              <Table.Td>{person.groupNumber ? `Group ${person.groupNumber}` : '—'}</Table.Td>
-                              <Table.Td>{person.score}</Table.Td>
+                              <Table.Td>
+                                {(event.participationMode === 'house' || event.type === 'house')
+                                  ? (typeof person.houseId === 'object' && person.houseId
+                                    ? person.houseId.name
+                                    : houses.find((house) => house._id === person.houseId)?.name || 'Unassigned house')
+                                  : person.groupNumber ? (() => {
+                                    const groupRef = event.groupIds?.[person.groupNumber - 1];
+                                    return typeof groupRef === 'object' && groupRef ? groupRef.name : `Group ${person.groupNumber}`;
+                                  })() : '—'}
+                                {person.isCaptain && <Badge ml={6} size="xs" color="yellow">Captain</Badge>}
+                              </Table.Td>
+                              <Table.Td>
+                                {canManageEvent || (
+                                  user?.role === 'house_coordinator' &&
+                                  (event.participationMode === 'house' || event.type === 'house') &&
+                                  houses.some((house) => {
+                                    const houseId = typeof person.houseId === 'object' && person.houseId ? person.houseId._id : person.houseId;
+                                    const coordinatorId = typeof house.coordinatorId === 'string' ? house.coordinatorId : house.coordinatorId?._id;
+                                    return house._id === houseId && coordinatorId === user._id;
+                                  })
+                                ) ? (
+                                  <NumberInput
+                                    size="xs"
+                                    w={88}
+                                    min={0}
+                                    max={1000}
+                                    defaultValue={person.score}
+                                    onBlur={(blurEvent) => {
+                                      const score = Number(blurEvent.currentTarget.value);
+                                      if (Number.isFinite(score) && score !== person.score) {
+                                        void updateParticipantScore(event._id, person.originalIndex, score);
+                                      }
+                                    }}
+                                  />
+                                ) : person.score}
+                              </Table.Td>
                               <Table.Td>
                                 <Badge
                                   variant="light"
@@ -676,7 +946,7 @@ export function EventsPage() {
                                   {person.status}
                                 </Badge>
                               </Table.Td>
-                              {canOrganize && (
+                              {canManageParticipants && (
                                 <Table.Td>
                                   <Group gap="xs">
                                     {person.status !== 'selected' && (
@@ -684,9 +954,39 @@ export function EventsPage() {
                                         size="xs"
                                         variant="light"
                                         color="green"
-                                        onClick={() => void updateParticipantStatus(event._id, person.originalIndex, 'selected')}
+                                        onClick={() => void updateParticipant(event._id, person.originalIndex, { status: 'selected' })}
                                       >
                                         Select
+                                      </Button>
+                                    )}
+                                    {person.status === 'selected' && (event.participationMode === 'group' || event.type === 'group') && (
+                                      <Select
+                                        aria-label={`Group assignment for ${person.name}`}
+                                        size="xs"
+                                        w={112}
+                                        placeholder="Assign group"
+                                        clearable
+                                        value={person.groupNumber ? String(person.groupNumber) : null}
+                                        data={Array.from({ length: event.groupIds?.length || event.groupCount }, (_, index) => {
+                                          const groupRef = event.groupIds?.[index];
+                                          const label = typeof groupRef === 'object' && groupRef ? groupRef.name : `Group ${index + 1}`;
+                                          return { value: String(index + 1), label };
+                                        })}
+                                        onChange={(value) => void updateParticipant(event._id, person.originalIndex, {
+                                          groupNumber: value ? Number(value) : null,
+                                          ...(person.isCaptain && !value ? { isCaptain: false } : {}),
+                                        })}
+                                      />
+                                    )}
+                                    {person.status === 'selected' && (event.participationMode === 'group' || event.type === 'group' || event.participationMode === 'house' || event.type === 'house') && (
+                                      <Button
+                                        size="xs"
+                                        variant={person.isCaptain ? 'filled' : 'light'}
+                                        color="yellow"
+                                        disabled={!((event.participationMode === 'house' || event.type === 'house') || person.groupNumber)}
+                                        onClick={() => void updateParticipant(event._id, person.originalIndex, { isCaptain: !person.isCaptain })}
+                                      >
+                                        {person.isCaptain ? 'Captain ✓' : 'Make captain'}
                                       </Button>
                                     )}
                                     {person.status !== 'withdrawn' && (
@@ -694,7 +994,7 @@ export function EventsPage() {
                                         size="xs"
                                         variant="subtle"
                                         color="red"
-                                        onClick={() => void updateParticipantStatus(event._id, person.originalIndex, 'withdrawn')}
+                                        onClick={() => void updateParticipant(event._id, person.originalIndex, { status: 'withdrawn' })}
                                       >
                                         Withdraw
                                       </Button>
@@ -715,8 +1015,9 @@ export function EventsPage() {
         </Stack>
       )}
 
-      <Modal opened={opened} onClose={() => setOpened(false)} title={<Title order={3}>Create quiz event</Title>} size="lg" centered>
-        <Stack>
+      <Modal opened={opened} onClose={() => setOpened(false)} title={<Title order={3}>Create quiz event</Title>} size="xl" centered>
+        <Stack gap="md">
+          <Text fw={700}>1. Event details</Text>
           <TextInput
             label="Event name"
             placeholder="Annual inter-house quiz"
@@ -732,15 +1033,70 @@ export function EventsPage() {
             value={form.description}
             onChange={(e) => setForm({ ...form, description: e.currentTarget.value })}
           />
+          <Divider />
+          <Text fw={700}>2. Competition scope and participants</Text>
           <Grid>
             <Grid.Col span={6}>
               <Select
-                label="Competition type"
-                data={eventTypes}
-                value={form.type}
-                onChange={(value) =>
-                  value && setForm({ ...form, type: value, timetableSlot: value === 'classroom' ? form.timetableSlot : null })
-                }
+                label="Competition scope"
+                data={[
+                  ...(user?.role === 'teacher' ? [{ value: 'period', label: 'Period-wise classroom quiz' }] : []),
+                  ...(!['eca_coordinator', 'quiz_club_coach', 'quiz_coordinator', 'quiz_organizer'].includes(user?.role || '')
+                    ? [{ value: 'subject', label: 'Subject-wise competition' }]
+                    : []),
+                  { value: 'class', label: 'Class / section competition' },
+                  { value: 'level', label: 'Level-wise competition' },
+                  { value: 'category', label: 'Category-wise competition' },
+                  { value: 'school', label: 'Whole-school competition' },
+                ]}
+                value={form.scope}
+                disabled={user?.role === 'teacher'}
+                onChange={(scope) => {
+                  if (!scope) return;
+                  const participationMode = form.participationMode;
+                  const type = eventTypeFor(scope, participationMode);
+                  setForm({
+                    ...form,
+                    scope: scope as EventForm['scope'],
+                    participationMode: participationMode as EventForm['participationMode'],
+                    type,
+                    timetableSlot: scope === 'period' ? form.timetableSlot : null,
+                    houseIds: type === 'house' ? form.houseIds : [],
+                    groupIds: type === 'group' ? form.groupIds : [],
+                    configureGroupsLater: type === 'group' ? form.configureGroupsLater : false,
+                  });
+                }}
+              />
+            </Grid.Col>
+            <Grid.Col span={6}>
+              <Select
+                label="Participation mode"
+                data={[
+                  { value: 'individual', label: 'Individual students' },
+                  { value: 'group', label: 'Competition groups' },
+                  { value: 'house', label: 'School houses' },
+                ]}
+                value={form.participationMode}
+                onChange={(participationMode) => {
+                  if (!participationMode) return;
+                  const type = eventTypeFor(form.scope, participationMode);
+                  setForm({
+                    ...form,
+                    participationMode: participationMode as EventForm['participationMode'],
+                    type,
+                    houseIds: type === 'house' ? form.houseIds : [],
+                    groupIds: type === 'group' ? form.groupIds : [],
+                    configureGroupsLater: type === 'group' ? form.configureGroupsLater : false,
+                  });
+                }}
+              />
+            </Grid.Col>
+            <Grid.Col span={6}>
+              <Select
+                label="Participant rotation"
+                data={[{ value: 'unidirectional', label: 'Unidirectional' }, { value: 'bidirectional', label: 'Bidirectional' }]}
+                value={form.rotationType}
+                onChange={(rotationType) => rotationType && setForm({ ...form, rotationType: rotationType as EventForm['rotationType'] })}
               />
             </Grid.Col>
             <Grid.Col span={6}>
@@ -748,20 +1104,81 @@ export function EventsPage() {
                 label="Subject"
                 placeholder="General knowledge"
                 required
-                disabled={user?.role === 'teacher' && form.type === 'classroom'}
+                disabled={(user?.role === 'teacher' && form.scope === 'period') || form.scope === 'subject'}
                 value={form.subject}
                 onChange={(e) => setForm({ ...form, subject: e.currentTarget.value })}
               />
             </Grid.Col>
-            <Grid.Col span={6}>
-              <TextInput
-                label="Class range"
-                placeholder="e.g. 6-8 or 7A"
-                required
-                value={form.classRange}
-                onChange={(e) => setForm({ ...form, classRange: e.currentTarget.value })}
-              />
-            </Grid.Col>
+            {form.scope === 'level' ? (
+              <Grid.Col span={6}>
+                <TextInput
+                  label="Level / grade range"
+                  placeholder="e.g. Grades 4-5, 6-8 or 9-10"
+                  required
+                  value={form.levelRange}
+                  onChange={(e) => setForm({ ...form, levelRange: e.currentTarget.value, classRange: e.currentTarget.value })}
+                />
+              </Grid.Col>
+            ) : (
+              <Grid.Col span={6}>
+                <TextInput
+                  label="Class range / target"
+                  placeholder="e.g. 6-8 or 7A"
+                  required
+                  value={form.classRange}
+                  onChange={(e) => setForm({ ...form, classRange: e.currentTarget.value })}
+                />
+              </Grid.Col>
+            )}
+            {['subject', 'class', 'level'].includes(form.scope) && (
+              <Grid.Col span={12}>
+                <MultiSelect
+                  label="Eligible class sections"
+                  description="Select the current academic-year class sections eligible for this competition."
+                  searchable
+                  clearable
+                  data={classes.map((item) => ({
+                    value: item._id,
+                    label: `${item.className} ${item.section} · ${item.academicYear}`,
+                  }))}
+                  value={form.classIds}
+                  onChange={(classIds) => setForm({ ...form, classIds, subjectIds: [], subject: '' })}
+                />
+              </Grid.Col>
+            )}
+            {form.scope === 'category' && (
+              <Grid.Col span={12}>
+                <MultiSelect
+                  label="Competition categories"
+                  description="Select the real quiz categories this event will cover."
+                  data={['subject_wise', 'general_knowledge', 'computer_technology', 'sports', 'religion_culture', 'health_environment'].map((value) => ({ value, label: pretty(value) }))}
+                  value={form.competitionCategories}
+                  onChange={(competitionCategories) => setForm({ ...form, competitionCategories, competitionCategory: competitionCategories.join(', ') })}
+                  searchable
+                  clearable
+                />
+              </Grid.Col>
+            )}
+            {form.scope === 'subject' && (
+              <Grid.Col span={12}>
+                <MultiSelect
+                  label="Subjects for this competition"
+                  description="Only active subjects offered to the selected class sections are listed."
+                  placeholder={form.classIds.length ? 'Choose one or more subjects' : 'Select eligible class sections first'}
+                  searchable
+                  clearable
+                  disabled={!form.classIds.length || loadingSubjects}
+                  data={subjectChoices.map((subject) => ({ value: subject._id, label: `${subject.name} (${subject.code})` }))}
+                  value={form.subjectIds}
+                  onChange={(subjectIds) => setForm({
+                    ...form,
+                    subjectIds,
+                    subject: subjectChoices.filter((subject) => subjectIds.includes(subject._id)).map((subject) => subject.name).join(', '),
+                  })}
+                />
+                {!form.classIds.length && <Text size="xs" c="dimmed">Choose eligible class sections above to load their subjects.</Text>}
+              </Grid.Col>
+            )}
             <Grid.Col span={6}>
               <Select
                 label="Difficulty"
@@ -779,25 +1196,82 @@ export function EventsPage() {
                 onChange={(v) => setForm({ ...form, questionCount: Number(v) || 20 })}
               />
             </Grid.Col>
-            <Grid.Col span={4}>
+            {form.participationMode === 'individual' && (
+              <Grid.Col span={4}>
+                <NumberInput
+                  label="Maximum individual participants"
+                  description="0 means no fixed limit."
+                  min={0}
+                  max={500}
+                  value={form.capacity}
+                  onChange={(v) => setForm({ ...form, capacity: Number(v) || 0 })}
+                />
+              </Grid.Col>
+            )}
+            {form.participationMode !== 'individual' && <Grid.Col span={4}>
               <NumberInput
-                label="Groups / Houses"
+                label={form.participationMode === 'house' ? 'Existing houses to compete' : 'Competition groups'}
                 min={1}
-                max={form.type === 'house' ? 4 : 50}
+                max={form.participationMode === 'house' ? 4 : 50}
                 value={form.groupCount}
                 onChange={(v) => setForm({ ...form, groupCount: Number(v) || 4 })}
               />
-            </Grid.Col>
-            <Grid.Col span={4}>
+            </Grid.Col>}
+            {form.participationMode === 'house' && (
+              <Grid.Col span={12}>
+                <MultiSelect
+                  label="Select existing houses (optional)"
+                  description="Leave empty to use available active school houses, up to the configured maximum."
+                  data={houses.map((house) => ({ value: house._id, label: house.name }))}
+                  value={form.houseIds}
+                  maxValues={Math.min(form.groupCount, 4)}
+                  onChange={(houseIds) => setForm({ ...form, houseIds })}
+                  searchable
+                  clearable
+                />
+              </Grid.Col>
+            )}
+            {form.participationMode === 'group' && (
+              <>
+                <Grid.Col span={12}>
+                  <Switch
+                    label="Configure groups later"
+                    description="Create the event now and add groups afterward."
+                    checked={form.configureGroupsLater}
+                    onChange={(event) => setForm({ ...form, configureGroupsLater: event.currentTarget.checked, groupIds: [] })}
+                  />
+                </Grid.Col>
+                {!form.configureGroupsLater && (
+                  <Grid.Col span={12}>
+                    <MultiSelect
+                      label="Select existing competition groups"
+                      description="Only unassigned active groups are available. Member limits must fit the event limit."
+                      data={competitionGroups.map((group) => ({ value: group._id, label: group.name + ' · up to ' + group.maxMembers + ' members' }))}
+                      value={form.groupIds}
+                      maxValues={form.groupCount}
+                      onChange={(groupIds) => setForm({ ...form, groupIds })}
+                      searchable
+                      clearable
+                    />
+                  </Grid.Col>
+                )}
+              </>
+            )}
+            {form.participationMode !== 'individual' && <Grid.Col span={4}>
               <NumberInput
-                label="Members per group"
+                label="Maximum members per team"
                 min={1}
                 max={30}
                 value={form.membersPerGroup}
                 onChange={(v) => setForm({ ...form, membersPerGroup: Number(v) || 4 })}
               />
+            </Grid.Col>}
+            <Grid.Col span={12}>
+              <Text size="xs" c="dimmed">{form.participationMode === 'individual' ? 'Each selected student competes separately. Set a maximum participant count above; zero means unlimited.' : form.participationMode === 'house' ? 'Use the school’s existing houses. New permanent houses cannot be created from a quiz event.' : 'Choose existing groups or configure new event groups later. Class teachers recommend students; competition coordinators manage selection.'}</Text>
             </Grid.Col>
             <Grid.Col span={12}>
+              <Divider my="xs" />
+              <Text fw={700} mb="xs">3. Schedule and organizers</Text>
               <DateTimePicker
                 label="Scheduled date & time"
                 required
@@ -820,7 +1294,7 @@ export function EventsPage() {
                 />
               </Grid.Col>
             )}
-            {user?.role === 'teacher' && form.type === 'classroom' && (
+            {user?.role === 'teacher' && form.scope === 'period' && (
               <Grid.Col span={12}>
                 <Select
                   label="Assigned class, subject and period"
@@ -832,7 +1306,13 @@ export function EventsPage() {
                   value={form.timetableSlot ? String(teacherSlots.indexOf(form.timetableSlot)) : null}
                   onChange={(value) => {
                     const slot = value === null ? null : teacherSlots[Number(value)] || null;
-                    setForm({ ...form, timetableSlot: slot, subject: slot?.subjectName || '' });
+                    setForm({
+                      ...form,
+                      timetableSlot: slot,
+                      subject: slot?.subjectName || '',
+                      classRange: slot ? `${slot.className} ${slot.section}` : form.classRange,
+                      classIds: slot ? [slot.classId] : [],
+                    });
                   }}
                   nothingFoundMessage="No published teaching periods found"
                 />
@@ -851,16 +1331,119 @@ export function EventsPage() {
               onClick={() => void create()}
               disabled={!form.name.trim() || !form.subject.trim() || !form.classRange.trim() || !form.scheduledAt}
             >
-              {form.type === 'classroom' && !form.timetableSlot ? 'Choose a period first' : 'Create event'}
+              {form.scope === 'period' && !form.timetableSlot ? 'Choose a period first' : 'Create event'}
             </Button>
+          </Group>
+        </Stack>
+      </Modal>
+
+      <Modal opened={roundOpened} onClose={() => setRoundOpened(false)} title={<Title order={3}>Configure competition round</Title>} size="xl" centered>
+        <Stack gap="md">
+          <Text fw={700}>Round identity and question mix</Text>
+          <TextInput
+            label="Round name"
+            required
+            value={roundForm.name}
+            onChange={(e) => setRoundForm({ ...roundForm, name: e.currentTarget.value })}
+          />
+          <Divider />
+          <Text fw={700}>Question delivery and answer rules</Text>
+          <Grid>
+            <Grid.Col span={6}>
+              <Select
+                label="Round format"
+                searchable
+                data={roundFormatOptions}
+                value={roundForm.format}
+                onChange={(value) => value && setRoundForm({ ...roundForm, format: value })}
+              />
+            </Grid.Col>
+            <Grid.Col span={6}>
+              <Select
+                label="Question category mix"
+                data={[{ value: 'mixed', label: 'Mixed categories' }, { value: 'category_based', label: 'Category based' }]}
+                value={roundForm.questionCategoryMode}
+                onChange={(value) => value && setRoundForm({ ...roundForm, questionCategoryMode: value as RoundForm['questionCategoryMode'] })}
+              />
+            </Grid.Col>
+            <Grid.Col span={6}>
+              <MultiSelect
+                label="Question categories"
+                description="Optional category filter for this round. Leave empty for all selected categories."
+                data={['subject_wise', 'general_knowledge', 'computer_technology', 'sports', 'religion_culture', 'health_environment'].map((value) => ({ value, label: pretty(value) }))}
+                value={roundForm.questionCategories}
+                onChange={(questionCategories) => setRoundForm({ ...roundForm, questionCategories })}
+                searchable
+                clearable
+              />
+            </Grid.Col>
+            <Grid.Col span={6}>
+              <Select
+                label="Question format"
+                data={questionFormatOptions}
+                value={roundForm.questionFormat}
+                onChange={(value) => value && setRoundForm({ ...roundForm, questionFormat: value })}
+              />
+            </Grid.Col>
+            <Grid.Col span={6}>
+              <Select
+                label="Answer mechanism"
+                data={answerModeOptions}
+                value={roundForm.answerMode}
+                onChange={(value) => value && setRoundForm({ ...roundForm, answerMode: value })}
+              />
+            </Grid.Col>
+            <Grid.Col span={6}>
+              <MultiSelect
+                label="Team mechanics"
+                description="Optional rules for passing, bouncing, stealing, wagers and lifelines."
+                data={teamMechanicOptions}
+                value={roundForm.teamMechanics}
+                onChange={(teamMechanics) => setRoundForm({ ...roundForm, teamMechanics })}
+                searchable
+                clearable
+              />
+            </Grid.Col>
+            <Grid.Col span={12}><Divider my="xs" /><Text fw={700} mb="xs">Time and scoring</Text></Grid.Col>
+            <Grid.Col span={4}>
+              <NumberInput label="Questions" min={0} max={200} value={roundForm.questionCount} onChange={(v) => setRoundForm({ ...roundForm, questionCount: Number(v) || 0 })}/>
+            </Grid.Col>
+            <Grid.Col span={4}>
+              <NumberInput label="Time per question (sec)" min={1} max={3600} value={roundForm.timeLimitSeconds} onChange={(v) => setRoundForm({ ...roundForm, timeLimitSeconds: Number(v) || 1 })}/>
+            </Grid.Col>
+            <Grid.Col span={4}>
+              <NumberInput label="Maximum attempts" min={1} max={20} value={roundForm.maxAttempts} onChange={(v) => setRoundForm({ ...roundForm, maxAttempts: Number(v) || 1 })}/>
+            </Grid.Col>
+            <Grid.Col span={4}>
+              <NumberInput label="Correct points" min={0} max={1000} value={roundForm.correctPoints} onChange={(v) => setRoundForm({ ...roundForm, correctPoints: Number(v) || 0 })}/>
+            </Grid.Col>
+            <Grid.Col span={4}>
+              <NumberInput label="Wrong-answer penalty" min={0} max={1000} value={roundForm.wrongPenalty} onChange={(v) => setRoundForm({ ...roundForm, wrongPenalty: Number(v) || 0 })}/>
+            </Grid.Col>
+            <Grid.Col span={4}>
+              <NumberInput label="Time bonus points" min={0} max={1000} value={roundForm.timeBonusPoints} onChange={(v) => setRoundForm({ ...roundForm, timeBonusPoints: Number(v) || 0 })}/>
+            </Grid.Col>
+            <Grid.Col span={4}>
+              <Switch label="Negative marking" checked={roundForm.negativeMarkingEnabled} onChange={(e) => setRoundForm({ ...roundForm, negativeMarkingEnabled: e.currentTarget.checked })}/>
+            </Grid.Col>
+            <Grid.Col span={4}>
+              <Switch label="Allow passing" checked={roundForm.allowPass} onChange={(e) => setRoundForm({ ...roundForm, allowPass: e.currentTarget.checked })}/>
+            </Grid.Col>
+            <Grid.Col span={4}>
+              <Switch label="Allow stealing" checked={roundForm.allowSteal} onChange={(e) => setRoundForm({ ...roundForm, allowSteal: e.currentTarget.checked })}/>
+            </Grid.Col>
+          </Grid>
+          <Group justify="flex-end">
+            <Button variant="default" onClick={() => setRoundOpened(false)}>Cancel</Button>
+            <Button onClick={() => void saveRound()} disabled={!roundForm.name.trim()}>Save round</Button>
           </Group>
         </Stack>
       </Modal>
 
       <Modal opened={participantEvent !== null} onClose={() => setParticipantEvent(null)} title={<Title order={3}>Add participant</Title>} centered>
         <Stack>
-          {participantEvent?.type !== 'house' &&
-            participantEvent?.type !== 'group' &&
+          {participantEvent?.participationMode !== 'house' && participantEvent?.type !== 'house' &&
+            participantEvent?.participationMode !== 'group' && participantEvent?.type !== 'group' &&
             !['teacher', 'house_coordinator'].includes(user?.role || '') && (
               <Select
                 label="Participant type"

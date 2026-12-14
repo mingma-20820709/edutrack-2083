@@ -49,7 +49,7 @@ describe('QuizService & QuizzesService', () => {
   const houseModel = { find: vi.fn(), findById: vi.fn() };
   const groupModel = { find: vi.fn(), findById: vi.fn() };
   const eventModel = { findById: vi.fn() };
-  const academicManagement = { findMyTimetables: vi.fn() };
+  const academicManagement = { findMyTimetables: vi.fn(), findTeacherQuestionScope: vi.fn() };
 
   let quizService: QuizService;
   let quizzesService: QuizzesService;
@@ -168,6 +168,135 @@ describe('QuizService & QuizzesService', () => {
     expect(created.totalMarks).toBe(2);
     expect(created.adminException).toBe(true);
     expect(created.questions).toHaveLength(1);
+  });
+
+  it('limits teacher quiz question auto-pick to assigned subject and class', async () => {
+    const qId = new Types.ObjectId();
+    academicManagement.findMyTimetables.mockResolvedValue({
+      schedules: [{
+        classId,
+        academicYearId: yearId,
+        sessionType: 'regular',
+        entries: [{ periodId, subjectId, dayOfWeek: 'sunday' }],
+      }],
+    });
+    academicManagement.findTeacherQuestionScope.mockResolvedValue([
+      { subject: 'Mathematics', classLevel: '7' },
+    ]);
+    questionModel.find.mockReturnValue({
+      limit: vi.fn().mockReturnValue({
+        lean: vi.fn().mockResolvedValue([{
+          _id: qId,
+          text: 'What is 6 × 7?',
+          type: 'mcq',
+          options: [{ text: '42', isCorrect: true }, { text: '36', isCorrect: false }],
+          correctAnswer: '42',
+          marks: 1,
+          subject: 'Mathematics',
+          classLevel: '7',
+          difficulty: 'easy',
+          visibility: 'school_wide',
+        }]),
+      }),
+    });
+    quizModel.create.mockImplementation((payload: unknown) => Promise.resolve(payload));
+
+    await quizzesService.create({
+      title: 'Period Mathematics Quiz',
+      programmeType: 'subject_classroom',
+      classId,
+      className: '7',
+      section: 'A',
+      subjectId,
+      subject: 'Mathematics',
+      timetableSlot: {
+        classId,
+        className: '7',
+        section: 'A',
+        academicYearId: yearId,
+        sessionType: 'regular',
+        subjectId,
+        subjectName: 'Mathematics',
+        periodId,
+        periodNumber: 1,
+        dayOfWeek: 'sunday',
+        startTime: '10:00',
+        endTime: '10:45',
+      },
+      autoPick: { subject: 'Mathematics', classLevel: '7', count: 1 },
+    }, userId, UserRole.TEACHER, schoolId);
+
+    expect(questionModel.find).toHaveBeenCalledWith(expect.objectContaining({
+      subject: 'Mathematics',
+      classLevel: '7',
+      $and: [{
+        $or: [{ subject: 'Mathematics', classLevel: '7' }],
+      }],
+    }));
+  });
+
+  it('limits manually selected teacher quiz questions to assigned subject and class', async () => {
+    const qId = new Types.ObjectId();
+    academicManagement.findMyTimetables.mockResolvedValue({
+      schedules: [{
+        classId,
+        academicYearId: yearId,
+        sessionType: 'regular',
+        entries: [{ periodId, subjectId, dayOfWeek: 'sunday' }],
+      }],
+    });
+    academicManagement.findTeacherQuestionScope.mockResolvedValue([
+      { subject: 'Science and Environment', classLevel: '7' },
+    ]);
+    questionModel.find.mockReturnValue({
+      lean: vi.fn().mockResolvedValue([{
+        _id: qId,
+        text: 'Which gas do plants absorb during photosynthesis?',
+        type: 'mcq',
+        options: [{ text: 'Carbon dioxide', isCorrect: true }, { text: 'Oxygen', isCorrect: false }],
+        correctAnswer: 'Carbon dioxide',
+        marks: 1,
+        subject: 'Science and Environment',
+        classLevel: '7',
+        difficulty: 'easy',
+        visibility: 'school_wide',
+        createdBy: new Types.ObjectId(userId),
+      }]),
+    });
+    quizModel.create.mockImplementation((payload: unknown) => Promise.resolve(payload));
+
+    await quizzesService.create({
+      title: 'Period Science Quiz',
+      programmeType: 'subject_classroom',
+      classId,
+      className: '7',
+      section: 'A',
+      subjectId,
+      subject: 'Science and Environment',
+      timetableSlot: {
+        classId,
+        className: '7',
+        section: 'A',
+        academicYearId: yearId,
+        sessionType: 'regular',
+        subjectId,
+        subjectName: 'Science and Environment',
+        periodId,
+        periodNumber: 2,
+        dayOfWeek: 'sunday',
+        startTime: '10:45',
+        endTime: '11:30',
+      },
+      questions: [{ questionId: qId.toString() }],
+    }, userId, UserRole.TEACHER, schoolId);
+
+    expect(questionModel.find).toHaveBeenCalledWith(expect.objectContaining({
+      _id: { $in: [qId] },
+      schoolId: new Types.ObjectId(schoolId),
+      $and: [{
+        $or: [{ subject: 'Science and Environment', classLevel: '7' }],
+      }],
+    }));
   });
 
   it('rejects non-admin users trying to set adminException', async () => {

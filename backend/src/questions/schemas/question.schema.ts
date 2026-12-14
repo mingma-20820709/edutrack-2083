@@ -7,7 +7,7 @@ import {
 
 import type { HydratedDocument } from 'mongoose';
 
-export type QuestionDocument = HydratedDocument<Question>;
+export type CurriculumQuestionDocument = HydratedDocument<CurriculumQuestion>;
 
 // -------------------------------------
 // QUESTION TYPES
@@ -74,7 +74,7 @@ export interface QuestionMedia {
   timestamps: true,
   collection: 'questions',
 })
-export class Question {
+export class CurriculumQuestion {
 
   // Unique optional question code
   @Prop({
@@ -258,26 +258,26 @@ export class Question {
 // CREATE MONGOOSE SCHEMA
 // -------------------------------------
 
-export const QuestionSchema =
-  SchemaFactory.createForClass(Question);
+export const CurriculumQuestionSchema =
+  SchemaFactory.createForClass(CurriculumQuestion);
 
 // -------------------------------------
 // DATABASE INDEXES
 // -------------------------------------
 
-QuestionSchema.index({
+CurriculumQuestionSchema.index({
   subjectId: 1,
   topicId: 1,
   difficulty: 1,
   status: 1,
 });
 
-QuestionSchema.index({
+CurriculumQuestionSchema.index({
   classIds: 1,
   subjectId: 1,
   difficulty: 1,
 });
 
-QuestionSchema.index({
+CurriculumQuestionSchema.index({
   tags: 1,
 });
