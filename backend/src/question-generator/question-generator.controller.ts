@@ -6,6 +6,7 @@ import { Roles } from '../auth/decorators/roles.decorator.js';
 import { CurrentUser } from '../auth/decorators/current-user.decorator.js';
 import { ACADEMIC_STAFF_ROLES, UserRole } from '../users/schemas/user.schema.js';
 import { GenerateQuestionSetDto, ReplaceGeneratedQuestionDto } from './dto/generate-question-set.dto.js';
+import { GenerateForStudentsDto } from './dto/generate-for-students.dto.js';
 import { QuestionGeneratorService } from './question-generator.service.js';
 
 @ApiTags('Question Generator')
@@ -24,6 +25,16 @@ export class QuestionGeneratorController {
     @CurrentUser('role') role: UserRole,
   ) {
     return this.generator.generate(dto, userId, role);
+  }
+
+  @Post('generate-for-students')
+  @ApiOperation({ summary: 'Generate a different question set for each selected student' })
+  generateForStudents(
+    @Body() dto: GenerateForStudentsDto,
+    @CurrentUser('userId') userId: string,
+    @CurrentUser('role') role: UserRole,
+  ) {
+    return this.generator.generateForStudents(dto, userId, role);
   }
 
   @Get(':id')
