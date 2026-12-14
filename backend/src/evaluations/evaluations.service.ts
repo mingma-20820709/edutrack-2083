@@ -87,7 +87,7 @@ export class EvaluationsService {
     await response.save();
 
     const observedAt = new Date().toISOString();
-    await Promise.all(gradedResults.flatMap((item) => (item.weaknessTags ?? []).map((tag) =>
+    await Promise.all(gradedResults.flatMap((item) => [...new Set((item.weaknessTags ?? []).map((tag) => tag.trim().slice(0, 100)).filter(Boolean))].map((tag) =>
       this.weaknessesService.create(String(response.studentId), {
         subjectId: String(assignment.subjectId),
         topicId: assignment.topicId ? String(assignment.topicId) : undefined,
