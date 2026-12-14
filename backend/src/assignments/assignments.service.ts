@@ -72,7 +72,7 @@ export class AssignmentsService {
         { classIds: new Types.ObjectId(dto.classId) },
       ],
       ...(dto.topicId ? { topicId: new Types.ObjectId(dto.topicId) } : {}),
-    }).select('_id version marks questionText questionType questionLatex options media difficulty').lean();
+    }).select('_id version marks questionText questionType questionLatex options media difficulty +answerKey +explanation +markingRubric').lean();
     if (questions.length !== questionIds.length) {
       throw new BadRequestException('Every question must be published, belong to the selected subject/topic, and be available to this class');
     }
@@ -105,6 +105,9 @@ export class AssignmentsService {
         options: question.options,
         media: question.media,
         difficulty: question.difficulty,
+        answerKey: question.answerKey,
+        explanation: question.explanation,
+        markingRubric: question.markingRubric,
       } as AssignmentQuestion;
     });
 
@@ -234,7 +237,8 @@ export class AssignmentsService {
 
   async findAssignment(id: string) {
     if (!Types.ObjectId.isValid(id)) throw new BadRequestException('Invalid assignment ID');
-    const assignment = await this.assignmentModel.findById(id);
+    const assignment = await this.assignmentModel.findById(id)
+      .select('+questions.answerKey +questions.explanation +questions.markingRubric');
     if (!assignment) throw new NotFoundException('Assignment not found');
     return assignment;
   }
