@@ -42,6 +42,9 @@ export class Evaluation {
   @Prop({ required: true, min: 1 })
   revision: number;
 
+  @Prop({ required: true, min: 1 })
+  submissionAttempt: number;
+
   @Prop({ type: [QuestionEvaluationSchema], default: [] })
   questionResults: QuestionEvaluation[];
 
