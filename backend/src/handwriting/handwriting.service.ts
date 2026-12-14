@@ -12,7 +12,7 @@ export class HandwritingService {
   constructor(@InjectModel(HandwritingObservation.name) private readonly observationModel: Model<HandwritingObservation>, @InjectModel(Student.name) private readonly studentModel: Model<Student>, @InjectModel(Teacher.name) private readonly teacherModel: Model<Teacher>, @InjectModel(TeacherAssignment.name) private readonly teacherAssignmentModel: Model<TeacherAssignment>) {}
   async create(studentId: string, dto: CreateHandwritingObservationDto, userId: string, role: UserRole) {
     const student = await this.authorizeStudent(studentId, userId, role);
-    return this.observationModel.create({ studentId: student._id, score: dto.score, observedAt: new Date(dto.observedAt), observedBy: new Types.ObjectId(userId), strengths: dto.strengths ?? [], focusAreas: dto.focusAreas ?? [], remarks: dto.remarks?.trim(), practiceSuggestion: dto.practiceSuggestion?.trim() });
+    return this.observationModel.create({ studentId: student._id, score: dto.score, criteria: dto.criteria, observedAt: new Date(dto.observedAt), observedBy: new Types.ObjectId(userId), strengths: dto.strengths ?? [], focusAreas: dto.focusAreas ?? [], remarks: dto.remarks?.trim(), practiceSuggestion: dto.practiceSuggestion?.trim() });
   }
   async history(studentId: string, userId: string, role: UserRole) {
     await this.authorizeStudent(studentId, userId, role);
