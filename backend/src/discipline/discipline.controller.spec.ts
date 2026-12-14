@@ -1,18 +1,9 @@
-import { Test, TestingModule } from '@nestjs/testing';
+import { Test } from '@nestjs/testing';
 import { DisciplineController } from './discipline.controller.js';
-
+import { DisciplineService } from './discipline.service.js';
 describe('DisciplineController', () => {
-  let controller: DisciplineController;
-
-  beforeEach(async () => {
-    const module: TestingModule = await Test.createTestingModule({
-      controllers: [DisciplineController],
-    }).compile();
-
-    controller = module.get<DisciplineController>(DisciplineController);
-  });
-
-  it('should be defined', () => {
-    expect(controller).toBeDefined();
+  it('should be defined', async () => {
+    const module = await Test.createTestingModule({ controllers: [DisciplineController], providers: [{ provide: DisciplineService, useValue: {} }] }).compile();
+    expect(module.get(DisciplineController)).toBeDefined();
   });
 });
