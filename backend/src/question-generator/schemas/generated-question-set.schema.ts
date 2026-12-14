@@ -1,6 +1,7 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
 import { Types } from 'mongoose';
 import type { HydratedDocument } from 'mongoose';
+import { skipSchoolTenant } from '../../schools/school-tenant.plugin.js';
 import { QuestionDifficulty, QuestionType } from '../../questions/schemas/question.schema.js';
 
 export type GeneratedQuestionSetDocument = HydratedDocument<GeneratedQuestionSet>;
@@ -20,6 +21,7 @@ export class GeneratedQuestionReference {
   difficulty: QuestionDifficulty;
 }
 export const GeneratedQuestionReferenceSchema = SchemaFactory.createForClass(GeneratedQuestionReference);
+skipSchoolTenant(GeneratedQuestionReferenceSchema);
 
 @Schema({ timestamps: true, collection: 'generated_question_sets' })
 export class GeneratedQuestionSet {
