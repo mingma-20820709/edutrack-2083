@@ -3,6 +3,7 @@ import { getModelToken } from '@nestjs/mongoose';
 import { QuestionGeneratorService } from './question-generator.service.js';
 import { GeneratedQuestionSet } from './schemas/generated-question-set.schema.js';
 import { QuestionsService } from '../questions/questions.service.js';
+import { Student } from '../students/schemas/student.schema.js';
 
 describe('QuestionGeneratorService', () => {
   let service: QuestionGeneratorService;
