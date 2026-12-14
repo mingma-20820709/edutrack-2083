@@ -1,18 +1,9 @@
-import { Test, TestingModule } from '@nestjs/testing';
+import { Test } from '@nestjs/testing';
 import { HandwritingController } from './handwriting.controller.js';
-
+import { HandwritingService } from './handwriting.service.js';
 describe('HandwritingController', () => {
-  let controller: HandwritingController;
-
-  beforeEach(async () => {
-    const module: TestingModule = await Test.createTestingModule({
-      controllers: [HandwritingController],
-    }).compile();
-
-    controller = module.get<HandwritingController>(HandwritingController);
-  });
-
-  it('should be defined', () => {
-    expect(controller).toBeDefined();
+  it('should be defined', async () => {
+    const module = await Test.createTestingModule({ controllers: [HandwritingController], providers: [{ provide: HandwritingService, useValue: {} }] }).compile();
+    expect(module.get(HandwritingController)).toBeDefined();
   });
 });
