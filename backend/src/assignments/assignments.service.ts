@@ -190,7 +190,7 @@ export class AssignmentsService {
 
   async close(id: string, userId: string, role: UserRole) {
     const assignment = await this.findAssignment(id);
-    await this.assertCanManageClassSubject(userId, role, String(assignment.classId), String(assignment.subjectId));
+    await this.assertCanManageClassSubject(userId, role, String(assignment.classId), String(assignment.subjectId), String(assignment.academicYearId));
     if (assignment.status !== AssignmentStatus.PUBLISHED) {
       throw new BadRequestException('Only published assignments can be closed');
     }
