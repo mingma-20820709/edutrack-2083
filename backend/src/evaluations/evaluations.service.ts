@@ -96,7 +96,7 @@ export class EvaluationsService {
     const assignment = await this.assignmentModel.findById(response.assignmentId);
     if (!assignment) throw new NotFoundException('Assignment not found');
     await this.assignmentsService.assertCanManageClassSubject(
-      userId, role, String(assignment.classId), String(assignment.subjectId),
+      userId, role, String(assignment.classId), String(assignment.subjectId), String(assignment.academicYearId),
     );
     return this.evaluationModel.find({ responseId: response._id })
       .populate('evaluatedBy', 'displayName username')
