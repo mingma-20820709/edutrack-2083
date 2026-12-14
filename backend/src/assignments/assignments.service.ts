@@ -33,7 +33,7 @@ export class AssignmentsService {
   ) {}
 
   async create(kind: AssignmentKind, dto: CreateAssignmentDto, userId: string, role: UserRole) {
-    await this.assertCanManageClassSubject(userId, role, dto.classId, dto.subjectId);
+    await this.assertCanManageClassSubject(userId, role, dto.classId, dto.subjectId, dto.academicYearId);
     if (kind === AssignmentKind.HOMEWORK && !dto.dueAt) {
       throw new BadRequestException('Homework requires a due date');
     }
@@ -133,11 +133,12 @@ export class AssignmentsService {
     if (query.status) filter.status = query.status;
     if (query.classId) filter.classId = new Types.ObjectId(query.classId);
     if (query.subjectId) filter.subjectId = new Types.ObjectId(query.subjectId);
+    if (query.academicYearId) filter.academicYearId = new Types.ObjectId(query.academicYearId);
     if (role === UserRole.TEACHER) {
       const teacher = await this.teacherModel.findOne({ userId: new Types.ObjectId(userId), isActive: true }).select('_id').lean();
       if (!teacher) throw new ForbiddenException('Active teacher profile not found');
       const assignments = await this.teacherAssignmentModel.find({ teacherId: teacher._id, isActive: true }).select('classId subjectId').lean();
-      filter.$or = assignments.map((item) => ({ classId: item.classId, subjectId: item.subjectId }));
+      filter.$or = assignments.map((item) => ({ classId: item.classId, subjectId: item.subjectId, academicYearId: item.academicYearId }));
       if (!assignments.length) return this.emptyPage(query);
     } else if (!(ACADEMIC_STAFF_ROLES as readonly UserRole[]).includes(role)) {
       throw new ForbiddenException('Only teaching or academic staff can manage assignments');
@@ -166,7 +167,7 @@ export class AssignmentsService {
 
   async findOne(id: string, userId: string, role: UserRole) {
     const assignment = await this.findAssignment(id);
-    await this.assertCanManageClassSubject(userId, role, String(assignment.classId), String(assignment.subjectId));
+    await this.assertCanManageClassSubject(userId, role, String(assignment.classId), String(assignment.subjectId), String(assignment.academicYearId));
     return assignment.populate([
       { path: 'classId', select: 'className section' },
       { path: 'subjectId', select: 'code name' },
@@ -205,7 +206,7 @@ export class AssignmentsService {
     return assignment;
   }
 
-  async assertCanManageClassSubject(userId: string, role: UserRole, classId: string, subjectId: string) {
+  async assertCanManageClassSubject(userId: string, role: UserRole, classId: string, subjectId: string, academicYearId?: string) {
     if ((ACADEMIC_STAFF_ROLES as readonly UserRole[]).includes(role)) return;
     if (role !== UserRole.TEACHER) throw new ForbiddenException('You cannot manage this assignment');
     const teacher = await this.teacherModel.findOne({
@@ -216,6 +217,7 @@ export class AssignmentsService {
       teacherId: teacher._id,
       classId: new Types.ObjectId(classId),
       subjectId: new Types.ObjectId(subjectId),
+      ...(academicYearId ? { academicYearId: new Types.ObjectId(academicYearId) } : {}),
       isActive: true,
     });
     if (!assigned) throw new ForbiddenException('You are not assigned to this class section and subject');
