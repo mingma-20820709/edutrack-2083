@@ -32,9 +32,14 @@ export class WeaknessesService {
     return this.weaknessModel.findOneAndUpdate(filter, { $setOnInsert: values }, { new: true, upsert: true, runValidators: true }).select('+sourceKey');
   }
   async findForStudent(studentId: string, userId: string, role: UserRole, status?: WeaknessStatus) {
-    await this.authorizeStudent(studentId, undefined, userId, role);
-    return this.weaknessModel.find({ studentId: new Types.ObjectId(studentId), ...(status ? { status } : {}) })
-      .populate('subjectId', 'code name').populate('topicId', 'title').populate('questionId', 'questionText')
+    const student = await this.authorizeStudent(studentId, undefined, userId, role);
+    const filter: Record<string, unknown> = { studentId: new Types.ObjectId(studentId), ...(status ? { status } : {}) };
+    if (role === UserRole.TEACHER && student.currentClassId) {
+      const teacher = await this.teacherModel.findOne({ userId: new Types.ObjectId(userId), isActive: true }).select('_id').lean();
+      const allocations = teacher ? await this.teacherAssignmentModel.find({ teacherId: teacher._id, classId: student.currentClassId, isActive: true }).select('subjectId').lean() : [];
+      filter.subjectId = { $in: allocations.map((item) => item.subjectId) };
+    }
+    return this.weaknessModel.find(filter).populate('subjectId', 'code name').populate('topicId', 'title').populate('questionId', 'questionText')
       .populate('observedBy', 'displayName username').sort({ observedAt: -1, _id: -1 }).limit(300).lean();
   }
   async updateStatus(id: string, dto: UpdateWeaknessStatusDto, userId: string, role: UserRole) {
