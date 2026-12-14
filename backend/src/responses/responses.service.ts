@@ -155,7 +155,8 @@ export class ResponsesService {
       studentIds: student._id,
       status: { $in: [AssignmentStatus.PUBLISHED, AssignmentStatus.CLOSED] },
       assignedAt: { $lte: now },
-    }).populate('subjectId', 'code name')
+    }).select('-studentIds -createdBy -publishedBy')
+      .populate('subjectId', 'code name')
       .populate('topicId', 'title')
       .sort({ assignedAt: -1 }).lean();
 
