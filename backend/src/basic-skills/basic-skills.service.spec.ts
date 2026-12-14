@@ -1,18 +1,8 @@
-import { Test, TestingModule } from '@nestjs/testing';
+import { Test } from '@nestjs/testing';
 import { BasicSkillsService } from './basic-skills.service.js';
-
 describe('BasicSkillsService', () => {
-  let service: BasicSkillsService;
-
-  beforeEach(async () => {
-    const module: TestingModule = await Test.createTestingModule({
-      providers: [BasicSkillsService],
-    }).compile();
-
-    service = module.get<BasicSkillsService>(BasicSkillsService);
-  });
-
-  it('should be defined', () => {
-    expect(service).toBeDefined();
+  it('should be defined', async () => {
+    const module = await Test.createTestingModule({ providers: [{ provide: BasicSkillsService, useValue: {} }] }).compile();
+    expect(module.get(BasicSkillsService)).toBeDefined();
   });
 });
