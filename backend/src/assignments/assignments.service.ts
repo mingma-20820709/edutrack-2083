@@ -137,7 +137,7 @@ export class AssignmentsService {
     if (role === UserRole.TEACHER) {
       const teacher = await this.teacherModel.findOne({ userId: new Types.ObjectId(userId), isActive: true }).select('_id').lean();
       if (!teacher) throw new ForbiddenException('Active teacher profile not found');
-      const assignments = await this.teacherAssignmentModel.find({ teacherId: teacher._id, isActive: true }).select('classId subjectId').lean();
+      const assignments = await this.teacherAssignmentModel.find({ teacherId: teacher._id, isActive: true }).select('classId subjectId academicYearId').lean();
       filter.$or = assignments.map((item) => ({ classId: item.classId, subjectId: item.subjectId, academicYearId: item.academicYearId }));
       if (!assignments.length) return this.emptyPage(query);
     } else if (!(ACADEMIC_STAFF_ROLES as readonly UserRole[]).includes(role)) {
@@ -177,7 +177,7 @@ export class AssignmentsService {
 
   async publish(id: string, userId: string, role: UserRole) {
     const assignment = await this.findAssignment(id);
-    await this.assertCanManageClassSubject(userId, role, String(assignment.classId), String(assignment.subjectId));
+    await this.assertCanManageClassSubject(userId, role, String(assignment.classId), String(assignment.subjectId), String(assignment.academicYearId));
     if (assignment.status !== AssignmentStatus.DRAFT) {
       throw new BadRequestException('Only draft assignments can be published');
     }
