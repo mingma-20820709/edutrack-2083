@@ -4,13 +4,13 @@ import {
 import { InjectModel } from '@nestjs/mongoose';
 import { Model, Types } from 'mongoose';
 import { AssignmentsService } from '../assignments/assignments.service.js';
-import { Assignment } from '../assignments/schemas/assignment.schema.js';
+import { Assignment, AssignmentKind } from '../assignments/schemas/assignment.schema.js';
 import { StudentResponse, ResponseStatus } from '../responses/schemas/response.schema.js';
 import { UserRole } from '../users/schemas/user.schema.js';
 import { EvaluateResponseDto } from './dto/evaluate-response.dto.js';
 import { Evaluation } from './schemas/evaluation.schema.js';
 import { WeaknessesService } from '../weaknesses/weaknesses.service.js';
-import { WeaknessSeverity } from '../weaknesses/schemas/weakness.schema.js';
+import { WeaknessSeverity, WeaknessSourceType } from '../weaknesses/schemas/weakness.schema.js';
 
 @Injectable()
 export class EvaluationsService {
@@ -92,7 +92,7 @@ export class EvaluationsService {
         subjectId: String(assignment.subjectId),
         topicId: assignment.topicId ? String(assignment.topicId) : undefined,
         questionId: item.questionId,
-        sourceType: assignment.kind,
+        sourceType: assignment.kind === AssignmentKind.CLASSWORK ? WeaknessSourceType.CLASSWORK : WeaknessSourceType.HOMEWORK,
         sourceId: String(assignment._id),
         submissionAttempt: response.attemptCount,
         weaknessCode: tag,
