@@ -46,6 +46,7 @@ export class SubmissionAttempt {
   answers: StudentAnswer[];
 }
 export const SubmissionAttemptSchema = SchemaFactory.createForClass(SubmissionAttempt);
+skipSchoolTenant(SubmissionAttemptSchema);
 
 @Schema({ timestamps: true, collection: 'student_responses' })
 export class StudentResponse {
