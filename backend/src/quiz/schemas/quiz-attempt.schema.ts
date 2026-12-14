@@ -4,7 +4,7 @@ import { skipSchoolTenant } from '../../schools/school-tenant.plugin.js';
 
 @Schema({ _id: false })
 export class QuizAnswerRecord {
-  @Prop({ required: true, type: Types.ObjectId, ref: 'Question' })
+  @Prop({ required: true, type: Types.ObjectId, ref: 'QuizBankQuestion' })
   questionId: Types.ObjectId;
 
   @Prop({ trim: true, default: '' })
