@@ -83,6 +83,7 @@ export class EvaluationsService {
       evaluatedAt: new Date(),
     });
     response.latestEvaluationId = evaluation._id as Types.ObjectId;
+    response.status = ResponseStatus.RETURNED;
     await response.save();
     return evaluation;
   }
