@@ -68,6 +68,7 @@ export class EvaluationsService {
       studentId: response.studentId,
       evaluatedBy: new Types.ObjectId(userId),
       revision,
+      submissionAttempt: response.attemptCount,
       questionResults: dto.questionResults.map((item) => ({
         questionId: new Types.ObjectId(item.questionId),
         marksAwarded: item.marksAwarded,
