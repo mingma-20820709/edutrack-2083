@@ -401,6 +401,7 @@ async function seed() {
     throw new Error('Post-seed verification failed: every active section must have exactly 20 sample students.');
   }
   console.log(JSON.stringify({
+    database: db.databaseName,
     school: school.name,
     academicYear: year.name,
     sampleData: true,
