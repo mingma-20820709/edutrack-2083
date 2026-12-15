@@ -1,25 +1,11 @@
 import bcrypt from 'bcryptjs';
 import type { AnyBulkWriteOperation } from 'mongodb';
 import mongoose, { Types } from 'mongoose';
+import { connectSeedDatabase, GRADE_SECTIONS } from './seed-config.js';
 
 // Synthetic Nepali sample data for portal walkthroughs. These are not real people.
 const studentsPerSection = 20;
-const expectedSections = [
-  { className: 'Nursery', sections: ['Albert Einstein', 'Isaac Newton'] },
-  { className: 'LKG', sections: ['Nikola Tesla', 'Thomas Edison'] },
-  { className: 'UKG', sections: ['Charles Darwin', 'Marie Curie'] },
-  { className: 'Class 1', sections: ['Mahatma Gandhi', 'Nelson Mandela'] },
-  { className: 'Class 2', sections: ['Abraham Lincoln', 'Florence Nightingale'] },
-  { className: 'Class 3', sections: ['Gautama Buddha', 'Confucius'] },
-  { className: 'Class 4', sections: ['Mount Everest', 'Annapurna'] },
-  { className: 'Class 5', sections: ['Manaslu', 'Kanchenjunga'] },
-  { className: 'Class 6', sections: ['Kathmandu', 'Pokhara'] },
-  { className: 'Class 7', sections: ['Lumbini', 'Janakpur'] },
-  { className: 'Class 8', sections: ['Oxford', 'Cambridge'] },
-  { className: 'Class 9', sections: ['Alan Turing', 'Srinivasa Ramanujan'] },
-  { className: 'Class 10', sections: ['Galileo Galilei', 'Stephen Hawking'] },
-] as const;
-
+const expectedSections = GRADE_SECTIONS;
 const expectedSectionKeys: string[] = [];
 const expectedSectionOrder = new Map<string, number>();
 for (const grade of expectedSections) {
@@ -82,9 +68,7 @@ async function seed() {
   const { mode, schoolId } = readArgs();
   const uri = process.env.MONGODB_URI;
   if (!uri) throw new Error('MONGODB_URI is not configured.');
-  await mongoose.connect(uri);
-  const db = mongoose.connection.db;
-  if (!db) throw new Error('Database connection was not established.');
+  const db = await connectSeedDatabase(uri);
 
   const schools = db.collection('schools');
   const users = db.collection('users');
@@ -132,8 +116,29 @@ async function seed() {
   if (!administrator) throw new Error('The school does not have an active administrator.');
 
   const totalTarget = classList.length * studentsPerSection;
-  const existingCount = await students.countDocuments({ schoolId, admissionNumber: /^NP-SAMPLE-2083-/ });
-  if (existingCount > totalTarget) throw new Error(`Found ${existingCount} sample students, above the current target of ${totalTarget}; refusing changes.`);
+  const expectedAdmissionNumbers = Array.from(
+    { length: totalTarget },
+    (_, index) => `NP-SAMPLE-2083-${String(index + 1).padStart(3, '0')}`,
+  );
+  const existingSampleAdmissions = await students.find(
+    { schoolId, admissionNumber: /^NP-SAMPLE-2083-/ },
+    { projection: { admissionNumber: 1 } },
+  ).toArray();
+  const expectedAdmissions = new Set(expectedAdmissionNumbers);
+  const unexpectedSampleAdmissions = existingSampleAdmissions
+    .map((student) => String(student.admissionNumber))
+    .filter((admissionNumber) => !expectedAdmissions.has(admissionNumber));
+  if (unexpectedSampleAdmissions.length) {
+    throw new Error(
+      'Unexpected sample admission numbers exist outside the 520-student plan: '
+      + unexpectedSampleAdmissions.join(', ')
+      + '. Reconcile these sample records before seeding.',
+    );
+  }
+  const existingAdmissionSet = new Set(
+    existingSampleAdmissions.map((student) => String(student.admissionNumber)),
+  );
+  const existingCount = expectedAdmissionNumbers.filter((number) => existingAdmissionSet.has(number)).length;
   if (mode === 'dry-run') {
     console.log(JSON.stringify({
       mode,
@@ -209,8 +214,24 @@ async function seed() {
   }
   const userIdByName = new Map(existingUsers.map((user) => [String(user.username), user._id]));
   const admissionNumbers = plans.map((plan) => plan.admissionNumber);
-  const existingStudents = await students.find({ schoolId, admissionNumber: { $in: admissionNumbers } }, { projection: { _id: 1, admissionNumber: 1 } }).toArray();
+  const existingStudents = await students.find(
+    { schoolId, admissionNumber: { $in: admissionNumbers } },
+    { projection: { _id: 1, admissionNumber: 1, userId: 1 } },
+  ).toArray();
   const studentIdByAdmission = new Map(existingStudents.map((student) => [String(student.admissionNumber), student._id]));
+  const existingStudentUserByAdmission = new Map(
+    existingStudents.map((student) => [String(student.admissionNumber), student.userId?.toString()]),
+  );
+  for (const plan of plans) {
+    const existingUserId = existingStudentUserByAdmission.get(plan.admissionNumber);
+    const expectedUserId = userIdByName.get(plan.studentUsername)?.toString();
+    if (existingUserId && (!expectedUserId || existingUserId !== expectedUserId)) {
+      throw new Error(
+        'Student ' + plan.admissionNumber
+        + ' is already linked to a different or missing login account. Reconcile the account before seeding.',
+      );
+    }
+  }
   const userOperations: AnyBulkWriteOperation[] = [];
   const studentOperations: AnyBulkWriteOperation[] = [];
   const parentLinkOperations: AnyBulkWriteOperation[] = [];
@@ -266,6 +287,7 @@ async function seed() {
         currentClassId: schoolClass._id,
         rollNumber: (index % studentsPerSection) + 1,
         userId: studentUserId,
+        status: 'active',
         updatedAt: now,
       },
       $setOnInsert: {
@@ -284,12 +306,12 @@ async function seed() {
     ] as const) {
       parentLinkOperations.push({ updateOne: { filter: { schoolId, parentUserId, studentId }, update: { $setOnInsert: {
         schoolId, parentUserId, studentId, relationship, isPrimaryContact: primary, canViewResults: true,
-        canViewAttendance: true, canReceiveNotifications: true, isActive: true,
-        remarks: 'Synthetic Nepali portal sample record', createdAt: now, updatedAt: now,
-      } }, upsert: true } });
+        canViewAttendance: true, canReceiveNotifications: true,
+        remarks: 'Synthetic Nepali portal sample record', createdAt: now,
+      } }, $set: { isActive: true, updatedAt: now }, upsert: true } });
     }
     enrollmentOperations.push({ updateOne: { filter: { schoolId, studentId, academicYearId: year._id }, update: {
-      $set: { classId: schoolClass._id, status: 'active' },
+      $set: { classId: schoolClass._id, status: 'active', updatedAt: now },
       $setOnInsert: {
       schoolId, studentId, academicYearId: year._id, enrollmentType: 'new',
       enrollmentDate: now, statusHistory: [],
