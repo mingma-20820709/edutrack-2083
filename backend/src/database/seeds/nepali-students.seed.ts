@@ -202,6 +202,7 @@ async function seed() {
   if (mode === 'dry-run') {
     console.log(JSON.stringify({
       mode,
+      database: db.databaseName,
       school: school.name,
       academicYear: year.name,
       sections: classList.length,
