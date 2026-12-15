@@ -172,7 +172,7 @@ async function seedAcademicSetup() {
     schoolId,
     academicYear: academicYear.name,
   }).toArray();
-  const expectedGradeNames = new Set(grades.map((grade) => grade.className));
+  const expectedGradeNames = new Set<string>(grades.map((grade) => grade.className));
   const unexpectedActiveClasses = existingClasses.filter(
     (schoolClass) => schoolClass.isActive !== false
       && !expectedGradeNames.has(String(schoolClass.className)),
@@ -518,24 +518,12 @@ async function seedAcademicSetup() {
         updatedAt: now,
       });
     } else {
-      const obsoleteIdsForGrade = classesToDeactivate
-        .filter((schoolClass) => schoolClass.className === subject.className)
-        .map((schoolClass) => schoolClass._id);
-      if (obsoleteIdsForGrade.length) {
-        await subjects.updateOne(
-          { schoolId, _id: subject._id },
-          { $pull: { classIds: { $in: obsoleteIdsForGrade } }, $set: { updatedAt: now } },
-        );
-      }
-      if (subject.classIds.length) {
-        await subjects.updateOne(
-          { schoolId, _id: subject._id },
-          {
-            $addToSet: { classIds: { $each: subject.classIds } },
-            $set: { updatedAt: now },
-          },
-        );
-      }
+      // Reconcile the subject's section links to the exact active sections for its grade.
+      // This removes stale legacy IDs and avoids duplicate classIds on reruns.
+      await subjects.updateOne(
+        { schoolId, _id: subject._id },
+        { $set: { classIds: subject.classIds, updatedAt: now } },
+      );
     }
   }
 
