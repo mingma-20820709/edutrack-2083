@@ -209,7 +209,11 @@ async function main() {
   const classIds = classes.map((item) => item._id);
 
   const questionsCollection = db.collection('quiz_questions');
+  const curriculumQuestionsCollection = db.collection('questions');
+  const topicsCollection = db.collection('topics');
   const allPending: Array<Record<string, unknown>> = [];
+  const allCurriculumPending: Array<Record<string, unknown>> = [];
+  const topicsToCreate: Array<Record<string, unknown>> = [];
   const summaryBySubject: Array<{
     subject: string;
     questionCountInBatch: number;
@@ -274,23 +278,64 @@ async function main() {
     }
     if (!creatorUserId) throw new Error(`Could not resolve a ${set.subject} question owner.`);
 
-    const existing = await questionsCollection.find({
+    const existingQuizQuestions = await questionsCollection.find({
       schoolId,
       category: 'subject_wise',
       subject: set.subject,
       classLevel: 'Class 4',
     }, { projection: { text: 1 } }).toArray();
-    const existingTexts = new Set(existing.map((item) => String(item.text)));
-    const pending = set.questions.filter((item) => !existingTexts.has(item.text));
+    const existingQuizTexts = new Set(existingQuizQuestions.map((item) => String(item.text)));
+    const pendingQuizQuestions = set.questions.filter((item) => !existingQuizTexts.has(item.text));
+
+    const existingCurriculumQuestions = await curriculumQuestionsCollection.find({
+      schoolId,
+      subjectId: subject._id,
+      questionText: { $in: set.questions.map((item) => item.text) },
+    }, { projection: { questionText: 1 } }).toArray();
+    const existingCurriculumTexts = new Set(
+      existingCurriculumQuestions.map((item) => String(item.questionText)),
+    );
+    const pendingCurriculumQuestions = set.questions.filter(
+      (item) => !existingCurriculumTexts.has(item.text),
+    );
+
+    const existingTopics = await topicsCollection.find({
+      schoolId,
+      subjectId: subject._id,
+      isActive: true,
+    }, { projection: { _id: 1, title: 1, order: 1 } }).toArray();
+    const topicIdByTitle = new Map(
+      existingTopics.map((topic) => [String(topic.title), topic._id as Types.ObjectId]),
+    );
+    const now = new Date();
+    for (const topicTitle of new Set(pendingCurriculumQuestions.map((item) => item.topic))) {
+      if (topicIdByTitle.has(topicTitle)) continue;
+      const topicId = new Types.ObjectId();
+      topicIdByTitle.set(topicTitle, topicId);
+      topicsToCreate.push({
+        _id: topicId,
+        schoolId,
+        subjectId: subject._id,
+        title: topicTitle,
+        description: `Seeded Class 4 ${set.subject} topic.`,
+        order: topicIdByTitle.size,
+        isActive: true,
+        createdAt: now,
+        updatedAt: now,
+      });
+    }
+
     summaryBySubject.push({
       subject: set.subject,
       questionCountInBatch: set.questions.length,
-      alreadyPresent: set.questions.length - pending.length,
-      toInsert: pending.length,
+      quizAlreadyPresent: set.questions.length - pendingQuizQuestions.length,
+      quizToInsert: pendingQuizQuestions.length,
+      curriculumAlreadyPresent: set.questions.length - pendingCurriculumQuestions.length,
+      curriculumToInsert: pendingCurriculumQuestions.length,
       teacherUserId: creatorUserId.toString(),
     });
-    const now = new Date();
-    allPending.push(...pending.map((item) => ({
+
+    allPending.push(...pendingQuizQuestions.map((item) => ({
       schoolId,
       text: item.text,
       type: 'mcq',
@@ -315,6 +360,40 @@ async function main() {
       createdAt: now,
       updatedAt: now,
     })));
+
+    allCurriculumPending.push(...pendingCurriculumQuestions.map((item) => {
+      const correctIndex = item.options.indexOf(item.correctAnswer);
+      const correctOptionKey = ['A', 'B', 'C', 'D'][correctIndex];
+      return {
+        schoolId,
+        questionCode: `${String(subject.code)}-SEED-${String(set.questions.indexOf(item) + 1).padStart(3, '0')}`,
+        subjectId: subject._id,
+        topicId: topicIdByTitle.get(item.topic),
+        classIds,
+        questionType: 'mcq',
+        questionText: item.text,
+        options: item.options.map((text, index) => ({
+          key: ['A', 'B', 'C', 'D'][index],
+          text,
+        })),
+        answerKey: {
+          correctOptionKey,
+          correctAnswer: item.correctAnswer,
+        },
+        explanation: item.explanation,
+        difficulty: item.difficulty,
+        marks: 1,
+        negativeMarks: 0,
+        tags: [set.subject, item.topic, 'bilingual', 'Class 4'],
+        estimatedMinutes: 1,
+        status: 'published',
+        isRandomizable: true,
+        version: 1,
+        createdBy: creatorUserId,
+        createdAt: now,
+        updatedAt: now,
+      };
+    }));
   }
 
   const totalQuestionCount = questionBank.reduce((sum, item) => sum + item.questions.length, 0);
@@ -330,16 +409,27 @@ async function main() {
     class: 'Class 4',
     sections: expectedClass4Sections,
     totalQuestionsInBatch: totalQuestionCount,
-    alreadyPresent: summaryBySubject.reduce((sum, item) => sum + item.alreadyPresent, 0),
-    toInsert: allPending.length,
+    quizQuestionsToInsert: allPending.length,
+    curriculumQuestionsToInsert: allCurriculumPending.length,
+    topicDocumentsToCreate: topicsToCreate.length,
     subjects: summaryBySubject,
-    collection: 'quiz_questions',
+    collections: ['quiz_questions', 'questions', 'topics'],
   };
   console.log(JSON.stringify(summary, null, 2));
 
-  if (mode === 'apply' && allPending.length) {
-    await questionsCollection.insertMany(allPending, { ordered: false });
-    console.log(`Inserted ${allPending.length} bilingual Class 4 questions.`);
+  if (mode === 'apply') {
+    if (topicsToCreate.length) {
+      await topicsCollection.insertMany(topicsToCreate, { ordered: false });
+    }
+    if (allCurriculumPending.length) {
+      await curriculumQuestionsCollection.insertMany(allCurriculumPending, { ordered: false });
+    }
+    if (allPending.length) {
+      await questionsCollection.insertMany(allPending, { ordered: false });
+    }
+    console.log(
+      `Inserted ${allCurriculumPending.length} curriculum questions and ${allPending.length} quiz questions.`,
+    );
   }
 }
 
