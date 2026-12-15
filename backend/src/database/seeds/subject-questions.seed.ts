@@ -159,7 +159,7 @@ function parseArgs() {
     process.argv.slice(2),
     'npm run seed:subject-questions --',
   );
-}}
+}
 
 async function main() {
   const { mode, schoolId } = parseArgs();
