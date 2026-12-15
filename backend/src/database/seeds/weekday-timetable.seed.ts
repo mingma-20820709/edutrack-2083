@@ -56,7 +56,7 @@ function parseArguments() {
     process.argv.slice(2),
     'npm run seed:weekday-timetable --',
   );
-}}
+}
 
 function nameParts(displayName: string) {
   const parts = displayName.trim().split(/\s+/);
