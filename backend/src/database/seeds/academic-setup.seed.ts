@@ -603,6 +603,7 @@ async function seedAcademicSetup() {
 
   console.log(JSON.stringify({
     mode,
+    database: db.databaseName,
     school: school.name,
     schoolCode: school.code,
     activeAdministrator,
