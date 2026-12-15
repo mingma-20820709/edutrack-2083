@@ -53,7 +53,7 @@ export class EventTimetableSlotDto {
 export class CreateEventDto {
   @IsString() @IsNotEmpty() @MaxLength(120) name: string;
   @IsOptional() @IsString() @MaxLength(1000) description?: string;
-  @IsIn(['classroom', 'house', 'group', 'teacher', 'school']) type: string;
+  @IsIn(['classroom', 'house', 'group', 'teacher', 'school', 'inter_school']) type: string;
   @IsOptional() @IsEnum(EVENT_SCOPES) scope?: EventScope;
   @IsOptional() @IsEnum(EVENT_PARTICIPATION_MODES) participationMode?: EventParticipationMode;
   @IsOptional() @IsEnum(EVENT_ROTATION_TYPES) rotationType?: EventRotationType;
@@ -81,7 +81,7 @@ export class CreateEventDto {
 export class UpdateEventDto {
   @IsOptional() @IsString() @IsNotEmpty() @MaxLength(120) name?: string;
   @IsOptional() @IsString() @MaxLength(1000) description?: string;
-  @IsOptional() @IsIn(['classroom', 'house', 'group', 'teacher', 'school']) type?: string;
+  @IsOptional() @IsIn(['classroom', 'house', 'group', 'teacher', 'school', 'inter_school']) type?: string;
   @IsOptional() @IsEnum(EVENT_SCOPES) scope?: EventScope;
   @IsOptional() @IsEnum(EVENT_PARTICIPATION_MODES) participationMode?: EventParticipationMode;
   @IsOptional() @IsEnum(EVENT_ROTATION_TYPES) rotationType?: EventRotationType;
