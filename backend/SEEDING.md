@@ -69,7 +69,7 @@ npm.cmd run seed:subject-questions -- --dry-run $schoolId
 npm.cmd run seed:subject-questions -- --apply $schoolId
 ```
 
-The question seed provides 100 bilingual Class 4 questions across Mathematics, Nepali, English, Science and Environment, and Social Studies. It populates both `quiz_questions` and curriculum `questions`, creating missing subject topics in `topics`. Active teacher allocations are required for both Class 4 sections.
+The question seed provides 100 bilingual Class 4 questions across Mathematics, Nepali, English, Science and Technology, and Social Studies. It populates both `quiz_questions` and curriculum `questions`, creating missing subject topics in `topics`. Active teacher allocations are required for both Class 4 sections.
 
 ## Demo roster is separate
 
