@@ -10,7 +10,18 @@ export class SchoolClass {
   @Prop({ required: true, trim: true })
   className: string;
 
-  @Prop({ required: true, trim: true, uppercase: true })
+  // Section names may be letters (A/B) or proper names (Einstein, Everest, etc.).
+  // Do not uppercase them: seeds and queries must preserve the display label exactly.
+  @Prop({
+    required: true,
+    trim: true,
+    // Keep legacy single-letter sections normalized while preserving titled names.
+    set: (value: string) => typeof value !== 'string'
+      ? value
+      : value.trim().length === 1
+        ? value.trim().toUpperCase()
+        : value.trim(),
+  })
   section: string;
 
   @Prop({ required: true, trim: true })

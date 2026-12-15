@@ -1,5 +1,6 @@
 import bcrypt from 'bcryptjs';
 import mongoose, { Types } from 'mongoose';
+import { connectSeedDatabase, parseSchoolSeedArguments } from './seed-config.js';
 
 const demoYears = [
   {
@@ -33,12 +34,11 @@ const supportNotes = [
   'FICTIONAL DEMO: quiet study breaks are helpful',
 ];
 
-function requireSchoolId(): Types.ObjectId {
-  const value = process.argv[2]?.trim();
-  if (!value || !Types.ObjectId.isValid(value)) {
-    throw new Error('Pass a valid school ID as the first argument.');
-  }
-  return new Types.ObjectId(value);
+function parseArguments() {
+  return parseSchoolSeedArguments(
+    process.argv.slice(2),
+    'npm run seed:demo-roster --',
+  );
 }
 
 function demoAddress(label: string, index: string) {
@@ -46,13 +46,10 @@ function demoAddress(label: string, index: string) {
 }
 
 async function seedDemoRoster() {
-  const schoolId = requireSchoolId();
+  const { mode, schoolId } = parseArguments();
   const mongoUri = process.env.MONGODB_URI;
   if (!mongoUri) throw new Error('MONGODB_URI is not configured.');
-
-  await mongoose.connect(mongoUri);
-  const db = mongoose.connection.db;
-  if (!db) throw new Error('Database connection was not established.');
+  const db = await connectSeedDatabase(mongoUri);
 
   const schools = db.collection('schools');
   const users = db.collection('users');
@@ -82,67 +79,35 @@ async function seedDemoRoster() {
     .find({ schoolId }, { projection: { name: 1 } })
     .toArray();
   const demoYearNames = demoYears.map((year) => year.name);
-  const hasDemoYear = existingYears.some((year) => demoYearNames.includes(String(year.name)));
-  if (existingYears.length > 0 && !hasDemoYear) {
-    throw new Error('The school already has academic years; refusing to add demo years to its calendar.');
-  }
-
-  const now = new Date();
-  for (const year of demoYears) {
-    await academicYears.updateOne(
-      { schoolId, name: year.name },
-      {
-        $setOnInsert: {
-          ...year,
-          schoolId,
-          createdAt: now,
-          updatedAt: now,
-        },
-      },
-      { upsert: true },
+  const nonDemoYears = existingYears.filter(
+    (year) => !demoYearNames.includes(String(year.name)),
+  );
+  if (nonDemoYears.length > 0) {
+    throw new Error(
+      'The demo roster seed only runs on a school with no real academic years. '
+      + 'Use an isolated demo school/database; real academic-year records were found.',
     );
   }
 
-  const savedYears = await academicYears
-    .find({ schoolId, name: { $in: demoYearNames } })
-    .toArray();
-  const yearByName = new Map(savedYears.map((year) => [String(year.name), year]));
-  if (demoYears.some((year) => !yearByName.has(year.name))) {
-    throw new Error('Could not create both fictional academic years.');
+  const seedPassword = process.env.SEED_DEFAULT_PASSWORD;
+  if (mode === 'apply' && (!seedPassword || seedPassword.length < 12)) {
+    throw new Error('Set SEED_DEFAULT_PASSWORD to a password of at least 12 characters before applying demo data.');
   }
 
-  const classByKey = new Map<string, { _id: Types.ObjectId }>();
-  for (let yearIndex = 0; yearIndex < demoYears.length; yearIndex += 1) {
-    const year = demoYears[yearIndex];
-    for (const grade of [3, 4, 5]) {
-      for (const section of ['A', 'B']) {
-        const key = `${year.name}:${grade}:${section}`;
-        const classId = new Types.ObjectId();
-        await classes.updateOne(
-          { schoolId, className: `Class ${grade}`, section, academicYear: year.name },
-          {
-            $setOnInsert: {
-              _id: classId,
-              schoolId,
-              className: `Class ${grade}`,
-              section,
-              academicYear: year.name,
-              isActive: yearIndex === 1,
-              description: 'FICTIONAL DEMO class for sample roster data',
-              createdAt: now,
-              updatedAt: now,
-            },
-          },
-          { upsert: true },
-        );
-        const savedClass = await classes.findOne(
-          { schoolId, className: `Class ${grade}`, section, academicYear: year.name },
-          { projection: { _id: 1 } },
-        );
-        if (!savedClass) throw new Error('A fictional demo class could not be created.');
-        classByKey.set(key, { _id: savedClass._id });
-      }
-    }
+  const existingDemoClasses = await classes.find({
+    schoolId,
+    academicYear: { $in: demoYearNames },
+    className: { $in: ['Class 3', 'Class 4', 'Class 5'] },
+    section: { $in: ['A', 'B'] },
+  }).toArray();
+  const classConflicts = existingDemoClasses.filter(
+    (schoolClass) => schoolClass.description !== 'FICTIONAL DEMO class for sample roster data',
+  );
+  if (classConflicts.length) {
+    throw new Error(
+      'Demo class keys already belong to non-demo classes: '
+      + classConflicts.map((item) => item.className + ' ' + item.section + ' ' + item.academicYear).join(', '),
+    );
   }
 
   const plans: Array<{
@@ -182,11 +147,123 @@ async function seedDemoRoster() {
     }
   }
 
-  const seedPassword = process.env.SEED_DEFAULT_PASSWORD;
-  if (!seedPassword || seedPassword.length < 12) {
-    throw new Error('Set SEED_DEFAULT_PASSWORD to a password of at least 12 characters for local seed runs.');
+  const expectedDemoAdmissions = plans.map((plan) => plan.admissionNumber);
+  const existingDemoStudents = await students.find(
+    { admissionNumber: { $in: expectedDemoAdmissions } },
+    { projection: { schoolId: 1, admissionNumber: 1 } },
+  ).toArray();
+  const studentConflicts = existingDemoStudents.filter(
+    (student) => student.schoolId?.toString() !== schoolId.toString(),
+  );
+  if (studentConflicts.length) {
+    throw new Error(
+      'Demo admission numbers already belong to another school: '
+      + studentConflicts.map((item) => String(item.admissionNumber)).join(', '),
+    );
   }
-  const demoPasswordHash = await bcrypt.hash(seedPassword, 12);
+
+  const expectedParentAccounts = plans.flatMap((plan) => {
+    const suffix = String(plan.sequence).padStart(3, '0');
+    return ['mother', 'father', 'neighbor'].map((role) => ({
+      username: `demo-roster-${suffix}-${role}`,
+      email: `demo-roster-${suffix}-${role}@example.invalid`,
+    }));
+  });
+  const existingParentAccounts = await users.find(
+    { username: { $in: expectedParentAccounts.map((item) => item.username) } },
+    { projection: { schoolId: 1, username: 1, email: 1, role: 1, isActive: 1 } },
+  ).toArray();
+  for (const account of existingParentAccounts) {
+    const expected = expectedParentAccounts.find((item) => item.username === account.username);
+    if (
+      account.schoolId?.toString() !== schoolId.toString()
+      || account.role !== 'parent'
+      || account.email !== expected?.email
+      || account.isActive !== false
+    ) {
+      throw new Error(
+        'Refusing to reuse a conflicting demo parent account: ' + String(account.username) + '.',
+      );
+    }
+  }
+
+  if (mode === 'dry-run') {
+    console.log(JSON.stringify({
+      mode,
+      database: db.databaseName,
+      school: school.name,
+      academicYears: 2,
+      sections: 12,
+      fictionalStudents: 120,
+      fictionalParentAccounts: 360,
+      familyLinks: 360,
+      enrollments: 180,
+      note: 'This seed refuses to coexist with real academic-year records.',
+    }, null, 2));
+    return;
+  }
+
+  const now = new Date();
+  await academicYears.updateMany(
+    { schoolId, name: { $in: demoYearNames }, isCurrent: true },
+    { $set: { isCurrent: false, updatedAt: now } },
+  );
+  for (const year of demoYears) {
+    await academicYears.updateOne(
+      { schoolId, name: year.name },
+      {
+        $set: { ...year, updatedAt: now },
+        $setOnInsert: { schoolId, createdAt: now },
+      },
+      { upsert: true },
+    );
+  }
+
+  const savedYears = await academicYears
+    .find({ schoolId, name: { $in: demoYearNames } })
+    .toArray();
+  const yearByName = new Map(savedYears.map((year) => [String(year.name), year]));
+  if (demoYears.some((year) => !yearByName.has(year.name))) {
+    throw new Error('Could not create both fictional academic years.');
+  }
+
+  const classByKey = new Map<string, { _id: Types.ObjectId }>();
+  for (let yearIndex = 0; yearIndex < demoYears.length; yearIndex += 1) {
+    const year = demoYears[yearIndex];
+    for (const grade of [3, 4, 5]) {
+      for (const section of ['A', 'B']) {
+        const key = `${year.name}:${grade}:${section}`;
+        const classId = new Types.ObjectId();
+        await classes.updateOne(
+          { schoolId, className: `Class ${grade}`, section, academicYear: year.name },
+          {
+            $set: {
+              isActive: yearIndex === 1,
+              description: 'FICTIONAL DEMO class for sample roster data',
+              updatedAt: now,
+            },
+            $setOnInsert: {
+              _id: classId,
+              schoolId,
+              className: `Class ${grade}`,
+              section,
+              academicYear: year.name,
+              createdAt: now,
+            },
+          },
+          { upsert: true },
+        );
+        const savedClass = await classes.findOne(
+          { schoolId, className: `Class ${grade}`, section, academicYear: year.name },
+          { projection: { _id: 1 } },
+        );
+        if (!savedClass) throw new Error('A fictional demo class could not be created.');
+        classByKey.set(key, { _id: savedClass._id });
+      }
+    }
+  }
+
+  const demoPasswordHash = await bcrypt.hash(seedPassword!, 12);
   const demoStudentIds: Types.ObjectId[] = [];
 
   for (const plan of plans) {
@@ -199,6 +276,11 @@ async function seedDemoRoster() {
     await students.updateOne(
       { schoolId, admissionNumber: plan.admissionNumber },
       {
+        $set: {
+          currentClassId: currentClass._id,
+          status: currentRecord.grade === 5 && plan.yearRecords.length === 1 ? 'graduated' : 'active',
+          updatedAt: now,
+        },
         $setOnInsert: {
           schoolId,
           admissionNumber: plan.admissionNumber,
@@ -217,11 +299,8 @@ async function seedDemoRoster() {
           hobbies: `FICTIONAL DEMO · ${hobbies[(plan.sequence - 1) % hobbies.length]}`,
           physicalConditions: physicalNotes[(plan.sequence - 1) % physicalNotes.length],
           mentalHealthConditions: supportNotes[(plan.sequence - 1) % supportNotes.length],
-          currentClassId: currentClass._id,
-          status: currentRecord.grade === 5 && plan.yearRecords.length === 1 ? 'graduated' : 'active',
           admissionDate: demoYears[0].startDate,
           createdAt: now,
-          updatedAt: now,
         },
       },
       { upsert: true },
@@ -305,8 +384,10 @@ async function seedDemoRoster() {
             canViewResults: true,
             canViewAttendance: true,
             canReceiveNotifications: true,
-            isActive: true,
             createdAt: now,
+          },
+          $set: {
+            isActive: true,
             updatedAt: now,
           },
         },
@@ -326,19 +407,22 @@ async function seedDemoRoster() {
       await enrollments.updateOne(
         { schoolId, studentId: student._id, academicYearId: academicYearDocument._id },
         {
-          $setOnInsert: {
-            schoolId,
-            studentId: student._id,
+          $set: {
             classId: schoolClass._id,
-            academicYearId: academicYearDocument._id,
             enrollmentType: record.enrollmentType,
             status,
             enrollmentDate,
-            completionDate: status === 'completed' ? academicYear.endDate : undefined,
+            updatedAt: now,
+            ...(status === 'completed' ? { completionDate: academicYear.endDate } : {}),
+          },
+          ...(status === 'active' ? { $unset: { completionDate: '' } } : {}),
+          $setOnInsert: {
+            schoolId,
+            studentId: student._id,
+            academicYearId: academicYearDocument._id,
             remarks: 'FICTIONAL DEMO enrollment record',
             statusHistory: [],
             createdAt: now,
-            updatedAt: now,
           },
         },
         { upsert: true },
@@ -359,7 +443,7 @@ async function seedDemoRoster() {
     academicYears: await academicYears.countDocuments({ schoolId, name: { $in: demoYearNames } }),
   };
 
-  console.log(JSON.stringify({ school: school.name, result: finalCounts }));
+  console.log(JSON.stringify({ database: db.databaseName, school: school.name, result: finalCounts }, null, 2));
 }
 
 seedDemoRoster()

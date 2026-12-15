@@ -1,22 +1,8 @@
 import bcrypt from 'bcryptjs';
 import mongoose, { Types } from 'mongoose';
+import { connectSeedDatabase, GRADE_SECTIONS, parseSchoolSeedArguments } from './seed-config.js';
 
-const grades = [
-  { className: 'Nursery', code: 'NUR', sections: ['A', 'B'] },
-  { className: 'LKG', code: 'LKG', sections: ['A', 'B', 'C'] },
-  { className: 'UKG', code: 'UKG', sections: ['A', 'B'] },
-  { className: 'Class 1', code: 'C01', sections: ['A', 'B', 'C'] },
-  { className: 'Class 2', code: 'C02', sections: ['A', 'B'] },
-  { className: 'Class 3', code: 'C03', sections: ['A', 'B', 'C'] },
-  { className: 'Class 4', code: 'C04', sections: ['A', 'B'] },
-  { className: 'Class 5', code: 'C05', sections: ['A', 'B', 'C'] },
-  { className: 'Class 6', code: 'C06', sections: ['A', 'B', 'C'] },
-  { className: 'Class 7', code: 'C07', sections: ['A', 'B'] },
-  { className: 'Class 8', code: 'C08', sections: ['A', 'B', 'C'] },
-  { className: 'Class 9', code: 'C09', sections: ['A', 'B'] },
-  { className: 'Class 10', code: 'C10', sections: ['A', 'B'] },
-] as const;
-
+const grades = GRADE_SECTIONS;
 const teacherDefinitions = [
   { displayName: 'बिमला अधिकारी', username: 'bimala.adhikari' },
   { displayName: 'सरिता श्रेष्ठ', username: 'sarita.shrestha' },
@@ -79,19 +65,10 @@ function subjectsForGrade(gradeIndex: number): SubjectDefinition[] {
 }
 
 function parseArguments() {
-  const args = process.argv.slice(2);
-  const mode = args.includes('--apply')
-    ? 'apply'
-    : args.includes('--dry-run')
-      ? 'dry-run'
-      : undefined;
-  const schoolId = args.find((argument) => !argument.startsWith('--'))?.trim();
-  if (!mode || !schoolId || !Types.ObjectId.isValid(schoolId) || args.length !== 2) {
-    throw new Error(
-      'Usage: npm run seed:academic-setup -- --dry-run <school-id> | --apply <school-id>',
-    );
-  }
-  return { mode, schoolId: new Types.ObjectId(schoolId) };
+  return parseSchoolSeedArguments(
+    process.argv.slice(2),
+    'npm run seed:academic-setup --',
+  );
 }
 
 function splitName(displayName: string) {
@@ -109,9 +86,7 @@ async function seedAcademicSetup() {
   const mongoUri = process.env.MONGODB_URI;
   if (!mongoUri) throw new Error('MONGODB_URI is not configured.');
 
-  await mongoose.connect(mongoUri);
-  const db = mongoose.connection.db;
-  if (!db) throw new Error('Database connection was not established.');
+  const db = await connectSeedDatabase(mongoUri);
 
   const schools = db.collection('schools');
   const users = db.collection('users');
@@ -120,6 +95,8 @@ async function seedAcademicSetup() {
   const subjects = db.collection('subjects');
   const teachers = db.collection('teachers');
   const assignments = db.collection('teacherassignments');
+  const students = db.collection('students');
+  const enrollments = db.collection('enrollments');
 
   const school = await schools.findOne(
     { _id: schoolId, isActive: true },
@@ -195,37 +172,112 @@ async function seedAcademicSetup() {
     schoolId,
     academicYear: academicYear.name,
   }).toArray();
-  const classByKey = new Map(
-    existingClasses.map((schoolClass) => [
-      `${schoolClass.className}:${schoolClass.section}`,
-      schoolClass,
-    ]),
+  const expectedGradeNames = new Set<string>(grades.map((grade) => grade.className));
+  const unexpectedActiveClasses = existingClasses.filter(
+    (schoolClass) => schoolClass.isActive !== false
+      && !expectedGradeNames.has(String(schoolClass.className)),
   );
-  const classPlans = grades.flatMap((grade) =>
-    grade.sections.map((section) => {
-      const key = `${grade.className}:${section}`;
-      const existing = classByKey.get(key);
-      return {
-        _id: existing?._id ?? new Types.ObjectId(),
+
+  const classPlans = [];
+  const classesToDeactivate: Array<{
+    _id: Types.ObjectId;
+    className: string;
+    section: string;
+    isActive: boolean;
+  }> = [];
+
+  // Reuse existing A/B class IDs for the new names so existing references remain valid.
+  // A third legacy section is retained in MongoDB but made inactive, never deleted.
+  for (const grade of grades) {
+    const gradeExisting = existingClasses.filter(
+      (schoolClass) => schoolClass.className === grade.className,
+    );
+    const usedExistingIds = new Set<string>();
+
+    for (let sectionIndex = 0; sectionIndex < grade.sections.length; sectionIndex += 1) {
+      const section = grade.sections[sectionIndex];
+      const exactMatches = gradeExisting.filter(
+        (schoolClass) => schoolClass.section === section,
+      );
+      if (exactMatches.length > 1) {
+        throw new Error('Duplicate class records found for ' + grade.className + ' / ' + section + '.');
+      }
+
+      let existing = exactMatches.find(
+        (schoolClass) => !usedExistingIds.has(String(schoolClass._id)),
+      );
+      if (!existing) {
+        const legacySection = String.fromCharCode(65 + sectionIndex);
+        const legacyMatches = gradeExisting.filter(
+          (schoolClass) => schoolClass.section === legacySection
+            && !usedExistingIds.has(String(schoolClass._id)),
+        );
+        if (legacyMatches.length > 1) {
+          throw new Error('Duplicate legacy class records found for ' + grade.className + ' / ' + legacySection + '.');
+        }
+        existing = legacyMatches[0];
+      }
+
+      if (existing) usedExistingIds.add(String(existing._id));
+      classPlans.push({
+        _id: existing ? existing._id as Types.ObjectId : new Types.ObjectId(),
         className: grade.className,
         section,
         academicYear: academicYear.name,
-        isActive: existing?.isActive ?? true,
+        isActive: true,
         isNew: !existing,
-      };
-    }),
-  );
+        wasInactive: Boolean(existing && existing.isActive === false),
+        previousSection: existing?.section,
+        isRenamed: Boolean(existing && existing.section !== section),
+      });
+    }
+
+    for (const existing of gradeExisting) {
+      if (!usedExistingIds.has(String(existing._id))) {
+        classesToDeactivate.push({
+          _id: existing._id as Types.ObjectId,
+          className: existing.className,
+          section: existing.section,
+          isActive: Boolean(existing.isActive),
+        });
+      }
+    }
+  }
+
+  const obsoleteClassIds = classesToDeactivate.map((schoolClass) => schoolClass._id);
+  const obsoleteStudentCount = obsoleteClassIds.length
+    ? await students.countDocuments({
+        schoolId,
+        currentClassId: { $in: obsoleteClassIds },
+        status: { $nin: ['inactive', 'transferred', 'graduated'] },
+      })
+    : 0;
+  const obsoleteEnrollmentCount = obsoleteClassIds.length
+    ? await enrollments.countDocuments({
+        schoolId,
+        academicYearId: academicYear._id,
+        classId: { $in: obsoleteClassIds },
+        status: 'active',
+      })
+    : 0;
 
   const teacherPlans = [];
   for (let index = 0; index < teacherDefinitions.length; index += 1) {
     const definition = teacherDefinitions[index];
     const account = await users.findOne(
-      { schoolId, username: definition.username },
-      { projection: { _id: 1, role: 1, isActive: 1, displayName: 1 } },
+      { username: definition.username },
+      { projection: { _id: 1, schoolId: 1, role: 1, isActive: 1, displayName: 1 } },
     );
-    if (account && (account.role !== 'teacher' || !account.isActive)) {
+    if (
+      account
+      && (
+        account.schoolId?.toString() !== schoolId.toString()
+        || account.role !== 'teacher'
+        || !account.isActive
+      )
+    ) {
       throw new Error(
-        `Refusing to overwrite inactive or non-teacher account ${definition.username}.`,
+        `Refusing to reuse inactive, wrong-role, or other-school account ${definition.username}.`,
       );
     }
 
@@ -239,7 +291,6 @@ async function seedAcademicSetup() {
     }
     const employeeId = `EDU-T${String(index + 1).padStart(3, '0')}`;
     const employeeConflict = await teachers.findOne({
-      schoolId,
       employeeId,
       userId: { $ne: userId },
     });
@@ -272,6 +323,7 @@ async function seedAcademicSetup() {
       }
       subjectPlans.push({
         _id: existing?._id ?? new Types.ObjectId(),
+        className: grade.className,
         code,
         name: definition.name,
         subjectType: definition.subjectType,
@@ -282,9 +334,13 @@ async function seedAcademicSetup() {
     }
   }
 
+  const inactiveSubjectPlans = subjectPlans.filter((subject) => !subject.isActive);
   const newAccounts = teacherPlans.filter((teacher) => teacher.isNewAccount);
   const newProfiles = teacherPlans.filter((teacher) => teacher.isNewProfile);
   const newClassCount = classPlans.filter((schoolClass) => schoolClass.isNew).length;
+  const renamedClassCount = classPlans.filter((schoolClass) => schoolClass.isRenamed).length;
+  const deactivatedClassCount = classesToDeactivate.filter((schoolClass) => schoolClass.isActive).length;
+  const reactivatedClassCount = classPlans.filter((schoolClass) => schoolClass.wasInactive).length;
   const newSubjectCount = subjectPlans.filter((subject) => subject.isNew).length;
   const activeClasses = classPlans.filter((schoolClass) => schoolClass.isActive);
   const existingAssignmentRows = await assignments.find({
@@ -310,6 +366,7 @@ async function seedAcademicSetup() {
   if (mode === 'dry-run') {
     console.log(JSON.stringify({
       mode,
+      database: db.databaseName,
       school: school.name,
       schoolCode: school.code,
       activeAdministrator,
@@ -318,8 +375,22 @@ async function seedAcademicSetup() {
         academicYear: createAcademicYear,
         activateExistingAcademicYear,
         previousCurrentAcademicYear: previousCurrentAcademicYear?.name,
-        sections: newClassCount,
+        sections: activeClasses.length,
+        sectionsToCreate: newClassCount,
+        sectionsToRename: renamedClassCount,
+        sectionsToDeactivate: deactivatedClassCount,
+        sectionsToReactivate: reactivatedClassCount,
+        unexpectedActiveClasses: unexpectedActiveClasses.map((schoolClass) => ({
+          className: schoolClass.className,
+          section: schoolClass.section,
+        })),
+        studentsInSectionsToDeactivate: obsoleteStudentCount,
+        enrollmentsInSectionsToDeactivate: obsoleteEnrollmentCount,
         subjects: newSubjectCount,
+        inactiveSubjects: inactiveSubjectPlans.map((subject) => ({
+          code: subject.code,
+          name: subject.name,
+        })),
         teacherAccounts: newAccounts.length,
         teacherProfiles: newProfiles.length,
         teacherAllocations: newTeacherAllocationCount,
@@ -327,6 +398,34 @@ async function seedAcademicSetup() {
       },
     }));
     return;
+  }
+
+  if (unexpectedActiveClasses.length > 0) {
+    throw new Error(
+      'Unexpected active grade levels exist in this academic year: '
+      + unexpectedActiveClasses.map((item) => item.className + ' ' + item.section).join(', ')
+      + '. Resolve them before applying the 26-section roster; no database changes were made.',
+    );
+  }
+  if (!activeAdministrator) {
+    throw new Error('The school needs an active administrator before academic setup can be applied.');
+  }
+  if (inactiveSubjectPlans.length) {
+    throw new Error(
+      'Expected curriculum subjects are inactive. Activate or review them before applying: '
+      + inactiveSubjectPlans.map((subject) => subject.code).join(', ')
+      + '. No database changes were made.',
+    );
+  }
+  const seedPassword = process.env.SEED_DEFAULT_PASSWORD;
+  if (newAccounts.length && (!seedPassword || seedPassword.length < 12)) {
+    throw new Error('Set SEED_DEFAULT_PASSWORD to a password of at least 12 characters before applying new teacher accounts; no database changes were made.');
+  }
+  if (obsoleteStudentCount > 0 || obsoleteEnrollmentCount > 0) {
+    throw new Error(
+      'Cannot retire legacy sections while they still contain students or active enrollments. ' +
+      'Move those records to the two retained sections first; no database changes were made.',
+    );
   }
 
   const now = new Date();
@@ -345,6 +444,20 @@ async function seedAcademicSetup() {
   if (createAcademicYear) {
     await academicYears.insertOne(academicYear);
   }
+  for (const schoolClass of classesToDeactivate) {
+    await classes.updateOne(
+      { schoolId, _id: schoolClass._id },
+      { $set: { isActive: false, updatedAt: now } },
+    );
+  }
+
+  for (const schoolClass of classPlans.filter((item) => item.isRenamed || item.wasInactive)) {
+    await classes.updateOne(
+      { schoolId, _id: schoolClass._id },
+      { $set: { section: schoolClass.section, isActive: true, updatedAt: now } },
+    );
+  }
+
   for (const schoolClass of classPlans.filter((item) => item.isNew)) {
     await classes.insertOne({
       _id: schoolClass._id,
@@ -360,11 +473,7 @@ async function seedAcademicSetup() {
 
   const credentials: Array<{ username: string; password: string }> = [];
   for (const teacher of newAccounts) {
-    const seedPassword = process.env.SEED_DEFAULT_PASSWORD;
-    if (!seedPassword || seedPassword.length < 12) {
-      throw new Error('Set SEED_DEFAULT_PASSWORD to a password of at least 12 characters for local seed runs.');
-    }
-    const passwordHash = await bcrypt.hash(seedPassword, 12);
+    const passwordHash = await bcrypt.hash(seedPassword!, 12);
     await users.insertOne({
       _id: teacher.userId,
       schoolId,
@@ -408,13 +517,12 @@ async function seedAcademicSetup() {
         createdAt: now,
         updatedAt: now,
       });
-    } else if (subject.classIds.length) {
+    } else {
+      // Reconcile the subject's section links to the exact active sections for its grade.
+      // This removes stale legacy IDs and avoids duplicate classIds on reruns.
       await subjects.updateOne(
         { schoolId, _id: subject._id },
-        {
-          $addToSet: { classIds: { $each: subject.classIds } },
-          $set: { updatedAt: now },
-        },
+        { $set: { classIds: subject.classIds, updatedAt: now } },
       );
     }
   }
@@ -427,6 +535,13 @@ async function seedAcademicSetup() {
     );
     if (!profile) throw new Error(`Teacher profile was not created for ${teacher.username}.`);
     profileByUserId.set(teacher.userId.toString(), profile._id);
+  }
+
+  if (obsoleteClassIds.length) {
+    await assignments.updateMany(
+      { schoolId, academicYearId: academicYear._id, classId: { $in: obsoleteClassIds } },
+      { $set: { isActive: false, updatedAt: now } },
+    );
   }
 
   let insertedAllocations = 0;
@@ -484,13 +599,18 @@ async function seedAcademicSetup() {
 
   console.log(JSON.stringify({
     mode,
+    database: db.databaseName,
     school: school.name,
     schoolCode: school.code,
     activeAdministrator,
     academicYear: academicYear.name,
     created: {
       academicYear: createAcademicYear,
-      sections: newClassCount,
+      sections: activeClasses.length,
+      sectionsCreated: newClassCount,
+      sectionsRenamed: renamedClassCount,
+      sectionsDeactivated: deactivatedClassCount,
+      sectionsReactivated: reactivatedClassCount,
       subjects: newSubjectCount,
       teacherAccounts: newAccounts.length,
       teacherProfiles: newProfiles.length,

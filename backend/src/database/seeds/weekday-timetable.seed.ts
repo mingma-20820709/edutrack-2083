@@ -1,5 +1,6 @@
 import bcrypt from 'bcryptjs';
 import mongoose, { Types } from 'mongoose';
+import { connectSeedDatabase, parseSchoolSeedArguments, SCHOOL_WORKING_DAYS } from './seed-config.js';
 
 const gradeNames = [
   'Nursery',
@@ -20,7 +21,7 @@ const gradeNames = [
 const lowerGradeSuffixes = ['NEP', 'ENG', 'MATH', 'ENV', 'ART', 'PE'];
 const upperGradeSuffixes = ['NEP', 'ENG', 'MATH', 'SCI', 'SOC', 'HPE', 'COMP'];
 const seniorGradeSuffixes = [...upperGradeSuffixes, 'OMATH'];
-const days = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday'] as const;
+const days = SCHOOL_WORKING_DAYS;
 const seedKey = 'weekday-school-timetable-2083-2084-v1';
 const upperTeacherOffsetBySubjectIndex = [3, 6, 9, 12, 15, 18, 1, 18];
 
@@ -38,12 +39,6 @@ const additionalTeachers = [
   { displayName: 'लक्ष्मण बस्नेत', username: 'laxman.basnet' },
   { displayName: 'इन्दिरा अधिकारी', username: 'indira.adhikari' },
   { displayName: 'प्रकाश तामाङ', username: 'prakash.tamang' },
-  { displayName: 'कुसुम न्यौपाने', username: 'kusum.neupane' },
-  { displayName: 'नवराज राई', username: 'navaraj.rai' },
-  { displayName: 'सरोज भट्टराई', username: 'saroj.bhattarai' },
-  { displayName: 'अनिल गुरुङ', username: 'anil.gurung' },
-  { displayName: 'मञ्जु श्रेष्ठ', username: 'manju.shrestha' },
-  { displayName: 'विकास अधिकारी', username: 'bikash.adhikari' },
 ] as const;
 
 type TeacherPlan = {
@@ -57,24 +52,10 @@ type TeacherPlan = {
 };
 
 function parseArguments() {
-  const args = process.argv.slice(2);
-  const mode = args.includes('--apply')
-    ? 'apply'
-    : args.includes('--dry-run')
-      ? 'dry-run'
-      : undefined;
-  const schoolId = args.find((argument) => !argument.startsWith('--'))?.trim();
-  if (
-    !mode ||
-    !schoolId ||
-    !Types.ObjectId.isValid(schoolId) ||
-    args.length !== 2
-  ) {
-    throw new Error(
-      'Usage: npm run seed:weekday-timetable -- --dry-run <school-id> | --apply <school-id>',
-    );
-  }
-  return { mode, schoolId: new Types.ObjectId(schoolId) };
+  return parseSchoolSeedArguments(
+    process.argv.slice(2),
+    'npm run seed:weekday-timetable --',
+  );
 }
 
 function nameParts(displayName: string) {
@@ -105,7 +86,6 @@ function subjectSuffix(code: unknown) {
 function orderedSuffixes(gradeIndex: number) {
   if (gradeIndex < 3) return lowerGradeSuffixes;
   if (gradeIndex < 6) return upperGradeSuffixes;
-  if (gradeIndex < 8) return upperGradeSuffixes;
   return seniorGradeSuffixes;
 }
 
@@ -120,9 +100,7 @@ async function seedWeekdayTimetable() {
   const mongoUri = process.env.MONGODB_URI;
   if (!mongoUri) throw new Error('MONGODB_URI is not configured.');
 
-  await mongoose.connect(mongoUri);
-  const db = mongoose.connection.db;
-  if (!db) throw new Error('Database connection was not established.');
+  const db = await connectSeedDatabase(mongoUri);
 
   const schools = db.collection('schools');
   const users = db.collection('users');
@@ -299,22 +277,21 @@ async function seedWeekdayTimetable() {
       usableTeacherProfiles[index],
     ]),
   );
-  const upperTeacherRoster = teacherRoster.filter(
-    (teacher) =>
-      !new Set(
-        [...lowerTeacherByClassId.values()].map((item) => item._id.toString()),
-      ).has(teacher._id.toString()),
+  const lowerTeacherIds = new Set(
+    [...lowerTeacherByClassId.values()].map((teacher) => teacher._id.toString()),
   );
-  if (upperTeacherRoster.length < upperClasses.length) {
+  const upperTeacherCandidates = teacherRoster.filter(
+    (teacher) => !lowerTeacherIds.has(teacher._id.toString()),
+  );
+  const upperTeacherTarget = upperClasses.length + 3;
+  if (upperTeacherCandidates.length < upperTeacherTarget) {
     throw new Error(
-      'There are not enough subject teachers to cover every upper-grade section.',
+      `The seven-period upper-grade schedule needs ${upperTeacherTarget} subject teachers (one per upper-grade section plus three specialists); found ${upperTeacherCandidates.length}.`,
     );
   }
-  if (upperTeacherRoster.length !== upperClasses.length + 3) {
-    throw new Error(
-      'The seven-period upper-grade schedule requires three subject teachers beyond the active upper-grade section count.',
-    );
-  }
+  // Older runs may have created more teacher profiles than the current roster needs.
+  // Keep those accounts intact, but use a deterministic, correctly sized teaching pool.
+  const upperTeacherRoster = upperTeacherCandidates.slice(0, upperTeacherTarget);
 
   const activeSubjects = await subjects
     .find({
@@ -405,22 +382,28 @@ async function seedWeekdayTimetable() {
       { projection: { classId: 1, subjectId: 1, teacherId: 1, isActive: 1 } },
     )
     .toArray();
-  const assignmentByKey = new Map(
-    existingAssignments.map((assignment) => [
-      `${assignment.classId.toString()}:${assignment.subjectId.toString()}`,
-      assignment,
+  const activeAssignmentsByKey = new Map(
+    [...teacherByAssignmentKey.keys()].map((key) => [
+      key,
+      existingAssignments.filter(
+        (assignment) =>
+          `${assignment.classId.toString()}:${assignment.subjectId.toString()}` === key
+          && assignment.isActive === true,
+      ),
     ]),
   );
   const assignmentChanges = [...teacherByAssignmentKey].filter(
     ([key, teacherId]) => {
-      const current = assignmentByKey.get(key);
+      const activeRows = activeAssignmentsByKey.get(key) ?? [];
       return (
-        !current ||
-        current.isActive !== true ||
-        current.teacherId?.toString() !== teacherId.toString()
+        activeRows.length !== 1
+        || activeRows[0]?.teacherId?.toString() !== teacherId.toString()
       );
     },
   );
+  const duplicateAssignmentKeys = [...activeAssignmentsByKey]
+    .filter(([, activeRows]) => activeRows.length > 1)
+    .map(([key]) => key);
 
   const expectedPeriodTimes = Array.from({ length: 7 }, (_, index) => ({
     periodNumber: index + 1,
@@ -457,7 +440,9 @@ async function seedWeekdayTimetable() {
 
   const existingTimetables = await timetables
     .find({
+      schoolId,
       academicYearId: academicYear._id,
+      classId: { $in: activeClasses.map((schoolClass) => schoolClass._id) },
       $or: [{ sessionType: 'regular' }, { sessionType: { $exists: false } }],
     })
     .toArray();
@@ -505,7 +490,7 @@ async function seedWeekdayTimetable() {
         let subjectIndex: number;
         if (gradeIndex < 6) {
           subjectIndex = (dayIndex + periodIndex) % orderedSubjects.length;
-        } else if (periodIndex === 5 && gradeIndex >= 8 && dayIndex === 0) {
+        } else if (periodIndex === 5 && gradeIndex >= 6 && dayIndex === 0) {
           subjectIndex = 7;
         } else {
           subjectIndex = periodIndex;
@@ -663,28 +648,57 @@ async function seedWeekdayTimetable() {
       );
     }
 
-    for (const [key, teacherId] of assignmentChanges) {
+    // Deactivate stale/duplicate class-subject allocations, then ensure exactly
+    // one active row for the planned teacher. Inactive history is preserved.
+    for (const [key, teacherId] of teacherByAssignmentKey) {
       const [classId, subjectId] = key.split(':');
+      const classObjectId = new Types.ObjectId(classId);
+      const subjectObjectId = new Types.ObjectId(subjectId);
+      const activeRows = activeAssignmentsByKey.get(key) ?? [];
+      const needsReconciliation = (
+        activeRows.length !== 1
+        || activeRows[0]?.teacherId?.toString() !== teacherId.toString()
+      );
+      const deactivated = needsReconciliation
+        ? await assignments.updateMany(
+          {
+            schoolId,
+            classId: classObjectId,
+            subjectId: subjectObjectId,
+            academicYearId: academicYear._id,
+            isActive: true,
+          },
+          { $set: { isActive: false, updatedAt: now } },
+        )
+        : { modifiedCount: 0 };
       const result = await assignments.updateOne(
         {
           schoolId,
-          classId: new Types.ObjectId(classId),
-          subjectId: new Types.ObjectId(subjectId),
+          classId: classObjectId,
+          subjectId: subjectObjectId,
           academicYearId: academicYear._id,
+          teacherId,
         },
         {
-          $set: { teacherId, isActive: true, updatedAt: now },
+          $set: { isActive: true, updatedAt: now },
           $setOnInsert: {
             schoolId,
-            classId: new Types.ObjectId(classId),
-            subjectId: new Types.ObjectId(subjectId),
+            classId: classObjectId,
+            subjectId: subjectObjectId,
             academicYearId: academicYear._id,
+            teacherId,
             createdAt: now,
           },
         },
         { upsert: true },
       );
-      if (result.modifiedCount || result.upsertedCount) updatedAssignments += 1;
+      if (
+        deactivated.modifiedCount
+        || result.modifiedCount
+        || result.upsertedCount
+      ) {
+        updatedAssignments += 1;
+      }
     }
 
     for (const schoolClass of activeClasses) {
@@ -758,6 +772,7 @@ async function seedWeekdayTimetable() {
   console.log(
     JSON.stringify({
       mode,
+      database: db.databaseName,
       school: school.name,
       schoolCode: school.code,
       academicYear: academicYear.name,
@@ -781,6 +796,7 @@ async function seedWeekdayTimetable() {
           ...teachingLoadByDay.values(),
         ),
         assignmentsToUpdate: assignmentChanges.length,
+        duplicateAssignmentKeys: duplicateAssignmentKeys.length,
         assignmentsUpdated: updatedAssignments,
         timetablesPublished: publishedTimetables,
         periodsCreated: periodCount,
