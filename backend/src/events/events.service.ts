@@ -444,13 +444,14 @@ export class EventsService {
         const group = groupById.get(String(event.groupIds[groupIndex]));
         if (!group) continue;
         const groupMembers = selected.filter((participant) => participant.groupNumber === groupIndex + 1);
-        group.applicants = groupMembers.map((participant, rank) => ({
+        const globalRankByParticipant = new Map(selected.map((participant, index) => [participant, index + 1]));
+        group.applicants = groupMembers.map((participant) => ({
           studentId: participant.studentId!,
           studentName: participant.name,
           className: `${participant.className || ''} ${participant.section || ''}`.trim() || undefined,
           appliedAt: new Date(),
           score: participant.selectionScore,
-          rank: rank + 1,
+          rank: globalRankByParticipant.get(participant),
           status: 'selected',
           isCaptain: false,
           isViceCaptain: false,
