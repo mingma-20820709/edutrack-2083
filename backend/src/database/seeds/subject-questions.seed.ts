@@ -150,7 +150,7 @@ const questionBank: Array<{ subject: string; questions: SeedQuestion[] }> = [
   { subject: 'Mathematics', questions: mathematicsQuestions },
   { subject: 'Nepali', questions: nepaliQuestions },
   { subject: 'English', questions: englishQuestions },
-  { subject: 'Science and Environment', questions: scienceQuestions },
+  { subject: 'Science and Technology', questions: scienceQuestions },
   { subject: 'Social Studies', questions: socialStudiesQuestions },
 ];
 
