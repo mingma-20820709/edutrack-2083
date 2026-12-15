@@ -369,6 +369,7 @@ async function seedAcademicSetup() {
   if (mode === 'dry-run') {
     console.log(JSON.stringify({
       mode,
+      database: db.databaseName,
       school: school.name,
       schoolCode: school.code,
       activeAdministrator,
