@@ -34,6 +34,7 @@ type Participant = {
   className?: string;
   section?: string;
   score: number;
+  selectionScore: number;
   selectionScoreRecorded?: boolean;
   status: string;
   groupNumber?: number;
@@ -936,15 +937,15 @@ export function EventsPage() {
                                     w={88}
                                     min={0}
                                     max={1000}
-                                    defaultValue={person.score}
+                                    defaultValue={person.selectionScore}
                                     onBlur={(blurEvent) => {
                                       const score = Number(blurEvent.currentTarget.value);
-                                      if (Number.isFinite(score) && (score !== person.score || !person.selectionScoreRecorded)) {
+                                      if (Number.isFinite(score) && (score !== person.selectionScore || !person.selectionScoreRecorded)) {
                                         void updateParticipantScore(event._id, person.originalIndex, score);
                                       }
                                     }}
                                   />
-                                ) : person.score}
+                                ) : person.selectionScore}
                               </Table.Td>
                               <Table.Td>
                                 <Badge
