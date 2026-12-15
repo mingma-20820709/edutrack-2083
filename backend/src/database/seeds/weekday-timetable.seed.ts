@@ -1,5 +1,6 @@
 import bcrypt from 'bcryptjs';
 import mongoose, { Types } from 'mongoose';
+import { connectSeedDatabase, SCHOOL_WORKING_DAYS } from './seed-config.js';
 
 const gradeNames = [
   'Nursery',
@@ -20,7 +21,7 @@ const gradeNames = [
 const lowerGradeSuffixes = ['NEP', 'ENG', 'MATH', 'ENV', 'ART', 'PE'];
 const upperGradeSuffixes = ['NEP', 'ENG', 'MATH', 'SCI', 'SOC', 'HPE', 'COMP'];
 const seniorGradeSuffixes = [...upperGradeSuffixes, 'OMATH'];
-const days = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday'] as const;
+const days = SCHOOL_WORKING_DAYS;
 const seedKey = 'weekday-school-timetable-2083-2084-v1';
 const upperTeacherOffsetBySubjectIndex = [3, 6, 9, 12, 15, 18, 1, 18];
 
@@ -41,9 +42,6 @@ const additionalTeachers = [
   { displayName: 'कुसुम न्यौपाने', username: 'kusum.neupane' },
   { displayName: 'नवराज राई', username: 'navaraj.rai' },
   { displayName: 'सरोज भट्टराई', username: 'saroj.bhattarai' },
-  { displayName: 'अनिल गुरुङ', username: 'anil.gurung' },
-  { displayName: 'मञ्जु श्रेष्ठ', username: 'manju.shrestha' },
-  { displayName: 'विकास अधिकारी', username: 'bikash.adhikari' },
 ] as const;
 
 type TeacherPlan = {
@@ -105,7 +103,6 @@ function subjectSuffix(code: unknown) {
 function orderedSuffixes(gradeIndex: number) {
   if (gradeIndex < 3) return lowerGradeSuffixes;
   if (gradeIndex < 6) return upperGradeSuffixes;
-  if (gradeIndex < 8) return upperGradeSuffixes;
   return seniorGradeSuffixes;
 }
 
@@ -120,9 +117,7 @@ async function seedWeekdayTimetable() {
   const mongoUri = process.env.MONGODB_URI;
   if (!mongoUri) throw new Error('MONGODB_URI is not configured.');
 
-  await mongoose.connect(mongoUri);
-  const db = mongoose.connection.db;
-  if (!db) throw new Error('Database connection was not established.');
+  const db = await connectSeedDatabase(mongoUri);
 
   const schools = db.collection('schools');
   const users = db.collection('users');
@@ -299,22 +294,21 @@ async function seedWeekdayTimetable() {
       usableTeacherProfiles[index],
     ]),
   );
-  const upperTeacherRoster = teacherRoster.filter(
-    (teacher) =>
-      !new Set(
-        [...lowerTeacherByClassId.values()].map((item) => item._id.toString()),
-      ).has(teacher._id.toString()),
+  const lowerTeacherIds = new Set(
+    [...lowerTeacherByClassId.values()].map((teacher) => teacher._id.toString()),
   );
-  if (upperTeacherRoster.length < upperClasses.length) {
+  const upperTeacherCandidates = teacherRoster.filter(
+    (teacher) => !lowerTeacherIds.has(teacher._id.toString()),
+  );
+  const upperTeacherTarget = upperClasses.length + 3;
+  if (upperTeacherCandidates.length < upperTeacherTarget) {
     throw new Error(
-      'There are not enough subject teachers to cover every upper-grade section.',
+      `The seven-period upper-grade schedule needs ${upperTeacherTarget} subject teachers (one per upper-grade section plus three specialists); found ${upperTeacherCandidates.length}.`,
     );
   }
-  if (upperTeacherRoster.length !== upperClasses.length + 3) {
-    throw new Error(
-      'The seven-period upper-grade schedule requires three subject teachers beyond the active upper-grade section count.',
-    );
-  }
+  // Older runs may have created more teacher profiles than the current roster needs.
+  // Keep those accounts intact, but use a deterministic, correctly sized teaching pool.
+  const upperTeacherRoster = upperTeacherCandidates.slice(0, upperTeacherTarget);
 
   const activeSubjects = await subjects
     .find({
@@ -505,7 +499,7 @@ async function seedWeekdayTimetable() {
         let subjectIndex: number;
         if (gradeIndex < 6) {
           subjectIndex = (dayIndex + periodIndex) % orderedSubjects.length;
-        } else if (periodIndex === 5 && gradeIndex >= 8 && dayIndex === 0) {
+        } else if (periodIndex === 5 && gradeIndex >= 6 && dayIndex === 0) {
           subjectIndex = 7;
         } else {
           subjectIndex = periodIndex;
