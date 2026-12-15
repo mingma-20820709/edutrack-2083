@@ -43,7 +43,7 @@ async function seedAdmin() {
 
     const existingAccounts = await withSchoolId(school._id.toString(), async () => {
       const [byEmail, byUsername] = await Promise.all([
-        userModel.findOne({ email }).select('+passwordHash').lean(),
+        userModel.findOne({ email }).lean(),
         userModel.findOne({ username }).select('+passwordHash').lean(),
       ]);
       if (byEmail && byUsername && byEmail._id.toString() !== byUsername._id.toString()) {
@@ -76,7 +76,7 @@ async function seedAdmin() {
       adminEmail: email,
       adminUsername: username,
       action: existing ? 'reuse-existing-active-admin' : 'create-admin',
-      administratorLinkNeedsUpdate: school.administratorId?.toString() !== existing?._id.toString(),
+      administratorLinkNeedsUpdate: school.administratorId?.toString() !== (existing ? existing._id.toString() : undefined),
       passwordWillBeChanged: false,
     };
     if (mode === 'dry-run') {
