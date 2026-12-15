@@ -1,6 +1,6 @@
 import bcrypt from 'bcryptjs';
 import mongoose, { Types } from 'mongoose';
-import { connectSeedDatabase, SCHOOL_WORKING_DAYS } from './seed-config.js';
+import { connectSeedDatabase, parseSchoolSeedArguments, SCHOOL_WORKING_DAYS } from './seed-config.js';
 
 const gradeNames = [
   'Nursery',
@@ -52,25 +52,11 @@ type TeacherPlan = {
 };
 
 function parseArguments() {
-  const args = process.argv.slice(2);
-  const mode = args.includes('--apply')
-    ? 'apply'
-    : args.includes('--dry-run')
-      ? 'dry-run'
-      : undefined;
-  const schoolId = args.find((argument) => !argument.startsWith('--'))?.trim();
-  if (
-    !mode ||
-    !schoolId ||
-    !Types.ObjectId.isValid(schoolId) ||
-    args.length !== 2
-  ) {
-    throw new Error(
-      'Usage: npm run seed:weekday-timetable -- --dry-run <school-id> | --apply <school-id>',
-    );
-  }
-  return { mode, schoolId: new Types.ObjectId(schoolId) };
-}
+  return parseSchoolSeedArguments(
+    process.argv.slice(2),
+    'npm run seed:weekday-timetable --',
+  );
+}}
 
 function nameParts(displayName: string) {
   const parts = displayName.trim().split(/\s+/);
