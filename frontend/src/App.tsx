@@ -15,6 +15,7 @@ import { QuizDashboardPage } from './pages/QuizDashboardPage';
 import { RegisterSchoolPage } from './pages/RegisterSchoolPage';
 import { ResetPasswordPage } from './pages/ResetPasswordPage';
 import { StudentsPage } from './pages/StudentsPage';
+import { MyClassStudentsPage } from './pages/MyClassStudentsPage';
 import { UsersPage } from './pages/UsersPage';
 import { FeesPage } from './pages/FeesPage';
 import { EnrollmentsPage } from './pages/EnrollmentsPage';
@@ -80,6 +81,9 @@ function AppRoutes() {
         <Route path="/my-profile" element={<UserProfilePage />} />
         <Route element={<AppLayout />}>
           <Route index element={<Navigate to={user ? getRoleHomePath(user.role) : '/login'} replace />} />
+          <Route element={<ProtectedRoute roles={['teacher']} />}>
+            <Route path="/my-class-students" element={<MyClassStudentsPage />} />
+          </Route>
           <Route element={<ProtectedRoute roles={['admin', 'teacher', 'principal', 'academic_head']} />}>
             <Route path="/dashboard" element={<DashboardPage />} />
             <Route path="/students" element={<StudentsPage />} />
