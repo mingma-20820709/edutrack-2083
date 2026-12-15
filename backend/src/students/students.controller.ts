@@ -25,6 +25,7 @@ import { QueryStudentsDto } from './dto/query-students.dto.js';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard.js';
 import { RolesGuard } from '../auth/guards/roles.guard.js';
 import { Roles } from '../auth/decorators/roles.decorator.js';
+import { CurrentUser } from '../auth/decorators/current-user.decorator.js';
 import { ACADEMIC_STAFF_ROLES, UserRole } from '../users/schemas/user.schema.js';
 
 @ApiTags('Students')
@@ -46,6 +47,17 @@ export class StudentsController {
   @ApiOperation({ summary: 'Create a student' })
   create(@Body() dto: CreateStudentDto) {
     return this.studentsService.create(dto);
+  }
+
+  // ----------------------------------
+  // CLASS TEACHER'S OWN CLASS SECTION
+  // ----------------------------------
+
+  @Get('my-class')
+  @Roles(UserRole.TEACHER)
+  @ApiOperation({ summary: 'Get only the active students in the authenticated class teacher section' })
+  findMyClassStudents(@CurrentUser('userId') userId: string) {
+    return this.studentsService.findMyClassStudents(userId);
   }
 
   // ----------------------------------
