@@ -371,11 +371,18 @@ async function seed() {
     for (const [parentUserId, relationship, primary] of [
       [fatherUserId, 'father', false], [motherUserId, 'mother', true],
     ] as const) {
-      parentLinkOperations.push({ updateOne: { filter: { schoolId, parentUserId, studentId }, update: { $setOnInsert: {
-        schoolId, parentUserId, studentId, relationship, isPrimaryContact: primary, canViewResults: true,
-        canViewAttendance: true, canReceiveNotifications: true,
-        remarks: 'Synthetic Nepali portal sample record', createdAt: now,
-      } }, $set: { isActive: true, updatedAt: now }, upsert: true } });
+      parentLinkOperations.push({ updateOne: {
+        filter: { schoolId, parentUserId, studentId },
+        update: {
+          $setOnInsert: {
+            schoolId, parentUserId, studentId, relationship, isPrimaryContact: primary, canViewResults: true,
+            canViewAttendance: true, canReceiveNotifications: true,
+            remarks: 'Synthetic Nepali portal sample record', createdAt: now,
+          },
+          $set: { isActive: true, updatedAt: now },
+        },
+        upsert: true,
+      } });
     }
     enrollmentOperations.push({ updateOne: { filter: { schoolId, studentId, academicYearId: year._id }, update: {
       $set: { classId: schoolClass._id, status: 'active', updatedAt: now },
