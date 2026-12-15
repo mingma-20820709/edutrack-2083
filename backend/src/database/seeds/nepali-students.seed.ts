@@ -365,7 +365,7 @@ async function seed() {
       guardianEmail: `${motherUsername}@${emailDomain}`, guardianPhone: `980000${String(1000 + index).slice(-4)}`,
       address: `${location}, Ward ${(index % 10) + 1}, Nepal`, permanentAddress: `${location}, Ward ${(index % 10) + 1}, Nepal`,
       temporaryAddress: `${location}, Ward ${(index % 10) + 1}, Nepal`, livesWith: 'Both parents',
-      bloodGroup: ['A+', 'B+', 'O+', 'AB+'][index % 4], status: 'active',
+      bloodGroup: ['A+', 'B+', 'O+', 'AB+'][index % 4],
       admissionDate: now, createdAt: now, updatedAt: now,
     } }, upsert: true } });
     for (const [parentUserId, relationship, primary] of [
