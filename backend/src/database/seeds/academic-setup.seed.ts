@@ -246,13 +246,18 @@ async function seedAcademicSetup() {
 
   const obsoleteClassIds = classesToDeactivate.map((schoolClass) => schoolClass._id);
   const obsoleteStudentCount = obsoleteClassIds.length
-    ? await students.countDocuments({ schoolId, currentClassId: { $in: obsoleteClassIds } })
+    ? await students.countDocuments({
+        schoolId,
+        currentClassId: { $in: obsoleteClassIds },
+        status: { $nin: ['inactive', 'transferred', 'graduated'] },
+      })
     : 0;
   const obsoleteEnrollmentCount = obsoleteClassIds.length
     ? await enrollments.countDocuments({
         schoolId,
         academicYearId: academicYear._id,
         classId: { $in: obsoleteClassIds },
+        status: 'active',
       })
     : 0;
 
