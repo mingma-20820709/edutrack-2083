@@ -449,7 +449,7 @@ async function seedDemoRoster() {
     academicYears: await academicYears.countDocuments({ schoolId, name: { $in: demoYearNames } }),
   };
 
-  console.log(JSON.stringify({ school: school.name, result: finalCounts }));
+  console.log(JSON.stringify({ database: db.databaseName, school: school.name, result: finalCounts }, null, 2));
 }
 
 seedDemoRoster()
