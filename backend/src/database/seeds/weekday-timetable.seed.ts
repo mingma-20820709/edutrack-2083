@@ -448,7 +448,9 @@ async function seedWeekdayTimetable() {
 
   const existingTimetables = await timetables
     .find({
+      schoolId,
       academicYearId: academicYear._id,
+      classId: { $in: activeClasses.map((schoolClass) => schoolClass._id) },
       $or: [{ sessionType: 'regular' }, { sessionType: { $exists: false } }],
     })
     .toArray();
