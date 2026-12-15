@@ -3,7 +3,32 @@ import type { AnyBulkWriteOperation } from 'mongodb';
 import mongoose, { Types } from 'mongoose';
 
 // Synthetic Nepali sample data for portal walkthroughs. These are not real people.
-const studentsPerSection = 30;
+const studentsPerSection = 20;
+const expectedSections = [
+  { className: 'Nursery', sections: ['Albert Einstein', 'Isaac Newton'] },
+  { className: 'LKG', sections: ['Nikola Tesla', 'Thomas Edison'] },
+  { className: 'UKG', sections: ['Charles Darwin', 'Marie Curie'] },
+  { className: 'Class 1', sections: ['Mahatma Gandhi', 'Nelson Mandela'] },
+  { className: 'Class 2', sections: ['Abraham Lincoln', 'Florence Nightingale'] },
+  { className: 'Class 3', sections: ['Gautama Buddha', 'Confucius'] },
+  { className: 'Class 4', sections: ['Mount Everest', 'Annapurna'] },
+  { className: 'Class 5', sections: ['Manaslu', 'Kanchenjunga'] },
+  { className: 'Class 6', sections: ['Kathmandu', 'Pokhara'] },
+  { className: 'Class 7', sections: ['Lumbini', 'Janakpur'] },
+  { className: 'Class 8', sections: ['Oxford', 'Cambridge'] },
+  { className: 'Class 9', sections: ['Alan Turing', 'Srinivasa Ramanujan'] },
+  { className: 'Class 10', sections: ['Galileo Galilei', 'Stephen Hawking'] },
+] as const;
+
+const expectedSectionKeys: string[] = [];
+const expectedSectionOrder = new Map<string, number>();
+for (const grade of expectedSections) {
+  for (const section of grade.sections) {
+    const key = grade.className + ':' + section;
+    expectedSectionOrder.set(key, expectedSectionKeys.length);
+    expectedSectionKeys.push(key);
+  }
+}
 const givenNames = [
   { first: 'Aarav', np: 'आरव', last: 'Shrestha', lastNp: 'श्रेष्ठ' },
   { first: 'Aayusha', np: 'आयुषा', last: 'Gurung', lastNp: 'गुरुङ' },
@@ -72,8 +97,37 @@ async function seed() {
   if (!school) throw new Error('Active school not found.');
   const year = await academicYears.findOne({ schoolId, isCurrent: true, status: 'active' });
   if (!year) throw new Error('No current active academic year found. Run academic setup first.');
-  const classList = await classes.find({ schoolId, academicYear: year.name, isActive: true }).sort({ className: 1, section: 1 }).toArray();
-  if (!classList.length) throw new Error(`No active classes found for ${year.name}.`);
+  const classList = await classes.find({
+    schoolId,
+    academicYear: year.name,
+    isActive: true,
+  }).toArray();
+  const actualSectionKeys = classList.map(
+    (schoolClass) => schoolClass.className + ':' + schoolClass.section,
+  );
+  const expectedSectionSet = new Set(expectedSectionKeys);
+  const actualSectionSet = new Set(actualSectionKeys);
+  const missingSections = expectedSectionKeys.filter((key) => !actualSectionSet.has(key));
+  const unexpectedSections = actualSectionKeys.filter((key) => !expectedSectionSet.has(key));
+  if (
+    classList.length !== expectedSectionKeys.length
+    || actualSectionSet.size !== actualSectionKeys.length
+    || missingSections.length > 0
+    || unexpectedSections.length > 0
+  ) {
+    throw new Error(
+      'Academic setup must contain exactly 26 active named sections before student seeding. '
+      + 'Missing: ' + (missingSections.join(', ') || 'none')
+      + '. Unexpected: ' + (unexpectedSections.join(', ') || 'none')
+      + '. Run the academic setup seed first and review its dry-run output.',
+    );
+  }
+  classList.sort((left, right) => {
+    const leftKey = left.className + ':' + left.section;
+    const rightKey = right.className + ':' + right.section;
+    return (expectedSectionOrder.get(leftKey) ?? Number.MAX_SAFE_INTEGER)
+      - (expectedSectionOrder.get(rightKey) ?? Number.MAX_SAFE_INTEGER);
+  });
   const administrator = await users.findOne({ schoolId, role: 'admin', isActive: true });
   if (!administrator) throw new Error('The school does not have an active administrator.');
 
@@ -81,7 +135,19 @@ async function seed() {
   const existingCount = await students.countDocuments({ schoolId, admissionNumber: /^NP-SAMPLE-2083-/ });
   if (existingCount > totalTarget) throw new Error(`Found ${existingCount} sample students, above the current target of ${totalTarget}; refusing changes.`);
   if (mode === 'dry-run') {
-    console.log(JSON.stringify({ mode, school: school.name, academicYear: year.name, sections: classList.length, studentsPerSection, targetStudents: totalTarget, existingStudents: existingCount, studentsToAdd: totalTarget - existingCount, studentAccountsToEnsure: totalTarget, parentAccountsToEnsure: totalTarget * 2 }));
+    console.log(JSON.stringify({
+      mode,
+      school: school.name,
+      academicYear: year.name,
+      sections: classList.length,
+      sectionNamesByGrade: expectedSections,
+      studentsPerSection,
+      targetStudents: totalTarget,
+      existingStudents: existingCount,
+      studentsToAdd: totalTarget - existingCount,
+      studentAccountsToEnsure: totalTarget,
+      parentAccountsToEnsure: totalTarget * 2,
+    }, null, 2));
     return;
   }
 
@@ -100,6 +166,8 @@ async function seed() {
     const mother = mothers[index % mothers.length];
     const location = locations[index % locations.length];
     const fullPerson = { ...person, last: surname.last, lastNp: surname.lastNp };
+    const fatherPhoneNumber = `980000${String(1000 + index * 2).slice(-4)}`;
+    const motherPhoneNumber = `980000${String(1001 + index * 2).slice(-4)}`;
     const fatherName = `${father.name} ${fullPerson.last}`;
     const motherName = `${mother.name} ${fullPerson.last}`;
     const fatherUsername = `np-parent-f-${suffix}`;
@@ -113,7 +181,19 @@ async function seed() {
       gender: index % 2 === 0 ? 'male' : 'female' };
   });
   const usernames = plans.flatMap((plan) => [plan.studentUsername, plan.fatherUsername, plan.motherUsername]);
-  const existingUsers = await users.find({ schoolId, username: { $in: usernames } }, { projection: { _id: 1, username: 1 } }).toArray();
+  const existingUsers = await users.find(
+    { schoolId, username: { $in: usernames } },
+    { projection: { _id: 1, username: 1, role: 1, isActive: 1 } },
+  ).toArray();
+  for (const user of existingUsers) {
+    const username = String(user.username);
+    const expectedRole = username.startsWith('np-student-') ? 'student' : 'parent';
+    if (user.role !== expectedRole || user.isActive === false) {
+      throw new Error(
+        'Refusing to reuse inactive or wrong-role sample account: ' + username + '.',
+      );
+    }
+  }
   const userIdByName = new Map(existingUsers.map((user) => [String(user.username), user._id]));
   const admissionNumbers = plans.map((plan) => plan.admissionNumber);
   const existingStudents = await students.find({ schoolId, admissionNumber: { $in: admissionNumbers } }, { projection: { _id: 1, admissionNumber: 1 } }).toArray();
@@ -139,20 +219,25 @@ async function seed() {
       userOperations.push({ updateOne: { filter: { schoolId, username }, update: { $setOnInsert: {
         _id: userId, schoolId, username, email: `${username}@${emailDomain}`, displayName, displayNameNepali,
         ...(role === 'parent' ? {
-          phoneNumber: `980000${String(1000 + index * 2 + accountIndex - 1).slice(-4)}`,
+          phoneNumber: accountIndex === 1 ? fatherPhoneNumber : motherPhoneNumber,
           occupation: ['Teacher', 'Small business owner', 'Agriculture', 'Health worker'][index % 4],
           employerName: ['Local school', 'Family business', 'Family farm', 'Community clinic'][index % 4],
           workplaceAddress: `${location}, Nepal`, permanentAddress: `${location}, Ward ${(index % 10) + 1}, Nepal`,
           temporaryAddress: `${location}, Ward ${(index % 10) + 1}, Nepal`,
           spouseName: accountIndex === 1 ? motherName : fatherName,
-          spousePhoneNumber: `980000${String(1001 + index * 2 + accountIndex - 2).slice(-4)}`,
+          spousePhoneNumber: accountIndex === 1 ? motherPhoneNumber : fatherPhoneNumber,
         } : {}),
         passwordHash, role, isActive: true, isEmailVerified: false, isPhoneVerified: false,
         mustChangePassword: true, createdAt: now, updatedAt: now,
       } }, upsert: true } });
     }
     studentOperations.push({ updateOne: { filter: { schoolId, admissionNumber }, update: {
-      $set: { currentClassId: schoolClass._id, rollNumber: (index % studentsPerSection) + 1, userId: studentUserId },
+      $set: {
+        currentClassId: schoolClass._id,
+        rollNumber: (index % studentsPerSection) + 1,
+        userId: studentUserId,
+        updatedAt: now,
+      },
       $setOnInsert: {
       _id: studentId, schoolId, admissionNumber, firstName: person.first, middleName: '', lastName: person.last,
       nameNepali: `${person.np} ${person.lastNp}`, gender,
@@ -191,7 +276,7 @@ async function seed() {
     { $group: { _id: '$currentClassId', count: { $sum: 1 } } },
   ]).toArray();
   if (verification.length !== classList.length || verification.some((section) => section.count !== studentsPerSection)) {
-    throw new Error('Post-seed verification failed: every active section must have exactly 30 sample students.');
+    throw new Error('Post-seed verification failed: every active section must have exactly 20 sample students.');
   }
   console.log(JSON.stringify({
     school: school.name,
@@ -201,6 +286,7 @@ async function seed() {
     accountRole: 'student / parent',
     loginPath: '/login',
     sections: classList.length,
+    sectionNamesByGrade: expectedSections,
     studentsPerSection,
     totalStudents: totalTarget,
     studentAccounts: totalTarget,
