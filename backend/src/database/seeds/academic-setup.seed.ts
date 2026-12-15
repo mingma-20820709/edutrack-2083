@@ -334,6 +334,7 @@ async function seedAcademicSetup() {
     }
   }
 
+  const inactiveSubjectPlans = subjectPlans.filter((subject) => !subject.isActive);
   const newAccounts = teacherPlans.filter((teacher) => teacher.isNewAccount);
   const newProfiles = teacherPlans.filter((teacher) => teacher.isNewProfile);
   const newClassCount = classPlans.filter((schoolClass) => schoolClass.isNew).length;
@@ -386,6 +387,10 @@ async function seedAcademicSetup() {
         studentsInSectionsToDeactivate: obsoleteStudentCount,
         enrollmentsInSectionsToDeactivate: obsoleteEnrollmentCount,
         subjects: newSubjectCount,
+        inactiveSubjects: inactiveSubjectPlans.map((subject) => ({
+          code: subject.code,
+          name: subject.name,
+        })),
         teacherAccounts: newAccounts.length,
         teacherProfiles: newProfiles.length,
         teacherAllocations: newTeacherAllocationCount,
@@ -404,6 +409,13 @@ async function seedAcademicSetup() {
   }
   if (!activeAdministrator) {
     throw new Error('The school needs an active administrator before academic setup can be applied.');
+  }
+  if (inactiveSubjectPlans.length) {
+    throw new Error(
+      'Expected curriculum subjects are inactive. Activate or review them before applying: '
+      + inactiveSubjectPlans.map((subject) => subject.code).join(', ')
+      + '. No database changes were made.',
+    );
   }
   const seedPassword = process.env.SEED_DEFAULT_PASSWORD;
   if (newAccounts.length && (!seedPassword || seedPassword.length < 12)) {
