@@ -382,12 +382,6 @@ async function seedWeekdayTimetable() {
       { projection: { classId: 1, subjectId: 1, teacherId: 1, isActive: 1 } },
     )
     .toArray();
-  const assignmentByKey = new Map(
-    existingAssignments.map((assignment) => [
-      `${assignment.classId.toString()}:${assignment.subjectId.toString()}`,
-      assignment,
-    ]),
-  );
   const assignmentChanges = [...teacherByAssignmentKey].filter(
     ([key, teacherId]) => {
       const matchingRows = existingAssignments.filter(
