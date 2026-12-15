@@ -749,6 +749,7 @@ async function seedWeekdayTimetable() {
   console.log(
     JSON.stringify({
       mode,
+      database: db.databaseName,
       school: school.name,
       schoolCode: school.code,
       academicYear: academicYear.name,
