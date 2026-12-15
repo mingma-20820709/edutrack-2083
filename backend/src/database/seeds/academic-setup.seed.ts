@@ -269,12 +269,19 @@ async function seedAcademicSetup() {
   for (let index = 0; index < teacherDefinitions.length; index += 1) {
     const definition = teacherDefinitions[index];
     const account = await users.findOne(
-      { schoolId, username: definition.username },
-      { projection: { _id: 1, role: 1, isActive: 1, displayName: 1 } },
+      { username: definition.username },
+      { projection: { _id: 1, schoolId: 1, role: 1, isActive: 1, displayName: 1 } },
     );
-    if (account && (account.role !== 'teacher' || !account.isActive)) {
+    if (
+      account
+      && (
+        account.schoolId?.toString() !== schoolId.toString()
+        || account.role !== 'teacher'
+        || !account.isActive
+      )
+    ) {
       throw new Error(
-        `Refusing to overwrite inactive or non-teacher account ${definition.username}.`,
+        `Refusing to reuse inactive, wrong-role, or other-school account ${definition.username}.`,
       );
     }
 
@@ -288,7 +295,6 @@ async function seedAcademicSetup() {
     }
     const employeeId = `EDU-T${String(index + 1).padStart(3, '0')}`;
     const employeeConflict = await teachers.findOne({
-      schoolId,
       employeeId,
       userId: { $ne: userId },
     });
