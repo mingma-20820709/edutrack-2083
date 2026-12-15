@@ -22,6 +22,7 @@ type EventRef = {
   participants?: Array<{ studentId?: string }>;
 };
 type MyClassResponse = { class: ClassRef | null; data: Student[]; total: number; message?: string };
+type HouseRecommendationRef = { studentId: string | { _id: string }; houseId: string | { _id: string }; status: 'pending' | 'reviewed' | 'approved' | 'rejected' };
 
 function idOf(value: string | { _id: string } | null | undefined) {
   return typeof value === 'string' ? value : value?._id || '';
@@ -39,6 +40,7 @@ export function MyClassStudentsPage() {
   const [students, setStudents] = useState<Student[]>([]);
   const [houses, setHouses] = useState<House[]>([]);
   const [events, setEvents] = useState<EventRef[]>([]);
+  const [houseRecommendations, setHouseRecommendations] = useState<HouseRecommendationRef[]>([]);
   const [houseChoices, setHouseChoices] = useState<Record<string, string | null>>({});
   const [eventChoices, setEventChoices] = useState<Record<string, string | null>>({});
   const [search, setSearch] = useState('');
@@ -48,15 +50,17 @@ export function MyClassStudentsPage() {
   const load = useCallback(async () => {
     setLoading(true);
     try {
-      const [classResult, houseResult, eventResult] = await Promise.all([
+      const [classResult, houseResult, eventResult, recommendationResult] = await Promise.all([
         api.get<MyClassResponse>('/students/my-class'),
         api.get<House[]>('/houses'),
         api.get<EventRef[]>('/events'),
+        api.get<HouseRecommendationRef[]>('/houses/recommendations'),
       ]);
       setClassInfo(classResult.data.class);
       setStudents(classResult.data.data || []);
       setHouses(houseResult.data.filter((house) => house.isActive !== false));
       setEvents(eventResult.data.filter((event) => !['completed', 'cancelled'].includes(event.status || '')));
+      setHouseRecommendations(recommendationResult.data);
     } catch (error) {
       notifications.show({ title: 'Could not load your class students', message: errorMessage(error), color: 'red' });
     } finally {
@@ -202,7 +206,10 @@ export function MyClassStudentsPage() {
                           {assignedHouse ? <Badge color={assignedHouse.color} variant="light">{assignedHouse.name}</Badge> : <Badge color="gray" variant="outline">Not assigned</Badge>}
                         </Table.Td>
                         <Table.Td>
-                          {assignedHouse ? <Text size="xs" c="dimmed">Already assigned</Text> : (
+                          {assignedHouse ? <Text size="xs" c="dimmed">Already assigned</Text> : houseRecommendations.some((recommendation) => {
+                            const recStudentId = idOf(recommendation.studentId);
+                            return recStudentId === student._id && ['pending', 'reviewed'].includes(recommendation.status);
+                          }) ? <Badge color="yellow" variant="light">Recommendation pending</Badge> : (
                             <Group gap="xs" wrap="nowrap">
                               <Select aria-label={`Choose house for ${student.firstName}`} placeholder="Select house" size="xs" w={145} value={houseChoices[student._id] || null} onChange={(value) => setHouseChoices((current) => ({ ...current, [student._id]: value }))} data={houses.map((house) => ({ value: house._id, label: house.name }))} />
                               <Button size="xs" variant="light" disabled={!houseChoices[student._id]} loading={busy} onClick={() => void recommendHouse(student)}>Recommend</Button>
