@@ -23,12 +23,15 @@ function parseMode() {
 
 async function seedAdmin() {
   const mode = parseMode();
+  const mongoUri = process.env.MONGODB_URI;
+  if (!mongoUri) throw new Error('MONGODB_URI is not configured.');
+  assertSeedDatabaseName(mongoUri);
+
   const app = await NestFactory.createApplicationContext(AppModule);
 
   try {
     const config = app.get(ConfigService);
-    const mongoUri = config.getOrThrow<string>('MONGODB_URI');
-    assertSeedDatabaseName(mongoUri);
+    assertSeedDatabaseName(config.getOrThrow<string>('MONGODB_URI'));
     const connection = app.get<Connection>(getConnectionToken());
     assertConnectedDatabaseName(connection.db?.databaseName);
 
