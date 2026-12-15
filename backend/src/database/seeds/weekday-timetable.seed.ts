@@ -390,13 +390,22 @@ async function seedWeekdayTimetable() {
   );
   const assignmentChanges = [...teacherByAssignmentKey].filter(
     ([key, teacherId]) => {
-      const current = assignmentByKey.get(key);
+      const matchingRows = existingAssignments.filter(
+        (assignment) =>
+          `${assignment.classId.toString()}:${assignment.subjectId.toString()}` === key,
+      );
       return (
-        !current ||
-        current.isActive !== true ||
-        current.teacherId?.toString() !== teacherId.toString()
+        matchingRows.length !== 1
+        || matchingRows[0]?.isActive !== true
+        || matchingRows[0]?.teacherId?.toString() !== teacherId.toString()
       );
     },
+  );
+  const duplicateAssignmentKeys = [...teacherByAssignmentKey.keys()].filter((key) =>
+    existingAssignments.filter(
+      (assignment) =>
+        `${assignment.classId.toString()}:${assignment.subjectId.toString()}` === key,
+    ).length > 1,
   );
 
   const expectedPeriodTimes = Array.from({ length: 7 }, (_, index) => ({
@@ -642,28 +651,51 @@ async function seedWeekdayTimetable() {
       );
     }
 
-    for (const [key, teacherId] of assignmentChanges) {
+    // Deactivate stale/duplicate class-subject allocations, then ensure exactly
+    // one active row for the planned teacher. Inactive history is preserved.
+    for (const [key, teacherId] of teacherByAssignmentKey) {
       const [classId, subjectId] = key.split(':');
+      const classObjectId = new Types.ObjectId(classId);
+      const subjectObjectId = new Types.ObjectId(subjectId);
+      const deactivated = await assignments.updateMany(
+        {
+          schoolId,
+          classId: classObjectId,
+          subjectId: subjectObjectId,
+          academicYearId: academicYear._id,
+          teacherId: { $ne: teacherId },
+          isActive: true,
+        },
+        { $set: { isActive: false, updatedAt: now } },
+      );
       const result = await assignments.updateOne(
         {
           schoolId,
-          classId: new Types.ObjectId(classId),
-          subjectId: new Types.ObjectId(subjectId),
+          classId: classObjectId,
+          subjectId: subjectObjectId,
           academicYearId: academicYear._id,
+          teacherId,
         },
         {
-          $set: { teacherId, isActive: true, updatedAt: now },
+          $set: { isActive: true, updatedAt: now },
           $setOnInsert: {
             schoolId,
-            classId: new Types.ObjectId(classId),
-            subjectId: new Types.ObjectId(subjectId),
+            classId: classObjectId,
+            subjectId: subjectObjectId,
             academicYearId: academicYear._id,
+            teacherId,
             createdAt: now,
           },
         },
         { upsert: true },
       );
-      if (result.modifiedCount || result.upsertedCount) updatedAssignments += 1;
+      if (
+        deactivated.modifiedCount
+        || result.modifiedCount
+        || result.upsertedCount
+      ) {
+        updatedAssignments += 1;
+      }
     }
 
     for (const schoolClass of activeClasses) {
@@ -761,6 +793,7 @@ async function seedWeekdayTimetable() {
           ...teachingLoadByDay.values(),
         ),
         assignmentsToUpdate: assignmentChanges.length,
+        duplicateAssignmentKeys: duplicateAssignmentKeys.length,
         assignmentsUpdated: updatedAssignments,
         timetablesPublished: publishedTimetables,
         periodsCreated: periodCount,
