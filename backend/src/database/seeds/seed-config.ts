@@ -75,7 +75,9 @@ export function databaseNameFromMongoUri(uri: string): string {
   if (parsed.protocol !== 'mongodb:' && parsed.protocol !== 'mongodb+srv:') {
     throw new Error('MONGODB_URI must use mongodb:// or mongodb+srv://.');
   }
-  const path = parsed.pathname.replace(/^\\/+/, '').split('/')[0];
+  const path = parsed.pathname.startsWith('/')
+    ? parsed.pathname.slice(1).split('/')[0]
+    : parsed.pathname.split('/')[0];
   return path ? decodeURIComponent(path) : 'test';
 }
 
