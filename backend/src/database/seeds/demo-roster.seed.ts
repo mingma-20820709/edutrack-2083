@@ -229,6 +229,46 @@ async function seedDemoRoster() {
     }
   }
 
+  const expectedDemoAdmissions = plans.map((plan) => plan.admissionNumber);
+  const existingDemoStudents = await students.find(
+    { admissionNumber: { $in: expectedDemoAdmissions } },
+    { projection: { schoolId: 1, admissionNumber: 1 } },
+  ).toArray();
+  const studentConflicts = existingDemoStudents.filter(
+    (student) => student.schoolId?.toString() !== schoolId.toString(),
+  );
+  if (studentConflicts.length) {
+    throw new Error(
+      'Demo admission numbers already belong to another school: '
+      + studentConflicts.map((item) => String(item.admissionNumber)).join(', '),
+    );
+  }
+
+  const expectedParentAccounts = plans.flatMap((plan) => {
+    const suffix = String(plan.sequence).padStart(3, '0');
+    return ['mother', 'father', 'neighbor'].map((role) => ({
+      username: `demo-roster-${suffix}-${role}`,
+      email: `demo-roster-${suffix}-${role}@example.invalid`,
+    }));
+  });
+  const existingParentAccounts = await users.find(
+    { username: { $in: expectedParentAccounts.map((item) => item.username) } },
+    { projection: { schoolId: 1, username: 1, email: 1, role: 1, isActive: 1 } },
+  ).toArray();
+  for (const account of existingParentAccounts) {
+    const expected = expectedParentAccounts.find((item) => item.username === account.username);
+    if (
+      account.schoolId?.toString() !== schoolId.toString()
+      || account.role !== 'parent'
+      || account.email !== expected?.email
+      || account.isActive !== false
+    ) {
+      throw new Error(
+        'Refusing to reuse a conflicting demo parent account: ' + String(account.username) + '.',
+      );
+    }
+  }
+
   const demoPasswordHash = await bcrypt.hash(seedPassword!, 12);
   const demoStudentIds: Types.ObjectId[] = [];
 
@@ -265,11 +305,8 @@ async function seedDemoRoster() {
           hobbies: `FICTIONAL DEMO · ${hobbies[(plan.sequence - 1) % hobbies.length]}`,
           physicalConditions: physicalNotes[(plan.sequence - 1) % physicalNotes.length],
           mentalHealthConditions: supportNotes[(plan.sequence - 1) % supportNotes.length],
-          currentClassId: currentClass._id,
-          status: currentRecord.grade === 5 && plan.yearRecords.length === 1 ? 'graduated' : 'active',
           admissionDate: demoYears[0].startDate,
           createdAt: now,
-          updatedAt: now,
         },
       },
       { upsert: true },
