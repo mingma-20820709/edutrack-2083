@@ -59,7 +59,7 @@ function readArgs() {
     process.argv.slice(2),
     'npm run seed:nepali-students --',
   );
-}}
+}
 
 async function seed() {
   const { mode, schoolId } = readArgs();
