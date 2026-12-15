@@ -209,8 +209,10 @@ async function main() {
   const summaryBySubject: Array<{
     subject: string;
     questionCountInBatch: number;
-    alreadyPresent: number;
-    toInsert: number;
+    quizAlreadyPresent: number;
+    quizToInsert: number;
+    curriculumAlreadyPresent: number;
+    curriculumToInsert: number;
     teacherUserId: string;
   }> = [];
 
