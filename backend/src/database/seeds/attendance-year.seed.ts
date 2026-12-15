@@ -13,7 +13,7 @@ function parseArguments() {
     process.argv.slice(2),
     'npm run seed:attendance-year --',
   );
-}}
+}
 
 function kathmanduDateKey(date = new Date()) {
   return new Intl.DateTimeFormat('en-CA', {
