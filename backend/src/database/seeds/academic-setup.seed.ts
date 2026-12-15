@@ -1,6 +1,6 @@
 import bcrypt from 'bcryptjs';
 import mongoose, { Types } from 'mongoose';
-import { connectSeedDatabase, GRADE_SECTIONS } from './seed-config.js';
+import { connectSeedDatabase, GRADE_SECTIONS, parseSchoolSeedArguments } from './seed-config.js';
 
 const grades = GRADE_SECTIONS;
 const teacherDefinitions = [
@@ -65,20 +65,11 @@ function subjectsForGrade(gradeIndex: number): SubjectDefinition[] {
 }
 
 function parseArguments() {
-  const args = process.argv.slice(2);
-  const mode = args.includes('--apply')
-    ? 'apply'
-    : args.includes('--dry-run')
-      ? 'dry-run'
-      : undefined;
-  const schoolId = args.find((argument) => !argument.startsWith('--'))?.trim();
-  if (!mode || !schoolId || !Types.ObjectId.isValid(schoolId) || args.length !== 2) {
-    throw new Error(
-      'Usage: npm run seed:academic-setup -- --dry-run <school-id> | --apply <school-id>',
-    );
-  }
-  return { mode, schoolId: new Types.ObjectId(schoolId) };
-}
+  return parseSchoolSeedArguments(
+    process.argv.slice(2),
+    'npm run seed:academic-setup --',
+  );
+}}
 
 function splitName(displayName: string) {
   const parts = displayName.trim().split(/\s+/);
