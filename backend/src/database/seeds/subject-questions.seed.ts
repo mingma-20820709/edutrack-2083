@@ -1,5 +1,5 @@
 import mongoose, { Types } from 'mongoose';
-import { connectSeedDatabase } from './seed-config.js';
+import { connectSeedDatabase, parseSchoolSeedArguments } from './seed-config.js';
 
 type SeedQuestion = {
   text: string;
@@ -155,19 +155,11 @@ const questionBank: Array<{ subject: string; questions: SeedQuestion[] }> = [
 ];
 
 function parseArgs() {
-  const args = process.argv.slice(2);
-  const mode = args[0];
-  const schoolId = args[1];
-  if (
-    !['--dry-run', '--apply'].includes(mode)
-    || !schoolId
-    || args.length !== 2
-    || !Types.ObjectId.isValid(schoolId)
-  ) {
-    throw new Error('Usage: npm run seed:subject-questions -- --dry-run|--apply <school-id>');
-  }
-  return { mode: mode === '--apply' ? 'apply' as const : 'dry-run' as const, schoolId: new Types.ObjectId(schoolId) };
-}
+  return parseSchoolSeedArguments(
+    process.argv.slice(2),
+    'npm run seed:subject-questions --',
+  );
+}}
 
 async function main() {
   const { mode, schoolId } = parseArgs();
