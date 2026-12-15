@@ -174,8 +174,21 @@ async function seed() {
     const motherUsername = `np-parent-m-${suffix}`;
     const studentUsername = `np-student-${suffix}`;
     const emailDomain = 'sample.edutrack.invalid';
-    return { index, suffix, person: fullPerson, father, mother, location, fatherName, motherName,
-      fatherUsername, motherUsername, studentUsername, emailDomain,
+    return {
+      index,
+      suffix,
+      person: fullPerson,
+      father,
+      mother,
+      location,
+      fatherName,
+      motherName,
+      fatherPhoneNumber,
+      motherPhoneNumber,
+      fatherUsername,
+      motherUsername,
+      studentUsername,
+      emailDomain,
       admissionNumber: `NP-SAMPLE-2083-${suffix}`,
       schoolClass: classList[Math.floor(index / studentsPerSection)],
       gender: index % 2 === 0 ? 'male' : 'female' };
@@ -204,8 +217,25 @@ async function seed() {
   const enrollmentOperations: AnyBulkWriteOperation[] = [];
 
   for (const plan of plans) {
-    const { index, person, father, mother, location, fatherName, motherName, fatherUsername,
-      motherUsername, studentUsername, emailDomain, admissionNumber, schoolClass, gender, suffix } = plan;
+    const {
+      index,
+      person,
+      father,
+      mother,
+      location,
+      fatherName,
+      motherName,
+      fatherPhoneNumber,
+      motherPhoneNumber,
+      fatherUsername,
+      motherUsername,
+      studentUsername,
+      emailDomain,
+      admissionNumber,
+      schoolClass,
+      gender,
+      suffix,
+    } = plan;
     const studentUserId = userIdByName.get(studentUsername) ?? new Types.ObjectId();
     const fatherUserId = userIdByName.get(fatherUsername) ?? new Types.ObjectId();
     const motherUserId = userIdByName.get(motherUsername) ?? new Types.ObjectId();
