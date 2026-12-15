@@ -132,66 +132,6 @@ async function seedDemoRoster() {
     return;
   }
 
-  const now = new Date();
-  await academicYears.updateMany(
-    { schoolId, name: { $in: demoYearNames }, isCurrent: true },
-    { $set: { isCurrent: false, updatedAt: now } },
-  );
-  for (const year of demoYears) {
-    await academicYears.updateOne(
-      { schoolId, name: year.name },
-      {
-        $set: { ...year, updatedAt: now },
-        $setOnInsert: { schoolId, createdAt: now },
-      },
-      { upsert: true },
-    );
-  }
-
-  const savedYears = await academicYears
-    .find({ schoolId, name: { $in: demoYearNames } })
-    .toArray();
-  const yearByName = new Map(savedYears.map((year) => [String(year.name), year]));
-  if (demoYears.some((year) => !yearByName.has(year.name))) {
-    throw new Error('Could not create both fictional academic years.');
-  }
-
-  const classByKey = new Map<string, { _id: Types.ObjectId }>();
-  for (let yearIndex = 0; yearIndex < demoYears.length; yearIndex += 1) {
-    const year = demoYears[yearIndex];
-    for (const grade of [3, 4, 5]) {
-      for (const section of ['A', 'B']) {
-        const key = `${year.name}:${grade}:${section}`;
-        const classId = new Types.ObjectId();
-        await classes.updateOne(
-          { schoolId, className: `Class ${grade}`, section, academicYear: year.name },
-          {
-            $set: {
-              isActive: yearIndex === 1,
-              description: 'FICTIONAL DEMO class for sample roster data',
-              updatedAt: now,
-            },
-            $setOnInsert: {
-              _id: classId,
-              schoolId,
-              className: `Class ${grade}`,
-              section,
-              academicYear: year.name,
-              createdAt: now,
-            },
-          },
-          { upsert: true },
-        );
-        const savedClass = await classes.findOne(
-          { schoolId, className: `Class ${grade}`, section, academicYear: year.name },
-          { projection: { _id: 1 } },
-        );
-        if (!savedClass) throw new Error('A fictional demo class could not be created.');
-        classByKey.set(key, { _id: savedClass._id });
-      }
-    }
-  }
-
   const plans: Array<{
     admissionNumber: string;
     sequence: number;
@@ -266,6 +206,66 @@ async function seedDemoRoster() {
       throw new Error(
         'Refusing to reuse a conflicting demo parent account: ' + String(account.username) + '.',
       );
+    }
+  }
+
+  const now = new Date();
+  await academicYears.updateMany(
+    { schoolId, name: { $in: demoYearNames }, isCurrent: true },
+    { $set: { isCurrent: false, updatedAt: now } },
+  );
+  for (const year of demoYears) {
+    await academicYears.updateOne(
+      { schoolId, name: year.name },
+      {
+        $set: { ...year, updatedAt: now },
+        $setOnInsert: { schoolId, createdAt: now },
+      },
+      { upsert: true },
+    );
+  }
+
+  const savedYears = await academicYears
+    .find({ schoolId, name: { $in: demoYearNames } })
+    .toArray();
+  const yearByName = new Map(savedYears.map((year) => [String(year.name), year]));
+  if (demoYears.some((year) => !yearByName.has(year.name))) {
+    throw new Error('Could not create both fictional academic years.');
+  }
+
+  const classByKey = new Map<string, { _id: Types.ObjectId }>();
+  for (let yearIndex = 0; yearIndex < demoYears.length; yearIndex += 1) {
+    const year = demoYears[yearIndex];
+    for (const grade of [3, 4, 5]) {
+      for (const section of ['A', 'B']) {
+        const key = `${year.name}:${grade}:${section}`;
+        const classId = new Types.ObjectId();
+        await classes.updateOne(
+          { schoolId, className: `Class ${grade}`, section, academicYear: year.name },
+          {
+            $set: {
+              isActive: yearIndex === 1,
+              description: 'FICTIONAL DEMO class for sample roster data',
+              updatedAt: now,
+            },
+            $setOnInsert: {
+              _id: classId,
+              schoolId,
+              className: `Class ${grade}`,
+              section,
+              academicYear: year.name,
+              createdAt: now,
+            },
+          },
+          { upsert: true },
+        );
+        const savedClass = await classes.findOne(
+          { schoolId, className: `Class ${grade}`, section, academicYear: year.name },
+          { projection: { _id: 1 } },
+        );
+        if (!savedClass) throw new Error('A fictional demo class could not be created.');
+        classByKey.set(key, { _id: savedClass._id });
+      }
     }
   }
 
