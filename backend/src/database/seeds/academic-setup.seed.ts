@@ -2,19 +2,19 @@ import bcrypt from 'bcryptjs';
 import mongoose, { Types } from 'mongoose';
 
 const grades = [
-  { className: 'Nursery', code: 'NUR', sections: ['A', 'B'] },
-  { className: 'LKG', code: 'LKG', sections: ['A', 'B', 'C'] },
-  { className: 'UKG', code: 'UKG', sections: ['A', 'B'] },
-  { className: 'Class 1', code: 'C01', sections: ['A', 'B', 'C'] },
-  { className: 'Class 2', code: 'C02', sections: ['A', 'B'] },
-  { className: 'Class 3', code: 'C03', sections: ['A', 'B', 'C'] },
-  { className: 'Class 4', code: 'C04', sections: ['A', 'B'] },
-  { className: 'Class 5', code: 'C05', sections: ['A', 'B', 'C'] },
-  { className: 'Class 6', code: 'C06', sections: ['A', 'B', 'C'] },
-  { className: 'Class 7', code: 'C07', sections: ['A', 'B'] },
-  { className: 'Class 8', code: 'C08', sections: ['A', 'B', 'C'] },
-  { className: 'Class 9', code: 'C09', sections: ['A', 'B'] },
-  { className: 'Class 10', code: 'C10', sections: ['A', 'B'] },
+  { className: 'Nursery', code: 'NUR', sections: ['Albert Einstein', 'Isaac Newton'] },
+  { className: 'LKG', code: 'LKG', sections: ['Nikola Tesla', 'Thomas Edison'] },
+  { className: 'UKG', code: 'UKG', sections: ['Charles Darwin', 'Marie Curie'] },
+  { className: 'Class 1', code: 'C01', sections: ['Mahatma Gandhi', 'Nelson Mandela'] },
+  { className: 'Class 2', code: 'C02', sections: ['Abraham Lincoln', 'Florence Nightingale'] },
+  { className: 'Class 3', code: 'C03', sections: ['Gautama Buddha', 'Confucius'] },
+  { className: 'Class 4', code: 'C04', sections: ['Mount Everest', 'Annapurna'] },
+  { className: 'Class 5', code: 'C05', sections: ['Manaslu', 'Kanchenjunga'] },
+  { className: 'Class 6', code: 'C06', sections: ['Kathmandu', 'Pokhara'] },
+  { className: 'Class 7', code: 'C07', sections: ['Lumbini', 'Janakpur'] },
+  { className: 'Class 8', code: 'C08', sections: ['Oxford', 'Cambridge'] },
+  { className: 'Class 9', code: 'C09', sections: ['Alan Turing', 'Srinivasa Ramanujan'] },
+  { className: 'Class 10', code: 'C10', sections: ['Galileo Galilei', 'Stephen Hawking'] },
 ] as const;
 
 const teacherDefinitions = [
@@ -120,6 +120,8 @@ async function seedAcademicSetup() {
   const subjects = db.collection('subjects');
   const teachers = db.collection('teachers');
   const assignments = db.collection('teacherassignments');
+  const students = db.collection('students');
+  const enrollments = db.collection('enrollments');
 
   const school = await schools.findOne(
     { _id: schoolId, isActive: true },
@@ -195,26 +197,84 @@ async function seedAcademicSetup() {
     schoolId,
     academicYear: academicYear.name,
   }).toArray();
-  const classByKey = new Map(
-    existingClasses.map((schoolClass) => [
-      `${schoolClass.className}:${schoolClass.section}`,
-      schoolClass,
-    ]),
-  );
-  const classPlans = grades.flatMap((grade) =>
-    grade.sections.map((section) => {
-      const key = `${grade.className}:${section}`;
-      const existing = classByKey.get(key);
-      return {
-        _id: existing?._id ?? new Types.ObjectId(),
+
+  const classPlans = [];
+  const classesToDeactivate: Array<{
+    _id: Types.ObjectId;
+    className: string;
+    section: string;
+    isActive: boolean;
+  }> = [];
+
+  // Reuse existing A/B class IDs for the new names so existing references remain valid.
+  // A third legacy section is retained in MongoDB but made inactive, never deleted.
+  for (const grade of grades) {
+    const gradeExisting = existingClasses.filter(
+      (schoolClass) => schoolClass.className === grade.className,
+    );
+    const usedExistingIds = new Set<string>();
+
+    for (let sectionIndex = 0; sectionIndex < grade.sections.length; sectionIndex += 1) {
+      const section = grade.sections[sectionIndex];
+      const exactMatches = gradeExisting.filter(
+        (schoolClass) => schoolClass.section === section,
+      );
+      if (exactMatches.length > 1) {
+        throw new Error('Duplicate class records found for ' + grade.className + ' / ' + section + '.');
+      }
+
+      let existing = exactMatches.find(
+        (schoolClass) => !usedExistingIds.has(String(schoolClass._id)),
+      );
+      if (!existing) {
+        const legacySection = String.fromCharCode(65 + sectionIndex);
+        const legacyMatches = gradeExisting.filter(
+          (schoolClass) => schoolClass.section === legacySection
+            && !usedExistingIds.has(String(schoolClass._id)),
+        );
+        if (legacyMatches.length > 1) {
+          throw new Error('Duplicate legacy class records found for ' + grade.className + ' / ' + legacySection + '.');
+        }
+        existing = legacyMatches[0];
+      }
+
+      if (existing) usedExistingIds.add(String(existing._id));
+      classPlans.push({
+        _id: existing ? existing._id as Types.ObjectId : new Types.ObjectId(),
         className: grade.className,
         section,
         academicYear: academicYear.name,
         isActive: existing?.isActive ?? true,
         isNew: !existing,
-      };
-    }),
-  );
+        previousSection: existing?.section,
+        isRenamed: Boolean(existing && existing.section !== section),
+      });
+    }
+
+    for (const existing of gradeExisting) {
+      if (!usedExistingIds.has(String(existing._id))) {
+        classesToDeactivate.push({
+          _id: existing._id as Types.ObjectId,
+          className: existing.className,
+          section: existing.section,
+          isActive: Boolean(existing.isActive),
+        });
+      }
+    }
+  }
+
+  const obsoleteClassIds = classesToDeactivate.map((schoolClass) => schoolClass._id);
+  const obsoleteStudentCount = obsoleteClassIds.length
+    ? await students.countDocuments({ schoolId, currentClassId: { $in: obsoleteClassIds } })
+    : 0;
+  const obsoleteEnrollmentCount = obsoleteClassIds.length
+    ? await enrollments.countDocuments({
+        schoolId,
+        academicYearId: academicYear._id,
+        classId: { $in: obsoleteClassIds },
+        status: 'active',
+      })
+    : 0;
 
   const teacherPlans = [];
   for (let index = 0; index < teacherDefinitions.length; index += 1) {
@@ -272,6 +332,7 @@ async function seedAcademicSetup() {
       }
       subjectPlans.push({
         _id: existing?._id ?? new Types.ObjectId(),
+        className: grade.className,
         code,
         name: definition.name,
         subjectType: definition.subjectType,
@@ -285,6 +346,8 @@ async function seedAcademicSetup() {
   const newAccounts = teacherPlans.filter((teacher) => teacher.isNewAccount);
   const newProfiles = teacherPlans.filter((teacher) => teacher.isNewProfile);
   const newClassCount = classPlans.filter((schoolClass) => schoolClass.isNew).length;
+  const renamedClassCount = classPlans.filter((schoolClass) => schoolClass.isRenamed).length;
+  const deactivatedClassCount = classesToDeactivate.filter((schoolClass) => schoolClass.isActive).length;
   const newSubjectCount = subjectPlans.filter((subject) => subject.isNew).length;
   const activeClasses = classPlans.filter((schoolClass) => schoolClass.isActive);
   const existingAssignmentRows = await assignments.find({
@@ -318,7 +381,12 @@ async function seedAcademicSetup() {
         academicYear: createAcademicYear,
         activateExistingAcademicYear,
         previousCurrentAcademicYear: previousCurrentAcademicYear?.name,
-        sections: newClassCount,
+        sections: activeClasses.length,
+        sectionsToCreate: newClassCount,
+        sectionsToRename: renamedClassCount,
+        sectionsToDeactivate: deactivatedClassCount,
+        studentsInSectionsToDeactivate: obsoleteStudentCount,
+        activeEnrollmentsInSectionsToDeactivate: obsoleteEnrollmentCount,
         subjects: newSubjectCount,
         teacherAccounts: newAccounts.length,
         teacherProfiles: newProfiles.length,
@@ -327,6 +395,13 @@ async function seedAcademicSetup() {
       },
     }));
     return;
+  }
+
+  if (obsoleteStudentCount > 0 || obsoleteEnrollmentCount > 0) {
+    throw new Error(
+      'Cannot retire legacy sections while they still contain students or active enrollments. ' +
+      'Move those records to the two retained sections first; no database changes were made.',
+    );
   }
 
   const now = new Date();
@@ -345,6 +420,20 @@ async function seedAcademicSetup() {
   if (createAcademicYear) {
     await academicYears.insertOne(academicYear);
   }
+  for (const schoolClass of classesToDeactivate) {
+    await classes.updateOne(
+      { schoolId, _id: schoolClass._id },
+      { $set: { isActive: false, updatedAt: now } },
+    );
+  }
+
+  for (const schoolClass of classPlans.filter((item) => item.isRenamed)) {
+    await classes.updateOne(
+      { schoolId, _id: schoolClass._id },
+      { $set: { section: schoolClass.section, updatedAt: now } },
+    );
+  }
+
   for (const schoolClass of classPlans.filter((item) => item.isNew)) {
     await classes.insertOne({
       _id: schoolClass._id,
@@ -408,14 +497,25 @@ async function seedAcademicSetup() {
         createdAt: now,
         updatedAt: now,
       });
-    } else if (subject.classIds.length) {
-      await subjects.updateOne(
-        { schoolId, _id: subject._id },
-        {
-          $addToSet: { classIds: { $each: subject.classIds } },
-          $set: { updatedAt: now },
-        },
-      );
+    } else {
+      const obsoleteIdsForGrade = classesToDeactivate
+        .filter((schoolClass) => schoolClass.className === subject.className)
+        .map((schoolClass) => schoolClass._id);
+      if (obsoleteIdsForGrade.length) {
+        await subjects.updateOne(
+          { schoolId, _id: subject._id },
+          { $pull: { classIds: { $in: obsoleteIdsForGrade } }, $set: { updatedAt: now } },
+        );
+      }
+      if (subject.classIds.length) {
+        await subjects.updateOne(
+          { schoolId, _id: subject._id },
+          {
+            $addToSet: { classIds: { $each: subject.classIds } },
+            $set: { updatedAt: now },
+          },
+        );
+      }
     }
   }
 
@@ -427,6 +527,13 @@ async function seedAcademicSetup() {
     );
     if (!profile) throw new Error(`Teacher profile was not created for ${teacher.username}.`);
     profileByUserId.set(teacher.userId.toString(), profile._id);
+  }
+
+  if (obsoleteClassIds.length) {
+    await assignments.updateMany(
+      { schoolId, academicYearId: academicYear._id, classId: { $in: obsoleteClassIds } },
+      { $set: { isActive: false, updatedAt: now } },
+    );
   }
 
   let insertedAllocations = 0;
@@ -490,7 +597,10 @@ async function seedAcademicSetup() {
     academicYear: academicYear.name,
     created: {
       academicYear: createAcademicYear,
-      sections: newClassCount,
+      sections: activeClasses.length,
+      sectionsCreated: newClassCount,
+      sectionsRenamed: renamedClassCount,
+      sectionsDeactivated: deactivatedClassCount,
       subjects: newSubjectCount,
       teacherAccounts: newAccounts.length,
       teacherProfiles: newProfiles.length,
