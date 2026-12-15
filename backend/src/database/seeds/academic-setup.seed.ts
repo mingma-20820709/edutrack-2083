@@ -1,22 +1,8 @@
 import bcrypt from 'bcryptjs';
 import mongoose, { Types } from 'mongoose';
+import { connectSeedDatabase, GRADE_SECTIONS } from './seed-config.js';
 
-const grades = [
-  { className: 'Nursery', code: 'NUR', sections: ['Albert Einstein', 'Isaac Newton'] },
-  { className: 'LKG', code: 'LKG', sections: ['Nikola Tesla', 'Thomas Edison'] },
-  { className: 'UKG', code: 'UKG', sections: ['Charles Darwin', 'Marie Curie'] },
-  { className: 'Class 1', code: 'C01', sections: ['Mahatma Gandhi', 'Nelson Mandela'] },
-  { className: 'Class 2', code: 'C02', sections: ['Abraham Lincoln', 'Florence Nightingale'] },
-  { className: 'Class 3', code: 'C03', sections: ['Gautama Buddha', 'Confucius'] },
-  { className: 'Class 4', code: 'C04', sections: ['Mount Everest', 'Annapurna'] },
-  { className: 'Class 5', code: 'C05', sections: ['Manaslu', 'Kanchenjunga'] },
-  { className: 'Class 6', code: 'C06', sections: ['Kathmandu', 'Pokhara'] },
-  { className: 'Class 7', code: 'C07', sections: ['Lumbini', 'Janakpur'] },
-  { className: 'Class 8', code: 'C08', sections: ['Oxford', 'Cambridge'] },
-  { className: 'Class 9', code: 'C09', sections: ['Alan Turing', 'Srinivasa Ramanujan'] },
-  { className: 'Class 10', code: 'C10', sections: ['Galileo Galilei', 'Stephen Hawking'] },
-] as const;
-
+const grades = GRADE_SECTIONS;
 const teacherDefinitions = [
   { displayName: 'बिमला अधिकारी', username: 'bimala.adhikari' },
   { displayName: 'सरिता श्रेष्ठ', username: 'sarita.shrestha' },
@@ -109,9 +95,7 @@ async function seedAcademicSetup() {
   const mongoUri = process.env.MONGODB_URI;
   if (!mongoUri) throw new Error('MONGODB_URI is not configured.');
 
-  await mongoose.connect(mongoUri);
-  const db = mongoose.connection.db;
-  if (!db) throw new Error('Database connection was not established.');
+  const db = await connectSeedDatabase(mongoUri);
 
   const schools = db.collection('schools');
   const users = db.collection('users');
@@ -197,6 +181,11 @@ async function seedAcademicSetup() {
     schoolId,
     academicYear: academicYear.name,
   }).toArray();
+  const expectedGradeNames = new Set(grades.map((grade) => grade.className));
+  const unexpectedActiveClasses = existingClasses.filter(
+    (schoolClass) => schoolClass.isActive !== false
+      && !expectedGradeNames.has(String(schoolClass.className)),
+  );
 
   const classPlans = [];
   const classesToDeactivate: Array<{
@@ -244,8 +233,9 @@ async function seedAcademicSetup() {
         className: grade.className,
         section,
         academicYear: academicYear.name,
-        isActive: existing?.isActive ?? true,
+        isActive: true,
         isNew: !existing,
+        wasInactive: Boolean(existing && existing.isActive === false),
         previousSection: existing?.section,
         isRenamed: Boolean(existing && existing.section !== section),
       });
@@ -272,7 +262,6 @@ async function seedAcademicSetup() {
         schoolId,
         academicYearId: academicYear._id,
         classId: { $in: obsoleteClassIds },
-        status: 'active',
       })
     : 0;
 
@@ -348,6 +337,7 @@ async function seedAcademicSetup() {
   const newClassCount = classPlans.filter((schoolClass) => schoolClass.isNew).length;
   const renamedClassCount = classPlans.filter((schoolClass) => schoolClass.isRenamed).length;
   const deactivatedClassCount = classesToDeactivate.filter((schoolClass) => schoolClass.isActive).length;
+  const reactivatedClassCount = classPlans.filter((schoolClass) => schoolClass.wasInactive).length;
   const newSubjectCount = subjectPlans.filter((subject) => subject.isNew).length;
   const activeClasses = classPlans.filter((schoolClass) => schoolClass.isActive);
   const existingAssignmentRows = await assignments.find({
@@ -385,8 +375,13 @@ async function seedAcademicSetup() {
         sectionsToCreate: newClassCount,
         sectionsToRename: renamedClassCount,
         sectionsToDeactivate: deactivatedClassCount,
+        sectionsToReactivate: reactivatedClassCount,
+        unexpectedActiveClasses: unexpectedActiveClasses.map((schoolClass) => ({
+          className: schoolClass.className,
+          section: schoolClass.section,
+        })),
         studentsInSectionsToDeactivate: obsoleteStudentCount,
-        activeEnrollmentsInSectionsToDeactivate: obsoleteEnrollmentCount,
+        enrollmentsInSectionsToDeactivate: obsoleteEnrollmentCount,
         subjects: newSubjectCount,
         teacherAccounts: newAccounts.length,
         teacherProfiles: newProfiles.length,
@@ -397,6 +392,20 @@ async function seedAcademicSetup() {
     return;
   }
 
+  if (unexpectedActiveClasses.length > 0) {
+    throw new Error(
+      'Unexpected active grade levels exist in this academic year: '
+      + unexpectedActiveClasses.map((item) => item.className + ' ' + item.section).join(', ')
+      + '. Resolve them before applying the 26-section roster; no database changes were made.',
+    );
+  }
+  if (!activeAdministrator) {
+    throw new Error('The school needs an active administrator before academic setup can be applied.');
+  }
+  const seedPassword = process.env.SEED_DEFAULT_PASSWORD;
+  if (newAccounts.length && (!seedPassword || seedPassword.length < 12)) {
+    throw new Error('Set SEED_DEFAULT_PASSWORD to a password of at least 12 characters before applying new teacher accounts; no database changes were made.');
+  }
   if (obsoleteStudentCount > 0 || obsoleteEnrollmentCount > 0) {
     throw new Error(
       'Cannot retire legacy sections while they still contain students or active enrollments. ' +
@@ -427,10 +436,10 @@ async function seedAcademicSetup() {
     );
   }
 
-  for (const schoolClass of classPlans.filter((item) => item.isRenamed)) {
+  for (const schoolClass of classPlans.filter((item) => item.isRenamed || item.wasInactive)) {
     await classes.updateOne(
       { schoolId, _id: schoolClass._id },
-      { $set: { section: schoolClass.section, updatedAt: now } },
+      { $set: { section: schoolClass.section, isActive: true, updatedAt: now } },
     );
   }
 
@@ -449,11 +458,7 @@ async function seedAcademicSetup() {
 
   const credentials: Array<{ username: string; password: string }> = [];
   for (const teacher of newAccounts) {
-    const seedPassword = process.env.SEED_DEFAULT_PASSWORD;
-    if (!seedPassword || seedPassword.length < 12) {
-      throw new Error('Set SEED_DEFAULT_PASSWORD to a password of at least 12 characters for local seed runs.');
-    }
-    const passwordHash = await bcrypt.hash(seedPassword, 12);
+    const passwordHash = await bcrypt.hash(seedPassword!, 12);
     await users.insertOne({
       _id: teacher.userId,
       schoolId,
@@ -601,6 +606,7 @@ async function seedAcademicSetup() {
       sectionsCreated: newClassCount,
       sectionsRenamed: renamedClassCount,
       sectionsDeactivated: deactivatedClassCount,
+      sectionsReactivated: reactivatedClassCount,
       subjects: newSubjectCount,
       teacherAccounts: newAccounts.length,
       teacherProfiles: newProfiles.length,
