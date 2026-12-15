@@ -382,25 +382,28 @@ async function seedWeekdayTimetable() {
       { projection: { classId: 1, subjectId: 1, teacherId: 1, isActive: 1 } },
     )
     .toArray();
+  const activeAssignmentsByKey = new Map(
+    [...teacherByAssignmentKey.keys()].map((key) => [
+      key,
+      existingAssignments.filter(
+        (assignment) =>
+          `${assignment.classId.toString()}:${assignment.subjectId.toString()}` === key
+          && assignment.isActive === true,
+      ),
+    ]),
+  );
   const assignmentChanges = [...teacherByAssignmentKey].filter(
     ([key, teacherId]) => {
-      const matchingRows = existingAssignments.filter(
-        (assignment) =>
-          `${assignment.classId.toString()}:${assignment.subjectId.toString()}` === key,
-      );
+      const activeRows = activeAssignmentsByKey.get(key) ?? [];
       return (
-        matchingRows.length !== 1
-        || matchingRows[0]?.isActive !== true
-        || matchingRows[0]?.teacherId?.toString() !== teacherId.toString()
+        activeRows.length !== 1
+        || activeRows[0]?.teacherId?.toString() !== teacherId.toString()
       );
     },
   );
-  const duplicateAssignmentKeys = [...teacherByAssignmentKey.keys()].filter((key) =>
-    existingAssignments.filter(
-      (assignment) =>
-        `${assignment.classId.toString()}:${assignment.subjectId.toString()}` === key,
-    ).length > 1,
-  );
+  const duplicateAssignmentKeys = [...activeAssignmentsByKey]
+    .filter(([, activeRows]) => activeRows.length > 1)
+    .map(([key]) => key);
 
   const expectedPeriodTimes = Array.from({ length: 7 }, (_, index) => ({
     periodNumber: index + 1,
@@ -651,17 +654,23 @@ async function seedWeekdayTimetable() {
       const [classId, subjectId] = key.split(':');
       const classObjectId = new Types.ObjectId(classId);
       const subjectObjectId = new Types.ObjectId(subjectId);
-      const deactivated = await assignments.updateMany(
-        {
-          schoolId,
-          classId: classObjectId,
-          subjectId: subjectObjectId,
-          academicYearId: academicYear._id,
-          teacherId: { $ne: teacherId },
-          isActive: true,
-        },
-        { $set: { isActive: false, updatedAt: now } },
+      const activeRows = activeAssignmentsByKey.get(key) ?? [];
+      const needsReconciliation = (
+        activeRows.length !== 1
+        || activeRows[0]?.teacherId?.toString() !== teacherId.toString()
       );
+      const deactivated = needsReconciliation
+        ? await assignments.updateMany(
+          {
+            schoolId,
+            classId: classObjectId,
+            subjectId: subjectObjectId,
+            academicYearId: academicYear._id,
+            isActive: true,
+          },
+          { $set: { isActive: false, updatedAt: now } },
+        )
+        : { modifiedCount: 0 };
       const result = await assignments.updateOne(
         {
           schoolId,
