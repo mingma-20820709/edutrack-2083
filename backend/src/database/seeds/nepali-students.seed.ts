@@ -366,7 +366,7 @@ async function seed() {
       address: `${location}, Ward ${(index % 10) + 1}, Nepal`, permanentAddress: `${location}, Ward ${(index % 10) + 1}, Nepal`,
       temporaryAddress: `${location}, Ward ${(index % 10) + 1}, Nepal`, livesWith: 'Both parents',
       bloodGroup: ['A+', 'B+', 'O+', 'AB+'][index % 4],
-      admissionDate: now, createdAt: now, updatedAt: now,
+      admissionDate: now, createdAt: now,
     } }, upsert: true } });
     for (const [parentUserId, relationship, primary] of [
       [fatherUserId, 'father', false], [motherUserId, 'mother', true],
@@ -389,7 +389,7 @@ async function seed() {
       $setOnInsert: {
       schoolId, studentId, academicYearId: year._id, enrollmentType: 'new',
       enrollmentDate: now, statusHistory: [],
-      remarks: 'Synthetic Nepali portal sample record', createdAt: now, updatedAt: now,
+      remarks: 'Synthetic Nepali portal sample record', createdAt: now,
     } }, upsert: true } });
   }
 
