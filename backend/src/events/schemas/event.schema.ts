@@ -148,11 +148,15 @@ export class EventParticipant {
   @Prop({ required: true, enum: ['student', 'house', 'group', 'teacher', 'school'] })
   type: string;
 
+  // Competition score is reserved for the live event; selection scores must
+  // never leak into competition standings.
   @Prop({ default: 0, min: 0 })
   score: number;
 
-  // Selection-round completion is tracked separately from the numeric score so
-  // an actual zero score is distinguishable from an unscored candidate.
+  @Prop({ default: 0, min: 0 })
+  selectionScore: number;
+
+  // An actual zero selection score is distinct from an unscored candidate.
   @Prop({ default: false })
   selectionScoreRecorded: boolean;
 
