@@ -1,7 +1,6 @@
 import mongoose, { Types } from 'mongoose';
 
 export const EXPECTED_DATABASE_NAME = 'edutrack-db';
-export const DEMO_DATABASE_NAME = 'edutrack-demo-db';
 
 export const SCHOOL_WORKING_DAYS = [
   'monday',
