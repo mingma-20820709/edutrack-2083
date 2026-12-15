@@ -16,9 +16,11 @@ export class SchoolClass {
     required: true,
     trim: true,
     // Keep legacy single-letter sections normalized while preserving titled names.
-    set: (value: string) => value.trim().length === 1
-      ? value.trim().toUpperCase()
-      : value.trim(),
+    set: (value: string) => typeof value !== 'string'
+      ? value
+      : value.trim().length === 1
+        ? value.trim().toUpperCase()
+        : value.trim(),
   })
   section: string;
 
