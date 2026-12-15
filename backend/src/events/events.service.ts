@@ -412,7 +412,7 @@ export class EventsService {
     }
     const candidates = event.participants
       .filter((participant) => participant.studentId && participant.status !== 'withdrawn')
-      .sort((a, b) => (b.score ?? 0) - (a.score ?? 0));
+      .sort((a, b) => (b.selectionScore ?? 0) - (a.selectionScore ?? 0));
     if (!candidates.length) throw new BadRequestException('Add candidates and record their selection-round scores first');
     if (candidates.some((participant) => !participant.selectionScoreRecorded)) {
       throw new BadRequestException('Record a selection-round score for every group candidate before automatic assignment');
@@ -449,7 +449,7 @@ export class EventsService {
           studentName: participant.name,
           className: `${participant.className || ''} ${participant.section || ''}`.trim() || undefined,
           appliedAt: new Date(),
-          score: participant.score,
+          score: participant.selectionScore,
           rank: rank + 1,
           status: 'selected',
           isCaptain: false,
@@ -497,7 +497,7 @@ export class EventsService {
     for (const houseId of eligibleHouseIds) {
       const candidates = event.participants
         .filter((participant) => String(participant.houseId || '') === houseId && participant.studentId && participant.status !== 'withdrawn')
-        .sort((a, b) => (b.score ?? 0) - (a.score ?? 0));
+        .sort((a, b) => (b.selectionScore ?? 0) - (a.selectionScore ?? 0));
       candidates.forEach((participant, index) => {
         participant.status = index < event.membersPerGroup ? 'selected' : 'registered';
         participant.groupNumber = undefined;
@@ -522,7 +522,7 @@ export class EventsService {
     if (!Number.isInteger(participantIndex) || participantIndex < 0 || participantIndex >= event.participants.length) {
       throw new NotFoundException('Participant not found');
     }
-    event.participants[participantIndex].score = dto.score;
+    event.participants[participantIndex].selectionScore = dto.score;
     event.participants[participantIndex].selectionScoreRecorded = true;
     return event.save();
   }
@@ -644,14 +644,14 @@ export class EventsService {
             studentName: participant.name,
             className: `${participant.className || ''} ${participant.section || ''}`.trim() || undefined,
             appliedAt: new Date(),
-            score: participant.score,
+            score: participant.selectionScore,
             status: 'selected',
             isCaptain: Boolean(participant.isCaptain),
             isViceCaptain: false,
           } as never);
         } else {
           applicant.status = participant.status === 'selected' ? 'selected' : 'waitlisted';
-          applicant.score = participant.score;
+          applicant.score = participant.selectionScore;
           applicant.isCaptain = Boolean(participant.isCaptain && participant.status === 'selected');
         }
         if (participant.isCaptain && participant.status === 'selected') {
