@@ -330,6 +330,27 @@ async create(dto: CreateStudentDto) {
 
 
 
+  // Class teachers receive only the active students in the section assigned to them.
+  async findMyClassStudents(userId: string) {
+    const schoolClass = await this.classModel
+      .findOne({ classTeacherId: new Types.ObjectId(userId), isActive: true })
+      .sort({ academicYear: -1, className: 1, section: 1 })
+      .lean();
+    if (!schoolClass) {
+      return { class: null, data: [], total: 0, message: 'No active class section is assigned to your account.' };
+    }
+
+    const students = await this.studentModel
+      .find({ currentClassId: schoolClass._id, status: StudentStatus.ACTIVE })
+      .select('admissionNumber firstName middleName lastName nameNepali gender rollNumber profileImage currentClassId houseId status')
+      .populate('houseId', 'name color')
+      .populate('currentClassId', 'className section academicYear')
+      .sort({ rollNumber: 1, firstName: 1, lastName: 1 })
+      .lean();
+
+    return { class: schoolClass, data: students, total: students.length };
+  }
+
   // ----------------------------------
   // GET ALL STUDENTS
   // ----------------------------------
