@@ -124,6 +124,19 @@ async function seed() {
     { schoolId, admissionNumber: /^NP-SAMPLE-2083-/ },
     { projection: { admissionNumber: 1 } },
   ).toArray();
+  const globalAdmissionMatches = await students.find(
+    { admissionNumber: { $in: expectedAdmissionNumbers } },
+    { projection: { schoolId: 1, admissionNumber: 1 } },
+  ).toArray();
+  const crossSchoolAdmissions = globalAdmissionMatches.filter(
+    (student) => student.schoolId?.toString() !== schoolId.toString(),
+  );
+  if (crossSchoolAdmissions.length) {
+    throw new Error(
+      'Sample admission numbers already belong to another school: '
+      + crossSchoolAdmissions.map((student) => String(student.admissionNumber)).join(', '),
+    );
+  }
 
   const expectedAccounts = Array.from({ length: totalTarget }, (_, index) => {
     const suffix = String(index + 1).padStart(3, '0');
@@ -141,6 +154,24 @@ async function seed() {
   const expectedRoleByUsername = new Map(
     expectedAccounts.map((account) => [account.username, account.role]),
   );
+  const expectedEmailSet = new Set(
+    expectedUsernames.map((username) => `${username}@sample.edutrack.invalid`),
+  );
+  const emailCollisions = await users.find(
+    { email: { $in: [...expectedEmailSet] } },
+    { projection: { schoolId: 1, username: 1, email: 1 } },
+  ).toArray();
+  for (const account of emailCollisions) {
+    if (
+      account.schoolId?.toString() !== schoolId.toString()
+      || !expectedEmailSet.has(String(account.email))
+      || !expectedUsernames.includes(String(account.username))
+    ) {
+      throw new Error(
+        'A generated sample email already belongs to another account: ' + String(account.email) + '.',
+      );
+    }
+  }
   for (const account of existingAccounts) {
     if (
       account.schoolId?.toString() !== schoolId.toString()
