@@ -1,7 +1,7 @@
 import bcrypt from 'bcryptjs';
 import type { AnyBulkWriteOperation } from 'mongodb';
 import mongoose, { Types } from 'mongoose';
-import { connectSeedDatabase, GRADE_SECTIONS } from './seed-config.js';
+import { connectSeedDatabase, GRADE_SECTIONS, parseSchoolSeedArguments } from './seed-config.js';
 
 // Synthetic Nepali sample data for portal walkthroughs. These are not real people.
 const studentsPerSection = 20;
@@ -55,14 +55,11 @@ const mothers = [
 const locations = ['Kathmandu', 'Lalitpur', 'Bhaktapur', 'Pokhara', 'Dhulikhel', 'Banepa'];
 
 function readArgs() {
-  const args = process.argv.slice(2);
-  const mode = args.includes('--apply') ? 'apply' : args.includes('--dry-run') ? 'dry-run' : undefined;
-  const schoolId = args.find((value) => !value.startsWith('--'));
-  if (!mode || !schoolId || !Types.ObjectId.isValid(schoolId) || args.length !== 2) {
-    throw new Error('Usage: npm run seed:nepali-students -- --dry-run|--apply <school-id>');
-  }
-  return { mode, schoolId: new Types.ObjectId(schoolId) };
-}
+  return parseSchoolSeedArguments(
+    process.argv.slice(2),
+    'npm run seed:nepali-students --',
+  );
+}}
 
 async function seed() {
   const { mode, schoolId } = readArgs();
