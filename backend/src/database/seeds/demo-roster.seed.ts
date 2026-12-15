@@ -1,6 +1,6 @@
 import bcrypt from 'bcryptjs';
 import mongoose, { Types } from 'mongoose';
-import { connectSeedDatabase } from './seed-config.js';
+import { connectSeedDatabase, parseSchoolSeedArguments } from './seed-config.js';
 
 const demoYears = [
   {
@@ -35,16 +35,10 @@ const supportNotes = [
 ];
 
 function parseArguments() {
-  const args = process.argv.slice(2);
-  const modes = args.filter((value) => value === '--apply' || value === '--dry-run');
-  const ids = args.filter((value) => value !== '--apply' && value !== '--dry-run');
-  if (modes.length !== 1 || ids.length !== 1 || !Types.ObjectId.isValid(ids[0])) {
-    throw new Error('Usage: npm run seed:demo-roster -- --dry-run|--apply <school-id>');
-  }
-  return {
-    mode: modes[0] === '--apply' ? 'apply' as const : 'dry-run' as const,
-    schoolId: new Types.ObjectId(ids[0]),
-  };
+  return parseSchoolSeedArguments(
+    process.argv.slice(2),
+    'npm run seed:demo-roster --',
+  );
 }
 
 function demoAddress(label: string, index: string) {
