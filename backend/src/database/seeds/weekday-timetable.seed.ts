@@ -39,9 +39,6 @@ const additionalTeachers = [
   { displayName: 'लक्ष्मण बस्नेत', username: 'laxman.basnet' },
   { displayName: 'इन्दिरा अधिकारी', username: 'indira.adhikari' },
   { displayName: 'प्रकाश तामाङ', username: 'prakash.tamang' },
-  { displayName: 'कुसुम न्यौपाने', username: 'kusum.neupane' },
-  { displayName: 'नवराज राई', username: 'navaraj.rai' },
-  { displayName: 'सरोज भट्टराई', username: 'saroj.bhattarai' },
 ] as const;
 
 type TeacherPlan = {
