@@ -116,22 +116,6 @@ async function seedDemoRoster() {
     );
   }
 
-  if (mode === 'dry-run') {
-    console.log(JSON.stringify({
-      mode,
-      database: db.databaseName,
-      school: school.name,
-      academicYears: 2,
-      sections: 12,
-      fictionalStudents: 120,
-      fictionalParentAccounts: 360,
-      familyLinks: 360,
-      enrollments: 180,
-      note: 'This seed refuses to coexist with real academic-year records.',
-    }, null, 2));
-    return;
-  }
-
   const plans: Array<{
     admissionNumber: string;
     sequence: number;
@@ -207,6 +191,22 @@ async function seedDemoRoster() {
         'Refusing to reuse a conflicting demo parent account: ' + String(account.username) + '.',
       );
     }
+  }
+
+  if (mode === 'dry-run') {
+    console.log(JSON.stringify({
+      mode,
+      database: db.databaseName,
+      school: school.name,
+      academicYears: 2,
+      sections: 12,
+      fictionalStudents: 120,
+      fictionalParentAccounts: 360,
+      familyLinks: 360,
+      enrollments: 180,
+      note: 'This seed refuses to coexist with real academic-year records.',
+    }, null, 2));
+    return;
   }
 
   const now = new Date();
