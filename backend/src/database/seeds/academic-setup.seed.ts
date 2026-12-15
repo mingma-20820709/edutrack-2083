@@ -69,7 +69,7 @@ function parseArguments() {
     process.argv.slice(2),
     'npm run seed:academic-setup --',
   );
-}}
+}
 
 function splitName(displayName: string) {
   const parts = displayName.trim().split(/\s+/);
