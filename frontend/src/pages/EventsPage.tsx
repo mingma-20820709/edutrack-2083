@@ -34,6 +34,7 @@ type Participant = {
   className?: string;
   section?: string;
   score: number;
+  selectionScoreRecorded?: boolean;
   status: string;
   groupNumber?: number;
   isCaptain?: boolean;
@@ -938,7 +939,7 @@ export function EventsPage() {
                                     defaultValue={person.score}
                                     onBlur={(blurEvent) => {
                                       const score = Number(blurEvent.currentTarget.value);
-                                      if (Number.isFinite(score) && score !== person.score) {
+                                      if (Number.isFinite(score) && (score !== person.score || !person.selectionScoreRecorded)) {
                                         void updateParticipantScore(event._id, person.originalIndex, score);
                                       }
                                     }}
