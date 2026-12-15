@@ -124,6 +124,35 @@ async function seed() {
     { schoolId, admissionNumber: /^NP-SAMPLE-2083-/ },
     { projection: { admissionNumber: 1 } },
   ).toArray();
+
+  const expectedAccounts = Array.from({ length: totalTarget }, (_, index) => {
+    const suffix = String(index + 1).padStart(3, '0');
+    return [
+      { username: `np-student-${suffix}`, role: 'student' },
+      { username: `np-parent-f-${suffix}`, role: 'parent' },
+      { username: `np-parent-m-${suffix}`, role: 'parent' },
+    ];
+  }).flat();
+  const expectedUsernames = expectedAccounts.map((account) => account.username);
+  const existingAccounts = await users.find(
+    { username: { $in: expectedUsernames } },
+    { projection: { schoolId: 1, username: 1, role: 1, isActive: 1 } },
+  ).toArray();
+  const expectedRoleByUsername = new Map(
+    expectedAccounts.map((account) => [account.username, account.role]),
+  );
+  for (const account of existingAccounts) {
+    if (
+      account.schoolId?.toString() !== schoolId.toString()
+      || account.role !== expectedRoleByUsername.get(String(account.username))
+      || account.isActive === false
+    ) {
+      throw new Error(
+        'Sample login already exists with a different school, role, or inactive status: '
+        + String(account.username) + '.',
+      );
+    }
+  }
   const expectedAdmissions = new Set(expectedAdmissionNumbers);
   const unexpectedSampleAdmissions = existingSampleAdmissions
     .map((student) => String(student.admissionNumber))
@@ -215,9 +244,18 @@ async function seed() {
   const userIdByName = new Map(existingUsers.map((user) => [String(user.username), user._id]));
   const admissionNumbers = plans.map((plan) => plan.admissionNumber);
   const existingStudents = await students.find(
-    { schoolId, admissionNumber: { $in: admissionNumbers } },
-    { projection: { _id: 1, admissionNumber: 1, userId: 1 } },
+    { admissionNumber: { $in: admissionNumbers } },
+    { projection: { _id: 1, admissionNumber: 1, schoolId: 1, userId: 1 } },
   ).toArray();
+  const crossSchoolStudents = existingStudents.filter(
+    (student) => student.schoolId?.toString() !== schoolId.toString(),
+  );
+  if (crossSchoolStudents.length) {
+    throw new Error(
+      'Sample admission numbers already belong to another school: '
+      + crossSchoolStudents.map((item) => String(item.admissionNumber)).join(', '),
+    );
+  }
   const studentIdByAdmission = new Map(existingStudents.map((student) => [String(student.admissionNumber), student._id]));
   const existingStudentUserByAdmission = new Map(
     existingStudents.map((student) => [String(student.admissionNumber), student.userId?.toString()]),
