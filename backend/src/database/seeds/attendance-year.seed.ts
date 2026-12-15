@@ -1,6 +1,7 @@
 import mongoose, { Types } from 'mongoose';
 import {
   connectSeedDatabase,
+  parseSchoolSeedArguments,
   SCHOOL_WORKING_DAYS,
   WEEKDAY_ORDER,
 } from './seed-config.js';
@@ -8,17 +9,11 @@ import {
 type AttendanceStatus = 'present' | 'absent' | 'late' | 'leave';
 
 function parseArguments() {
-  const args = process.argv.slice(2);
-  const modes = args.filter((value) => value === '--apply' || value === '--dry-run');
-  const ids = args.filter((value) => value !== '--apply' && value !== '--dry-run');
-  if (modes.length !== 1 || ids.length !== 1 || !Types.ObjectId.isValid(ids[0])) {
-    throw new Error('Usage: npm run seed:attendance-year -- --dry-run|--apply <school-id>');
-  }
-  return {
-    mode: modes[0] === '--apply' ? 'apply' as const : 'dry-run' as const,
-    schoolId: new Types.ObjectId(ids[0]),
-  };
-}
+  return parseSchoolSeedArguments(
+    process.argv.slice(2),
+    'npm run seed:attendance-year --',
+  );
+}}
 
 function kathmanduDateKey(date = new Date()) {
   return new Intl.DateTimeFormat('en-CA', {
