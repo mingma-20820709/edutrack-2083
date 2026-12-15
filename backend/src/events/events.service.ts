@@ -414,6 +414,9 @@ export class EventsService {
       .filter((participant) => participant.studentId && participant.status !== 'withdrawn')
       .sort((a, b) => (b.score ?? 0) - (a.score ?? 0));
     if (!candidates.length) throw new BadRequestException('Add candidates and record their selection-round scores first');
+    if (candidates.some((participant) => !participant.selectionScoreRecorded)) {
+      throw new BadRequestException('Record a selection-round score for every group candidate before automatic assignment');
+    }
     const activeGroupCount = event.groupIds?.length || event.groupCount;
     const capacity = activeGroupCount * event.membersPerGroup;
     const selected = candidates.slice(0, capacity);
@@ -481,6 +484,15 @@ export class EventsService {
       eligibleHouseIds = (event.houseIds || []).map((houseId) => String(houseId));
     }
     if (!eligibleHouseIds.length) throw new BadRequestException('No houses are configured for this event');
+    const houseCandidates = event.participants.filter(
+      (participant) => eligibleHouseIds.includes(String(participant.houseId || ''))
+        && participant.studentId
+        && participant.status !== 'withdrawn',
+    );
+    if (!houseCandidates.length) throw new BadRequestException('No recommended candidates are available for house selection');
+    if (houseCandidates.some((participant) => !participant.selectionScoreRecorded)) {
+      throw new BadRequestException('Record a selection-round score for every eligible house candidate before final selection');
+    }
 
     for (const houseId of eligibleHouseIds) {
       const candidates = event.participants
@@ -511,6 +523,7 @@ export class EventsService {
       throw new NotFoundException('Participant not found');
     }
     event.participants[participantIndex].score = dto.score;
+    event.participants[participantIndex].selectionScoreRecorded = true;
     return event.save();
   }
 
