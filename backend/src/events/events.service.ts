@@ -57,14 +57,14 @@ export class EventsService {
     ) {
       throw new ForbiddenException('ECA and quiz coordinators/organizers can create class-wise, level-wise, category-wise or whole-school events, not period/subject-teacher events');
     }
-    if (role === UserRole.TEACHER && (dto.type !== 'classroom' || scope !== 'period')) {
+    if (role === UserRole.TEACHER && scope !== 'period') {
       throw new ForbiddenException('Teachers can create competitions only for their assigned timetable periods');
     }
     if (participationMode === 'house' && dto.groupCount > 4) {
       throw new BadRequestException('A house event can include at most the four school houses');
     }
-    if (role === UserRole.TEACHER && dto.type === 'classroom' && !dto.timetableSlot) {
-      throw new BadRequestException('Choose an assigned timetable period for a classroom quiz');
+    if (role === UserRole.TEACHER && !dto.timetableSlot) {
+      throw new BadRequestException('Choose an assigned timetable period for your subject quiz');
     }
     if (role === UserRole.TEACHER && dto.timetableSlot) {
       const { schedules } = await this.academicManagement.findMyTimetables(userId, role);
@@ -342,8 +342,8 @@ export class EventsService {
           }
         } else if (event.scope === 'period') {
           const slot = event.timetableSlot;
-          if (event.type !== 'classroom' || !slot) {
-            throw new ForbiddenException('Teachers can recommend students only for their assigned classroom period');
+          if (!slot) {
+            throw new ForbiddenException('Teachers can recommend students only for their assigned timetable period');
           }
           if (String(student.currentClassId) !== String(slot.classId)) {
             throw new ForbiddenException('You can recommend only students from the class-section assigned to this period');
