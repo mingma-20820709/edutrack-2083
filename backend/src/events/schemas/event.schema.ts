@@ -151,6 +151,11 @@ export class EventParticipant {
   @Prop({ default: 0, min: 0 })
   score: number;
 
+  // Selection-round completion is tracked separately from the numeric score so
+  // an actual zero score is distinguishable from an unscored candidate.
+  @Prop({ default: false })
+  selectionScoreRecorded: boolean;
+
   @Prop({ default: 'registered', enum: ['registered', 'selected', 'withdrawn'] })
   status: string;
 
