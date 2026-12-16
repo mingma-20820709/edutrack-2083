@@ -5,6 +5,7 @@ import {
   IsArray,
   IsBoolean,
   IsEnum,
+  IsIn,
   IsMongoId,
   IsNotEmpty,
   IsNumber,
@@ -44,7 +45,7 @@ export class QuestionOptionDto {
 }
 
 export class QuestionMediaDto {
-  @IsEnum(['image', 'diagram'])
+  @IsIn(['image', 'diagram'])
   type: 'image' | 'diagram';
 
   @IsString()
