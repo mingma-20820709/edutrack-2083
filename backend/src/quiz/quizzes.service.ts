@@ -158,6 +158,27 @@ export class QuizzesService {
       }
     }
 
+    const eventGroups = linkedEvent?.participationMode === 'group'
+      ? Array.from(new Set(
+          linkedEvent.participants
+            .filter((participant) => participant.status === 'selected' && participant.studentId && participant.groupNumber)
+            .map((participant) => participant.groupNumber as number),
+        )).sort((a, b) => a - b).map((groupNumber) => {
+          const members = linkedEvent.participants.filter(
+            (participant) => participant.status === 'selected'
+              && participant.studentId
+              && participant.groupNumber === groupNumber,
+          );
+          const captain = members.find((participant) => participant.isCaptain) ?? members[0];
+          return {
+            groupNumber,
+            name: `Group ${groupNumber}`,
+            studentIds: members.map((participant) => new Types.ObjectId(String(participant.studentId))),
+            captainStudentId: captain?.studentId ? new Types.ObjectId(String(captain.studentId)) : undefined,
+          };
+        })
+      : [];
+
     const status = dto.scheduledAt ? 'scheduled' : 'draft';
     const canRunSchoolCompetition = role === UserRole.ECA_COORDINATOR || role === UserRole.QUIZ_CLUB_COACH
       || role === UserRole.QUIZ_COORDINATOR || role === UserRole.QUIZ_ORGANIZER;
@@ -199,6 +220,7 @@ export class QuizzesService {
       roundName: dto.roundName?.trim() || linkedRound?.name,
       houseIds: (dto.houseIds?.length ? dto.houseIds : linkedEvent?.houseIds?.map((id) => String(id)) ?? []).map((id) => new Types.ObjectId(id)),
       groupIds: (dto.groupIds?.length ? dto.groupIds : linkedEvent?.groupIds?.map((id) => String(id)) ?? []).map((id) => new Types.ObjectId(id)),
+      eventGroups,
       candidateStudentIds: selectedStudents.map((student) => student._id),
       organizerIds,
       durationMinutes: dto.durationMinutes ?? 20,
@@ -490,7 +512,7 @@ export class QuizzesService {
       registeredCount = await this.attemptModel.countDocuments({ quizId: quiz._id });
     }
     const configuredTeams = quiz.participationMode === 'house' ? quiz.houseIds.length
-      : quiz.participationMode === 'group' ? quiz.groupIds.length : 0;
+      : quiz.participationMode === 'group' ? (quiz.eventGroups?.length || quiz.groupIds.length) : 0;
     if (registeredCount === 0 && configuredTeams === 0) {
       throw new BadRequestException('Add at least one student, house, or group before starting the quiz');
     }
@@ -524,6 +546,27 @@ export class QuizzesService {
             participantType: 'house',
             houseId: house._id,
             participantName: house.name,
+            status: 'in_progress',
+            maxScore: quiz.totalMarks,
+            startedAt: now,
+          });
+        }
+      }
+    } else if (quiz.participationMode === 'group' && quiz.eventGroups?.length) {
+      const captainIds = quiz.eventGroups.map((group) => group.captainStudentId).filter(Boolean);
+      const captains = captainIds.length
+        ? await this.studentModel.find({ _id: { $in: captainIds } }).select('_id userId').lean()
+        : [];
+      const captainUsers = new Map(captains.map((student) => [String(student._id), student.userId]));
+      for (const group of quiz.eventGroups) {
+        const exists = await this.attemptModel.findOne({ quizId: quiz._id, eventGroupNumber: group.groupNumber }).lean();
+        if (!exists) {
+          await this.attemptModel.create({
+            quizId: quiz._id,
+            participantType: 'group',
+            eventGroupNumber: group.groupNumber,
+            userId: group.captainStudentId ? captainUsers.get(String(group.captainStudentId)) : undefined,
+            participantName: group.name,
             status: 'in_progress',
             maxScore: quiz.totalMarks,
             startedAt: now,
