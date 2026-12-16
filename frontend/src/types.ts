@@ -157,8 +157,6 @@ export interface QuestionOption {
 export interface QuestionRevision {
   version: number;
   text: string;
-  textNepali?: string;
-  source?: 'academic_bank' | 'independent_gk';
   type: QuestionType;
   options?: QuestionOption[];
   correctAnswer: string;
@@ -236,6 +234,8 @@ export interface QuizQuestionSnapshot {
   negativeMarks: number;
   timeLimitSeconds?: number;
   text: string;
+  textNepali?: string;
+  source?: 'academic_bank' | 'independent_gk';
   type: QuestionType;
   options?: QuestionOption[];
   correctAnswer?: string;
