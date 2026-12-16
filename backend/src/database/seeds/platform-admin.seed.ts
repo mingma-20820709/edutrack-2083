@@ -16,11 +16,22 @@ async function seedPlatformAdmin() {
     const school = await schoolModel.findOne({ code: 'EDUTRACK', isActive: true }).lean();
     if (!school) throw new Error('Active system school with code EDUTRACK was not found.');
 
-    const email = config.getOrThrow<string>('PLATFORM_ADMIN_EMAIL').trim().toLowerCase();
-    const username = config.getOrThrow<string>('PLATFORM_ADMIN_USERNAME').trim().toLowerCase();
-    const password = config.getOrThrow<string>('PLATFORM_ADMIN_PASSWORD');
-    if (!email || !username || password.length < 12) {
-      throw new Error('Set PLATFORM_ADMIN_EMAIL, PLATFORM_ADMIN_USERNAME and a PLATFORM_ADMIN_PASSWORD of at least 12 characters.');
+    const emailValue = config.get<string>('PLATFORM_ADMIN_EMAIL') ?? '';
+    const usernameValue = config.get<string>('PLATFORM_ADMIN_USERNAME') ?? '';
+    const passwordValue = config.get<string>('PLATFORM_ADMIN_PASSWORD') ?? '';
+    const email = emailValue.trim().toLowerCase();
+    const username = usernameValue.trim().toLowerCase();
+    const password = passwordValue.trim();
+
+    const missingSettings: string[] = [];
+    if (!email) missingSettings.push('PLATFORM_ADMIN_EMAIL');
+    if (!username) missingSettings.push('PLATFORM_ADMIN_USERNAME');
+    if (!password) missingSettings.push('PLATFORM_ADMIN_PASSWORD');
+    if (password.length > 0 && password.length < 12) {
+      throw new Error('PLATFORM_ADMIN_PASSWORD must contain at least 12 non-whitespace characters.');
+    }
+    if (missingSettings.length > 0) {
+      throw new Error(`Missing or empty environment setting(s): ${missingSettings.join(', ')}. Check backend/.env and ensure the names are spelled exactly.`);
     }
 
     await withSchoolId(school._id.toString(), async () => {
