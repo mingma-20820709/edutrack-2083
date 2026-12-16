@@ -824,6 +824,33 @@ export class QuizzesService {
         }
       }
 
+      if (quiz.participationMode === 'group' && quiz.eventGroups?.length) {
+        const eventGroup = quiz.eventGroups.find((group) =>
+          group.studentIds.some((studentId) => String(studentId) === String(student._id)),
+        );
+        if (!eventGroup) {
+          throw new ForbiddenException('You are not a selected member of a group competing in this quiz');
+        }
+        if (eventGroup.captainStudentId && String(eventGroup.captainStudentId) !== String(student._id)) {
+          throw new ForbiddenException('Only your group captain can join and submit answers for the group quiz');
+        }
+        const groupAttempt = await this.attemptModel.findOne({
+          quizId: quiz._id,
+          eventGroupNumber: eventGroup.groupNumber,
+        });
+        if (groupAttempt) return groupAttempt;
+        return this.attemptModel.create({
+          quizId: quiz._id,
+          participantType: 'group',
+          eventGroupNumber: eventGroup.groupNumber,
+          userId: new Types.ObjectId(userId),
+          participantName: eventGroup.name,
+          status: quiz.status === 'draft' ? 'registered' : 'in_progress',
+          maxScore: quiz.totalMarks,
+          startedAt: new Date(),
+        });
+      }
+
       const existing = await this.attemptModel.findOne({ quizId: quiz._id, studentId: student._id });
       if (existing) return existing;
 
