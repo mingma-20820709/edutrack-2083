@@ -24,60 +24,67 @@ export class GkService {
     @InjectModel(GkQuestion.name) private readonly questionModel: Model<GkQuestion>,
   ) {}
 
-  async ensureDefaultCategories(schoolId: string) {
-    const school = new Types.ObjectId(schoolId);
+  private assertPlatformAdmin(role: UserRole) {
+    if (role !== UserRole.PLATFORM_ADMIN) {
+      throw new ForbiddenException('Only the EduTrack platform owner can manage the global GK bank');
+    }
+  }
+
+  async ensureDefaultCategories() {
     for (let i = 0; i < DEFAULT_CATEGORIES.length; i++) {
       const item = DEFAULT_CATEGORIES[i];
       const parent = await this.categoryModel.findOneAndUpdate(
-        { schoolId: school, slug: item.slug },
-        { $setOnInsert: { schoolId: school, name: item.name, slug: item.slug, isSystem: true, isActive: true, sortOrder: i } },
+        { scope: 'global', slug: item.slug },
+        { $setOnInsert: { scope: 'global', name: item.name, slug: item.slug, isSystem: true, isActive: true, sortOrder: i } },
         { upsert: true, new: true, setDefaultsOnInsert: true },
       );
-      if (!parent) throw new BadRequestException('Could not initialize GK category');
+      if (!parent) throw new BadRequestException('Could not initialize global GK category');
       for (let j = 0; j < item.children.length; j++) {
         const name = item.children[j];
         const slug = `${item.slug}-${name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
         await this.categoryModel.updateOne(
-          { schoolId: school, slug },
-          { $setOnInsert: { schoolId: school, name, slug, parentId: parent._id, isSystem: true, isActive: true, sortOrder: j } },
+          { scope: 'global', slug },
+          { $setOnInsert: { scope: 'global', name, slug, parentId: parent._id, isSystem: true, isActive: true, sortOrder: j } },
           { upsert: true, setDefaultsOnInsert: true },
         );
       }
     }
   }
 
-  async categories(schoolId: string) {
-    await this.ensureDefaultCategories(schoolId);
-    return this.categoryModel.find({ schoolId: new Types.ObjectId(schoolId), isActive: true }).sort({ parentId: 1, sortOrder: 1, name: 1 }).lean();
+  async categories() {
+    await this.ensureDefaultCategories();
+    return this.categoryModel.find({ scope: 'global', isActive: true })
+      .sort({ parentId: 1, sortOrder: 1, name: 1 }).lean();
   }
 
-  async create(dto: CreateGkQuestionDto, userId: string, schoolId: string, role: UserRole) {
-    await this.assertCategory(dto.categoryId, dto.subcategoryId, schoolId);
-    if (role === UserRole.TEACHER && dto.status === 'approved') {
-      throw new ForbiddenException('Teachers cannot publish GK questions directly');
-    }
+  async create(dto: CreateGkQuestionDto, userId: string) {
+    await this.assertCategory(dto.categoryId, dto.subcategoryId);
     const options = dto.options ?? [];
-    if (['mcq', 'multiple_choice', 'true_false'].includes(dto.type) && (!options.length || !options.some((option) => option.isCorrect))) {
+    if (['mcq', 'multiple_choice', 'true_false'].includes(dto.type) &&
+        (!options.length || !options.some((option) => option.isCorrect))) {
       throw new BadRequestException('Choice questions need options and at least one correct option');
     }
     return new this.questionModel({
       ...dto,
-      schoolId: new Types.ObjectId(schoolId),
+      scope: 'global',
       categoryId: new Types.ObjectId(dto.categoryId),
       subcategoryId: dto.subcategoryId ? new Types.ObjectId(dto.subcategoryId) : undefined,
       createdBy: new Types.ObjectId(userId),
-      status: role === UserRole.TEACHER ? 'pending' : (dto.status ?? 'draft'),
+      status: dto.status ?? 'approved',
     }).save();
   }
 
-  async findAll(schoolId: string, query: QueryGkQuestionsDto) {
-    const filter: Record<string, unknown> = { schoolId: new Types.ObjectId(schoolId) };
+  async findAll(query: QueryGkQuestionsDto, role: UserRole) {
+    const filter: Record<string, unknown> = { scope: 'global' };
+    // School users can consume approved global questions only. Draft, pending,
+    // rejected and review metadata remain visible only to platform administrators.
+    if (role !== UserRole.PLATFORM_ADMIN) filter.status = 'approved';
+    else if (query.status) filter.status = query.status;
     if (query.categoryId) filter.categoryId = new Types.ObjectId(query.categoryId);
     if (query.subcategoryId) filter.subcategoryId = new Types.ObjectId(query.subcategoryId);
     if (query.difficulty) filter.difficulty = query.difficulty;
     if (query.language) filter.language = query.language;
     if (query.type) filter.type = query.type;
-    if (query.status) filter.status = query.status;
     if (query.search?.trim()) {
       const escaped = query.search.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
       filter.$or = [{ text: { $regex: escaped, $options: 'i' } }, { textNepali: { $regex: escaped, $options: 'i' } }];
@@ -86,54 +93,64 @@ export class GkService {
     const limit = Math.min(Math.max(query.limit || 20, 1), 100);
     const skip = (page - 1) * limit;
     const [data, total] = await Promise.all([
-      this.questionModel.find(filter).sort({ createdAt: -1, _id: -1 }).skip(skip).limit(limit).populate('categoryId', 'name nameNepali slug').populate('subcategoryId', 'name nameNepali slug').populate('createdBy', 'displayName username').lean(),
+      this.questionModel.find(filter).sort({ createdAt: -1, _id: -1 }).skip(skip).limit(limit)
+        .populate('categoryId', 'name nameNepali slug')
+        .populate('subcategoryId', 'name nameNepali slug')
+        .populate('createdBy', 'displayName username').lean(),
       this.questionModel.countDocuments(filter),
     ]);
     return { data, pagination: { total, page, limit, totalPages: Math.ceil(total / limit), hasNextPage: skip + data.length < total, hasPreviousPage: page > 1 } };
   }
 
-  async update(id: string, dto: UpdateGkQuestionDto, userId: string, schoolId: string, role: UserRole) {
-    const question = await this.getQuestion(id, schoolId);
-    if (role !== UserRole.ADMIN && String(question.createdBy) !== userId) throw new ForbiddenException('You can edit only GK questions you created');
+  async update(id: string, dto: UpdateGkQuestionDto) {
+    const question = await this.getQuestion(id);
     const categoryId = dto.categoryId ?? String(question.categoryId);
-    const subcategoryId = dto.subcategoryId !== undefined ? dto.subcategoryId : (question.subcategoryId ? String(question.subcategoryId) : undefined);
-    await this.assertCategory(categoryId, subcategoryId, schoolId);
+    const subcategoryId = dto.subcategoryId !== undefined
+      ? dto.subcategoryId
+      : (question.subcategoryId ? String(question.subcategoryId) : undefined);
+    await this.assertCategory(categoryId, subcategoryId);
     Object.assign(question, dto);
     question.categoryId = new Types.ObjectId(categoryId);
     question.subcategoryId = subcategoryId ? new Types.ObjectId(subcategoryId) : undefined;
-    if (role === UserRole.TEACHER && dto.status === 'approved') throw new ForbiddenException('Teachers cannot publish GK questions directly');
+    if (['mcq', 'multiple_choice', 'true_false'].includes(question.type) &&
+        (!question.options?.length || !question.options.some((option) => option.isCorrect))) {
+      throw new BadRequestException('Choice questions need options and at least one correct option');
+    }
     return question.save();
   }
 
-  async review(id: string, dto: ReviewGkQuestionDto, reviewerId: string, schoolId: string) {
-    const question = await this.getQuestion(id, schoolId);
+  async review(id: string, dto: ReviewGkQuestionDto, reviewerId: string) {
+    const question = await this.getQuestion(id);
     question.status = dto.status;
     question.reviewedBy = new Types.ObjectId(reviewerId);
     question.reviewedAt = new Date();
     return question.save();
   }
 
-  async remove(id: string, schoolId: string, userId: string, role: UserRole) {
-    const question = await this.getQuestion(id, schoolId);
-    if (role !== UserRole.ADMIN && String(question.createdBy) !== userId) throw new ForbiddenException('You can delete only GK questions you created');
+  async remove(id: string) {
+    const question = await this.getQuestion(id);
     return question.deleteOne();
   }
 
-  private async getQuestion(id: string, schoolId: string) {
+  private async getQuestion(id: string) {
     if (!isValidObjectId(id)) throw new BadRequestException('Invalid GK question ID');
-    const question = await this.questionModel.findOne({ _id: new Types.ObjectId(id), schoolId: new Types.ObjectId(schoolId) });
-    if (!question) throw new NotFoundException('GK question not found');
+    const question = await this.questionModel.findOne({ _id: new Types.ObjectId(id), scope: 'global' });
+    if (!question) throw new NotFoundException('Global GK question not found');
     return question;
   }
 
-  private async assertCategory(categoryId: string, subcategoryId: string | undefined, schoolId: string) {
+  private async assertCategory(categoryId: string, subcategoryId?: string) {
     if (!isValidObjectId(categoryId)) throw new BadRequestException('Invalid GK category');
-    const parent = await this.categoryModel.findOne({ _id: new Types.ObjectId(categoryId), schoolId: new Types.ObjectId(schoolId), isActive: true });
-    if (!parent || parent.parentId) throw new BadRequestException('Select an active top-level GK category');
+    const parent = await this.categoryModel.findOne({
+      _id: new Types.ObjectId(categoryId), scope: 'global', isActive: true,
+    });
+    if (!parent || parent.parentId) throw new BadRequestException('Select an active top-level global GK category');
     if (subcategoryId) {
       if (!isValidObjectId(subcategoryId)) throw new BadRequestException('Invalid GK subcategory');
-      const child = await this.categoryModel.findOne({ _id: new Types.ObjectId(subcategoryId), schoolId: new Types.ObjectId(schoolId), parentId: parent._id, isActive: true });
-      if (!child) throw new BadRequestException('Subcategory does not belong to the selected GK category');
+      const child = await this.categoryModel.findOne({
+        _id: new Types.ObjectId(subcategoryId), scope: 'global', parentId: parent._id, isActive: true,
+      });
+      if (!child) throw new BadRequestException('Subcategory does not belong to the selected global GK category');
     }
   }
 }
