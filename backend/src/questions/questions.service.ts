@@ -161,6 +161,7 @@ export class QuestionsService {
         ? question.subjectId.toString()
         : String((question.subjectId as { _id: Types.ObjectId })._id),
       question.classIds.map((item) => item.toString()),
+      true,
     );
     return question;
   }
@@ -171,7 +172,7 @@ export class QuestionsService {
       .select('+answerKey +explanation +markingRubric');
     if (!question) throw new NotFoundException('Question not found');
 
-    await this.assertTeacherAccess(actor, question.subjectId.toString(), question.classIds.map((item) => item.toString()));
+    await this.assertTeacherAccess(actor, question.subjectId.toString(), question.classIds.map((item) => item.toString()), true);
 
     const subjectId = dto.subjectId ?? question.subjectId.toString();
     const topicId = dto.topicId ?? question.topicId.toString();
