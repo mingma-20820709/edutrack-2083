@@ -10,6 +10,7 @@ import { QuizEvent, QuizEventSchema } from '../events/schemas/event.schema.js';
 import { Question, QuestionSchema } from './schemas/question.schema.js';
 import { Quiz, QuizSchema } from './schemas/quiz.schema.js';
 import { QuizAttempt, QuizAttemptSchema } from './schemas/quiz-attempt.schema.js';
+import { GkQuestion, GkQuestionSchema } from '../gk/schemas/gk-question.schema.js';
 import { QuizController } from './quiz.controller.js';
 import { QuizService } from './quiz.service.js';
 import { QuizzesController } from './quizzes.controller.js';
@@ -21,6 +22,7 @@ import { QuizzesService } from './quizzes.service.js';
       { name: Question.name, schema: QuestionSchema },
       { name: Quiz.name, schema: QuizSchema },
       { name: QuizAttempt.name, schema: QuizAttemptSchema },
+      { name: GkQuestion.name, schema: GkQuestionSchema },
       { name: Student.name, schema: StudentSchema },
       { name: ParentStudent.name, schema: ParentStudentSchema },
       { name: SchoolClass.name, schema: SchoolClassSchema },
