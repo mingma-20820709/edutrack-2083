@@ -78,7 +78,7 @@ export class QuizQuestionItem {
   questionId: Types.ObjectId;
 
   @Prop({ type: String, enum: QUIZ_QUESTION_SOURCES, default: 'academic_bank' })
-  source: QuizQuestionSource;
+  source?: QuizQuestionSource;
 
   @Prop({ trim: true })
   textNepali?: string;
