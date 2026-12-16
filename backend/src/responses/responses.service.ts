@@ -57,6 +57,7 @@ export class ResponsesService {
 
     return assignments.map((assignment) => {
       const response = responseMap.get(assignment._id.toString());
+      const expired = this.isSubmissionExpired(assignment);
       const latestAttempt = response?.attempts?.[response.attempts.length - 1];
       return {
         ...assignment,
@@ -66,7 +67,7 @@ export class ResponsesService {
           lastSubmittedAt: response.lastSubmittedAt,
           isLate: latestAttempt?.isLate ?? false,
         } : {
-          status: assignment.status === AssignmentStatus.CLOSED ? 'missing' : 'pending',
+          status: expired ? 'missing' : 'pending',
           attemptCount: 0,
           lastSubmittedAt: null,
           isLate: false,
@@ -189,7 +190,7 @@ export class ResponsesService {
       const response = responseMap.get(student._id.toString());
       const latest = response?.attempts?.[response.attempts.length - 1];
       const evaluated = Boolean(latest?.evaluationId);
-      const missing = !response && assignment.status === AssignmentStatus.CLOSED;
+      const missing = !response && this.isSubmissionExpired(assignment);
       return {
         student,
         responseId: response?._id ?? null,
@@ -225,7 +226,7 @@ export class ResponsesService {
       return Boolean(latest?.evaluationId);
     }).length;
     const late = responses.filter((item) => item.attempts?.[item.attempts.length - 1]?.isLate).length;
-    const missing = assignment.status === AssignmentStatus.CLOSED ? Math.max(0, assigned - submitted) : 0;
+    const missing = this.isSubmissionExpired(assignment) ? Math.max(0, assigned - submitted) : 0;
     const pending = Math.max(0, assigned - submitted - missing);
     return {
       assignmentId: assignment._id,
@@ -307,6 +308,15 @@ export class ResponsesService {
       throw new ForbiddenException('You cannot view student submissions');
     }
     return assignment;
+  }
+
+  private isSubmissionExpired(assignment: Assignment) {
+    if (assignment.status === AssignmentStatus.CLOSED) return true;
+    return Boolean(
+      assignment.dueAt &&
+      !assignment.allowLateSubmission &&
+      new Date() > assignment.dueAt,
+    );
   }
 
   private assertObjectId(id: string) {
