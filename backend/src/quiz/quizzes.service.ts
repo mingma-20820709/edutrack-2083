@@ -876,6 +876,10 @@ export class QuizzesService {
           throw new ForbiddenException('This classroom quiz is restricted to students of the assigned class section');
         }
       }
+      if (quiz.candidateStudentIds?.length
+        && !quiz.candidateStudentIds.some((studentId) => String(studentId) === String(student._id))) {
+        throw new ForbiddenException('You are not on the selected participant list for this quiz');
+      }
 
       if (quiz.participationMode === 'house' && quiz.eventHouses?.length) {
         const eventHouse = quiz.eventHouses.find((house) =>
