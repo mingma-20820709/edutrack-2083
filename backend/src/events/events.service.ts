@@ -108,27 +108,17 @@ export class EventsService {
     }
 
     const selectedHouseIds = [...new Set(dto.houseIds ?? [])];
-    const selectedGroupIds = [...new Set(dto.groupIds ?? [])];
     if (participationMode !== 'house' && selectedHouseIds.length) {
-      throw new BadRequestException('Only house events can select school houses');
+      throw new BadRequestException('Only house events can select permanent school houses');
     }
-    if (participationMode !== 'group' && selectedGroupIds.length) {
-      throw new BadRequestException('Only group events can select competition groups');
-    }
-    if (selectedHouseIds.length > 4 || (participationMode === 'house' && selectedHouseIds.length > dto.groupCount)) {
-      throw new BadRequestException('Selected houses exceed this event’s configured maximum');
-    }
-    if (selectedGroupIds.length > dto.groupCount) {
-      throw new BadRequestException('Selected groups exceed this event’s configured maximum');
-    }
-    if (participationMode === 'group' && selectedGroupIds.length === 0 && !dto.configureGroupsLater) {
-      throw new BadRequestException('Select existing groups or enable “Configure groups later”');
+    if (selectedHouseIds.length > 4) {
+      throw new BadRequestException('A house event can include at most four permanent school houses');
     }
 
     const houses = selectedHouseIds.length
       ? await this.houseModel.find({ _id: { $in: selectedHouseIds }, isActive: true }).select('_id').lean()
       : participationMode === 'house'
-        ? await this.houseModel.find({ isActive: true }).select('_id').sort({ color: 1 }).limit(dto.groupCount).lean()
+        ? await this.houseModel.find({ isActive: true }).select('_id').sort({ color: 1 }).limit(4).lean()
         : [];
     if (houses.length !== selectedHouseIds.length && selectedHouseIds.length > 0) {
       throw new BadRequestException('One or more selected houses are unavailable');
@@ -136,19 +126,6 @@ export class EventsService {
     const resolvedHouseIds = selectedHouseIds.length
       ? selectedHouseIds
       : houses.map((house) => house._id.toString());
-
-    const groups = selectedGroupIds.length
-      ? await this.groupModel.find({ _id: { $in: selectedGroupIds }, isActive: true }).select('_id eventId maxMembers').lean()
-      : [];
-    if (groups.length !== selectedGroupIds.length) {
-      throw new BadRequestException('One or more selected competition groups are unavailable');
-    }
-    if (groups.some((group) => group.eventId)) {
-      throw new BadRequestException('A selected competition group is already linked to another event');
-    }
-    if (groups.some((group) => group.maxMembers > dto.membersPerGroup)) {
-      throw new BadRequestException('A selected group exceeds the event’s maximum members per group');
-    }
 
     const organizerIds = Array.from(
       new Set([...(dto.organizerIds ?? []), userId]),
@@ -158,8 +135,9 @@ export class EventsService {
       ...dto,
       competitionCategories: [...new Set(dto.competitionCategories?.length ? dto.competitionCategories : dto.competitionCategory ? [dto.competitionCategory] : [])],
       houseIds: resolvedHouseIds.map((id) => new Types.ObjectId(id)),
-      groupIds: selectedGroupIds.map((id) => new Types.ObjectId(id)),
-      configureGroupsLater: Boolean(dto.configureGroupsLater),
+      membersPerHouse: dto.membersPerHouse ?? dto.membersPerGroup ?? 4,
+      groupIds: [],
+      configureGroupsLater: false,
       academicYearId: dto.academicYearId ? new Types.ObjectId(dto.academicYearId) : undefined,
       scope,
       participationMode,
@@ -172,15 +150,6 @@ export class EventsService {
       rounds: [{ name: 'Preliminary', status: 'scheduled' }],
     });
 
-    if (selectedGroupIds.length) {
-      await this.groupModel.updateMany(
-        {
-          _id: { $in: selectedGroupIds.map((id) => new Types.ObjectId(id)) },
-          $or: [{ eventId: { $exists: false } }, { eventId: null }],
-        },
-        { $set: { eventId: event._id } },
-      );
-    }
     return event;
   }
 
@@ -289,6 +258,12 @@ export class EventsService {
     if (!event.applicationsOpen) throw new BadRequestException('Applications are closed for this event');
     if (event.participants.some((p) => p.name.toLowerCase() === dto.name.trim().toLowerCase())) {
       throw new BadRequestException('Participant is already registered');
+    }
+    if (event.participationMode === 'individual' && dto.type === 'student' && event.capacity > 0) {
+      const activeStudents = event.participants.filter((participant) => participant.studentId && participant.status !== 'withdrawn').length;
+      if (activeStudents >= event.capacity) {
+        throw new BadRequestException(`This individual quiz is limited to ${event.capacity} students`);
+      }
     }
     if (role === UserRole.HOUSE_COORDINATOR && event.participationMode === 'house') {
       throw new ForbiddenException('House competition candidates must be recommended by their class teachers before house selection');
@@ -417,7 +392,7 @@ export class EventsService {
     if (candidates.some((participant) => !participant.selectionScoreRecorded)) {
       throw new BadRequestException('Record a selection-round score for every group candidate before automatic assignment');
     }
-    const activeGroupCount = event.groupIds?.length || event.groupCount;
+    const activeGroupCount = event.groupCount;
     const capacity = activeGroupCount * event.membersPerGroup;
     const selected = candidates.slice(0, capacity);
     const selectedSet = new Set(selected);
@@ -500,7 +475,7 @@ export class EventsService {
         .filter((participant) => String(participant.houseId || '') === houseId && participant.studentId && participant.status !== 'withdrawn')
         .sort((a, b) => (b.selectionScore ?? 0) - (a.selectionScore ?? 0));
       candidates.forEach((participant, index) => {
-        participant.status = index < event.membersPerGroup ? 'selected' : 'registered';
+        participant.status = index < (event.membersPerHouse || event.membersPerGroup) ? 'selected' : 'registered';
         participant.groupNumber = undefined;
         participant.isCaptain = false;
       });
@@ -551,7 +526,7 @@ export class EventsService {
     }
     const previousGroupNumber = participant.groupNumber;
     const nextStatus = dto.status ?? participant.status;
-    const activeGroupCount = event.groupIds?.length || event.groupCount;
+    const activeGroupCount = event.groupCount;
     const totalPlaces = event.participationMode === 'individual'
       ? (event.capacity > 0 ? event.capacity : Number.POSITIVE_INFINITY)
       : activeGroupCount * event.membersPerGroup;
@@ -567,16 +542,11 @@ export class EventsService {
       const houseMemberCount = event.participants.filter(
         (item, index) => index !== participantIndex && item.status === 'selected' && String(item.houseId) === String(participant.houseId),
       ).length;
-      if (houseMemberCount >= event.membersPerGroup) {
-        throw new BadRequestException('This house has reached its member limit');
+      if (houseMemberCount >= (event.membersPerHouse || event.membersPerGroup)) {
+        throw new BadRequestException('This house has reached its configured member limit');
       }
-      const selectedHouseIds = new Set(
-        event.participants
-          .filter((item, index) => index !== participantIndex && item.status === 'selected' && item.houseId)
-          .map((item) => String(item.houseId)),
-      );
-      if (!selectedHouseIds.has(String(participant.houseId)) && selectedHouseIds.size >= event.groupCount) {
-        throw new BadRequestException('The configured number of houses has been reached');
+      if (event.houseIds?.length && !event.houseIds.some((houseId) => String(houseId) === String(participant.houseId))) {
+        throw new BadRequestException('This student belongs to a house that is not participating in this event');
       }
     }
 
