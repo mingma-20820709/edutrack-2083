@@ -200,8 +200,8 @@ export class QuestionsService {
       'subjectId', 'topicId', 'classIds', 'questionType', 'questionText',
       'questionLatex', 'options', 'media', 'answerKey', 'explanation',
       'markingRubric', 'difficulty', 'marks', 'negativeMarks', 'tags',
-    ].some((key) => JSON.stringify((previous as Record<string, unknown>)[key]) !==
-      JSON.stringify((question.toObject() as Record<string, unknown>)[key]));
+    ].some((key) => JSON.stringify((previous as unknown as Record<string, unknown>)[key]) !==
+      JSON.stringify((question.toObject() as unknown as Record<string, unknown>)[key]));
 
     if (contentChanged) {
       question.version += 1;
