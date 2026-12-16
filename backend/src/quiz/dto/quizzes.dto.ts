@@ -5,6 +5,7 @@ import {
   IsDateString,
   IsEnum,
   IsInt,
+  IsIn,
   IsMongoId,
   IsNotEmpty,
   IsNumber,
@@ -80,7 +81,7 @@ export class AutoPickGkQuestionsDto {
   @IsInt() @Min(1) @Max(100) count: number;
   @IsOptional() @IsArray() @IsMongoId({ each: true }) categoryIds?: string[];
   @IsOptional() @IsArray() @IsMongoId({ each: true }) subcategoryIds?: string[];
-  @IsOptional() @IsEnum(GK_DIFFICULTIES) difficulty?: (typeof GK_DIFFICULTIES)[number];
+  @IsOptional() @IsIn([...GK_DIFFICULTIES, 'mixed']) difficulty?: (typeof GK_DIFFICULTIES)[number] | 'mixed';
   @IsOptional() @IsArray() @IsEnum(GK_QUESTION_TYPES, { each: true }) types?: (typeof GK_QUESTION_TYPES)[number][];
 }
 
