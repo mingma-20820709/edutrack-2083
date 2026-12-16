@@ -278,6 +278,9 @@ export class EventsService {
     if (role === UserRole.TEACHER && dto.type !== 'student') {
       throw new BadRequestException('Class teachers can recommend students only');
     }
+    if (event.participationMode === 'individual' && dto.type !== 'student') {
+      throw new BadRequestException('Individual quizzes accept student participants only');
+    }
     if ((event.participationMode === 'house' || event.type === 'house') && dto.type !== 'student') {
       throw new BadRequestException('House events select student members from each house');
     }
