@@ -6,7 +6,7 @@ import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard.js';
 import { RolesGuard } from '../auth/guards/roles.guard.js';
 import { ACADEMIC_STAFF_ROLES, UserRole } from '../users/schemas/user.schema.js';
 import { CreateHandwritingAssessmentDto } from './dto/create-handwriting-assessment.dto.js';
-import { HandwritingActor, HandwritingService } from './handwriting.service.js';
+import { type HandwritingActor, HandwritingService } from './handwriting.service.js';
 
 @ApiTags('Handwriting Assessments')
 @ApiBearerAuth()
