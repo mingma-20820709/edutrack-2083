@@ -9,6 +9,7 @@ import { PassportStrategy } from '@nestjs/passport';
 import { ExtractJwt, Strategy } from 'passport-jwt';
 
 import { UsersService } from '../../users/users.service.js';
+import { SchoolsService } from '../../schools/schools.service.js';
 import { withSchoolId } from '../../schools/school-context.js';
 
 export interface JwtPayload {
@@ -24,6 +25,7 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
   constructor(
     private readonly configService: ConfigService,
     private readonly usersService: UsersService,
+    private readonly schoolsService: SchoolsService,
   ) {
     super({
       jwtFromRequest: ExtractJwt.fromAuthHeaderAsBearerToken(),
@@ -38,6 +40,10 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
       throw new UnauthorizedException(
         'Invalid authentication token',
       );
+    }
+
+    if (!(await this.schoolsService.isActiveById(payload.schoolId))) {
+      throw new UnauthorizedException('The school account is suspended or unavailable');
     }
 
     return withSchoolId(payload.schoolId, async () => {
