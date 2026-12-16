@@ -2,7 +2,7 @@ import {
   BadRequestException, ForbiddenException, Injectable, NotFoundException,
 } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
-import { Model, Types, type FilterQuery } from 'mongoose';
+import { Model, Types } from 'mongoose';
 import { ACADEMIC_STAFF_ROLES, UserRole } from '../users/schemas/user.schema.js';
 import { Student } from '../students/schemas/student.schema.js';
 import { SchoolClass } from '../classes/schemas/class.schema.js';
@@ -61,7 +61,7 @@ export class BasicSkillsService {
   async findForStudent(studentId: string, actor: BasicSkillActor, subjectId?: string) {
     this.assertId(studentId, 'student');
     if (subjectId) this.assertId(subjectId, 'subject');
-    const filter: FilterQuery<BasicSkillRecord> = { studentId: new Types.ObjectId(studentId) };
+    const filter: Record<string, unknown> = { studentId: new Types.ObjectId(studentId) };
     if (subjectId) filter.subjectId = new Types.ObjectId(subjectId);
 
     if (actor.role === UserRole.TEACHER) {
@@ -79,7 +79,7 @@ export class BasicSkillsService {
       throw new ForbiddenException('You cannot view basic skill records');
     }
 
-    return this.recordModel.find(filter)
+    return this.recordModel.find(filter as never)
       .populate('subjectId', 'code name')
       .populate('classId', 'className section academicYear')
       .populate('assessedBy', 'displayName username')
