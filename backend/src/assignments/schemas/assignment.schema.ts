@@ -55,7 +55,7 @@ export class AssignmentQuestionSnapshot {
   @Prop({ type: String, select: false })
   explanation?: string;
 
-  @Prop({ type: Types.Mixed, select: false })
+  @Prop({ type: MongooseSchema.Types.Mixed, select: false })
   markingRubric?: Record<string, unknown>;
 }
 
