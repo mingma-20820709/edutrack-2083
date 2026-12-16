@@ -1,0 +1,99 @@
+import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
+import { Types } from 'mongoose';
+import { skipSchoolTenant } from '../../schools/school-tenant.plugin.js';
+
+export const GK_QUESTION_TYPES = ['mcq', 'multiple_choice', 'true_false', 'short_answer', 'image_based', 'audio_based'] as const;
+export type GkQuestionType = (typeof GK_QUESTION_TYPES)[number];
+export const GK_DIFFICULTIES = ['easy', 'medium', 'hard'] as const;
+export type GkDifficulty = (typeof GK_DIFFICULTIES)[number];
+export const GK_LANGUAGES = ['english', 'nepali', 'bilingual'] as const;
+export type GkLanguage = (typeof GK_LANGUAGES)[number];
+export const GK_QUESTION_STATUSES = ['draft', 'pending', 'approved', 'rejected'] as const;
+export type GkQuestionStatus = (typeof GK_QUESTION_STATUSES)[number];
+
+@Schema({ _id: false })
+export class GkQuestionOption {
+  @Prop({ required: true, trim: true, maxlength: 500 })
+  text: string;
+
+  @Prop({ trim: true, maxlength: 500 })
+  textNepali?: string;
+
+  @Prop({ default: false })
+  isCorrect: boolean;
+}
+
+@Schema({ timestamps: true, collection: 'gk_questions' })
+export class GkQuestion {
+  @Prop({ required: true, type: Types.ObjectId, ref: 'School' })
+  schoolId: Types.ObjectId;
+
+  @Prop({ required: true, trim: true, maxlength: 1500 })
+  text: string;
+
+  @Prop({ trim: true, maxlength: 1500 })
+  textNepali?: string;
+
+  @Prop({ type: String, required: true, enum: GK_QUESTION_TYPES })
+  type: GkQuestionType;
+
+  @Prop({ type: [Object], default: [] })
+  options: GkQuestionOption[];
+
+  @Prop({ required: true, trim: true, maxlength: 1000 })
+  correctAnswer: string;
+
+  @Prop({ trim: true, maxlength: 1000 })
+  correctAnswerNepali?: string;
+
+  @Prop({ trim: true, maxlength: 1500 })
+  explanation?: string;
+
+  @Prop({ trim: true, maxlength: 1500 })
+  explanationNepali?: string;
+
+  @Prop({ required: true, type: Types.ObjectId, ref: 'GkCategory' })
+  categoryId: Types.ObjectId;
+
+  @Prop({ type: Types.ObjectId, ref: 'GkCategory' })
+  subcategoryId?: Types.ObjectId;
+
+  @Prop({ type: String, required: true, enum: GK_DIFFICULTIES, default: 'medium' })
+  difficulty: GkDifficulty;
+
+  @Prop({ type: String, enum: GK_LANGUAGES, default: 'english' })
+  language: GkLanguage;
+
+  @Prop({ default: 1, min: 0.25, max: 100 })
+  marks: number;
+
+  @Prop({ default: 0, min: 0, max: 50 })
+  negativeMarks: number;
+
+  @Prop({ min: 5, max: 3600 })
+  timeLimitSeconds?: number;
+
+  @Prop({ trim: true, maxlength: 500 })
+  mediaUrl?: string;
+
+  @Prop({ type: String, enum: ['image', 'audio'] })
+  mediaType?: 'image' | 'audio';
+
+  @Prop({ type: String, enum: GK_QUESTION_STATUSES, default: 'pending' })
+  status: GkQuestionStatus;
+
+  @Prop({ type: Types.ObjectId, ref: 'User', required: true })
+  createdBy: Types.ObjectId;
+
+  @Prop({ type: Types.ObjectId, ref: 'User' })
+  reviewedBy?: Types.ObjectId;
+
+  @Prop()
+  reviewedAt?: Date;
+}
+
+export const GkQuestionSchema = SchemaFactory.createForClass(GkQuestion);
+skipSchoolTenant(GkQuestionSchema);
+GkQuestionSchema.index({ schoolId: 1, categoryId: 1, subcategoryId: 1, difficulty: 1, status: 1 });
+GkQuestionSchema.index({ schoolId: 1, status: 1, createdAt: -1 });
+GkQuestionSchema.index({ schoolId: 1, text: 'text', textNepali: 'text' });
