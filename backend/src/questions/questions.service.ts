@@ -55,7 +55,7 @@ export class QuestionsService {
     }
 
     await this.assertClasses(classIds);
-    await this.assertTeacherAccess(actor, dto.subjectId, classIds);
+    await this.assertTeacherAccess(actor, dto.subjectId, classIds, true);
 
     const payload = {
       ...dto,
@@ -89,27 +89,21 @@ export class QuestionsService {
 
     if (actor.role === UserRole.TEACHER) {
       const teacher = await this.findTeacher(actor.userId);
+      const assignmentFilter: Record<string, unknown> = {
+        teacherId: teacher._id,
+        isActive: true,
+      };
+      if (query.subjectId) assignmentFilter.subjectId = new Types.ObjectId(query.subjectId);
+      if (query.classId) assignmentFilter.classId = new Types.ObjectId(query.classId);
       const assignments = await this.teacherAssignmentModel
-        .find({ teacherId: teacher._id, isActive: true })
+        .find(assignmentFilter)
         .select('subjectId classId')
         .lean();
-      const subjectIds = [...new Set(assignments.map((item) => item.subjectId.toString()))];
-      const classIds = [...new Set(assignments.map((item) => item.classId.toString()))];
-      const allowedSubjectIds = query.subjectId
-        ? subjectIds.filter((id) => id === query.subjectId)
-        : subjectIds;
+      const allowedSubjectIds = [...new Set(assignments.map((item) => item.subjectId.toString()))];
+      const visibleClassIds = [...new Set(assignments.map((item) => item.classId.toString()))];
 
-      if (allowedSubjectIds.length === 0) {
-        return this.emptyPage(query);
-      }
+      if (allowedSubjectIds.length === 0) return this.emptyPage(query);
       filter.subjectId = { $in: allowedSubjectIds.map((id) => new Types.ObjectId(id)) };
-
-      const visibleClassIds = query.classId
-        ? classIds.filter((id) => id === query.classId)
-        : classIds;
-      if (query.classId && visibleClassIds.length === 0) {
-        return this.emptyPage(query);
-      }
       filter.$and = [
         {
           $or: [
@@ -188,7 +182,7 @@ export class QuestionsService {
       ? question.classIds.map((item) => item.toString())
       : this.normalizeIds(dto.classIds);
     await this.assertClasses(classIds);
-    await this.assertTeacherAccess(actor, subjectId, classIds);
+    await this.assertTeacherAccess(actor, subjectId, classIds, true);
 
     const previous = question.toObject();
     Object.assign(question, dto);
@@ -279,7 +273,7 @@ export class QuestionsService {
     }
   }
 
-  private async assertTeacherAccess(actor: QuestionActor, subjectId: string, classIds: string[]) {
+  private async assertTeacherAccess(actor: QuestionActor, subjectId: string, classIds: string[], requireAllClasses = false) {
     if (actor.role !== UserRole.TEACHER) {
       if (!ACADEMIC_STAFF_ROLES.includes(actor.role as (typeof ACADEMIC_STAFF_ROLES)[number])) {
         throw new ForbiddenException('You cannot manage curriculum questions');
@@ -296,8 +290,17 @@ export class QuestionsService {
     if (classIds.length > 0) {
       filter.classId = { $in: classIds.map((id) => new Types.ObjectId(id)) };
     }
-    const assigned = await this.teacherAssignmentModel.exists(filter);
-    if (!assigned) {
+    const assignments = await this.teacherAssignmentModel
+      .find(filter)
+      .select('classId')
+      .lean();
+    const assignedClassIds = new Set(assignments.map((item) => item.classId.toString()));
+    const hasAccess = classIds.length === 0
+      ? assignments.length > 0
+      : requireAllClasses
+        ? classIds.every((id) => assignedClassIds.has(id))
+        : classIds.some((id) => assignedClassIds.has(id));
+    if (!hasAccess) {
       throw new ForbiddenException('You are not assigned to this subject and class');
     }
   }
