@@ -502,17 +502,25 @@ export class QuizzesService {
       }
       const linkedEvent = quiz.eventId ? await this.eventModel.findById(quiz.eventId).lean() : null;
       const linkedRound = linkedEvent?.rounds?.[quiz.roundIndex ?? 0];
-      quiz.questions = await this.buildQuizQuestions(
-        schoolId,
-        userId,
-        questionConfigs,
-        undefined,
-        quiz.purpose === 'gk_growth',
-        (quiz.questionCategories ?? []) as QuestionCategory[],
-        this.questionTypesForFormat(quiz.questionFormat),
-        undefined,
-        linkedRound?.questionTopics ?? [],
-      );
+      quiz.questions = quiz.questionSource === 'independent_gk'
+        ? await this.buildIndependentGkQuizQuestions(
+            schoolId,
+            questionConfigs,
+            undefined,
+            quiz.roundQuestionLimit,
+            this.questionTypesForFormat(quiz.questionFormat),
+          )
+        : await this.buildQuizQuestions(
+            schoolId,
+            userId,
+            questionConfigs,
+            undefined,
+            quiz.purpose === 'gk_growth',
+            (quiz.questionCategories ?? []) as QuestionCategory[],
+            this.questionTypesForFormat(quiz.questionFormat),
+            undefined,
+            linkedRound?.questionTopics ?? [],
+          );
       quiz.totalMarks = quiz.questions.reduce((sum, q) => sum + q.marks, 0);
     }
 
