@@ -505,8 +505,11 @@ export function QuizzesPage() {
     }
   };
 
-  const selectedEventRound = events.find((item) => item._id === eventId)?.rounds?.[roundIndex];
-  const selectedRoundCategories = selectedEventRound?.questionCategories ?? [];
+  const selectedEvent = events.find((item) => item._id === eventId);
+  const selectedEventRound = selectedEvent?.rounds?.[roundIndex];
+  const selectedRoundCategories = selectedEventRound?.questionCategories?.length
+    ? selectedEventRound.questionCategories
+    : selectedEvent?.competitionCategories ?? [];
   const selectedRoundTopics = selectedEventRound?.questionTopics ?? [];
   const roundUsesGkBank = selectedRoundCategories.includes('general_knowledge');
   const filteredBankQuestions = bankQuestions.filter((q) => {
@@ -748,7 +751,9 @@ export function QuizzesPage() {
                   : questionQuiz?.eventId?._id;
                 const linkedRoundIndex = (questionQuiz as (Quiz & { roundIndex?: number }) | null)?.roundIndex ?? 0;
                 const linkedRound = events.find((item) => item._id === linkedEventId)?.rounds?.[linkedRoundIndex];
-                const categories = linkedRound?.questionCategories ?? [];
+                const categories = linkedRound?.questionCategories?.length
+                  ? linkedRound.questionCategories
+                  : events.find((item) => item._id === linkedEventId)?.competitionCategories ?? [];
                 const topics = linkedRound?.questionTopics ?? [];
                 if (categories.length && !categories.some((category) =>
                   question.category === category || (category === 'general_knowledge' && question.subject.toLowerCase() === 'general knowledge'),
