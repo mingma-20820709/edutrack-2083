@@ -86,6 +86,7 @@ const navItems = [
   { group: 'School operations', label: 'Fees', icon: IconCash, path: '/fees', roles: ['admin'] },
   { group: 'Account', label: 'My profile', icon: IconUserCircle, path: '/my-profile', roles: ['admin', ...academicRoles, 'manager', 'level_coordinator', ...teachingRoles, 'house_coordinator', 'quiz_coordinator', 'quiz_organizer', 'student', 'parent'] },
   { group: 'Account', label: 'Change password', icon: IconLock, path: '/change-password', roles: ['admin', ...academicRoles, 'manager', 'level_coordinator', ...teachingRoles, 'house_coordinator', 'quiz_coordinator', 'quiz_organizer', 'student', 'parent'] },
+  { group: 'Account', label: 'Credential requests', icon: IconShieldCheck, path: '/school-admin/credential-requests', roles: ['admin'] },
   { group: 'Account', label: 'Users', icon: IconUserCog, path: '/users', roles: ['admin'] },
 ];
 
