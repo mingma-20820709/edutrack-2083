@@ -128,7 +128,6 @@ export class QuizzesService {
     }
     const questions = questionSource === 'independent_gk'
       ? await this.buildIndependentGkQuizQuestions(
-          schoolId,
           dto.questions,
           dto.autoPickGk,
           questionLimit,
@@ -504,7 +503,6 @@ export class QuizzesService {
       const linkedRound = linkedEvent?.rounds?.[quiz.roundIndex ?? 0];
       quiz.questions = quiz.questionSource === 'independent_gk'
         ? await this.buildIndependentGkQuizQuestions(
-            schoolId,
             questionConfigs,
             undefined,
             quiz.roundQuestionLimit,
@@ -1522,27 +1520,25 @@ export class QuizzesService {
   }
 
   private async buildIndependentGkQuizQuestions(
-    schoolId: string,
     configs?: QuizQuestionConfigDto[],
     autoPick?: CreateQuizDto['autoPickGk'],
     questionLimit = 100,
     allowedTypes: QuestionType[] = [],
   ): Promise<QuizQuestionItem[]> {
-    const schoolObjectId = new Types.ObjectId(schoolId);
     if (configs?.length) {
       if (autoPick) throw new BadRequestException('Choose manual GK questions or automatic GK selection, not both');
       if (configs.length > questionLimit) throw new BadRequestException(`This round allows at most ${questionLimit} questions`);
       const ids = configs.map((config) => new Types.ObjectId(config.questionId));
       const docs = await this.gkQuestionModel.find({
         _id: { $in: ids },
-        schoolId: schoolObjectId,
+        scope: 'global',
         status: 'approved',
       }).lean();
       const byId = new Map(docs.map((question) => [String(question._id), question]));
       return configs.map((config, index) => {
         const question = byId.get(config.questionId);
         if (!question) {
-          throw new NotFoundException(`GK question ${config.questionId} was not found, is not approved, or belongs to another school`);
+          throw new NotFoundException(`GK question ${config.questionId} was not found or is not approved in the global bank`);
         }
         if (allowedTypes.length && !allowedTypes.includes(question.type as QuestionType)) {
           throw new BadRequestException('A selected GK question does not match this round question format');
@@ -1577,7 +1573,7 @@ export class QuizzesService {
       throw new BadRequestException(`This round allows at most ${questionLimit} questions`);
     }
     const filter: Record<string, unknown> = {
-      schoolId: schoolObjectId,
+      scope: 'global',
       status: 'approved',
     };
     if (autoPick.categoryIds?.length) {
