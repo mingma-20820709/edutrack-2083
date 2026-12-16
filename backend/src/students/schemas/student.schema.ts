@@ -65,7 +65,7 @@ export class Student {
   @Prop({ type: String, trim: true })
   guardianName?: string;
 
-  @Prop({ trim: true, maxlength: 120 })
+  @Prop({ type: String, trim: true, maxlength: 120 })
   guardianNameNepali?: string;
 
   @Prop({ type: String, trim: true })
@@ -83,16 +83,16 @@ export class Student {
   @Prop({ type: String, trim: true, maxlength: 500 })
   hobbies?: string;
 
-  @Prop({ trim: true, maxlength: 500 })
+  @Prop({ type: String, trim: true, maxlength: 500 })
   physicalConditions?: string;
 
-  @Prop({ trim: true, maxlength: 500 })
+  @Prop({ type: String, trim: true, maxlength: 500 })
   mentalHealthConditions?: string;
 
   @Prop({ type: String, trim: true, maxlength: 250 })
   permanentAddress?: string;
 
-  @Prop({ trim: true, maxlength: 250 })
+  @Prop({ type: String, trim: true, maxlength: 250 })
   temporaryAddress?: string;
 
   @Prop({ type: String, trim: true, maxlength: 100 })
