@@ -7,6 +7,7 @@ import { User, UserSchema } from '../users/schemas/user.schema.js';
 import { PasswordResetToken, PasswordResetTokenSchema } from '../auth/schemas/password-reset-token.schema.js';
 import { CredentialRequest, CredentialRequestSchema } from './schemas/credential-request.schema.js';
 import { PlatformController } from './platform.controller.js';
+import { SchoolCredentialRequestsController } from './school-credential-requests.controller.js';
 import { PlatformService } from './platform.service.js';
 
 @Module({
@@ -18,7 +19,7 @@ import { PlatformService } from './platform.service.js';
       { name: CredentialRequest.name, schema: CredentialRequestSchema },
     ]),
   ],
-  controllers: [PlatformController],
+  controllers: [PlatformController, SchoolCredentialRequestsController],
   providers: [PlatformService, JwtAuthGuard, RolesGuard],
 })
 export class PlatformModule {}
