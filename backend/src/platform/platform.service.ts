@@ -126,6 +126,12 @@ export class PlatformService {
     });
   }
 
+
+  async listMyCredentialRequests(schoolId: string, userId: string) {
+    return this.requestModel.find({ schoolId, requestedBy: userId })
+      .sort({ createdAt: -1 }).limit(50).lean().exec();
+  }
+
   async listCredentialRequests(status?: CredentialRequestStatus) {
     const filter = status ? { status } : {};
     const requests = await this.requestModel.find(filter).sort({ createdAt: -1 }).limit(100).lean().exec();
