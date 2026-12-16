@@ -810,9 +810,11 @@ export class QuizzesService {
       ? {
           ...rawQuestion,
           correctAnswer: shouldReveal ? rawQuestion.correctAnswer : undefined,
+          correctAnswerNepali: shouldReveal ? rawQuestion.correctAnswerNepali : undefined,
           explanation: shouldReveal ? rawQuestion.explanation : undefined,
           options: rawQuestion.options?.map((opt) => ({
             text: opt.text,
+            textNepali: opt.textNepali,
             ...(shouldReveal ? { isCorrect: opt.isCorrect } : {}),
           })),
         }
