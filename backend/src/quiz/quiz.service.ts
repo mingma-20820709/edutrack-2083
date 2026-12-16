@@ -316,8 +316,9 @@ export class QuizService {
     return new this.sharedQuestionModel(snapshot).save();
   }
 
-  async findSharedQuestions(query: QueryQuestionsDto) {
-    const filter: Record<string, unknown> = { status: 'approved' };
+  async findSharedQuestions(query: QueryQuestionsDto, role: UserRole) {
+    const isPlatformAdmin = role === UserRole.PLATFORM_ADMIN;
+    const filter: Record<string, unknown> = { status: isPlatformAdmin ? (query.approvalStatus ?? 'pending') : 'approved' };
     if (query.subject) filter.subject = query.subject;
     if (query.classLevel) filter.classLevel = query.classLevel;
     if (query.topic) filter.topic = query.topic;
@@ -336,7 +337,9 @@ export class QuizService {
     const limit = Math.min(Math.max(Number(query.limit ?? 20), 1), 100);
     const skip = (page - 1) * limit;
     const [data, total] = await Promise.all([
-      this.sharedQuestionModel.find(filter).sort({ createdAt: -1, _id: -1 }).skip(skip).limit(limit)
+      this.sharedQuestionModel.find(filter)
+        .select(isPlatformAdmin ? '' : '-sourceSchoolId -sourceQuestionId -reviewedBy -reviewNote')
+        .sort({ createdAt: -1, _id: -1 }).skip(skip).limit(limit)
         .populate('submittedBy', 'displayName username').lean(),
       this.sharedQuestionModel.countDocuments(filter),
     ]);
