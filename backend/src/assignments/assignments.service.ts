@@ -10,6 +10,7 @@ import { Model, Types, type QueryFilter } from 'mongoose';
 import { ACADEMIC_STAFF_ROLES, UserRole } from '../users/schemas/user.schema.js';
 import { SchoolClass } from '../classes/schemas/class.schema.js';
 import { Subject } from '../subjects/schemas/subject.schema.js';
+import { Topic } from '../topics/schemas/topic.schema.js';
 import { AcademicYear } from '../academic-years/schemas/academic-year.schema.js';
 import { Student, StudentStatus } from '../students/schemas/student.schema.js';
 import { Enrollment, EnrollmentStatus } from '../enrollments/schemas/enrollment.schema.js';
@@ -40,6 +41,8 @@ export class AssignmentsService {
     private readonly classModel: Model<SchoolClass>,
     @InjectModel(Subject.name)
     private readonly subjectModel: Model<Subject>,
+    @InjectModel(Topic.name)
+    private readonly topicModel: Model<Topic>,
     @InjectModel(AcademicYear.name)
     private readonly academicYearModel: Model<AcademicYear>,
     @InjectModel(Student.name)
@@ -81,6 +84,17 @@ export class AssignmentsService {
     }
     if (subject.classIds.length > 0 && !subject.classIds.some((id) => id.toString() === dto.classId)) {
       throw new BadRequestException('The selected subject is not allocated to this class');
+    }
+
+    if (dto.topicId) {
+      const topic = await this.topicModel.findOne({
+        _id: new Types.ObjectId(dto.topicId),
+        subjectId: new Types.ObjectId(dto.subjectId),
+        isActive: true,
+      }).select('_id').lean();
+      if (!topic) {
+        throw new BadRequestException('The selected topic must be active and belong to the selected subject');
+      }
     }
 
     await this.assertTeacherAssignment(actor, dto.classId, dto.subjectId, dto.academicYearId);
