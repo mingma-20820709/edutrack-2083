@@ -203,6 +203,9 @@ export class QuizzesService {
         }))
       : [];
     const resolvedEventHouses = eventHouses.filter((house): house is NonNullable<typeof house> => house !== null);
+    if (linkedEvent?.participationMode === 'house' && resolvedEventHouses.some((house) => house.studentIds.length === 0)) {
+      throw new BadRequestException('Select at least one student for every participating house before creating its house quiz');
+    }
 
     const status = dto.scheduledAt ? 'scheduled' : 'draft';
     const canRunSchoolCompetition = role === UserRole.ECA_COORDINATOR || role === UserRole.QUIZ_CLUB_COACH
