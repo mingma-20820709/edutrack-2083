@@ -432,7 +432,7 @@ export function LiveQuizPage() {
 
               {(state.revealedAnswer || isStaff) && displayedQuestion.correctAnswer && (
                 <Card withBorder mt="md" padding="sm" bg="teal.0">
-                  <Text size="sm" fw={700} c="teal.9">Correct answer: {displayedQuestion.correctAnswer}</Text>
+                  <Text size="sm" fw={700} c="teal.9">Correct answer: {displayedQuestion.correctAnswer}{displayedQuestion.correctAnswerNepali ? ` / ${displayedQuestion.correctAnswerNepali}` : ''}</Text>
                   {displayedQuestion.explanation && <Text size="xs" c="teal.8" mt={4}>{displayedQuestion.explanation}</Text>}
                 </Card>
               )}
