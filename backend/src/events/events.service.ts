@@ -136,8 +136,6 @@ export class EventsService {
       competitionCategories: [...new Set(dto.competitionCategories?.length ? dto.competitionCategories : dto.competitionCategory ? [dto.competitionCategory] : [])],
       houseIds: resolvedHouseIds.map((id) => new Types.ObjectId(id)),
       membersPerHouse: dto.membersPerHouse ?? dto.membersPerGroup ?? 4,
-      groupIds: [],
-      configureGroupsLater: false,
       academicYearId: dto.academicYearId ? new Types.ObjectId(dto.academicYearId) : undefined,
       scope,
       participationMode,
