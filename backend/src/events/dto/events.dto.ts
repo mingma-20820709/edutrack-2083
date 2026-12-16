@@ -69,7 +69,7 @@ export class CreateEventDto {
   @IsIn(['easy', 'medium', 'hard', 'mixed']) difficulty: string;
   @IsInt() @Min(1) @Max(200) questionCount: number;
   @IsDateString() scheduledAt: string;
-  @IsOptional() @IsInt() @Min(0) capacity?: number;
+  @IsInt() @Min(1) @Max(500) capacity: number;
   @IsInt() @Min(1) @Max(50) groupCount: number;
   @IsInt() @Min(1) @Max(30) membersPerGroup: number;
   @IsOptional() @IsInt() @Min(1) @Max(30) membersPerHouse?: number;
