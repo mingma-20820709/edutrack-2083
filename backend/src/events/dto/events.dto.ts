@@ -72,6 +72,7 @@ export class CreateEventDto {
   @IsOptional() @IsInt() @Min(0) capacity?: number;
   @IsInt() @Min(1) @Max(50) groupCount: number;
   @IsInt() @Min(1) @Max(30) membersPerGroup: number;
+  @IsOptional() @IsInt() @Min(1) @Max(30) membersPerHouse?: number;
   @IsOptional() @IsArray() @IsMongoId({ each: true }) houseIds?: string[];
   @IsOptional() @IsArray() @IsMongoId({ each: true }) groupIds?: string[];
   @IsOptional() @IsBoolean() configureGroupsLater?: boolean;
@@ -99,6 +100,7 @@ export class UpdateEventDto {
   @IsOptional() @IsInt() @Min(0) capacity?: number;
   @IsOptional() @IsInt() @Min(1) @Max(50) groupCount?: number;
   @IsOptional() @IsInt() @Min(1) @Max(30) membersPerGroup?: number;
+  @IsOptional() @IsInt() @Min(1) @Max(30) membersPerHouse?: number;
   @IsOptional() @IsArray() @IsMongoId({ each: true }) houseIds?: string[];
   @IsOptional() @IsArray() @IsMongoId({ each: true }) groupIds?: string[];
   @IsOptional() @IsBoolean() configureGroupsLater?: boolean;
@@ -114,6 +116,7 @@ export class EventRoundDto {
   @IsOptional() @IsEnum(EVENT_ANSWER_MODES) answerMode?: EventAnswerMode;
   @IsOptional() @IsEnum(EVENT_QUESTION_CATEGORY_MODES) questionCategoryMode?: EventQuestionCategoryMode;
   @IsOptional() @IsArray() @IsString({ each: true }) questionCategories?: string[];
+  @IsOptional() @IsArray() @IsString({ each: true }) questionTopics?: string[];
   @IsOptional() @IsArray() @IsEnum(EVENT_TEAM_MECHANICS, { each: true }) teamMechanics?: EventTeamMechanic[];
   @IsOptional() @IsInt() @Min(1) @Max(3600) timeLimitSeconds?: number;
   @IsOptional() @IsInt() @Min(0) @Max(1000) correctPoints?: number;
