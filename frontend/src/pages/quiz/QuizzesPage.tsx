@@ -67,6 +67,7 @@ type EventItem = {
   name: string;
   type: string;
   status: string;
+  participationMode?: QuizParticipationMode;
   scope?: string;
   competitionCategories?: string[];
   competitionCategory?: string;
@@ -208,6 +209,10 @@ export function QuizzesPage() {
       setClasses(classesRes.data.data);
       setHouses(housesRes.data);
       setEvents(eventsRes.data);
+      if (initialEventId) {
+        const linkedEvent = eventsRes.data.find((event) => event._id === initialEventId);
+        if (linkedEvent?.participationMode) setParticipationMode(linkedEvent.participationMode as QuizParticipationMode);
+      }
       setBankQuestions(questionsRes.data.data);
       const remainingStudentPages = studentsRes.data.pagination.totalPages > 1
         ? await Promise.all(Array.from(
@@ -324,6 +329,9 @@ export function QuizzesPage() {
 
   const createQuiz = async () => {
     if (!title.trim()) return notifications.show({ title: 'Quiz title required', message: 'Enter a title for this quiz.', color: 'red' });
+    if (participationMode === 'group' && !eventId) {
+      return notifications.show({ title: 'Event required', message: 'Create the group event first so its selected students can be distributed into event groups.', color: 'yellow' });
+    }
     if (addQuestionsNow && pickMode === 'manual' && selectedQuestionIds.length === 0) {
       return notifications.show({ title: 'Select questions', message: 'Choose at least one question or turn off Add questions now.', color: 'yellow' });
     }
@@ -699,7 +707,7 @@ export function QuizzesPage() {
                               Questions
                             </Button>
                           )}
-                          {isStaff && ['draft', 'scheduled'].includes(quiz.status) && (
+                          {isStaff && ['draft', 'scheduled'].includes(quiz.status) && !quiz.eventId && (
                             <Button size="xs" variant="light" onClick={() => openParticipants(quiz)}>
                               Participants
                             </Button>
@@ -1053,6 +1061,9 @@ export function QuizzesPage() {
                       setRoundIndex(0);
                       const selectedEvent = events.find((item) => item._id === value);
                       setRoundName(selectedEvent?.rounds?.[0]?.name || '');
+                      if (selectedEvent?.participationMode) {
+                        setParticipationMode(selectedEvent.participationMode as QuizParticipationMode);
+                      }
                     }}
                   />
                 </Grid.Col>
