@@ -62,28 +62,23 @@ async function main() {
       { text: { $in: LEGACY_CLASS_4_MATH_TEXTS }, category: 'subject_wise', subject: 'Mathematics', classLevel: 'Class 4' },
     ],
   };
-  const gkFilter = { schoolId, seedSource: SEED_SOURCE };
-
-  const [academicCount, gkCount] = await Promise.all([
-    db.collection('quiz_questions').countDocuments(academicFilter),
-    db.collection('gk_questions').countDocuments(gkFilter),
-  ]);
+  // Global GK questions are platform-owned, not school-owned. This cleanup
+  // command must never count or delete records from the global GK collection.
+  const academicCount = await db.collection('quiz_questions').countDocuments(academicFilter);
   console.log(JSON.stringify({
     mode: mode === '--apply' ? 'apply' : 'dry-run',
     school: school.name,
-    willDelete: { academicQuestions: academicCount, independentGkQuestions: gkCount },
-    safety: 'Only questions marked with the dedicated seedSource or exact legacy demo prompts are eligible. Unmarked user-created questions are preserved.',
+    willDelete: { schoolAcademicQuestions: academicCount },
+    globalGkQuestions: 'UNTOUCHED — global GK is owned and managed by the platform administrator.',
+    safety: 'Only school academic questions marked with the dedicated seedSource or exact legacy demo prompts are eligible. Unmarked user-created questions and all global GK questions are preserved.',
   }, null, 2));
 
   if (mode === '--apply') {
-    const [academicResult, gkResult] = await Promise.all([
-      db.collection('quiz_questions').deleteMany(academicFilter),
-      db.collection('gk_questions').deleteMany(gkFilter),
-    ]);
+    const academicResult = await db.collection('quiz_questions').deleteMany(academicFilter);
     console.log(JSON.stringify({
       deleted: {
-        academicQuestions: academicResult.deletedCount,
-        independentGkQuestions: gkResult.deletedCount,
+        schoolAcademicQuestions: academicResult.deletedCount,
+        globalGkQuestions: 0,
       },
     }, null, 2));
   }
