@@ -1213,7 +1213,14 @@ export function EventsPage() {
                   description="Select the real quiz categories this event will cover."
                   data={['subject_wise', 'general_knowledge', 'computer_technology', 'sports', 'religion_culture', 'health_environment'].map((value) => ({ value, label: pretty(value) }))}
                   value={form.competitionCategories}
-                  onChange={(competitionCategories) => setForm({ ...form, competitionCategories, competitionCategory: competitionCategories.join(', ') })}
+                  onChange={(competitionCategories) => setForm({
+                    ...form,
+                    competitionCategories,
+                    competitionCategory: competitionCategories.join(', '),
+                    subject: competitionCategories.includes('general_knowledge') && !form.subject.trim()
+                      ? 'General Knowledge'
+                      : form.subject,
+                  })}
                   searchable
                   clearable
                 />
