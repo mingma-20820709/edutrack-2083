@@ -7,6 +7,7 @@ import { CurrentUser } from '../auth/decorators/current-user.decorator.js';
 import { UserRole } from '../users/schemas/user.schema.js';
 import { CredentialRequestStatus } from './schemas/credential-request.schema.js';
 import { ReviewCredentialRequestDto } from './dto/review-credential-request.dto.js';
+import { UpdateSchoolStatusDto } from './dto/update-school-status.dto.js';
 import { PlatformService } from './platform.service.js';
 
 @ApiTags('Platform administration')
@@ -28,6 +29,20 @@ export class PlatformController {
     @Query('limit') limit?: string,
   ) {
     return this.platformService.listSchools({ search, status, page, limit });
+  }
+
+  @Get('schools/:id')
+  schoolDetail(@Param('id') id: string) {
+    return this.platformService.getSchoolDetail(id);
+  }
+
+  @Patch('schools/:id/status')
+  updateSchoolStatus(
+    @Param('id') id: string,
+    @CurrentUser('userId') actorId: string,
+    @Body() dto: UpdateSchoolStatusDto,
+  ) {
+    return this.platformService.updateSchoolStatus(id, actorId, dto.isActive);
   }
 
   @Get('credential-requests')
