@@ -68,7 +68,10 @@ type EventItem = {
   name: string;
   type: string;
   status: string;
-  rounds?: Array<{ name: string; format?: string; questionFormat?: string; answerMode?: string; questionCategoryMode?: string; questionCount?: number; timeLimitSeconds?: number }>;
+  scope?: string;
+  competitionCategories?: string[];
+  competitionCategory?: string;
+  rounds?: Array<{ name: string; format?: string; questionFormat?: string; answerMode?: string; questionCategoryMode?: string; questionCategories?: string[]; questionTopics?: string[]; questionCount?: number; timeLimitSeconds?: number }>;
 };
 type StaffUser = { _id: string; displayName?: string; username?: string; role: string };
 
@@ -449,11 +452,6 @@ export function QuizzesPage() {
         else if (user?.role !== 'teacher') {
           return notifications.show({ title: 'Select houses', message: 'Choose at least one participating house.', color: 'yellow' });
         }
-      } else if (participantQuiz.participationMode === 'group') {
-        if (participantGroupIds.length) payload.groupIds = participantGroupIds;
-        else if (user?.role !== 'teacher') {
-          return notifications.show({ title: 'Select groups', message: 'Choose at least one competition group.', color: 'yellow' });
-        }
       } else if (participantQuiz.participationMode === 'team' && !participantTeamName.trim()) {
         return notifications.show({ title: 'Team name required', message: 'Enter a name for the team.', color: 'yellow' });
       }
@@ -467,7 +465,7 @@ export function QuizzesPage() {
       }
       notifications.show({
         title: 'Competition list saved',
-        message: 'Selected students are shortlisted. Assign them to houses or groups separately when ready.',
+        message: 'Selected students are shortlisted for this quiz. Group and house membership follows the linked event selection.',
         color: 'green',
       });
       setParticipantQuiz(null);
@@ -508,8 +506,24 @@ export function QuizzesPage() {
     }
   };
 
+  const selectedEventRound = events.find((item) => item._id === eventId)?.rounds?.[roundIndex];
+  const selectedRoundCategories = selectedEventRound?.questionCategories ?? [];
+  const selectedRoundTopics = selectedEventRound?.questionTopics ?? [];
+  const roundUsesGkBank = selectedRoundCategories.includes('general_knowledge');
   const filteredBankQuestions = bankQuestions.filter((q) => {
     if (programmeType === 'subject_classroom' && quizPurpose === 'gk_growth') {
+      return q.category === 'general_knowledge' || q.subject.toLowerCase() === 'general knowledge';
+    }
+    if (selectedRoundCategories.length) {
+      const matchesCategory = selectedRoundCategories.some((category) =>
+        q.category === category || (category === 'general_knowledge' && q.subject.toLowerCase() === 'general knowledge'),
+      );
+      if (!matchesCategory) return false;
+    } else if (!subject.trim() && !roundUsesGkBank) {
+      return true;
+    }
+    if (selectedRoundTopics.length && !selectedRoundTopics.includes(q.topic || '')) return false;
+    if (roundUsesGkBank) {
       return q.category === 'general_knowledge' || q.subject.toLowerCase() === 'general knowledge';
     }
     if (!subject.trim()) return true;
@@ -965,9 +979,8 @@ export function QuizzesPage() {
                 onChange={(v) => v && setParticipationMode(v as QuizParticipationMode)}
                 data={[
                   { value: 'individual', label: 'Individual students' },
-                  { value: 'team', label: 'Teams' },
+                  { value: 'group', label: 'Groups (event teams)' },
                   { value: 'house', label: 'Houses' },
-                  { value: 'group', label: 'Competition groups' },
                 ]}
               />
             </Grid.Col>
@@ -1114,16 +1127,6 @@ export function QuizzesPage() {
               </Grid.Col>
             )}
 
-            {participationMode === 'group' && (
-              <Grid.Col span={12}>
-                <MultiSelect
-                  label="Participating competition groups"
-                  data={groups.map((g) => ({ value: g._id, label: g.name }))}
-                  value={groupIds}
-                  onChange={setGroupIds}
-                />
-              </Grid.Col>
-            )}
 
             {isAcademicStaff && staffUsers.length > 0 && (
               <Grid.Col span={12}>
