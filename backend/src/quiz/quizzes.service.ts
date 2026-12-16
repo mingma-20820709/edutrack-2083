@@ -17,6 +17,7 @@ import { QuizEvent } from '../events/schemas/event.schema.js';
 import { Question, type QuestionCategory, type QuestionType } from './schemas/question.schema.js';
 import { Quiz, QuizQuestionItem } from './schemas/quiz.schema.js';
 import { QuizAttempt } from './schemas/quiz-attempt.schema.js';
+import { GkQuestion } from '../gk/schemas/gk-question.schema.js';
 import {
   ApproveQuizDto,
   AutoPickQuestionsDto,
@@ -36,6 +37,7 @@ export class QuizzesService {
     @InjectModel(Quiz.name) private readonly quizModel: Model<Quiz>,
     @InjectModel(QuizAttempt.name) private readonly attemptModel: Model<QuizAttempt>,
     @InjectModel(Question.name) private readonly questionModel: Model<Question>,
+    @InjectModel(GkQuestion.name) private readonly gkQuestionModel: Model<GkQuestion>,
     @InjectModel(Student.name) private readonly studentModel: Model<Student>,
     @InjectModel(ParentStudent.name) private readonly parentStudentModel: Model<ParentStudent>,
     @InjectModel(SchoolClass.name) private readonly classModel: Model<SchoolClass>,
@@ -117,17 +119,32 @@ export class QuizzesService {
           ...(dto.purpose === 'gk_growth' ? { category: 'general_knowledge' as const, categories: undefined } : {}),
         }
       : undefined;
-    const questions = await this.buildQuizQuestions(
-      schoolId,
-      userId,
-      dto.questions,
-      autoPickConfig,
-      dto.purpose === 'gk_growth',
-      categoryFilter,
-      questionTypeFilter,
-      teacherQuestionScope,
-      inheritedTopics,
-    );
+    const questionSource = dto.questionSource ?? 'academic_bank';
+    if (questionSource === 'independent_gk' && dto.autoPick) {
+      throw new BadRequestException('Use the Independent GK auto-pick settings when selecting from the Independent GK Bank');
+    }
+    if (questionSource === 'independent_gk' && dto.autoPickGk && dto.autoPickGk.count > questionLimit) {
+      throw new BadRequestException(`This round allows at most ${questionLimit} questions`);
+    }
+    const questions = questionSource === 'independent_gk'
+      ? await this.buildIndependentGkQuizQuestions(
+          schoolId,
+          dto.questions,
+          dto.autoPickGk,
+          questionLimit,
+          questionTypeFilter,
+        )
+      : await this.buildQuizQuestions(
+          schoolId,
+          userId,
+          dto.questions,
+          autoPickConfig,
+          dto.purpose === 'gk_growth',
+          categoryFilter,
+          questionTypeFilter,
+          teacherQuestionScope,
+          inheritedTopics,
+        );
 
     const totalMarks = questions.reduce((sum, q) => sum + q.marks, 0);
     const organizerIds = Array.from(new Set([...(dto.organizerIds ?? []), userId])).map(
@@ -289,6 +306,7 @@ export class QuizzesService {
       approvedBy: approvalStatus === 'approved' ? new Types.ObjectId(userId) : undefined,
       approvedAt: approvalStatus === 'approved' ? new Date() : undefined,
       purpose: dto.purpose ?? 'subject',
+      questionSource,
     });
 
     if (dto.eventId && linkedEvent) {
@@ -1490,6 +1508,107 @@ export class QuizzesService {
     }
 
     return items;
+  }
+
+  private async buildIndependentGkQuizQuestions(
+    schoolId: string,
+    configs?: QuizQuestionConfigDto[],
+    autoPick?: CreateQuizDto['autoPickGk'],
+    questionLimit = 100,
+    allowedTypes: QuestionType[] = [],
+  ): Promise<QuizQuestionItem[]> {
+    const schoolObjectId = new Types.ObjectId(schoolId);
+    if (configs?.length) {
+      if (autoPick) throw new BadRequestException('Choose manual GK questions or automatic GK selection, not both');
+      if (configs.length > questionLimit) throw new BadRequestException(`This round allows at most ${questionLimit} questions`);
+      const ids = configs.map((config) => new Types.ObjectId(config.questionId));
+      const docs = await this.gkQuestionModel.find({
+        _id: { $in: ids },
+        schoolId: schoolObjectId,
+        status: 'approved',
+      }).lean();
+      const byId = new Map(docs.map((question) => [String(question._id), question]));
+      return configs.map((config, index) => {
+        const question = byId.get(config.questionId);
+        if (!question) {
+          throw new NotFoundException(`GK question ${config.questionId} was not found, is not approved, or belongs to another school`);
+        }
+        if (allowedTypes.length && !allowedTypes.includes(question.type as QuestionType)) {
+          throw new BadRequestException('A selected GK question does not match this round question format');
+        }
+        return {
+          questionId: question._id,
+          source: 'independent_gk',
+          order: index + 1,
+          marks: config.marks ?? question.marks ?? 1,
+          negativeMarks: config.negativeMarks ?? question.negativeMarks ?? 0,
+          timeLimitSeconds: config.timeLimitSeconds ?? question.timeLimitSeconds,
+          text: question.text,
+          textNepali: question.textNepali,
+          type: question.type as QuestionType,
+          options: (question.options ?? []).map((option) => ({
+            text: option.text,
+            textNepali: option.textNepali,
+            isCorrect: option.isCorrect,
+          })),
+          correctAnswer: question.correctAnswer,
+          explanation: question.explanation,
+          mediaUrl: question.mediaUrl,
+          mediaType: question.mediaType,
+          subject: 'General Knowledge',
+          difficulty: question.difficulty,
+        };
+      });
+    }
+    if (!autoPick) {
+      throw new BadRequestException('Select approved Independent GK questions or configure automatic GK question selection');
+    }
+    if (autoPick.count > questionLimit) {
+      throw new BadRequestException(`This round allows at most ${questionLimit} questions`);
+    }
+    const filter: Record<string, unknown> = {
+      schoolId: schoolObjectId,
+      status: 'approved',
+    };
+    if (autoPick.categoryIds?.length) {
+      filter.categoryId = { $in: autoPick.categoryIds.map((id) => new Types.ObjectId(id)) };
+    }
+    if (autoPick.subcategoryIds?.length) {
+      filter.subcategoryId = { $in: autoPick.subcategoryIds.map((id) => new Types.ObjectId(id)) };
+    }
+    if (autoPick.difficulty && autoPick.difficulty !== 'mixed') filter.difficulty = autoPick.difficulty;
+    const typeFilter = autoPick.types?.length ? autoPick.types : allowedTypes;
+    if (typeFilter.length) filter.type = { $in: typeFilter };
+    const candidates = await this.gkQuestionModel.find(filter).limit(500).lean();
+    if (candidates.length < autoPick.count) {
+      throw new BadRequestException(`Only ${candidates.length} approved Independent GK questions match these filters; ${autoPick.count} requested`);
+    }
+    for (let index = candidates.length - 1; index > 0; index -= 1) {
+      const swapIndex = Math.floor(Math.random() * (index + 1));
+      [candidates[index], candidates[swapIndex]] = [candidates[swapIndex], candidates[index]];
+    }
+    return candidates.slice(0, autoPick.count).map((question, index) => ({
+      questionId: question._id,
+      source: 'independent_gk',
+      order: index + 1,
+      marks: question.marks ?? 1,
+      negativeMarks: question.negativeMarks ?? 0,
+      timeLimitSeconds: question.timeLimitSeconds,
+      text: question.text,
+      textNepali: question.textNepali,
+      type: question.type as QuestionType,
+      options: (question.options ?? []).map((option) => ({
+        text: option.text,
+        textNepali: option.textNepali,
+        isCorrect: option.isCorrect,
+      })),
+      correctAnswer: question.correctAnswer,
+      explanation: question.explanation,
+      mediaUrl: question.mediaUrl,
+      mediaType: question.mediaType,
+      subject: 'General Knowledge',
+      difficulty: question.difficulty,
+    }));
   }
 
   private questionTypesForFormat(format?: string): QuestionType[] {
