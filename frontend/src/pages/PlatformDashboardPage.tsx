@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import {
-  Alert, Badge, Card, Container, Group, Loader, Pagination, SimpleGrid,
+  Alert, Badge, Button, Card, Container, Group, Loader, Pagination, SimpleGrid,
   Stack, Table, Text, TextInput, Title,
 } from '@mantine/core';
 import { IconBuilding, IconSchool, IconUsers } from '@tabler/icons-react';
@@ -59,6 +59,7 @@ export function PlatformDashboardPage() {
           <Text size="sm" c="dimmed" fw={600}>EDUTRACK · PLATFORM CONTROL</Text>
           <Title order={2}>Platform Owner Dashboard</Title>
           <Text c="dimmed" size="sm">Global school directory and platform overview.</Text>
+          <Button component="a" href="/platform/credential-requests" mt="sm" variant="light">Review credential requests</Button>
         </div>
 
         {error && <Alert color="red" title="Unable to load dashboard">{error}</Alert>}
