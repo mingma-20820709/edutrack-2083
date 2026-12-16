@@ -44,6 +44,9 @@ export class QuestionOption {
   @Prop({ required: true, trim: true, maxlength: 500 })
   text: string;
 
+  @Prop({ trim: true, maxlength: 500 })
+  textNepali?: string;
+
   @Prop({ default: false })
   isCorrect: boolean;
 }
