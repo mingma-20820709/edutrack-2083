@@ -1,4 +1,4 @@
-import { BadRequestException, ForbiddenException, Injectable, NotFoundException } from '@nestjs/common';
+import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { isValidObjectId, Model, Types } from 'mongoose';
 import { UserRole } from '../users/schemas/user.schema.js';
@@ -23,12 +23,6 @@ export class GkService {
     @InjectModel(GkCategory.name) private readonly categoryModel: Model<GkCategory>,
     @InjectModel(GkQuestion.name) private readonly questionModel: Model<GkQuestion>,
   ) {}
-
-  private assertPlatformAdmin(role: UserRole) {
-    if (role !== UserRole.PLATFORM_ADMIN) {
-      throw new ForbiddenException('Only the EduTrack platform owner can manage the global GK bank');
-    }
-  }
 
   async ensureDefaultCategories() {
     for (let i = 0; i < DEFAULT_CATEGORIES.length; i++) {
