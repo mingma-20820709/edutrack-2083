@@ -138,6 +138,7 @@ export class UpdateEventRoundDto {
   @IsOptional() @IsEnum(EVENT_ANSWER_MODES) answerMode?: EventAnswerMode;
   @IsOptional() @IsEnum(EVENT_QUESTION_CATEGORY_MODES) questionCategoryMode?: EventQuestionCategoryMode;
   @IsOptional() @IsArray() @IsString({ each: true }) questionCategories?: string[];
+  @IsOptional() @IsArray() @IsString({ each: true }) questionTopics?: string[];
   @IsOptional() @IsArray() @IsEnum(EVENT_TEAM_MECHANICS, { each: true }) teamMechanics?: EventTeamMechanic[];
   @IsOptional() @IsInt() @Min(1) @Max(3600) timeLimitSeconds?: number;
   @IsOptional() @IsInt() @Min(0) @Max(1000) correctPoints?: number;
