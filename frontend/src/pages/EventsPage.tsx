@@ -1291,7 +1291,7 @@ export function EventsPage() {
               <Grid.Col span={12}>
                 <MultiSelect
                   label="Select existing houses (optional)"
-                  description="Leave empty to use available active school houses, up to the configured maximum."
+                  description="Leave empty to include all active permanent school houses (maximum four)."
                   data={houses.map((house) => ({ value: house._id, label: house.name }))}
                   value={form.houseIds}
                   maxValues={Math.min(form.groupCount, 4)}
