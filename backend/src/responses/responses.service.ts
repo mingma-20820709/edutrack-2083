@@ -310,7 +310,7 @@ export class ResponsesService {
     return assignment;
   }
 
-  private isSubmissionExpired(assignment: Assignment) {
+  private isSubmissionExpired(assignment: Pick<Assignment, 'status' | 'dueAt' | 'allowLateSubmission'>) {
     if (assignment.status === AssignmentStatus.CLOSED) return true;
     return Boolean(
       assignment.dueAt &&
