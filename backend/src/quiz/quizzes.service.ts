@@ -877,10 +877,11 @@ export class QuizzesService {
             negativeMarks: q.negativeMarks,
             timeLimitSeconds: q.timeLimitSeconds,
             text: q.text,
+            textNepali: q.textNepali,
             type: q.type,
             mediaUrl: q.mediaUrl,
             mediaType: q.mediaType,
-            options: q.options?.map((o) => ({ text: o.text })),
+            options: q.options?.map((o) => ({ text: o.text, textNepali: o.textNepali })),
           })),
       participantCount: attempts.length,
       myAttempt,
@@ -1752,7 +1753,7 @@ export class QuizzesService {
         ...q,
         correctAnswer: '',
         explanation: undefined,
-        options: q.options?.map((o) => ({ text: o.text })),
+        options: q.options?.map((o) => ({ text: o.text, textNepali: o.textNepali })),
       })),
     };
   }
