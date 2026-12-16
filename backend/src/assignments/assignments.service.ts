@@ -6,7 +6,7 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
-import { Model, Types } from 'mongoose';
+import { Model, Types, type QueryFilter } from 'mongoose';
 import { ACADEMIC_STAFF_ROLES, UserRole } from '../users/schemas/user.schema.js';
 import { SchoolClass } from '../classes/schemas/class.schema.js';
 import { Subject } from '../subjects/schemas/subject.schema.js';
@@ -196,7 +196,7 @@ export class AssignmentsService {
   }
 
   async findAll(query: QueryAssignmentsDto, actor: AssignmentActor) {
-    const filter: Record<string, unknown> = {};
+    const filter: QueryFilter<Assignment> = {};
     if (query.classId) filter.classId = new Types.ObjectId(query.classId);
     if (query.subjectId) filter.subjectId = new Types.ObjectId(query.subjectId);
     if (query.academicYearId) filter.academicYearId = new Types.ObjectId(query.academicYearId);
@@ -383,8 +383,13 @@ export class AssignmentsService {
     if (!Types.ObjectId.isValid(id)) throw new BadRequestException('Invalid ID format');
   }
 
-  private toSafeAssignment<T extends { toObject?: () => Record<string, unknown>; questions?: unknown[] }>(value: T) {
-    const plain = typeof value.toObject === 'function' ? value.toObject() : { ...value };
+  private toSafeAssignment(value: unknown) {
+    const source = value as { toObject?: () => unknown };
+    const plain = (
+      typeof source?.toObject === 'function'
+        ? source.toObject()
+        : value
+    ) as Record<string, unknown>;
     if (Array.isArray(plain.questions)) {
       plain.questions = plain.questions.map((question) => {
         const item = { ...(question as Record<string, unknown>) };
