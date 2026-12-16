@@ -12,7 +12,9 @@ import {
   MultiSelect,
   NumberInput,
   Select,
+  SegmentedControl,
   SimpleGrid,
+  Tabs,
   Stack,
   Switch,
   Table,
@@ -1045,29 +1047,27 @@ export function EventsPage() {
           <Divider />
           <Text fw={700}>2. Competition scope and participants</Text>
           <Grid>
-            <Grid.Col span={6}>
-              <Select
-                label="Competition scope"
-                data={[
-                  ...(user?.role === 'teacher' ? [{ value: 'period', label: 'Period-wise classroom quiz' }] : []),
-                  ...(!['eca_coordinator', 'quiz_club_coach', 'quiz_coordinator', 'quiz_organizer'].includes(user?.role || '')
-                    ? [{ value: 'subject', label: 'Subject-wise competition' }]
-                    : []),
-                  { value: 'class', label: 'Class / section competition' },
-                  { value: 'level', label: 'Level-wise competition' },
-                  { value: 'category', label: 'Category-wise competition' },
-                  { value: 'school', label: 'Whole-school competition' },
-                ]}
+            <Grid.Col span={12}>
+              <Text size="sm" fw={600}>Choose the quiz event type</Text>
+              <SegmentedControl
+                fullWidth
                 value={form.scope}
-                disabled={user?.role === 'teacher'}
+                data={[
+                  ...(user?.role === 'teacher' ? [{ value: 'period', label: 'Period-wise' }] : []),
+                  ...(!['eca_coordinator', 'quiz_club_coach', 'quiz_coordinator', 'quiz_organizer'].includes(user?.role || '')
+                    ? [{ value: 'subject', label: 'Subject-wise' }]
+                    : []),
+                  { value: 'class', label: 'Class-wise' },
+                  { value: 'level', label: 'Level-wise' },
+                  { value: 'category', label: 'Category-wise' },
+                  { value: 'school', label: 'School-wide' },
+                ]}
                 onChange={(scope) => {
-                  if (!scope) return;
                   const participationMode = form.participationMode;
                   const type = eventTypeFor(scope, participationMode);
                   setForm({
                     ...form,
                     scope: scope as EventForm['scope'],
-                    participationMode: participationMode as EventForm['participationMode'],
                     type,
                     timetableSlot: scope === 'period' ? form.timetableSlot : null,
                     houseIds: type === 'house' ? form.houseIds : [],
@@ -1076,15 +1076,23 @@ export function EventsPage() {
                   });
                 }}
               />
+              <Text size="xs" c="dimmed" mt={5}>
+                {form.scope === 'period'
+                  ? 'A subject teacher creates a quiz for one assigned class, subject, day and timetable period.'
+                  : form.scope === 'subject'
+                    ? 'Compare students or teams across selected classes using one or more academic subjects.'
+                    : form.scope === 'class'
+                      ? 'Run a competition between sections or classes.'
+                      : form.scope === 'level'
+                        ? 'Run a competition between selected academic grade levels.'
+                        : form.scope === 'category'
+                          ? 'Build a competition around selected knowledge or subject categories.'
+                          : 'Open the competition to eligible students across the school.'}
+              </Text>
             </Grid.Col>
-            <Grid.Col span={6}>
-              <Select
-                label="Participation mode"
-                data={[
-                  { value: 'individual', label: 'Individual students' },
-                  { value: 'group', label: 'Competition groups' },
-                  { value: 'house', label: 'School houses' },
-                ]}
+            <Grid.Col span={12}>
+              <Text size="sm" fw={600}>Choose participation mode</Text>
+              <Tabs
                 value={form.participationMode}
                 onChange={(participationMode) => {
                   if (!participationMode) return;
@@ -1098,7 +1106,21 @@ export function EventsPage() {
                     configureGroupsLater: type === 'group' ? form.configureGroupsLater : false,
                   });
                 }}
-              />
+                keepMounted={false}
+              >
+                <Tabs.List grow>
+                  <Tabs.Tab value="individual">Individual</Tabs.Tab>
+                  <Tabs.Tab value="group">Groups</Tabs.Tab>
+                  <Tabs.Tab value="house">Houses</Tabs.Tab>
+                </Tabs.List>
+              </Tabs>
+              <Text size="xs" c="dimmed" mt={5}>
+                {form.participationMode === 'individual'
+                  ? 'Each student competes and is ranked individually.'
+                  : form.participationMode === 'group'
+                    ? 'Students are selected and distributed into temporary competition groups.'
+                    : 'Existing permanent school houses compete; new permanent houses cannot be created here.'}
+              </Text>
             </Grid.Col>
             <Grid.Col span={6}>
               <Select
