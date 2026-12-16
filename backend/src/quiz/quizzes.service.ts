@@ -1561,6 +1561,7 @@ export class QuizzesService {
             isCorrect: option.isCorrect,
           })),
           correctAnswer: question.correctAnswer,
+          correctAnswerNepali: question.correctAnswerNepali,
           explanation: question.explanation,
           mediaUrl: question.mediaUrl,
           mediaType: question.mediaType,
@@ -1610,6 +1611,7 @@ export class QuizzesService {
         isCorrect: option.isCorrect,
       })),
       correctAnswer: question.correctAnswer,
+      correctAnswerNepali: question.correctAnswerNepali,
       explanation: question.explanation,
       mediaUrl: question.mediaUrl,
       mediaType: question.mediaType,
@@ -1646,7 +1648,8 @@ export class QuizzesService {
 
     if (question.type === 'short_answer' || question.type === 'essay' || question.type === 'matching') {
       // Exact case-insensitive match awards full marks immediately; otherwise leaves 0 for teacher review
-      if (normalized && normalized === question.correctAnswer.trim().toLowerCase()) {
+      const acceptedAnswers = [question.correctAnswer, question.correctAnswerNepali].filter(Boolean).map((answer) => answer!.trim().toLowerCase());
+      if (normalized && acceptedAnswers.includes(normalized)) {
         return { isCorrect: true, marksAwarded: question.marks };
       }
       return { isCorrect: undefined, marksAwarded: 0 };
@@ -1678,7 +1681,8 @@ export class QuizzesService {
       isCorrect = !Number.isNaN(expectedNum) && !Number.isNaN(givenNum) && Math.abs(expectedNum - givenNum) < 1e-4;
     } else {
       // true_false, fill_blank
-      isCorrect = normalized !== '' && normalized === question.correctAnswer.trim().toLowerCase();
+      const acceptedAnswers = [question.correctAnswer, question.correctAnswerNepali].filter(Boolean).map((answer) => answer!.trim().toLowerCase());
+      isCorrect = normalized !== '' && acceptedAnswers.includes(normalized);
     }
 
     const marksAwarded = isCorrect
@@ -1752,6 +1756,7 @@ export class QuizzesService {
       questions: (quiz.questions ?? []).map((q) => ({
         ...q,
         correctAnswer: '',
+        correctAnswerNepali: '',
         explanation: undefined,
         options: q.options?.map((o) => ({ text: o.text, textNepali: o.textNepali })),
       })),
