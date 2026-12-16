@@ -39,6 +39,7 @@ import { AcademicManagementModule } from './academic-management/academic-managem
 import { EventsModule } from './events/events.module.js';
 import { QuizModule } from './quiz/quiz.module.js';
 import { HousesModule } from './houses/houses.module.js';
+import { GkModule } from './gk/gk.module.js';
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
 @Module({
@@ -88,6 +89,7 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
     EventsModule,
     QuizModule,
     HousesModule,
+    GkModule,
   ],
   controllers: [AppController],
   providers: [
