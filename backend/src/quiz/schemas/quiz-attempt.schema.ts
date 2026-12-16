@@ -54,6 +54,9 @@ export class QuizAttempt {
   @Prop({ type: Types.ObjectId, ref: 'CompetitionGroup' })
   groupId?: Types.ObjectId;
 
+  @Prop({ min: 1 })
+  eventGroupNumber?: number;
+
   @Prop({ required: true, trim: true, maxlength: 140 })
   participantName: string;
 
