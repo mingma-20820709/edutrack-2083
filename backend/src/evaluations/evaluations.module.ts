@@ -8,10 +8,12 @@ import { TeacherAssignment, TeacherAssignmentSchema } from '../teacher-assignmen
 import { Evaluation, EvaluationSchema } from './schemas/evaluation.schema.js';
 import { EvaluationsController } from './evaluations.controller.js';
 import { EvaluationsService } from './evaluations.service.js';
+import { WeaknessesModule } from '../weaknesses/weaknesses.module.js';
 
 @Module({
   imports: [
     AssignmentsModule,
+    WeaknessesModule,
     MongooseModule.forFeature([
       { name: Evaluation.name, schema: EvaluationSchema },
       { name: StudentResponse.name, schema: StudentResponseSchema },
