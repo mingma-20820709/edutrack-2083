@@ -158,17 +158,19 @@ export class QuizzesService {
       }
     }
 
+    const selectedGroupCandidates = linkedEvent?.participationMode === 'group'
+      ? linkedEvent.participants.filter((participant) =>
+          participant.status === 'selected' && participant.studentId,
+        )
+      : [];
+    if (selectedGroupCandidates.some((participant) => !participant.groupNumber)) {
+      throw new BadRequestException('Assign every selected student to an event group before creating its group quiz');
+    }
     const eventGroups = linkedEvent?.participationMode === 'group'
       ? Array.from(new Set(
-          linkedEvent.participants
-            .filter((participant) => participant.status === 'selected' && participant.studentId && participant.groupNumber)
-            .map((participant) => participant.groupNumber as number),
+          selectedGroupCandidates.map((participant) => participant.groupNumber as number),
         )).sort((a, b) => a - b).map((groupNumber) => {
-          const members = linkedEvent.participants.filter(
-            (participant) => participant.status === 'selected'
-              && participant.studentId
-              && participant.groupNumber === groupNumber,
-          );
+          const members = selectedGroupCandidates.filter((participant) => participant.groupNumber === groupNumber);
           const captain = members.find((participant) => participant.isCaptain) ?? members[0];
           return {
             groupNumber,
