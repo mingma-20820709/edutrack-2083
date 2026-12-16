@@ -1,6 +1,6 @@
-import { ForbiddenException, Injectable } from '@nestjs/common';
+import { BadRequestException, ForbiddenException, Injectable, NotFoundException } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
-import { Model, Types } from 'mongoose';
+import { Model, Types, type FilterQuery } from 'mongoose';
 import { ACADEMIC_STAFF_ROLES, UserRole } from '../users/schemas/user.schema.js';
 import { Teacher } from '../teachers/schemas/teacher.schema.js';
 import { TeacherAssignment } from '../teacher-assignments/schemas/teacher-assignment.schema.js';
@@ -74,10 +74,10 @@ export class WeaknessesService {
 
   async findForStudent(studentId: string, actor: WeaknessActor) {
     if (!Types.ObjectId.isValid(studentId)) {
-      return [];
+      throw new BadRequestException('Invalid student ID format');
     }
 
-    const filter: Record<string, unknown> = {
+    const filter: FilterQuery<StudentWeakness> = {
       studentId: new Types.ObjectId(studentId),
     };
 
@@ -114,9 +114,9 @@ export class WeaknessesService {
     status: WeaknessStatus,
     actor: WeaknessActor,
   ) {
-    if (!Types.ObjectId.isValid(id)) return null;
+    if (!Types.ObjectId.isValid(id)) throw new BadRequestException('Invalid weakness ID format');
     const weakness = await this.weaknessModel.findById(id);
-    if (!weakness) return null;
+    if (!weakness) throw new NotFoundException('Student weakness not found');
 
     if (actor.role === UserRole.TEACHER) {
       const teacher = await this.teacherModel.findOne({
