@@ -1,0 +1,397 @@
+import {
+  BadRequestException,
+  ConflictException,
+  ForbiddenException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
+import { InjectModel } from '@nestjs/mongoose';
+import { Model, Types } from 'mongoose';
+import { ACADEMIC_STAFF_ROLES, UserRole } from '../users/schemas/user.schema.js';
+import { SchoolClass } from '../classes/schemas/class.schema.js';
+import { Subject } from '../subjects/schemas/subject.schema.js';
+import { AcademicYear } from '../academic-years/schemas/academic-year.schema.js';
+import { Student, StudentStatus } from '../students/schemas/student.schema.js';
+import { Enrollment, EnrollmentStatus } from '../enrollments/schemas/enrollment.schema.js';
+import { Teacher } from '../teachers/schemas/teacher.schema.js';
+import { TeacherAssignment } from '../teacher-assignments/schemas/teacher-assignment.schema.js';
+import { CurriculumQuestion, QuestionStatus } from '../questions/schemas/question.schema.js';
+import {
+  Assignment,
+  AssignmentKind,
+  AssignmentQuestionSnapshot,
+  AssignmentStatus,
+} from './schemas/assignment.schema.js';
+import { CreateAssignmentDto } from './dto/create-assignment.dto.js';
+import { UpdateAssignmentDto } from './dto/update-assignment.dto.js';
+import { QueryAssignmentsDto } from './dto/query-assignments.dto.js';
+
+export interface AssignmentActor {
+  userId: string;
+  role: UserRole;
+}
+
+@Injectable()
+export class AssignmentsService {
+  constructor(
+    @InjectModel(Assignment.name)
+    private readonly assignmentModel: Model<Assignment>,
+    @InjectModel(SchoolClass.name)
+    private readonly classModel: Model<SchoolClass>,
+    @InjectModel(Subject.name)
+    private readonly subjectModel: Model<Subject>,
+    @InjectModel(AcademicYear.name)
+    private readonly academicYearModel: Model<AcademicYear>,
+    @InjectModel(Student.name)
+    private readonly studentModel: Model<Student>,
+    @InjectModel(Enrollment.name)
+    private readonly enrollmentModel: Model<Enrollment>,
+    @InjectModel(Teacher.name)
+    private readonly teacherModel: Model<Teacher>,
+    @InjectModel(TeacherAssignment.name)
+    private readonly teacherAssignmentModel: Model<TeacherAssignment>,
+    @InjectModel(CurriculumQuestion.name)
+    private readonly questionModel: Model<CurriculumQuestion>,
+  ) {}
+
+  createClasswork(dto: CreateAssignmentDto & { sessionDate: string }, actor: AssignmentActor) {
+    return this.create(AssignmentKind.CLASSWORK, dto, actor);
+  }
+
+  createHomework(dto: CreateAssignmentDto & { dueAt: string }, actor: AssignmentActor) {
+    return this.create(AssignmentKind.HOMEWORK, dto, actor);
+  }
+
+  private async create(kind: AssignmentKind, dto: CreateAssignmentDto & { sessionDate?: string; dueAt?: string }, actor: AssignmentActor) {
+    this.assertObjectId(dto.classId);
+    this.assertObjectId(dto.subjectId);
+    this.assertObjectId(dto.academicYearId);
+    if (dto.topicId) this.assertObjectId(dto.topicId);
+
+    const [schoolClass, subject, academicYear] = await Promise.all([
+      this.classModel.findOne({ _id: dto.classId, isActive: true }).lean(),
+      this.subjectModel.findOne({ _id: dto.subjectId, isActive: true }).lean(),
+      this.academicYearModel.findById(dto.academicYearId).lean(),
+    ]);
+    if (!schoolClass) throw new NotFoundException('Active class and section not found');
+    if (!subject) throw new NotFoundException('Active subject not found');
+    if (!academicYear) throw new NotFoundException('Academic year not found');
+    if (schoolClass.academicYear !== academicYear.name) {
+      throw new BadRequestException('The selected class does not belong to the selected academic year');
+    }
+    if (subject.classIds.length > 0 && !subject.classIds.some((id) => id.toString() === dto.classId)) {
+      throw new BadRequestException('The selected subject is not allocated to this class');
+    }
+
+    await this.assertTeacherAssignment(actor, dto.classId, dto.subjectId, dto.academicYearId);
+
+    const assignedAt = dto.assignedAt ? new Date(dto.assignedAt) : new Date();
+    const sessionDate = kind === AssignmentKind.CLASSWORK && dto.sessionDate
+      ? new Date(dto.sessionDate)
+      : undefined;
+    const dueAt = kind === AssignmentKind.HOMEWORK && dto.dueAt
+      ? new Date(dto.dueAt)
+      : undefined;
+    if (kind === AssignmentKind.CLASSWORK && !sessionDate) {
+      throw new BadRequestException('A classwork session date is required');
+    }
+    if (kind === AssignmentKind.HOMEWORK && !dueAt) {
+      throw new BadRequestException('A homework due date is required');
+    }
+    if (dueAt && dueAt < assignedAt) {
+      throw new BadRequestException('Homework due date cannot be earlier than its assigned date');
+    }
+
+    const roster = await this.enrollmentModel.find({
+      classId: new Types.ObjectId(dto.classId),
+      academicYearId: new Types.ObjectId(dto.academicYearId),
+      status: EnrollmentStatus.ACTIVE,
+    }).select('studentId').lean();
+    const rosterIds = [...new Set(roster.map((row) => row.studentId.toString()))];
+    if (rosterIds.length === 0) {
+      throw new BadRequestException('There are no actively enrolled students in this class and academic year');
+    }
+
+    const selectedIds = dto.studentIds?.length
+      ? [...new Set(dto.studentIds)]
+      : rosterIds;
+    if (selectedIds.length !== (dto.studentIds?.length ? new Set(dto.studentIds).size : rosterIds.length)) {
+      throw new BadRequestException('Duplicate student IDs are not allowed');
+    }
+    const rosterSet = new Set(rosterIds);
+    if (selectedIds.some((id) => !rosterSet.has(id))) {
+      throw new BadRequestException('Every selected student must have an active enrollment in the selected class and academic year');
+    }
+    const activeStudentCount = await this.studentModel.countDocuments({
+      _id: { $in: selectedIds.map((id) => new Types.ObjectId(id)) },
+      status: StudentStatus.ACTIVE,
+    });
+    if (activeStudentCount !== selectedIds.length) {
+      throw new BadRequestException('One or more selected students are inactive');
+    }
+
+    const questionIds = [...new Set(dto.questionIds)];
+    if (questionIds.length !== dto.questionIds.length) {
+      throw new BadRequestException('Duplicate question IDs are not allowed');
+    }
+    questionIds.forEach((id) => this.assertObjectId(id));
+    const questions = await this.questionModel.find({
+      _id: { $in: questionIds.map((id) => new Types.ObjectId(id)) },
+      subjectId: new Types.ObjectId(dto.subjectId),
+      status: QuestionStatus.PUBLISHED,
+    }).select('+answerKey +explanation +markingRubric').lean();
+
+    if (questions.length !== questionIds.length) {
+      throw new BadRequestException('Every selected question must be published and belong to the selected subject');
+    }
+
+    const questionMap = new Map(questions.map((question) => [question._id.toString(), question]));
+    const orderedQuestions = questionIds.map((id) => questionMap.get(id)!);
+    for (const question of orderedQuestions) {
+      if (question.classIds.length > 0 && !question.classIds.some((id) => id.toString() === dto.classId)) {
+        throw new BadRequestException('A selected question is not available for this class');
+      }
+      if (dto.topicId && question.topicId.toString() !== dto.topicId) {
+        throw new BadRequestException('All selected questions must belong to the selected topic');
+      }
+    }
+
+    const snapshots: AssignmentQuestionSnapshot[] = orderedQuestions.map((question) => ({
+      questionId: question._id,
+      questionVersion: question.version,
+      questionType: question.questionType,
+      questionText: question.questionText,
+      questionLatex: question.questionLatex,
+      options: question.options ?? [],
+      media: question.media ?? [],
+      difficulty: question.difficulty,
+      marks: question.marks,
+      negativeMarks: question.negativeMarks ?? 0,
+      answerKey: question.answerKey,
+      explanation: question.explanation,
+      markingRubric: question.markingRubric,
+    }));
+
+    const totalMarks = snapshots.reduce((sum, question) => sum + question.marks, 0);
+    const created = await this.assignmentModel.create({
+      kind,
+      title: dto.title.trim(),
+      instructions: dto.instructions?.trim(),
+      classId: new Types.ObjectId(dto.classId),
+      subjectId: new Types.ObjectId(dto.subjectId),
+      topicId: dto.topicId ? new Types.ObjectId(dto.topicId) : undefined,
+      academicYearId: new Types.ObjectId(dto.academicYearId),
+      studentIds: selectedIds.map((id) => new Types.ObjectId(id)),
+      questions: snapshots,
+      status: AssignmentStatus.DRAFT,
+      assignedAt,
+      sessionDate,
+      dueAt,
+      allowLateSubmission: dto.allowLateSubmission ?? false,
+      maxAttempts: dto.maxAttempts ?? 1,
+      createdBy: new Types.ObjectId(actor.userId),
+      totalMarks,
+    });
+    return this.toSafeAssignment(created);
+  }
+
+  async findAll(query: QueryAssignmentsDto, actor: AssignmentActor) {
+    const filter: Record<string, unknown> = {};
+    if (query.classId) filter.classId = new Types.ObjectId(query.classId);
+    if (query.subjectId) filter.subjectId = new Types.ObjectId(query.subjectId);
+    if (query.academicYearId) filter.academicYearId = new Types.ObjectId(query.academicYearId);
+    if (query.kind) filter.kind = query.kind;
+    if (query.status) filter.status = query.status;
+
+    if (actor.role === UserRole.TEACHER) {
+      const teacher = await this.findTeacher(actor.userId);
+      const assigned = await this.teacherAssignmentModel.find({
+        teacherId: teacher._id,
+        isActive: true,
+      }).select('classId subjectId academicYearId').lean();
+      if (assigned.length === 0) return this.emptyPage(query);
+      const classIds = [...new Set(assigned.map((item) => item.classId.toString()))];
+      const subjectIds = [...new Set(assigned.map((item) => item.subjectId.toString()))];
+      const yearIds = [...new Set(assigned.map((item) => item.academicYearId.toString()))];
+      filter.classId = { $in: classIds.map((id) => new Types.ObjectId(id)) };
+      filter.subjectId = { $in: subjectIds.map((id) => new Types.ObjectId(id)) };
+      filter.academicYearId = { $in: yearIds.map((id) => new Types.ObjectId(id)) };
+      if (query.classId && !classIds.includes(query.classId)) return this.emptyPage(query);
+      if (query.subjectId && !subjectIds.includes(query.subjectId)) return this.emptyPage(query);
+      if (query.academicYearId && !yearIds.includes(query.academicYearId)) return this.emptyPage(query);
+    } else {
+      this.assertAcademicStaff(actor);
+    }
+
+    const page = query.page ?? 1;
+    const limit = query.limit ?? 20;
+    const [rows, total] = await Promise.all([
+      this.assignmentModel.find(filter)
+        .select('-questions.answerKey -questions.explanation -questions.markingRubric')
+        .populate('classId', 'className section academicYear')
+        .populate('subjectId', 'code name')
+        .populate('academicYearId', 'name')
+        .sort({ assignedAt: -1, _id: -1 })
+        .skip((page - 1) * limit)
+        .limit(limit)
+        .lean(),
+      this.assignmentModel.countDocuments(filter),
+    ]);
+    return {
+      data: rows,
+      pagination: {
+        total, page, limit,
+        totalPages: Math.ceil(total / limit),
+        hasNextPage: page * limit < total,
+        hasPreviousPage: page > 1,
+      },
+    };
+  }
+
+  async findOne(id: string, actor: AssignmentActor) {
+    this.assertObjectId(id);
+    const assignment = await this.assignmentModel.findById(id)
+      .select('-questions.answerKey -questions.explanation -questions.markingRubric')
+      .populate('classId', 'className section academicYear')
+      .populate('subjectId', 'code name')
+      .populate('academicYearId', 'name')
+      .lean();
+    if (!assignment) throw new NotFoundException('Assignment not found');
+    await this.assertAssignmentAccess(assignment, actor);
+    return assignment;
+  }
+
+  async updateDraft(id: string, dto: UpdateAssignmentDto, actor: AssignmentActor) {
+    this.assertObjectId(id);
+    const assignment = await this.assignmentModel.findById(id);
+    if (!assignment) throw new NotFoundException('Assignment not found');
+    await this.assertAssignmentAccess(assignment, actor);
+    if (assignment.status !== AssignmentStatus.DRAFT) {
+      throw new ConflictException('Only draft assignments can be edited');
+    }
+
+    if (dto.title !== undefined) assignment.title = dto.title.trim();
+    if (dto.instructions !== undefined) assignment.instructions = dto.instructions.trim();
+    if (dto.assignedAt !== undefined) assignment.assignedAt = new Date(dto.assignedAt);
+    if (dto.sessionDate !== undefined) {
+      if (assignment.kind !== AssignmentKind.CLASSWORK) {
+        throw new BadRequestException('Session date applies only to classwork');
+      }
+      assignment.sessionDate = new Date(dto.sessionDate);
+    }
+    if (dto.dueAt !== undefined) {
+      if (assignment.kind !== AssignmentKind.HOMEWORK) {
+        throw new BadRequestException('Due date applies only to homework');
+      }
+      assignment.dueAt = new Date(dto.dueAt);
+    }
+    if (dto.allowLateSubmission !== undefined) assignment.allowLateSubmission = dto.allowLateSubmission;
+    if (dto.maxAttempts !== undefined) assignment.maxAttempts = dto.maxAttempts;
+
+    if (assignment.kind === AssignmentKind.HOMEWORK && assignment.dueAt && assignment.dueAt < assignment.assignedAt) {
+      throw new BadRequestException('Homework due date cannot be earlier than its assigned date');
+    }
+    return this.toSafeAssignment(await assignment.save());
+  }
+
+  async publish(id: string, actor: AssignmentActor) {
+    this.assertObjectId(id);
+    const assignment = await this.assignmentModel.findById(id);
+    if (!assignment) throw new NotFoundException('Assignment not found');
+    await this.assertAssignmentAccess(assignment, actor);
+    if (assignment.status !== AssignmentStatus.DRAFT) {
+      throw new ConflictException('Only draft assignments can be published');
+    }
+    if (assignment.studentIds.length === 0 || assignment.questions.length === 0) {
+      throw new BadRequestException('An assignment needs at least one student and one question');
+    }
+    assignment.status = AssignmentStatus.PUBLISHED;
+    assignment.publishedBy = new Types.ObjectId(actor.userId);
+    assignment.publishedAt = new Date();
+    return this.toSafeAssignment(await assignment.save());
+  }
+
+  async close(id: string, actor: AssignmentActor) {
+    this.assertObjectId(id);
+    const assignment = await this.assignmentModel.findById(id);
+    if (!assignment) throw new NotFoundException('Assignment not found');
+    await this.assertAssignmentAccess(assignment, actor);
+    if (assignment.status !== AssignmentStatus.PUBLISHED) {
+      throw new ConflictException('Only published assignments can be closed');
+    }
+    assignment.status = AssignmentStatus.CLOSED;
+    assignment.closedAt = new Date();
+    return this.toSafeAssignment(await assignment.save());
+  }
+
+  private async assertAssignmentAccess(assignment: Assignment, actor: AssignmentActor) {
+    if (actor.role === UserRole.TEACHER) {
+      await this.assertTeacherAssignment(
+        actor,
+        assignment.classId.toString(),
+        assignment.subjectId.toString(),
+        assignment.academicYearId.toString(),
+      );
+      return;
+    }
+    this.assertAcademicStaff(actor);
+  }
+
+  private async assertTeacherAssignment(actor: AssignmentActor, classId: string, subjectId: string, academicYearId: string) {
+    if (actor.role !== UserRole.TEACHER) {
+      this.assertAcademicStaff(actor);
+      return;
+    }
+    const teacher = await this.findTeacher(actor.userId);
+    const exists = await this.teacherAssignmentModel.exists({
+      teacherId: teacher._id,
+      classId: new Types.ObjectId(classId),
+      subjectId: new Types.ObjectId(subjectId),
+      academicYearId: new Types.ObjectId(academicYearId),
+      isActive: true,
+    });
+    if (!exists) throw new ForbiddenException('You are not assigned to this class, subject and academic year');
+  }
+
+  private async findTeacher(userId: string) {
+    const teacher = await this.teacherModel.findOne({
+      userId: new Types.ObjectId(userId),
+      isActive: true,
+    }).select('_id').lean();
+    if (!teacher) throw new ForbiddenException('Active teacher profile not found');
+    return teacher;
+  }
+
+  private assertAcademicStaff(actor: AssignmentActor) {
+    if (!ACADEMIC_STAFF_ROLES.includes(actor.role as (typeof ACADEMIC_STAFF_ROLES)[number])) {
+      throw new ForbiddenException('You cannot manage assignments');
+    }
+  }
+
+  private assertObjectId(id: string) {
+    if (!Types.ObjectId.isValid(id)) throw new BadRequestException('Invalid ID format');
+  }
+
+  private toSafeAssignment<T extends { toObject?: () => Record<string, unknown>; questions?: unknown[] }>(value: T) {
+    const plain = typeof value.toObject === 'function' ? value.toObject() : { ...value };
+    if (Array.isArray(plain.questions)) {
+      plain.questions = plain.questions.map((question) => {
+        const item = { ...(question as Record<string, unknown>) };
+        delete item.answerKey;
+        delete item.explanation;
+        delete item.markingRubric;
+        return item;
+      });
+    }
+    return plain;
+  }
+
+  private emptyPage(query: QueryAssignmentsDto) {
+    const page = query.page ?? 1;
+    const limit = query.limit ?? 20;
+    return {
+      data: [],
+      pagination: { total: 0, page, limit, totalPages: 0, hasNextPage: false, hasPreviousPage: page > 1 },
+    };
+  }
+}
