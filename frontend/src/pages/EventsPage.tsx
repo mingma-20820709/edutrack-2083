@@ -629,7 +629,7 @@ export function EventsPage() {
       await load();
       notifications.show({
         title: 'House selection completed',
-        message: `Top ${event.membersPerGroup} ranked candidates in the permitted house roster have been selected.`,
+        message: `Top ${event.membersPerHouse || event.membersPerGroup} ranked candidates per participating house have been selected.`,
         color: 'green',
       });
     } catch (error) {
