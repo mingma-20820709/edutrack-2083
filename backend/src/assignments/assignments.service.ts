@@ -112,12 +112,12 @@ export class AssignmentsService {
       throw new BadRequestException('There are no actively enrolled students in this class and academic year');
     }
 
-    const selectedIds = dto.studentIds?.length
-      ? [...new Set(dto.studentIds)]
-      : rosterIds;
-    if (selectedIds.length !== (dto.studentIds?.length ? new Set(dto.studentIds).size : rosterIds.length)) {
+    if (dto.studentIds && new Set(dto.studentIds).size !== dto.studentIds.length) {
       throw new BadRequestException('Duplicate student IDs are not allowed');
     }
+    const selectedIds = dto.studentIds?.length
+      ? [...dto.studentIds]
+      : rosterIds;
     const rosterSet = new Set(rosterIds);
     if (selectedIds.some((id) => !rosterSet.has(id))) {
       throw new BadRequestException('Every selected student must have an active enrollment in the selected class and academic year');
@@ -210,15 +210,23 @@ export class AssignmentsService {
         isActive: true,
       }).select('classId subjectId academicYearId').lean();
       if (assigned.length === 0) return this.emptyPage(query);
-      const classIds = [...new Set(assigned.map((item) => item.classId.toString()))];
-      const subjectIds = [...new Set(assigned.map((item) => item.subjectId.toString()))];
-      const yearIds = [...new Set(assigned.map((item) => item.academicYearId.toString()))];
-      filter.classId = { $in: classIds.map((id) => new Types.ObjectId(id)) };
-      filter.subjectId = { $in: subjectIds.map((id) => new Types.ObjectId(id)) };
-      filter.academicYearId = { $in: yearIds.map((id) => new Types.ObjectId(id)) };
-      if (query.classId && !classIds.includes(query.classId)) return this.emptyPage(query);
-      if (query.subjectId && !subjectIds.includes(query.subjectId)) return this.emptyPage(query);
-      if (query.academicYearId && !yearIds.includes(query.academicYearId)) return this.emptyPage(query);
+      const matchingAssignments = assigned.filter((item) =>
+        (!query.classId || item.classId.toString() === query.classId) &&
+        (!query.subjectId || item.subjectId.toString() === query.subjectId) &&
+        (!query.academicYearId || item.academicYearId.toString() === query.academicYearId),
+      );
+      if (matchingAssignments.length === 0) return this.emptyPage(query);
+      const tuples = new Map(
+        matchingAssignments.map((item) => [
+          [item.classId.toString(), item.subjectId.toString(), item.academicYearId.toString()].join(':'),
+          {
+            classId: new Types.ObjectId(item.classId.toString()),
+            subjectId: new Types.ObjectId(item.subjectId.toString()),
+            academicYearId: new Types.ObjectId(item.academicYearId.toString()),
+          },
+        ]),
+      );
+      filter.$or = [...tuples.values()];
     } else {
       this.assertAcademicStaff(actor);
     }
@@ -252,13 +260,16 @@ export class AssignmentsService {
     this.assertObjectId(id);
     const assignment = await this.assignmentModel.findById(id)
       .select('-questions.answerKey -questions.explanation -questions.markingRubric')
+      .lean();
+    if (!assignment) throw new NotFoundException('Assignment not found');
+    await this.assertAssignmentAccess(assignment, actor);
+    const populated = await this.assignmentModel.findById(id)
+      .select('-questions.answerKey -questions.explanation -questions.markingRubric')
       .populate('classId', 'className section academicYear')
       .populate('subjectId', 'code name')
       .populate('academicYearId', 'name')
       .lean();
-    if (!assignment) throw new NotFoundException('Assignment not found');
-    await this.assertAssignmentAccess(assignment, actor);
-    return assignment;
+    return populated;
   }
 
   async updateDraft(id: string, dto: UpdateAssignmentDto, actor: AssignmentActor) {
