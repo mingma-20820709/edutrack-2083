@@ -36,7 +36,6 @@ import { notifications } from '@mantine/notifications';
 import api from '../../lib/api';
 import { useAuth } from '../../lib/useAuth';
 import type {
-  CompetitionGroup,
   House,
   PaginatedResponse,
   Question,
@@ -121,14 +120,12 @@ export function QuizzesPage() {
   const [participantDayFilter, setParticipantDayFilter] = useState<string | null>(null);
   const [participantPeriodFilter, setParticipantPeriodFilter] = useState<string | null>(null);
   const [participantHouseIds, setParticipantHouseIds] = useState<string[]>([]);
-  const [participantGroupIds, setParticipantGroupIds] = useState<string[]>([]);
   const [participantTeamName, setParticipantTeamName] = useState('');
 
 
   // Reference data for modal
   const [classes, setClasses] = useState<SchoolClass[]>([]);
   const [houses, setHouses] = useState<House[]>([]);
-  const [groups, setGroups] = useState<CompetitionGroup[]>([]);
   const [events, setEvents] = useState<EventItem[]>([]);
   const [bankQuestions, setBankQuestions] = useState<Question[]>([]);
   const [students, setStudents] = useState<Student[]>([]);
@@ -153,7 +150,6 @@ export function QuizzesPage() {
   const [roundIndex, setRoundIndex] = useState(0);
   const [roundName, setRoundName] = useState('');
   const [houseIds, setHouseIds] = useState<string[]>([]);
-  const [groupIds, setGroupIds] = useState<string[]>([]);
   const [organizerIds, setOrganizerIds] = useState<string[]>([]);
   const [durationMinutes, setDurationMinutes] = useState(20);
   const [perQuestionSeconds, setPerQuestionSeconds] = useState(30);
@@ -200,7 +196,6 @@ export function QuizzesPage() {
       const [classesRes, housesRes, groupsRes, eventsRes, questionsRes, studentsRes] = await Promise.all([
         api.get<{ data: SchoolClass[] }>('/classes', { params: { page: 1, limit: 100, isActive: true } }).catch(() => ({ data: { data: [] } })),
         api.get<House[]>('/houses').catch(() => ({ data: [] })),
-        api.get<CompetitionGroup[]>('/houses/groups').catch(() => ({ data: [] })),
         api.get<EventItem[]>('/events').catch(() => ({ data: [] })),
         api.get<PaginatedResponse<Question>>('/quiz/questions', { params: { page: 1, limit: 100 } }).catch(() => ({ data: { data: [] } })),
         api.get<PaginatedResponse<Student>>('/students', { params: { page: 1, limit: 100, status: 'active' } }).catch(() => ({
@@ -212,7 +207,6 @@ export function QuizzesPage() {
       ]);
       setClasses(classesRes.data.data);
       setHouses(housesRes.data);
-      setGroups(groupsRes.data);
       setEvents(eventsRes.data);
       setBankQuestions(questionsRes.data.data);
       const remainingStudentPages = studentsRes.data.pagination.totalPages > 1
@@ -321,7 +315,6 @@ export function QuizzesPage() {
     setEventId(initialEventId || null);
     setRoundName('');
     setHouseIds([]);
-    setGroupIds([]);
     setOrganizerIds([]);
     setSelectedQuestionIds([]);
     setScheduledAt(null);
@@ -363,7 +356,6 @@ export function QuizzesPage() {
         roundIndex: eventId ? roundIndex : undefined,
         roundName: roundName.trim() || undefined,
         houseIds: houseIds.length ? houseIds : undefined,
-        groupIds: groupIds.length ? groupIds : undefined,
         organizerIds: organizerIds.length ? organizerIds : undefined,
         durationMinutes,
         perQuestionSeconds,
@@ -407,7 +399,6 @@ export function QuizzesPage() {
     setParticipantPeriodFilter(null);
     setParticipantTeamName('');
     setParticipantHouseIds((quiz.houseIds ?? []).map((item) => typeof item === 'string' ? item : item._id));
-    setParticipantGroupIds((quiz.groupIds ?? []).map((item) => typeof item === 'string' ? item : item._id));
     void loadModalRefs();
   };
 
@@ -440,7 +431,7 @@ export function QuizzesPage() {
       if (user?.role === 'teacher' && !participantStudentIds.length) {
         return notifications.show({
           title: 'Select students',
-          message: 'Choose students for the competition list. You can assign them to houses or groups later.',
+          message: 'Choose students for the competition list. Group and house members are managed through the linked event.',
           color: 'yellow',
         });
       }
@@ -934,14 +925,6 @@ export function QuizzesPage() {
               data={houses.map((house) => ({ value: house._id, label: house.name }))}
               value={participantHouseIds}
               onChange={setParticipantHouseIds}
-            />
-          )}
-          {participantQuiz?.participationMode === 'group' && (
-            <MultiSelect
-              label="Competition groups"
-              data={groups.map((group) => ({ value: group._id, label: group.name }))}
-              value={participantGroupIds}
-              onChange={setParticipantGroupIds}
             />
           )}
           {participantQuiz?.participationMode === 'team' && (
