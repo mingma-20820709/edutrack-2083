@@ -36,6 +36,7 @@ export enum StudentBloodGroup {
 @Schema({ timestamps: true, collection: 'students' })
 export class Student {
   @Prop({
+    type: String,
     required: true,
     unique: true,
     trim: true,
@@ -43,43 +44,43 @@ export class Student {
   })
   admissionNumber: string;
 
-  @Prop({ required: true, trim: true })
+  @Prop({ type: String, required: true, trim: true })
   firstName: string;
 
-  @Prop({ trim: true, default: '' })
+  @Prop({ type: String, trim: true, default: '' })
   middleName: string;
 
-  @Prop({ required: true, trim: true })
+  @Prop({ type: String, required: true, trim: true })
   lastName: string;
 
-  @Prop({ trim: true, maxlength: 120 })
+  @Prop({ type: String, trim: true, maxlength: 120 })
   nameNepali?: string;
 
   @Prop({ type: String, enum: StudentGender })
   gender?: StudentGender;
 
-  @Prop()
+  @Prop({ type: Date })
   dateOfBirth?: Date;
 
-  @Prop({ trim: true })
+  @Prop({ type: String, trim: true })
   guardianName?: string;
 
   @Prop({ trim: true, maxlength: 120 })
   guardianNameNepali?: string;
 
-  @Prop({ trim: true })
+  @Prop({ type: String, trim: true })
   guardianPhone?: string;
 
-  @Prop({ trim: true, lowercase: true })
+  @Prop({ type: String, trim: true, lowercase: true })
   guardianEmail?: string;
 
-  @Prop({ trim: true })
+  @Prop({ type: String, trim: true })
   address?: string;
 
   @Prop({ type: String, enum: StudentBloodGroup })
   bloodGroup?: StudentBloodGroup;
 
-  @Prop({ trim: true, maxlength: 500 })
+  @Prop({ type: String, trim: true, maxlength: 500 })
   hobbies?: string;
 
   @Prop({ trim: true, maxlength: 500 })
@@ -88,13 +89,13 @@ export class Student {
   @Prop({ trim: true, maxlength: 500 })
   mentalHealthConditions?: string;
 
-  @Prop({ trim: true, maxlength: 250 })
+  @Prop({ type: String, trim: true, maxlength: 250 })
   permanentAddress?: string;
 
   @Prop({ trim: true, maxlength: 250 })
   temporaryAddress?: string;
 
-  @Prop({ trim: true, maxlength: 100 })
+  @Prop({ type: String, trim: true, maxlength: 100 })
   livesWith?: string;
 
   // Each student can have at most one student login account.
@@ -125,10 +126,10 @@ export class Student {
   })
   status: StudentStatus;
 
-  @Prop()
+  @Prop({ type: Date })
   admissionDate?: Date;
 
-  @Prop({ trim: true })
+  @Prop({ type: String, trim: true })
   profileImage?: string;
 }
 
