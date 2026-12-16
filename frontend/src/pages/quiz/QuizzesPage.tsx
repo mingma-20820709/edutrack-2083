@@ -753,9 +753,23 @@ export function QuizzesPage() {
         centered
       >
         <Stack gap="md">
-          <Text size="sm" c="dimmed">{questionQuiz?.title} · select questions from the school Question Bank</Text>
+          <Text size="sm" c="dimmed">{questionQuiz?.title} · select questions from {(questionQuiz as (Quiz & { questionSource?: string }) | null)?.questionSource === 'independent_gk' ? 'Independent GK Bank' : 'Academic / existing Question Bank'}</Text>
           <Stack gap="xs" mah={360} style={{ overflowY: 'auto' }}>
-            {bankQuestions
+            {(questionQuiz as (Quiz & { questionSource?: string }) | null)?.questionSource === 'independent_gk'
+              ? gkQuestions.map((question) => (
+                <Checkbox
+                  key={question._id}
+                  checked={questionSelectionIds.includes(question._id)}
+                  onChange={(event) => {
+                    const checked = event.currentTarget.checked;
+                    setQuestionSelectionIds((previous) => checked
+                      ? [...previous, question._id]
+                      : previous.filter((id) => id !== question._id));
+                  }}
+                  label={<Group gap="xs"><Text size="xs" fw={500}>{question.text}</Text>{question.textNepali && <Text size="xs" c="dimmed">{question.textNepali}</Text>}<Badge size="xs" variant="light">{question.difficulty}</Badge><Badge size="xs" color="teal">Approved</Badge></Group>}
+                />
+              ))
+              : bankQuestions
               .filter((question) => {
                 if (questionQuiz?.purpose === 'gk_growth') {
                   return question.category === 'general_knowledge' || question.subject.toLowerCase() === 'general knowledge';
