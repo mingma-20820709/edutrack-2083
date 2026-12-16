@@ -7,6 +7,8 @@ import { ChangePasswordPage } from './pages/ChangePasswordPage';
 import { UserProfilePage } from './pages/UserProfilePage';
 import { DashboardPage } from './pages/DashboardPage';
 import { PlatformDashboardPage } from './pages/PlatformDashboardPage';
+import { PlatformCredentialRequestsPage } from './pages/PlatformCredentialRequestsPage';
+import { SchoolCredentialRequestsPage } from './pages/SchoolCredentialRequestsPage';
 import { EventsPage } from './pages/EventsPage';
 import { ForgotPasswordPage } from './pages/ForgotPasswordPage';
 import { LoginPage } from './pages/LoginPage';
@@ -82,10 +84,14 @@ function AppRoutes() {
       <Route path="/reset-password" element={<ResetPasswordPage />} />
       <Route element={<ProtectedRoute roles={['platform_admin']} />}>
         <Route path="/platform" element={<PlatformDashboardPage />} />
+        <Route path="/platform/credential-requests" element={<PlatformCredentialRequestsPage />} />
       </Route>
       <Route element={<ProtectedRoute />}>
         <Route path="/change-password" element={<ChangePasswordPage />} />
         <Route path="/my-profile" element={<UserProfilePage />} />
+        <Route element={<ProtectedRoute roles={['admin']} />}>
+          <Route path="/school-admin/credential-requests" element={<SchoolCredentialRequestsPage />} />
+        </Route>
         <Route element={<AppLayout />}>
           <Route index element={<Navigate to={user ? getRoleHomePath(user.role) : '/login'} replace />} />
           <Route element={<ProtectedRoute roles={['teacher']} />}>
