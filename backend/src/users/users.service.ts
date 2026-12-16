@@ -31,6 +31,9 @@ export class UsersService {
   // ----------------------------------
 
   async create(dto: CreateUserDto) {
+    if ((dto.role as UserRole) === UserRole.PLATFORM_ADMIN) {
+      throw new ForbiddenException('Platform administrator accounts cannot be created by school administrators');
+    }
     if (dto.role === UserRole.LEVEL_COORDINATOR && !dto.attendanceLevel) {
       throw new BadRequestException('Choose the attendance level for this coordinator');
     }
@@ -355,7 +358,13 @@ export class UsersService {
   // ----------------------------------
 
   async update(id: string, dto: UpdateUserDto) {
+    if ((dto.role as UserRole | undefined) === UserRole.PLATFORM_ADMIN) {
+      throw new ForbiddenException('School administrators cannot grant platform administrator access');
+    }
     const user = await this.userModel.findById(id);
+    if (user?.role === UserRole.PLATFORM_ADMIN) {
+      throw new ForbiddenException('Platform administrator accounts cannot be managed by school administrators');
+    }
 
     if (!user) {
       throw new NotFoundException('User not found');
