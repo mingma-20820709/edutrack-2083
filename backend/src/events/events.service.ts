@@ -60,9 +60,6 @@ export class EventsService {
     if (role === UserRole.TEACHER && scope !== 'period') {
       throw new ForbiddenException('Teachers can create competitions only for their assigned timetable periods');
     }
-    if (participationMode === 'house' && dto.groupCount > 4) {
-      throw new BadRequestException('A house event can include at most the four school houses');
-    }
     if (role === UserRole.TEACHER && !dto.timetableSlot) {
       throw new BadRequestException('Choose an assigned timetable period for your subject quiz');
     }
@@ -194,9 +191,6 @@ export class EventsService {
     if (userId && role) {
       this.assertCanManageEvent(event, userId, role);
     }
-    if ((dto.type ?? event.type) === 'house' && (dto.groupCount ?? event.groupCount) > 4) {
-      throw new BadRequestException('A house event can include at most the four school houses');
-    }
     const { organizerIds, academicYearId, scheduledAt, classIds, subjectIds, ...rest } = dto;
     Object.assign(event, rest);
     if (scheduledAt) event.scheduledAt = new Date(scheduledAt);
@@ -204,8 +198,8 @@ export class EventsService {
     if (organizerIds) event.organizerIds = organizerIds.map((oid) => new Types.ObjectId(oid));
     if (classIds) event.classIds = classIds.map((id) => new Types.ObjectId(id));
     if (subjectIds) event.subjectIds = subjectIds.map((id) => new Types.ObjectId(id));
-    if ((event.participationMode === 'house' || event.type === 'house') && (dto.groupCount ?? event.groupCount) > 4) {
-      throw new BadRequestException('A house event can include at most the four school houses');
+    if ((event.participationMode === 'house' || event.type === 'house') && (dto.houseIds?.length ?? 0) > 4) {
+      throw new BadRequestException('A house event can include at most four permanent school houses');
     }
     return event.save();
   }
