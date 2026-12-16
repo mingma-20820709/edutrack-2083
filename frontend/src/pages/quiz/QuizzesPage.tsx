@@ -740,9 +740,23 @@ export function QuizzesPage() {
           <Text size="sm" c="dimmed">{questionQuiz?.title} · select questions from the school Question Bank</Text>
           <Stack gap="xs" mah={360} style={{ overflowY: 'auto' }}>
             {bankQuestions
-              .filter((question) => questionQuiz?.purpose !== 'gk_growth'
-                || question.category === 'general_knowledge'
-                || question.subject.toLowerCase() === 'general knowledge')
+              .filter((question) => {
+                if (questionQuiz?.purpose === 'gk_growth') {
+                  return question.category === 'general_knowledge' || question.subject.toLowerCase() === 'general knowledge';
+                }
+                const linkedEventId = typeof questionQuiz?.eventId === 'string'
+                  ? questionQuiz.eventId
+                  : questionQuiz?.eventId?._id;
+                const linkedRoundIndex = (questionQuiz as (Quiz & { roundIndex?: number }) | null)?.roundIndex ?? 0;
+                const linkedRound = events.find((item) => item._id === linkedEventId)?.rounds?.[linkedRoundIndex];
+                const categories = linkedRound?.questionCategories ?? [];
+                const topics = linkedRound?.questionTopics ?? [];
+                if (categories.length && !categories.some((category) =>
+                  question.category === category || (category === 'general_knowledge' && question.subject.toLowerCase() === 'general knowledge'),
+                )) return false;
+                if (topics.length && !topics.includes(question.topic || '')) return false;
+                return true;
+              })
               .map((question) => (
                 <Checkbox
                   key={question._id}
