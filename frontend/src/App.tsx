@@ -89,10 +89,10 @@ function AppRoutes() {
       <Route element={<ProtectedRoute />}>
         <Route path="/change-password" element={<ChangePasswordPage />} />
         <Route path="/my-profile" element={<UserProfilePage />} />
-        <Route element={<ProtectedRoute roles={['admin']} />}>
-          <Route path="/school-admin/credential-requests" element={<SchoolCredentialRequestsPage />} />
-        </Route>
         <Route element={<AppLayout />}>
+          <Route element={<ProtectedRoute roles={['admin']} />}>
+            <Route path="/school-admin/credential-requests" element={<SchoolCredentialRequestsPage />} />
+          </Route>
           <Route index element={<Navigate to={user ? getRoleHomePath(user.role) : '/login'} replace />} />
           <Route element={<ProtectedRoute roles={['teacher']} />}>
             <Route path="/my-class-students" element={<MyClassStudentsPage />} />
