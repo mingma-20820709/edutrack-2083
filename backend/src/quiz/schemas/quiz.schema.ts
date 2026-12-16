@@ -36,6 +36,23 @@ export const QUIZ_DELIVERY_MODES = ['self_paced', 'host_controlled'] as const;
 export type QuizDeliveryMode = (typeof QUIZ_DELIVERY_MODES)[number];
 
 @Schema({ _id: false })
+export class QuizEventGroup {
+  @Prop({ required: true, min: 1 })
+  groupNumber: number;
+
+  @Prop({ required: true, trim: true, maxlength: 80 })
+  name: string;
+
+  @Prop({ type: [Types.ObjectId], ref: 'Student', default: [] })
+  studentIds: Types.ObjectId[];
+
+  @Prop({ type: Types.ObjectId, ref: 'Student' })
+  captainStudentId?: Types.ObjectId;
+}
+export const QuizEventGroupSchema = SchemaFactory.createForClass(QuizEventGroup);
+skipSchoolTenant(QuizEventGroupSchema);
+
+@Schema({ _id: false })
 export class QuizQuestionItem {
   @Prop({ required: true, type: Types.ObjectId, ref: 'Question' })
   questionId: Types.ObjectId;
@@ -184,6 +201,10 @@ export class Quiz {
 
   @Prop({ type: [Types.ObjectId], ref: 'CompetitionGroup', default: [] })
   groupIds: Types.ObjectId[];
+
+  // Event-generated groups are stored on the quiz; they do not require reusable CompetitionGroup records.
+  @Prop({ type: [QuizEventGroupSchema], default: [] })
+  eventGroups: QuizEventGroup[];
 
   // Students shortlisted for this competition before the teacher assigns them to houses or groups.
   @Prop({ type: [Types.ObjectId], ref: 'Student', default: [] })
