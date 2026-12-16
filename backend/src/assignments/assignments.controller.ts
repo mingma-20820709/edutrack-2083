@@ -1,0 +1,49 @@
+import { Body, Controller, Get, Param, Patch, Query, UseGuards } from '@nestjs/common';
+import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
+import { CurrentUser } from '../auth/decorators/current-user.decorator.js';
+import { Roles } from '../auth/decorators/roles.decorator.js';
+import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard.js';
+import { RolesGuard } from '../auth/guards/roles.guard.js';
+import { ACADEMIC_STAFF_ROLES, UserRole } from '../users/schemas/user.schema.js';
+import { AssignmentsService, type AssignmentActor } from './assignments.service.js';
+import { QueryAssignmentsDto } from './dto/query-assignments.dto.js';
+import { UpdateAssignmentDto } from './dto/update-assignment.dto.js';
+
+@ApiTags('Assignments')
+@ApiBearerAuth()
+@Controller('assignments')
+@UseGuards(JwtAuthGuard, RolesGuard)
+@Roles(...ACADEMIC_STAFF_ROLES, UserRole.TEACHER)
+export class AssignmentsController {
+  constructor(private readonly assignmentsService: AssignmentsService) {}
+
+  @Get()
+  @ApiOperation({ summary: 'List classwork and homework assignments' })
+  findAll(@Query() query: QueryAssignmentsDto, @CurrentUser() actor: AssignmentActor) {
+    return this.assignmentsService.findAll(query, actor);
+  }
+
+  @Get(':id')
+  @ApiOperation({ summary: 'Get assignment details without private answer keys' })
+  findOne(@Param('id') id: string, @CurrentUser() actor: AssignmentActor) {
+    return this.assignmentsService.findOne(id, actor);
+  }
+
+  @Patch(':id')
+  @ApiOperation({ summary: 'Edit draft assignment metadata and dates' })
+  update(@Param('id') id: string, @Body() dto: UpdateAssignmentDto, @CurrentUser() actor: AssignmentActor) {
+    return this.assignmentsService.updateDraft(id, dto, actor);
+  }
+
+  @Patch(':id/publish')
+  @ApiOperation({ summary: 'Publish a draft assignment to its selected students' })
+  publish(@Param('id') id: string, @CurrentUser() actor: AssignmentActor) {
+    return this.assignmentsService.publish(id, actor);
+  }
+
+  @Patch(':id/close')
+  @ApiOperation({ summary: 'Close a published assignment' })
+  close(@Param('id') id: string, @CurrentUser() actor: AssignmentActor) {
+    return this.assignmentsService.close(id, actor);
+  }
+}
