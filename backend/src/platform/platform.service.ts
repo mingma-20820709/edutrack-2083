@@ -35,11 +35,13 @@ export class PlatformService {
 
   async getSummary() {
     const customerSchoolFilter = { code: { $ne: 'EDUTRACK' } };
+    const systemSchool = await this.schoolModel.findOne({ code: 'EDUTRACK' }).select('_id').lean().exec();
+    const customerUserFilter = systemSchool ? { schoolId: { $ne: systemSchool._id } } : {};
     const [totalSchools, activeSchools, inactiveSchools, totalUsers, pendingCredentialRequests] = await Promise.all([
       this.schoolModel.countDocuments(customerSchoolFilter).exec(),
       this.schoolModel.countDocuments({ ...customerSchoolFilter, isActive: true }).exec(),
       this.schoolModel.countDocuments({ ...customerSchoolFilter, isActive: false }).exec(),
-      this.userModel.collection.countDocuments({}),
+      this.userModel.collection.countDocuments(customerUserFilter),
       this.requestModel.countDocuments({ status: CredentialRequestStatus.PENDING }).exec(),
     ]);
     return {
