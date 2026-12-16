@@ -239,6 +239,7 @@ export interface QuizQuestionSnapshot {
   type: QuestionType;
   options?: QuestionOption[];
   correctAnswer?: string;
+  correctAnswerNepali?: string;
   explanation?: string;
   mediaUrl?: string;
   mediaType?: 'image' | 'audio' | 'video';
