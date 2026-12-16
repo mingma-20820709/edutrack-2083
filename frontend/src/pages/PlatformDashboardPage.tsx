@@ -161,7 +161,7 @@ export function PlatformDashboardPage() {
             </>
           )}
         </Card>
-        <Text size="xs" c="dimmed">School and user totals are read directly from the database. Management actions and credential requests will be added with their audit controls.</Text>
+        <Text size="xs" c="dimmed">School and user totals are read directly from the database. School activation, suspension and credential decisions are restricted to platform administrators and recorded in the audit log.</Text>
       </Stack>
     </Container>
   );
