@@ -108,6 +108,9 @@ export class QuizQuestionItem {
   correctAnswer: string;
 
   @Prop({ trim: true })
+  correctAnswerNepali?: string;
+
+  @Prop({ trim: true })
   explanation?: string;
 
   @Prop({ trim: true })
