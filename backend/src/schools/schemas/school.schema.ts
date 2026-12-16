@@ -7,16 +7,16 @@ export type SchoolDocument = HydratedDocument<School>;
 
 @Schema({ timestamps: true, collection: 'schools' })
 export class School {
-  @Prop({ required: true, trim: true, maxlength: 120 })
+  @Prop({ type: String, required: true, trim: true, maxlength: 120 })
   name: string;
 
-  @Prop({ required: true, trim: true, uppercase: true, unique: true })
+  @Prop({ type: String, required: true, trim: true, uppercase: true, unique: true })
   code: string;
 
-  @Prop({ trim: true, lowercase: true })
+  @Prop({ type: String, trim: true, lowercase: true })
   contactEmail?: string;
 
-  @Prop({ trim: true })
+  @Prop({ type: String, trim: true })
   contactPhone?: string;
 
   @Prop({ type: Types.ObjectId, ref: 'User' })
