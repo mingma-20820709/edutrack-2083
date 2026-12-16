@@ -1130,7 +1130,7 @@ export function QuizzesPage() {
                 />
               </Grid.Col>
             )}
-            {participationMode === 'house' && (
+            {participationMode === 'house' && !eventId && (
               <Grid.Col span={12}>
                 <MultiSelect
                   label="Participating houses"
