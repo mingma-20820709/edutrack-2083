@@ -24,6 +24,7 @@ import {
 } from './dto/index.js';
 
 const questionRoles = [
+  UserRole.PLATFORM_ADMIN,
   UserRole.ADMIN,
   UserRole.TEACHER,
   UserRole.ECA_COORDINATOR,
@@ -61,6 +62,33 @@ export class QuizController {
     @Query() query: QueryQuestionsDto,
   ) {
     return this.quiz.findAll(schoolId, query, userId, role);
+  }
+
+  @Roles(...questionRoles)
+  @Get('shared-library')
+  findSharedQuestions(@Query() query: QueryQuestionsDto) {
+    return this.quiz.findSharedQuestions(query);
+  }
+
+  @Roles(...questionRoles)
+  @Post(':id/share')
+  submitForSharing(
+    @Param('id') id: string,
+    @CurrentUser('schoolId') schoolId: string,
+    @CurrentUser('userId') userId: string,
+    @CurrentUser('role') role: UserRole,
+  ) {
+    return this.quiz.submitForSharing(id, schoolId, userId, role);
+  }
+
+  @Roles(UserRole.PLATFORM_ADMIN)
+  @Patch('shared-library/:id/review')
+  reviewSharedQuestion(
+    @Param('id') id: string,
+    @Body() dto: ApproveQuestionDto,
+    @CurrentUser('userId') reviewerId: string,
+  ) {
+    return this.quiz.reviewSharedQuestion(id, dto, reviewerId);
   }
 
   @Roles(...questionRoles)
