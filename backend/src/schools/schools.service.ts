@@ -63,6 +63,11 @@ export class SchoolsService {
     }
   }
 
+  async isActiveById(schoolId: string): Promise<boolean> {
+    const school = await this.schoolModel.findById(schoolId).select('isActive').lean().exec();
+    return Boolean(school?.isActive);
+  }
+
   async findByCode(code: string) {
     const school = await this.schoolModel.findOne({
       code: code.trim().toUpperCase(),
