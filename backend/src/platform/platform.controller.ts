@@ -29,9 +29,4 @@ export class PlatformController {
     return this.platformService.listSchools({ search, status, page, limit });
   }
 
-  @Get('schools/:id')
-  schoolDetail() {
-    // Detail endpoint will be added with the school profile and audit workflow.
-    return { message: 'School detail endpoint is not available yet.' };
-  }
 }
