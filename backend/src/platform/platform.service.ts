@@ -34,10 +34,11 @@ export class PlatformService {
   ) {}
 
   async getSummary() {
+    const customerSchoolFilter = { code: { $ne: 'EDUTRACK' } };
     const [totalSchools, activeSchools, inactiveSchools, totalUsers, pendingCredentialRequests] = await Promise.all([
-      this.schoolModel.countDocuments({}).exec(),
-      this.schoolModel.countDocuments({ isActive: true }).exec(),
-      this.schoolModel.countDocuments({ isActive: false }).exec(),
+      this.schoolModel.countDocuments(customerSchoolFilter).exec(),
+      this.schoolModel.countDocuments({ ...customerSchoolFilter, isActive: true }).exec(),
+      this.schoolModel.countDocuments({ ...customerSchoolFilter, isActive: false }).exec(),
       this.userModel.collection.countDocuments({}),
       this.requestModel.countDocuments({ status: CredentialRequestStatus.PENDING }).exec(),
     ]);
@@ -52,7 +53,7 @@ export class PlatformService {
   async listSchools(query: SchoolListQuery) {
     const page = Math.max(Number.parseInt(query.page ?? '1', 10) || 1, 1);
     const limit = Math.min(Math.max(Number.parseInt(query.limit ?? '20', 10) || 20, 1), 100);
-    const filter: Record<string, unknown> = {};
+    const filter: Record<string, unknown> = { code: { $ne: 'EDUTRACK' } };
     if (query.status === 'active') filter.isActive = true;
     if (query.status === 'inactive') filter.isActive = false;
     if (query.search?.trim()) {
