@@ -22,6 +22,7 @@ import {
   QUIZ_PARTICIPATION_MODES,
   QUIZ_PROGRAMME_TYPES,
   QUIZ_PURPOSES,
+  QUIZ_QUESTION_SOURCES,
   type QuizPurpose,
   QUIZ_STATUSES,
   type QuizDeliveryMode,
@@ -29,6 +30,7 @@ import {
   type QuizProgrammeType,
   type QuizStatus,
 } from '../schemas/quiz.schema.js';
+import { GK_DIFFICULTIES, GK_QUESTION_TYPES } from '../../gk/schemas/gk-question.schema.js';
 import {
   QUESTION_CATEGORIES,
   QUESTION_TYPES,
@@ -74,7 +76,16 @@ export class AutoPickQuestionsDto {
   @IsOptional() @IsMongoId() eventId?: string;
 }
 
+export class AutoPickGkQuestionsDto {
+  @IsInt() @Min(1) @Max(100) count: number;
+  @IsOptional() @IsArray() @IsMongoId({ each: true }) categoryIds?: string[];
+  @IsOptional() @IsArray() @IsMongoId({ each: true }) subcategoryIds?: string[];
+  @IsOptional() @IsEnum(GK_DIFFICULTIES) difficulty?: (typeof GK_DIFFICULTIES)[number];
+  @IsOptional() @IsArray() @IsEnum(GK_QUESTION_TYPES, { each: true }) types?: (typeof GK_QUESTION_TYPES)[number][];
+}
+
 export class CreateQuizDto {
+  @IsOptional() @IsEnum(QUIZ_QUESTION_SOURCES) questionSource?: 'academic_bank' | 'independent_gk';
   @IsString()
   @IsNotEmpty()
   @MaxLength(140)
@@ -147,6 +158,11 @@ export class CreateQuizDto {
   @ValidateNested()
   @Type(() => AutoPickQuestionsDto)
   autoPick?: AutoPickQuestionsDto;
+
+  @IsOptional()
+  @ValidateNested()
+  @Type(() => AutoPickGkQuestionsDto)
+  autoPickGk?: AutoPickGkQuestionsDto;
 }
 
 export class UpdateQuizDto {
