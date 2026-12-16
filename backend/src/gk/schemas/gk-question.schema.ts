@@ -82,6 +82,9 @@ export class GkQuestion {
   @Prop({ type: String, enum: GK_QUESTION_STATUSES, default: 'pending' })
   status: GkQuestionStatus;
 
+  @Prop({ trim: true, maxlength: 80 })
+  seedSource?: string;
+
   @Prop({ type: Types.ObjectId, ref: 'User', required: true })
   createdBy: Types.ObjectId;
 
