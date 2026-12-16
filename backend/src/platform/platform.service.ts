@@ -53,7 +53,7 @@ export class PlatformService {
     if (query.status === 'active') filter.isActive = true;
     if (query.status === 'inactive') filter.isActive = false;
     if (query.search?.trim()) {
-      const escaped = query.search.trim().replace(/[.*+?^${}()|[\\]\\\\]/g, '\\\\$&');
+      const escaped = query.search.trim().replace(/[.*+?^${}()|[\]\\]/g, '\$&');
       filter.$or = [
         { name: { $regex: escaped, $options: 'i' } },
         { code: { $regex: escaped, $options: 'i' } },
