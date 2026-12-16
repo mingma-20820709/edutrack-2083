@@ -24,6 +24,9 @@ export class School {
 
   @Prop({ type: Boolean, default: true })
   isActive: boolean;
+
+  createdAt?: Date;
+  updatedAt?: Date;
 }
 
 export const SchoolSchema = SchemaFactory.createForClass(School);
