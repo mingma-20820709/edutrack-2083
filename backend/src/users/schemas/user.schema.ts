@@ -1,4 +1,3 @@
-
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
 import { Types } from 'mongoose';
 import type { HydratedDocument } from 'mongoose';
@@ -6,6 +5,7 @@ import type { HydratedDocument } from 'mongoose';
 export type UserDocument = HydratedDocument<User>;
 
 export enum UserRole {
+  PLATFORM_ADMIN = 'platform_admin',
   ADMIN = 'admin',
   ACADEMIC_COORDINATOR = 'academic_coordinator',
   ECA_COORDINATOR = 'eca_coordinator',
@@ -51,62 +51,34 @@ export const ACADEMIC_STAFF_ROLES = [
 export class User {
   schoolId: Types.ObjectId;
 
-  @Prop({
-    type: String,
-    lowercase: true,
-    trim: true,
-  })
+  @Prop({ type: String, lowercase: true, trim: true })
   email?: string;
 
-  @Prop({
-    type: String,
-    required: true,
-    select: false,
-  })
+  @Prop({ type: String, required: true, select: false })
   passwordHash: string;
 
-  @Prop({
-    type: String,
-    enum: UserRole,
-    required: true,
-  })
+  @Prop({ type: String, enum: UserRole, required: true })
   role: UserRole;
 
   @Prop({ type: String, enum: AttendanceLevel })
   attendanceLevel?: AttendanceLevel;
 
-  @Prop({
-    type: String,
-    trim: true,
-  })
+  @Prop({ type: String, trim: true })
   username?: string;
 
-  @Prop({
-    type: String,
-    trim: true,
-    maxlength: 100,
-  })
+  @Prop({ type: String, trim: true, maxlength: 100 })
   displayName?: string;
 
   @Prop({ type: String, trim: true, maxlength: 120 })
   displayNameNepali?: string;
 
-  @Prop({
-    type: String,
-    trim: true,
-  })
+  @Prop({ type: String, trim: true })
   phoneNumber?: string;
 
-  @Prop({
-    type: String,
-    trim: true,
-  })
+  @Prop({ type: String, trim: true })
   spouseName?: string;
 
-  @Prop({
-    type: String,
-    trim: true,
-  })
+  @Prop({ type: String, trim: true })
   spousePhoneNumber?: string;
 
   @Prop({ type: String, trim: true, maxlength: 100 })
@@ -160,20 +132,5 @@ export class User {
 
 export const UserSchema = SchemaFactory.createForClass(User);
 
-// Email is optional, but any supplied email must be unique.
-UserSchema.index(
-  { email: 1 },
-  {
-    unique: true,
-    sparse: true,
-  },
-);
-
-// Usernames are also unique when supplied.
-UserSchema.index(
-  { username: 1 },
-  {
-    unique: true,
-    sparse: true,
-  },
-);
+UserSchema.index({ email: 1 }, { unique: true, sparse: true });
+UserSchema.index({ username: 1 }, { unique: true, sparse: true });
