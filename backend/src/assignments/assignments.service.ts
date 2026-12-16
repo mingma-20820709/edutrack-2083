@@ -335,7 +335,7 @@ export class AssignmentsService {
     return this.toSafeAssignment(await assignment.save());
   }
 
-  private async assertAssignmentAccess(assignment: Assignment, actor: AssignmentActor) {
+  private async assertAssignmentAccess(assignment: Pick<Assignment, 'classId' | 'subjectId' | 'academicYearId'>, actor: AssignmentActor) {
     if (actor.role === UserRole.TEACHER) {
       await this.assertTeacherAssignment(
         actor,
