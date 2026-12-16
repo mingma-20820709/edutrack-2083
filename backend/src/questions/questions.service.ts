@@ -44,7 +44,7 @@ export class QuestionsService {
   ) {}
 
   async create(dto: CreateQuestionDto, actor: QuestionActor) {
-    const subject = await this.findActiveSubject(dto.subjectId);
+    await this.findActiveSubject(dto.subjectId);
     await this.assertTopic(dto.topicId, dto.subjectId);
     const classIds = this.normalizeIds(dto.classIds ?? []);
 
