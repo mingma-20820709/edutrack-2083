@@ -14,6 +14,9 @@ export type QuizProgrammeType = (typeof QUIZ_PROGRAMME_TYPES)[number];
 export const QUIZ_PURPOSES = ['subject', 'gk_growth'] as const;
 export type QuizPurpose = (typeof QUIZ_PURPOSES)[number];
 
+export const QUIZ_QUESTION_SOURCES = ['academic_bank', 'independent_gk'] as const;
+export type QuizQuestionSource = (typeof QUIZ_QUESTION_SOURCES)[number];
+
 export const QUIZ_PARTICIPATION_MODES = [
   'individual',
   'team',
@@ -71,8 +74,14 @@ skipSchoolTenant(QuizEventHouseSchema);
 
 @Schema({ _id: false })
 export class QuizQuestionItem {
-  @Prop({ required: true, type: Types.ObjectId, ref: 'Question' })
+  @Prop({ required: true, type: Types.ObjectId })
   questionId: Types.ObjectId;
+
+  @Prop({ type: String, enum: QUIZ_QUESTION_SOURCES, default: 'academic_bank' })
+  source: QuizQuestionSource;
+
+  @Prop({ trim: true })
+  textNepali?: string;
 
   @Prop({ required: true, min: 1 })
   order: number;
@@ -152,6 +161,9 @@ export class Quiz {
 
   @Prop({ type: String, enum: QUIZ_PURPOSES, default: 'subject' })
   purpose: QuizPurpose;
+
+  @Prop({ type: String, enum: QUIZ_QUESTION_SOURCES, default: 'academic_bank' })
+  questionSource: QuizQuestionSource;
 
   @Prop({ type: String, required: true, enum: QUIZ_PARTICIPATION_MODES, default: 'individual' })
   participationMode: QuizParticipationMode;
