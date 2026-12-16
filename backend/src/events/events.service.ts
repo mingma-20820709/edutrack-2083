@@ -145,7 +145,15 @@ export class EventsService {
       organizerIds,
       scheduledAt: new Date(dto.scheduledAt),
       status: 'upcoming',
-      rounds: [{ name: 'Preliminary', status: 'scheduled' }],
+      rounds: [{
+        name: 'Preliminary',
+        status: 'scheduled',
+        questionCategoryMode: scope === 'category' ? 'category_based' : 'mixed',
+        questionCategories: scope === 'category'
+          ? [...new Set(dto.competitionCategories?.length ? dto.competitionCategories : dto.competitionCategory ? [dto.competitionCategory] : [])]
+          : [],
+        questionTopics: [],
+      }],
     });
 
     return event;
