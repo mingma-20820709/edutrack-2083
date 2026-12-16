@@ -6,6 +6,7 @@ import {
 import { IconPlus, IconSearch, IconTrash, IconEdit, IconBook } from '@tabler/icons-react';
 import { notifications } from '@mantine/notifications';
 import api from '../../lib/api';
+import { useAuth } from '../../lib/useAuth';
 
 type GkCategory = { _id: string; name: string; nameNepali?: string; slug: string; parentId?: string | null };
 type GkOption = { text: string; textNepali?: string; isCorrect: boolean };
@@ -31,7 +32,7 @@ const emptyForm = {
   ] as GkOption[],
 };
 
-export function GkBankPage() {
+export function GkBankPage() {\n  const { user } = useAuth();\n  const canReview = ['admin', 'academic_coordinator', 'academic_head', 'principal'].includes(user?.role || '');
   const [categories, setCategories] = useState<GkCategory[]>([]);
   const [questions, setQuestions] = useState<GkQuestion[]>([]);
   const [page, setPage] = useState(1);
@@ -141,6 +142,16 @@ export function GkBankPage() {
     }
   };
 
+  const review = async (question: GkQuestion, status: 'approved' | 'rejected') => {
+    try {
+      await api.patch(`/gk/questions/${question._id}/review`, { status });
+      notifications.show({ title: status === 'approved' ? 'GK question approved' : 'GK question rejected', message: 'Review status updated.', color: status === 'approved' ? 'green' : 'orange' });
+      await loadQuestions(page);
+    } catch {
+      notifications.show({ title: 'Review failed', message: 'Could not update this GK question.', color: 'red' });
+    }
+  };
+
   const remove = async (question: GkQuestion) => {
     if (!window.confirm(`Delete this GK question?\n\n${question.text.slice(0, 100)}`)) return;
     try {
@@ -197,7 +208,7 @@ export function GkBankPage() {
                   <Table.Td><Badge variant="light" color={question.difficulty === 'hard' ? 'red' : question.difficulty === 'easy' ? 'teal' : 'blue'}>{question.difficulty}</Badge></Table.Td>
                   <Table.Td>{question.language}</Table.Td>
                   <Table.Td><Badge color={question.status === 'approved' ? 'green' : question.status === 'rejected' ? 'red' : 'yellow'}>{question.status}</Badge></Table.Td>
-                  <Table.Td><Group gap={6} wrap="nowrap"><Button size="xs" variant="subtle" leftSection={<IconEdit size={14} />} onClick={() => openEdit(question)}>Edit</Button><Button size="xs" color="red" variant="subtle" leftSection={<IconTrash size={14} />} onClick={() => void remove(question)}>Delete</Button></Group></Table.Td>
+                  <Table.Td><Group gap={6} wrap="nowrap">{canReview && question.status === 'pending' && <Button size="xs" color="green" variant="light" onClick={() => void review(question, 'approved')}>Approve</Button>}{canReview && question.status !== 'rejected' && <Button size="xs" color="orange" variant="subtle" onClick={() => void review(question, 'rejected')}>Reject</Button>}<Button size="xs" variant="subtle" leftSection={<IconEdit size={14} />} onClick={() => openEdit(question)}>Edit</Button><Button size="xs" color="red" variant="subtle" leftSection={<IconTrash size={14} />} onClick={() => void remove(question)}>Delete</Button></Group></Table.Td>
                 </Table.Tr>
               ))}
               {!questions.length && <Table.Tr><Table.Td colSpan={6}><Text ta="center" c="dimmed" py="lg">{loading ? 'Loading questions…' : 'No independent GK questions found.'}</Text></Table.Td></Table.Tr>}
