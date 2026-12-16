@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import {
-  Alert, Badge, Button, Card, Container, Group, Loader, Pagination, SimpleGrid,
+  Alert, Anchor, Badge, Button, Card, Container, Group, Loader, Pagination, SimpleGrid,
   Stack, Table, Text, TextInput, Title,
 } from '@mantine/core';
 import { IconBuilding, IconSchool, IconUsers } from '@tabler/icons-react';
@@ -134,7 +134,7 @@ export function PlatformDashboardPage() {
                     {schools.data.map((school) => (
                       <Table.Tr key={school._id}>
                         <Table.Td>
-                          <Text fw={600}>{school.name}</Text>
+                          <Anchor component={Link} to={`/platform/schools/${school._id}`} fw={600}>{school.name}</Anchor>
                           <Text size="xs" c="dimmed">{school._id}</Text>
                         </Table.Td>
                         <Table.Td>{school.code}</Table.Td>
