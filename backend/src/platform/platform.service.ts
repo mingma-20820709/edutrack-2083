@@ -9,6 +9,7 @@ import { School } from '../schools/schemas/school.schema.js';
 import { User, UserRole } from '../users/schemas/user.schema.js';
 import { withSchoolId } from '../schools/school-context.js';
 import { PasswordResetToken } from '../auth/schemas/password-reset-token.schema.js';
+import { PasswordRecoveryChannel } from '../auth/dto/request-password-reset.dto.js';
 import {
   CredentialRequest, CredentialRequestStatus, CredentialRequestType,
 } from './schemas/credential-request.schema.js';
@@ -209,7 +210,7 @@ export class PlatformService {
         await this.passwordResetModel.deleteMany({ schoolId: request.schoolId, userId: user._id }).exec();
         await this.passwordResetModel.create({
           schoolId: request.schoolId, userId: user._id, tokenHash,
-          channel: 'email', expiresAt,
+          channel: PasswordRecoveryChannel.EMAIL, expiresAt,
         });
         const frontendUrl = this.configService.get<string>('FRONTEND_URL', 'http://localhost:5173').replace(/\/$/, '');
         return {
