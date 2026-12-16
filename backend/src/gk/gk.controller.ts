@@ -8,9 +8,14 @@ import { UserRole } from '../users/schemas/user.schema.js';
 import { CreateGkQuestionDto, QueryGkQuestionsDto, ReviewGkQuestionDto, UpdateGkQuestionDto } from './dto/gk-question.dto.js';
 import { GkService } from './gk.service.js';
 
-const gkStaffRoles = [UserRole.ADMIN, UserRole.TEACHER, UserRole.ECA_COORDINATOR, UserRole.QUIZ_CLUB_COACH, UserRole.QUIZ_COORDINATOR, UserRole.QUIZ_ORGANIZER, UserRole.ACADEMIC_COORDINATOR, UserRole.ACADEMIC_HEAD, UserRole.PRINCIPAL];
+const gkReaderRoles = [
+  UserRole.PLATFORM_ADMIN, UserRole.ADMIN, UserRole.TEACHER,
+  UserRole.ECA_COORDINATOR, UserRole.QUIZ_CLUB_COACH, UserRole.QUIZ_COORDINATOR,
+  UserRole.QUIZ_ORGANIZER, UserRole.ACADEMIC_COORDINATOR, UserRole.ACADEMIC_HEAD,
+  UserRole.PRINCIPAL, UserRole.EXAM_COORDINATOR,
+];
 
-@ApiTags('Independent GK Bank')
+@ApiTags('Global GK Bank')
 @ApiBearerAuth()
 @Controller('gk')
 @UseGuards(JwtAuthGuard, RolesGuard)
@@ -18,38 +23,45 @@ export class GkController {
   constructor(private readonly gk: GkService) {}
 
   @Get('categories')
-  @Roles(...gkStaffRoles)
-  categories(@CurrentUser('schoolId') schoolId: string) {
-    return this.gk.categories(schoolId);
+  @Roles(...gkReaderRoles)
+  categories() {
+    return this.gk.categories();
   }
 
   @Get('questions')
-  @Roles(...gkStaffRoles)
-  findAll(@CurrentUser('schoolId') schoolId: string, @Query() query: QueryGkQuestionsDto) {
-    return this.gk.findAll(schoolId, query);
+  @Roles(...gkReaderRoles)
+  findAll(@Query() query: QueryGkQuestionsDto, @CurrentUser('role') role: UserRole) {
+    return this.gk.findAll(query, role);
   }
 
   @Post('questions')
-  @Roles(...gkStaffRoles)
-  create(@Body() dto: CreateGkQuestionDto, @CurrentUser('userId') userId: string, @CurrentUser('schoolId') schoolId: string, @CurrentUser('role') role: UserRole) {
-    return this.gk.create(dto, userId, schoolId, role);
+  @Roles(UserRole.PLATFORM_ADMIN)
+  create(
+    @Body() dto: CreateGkQuestionDto,
+    @CurrentUser('userId') userId: string,
+  ) {
+    return this.gk.create(dto, userId);
   }
 
   @Patch('questions/:id')
-  @Roles(...gkStaffRoles)
-  update(@Param('id') id: string, @Body() dto: UpdateGkQuestionDto, @CurrentUser('userId') userId: string, @CurrentUser('schoolId') schoolId: string, @CurrentUser('role') role: UserRole) {
-    return this.gk.update(id, dto, userId, schoolId, role);
+  @Roles(UserRole.PLATFORM_ADMIN)
+  update(@Param('id') id: string, @Body() dto: UpdateGkQuestionDto) {
+    return this.gk.update(id, dto);
   }
 
   @Patch('questions/:id/review')
-  @Roles(UserRole.ADMIN, UserRole.ACADEMIC_COORDINATOR, UserRole.ACADEMIC_HEAD, UserRole.PRINCIPAL)
-  review(@Param('id') id: string, @Body() dto: ReviewGkQuestionDto, @CurrentUser('userId') reviewerId: string, @CurrentUser('schoolId') schoolId: string) {
-    return this.gk.review(id, dto, reviewerId, schoolId);
+  @Roles(UserRole.PLATFORM_ADMIN)
+  review(
+    @Param('id') id: string,
+    @Body() dto: ReviewGkQuestionDto,
+    @CurrentUser('userId') reviewerId: string,
+  ) {
+    return this.gk.review(id, dto, reviewerId);
   }
 
   @Delete('questions/:id')
-  @Roles(...gkStaffRoles)
-  remove(@Param('id') id: string, @CurrentUser('schoolId') schoolId: string, @CurrentUser('userId') userId: string, @CurrentUser('role') role: UserRole) {
-    return this.gk.remove(id, schoolId, userId, role);
+  @Roles(UserRole.PLATFORM_ADMIN)
+  remove(@Param('id') id: string) {
+    return this.gk.remove(id);
   }
 }
