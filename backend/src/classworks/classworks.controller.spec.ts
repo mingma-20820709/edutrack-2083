@@ -1,18 +1,23 @@
-import { Test, TestingModule } from '@nestjs/testing';
 import { ClassworksController } from './classworks.controller.js';
 
 describe('ClassworksController', () => {
+  const assignmentsService = {
+    createClasswork: vi.fn(),
+  };
   let controller: ClassworksController;
 
-  beforeEach(async () => {
-    const module: TestingModule = await Test.createTestingModule({
-      controllers: [ClassworksController],
-    }).compile();
-
-    controller = module.get<ClassworksController>(ClassworksController);
+  beforeEach(() => {
+    vi.clearAllMocks();
+    controller = new ClassworksController(assignmentsService as never);
   });
 
-  it('should be defined', () => {
-    expect(controller).toBeDefined();
+  it('delegates classwork creation to the shared assignment service', async () => {
+    const dto = { title: 'Fractions practice', sessionDate: '2026-12-16' };
+    const actor = { userId: 'user-id', role: 'teacher' };
+    assignmentsService.createClasswork.mockResolvedValue({ id: 'assignment-id' });
+
+    await expect(controller.create(dto as never, actor as never))
+      .resolves.toEqual({ id: 'assignment-id' });
+    expect(assignmentsService.createClasswork).toHaveBeenCalledWith(dto, actor);
   });
 });
