@@ -14,6 +14,7 @@ import { QuestionType } from '../questions/schemas/question.schema.js';
 import { StudentResponse, ResponseStatus } from '../responses/schemas/response.schema.js';
 import { EvaluateResponseDto } from './dto/evaluate-response.dto.js';
 import { Evaluation } from './schemas/evaluation.schema.js';
+import { WeaknessesService } from '../weaknesses/weaknesses.service.js';
 
 export interface EvaluationActor {
   userId: string;
@@ -33,6 +34,7 @@ export class EvaluationsService {
     private readonly teacherModel: Model<Teacher>,
     @InjectModel(TeacherAssignment.name)
     private readonly teacherAssignmentModel: Model<TeacherAssignment>,
+    private readonly weaknessesService: WeaknessesService,
   ) {}
 
   async evaluate(responseId: string, dto: EvaluateResponseDto, actor: EvaluationActor) {
@@ -134,6 +136,17 @@ export class EvaluationsService {
       await this.evaluationModel.deleteOne({ _id: evaluation._id });
       throw error;
     }
+
+    const weaknessTags = questionResults.flatMap((result) => result.weaknessTags);
+    await this.weaknessesService.recordEvaluation({
+      studentId: response.studentId,
+      classId: assignment.classId,
+      subjectId: assignment.subjectId,
+      topicId: assignment.topicId,
+      evaluationId: evaluation._id,
+      evaluatedBy: new Types.ObjectId(actor.userId),
+      tags: weaknessTags,
+    });
 
     return evaluation;
   }
