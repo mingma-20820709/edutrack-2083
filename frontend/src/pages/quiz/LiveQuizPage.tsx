@@ -372,6 +372,7 @@ export function LiveQuizPage() {
               </Group>
 
               <Title order={3} mb="md">{displayedQuestion.text}</Title>
+              {displayedQuestion.textNepali && <Text size="lg" mb="md" c="dimmed">{displayedQuestion.textNepali}</Text>}
 
               {displayedQuestion.mediaUrl && displayedQuestion.mediaType === 'image' && (
                 <img
@@ -393,7 +394,7 @@ export function LiveQuizPage() {
                     {displayedQuestion.options?.map((opt, idx) => (
                       <Checkbox
                         key={idx}
-                        label={opt.text}
+                        label={<Stack gap={2}><Text>{opt.text}</Text>{opt.textNepali && <Text size="sm" c="dimmed">{opt.textNepali}</Text>}</Stack>}
                         checked={selectedOpts.includes(opt.text)}
                         onChange={(e) => {
                           const checked = e.currentTarget.checked;
@@ -406,7 +407,7 @@ export function LiveQuizPage() {
                   <Radio.Group value={answerText} onChange={setAnswerText}>
                     <Stack gap="xs">
                       {displayedQuestion.options?.map((opt, idx) => (
-                        <Radio key={idx} value={opt.text} label={opt.text} />
+                        <Radio key={idx} value={opt.text} label={<Stack gap={2}><Text>{opt.text}</Text>{opt.textNepali && <Text size="sm" c="dimmed">{opt.textNepali}</Text>}</Stack>} />
                       ))}
                     </Stack>
                   </Radio.Group>
