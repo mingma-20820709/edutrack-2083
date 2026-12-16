@@ -45,6 +45,9 @@ export class CredentialRequest {
 
   @Prop({ type: String, trim: true, maxlength: 1000 })
   reviewNote?: string;
+
+  createdAt?: Date;
+  updatedAt?: Date;
 }
 
 export const CredentialRequestSchema = SchemaFactory.createForClass(CredentialRequest);
