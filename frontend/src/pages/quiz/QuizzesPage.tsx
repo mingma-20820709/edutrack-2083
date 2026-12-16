@@ -1103,7 +1103,7 @@ export function QuizzesPage() {
             </Grid.Col>
 
             <Grid.Col span={12}><Divider my="xs" /><Text fw={700} mb="xs">3. Participant selection</Text></Grid.Col>
-            {participationMode === 'individual' && (
+            {participationMode === 'individual' && !eventId && (
               <Grid.Col span={12}>
                 <MultiSelect
                   label="Select individual students (optional — you can add them later)"
