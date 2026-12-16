@@ -1440,7 +1440,14 @@ export function EventsPage() {
                 description="Filters the General Knowledge question bank by its topic field. Leave empty to include all GK topics."
                 data={generalKnowledgeTopics}
                 value={roundForm.questionTopics}
-                onChange={(questionTopics) => setRoundForm({ ...roundForm, questionTopics })}
+                onChange={(questionTopics) => setRoundForm({
+                  ...roundForm,
+                  questionTopics,
+                  questionCategories: questionTopics.length
+                    ? Array.from(new Set([...roundForm.questionCategories, 'general_knowledge']))
+                    : roundForm.questionCategories,
+                  questionCategoryMode: questionTopics.length ? 'category_based' : roundForm.questionCategoryMode,
+                })}
                 searchable
                 clearable
               />
