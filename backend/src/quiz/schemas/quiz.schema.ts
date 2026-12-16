@@ -53,6 +53,23 @@ export const QuizEventGroupSchema = SchemaFactory.createForClass(QuizEventGroup)
 skipSchoolTenant(QuizEventGroupSchema);
 
 @Schema({ _id: false })
+export class QuizEventHouse {
+  @Prop({ required: true, type: Types.ObjectId, ref: 'House' })
+  houseId: Types.ObjectId;
+
+  @Prop({ required: true, trim: true, maxlength: 80 })
+  name: string;
+
+  @Prop({ type: [Types.ObjectId], ref: 'Student', default: [] })
+  studentIds: Types.ObjectId[];
+
+  @Prop({ type: Types.ObjectId, ref: 'Student' })
+  captainStudentId?: Types.ObjectId;
+}
+export const QuizEventHouseSchema = SchemaFactory.createForClass(QuizEventHouse);
+skipSchoolTenant(QuizEventHouseSchema);
+
+@Schema({ _id: false })
 export class QuizQuestionItem {
   @Prop({ required: true, type: Types.ObjectId, ref: 'Question' })
   questionId: Types.ObjectId;
@@ -205,6 +222,10 @@ export class Quiz {
   // Event-generated groups are stored on the quiz; they do not require reusable CompetitionGroup records.
   @Prop({ type: [QuizEventGroupSchema], default: [] })
   eventGroups: QuizEventGroup[];
+
+  // Permanent houses participate as quiz teams, with their event-selected student roster.
+  @Prop({ type: [QuizEventHouseSchema], default: [] })
+  eventHouses: QuizEventHouse[];
 
   // Students shortlisted for this competition before the teacher assigns them to houses or groups.
   @Prop({ type: [Types.ObjectId], ref: 'Student', default: [] })
