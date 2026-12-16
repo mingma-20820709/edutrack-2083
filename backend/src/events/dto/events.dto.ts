@@ -74,8 +74,6 @@ export class CreateEventDto {
   @IsInt() @Min(1) @Max(30) membersPerGroup: number;
   @IsOptional() @IsInt() @Min(1) @Max(30) membersPerHouse?: number;
   @IsOptional() @IsArray() @IsMongoId({ each: true }) houseIds?: string[];
-  @IsOptional() @IsArray() @IsMongoId({ each: true }) groupIds?: string[];
-  @IsOptional() @IsBoolean() configureGroupsLater?: boolean;
   @IsOptional() @IsArray() @IsMongoId({ each: true }) organizerIds?: string[];
 }
 
