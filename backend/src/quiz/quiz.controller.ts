@@ -24,7 +24,6 @@ import {
 } from './dto/index.js';
 
 const questionRoles = [
-  UserRole.PLATFORM_ADMIN,
   UserRole.ADMIN,
   UserRole.TEACHER,
   UserRole.ECA_COORDINATOR,
@@ -34,6 +33,7 @@ const questionRoles = [
   UserRole.PRINCIPAL,
   UserRole.EXAM_COORDINATOR,
 ];
+const sharedLibraryReaderRoles = [...questionRoles, UserRole.PLATFORM_ADMIN];
 
 @ApiTags('Question Bank')
 @ApiBearerAuth()
@@ -64,10 +64,10 @@ export class QuizController {
     return this.quiz.findAll(schoolId, query, userId, role);
   }
 
-  @Roles(...questionRoles)
+  @Roles(...sharedLibraryReaderRoles)
   @Get('shared-library')
-  findSharedQuestions(@Query() query: QueryQuestionsDto) {
-    return this.quiz.findSharedQuestions(query);
+  findSharedQuestions(@Query() query: QueryQuestionsDto, @CurrentUser('role') role: UserRole) {
+    return this.quiz.findSharedQuestions(query, role);
   }
 
   @Roles(...questionRoles)
