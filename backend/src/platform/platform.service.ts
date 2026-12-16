@@ -10,6 +10,7 @@ import { User, UserRole } from '../users/schemas/user.schema.js';
 import { withSchoolId } from '../schools/school-context.js';
 import { PasswordResetToken } from '../auth/schemas/password-reset-token.schema.js';
 import { PasswordRecoveryChannel } from '../auth/dto/request-password-reset.dto.js';
+import { PlatformAuditLog } from './schemas/platform-audit-log.schema.js';
 import {
   CredentialRequest, CredentialRequestStatus, CredentialRequestType,
 } from './schemas/credential-request.schema.js';
@@ -28,6 +29,7 @@ export class PlatformService {
     @InjectModel(User.name) private readonly userModel: Model<User>,
     @InjectModel(CredentialRequest.name) private readonly requestModel: Model<CredentialRequest>,
     @InjectModel(PasswordResetToken.name) private readonly passwordResetModel: Model<PasswordResetToken>,
+    @InjectModel(PlatformAuditLog.name) private readonly auditLogModel: Model<PlatformAuditLog>,
     private readonly configService: ConfigService,
   ) {}
 
@@ -85,6 +87,62 @@ export class PlatformService {
         hasNextPage: skip + data.length < total, hasPreviousPage: page > 1,
       },
     };
+  }
+
+
+  async getSchoolDetail(schoolId: string) {
+    if (!Types.ObjectId.isValid(schoolId)) throw new BadRequestException('Invalid school ID');
+    const school = await this.schoolModel.findById(schoolId).lean().exec();
+    if (!school) throw new NotFoundException('School not found');
+    const id = new Types.ObjectId(schoolId);
+    const [userCount, activeUserCount, admin] = await Promise.all([
+      this.userModel.collection.countDocuments({ schoolId: id }),
+      this.userModel.collection.countDocuments({ schoolId: id, isActive: true }),
+      school.administratorId
+        ? withSchoolId(schoolId, () => this.userModel.findById(school.administratorId)
+            .select('email username displayName phoneNumber role isActive lastLogin')
+            .lean().exec())
+        : Promise.resolve(null),
+    ]);
+    return {
+      school: {
+        id: String(school._id), name: school.name, code: school.code,
+        contactEmail: school.contactEmail, contactPhone: school.contactPhone,
+        isActive: school.isActive, administratorId: school.administratorId ? String(school.administratorId) : null,
+        createdAt: school.createdAt, updatedAt: school.updatedAt,
+      },
+      users: { total: userCount, active: activeUserCount, inactive: userCount - activeUserCount },
+      administrator: admin ? {
+        id: String(admin._id), email: admin.email, username: admin.username,
+        displayName: admin.displayName, phoneNumber: admin.phoneNumber,
+        isActive: admin.isActive, lastLogin: admin.lastLogin,
+      } : null,
+    };
+  }
+
+  async updateSchoolStatus(schoolId: string, actorId: string, isActive: boolean) {
+    if (!Types.ObjectId.isValid(schoolId) || !Types.ObjectId.isValid(actorId)) {
+      throw new BadRequestException('Invalid school or administrator ID');
+    }
+    const school = await this.schoolModel.findById(schoolId).exec();
+    if (!school) throw new NotFoundException('School not found');
+    if (school.code === 'EDUTRACK' && !isActive) {
+      throw new BadRequestException('The EduTrack system school cannot be suspended');
+    }
+    if (school.isActive === isActive) {
+      return { message: `School is already ${isActive ? 'active' : 'inactive'}`, isActive };
+    }
+    const previousStatus = school.isActive;
+    school.isActive = isActive;
+    await school.save();
+    await this.auditLogModel.create({
+      actorId: new Types.ObjectId(actorId),
+      targetSchoolId: school._id,
+      action: isActive ? 'school.activated' : 'school.suspended',
+      summary: `${school.name} status changed from ${previousStatus ? 'active' : 'inactive'} to ${isActive ? 'active' : 'inactive'}`,
+      metadata: { previousStatus, newStatus: isActive, schoolCode: school.code },
+    });
+    return { message: `School ${isActive ? 'activated' : 'suspended'} successfully`, isActive };
   }
 
   async createCredentialRequest(
