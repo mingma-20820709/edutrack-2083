@@ -1,4 +1,4 @@
-import { Body, Controller, Post, UseGuards } from '@nestjs/common';
+import { Body, Controller, Get, Post, UseGuards } from '@nestjs/common';
 import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard.js';
 import { RolesGuard } from '../auth/guards/roles.guard.js';
@@ -17,6 +17,11 @@ interface RequestUser { userId: string; schoolId: string; role: UserRole; }
 @Roles(UserRole.ADMIN)
 export class SchoolCredentialRequestsController {
   constructor(private readonly platformService: PlatformService) {}
+
+  @Get()
+  list(@CurrentUser() user: RequestUser) {
+    return this.platformService.listMyCredentialRequests(user.schoolId, user.userId);
+  }
 
   @Post()
   create(@CurrentUser() user: RequestUser, @Body() dto: CreateCredentialRequestDto) {
