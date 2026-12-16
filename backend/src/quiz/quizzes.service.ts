@@ -262,8 +262,12 @@ export class QuizzesService {
       eventId: dto.eventId ? new Types.ObjectId(dto.eventId) : undefined,
       roundIndex: dto.roundIndex,
       roundName: dto.roundName?.trim() || linkedRound?.name,
-      houseIds: (dto.houseIds?.length ? dto.houseIds : linkedEvent?.houseIds?.map((id) => String(id)) ?? []).map((id) => new Types.ObjectId(id)),
-      groupIds: (dto.groupIds?.length ? dto.groupIds : linkedEvent?.groupIds?.map((id) => String(id)) ?? []).map((id) => new Types.ObjectId(id)),
+      houseIds: (linkedEvent
+        ? (linkedEvent.houseIds ?? []).map((id) => String(id))
+        : dto.houseIds ?? []).map((id) => new Types.ObjectId(id)),
+      groupIds: (linkedEvent
+        ? (linkedEvent.groupIds ?? []).map((id) => String(id))
+        : dto.groupIds ?? []).map((id) => new Types.ObjectId(id)),
       eventGroups,
       eventHouses: resolvedEventHouses,
       candidateStudentIds: selectedStudents.map((student) => student._id),
