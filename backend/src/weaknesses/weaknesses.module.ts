@@ -1,4 +1,21 @@
 import { Module } from '@nestjs/common';
+import { MongooseModule } from '@nestjs/mongoose';
+import { Teacher, TeacherSchema } from '../teachers/schemas/teacher.schema.js';
+import { TeacherAssignment, TeacherAssignmentSchema } from '../teacher-assignments/schemas/teacher-assignment.schema.js';
+import { StudentWeakness, StudentWeaknessSchema } from './schemas/student-weakness.schema.js';
+import { WeaknessesController } from './weaknesses.controller.js';
+import { WeaknessesService } from './weaknesses.service.js';
 
-@Module({})
+@Module({
+  imports: [
+    MongooseModule.forFeature([
+      { name: StudentWeakness.name, schema: StudentWeaknessSchema },
+      { name: Teacher.name, schema: TeacherSchema },
+      { name: TeacherAssignment.name, schema: TeacherAssignmentSchema },
+    ]),
+  ],
+  controllers: [WeaknessesController],
+  providers: [WeaknessesService],
+  exports: [WeaknessesService],
+})
 export class WeaknessesModule {}
