@@ -86,6 +86,9 @@ export class EventRound {
   @Prop({ type: [String], default: [] })
   questionCategories: string[];
 
+  @Prop({ type: [String], default: [] })
+  questionTopics: string[];
+
   @Prop({ type: [String], enum: EVENT_TEAM_MECHANICS, default: [] })
   teamMechanics: EventTeamMechanic[];
 
@@ -257,6 +260,9 @@ export class QuizEvent {
 
   @Prop({ required: true, min: 1, max: 30, default: 4 })
   membersPerGroup: number;
+
+  @Prop({ required: true, min: 1, max: 30, default: 4 })
+  membersPerHouse: number;
 
   @Prop({ type: [Types.ObjectId], ref: 'House', default: [] })
   houseIds: Types.ObjectId[];
