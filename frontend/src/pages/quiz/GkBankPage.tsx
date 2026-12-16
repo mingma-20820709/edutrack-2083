@@ -32,7 +32,9 @@ const emptyForm = {
   ] as GkOption[],
 };
 
-export function GkBankPage() {\n  const { user } = useAuth();\n  const canReview = ['admin', 'academic_coordinator', 'academic_head', 'principal'].includes(user?.role || '');
+export function GkBankPage() {
+  const { user } = useAuth();
+  const canReview = ['admin', 'academic_coordinator', 'academic_head', 'principal'].includes(user?.role || '');
   const [categories, setCategories] = useState<GkCategory[]>([]);
   const [questions, setQuestions] = useState<GkQuestion[]>([]);
   const [page, setPage] = useState(1);
