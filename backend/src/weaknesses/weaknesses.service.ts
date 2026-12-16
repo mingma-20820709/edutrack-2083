@@ -1,6 +1,6 @@
 import { BadRequestException, ForbiddenException, Injectable, NotFoundException } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
-import { Model, Types, type FilterQuery } from 'mongoose';
+import { Model, Types } from 'mongoose';
 import { ACADEMIC_STAFF_ROLES, UserRole } from '../users/schemas/user.schema.js';
 import { Teacher } from '../teachers/schemas/teacher.schema.js';
 import { TeacherAssignment } from '../teacher-assignments/schemas/teacher-assignment.schema.js';
@@ -77,7 +77,7 @@ export class WeaknessesService {
       throw new BadRequestException('Invalid student ID format');
     }
 
-    const filter: FilterQuery<StudentWeakness> = {
+    const filter: Record<string, unknown> = {
       studentId: new Types.ObjectId(studentId),
     };
 
@@ -101,7 +101,7 @@ export class WeaknessesService {
       throw new ForbiddenException('You cannot view student learning weaknesses');
     }
 
-    return this.weaknessModel.find(filter)
+    return this.weaknessModel.find(filter as never)
       .populate('subjectId', 'code name')
       .populate('topicId', 'title chapterNumber')
       .populate('classId', 'className section academicYear')
