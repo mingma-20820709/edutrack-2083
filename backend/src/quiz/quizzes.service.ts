@@ -134,17 +134,27 @@ export class QuizzesService {
       (id) => new Types.ObjectId(id),
     );
 
-    const requestedStudentIds = dto.studentIds?.length
-      ? [...new Set(dto.studentIds)]
-      : (linkedEvent?.participants ?? [])
-          .filter((participant) => participant.status === 'selected' && participant.studentId)
-          .map((participant) => String(participant.studentId));
+    const eventSelectedStudentIds = (linkedEvent?.participants ?? [])
+      .filter((participant) => participant.status === 'selected' && participant.studentId)
+      .map((participant) => String(participant.studentId));
+    if (linkedEvent && dto.studentIds?.some((studentId) => !eventSelectedStudentIds.includes(studentId))) {
+      throw new ForbiddenException('Quiz participants must come from the linked event’s selected roster');
+    }
+    const requestedStudentIds = linkedEvent
+      ? eventSelectedStudentIds
+      : dto.studentIds?.length
+        ? [...new Set(dto.studentIds)]
+        : [];
     const selectedStudents = requestedStudentIds.length
       ? await this.studentModel.find({
           _id: { $in: requestedStudentIds.map((id) => new Types.ObjectId(id)) },
           status: StudentStatus.ACTIVE,
         }).lean()
       : [];
+    if (linkedEvent?.participationMode === 'individual' && linkedEvent.capacity > 0
+      && selectedStudents.length > linkedEvent.capacity) {
+      throw new BadRequestException(`The linked individual event allows at most ${linkedEvent.capacity} students`);
+    }
     if (requestedStudentIds.length) {
       if (selectedStudents.length !== new Set(requestedStudentIds).size) {
         throw new BadRequestException('One or more selected students are invalid or inactive');
@@ -416,6 +426,9 @@ export class QuizzesService {
     }
 
     const { questions: questionConfigs, houseIds, groupIds, candidateStudentIds, organizerIds, eventId, classId, scheduledAt, ...rest } = dto;
+    if (quiz.eventId && (houseIds !== undefined || groupIds !== undefined || candidateStudentIds !== undefined)) {
+      throw new ForbiddenException('Manage participants and team membership through the linked quiz event');
+    }
     Object.assign(quiz, rest);
 
     if (scheduledAt !== undefined) quiz.scheduledAt = scheduledAt ? new Date(scheduledAt) : undefined;
