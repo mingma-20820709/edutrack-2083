@@ -2,6 +2,7 @@ import { Module } from '@nestjs/common';
 import { MongooseModule } from '@nestjs/mongoose';
 import { SchoolClass, SchoolClassSchema } from '../classes/schemas/class.schema.js';
 import { Subject, SubjectSchema } from '../subjects/schemas/subject.schema.js';
+import { Topic, TopicSchema } from '../topics/schemas/topic.schema.js';
 import { AcademicYear, AcademicYearSchema } from '../academic-years/schemas/academic-year.schema.js';
 import { Student, StudentSchema } from '../students/schemas/student.schema.js';
 import { Enrollment, EnrollmentSchema } from '../enrollments/schemas/enrollment.schema.js';
@@ -18,6 +19,7 @@ import { AssignmentsService } from './assignments.service.js';
       { name: Assignment.name, schema: AssignmentSchema },
       { name: SchoolClass.name, schema: SchoolClassSchema },
       { name: Subject.name, schema: SubjectSchema },
+      { name: Topic.name, schema: TopicSchema },
       { name: AcademicYear.name, schema: AcademicYearSchema },
       { name: Student.name, schema: StudentSchema },
       { name: Enrollment.name, schema: EnrollmentSchema },
