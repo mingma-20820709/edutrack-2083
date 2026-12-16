@@ -27,7 +27,8 @@
     "test:debug": "vitest --inspect-brk --no-file-parallelism",
     "test:e2e": "vitest run --config ./vitest.config.e2e.ts",
     "seed:subject-questions": "node --env-file=.env --import tsx src/database/seeds/subject-questions.seed.ts",
-    "cleanup:question-bank": "node --env-file=.env --import tsx src/database/seeds/question-bank-cleanup.seed.ts"
+    "cleanup:question-bank": "node --env-file=.env --import tsx src/database/seeds/question-bank-cleanup.seed.ts",
+    "seed:platform-admin": "node --env-file=.env --import tsx src/database/seeds/platform-admin.seed.ts"
   },
   "dependencies": {
     "@nestjs/common": "^12.0.1",
