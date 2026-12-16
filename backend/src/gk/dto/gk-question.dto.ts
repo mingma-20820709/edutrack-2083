@@ -101,3 +101,8 @@ export class QueryGkQuestionsDto {
   @IsOptional() @Type(() => Number) @IsInt() @Min(1) page = 1;
   @IsOptional() @Type(() => Number) @IsInt() @Min(1) @Max(100) limit = 20;
 }
+
+export class ReviewGkQuestionDto {
+  @IsEnum(['approved', 'rejected'])
+  status: 'approved' | 'rejected';
+}
