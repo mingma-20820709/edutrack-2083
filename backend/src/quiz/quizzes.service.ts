@@ -184,6 +184,26 @@ export class QuizzesService {
         })
       : [];
 
+    const eventHouses = linkedEvent?.participationMode === 'house'
+      ? await Promise.all((linkedEvent.houseIds ?? []).map(async (houseId) => {
+          const house = await this.houseModel.findById(houseId).select('_id name').lean();
+          if (!house) return null;
+          const members = linkedEvent.participants.filter((participant) =>
+            participant.status === 'selected'
+              && participant.studentId
+              && String(participant.houseId || '') === String(house._id),
+          );
+          const captain = members.find((participant) => participant.isCaptain) ?? members[0];
+          return {
+            houseId: house._id,
+            name: house.name,
+            studentIds: members.map((participant) => new Types.ObjectId(String(participant.studentId))),
+            captainStudentId: captain?.studentId ? new Types.ObjectId(String(captain.studentId)) : undefined,
+          };
+        }))
+      : [];
+    const resolvedEventHouses = eventHouses.filter((house): house is NonNullable<typeof house> => house !== null);
+
     const status = dto.scheduledAt ? 'scheduled' : 'draft';
     const canRunSchoolCompetition = role === UserRole.ECA_COORDINATOR || role === UserRole.QUIZ_CLUB_COACH
       || role === UserRole.QUIZ_COORDINATOR || role === UserRole.QUIZ_ORGANIZER;
@@ -226,6 +246,7 @@ export class QuizzesService {
       houseIds: (dto.houseIds?.length ? dto.houseIds : linkedEvent?.houseIds?.map((id) => String(id)) ?? []).map((id) => new Types.ObjectId(id)),
       groupIds: (dto.groupIds?.length ? dto.groupIds : linkedEvent?.groupIds?.map((id) => String(id)) ?? []).map((id) => new Types.ObjectId(id)),
       eventGroups,
+      eventHouses: resolvedEventHouses,
       candidateStudentIds: selectedStudents.map((student) => student._id),
       organizerIds,
       durationMinutes: dto.durationMinutes ?? 20,
@@ -541,7 +562,28 @@ export class QuizzesService {
     };
 
     // Pre-register houses or groups if team/house/group mode
-    if (quiz.participationMode === 'house' && quiz.houseIds.length) {
+    if (quiz.participationMode === 'house' && quiz.eventHouses?.length) {
+      const captainIds = quiz.eventHouses.map((house) => house.captainStudentId).filter(Boolean);
+      const captains = captainIds.length
+        ? await this.studentModel.find({ _id: { $in: captainIds } }).select('_id userId').lean()
+        : [];
+      const captainUsers = new Map(captains.map((student) => [String(student._id), student.userId]));
+      for (const house of quiz.eventHouses) {
+        const exists = await this.attemptModel.findOne({ quizId: quiz._id, houseId: house.houseId }).lean();
+        if (!exists) {
+          await this.attemptModel.create({
+            quizId: quiz._id,
+            participantType: 'house',
+            houseId: house.houseId,
+            userId: house.captainStudentId ? captainUsers.get(String(house.captainStudentId)) : undefined,
+            participantName: house.name,
+            status: 'in_progress',
+            maxScore: quiz.totalMarks,
+            startedAt: now,
+          });
+        }
+      }
+    } else if (quiz.participationMode === 'house' && quiz.houseIds.length) {
       const houses = await this.houseModel.find({ _id: { $in: quiz.houseIds } }).lean();
       for (const house of houses) {
         const exists = await this.attemptModel.findOne({ quizId: quiz._id, houseId: house._id }).lean();
@@ -827,6 +869,30 @@ export class QuizzesService {
         if (String(student.currentClassId || '') !== String(quiz.classId)) {
           throw new ForbiddenException('This classroom quiz is restricted to students of the assigned class section');
         }
+      }
+
+      if (quiz.participationMode === 'house' && quiz.eventHouses?.length) {
+        const eventHouse = quiz.eventHouses.find((house) =>
+          house.studentIds.some((studentId) => String(studentId) === String(student._id)),
+        );
+        if (!eventHouse) {
+          throw new ForbiddenException('You are not a selected member of a house competing in this quiz');
+        }
+        if (eventHouse.captainStudentId && String(eventHouse.captainStudentId) !== String(student._id)) {
+          throw new ForbiddenException('Only your house captain can join and submit answers for the house quiz');
+        }
+        const houseAttempt = await this.attemptModel.findOne({ quizId: quiz._id, houseId: eventHouse.houseId });
+        if (houseAttempt) return houseAttempt;
+        return this.attemptModel.create({
+          quizId: quiz._id,
+          participantType: 'house',
+          houseId: eventHouse.houseId,
+          userId: new Types.ObjectId(userId),
+          participantName: eventHouse.name,
+          status: quiz.status === 'draft' ? 'registered' : 'in_progress',
+          maxScore: quiz.totalMarks,
+          startedAt: new Date(),
+        });
       }
 
       if (quiz.participationMode === 'group' && quiz.eventGroups?.length) {
