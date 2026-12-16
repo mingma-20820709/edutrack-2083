@@ -4,7 +4,7 @@ import { isValidObjectId, Model, Types } from 'mongoose';
 import { UserRole } from '../users/schemas/user.schema.js';
 import { GkCategory } from './schemas/gk-category.schema.js';
 import { GkQuestion } from './schemas/gk-question.schema.js';
-import { CreateGkQuestionDto, QueryGkQuestionsDto, UpdateGkQuestionDto } from './dto/gk-question.dto.js';
+import { CreateGkQuestionDto, QueryGkQuestionsDto, ReviewGkQuestionDto, UpdateGkQuestionDto } from './dto/gk-question.dto.js';
 
 const DEFAULT_CATEGORIES = [
   { name: 'Nepal GK', slug: 'nepal-gk', children: ['Geography', 'History', 'Politics and Constitution', 'Culture and Heritage', 'Economy'] },
@@ -102,6 +102,14 @@ export class GkService {
     question.categoryId = new Types.ObjectId(categoryId);
     question.subcategoryId = subcategoryId ? new Types.ObjectId(subcategoryId) : undefined;
     if (role === UserRole.TEACHER && dto.status === 'approved') throw new ForbiddenException('Teachers cannot publish GK questions directly');
+    return question.save();
+  }
+
+  async review(id: string, dto: ReviewGkQuestionDto, reviewerId: string, schoolId: string) {
+    const question = await this.getQuestion(id, schoolId);
+    question.status = dto.status;
+    question.reviewedBy = new Types.ObjectId(reviewerId);
+    question.reviewedAt = new Date();
     return question.save();
   }
 
