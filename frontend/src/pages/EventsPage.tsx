@@ -942,10 +942,7 @@ export function EventsPage() {
                                   ? (typeof person.houseId === 'object' && person.houseId
                                     ? person.houseId.name
                                     : houses.find((house) => house._id === person.houseId)?.name || 'Unassigned house')
-                                  : person.groupNumber ? (() => {
-                                    const groupRef = event.groupIds?.[person.groupNumber - 1];
-                                    return typeof groupRef === 'object' && groupRef ? groupRef.name : `Group ${person.groupNumber}`;
-                                  })() : '—'}
+                                  : person.groupNumber ? `Group ${person.groupNumber}` : '—'}
                                 {person.isCaptain && <Badge ml={6} size="xs" color="yellow">Captain</Badge>}
                               </Table.Td>
                               <Table.Td>
@@ -1002,11 +999,10 @@ export function EventsPage() {
                                         placeholder="Assign group"
                                         clearable
                                         value={person.groupNumber ? String(person.groupNumber) : null}
-                                        data={Array.from({ length: event.groupIds?.length || event.groupCount }, (_, index) => {
-                                          const groupRef = event.groupIds?.[index];
-                                          const label = typeof groupRef === 'object' && groupRef ? groupRef.name : `Group ${index + 1}`;
-                                          return { value: String(index + 1), label };
-                                        })}
+                                        data={Array.from({ length: event.groupCount }, (_, index) => ({
+                                          value: String(index + 1),
+                                          label: `Group ${index + 1}`,
+                                        }))}
                                         onChange={(value) => void updateParticipant(event._id, person.originalIndex, {
                                           groupNumber: value ? Number(value) : null,
                                           ...(person.isCaptain && !value ? { isCaptain: false } : {}),
