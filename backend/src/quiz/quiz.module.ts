@@ -8,6 +8,7 @@ import { House, HouseSchema } from '../houses/schemas/house.schema.js';
 import { CompetitionGroup, CompetitionGroupSchema } from '../houses/schemas/competition-group.schema.js';
 import { QuizEvent, QuizEventSchema } from '../events/schemas/event.schema.js';
 import { Question, QuestionSchema } from './schemas/question.schema.js';
+import { SharedAcademicQuestion, SharedAcademicQuestionSchema } from './schemas/shared-academic-question.schema.js';
 import { Quiz, QuizSchema } from './schemas/quiz.schema.js';
 import { QuizAttempt, QuizAttemptSchema } from './schemas/quiz-attempt.schema.js';
 import { GkQuestion, GkQuestionSchema } from '../gk/schemas/gk-question.schema.js';
@@ -20,6 +21,7 @@ import { QuizzesService } from './quizzes.service.js';
   imports: [
     MongooseModule.forFeature([
       { name: Question.name, schema: QuestionSchema },
+      { name: SharedAcademicQuestion.name, schema: SharedAcademicQuestionSchema },
       { name: Quiz.name, schema: QuizSchema },
       { name: QuizAttempt.name, schema: QuizAttemptSchema },
       { name: GkQuestion.name, schema: GkQuestionSchema },
