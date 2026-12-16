@@ -1,9 +1,9 @@
 import { Module } from '@nestjs/common';
+import { AssignmentsModule } from '../assignments/assignments.module.js';
 import { HomeworksController } from './homeworks.controller.js';
-import { HomeworksService } from './homeworks.service.js';
 
 @Module({
+  imports: [AssignmentsModule],
   controllers: [HomeworksController],
-  providers: [HomeworksService]
 })
 export class HomeworksModule {}
