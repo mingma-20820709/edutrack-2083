@@ -1560,9 +1560,7 @@ export class QuizzesService {
         };
       });
     }
-    if (!autoPick) {
-      throw new BadRequestException('Select approved Independent GK questions or configure automatic GK question selection');
-    }
+    if (!autoPick) return [];
     if (autoPick.count > questionLimit) {
       throw new BadRequestException(`This round allows at most ${questionLimit} questions`);
     }
