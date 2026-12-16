@@ -1049,33 +1049,36 @@ export function EventsPage() {
           <Grid>
             <Grid.Col span={12}>
               <Text size="sm" fw={600}>Choose the quiz event type</Text>
-              <SegmentedControl
-                fullWidth
-                value={form.scope}
-                data={[
-                  ...(user?.role === 'teacher' ? [{ value: 'period', label: 'Period-wise' }] : []),
-                  ...(!['eca_coordinator', 'quiz_club_coach', 'quiz_coordinator', 'quiz_organizer'].includes(user?.role || '')
-                    ? [{ value: 'subject', label: 'Subject-wise' }]
-                    : []),
-                  { value: 'class', label: 'Class-wise' },
-                  { value: 'level', label: 'Level-wise' },
-                  { value: 'category', label: 'Category-wise' },
-                  { value: 'school', label: 'School-wide' },
-                ]}
-                onChange={(scope) => {
-                  const participationMode = form.participationMode;
-                  const type = eventTypeFor(scope, participationMode);
-                  setForm({
-                    ...form,
-                    scope: scope as EventForm['scope'],
-                    type,
-                    timetableSlot: scope === 'period' ? form.timetableSlot : null,
-                    houseIds: type === 'house' ? form.houseIds : [],
-                    groupIds: type === 'group' ? form.groupIds : [],
-                    configureGroupsLater: type === 'group' ? form.configureGroupsLater : false,
-                  });
-                }}
-              />
+              {user?.role === 'teacher' ? (
+                <Badge size="lg" variant="light" color="blue">Period-wise classroom quiz</Badge>
+              ) : (
+                <SegmentedControl
+                  fullWidth
+                  value={form.scope}
+                  data={[
+                    ...(!['eca_coordinator', 'quiz_club_coach', 'quiz_coordinator', 'quiz_organizer'].includes(user?.role || '')
+                      ? [{ value: 'subject', label: 'Subject-wise' }]
+                      : []),
+                    { value: 'class', label: 'Class-wise' },
+                    { value: 'level', label: 'Level-wise' },
+                    { value: 'category', label: 'Category-wise' },
+                    { value: 'school', label: 'School-wide' },
+                  ]}
+                  onChange={(scope) => {
+                    const participationMode = form.participationMode;
+                    const type = eventTypeFor(scope, participationMode);
+                    setForm({
+                      ...form,
+                      scope: scope as EventForm['scope'],
+                      type,
+                      timetableSlot: null,
+                      houseIds: type === 'house' ? form.houseIds : [],
+                      groupIds: type === 'group' ? form.groupIds : [],
+                      configureGroupsLater: type === 'group' ? form.configureGroupsLater : false,
+                    });
+                  }}
+                />
+              )}
               <Text size="xs" c="dimmed" mt={5}>
                 {form.scope === 'period'
                   ? 'A subject teacher creates a quiz for one assigned class, subject, day and timetable period.'
@@ -1120,6 +1123,16 @@ export function EventsPage() {
                   : form.participationMode === 'group'
                     ? 'Students are selected and distributed into temporary competition groups.'
                     : 'Existing permanent school houses compete; new permanent houses cannot be created here.'}
+              </Text>
+            </Grid.Col>
+            <Grid.Col span={12}>
+              <Divider my="xs" />
+              <Text fw={700}>
+                {form.scope === 'period' ? 'Period and subject setup' :
+                  form.scope === 'subject' ? 'Subject competition setup' :
+                    form.scope === 'class' ? 'Class and section setup' :
+                      form.scope === 'level' ? 'Academic level setup' :
+                        form.scope === 'category' ? 'Category competition setup' : 'School-wide competition setup'}
               </Text>
             </Grid.Col>
             <Grid.Col span={6}>
@@ -1302,7 +1315,7 @@ export function EventsPage() {
             </Grid.Col>
             <Grid.Col span={12}>
               <Divider my="xs" />
-              <Text fw={700} mb="xs">3. Schedule and organizers</Text>
+              <Text fw={700} mb="xs">4. Schedule and organizers</Text>
               <DateTimePicker
                 label="Scheduled date & time"
                 required
