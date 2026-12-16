@@ -128,7 +128,12 @@ export class EvaluationsService {
     response.attempts[attemptIndex].evaluationId = evaluation._id;
     response.latestEvaluationId = evaluation._id;
     response.status = ResponseStatus.RETURNED;
-    await response.save();
+    try {
+      await response.save();
+    } catch (error) {
+      await this.evaluationModel.deleteOne({ _id: evaluation._id });
+      throw error;
+    }
 
     return evaluation;
   }
