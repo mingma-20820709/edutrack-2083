@@ -193,7 +193,7 @@ export function QuizzesPage() {
   const loadModalRefs = async () => {
     if (!isStaff) return;
     try {
-      const [classesRes, housesRes, groupsRes, eventsRes, questionsRes, studentsRes] = await Promise.all([
+      const [classesRes, housesRes, eventsRes, questionsRes, studentsRes] = await Promise.all([
         api.get<{ data: SchoolClass[] }>('/classes', { params: { page: 1, limit: 100, isActive: true } }).catch(() => ({ data: { data: [] } })),
         api.get<House[]>('/houses').catch(() => ({ data: [] })),
         api.get<EventItem[]>('/events').catch(() => ({ data: [] })),
