@@ -107,7 +107,6 @@ type QuizEvent = {
   participationMode: 'individual' | 'group' | 'house';
   classIds?: Array<string | { _id: string }>;
   subjectIds?: string[];
-  groupIds?: Array<string | { _id: string; name: string }>;
   houseIds?: Array<string | { _id: string; name: string; color?: string }>;
   levelRange?: string;
   subject: string;
@@ -1122,6 +1121,7 @@ export function EventsPage() {
                     ...form,
                     participationMode: participationMode as EventForm['participationMode'],
                     type,
+                    groupCount: participationMode === 'house' ? 4 : form.groupCount,
                     houseIds: type === 'house' ? form.houseIds : [],
                   });
                 }}
