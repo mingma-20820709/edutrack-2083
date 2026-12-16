@@ -1,5 +1,6 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { AppLayout } from './components/AppLayout';
+import { PlatformLayout } from './components/PlatformLayout';
 import { AuthProvider } from './lib/AuthProvider';
 import { AcademicYearsPage } from './pages/AcademicYearsPage';
 import { ClassesPage } from './pages/ClassesPage';
@@ -84,9 +85,11 @@ function AppRoutes() {
       <Route path="/forgot-password" element={<ForgotPasswordPage />} />
       <Route path="/reset-password" element={<ResetPasswordPage />} />
       <Route element={<ProtectedRoute roles={['platform_admin']} />}>
-        <Route path="/platform" element={<PlatformDashboardPage />} />
-        <Route path="/platform/credential-requests" element={<PlatformCredentialRequestsPage />} />
-        <Route path="/platform/schools/:id" element={<PlatformSchoolDetailPage />} />
+        <Route element={<PlatformLayout />}>
+          <Route path="/platform" element={<PlatformDashboardPage />} />
+          <Route path="/platform/credential-requests" element={<PlatformCredentialRequestsPage />} />
+          <Route path="/platform/schools/:id" element={<PlatformSchoolDetailPage />} />
+        </Route>
       </Route>
       <Route element={<ProtectedRoute />}>
         <Route path="/change-password" element={<ChangePasswordPage />} />
