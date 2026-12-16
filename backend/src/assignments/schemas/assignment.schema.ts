@@ -1,5 +1,5 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
-import { Types } from 'mongoose';
+import { Schema as MongooseSchema, Types } from 'mongoose';
 import type { HydratedDocument } from 'mongoose';
 import { QuestionType, QuestionDifficulty } from '../../questions/schemas/question.schema.js';
 
@@ -49,7 +49,7 @@ export class AssignmentQuestionSnapshot {
   @Prop({ default: 0, min: 0 })
   negativeMarks: number;
 
-  @Prop({ type: Types.Mixed, select: false })
+  @Prop({ type: MongooseSchema.Types.Mixed, select: false })
   answerKey?: Record<string, unknown>;
 
   @Prop({ type: String, select: false })
