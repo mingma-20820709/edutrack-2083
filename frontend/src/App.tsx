@@ -8,6 +8,7 @@ import { UserProfilePage } from './pages/UserProfilePage';
 import { DashboardPage } from './pages/DashboardPage';
 import { PlatformDashboardPage } from './pages/PlatformDashboardPage';
 import { PlatformCredentialRequestsPage } from './pages/PlatformCredentialRequestsPage';
+import { PlatformSchoolDetailPage } from './pages/PlatformSchoolDetailPage';
 import { SchoolCredentialRequestsPage } from './pages/SchoolCredentialRequestsPage';
 import { EventsPage } from './pages/EventsPage';
 import { ForgotPasswordPage } from './pages/ForgotPasswordPage';
@@ -85,6 +86,7 @@ function AppRoutes() {
       <Route element={<ProtectedRoute roles={['platform_admin']} />}>
         <Route path="/platform" element={<PlatformDashboardPage />} />
         <Route path="/platform/credential-requests" element={<PlatformCredentialRequestsPage />} />
+        <Route path="/platform/schools/:id" element={<PlatformSchoolDetailPage />} />
       </Route>
       <Route element={<ProtectedRoute />}>
         <Route path="/change-password" element={<ChangePasswordPage />} />
