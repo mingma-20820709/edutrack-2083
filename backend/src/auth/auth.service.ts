@@ -191,6 +191,10 @@ export class AuthService {
       throw new UnauthorizedException('Invalid refresh token');
     }
 
+    if (!(await this.schoolsService.isActiveById(payload.schoolId))) {
+      throw new UnauthorizedException('The school account is suspended or unavailable');
+    }
+
     return withSchoolId(payload.schoolId, async () => {
       const user = await this.usersService.findByIdForAuth(payload.sub);
 
