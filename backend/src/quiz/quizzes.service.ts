@@ -163,6 +163,9 @@ export class QuizzesService {
           participant.status === 'selected' && participant.studentId,
         )
       : [];
+    if (linkedEvent?.participationMode === 'group' && selectedGroupCandidates.length === 0) {
+      throw new BadRequestException('Select students and assign them to event groups before creating the group quiz');
+    }
     if (selectedGroupCandidates.some((participant) => !participant.groupNumber)) {
       throw new BadRequestException('Assign every selected student to an event group before creating its group quiz');
     }
