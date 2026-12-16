@@ -101,6 +101,7 @@ export class QuizzesService {
       throw new BadRequestException('Choose one or more question categories for this category-based round');
     }
     const categoryFilter = inheritedCategories;
+    const inheritedTopics = linkedRound?.questionTopics ?? [];
     const questionTypeFilter = this.questionTypesForFormat(linkedRound?.questionFormat ?? dto.questionFormat ?? 'mixed');
     const questionLimit = linkedRound?.questionCount ?? dto.roundQuestionLimit ?? 100;
     if (dto.questions?.length && dto.questions.length > questionLimit) {
@@ -111,6 +112,7 @@ export class QuizzesService {
           ...dto.autoPick,
           ...(linkedRound?.questionCount ? { count: linkedRound.questionCount } : {}),
           ...(categoryFilter.length ? { categories: categoryFilter, category: undefined } : {}),
+          ...(inheritedTopics.length ? { topics: inheritedTopics } : {}),
           ...(questionTypeFilter.length ? { types: questionTypeFilter } : {}),
           ...(dto.purpose === 'gk_growth' ? { category: 'general_knowledge' as const, categories: undefined } : {}),
         }
@@ -124,6 +126,7 @@ export class QuizzesService {
       categoryFilter,
       questionTypeFilter,
       teacherQuestionScope,
+      inheritedTopics,
     );
 
     const totalMarks = questions.reduce((sum, q) => sum + q.marks, 0);
@@ -405,7 +408,19 @@ export class QuizzesService {
       if (questionConfigs.length > quiz.roundQuestionLimit) {
         throw new BadRequestException(`This round allows at most ${quiz.roundQuestionLimit} questions`);
       }
-      quiz.questions = await this.buildQuizQuestions(schoolId, userId, questionConfigs, undefined, quiz.purpose === 'gk_growth', (quiz.questionCategories ?? []) as QuestionCategory[], this.questionTypesForFormat(quiz.questionFormat));
+      const linkedEvent = quiz.eventId ? await this.eventModel.findById(quiz.eventId).lean() : null;
+      const linkedRound = linkedEvent?.rounds?.[quiz.roundIndex ?? 0];
+      quiz.questions = await this.buildQuizQuestions(
+        schoolId,
+        userId,
+        questionConfigs,
+        undefined,
+        quiz.purpose === 'gk_growth',
+        (quiz.questionCategories ?? []) as QuestionCategory[],
+        this.questionTypesForFormat(quiz.questionFormat),
+        undefined,
+        linkedRound?.questionTopics ?? [],
+      );
       quiz.totalMarks = quiz.questions.reduce((sum, q) => sum + q.marks, 0);
     }
 
@@ -1182,6 +1197,7 @@ export class QuizzesService {
     allowedCategories: QuestionCategory[] = [],
     allowedQuestionTypes: QuestionType[] = [],
     allowedTeacherQuestionScope?: Array<{ subject: string; classLevel: string }>,
+    allowedQuestionTopics: string[] = [],
   ): Promise<QuizQuestionItem[]> {
     const items: QuizQuestionItem[] = [];
 
@@ -1192,6 +1208,7 @@ export class QuizzesService {
         schoolId: new Types.ObjectId(schoolId),
         ...(allowedCategories.length ? { category: { $in: allowedCategories } } : {}),
         ...(allowedQuestionTypes.length ? { type: { $in: allowedQuestionTypes } } : {}),
+        ...(allowedQuestionTopics.length ? { topic: { $in: allowedQuestionTopics } } : {}),
       };
       const eligibilityFilters: Record<string, unknown>[] = [];
       if (gkOnly) {
@@ -1271,6 +1288,7 @@ export class QuizzesService {
       if (autoPick.types?.length) filter.type = { $in: autoPick.types };
       if (autoPick.categories?.length) filter.category = { $in: autoPick.categories };
       else if (autoPick.category) filter.category = autoPick.category;
+      if (autoPick.topics?.length) filter.topic = { $in: autoPick.topics };
 
       const candidates = await this.questionModel.find(filter).limit(autoPick.count * 3).lean();
       if (!candidates.length) {
