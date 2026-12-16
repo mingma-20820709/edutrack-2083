@@ -180,11 +180,19 @@ export class PlatformService {
       if (input.requestType === CredentialRequestType.USERNAME_CHANGE && proposedValue && !/^[a-z0-9._-]{3,30}$/.test(proposedValue)) {
         throw new BadRequestException('Username must be 3–30 characters using letters, numbers, dots, underscores or hyphens');
       }
-      return this.requestModel.create({
+      const created = await this.requestModel.create({
         schoolId, requestedBy: userId, requestType: input.requestType,
         reason: input.reason.trim(), proposedValue,
         status: CredentialRequestStatus.PENDING,
       });
+      await this.auditLogModel.create({
+        actorId: new Types.ObjectId(userId),
+        targetSchoolId: new Types.ObjectId(schoolId),
+        action: 'credential_request.submitted',
+        summary: 'School administrator submitted a credential change request',
+        metadata: { requestId: String(created._id), requestType: input.requestType },
+      });
+      return created;
     });
   }
 
@@ -236,6 +244,13 @@ export class PlatformService {
       request.reviewedAt = new Date();
       request.reviewNote = reviewNote?.trim();
       await request.save();
+      await this.auditLogModel.create({
+        actorId: new Types.ObjectId(reviewerId),
+        targetSchoolId: request.schoolId,
+        action: 'credential_request.rejected',
+        summary: 'Platform administrator rejected a school credential request',
+        metadata: { requestId, requestType: request.requestType, reviewNote: request.reviewNote },
+      });
       return { message: 'Credential request rejected', requestId };
     }
 
@@ -292,6 +307,13 @@ export class PlatformService {
     request.reviewedAt = new Date();
     request.reviewNote = reviewNote?.trim();
     await request.save();
+    await this.auditLogModel.create({
+      actorId: new Types.ObjectId(reviewerId),
+      targetSchoolId: request.schoolId,
+      action: 'credential_request.approved',
+      summary: 'Platform administrator approved a school credential request',
+      metadata: { requestId, requestType: request.requestType, reviewNote: request.reviewNote },
+    });
     return { ...result, requestId };
   }
 }
