@@ -1,0 +1,20 @@
+import { Module } from '@nestjs/common';
+import { MongooseModule } from '@nestjs/mongoose';
+import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard.js';
+import { RolesGuard } from '../auth/guards/roles.guard.js';
+import { School, SchoolSchema } from '../schools/schemas/school.schema.js';
+import { User, UserSchema } from '../users/schemas/user.schema.js';
+import { PlatformController } from './platform.controller.js';
+import { PlatformService } from './platform.service.js';
+
+@Module({
+  imports: [
+    MongooseModule.forFeature([
+      { name: School.name, schema: SchoolSchema },
+      { name: User.name, schema: UserSchema },
+    ]),
+  ],
+  controllers: [PlatformController],
+  providers: [PlatformService, JwtAuthGuard, RolesGuard],
+})
+export class PlatformModule {}
