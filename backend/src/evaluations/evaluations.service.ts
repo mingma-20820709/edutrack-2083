@@ -9,7 +9,7 @@ import { Model, Types } from 'mongoose';
 import { ACADEMIC_STAFF_ROLES, UserRole } from '../users/schemas/user.schema.js';
 import { Teacher } from '../teachers/schemas/teacher.schema.js';
 import { TeacherAssignment } from '../teacher-assignments/schemas/teacher-assignment.schema.js';
-import { Assignment, AssignmentStatus } from '../assignments/schemas/assignment.schema.js';
+import { Assignment } from '../assignments/schemas/assignment.schema.js';
 import { QuestionType } from '../questions/schemas/question.schema.js';
 import { StudentResponse, ResponseStatus } from '../responses/schemas/response.schema.js';
 import { EvaluateResponseDto } from './dto/evaluate-response.dto.js';
@@ -156,22 +156,30 @@ export class EvaluationsService {
     if (question.questionType === QuestionType.MCQ) {
       const raw = key.correctOptionKeys ?? key.correctOptionKey ?? key.answer ?? key.correctAnswer;
       const expected = Array.isArray(raw)
-        ? raw.map((item) => String(item).trim())
+        ? raw.map((item) => String(item).trim().toLowerCase())
         : typeof raw === 'string'
-          ? [raw.trim()]
+          ? [raw.trim().toLowerCase()]
           : [];
       if (expected.length === 0) return null;
-      const actual = answer.selectedOptionKeys ?? [];
-      const correct = expected.length === actual.length &&
-        [...expected].sort().every((item, index) => item === [...actual].sort()[index]);
+      const actual = (answer.selectedOptionKeys ?? []).map((item) => item.trim().toLowerCase());
+      const sortedExpected = [...expected].sort();
+      const sortedActual = [...actual].sort();
+      const correct = sortedExpected.length === sortedActual.length &&
+        sortedExpected.every((item, index) => item === sortedActual[index]);
       return correct ? question.marks : -(question.negativeMarks ?? 0);
     }
 
     if (question.questionType === QuestionType.TRUE_FALSE) {
       const raw = key.value ?? key.answer ?? key.correctAnswer;
       if (raw === undefined || raw === null) return null;
-      const expected = String(raw).trim().toLowerCase();
-      const actual = answer.answerText?.trim().toLowerCase();
+      const normalize = (value: unknown) => {
+        const normalized = String(value).trim().toLowerCase();
+        if (['true', 'सही'].includes(normalized)) return 'true';
+        if (['false', 'गलत'].includes(normalized)) return 'false';
+        return normalized;
+      };
+      const expected = normalize(raw);
+      const actual = answer.answerText ? normalize(answer.answerText) : '';
       if (!actual) return null;
       return actual === expected ? question.marks : -(question.negativeMarks ?? 0);
     }
