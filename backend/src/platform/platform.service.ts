@@ -138,6 +138,13 @@ export class PlatformService {
     const previousStatus = school.isActive;
     school.isActive = isActive;
     await school.save();
+    if (!isActive) {
+      // Force a fresh login after a suspended school is later reactivated.
+      await this.userModel.collection.updateMany(
+        { schoolId: school._id },
+        { $unset: { refreshTokenHash: 1 } },
+      );
+    }
     await this.auditLogModel.create({
       actorId: new Types.ObjectId(actorId),
       targetSchoolId: school._id,
