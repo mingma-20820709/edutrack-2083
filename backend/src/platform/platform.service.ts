@@ -1,5 +1,5 @@
 import {
-  BadRequestException, ConflictException, Injectable, NotFoundException,
+  BadRequestException, ConflictException, ForbiddenException, Injectable, NotFoundException,
 } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { ConfigService } from '@nestjs/config';
@@ -155,6 +155,9 @@ export class PlatformService {
     }
     const school = await this.schoolModel.findOne({ _id: schoolId, isActive: true }).lean().exec();
     if (!school) throw new NotFoundException('Active school not found');
+    if (!school.administratorId || school.administratorId.toString() !== userId) {
+      throw new ForbiddenException('Only the registered primary school administrator can submit credential requests');
+    }
     return withSchoolId(schoolId, async () => {
       const user = await this.userModel.findById(userId).exec();
       if (!user || user.role !== UserRole.ADMIN || !user.isActive) {
@@ -236,6 +239,10 @@ export class PlatformService {
       return { message: 'Credential request rejected', requestId };
     }
 
+    const schoolRecord = await this.schoolModel.findById(request.schoolId).lean().exec();
+    if (!schoolRecord || !schoolRecord.administratorId || schoolRecord.administratorId.toString() !== request.requestedBy.toString()) {
+      throw new ConflictException('The request is no longer associated with the registered school administrator');
+    }
     const result = await withSchoolId(request.schoolId.toString(), async () => {
       const user = await this.userModel.findById(request.requestedBy).exec();
       if (!user || user.role !== UserRole.ADMIN || !user.isActive) {
