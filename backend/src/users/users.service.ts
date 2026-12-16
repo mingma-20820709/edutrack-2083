@@ -528,6 +528,10 @@ export class UsersService {
       throw new NotFoundException('User not found');
     }
 
+    if (user.role === UserRole.PLATFORM_ADMIN) {
+      throw new ForbiddenException('Platform administrator accounts cannot be activated or deactivated by school administrators');
+    }
+
     if (!isActive && user.role === UserRole.ADMIN && user.isActive) {
       await this.ensureNotLastActiveAdmin(user);
     }
