@@ -167,6 +167,9 @@ export class Question {
   @Prop({ type: [Object], default: [] })
   revisions: QuestionRevision[];
 
+  @Prop({ trim: true, maxlength: 80 })
+  seedSource?: string;
+
   @Prop({ required: true, type: Types.ObjectId, ref: 'User' })
   createdBy: Types.ObjectId;
 }
