@@ -318,7 +318,9 @@ export class QuizService {
 
   async findSharedQuestions(query: QueryQuestionsDto, role: UserRole) {
     const isPlatformAdmin = role === UserRole.PLATFORM_ADMIN;
-    const filter: Record<string, unknown> = { status: isPlatformAdmin ? (query.approvalStatus ?? 'pending') : 'approved' };
+    const filter: Record<string, unknown> = {
+      status: isPlatformAdmin ? (query.approvalStatus ?? 'pending') : 'approved',
+    };
     if (query.subject) filter.subject = query.subject;
     if (query.classLevel) filter.classLevel = query.classLevel;
     if (query.topic) filter.topic = query.topic;
@@ -326,7 +328,7 @@ export class QuizService {
     if (query.difficulty) filter.difficulty = query.difficulty;
     if (query.language) filter.language = query.language;
     if (query.search?.trim()) {
-      const escaped = query.search.trim().replace(/[.*+?^${}()|[\\]\\]/g, '\\  async remove(id: string, schoolId: string) {');
+      const escaped = query.search.trim().replace(/[.*+?^\${}()|[\]\\]/g, '\\$&');
       filter.$or = [
         { text: { $regex: escaped, $options: 'i' } },
         { subject: { $regex: escaped, $options: 'i' } },
