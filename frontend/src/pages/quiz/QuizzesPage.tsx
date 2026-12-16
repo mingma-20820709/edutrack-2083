@@ -980,6 +980,7 @@ export function QuizzesPage() {
               <Select
                 label="Participation mode"
                 required
+                disabled={Boolean(eventId)}
                 value={participationMode}
                 onChange={(v) => v && setParticipationMode(v as QuizParticipationMode)}
                 data={[
