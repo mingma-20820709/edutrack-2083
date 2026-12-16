@@ -30,6 +30,7 @@ import { PeriodSettingsPage } from './pages/PeriodSettingsPage';
 import { AttendancePage } from './pages/AttendancePage';
 import { MonthlyAttendancePage } from './pages/MonthlyAttendancePage';
 import { QuestionBankPage } from './pages/quiz/QuestionBankPage';
+import { GkBankPage } from './pages/quiz/GkBankPage';
 import { QuizzesPage } from './pages/quiz/QuizzesPage';
 import { LiveQuizPage } from './pages/quiz/LiveQuizPage';
 import { QuizResultsPage } from './pages/quiz/QuizResultsPage';
@@ -53,6 +54,8 @@ const quizStaffRoles: UserRole[] = [
   'dance_coach',
   'sports_coach',
   'house_coordinator',
+  'quiz_coordinator',
+  'quiz_organizer',
 ];
 
 const allQuizParticipantRoles: UserRole[] = [...quizStaffRoles, 'student', 'parent'];
@@ -100,6 +103,9 @@ function AppRoutes() {
           </Route>
           <Route element={<ProtectedRoute roles={['admin', 'academic_coordinator', 'academic_head', 'principal', 'exam_coordinator', 'teacher', 'eca_coordinator', 'quiz_club_coach']} />}>
             <Route path="/quiz/questions" element={<QuestionBankPage />} />
+          </Route>
+          <Route element={<ProtectedRoute roles={['admin', 'academic_coordinator', 'academic_head', 'principal', 'exam_coordinator', 'teacher', 'eca_coordinator', 'quiz_club_coach', 'quiz_coordinator', 'quiz_organizer']} />}>
+            <Route path="/gk-bank" element={<GkBankPage />} />
           </Route>
           <Route element={<ProtectedRoute roles={allQuizParticipantRoles} />}>
             <Route path="/quiz" element={<QuizDashboardPage />} />
