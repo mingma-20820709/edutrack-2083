@@ -74,6 +74,10 @@ type EventItem = {
   rounds?: Array<{ name: string; format?: string; questionFormat?: string; answerMode?: string; questionCategoryMode?: string; questionCategories?: string[]; questionTopics?: string[]; questionCount?: number; timeLimitSeconds?: number }>;
 };
 type StaffUser = { _id: string; displayName?: string; username?: string; role: string };
+type IndependentGkQuestion = {
+  _id: string; text: string; textNepali?: string; type: string; difficulty: string;
+  categoryId?: { name?: string } | string; status: string;
+};
 
 const programmeLabels: Record<QuizProgrammeType, string> = {
   subject_classroom: 'Subject-wise classroom quiz',
@@ -129,6 +133,7 @@ export function QuizzesPage() {
   const [houses, setHouses] = useState<House[]>([]);
   const [events, setEvents] = useState<EventItem[]>([]);
   const [bankQuestions, setBankQuestions] = useState<Question[]>([]);
+  const [gkQuestions, setGkQuestions] = useState<IndependentGkQuestion[]>([]);
   const [students, setStudents] = useState<Student[]>([]);
   const [teacherSlots, setTeacherSlots] = useState<TeacherSlot[]>([]);
   const [teacherAcademicYearName, setTeacherAcademicYearName] = useState('');
@@ -142,6 +147,7 @@ export function QuizzesPage() {
   );
   const [participationMode, setParticipationMode] = useState<QuizParticipationMode>('individual');
   const [quizPurpose, setQuizPurpose] = useState<'subject' | 'gk_growth'>('subject');
+  const [questionSource, setQuestionSource] = useState<'academic_bank' | 'independent_gk'>('academic_bank');
   const [selectedStudentIds, setSelectedStudentIds] = useState<string[]>([]);
   const [addQuestionsNow, setAddQuestionsNow] = useState(false);
   const [subject, setSubject] = useState('');
@@ -194,11 +200,12 @@ export function QuizzesPage() {
   const loadModalRefs = async () => {
     if (!isStaff) return;
     try {
-      const [classesRes, housesRes, eventsRes, questionsRes, studentsRes] = await Promise.all([
+      const [classesRes, housesRes, eventsRes, questionsRes, gkQuestionsRes, studentsRes] = await Promise.all([
         api.get<{ data: SchoolClass[] }>('/classes', { params: { page: 1, limit: 100, isActive: true } }).catch(() => ({ data: { data: [] } })),
         api.get<House[]>('/houses').catch(() => ({ data: [] })),
         api.get<EventItem[]>('/events').catch(() => ({ data: [] })),
         api.get<PaginatedResponse<Question>>('/quiz/questions', { params: { page: 1, limit: 100 } }).catch(() => ({ data: { data: [] } })),
+        api.get<{ data: IndependentGkQuestion[] }>('/gk/questions', { params: { page: 1, limit: 100, status: 'approved' } }).catch(() => ({ data: { data: [] } })),
         api.get<PaginatedResponse<Student>>('/students', { params: { page: 1, limit: 100, status: 'active' } }).catch(() => ({
           data: {
             data: [],
@@ -214,6 +221,7 @@ export function QuizzesPage() {
         if (linkedEvent?.participationMode) setParticipationMode(linkedEvent.participationMode as QuizParticipationMode);
       }
       setBankQuestions(questionsRes.data.data);
+      setGkQuestions(gkQuestionsRes.data.data);
       const remainingStudentPages = studentsRes.data.pagination.totalPages > 1
         ? await Promise.all(Array.from(
             { length: studentsRes.data.pagination.totalPages - 1 },
@@ -312,6 +320,7 @@ export function QuizzesPage() {
     setProgrammeType(initialEventId ? 'competition_event' : user?.role === 'teacher' ? 'subject_classroom' : 'class_house');
     setParticipationMode('individual');
     setQuizPurpose('subject');
+    setQuestionSource('academic_bank');
     setSelectedStudentIds([]);
     setAddQuestionsNow(false);
     setSubject('');
@@ -355,6 +364,7 @@ export function QuizzesPage() {
         description: description.trim() || undefined,
         programmeType,
         purpose: programmeType === 'subject_classroom' ? quizPurpose : 'subject',
+        questionSource,
         participationMode,
         studentIds: selectedStudentIds.length ? selectedStudentIds : undefined,
         subject: (slot?.subjectName || subject).trim() || undefined,
@@ -377,15 +387,19 @@ export function QuizzesPage() {
       if (addQuestionsNow && pickMode === 'manual') {
         payload.questions = selectedQuestionIds.map((qId) => ({ questionId: qId }));
       } else if (addQuestionsNow && pickMode === 'auto') {
-        payload.autoPick = {
-          subject: quizPurpose === 'gk_growth' ? undefined : ((slot?.subjectName || subject).trim() || undefined),
-          classLevel: autoClassLevel.trim() || undefined,
-          difficulty: autoDifficulty,
-          category: quizPurpose === 'gk_growth' ? 'general_knowledge' : undefined,
-          count: autoCount,
-          includeEventSpecific: Boolean(eventId),
-          eventId: eventId || undefined,
-        };
+        if (questionSource === 'independent_gk') {
+          payload.autoPickGk = { count: autoCount, difficulty: autoDifficulty };
+        } else {
+          payload.autoPick = {
+            subject: quizPurpose === 'gk_growth' ? undefined : ((slot?.subjectName || subject).trim() || undefined),
+            classLevel: autoClassLevel.trim() || undefined,
+            difficulty: autoDifficulty,
+            category: quizPurpose === 'gk_growth' ? 'general_knowledge' : undefined,
+            count: autoCount,
+            includeEventSpecific: Boolean(eventId),
+            eventId: eventId || undefined,
+          };
+        }
       }
 
       await api.post('/quiz/quizzes', payload);
@@ -1001,7 +1015,7 @@ export function QuizzesPage() {
                 <Select
                   label="Quiz purpose"
                   value={quizPurpose}
-                  onChange={(value) => value && setQuizPurpose(value as 'subject' | 'gk_growth')}
+                  onChange={(value) => { if (value) { setQuizPurpose(value as 'subject' | 'gk_growth'); if (value === 'gk_growth') setQuestionSource('independent_gk'); } }}
                   data={[
                     { value: 'subject', label: 'Subject quiz' },
                     { value: 'gk_growth', label: 'GK Growth practice' },
@@ -1214,7 +1228,18 @@ export function QuizzesPage() {
           {addQuestionsNow && (
           <Card withBorder radius="md" padding="sm" mt="xs">
             <Group justify="space-between" mb="xs">
-              <Text fw={700} size="sm">Select questions from Question Bank</Text>
+              <Stack gap={4}>
+                <Text fw={700} size="sm">Select quiz question source</Text>
+                <SegmentedControl
+                  size="xs"
+                  value={questionSource}
+                  onChange={(value) => { setQuestionSource(value as 'academic_bank' | 'independent_gk'); setSelectedQuestionIds([]); }}
+                  data={[
+                    { value: 'academic_bank', label: 'Academic / existing bank' },
+                    { value: 'independent_gk', label: 'Independent GK bank' },
+                  ]}
+                />
+              </Stack>
               <SegmentedControl
                 size="xs"
                 value={pickMode}
@@ -1228,10 +1253,10 @@ export function QuizzesPage() {
 
             {pickMode === 'manual' ? (
               <Stack gap="xs" mah={220} style={{ overflowY: 'auto' }}>
-                {filteredBankQuestions.length === 0 ? (
-                  <Text size="xs" c="dimmed">No matching questions found in the Question Bank. Add questions first or switch to Auto-pick.</Text>
-                ) : (
-                  filteredBankQuestions.map((q) => (
+                {questionSource === 'independent_gk' ? (
+                  gkQuestions.length === 0 ? (
+                    <Text size="xs" c="dimmed">No approved Independent GK questions are available. Add and approve questions in the Independent GK Bank first.</Text>
+                  ) : gkQuestions.map((q) => (
                     <Checkbox
                       key={q._id}
                       checked={selectedQuestionIds.includes(q._id)}
@@ -1239,21 +1264,27 @@ export function QuizzesPage() {
                         const checked = e.currentTarget.checked;
                         setSelectedQuestionIds((prev) => (checked ? [...prev, q._id] : prev.filter((id) => id !== q._id)));
                       }}
-                      label={
-                        <Group gap="xs">
-                          <Text size="xs" fw={500}>{q.text}</Text>
-                          <Badge size="xs" variant="light">{q.subject}</Badge>
-                          <Badge size="xs" color={q.isApproved ? 'teal' : 'yellow'}>{q.isApproved ? 'Approved' : 'Pending'}</Badge>
-                        </Group>
-                      }
+                      label={<Group gap="xs"><Text size="xs" fw={500}>{q.text}</Text>{q.textNepali && <Text size="xs" c="dimmed">{q.textNepali}</Text>}<Badge size="xs" variant="light">{q.difficulty}</Badge><Badge size="xs" color="teal">Approved</Badge></Group>}
                     />
                   ))
-                )}
+                ) : filteredBankQuestions.length === 0 ? (
+                  <Text size="xs" c="dimmed">No matching questions found in the Academic / existing Question Bank. Add questions first or switch to Auto-pick.</Text>
+                ) : filteredBankQuestions.map((q) => (
+                  <Checkbox
+                    key={q._id}
+                    checked={selectedQuestionIds.includes(q._id)}
+                    onChange={(e) => {
+                      const checked = e.currentTarget.checked;
+                      setSelectedQuestionIds((prev) => (checked ? [...prev, q._id] : prev.filter((id) => id !== q._id)));
+                    }}
+                    label={<Group gap="xs"><Text size="xs" fw={500}>{q.text}</Text><Badge size="xs" variant="light">{q.subject}</Badge><Badge size="xs" color={q.isApproved ? 'teal' : 'yellow'}>{q.isApproved ? 'Approved' : 'Pending'}</Badge></Group>}
+                  />
+                ))}
               </Stack>
             ) : (
               <SimpleGrid cols={3}>
                 <NumberInput label="Question count" min={1} max={100} value={autoCount} onChange={(v) => setAutoCount(Number(v) || 10)} />
-                <TextInput label="Class level (optional)" placeholder="e.g. 7" value={autoClassLevel} onChange={(e) => setAutoClassLevel(e.currentTarget.value)} />
+                {questionSource === 'academic_bank' && <TextInput label="Class level (optional)" placeholder="e.g. 7" value={autoClassLevel} onChange={(e) => setAutoClassLevel(e.currentTarget.value)} />}
                 <Select
                   label="Difficulty"
                   value={autoDifficulty}
