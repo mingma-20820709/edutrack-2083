@@ -33,6 +33,7 @@ export class GkService {
         { $setOnInsert: { schoolId: school, name: item.name, slug: item.slug, isSystem: true, isActive: true, sortOrder: i } },
         { upsert: true, new: true, setDefaultsOnInsert: true },
       );
+      if (!parent) throw new BadRequestException('Could not initialize GK category');
       for (let j = 0; j < item.children.length; j++) {
         const name = item.children[j];
         const slug = `${item.slug}-${name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
