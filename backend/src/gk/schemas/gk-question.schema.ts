@@ -25,8 +25,13 @@ export class GkQuestionOption {
 
 @Schema({ timestamps: true, collection: 'gk_questions' })
 export class GkQuestion {
-  @Prop({ required: true, type: Types.ObjectId, ref: 'School' })
-  schoolId: Types.ObjectId;
+  // Global GK records have no schoolId. The optional field only permits legacy
+  // school-owned records to remain readable during the migration period.
+  @Prop({ type: Types.ObjectId, ref: 'School', required: false })
+  schoolId?: Types.ObjectId;
+
+  @Prop({ type: String, enum: ['global'], default: 'global', required: true })
+  scope: 'global';
 
   @Prop({ required: true, trim: true, maxlength: 1500 })
   text: string;
@@ -79,7 +84,7 @@ export class GkQuestion {
   @Prop({ type: String, enum: ['image', 'audio'] })
   mediaType?: 'image' | 'audio';
 
-  @Prop({ type: String, enum: GK_QUESTION_STATUSES, default: 'pending' })
+  @Prop({ type: String, enum: GK_QUESTION_STATUSES, default: 'approved' })
   status: GkQuestionStatus;
 
   @Prop({ trim: true, maxlength: 80 })
@@ -97,6 +102,6 @@ export class GkQuestion {
 
 export const GkQuestionSchema = SchemaFactory.createForClass(GkQuestion);
 skipSchoolTenant(GkQuestionSchema);
-GkQuestionSchema.index({ schoolId: 1, categoryId: 1, subcategoryId: 1, difficulty: 1, status: 1 });
-GkQuestionSchema.index({ schoolId: 1, status: 1, createdAt: -1 });
-GkQuestionSchema.index({ schoolId: 1, text: 'text', textNepali: 'text' });
+GkQuestionSchema.index({ scope: 1, categoryId: 1, subcategoryId: 1, difficulty: 1, status: 1 });
+GkQuestionSchema.index({ scope: 1, status: 1, createdAt: -1 });
+GkQuestionSchema.index({ scope: 1, text: 'text', textNepali: 'text' });
