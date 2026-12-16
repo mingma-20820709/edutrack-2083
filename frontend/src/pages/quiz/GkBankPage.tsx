@@ -1,0 +1,248 @@
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import {
+  Badge, Button, Card, Checkbox, Group, Modal, NumberInput, Pagination,
+  Select, SimpleGrid, Stack, Table, Text, TextInput, Textarea, Title,
+} from '@mantine/core';
+import { IconPlus, IconSearch, IconTrash, IconEdit, IconBook } from '@tabler/icons-react';
+import { notifications } from '@mantine/notifications';
+import api from '../../lib/api';
+
+type GkCategory = { _id: string; name: string; nameNepali?: string; slug: string; parentId?: string | null };
+type GkOption = { text: string; textNepali?: string; isCorrect: boolean };
+type GkQuestion = {
+  _id: string; text: string; textNepali?: string; type: string; options: GkOption[];
+  correctAnswer: string; correctAnswerNepali?: string; explanation?: string;
+  categoryId: GkCategory | string; subcategoryId?: GkCategory | string;
+  difficulty: 'easy' | 'medium' | 'hard'; language: 'english' | 'nepali' | 'bilingual';
+  status: 'draft' | 'pending' | 'approved' | 'rejected'; createdBy?: { _id: string; displayName?: string; username?: string };
+};
+type PageResponse<T> = { data: T[]; pagination: { total: number; page: number; limit: number; totalPages: number } };
+
+const emptyForm = {
+  text: '', textNepali: '', type: 'mcq', correctAnswer: '', correctAnswerNepali: '',
+  explanation: '', explanationNepali: '', categoryId: '', subcategoryId: '',
+  difficulty: 'medium' as 'easy' | 'medium' | 'hard',
+  language: 'bilingual' as 'english' | 'nepali' | 'bilingual',
+  marks: 1, negativeMarks: 0, options: [
+    { text: '', textNepali: '', isCorrect: false },
+    { text: '', textNepali: '', isCorrect: false },
+    { text: '', textNepali: '', isCorrect: false },
+    { text: '', textNepali: '', isCorrect: false },
+  ] as GkOption[],
+};
+
+export function GkBankPage() {
+  const [categories, setCategories] = useState<GkCategory[]>([]);
+  const [questions, setQuestions] = useState<GkQuestion[]>([]);
+  const [page, setPage] = useState(1);
+  const [totalPages, setTotalPages] = useState(1);
+  const [total, setTotal] = useState(0);
+  const [search, setSearch] = useState('');
+  const [categoryFilter, setCategoryFilter] = useState<string | null>(null);
+  const [difficultyFilter, setDifficultyFilter] = useState<string | null>(null);
+  const [loading, setLoading] = useState(false);
+  const [opened, setOpened] = useState(false);
+  const [editingId, setEditingId] = useState<string | null>(null);
+  const [saving, setSaving] = useState(false);
+  const [form, setForm] = useState({ ...emptyForm });
+
+  const parents = useMemo(() => categories.filter((item) => !item.parentId), [categories]);
+  const children = useMemo(() => categories.filter((item) => item.parentId === form.categoryId), [categories, form.categoryId]);
+
+  const loadCategories = useCallback(async () => {
+    try {
+      const { data } = await api.get<GkCategory[]>('/gk/categories');
+      setCategories(data);
+    } catch {
+      notifications.show({ title: 'Could not load GK categories', message: 'Please refresh and try again.', color: 'red' });
+    }
+  }, []);
+
+  const loadQuestions = useCallback(async (nextPage = 1) => {
+    setLoading(true);
+    try {
+      const { data } = await api.get<PageResponse<GkQuestion>>('/gk/questions', {
+        params: { page: nextPage, limit: 15, search: search.trim() || undefined, categoryId: categoryFilter || undefined, difficulty: difficultyFilter || undefined },
+      });
+      setQuestions(data.data);
+      setPage(data.pagination.page);
+      setTotalPages(Math.max(data.pagination.totalPages, 1));
+      setTotal(data.pagination.total);
+    } catch {
+      notifications.show({ title: 'Could not load GK questions', message: 'Please refresh and try again.', color: 'red' });
+    } finally {
+      setLoading(false);
+    }
+  }, [search, categoryFilter, difficultyFilter]);
+
+  useEffect(() => { void loadCategories(); }, [loadCategories]);
+  useEffect(() => { void loadQuestions(1); }, [loadQuestions]);
+
+  const openNew = () => {
+    setEditingId(null);
+    setForm({ ...emptyForm, categoryId: parents[0]?._id || '' });
+    setOpened(true);
+  };
+
+  const openEdit = (question: GkQuestion) => {
+    const categoryId = typeof question.categoryId === 'string' ? question.categoryId : question.categoryId._id;
+    const subcategoryId = question.subcategoryId
+      ? (typeof question.subcategoryId === 'string' ? question.subcategoryId : question.subcategoryId._id)
+      : '';
+    setEditingId(question._id);
+    setForm({
+      ...emptyForm,
+      text: question.text,
+      textNepali: question.textNepali || '',
+      type: question.type,
+      correctAnswer: question.correctAnswer,
+      correctAnswerNepali: question.correctAnswerNepali || '',
+      explanation: question.explanation || '',
+      categoryId,
+      subcategoryId,
+      difficulty: question.difficulty,
+      language: question.language,
+      options: question.options?.length ? question.options.map((option) => ({ ...option })) : emptyForm.options.map((option) => ({ ...option })),
+    });
+    setOpened(true);
+  };
+
+  const save = async () => {
+    if (!form.text.trim() || !form.categoryId || !form.correctAnswer.trim()) {
+      notifications.show({ title: 'Required information missing', message: 'Enter the question, category and correct answer.', color: 'yellow' });
+      return;
+    }
+    const choice = ['mcq', 'multiple_choice', 'true_false'].includes(form.type);
+    const options = choice ? form.options.filter((option) => option.text.trim()) : [];
+    if (choice && (!options.length || !options.some((option) => option.isCorrect))) {
+      notifications.show({ title: 'Check answer options', message: 'Add options and mark at least one correct answer.', color: 'yellow' });
+      return;
+    }
+    setSaving(true);
+    const payload = {
+      ...form,
+      options,
+      subcategoryId: form.subcategoryId || undefined,
+      status: 'draft',
+    };
+    try {
+      if (editingId) await api.patch(`/gk/questions/${editingId}`, payload);
+      else await api.post('/gk/questions', payload);
+      notifications.show({ title: editingId ? 'GK question updated' : 'GK question saved', message: 'The independent GK bank has been updated.', color: 'green' });
+      setOpened(false);
+      setEditingId(null);
+      await loadQuestions(editingId ? page : 1);
+    } catch (error: unknown) {
+      const response = error as { response?: { data?: { message?: string | string[] } } };
+      const message = response.response?.data?.message;
+      notifications.show({ title: 'Could not save GK question', message: Array.isArray(message) ? message.join(', ') : message || 'Please check the form.', color: 'red' });
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const remove = async (question: GkQuestion) => {
+    if (!window.confirm(`Delete this GK question?\n\n${question.text.slice(0, 100)}`)) return;
+    try {
+      await api.delete(`/gk/questions/${question._id}`);
+      notifications.show({ title: 'GK question deleted', message: 'The question was removed.', color: 'green' });
+      await loadQuestions(page);
+    } catch {
+      notifications.show({ title: 'Could not delete question', message: 'You may not have permission to delete this question.', color: 'red' });
+    }
+  };
+
+  const categoryName = (value: GkCategory | string | undefined) => {
+    if (!value) return '—';
+    if (typeof value !== 'string') return value.name;
+    return categories.find((item) => item._id === value)?.name || '—';
+  };
+
+  return (
+    <div className="page quiz-page">
+      <div className="page-heading">
+        <div>
+          <Text c="dimmed" size="sm">Quiz & Event Management</Text>
+          <Title order={2}>Independent GK Bank</Title>
+          <Text c="dimmed" mt={6}>Create and manage standalone General Knowledge questions. Academic questions will remain in the separate Academic Question Bank.</Text>
+        </div>
+        <Button leftSection={<IconPlus size={18} />} onClick={openNew}>Add GK question</Button>
+      </div>
+
+      <SimpleGrid cols={{ base: 1, sm: 3 }} mb="lg">
+        <Card withBorder radius="lg"><Text size="xs" c="dimmed">Independent GK questions</Text><Title order={2}>{total}</Title></Card>
+        <Card withBorder radius="lg"><Text size="xs" c="dimmed">GK categories</Text><Title order={2}>{parents.length}</Title></Card>
+        <Card withBorder radius="lg"><Text size="xs" c="dimmed">Subcategories</Text><Title order={2}>{categories.length - parents.length}</Title></Card>
+      </SimpleGrid>
+
+      <Card withBorder radius="lg" p="lg">
+        <Group justify="space-between" mb="md">
+          <Group><IconBook size={20} /><Text fw={700}>GK question library</Text></Group>
+          <Text size="sm" c="dimmed">{total} questions</Text>
+        </Group>
+        <Group align="end" mb="md" grow>
+          <TextInput label="Search" placeholder="Search English or Nepali question..." leftSection={<IconSearch size={16} />} value={search} onChange={(event) => setSearch(event.currentTarget.value)} onKeyDown={(event) => { if (event.key === 'Enter') void loadQuestions(1); }} />
+          <Select label="Category" placeholder="All categories" clearable value={categoryFilter} onChange={setCategoryFilter} data={parents.map((item) => ({ value: item._id, label: item.name }))} />
+          <Select label="Difficulty" placeholder="All levels" clearable value={difficultyFilter} onChange={setDifficultyFilter} data={['easy', 'medium', 'hard'].map((value) => ({ value, label: value[0].toUpperCase() + value.slice(1) }))} />
+          <Button variant="light" onClick={() => void loadQuestions(1)}>Apply</Button>
+        </Group>
+        <Table.ScrollContainer minWidth={760}>
+          <Table striped highlightOnHover>
+            <Table.Thead><Table.Tr><Table.Th>Question</Table.Th><Table.Th>Category</Table.Th><Table.Th>Difficulty</Table.Th><Table.Th>Language</Table.Th><Table.Th>Status</Table.Th><Table.Th>Actions</Table.Th></Table.Tr></Table.Thead>
+            <Table.Tbody>
+              {questions.map((question) => (
+                <Table.Tr key={question._id}>
+                  <Table.Td><Text fw={600} lineClamp={2}>{question.text}</Text>{question.textNepali && <Text size="xs" c="dimmed" lineClamp={1}>{question.textNepali}</Text>}</Table.Td>
+                  <Table.Td><Text size="sm">{categoryName(question.categoryId)}{question.subcategoryId ? ` / ${categoryName(question.subcategoryId)}` : ''}</Text></Table.Td>
+                  <Table.Td><Badge variant="light" color={question.difficulty === 'hard' ? 'red' : question.difficulty === 'easy' ? 'teal' : 'blue'}>{question.difficulty}</Badge></Table.Td>
+                  <Table.Td>{question.language}</Table.Td>
+                  <Table.Td><Badge color={question.status === 'approved' ? 'green' : question.status === 'rejected' ? 'red' : 'yellow'}>{question.status}</Badge></Table.Td>
+                  <Table.Td><Group gap={6} wrap="nowrap"><Button size="xs" variant="subtle" leftSection={<IconEdit size={14} />} onClick={() => openEdit(question)}>Edit</Button><Button size="xs" color="red" variant="subtle" leftSection={<IconTrash size={14} />} onClick={() => void remove(question)}>Delete</Button></Group></Table.Td>
+                </Table.Tr>
+              ))}
+              {!questions.length && <Table.Tr><Table.Td colSpan={6}><Text ta="center" c="dimmed" py="lg">{loading ? 'Loading questions…' : 'No independent GK questions found.'}</Text></Table.Td></Table.Tr>}
+            </Table.Tbody>
+          </Table>
+        </Table.ScrollContainer>
+        {totalPages > 1 && <Group justify="center" mt="md"><Pagination value={page} onChange={(value) => void loadQuestions(value)} total={totalPages} /></Group>}
+      </Card>
+
+      <Modal opened={opened} onClose={() => setOpened(false)} title={editingId ? 'Edit GK question' : 'Add independent GK question'} size="xl">
+        <Stack>
+          <Text size="sm" c="dimmed">This question is owned by the Independent GK Bank. Academic Question Bank questions will be selectable later without copying them.</Text>
+          <Textarea label="Question (English)" required minRows={2} value={form.text} onChange={(event) => setForm((old) => ({ ...old, text: event.currentTarget.value }))} />
+          <Textarea label="Question (Nepali)" minRows={2} value={form.textNepali} onChange={(event) => setForm((old) => ({ ...old, textNepali: event.currentTarget.value }))} />
+          <SimpleGrid cols={{ base: 1, sm: 2 }}>
+            <Select label="Category" required value={form.categoryId || null} onChange={(value) => setForm((old) => ({ ...old, categoryId: value || '', subcategoryId: '' }))} data={parents.map((item) => ({ value: item._id, label: item.name }))} />
+            <Select label="Subcategory" clearable value={form.subcategoryId || null} onChange={(value) => setForm((old) => ({ ...old, subcategoryId: value || '' }))} data={children.map((item) => ({ value: item._id, label: item.name }))} />
+            <Select label="Question type" value={form.type} onChange={(value) => setForm((old) => ({ ...old, type: value || 'mcq' }))} data={[{ value: 'mcq', label: 'Single correct MCQ' }, { value: 'multiple_choice', label: 'Multiple correct' }, { value: 'true_false', label: 'True / False' }, { value: 'short_answer', label: 'Direct answer' }, { value: 'image_based', label: 'Image-based' }, { value: 'audio_based', label: 'Audio-based' }]} />
+            <Select label="Difficulty" value={form.difficulty} onChange={(value) => setForm((old) => ({ ...old, difficulty: (value || 'medium') as typeof old.difficulty }))} data={['easy', 'medium', 'hard'].map((value) => ({ value, label: value[0].toUpperCase() + value.slice(1) }))} />
+            <Select label="Language" value={form.language} onChange={(value) => setForm((old) => ({ ...old, language: (value || 'bilingual') as typeof old.language }))} data={[{ value: 'english', label: 'English' }, { value: 'nepali', label: 'Nepali' }, { value: 'bilingual', label: 'Bilingual' }]} />
+            <NumberInput label="Marks" min={0.25} max={100} value={form.marks} onChange={(value) => setForm((old) => ({ ...old, marks: Number(value) || 1 }))} />
+          </SimpleGrid>
+          {['mcq', 'multiple_choice', 'true_false'].includes(form.type) && (
+            <Stack gap="xs">
+              <Text fw={600}>Answer options</Text>
+              {form.options.map((option, index) => (
+                <Card key={index} withBorder p="sm">
+                  <Group align="center" wrap="nowrap">
+                    <Checkbox checked={option.isCorrect} onChange={(event) => setForm((old) => ({ ...old, options: old.options.map((item, i) => ({ ...item, isCorrect: form.type === 'multiple_choice' ? (i === index ? event.currentTarget.checked : item.isCorrect) : i === index ? event.currentTarget.checked : false })) }))} label="Correct" />
+                    <TextInput style={{ flex: 1 }} placeholder={`Option ${index + 1} (English)`} value={option.text} onChange={(event) => setForm((old) => ({ ...old, options: old.options.map((item, i) => i === index ? { ...item, text: event.currentTarget.value } : item) }))} />
+                    <TextInput style={{ flex: 1 }} placeholder="Nepali option" value={option.textNepali || ''} onChange={(event) => setForm((old) => ({ ...old, options: old.options.map((item, i) => i === index ? { ...item, textNepali: event.currentTarget.value } : item) }))} />
+                  </Group>
+                </Card>
+              ))}
+            </Stack>
+          )}
+          <SimpleGrid cols={{ base: 1, sm: 2 }}>
+            <Textarea label="Correct answer (English)" required value={form.correctAnswer} onChange={(event) => setForm((old) => ({ ...old, correctAnswer: event.currentTarget.value }))} />
+            <Textarea label="Correct answer (Nepali)" value={form.correctAnswerNepali} onChange={(event) => setForm((old) => ({ ...old, correctAnswerNepali: event.currentTarget.value }))} />
+            <Textarea label="Explanation (English)" value={form.explanation} onChange={(event) => setForm((old) => ({ ...old, explanation: event.currentTarget.value }))} />
+            <Textarea label="Explanation (Nepali)" value={form.explanationNepali} onChange={(event) => setForm((old) => ({ ...old, explanationNepali: event.currentTarget.value }))} />
+          </SimpleGrid>
+          <Group justify="flex-end"><Button variant="default" onClick={() => setOpened(false)}>Cancel</Button><Button loading={saving} onClick={() => void save()}>{editingId ? 'Save changes' : 'Save GK question'}</Button></Group>
+        </Stack>
+      </Modal>
+    </div>
+  );
+}
