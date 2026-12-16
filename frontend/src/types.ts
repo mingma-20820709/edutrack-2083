@@ -150,12 +150,15 @@ export type QuestionApprovalStatus = 'draft' | 'pending' | 'approved' | 'rejecte
 
 export interface QuestionOption {
   text: string;
+  textNepali?: string;
   isCorrect?: boolean;
 }
 
 export interface QuestionRevision {
   version: number;
   text: string;
+  textNepali?: string;
+  source?: 'academic_bank' | 'independent_gk';
   type: QuestionType;
   options?: QuestionOption[];
   correctAnswer: string;
@@ -249,6 +252,7 @@ export interface Quiz {
   description?: string;
   programmeType: QuizProgrammeType;
   purpose?: QuizPurpose;
+  questionSource?: 'academic_bank' | 'independent_gk';
   participationMode: QuizParticipationMode;
   rotationType?: 'unidirectional' | 'bidirectional';
   roundFormat?: string;
