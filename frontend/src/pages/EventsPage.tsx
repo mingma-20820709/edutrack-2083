@@ -45,7 +45,6 @@ type Participant = {
   recommendedBy?: { displayName?: string; username?: string } | string;
 };
 type HouseChoice = { _id: string; name: string; color: string; coordinatorId?: string | { _id: string } | null };
-type CompetitionGroupChoice = { _id: string; name: string; color?: string; maxMembers: number; eventId?: string | { _id: string } | null; isActive?: boolean };
 type RosterStudent = {
   _id: string;
   firstName: string;
@@ -71,6 +70,7 @@ type Round = {
   answerMode?: string;
   questionCategoryMode?: 'category_based' | 'mixed';
   questionCategories?: string[];
+  questionTopics?: string[];
   teamMechanics?: string[];
   timeLimitSeconds?: number;
   correctPoints?: number;
@@ -123,6 +123,7 @@ type QuizEvent = {
   capacity: number;
   groupCount: number;
   membersPerGroup: number;
+  membersPerHouse?: number;
   applicationsOpen: boolean;
   organizerIds?: Array<StaffUser | string>;
   participants: Participant[];
@@ -130,14 +131,12 @@ type QuizEvent = {
 };
 type EventForm = Pick<
   QuizEvent,
-  'name' | 'description' | 'type' | 'scope' | 'participationMode' | 'subject' | 'classRange' | 'difficulty' | 'questionCount' | 'groupCount' | 'membersPerGroup' | 'capacity' | 'rotationType' | 'competitionCategory' | 'competitionCategories'
+  'name' | 'description' | 'type' | 'scope' | 'participationMode' | 'subject' | 'classRange' | 'difficulty' | 'questionCount' | 'groupCount' | 'membersPerGroup' | 'membersPerHouse' | 'capacity' | 'rotationType' | 'competitionCategory' | 'competitionCategories'
 > & {
   scheduledAt: Date | string | null;
   timetableSlot: TeacherSlot | null;
   organizerIds: string[];
   houseIds: string[];
-  groupIds: string[];
-  configureGroupsLater: boolean;
   classIds: string[];
   subjectIds: string[];
   levelRange: string;
@@ -163,6 +162,7 @@ type RoundForm = {
   questionCount: number;
   questionCategoryMode: 'category_based' | 'mixed';
   questionCategories: string[];
+  questionTopics: string[];
 };
 const blankRound: RoundForm = {
   name: '',
@@ -181,6 +181,7 @@ const blankRound: RoundForm = {
   questionCount: 10,
   questionCategoryMode: 'mixed',
   questionCategories: [],
+  questionTopics: [],
 };
 
 const roundFormatOptions = 'standard_qa,direct_answer,mcq,written,true_false,fill_blank,one_word,matching,multiple_select,odd_one_out,complete_statement,question_chain,buzzer,early_buzzer,rapid_fire,fastest_finger,lightning,knockout_buzzer,head_to_head,sudden_death,continuous_buzzer,pass,bounce_back,steal,team_discussion,captain_only,individual_representative,relay,challenge_answer,team_consensus,picture,map,audio,video,logo,silhouette,zoom_in,picture_connect,quote_completion,video_observation,what_happens_next,spot_difference,emoji_symbol,connect,mystery_person,mystery_place,who_am_i,riddle,pattern,number_puzzle,logical_reasoning,sequence,code_breaking,anagram,word_association,missing_link,category_choice,subject_specialist,general_knowledge,current_affairs,geography,history,science,mathematics,technology,sports,literature_language,culture_heritage,local_knowledge,wager,double_or_nothing,jackpot,mystery_points,auction,power_up,lifeline,risk_reward,closest_answer,ranking,confidence,audience_poll,ask_audience,audience_challenge,team_vs_audience,live_online,qr_code,multiplayer,jeopardy_style,survey_top_answers,millionaire_ladder,treasure_hunt,escape_room,question_grid,progressive_clue,reverse_quiz,peer_question,practical_experiment,debate_defend,memory'
@@ -192,6 +193,20 @@ const answerModeOptions = ['direct', 'direct_answer', 'mcq_selection', 'oral_dir
   .map((value) => ({ value, label: pretty(value) }));
 const teamMechanicOptions = ['pass', 'bounce_back', 'steal', 'challenge', 'wager', 'double_or_nothing', 'lifeline', 'power_up', 'auction', 'confidence']
   .map((value) => ({ value, label: pretty(value) }));
+
+const generalKnowledgeTopics = [
+  'Nepal GK', 'Geography of Nepal', 'History of Nepal', 'Politics and Constitution',
+  'Government and Administration', 'Provinces and Districts', 'Culture and Traditions',
+  'Festivals and Religions', 'Famous Personalities', 'National Symbols', 'Economy of Nepal',
+  'Current Affairs', 'World GK', 'World Geography', 'World History', 'Countries and Capitals',
+  'Continents and Oceans', 'International Organizations', 'World Leaders', 'International Awards',
+  'World Records', 'Science and Technology', 'Physics', 'Chemistry', 'Biology', 'Astronomy',
+  'Computer Science', 'Inventions and Discoveries', 'Modern Technology', 'Environment and Nature',
+  'Climate', 'Wildlife', 'Plants', 'National Parks', 'Conservation', 'Natural Disasters',
+  'Sports GK', 'Football', 'Cricket', 'Volleyball', 'Basketball', 'Olympic Games',
+  'Sports Personalities', 'Literature and Arts', 'Economy and Finance', 'Health and Education',
+  'Miscellaneous GK',
+].map((value) => ({ value, label: value }));
 
 const blank: EventForm = {
   name: '',
@@ -206,15 +221,14 @@ const blank: EventForm = {
   classRange: '4-10',
   difficulty: 'mixed',
   questionCount: 20,
-  capacity: 0,
+  capacity: 30,
   scheduledAt: null,
   groupCount: 4,
   membersPerGroup: 4,
+  membersPerHouse: 4,
   timetableSlot: null,
   organizerIds: [],
   houseIds: [],
-  groupIds: [],
-  configureGroupsLater: false,
   classIds: [],
   subjectIds: [],
   levelRange: '4-10',
@@ -258,7 +272,6 @@ export function EventsPage() {
   const [recommendationHouseId, setRecommendationHouseId] = useState<string | null>(null);
   const [students, setStudents] = useState<RosterStudent[]>([]);
   const [houses, setHouses] = useState<HouseChoice[]>([]);
-  const [competitionGroups, setCompetitionGroups] = useState<CompetitionGroupChoice[]>([]);
   const [studentSearch, setStudentSearch] = useState('');
   const [classes, setClasses] = useState<RosterClass[]>([]);
   const [subjectChoices, setSubjectChoices] = useState<SubjectChoice[]>([]);
@@ -271,14 +284,12 @@ export function EventsPage() {
 
   const load = useCallback(async () => {
     try {
-      const [eventsRes, housesRes, groupsRes] = await Promise.all([
+      const [eventsRes, housesRes] = await Promise.all([
         api.get<QuizEvent[]>('/events'),
         api.get<HouseChoice[]>('/houses').catch(() => ({ data: [] as HouseChoice[] })),
-        api.get<CompetitionGroupChoice[]>('/houses/groups').catch(() => ({ data: [] as CompetitionGroupChoice[] })),
       ]);
       setEvents(eventsRes.data);
       setHouses(housesRes.data);
-      setCompetitionGroups(groupsRes.data.filter((group) => group.isActive !== false && !group.eventId));
     } catch (error) {
       notifications.show({ title: 'Could not load events', message: errorMessage(error), color: 'red' });
     } finally {
@@ -439,7 +450,14 @@ export function EventsPage() {
 
   const addRound = (event: QuizEvent) => {
     setRoundEvent(event);
-    setRoundForm({ ...blankRound, name: `Round ${event.rounds.length + 1}` });
+    const isGkEvent = (event.competitionCategories || []).includes('general_knowledge')
+      || event.competitionCategory === 'general_knowledge';
+    setRoundForm({
+      ...blankRound,
+      name: `Round ${event.rounds.length + 1}`,
+      questionCategoryMode: isGkEvent ? 'category_based' : 'mixed',
+      questionCategories: isGkEvent ? ['general_knowledge'] : [],
+    });
     setRoundOpened(true);
   };
 
@@ -720,7 +738,9 @@ export function EventsPage() {
             const canManageParticipants = canManageEvent || (user?.role === 'house_coordinator' && isHouseEvent);
             const participantPlaces = event.participationMode === 'individual'
               ? (event.capacity > 0 ? String(event.capacity) : 'No fixed limit')
-              : String((event.groupIds?.length || event.groupCount) * event.membersPerGroup);
+              : event.participationMode === 'house'
+                ? String((event.houseIds?.length || 0) * (event.membersPerHouse || event.membersPerGroup))
+                : String(event.groupCount * event.membersPerGroup);
 
             const houseStandings = houses
               .map((house) => {
@@ -757,7 +777,11 @@ export function EventsPage() {
                       </Text>
                     )}
                     <Text c="dimmed" size="sm">
-                      {event.groupCount} groups/houses · up to {event.membersPerGroup} members each · {pretty(event.rotationType || 'unidirectional')} rotation
+                      {event.participationMode === 'individual'
+                        ? `Maximum ${event.capacity || 'unlimited'} individual students`
+                        : event.participationMode === 'group'
+                          ? `${event.groupCount} event groups · up to ${event.membersPerGroup} members per group`
+                          : `${event.houseIds?.length || 0} permanent houses · up to ${event.membersPerHouse || event.membersPerGroup} members per house`} · {pretty(event.rotationType || 'unidirectional')} rotation
                     </Text>
                     {event.description && <Text size="sm" mt="xs">{event.description}</Text>}
                   </Grid.Col>
@@ -1073,8 +1097,6 @@ export function EventsPage() {
                       type,
                       timetableSlot: null,
                       houseIds: type === 'house' ? form.houseIds : [],
-                      groupIds: type === 'group' ? form.groupIds : [],
-                      configureGroupsLater: type === 'group' ? form.configureGroupsLater : false,
                     });
                   }}
                 />
@@ -1105,8 +1127,6 @@ export function EventsPage() {
                     participationMode: participationMode as EventForm['participationMode'],
                     type,
                     houseIds: type === 'house' ? form.houseIds : [],
-                    groupIds: type === 'group' ? form.groupIds : [],
-                    configureGroupsLater: type === 'group' ? form.configureGroupsLater : false,
                   });
                 }}
                 keepMounted={false}
@@ -1119,10 +1139,10 @@ export function EventsPage() {
               </Tabs>
               <Text size="xs" c="dimmed" mt={5}>
                 {form.participationMode === 'individual'
-                  ? 'Each student competes and is ranked individually.'
+                  ? 'Each student competes individually in this quiz.'
                   : form.participationMode === 'group'
-                    ? 'Students are selected and distributed into temporary competition groups.'
-                    : 'Existing permanent school houses compete; new permanent houses cannot be created here.'}
+                    ? 'Selected students are automatically distributed into event-only groups. No reusable Competition Group is needed.'
+                    : 'Existing permanent school houses compete in this quiz; new permanent houses cannot be created here.'}
               </Text>
             </Grid.Col>
             <Grid.Col span={12}>
@@ -1243,24 +1263,27 @@ export function EventsPage() {
             {form.participationMode === 'individual' && (
               <Grid.Col span={4}>
                 <NumberInput
-                  label="Maximum individual participants"
-                  description="0 means no fixed limit."
-                  min={0}
+                  label="Maximum individual students"
+                  description="The event will reject additional student registrations after this limit."
+                  min={1}
                   max={500}
                   value={form.capacity}
-                  onChange={(v) => setForm({ ...form, capacity: Number(v) || 0 })}
+                  onChange={(v) => setForm({ ...form, capacity: Number(v) || 1 })}
                 />
               </Grid.Col>
             )}
-            {form.participationMode !== 'individual' && <Grid.Col span={4}>
-              <NumberInput
-                label={form.participationMode === 'house' ? 'Existing houses to compete' : 'Competition groups'}
-                min={1}
-                max={form.participationMode === 'house' ? 4 : 50}
-                value={form.groupCount}
-                onChange={(v) => setForm({ ...form, groupCount: Number(v) || 4 })}
-              />
-            </Grid.Col>}
+            {form.participationMode === 'group' && (
+              <Grid.Col span={4}>
+                <NumberInput
+                  label="Number of event groups"
+                  description="Temporary groups are formed from selected students."
+                  min={1}
+                  max={50}
+                  value={form.groupCount}
+                  onChange={(v) => setForm({ ...form, groupCount: Number(v) || 1 })}
+                />
+              </Grid.Col>
+            )}
             {form.participationMode === 'house' && (
               <Grid.Col span={12}>
                 <MultiSelect
@@ -1276,42 +1299,36 @@ export function EventsPage() {
               </Grid.Col>
             )}
             {form.participationMode === 'group' && (
-              <>
-                <Grid.Col span={12}>
-                  <Switch
-                    label="Configure groups later"
-                    description="Create the event now and add groups afterward."
-                    checked={form.configureGroupsLater}
-                    onChange={(event) => setForm({ ...form, configureGroupsLater: event.currentTarget.checked, groupIds: [] })}
-                  />
-                </Grid.Col>
-                {!form.configureGroupsLater && (
-                  <Grid.Col span={12}>
-                    <MultiSelect
-                      label="Select existing competition groups"
-                      description="Only unassigned active groups are available. Member limits must fit the event limit."
-                      data={competitionGroups.map((group) => ({ value: group._id, label: group.name + ' · up to ' + group.maxMembers + ' members' }))}
-                      value={form.groupIds}
-                      maxValues={form.groupCount}
-                      onChange={(groupIds) => setForm({ ...form, groupIds })}
-                      searchable
-                      clearable
-                    />
-                  </Grid.Col>
-                )}
-              </>
+              <Grid.Col span={4}>
+                <NumberInput
+                  label="Maximum members per group"
+                  min={1}
+                  max={30}
+                  value={form.membersPerGroup}
+                  onChange={(v) => setForm({ ...form, membersPerGroup: Number(v) || 1 })}
+                />
+              </Grid.Col>
             )}
-            {form.participationMode !== 'individual' && <Grid.Col span={4}>
-              <NumberInput
-                label="Maximum members per team"
-                min={1}
-                max={30}
-                value={form.membersPerGroup}
-                onChange={(v) => setForm({ ...form, membersPerGroup: Number(v) || 4 })}
-              />
-            </Grid.Col>}
+            {form.participationMode === 'house' && (
+              <Grid.Col span={4}>
+                <NumberInput
+                  label="Maximum selected members per house"
+                  description="Applied independently to each participating permanent house."
+                  min={1}
+                  max={30}
+                  value={form.membersPerHouse}
+                  onChange={(v) => setForm({ ...form, membersPerHouse: Number(v) || 1 })}
+                />
+              </Grid.Col>
+            )}
             <Grid.Col span={12}>
-              <Text size="xs" c="dimmed">{form.participationMode === 'individual' ? 'Each selected student competes separately. Set a maximum participant count above; zero means unlimited.' : form.participationMode === 'house' ? 'Use the school’s existing houses. New permanent houses cannot be created from a quiz event.' : 'Choose existing groups or configure new event groups later. Class teachers recommend students; competition coordinators manage selection.'}</Text>
+              <Text size="xs" c="dimmed">
+                {form.participationMode === 'individual'
+                  ? `Up to ${form.capacity} students compete individually.`
+                  : form.participationMode === 'house'
+                    ? 'Only selected permanent school houses compete. The member limit applies separately to each house.'
+                    : `${form.groupCount} event groups will be created from selected students, with up to ${form.membersPerGroup} students in each group.`}
+              </Text>
             </Grid.Col>
             <Grid.Col span={12}>
               <Divider my="xs" />
@@ -1412,11 +1429,22 @@ export function EventsPage() {
             </Grid.Col>
             <Grid.Col span={6}>
               <MultiSelect
-                label="Question categories"
-                description="Optional category filter for this round. Leave empty for all selected categories."
+                label="Question bank categories"
+                description="Choose General Knowledge to use GK questions, or select other bank categories."
                 data={['subject_wise', 'general_knowledge', 'computer_technology', 'sports', 'religion_culture', 'health_environment'].map((value) => ({ value, label: pretty(value) }))}
                 value={roundForm.questionCategories}
                 onChange={(questionCategories) => setRoundForm({ ...roundForm, questionCategories })}
+                searchable
+                clearable
+              />
+            </Grid.Col>
+            <Grid.Col span={12}>
+              <MultiSelect
+                label="General Knowledge topics (optional)"
+                description="Filters the General Knowledge question bank by its topic field. Leave empty to include all GK topics."
+                data={generalKnowledgeTopics}
+                value={roundForm.questionTopics}
+                onChange={(questionTopics) => setRoundForm({ ...roundForm, questionTopics })}
                 searchable
                 clearable
               />
