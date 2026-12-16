@@ -151,6 +151,9 @@ export class QuizzesService {
           status: StudentStatus.ACTIVE,
         }).lean()
       : [];
+    if (linkedEvent?.participationMode === 'individual' && selectedStudents.length === 0) {
+      throw new BadRequestException('Select at least one student for the individual event before creating its quiz');
+    }
     if (linkedEvent?.participationMode === 'individual' && linkedEvent.capacity > 0
       && selectedStudents.length > linkedEvent.capacity) {
       throw new BadRequestException(`The linked individual event allows at most ${linkedEvent.capacity} students`);
