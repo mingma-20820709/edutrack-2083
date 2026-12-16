@@ -104,7 +104,7 @@ async function main() {
       topic: item.topic, difficulty: item.difficulty, language: 'bilingual',
       marks: 1, negativeMarks: 0, timeLimitSeconds: 30,
       visibility: 'school_wide', isApproved: true, approvalStatus: 'approved',
-      createdBy: teacher.userId, createdAt: now, updatedAt: now,
+      createdBy: teacher.userId, seedSource: 'edutrack-question-bank-v1', createdAt: now, updatedAt: now,
     })));
     console.log(`Inserted ${pending.length} bilingual Class 4 Mathematics questions.`);
   }
