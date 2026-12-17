@@ -260,17 +260,18 @@ export class DashboardService {
     };
     const classTeacherSet = new Set(classTeacherIds.map((id) => id.toString()));
     const classRows = classes.map((schoolClass) => {
-      const isClassTeacher = isAcademicStaff || classTeacherSet.has(schoolClass._id.toString());
+      const isClassTeacher = classTeacherSet.has(schoolClass._id.toString());
+      const isFullDay = isAcademicStaff || isClassTeacher;
       const timetable = timetables.find((item) => item.classId.toString() === schoolClass._id.toString());
       const dayEntries = (timetable?.entries ?? [])
         .filter((entry) => entry.dayOfWeek === dayOfWeek)
-        .filter((entry) => isAcademicStaff || isClassTeacher || getRefId(entry.teacherId) === teacherId?.toString())
+        .filter((entry) => isFullDay || getRefId(entry.teacherId) === teacherId?.toString())
         .map((entry) => ({
           ...entry,
           assignments: assignments.filter((assignment) =>
             assignment.classId.toString() === schoolClass._id.toString() &&
             getRefId(assignment.periodId) === getRefId(entry.periodId) &&
-            (isAcademicStaff || isClassTeacher || getRefId(assignment.createdBy) === userId),
+            (isFullDay || getRefId(assignment.createdBy) === userId),
           ),
         }));
       const classAssignments = assignments.filter((assignment) =>
@@ -280,6 +281,7 @@ export class DashboardService {
       return {
         class: schoolClass,
         isClassTeacher,
+        isFullDay,
         periods: dayEntries,
         classwork: classAssignments.filter((item) => item.kind === AssignmentKind.CLASSWORK),
         homework: classAssignments.filter((item) => item.kind === AssignmentKind.HOMEWORK),
