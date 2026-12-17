@@ -41,6 +41,7 @@ describe('NotificationsService', () => {
       category: NotificationCategory.ASSIGNMENT,
       title: 'New homework assigned',
       message: 'A new homework assignment is available.',
+      parentPermission: 'canViewResults',
     });
 
     expect(count).toBe(2);
@@ -48,6 +49,7 @@ describe('NotificationsService', () => {
       studentId: { $in: [studentId] },
       isActive: true,
       canReceiveNotifications: true,
+      canViewResults: true,
     });
     expect(notificationModel.insertMany).toHaveBeenCalledOnce();
   });
