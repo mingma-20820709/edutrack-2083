@@ -206,8 +206,7 @@ export class DashboardService {
         this.classModel.find({ classTeacherId: userObjectId, isActive: true }).select('_id').lean(),
         this.timetableModel.find({
           status: TimetableStatus.PUBLISHED,
-          'entries.dayOfWeek': dayOfWeek,
-          'entries.teacherId': teacher._id,
+          entries: { $elemMatch: { dayOfWeek, teacherId: teacher._id } },
         }).select('classId').lean(),
       ]);
       classTeacherIds = classTeacherClasses.map((item) => item._id);
