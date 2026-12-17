@@ -17,6 +17,7 @@ interface AssignedQuestion {
   marks: number;
   difficulty: string;
 }
+interface PeriodSummary { periodNumber: number; startTime: string; endTime: string; sessionType: string }
 interface StudentAssignment {
   _id: string;
   title: string;
@@ -30,6 +31,9 @@ interface StudentAssignment {
   allowLateSubmission: boolean;
   questions: AssignedQuestion[];
   subjectId?: { name: string; code: string } | string;
+  periodId?: PeriodSummary | string;
+  dayOfWeek?: string;
+  sessionType?: string;
   topicId?: { title: string } | string;
   classId?: { className: string; section: string } | string;
   submission: { status: string; attemptCount: number; lastSubmittedAt?: string | null; isLate: boolean; isEvaluated: boolean };
@@ -176,6 +180,7 @@ export function StudentWorkPage() {
                   <Group gap="xs"><Badge variant="light">{assignment.kind}</Badge><Badge color={statusColor(assignment.submission.isEvaluated ? 'evaluated' : assignment.submission.isLate ? 'late' : assignment.submission.status)}>{assignment.submission.isEvaluated ? 'evaluated' : assignment.submission.isLate ? 'late' : assignment.submission.status.replaceAll('_', ' ')}</Badge></Group>
                   <Title order={4} mt="xs">{assignment.title}</Title>
                   <Text size="sm" c="dimmed">{subject || 'Subject'}{className ? ' · ' + className : ''}</Text>
+                  <Text size="xs" c="dimmed">{typeof assignment.periodId === 'object' && assignment.periodId ? 'Period ' + assignment.periodId.periodNumber + ' · ' + assignment.periodId.startTime + '–' + assignment.periodId.endTime : 'Period not specified'}{assignment.dayOfWeek ? ' · ' + assignment.dayOfWeek : ''}{assignment.sessionType ? ' · ' + assignment.sessionType.replaceAll('_', ' ') : ''}</Text>
                 </div>
                 <Text size="sm" fw={700}>{assignment.questions.reduce((sum, question) => sum + question.marks, 0)} marks</Text>
               </Group>
