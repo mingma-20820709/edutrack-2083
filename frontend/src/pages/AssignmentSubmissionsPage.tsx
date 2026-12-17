@@ -19,6 +19,9 @@ interface AssignmentQuestion {
 }
 interface AssignmentDetails {
   _id: string;
+  periodId?: { periodNumber: number; startTime: string; endTime: string } | string;
+  dayOfWeek?: string;
+  sessionType?: string;
   title: string;
   kind: string;
   totalMarks: number;
@@ -163,6 +166,7 @@ export function AssignmentSubmissionsPage() {
         <Card withBorder radius="lg" mb="lg">
           <Title order={3}>{assignment.title}</Title>
           <Text size="sm" c="dimmed">{assignment.classId?.className} {assignment.classId?.section} · {assignment.subjectId?.name} · {assignment.kind}</Text>
+          <Text size="xs" c="dimmed">{typeof assignment.periodId === 'object' && assignment.periodId ? 'Period ' + assignment.periodId.periodNumber + ' · ' + assignment.periodId.startTime + '–' + assignment.periodId.endTime : 'Period not specified'}{assignment.dayOfWeek ? ' · ' + assignment.dayOfWeek : ''}{assignment.sessionType ? ' · ' + assignment.sessionType.replaceAll('_', ' ') : ''}</Text>
           <Text size="sm" mt="xs">{assignment.questions.length} questions · {assignment.totalMarks} total marks</Text>
         </Card>
       )}
