@@ -561,6 +561,9 @@ export function QuizzesPage() {
 
   const saveQuizQuestions = async () => {
     if (!questionQuiz) return;
+    if ((questionQuiz.attemptCount ?? 0) > 0) {
+      return notifications.show({ title: 'Question list is locked', message: 'Participants have already started or registered attempts. The question list cannot be changed.', color: 'yellow' });
+    }
     if (!questionSelectionIds.length) {
       return notifications.show({ title: 'Select questions', message: 'A quiz needs at least one question before it can start.', color: 'yellow' });
     }
@@ -883,6 +886,7 @@ export function QuizzesPage() {
   const managedQuestionTotalMarks = questionSelectionIds.reduce(
     (total, questionId) => total + (getManagedQuestion(questionId)?.marks ?? 0), 0,
   );
+  const questionEditingLocked = (questionQuiz?.attemptCount ?? 0) > 0;
 
   const participantQuizSlot = (participantQuiz as (Quiz & { timetableSlot?: TeacherSlot }) | null)?.timetableSlot;
   const participantQuizClassId = participantQuiz
@@ -1092,6 +1096,11 @@ export function QuizzesPage() {
       >
         <Stack gap="md">
           <Text size="sm" c="dimmed">{questionQuiz?.title} · select questions from {(questionQuiz as (Quiz & { questionSource?: string }) | null)?.questionSource === 'independent_gk' ? 'Global Independent GK Bank' : (questionQuiz as (Quiz & { questionSource?: string }) | null)?.questionSource === 'shared_academic' ? 'Shared Academic Library' : 'School Academic Question Bank'}</Text>
+          {questionEditingLocked && (
+            <Card withBorder radius="md" padding="sm">
+              <Text size="sm" fw={600} c="orange">Question editing is locked because this quiz already has {questionQuiz?.attemptCount} participant attempt(s). The saved questions remain available for review, but cannot be added, removed, or reordered.</Text>
+            </Card>
+          )}
           <Card withBorder radius="md" padding="sm">
             <Group justify="space-between" mb="xs">
               <Text fw={700} size="sm">Current question order</Text>
@@ -1140,13 +1149,13 @@ export function QuizzesPage() {
                           {snapshot.explanation && <Text size="xs" c="dimmed">Explanation: {snapshot.explanation}</Text>}
                         </Stack>
                         <Stack gap={3}>
-                          <Button size="compact-xs" variant="light" disabled={index === 0} onClick={() => setQuestionSelectionIds((current) => {
+                          <Button size="compact-xs" variant="light" disabled={questionEditingLocked || index === 0} onClick={() => setQuestionSelectionIds((current) => {
                             const next = [...current]; [next[index - 1], next[index]] = [next[index], next[index - 1]]; return next;
                           })} aria-label="Move question up"><IconArrowUp size={13} /></Button>
-                          <Button size="compact-xs" variant="light" disabled={index === questionSelectionIds.length - 1} onClick={() => setQuestionSelectionIds((current) => {
+                          <Button size="compact-xs" variant="light" disabled={questionEditingLocked || index === questionSelectionIds.length - 1} onClick={() => setQuestionSelectionIds((current) => {
                             const next = [...current]; [next[index], next[index + 1]] = [next[index + 1], next[index]]; return next;
                           })} aria-label="Move question down"><IconArrowDown size={13} /></Button>
-                          <Button size="compact-xs" variant="subtle" color="red" onClick={() => setQuestionSelectionIds((current) => current.filter((id) => id !== questionId))}>Remove</Button>
+                          <Button size="compact-xs" variant="subtle" color="red" disabled={questionEditingLocked} onClick={() => setQuestionSelectionIds((current) => current.filter((id) => id !== questionId))}>Remove</Button>
                         </Stack>
                       </Group>
                     </Card>
@@ -1155,15 +1164,15 @@ export function QuizzesPage() {
               </Stack>
             )}
           </Card>
-          <Text size="xs" c="dimmed">Add or remove questions below. Use the arrows above to set their final order before saving.</Text>
-          <TextInput
+          {!questionEditingLocked && <Text size="xs" c="dimmed">Add or remove questions below. Use the arrows above to set their final order before saving.</Text>}
+          {!questionEditingLocked && <TextInput
             size="sm"
             placeholder="Search English, Nepali, subject, topic or category"
             value={managerQuestionSearch}
             onChange={(event) => setManagerQuestionSearch(event.currentTarget.value)}
             rightSection={managerSearching ? <Text size="xs" c="blue">…</Text> : null}
-          />
-          <Stack gap="xs" mah={300} style={{ overflowY: 'auto' }}>
+          />}
+          {!questionEditingLocked && <Stack gap="xs" mah={300} style={{ overflowY: 'auto' }}>
             {(questionQuiz as (Quiz & { questionSource?: string }) | null)?.questionSource === 'independent_gk'
               ? gkQuestions.filter((question) => !managerQuestionSearch.trim() || [question.text, question.textNepali, question.difficulty, typeof question.categoryId === 'object' ? question.categoryId?.name : question.categoryId].some((value) => value?.toLowerCase().includes(managerQuestionSearch.trim().toLowerCase()))).map((question) => (
                 <Checkbox
@@ -1248,8 +1257,8 @@ export function QuizzesPage() {
                   }
                 />
               ))}
-          </Stack>
-          {(() => {
+          </Stack>}
+          {!questionEditingLocked && (() => {
             const source = (questionQuiz as (Quiz & { questionSource?: string }) | null)?.questionSource ?? 'academic_bank';
             const pageKey: QuestionSource = source === 'independent_gk'
               ? 'independent_gk'
@@ -1261,10 +1270,10 @@ export function QuizzesPage() {
               </Button>
             ) : null;
           })()}
-          <Text size="xs" c="dimmed">{questionSelectionIds.length} question(s) selected. Saving replaces the quiz's question list with this selection.</Text>
+          <Text size="xs" c="dimmed">{questionSelectionIds.length} question(s) selected.{questionEditingLocked ? ' This list is read-only to preserve participant attempt history.' : " Saving replaces the quiz's question list with this selection."}</Text>
           <Group justify="flex-end">
-            <Button variant="default" onClick={() => setQuestionQuiz(null)}>Cancel</Button>
-            <Button onClick={() => void saveQuizQuestions()}>Save questions</Button>
+            <Button variant="default" onClick={() => setQuestionQuiz(null)}>Close</Button>
+            {!questionEditingLocked && <Button onClick={() => void saveQuizQuestions()}>Save questions</Button>}
           </Group>
         </Stack>
       </Modal>
