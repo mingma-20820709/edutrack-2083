@@ -43,7 +43,7 @@ export class AuditLogsService {
     if (query.entityType) filter.entityType = query.entityType;
     if (query.action) {
       const escapedAction = query.action.split('').map((character) =>
-        '.*+?^${}()|[]\\\\'.includes(character) ? '\\\\' + character : character,
+        '.*+?^${}()|[]\\'.includes(character) ? '\\' + character : character,
       ).join('');
       filter.action = { $regex: escapedAction, $options: 'i' };
     }
