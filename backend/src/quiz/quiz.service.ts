@@ -314,6 +314,7 @@ export class QuizService {
       language: question.language,
       marks: question.marks ?? 1,
       negativeMarks: question.negativeMarks ?? 0,
+      timeLimitSeconds: question.timeLimitSeconds,
       mediaUrl: question.mediaUrl,
       mediaType: question.mediaType,
       status: 'pending' as const,
