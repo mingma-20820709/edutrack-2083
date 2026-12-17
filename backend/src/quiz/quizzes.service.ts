@@ -459,6 +459,7 @@ export class QuizzesService {
   async update(id: string, dto: UpdateQuizDto, userId: string, role: UserRole, schoolId: string) {
     const quiz = await this.findDoc(id);
     this.assertCanManageQuiz(quiz, userId, role);
+    if (quiz.isArchived) throw new BadRequestException('Restore this archived quiz before editing it');
 
     if (dto.adminException !== undefined && !(ACADEMIC_STAFF_ROLES as readonly UserRole[]).includes(role)) {
       throw new ForbiddenException('Only administrators or academic coordinators can change exception status');
@@ -580,6 +581,7 @@ export class QuizzesService {
 
   async approve(id: string, dto: ApproveQuizDto, userId: string) {
     const quiz = await this.findDoc(id);
+    if (quiz.isArchived) throw new BadRequestException('Restore this archived quiz before changing its approval status');
     quiz.approvalStatus = dto.approvalStatus;
     if (dto.approvalStatus === 'approved') {
       quiz.approvedBy = new Types.ObjectId(userId);
@@ -977,6 +979,7 @@ export class QuizzesService {
 
   async join(id: string, dto: JoinQuizDto, userId: string, role: UserRole) {
     const quiz = await this.findDoc(id);
+    if (quiz.isArchived) throw new BadRequestException('This quiz is archived and is not open for joining');
     if (quiz.status !== 'live' && quiz.status !== 'scheduled' && !(quiz.status === 'draft' && role !== UserRole.STUDENT)) {
       throw new BadRequestException('This quiz is not open for joining');
     }
