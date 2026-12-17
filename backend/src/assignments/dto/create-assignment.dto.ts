@@ -27,6 +27,17 @@ export class CreateAssignmentDto {
   topicId?: string;
 
   @IsMongoId()
+  periodId: string;
+
+  @IsString()
+  @IsNotEmpty()
+  sessionType: string;
+
+  @IsString()
+  @IsNotEmpty()
+  dayOfWeek: string;
+
+  @IsMongoId()
   academicYearId: string;
 
   @IsArray()
