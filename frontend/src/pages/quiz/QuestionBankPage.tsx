@@ -277,6 +277,7 @@ export function QuestionBankPage() {
         message: 'This approved question has been submitted for platform-owner review.',
         color: 'green',
       });
+      await load(pagination.page);
     } catch (err: unknown) {
       const response = err as { response?: { data?: { message?: string } } };
       notifications.show({
@@ -449,9 +450,25 @@ export function QuestionBankPage() {
                     <Text size="xs">+{question.marks ?? 1} / -{question.negativeMarks ?? 0}</Text>
                   </Table.Td>
                   <Table.Td>
-                    <Badge color={question.isApproved ? 'teal' : 'yellow'} variant="light" size="xs">
-                      {question.isApproved ? 'Approved' : 'Pending'}
-                    </Badge>
+                    <Stack gap={4}>
+                      <Badge color={question.isApproved ? 'teal' : 'yellow'} variant="light" size="xs">
+                        {question.isApproved ? 'Approved' : 'Pending'}
+                      </Badge>
+                      {question.sharingStatus && (
+                        <Badge
+                          color={question.sharingStatus === 'approved' ? 'teal' : question.sharingStatus === 'rejected' ? 'red' : 'blue'}
+                          variant="outline"
+                          size="xs"
+                        >
+                          Shared: {question.sharingStatus}
+                        </Badge>
+                      )}
+                      {question.sharingStatus === 'rejected' && question.sharingReviewNote && (
+                        <Text size="xs" c="red" maw={220} style={{ whiteSpace: 'normal' }}>
+                          Review note: {question.sharingReviewNote}
+                        </Text>
+                      )}
+                    </Stack>
                   </Table.Td>
                   <Table.Td>
                     <Group justify="flex-end" gap="xs">
@@ -472,9 +489,16 @@ export function QuestionBankPage() {
                         <Button
                           variant="light"
                           size="xs"
+                          disabled={question.sharingStatus === 'pending' || question.sharingStatus === 'approved'}
                           onClick={() => void shareQuestion(question)}
                         >
-                          Share
+                          {question.sharingStatus === 'pending'
+                            ? 'Awaiting review'
+                            : question.sharingStatus === 'approved'
+                              ? 'Shared'
+                              : question.sharingStatus === 'rejected'
+                                ? 'Resubmit'
+                                : 'Share'}
                         </Button>
                       )}
                       {canApprove && (
