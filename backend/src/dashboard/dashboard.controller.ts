@@ -1,0 +1,31 @@
+import { Controller, Get, UseGuards } from '@nestjs/common';
+import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
+import { CurrentUser } from '../auth/decorators/current-user.decorator.js';
+import { Roles } from '../auth/decorators/roles.decorator.js';
+import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard.js';
+import { RolesGuard } from '../auth/guards/roles.guard.js';
+import { ACADEMIC_STAFF_ROLES, TEACHING_STAFF_ROLES, UserRole } from '../users/schemas/user.schema.js';
+import { DashboardService } from './dashboard.service.js';
+
+@ApiTags('Dashboard')
+@ApiBearerAuth()
+@Controller('dashboard')
+@UseGuards(JwtAuthGuard, RolesGuard)
+export class DashboardController {
+  constructor(private readonly dashboardService: DashboardService) {}
+
+  @Get('admin')
+  @Roles(...ACADEMIC_STAFF_ROLES, UserRole.MANAGER)
+  getAdminDashboard(@CurrentUser('role') role: UserRole) {
+    return this.dashboardService.getAdminDashboard(role);
+  }
+
+  @Get('teacher')
+  @Roles(...TEACHING_STAFF_ROLES)
+  getTeacherDashboard(
+    @CurrentUser('userId') userId: string,
+    @CurrentUser('role') role: UserRole,
+  ) {
+    return this.dashboardService.getTeacherDashboard(userId, role);
+  }
+}
