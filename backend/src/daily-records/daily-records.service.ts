@@ -413,7 +413,7 @@ export class DailyRecordsService {
     const awardedMarks = evaluatedItems.reduce((sum, item) => sum + (item.evaluation?.marksAwarded ?? 0), 0);
     return { date: dateKey, student, class: { _id: schoolClass._id, className: schoolClass.className, section: schoolClass.section },
       attendance: attendanceEntry ? { status: attendanceEntry.status, remarks: attendanceEntry.remarks } : null, classwork, homework,
-      learningSkills: basicSkills, handwriting, weaknesses, disciplineObservations: [...(note?.disciplineObservations ?? []), ...disciplineObservations], teacherRemarks: note?.teacherRemarks,
+      learningSkills: basicSkills, handwriting, weaknesses, disciplineObservations, teacherRemarks: note?.teacherRemarks,
       summary: { assignments: assignments.length, submitted: allWork.filter((item) => ['evaluated', 'awaiting_evaluation'].includes(item.status)).length,
         evaluated: evaluatedItems.length, awaitingEvaluation: allWork.filter((item) => item.status === 'awaiting_evaluation').length,
         missingHomework: homework.filter((item) => item.status === 'missing').length, lateSubmissions: allWork.filter((item) => item.isLate).length,
@@ -430,15 +430,6 @@ export class DailyRecordsService {
     const setFields: Record<string, unknown> = { updatedBy: actorId };
     if (dto.teacherRemarks !== undefined) {
       setFields.teacherRemarks = dto.teacherRemarks.trim() || undefined;
-    }
-    if (dto.disciplineObservations !== undefined) {
-      setFields.disciplineObservations = dto.disciplineObservations.map((item) => ({
-        category: item.category.trim(),
-        observation: item.observation.trim(),
-        positive: item.positive ?? false,
-        recordedBy: actorId,
-        observedAt: new Date(),
-      }));
     }
     await this.dailyNoteModel.findOneAndUpdate(
       { studentId, classId: schoolClass._id, dateKey: dto.date },
