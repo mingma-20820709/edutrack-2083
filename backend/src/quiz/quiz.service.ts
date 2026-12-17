@@ -344,6 +344,8 @@ export class QuizService {
       const escaped = query.search.trim().replace(/[.*+?^\${}()|[\]\\]/g, '\\$&');
       filter.$or = [
         { text: { $regex: escaped, $options: 'i' } },
+        { textNepali: { $regex: escaped, $options: 'i' } },
+        { category: { $regex: escaped, $options: 'i' } },
         { subject: { $regex: escaped, $options: 'i' } },
         { topic: { $regex: escaped, $options: 'i' } },
       ];
@@ -355,7 +357,8 @@ export class QuizService {
       this.sharedQuestionModel.find(filter)
         .select(isPlatformAdmin ? '' : '-sourceSchoolId -sourceQuestionId -reviewedBy -reviewNote')
         .sort({ createdAt: -1, _id: -1 }).skip(skip).limit(limit)
-        .populate('submittedBy', 'displayName username').lean(),
+        .populate('submittedBy', 'displayName username')
+        .populate('sourceSchoolId', 'name code').lean(),
       this.sharedQuestionModel.countDocuments(filter),
     ]);
     return {
