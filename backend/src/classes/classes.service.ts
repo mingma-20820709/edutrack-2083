@@ -7,7 +7,6 @@ import {
 import { InjectModel } from '@nestjs/mongoose';
 import { Model, Types, type QueryFilter } from 'mongoose';
 import { SchoolClass } from './schemas/class.schema.js';
-import { User } from '../users/schemas/user.schema.js';
 import { CreateClassDto } from './dto/create-class.dto.js';
 import { UpdateClassDto } from './dto/update-class.dto.js';
 import { QueryClassesDto } from './dto/query-classes.dto.js';
@@ -17,19 +16,9 @@ export class ClassesService {
   constructor(
     @InjectModel(SchoolClass.name)
     private readonly classModel: Model<SchoolClass>,
-    @InjectModel(User.name)
-    private readonly userModel: Model<User>,
   ) {}
 
   async create(dto: CreateClassDto) {
-    if (dto.classTeacherId) {
-      const teacher = await this.userModel.findOne({
-        _id: dto.classTeacherId,
-        role: 'teacher',
-        isActive: true,
-      }).select('_id').lean();
-      if (!teacher) throw new NotFoundException('Active teacher account not found');
-    }
     try {
       return await this.classModel.create({
         ...dto,
