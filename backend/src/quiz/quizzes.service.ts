@@ -116,7 +116,8 @@ export class QuizzesService {
           ...(categoryFilter.length ? { categories: categoryFilter, category: undefined } : {}),
           ...(inheritedTopics.length ? { topics: inheritedTopics } : {}),
           ...(questionTypeFilter.length ? { types: questionTypeFilter } : {}),
-          ...(dto.purpose === 'gk_growth' ? { category: 'general_knowledge' as const, categories: undefined } : {}),
+          // GK Growth may draw from any approved academic subject; filters remain user-selected.
+
         }
       : undefined;
     const questionSource = dto.questionSource ?? 'academic_bank';
@@ -1409,11 +1410,6 @@ export class QuizzesService {
         ...(allowedQuestionTopics.length ? { topic: { $in: allowedQuestionTopics } } : {}),
       };
       const eligibilityFilters: Record<string, unknown>[] = [];
-      if (gkOnly) {
-        eligibilityFilters.push({
-          $or: [{ category: 'general_knowledge' }, { subject: /^general knowledge$/i }],
-        });
-      }
       if (allowedTeacherQuestionScope) {
         if (!allowedTeacherQuestionScope.length) {
           throw new ForbiddenException('No active subject/class assignments are available for this teacher');
@@ -1434,7 +1430,7 @@ export class QuizzesService {
         if (!q) {
           throw new NotFoundException(
             gkOnly
-              ? `Question ${cfg.questionId} is not an eligible General Knowledge question in this school bank`
+              ? `Question ${cfg.questionId} is not an eligible approved academic question in this school bank`
               : `Question ${cfg.questionId} not found in school bank`,
           );
         }
