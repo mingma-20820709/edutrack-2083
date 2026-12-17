@@ -10,7 +10,7 @@ describe('HandwritingController', () => {
       controllers: [HandwritingController],
       providers: [{
         provide: HandwritingService,
-        useValue: { create: jest.fn(), findForStudent: jest.fn() },
+        useValue: { create: vi.fn(), findForStudent: vi.fn() },
       }],
     }).compile();
 
