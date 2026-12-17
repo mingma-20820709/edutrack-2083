@@ -25,6 +25,9 @@ export class AuditLogsInterceptor implements NestInterceptor {
       ?? request.params?.linkId
       ?? request.params?.studentId
       ?? request.params?.parentId
+      ?? request.params?.classId
+      ?? request.params?.assignmentId
+      ?? request.params?.responseId
       ?? null;
     const entityType = context.getClass().name.replace(/Controller$/, '') || 'Unknown';
     const route = request.route?.path || request.originalUrl || 'unknown';
