@@ -12,6 +12,9 @@ on:
       - 'frontend/**'
       - '.github/workflows/frontend-ci.yml'
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -26,10 +29,20 @@ jobs:
           cache-dependency-path: frontend/package-lock.json
       - name: Install dependencies
         run: cd frontend && npm config get package-lock && node -e "console.log(JSON.parse(require('fs').readFileSync('package-lock.json', 'utf8')).lockfileVersion)" && npm ci --package-lock=true
-      - name: Summarize dependency advisories
+      - name: Apply compatible dependency security fixes
+        run: cd frontend && npm audit fix
+      - name: Verify dependency security
+        run: cd frontend && npm audit --audit-level=high
+      - name: Commit updated dependency lockfile
         run: |
-          cd frontend
-          npm audit --json > /tmp/edutrack-audit.json || true
-          node -e "const a=JSON.parse(require('fs').readFileSync('/tmp/edutrack-audit.json','utf8')); for (const [name,v] of Object.entries(a.vulnerabilities || {})) console.log(name + ': ' + v.severity + ', direct=' + v.isDirect + ', fix=' + JSON.stringify(v.fixAvailable));"
+          if git diff --quiet -- frontend/package-lock.json; then
+            echo 'Dependency lockfile is already current.'
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add frontend/package-lock.json
+          git commit -m 'chore(frontend): resolve dependency security advisories'
+          git push
       - name: Build frontend
         run: cd frontend && npm run build
