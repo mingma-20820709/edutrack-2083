@@ -26,6 +26,7 @@ interface ClassForm {
   academicYear: string;
   roomNumber: string;
   description: string;
+  classTeacherId: string | null;
   isActive: boolean;
 }
 
@@ -35,6 +36,7 @@ const emptyForm: ClassForm = {
   academicYear: '',
   roomNumber: '',
   description: '',
+  classTeacherId: null,
   isActive: true,
 };
 
@@ -46,8 +48,12 @@ function errorMessage(error: unknown) {
   return error.message;
 }
 
-function classTeacherName(reference: SchoolClass['classTeacherId']) {
-  if (!reference || typeof reference === 'string') return '—';
+function classTeacherName(reference: SchoolClass['classTeacherId'], teachers: Array<{ _id: string; displayName?: string; username?: string }>) {
+  if (!reference) return '—';
+  if (typeof reference === 'string') {
+    const teacher = teachers.find((item) => item._id === reference);
+    return teacher?.displayName || teacher?.username || '—';
+  }
   return reference.displayName || reference.username || '—';
 }
 
@@ -57,6 +63,7 @@ export function ClassesPage() {
   const [classes, setClasses] = useState<SchoolClass[]>([]);
   const [pagination, setPagination] = useState({ total: 0, page: 1, limit: 10, totalPages: 1 });
   const [academicYears, setAcademicYears] = useState<string[]>([]);
+  const [teachers, setTeachers] = useState<Array<{ _id: string; displayName?: string; username?: string }>>([]);
   const [search, setSearch] = useState('');
   const [query, setQuery] = useState('');
   const [academicYear, setAcademicYear] = useState<string | null>(null);
@@ -66,6 +73,18 @@ export function ClassesPage() {
   const [saving, setSaving] = useState(false);
   const [editing, setEditing] = useState<SchoolClass | null>(null);
   const [form, setForm] = useState<ClassForm>(emptyForm);
+
+  useEffect(() => {
+    if (!canManageClasses) return;
+    void api.get<PaginatedResponse<{ _id: string; displayName?: string; username?: string }>>('/users', {
+      params: { role: 'teacher', page: 1, limit: 100, isActive: true },
+    }).then(({ data }) => setTeachers(data.data))
+      .catch((error: unknown) => notifications.show({
+        title: 'Could not load teacher accounts',
+        message: errorMessage(error),
+        color: 'red',
+      }));
+  }, [canManageClasses]);
 
   useEffect(() => {
     void api.get<PaginatedResponse<{ name: string }>>('/academic-years', {
@@ -129,6 +148,7 @@ export function ClassesPage() {
       roomNumber: schoolClass.roomNumber || '',
       description: schoolClass.description || '',
       isActive: schoolClass.isActive,
+      classTeacherId: typeof schoolClass.classTeacherId === 'string' ? schoolClass.classTeacherId : schoolClass.classTeacherId?._id || null,
     });
     setModalOpen(true);
   };
@@ -140,6 +160,7 @@ export function ClassesPage() {
         ...form,
         roomNumber: form.roomNumber || undefined,
         description: form.description || undefined,
+        classTeacherId: form.classTeacherId || (editing ? null : undefined),
       };
       if (editing) {
         await api.patch(`/classes/${editing._id}`, payload);
@@ -259,7 +280,7 @@ export function ClassesPage() {
                     )}
                   </Table.Td>
                   <Table.Td>{schoolClass.academicYear}</Table.Td>
-                  <Table.Td>{classTeacherName(schoolClass.classTeacherId)}</Table.Td>
+                  <Table.Td>{classTeacherName(schoolClass.classTeacherId, teachers)}</Table.Td>
                   <Table.Td>{schoolClass.roomNumber || '—'}</Table.Td>
                   <Table.Td>
                     <Badge color={schoolClass.isActive ? 'teal' : 'gray'} variant="dot">
@@ -362,7 +383,17 @@ export function ClassesPage() {
             onChange={(event) => setForm({ ...form, roomNumber: event.currentTarget.value })}
           />
         </div>
-        <Text size="sm" c="dimmed" mt="md">Class teacher is assigned automatically from the first period of the regular timetable.</Text>
+        <Select
+          label="Class teacher"
+          mt="md"
+          placeholder="Select a designated class teacher"
+          searchable
+          clearable
+          value={form.classTeacherId}
+          onChange={(value) => setForm({ ...form, classTeacherId: value })}
+          data={teachers.map((teacher) => ({ value: teacher._id, label: teacher.displayName || teacher.username || teacher._id }))}
+        />
+        <Text size="xs" c="dimmed" mt="xs">Class teacher designation is independent of subject teaching and timetable periods.</Text>
         <TextInput
           label="Description"
           mt="md"
