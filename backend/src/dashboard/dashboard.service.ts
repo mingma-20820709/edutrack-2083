@@ -46,7 +46,7 @@ export class DashboardService {
     };
     const [
       totalStudents, totalTeachers, totalClasses, assignments,
-      attendance, activeWeaknesses, recentEvaluations,
+      attendance, activeWeaknesses, activeWeaknessStudents, recentEvaluations,
     ] = await Promise.all([
       this.studentModel.countDocuments(studentFilter as never),
       this.teacherModel.countDocuments({ isActive: true }),
