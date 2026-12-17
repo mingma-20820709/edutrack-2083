@@ -1,7 +1,9 @@
 import { Type } from 'class-transformer';
+import { AcademicSessionType } from '../../academic-management/schemas/period.schema.js';
+import { TimetableDay } from '../../academic-management/schemas/timetable.schema.js';
 import {
   ArrayMaxSize, ArrayMinSize, IsArray, IsBoolean, IsDateString,
-  IsInt, IsMongoId, IsNotEmpty, IsOptional, IsString, Max,
+  IsEnum, IsInt, IsMongoId, IsNotEmpty, IsOptional, IsString, Max,
   MaxLength, Min,
 } from 'class-validator';
 
@@ -29,13 +31,11 @@ export class CreateAssignmentDto {
   @IsMongoId()
   periodId: string;
 
-  @IsString()
-  @IsNotEmpty()
-  sessionType: string;
+  @IsEnum(AcademicSessionType)
+  sessionType: AcademicSessionType;
 
-  @IsString()
-  @IsNotEmpty()
-  dayOfWeek: string;
+  @IsEnum(TimetableDay)
+  dayOfWeek: TimetableDay;
 
   @IsMongoId()
   academicYearId: string;
