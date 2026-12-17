@@ -2,8 +2,6 @@ import mongoose, { Types } from 'mongoose';
 
 type AttendanceStatus = 'present' | 'absent' | 'late' | 'leave';
 
-const weekdayOrder = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'];
-
 function parseArguments() {
   const args = process.argv.slice(2);
   const mode = args.includes('--apply') ? 'apply' : args.includes('--dry-run') ? 'dry-run' : undefined;
@@ -45,22 +43,10 @@ function statusFor(studentId: string, dateKey: string): AttendanceStatus {
   return 'present';
 }
 
-async function firstPeriodTeacherUserId(db: NonNullable<typeof mongoose.connection.db>, schoolId: Types.ObjectId, schoolClass: { _id: Types.ObjectId; classTeacherId?: Types.ObjectId }) {
-  const timetable = await db.collection('timetables').findOne({ schoolId, classId: schoolClass._id, sessionType: 'regular' });
-  if (timetable) {
-    const firstPeriod = await db.collection('academic_periods').findOne({
-      schoolId, academicYearId: timetable.academicYearId, sessionType: 'regular', periodNumber: 1,
-    }, { projection: { _id: 1 } });
-    const entries = (timetable.entries ?? []) as Array<{ dayOfWeek: string; periodId: Types.ObjectId; teacherId: Types.ObjectId }>;
-    const entry = firstPeriod && entries
-      .filter((item) => item.periodId.toString() === firstPeriod._id.toString())
-      .sort((a, b) => weekdayOrder.indexOf(a.dayOfWeek) - weekdayOrder.indexOf(b.dayOfWeek))[0];
-    if (entry) {
-      const teacher = await db.collection('teachers').findOne({ schoolId, _id: entry.teacherId }, { projection: { userId: 1 } });
-      if (teacher?.userId) return new Types.ObjectId(teacher.userId);
-    }
-  }
-  return schoolClass.classTeacherId ? new Types.ObjectId(schoolClass.classTeacherId) : undefined;
+function classTeacherUserId(schoolClass: { classTeacherId?: Types.ObjectId }) {
+  return schoolClass.classTeacherId
+    ? new Types.ObjectId(schoolClass.classTeacherId)
+    : undefined;
 }
 
 async function seed() {
@@ -92,7 +78,7 @@ async function seed() {
   const plans: Array<{ schoolClass: (typeof schoolClasses)[number]; teacherUserId: Types.ObjectId; students: Array<{ _id: Types.ObjectId }> }> = [];
   for (const schoolClass of schoolClasses) {
     const [teacherUserId, students] = await Promise.all([
-      firstPeriodTeacherUserId(db, schoolId, schoolClass as { _id: Types.ObjectId; classTeacherId?: Types.ObjectId }),
+      classTeacherUserId(schoolClass as { classTeacherId?: Types.ObjectId }),
       db.collection('students').find({ schoolId, currentClassId: schoolClass._id, status: 'active' }, { projection: { _id: 1 } }).toArray(),
     ]);
     if (!teacherUserId) throw new Error(`No class teacher can be resolved for ${schoolClass.className} ${schoolClass.section}.`);
