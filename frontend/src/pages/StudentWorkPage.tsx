@@ -27,6 +27,7 @@ interface StudentAssignment {
   sessionDate?: string;
   dueAt?: string;
   maxAttempts: number;
+  allowLateSubmission: boolean;
   questions: AssignedQuestion[];
   subjectId?: { name: string; code: string } | string;
   topicId?: { title: string } | string;
@@ -106,7 +107,7 @@ export function StudentWorkPage() {
     const isOpen = assignment.status === 'published';
     const hasAttempts = assignment.submission.attemptCount < assignment.maxAttempts;
     const dueAllowed = !assignment.dueAt || new Date(assignment.dueAt).getTime() >= Date.now();
-    return isOpen && hasAttempts && (dueAllowed || assignment.submission.status !== 'missing');
+    return isOpen && hasAttempts && (dueAllowed || assignment.allowLateSubmission);
   };
 
   const statusColor = (status: string) => {
