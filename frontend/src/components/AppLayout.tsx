@@ -67,6 +67,7 @@ type EduTheme = 'midnight' | 'violet' | 'emerald' | 'sunset' | 'ocean';
 
 const navItems = [
   { group: 'Overview', label: 'Overview', icon: IconLayoutDashboard, path: '/dashboard', roles: ['admin', 'academic_coordinator', 'academic_head', 'principal', 'exam_coordinator', 'manager', 'teacher', 'eca_coordinator', 'quiz_club_coach', 'dance_coach', 'sports_coach'] },
+  { group: 'Teaching & Assessment', label: 'Question bank', icon: IconBook, path: '/assessment-questions', roles: ['admin', 'academic_coordinator', 'academic_head', 'principal', 'exam_coordinator', 'teacher'] },
   { group: 'Teaching & Assessment', label: 'Classwork & homework', icon: IconClipboardList, path: '/assignments', roles: ['admin', 'academic_coordinator', 'academic_head', 'principal', 'exam_coordinator', 'teacher'] },
   { group: 'My learning', label: 'My timetable', icon: IconCalendar, path: '/my-timetable', roles: [...teachingRoles, 'student', 'parent'] },
   { group: 'My learning', label: 'My assigned work', icon: IconBook, path: '/my-work', roles: ['student'] },
