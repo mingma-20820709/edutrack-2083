@@ -6,6 +6,7 @@ import { ClassesPage } from './pages/ClassesPage';
 import { ChangePasswordPage } from './pages/ChangePasswordPage';
 import { UserProfilePage } from './pages/UserProfilePage';
 import { DashboardPage } from './pages/DashboardPage';
+import { AssignmentsPage } from './pages/AssignmentsPage';
 import { EventsPage } from './pages/EventsPage';
 import { ForgotPasswordPage } from './pages/ForgotPasswordPage';
 import { LoginPage } from './pages/LoginPage';
@@ -82,6 +83,9 @@ function AppRoutes() {
           <Route index element={<Navigate to={user ? getRoleHomePath(user.role) : '/login'} replace />} />
           <Route element={<ProtectedRoute roles={['admin', 'academic_coordinator', 'academic_head', 'principal', 'exam_coordinator', 'manager', 'teacher', 'eca_coordinator', 'quiz_club_coach', 'dance_coach', 'sports_coach']} />}>
             <Route path="/dashboard" element={<DashboardPage />} />
+          </Route>
+          <Route element={<ProtectedRoute roles={['admin', 'academic_coordinator', 'academic_head', 'principal', 'exam_coordinator', 'teacher']} />}>
+            <Route path="/assignments" element={<AssignmentsPage />} />
             <Route path="/students" element={<StudentsPage />} />
             <Route path="/students/:studentId" element={<StudentProfilePage />} />
             <Route path="/parents" element={<ParentsPage />} />
