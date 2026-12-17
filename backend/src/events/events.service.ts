@@ -35,8 +35,17 @@ export class EventsService {
     const participationMode = dto.participationMode ?? (dto.type === 'house' ? 'house' : dto.type === 'group' ? 'group' : 'individual');
     const finalDate = new Date(dto.scheduledAt);
     const selectionDate = dto.selectionScheduledAt ? new Date(dto.selectionScheduledAt) : new Date(finalDate.getTime() - 24 * 60 * 60 * 1000);
-    if (Number.isNaN(finalDate.getTime()) || Number.isNaN(selectionDate.getTime()) || selectionDate >= finalDate) {
-      throw new BadRequestException('The written selection examination must be scheduled before the final competition');
+    const isDifferentCalendarDay =
+      selectionDate.getUTCFullYear() !== finalDate.getUTCFullYear() ||
+      selectionDate.getUTCMonth() !== finalDate.getUTCMonth() ||
+      selectionDate.getUTCDate() !== finalDate.getUTCDate();
+    if (
+      Number.isNaN(finalDate.getTime()) ||
+      Number.isNaN(selectionDate.getTime()) ||
+      selectionDate >= finalDate ||
+      !isDifferentCalendarDay
+    ) {
+      throw new BadRequestException('The written selection examination and final competition must be on separate calendar days, with selection first');
     }
     const selectionTotalMarks = dto.selectionTotalMarks ?? 100;
     const selectionPassMarks = dto.selectionPassMarks ?? 0;
@@ -207,9 +216,33 @@ export class EventsService {
     if (userId && role) {
       this.assertCanManageEvent(event, userId, role);
     }
-    const { organizerIds, academicYearId, scheduledAt, classIds, subjectIds, ...rest } = dto;
+    const { organizerIds, academicYearId, scheduledAt, selectionScheduledAt, classIds, subjectIds, ...rest } = dto;
+    const nextFinalDate = scheduledAt ? new Date(scheduledAt) : new Date(event.scheduledAt);
+    const nextSelectionDate = selectionScheduledAt
+      ? new Date(selectionScheduledAt)
+      : event.selectionScheduledAt
+        ? new Date(event.selectionScheduledAt)
+        : new Date(nextFinalDate.getTime() - 24 * 60 * 60 * 1000);
+    const differentCalendarDay =
+      nextSelectionDate.getUTCFullYear() !== nextFinalDate.getUTCFullYear() ||
+      nextSelectionDate.getUTCMonth() !== nextFinalDate.getUTCMonth() ||
+      nextSelectionDate.getUTCDate() !== nextFinalDate.getUTCDate();
+    if (
+      Number.isNaN(nextFinalDate.getTime()) ||
+      Number.isNaN(nextSelectionDate.getTime()) ||
+      nextSelectionDate >= nextFinalDate ||
+      !differentCalendarDay
+    ) {
+      throw new BadRequestException('The written selection examination and final competition must be on separate calendar days, with selection first');
+    }
+    const nextTotalMarks = dto.selectionTotalMarks ?? event.selectionTotalMarks ?? 100;
+    const nextPassMarks = dto.selectionPassMarks ?? event.selectionPassMarks ?? 0;
+    if (nextPassMarks > nextTotalMarks) {
+      throw new BadRequestException('Selection pass marks cannot exceed the total marks');
+    }
     Object.assign(event, rest);
-    if (scheduledAt) event.scheduledAt = new Date(scheduledAt);
+    event.scheduledAt = nextFinalDate;
+    event.selectionScheduledAt = nextSelectionDate;
     if (academicYearId) event.academicYearId = new Types.ObjectId(academicYearId);
     if (organizerIds) event.organizerIds = organizerIds.map((oid) => new Types.ObjectId(oid));
     if (classIds) event.classIds = classIds.map((id) => new Types.ObjectId(id));
