@@ -68,7 +68,7 @@ export class CreateEventDto {
   @IsOptional() @ValidateNested() @Type(() => EventTimetableSlotDto) timetableSlot?: EventTimetableSlotDto;
   @IsIn(['easy', 'medium', 'hard', 'mixed']) difficulty: string;
   @IsInt() @Min(1) @Max(200) questionCount: number;
-  @IsDateString() scheduledAt: string;
+  @IsDateString() scheduledAt: string;\n  @IsOptional() @IsDateString() selectionScheduledAt?: string;\n  @IsOptional() @IsInt() @Min(1) @Max(200) selectionQuestionCount?: number;\n  @IsOptional() @IsInt() @Min(1) @Max(300) selectionDurationMinutes?: number;\n  @IsOptional() @IsInt() @Min(1) @Max(1000) selectionTotalMarks?: number;\n  @IsOptional() @IsInt() @Min(0) @Max(1000) selectionPassMarks?: number;\n  @IsOptional() @IsEnum(EVENT_SELECTION_METHODS) selectionMethod?: EventSelectionMethod;
   @IsInt() @Min(1) @Max(500) capacity: number;
   @IsInt() @Min(1) @Max(50) groupCount: number;
   @IsInt() @Min(1) @Max(30) membersPerGroup: number;
@@ -94,7 +94,7 @@ export class UpdateEventDto {
   @IsOptional() @IsMongoId() academicYearId?: string;
   @IsOptional() @IsIn(['easy', 'medium', 'hard', 'mixed']) difficulty?: string;
   @IsOptional() @IsInt() @Min(1) @Max(200) questionCount?: number;
-  @IsOptional() @IsDateString() scheduledAt?: string;
+  @IsOptional() @IsDateString() scheduledAt?: string;\n  @IsOptional() @IsDateString() selectionScheduledAt?: string;\n  @IsOptional() @IsInt() @Min(1) @Max(200) selectionQuestionCount?: number;\n  @IsOptional() @IsInt() @Min(1) @Max(300) selectionDurationMinutes?: number;\n  @IsOptional() @IsInt() @Min(1) @Max(1000) selectionTotalMarks?: number;\n  @IsOptional() @IsInt() @Min(0) @Max(1000) selectionPassMarks?: number;\n  @IsOptional() @IsEnum(EVENT_SELECTION_METHODS) selectionMethod?: EventSelectionMethod;
   @IsOptional() @IsInt() @Min(0) capacity?: number;
   @IsOptional() @IsInt() @Min(1) @Max(50) groupCount?: number;
   @IsOptional() @IsInt() @Min(1) @Max(30) membersPerGroup?: number;
