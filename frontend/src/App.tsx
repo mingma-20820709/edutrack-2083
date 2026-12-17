@@ -80,7 +80,7 @@ function AppRoutes() {
         <Route path="/my-profile" element={<UserProfilePage />} />
         <Route element={<AppLayout />}>
           <Route index element={<Navigate to={user ? getRoleHomePath(user.role) : '/login'} replace />} />
-          <Route element={<ProtectedRoute roles={['admin', 'teacher', 'principal', 'academic_head']} />}>
+          <Route element={<ProtectedRoute roles={['admin', 'academic_coordinator', 'academic_head', 'principal', 'exam_coordinator', 'manager', 'teacher', 'eca_coordinator', 'quiz_club_coach', 'dance_coach', 'sports_coach']} />}>
             <Route path="/dashboard" element={<DashboardPage />} />
             <Route path="/students" element={<StudentsPage />} />
             <Route path="/students/:studentId" element={<StudentProfilePage />} />
