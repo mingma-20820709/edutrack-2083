@@ -14,6 +14,7 @@ import { BasicSkillRecord } from '../basic-skills/schemas/basic-skill-record.sch
 import { HandwritingAssessment } from '../handwriting/schemas/handwriting-assessment.schema.js';
 import { StudentWeakness } from '../weaknesses/schemas/student-weakness.schema.js';
 import { DailyStudentNote } from './schemas/daily-student-note.schema.js';
+import { DisciplineObservation } from '../discipline/schemas/discipline-observation.schema.js';
 import { SaveDailyStudentNoteDto } from './dto/daily-learning-record.dto.js';
 import { AcademicPeriod, AcademicSessionType } from '../academic-management/schemas/period.schema.js';
 import { SchoolClass } from '../classes/schemas/class.schema.js';
@@ -43,6 +44,8 @@ export class DailyRecordsService {
     private readonly attendanceModel: Model<DailyAttendance>,
     @InjectModel(DailyStudentNote.name)
     private readonly dailyNoteModel: Model<DailyStudentNote>,
+    @InjectModel(DisciplineObservation.name)
+    private readonly disciplineModel: Model<DisciplineObservation>,
     @InjectModel(Assignment.name)
     private readonly assignmentModel: Model<Assignment>,
     @InjectModel(StudentResponse.name)
@@ -350,7 +353,7 @@ export class DailyRecordsService {
     const start = new Date(dateKey + 'T00:00:00.000Z');
     const end = new Date(start.getTime() + 86400000);
     const dateRange = { $gte: start, $lt: end };
-    const [assignments, basicSkills, handwriting, weaknesses, attendance, note] = await Promise.all([
+    const [assignments, basicSkills, handwriting, weaknesses, attendance, note, disciplineObservations] = await Promise.all([
       this.assignmentModel.find({ classId: schoolClass._id, studentIds: studentObjectId, status: { $in: [AssignmentStatus.PUBLISHED, AssignmentStatus.CLOSED] },
         $or: [ { kind: AssignmentKind.CLASSWORK, sessionDate: dateRange }, { kind: AssignmentKind.HOMEWORK, assignedAt: dateRange }, { kind: AssignmentKind.HOMEWORK, dueAt: dateRange } ] })
         .select('kind title subjectId topicId assignedAt sessionDate dueAt status totalMarks').sort({ assignedAt: 1 }).lean(),
@@ -362,6 +365,8 @@ export class DailyRecordsService {
         .select('subjectId topicId tag displayTag occurrenceCount status firstObservedAt lastObservedAt').sort({ lastObservedAt: 1 }).lean(),
       this.attendanceModel.findOne({ classId: schoolClass._id, dateKey }).select('entries updatedAt').lean(),
       this.dailyNoteModel.findOne({ studentId: studentObjectId, classId: schoolClass._id, dateKey }).lean(),
+      this.disciplineModel.find({ studentId: studentObjectId, classId: schoolClass._id, observedAt: dateRange })
+        .select('category observation positive observedAt recordedBy followUpStatus followUpNote reviewedBy reviewedAt').sort({ observedAt: 1 }).lean(),
     ]);
     const assignmentIds = assignments.map((item) => item._id);
     let responses: any[] = [];
@@ -408,7 +413,7 @@ export class DailyRecordsService {
     const awardedMarks = evaluatedItems.reduce((sum, item) => sum + (item.evaluation?.marksAwarded ?? 0), 0);
     return { date: dateKey, student, class: { _id: schoolClass._id, className: schoolClass.className, section: schoolClass.section },
       attendance: attendanceEntry ? { status: attendanceEntry.status, remarks: attendanceEntry.remarks } : null, classwork, homework,
-      learningSkills: basicSkills, handwriting, weaknesses, disciplineObservations: note?.disciplineObservations ?? [], teacherRemarks: note?.teacherRemarks,
+      learningSkills: basicSkills, handwriting, weaknesses, disciplineObservations: [...(note?.disciplineObservations ?? []), ...disciplineObservations], teacherRemarks: note?.teacherRemarks,
       summary: { assignments: assignments.length, submitted: allWork.filter((item) => ['evaluated', 'awaiting_evaluation'].includes(item.status)).length,
         evaluated: evaluatedItems.length, awaitingEvaluation: allWork.filter((item) => item.status === 'awaiting_evaluation').length,
         missingHomework: homework.filter((item) => item.status === 'missing').length, lateSubmissions: allWork.filter((item) => item.isLate).length,
