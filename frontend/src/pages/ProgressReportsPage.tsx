@@ -5,6 +5,7 @@ import {
 } from '@mantine/core';
 import { notifications } from '@mantine/notifications';
 import api from '../lib/api';
+import { IconDownload, IconPrinter } from '@tabler/icons-react';
 import type { PaginatedResponse, SchoolClass } from '../types';
 
 interface SubjectOption { _id: string; name: string; code: string }
@@ -50,6 +51,17 @@ interface StudentProgressReport {
   weaknesses: Array<{ tag: string; displayTag?: string; occurrenceCount: number; status: string }>;
 }
 const pct = (value: number | null) => value === null ? '—' : value.toFixed(1) + '%';
+
+function downloadCsv(filename: string, rows: Array<Array<string | number | null | undefined>>) {
+  const csv = rows.map((row) => row.map((value) => '"' + String(value ?? '').replace(/"/g, '""') + '"').join(',')).join('\\r\\n');
+  const blob = new Blob(['\\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = filename;
+  link.click();
+  URL.revokeObjectURL(url);
+}
 
 export function ProgressReportsPage() {
   const today = new Date().toISOString().slice(0, 10);
@@ -107,6 +119,58 @@ export function ProgressReportsPage() {
     } finally { setLoadingStudent(false); }
   };
 
+  const exportClassReport = () => {
+    if (!classReport) return;
+    const rows: Array<Array<string | number | null | undefined>> = [
+      ['Class progress report'],
+      ['Class', classReport.class.className + ' ' + classReport.class.section],
+      ['Academic year', classReport.class.academicYear],
+      ['Period', classReport.period.from + ' to ' + classReport.period.to],
+      [],
+      ['Student', 'Admission number', 'Assigned', 'Submitted', 'Evaluated', 'Awaiting evaluation', 'Missing', 'Late', 'Average percentage'],
+      ...classReport.students.map((item) => [
+        item.student.name, item.student.admissionNumber, item.summary.overall.assigned,
+        item.summary.overall.submitted, item.summary.overall.evaluated,
+        item.summary.overall.awaitingEvaluation, item.summary.overall.missing,
+        item.summary.overall.late, item.summary.overall.averagePercentage,
+      ]),
+    ];
+    downloadCsv('edutrack-class-progress-' + classReport.class.className + '-' + classReport.class.section + '.csv', rows);
+  };
+
+  const exportStudentReport = () => {
+    if (!studentReport) return;
+    const rows: Array<Array<string | number | null | undefined>> = [
+      ['Student progress report'],
+      ['Student', studentReport.student.name],
+      ['Admission number', studentReport.student.admissionNumber],
+      ['Class', studentReport.student.class.className + ' ' + studentReport.student.class.section],
+      ['Period', studentReport.period.from + ' to ' + studentReport.period.to],
+      [],
+      ['Overall', 'Assigned', studentReport.summary.overall.assigned],
+      ['Overall', 'Submitted', studentReport.summary.overall.submitted],
+      ['Overall', 'Evaluated', studentReport.summary.overall.evaluated],
+      ['Overall', 'Awaiting evaluation', studentReport.summary.overall.awaitingEvaluation],
+      ['Overall', 'Missing', studentReport.summary.overall.missing],
+      ['Overall', 'Late', studentReport.summary.overall.late],
+      ['Overall', 'Average percentage', studentReport.summary.overall.averagePercentage],
+      [],
+      ['Subject', 'Assigned', 'Evaluated', 'Average percentage'],
+      ...studentReport.summary.bySubject.map((item) => [item.subject?.name || item.subject?.code || 'Subject', item.assigned, item.evaluated, item.averagePercentage]),
+      [],
+      ['Topic', 'Assigned', 'Evaluated', 'Average percentage'],
+      ...studentReport.summary.byTopic.map((item) => [item.topic?.title || 'Topic', item.assigned, item.evaluated, item.averagePercentage]),
+      [],
+      ['Activity', 'Type', 'Status', 'Marks awarded', 'Available marks', 'Percentage', 'Feedback', 'Next steps'],
+      ...studentReport.work.map((item) => [
+        item.title, item.kind, item.status, item.evaluation?.marksAwarded,
+        item.evaluation?.totalMarks, item.evaluation?.percentage,
+        item.evaluation?.feedback, item.evaluation?.nextSteps,
+      ]),
+    ];
+    downloadCsv('edutrack-student-progress-' + studentReport.student.admissionNumber + '.csv', rows);
+  };
+
   const classOptions = classes.map((item) => ({ value: item._id, label: item.className + ' · ' + item.section }));
   const subjectOptions = subjects.map((item) => ({ value: item._id, label: item.name + ' (' + item.code + ')' }));
 
@@ -114,6 +178,11 @@ export function ProgressReportsPage() {
     <div className="page">
       <div className="page-heading">
         <div><Text c="dimmed" size="sm">Analytics & reporting</Text><Title order={2}>Student progress reports</Title></div>
+        <Group className="no-print">
+          {classReport && <Button variant="light" leftSection={<IconDownload size={16} />} onClick={exportClassReport}>Export class CSV</Button>}
+          {studentReport && <Button variant="light" leftSection={<IconDownload size={16} />} onClick={exportStudentReport}>Export student CSV</Button>}
+          {(classReport || studentReport) && <Button variant="default" leftSection={<IconPrinter size={16} />} onClick={() => window.print()}>Print / Save PDF</Button>}
+        </Group>
       </div>
       <Card withBorder radius="lg" mb="lg">
         <Group grow align="end">
