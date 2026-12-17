@@ -275,7 +275,7 @@ export class DashboardService {
         }));
       const classAssignments = assignments.filter((assignment) =>
         assignment.classId.toString() === schoolClass._id.toString() &&
-        (isAcademicStaff || isClassTeacher || assignment.createdBy.toString() === userId),
+        (isAcademicStaff || isClassTeacher || getRefId(assignment.createdBy) === userId),
       );
       return {
         class: schoolClass,
