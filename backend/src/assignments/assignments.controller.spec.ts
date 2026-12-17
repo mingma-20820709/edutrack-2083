@@ -1,6 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
 import { AssignmentsController } from './assignments.controller.js';
-import { AssignmentKind } from './schemas/assignment.schema.js';
 
 describe('AssignmentsController', () => {
   const service = {
