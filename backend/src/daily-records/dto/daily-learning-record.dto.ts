@@ -4,6 +4,7 @@ import {
   IsArray,
   IsBoolean,
   IsMongoId,
+  IsNotEmpty,
   IsOptional,
   IsString,
   Matches,
@@ -13,10 +14,12 @@ import {
 
 export class DailyDisciplineObservationDto {
   @IsString()
+  @IsNotEmpty()
   @MaxLength(80)
   category: string;
 
   @IsString()
+  @IsNotEmpty()
   @MaxLength(1200)
   observation: string;
 
