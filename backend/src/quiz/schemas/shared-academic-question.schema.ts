@@ -59,6 +59,9 @@ export class SharedAcademicQuestion {
   @Prop({ trim: true, maxlength: 1000 })
   explanationNepali?: string;
 
+  @Prop({ min: 5, max: 3600 })
+  timeLimitSeconds?: number;
+
   @Prop({ type: String })
   category?: string;
 
