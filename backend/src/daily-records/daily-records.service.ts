@@ -340,6 +340,88 @@ export class DailyRecordsService {
     });
   }
 
+  async getDailyLearningRecord(studentId: string, classId: string, dateKey: string, userId: string, role: UserRole) {
+    const schoolClass = await this.findClassForAccess(classId, userId, role);
+    this.validateDateKey(dateKey);
+    const studentObjectId = this.objectId(studentId, 'student');
+    const student = await this.studentModel.findOne({ _id: studentObjectId, currentClassId: schoolClass._id, status: StudentStatus.ACTIVE })
+      .select('admissionNumber firstName middleName lastName nameNepali rollNumber currentClassId').lean();
+    if (!student) throw new NotFoundException('Active student was not found in this class');
+    const start = new Date(dateKey + 'T00:00:00.000Z');
+    const end = new Date(start.getTime() + 86400000);
+    const dateRange = { $gte: start, $lt: end };
+    const [assignments, basicSkills, handwriting, weaknesses, attendance, note] = await Promise.all([
+      this.assignmentModel.find({ classId: schoolClass._id, studentIds: studentObjectId, status: { $in: [AssignmentStatus.PUBLISHED, AssignmentStatus.CLOSED] },
+        $or: [ { kind: AssignmentKind.CLASSWORK, sessionDate: dateRange }, { kind: AssignmentKind.HOMEWORK, assignedAt: dateRange }, { kind: AssignmentKind.HOMEWORK, dueAt: dateRange } ] })
+        .select('kind title subjectId topicId assignedAt sessionDate dueAt status totalMarks').sort({ assignedAt: 1 }).lean(),
+      this.basicSkillModel.find({ studentId: studentObjectId, classId: schoolClass._id, observedAt: dateRange })
+        .select('subjectId skillKey skillName level observedAt evidence nextStep assessedBy').sort({ observedAt: 1 }).lean(),
+      this.handwritingModel.find({ studentId: studentObjectId, classId: schoolClass._id, assessedAt: dateRange })
+        .select('criteria overallLevel assessedAt remarks improvementGoal assessedBy').sort({ assessedAt: 1 }).lean(),
+      this.weaknessModel.find({ studentId: studentObjectId, classId: schoolClass._id, lastObservedAt: dateRange })
+        .select('subjectId topicId tag displayTag occurrenceCount status firstObservedAt lastObservedAt').sort({ lastObservedAt: 1 }).lean(),
+      this.attendanceModel.findOne({ classId: schoolClass._id, dateKey }).select('entries updatedAt').lean(),
+      this.dailyNoteModel.findOne({ studentId: studentObjectId, classId: schoolClass._id, dateKey }).lean(),
+    ]);
+    const assignmentIds = assignments.map((item) => item._id);
+    const [responses, evaluations] = assignmentIds.length ? await Promise.all([
+      this.responseModel.find({ studentId: studentObjectId, assignmentId: { $in: assignmentIds } }).select('assignmentId attemptCount status attempts lastSubmittedAt').lean(),
+      this.evaluationModel.find({ studentId: studentObjectId, assignmentId: { $in: assignmentIds } })
+        .select('assignmentId submissionAttempt revision totalMarks marksAwarded percentage evaluatedAt overallFeedback nextSteps').sort({ evaluatedAt: -1, revision: -1 }).lean(),
+    ]) : [[], []];
+    const responseByAssignment = new Map(responses.map((item) => [item.assignmentId.toString(), item]));
+    const evaluationByAssignment = new Map<string, any>();
+    for (const evaluation of evaluations) {
+      const key = evaluation.assignmentId.toString();
+      if (!evaluationByAssignment.has(key)) evaluationByAssignment.set(key, evaluation);
+    }
+    const classwork: any[] = [];
+    const homework: any[] = [];
+    for (const assignment of assignments) {
+      const response = responseByAssignment.get(assignment._id.toString());
+      const evaluation = evaluationByAssignment.get(assignment._id.toString());
+      const currentAttempt = response?.attempts?.find((attempt) => attempt.attemptNumber === response.attemptCount);
+      const evaluationIsCurrent = Boolean(response && evaluation && evaluation.submissionAttempt === response.attemptCount);
+      const duePassed = Boolean(assignment.dueAt && new Date(assignment.dueAt).getTime() < end.getTime());
+      const workStatus = !response || response.attemptCount === 0
+        ? (assignment.kind === AssignmentKind.HOMEWORK && duePassed ? 'missing' : 'not_started')
+        : evaluationIsCurrent ? 'evaluated'
+        : response.status === 'submitted' || currentAttempt?.submittedAt ? 'awaiting_evaluation' : 'in_progress';
+      const item = { assignmentId: assignment._id, title: assignment.title, subjectId: assignment.subjectId, topicId: assignment.topicId,
+        assignedAt: assignment.assignedAt, sessionDate: assignment.sessionDate, dueAt: assignment.dueAt, totalMarks: assignment.totalMarks,
+        status: workStatus, isLate: Boolean(currentAttempt?.isLate), attemptCount: response?.attemptCount ?? 0, submittedAt: currentAttempt?.submittedAt,
+        evaluation: evaluationIsCurrent ? { totalMarks: evaluation.totalMarks, marksAwarded: evaluation.marksAwarded, percentage: evaluation.percentage,
+          evaluatedAt: evaluation.evaluatedAt, overallFeedback: evaluation.overallFeedback, nextSteps: evaluation.nextSteps } : undefined };
+      if (assignment.kind === AssignmentKind.CLASSWORK) classwork.push(item); else homework.push(item);
+    }
+    const attendanceEntry = attendance?.entries?.find((entry) => entry.studentId.toString() === studentObjectId.toString());
+    const allWork = [...classwork, ...homework];
+    const evaluatedItems = allWork.filter((item) => item.status === 'evaluated' && item.evaluation);
+    const evaluatedMarks = evaluatedItems.reduce((sum, item) => sum + (item.evaluation?.totalMarks ?? 0), 0);
+    const awardedMarks = evaluatedItems.reduce((sum, item) => sum + (item.evaluation?.marksAwarded ?? 0), 0);
+    return { date: dateKey, student, class: { _id: schoolClass._id, className: schoolClass.className, section: schoolClass.section },
+      attendance: attendanceEntry ? { status: attendanceEntry.status, remarks: attendanceEntry.remarks } : null, classwork, homework,
+      learningSkills: basicSkills, handwriting, weaknesses, disciplineObservations: note?.disciplineObservations ?? [], teacherRemarks: note?.teacherRemarks,
+      summary: { assignments: assignments.length, submitted: allWork.filter((item) => ['evaluated', 'awaiting_evaluation'].includes(item.status)).length,
+        evaluated: evaluatedItems.length, awaitingEvaluation: allWork.filter((item) => item.status === 'awaiting_evaluation').length,
+        missingHomework: homework.filter((item) => item.status === 'missing').length, lateSubmissions: allWork.filter((item) => item.isLate).length,
+        evaluatedMarks, marksAwarded: awardedMarks, evaluatedAccuracy: evaluatedMarks > 0 ? Number((awardedMarks / evaluatedMarks * 100).toFixed(2)) : null } };
+  }
+
+  async saveDailyStudentNote(classId: string, dto: SaveDailyStudentNoteDto, userId: string, role: UserRole) {
+    const schoolClass = await this.findClassForAccess(classId, userId, role);
+    this.validateDateKey(dto.date);
+    const studentId = this.objectId(dto.studentId, 'student');
+    const student = await this.studentModel.findOne({ _id: studentId, currentClassId: schoolClass._id, status: StudentStatus.ACTIVE }).select('_id').lean();
+    if (!student) throw new NotFoundException('Active student was not found in this class');
+    const actorId = this.objectId(userId, 'user');
+    await this.dailyNoteModel.findOneAndUpdate({ studentId, classId: schoolClass._id, dateKey: dto.date },
+      { $set: { teacherRemarks: dto.teacherRemarks?.trim() || undefined,
+        disciplineObservations: (dto.disciplineObservations ?? []).map((item) => ({ category: item.category.trim(), observation: item.observation.trim(),
+          positive: item.positive ?? false, recordedBy: actorId, observedAt: new Date() })), updatedBy: actorId } },
+      { new: true, upsert: true, runValidators: true, setDefaultsOnInsert: true });
+    return this.getDailyLearningRecord(dto.studentId, classId, dto.date, userId, role);
+  }
   private async findClassForAccess(
     classId: string,
     userId: string,
