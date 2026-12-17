@@ -1,4 +1,5 @@
-import { IsMongoId, IsNotEmpty, IsOptional, Matches } from 'class-validator';
+import { Type } from 'class-transformer';
+import { IsInt, IsMongoId, IsNotEmpty, IsOptional, Matches, Max, Min } from 'class-validator';
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 
 export class StudentProgressReportQueryDto {
@@ -17,9 +18,6 @@ export class StudentProgressReportQueryDto {
   @IsMongoId()
   subjectId?: string;
 }
-
-import { Type } from 'class-transformer';
-import { IsInt, Max, Min } from 'class-validator';
 
 export class ClassProgressReportQueryDto extends StudentProgressReportQueryDto {
   @ApiPropertyOptional({ minimum: 1, default: 1 })
