@@ -1,7 +1,7 @@
 import { BadRequestException, ForbiddenException, Injectable, NotFoundException } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model, Types } from 'mongoose';
-import { Student } from '../students/schemas/student.schema.js';
+import { Student, StudentStatus } from '../students/schemas/student.schema.js';
 import { SchoolClass } from '../classes/schemas/class.schema.js';
 import { User, AttendanceLevel } from '../users/schemas/user.schema.js';
 import { Teacher } from '../teachers/schemas/teacher.schema.js';
@@ -15,7 +15,7 @@ import { BasicSkillRecord } from '../basic-skills/schemas/basic-skill-record.sch
 import { HandwritingAssessment } from '../handwriting/schemas/handwriting-assessment.schema.js';
 import { StudentWeakness } from '../weaknesses/schemas/student-weakness.schema.js';
 import { DisciplineObservation } from '../discipline/schemas/discipline-observation.schema.js';
-import { StudentProgressReportQueryDto } from './dto/student-progress-report.dto.js';
+import { ClassProgressReportQueryDto, StudentProgressReportQueryDto } from './dto/student-progress-report.dto.js';
 import { ACADEMIC_STAFF_ROLES, TEACHING_STAFF_ROLES, UserRole } from '../users/schemas/user.schema.js';
 
 const academicRoles = new Set<UserRole>([...ACADEMIC_STAFF_ROLES, UserRole.MANAGER]);
@@ -38,6 +38,100 @@ export class ReportsService {
     @InjectModel(StudentWeakness.name) private readonly weaknessModel: Model<StudentWeakness>,
     @InjectModel(DisciplineObservation.name) private readonly disciplineModel: Model<DisciplineObservation>,
   ) {}
+
+  async getClassProgress(classId: string, query: ClassProgressReportQueryDto, userId: string, role: UserRole) {
+    const classObjectId = this.objectId(classId, 'class');
+    this.validateDate(query.from);
+    this.validateDate(query.to);
+    if (query.from > query.to) throw new BadRequestException('The report start date must be on or before the end date');
+    const dayCount = (Date.parse(query.to + 'T00:00:00Z') - Date.parse(query.from + 'T00:00:00Z')) / 86_400_000 + 1;
+    if (dayCount > 400) throw new BadRequestException('A progress report can cover at most 400 days');
+
+    const schoolClass = await this.classModel.findById(classObjectId)
+      .select('className section academicYear')
+      .lean();
+    if (!schoolClass) throw new NotFoundException('Class not found');
+
+    let allowedSubjectIds: Types.ObjectId[] | undefined;
+    if (academicRoles.has(role) || role === UserRole.MANAGER) {
+      // Academic staff can review the full class.
+    } else if (role === UserRole.LEVEL_COORDINATOR) {
+      const user = await this.userModel.findById(this.objectId(userId, 'user')).select('attendanceLevel').lean();
+      if (!user?.attendanceLevel || !this.classMatchesLevel(schoolClass.className, user.attendanceLevel)) {
+        throw new ForbiddenException('You can only view reports within your assigned grade level');
+      }
+    } else if (TEACHING_STAFF_ROLES.includes(role as (typeof TEACHING_STAFF_ROLES)[number])) {
+      const teacher = await this.teacherModel.findOne({ userId: this.objectId(userId, 'user'), isActive: true }).select('_id').lean();
+      if (!teacher) throw new ForbiddenException('Active teacher profile is required');
+      const assignments = await this.teacherAssignmentModel.find({ teacherId: teacher._id, classId: classObjectId, isActive: true }).select('subjectId').lean();
+      if (!assignments.length) throw new ForbiddenException('You are not assigned to this class');
+      allowedSubjectIds = assignments.map((item) => item.subjectId);
+    } else {
+      throw new ForbiddenException('You cannot view class progress reports');
+    }
+
+    const subjectId = query.subjectId ? this.objectId(query.subjectId, 'subject') : undefined;
+    if (subjectId && allowedSubjectIds && !allowedSubjectIds.some((id) => id.equals(subjectId))) {
+      throw new ForbiddenException('You are not assigned to the selected subject for this class');
+    }
+    const effectiveSubjectIds = subjectId ? [subjectId] : allowedSubjectIds;
+    const page = query.page ?? 1;
+    const limit = query.limit ?? 20;
+    const studentFilter: Record<string, unknown> = {
+      currentClassId: classObjectId,
+      status: { $nin: [StudentStatus.INACTIVE, StudentStatus.TRANSFERRED, StudentStatus.GRADUATED] },
+    };
+    const [students, totalStudents] = await Promise.all([
+      this.studentModel.find(studentFilter as never)
+        .select('_id admissionNumber firstName middleName lastName rollNumber status')
+        .sort({ rollNumber: 1, lastName: 1, firstName: 1 })
+        .skip((page - 1) * limit)
+        .limit(limit)
+        .lean(),
+      this.studentModel.countDocuments(studentFilter as never),
+    ]);
+
+    const reports = await Promise.all(students.map((student) =>
+      this.getStudentProgress(student._id.toString(), {
+        from: query.from,
+        to: query.to,
+        ...(subjectId ? { subjectId: subjectId.toString() } : {}),
+      }, userId, role),
+    ));
+    const sumMetric = (key: 'assigned' | 'submitted' | 'evaluated' | 'awaitingEvaluation' | 'missing' | 'pending' | 'late' | 'marksAwarded' | 'availableMarks') =>
+      reports.reduce((sum, report) => sum + report.summary.overall[key], 0);
+    const assigned = sumMetric('assigned');
+    const submitted = sumMetric('submitted');
+    const evaluated = sumMetric('evaluated');
+    const marksAwarded = sumMetric('marksAwarded');
+    const availableMarks = sumMetric('availableMarks');
+    const aggregate = {
+      assigned,
+      submitted,
+      evaluated,
+      awaitingEvaluation: sumMetric('awaitingEvaluation'),
+      missing: sumMetric('missing'),
+      pending: sumMetric('pending'),
+      late: sumMetric('late'),
+      marksAwarded,
+      availableMarks,
+      averagePercentage: availableMarks > 0 ? Number((marksAwarded / availableMarks * 100).toFixed(2)) : null,
+      studentCount: totalStudents,
+      studentsWithEvaluatedWork: reports.filter((report) => report.summary.overall.evaluated > 0).length,
+    };
+
+    return {
+      class: { id: schoolClass._id, className: schoolClass.className, section: schoolClass.section, academicYear: schoolClass.academicYear },
+      period: { from: query.from, to: query.to, days: dayCount },
+      pagination: { page, limit, total: totalStudents, pages: Math.ceil(totalStudents / limit) },
+      scope: { subjectIds: effectiveSubjectIds ?? null },
+      summary: aggregate,
+      students: reports.map((report) => ({
+        student: report.student,
+        summary: report.summary,
+      })),
+    };
+  }
 
   async getMyProgress(userId: string, query: StudentProgressReportQueryDto, role: UserRole) {
     if (role !== UserRole.STUDENT) throw new ForbiddenException('Only student accounts can use this endpoint');
