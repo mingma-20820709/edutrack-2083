@@ -111,8 +111,9 @@ export class ReportsService {
 
     const work = assignments.map((assignment) => {
       const response = responseByAssignment.get(assignment._id.toString());
-      const submitted = Boolean(response?.lastSubmittedAt);
       const currentAttempt = response?.attempts?.find((attempt: { attemptNumber: number; submittedAt?: Date; isLate?: boolean }) => attempt.attemptNumber === response.attemptCount);
+      // A previous attempt's lastSubmittedAt must not make a new in-progress attempt look submitted.
+      const submitted = Boolean(currentAttempt?.submittedAt);
       const evaluation = response ? latestEvaluation.get(response._id.toString()) : undefined;
       const overdue = assignment.kind === AssignmentKind.HOMEWORK
         ? Boolean(assignment.dueAt && assignment.dueAt <= toDate)
@@ -129,7 +130,7 @@ export class ReportsService {
         dueAt: assignment.dueAt,
         totalMarks: assignment.totalMarks,
         status,
-        submittedAt: response?.lastSubmittedAt,
+        submittedAt: currentAttempt?.submittedAt,
         isLate: currentAttempt?.isLate ?? false,
         evaluation: evaluation ? {
           marksAwarded: evaluation.marksAwarded,
