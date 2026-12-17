@@ -14,6 +14,8 @@ import { HandwritingAssessment } from '../handwriting/schemas/handwriting-assess
 import { StudentWeakness } from '../weaknesses/schemas/student-weakness.schema.js';
 import { DailyStudentNote } from './schemas/daily-student-note.schema.js';
 import { DisciplineObservation } from '../discipline/schemas/discipline-observation.schema.js';
+import { NotificationsService } from '../notifications/notifications.service.js';
+import { NotificationCategory } from '../notifications/schemas/notification.schema.js';
 import { SaveDailyStudentNoteDto } from './dto/daily-learning-record.dto.js';
 import { SchoolClass } from '../classes/schemas/class.schema.js';
 import { Student, StudentStatus } from '../students/schemas/student.schema.js';
