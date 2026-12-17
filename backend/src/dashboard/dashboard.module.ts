@@ -9,11 +9,14 @@ import { StudentResponse, StudentResponseSchema } from '../responses/schemas/res
 import { Evaluation, EvaluationSchema } from '../evaluations/schemas/evaluation.schema.js';
 import { DailyAttendance, DailyAttendanceSchema } from '../daily-records/schemas/daily-attendance.schema.js';
 import { StudentWeakness, StudentWeaknessSchema } from '../weaknesses/schemas/student-weakness.schema.js';
+import { ParentStudent, ParentStudentSchema } from '../parent-students/schemas/parent-student.schema.js';
+import { ReportsModule } from '../reports/reports.module.js';
 import { DashboardController } from './dashboard.controller.js';
 import { DashboardService } from './dashboard.service.js';
 
 @Module({
   imports: [
+    ReportsModule,
     MongooseModule.forFeature([
       { name: Student.name, schema: StudentSchema },
       { name: Teacher.name, schema: TeacherSchema },
@@ -24,6 +27,7 @@ import { DashboardService } from './dashboard.service.js';
       { name: Evaluation.name, schema: EvaluationSchema },
       { name: DailyAttendance.name, schema: DailyAttendanceSchema },
       { name: StudentWeakness.name, schema: StudentWeaknessSchema },
+      { name: ParentStudent.name, schema: ParentStudentSchema },
     ]),
   ],
   controllers: [DashboardController],
