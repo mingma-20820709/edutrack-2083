@@ -4,7 +4,7 @@ import {
   Select, SimpleGrid, Stack, Table, Text, TextInput, Textarea, Title,
 } from '@mantine/core';
 import { notifications } from '@mantine/notifications';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { IconClipboardList, IconPlus, IconRefresh } from '@tabler/icons-react';
 import api from '../lib/api';
 import type { PaginatedResponse, SchoolClass } from '../types';
@@ -36,21 +36,23 @@ interface AssignmentSummary {
 
 export function AssignmentsPage() {
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const [initialClassId] = useState(searchParams.get('classId'));
   const [classes, setClasses] = useState<SchoolClass[]>([]);
   const [academicYears, setAcademicYears] = useState<AcademicYearOption[]>([]);
   const [subjects, setSubjects] = useState<SubjectOption[]>([]);
   const [periods, setPeriods] = useState<PeriodOption[]>([]);
-  const [sessionType, setSessionType] = useState('regular');
-  const [periodId, setPeriodId] = useState<string | null>(null);
+  const [sessionType, setSessionType] = useState(searchParams.get('sessionType') || 'regular');
+  const [periodId, setPeriodId] = useState<string | null>(() => searchParams.get('periodId'));
   const [questions, setQuestions] = useState<CurriculumQuestionOption[]>([]);
   const [assignments, setAssignments] = useState<AssignmentRow[]>([]);
   const [kind, setKind] = useState<'classwork' | 'homework'>('homework');
   const [title, setTitle] = useState('');
   const [instructions, setInstructions] = useState('');
-  const [classId, setClassId] = useState<string | null>(null);
-  const [subjectId, setSubjectId] = useState<string | null>(null);
+  const [classId, setClassId] = useState<string | null>(() => searchParams.get('classId'));
+  const [subjectId, setSubjectId] = useState<string | null>(() => searchParams.get('subjectId'));
   const [academicYearId, setAcademicYearId] = useState<string | null>(null);
-  const [sessionDate, setSessionDate] = useState(new Date().toISOString().slice(0, 10));
+  const [sessionDate, setSessionDate] = useState(searchParams.get('date') || new Date().toISOString().slice(0, 10));
   const [dueAt, setDueAt] = useState('');
   const [questionIds, setQuestionIds] = useState<string[]>([]);
   const [allowLateSubmission, setAllowLateSubmission] = useState(false);
@@ -96,14 +98,14 @@ export function AssignmentsPage() {
     const matchingYear = academicYears.find((item) => item.name === selectedClass?.academicYear);
     setAcademicYearId(matchingYear?._id ?? null);
     setPeriodId(null);
-    setSubjectId(null);
+    setSubjectId(classId === initialClassId ? searchParams.get('subjectId') : null);
     setQuestionIds([]);
     setLoadingSubjects(true);
     api.get<SubjectOption[]>('/academic-management/subjects', { params: { classId } })
       .then(({ data }) => setSubjects(data.filter((item) => item && item._id)))
       .catch(() => notifications.show({ title: 'Subjects unavailable', message: 'Could not load subjects for this class.', color: 'red' }))
       .finally(() => setLoadingSubjects(false));
-  }, [classId, classes, academicYears]);
+  }, [classId, classes, academicYears, initialClassId, searchParams]);
 
 
   useEffect(() => {
@@ -114,12 +116,17 @@ export function AssignmentsPage() {
     }
     setPeriodId(null);
     api.get<PeriodOption[]>('/academic-management/periods', { params: { academicYearId, sessionType } })
-      .then(({ data }) => setPeriods(data.filter((item) => item && item._id)))
+      .then(({ data }) => {
+        const activePeriods = data.filter((item) => item && item._id);
+        setPeriods(activePeriods);
+        const requestedPeriodId = searchParams.get('periodId');
+        if (requestedPeriodId && activePeriods.some((item) => item._id === requestedPeriodId)) setPeriodId(requestedPeriodId);
+      })
       .catch(() => {
         setPeriods([]);
         notifications.show({ title: 'Periods unavailable', message: 'Could not load periods for this academic year and session.', color: 'red' });
       });
-  }, [academicYearId, sessionType]);
+  }, [academicYearId, sessionType, searchParams]);
 
   useEffect(() => {
     if (!classId || !subjectId) {
