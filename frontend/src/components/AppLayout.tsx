@@ -76,6 +76,7 @@ const navItems = [
   { group: 'My learning', label: 'My assigned work', icon: IconBook, path: '/my-work', roles: ['student'] },
   { group: 'School operations', label: 'Attendance', icon: IconClipboardCheck, path: '/attendance', roles: ['admin', 'level_coordinator', ...academicRoles, ...teachingRoles] },
   { group: 'School operations', label: 'Monthly attendance', icon: IconChartLine, path: '/attendance/monthly', roles: ['admin', 'level_coordinator', ...academicRoles, ...teachingRoles] },
+  { group: 'School operations', label: 'Audit history', icon: IconClipboardList, path: '/audit-logs', roles: ['admin', 'academic_head', 'principal'] },
   { group: 'Quiz & Events', label: 'Quiz & Event Hub', icon: IconLayoutDashboard, path: '/quiz', roles: allQuizRoles },
   { group: 'Quiz & Events', label: 'Question bank', icon: IconBook, path: '/quiz/questions', roles: [...academicRoles, 'teacher', 'eca_coordinator', 'quiz_club_coach', 'quiz_coordinator', 'quiz_organizer'] },
   { group: 'Quiz & Events', label: 'Quizzes', icon: IconPlayerPlay, path: '/quiz/manage', roles: allQuizRoles },
