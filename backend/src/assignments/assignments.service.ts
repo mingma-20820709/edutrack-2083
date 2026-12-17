@@ -344,7 +344,7 @@ export class AssignmentsService {
       entityType: 'assignment',
       entityId: assignment._id,
       actorUserId: new Types.ObjectId(actor.userId),
-      metadata: { kind: assignment.kind, dueAt: assignment.dueAt?.toISOString() },
+      metadata: { kind: assignment.kind, dueAt: assignment.dueAt?.toISOString(), studentIds: assignment.studentIds.map((id) => id.toString()) },
     });
     return this.toSafeAssignment(published);
   }
