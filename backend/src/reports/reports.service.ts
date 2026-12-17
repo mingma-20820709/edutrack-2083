@@ -191,6 +191,35 @@ export class ReportsService {
       followUpRequired: discipline.filter((item) => item.followUpStatus === 'follow_up_required').length,
       resolved: discipline.filter((item) => item.followUpStatus === 'resolved').length,
     };
+    const referenceKey = (value: unknown) => {
+      if (!value) return 'unassigned';
+      if (typeof value === 'object' && '_id' in value) {
+        return String((value as { _id: unknown })._id);
+      }
+      return String(value);
+    };
+    const subjectGroups = new Map<string, typeof work>();
+    const topicGroups = new Map<string, typeof work>();
+    for (const item of work) {
+      const subjectKey = referenceKey(item.subject);
+      const subjectItems = subjectGroups.get(subjectKey) ?? [];
+      subjectItems.push(item);
+      subjectGroups.set(subjectKey, subjectItems);
+      if (item.topic) {
+        const topicKey = referenceKey(item.topic);
+        const topicItems = topicGroups.get(topicKey) ?? [];
+        topicItems.push(item);
+        topicGroups.set(topicKey, topicItems);
+      }
+    }
+    const subjectPerformance = [...subjectGroups.values()].map((items) => ({
+      subject: items[0].subject,
+      ...summarizeWork(items),
+    }));
+    const topicPerformance = [...topicGroups.values()].map((items) => ({
+      topic: items[0].topic,
+      ...summarizeWork(items),
+    }));
 
     return {
       student: {
@@ -208,6 +237,8 @@ export class ReportsService {
         classwork: summarizeWork(work.filter((item) => item.kind === AssignmentKind.CLASSWORK)),
         homework: summarizeWork(work.filter((item) => item.kind === AssignmentKind.HOMEWORK)),
         overall: summarizeWork(work),
+        bySubject: subjectPerformance,
+        byTopic: topicPerformance,
         attendance: access.canViewAttendance ? attendanceCounts : null,
         handwriting: {
           assessments: handwriting.length,
