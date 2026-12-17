@@ -425,6 +425,7 @@ export function QuizzesPage() {
     return () => {
       cancelled = true;
       window.clearTimeout(timer);
+      setSearchingQuestions(false);
     };
   }, [questionSearch, questionSource, opened, addQuestionsNow, pickMode]);
 
