@@ -22,6 +22,8 @@ describe('AssignmentsService', () => {
       emptyModel as never,
       emptyModel as never,
       emptyModel as never,
+      emptyModel as never,
+      emptyModel as never,
       notificationsService as never,
     );
   });
