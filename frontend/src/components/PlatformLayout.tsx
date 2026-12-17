@@ -1,23 +1,95 @@
-import { AppShell, Anchor, Group, Text } from '@mantine/core';
-import { IconShieldLock } from '@tabler/icons-react';
-import { Link, Outlet } from 'react-router-dom';
+import { AppShell, Avatar, Badge, Divider, Group, NavLink, Stack, Text } from '@mantine/core';
+import {
+  IconActivity, IconBell, IconBuilding, IconChartBar, IconCreditCard,
+  IconLayoutDashboard, IconLock, IconSchool, IconShield, IconUsers,
+} from '@tabler/icons-react';
+import { Link, Outlet, useLocation } from 'react-router-dom';
+import { useAuth } from '../lib/useAuth';
+
+const sections = [
+  {
+    label: 'System',
+    items: [
+      { label: 'Dashboard', path: '/platform', icon: IconLayoutDashboard, active: 'exact' as const },
+      { label: 'Activity Log', path: '#activity', icon: IconActivity, planned: true },
+    ],
+  },
+  {
+    label: 'Tenant Management',
+    items: [
+      { label: 'Schools', path: '/platform#schools', icon: IconBuilding },
+      { label: 'Subscription Plans', path: '#plans', icon: IconCreditCard, planned: true },
+      { label: 'Subscriptions', path: '#subscriptions', icon: IconCreditCard, planned: true },
+    ],
+  },
+  {
+    label: 'User Management',
+    items: [
+      { label: 'All Users', path: '#users', icon: IconUsers, planned: true },
+      { label: 'Roles', path: '#roles', icon: IconShield, planned: true },
+      { label: 'Permissions', path: '#permissions', icon: IconLock, planned: true },
+    ],
+  },
+];
 
 export function PlatformLayout() {
+  const { user } = useAuth();
+  const location = useLocation();
   return (
-    <AppShell header={{ height: 64 }} padding="md">
-      <AppShell.Header>
+    <AppShell
+      className="platform-shell"
+      header={{ height: 62 }}
+      navbar={{ width: 252, breakpoint: 'sm' }}
+      padding={0}
+    >
+      <AppShell.Header className="platform-header">
         <Group h="100%" px="lg" justify="space-between">
-          <Group gap="xs">
-            <IconShieldLock size={22} />
-            <Text fw={800}>EduTrack Platform</Text>
+          <Group gap="sm">
+            <IconSchool size={23} color="#68a9f5" />
+            <Text fw={800} size="lg">EduTrack Admin</Text>
           </Group>
-          <Group gap="lg">
-            <Anchor component={Link} to="/platform" fw={600}>Overview & schools</Anchor>
-            <Anchor component={Link} to="/platform/credential-requests">Credential requests</Anchor>
+          <Group gap="md">
+            <Badge variant="light" color="blue">PLATFORM</Badge>
+            <IconBell size={19} color="#a1a1aa" />
+            <Avatar size="sm" color="dark">{(user?.username || user?.email || 'SA').slice(0, 2).toUpperCase()}</Avatar>
           </Group>
         </Group>
       </AppShell.Header>
-      <AppShell.Main>
+      <AppShell.Navbar className="platform-navbar" p="md">
+        <Stack gap="lg">
+          {sections.map((section) => (
+            <div key={section.label}>
+              <Text size="xs" c="dimmed" fw={700} tt="uppercase" mb="xs" px="xs">{section.label}</Text>
+              <Stack gap={4}>
+                {section.items.map((item) => (
+                  <NavLink
+                    key={item.label}
+                    component={item.planned ? 'button' : Link}
+                    to={item.planned ? undefined : item.path}
+                    label={item.label}
+                    leftSection={<item.icon size={18} stroke={1.7} />}
+                    active={!item.planned && (item.active === 'exact' ? location.pathname === item.path : location.pathname === '/platform' && item.path.includes('#schools') ? location.hash === '#schools' : location.pathname.startsWith(item.path.split('#')[0]) && item.path !== '/platform#schools')}
+                    disabled={Boolean(item.planned)}
+                    rightSection={item.planned ? <Badge size="xs" color="gray" variant="light">Soon</Badge> : undefined}
+                    className="platform-nav-link"
+                  />
+                ))}
+              </Stack>
+            </div>
+          ))}
+          <Divider color="#27272a" />
+          <NavLink
+            component={Link}
+            to="/platform/credential-requests"
+            label="Credential Requests"
+            leftSection={<IconChartBar size={18} />}
+            active={location.pathname.startsWith('/platform/credential-requests')}
+            className="platform-nav-link"
+          />
+        </Stack>
+        <Text size="xs" c="dimmed" mt="auto" px="xs">EduTrack Platform · Nepal</Text>
+      </AppShell.Navbar>
+      <AppShell.Main className="platform-main">
         <Outlet />
       </AppShell.Main>
     </AppShell>
