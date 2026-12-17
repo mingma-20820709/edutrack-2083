@@ -58,7 +58,7 @@ export class DashboardService {
         { $group: { _id: '$entries.status', count: { $sum: 1 } } },
       ]).exec() as Promise<AttendanceCount[]>,
       this.weaknessModel.countDocuments({ status: WeaknessStatus.ACTIVE }),
-      this.evaluationModel.countDocuments({ evaluatedAt: { $gte: fromDate, $lte: toDate } }),
+      this.evaluationModel.distinct('responseId', { evaluatedAt: { $gte: fromDate, $lte: toDate } }),
     ]);
     const assignmentIds = assignments.map((item) => item._id);
     const [submittedResponses, awaitingEvaluation, evaluatedResponses] = assignmentIds.length
@@ -94,7 +94,7 @@ export class DashboardService {
         attendanceRate: attendanceTotal ? Number(((present + late) / attendanceTotal * 100).toFixed(2)) : null,
       },
       learningSupport: { activeWeaknessRecords: activeWeaknesses },
-      assessment: { evaluationsCompleted: recentEvaluations },
+      assessment: { evaluatedResponsesInPeriod: recentEvaluations.length },
     };
   }
 
