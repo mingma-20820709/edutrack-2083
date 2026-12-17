@@ -278,6 +278,20 @@ export function ParentProfilePage() {
     }
   };
 
+  const updateLinkPermission = async (
+    child: FamilyChild,
+    field: 'canViewResults' | 'canViewAttendance' | 'canReceiveNotifications',
+    value: boolean,
+  ) => {
+    try {
+      await api.patch('/parent-students/links/' + child.relationship._id, { [field]: value });
+      await loadProfile();
+      notifications.show({ title: 'Parent access updated', message: 'The linked student permissions were saved.', color: 'green' });
+    } catch (error: unknown) {
+      notifications.show({ title: 'Could not update parent access', message: errorText(error), color: 'red' });
+    }
+  };
+
   const unlinkChild = async (child: FamilyChild) => {
     if (!window.confirm(`Unlink ${child.firstName} ${child.lastName} from this parent? Student records and enrollment history will be kept.`)) return;
     try {
@@ -429,6 +443,13 @@ export function ParentProfilePage() {
               </Group>
             ) : <Badge variant="light" tt="capitalize">{child.relationship.relationship}</Badge>}
           </Group>
+          {isAdmin && (
+            <SimpleGrid cols={{ base: 1, sm: 3 }} mt="md">
+              <Checkbox label="Can view results" checked={child.relationship.canViewResults} onChange={(event) => void updateLinkPermission(child, 'canViewResults', event.currentTarget.checked)} />
+              <Checkbox label="Can view attendance" checked={child.relationship.canViewAttendance} onChange={(event) => void updateLinkPermission(child, 'canViewAttendance', event.currentTarget.checked)} />
+              <Checkbox label="Receive notifications" checked={child.relationship.canReceiveNotifications} onChange={(event) => void updateLinkPermission(child, 'canReceiveNotifications', event.currentTarget.checked)} />
+            </SimpleGrid>
+          )}
           <Group mt="md" mb="md">
             <Badge color="blue" variant="light">Fees: NPR {child.feeSummary.total}</Badge>
             <Badge color="teal" variant="light">Paid: NPR {child.feeSummary.paid}</Badge>
