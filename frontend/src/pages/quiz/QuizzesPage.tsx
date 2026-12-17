@@ -25,6 +25,8 @@ import {
 } from '@mantine/core';
 import { DateTimePicker } from '@mantine/dates';
 import {
+  IconArrowDown,
+  IconArrowUp,
   IconCheck,
   IconPlayerPlay,
   IconPlus,
@@ -77,6 +79,11 @@ type StaffUser = { _id: string; displayName?: string; username?: string; role: s
 type IndependentGkQuestion = {
   _id: string; text: string; textNepali?: string; type: string; difficulty: string;
   categoryId?: { name?: string } | string; status: string;
+  options?: Array<{ text: string; textNepali?: string; isCorrect?: boolean }>;
+  correctAnswer?: string; correctAnswerNepali?: string;
+  explanation?: string; explanationNepali?: string;
+  marks?: number; negativeMarks?: number; timeLimitSeconds?: number;
+  mediaUrl?: string; mediaType?: 'image' | 'audio' | 'video';
 };
 type QuestionSource = 'academic_bank' | 'shared_academic' | 'independent_gk';
 type QuestionPageState = { page: number; total: number; totalPages: number };
@@ -679,18 +686,24 @@ export function QuizzesPage() {
     return true;
   });
   const selectedSharedQuestionCount = sharedQuestions.filter((q) => selectedQuestionIds.includes(q._id)).length;
-  const selectedManualQuestions: Array<{ id: string; text: string; nepali?: string; details: string }> = selectedQuestionIds.flatMap((id) => {
+  const selectedManualQuestions: Array<{
+    id: string; text: string; nepali?: string; details: string;
+    options?: Array<{ text: string; textNepali?: string; isCorrect?: boolean }>;
+    answer?: string; answerNepali?: string; explanation?: string; explanationNepali?: string;
+    marks?: number; negativeMarks?: number; timeLimitSeconds?: number;
+    mediaUrl?: string; mediaType?: 'image' | 'audio' | 'video';
+  }> = selectedQuestionIds.flatMap((id) => {
     if (questionSource === 'shared_academic') {
       const question = sharedQuestions.find((item) => item._id === id);
-      return question ? [{ id, text: question.text, nepali: question.textNepali, details: `Shared · ${question.subject} · Class ${question.classLevel}` }] : [];
+      return question ? [{ id, text: question.text, nepali: question.textNepali, details: `Shared · ${question.subject} · Class ${question.classLevel} · ${question.difficulty}`, options: question.options, answer: question.correctAnswer, answerNepali: question.correctAnswerNepali, explanation: question.explanation, explanationNepali: question.explanationNepali, marks: question.marks, negativeMarks: question.negativeMarks, timeLimitSeconds: question.timeLimitSeconds, mediaUrl: question.mediaUrl, mediaType: question.mediaType }] : [];
     }
     if (questionSource === 'independent_gk') {
       const question = gkQuestions.find((item) => item._id === id);
       const category = typeof question?.categoryId === 'object' ? question.categoryId.name : undefined;
-      return question ? [{ id, text: question.text, nepali: question.textNepali, details: [category, question.difficulty].filter(Boolean).join(' · ') || 'Independent GK' }] : [];
+      return question ? [{ id, text: question.text, nepali: question.textNepali, details: [category, question.difficulty].filter(Boolean).join(' · ') || 'Independent GK', options: question.options, answer: question.correctAnswer, answerNepali: question.correctAnswerNepali, explanation: question.explanation, explanationNepali: question.explanationNepali, marks: question.marks, negativeMarks: question.negativeMarks, timeLimitSeconds: question.timeLimitSeconds, mediaUrl: question.mediaUrl, mediaType: question.mediaType }] : [];
     }
     const question = bankQuestions.find((item) => item._id === id);
-    return question ? [{ id, text: question.text, nepali: question.textNepali, details: [question.subject, question.topic, question.difficulty].filter(Boolean).join(' · ') }] : [];
+    return question ? [{ id, text: question.text, nepali: question.textNepali, details: [question.subject, question.topic, question.difficulty].filter(Boolean).join(' · '), options: question.options, answer: question.correctAnswer, answerNepali: question.correctAnswerNepali, explanation: question.explanation, explanationNepali: question.explanationNepali, marks: question.marks, negativeMarks: question.negativeMarks, timeLimitSeconds: question.timeLimitSeconds, mediaUrl: question.mediaUrl, mediaType: question.mediaType }] : [];
   });
 
   const participantQuizSlot = (participantQuiz as (Quiz & { timetableSlot?: TeacherSlot }) | null)?.timetableSlot;
@@ -1618,22 +1631,50 @@ export function QuizzesPage() {
                 ) : (
                   <Stack gap={6}>
                     {selectedManualQuestions.map((question, index) => (
-                      <Group key={question.id} justify="space-between" align="flex-start" wrap="nowrap">
-                        <Stack gap={2} style={{ flex: 1 }}>
-                          <Text size="xs" fw={600}>{index + 1}. {question.text}</Text>
-                          {question.nepali && <Text size="xs" c="dimmed">{question.nepali}</Text>}
-                          <Text size="xs" c="dimmed">{question.details}</Text>
-                        </Stack>
-                        <Button
-                          size="compact-xs"
-                          variant="subtle"
-                          color="red"
-                          leftSection={<IconTrash size={13} />}
-                          onClick={() => setSelectedQuestionIds((current) => current.filter((selectedId) => selectedId !== question.id))}
-                        >
-                          Remove
-                        </Button>
-                      </Group>
+                      <Card key={question.id} withBorder radius="sm" padding="xs">
+                        <Group justify="space-between" align="flex-start" wrap="nowrap">
+                          <Stack gap={3} style={{ flex: 1 }}>
+                            <Text size="xs" fw={700}>{index + 1}. {question.text}</Text>
+                            {question.nepali && <Text size="xs" c="dimmed">{question.nepali}</Text>}
+                            <Text size="xs" c="dimmed">{question.details}</Text>
+                            {question.mediaUrl && (
+                              question.mediaType === 'image'
+                                ? <img src={question.mediaUrl} alt="Question media" style={{ maxWidth: 180, maxHeight: 110, objectFit: 'contain' }} />
+                                : question.mediaType === 'audio'
+                                  ? <audio controls src={question.mediaUrl} style={{ maxWidth: '100%' }} />
+                                  : <video controls src={question.mediaUrl} style={{ maxWidth: 220, maxHeight: 130 }} />
+                            )}
+                            {question.options?.length ? (
+                              <Stack gap={2} mt={3}>
+                                {question.options.map((option, optionIndex) => (
+                                  <Group key={optionIndex} gap={6} wrap="nowrap">
+                                    <Badge size="xs" color={option.isCorrect ? 'teal' : 'gray'}>{String.fromCharCode(65 + optionIndex)}</Badge>
+                                    <Text size="xs" c={option.isCorrect ? 'teal' : undefined}>{option.text}</Text>
+                                    {option.textNepali && <Text size="xs" c="dimmed">{option.textNepali}</Text>}
+                                  </Group>
+                                ))}
+                              </Stack>
+                            ) : null}
+                            {question.answer && <Text size="xs" c="teal" fw={600}>Answer: {question.answer}{question.answerNepali ? ` · ${question.answerNepali}` : ''}</Text>}
+                            {question.explanation && <Text size="xs" c="dimmed">Explanation: {question.explanation}</Text>}
+                            {question.explanationNepali && <Text size="xs" c="dimmed">{question.explanationNepali}</Text>}
+                            <Group gap={5}>
+                              {question.marks !== undefined && <Badge size="xs" variant="light">{question.marks} mark(s)</Badge>}
+                              {question.negativeMarks !== undefined && question.negativeMarks > 0 && <Badge size="xs" color="red" variant="light">−{question.negativeMarks}</Badge>}
+                              {question.timeLimitSeconds !== undefined && <Badge size="xs" variant="light">{question.timeLimitSeconds}s</Badge>}
+                            </Group>
+                          </Stack>
+                          <Stack gap={3}>
+                            <Button size="compact-xs" variant="light" disabled={index === 0} onClick={() => setSelectedQuestionIds((current) => {
+                              const next = [...current]; [next[index - 1], next[index]] = [next[index], next[index - 1]]; return next;
+                            })} aria-label="Move question up"><IconArrowUp size={13} /></Button>
+                            <Button size="compact-xs" variant="light" disabled={index === selectedManualQuestions.length - 1} onClick={() => setSelectedQuestionIds((current) => {
+                              const next = [...current]; [next[index], next[index + 1]] = [next[index + 1], next[index]]; return next;
+                            })} aria-label="Move question down"><IconArrowDown size={13} /></Button>
+                            <Button size="compact-xs" variant="subtle" color="red" leftSection={<IconTrash size={13} />} onClick={() => setSelectedQuestionIds((current) => current.filter((selectedId) => selectedId !== question.id))}>Remove</Button>
+                          </Stack>
+                        </Group>
+                      </Card>
                     ))}
                   </Stack>
                 )}
