@@ -2,6 +2,7 @@ import { Transform } from 'class-transformer';
 import {
   IsBoolean,
   IsNotEmpty,
+  IsMongoId,
   IsOptional,
   IsString,
   MaxLength,
@@ -50,6 +51,10 @@ export class UpdateClassDto {
   @IsString()
   @MaxLength(500)
   description?: string;
+
+  @IsOptional()
+  @IsMongoId()
+  classTeacherId?: string | null;
 
   @IsOptional()
   @IsBoolean()
