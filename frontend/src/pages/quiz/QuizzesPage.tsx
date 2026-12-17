@@ -578,6 +578,19 @@ export function QuizzesPage() {
     return true;
   });
   const selectedSharedQuestionCount = sharedQuestions.filter((q) => selectedQuestionIds.includes(q._id)).length;
+  const selectedManualQuestions: Array<{ id: string; text: string; nepali?: string; details: string }> = selectedQuestionIds.flatMap((id) => {
+    if (questionSource === 'shared_academic') {
+      const question = sharedQuestions.find((item) => item._id === id);
+      return question ? [{ id, text: question.text, nepali: question.textNepali, details: `Shared · ${question.subject} · Class ${question.classLevel}` }] : [];
+    }
+    if (questionSource === 'independent_gk') {
+      const question = gkQuestions.find((item) => item._id === id);
+      const category = typeof question?.categoryId === 'object' ? question.categoryId.name : undefined;
+      return question ? [{ id, text: question.text, nepali: question.textNepali, details: [category, question.difficulty].filter(Boolean).join(' · ') || 'Independent GK' }] : [];
+    }
+    const question = bankQuestions.find((item) => item._id === id);
+    return question ? [{ id, text: question.text, nepali: question.textNepali, details: [question.subject, question.topic, question.difficulty].filter(Boolean).join(' · ') }] : [];
+  });
 
   const participantQuizSlot = (participantQuiz as (Quiz & { timetableSlot?: TeacherSlot }) | null)?.timetableSlot;
   const participantQuizClassId = participantQuiz
@@ -1465,6 +1478,44 @@ export function QuizzesPage() {
                   />
                 ))}
                 </Stack>
+                <Divider />
+                <Group justify="space-between" align="center">
+                  <Text size="sm" fw={700}>Selected questions for this quiz</Text>
+                  <Group gap="xs">
+                    <Badge color={selectedManualQuestions.length ? 'teal' : 'gray'} variant="light">
+                      {selectedManualQuestions.length} selected
+                    </Badge>
+                    {selectedQuestionIds.length > 0 && (
+                      <Button size="compact-xs" variant="subtle" color="red" onClick={() => setSelectedQuestionIds([])}>
+                        Clear all
+                      </Button>
+                    )}
+                  </Group>
+                </Group>
+                {selectedManualQuestions.length === 0 ? (
+                  <Text size="xs" c="dimmed">No questions selected yet. Select questions above to review them here.</Text>
+                ) : (
+                  <Stack gap={6}>
+                    {selectedManualQuestions.map((question, index) => (
+                      <Group key={question.id} justify="space-between" align="flex-start" wrap="nowrap">
+                        <Stack gap={2} style={{ flex: 1 }}>
+                          <Text size="xs" fw={600}>{index + 1}. {question.text}</Text>
+                          {question.nepali && <Text size="xs" c="dimmed">{question.nepali}</Text>}
+                          <Text size="xs" c="dimmed">{question.details}</Text>
+                        </Stack>
+                        <Button
+                          size="compact-xs"
+                          variant="subtle"
+                          color="red"
+                          leftSection={<IconTrash size={13} />}
+                          onClick={() => setSelectedQuestionIds((current) => current.filter((selectedId) => selectedId !== question.id))}
+                        >
+                          Remove
+                        </Button>
+                      </Group>
+                    ))}
+                  </Stack>
+                )}
               </Stack>
             ) : (
               <SimpleGrid cols={3}>
