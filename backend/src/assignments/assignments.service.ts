@@ -115,14 +115,21 @@ export class AssignmentsService {
       academicYearId: new Types.ObjectId(dto.academicYearId),
       sessionType: dto.sessionType,
       isActive: true,
-    }).select('_id periodNumber').lean();
+    } as never).select('_id periodNumber').lean();
     if (!period) throw new BadRequestException('Select an active period in the selected academic year and session');
     const timetable = await this.timetableModel.findOne({
       classId: new Types.ObjectId(dto.classId),
       academicYearId: new Types.ObjectId(dto.academicYearId),
       sessionType: dto.sessionType,
       status: TimetableStatus.PUBLISHED,
-    }).select('entries').lean();
+    } as never).select('entries').lean() as unknown as {
+      entries: Array<{
+        dayOfWeek: TimetableDay;
+        periodId: Types.ObjectId;
+        subjectId: Types.ObjectId;
+        teacherId: Types.ObjectId;
+      }>;
+    } | null;
     if (!timetable) throw new BadRequestException('The selected class has no published timetable for this session');
     const timetableEntry = timetable.entries.find((entry) =>
       entry.dayOfWeek === dto.dayOfWeek &&
@@ -256,7 +263,7 @@ export class AssignmentsService {
     if (query.subjectId) filter.subjectId = new Types.ObjectId(query.subjectId);
     if (query.academicYearId) filter.academicYearId = new Types.ObjectId(query.academicYearId);
     if (query.periodId) filter.periodId = new Types.ObjectId(query.periodId);
-    if (query.dayOfWeek) filter.dayOfWeek = query.dayOfWeek;
+    if (query.dayOfWeek) filter.dayOfWeek = query.dayOfWeek as TimetableDay;
     if (query.kind) filter.kind = query.kind;
     if (query.status) filter.status = query.status;
 
