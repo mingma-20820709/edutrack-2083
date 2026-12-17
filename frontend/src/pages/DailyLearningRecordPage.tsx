@@ -19,6 +19,9 @@ interface StudentOption {
 interface SubjectOption { _id: string; name: string; code: string }
 interface WorkItem {
   assignmentId: string;
+  periodId?: { periodNumber: number; startTime: string; endTime: string } | string;
+  dayOfWeek?: string;
+  sessionType?: string;
   title: string;
   status: string;
   totalMarks: number;
@@ -242,11 +245,12 @@ export function DailyLearningRecordPage() {
                   {[...record.classwork, ...record.homework].length ? (
                     <Table.ScrollContainer minWidth={620}>
                       <Table striped>
-                        <Table.Thead><Table.Tr><Table.Th>Activity</Table.Th><Table.Th>Type</Table.Th><Table.Th>Status</Table.Th><Table.Th>Marks</Table.Th></Table.Tr></Table.Thead>
+                        <Table.Thead><Table.Tr><Table.Th>Activity</Table.Th><Table.Th>Period</Table.Th><Table.Th>Type</Table.Th><Table.Th>Status</Table.Th><Table.Th>Marks</Table.Th></Table.Tr></Table.Thead>
                         <Table.Tbody>
                           {[...record.classwork, ...record.homework].map((item) => (
                             <Table.Tr key={item.assignmentId}>
                               <Table.Td>{item.title}</Table.Td>
+                              <Table.Td>{typeof item.periodId === 'object' && item.periodId ? 'P' + item.periodId.periodNumber + ' · ' + item.periodId.startTime : '—'}<Text size="xs" c="dimmed">{item.dayOfWeek || ''} {item.sessionType ? '· ' + item.sessionType.replaceAll('_', ' ') : ''}</Text></Table.Td>
                               <Table.Td>{record.classwork.some((entry) => entry.assignmentId === item.assignmentId) ? 'Classwork' : 'Homework'}</Table.Td>
                               <Table.Td><Badge color={item.status === 'evaluated' ? 'green' : item.status === 'missing' ? 'red' : 'blue'}>{item.status.replaceAll('_', ' ')}</Badge></Table.Td>
                               <Table.Td>{item.evaluation ? item.evaluation.marksAwarded + ' / ' + item.evaluation.totalMarks : '—'}</Table.Td>
