@@ -118,6 +118,12 @@ type QuizEvent = {
   difficulty: string;
   questionCount: number;
   scheduledAt: string;
+  selectionScheduledAt?: string;
+  selectionQuestionCount?: number;
+  selectionDurationMinutes?: number;
+  selectionTotalMarks?: number;
+  selectionPassMarks?: number;
+  selectionMethod?: 'overall_rank' | 'section_quota' | 'within_house';
   status: string;
   capacity: number;
   groupCount: number;
@@ -133,6 +139,12 @@ type EventForm = Pick<
   'name' | 'description' | 'type' | 'scope' | 'participationMode' | 'subject' | 'classRange' | 'difficulty' | 'questionCount' | 'groupCount' | 'membersPerGroup' | 'membersPerHouse' | 'capacity' | 'rotationType' | 'competitionCategory' | 'competitionCategories'
 > & {
   scheduledAt: Date | string | null;
+  selectionScheduledAt: Date | string | null;
+  selectionQuestionCount: number;
+  selectionDurationMinutes: number;
+  selectionTotalMarks: number;
+  selectionPassMarks: number;
+  selectionMethod: 'overall_rank' | 'section_quota' | 'within_house';
   timetableSlot: TeacherSlot | null;
   organizerIds: string[];
   houseIds: string[];
@@ -222,6 +234,12 @@ const blank: EventForm = {
   questionCount: 20,
   capacity: 30,
   scheduledAt: null,
+  selectionScheduledAt: null,
+  selectionQuestionCount: 30,
+  selectionDurationMinutes: 45,
+  selectionTotalMarks: 100,
+  selectionPassMarks: 0,
+  selectionMethod: 'overall_rank',
   groupCount: 4,
   membersPerGroup: 4,
   membersPerHouse: 4,
@@ -405,7 +423,16 @@ export function EventsPage() {
 
   const create = async () => {
     if (!form.scheduledAt) {
-      return notifications.show({ title: 'Choose a date', message: 'Set when the event will take place.', color: 'yellow' });
+      return notifications.show({ title: 'Choose the final date', message: 'Set when the final competition will take place.', color: 'yellow' });
+    }
+    if (!form.selectionScheduledAt) {
+      return notifications.show({ title: 'Choose the selection date', message: 'Set when the written selection examination will take place.', color: 'yellow' });
+    }
+    if (new Date(form.selectionScheduledAt).getTime() >= new Date(form.scheduledAt).getTime()) {
+      return notifications.show({ title: 'Invalid two-day schedule', message: 'The written selection examination must be before the final competition.', color: 'yellow' });
+    }
+    if (form.selectionPassMarks > form.selectionTotalMarks) {
+      return notifications.show({ title: 'Invalid pass marks', message: 'Pass marks cannot exceed the selection examination total.', color: 'yellow' });
     }
     if (form.scope === 'subject' && form.subjectIds.length === 0) {
       return notifications.show({ title: 'Choose subjects', message: 'Select at least one active subject offered to the chosen class sections.', color: 'yellow' });
@@ -426,6 +453,7 @@ export function EventsPage() {
         ...form,
         type: eventTypeFor(form.scope, form.participationMode),
         scheduledAt: new Date(form.scheduledAt).toISOString(),
+        selectionScheduledAt: new Date(form.selectionScheduledAt).toISOString(),
       });
       setOpened(false);
       setForm(blank);
@@ -766,7 +794,10 @@ export function EventsPage() {
                       {pretty(event.scope)} · {pretty(event.participationMode)} · {event.subject} · Classes {event.classRange}
                     </Text>
                     <Text c="dimmed" size="sm">
-                      {new Date(event.scheduledAt).toLocaleString()} · {event.questionCount} questions · {pretty(event.difficulty)}
+                      Final: {new Date(event.scheduledAt).toLocaleString()} · {event.questionCount} final questions · {pretty(event.difficulty)}
+                    </Text>
+                    <Text c="dimmed" size="sm">
+                      Written selection: {event.selectionScheduledAt ? new Date(event.selectionScheduledAt).toLocaleString() : 'Not scheduled'} · {event.selectionQuestionCount ?? 30} questions · {event.selectionDurationMinutes ?? 45} min · {event.selectionTotalMarks ?? 100} marks
                     </Text>
                     {event.timetableSlot && (
                       <Text size="sm" c="indigo" mt={4}>
@@ -1335,13 +1366,59 @@ export function EventsPage() {
             </Grid.Col>
             <Grid.Col span={12}>
               <Divider my="xs" />
-              <Text fw={700} mb="xs">4. Schedule and organizers</Text>
-              <DateTimePicker
-                label="Scheduled date & time"
-                required
-                value={form.scheduledAt}
-                onChange={(value) => setForm({ ...form, scheduledAt: value })}
-              />
+              <Text fw={700} mb="xs">4. Two-day competition schedule</Text>
+              <Grid>
+                <Grid.Col span={6}>
+                  <DateTimePicker
+                    label="Written selection examination"
+                    description="Day 1 — all eligible students take this test."
+                    required
+                    value={form.selectionScheduledAt}
+                    onChange={(value) => setForm({ ...form, selectionScheduledAt: value })}
+                  />
+                </Grid.Col>
+                <Grid.Col span={6}>
+                  <DateTimePicker
+                    label="Final competition"
+                    description="Day 2 — qualified students or teams only."
+                    required
+                    value={form.scheduledAt}
+                    onChange={(value) => setForm({ ...form, scheduledAt: value })}
+                  />
+                </Grid.Col>
+              </Grid>
+              <Text fw={700} mt="sm">5. Written selection test</Text>
+              <Grid>
+                <Grid.Col span={4}>
+                  <NumberInput label="Selection questions" min={1} max={200} value={form.selectionQuestionCount} onChange={(v) => setForm({ ...form, selectionQuestionCount: Number(v) || 1 })}/>
+                </Grid.Col>
+                <Grid.Col span={4}>
+                  <NumberInput label="Duration (minutes)" min={1} max={300} value={form.selectionDurationMinutes} onChange={(v) => setForm({ ...form, selectionDurationMinutes: Number(v) || 1 })}/>
+                </Grid.Col>
+                <Grid.Col span={4}>
+                  <NumberInput label="Total marks" min={1} max={1000} value={form.selectionTotalMarks} onChange={(v) => setForm({ ...form, selectionTotalMarks: Number(v) || 1 })}/>
+                </Grid.Col>
+                <Grid.Col span={4}>
+                  <NumberInput label="Minimum pass marks" min={0} max={1000} value={form.selectionPassMarks} onChange={(v) => setForm({ ...form, selectionPassMarks: Number(v) || 0 })}/>
+                </Grid.Col>
+                <Grid.Col span={8}>
+                  <Select
+                    label="Qualification ranking"
+                    data={[
+                      { value: 'overall_rank', label: 'Overall ranking across eligible students' },
+                      { value: 'section_quota', label: 'Quota from each class section' },
+                      { value: 'within_house', label: 'Ranking separately within each house' },
+                    ]}
+                    value={form.participationMode === 'house' ? 'within_house' : form.selectionMethod}
+                    disabled={form.participationMode === 'house'}
+                    onChange={(value) => value && setForm({ ...form, selectionMethod: value as EventForm['selectionMethod'] })}
+                  />
+                </Grid.Col>
+                <Grid.Col span={12}>
+                  <Text size="xs" c="dimmed">The written test is separate from final-round questions. Individual finalists are limited by the individual student count; group and house finalists are determined by the team and member limits above.</Text>
+                </Grid.Col>
+              </Grid>
+              <Text fw={700} mb="xs">6. Organizers</Text>
             </Grid.Col>
             {staffOptions.length > 0 && (
               <Grid.Col span={12}>
