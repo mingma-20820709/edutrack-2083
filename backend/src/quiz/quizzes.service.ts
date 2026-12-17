@@ -1405,6 +1405,7 @@ export class QuizzesService {
       const questionFilter: Record<string, unknown> = {
         _id: { $in: ids },
         schoolId: new Types.ObjectId(schoolId),
+        ...(gkOnly ? { isApproved: true } : {}),
         ...(allowedCategories.length ? { category: { $in: allowedCategories } } : {}),
         ...(allowedQuestionTypes.length ? { type: { $in: allowedQuestionTypes } } : {}),
         ...(allowedQuestionTopics.length ? { topic: { $in: allowedQuestionTopics } } : {}),
@@ -1465,6 +1466,8 @@ export class QuizzesService {
           eventId: new Types.ObjectId(autoPick.eventId),
         });
       }
+      // GK Growth must never bypass approval, including event-specific questions.
+      if (gkOnly) filter.isApproved = true;
       if (autoPick.subject) filter.subject = autoPick.subject;
       if (autoPick.classLevel) filter.classLevel = autoPick.classLevel;
       if (allowedTeacherQuestionScope) {
@@ -1485,8 +1488,10 @@ export class QuizzesService {
       if (autoPick.topics?.length) filter.topic = { $in: autoPick.topics };
 
       const candidates = await this.questionModel.find(filter).limit(autoPick.count * 3).lean();
-      if (!candidates.length) {
-        throw new BadRequestException('No matching approved questions found in the Question Bank');
+      if (candidates.length < autoPick.count) {
+        throw new BadRequestException(
+          `Only ${candidates.length} eligible approved questions match these filters; ${autoPick.count} requested`,
+        );
       }
       for (let i = candidates.length - 1; i > 0; i -= 1) {
         const j = Math.floor(Math.random() * (i + 1));
