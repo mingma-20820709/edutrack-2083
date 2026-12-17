@@ -172,6 +172,7 @@ export function QuizzesPage() {
   const [autoCount, setAutoCount] = useState(10);
   const [autoDifficulty, setAutoDifficulty] = useState<string>('mixed');
   const [autoClassLevel, setAutoClassLevel] = useState('');
+  const [academicTopicFilters, setAcademicTopicFilters] = useState<string[]>([]);
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -331,6 +332,8 @@ export function QuizzesPage() {
     setHouseIds([]);
     setOrganizerIds([]);
     setSelectedQuestionIds([]);
+    setAcademicTopicFilters([]);
+    setAutoClassLevel('');
     setScheduledAt(null);
     void loadModalRefs();
     setOpened(true);
@@ -393,6 +396,7 @@ export function QuizzesPage() {
           payload.autoPick = {
             subject: ((slot?.subjectName || subject).trim() || undefined),
             classLevel: autoClassLevel.trim() || undefined,
+            topics: academicTopicFilters.length ? academicTopicFilters : undefined,
             difficulty: autoDifficulty,
             count: autoCount,
             includeEventSpecific: Boolean(eventId),
@@ -526,6 +530,7 @@ export function QuizzesPage() {
   const selectedRoundTopics = selectedEventRound?.questionTopics ?? [];
   const roundUsesGkBank = selectedRoundCategories.includes('general_knowledge');
   const filteredBankQuestions = bankQuestions.filter((q) => {
+    if (academicTopicFilters.length && !academicTopicFilters.includes(q.topic || '')) return false;
     if (selectedRoundCategories.length) {
       const matchesCategory = selectedRoundCategories.some((category) =>
         q.category === category || (category === 'general_knowledge' && q.subject.toLowerCase() === 'general knowledge'),
@@ -1259,7 +1264,9 @@ export function QuizzesPage() {
             </Group>
 
             {pickMode === 'manual' ? (
-              <Stack gap="xs" mah={220} style={{ overflowY: 'auto' }}>
+              <Stack gap="xs">
+                {questionSource === 'academic_bank' && <MultiSelect label="Filter by topic" placeholder="All topics" searchable clearable data={[...new Set(bankQuestions.map((q) => q.topic).filter((topic): topic is string => Boolean(topic)))].sort().map((topic) => ({ value: topic, label: topic }))} value={academicTopicFilters} onChange={setAcademicTopicFilters} />}
+                <Stack gap="xs" mah={220} style={{ overflowY: 'auto' }}>
                 {questionSource === 'independent_gk' ? (
                   gkQuestions.length === 0 ? (
                     <Text size="xs" c="dimmed">No approved Independent GK questions are available. Add and approve questions in the Independent GK Bank first.</Text>
@@ -1287,11 +1294,13 @@ export function QuizzesPage() {
                     label={<Group gap="xs"><Text size="xs" fw={500}>{q.text}</Text><Badge size="xs" variant="light">{q.subject}</Badge><Badge size="xs" color={q.isApproved ? 'teal' : 'yellow'}>{q.isApproved ? 'Approved' : 'Pending'}</Badge></Group>}
                   />
                 ))}
+                </Stack>
               </Stack>
             ) : (
               <SimpleGrid cols={3}>
                 <NumberInput label="Question count" min={1} max={100} value={autoCount} onChange={(v) => setAutoCount(Number(v) || 10)} />
                 {questionSource === 'academic_bank' && <TextInput label="Class level (optional)" placeholder="e.g. 7" value={autoClassLevel} onChange={(e) => setAutoClassLevel(e.currentTarget.value)} />}
+                {questionSource === 'academic_bank' && <MultiSelect label="Topics (optional)" placeholder="All topics" searchable clearable data={[...new Set(bankQuestions.map((q) => q.topic).filter((topic): topic is string => Boolean(topic)))].sort().map((topic) => ({ value: topic, label: topic }))} value={academicTopicFilters} onChange={setAcademicTopicFilters} />}
                 <Select
                   label="Difficulty"
                   value={autoDifficulty}
