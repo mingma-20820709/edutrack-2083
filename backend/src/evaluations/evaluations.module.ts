@@ -9,11 +9,13 @@ import { Evaluation, EvaluationSchema } from './schemas/evaluation.schema.js';
 import { EvaluationsController } from './evaluations.controller.js';
 import { EvaluationsService } from './evaluations.service.js';
 import { WeaknessesModule } from '../weaknesses/weaknesses.module.js';
+import { NotificationsModule } from '../notifications/notifications.module.js';
 
 @Module({
   imports: [
     AssignmentsModule,
     WeaknessesModule,
+    NotificationsModule,
     MongooseModule.forFeature([
       { name: Evaluation.name, schema: EvaluationSchema },
       { name: StudentResponse.name, schema: StudentResponseSchema },
