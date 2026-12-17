@@ -61,16 +61,23 @@ export function PlatformLayout() {
             <div key={section.label}>
               <Text size="xs" c="dimmed" fw={700} tt="uppercase" mb="xs" px="xs">{section.label}</Text>
               <Stack gap={4}>
-                {section.items.map((item) => (
+                {section.items.map((item) => item.planned ? (
                   <NavLink
                     key={item.label}
-                    component={item.planned ? 'button' : Link}
-                    to={item.planned ? undefined : item.path}
                     label={item.label}
                     leftSection={<item.icon size={18} stroke={1.7} />}
-                    active={!item.planned && (item.active === 'exact' ? location.pathname === item.path : location.pathname === '/platform' && item.path.includes('#schools') ? location.hash === '#schools' : location.pathname.startsWith(item.path.split('#')[0]) && item.path !== '/platform#schools')}
-                    disabled={Boolean(item.planned)}
-                    rightSection={item.planned ? <Badge size="xs" color="gray" variant="light">Soon</Badge> : undefined}
+                    disabled
+                    rightSection={<Badge size="xs" color="gray" variant="light">Soon</Badge>}
+                    className="platform-nav-link"
+                  />
+                ) : (
+                  <NavLink
+                    key={item.label}
+                    component={Link}
+                    to={item.path}
+                    label={item.label}
+                    leftSection={<item.icon size={18} stroke={1.7} />}
+                    active={item.active === 'exact' ? location.pathname === item.path : item.path === '/platform#schools' ? location.pathname === '/platform' : location.pathname.startsWith(item.path)}
                     className="platform-nav-link"
                   />
                 ))}
