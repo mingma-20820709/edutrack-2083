@@ -10,6 +10,7 @@ describe('EvaluationsService objective marking', () => {
     emptyModel as never,
     emptyModel as never,
     emptyModel as never,
+    { notifyStudents: vi.fn().mockResolvedValue(1) } as never,
   );
   const autoMark = (service as unknown as {
     autoMark: (question: unknown, answer: unknown) => number | null;
