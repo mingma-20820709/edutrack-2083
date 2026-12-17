@@ -1032,6 +1032,7 @@ export function QuizzesPage() {
                           <Badge color={statusColors[quiz.status] || 'gray'} variant="light" tt="capitalize">
                             {quiz.status}
                           </Badge>
+                          {quiz.isArchived && <Badge color="gray" size="xs" variant="outline">Archived</Badge>}
                           {quiz.approvalStatus === 'pending' && (
                             <Badge color="yellow" size="xs" variant="outline">Pending approval</Badge>
                           )}
@@ -1060,7 +1061,7 @@ export function QuizzesPage() {
                               {user?.role === 'student' ? 'Join live' : 'Open live console'}
                             </Button>
                           )}
-                          {isAcademicStaff && quiz.approvalStatus === 'pending' && (
+                          {isAcademicStaff && !showArchived && quiz.approvalStatus === 'pending' && (
                             <Button
                               size="xs"
                               variant="light"
