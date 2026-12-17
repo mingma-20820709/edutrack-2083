@@ -227,7 +227,7 @@ export function AssessmentQuestionBankPage() {
                   </Group>
                 ))}
               </Stack>
-              <Select mt="sm" label="Correct option" data={['A', 'B', 'C', 'D'].filter((key, index) => Boolean(optionTexts[index].trim())).map((key) => ({ value: key, label: 'Option ' + key }))} value={correctOptionKey} onChange={(value) => value && setCorrectOptionKey(value)} />
+              <Select mt="sm" label="Correct option" data={['A', 'B', 'C', 'D'].filter((_, index) => Boolean(optionTexts[index].trim())).map((key) => ({ value: key, label: 'Option ' + key }))} value={correctOptionKey} onChange={(value) => value && setCorrectOptionKey(value)} />
             </Card>
           )}
           {questionType === 'true_false' && (
