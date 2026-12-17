@@ -54,7 +54,7 @@ export function PlatformSharedAcademicReviewPage() {
   const [notes, setNotes] = useState<Record<string, string>>({});
   const [error, setError] = useState('');
 
-  const load = useCallback(async (targetPage = page) => {
+  const load = useCallback(async (targetPage = 1) => {
     setLoading(true);
     setError('');
     try {
@@ -71,9 +71,9 @@ export function PlatformSharedAcademicReviewPage() {
     } finally {
       setLoading(false);
     }
-  }, [page, status, submittedSearch]);
+  }, [status, submittedSearch]);
 
-  useEffect(() => { void load(1); }, [status, submittedSearch]);
+  useEffect(() => { void load(1); }, [load]);
 
   const review = async (item: SharedAcademicQuestion, approved: boolean) => {
     setBusyId(item._id);
@@ -212,7 +212,7 @@ export function PlatformSharedAcademicReviewPage() {
                         />
                         <Group justify="flex-end">
                           <Button color="red" variant="light" loading={busyId === item._id} disabled={!!busyId}
-                            onClick={() => void review(item, false)}>Reject with note</Button>
+                            disabled={!!busyId || !(notes[item._id] || '').trim()} onClick={() => void review(item, false)}>Reject with note</Button>
                           <Button color="green" loading={busyId === item._id} disabled={!!busyId}
                             onClick={() => void review(item, true)}>Approve for shared library</Button>
                         </Group>
