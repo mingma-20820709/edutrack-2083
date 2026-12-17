@@ -61,7 +61,7 @@ const themeOptions = [
 type EduTheme = 'midnight' | 'violet' | 'emerald' | 'sunset' | 'ocean';
 
 const navItems = [
-  { group: 'Overview', label: 'Overview', icon: IconLayoutDashboard, path: '/dashboard', roles: ['admin', 'teacher', 'principal', 'academic_head'] },
+  { group: 'Overview', label: 'Overview', icon: IconLayoutDashboard, path: '/dashboard', roles: ['admin', 'academic_coordinator', 'academic_head', 'principal', 'exam_coordinator', 'manager', 'teacher', 'eca_coordinator', 'quiz_club_coach', 'dance_coach', 'sports_coach'] },
   { group: 'My learning', label: 'My timetable', icon: IconCalendar, path: '/my-timetable', roles: [...teachingRoles, 'student', 'parent'] },
   { group: 'School operations', label: 'Attendance', icon: IconClipboardCheck, path: '/attendance', roles: ['admin', 'level_coordinator', ...academicRoles, ...teachingRoles] },
   { group: 'School operations', label: 'Monthly attendance', icon: IconChartLine, path: '/attendance/monthly', roles: ['admin', 'level_coordinator', ...academicRoles, ...teachingRoles] },
