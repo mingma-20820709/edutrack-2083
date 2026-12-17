@@ -38,7 +38,7 @@ export class ClassesController {
   }
 
   @Get()
-  @Roles(...ACADEMIC_STAFF_ROLES, UserRole.TEACHER, UserRole.ECA_COORDINATOR, UserRole.QUIZ_CLUB_COACH)
+  @Roles(...ACADEMIC_STAFF_ROLES, UserRole.MANAGER, UserRole.LEVEL_COORDINATOR, UserRole.TEACHER, UserRole.ECA_COORDINATOR, UserRole.QUIZ_CLUB_COACH)
   @ApiOperation({ summary: 'Get classes with filters and pagination' })
   findAll(@Query() query: QueryClassesDto) {
     return this.classesService.findAll(query);
