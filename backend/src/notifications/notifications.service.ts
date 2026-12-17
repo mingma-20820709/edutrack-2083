@@ -16,6 +16,7 @@ export interface StudentNotificationInput {
   actionUrl?: string;
   actorUserId?: Types.ObjectId;
   metadata?: Record<string, unknown>;
+  parentPermission?: 'canViewResults' | 'canViewAttendance';
 }
 
 @Injectable()
@@ -33,13 +34,15 @@ export class NotificationsService {
     const uniqueStudentIds = [...new Map(studentIds.map((id) => [id.toString(), id])).values()];
     if (!uniqueStudentIds.length) return 0;
     try {
+      const parentLinkFilter: Record<string, unknown> = {
+        studentId: { $in: uniqueStudentIds },
+        isActive: true,
+        canReceiveNotifications: true,
+      };
+      if (input.parentPermission) parentLinkFilter[input.parentPermission] = true;
       const [students, parentLinks] = await Promise.all([
         this.studentModel.find({ _id: { $in: uniqueStudentIds } }).select('userId').lean(),
-        this.parentStudentModel.find({
-          studentId: { $in: uniqueStudentIds },
-          isActive: true,
-          canReceiveNotifications: true,
-        }).select('parentUserId').lean(),
+        this.parentStudentModel.find(parentLinkFilter as never).select('parentUserId').lean(),
       ]);
       const candidateIds = [
         ...students.flatMap((student) => student.userId ? [student.userId] : []),
