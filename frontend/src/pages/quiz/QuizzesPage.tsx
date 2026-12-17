@@ -27,6 +27,7 @@ import { DateTimePicker } from '@mantine/dates';
 import {
   IconArrowDown,
   IconArrowUp,
+  IconArchive,
   IconCheck,
   IconPlayerPlay,
   IconPlus,
@@ -136,6 +137,7 @@ export function QuizzesPage() {
   const [loading, setLoading] = useState(true);
   const [programmeFilter, setProgrammeFilter] = useState<string>('all');
   const [statusFilter, setStatusFilter] = useState<string | null>(null);
+  const [showArchived, setShowArchived] = useState(false);
 
   const [opened, setOpened] = useState(false);
   const [saving, setSaving] = useState(false);
@@ -220,6 +222,7 @@ export function QuizzesPage() {
           limit: 50,
           programmeType: programmeFilter !== 'all' ? programmeFilter : undefined,
           status: statusFilter || undefined,
+          archived: showArchived,
           eventId: initialEventId || undefined,
         },
       });
@@ -229,7 +232,7 @@ export function QuizzesPage() {
     } finally {
       setLoading(false);
     }
-  }, [programmeFilter, statusFilter, initialEventId]);
+  }, [programmeFilter, statusFilter, initialEventId, showArchived]);
 
   useEffect(() => {
     const t = window.setTimeout(() => void load(), 0);
@@ -640,6 +643,16 @@ export function QuizzesPage() {
     }
   };
 
+  const setQuizArchived = async (quiz: Quiz, archived: boolean) => {
+    try {
+      await api.patch(`/quiz/quizzes/${quiz._id}/${archived ? 'archive' : 'restore'}`);
+      notifications.show({ title: archived ? 'Quiz archived' : 'Quiz restored', message: archived ? 'The quiz and its scoring history are preserved in the archive.' : 'The quiz is visible in the active list again.', color: 'green' });
+      await load();
+    } catch (error) {
+      notifications.show({ title: archived ? 'Could not archive quiz' : 'Could not restore quiz', message: errMsg(error), color: 'red' });
+    }
+  };
+
   const deleteQuiz = async (quiz: Quiz) => {
     if (!window.confirm(`Delete quiz "${quiz.title}"?`)) return;
     try {
@@ -935,6 +948,11 @@ export function QuizzesPage() {
               { value: 'competition_event', label: 'Competition event' },
             ]}
           />
+          <SegmentedControl
+            value={showArchived ? 'archived' : 'active'}
+            onChange={(value) => setShowArchived(value === 'archived')}
+            data={[{ value: 'active', label: 'Active quizzes' }, { value: 'archived', label: 'Archived' }]}
+          />
           <Select
             placeholder="All statuses"
             clearable
@@ -1071,7 +1089,12 @@ export function QuizzesPage() {
                               Participants
                             </Button>
                           )}
-                          {isStaff && quiz.status !== 'live' && (
+                          {isStaff && quiz.status !== 'live' && quiz.status !== 'paused' && (
+                            <Button size="xs" variant="light" color={showArchived ? 'teal' : 'gray'} leftSection={<IconArchive size={14} />} onClick={() => void setQuizArchived(quiz, !showArchived)}>
+                              {showArchived ? 'Restore' : 'Archive'}
+                            </Button>
+                          )}
+                          {isStaff && !showArchived && quiz.status !== 'live' && (
                             <Button
                               size="xs"
                               variant="subtle"
