@@ -142,6 +142,9 @@ export function QuizzesPage() {
   const [participantQuiz, setParticipantQuiz] = useState<Quiz | null>(null);
   const [questionQuiz, setQuestionQuiz] = useState<Quiz | null>(null);
   const [questionSelectionIds, setQuestionSelectionIds] = useState<string[]>([]);
+  const [managerQuestionSearch, setManagerQuestionSearch] = useState('');
+  const [managerSearching, setManagerSearching] = useState(false);
+  const [managerLoadingMore, setManagerLoadingMore] = useState(false);
   const [participantStudentIds, setParticipantStudentIds] = useState<string[]>([]);
   const [participantDayFilter, setParticipantDayFilter] = useState<string | null>(null);
   const [participantPeriodFilter, setParticipantPeriodFilter] = useState<string | null>(null);
@@ -708,6 +711,127 @@ export function QuizzesPage() {
   });
 
 
+
+  useEffect(() => {
+    if (!questionQuiz) return;
+    const source = (questionQuiz as Quiz & { questionSource?: string }).questionSource ?? 'academic_bank';
+    const query = managerQuestionSearch.trim();
+    let cancelled = false;
+    const timer = window.setTimeout(async () => {
+      setManagerSearching(true);
+      try {
+        if (source === 'independent_gk') {
+          const response = await api.get<PaginatedResponse<IndependentGkQuestion>>('/gk/questions', {
+            params: { page: 1, limit: 100, status: 'approved', search: query || undefined },
+          });
+          if (cancelled) return;
+          setGkQuestions((previous) => {
+            const byId = new Map(previous.map((item) => [item._id, item]));
+            response.data.data.forEach((item) => byId.set(item._id, item));
+            return [...byId.values()];
+          });
+          setQuestionPages((previous) => ({ ...previous, independent_gk: {
+            page: 1, total: response.data.pagination.total,
+            totalPages: Math.max(response.data.pagination.totalPages, 1),
+          } }));
+        } else if (source === 'shared_academic') {
+          const response = await api.get<PaginatedResponse<SharedAcademicQuestion>>('/quiz/questions/shared-library', {
+            params: { page: 1, limit: 100, search: query || undefined },
+          });
+          if (cancelled) return;
+          setSharedQuestions((previous) => {
+            const byId = new Map(previous.map((item) => [item._id, item]));
+            response.data.data.forEach((item) => byId.set(item._id, item));
+            return [...byId.values()];
+          });
+          setQuestionPages((previous) => ({ ...previous, shared_academic: {
+            page: 1, total: response.data.pagination.total,
+            totalPages: Math.max(response.data.pagination.totalPages, 1),
+          } }));
+        } else {
+          const response = await api.get<PaginatedResponse<Question>>('/quiz/questions', {
+            params: { page: 1, limit: 100, search: query || undefined },
+          });
+          if (cancelled) return;
+          setBankQuestions((previous) => {
+            const byId = new Map(previous.map((item) => [item._id, item]));
+            response.data.data.forEach((item) => byId.set(item._id, item));
+            return [...byId.values()];
+          });
+          setQuestionPages((previous) => ({ ...previous, academic_bank: {
+            page: 1, total: response.data.pagination.total,
+            totalPages: Math.max(response.data.pagination.totalPages, 1),
+          } }));
+        }
+      } catch (error) {
+        if (!cancelled) notifications.show({
+          title: 'Could not search question bank', message: errMsg(error), color: 'red',
+        });
+      } finally {
+        if (!cancelled) setManagerSearching(false);
+      }
+    }, 300);
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timer);
+    };
+  }, [questionQuiz, managerQuestionSearch]);
+
+  const loadMoreManagedQuestions = async () => {
+    if (!questionQuiz || managerLoadingMore) return;
+    const source = (questionQuiz as Quiz & { questionSource?: string }).questionSource ?? 'academic_bank';
+    const pageKey: QuestionSource = source === 'independent_gk'
+      ? 'independent_gk'
+      : source === 'shared_academic' ? 'shared_academic' : 'academic_bank';
+    const current = questionPages[pageKey];
+    if (current.page >= current.totalPages) return;
+    const page = current.page + 1;
+    setManagerLoadingMore(true);
+    try {
+      const params = { page, limit: 100, search: managerQuestionSearch.trim() || undefined };
+      if (pageKey === 'independent_gk') {
+        const response = await api.get<PaginatedResponse<IndependentGkQuestion>>('/gk/questions', {
+          params: { ...params, status: 'approved' },
+        });
+        setGkQuestions((previous) => {
+          const byId = new Map(previous.map((item) => [item._id, item]));
+          response.data.data.forEach((item) => byId.set(item._id, item));
+          return [...byId.values()];
+        });
+        setQuestionPages((previous) => ({ ...previous, independent_gk: {
+          page: response.data.pagination.page, total: response.data.pagination.total,
+          totalPages: Math.max(response.data.pagination.totalPages, 1),
+        } }));
+      } else if (pageKey === 'shared_academic') {
+        const response = await api.get<PaginatedResponse<SharedAcademicQuestion>>('/quiz/questions/shared-library', { params });
+        setSharedQuestions((previous) => {
+          const byId = new Map(previous.map((item) => [item._id, item]));
+          response.data.data.forEach((item) => byId.set(item._id, item));
+          return [...byId.values()];
+        });
+        setQuestionPages((previous) => ({ ...previous, shared_academic: {
+          page: response.data.pagination.page, total: response.data.pagination.total,
+          totalPages: Math.max(response.data.pagination.totalPages, 1),
+        } }));
+      } else {
+        const response = await api.get<PaginatedResponse<Question>>('/quiz/questions', { params });
+        setBankQuestions((previous) => {
+          const byId = new Map(previous.map((item) => [item._id, item]));
+          response.data.data.forEach((item) => byId.set(item._id, item));
+          return [...byId.values()];
+        });
+        setQuestionPages((previous) => ({ ...previous, academic_bank: {
+          page: response.data.pagination.page, total: response.data.pagination.total,
+          totalPages: Math.max(response.data.pagination.totalPages, 1),
+        } }));
+      }
+    } catch (error) {
+      notifications.show({ title: 'Could not load more questions', message: errMsg(error), color: 'red' });
+    } finally {
+      setManagerLoadingMore(false);
+    }
+  };
+
   const getManagedQuestion = (questionId: string): QuizQuestionSnapshot | undefined => {
     const savedSnapshot = questionQuiz?.questions?.find((item) => item.questionId === questionId);
     if (savedSnapshot) return savedSnapshot;
@@ -1032,6 +1156,13 @@ export function QuizzesPage() {
             )}
           </Card>
           <Text size="xs" c="dimmed">Add or remove questions below. Use the arrows above to set their final order before saving.</Text>
+          <TextInput
+            size="sm"
+            placeholder="Search English, Nepali, subject, topic or category"
+            value={managerQuestionSearch}
+            onChange={(event) => setManagerQuestionSearch(event.currentTarget.value)}
+            rightSection={managerSearching ? <Text size="xs" c="blue">…</Text> : null}
+          />
           <Stack gap="xs" mah={300} style={{ overflowY: 'auto' }}>
             {(questionQuiz as (Quiz & { questionSource?: string }) | null)?.questionSource === 'independent_gk'
               ? gkQuestions.map((question) => (
@@ -1116,6 +1247,18 @@ export function QuizzesPage() {
                 />
               ))}
           </Stack>
+          {(() => {
+            const source = (questionQuiz as (Quiz & { questionSource?: string }) | null)?.questionSource ?? 'academic_bank';
+            const pageKey: QuestionSource = source === 'independent_gk'
+              ? 'independent_gk'
+              : source === 'shared_academic' ? 'shared_academic' : 'academic_bank';
+            const page = questionPages[pageKey];
+            return page.page < page.totalPages ? (
+              <Button size="xs" variant="light" loading={managerLoadingMore} disabled={managerSearching} onClick={() => void loadMoreManagedQuestions()}>
+                Load more questions (100)
+              </Button>
+            ) : null;
+          })()}
           <Text size="xs" c="dimmed">{questionSelectionIds.length} question(s) selected. Saving replaces the quiz's question list with this selection.</Text>
           <Group justify="flex-end">
             <Button variant="default" onClick={() => setQuestionQuiz(null)}>Cancel</Button>
