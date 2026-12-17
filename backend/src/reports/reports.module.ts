@@ -3,6 +3,8 @@ import { MongooseModule } from '@nestjs/mongoose';
 import { ReportsController } from './reports.controller.js';
 import { ReportsService } from './reports.service.js';
 import { Student, StudentSchema } from '../students/schemas/student.schema.js';
+import { SchoolClass, SchoolClassSchema } from '../classes/schemas/class.schema.js';
+import { User, UserSchema } from '../users/schemas/user.schema.js';
 import { Teacher, TeacherSchema } from '../teachers/schemas/teacher.schema.js';
 import { TeacherAssignment, TeacherAssignmentSchema } from '../teacher-assignments/schemas/teacher-assignment.schema.js';
 import { ParentStudent, ParentStudentSchema } from '../parent-students/schemas/parent-student.schema.js';
@@ -19,6 +21,8 @@ import { DisciplineObservation, DisciplineObservationSchema } from '../disciplin
   imports: [
     MongooseModule.forFeature([
       { name: Student.name, schema: StudentSchema },
+      { name: SchoolClass.name, schema: SchoolClassSchema },
+      { name: User.name, schema: UserSchema },
       { name: Teacher.name, schema: TeacherSchema },
       { name: TeacherAssignment.name, schema: TeacherAssignmentSchema },
       { name: ParentStudent.name, schema: ParentStudentSchema },
