@@ -18,7 +18,7 @@ import { DisciplineObservation } from '../discipline/schemas/discipline-observat
 import { StudentProgressReportQueryDto } from './dto/student-progress-report.dto.js';
 import { ACADEMIC_STAFF_ROLES, TEACHING_STAFF_ROLES, UserRole } from '../users/schemas/user.schema.js';
 
-const academicRoles = new Set<UserRole>([...ACADEMIC_STAFF_ROLES, UserRole.MANAGER, UserRole.LEVEL_COORDINATOR]);
+const academicRoles = new Set<UserRole>([...ACADEMIC_STAFF_ROLES, UserRole.MANAGER]);
 
 @Injectable()
 export class ReportsService {
@@ -48,16 +48,17 @@ export class ReportsService {
     if (dayCount > 400) throw new BadRequestException('A progress report can cover at most 400 days');
     const student = await this.studentModel.findById(studentObjectId)
       .select('admissionNumber firstName middleName lastName nameNepali rollNumber currentClassId userId status')
-      .populate('currentClassId', 'className section academicYear')
       .lean();
     if (!student) throw new NotFoundException('Student not found');
     if (!student.currentClassId) throw new BadRequestException('Student is not currently enrolled in a class');
-    const classId = new Types.ObjectId(
-      typeof student.currentClassId === 'object' && '_id' in student.currentClassId
-        ? student.currentClassId._id.toString()
-        : student.currentClassId.toString(),
-    );
-    const access = await this.authorizeStudent(student, classId, studentObjectId, userId, role);
+    const classReference = student.currentClassId as unknown as Types.ObjectId | { _id?: Types.ObjectId };
+    const classId = classReference instanceof Types.ObjectId
+      ? classReference
+      : classReference._id;
+    if (!classId) throw new BadRequestException('Student class reference is invalid');
+    const schoolClass = await this.classModel.findById(classId).select('className section academicYear').lean();
+    if (!schoolClass) throw new NotFoundException('Student class not found');
+    const access = await this.authorizeStudent(student, classId, schoolClass.className, studentObjectId, userId, role);
     const fromDate = new Date(query.from + 'T00:00:00.000Z');
     const toDate = new Date(query.to + 'T23:59:59.999Z');
     const dateRange = { $gte: fromDate, $lte: toDate };
@@ -153,7 +154,6 @@ export class ReportsService {
       absent: attendance.filter((item) => item.status === AttendanceStatus.ABSENT).length,
       leave: attendance.filter((item) => item.status === AttendanceStatus.LEAVE).length,
     };
-    const evaluatedWork = work.filter((item) => item.status === 'evaluated');
     const skillsByKey = new Map<string, typeof basicSkills>();
     for (const record of basicSkills) {
       const key = record.subjectId && typeof record.subjectId === 'object' && '_id' in record.subjectId
@@ -187,7 +187,7 @@ export class ReportsService {
         nameNepali: student.nameNepali,
         rollNumber: student.rollNumber,
         status: student.status,
-        class: student.currentClassId,
+        class: { _id: schoolClass._id, className: schoolClass.className, section: schoolClass.section, academicYear: schoolClass.academicYear },
       },
       period: { from: query.from, to: query.to, days: dayCount },
       scope: { subjectId: filterSubject ?? null, attendanceIncluded: access.canViewAttendance },
@@ -223,6 +223,7 @@ export class ReportsService {
   private async authorizeStudent(
     student: { userId?: Types.ObjectId; currentClassId?: unknown },
     classId: Types.ObjectId,
+    className: string,
     studentId: Types.ObjectId,
     userId: string,
     role: UserRole,
@@ -238,26 +239,39 @@ export class ReportsService {
       return { canViewAttendance: Boolean(link.canViewAttendance) };
     }
     if (role === UserRole.LEVEL_COORDINATOR) {
+      const user = await this.userModel.findById(this.objectId(userId, 'user')).select('attendanceLevel').lean();
+      if (!user?.attendanceLevel || !this.classMatchesLevel(className, user.attendanceLevel)) {
+        throw new ForbiddenException('You can only view progress reports within your assigned grade level');
+      }
       return { canViewAttendance: true };
     }
     if (TEACHING_STAFF_ROLES.includes(role as (typeof TEACHING_STAFF_ROLES)[number])) {
       const teacher = await this.teacherModel.findOne({ userId: this.objectId(userId, 'user'), isActive: true }).select('_id').lean();
       if (!teacher) throw new ForbiddenException('Active teacher profile is required');
-      const assignment = await this.teacherAssignmentModel.findOne({ teacherId: teacher._id, classId, isActive: true }).select('_id').lean();
-      if (!assignment) throw new ForbiddenException('You are not assigned to this student’s class');
-      return { canViewAttendance: true };
+      const assignments = await this.teacherAssignmentModel.find({ teacherId: teacher._id, classId, isActive: true }).select('subjectId').lean();
+      if (!assignments.length) throw new ForbiddenException('You are not assigned to this student’s class');
+      return { canViewAttendance: true, subjectIds: assignments.map((item) => item.subjectId) };
     }
     if (role === UserRole.MANAGER) return { canViewAttendance: true };
     throw new ForbiddenException('You cannot view this student progress report');
   }
 
-  private classMatchesLevel(className: string, level: AttendanceLevel) {\n    const normalized = className.trim().toLowerCase();\n    const grade = normalized === 'nursery' ? 0 : normalized === 'lkg' ? 1 : normalized === 'ukg' ? 2 : Number(normalized.match(/\\d+/)?.[0]);\n    if (!Number.isFinite(grade)) return false;\n    if (level === AttendanceLevel.NURSERY_TO_3) return grade <= 3;\n    if (level === AttendanceLevel.GRADES_4_TO_7) return grade >= 4 && grade <= 7;\n    return grade >= 8 && grade <= 10;\n  }\n\n  private objectId(id: string, label: string) {
+  private classMatchesLevel(className: string, level: AttendanceLevel) {\n    const normalized = className.trim().toLowerCase();\n    const grade = normalized === 'nursery' ? 0 : normalized === 'lkg' ? 1 : normalized === 'ukg' ? 2 : Number(normalized.match(/\d+/)?.[0]);\n    if (!Number.isFinite(grade)) return false;\n    if (level === AttendanceLevel.NURSERY_TO_3) return grade <= 3;\n    if (level === AttendanceLevel.GRADES_4_TO_7) return grade >= 4 && grade <= 7;\n    return grade >= 8 && grade <= 10;\n  }\n\n  private classMatchesLevel(className: string, level: AttendanceLevel) {
+    const normalized = className.trim().toLowerCase();
+    const grade = normalized === 'nursery' ? 0 : normalized === 'lkg' ? 1 : normalized === 'ukg' ? 2 : Number(normalized.match(/\d+/)?.[0]);
+    if (!Number.isFinite(grade)) return false;
+    if (level === AttendanceLevel.NURSERY_TO_3) return grade <= 3;
+    if (level === AttendanceLevel.GRADES_4_TO_7) return grade >= 4 && grade <= 7;
+    return grade >= 8 && grade <= 10;
+  }
+
+  private objectId(id: string, label: string) {
     if (!Types.ObjectId.isValid(id)) throw new BadRequestException(`Invalid ${label} ID`);
     return new Types.ObjectId(id);
   }
 
   private validateDate(value: string) {
-    if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(value)) throw new BadRequestException('Report dates must use YYYY-MM-DD format');
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) throw new BadRequestException('Report dates must use YYYY-MM-DD format');
     const parsed = new Date(value + 'T00:00:00.000Z');
     if (Number.isNaN(parsed.getTime()) || parsed.toISOString().slice(0, 10) !== value) {
       throw new BadRequestException('Report date is invalid');
