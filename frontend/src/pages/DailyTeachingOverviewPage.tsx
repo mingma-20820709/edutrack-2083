@@ -130,7 +130,7 @@ export function DailyTeachingOverviewPage() {
                               const sessionType = typeof entry.periodId === 'string' ? 'regular' : entry.periodId.sessionType || 'regular';
                               const canCreate = isAcademicStaff || (user?.role === 'teacher' && isAssignedTeacher);
                               return canCreate && periodId && subjectId && date === new Date().toISOString().slice(0, 10)
-                                ? <Button size="xs" variant="light" onClick={() => navigate('/assignments?classId=' + item.class._id + '&subjectId=' + subjectId + '&periodId=' + periodId + '&sessionType=' + sessionType + '&date=' + date)}>Give work for this period</Button>
+                                ? <Button size="xs" variant="light" onClick={() => navigate('/assignments?classId=' + item.class._id + '&subjectId=' + subjectId + '&periodId=' + periodId + '&sessionType=' + sessionType + '&date=' + date + '&kind=classwork)}>Give work for this period</Button>
                                 : null;
                             })()}
                           </Stack>
