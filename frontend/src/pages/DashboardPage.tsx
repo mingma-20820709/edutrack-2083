@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import {
   Alert,
   Badge,
@@ -23,6 +24,28 @@ import {
 } from '@tabler/icons-react';
 import api from '../lib/api';
 import { useAuth } from '../lib/useAuth';
+
+interface DailyActivity {
+  _id: string; title: string; kind: 'classwork' | 'homework'; totalMarks: number;
+  questions: Array<{ questionId: string }>;
+}
+interface DailyPeriod {
+  periodId: { _id?: string; periodNumber: number; startTime: string; endTime: string } | string;
+  subjectId: { name: string } | string;
+  teacherId: { firstName?: string; lastName?: string; userId?: { displayName?: string } } | string;
+  assignments: DailyActivity[];
+}
+interface DailyClass {
+  class: { _id: string; className: string; section: string };
+  isClassTeacher: boolean;
+  periods: DailyPeriod[];
+  classwork: DailyActivity[];
+  homework: DailyActivity[];
+}
+interface DailyOverview {
+  date: string; dayOfWeek: string; classes: DailyClass[];
+  summary: { classes: number; periods: number; classwork: number; homework: number };
+}
 
 interface DashboardPeriod {
   from: string;
@@ -85,10 +108,12 @@ function percentage(value: number | null) {
 
 export function DashboardPage() {
   const { user } = useAuth();
+  const navigate = useNavigate();
   const isAdminDashboard = adminRoles.includes(user?.role ?? '');
   const [data, setData] = useState<DashboardResponse | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [daily, setDaily] = useState<DailyOverview | null>(null);
 
   useEffect(() => {
     if (!user) return;
@@ -109,8 +134,17 @@ export function DashboardPage() {
   }, [isAdminDashboard, user?._id]);
 
   const period = data?.period;
-  const periodLabel = period ? `${period.from} to ${period.to}` : 'Last 30 days';
 
+  useEffect(() => {
+    if (!user || !['admin', 'academic_coordinator', 'academic_head', 'principal', 'exam_coordinator', 'manager', 'teacher', 'eca_coordinator', 'quiz_club_coach', 'dance_coach', 'sports_coach'].includes(user.role)) return;
+    let cancelled = false;
+    api.get<DailyOverview>('/dashboard/daily')
+      .then(({ data: result }) => { if (!cancelled) setDaily(result); })
+      .catch(() => { if (!cancelled) setDaily(null); });
+    return () => { cancelled = true; };
+  }, [user?._id, user?.role]);
+
+  const periodLabel = period ? `${period.from} to ${period.to}` : 'Last 30 days';
   const renderMetric = (label: string, value: number | string, icon: typeof IconSchool, color: string, description: string) => (
     <Card key={label} radius="lg" withBorder className="metric-card">
       <Group justify="space-between" align="flex-start">
@@ -143,6 +177,43 @@ export function DashboardPage() {
           {Array.from({ length: 4 }, (_, index) => <Skeleton key={index} height={132} radius="lg" />)}
         </SimpleGrid>
       ) : null}
+
+
+      {daily && (
+        <Card radius="lg" withBorder mt="lg">
+          <Group justify="space-between" mb="md">
+            <div>
+              <Text fw={700}>Today's periods and assigned work</Text>
+              <Text size="xs" c="dimmed">{daily.dayOfWeek.toUpperCase()} · {daily.date} · {daily.summary.periods} periods · {daily.summary.classwork} classwork · {daily.summary.homework} homework</Text>
+            </div>
+            <Button variant="light" onClick={() => navigate('/daily-teaching')}>Open full day</Button>
+          </Group>
+          <Stack gap="sm">
+            {daily.classes.map((classItem) => (
+              <Card key={classItem.class._id} withBorder radius="md" padding="sm">
+                <Group justify="space-between" mb="xs">
+                  <Text fw={700}>{classItem.class.className} · {classItem.class.section}</Text>
+                  <Badge color={classItem.isClassTeacher ? 'teal' : 'blue'}>{classItem.isClassTeacher ? 'Class teacher · full day' : 'Your periods'}</Badge>
+                </Group>
+                {classItem.periods.map((entry, index) => (
+                  <Group key={index} justify="space-between" py={4}>
+                    <div>
+                      <Text size="sm" fw={600}>{typeof entry.periodId === 'string' ? 'Period' : 'P' + entry.periodId.periodNumber + ' · ' + entry.periodId.startTime}</Text>
+                      <Text size="xs" c="dimmed">{typeof entry.subjectId === 'string' ? 'Subject' : entry.subjectId.name}</Text>
+                    </div>
+                    <Group gap={6}>
+                      {entry.assignments.map((activity) => <Badge key={activity._id} variant="light" color={activity.kind === 'homework' ? 'violet' : 'blue'}>{activity.title}</Badge>)}
+                      {!entry.assignments.length && <Text size="xs" c="dimmed">No work recorded</Text>}
+                    </Group>
+                  </Group>
+                ))}
+                {!classItem.periods.length && <Text size="xs" c="dimmed">No periods in your view today.</Text>}
+              </Card>
+            ))}
+            {!daily.classes.length && <Text size="sm" c="dimmed">No periods or class-teacher classes found for today.</Text>}
+          </Stack>
+        </Card>
+      )}
 
       {data && 'people' in data && (
         <>
