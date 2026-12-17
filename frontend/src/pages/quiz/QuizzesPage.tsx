@@ -154,6 +154,7 @@ export function QuizzesPage() {
     independent_gk: { page: 1, total: 0, totalPages: 1 },
   });
   const [loadingMoreQuestions, setLoadingMoreQuestions] = useState(false);
+  const [searchingQuestions, setSearchingQuestions] = useState(false);
   const [previewSharedQuestion, setPreviewSharedQuestion] = useState<SharedAcademicQuestion | null>(null);
   const [students, setStudents] = useState<Student[]>([]);
   const [teacherSlots, setTeacherSlots] = useState<TeacherSlot[]>([]);
@@ -355,21 +356,21 @@ export function QuizzesPage() {
     setLoadingMoreQuestions(true);
     try {
       if (questionSource === 'academic_bank') {
-        const response = await api.get<PaginatedResponse<Question>>('/quiz/questions', { params: { page: nextPage, limit: 100 } });
+        const response = await api.get<PaginatedResponse<Question>>('/quiz/questions', { params: { page: nextPage, limit: 100, search: questionSearch.trim() || undefined } });
         setBankQuestions((previous) => {
           const known = new Set(previous.map((item) => item._id));
           return [...previous, ...response.data.data.filter((item) => !known.has(item._id))];
         });
         setQuestionPages((previous) => ({ ...previous, academic_bank: { page: response.data.pagination.page, total: response.data.pagination.total, totalPages: Math.max(response.data.pagination.totalPages, 1) } }));
       } else if (questionSource === 'shared_academic') {
-        const response = await api.get<PaginatedResponse<SharedAcademicQuestion>>('/quiz/questions/shared-library', { params: { page: nextPage, limit: 100 } });
+        const response = await api.get<PaginatedResponse<SharedAcademicQuestion>>('/quiz/questions/shared-library', { params: { page: nextPage, limit: 100, search: questionSearch.trim() || undefined } });
         setSharedQuestions((previous) => {
           const known = new Set(previous.map((item) => item._id));
           return [...previous, ...response.data.data.filter((item) => !known.has(item._id))];
         });
         setQuestionPages((previous) => ({ ...previous, shared_academic: { page: response.data.pagination.page, total: response.data.pagination.total, totalPages: Math.max(response.data.pagination.totalPages, 1) } }));
       } else {
-        const response = await api.get<PaginatedResponse<IndependentGkQuestion>>('/gk/questions', { params: { page: nextPage, limit: 100, status: 'approved' } });
+        const response = await api.get<PaginatedResponse<IndependentGkQuestion>>('/gk/questions', { params: { page: nextPage, limit: 100, status: 'approved', search: questionSearch.trim() || undefined } });
         setGkQuestions((previous) => {
           const known = new Set(previous.map((item) => item._id));
           return [...previous, ...response.data.data.filter((item) => !known.has(item._id))];
@@ -382,6 +383,50 @@ export function QuizzesPage() {
       setLoadingMoreQuestions(false);
     }
   };
+
+  useEffect(() => {
+    const search = questionSearch.trim();
+    if (!opened || !addQuestionsNow || pickMode !== 'manual' || !search) return;
+    let cancelled = false;
+    const timer = window.setTimeout(async () => {
+      setSearchingQuestions(true);
+      try {
+        if (questionSource === 'academic_bank') {
+          const response = await api.get<PaginatedResponse<Question>>('/quiz/questions', { params: { page: 1, limit: 100, search } });
+          if (cancelled) return;
+          setBankQuestions((previous) => {
+            const known = new Set(previous.map((item) => item._id));
+            return [...previous, ...response.data.data.filter((item) => !known.has(item._id))];
+          });
+          setQuestionPages((previous) => ({ ...previous, academic_bank: { page: 1, total: response.data.pagination.total, totalPages: Math.max(response.data.pagination.totalPages, 1) } }));
+        } else if (questionSource === 'shared_academic') {
+          const response = await api.get<PaginatedResponse<SharedAcademicQuestion>>('/quiz/questions/shared-library', { params: { page: 1, limit: 100, search } });
+          if (cancelled) return;
+          setSharedQuestions((previous) => {
+            const known = new Set(previous.map((item) => item._id));
+            return [...previous, ...response.data.data.filter((item) => !known.has(item._id))];
+          });
+          setQuestionPages((previous) => ({ ...previous, shared_academic: { page: 1, total: response.data.pagination.total, totalPages: Math.max(response.data.pagination.totalPages, 1) } }));
+        } else {
+          const response = await api.get<PaginatedResponse<IndependentGkQuestion>>('/gk/questions', { params: { page: 1, limit: 100, status: 'approved', search } });
+          if (cancelled) return;
+          setGkQuestions((previous) => {
+            const known = new Set(previous.map((item) => item._id));
+            return [...previous, ...response.data.data.filter((item) => !known.has(item._id))];
+          });
+          setQuestionPages((previous) => ({ ...previous, independent_gk: { page: 1, total: response.data.pagination.total, totalPages: Math.max(response.data.pagination.totalPages, 1) } }));
+        }
+      } catch (error) {
+        if (!cancelled) notifications.show({ title: 'Question search failed', message: errMsg(error), color: 'red' });
+      } finally {
+        if (!cancelled) setSearchingQuestions(false);
+      }
+    }, 350);
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timer);
+    };
+  }, [questionSearch, questionSource, opened, addQuestionsNow, pickMode]);
 
   const openCreateModal = () => {
     setTitle('');
@@ -1495,11 +1540,14 @@ export function QuizzesPage() {
                   onChange={(event) => setQuestionSearch(event.currentTarget.value)}
                 />
                 <Group justify="space-between" align="center">
-                  <Text size="xs" c="dimmed">
-                    Showing {questionSource === 'academic_bank' ? bankQuestions.length : questionSource === 'shared_academic' ? sharedQuestions.length : gkQuestions.length} of {questionPages[questionSource].total} questions.
-                  </Text>
+                  <Group gap={6}>
+                    <Text size="xs" c="dimmed">
+                      Showing {questionSource === 'academic_bank' ? bankQuestions.length : questionSource === 'shared_academic' ? sharedQuestions.length : gkQuestions.length} of {questionPages[questionSource].total} questions.
+                    </Text>
+                    {searchingQuestions && <Text size="xs" c="blue">Searching full bank…</Text>}
+                  </Group>
                   {questionPages[questionSource].page < questionPages[questionSource].totalPages && (
-                    <Button size="compact-xs" variant="light" loading={loadingMoreQuestions} onClick={() => void loadMoreQuestions()}>
+                    <Button size="compact-xs" variant="light" loading={loadingMoreQuestions} disabled={searchingQuestions} onClick={() => void loadMoreQuestions()}>
                       Load more (100)
                     </Button>
                   )}
