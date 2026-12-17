@@ -32,6 +32,7 @@ export class TopicsService {
 
   async findAll(query: QueryTopicsDto, actor: TopicActor) {
     if (TEACHING_STAFF_ROLES.includes(actor.role as (typeof TEACHING_STAFF_ROLES)[number])) {
+      if (!Types.ObjectId.isValid(actor.userId)) throw new BadRequestException('Invalid user ID');
       if (!query.subjectId) throw new BadRequestException('Select a subject to view its topics');
       const teacher = await this.teacherModel.findOne({
         userId: new Types.ObjectId(actor.userId),
