@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import axios from 'axios';
 import {
+  Avatar,
   Badge,
   Button,
   Card,
@@ -13,6 +14,7 @@ import {
   Progress,
   Radio,
   Select,
+  SimpleGrid,
   Stack,
   Table,
   Text,
@@ -36,6 +38,19 @@ import api from '../../lib/api';
 import { useAuth } from '../../lib/useAuth';
 import type { House, QuizAttempt, QuizQuestionSnapshot } from '../../types';
 
+type LiveTeamMember = {
+  _id: string;
+  name: string;
+  admissionNumber?: string;
+  profileImage?: string;
+  isCaptain: boolean;
+};
+
+type LiveTeamRoster = {
+  members: LiveTeamMember[];
+  captain: LiveTeamMember | null;
+};
+
 type LiveState = {
   quizId: string;
   title: string;
@@ -50,7 +65,7 @@ type LiveState = {
   roundQuestionLimit?: number;
   roundTimeLimitSeconds?: number;
   activeParticipantIndex?: number;
-  activeParticipant?: { attemptId: string; participantName: string; participantType: string } | null;
+  activeParticipant?: ({ attemptId: string; participantName: string; participantType: string } & LiveTeamRoster) | null;
   liveDeliveryMode: 'self_paced' | 'host_controlled';
   status: string;
   totalQuestions: number;
@@ -77,7 +92,7 @@ type LiveState = {
     percentage: number;
     status: string;
     rank: number;
-  }>;
+  } & LiveTeamRoster>;
 };
 
 function errMsg(err: unknown) {
@@ -310,6 +325,76 @@ export function LiveQuizPage() {
       </Group>
 
       <Progress value={(activeQuestionNumber / Math.max(1, state.totalQuestions)) * 100} size="sm" radius="xl" />
+
+      {(state.participationMode === 'group' || state.participationMode === 'house') && state.standings.length > 0 && (
+        <Stack gap="sm">
+          <Group justify="space-between">
+            <Title order={4}>Competition teams</Title>
+            <Badge variant="light">{state.standings.length} {state.participationMode === 'house' ? 'houses' : 'groups'}</Badge>
+          </Group>
+          <SimpleGrid cols={{ base: 1, sm: 2, lg: 3 }} spacing="sm">
+            {state.standings.map((team) => {
+              const isActiveTeam = state.activeParticipant?.attemptId === team._id;
+              const captainInitials = team.captain?.name
+                .split(' ')
+                .filter(Boolean)
+                .slice(0, 2)
+                .map((part) => part[0])
+                .join('')
+                .toUpperCase();
+              return (
+                <Card
+                  key={team._id}
+                  withBorder
+                  radius="md"
+                  padding="sm"
+                  style={{
+                    borderColor: isActiveTeam ? 'var(--mantine-color-teal-6)' : undefined,
+                    borderWidth: isActiveTeam ? 2 : 1,
+                  }}
+                >
+                  <Stack gap="xs">
+                    <Group justify="space-between" wrap="nowrap">
+                      <Text fw={700} size="sm">{team.participantName}</Text>
+                      {isActiveTeam && <Badge color="teal" variant="filled">On turn</Badge>}
+                    </Group>
+                    <Group justify="space-between" align="center">
+                      <Group gap="xs" wrap="nowrap">
+                        <Avatar src={team.captain?.profileImage || undefined} radius="xl" size="md">
+                          {captainInitials || 'C'}
+                        </Avatar>
+                        <Stack gap={0}>
+                          <Text size="sm" fw={600}>{team.captain?.name || 'Captain not assigned'}</Text>
+                          <Text size="xs" c="dimmed">Captain</Text>
+                        </Stack>
+                      </Group>
+                      <Badge variant="light">{team.members.length} members</Badge>
+                    </Group>
+                    {team.members.length > 0 && (
+                      <Group gap={4} wrap="wrap">
+                        {team.members.map((member) => (
+                          <Badge
+                            key={member._id}
+                            size="xs"
+                            variant="light"
+                            color={member.isCaptain ? 'yellow' : 'gray'}
+                          >
+                            {member.name}{member.isCaptain ? ' · Captain' : ''}
+                          </Badge>
+                        ))}
+                      </Group>
+                    )}
+                    <Group justify="space-between">
+                      <Text size="xs" c="dimmed">Current score</Text>
+                      <Badge color="indigo">{team.totalScore} / {team.maxScore}</Badge>
+                    </Group>
+                  </Stack>
+                </Card>
+              );
+            })}
+          </SimpleGrid>
+        </Stack>
+      )}
 
       {isStaff && (
         <Card withBorder radius="md" padding="md">
