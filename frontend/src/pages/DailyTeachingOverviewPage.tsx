@@ -1,0 +1,152 @@
+import { useCallback, useEffect, useState } from 'react';
+import {
+  Alert, Badge, Button, Card, Group, SimpleGrid, Stack, Text, TextInput, Title,
+} from '@mantine/core';
+import { notifications } from '@mantine/notifications';
+import { IconCalendarClock, IconClipboardList, IconRefresh } from '@tabler/icons-react';
+import api from '../lib/api';
+
+interface PeriodRef { _id?: string; periodNumber: number; startTime: string; endTime: string; sessionType?: string }
+interface SubjectRef { _id?: string; name: string; code?: string }
+interface TeacherRef { _id?: string; employeeId?: string; firstName?: string; middleName?: string; lastName?: string; userId?: { displayName?: string; username?: string } }
+interface DailyAssignment {
+  _id: string;
+  title: string;
+  kind: 'classwork' | 'homework';
+  status: string;
+  dueAt?: string;
+  sessionDate?: string;
+  totalMarks: number;
+  questions: Array<{ questionId: string }>;
+  createdBy?: { displayName?: string; username?: string };
+}
+interface PeriodEntry {
+  dayOfWeek: string;
+  periodId: PeriodRef | string;
+  subjectId: SubjectRef | string;
+  teacherId: TeacherRef | string;
+  assignments: DailyAssignment[];
+}
+interface DailyClass {
+  class: { _id: string; className: string; section: string; classTeacherId?: { displayName?: string; username?: string } | string };
+  isClassTeacher: boolean;
+  periods: PeriodEntry[];
+  classwork: DailyAssignment[];
+  homework: DailyAssignment[];
+}
+interface DailyOverview {
+  date: string;
+  dayOfWeek: string;
+  accessScope: string;
+  classes: DailyClass[];
+  summary: { classes: number; periods: number; classwork: number; homework: number };
+}
+
+function teacherName(value: TeacherRef | string) {
+  if (typeof value === 'string') return 'Teacher';
+  return value.userId?.displayName || [value.firstName, value.middleName, value.lastName].filter(Boolean).join(' ') || value.employeeId || 'Teacher';
+}
+function subjectName(value: SubjectRef | string) {
+  return typeof value === 'string' ? 'Subject' : value.name;
+}
+function periodLabel(value: PeriodRef | string) {
+  return typeof value === 'string' ? 'Period' : 'Period ' + value.periodNumber + ' · ' + value.startTime + '–' + value.endTime;
+}
+
+export function DailyTeachingOverviewPage() {
+  const [date, setDate] = useState(new Date().toISOString().slice(0, 10));
+  const [data, setData] = useState<DailyOverview | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
+
+  const load = useCallback(async () => {
+    setLoading(true);
+    setError('');
+    try {
+      const { data: result } = await api.get<DailyOverview>('/dashboard/daily', { params: { date } });
+      setData(result);
+    } catch (error: unknown) {
+      const response = error as { response?: { data?: { message?: string } } };
+      const message = response.response?.data?.message;
+      setError(message || 'The daily teaching overview could not be loaded.');
+    } finally { setLoading(false); }
+  }, [date]);
+
+  useEffect(() => { void load(); }, [load]);
+
+  return (
+    <div className="page">
+      <div className="page-heading">
+        <div><Text c="dimmed" size="sm">Timetable · classwork · homework</Text><Title order={2}>Daily teaching overview</Title></div>
+        <Group>
+          <TextInput type="date" value={date} onChange={(event) => setDate(event.currentTarget.value)} />
+          <Button variant="light" leftSection={<IconRefresh size={16} />} onClick={() => void load()}>Refresh</Button>
+        </Group>
+      </div>
+      {error && <Alert color="red" title="Unable to load daily overview">{error}</Alert>}
+      {data && (
+        <>
+          <SimpleGrid cols={{ base: 2, sm: 4 }} mb="lg">
+            <Card withBorder radius="lg"><Text size="xs" c="dimmed">Classes in view</Text><Title order={2}>{data.summary.classes}</Title></Card>
+            <Card withBorder radius="lg"><Text size="xs" c="dimmed">Scheduled periods</Text><Title order={2}>{data.summary.periods}</Title></Card>
+            <Card withBorder radius="lg"><Text size="xs" c="dimmed">Classwork given</Text><Title order={2}>{data.summary.classwork}</Title></Card>
+            <Card withBorder radius="lg"><Text size="xs" c="dimmed">Homework assigned</Text><Title order={2}>{data.summary.homework}</Title></Card>
+          </SimpleGrid>
+          <Text size="sm" c="dimmed" mb="md">{data.dayOfWeek.toUpperCase()} · {data.date} · {data.accessScope === 'school' ? 'Whole-school view' : 'Your teaching periods and class-teacher classes'}</Text>
+          <Stack gap="lg">
+            {data.classes.map((item) => (
+              <Card key={item.class._id} withBorder radius="lg">
+                <Group justify="space-between" align="flex-start" mb="md">
+                  <div>
+                    <Title order={3}>{item.class.className} · Section {item.class.section}</Title>
+                    <Text size="xs" c="dimmed">{item.isClassTeacher ? 'Class teacher overview · full day' : 'Your subject periods'}</Text>
+                  </div>
+                  <Badge color={item.isClassTeacher ? 'teal' : 'blue'}>{item.isClassTeacher ? 'Class teacher' : 'Subject teacher'}</Badge>
+                </Group>
+                {item.periods.length ? (
+                  <Stack gap="sm">
+                    {item.periods.map((entry, index) => (
+                      <Card key={String(typeof entry.periodId === 'string' ? entry.periodId : entry.periodId._id) + '-' + index} withBorder radius="md" padding="sm">
+                        <Group justify="space-between" align="flex-start">
+                          <div>
+                            <Text fw={700}>{periodLabel(entry.periodId)}</Text>
+                            <Text size="sm">{subjectName(entry.subjectId)}</Text>
+                            <Text size="xs" c="dimmed">{teacherName(entry.teacherId)}</Text>
+                          </div>
+                          <Badge variant="light">{entry.assignments.length} activities</Badge>
+                        </Group>
+                        {entry.assignments.length > 0 && (
+                          <Stack gap={6} mt="sm">
+                            {entry.assignments.map((assignment) => (
+                              <Group key={assignment._id} justify="space-between" wrap="nowrap">
+                                <Group gap="xs">
+                                  <IconClipboardList size={16} />
+                                  <div>
+                                    <Text size="sm" fw={600}>{assignment.title}</Text>
+                                    <Text size="xs" c="dimmed">{assignment.questions.length} questions · {assignment.totalMarks} marks</Text>
+                                  </div>
+                                </Group>
+                                <Badge color={assignment.kind === 'homework' ? 'violet' : 'blue'}>{assignment.kind}</Badge>
+                              </Group>
+                            ))}
+                          </Stack>
+                        )}
+                        {!entry.assignments.length && <Text size="xs" c="dimmed" mt="sm">No classwork or homework recorded for this period.</Text>}
+                      </Card>
+                    ))}
+                  </Stack>
+                ) : <Alert color="gray" icon={<IconCalendarClock size={16} />}>No published timetable periods found for this class on this day.</Alert>}
+                <Group mt="md">
+                  <Badge variant="outline">{item.classwork.length} classwork activities today</Badge>
+                  <Badge variant="outline">{item.homework.length} homework activities assigned today</Badge>
+                </Group>
+              </Card>
+            ))}
+            {!data.classes.length && !loading && <Alert color="blue" title="No classes to display">No class periods or class-teacher classes were found for this date.</Alert>}
+          </Stack>
+        </>
+      )}
+      {loading && !data && <Text c="dimmed">Loading daily timetable and teaching activity…</Text>}
+    </div>
+  );
+}
