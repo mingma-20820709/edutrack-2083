@@ -35,6 +35,22 @@ interface StudentAssignment {
   submission: { status: string; attemptCount: number; lastSubmittedAt?: string | null; isLate: boolean; isEvaluated: boolean };
 }
 interface AnswerDraft { answerText: string; answerLatex: string; selectedOptionKeys: string[] }
+interface EvaluationFeedback {
+  totalMarks: number;
+  marksAwarded: number;
+  percentage: number;
+  questionResults: Array<{
+    questionId: string;
+    marksAwarded: number;
+    maxMarks: number;
+    feedback?: string;
+    weaknessTags: string[];
+    strengths: string[];
+  }>;
+  overallFeedback?: string;
+  nextSteps?: string;
+  evaluatedAt: string;
+}
 
 export function StudentWorkPage() {
   const [assignments, setAssignments] = useState<StudentAssignment[]>([]);
@@ -43,6 +59,8 @@ export function StudentWorkPage() {
   const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
+  const [feedback, setFeedback] = useState<{ assignment: StudentAssignment; evaluation: EvaluationFeedback } | null>(null);
+  const [loadingFeedback, setLoadingFeedback] = useState(false);
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -103,6 +121,24 @@ export function StudentWorkPage() {
     } finally { setSubmitting(false); }
   };
 
+  const viewFeedback = async (assignment: StudentAssignment) => {
+    setLoadingFeedback(true);
+    try {
+      const { data } = await api.get<{
+        attemptCount: number;
+        attempts: Array<{ attemptNumber: number; evaluationId: string | EvaluationFeedback | null }>;
+      }>('/responses/' + assignment._id + '/mine');
+      const latest = data.attempts.find((attempt) => attempt.attemptNumber === data.attemptCount);
+      if (!latest || !latest.evaluationId || typeof latest.evaluationId === 'string') {
+        notifications.show({ title: 'Feedback unavailable', message: 'The latest attempt does not have published evaluation feedback yet.', color: 'yellow' });
+        return;
+      }
+      setFeedback({ assignment, evaluation: latest.evaluationId });
+    } catch {
+      notifications.show({ title: 'Feedback unavailable', message: 'Could not load your evaluation feedback.', color: 'red' });
+    } finally { setLoadingFeedback(false); }
+  };
+
   const canSubmit = (assignment: StudentAssignment) => {
     const isOpen = assignment.status === 'published';
     const hasAttempts = assignment.submission.attemptCount < assignment.maxAttempts;
@@ -149,6 +185,9 @@ export function StudentWorkPage() {
                 <div><Text size="xs" c="dimmed">Attempts</Text><Text fw={600}>{assignment.submission.attemptCount} / {assignment.maxAttempts}</Text></div>
               </SimpleGrid>
               <Group justify="flex-end" mt="md">
+                {assignment.submission.isEvaluated && (
+                  <Button variant="light" loading={loadingFeedback} onClick={() => void viewFeedback(assignment)}>View feedback</Button>
+                )}
                 <Button leftSection={<IconBook size={16} />} disabled={!canAttempt} onClick={() => openAssignment(assignment)}>
                   {assignment.submission.attemptCount ? 'Try again' : 'Open assignment'}
                 </Button>
@@ -199,6 +238,31 @@ export function StudentWorkPage() {
               <Button variant="default" onClick={() => setSelected(null)}>Cancel</Button>
               <Button leftSection={<IconSend size={16} />} loading={submitting} onClick={() => void submit()}>Submit answers</Button>
             </Group>
+          </Stack>
+        )}
+      </Modal>
+
+      <Modal opened={feedback !== null} onClose={() => setFeedback(null)} title={feedback ? 'Evaluation feedback · ' + feedback.assignment.title : 'Evaluation feedback'} centered size="lg">
+        {feedback && (
+          <Stack gap="md">
+            <Group justify="space-between">
+              <div><Text size="xs" c="dimmed">Your result</Text><Title order={2}>{feedback.evaluation.marksAwarded} / {feedback.evaluation.totalMarks}</Title></div>
+              <Badge size="xl" color="blue">{feedback.evaluation.percentage.toFixed(1)}%</Badge>
+            </Group>
+            {feedback.evaluation.overallFeedback && <Card withBorder radius="md"><Text fw={700} size="sm">Overall feedback</Text><Text size="sm" mt="xs">{feedback.evaluation.overallFeedback}</Text></Card>}
+            {feedback.evaluation.questionResults.map((result, index) => {
+              const question = feedback.assignment.questions.find((item) => item.questionId === result.questionId);
+              return (
+                <Card key={result.questionId} withBorder radius="md">
+                  <Group justify="space-between"><Text fw={600} size="sm">Question {index + 1}: {question?.questionText || 'Question'}</Text><Badge variant="light">{result.marksAwarded} / {result.maxMarks}</Badge></Group>
+                  {result.feedback && <Text size="sm" mt="xs">{result.feedback}</Text>}
+                  {result.strengths.length > 0 && <Text size="xs" c="green" mt="xs">Strengths: {result.strengths.join(', ')}</Text>}
+                  {result.weaknessTags.length > 0 && <Text size="xs" c="orange" mt="xs">Practice: {result.weaknessTags.join(', ')}</Text>}
+                </Card>
+              );
+            })}
+            {feedback.evaluation.nextSteps && <Card withBorder radius="md"><Text fw={700} size="sm">Next steps</Text><Text size="sm" mt="xs">{feedback.evaluation.nextSteps}</Text></Card>}
+            <Text size="xs" c="dimmed">Evaluated {new Date(feedback.evaluation.evaluatedAt).toLocaleString()}</Text>
           </Stack>
         )}
       </Modal>
