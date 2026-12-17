@@ -12,9 +12,11 @@ import { CurriculumQuestion, CurriculumQuestionSchema } from '../questions/schem
 import { Assignment, AssignmentSchema } from './schemas/assignment.schema.js';
 import { AssignmentsController } from './assignments.controller.js';
 import { AssignmentsService } from './assignments.service.js';
+import { NotificationsModule } from '../notifications/notifications.module.js';
 
 @Module({
   imports: [
+    NotificationsModule,
     MongooseModule.forFeature([
       { name: Assignment.name, schema: AssignmentSchema },
       { name: SchoolClass.name, schema: SchoolClassSchema },
