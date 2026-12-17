@@ -46,7 +46,7 @@ export function AssignmentsPage() {
   const [periodId, setPeriodId] = useState<string | null>(() => searchParams.get('periodId'));
   const [questions, setQuestions] = useState<CurriculumQuestionOption[]>([]);
   const [assignments, setAssignments] = useState<AssignmentRow[]>([]);
-  const [kind, setKind] = useState<'classwork' | 'homework'>('homework');
+  const [kind, setKind] = useState<'classwork' | 'homework'>(() => searchParams.get('kind') === 'classwork' ? 'classwork' : 'homework');
   const [title, setTitle] = useState('');
   const [instructions, setInstructions] = useState('');
   const [classId, setClassId] = useState<string | null>(() => searchParams.get('classId'));
