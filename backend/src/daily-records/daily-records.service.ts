@@ -372,7 +372,9 @@ export class DailyRecordsService {
     const [assignments, basicSkills, handwriting, weaknesses, attendance, note, disciplineObservations] = await Promise.all([
       this.assignmentModel.find({ classId: schoolClass._id, studentIds: studentObjectId, status: { $in: [AssignmentStatus.PUBLISHED, AssignmentStatus.CLOSED] },
         $or: [ { kind: AssignmentKind.CLASSWORK, sessionDate: dateRange }, { kind: AssignmentKind.HOMEWORK, assignedAt: dateRange }, { kind: AssignmentKind.HOMEWORK, dueAt: dateRange } ] })
-        .select('kind title subjectId topicId assignedAt sessionDate dueAt status totalMarks').sort({ assignedAt: 1 }).lean(),
+        .select('kind title subjectId topicId periodId sessionType dayOfWeek assignedAt sessionDate dueAt status totalMarks')
+        .populate('periodId', 'periodNumber startTime endTime sessionType')
+        .sort({ assignedAt: 1 }).lean(),
       this.basicSkillModel.find({ studentId: studentObjectId, classId: schoolClass._id, observedAt: dateRange })
         .select('subjectId skillKey skillName level observedAt evidence nextStep assessedBy').sort({ observedAt: 1 }).lean(),
       this.handwritingModel.find({ studentId: studentObjectId, classId: schoolClass._id, assessedAt: dateRange })
@@ -416,7 +418,8 @@ export class DailyRecordsService {
         : evaluationIsCurrent ? 'evaluated'
         : response.status === ResponseStatus.SUBMITTED || currentAttempt?.submittedAt ? 'awaiting_evaluation' : 'in_progress';
       const item = { assignmentId: assignment._id, title: assignment.title, subjectId: assignment.subjectId, topicId: assignment.topicId,
-        assignedAt: assignment.assignedAt, sessionDate: assignment.sessionDate, dueAt: assignment.dueAt, totalMarks: assignment.totalMarks,
+        assignedAt: assignment.assignedAt, sessionDate: assignment.sessionDate, dueAt: assignment.dueAt, periodId: assignment.periodId,
+        sessionType: assignment.sessionType, dayOfWeek: assignment.dayOfWeek, totalMarks: assignment.totalMarks,
         status: workStatus, isLate: Boolean(currentAttempt?.isLate), attemptCount: response?.attemptCount ?? 0, submittedAt: currentAttempt?.submittedAt,
         evaluation: evaluationIsCurrent ? { totalMarks: evaluation.totalMarks, marksAwarded: evaluation.marksAwarded, percentage: evaluation.percentage,
           evaluatedAt: evaluation.evaluatedAt, overallFeedback: evaluation.overallFeedback, nextSteps: evaluation.nextSteps } : undefined };
