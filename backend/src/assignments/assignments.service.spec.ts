@@ -6,6 +6,7 @@ import { UserRole } from '../users/schemas/user.schema.js';
 describe('AssignmentsService', () => {
   const assignmentModel = { findById: vi.fn() };
   const emptyModel = {};
+  const notificationsService = { notifyStudents: vi.fn().mockResolvedValue(1) };
   let service: AssignmentsService;
 
   beforeEach(() => {
@@ -21,6 +22,7 @@ describe('AssignmentsService', () => {
       emptyModel as never,
       emptyModel as never,
       emptyModel as never,
+      notificationsService as never,
     );
   });
 
@@ -49,6 +51,7 @@ describe('AssignmentsService', () => {
     expect(assignment.publishedBy).toBeDefined();
     expect(assignment.publishedAt).toBeInstanceOf(Date);
     expect(assignment.save).toHaveBeenCalledOnce();
+    expect(notificationsService.notifyStudents).toHaveBeenCalledOnce();
     expect(result).not.toHaveProperty('questions.0.answerKey');
   });
 
