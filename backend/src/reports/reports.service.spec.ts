@@ -1,4 +1,4 @@
-import { BadRequestException } from '@nestjs/common';
+import { BadRequestException, ForbiddenException } from '@nestjs/common';
 import { ReportsService } from './reports.service.js';
 
 describe('ReportsService', () => {
@@ -22,7 +22,7 @@ describe('ReportsService', () => {
   it('restricts the self-service endpoint to student accounts', async () => {
     await expect(
       service.getMyProgress('user-id', { from: '2026-01-01', to: '2026-01-31' }, 'teacher' as never),
-    ).rejects.toBeInstanceOf(Error);
+    ).rejects.toBeInstanceOf(ForbiddenException);
   });
 
   it('rejects an invalid student id before querying models', async () => {
