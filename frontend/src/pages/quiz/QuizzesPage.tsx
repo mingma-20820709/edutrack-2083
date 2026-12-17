@@ -184,6 +184,10 @@ export function QuizzesPage() {
   const [autoDifficulty, setAutoDifficulty] = useState<string>('mixed');
   const [autoClassLevel, setAutoClassLevel] = useState('');
   const [academicTopicFilters, setAcademicTopicFilters] = useState<string[]>([]);
+  const [sharedSubjectFilters, setSharedSubjectFilters] = useState<string[]>([]);
+  const [sharedClassFilters, setSharedClassFilters] = useState<string[]>([]);
+  const [sharedCategoryFilters, setSharedCategoryFilters] = useState<string[]>([]);
+  const [sharedDifficultyFilters, setSharedDifficultyFilters] = useState<string[]>([]);
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -564,11 +568,16 @@ export function QuizzesPage() {
 
   const filteredSharedQuestions = sharedQuestions.filter((q) => {
     if (academicTopicFilters.length && !academicTopicFilters.includes(q.topic || '')) return false;
+    if (sharedSubjectFilters.length && !sharedSubjectFilters.includes(q.subject)) return false;
+    if (sharedClassFilters.length && !sharedClassFilters.includes(q.classLevel)) return false;
+    if (sharedCategoryFilters.length && !sharedCategoryFilters.includes(q.category || '')) return false;
+    if (sharedDifficultyFilters.length && !sharedDifficultyFilters.includes(q.difficulty)) return false;
     if (selectedRoundCategories.length && !selectedRoundCategories.includes(q.category ?? '')) return false;
     if (selectedRoundTopics.length && !selectedRoundTopics.includes(q.topic || '')) return false;
     if (subject.trim() && q.subject.toLowerCase() !== subject.trim().toLowerCase()) return false;
     return true;
   });
+  const selectedSharedQuestionCount = sharedQuestions.filter((q) => selectedQuestionIds.includes(q._id)).length;
 
   const participantQuizSlot = (participantQuiz as (Quiz & { timetableSlot?: TeacherSlot }) | null)?.timetableSlot;
   const participantQuizClassId = participantQuiz
@@ -1383,7 +1392,33 @@ export function QuizzesPage() {
 
             {pickMode === 'manual' ? (
               <Stack gap="xs">
-                {questionSource !== 'independent_gk' && <MultiSelect label="Filter by topic" placeholder="All topics" searchable clearable data={[...new Set((questionSource === 'shared_academic' ? sharedQuestions : bankQuestions).map((q) => q.topic).filter((topic): topic is string => Boolean(topic)))].sort().map((topic) => ({ value: topic, label: topic }))} value={academicTopicFilters} onChange={setAcademicTopicFilters} />}
+                {questionSource === 'shared_academic' ? (
+                  <Stack gap="xs">
+                    <Group justify="space-between">
+                      <Text size="sm" fw={600}>Shared library filters</Text>
+                      <Group gap="xs">
+                        <Badge color="teal" variant="light">{selectedSharedQuestionCount} selected</Badge>
+                        <Button size="compact-xs" variant="subtle" onClick={() => {
+                          setSharedSubjectFilters([]);
+                          setSharedClassFilters([]);
+                          setSharedCategoryFilters([]);
+                          setSharedDifficultyFilters([]);
+                          setAcademicTopicFilters([]);
+                        }}>Clear filters</Button>
+                      </Group>
+                    </Group>
+                    <SimpleGrid cols={{ base: 1, sm: 2, md: 3 }}>
+                      <MultiSelect label="Subject" placeholder="All subjects" searchable clearable data={[...new Set(sharedQuestions.map((q) => q.subject).filter(Boolean))].sort()} value={sharedSubjectFilters} onChange={setSharedSubjectFilters} />
+                      <MultiSelect label="Class level" placeholder="All classes" searchable clearable data={[...new Set(sharedQuestions.map((q) => q.classLevel).filter(Boolean))].sort()} value={sharedClassFilters} onChange={setSharedClassFilters} />
+                      <MultiSelect label="Category" placeholder="All categories" searchable clearable data={[...new Set(sharedQuestions.map((q) => q.category).filter((v): v is string => Boolean(v)))].sort()} value={sharedCategoryFilters} onChange={setSharedCategoryFilters} />
+                      <MultiSelect label="Topic" placeholder="All topics" searchable clearable data={[...new Set(sharedQuestions.map((q) => q.topic).filter((v): v is string => Boolean(v)))].sort()} value={academicTopicFilters} onChange={setAcademicTopicFilters} />
+                      <MultiSelect label="Difficulty" placeholder="All levels" clearable data={[...new Set(sharedQuestions.map((q) => q.difficulty).filter(Boolean))].sort()} value={sharedDifficultyFilters} onChange={setSharedDifficultyFilters} />
+                    </SimpleGrid>
+                    <Text size="xs" c="dimmed">{filteredSharedQuestions.length} approved questions match the current filters.</Text>
+                  </Stack>
+                ) : questionSource !== 'independent_gk' ? (
+                  <MultiSelect label="Filter by topic" placeholder="All topics" searchable clearable data={[...new Set(bankQuestions.map((q) => q.topic).filter((topic): topic is string => Boolean(topic)))].sort().map((topic) => ({ value: topic, label: topic }))} value={academicTopicFilters} onChange={setAcademicTopicFilters} />
+                ) : null}
                 <Stack gap="xs" mah={220} style={{ overflowY: 'auto' }}>
                 {questionSource === 'independent_gk' ? (
                   gkQuestions.length === 0 ? (
