@@ -15,6 +15,7 @@ import { BasicSkillRecord, BasicSkillRecordSchema } from '../basic-skills/schema
 import { HandwritingAssessment, HandwritingAssessmentSchema } from '../handwriting/schemas/handwriting-assessment.schema.js';
 import { StudentWeakness, StudentWeaknessSchema } from '../weaknesses/schemas/student-weakness.schema.js';
 import { DailyStudentNote, DailyStudentNoteSchema } from './schemas/daily-student-note.schema.js';
+import { DisciplineObservation, DisciplineObservationSchema } from '../discipline/schemas/discipline-observation.schema.js';
 import {
   DailyAttendance,
   DailyAttendanceSchema,
@@ -25,6 +26,7 @@ import {
     MongooseModule.forFeature([
       { name: DailyAttendance.name, schema: DailyAttendanceSchema },
       { name: DailyStudentNote.name, schema: DailyStudentNoteSchema },
+      { name: DisciplineObservation.name, schema: DisciplineObservationSchema },
       { name: Assignment.name, schema: AssignmentSchema },
       { name: StudentResponse.name, schema: StudentResponseSchema },
       { name: Evaluation.name, schema: EvaluationSchema },
