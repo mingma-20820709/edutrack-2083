@@ -41,7 +41,10 @@ export class AuditLogsService {
     const filter: Record<string, unknown> = {};
     if (query.actorId) filter.actorId = new Types.ObjectId(query.actorId);
     if (query.entityType) filter.entityType = query.entityType;
-    if (query.action) filter.action = { $regex: query.action, $options: 'i' };
+    if (query.action) {
+      const escapedAction = query.action.replace(/[.*+?^${}()|[\\]\\\\]/g, '\\    if (query.action) filter.action = { $regex: query.action, $options: 'i' };');
+      filter.action = { $regex: escapedAction, $options: 'i' };
+    }
     if (query.from || query.to) {
       const createdAt: Record<string, Date> = {};
       if (query.from) createdAt.$gte = new Date(query.from);
