@@ -26,6 +26,8 @@ import {
 import { CreateAssignmentDto } from './dto/create-assignment.dto.js';
 import { UpdateAssignmentDto } from './dto/update-assignment.dto.js';
 import { QueryAssignmentsDto } from './dto/query-assignments.dto.js';
+import { NotificationsService } from '../notifications/notifications.service.js';
+import { NotificationCategory } from '../notifications/schemas/notification.schema.js';
 
 export interface AssignmentActor {
   userId: string;
@@ -55,6 +57,7 @@ export class AssignmentsService {
     private readonly teacherAssignmentModel: Model<TeacherAssignment>,
     @InjectModel(CurriculumQuestion.name)
     private readonly questionModel: Model<CurriculumQuestion>,
+    private readonly notificationsService: NotificationsService,
   ) {}
 
   createClasswork(dto: CreateAssignmentDto & { sessionDate: string }, actor: AssignmentActor) {
@@ -333,7 +336,17 @@ export class AssignmentsService {
     assignment.status = AssignmentStatus.PUBLISHED;
     assignment.publishedBy = new Types.ObjectId(actor.userId);
     assignment.publishedAt = new Date();
-    return this.toSafeAssignment(await assignment.save());
+    const published = await assignment.save();
+    await this.notificationsService.notifyStudents(assignment.studentIds, {
+      category: NotificationCategory.ASSIGNMENT,
+      title: assignment.kind === AssignmentKind.HOMEWORK ? 'New homework assigned' : 'New classwork assigned',
+      message: `New ${assignment.kind} “${assignment.title}” is available.${assignment.dueAt ? ` Due ${assignment.dueAt.toISOString().slice(0, 10)}.` : ''}`,
+      entityType: 'assignment',
+      entityId: assignment._id,
+      actorUserId: new Types.ObjectId(actor.userId),
+      metadata: { kind: assignment.kind, dueAt: assignment.dueAt?.toISOString() },
+    });
+    return this.toSafeAssignment(published);
   }
 
   async close(id: string, actor: AssignmentActor) {
