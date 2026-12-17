@@ -4,7 +4,7 @@ import {
   SimpleGrid, Stack, Table, Tabs, Text, TextInput, Textarea, Title,
 } from '@mantine/core';
 import { notifications } from '@mantine/notifications';
-import { IconClipboardCheck, IconRefresh, IconSchool } from '@tabler/icons-react';
+import { IconClipboardCheck, IconRefresh } from '@tabler/icons-react';
 import api from '../lib/api';
 import type { PaginatedResponse, SchoolClass } from '../types';
 
