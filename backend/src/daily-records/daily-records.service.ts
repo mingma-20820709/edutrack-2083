@@ -394,7 +394,7 @@ export class DailyRecordsService {
       const evaluation = evaluationByAssignment.get(assignment._id.toString());
       const currentAttempt = response?.attempts?.find((attempt: { attemptNumber: number; submittedAt?: Date; isLate?: boolean }) => attempt.attemptNumber === response.attemptCount);
       const evaluationIsCurrent = Boolean(response && evaluation && evaluation.submissionAttempt === response.attemptCount);
-      const duePassed = Boolean(assignment.dueAt && assignment.dueAt.getTime() < Date.now());
+      const duePassed = Boolean(assignment.dueAt && assignment.dueAt.getTime() < end.getTime());
       const workStatus = !response || response.attemptCount === 0
         ? (assignment.kind === AssignmentKind.HOMEWORK && duePassed ? 'missing' : 'not_started')
         : evaluationIsCurrent ? 'evaluated'
