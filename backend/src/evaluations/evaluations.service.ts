@@ -157,6 +157,7 @@ export class EvaluationsService {
       entityType: 'evaluation',
       entityId: evaluation._id,
       actorUserId: new Types.ObjectId(actor.userId),
+      parentPermission: 'canViewResults',
       metadata: { assignmentId: assignment._id.toString(), percentage },
     });
 
