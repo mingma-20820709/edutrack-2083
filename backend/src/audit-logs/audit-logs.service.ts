@@ -42,7 +42,9 @@ export class AuditLogsService {
     if (query.actorId) filter.actorId = new Types.ObjectId(query.actorId);
     if (query.entityType) filter.entityType = query.entityType;
     if (query.action) {
-      const escapedAction = query.action.replace(/[.*+?^${}()|[\\]\\\\]/g, '\\    if (query.action) filter.action = { $regex: query.action, $options: 'i' };');
+      const escapedAction = query.action.split('').map((character) =>
+        '.*+?^${}()|[]\\\\'.includes(character) ? '\\\\' + character : character,
+      ).join('');
       filter.action = { $regex: escapedAction, $options: 'i' };
     }
     if (query.from || query.to) {
