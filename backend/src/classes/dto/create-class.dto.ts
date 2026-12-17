@@ -2,6 +2,7 @@ import { Transform } from 'class-transformer';
 import {
   IsBoolean,
   IsNotEmpty,
+  IsMongoId,
   IsOptional,
   IsString,
   MaxLength,
@@ -47,6 +48,10 @@ export class CreateClassDto {
   @IsString()
   @MaxLength(500)
   description?: string;
+
+  @IsOptional()
+  @IsMongoId()
+  classTeacherId?: string;
 
   @IsOptional()
   @IsBoolean()
