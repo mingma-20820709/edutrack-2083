@@ -914,7 +914,71 @@ export function QuizzesPage() {
       >
         <Stack gap="md">
           <Text size="sm" c="dimmed">{questionQuiz?.title} · select questions from {(questionQuiz as (Quiz & { questionSource?: string }) | null)?.questionSource === 'independent_gk' ? 'Global Independent GK Bank' : (questionQuiz as (Quiz & { questionSource?: string }) | null)?.questionSource === 'shared_academic' ? 'Shared Academic Library' : 'School Academic Question Bank'}</Text>
-          <Stack gap="xs" mah={360} style={{ overflowY: 'auto' }}>
+          <Card withBorder radius="md" padding="sm">
+            <Group justify="space-between" mb="xs">
+              <Text fw={700} size="sm">Current question order</Text>
+              <Badge color="teal" variant="light">{questionSelectionIds.length} selected · {questionQuiz?.questions.filter((item) => questionSelectionIds.includes(item.questionId)).reduce((sum, item) => sum + (item.marks || 0), 0) || 0} marks</Badge>
+            </Group>
+            {questionSelectionIds.length === 0 ? (
+              <Text size="xs" c="dimmed">No questions selected. Choose questions from the bank below.</Text>
+            ) : (
+              <Stack gap="xs" mah={280} style={{ overflowY: 'auto' }}>
+                {questionSelectionIds.map((questionId, index) => {
+                  const snapshot = questionQuiz?.questions.find((item) => item.questionId === questionId);
+                  if (!snapshot) return (
+                    <Group key={questionId} justify="space-between">
+                      <Text size="xs">{index + 1}. Question details will load from the selected bank below.</Text>
+                      <Button size="compact-xs" color="red" variant="subtle" onClick={() => setQuestionSelectionIds((current) => current.filter((id) => id !== questionId))}>Remove</Button>
+                    </Group>
+                  );
+                  return (
+                    <Card key={questionId} withBorder radius="sm" padding="xs">
+                      <Group justify="space-between" align="flex-start" wrap="nowrap">
+                        <Stack gap={3} style={{ flex: 1 }}>
+                          <Text size="xs" fw={700}>{index + 1}. {snapshot.text}</Text>
+                          {snapshot.textNepali && <Text size="xs" c="dimmed">{snapshot.textNepali}</Text>}
+                          <Group gap={5}>
+                            {snapshot.subject && <Badge size="xs" variant="light">{snapshot.subject}</Badge>}
+                            {snapshot.difficulty && <Badge size="xs" variant="light">{snapshot.difficulty}</Badge>}
+                            <Badge size="xs">{snapshot.marks} mark(s)</Badge>
+                            {snapshot.negativeMarks > 0 && <Badge size="xs" color="red">−{snapshot.negativeMarks}</Badge>}
+                            {snapshot.timeLimitSeconds && <Badge size="xs">{snapshot.timeLimitSeconds}s</Badge>}
+                          </Group>
+                          {snapshot.mediaUrl && (
+                            snapshot.mediaType === 'image'
+                              ? <img src={snapshot.mediaUrl} alt="Question media" style={{ maxWidth: 160, maxHeight: 100, objectFit: 'contain' }} />
+                              : snapshot.mediaType === 'audio'
+                                ? <audio controls src={snapshot.mediaUrl} style={{ maxWidth: '100%' }} />
+                                : <video controls src={snapshot.mediaUrl} style={{ maxWidth: 200, maxHeight: 120 }} />
+                          )}
+                          {snapshot.options?.map((option, optionIndex) => (
+                            <Group key={optionIndex} gap={6} wrap="nowrap">
+                              <Badge size="xs" color={option.isCorrect ? 'teal' : 'gray'}>{String.fromCharCode(65 + optionIndex)}</Badge>
+                              <Text size="xs" c={option.isCorrect ? 'teal' : undefined}>{option.text}</Text>
+                              {option.textNepali && <Text size="xs" c="dimmed">{option.textNepali}</Text>}
+                            </Group>
+                          ))}
+                          {snapshot.correctAnswer && <Text size="xs" c="teal" fw={600}>Answer: {snapshot.correctAnswer}{snapshot.correctAnswerNepali ? ` · ${snapshot.correctAnswerNepali}` : ''}</Text>}
+                          {snapshot.explanation && <Text size="xs" c="dimmed">Explanation: {snapshot.explanation}</Text>}
+                        </Stack>
+                        <Stack gap={3}>
+                          <Button size="compact-xs" variant="light" disabled={index === 0} onClick={() => setQuestionSelectionIds((current) => {
+                            const next = [...current]; [next[index - 1], next[index]] = [next[index], next[index - 1]]; return next;
+                          })} aria-label="Move question up"><IconArrowUp size={13} /></Button>
+                          <Button size="compact-xs" variant="light" disabled={index === questionSelectionIds.length - 1} onClick={() => setQuestionSelectionIds((current) => {
+                            const next = [...current]; [next[index], next[index + 1]] = [next[index + 1], next[index]]; return next;
+                          })} aria-label="Move question down"><IconArrowDown size={13} /></Button>
+                          <Button size="compact-xs" variant="subtle" color="red" onClick={() => setQuestionSelectionIds((current) => current.filter((id) => id !== questionId))}>Remove</Button>
+                        </Stack>
+                      </Group>
+                    </Card>
+                  );
+                })}
+              </Stack>
+            )}
+          </Card>
+          <Text size="xs" c="dimmed">Add or remove questions below. Use the arrows above to set their final order before saving.</Text>
+          <Stack gap="xs" mah={300} style={{ overflowY: 'auto' }}>
             {(questionQuiz as (Quiz & { questionSource?: string }) | null)?.questionSource === 'independent_gk'
               ? gkQuestions.map((question) => (
                 <Checkbox
