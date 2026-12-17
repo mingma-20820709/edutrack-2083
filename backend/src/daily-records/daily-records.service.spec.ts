@@ -16,6 +16,7 @@ import { DailyRecordsService } from './daily-records.service.js';
 import { DailyAttendance } from './schemas/daily-attendance.schema.js';
 import { DailyStudentNote } from './schemas/daily-student-note.schema.js';
 import { DisciplineObservation } from '../discipline/schemas/discipline-observation.schema.js';
+import { NotificationsService } from '../notifications/notifications.service.js';
 
 const query = () => {
   const result: any = {};
@@ -59,6 +60,7 @@ describe('DailyRecordsService', () => {
         { provide: getModelToken(SchoolClass.name), useValue: classModel },
         { provide: getModelToken(Student.name), useValue: studentModel },
         { provide: getModelToken(User.name), useValue: modelMock() },
+        { provide: NotificationsService, useValue: { notifyStudents: vi.fn().mockResolvedValue(0) } },
       ],
     }).compile();
     service = module.get<DailyRecordsService>(DailyRecordsService);
