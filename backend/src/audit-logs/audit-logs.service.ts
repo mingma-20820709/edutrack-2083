@@ -50,7 +50,11 @@ export class AuditLogsService {
     if (query.from || query.to) {
       const createdAt: Record<string, Date> = {};
       if (query.from) createdAt.$gte = new Date(query.from);
-      if (query.to) createdAt.$lte = new Date(query.to);
+      if (query.to) {
+        const toDate = new Date(query.to);
+        if (/^\\d{4}-\\d{2}-\\d{2}$/.test(query.to)) toDate.setUTCHours(23, 59, 59, 999);
+        createdAt.$lte = toDate;
+      }
       filter.createdAt = createdAt;
     }
     const [data, total] = await Promise.all([
