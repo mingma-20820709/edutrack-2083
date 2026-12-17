@@ -5,6 +5,7 @@ import { Student, StudentSchema } from '../students/schemas/student.schema.js';
 import { User, UserSchema } from '../users/schemas/user.schema.js';
 import { DailyRecordsController } from './daily-records.controller.js';
 import { DailyRecordsService } from './daily-records.service.js';
+import { NotificationsModule } from '../notifications/notifications.module.js';
 import { Assignment, AssignmentSchema } from '../assignments/schemas/assignment.schema.js';
 import { StudentResponse, StudentResponseSchema } from '../responses/schemas/response.schema.js';
 import { Evaluation, EvaluationSchema } from '../evaluations/schemas/evaluation.schema.js';
@@ -20,6 +21,7 @@ import {
 
 @Module({
   imports: [
+    NotificationsModule,
     MongooseModule.forFeature([
       { name: DailyAttendance.name, schema: DailyAttendanceSchema },
       { name: DailyStudentNote.name, schema: DailyStudentNoteSchema },
