@@ -948,11 +948,11 @@ export function QuizzesPage() {
               { value: 'competition_event', label: 'Competition event' },
             ]}
           />
-          <SegmentedControl
+          {isStaff && <SegmentedControl
             value={showArchived ? 'archived' : 'active'}
             onChange={(value) => setShowArchived(value === 'archived')}
             data={[{ value: 'active', label: 'Active quizzes' }, { value: 'archived', label: 'Archived' }]}
-          />
+          />}
           <Select
             placeholder="All statuses"
             clearable
@@ -1039,7 +1039,7 @@ export function QuizzesPage() {
                       </Table.Td>
                       <Table.Td>
                         <Group gap="xs">
-                          {isStaff && (quiz.status === 'draft' || quiz.status === 'scheduled') && (
+                          {isStaff && !showArchived && (quiz.status === 'draft' || quiz.status === 'scheduled') && (
                             <Button
                               size="xs"
                               color="green"
@@ -1079,12 +1079,12 @@ export function QuizzesPage() {
                           >
                             Results
                           </Button>
-                          {isStaff && ['draft', 'scheduled'].includes(quiz.status) && (
+                          {isStaff && !showArchived && ['draft', 'scheduled'].includes(quiz.status) && (
                             <Button size="xs" variant="light" onClick={() => openQuestionManager(quiz)}>
                               Questions
                             </Button>
                           )}
-                          {isStaff && ['draft', 'scheduled'].includes(quiz.status) && !quiz.eventId && (
+                          {isStaff && !showArchived && ['draft', 'scheduled'].includes(quiz.status) && !quiz.eventId && (
                             <Button size="xs" variant="light" onClick={() => openParticipants(quiz)}>
                               Participants
                             </Button>
