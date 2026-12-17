@@ -78,6 +78,10 @@ type IndependentGkQuestion = {
   _id: string; text: string; textNepali?: string; type: string; difficulty: string;
   categoryId?: { name?: string } | string; status: string;
 };
+type QuestionSource = 'academic_bank' | 'shared_academic' | 'independent_gk';
+type QuestionPageState = { page: number; total: number; totalPages: number };
+type QuestionPageMap = Record<QuestionSource, QuestionPageState>;
+
 type SharedAcademicQuestion = {
   _id: string; text: string; textNepali?: string; type: string; difficulty: string;
   subject: string; classLevel: string; topic?: string; category?: string; status: 'approved';
@@ -144,6 +148,12 @@ export function QuizzesPage() {
   const [bankQuestions, setBankQuestions] = useState<Question[]>([]);
   const [gkQuestions, setGkQuestions] = useState<IndependentGkQuestion[]>([]);
   const [sharedQuestions, setSharedQuestions] = useState<SharedAcademicQuestion[]>([]);
+  const [questionPages, setQuestionPages] = useState<QuestionPageMap>({
+    academic_bank: { page: 1, total: 0, totalPages: 1 },
+    shared_academic: { page: 1, total: 0, totalPages: 1 },
+    independent_gk: { page: 1, total: 0, totalPages: 1 },
+  });
+  const [loadingMoreQuestions, setLoadingMoreQuestions] = useState(false);
   const [previewSharedQuestion, setPreviewSharedQuestion] = useState<SharedAcademicQuestion | null>(null);
   const [students, setStudents] = useState<Student[]>([]);
   const [teacherSlots, setTeacherSlots] = useState<TeacherSlot[]>([]);
@@ -221,9 +231,9 @@ export function QuizzesPage() {
         api.get<{ data: SchoolClass[] }>('/classes', { params: { page: 1, limit: 100, isActive: true } }).catch(() => ({ data: { data: [] } })),
         api.get<House[]>('/houses').catch(() => ({ data: [] })),
         api.get<EventItem[]>('/events').catch(() => ({ data: [] })),
-        api.get<PaginatedResponse<Question>>('/quiz/questions', { params: { page: 1, limit: 100 } }).catch(() => ({ data: { data: [] } })),
-        api.get<PaginatedResponse<SharedAcademicQuestion>>('/quiz/questions/shared-library', { params: { page: 1, limit: 100 } }).catch(() => ({ data: { data: [] } })),
-        api.get<{ data: IndependentGkQuestion[] }>('/gk/questions', { params: { page: 1, limit: 100, status: 'approved' } }).catch(() => ({ data: { data: [] } })),
+        api.get<PaginatedResponse<Question>>('/quiz/questions', { params: { page: 1, limit: 100 } }).catch(() => ({ data: { data: [], pagination: { total: 0, page: 1, limit: 100, totalPages: 1, hasNextPage: false, hasPreviousPage: false } } })),
+        api.get<PaginatedResponse<SharedAcademicQuestion>>('/quiz/questions/shared-library', { params: { page: 1, limit: 100 } }).catch(() => ({ data: { data: [], pagination: { total: 0, page: 1, limit: 100, totalPages: 1, hasNextPage: false, hasPreviousPage: false } } })),
+        api.get<PaginatedResponse<IndependentGkQuestion>>('/gk/questions', { params: { page: 1, limit: 100, status: 'approved' } }).catch(() => ({ data: { data: [], pagination: { total: 0, page: 1, limit: 100, totalPages: 1, hasNextPage: false, hasPreviousPage: false } } })),
         api.get<PaginatedResponse<Student>>('/students', { params: { page: 1, limit: 100, status: 'active' } }).catch(() => ({
           data: {
             data: [],
@@ -241,6 +251,11 @@ export function QuizzesPage() {
       setBankQuestions(questionsRes.data.data);
       setSharedQuestions(sharedQuestionsRes.data.data);
       setGkQuestions(gkQuestionsRes.data.data);
+      setQuestionPages({
+        academic_bank: { page: questionsRes.data.pagination.page, total: questionsRes.data.pagination.total, totalPages: Math.max(questionsRes.data.pagination.totalPages, 1) },
+        shared_academic: { page: sharedQuestionsRes.data.pagination.page, total: sharedQuestionsRes.data.pagination.total, totalPages: Math.max(sharedQuestionsRes.data.pagination.totalPages, 1) },
+        independent_gk: { page: gkQuestionsRes.data.pagination.page, total: gkQuestionsRes.data.pagination.total, totalPages: Math.max(gkQuestionsRes.data.pagination.totalPages, 1) },
+      });
       const remainingStudentPages = studentsRes.data.pagination.totalPages > 1
         ? await Promise.all(Array.from(
             { length: studentsRes.data.pagination.totalPages - 1 },
@@ -330,6 +345,41 @@ export function QuizzesPage() {
       }
     } catch {
       // ignore individual ref errors
+    }
+  };
+
+  const loadMoreQuestions = async () => {
+    const current = questionPages[questionSource];
+    if (loadingMoreQuestions || current.page >= current.totalPages) return;
+    const nextPage = current.page + 1;
+    setLoadingMoreQuestions(true);
+    try {
+      if (questionSource === 'academic_bank') {
+        const response = await api.get<PaginatedResponse<Question>>('/quiz/questions', { params: { page: nextPage, limit: 100 } });
+        setBankQuestions((previous) => {
+          const known = new Set(previous.map((item) => item._id));
+          return [...previous, ...response.data.data.filter((item) => !known.has(item._id))];
+        });
+        setQuestionPages((previous) => ({ ...previous, academic_bank: { page: response.data.pagination.page, total: response.data.pagination.total, totalPages: Math.max(response.data.pagination.totalPages, 1) } }));
+      } else if (questionSource === 'shared_academic') {
+        const response = await api.get<PaginatedResponse<SharedAcademicQuestion>>('/quiz/questions/shared-library', { params: { page: nextPage, limit: 100 } });
+        setSharedQuestions((previous) => {
+          const known = new Set(previous.map((item) => item._id));
+          return [...previous, ...response.data.data.filter((item) => !known.has(item._id))];
+        });
+        setQuestionPages((previous) => ({ ...previous, shared_academic: { page: response.data.pagination.page, total: response.data.pagination.total, totalPages: Math.max(response.data.pagination.totalPages, 1) } }));
+      } else {
+        const response = await api.get<PaginatedResponse<IndependentGkQuestion>>('/gk/questions', { params: { page: nextPage, limit: 100, status: 'approved' } });
+        setGkQuestions((previous) => {
+          const known = new Set(previous.map((item) => item._id));
+          return [...previous, ...response.data.data.filter((item) => !known.has(item._id))];
+        });
+        setQuestionPages((previous) => ({ ...previous, independent_gk: { page: response.data.pagination.page, total: response.data.pagination.total, totalPages: Math.max(response.data.pagination.totalPages, 1) } }));
+      }
+    } catch (error) {
+      notifications.show({ title: 'Could not load more questions', message: errMsg(error), color: 'red' });
+    } finally {
+      setLoadingMoreQuestions(false);
     }
   };
 
@@ -1444,6 +1494,16 @@ export function QuizzesPage() {
                   value={questionSearch}
                   onChange={(event) => setQuestionSearch(event.currentTarget.value)}
                 />
+                <Group justify="space-between" align="center">
+                  <Text size="xs" c="dimmed">
+                    Showing {questionSource === 'academic_bank' ? bankQuestions.length : questionSource === 'shared_academic' ? sharedQuestions.length : gkQuestions.length} of {questionPages[questionSource].total} questions.
+                  </Text>
+                  {questionPages[questionSource].page < questionPages[questionSource].totalPages && (
+                    <Button size="compact-xs" variant="light" loading={loadingMoreQuestions} onClick={() => void loadMoreQuestions()}>
+                      Load more (100)
+                    </Button>
+                  )}
+                </Group>
                 <Stack gap="xs" mah={220} style={{ overflowY: 'auto' }}>
                 {questionSource === 'independent_gk' ? (
                   gkQuestions.filter((q) => !normalizedQuestionSearch || [q.text, q.textNepali, q.difficulty, typeof q.categoryId === 'object' ? q.categoryId.name : q.categoryId].some((value) => value?.toLowerCase().includes(normalizedQuestionSearch))).length === 0 ? (
