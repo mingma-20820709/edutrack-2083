@@ -1,4 +1,4 @@
-import { Body, Controller, Get, Param, Patch, Query, UseGuards } from '@nestjs/common';
+import { Body, Controller, Get, Param, Patch, Post, Query, UseGuards } from '@nestjs/common';
 import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { CurrentUser } from '../auth/decorators/current-user.decorator.js';
 import { Roles } from '../auth/decorators/roles.decorator.js';
@@ -8,6 +8,8 @@ import { ACADEMIC_STAFF_ROLES, UserRole } from '../users/schemas/user.schema.js'
 import { AssignmentsService, type AssignmentActor } from './assignments.service.js';
 import { QueryAssignmentsDto } from './dto/query-assignments.dto.js';
 import { UpdateAssignmentDto } from './dto/update-assignment.dto.js';
+import { CreateClassworkDto } from './dto/create-classwork.dto.js';
+import { CreateHomeworkDto } from './dto/create-homework.dto.js';
 
 @ApiTags('Assignments')
 @ApiBearerAuth()
@@ -16,6 +18,18 @@ import { UpdateAssignmentDto } from './dto/update-assignment.dto.js';
 @Roles(...ACADEMIC_STAFF_ROLES, UserRole.TEACHER)
 export class AssignmentsController {
   constructor(private readonly assignmentsService: AssignmentsService) {}
+
+  @Post('classwork')
+  @ApiOperation({ summary: 'Create a classwork draft for a class session' })
+  createClasswork(@Body() dto: CreateClassworkDto, @CurrentUser() actor: AssignmentActor) {
+    return this.assignmentsService.createClasswork(dto, actor);
+  }
+
+  @Post('homework')
+  @ApiOperation({ summary: 'Create a homework draft with a due date' })
+  createHomework(@Body() dto: CreateHomeworkDto, @CurrentUser() actor: AssignmentActor) {
+    return this.assignmentsService.createHomework(dto, actor);
+  }
 
   @Get()
   @ApiOperation({ summary: 'List classwork and homework assignments' })
