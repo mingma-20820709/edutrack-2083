@@ -620,6 +620,7 @@ export class QuizzesService {
   async start(id: string, userId: string, role: UserRole) {
     const quiz = await this.findDoc(id);
     this.assertCanManageQuiz(quiz, userId, role);
+    if (quiz.isArchived) throw new BadRequestException('Restore this archived quiz before starting it');
     if (!quiz.questions.length) {
       throw new BadRequestException('Add at least one question before starting the quiz');
     }
