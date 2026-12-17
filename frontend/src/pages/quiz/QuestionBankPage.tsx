@@ -260,6 +260,24 @@ export function QuestionBankPage() {
     }
   };
 
+  const shareQuestion = async (question: Question) => {
+    try {
+      await api.post(`/quiz/questions/${question._id}/share`);
+      notifications.show({
+        title: 'Submitted to shared library',
+        message: 'This approved question has been submitted for platform-owner review.',
+        color: 'green',
+      });
+    } catch (err: unknown) {
+      const response = err as { response?: { data?: { message?: string } } };
+      notifications.show({
+        title: 'Could not share question',
+        message: response.response?.data?.message || 'Unknown error',
+        color: 'red',
+      });
+    }
+  };
+
   const removeQuestion = async (question: Question) => {
     if (!window.confirm(`Delete question "${question.text.slice(0, 60)}"?`)) return;
     try {
@@ -438,6 +456,15 @@ export function QuestionBankPage() {
                           onClick={() => setHistoryQuestion(question)}
                         >
                           History ({question.revisions?.length})
+                        </Button>
+                      )}
+                      {question.isApproved && (
+                        <Button
+                          variant="light"
+                          size="xs"
+                          onClick={() => void shareQuestion(question)}
+                        >
+                          Share
                         </Button>
                       )}
                       {canApprove && (
