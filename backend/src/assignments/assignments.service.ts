@@ -291,6 +291,7 @@ export class AssignmentsService {
         ]),
       );
       filter.$or = [...tuples.values()];
+      filter.createdBy = new Types.ObjectId(actor.userId);
     } else {
       this.assertAcademicStaff(actor);
     }
@@ -410,8 +411,11 @@ export class AssignmentsService {
     return this.toSafeAssignment(await assignment.save());
   }
 
-  private async assertAssignmentAccess(assignment: Pick<Assignment, 'classId' | 'subjectId' | 'academicYearId'>, actor: AssignmentActor) {
-    if (actor.role === UserRole.TEACHER) {
+  private async assertAssignmentAccess(assignment: Pick<Assignment, 'classId' | 'subjectId' | 'academicYearId' | 'createdBy'>, actor: AssignmentActor) {
+    if (TEACHING_STAFF_ROLES.includes(actor.role as (typeof TEACHING_STAFF_ROLES)[number])) {
+      if (assignment.createdBy.toString() !== actor.userId) {
+        throw new ForbiddenException('You can only manage assignments that you created');
+      }
       await this.assertTeacherAssignment(
         actor,
         assignment.classId.toString(),
