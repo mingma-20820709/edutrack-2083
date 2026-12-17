@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import {
-  Alert, Badge, Button, Card, Group, Modal, NumberInput, SimpleGrid,
+  Alert, Badge, Button, Card, Checkbox, Group, Modal, NumberInput,
   Stack, Table, Text, TextInput, Textarea, Title,
 } from '@mantine/core';
 import { notifications } from '@mantine/notifications';
@@ -50,6 +50,7 @@ interface SubmissionPage {
 }
 interface GradeDraft {
   marksAwarded: number;
+  useAutoMark: boolean;
   feedback: string;
   weaknessTags: string;
   strengths: string;
@@ -99,7 +100,7 @@ export function AssignmentSubmissionsPage() {
     if (!assignment) return;
     const next: Record<string, GradeDraft> = {};
     assignment.questions.forEach((question) => {
-      next[question.questionId] = { marksAwarded: 0, feedback: '', weaknessTags: '', strengths: '' };
+      next[question.questionId] = { marksAwarded: 0, useAutoMark: ['mcq', 'true_false'].includes(question.questionType), feedback: '', weaknessTags: '', strengths: '' };
     });
     setGrades(next);
     setOverallFeedback('');
@@ -110,21 +111,21 @@ export function AssignmentSubmissionsPage() {
   const updateGrade = (questionId: string, patch: Partial<GradeDraft>) => {
     setGrades((current) => ({
       ...current,
-      [questionId]: { ...(current[questionId] ?? { marksAwarded: 0, feedback: '', weaknessTags: '', strengths: '' }), ...patch },
+      [questionId]: { ...(current[questionId] ?? { marksAwarded: 0, useAutoMark: false, feedback: '', weaknessTags: '', strengths: '' }), ...patch },
     }));
   };
 
   const saveEvaluation = async () => {
     if (!assignment || !selected?.responseId) return;
     const questionResults = assignment.questions.map((question) => {
-      const grade = grades[question.questionId] ?? { marksAwarded: 0, feedback: '', weaknessTags: '', strengths: '' };
+      const grade = grades[question.questionId] ?? { marksAwarded: 0, useAutoMark: ['mcq', 'true_false'].includes(question.questionType), feedback: '', weaknessTags: '', strengths: '' };
       const result: Record<string, unknown> = {
         questionId: question.questionId,
         feedback: grade.feedback.trim() || undefined,
         weaknessTags: grade.weaknessTags.split(',').map((item) => item.trim()).filter(Boolean),
         strengths: grade.strengths.split(',').map((item) => item.trim()).filter(Boolean),
       };
-      if (!['mcq', 'true_false'].includes(question.questionType)) result.marksAwarded = grade.marksAwarded;
+      if (!grade.useAutoMark) result.marksAwarded = grade.marksAwarded;
       return result;
     });
     setSaving(true);
@@ -209,9 +210,10 @@ export function AssignmentSubmissionsPage() {
                   <Text size="xs" fw={700} c="dimmed" mt="sm">STUDENT ANSWER</Text>
                   <Text size="sm" style={{ whiteSpace: 'pre-wrap' }}>{selectedOptions.length ? selectedOptions.join(', ') : answer?.answerText || answer?.answerLatex || 'No answer text recorded'}</Text>
                   {answer?.attachmentUrl && <Text size="xs" c="blue">Attachment: {answer.attachmentUrl}</Text>}
-                  {autoMarked ? (
-                    <Badge color="teal" mt="sm">Automatic marking</Badge>
-                  ) : (
+                  {autoMarked && (
+                    <Checkbox mt="sm" label="Use automatic marking when an answer key is available" checked={grade.useAutoMark} onChange={(event) => updateGrade(question.questionId, { useAutoMark: event.currentTarget.checked })} />
+                  )}
+                  {!grade.useAutoMark && (
                     <NumberInput mt="md" label="Marks awarded" min={-question.negativeMarks} max={question.marks} value={grade.marksAwarded} onChange={(value) => updateGrade(question.questionId, { marksAwarded: typeof value === 'number' ? value : 0 })} />
                   )}
                   <Textarea mt="sm" label="Question feedback (optional)" value={grade.feedback} onChange={(event) => updateGrade(question.questionId, { feedback: event.currentTarget.value })} minRows={2} />
