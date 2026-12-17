@@ -15,6 +15,7 @@ import { House } from '../houses/schemas/house.schema.js';
 import { CompetitionGroup } from '../houses/schemas/competition-group.schema.js';
 import { QuizEvent } from '../events/schemas/event.schema.js';
 import { Question, type QuestionCategory, type QuestionType } from './schemas/question.schema.js';
+import { SharedAcademicQuestion } from './schemas/shared-academic-question.schema.js';
 import { Quiz, QuizQuestionItem } from './schemas/quiz.schema.js';
 import { QuizAttempt } from './schemas/quiz-attempt.schema.js';
 import { GkQuestion } from '../gk/schemas/gk-question.schema.js';
@@ -37,6 +38,7 @@ export class QuizzesService {
     @InjectModel(Quiz.name) private readonly quizModel: Model<Quiz>,
     @InjectModel(QuizAttempt.name) private readonly attemptModel: Model<QuizAttempt>,
     @InjectModel(Question.name) private readonly questionModel: Model<Question>,
+    @InjectModel(SharedAcademicQuestion.name) private readonly sharedQuestionModel: Model<SharedAcademicQuestion>,
     @InjectModel(GkQuestion.name) private readonly gkQuestionModel: Model<GkQuestion>,
     @InjectModel(Student.name) private readonly studentModel: Model<Student>,
     @InjectModel(ParentStudent.name) private readonly parentStudentModel: Model<ParentStudent>,
@@ -124,6 +126,9 @@ export class QuizzesService {
     if (questionSource === 'independent_gk' && dto.autoPick) {
       throw new BadRequestException('Use the Independent GK auto-pick settings when selecting from the Independent GK Bank');
     }
+    if (questionSource !== 'independent_gk' && dto.autoPickGk) {
+      throw new BadRequestException('Independent GK auto-pick settings can only be used with the Independent GK Bank');
+    }
     if (questionSource === 'independent_gk' && dto.autoPickGk && dto.autoPickGk.count > questionLimit) {
       throw new BadRequestException(`This round allows at most ${questionLimit} questions`);
     }
@@ -134,17 +139,27 @@ export class QuizzesService {
           questionLimit,
           questionTypeFilter,
         )
-      : await this.buildQuizQuestions(
-          schoolId,
-          userId,
-          dto.questions,
-          autoPickConfig,
-          dto.purpose === 'gk_growth',
-          categoryFilter,
-          questionTypeFilter,
-          teacherQuestionScope,
-          inheritedTopics,
-        );
+      : questionSource === 'shared_academic'
+        ? await this.buildSharedAcademicQuizQuestions(
+            dto.questions,
+            autoPickConfig,
+            questionLimit,
+            questionTypeFilter,
+            categoryFilter,
+            teacherQuestionScope,
+            inheritedTopics,
+          )
+        : await this.buildQuizQuestions(
+            schoolId,
+            userId,
+            dto.questions,
+            autoPickConfig,
+            dto.purpose === 'gk_growth',
+            categoryFilter,
+            questionTypeFilter,
+            teacherQuestionScope,
+            inheritedTopics,
+          );
 
     const totalMarks = questions.reduce((sum, q) => sum + q.marks, 0);
     const organizerIds = Array.from(new Set([...(dto.organizerIds ?? []), userId])).map(
@@ -1518,6 +1533,129 @@ export class QuizzesService {
     }
 
     return items;
+  }
+
+  private async buildSharedAcademicQuizQuestions(
+    configs?: QuizQuestionConfigDto[],
+    autoPick?: AutoPickQuestionsDto,
+    questionLimit = 100,
+    allowedTypes: QuestionType[] = [],
+    allowedCategories: QuestionCategory[] = [],
+    allowedTeacherQuestionScope?: Array<{ subject: string; classLevel: string }>,
+    allowedQuestionTopics: string[] = [],
+  ): Promise<QuizQuestionItem[]> {
+    const scopeFilter: Record<string, unknown>[] = [];
+    if (allowedTeacherQuestionScope) {
+      if (!allowedTeacherQuestionScope.length) {
+        throw new ForbiddenException('No active subject/class assignments are available for this teacher');
+      }
+      scopeFilter.push({
+        $or: allowedTeacherQuestionScope.map((item) => ({
+          subject: item.subject,
+          classLevel: item.classLevel,
+        })),
+      });
+    }
+
+    if (configs?.length) {
+      if (autoPick) throw new BadRequestException('Choose manual shared questions or automatic selection, not both');
+      if (configs.length > questionLimit) {
+        throw new BadRequestException(`This round allows at most ${questionLimit} questions`);
+      }
+      const filter: Record<string, unknown> = {
+        _id: { $in: configs.map((config) => new Types.ObjectId(config.questionId)) },
+        status: 'approved',
+        ...(allowedTypes.length ? { type: { $in: allowedTypes } } : {}),
+        ...(allowedCategories.length ? { category: { $in: allowedCategories } } : {}),
+        ...(allowedQuestionTopics.length ? { topic: { $in: allowedQuestionTopics } } : {}),
+      };
+      if (scopeFilter.length) filter.$and = scopeFilter;
+      const docs = await this.sharedQuestionModel.find(filter).lean();
+      const byId = new Map(docs.map((question) => [String(question._id), question]));
+      return configs.map((config, index) => {
+        const question = byId.get(config.questionId);
+        if (!question) {
+          throw new NotFoundException(`Shared academic question ${config.questionId} was not found or is not approved and eligible`);
+        }
+        return {
+          questionId: question._id,
+          source: 'shared_academic',
+          order: index + 1,
+          marks: config.marks ?? question.marks ?? 1,
+          negativeMarks: config.negativeMarks ?? question.negativeMarks ?? 0,
+          timeLimitSeconds: config.timeLimitSeconds,
+          text: question.text,
+          textNepali: question.textNepali,
+          type: question.type as QuestionType,
+          options: (question.options ?? []).map((option) => ({
+            text: option.text,
+            textNepali: option.textNepali,
+            isCorrect: option.isCorrect,
+          })),
+          correctAnswer: question.correctAnswer,
+          correctAnswerNepali: question.correctAnswerNepali,
+          explanation: question.explanation,
+          mediaUrl: question.mediaUrl,
+          mediaType: question.mediaType,
+          subject: question.subject,
+          difficulty: question.difficulty as never,
+        };
+      });
+    }
+
+    if (!autoPick) return [];
+    if (autoPick.count > questionLimit) {
+      throw new BadRequestException(`This round allows at most ${questionLimit} questions`);
+    }
+    const filter: Record<string, unknown> = {
+      status: 'approved',
+      ...(autoPick.subject ? { subject: autoPick.subject } : {}),
+      ...(autoPick.classLevel ? { classLevel: autoPick.classLevel } : {}),
+      ...(autoPick.difficulty && autoPick.difficulty !== 'mixed' ? { difficulty: autoPick.difficulty } : {}),
+      ...(autoPick.types?.length ? { type: { $in: autoPick.types } } : {}),
+      ...(autoPick.categories?.length ? { category: { $in: autoPick.categories } } : {}),
+      ...(!autoPick.categories?.length && autoPick.category ? { category: autoPick.category } : {}),
+      ...(autoPick.topics?.length ? { topic: { $in: autoPick.topics } } : {}),
+      ...(allowedCategories.length && !autoPick.categories?.length && !autoPick.category
+        ? { category: { $in: allowedCategories } }
+        : {}),
+      ...(allowedTypes.length && !autoPick.types?.length ? { type: { $in: allowedTypes } } : {}),
+      ...(allowedQuestionTopics.length && !autoPick.topics?.length ? { topic: { $in: allowedQuestionTopics } } : {}),
+    };
+    if (scopeFilter.length) filter.$and = scopeFilter;
+    const candidates = await this.sharedQuestionModel.find(filter).limit(500).lean();
+    if (candidates.length < autoPick.count) {
+      throw new BadRequestException(
+        `Only ${candidates.length} approved shared academic questions match these filters; ${autoPick.count} requested`,
+      );
+    }
+    for (let index = candidates.length - 1; index > 0; index -= 1) {
+      const swapIndex = Math.floor(Math.random() * (index + 1));
+      [candidates[index], candidates[swapIndex]] = [candidates[swapIndex], candidates[index]];
+    }
+    return candidates.slice(0, autoPick.count).map((question, index) => ({
+      questionId: question._id,
+      source: 'shared_academic',
+      order: index + 1,
+      marks: question.marks ?? 1,
+      negativeMarks: question.negativeMarks ?? 0,
+      timeLimitSeconds: question.timeLimitSeconds,
+      text: question.text,
+      textNepali: question.textNepali,
+      type: question.type as QuestionType,
+      options: (question.options ?? []).map((option) => ({
+        text: option.text,
+        textNepali: option.textNepali,
+        isCorrect: option.isCorrect,
+      })),
+      correctAnswer: question.correctAnswer,
+      correctAnswerNepali: question.correctAnswerNepali,
+      explanation: question.explanation,
+      mediaUrl: question.mediaUrl,
+      mediaType: question.mediaType,
+      subject: question.subject,
+      difficulty: question.difficulty as never,
+    }));
   }
 
   private async buildIndependentGkQuizQuestions(
