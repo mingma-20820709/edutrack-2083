@@ -37,6 +37,11 @@ export class UpdateQuestionDto {
   text?: string;
 
   @IsOptional()
+  @IsString()
+  @MaxLength(1000)
+  textNepali?: string;
+
+  @IsOptional()
   @IsEnum(QUESTION_TYPES)
   type?: QuestionType;
 
@@ -54,7 +59,17 @@ export class UpdateQuestionDto {
   @IsOptional()
   @IsString()
   @MaxLength(1000)
+  correctAnswerNepali?: string;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(1000)
   explanation?: string;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(1000)
+  explanationNepali?: string;
 
   @IsOptional()
   @IsEnum(QUESTION_CATEGORIES)
