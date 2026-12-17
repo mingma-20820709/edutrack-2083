@@ -86,7 +86,7 @@ export class AutoPickGkQuestionsDto {
 }
 
 export class CreateQuizDto {
-  @IsOptional() @IsEnum(QUIZ_QUESTION_SOURCES) questionSource?: 'academic_bank' | 'independent_gk';
+  @IsOptional() @IsEnum(QUIZ_QUESTION_SOURCES) questionSource?: 'academic_bank' | 'shared_academic' | 'independent_gk';
   @IsString()
   @IsNotEmpty()
   @MaxLength(140)
