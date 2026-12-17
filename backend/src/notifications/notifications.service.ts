@@ -42,7 +42,7 @@ export class NotificationsService {
       if (input.parentPermission) parentLinkFilter[input.parentPermission] = true;
       const [students, parentLinks] = await Promise.all([
         this.studentModel.find({ _id: { $in: uniqueStudentIds } }).select('userId').lean(),
-        this.parentStudentModel.find(parentLinkFilter as never).select('parentUserId').lean(),
+        this.parentStudentModel.find(parentLinkFilter as never).select('parentUserId studentId').lean(),
       ]);
       const recipientsByUser = new Map<string, {
         userId: Types.ObjectId;
