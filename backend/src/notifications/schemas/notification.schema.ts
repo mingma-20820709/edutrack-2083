@@ -1,5 +1,5 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
-import { Types } from 'mongoose';
+import { Schema as MongooseSchema, Types } from 'mongoose';
 import type { HydratedDocument } from 'mongoose';
 
 export type NotificationDocument = HydratedDocument<Notification>;
@@ -40,7 +40,7 @@ export class Notification {
   @Prop({ type: Types.ObjectId, ref: 'User' })
   actorUserId?: Types.ObjectId;
 
-  @Prop({ type: Object, default: undefined })
+  @Prop({ type: MongooseSchema.Types.Mixed, default: undefined })
   metadata?: Record<string, unknown>;
 }
 
