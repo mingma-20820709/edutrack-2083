@@ -19,6 +19,12 @@ describe('ReportsService', () => {
     {} as never,
   );
 
+  it('restricts the self-service endpoint to student accounts', async () => {
+    await expect(
+      service.getMyProgress('user-id', { from: '2026-01-01', to: '2026-01-31' }, 'teacher' as never),
+    ).rejects.toBeInstanceOf(Error);
+  });
+
   it('rejects an invalid student id before querying models', async () => {
     await expect(
       service.getStudentProgress('not-an-object-id', { from: '2026-01-01', to: '2026-01-31' }, 'user-id', 'admin' as never),
