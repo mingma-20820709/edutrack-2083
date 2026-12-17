@@ -3,7 +3,7 @@ import {
   Alert, Badge, Button, Card, Container, Group, Loader, Pagination,
   SegmentedControl, Stack, Text, TextInput, Textarea, Title,
 } from '@mantine/core';
-import { IconBookCheck, IconRefresh, IconSearch } from '@tabler/icons-react';
+import { IconBookmarkCheck, IconRefresh, IconSearch } from '@tabler/icons-react';
 import api from '../lib/api';
 
 type ReviewStatus = 'pending' | 'approved' | 'rejected';
@@ -211,8 +211,7 @@ export function PlatformSharedAcademicReviewPage() {
                           minRows={2}
                         />
                         <Group justify="flex-end">
-                          <Button color="red" variant="light" loading={busyId === item._id} disabled={!!busyId}
-                            disabled={!!busyId || !(notes[item._id] || '').trim()} onClick={() => void review(item, false)}>Reject with note</Button>
+                          <Button color="red" variant="light" loading={busyId === item._id} disabled={!!busyId || !(notes[item._id] || '').trim()} onClick={() => void review(item, false)}>Reject with note</Button>
                           <Button color="green" loading={busyId === item._id} disabled={!!busyId}
                             onClick={() => void review(item, true)}>Approve for shared library</Button>
                         </Group>
