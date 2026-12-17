@@ -59,6 +59,9 @@ export class SharedAcademicQuestion {
   @Prop({ trim: true, maxlength: 1000 })
   explanationNepali?: string;
 
+  @Prop({ type: String })
+  category?: string;
+
   @Prop({ required: true, trim: true })
   subject: string;
 
