@@ -209,7 +209,7 @@ export function DashboardPage() {
                         <Group key={activity._id} gap={4}>
                           <Badge variant="light" color={activity.kind === 'homework' ? 'violet' : 'blue'}>{activity.title}</Badge>
                           {(['admin', 'academic_coordinator', 'academic_head', 'principal', 'exam_coordinator'].includes(user?.role || '') || (user?.role === 'teacher' && activity.createdBy?._id === user?._id)) && (
-                            <Button size="compact-xs" variant="subtle" onClick={() => navigate('/assignments/' + activity._id + '/submissions')}>Submissions</Button>
+                            <Button size="xs" variant="subtle" onClick={() => navigate('/assignments/' + activity._id + '/submissions')}>Submissions</Button>
                           )}
                         </Group>
                       ))}
