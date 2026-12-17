@@ -20,6 +20,24 @@ export class DashboardController {
     return this.dashboardService.getAdminDashboard(role);
   }
 
+  @Get('student')
+  @Roles(UserRole.STUDENT)
+  getStudentDashboard(
+    @CurrentUser('userId') userId: string,
+    @CurrentUser('role') role: UserRole,
+  ) {
+    return this.dashboardService.getStudentDashboard(userId, role);
+  }
+
+  @Get('parent')
+  @Roles(UserRole.PARENT)
+  getParentDashboard(
+    @CurrentUser('userId') userId: string,
+    @CurrentUser('role') role: UserRole,
+  ) {
+    return this.dashboardService.getParentDashboard(userId, role);
+  }
+
   @Get('teacher')
   @Roles(...TEACHING_STAFF_ROLES)
   getTeacherDashboard(
