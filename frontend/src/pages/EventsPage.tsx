@@ -428,8 +428,18 @@ export function EventsPage() {
     if (!form.selectionScheduledAt) {
       return notifications.show({ title: 'Choose the selection date', message: 'Set when the written selection examination will take place.', color: 'yellow' });
     }
-    if (new Date(form.selectionScheduledAt).getTime() >= new Date(form.scheduledAt).getTime()) {
-      return notifications.show({ title: 'Invalid two-day schedule', message: 'The written selection examination must be before the final competition.', color: 'yellow' });
+    const selectionDay = new Date(form.selectionScheduledAt);
+    const finalDay = new Date(form.scheduledAt);
+    const sameCalendarDay =
+      selectionDay.getFullYear() === finalDay.getFullYear() &&
+      selectionDay.getMonth() === finalDay.getMonth() &&
+      selectionDay.getDate() === finalDay.getDate();
+    if (selectionDay.getTime() >= finalDay.getTime() || sameCalendarDay) {
+      return notifications.show({
+        title: 'Invalid two-day schedule',
+        message: 'Choose separate calendar days: written selection first, final competition on a later day.',
+        color: 'yellow',
+      });
     }
     if (form.selectionPassMarks > form.selectionTotalMarks) {
       return notifications.show({ title: 'Invalid pass marks', message: 'Pass marks cannot exceed the selection examination total.', color: 'yellow' });
@@ -1390,16 +1400,24 @@ export function EventsPage() {
                     label="Final date and time"
                     description="Only qualified individuals, groups or houses compete."
                     required
-                    minDate={form.selectionScheduledAt ? new Date(form.selectionScheduledAt) : undefined}
+                    minDate={form.selectionScheduledAt
+                      ? new Date(new Date(form.selectionScheduledAt).getFullYear(), new Date(form.selectionScheduledAt).getMonth(), new Date(form.selectionScheduledAt).getDate() + 1)
+                      : undefined}
                     value={form.scheduledAt}
                     onChange={(value) => setForm({ ...form, scheduledAt: value })}
                   />
                 </Card>
                 {form.selectionScheduledAt && form.scheduledAt && (
-                  <Text size="sm" c={new Date(form.selectionScheduledAt).getTime() < new Date(form.scheduledAt).getTime() ? "teal" : "red"}>
-                    {new Date(form.selectionScheduledAt).getTime() < new Date(form.scheduledAt).getTime()
-                      ? "Schedule valid: the selection examination occurs before the final competition."
-                      : "Invalid schedule: choose a final date and time after the selection examination."}
+                  <Text size="sm" c={
+                    new Date(form.selectionScheduledAt).getTime() < new Date(form.scheduledAt).getTime() &&
+                    (new Date(form.selectionScheduledAt).toDateString() !== new Date(form.scheduledAt).toDateString())
+                      ? "teal"
+                      : "red"
+                  }>
+                    {new Date(form.selectionScheduledAt).getTime() < new Date(form.scheduledAt).getTime() &&
+                    new Date(form.selectionScheduledAt).toDateString() !== new Date(form.scheduledAt).toDateString()
+                      ? "Schedule valid: selection and final competition are on separate days, in the correct order."
+                      : "Invalid schedule: set the final competition on a later calendar day than the written selection."}
                   </Text>
                 )}
               </Stack>
