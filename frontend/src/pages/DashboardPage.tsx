@@ -39,6 +39,7 @@ interface DailyPeriod {
 interface DailyClass {
   class: { _id: string; className: string; section: string };
   isClassTeacher: boolean;
+  isFullDay: boolean;
   periods: DailyPeriod[];
   classwork: DailyActivity[];
   homework: DailyActivity[];
@@ -194,7 +195,7 @@ export function DashboardPage() {
               <Card key={classItem.class._id} withBorder radius="md" padding="sm">
                 <Group justify="space-between" mb="xs">
                   <Text fw={700}>{classItem.class.className} · {classItem.class.section}</Text>
-                  <Badge color={classItem.isClassTeacher ? 'teal' : 'blue'}>{classItem.isClassTeacher ? 'Class teacher · full day' : 'Your periods'}</Badge>
+                  <Badge color={classItem.isClassTeacher ? 'teal' : 'blue'}>{classItem.isClassTeacher ? 'Class teacher · full day' : 'Your subject periods'}</Badge>
                 </Group>
                 {classItem.periods.map((entry, index) => (
                   <Group key={index} justify="space-between" py={4}>
