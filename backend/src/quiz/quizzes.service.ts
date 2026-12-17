@@ -342,6 +342,8 @@ export class QuizzesService {
     if (query.classId) filter.classId = new Types.ObjectId(query.classId);
     if (query.eventId) filter.eventId = new Types.ObjectId(query.eventId);
     if (query.subject) filter.subject = query.subject;
+    if (role === UserRole.STUDENT || role === UserRole.PARENT) filter.isArchived = false;
+    else filter.isArchived = query.archived === true;
     if (query.search?.trim()) {
       const escaped = query.search.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
       filter.$or = [
@@ -583,6 +585,16 @@ export class QuizzesService {
       quiz.approvedBy = new Types.ObjectId(userId);
       quiz.approvedAt = new Date();
     }
+    return quiz.save();
+  }
+
+  async setArchived(id: string, archived: boolean, userId: string, role: UserRole) {
+    const quiz = await this.findDoc(id);
+    this.assertCanManageQuiz(quiz, userId, role);
+    if (quiz.status === 'live' || quiz.status === 'paused') {
+      throw new BadRequestException('A live or paused quiz cannot be archived or restored. Complete or cancel it first.');
+    }
+    quiz.isArchived = archived;
     return quiz.save();
   }
 
