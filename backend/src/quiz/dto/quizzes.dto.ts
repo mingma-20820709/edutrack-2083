@@ -215,6 +215,7 @@ export class QueryQuizzesDto {
   @IsOptional() @IsMongoId() eventId?: string;
   @IsOptional() @IsString() subject?: string;
   @IsOptional() @IsString() search?: string;
+  @IsOptional() @Transform(({ value }) => value === true || value === 'true') @IsBoolean() archived?: boolean;
 
   @IsOptional()
   @Transform(({ value }) => parseInt(String(value), 10))
