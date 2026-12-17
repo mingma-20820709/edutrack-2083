@@ -11,6 +11,7 @@ import { Evaluation } from '../evaluations/schemas/evaluation.schema.js';
 import { DailyAttendance, AttendanceStatus } from '../daily-records/schemas/daily-attendance.schema.js';
 import { StudentWeakness, WeaknessStatus } from '../weaknesses/schemas/student-weakness.schema.js';
 import { ParentStudent } from '../parent-students/schemas/parent-student.schema.js';
+import { Timetable, TimetableStatus, TimetableDay } from '../academic-management/schemas/timetable.schema.js';
 import { ReportsService } from '../reports/reports.service.js';
 import { ACADEMIC_STAFF_ROLES, TEACHING_STAFF_ROLES, UserRole } from '../users/schemas/user.schema.js';
 
@@ -29,6 +30,7 @@ export class DashboardService {
     @InjectModel(DailyAttendance.name) private readonly attendanceModel: Model<DailyAttendance>,
     @InjectModel(StudentWeakness.name) private readonly weaknessModel: Model<StudentWeakness>,
     @InjectModel(ParentStudent.name) private readonly parentStudentModel: Model<ParentStudent>,
+    @InjectModel(Timetable.name) private readonly timetableModel: Model<Timetable>,
     private readonly reportsService: ReportsService,
   ) {}
 
@@ -173,6 +175,124 @@ export class DashboardService {
     };
   }
 
+
+
+  async getDailyTeachingOverview(userId: string, role: UserRole, dateInput?: string) {
+    const isAcademicStaff = [...ACADEMIC_STAFF_ROLES, UserRole.MANAGER].includes(role);
+    const isTeachingStaff = TEACHING_STAFF_ROLES.includes(role as (typeof TEACHING_STAFF_ROLES)[number]);
+    if (!isAcademicStaff && !isTeachingStaff) {
+      throw new ForbiddenException('You cannot view the school daily teaching overview');
+    }
+    const dateKey = dateInput ?? new Date().toISOString().slice(0, 10);
+    if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(dateKey) || Number.isNaN(Date.parse(dateKey + 'T00:00:00.000Z'))) {
+      throw new NotFoundException('Date must use YYYY-MM-DD format');
+    }
+    const dayDate = new Date(dateKey + 'T00:00:00.000Z');
+    const dayOfWeek = (['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'] as const)[dayDate.getUTCDay()] as TimetableDay;
+    const nextDate = new Date(dayDate);
+    nextDate.setUTCDate(nextDate.getUTCDate() + 1);
+    const userObjectId = new Types.ObjectId(userId);
+
+    let teacherId: Types.ObjectId | undefined;
+    let teacherClassIds: Types.ObjectId[] = [];
+    let classTeacherIds: Types.ObjectId[] = [];
+    if (isTeachingStaff) {
+      if (!Types.ObjectId.isValid(userId)) throw new ForbiddenException('Invalid teacher session');
+      const teacher = await this.teacherModel.findOne({ userId: userObjectId, isActive: true }).select('_id').lean();
+      if (!teacher) throw new NotFoundException('Active teacher profile not found');
+      teacherId = teacher._id;
+      const [classTeacherClasses, todaysTimetables] = await Promise.all([
+        this.classModel.find({ classTeacherId: userObjectId, isActive: true }).select('_id').lean(),
+        this.timetableModel.find({
+          status: TimetableStatus.PUBLISHED,
+          'entries.dayOfWeek': dayOfWeek,
+          'entries.teacherId': teacher._id,
+        }).select('classId').lean(),
+      ]);
+      classTeacherIds = classTeacherClasses.map((item) => item._id);
+      teacherClassIds = todaysTimetables.map((item) => item.classId);
+    }
+
+    let classIds: Types.ObjectId[];
+    if (isAcademicStaff) {
+      const allClasses = await this.classModel.find({ isActive: true }).select('_id').sort({ className: 1, section: 1 }).limit(200).lean();
+      classIds = allClasses.map((item) => item._id);
+    } else {
+      classIds = [...new Map([...classTeacherIds, ...teacherClassIds].map((id) => [id.toString(), id])).values()];
+    }
+    if (!classIds.length) {
+      return { date: dateKey, dayOfWeek, generatedAt: new Date().toISOString(), classes: [], summary: { classes: 0, periods: 0, classwork: 0, homework: 0 } };
+    }
+
+    const [classes, timetables, assignments] = await Promise.all([
+      this.classModel.find({ _id: { $in: classIds }, isActive: true })
+        .select('className section academicYear classTeacherId')
+        .populate('classTeacherId', 'displayName username')
+        .sort({ className: 1, section: 1 }).lean(),
+      this.timetableModel.find({
+        classId: { $in: classIds },
+        status: TimetableStatus.PUBLISHED,
+        'entries.dayOfWeek': dayOfWeek,
+      })
+        .populate('entries.periodId', 'periodNumber startTime endTime sessionType')
+        .populate('entries.subjectId', 'name code')
+        .populate({ path: 'entries.teacherId', select: 'employeeId firstName middleName lastName userId', populate: { path: 'userId', select: 'displayName username' } })
+        .lean(),
+      this.assignmentModel.find({
+        classId: { $in: classIds },
+        status: { $in: [AssignmentStatus.PUBLISHED, AssignmentStatus.CLOSED] },
+        $or: [
+          { kind: AssignmentKind.CLASSWORK, sessionDate: { $gte: dayDate, $lt: nextDate } },
+          { kind: AssignmentKind.HOMEWORK, assignedAt: { $gte: dayDate, $lt: nextDate } },
+        ],
+      } as never)
+        .select('-questions.answerKey -questions.explanation -questions.markingRubric')
+        .populate('subjectId', 'name code')
+        .populate('periodId', 'periodNumber startTime endTime sessionType')
+        .populate('createdBy', 'displayName username')
+        .sort({ assignedAt: 1, _id: 1 }).lean(),
+    ]);
+
+    const classTeacherSet = new Set(classTeacherIds.map((id) => id.toString()));
+    const classRows = classes.map((schoolClass) => {
+      const isClassTeacher = isAcademicStaff || classTeacherSet.has(schoolClass._id.toString());
+      const timetable = timetables.find((item) => item.classId.toString() === schoolClass._id.toString());
+      const dayEntries = (timetable?.entries ?? [])
+        .filter((entry) => entry.dayOfWeek === dayOfWeek)
+        .filter((entry) => isAcademicStaff || isClassTeacher || entry.teacherId.toString() === teacherId?.toString())
+        .map((entry) => ({
+          ...entry,
+          assignments: assignments.filter((assignment) =>
+            assignment.classId.toString() === schoolClass._id.toString() &&
+            assignment.periodId?.toString() === entry.periodId.toString() &&
+            (isAcademicStaff || isClassTeacher || assignment.createdBy.toString() === userId),
+          ),
+        }));
+      const classAssignments = assignments.filter((assignment) =>
+        assignment.classId.toString() === schoolClass._id.toString() &&
+        (isAcademicStaff || isClassTeacher || assignment.createdBy.toString() === userId),
+      );
+      return {
+        class: schoolClass,
+        isClassTeacher,
+        periods: dayEntries,
+        classwork: classAssignments.filter((item) => item.kind === AssignmentKind.CLASSWORK),
+        homework: classAssignments.filter((item) => item.kind === AssignmentKind.HOMEWORK),
+      };
+    });
+
+    const periods = classRows.reduce((sum, item) => sum + item.periods.length, 0);
+    const classwork = classRows.reduce((sum, item) => sum + item.classwork.length, 0);
+    const homework = classRows.reduce((sum, item) => sum + item.homework.length, 0);
+    return {
+      date: dateKey,
+      dayOfWeek,
+      generatedAt: new Date().toISOString(),
+      accessScope: isAcademicStaff ? 'school' : 'teacher_and_class_teacher',
+      classes: classRows,
+      summary: { classes: classRows.length, periods, classwork, homework },
+    };
+  }
 
   async getStudentDashboard(userId: string, role: UserRole) {
     if (role !== UserRole.STUDENT) throw new ForbiddenException('This dashboard is only available to student accounts');
