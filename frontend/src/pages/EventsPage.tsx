@@ -1393,7 +1393,7 @@ export function EventsPage() {
             <Button
               loading={saving}
               onClick={() => void create()}
-              disabled={!form.name.trim() || !form.subject.trim() || !form.classRange.trim() || !form.scheduledAt}
+              disabled={!form.name.trim() || !form.subject.trim() || !form.classRange.trim() || !form.scheduledAt || !form.selectionScheduledAt}
             >
               {form.scope === 'period' && !form.timetableSlot ? 'Choose a period first' : 'Create event'}
             </Button>
