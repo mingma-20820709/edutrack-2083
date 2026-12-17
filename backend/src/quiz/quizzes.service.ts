@@ -909,6 +909,56 @@ export class QuizzesService {
     });
     const activeParticipant = rotationParticipants[quiz.liveState?.activeParticipantIndex ?? 0] ?? null;
 
+    // Attach the event-selected roster to each team attempt so the live console
+    // can show the captain and members, rather than only a team label.
+    const eventTeamRosters = quiz.participationMode === 'group'
+      ? (quiz.eventGroups ?? []).map((group) => ({
+          key: String(group.groupNumber),
+          studentIds: group.studentIds ?? [],
+          captainStudentId: group.captainStudentId,
+        }))
+      : quiz.participationMode === 'house'
+        ? (quiz.eventHouses ?? []).map((house) => ({
+            key: String(house.houseId),
+            studentIds: house.studentIds ?? [],
+            captainStudentId: house.captainStudentId,
+          }))
+        : [];
+    const rosterStudentIds = [...new Set(eventTeamRosters.flatMap((team) => [
+      ...team.studentIds.map((studentId) => String(studentId)),
+      ...(team.captainStudentId ? [String(team.captainStudentId)] : []),
+    ]))];
+    const rosterStudents = rosterStudentIds.length
+      ? await this.studentModel.find({ _id: { $in: rosterStudentIds.map((studentId) => new Types.ObjectId(studentId)) } })
+          .select('_id firstName middleName lastName admissionNumber profileImage')
+          .lean()
+      : [];
+    const rosterStudentById = new Map(rosterStudents.map((student) => [String(student._id), student]));
+    const getTeamRoster = (attempt: (typeof attempts)[number]) => {
+      const teamKey = quiz.participationMode === 'group'
+        ? String(attempt.eventGroupNumber ?? '')
+        : quiz.participationMode === 'house'
+          ? String(attempt.houseId ?? '')
+          : '';
+      const team = eventTeamRosters.find((item) => item.key === teamKey);
+      const memberIds = team?.studentIds ?? (attempt.studentId ? [attempt.studentId] : []);
+      const members = memberIds.flatMap((studentId) => {
+        const student = rosterStudentById.get(String(studentId));
+        if (!student) return [];
+        return [{
+          _id: String(student._id),
+          name: [student.firstName, student.middleName, student.lastName].filter(Boolean).join(' '),
+          admissionNumber: student.admissionNumber,
+          profileImage: student.profileImage,
+          isCaptain: Boolean(team?.captainStudentId && String(team.captainStudentId) === String(student._id)),
+        }];
+      });
+      return {
+        members,
+        captain: members.find((member) => member.isCaptain) ?? null,
+      };
+    };
+
     return {
       quizId: quiz._id,
       title: quiz.title,
@@ -927,6 +977,7 @@ export class QuizzesService {
         attemptId: activeParticipant._id,
         participantName: activeParticipant.participantName,
         participantType: activeParticipant.participantType,
+        ...getTeamRoster(activeParticipant),
       } : null,
       liveDeliveryMode: quiz.liveDeliveryMode,
       status: quiz.status,
@@ -972,6 +1023,7 @@ export class QuizzesService {
             percentage: a.percentage,
             status: a.status,
             rank: a.rank ?? idx + 1,
+            ...getTeamRoster(a),
           }))
         : [],
     };
