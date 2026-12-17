@@ -558,7 +558,7 @@ export function QuizzesPage() {
 
   const filteredSharedQuestions = sharedQuestions.filter((q) => {
     if (academicTopicFilters.length && !academicTopicFilters.includes(q.topic || '')) return false;
-    if (selectedRoundCategories.length && q.category && !selectedRoundCategories.includes(q.category)) return false;
+    if (selectedRoundCategories.length && !selectedRoundCategories.includes(q.category ?? '')) return false;
     if (selectedRoundTopics.length && !selectedRoundTopics.includes(q.topic || '')) return false;
     if (subject.trim() && q.subject.toLowerCase() !== subject.trim().toLowerCase()) return false;
     return true;
@@ -799,7 +799,7 @@ export function QuizzesPage() {
                     ? linkedRound.questionCategories
                     : events.find((item) => item._id === linkedEventId)?.competitionCategories ?? [];
                   const topics = linkedRound?.questionTopics ?? [];
-                  if (categories.length && question.category && !categories.includes(question.category)) return false;
+                  if (categories.length && !categories.includes(question.category ?? '')) return false;
                   if (topics.length && !topics.includes(question.topic || '')) return false;
                   return true;
                 })
