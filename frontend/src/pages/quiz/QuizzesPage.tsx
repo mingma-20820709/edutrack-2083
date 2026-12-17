@@ -78,6 +78,10 @@ type IndependentGkQuestion = {
   _id: string; text: string; textNepali?: string; type: string; difficulty: string;
   categoryId?: { name?: string } | string; status: string;
 };
+type SharedAcademicQuestion = {
+  _id: string; text: string; textNepali?: string; type: string; difficulty: string;
+  subject: string; classLevel: string; topic?: string; category?: string; status: 'approved';
+};
 
 const programmeLabels: Record<QuizProgrammeType, string> = {
   subject_classroom: 'Subject-wise classroom quiz',
@@ -134,6 +138,7 @@ export function QuizzesPage() {
   const [events, setEvents] = useState<EventItem[]>([]);
   const [bankQuestions, setBankQuestions] = useState<Question[]>([]);
   const [gkQuestions, setGkQuestions] = useState<IndependentGkQuestion[]>([]);
+  const [sharedQuestions, setSharedQuestions] = useState<SharedAcademicQuestion[]>([]);
   const [students, setStudents] = useState<Student[]>([]);
   const [teacherSlots, setTeacherSlots] = useState<TeacherSlot[]>([]);
   const [teacherAcademicYearName, setTeacherAcademicYearName] = useState('');
@@ -147,7 +152,7 @@ export function QuizzesPage() {
   );
   const [participationMode, setParticipationMode] = useState<QuizParticipationMode>('individual');
   const [quizPurpose, setQuizPurpose] = useState<'subject' | 'gk_growth'>('subject');
-  const [questionSource, setQuestionSource] = useState<'academic_bank' | 'independent_gk'>('academic_bank');
+  const [questionSource, setQuestionSource] = useState<'academic_bank' | 'shared_academic' | 'independent_gk'>('academic_bank');
   const [selectedStudentIds, setSelectedStudentIds] = useState<string[]>([]);
   const [addQuestionsNow, setAddQuestionsNow] = useState(false);
   const [subject, setSubject] = useState('');
@@ -201,11 +206,12 @@ export function QuizzesPage() {
   const loadModalRefs = async () => {
     if (!isStaff) return;
     try {
-      const [classesRes, housesRes, eventsRes, questionsRes, gkQuestionsRes, studentsRes] = await Promise.all([
+      const [classesRes, housesRes, eventsRes, questionsRes, sharedQuestionsRes, gkQuestionsRes, studentsRes] = await Promise.all([
         api.get<{ data: SchoolClass[] }>('/classes', { params: { page: 1, limit: 100, isActive: true } }).catch(() => ({ data: { data: [] } })),
         api.get<House[]>('/houses').catch(() => ({ data: [] })),
         api.get<EventItem[]>('/events').catch(() => ({ data: [] })),
         api.get<PaginatedResponse<Question>>('/quiz/questions', { params: { page: 1, limit: 100 } }).catch(() => ({ data: { data: [] } })),
+        api.get<PaginatedResponse<SharedAcademicQuestion>>('/quiz/questions/shared-library', { params: { page: 1, limit: 100 } }).catch(() => ({ data: { data: [] } })),
         api.get<{ data: IndependentGkQuestion[] }>('/gk/questions', { params: { page: 1, limit: 100, status: 'approved' } }).catch(() => ({ data: { data: [] } })),
         api.get<PaginatedResponse<Student>>('/students', { params: { page: 1, limit: 100, status: 'active' } }).catch(() => ({
           data: {
@@ -222,6 +228,7 @@ export function QuizzesPage() {
         if (linkedEvent?.participationMode) setParticipationMode(linkedEvent.participationMode as QuizParticipationMode);
       }
       setBankQuestions(questionsRes.data.data);
+      setSharedQuestions(sharedQuestionsRes.data.data);
       setGkQuestions(gkQuestionsRes.data.data);
       const remainingStudentPages = studentsRes.data.pagination.totalPages > 1
         ? await Promise.all(Array.from(
@@ -547,6 +554,14 @@ export function QuizzesPage() {
     }
     if (!subject.trim()) return true;
     return q.subject.toLowerCase() === subject.trim().toLowerCase() || q.subject.toLowerCase() === 'general knowledge';
+  });
+
+  const filteredSharedQuestions = sharedQuestions.filter((q) => {
+    if (academicTopicFilters.length && !academicTopicFilters.includes(q.topic || '')) return false;
+    if (selectedRoundCategories.length && q.category && !selectedRoundCategories.includes(q.category)) return false;
+    if (selectedRoundTopics.length && !selectedRoundTopics.includes(q.topic || '')) return false;
+    if (subject.trim() && q.subject.toLowerCase() !== subject.trim().toLowerCase()) return false;
+    return true;
   });
 
   const participantQuizSlot = (participantQuiz as (Quiz & { timetableSlot?: TeacherSlot }) | null)?.timetableSlot;
