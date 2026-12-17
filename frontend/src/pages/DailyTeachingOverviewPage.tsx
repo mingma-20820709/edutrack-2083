@@ -5,10 +5,11 @@ import {
 } from '@mantine/core';
 import { IconCalendarClock, IconClipboardList, IconRefresh } from '@tabler/icons-react';
 import api from '../lib/api';
+import { useAuth } from '../lib/useAuth';
 
 interface PeriodRef { _id?: string; periodNumber: number; startTime: string; endTime: string; sessionType?: string }
 interface SubjectRef { _id?: string; name: string; code?: string }
-interface TeacherRef { _id?: string; employeeId?: string; firstName?: string; middleName?: string; lastName?: string; userId?: { displayName?: string; username?: string } }
+interface TeacherRef { _id?: string; employeeId?: string; firstName?: string; middleName?: string; lastName?: string; userId?: { _id?: string; displayName?: string; username?: string } }
 interface DailyAssignment {
   _id: string;
   title: string;
@@ -56,6 +57,7 @@ function periodLabel(value: PeriodRef | string) {
 
 export function DailyTeachingOverviewPage() {
   const navigate = useNavigate();
+  const { user } = useAuth();
   const [date, setDate] = useState(new Date().toISOString().slice(0, 10));
   const [data, setData] = useState<DailyOverview | null>(null);
   const [loading, setLoading] = useState(true);
@@ -118,7 +120,20 @@ export function DailyTeachingOverviewPage() {
                             <Text size="sm">{subjectName(entry.subjectId)}</Text>
                             <Text size="xs" c="dimmed">{teacherName(entry.teacherId)}</Text>
                           </div>
-                          <Badge variant="light">{entry.assignments.length} activities</Badge>
+                          <Stack align="flex-end" gap={6}>
+                            <Badge variant="light">{entry.assignments.length} activities</Badge>
+                            {(() => {
+                              const isAcademicStaff = ['admin', 'academic_coordinator', 'academic_head', 'principal', 'exam_coordinator'].includes(user?.role || '');
+                              const isAssignedTeacher = typeof entry.teacherId !== 'string' && typeof entry.teacherId.userId === 'object' && entry.teacherId.userId?._id === user?._id;
+                              const periodId = typeof entry.periodId === 'string' ? entry.periodId : entry.periodId._id || '';
+                              const subjectId = typeof entry.subjectId === 'string' ? entry.subjectId : entry.subjectId._id || '';
+                              const sessionType = typeof entry.periodId === 'string' ? 'regular' : entry.periodId.sessionType || 'regular';
+                              const canCreate = isAcademicStaff || (user?.role === 'teacher' && isAssignedTeacher);
+                              return canCreate && periodId && subjectId && date === new Date().toISOString().slice(0, 10)
+                                ? <Button size="xs" variant="light" onClick={() => navigate('/assignments?classId=' + item.class._id + '&subjectId=' + subjectId + '&periodId=' + periodId + '&sessionType=' + sessionType + '&date=' + date)}>Give work for this period</Button>
+                                : null;
+                            })()}
+                          </Stack>
                         </Group>
                         {entry.assignments.length > 0 && (
                           <Stack gap={6} mt="sm">
