@@ -2,6 +2,8 @@ import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
 import { Schema as MongooseSchema, Types } from 'mongoose';
 import type { HydratedDocument } from 'mongoose';
 import { QuestionType, QuestionDifficulty } from '../../questions/schemas/question.schema.js';
+import { AcademicSessionType } from '../../academic-management/schemas/period.schema.js';
+import { TimetableDay } from '../../academic-management/schemas/timetable.schema.js';
 
 export type AssignmentDocument = HydratedDocument<Assignment>;
 
@@ -82,6 +84,15 @@ export class Assignment {
   @Prop({ type: Types.ObjectId, ref: 'Topic' })
   topicId?: Types.ObjectId;
 
+  @Prop({ type: Types.ObjectId, ref: 'AcademicPeriod', index: true })
+  periodId?: Types.ObjectId;
+
+  @Prop({ type: String, enum: AcademicSessionType })
+  sessionType?: AcademicSessionType;
+
+  @Prop({ type: String, enum: TimetableDay })
+  dayOfWeek?: TimetableDay;
+
   @Prop({ type: Types.ObjectId, ref: 'AcademicYear', required: true, index: true })
   academicYearId: Types.ObjectId;
 
@@ -127,5 +138,7 @@ export class Assignment {
 
 export const AssignmentSchema = SchemaFactory.createForClass(Assignment);
 AssignmentSchema.index({ classId: 1, subjectId: 1, academicYearId: 1, assignedAt: -1 });
+AssignmentSchema.index({ classId: 1, dayOfWeek: 1, periodId: 1, assignedAt: -1 });
+AssignmentSchema.index({ createdBy: 1, assignedAt: -1, status: 1 });
 AssignmentSchema.index({ studentIds: 1, status: 1, dueAt: 1 });
 AssignmentSchema.index({ createdBy: 1, status: 1, createdAt: -1 });
