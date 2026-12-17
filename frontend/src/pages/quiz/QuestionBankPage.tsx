@@ -33,13 +33,16 @@ import { useAuth } from '../../lib/useAuth';
 
 const emptyForm: QuestionForm = {
   text: '',
+  textNepali: '',
   type: 'mcq',
   options: [
     { text: '', isCorrect: false },
     { text: '', isCorrect: false },
   ],
   correctAnswer: '',
+  correctAnswerNepali: '',
   explanation: '',
+  explanationNepali: '',
   category: 'subject_wise',
   subject: '',
   classLevel: '',
@@ -177,6 +180,7 @@ export function QuestionBankPage() {
     try {
       const payload: Record<string, unknown> = {
         text: form.text.trim(),
+        textNepali: form.textNepali.trim() || undefined,
         type: form.type,
         category: form.category,
         subject: form.subject.trim(),
@@ -185,7 +189,9 @@ export function QuestionBankPage() {
         difficulty: form.difficulty,
         language: form.language,
         correctAnswer: derivedCorrect,
+        correctAnswerNepali: form.correctAnswerNepali.trim() || undefined,
         explanation: form.explanation.trim() || undefined,
+        explanationNepali: form.explanationNepali.trim() || undefined,
         marks: form.marks || 1,
         negativeMarks: form.negativeMarks || 0,
         timeLimitSeconds: form.timeLimitSeconds ? Number(form.timeLimitSeconds) : undefined,
@@ -194,7 +200,7 @@ export function QuestionBankPage() {
         visibility: form.visibility,
       };
       if (hasOptions) {
-        payload.options = options.map((o) => ({ text: o.text.trim(), isCorrect: !!o.isCorrect }));
+        payload.options = options.map((o) => ({ text: o.text.trim(), textNepali: o.textNepali?.trim() || undefined, isCorrect: !!o.isCorrect }));
       }
 
       if (editingId) {
@@ -224,15 +230,18 @@ export function QuestionBankPage() {
     setEditingId(question._id);
     setForm({
       text: question.text,
+      textNepali: question.textNepali ?? '',
       type: question.type,
       options: question.options?.length
-        ? question.options.map((o) => ({ text: o.text, isCorrect: o.isCorrect }))
+        ? question.options.map((o) => ({ text: o.text, textNepali: o.textNepali ?? '', isCorrect: o.isCorrect }))
         : [
             { text: '', isCorrect: false },
             { text: '', isCorrect: false },
           ],
       correctAnswer: question.correctAnswer,
+      correctAnswerNepali: question.correctAnswerNepali ?? '',
       explanation: question.explanation ?? '',
+      explanationNepali: question.explanationNepali ?? '',
       category: question.category ?? 'subject_wise',
       subject: question.subject,
       classLevel: question.classLevel,
@@ -516,6 +525,13 @@ export function QuestionBankPage() {
             value={form.text}
             onChange={(event) => setForm({ ...form, text: event.currentTarget.value })}
           />
+          <Textarea
+            label="प्रश्न (नेपाली)"
+            autosize
+            minRows={2}
+            value={form.textNepali}
+            onChange={(event) => setForm({ ...form, textNepali: event.currentTarget.value })}
+          />
           <Group grow>
             <Select
               label="Question type"
@@ -633,6 +649,16 @@ export function QuestionBankPage() {
                       setForm({ ...form, options: next });
                     }}
                   />
+                  <TextInput
+                    style={{ flex: 1 }}
+                    placeholder={`विकल्प ${index + 1} (नेपाली)`}
+                    value={option.textNepali ?? ''}
+                    onChange={(event) => {
+                      const next = [...form.options];
+                      next[index] = { ...next[index], textNepali: event.currentTarget.value };
+                      setForm({ ...form, options: next });
+                    }}
+                  />
                   <Checkbox
                     label="Correct"
                     checked={option.isCorrect === true}
@@ -668,6 +694,11 @@ export function QuestionBankPage() {
             </Stack>
           ) : (
             <TextInput
+              label="Correct answer (नेपाली)"
+              value={form.correctAnswerNepali}
+              onChange={(event) => setForm({ ...form, correctAnswerNepali: event.currentTarget.value })}
+            />
+            <TextInput
               label="Correct answer"
               required
               placeholder={form.type === 'true_false' ? 'True or False' : 'Exact answer'}
@@ -676,6 +707,13 @@ export function QuestionBankPage() {
             />
           )}
 
+          <Textarea
+            label="व्याख्या (नेपाली, वैकल्पिक)"
+            autosize
+            minRows={2}
+            value={form.explanationNepali}
+            onChange={(e) => setForm({ ...form, explanationNepali: e.currentTarget.value })}
+          />
           <Textarea
             label="Explanation (optional)"
             placeholder="Why this answer is correct"
