@@ -11,7 +11,7 @@ export type EventRotationType = (typeof EVENT_ROTATION_TYPES)[number];
 export const EVENT_QUESTION_CATEGORY_MODES = ['category_based', 'mixed'] as const;
 export type EventQuestionCategoryMode = (typeof EVENT_QUESTION_CATEGORY_MODES)[number];
 
-export const EVENT_PARTICIPATION_MODES = ['individual', 'group', 'house'] as const;
+export const EVENT_PARTICIPATION_MODES = ['individual', 'group', 'house'] as const;\nexport const EVENT_SELECTION_METHODS = ['overall_rank', 'section_quota', 'within_house'] as const;\nexport type EventSelectionMethod = (typeof EVENT_SELECTION_METHODS)[number];
 export type EventParticipationMode = (typeof EVENT_PARTICIPATION_MODES)[number];
 
 // These are reusable round mechanics. Tournament stages (preliminary, semifinal,
