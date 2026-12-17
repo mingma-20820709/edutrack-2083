@@ -1115,7 +1115,7 @@ export function QuizzesPage() {
                   if (!snapshot) return (
                     <Group key={questionId} justify="space-between">
                       <Text size="xs">{index + 1}. Question details will load from the selected bank below.</Text>
-                      <Button size="compact-xs" color="red" variant="subtle" onClick={() => setQuestionSelectionIds((current) => current.filter((id) => id !== questionId))}>Remove</Button>
+                      <Button size="compact-xs" color="red" variant="subtle" disabled={questionEditingLocked} onClick={() => setQuestionSelectionIds((current) => current.filter((id) => id !== questionId))}>Remove</Button>
                     </Group>
                   );
                   return (
