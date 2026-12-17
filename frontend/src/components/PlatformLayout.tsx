@@ -77,7 +77,7 @@ export function PlatformLayout() {
                     to={item.path}
                     label={item.label}
                     leftSection={<item.icon size={18} stroke={1.7} />}
-                    active={item.active === 'exact' ? location.pathname === item.path : item.path === '/platform#schools' ? location.pathname === '/platform' : location.pathname.startsWith(item.path)}
+                    active={'active' in item && item.active === 'exact' ? location.pathname === item.path : item.path === '/platform#schools' ? location.pathname === '/platform' : location.pathname.startsWith(item.path)}
                     className="platform-nav-link"
                   />
                 ))}
