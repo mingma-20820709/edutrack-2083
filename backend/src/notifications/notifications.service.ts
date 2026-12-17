@@ -1,4 +1,4 @@
-import { Injectable, Logger, NotFoundException } from '@nestjs/common';
+import { BadRequestException, Injectable, Logger, NotFoundException } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model, Types } from 'mongoose';
 import { Student } from '../students/schemas/student.schema.js';
@@ -126,7 +126,7 @@ export class NotificationsService {
   }
 
   private objectId(id: string, label: string) {
-    if (!Types.ObjectId.isValid(id)) throw new NotFoundException(`Invalid ${label} ID`);
+    if (!Types.ObjectId.isValid(id)) throw new BadRequestException(`Invalid ${label} ID`);
     return new Types.ObjectId(id);
   }
 }
