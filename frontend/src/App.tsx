@@ -9,6 +9,7 @@ import { UserProfilePage } from './pages/UserProfilePage';
 import { DashboardPage } from './pages/DashboardPage';
 import { PlatformDashboardPage } from './pages/PlatformDashboardPage';
 import { PlatformCredentialRequestsPage } from './pages/PlatformCredentialRequestsPage';
+import { PlatformSharedAcademicReviewPage } from './pages/PlatformSharedAcademicReviewPage';
 import { PlatformSchoolDetailPage } from './pages/PlatformSchoolDetailPage';
 import { SchoolCredentialRequestsPage } from './pages/SchoolCredentialRequestsPage';
 import { EventsPage } from './pages/EventsPage';
@@ -88,6 +89,7 @@ function AppRoutes() {
         <Route element={<PlatformLayout />}>
           <Route path="/platform" element={<PlatformDashboardPage />} />
           <Route path="/platform/credential-requests" element={<PlatformCredentialRequestsPage />} />
+          <Route path="/platform/shared-academic-review" element={<PlatformSharedAcademicReviewPage />} />
           <Route path="/platform/schools/:id" element={<PlatformSchoolDetailPage />} />
         </Route>
       </Route>
