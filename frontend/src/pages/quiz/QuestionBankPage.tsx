@@ -419,6 +419,7 @@ export function QuestionBankPage() {
                 <Table.Tr key={question._id}>
                   <Table.Td>
                     <Text size="sm" fw={500}>{question.text}</Text>
+                    {question.textNepali && <Text size="sm" c="dimmed">{question.textNepali}</Text>}
                     <Group gap="xs" mt={4}>
                       {question.topic && <Text size="xs" c="dimmed">· {question.topic}</Text>}
                       {(question.version ?? 1) > 1 && <Badge size="xs" variant="dot">v{question.version}</Badge>}
@@ -750,7 +751,9 @@ export function QuestionBankPage() {
                 <Text size="xs" c="dimmed">{new Date(rev.editedAt).toLocaleString()}</Text>
               </Group>
               <Text size="sm" mt={4}>{rev.text}</Text>
+              {rev.textNepali && <Text size="sm" c="dimmed">{rev.textNepali}</Text>}
               <Text size="xs" c="dimmed" mt={2}>Answer: {rev.correctAnswer} · Marks: {rev.marks}</Text>
+              {rev.correctAnswerNepali && <Text size="xs" c="dimmed">उत्तर: {rev.correctAnswerNepali}</Text>}
             </Card>
           ))}
         </Stack>
