@@ -76,6 +76,8 @@ describe('QuizService & QuizzesService', () => {
       _id: new Types.ObjectId(),
       schoolId: new Types.ObjectId(schoolId),
       text: 'What is 2 + 2?',
+      subject: 'Mathematics',
+      classLevel: '7',
       type: 'mcq',
       options: [{ text: '3', isCorrect: false }, { text: '4', isCorrect: true }],
       correctAnswer: '4',
