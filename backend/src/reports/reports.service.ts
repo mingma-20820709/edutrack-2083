@@ -254,7 +254,7 @@ export class ReportsService {
       if (!teacher) throw new ForbiddenException('Active teacher profile is required');
       const assignments = await this.teacherAssignmentModel.find({ teacherId: teacher._id, classId, isActive: true }).select('subjectId').lean();
       if (!assignments.length) throw new ForbiddenException('You are not assigned to this student’s class');
-      return { canViewAttendance: true, subjectIds: assignments.map((item) => item.subjectId) };
+      return { canViewAttendance: false, subjectIds: assignments.map((item) => item.subjectId) };
     }
     if (role === UserRole.MANAGER) return { canViewAttendance: true };
     throw new ForbiddenException('You cannot view this student progress report');
