@@ -130,7 +130,7 @@ export class AcademicManagementController {
   }
 
   @Get('periods')
-  @Roles(...ACADEMIC_STAFF_ROLES, UserRole.MANAGER)
+  @Roles(...ACADEMIC_STAFF_ROLES, UserRole.MANAGER, ...TEACHING_STAFF_ROLES)
   findPeriods(
     @Query('academicYearId') academicYearId: string,
     @Query('sessionType') sessionType?: string,
