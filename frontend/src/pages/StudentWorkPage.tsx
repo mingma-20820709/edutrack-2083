@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import {
   Alert, Badge, Button, Card, Group, Modal, Radio, SimpleGrid, Stack,
-  Text, Textarea, Title,
+  Text, Textarea, TextInput, Title,
 } from '@mantine/core';
 import { notifications } from '@mantine/notifications';
 import { IconBook, IconSend } from '@tabler/icons-react';
@@ -34,7 +34,7 @@ interface StudentAssignment {
   classId?: { className: string; section: string } | string;
   submission: { status: string; attemptCount: number; lastSubmittedAt?: string | null; isLate: boolean; isEvaluated: boolean };
 }
-interface AnswerDraft { answerText: string; answerLatex: string; selectedOptionKeys: string[] }
+interface AnswerDraft { answerText: string; answerLatex: string; attachmentUrl: string; selectedOptionKeys: string[] }
 interface EvaluationFeedback {
   totalMarks: number;
   marksAwarded: number;
@@ -79,7 +79,7 @@ export function StudentWorkPage() {
     setSelected(assignment);
     const next: Record<string, AnswerDraft> = {};
     assignment.questions.forEach((question) => {
-      next[question.questionId] = { answerText: '', answerLatex: '', selectedOptionKeys: [] };
+      next[question.questionId] = { answerText: '', answerLatex: '', attachmentUrl: '', selectedOptionKeys: [] };
     });
     setAnswers(next);
   };
@@ -87,7 +87,7 @@ export function StudentWorkPage() {
   const updateAnswer = (questionId: string, patch: Partial<AnswerDraft>) => {
     setAnswers((current) => ({
       ...current,
-      [questionId]: { ...(current[questionId] ?? { answerText: '', answerLatex: '', selectedOptionKeys: [] }), ...patch },
+      [questionId]: { ...(current[questionId] ?? { answerText: '', answerLatex: '', attachmentUrl: '', selectedOptionKeys: [] }), ...patch },
     }));
   };
 
@@ -95,11 +95,12 @@ export function StudentWorkPage() {
     if (!selected) return;
     const payload = {
       answers: selected.questions.map((question) => {
-        const answer = answers[question.questionId] ?? { answerText: '', answerLatex: '', selectedOptionKeys: [] };
+        const answer = answers[question.questionId] ?? { answerText: '', answerLatex: '', attachmentUrl: '', selectedOptionKeys: [] };
         return {
           questionId: question.questionId,
           answerText: answer.answerText.trim() || undefined,
           answerLatex: answer.answerLatex.trim() || undefined,
+          attachmentUrl: answer.attachmentUrl.trim() || undefined,
           selectedOptionKeys: answer.selectedOptionKeys,
         };
       }),
@@ -225,10 +226,28 @@ export function StudentWorkPage() {
                   ) : (
                     <Textarea
                       mt="md"
-                      label={question.questionType === 'mathematical' ? 'Answer (you may enter mathematical notation)' : 'Your answer'}
+                      label="Your answer"
                       minRows={3}
                       value={answer.answerText}
                       onChange={(event) => updateAnswer(question.questionId, { answerText: event.currentTarget.value })}
+                    />
+                  )}
+                  {question.questionType === 'mathematical' && (
+                    <Textarea
+                      mt="md"
+                      label="Mathematical expression (LaTeX, optional)"
+                      minRows={2}
+                      value={answer.answerLatex}
+                      onChange={(event) => updateAnswer(question.questionId, { answerLatex: event.currentTarget.value })}
+                    />
+                  )}
+                  {['diagram', 'practical'].includes(question.questionType) && (
+                    <TextInput
+                      mt="md"
+                      label="Attachment URL (optional)"
+                      placeholder="Paste a link to your diagram or practical work"
+                      value={answer.attachmentUrl}
+                      onChange={(event) => updateAnswer(question.questionId, { attachmentUrl: event.currentTarget.value })}
                     />
                   )}
                 </Card>
