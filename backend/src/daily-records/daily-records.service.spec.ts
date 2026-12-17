@@ -2,15 +2,12 @@ import { ForbiddenException } from '@nestjs/common';
 import { getModelToken } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
 import { Types } from 'mongoose';
-import { Timetable } from '../academic-management/schemas/timetable.schema.js';
-import { AcademicPeriod } from '../academic-management/schemas/period.schema.js';
 import { Assignment } from '../assignments/schemas/assignment.schema.js';
 import { StudentResponse } from '../responses/schemas/response.schema.js';
 import { Evaluation } from '../evaluations/schemas/evaluation.schema.js';
 import { BasicSkillRecord } from '../basic-skills/schemas/basic-skill-record.schema.js';
 import { HandwritingAssessment } from '../handwriting/schemas/handwriting-assessment.schema.js';
 import { StudentWeakness } from '../weaknesses/schemas/student-weakness.schema.js';
-import { Teacher } from '../teachers/schemas/teacher.schema.js';
 import { User } from '../users/schemas/user.schema.js';
 import { SchoolClass } from '../classes/schemas/class.schema.js';
 import { Student } from '../students/schemas/student.schema.js';
@@ -44,7 +41,6 @@ describe('DailyRecordsService', () => {
   const attendanceModel = modelMock();
   const classModel = modelMock();
   const studentModel = modelMock();
-  const timetableModel = modelMock();
 
   beforeEach(async () => {
     vi.clearAllMocks();
@@ -63,9 +59,6 @@ describe('DailyRecordsService', () => {
         { provide: getModelToken(SchoolClass.name), useValue: classModel },
         { provide: getModelToken(Student.name), useValue: studentModel },
         { provide: getModelToken(User.name), useValue: modelMock() },
-        { provide: getModelToken(Timetable.name), useValue: timetableModel },
-        { provide: getModelToken(Teacher.name), useValue: modelMock() },
-        { provide: getModelToken(AcademicPeriod.name), useValue: modelMock() },
       ],
     }).compile();
     service = module.get<DailyRecordsService>(DailyRecordsService);
@@ -107,18 +100,14 @@ describe('DailyRecordsService', () => {
     expect(result.isMarked).toBe(false);
   });
 
-  it('rejects a teacher who is not the regular first-period class teacher', async () => {
+  it('rejects a teacher who is not the designated class teacher', async () => {
     classModel.findById.mockReturnValue({
       lean: vi.fn().mockResolvedValue({
         _id: new Types.ObjectId(classId),
-        classTeacherId: new Types.ObjectId(teacherId),
+        classTeacherId: new Types.ObjectId(),
         className: 'Grade 5',
       }),
     });
-    timetableModel.findOne.mockReturnValue({
-      lean: vi.fn().mockResolvedValue(null),
-    });
-
     await expect(service.findDailyAttendance(
       classId,
       '2026-04-14',
