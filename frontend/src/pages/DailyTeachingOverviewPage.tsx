@@ -29,6 +29,7 @@ interface PeriodEntry {
 interface DailyClass {
   class: { _id: string; className: string; section: string; classTeacherId?: { displayName?: string; username?: string } | string };
   isClassTeacher: boolean;
+  isFullDay: boolean;
   periods: PeriodEntry[];
   classwork: DailyAssignment[];
   homework: DailyAssignment[];
@@ -98,9 +99,9 @@ export function DailyTeachingOverviewPage() {
                 <Group justify="space-between" align="flex-start" mb="md">
                   <div>
                     <Title order={3}>{item.class.className} · Section {item.class.section}</Title>
-                    <Text size="xs" c="dimmed">{item.isClassTeacher ? 'Class teacher overview · full day' : 'Your subject periods'}</Text>
+                    <Text size="xs" c="dimmed">{item.isClassTeacher ? 'Class teacher overview · full day' : data.accessScope === 'school' ? 'School overview · full day' : 'Your subject periods'}</Text>
                   </div>
-                  <Badge color={item.isClassTeacher ? 'teal' : 'blue'}>{item.isClassTeacher ? 'Class teacher' : 'Subject teacher'}</Badge>
+                  <Badge color={item.isClassTeacher ? 'teal' : data.accessScope === 'school' ? 'violet' : 'blue'}>{item.isClassTeacher ? 'Class teacher' : data.accessScope === 'school' ? 'Administrator view' : 'Subject teacher'}</Badge>
                 </Group>
                 {item.periods.length ? (
                   <Stack gap="sm">
