@@ -44,11 +44,26 @@ export class NotificationsService {
         this.studentModel.find({ _id: { $in: uniqueStudentIds } }).select('userId').lean(),
         this.parentStudentModel.find(parentLinkFilter as never).select('parentUserId').lean(),
       ]);
-      const candidateIds = [
-        ...students.flatMap((student) => student.userId ? [student.userId] : []),
-        ...parentLinks.map((link) => link.parentUserId),
-      ];
-      const recipientIds = [...new Map(candidateIds.map((id) => [id.toString(), id])).values()];
+      const recipientsByUser = new Map<string, {
+        userId: Types.ObjectId;
+        studentIds: Map<string, Types.ObjectId>;
+      }>();
+      const addRecipient = (userId: Types.ObjectId, studentId: Types.ObjectId) => {
+        const key = userId.toString();
+        const recipient = recipientsByUser.get(key) ?? {
+          userId,
+          studentIds: new Map<string, Types.ObjectId>(),
+        };
+        recipient.studentIds.set(studentId.toString(), studentId);
+        recipientsByUser.set(key, recipient);
+      };
+      for (const student of students) {
+        if (student.userId) addRecipient(student.userId, student._id);
+      }
+      for (const link of parentLinks) {
+        addRecipient(link.parentUserId, link.studentId);
+      }
+      const recipientIds = [...recipientsByUser.values()].map((item) => item.userId);
       if (!recipientIds.length) return 0;
       const activeRecipients = await this.userModel.find({
         _id: { $in: recipientIds },
@@ -65,7 +80,11 @@ export class NotificationsService {
         entityId: input.entityId,
         actionUrl: input.actionUrl,
         actorUserId: input.actorUserId,
-        metadata: input.metadata,
+        metadata: {
+          ...(input.metadata ?? {}),
+          studentIds: [...(recipientsByUser.get(recipient._id.toString())?.studentIds.values() ?? [])]
+            .map((studentId) => studentId.toString()),
+        },
       })));
       return created.length;
     } catch (error) {
