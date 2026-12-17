@@ -15,7 +15,7 @@ import { CreateHomeworkDto } from './dto/create-homework.dto.js';
 @ApiBearerAuth()
 @Controller('assignments')
 @UseGuards(JwtAuthGuard, RolesGuard)
-@Roles(...ACADEMIC_STAFF_ROLES, UserRole.TEACHER)
+@Roles(...ACADEMIC_STAFF_ROLES, ...TEACHING_STAFF_ROLES)
 export class AssignmentsController {
   constructor(private readonly assignmentsService: AssignmentsService) {}
 
