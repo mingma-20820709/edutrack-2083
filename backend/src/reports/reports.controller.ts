@@ -16,7 +16,17 @@ import { ReportsService } from './reports.service.js';
 export class ReportsController {
   constructor(private readonly reportsService: ReportsService) {}
 
-  @Get('me/progress')\n  @Roles(UserRole.STUDENT)\n  getMyProgress(\n    @Query() query: StudentProgressReportQueryDto,\n    @CurrentUser('userId') userId: string,\n    @CurrentUser('role') role: UserRole,\n  ) {\n    return this.reportsService.getMyProgress(userId, query, role);\n  }\n\n  @Get('students/:studentId/progress')
+  @Get('me/progress')
+  @Roles(UserRole.STUDENT)
+  getMyProgress(
+    @Query() query: StudentProgressReportQueryDto,
+    @CurrentUser('userId') userId: string,
+    @CurrentUser('role') role: UserRole,
+  ) {
+    return this.reportsService.getMyProgress(userId, query, role);
+  }
+
+  @Get('students/:studentId/progress')
   getStudentProgress(
     @Param('studentId') studentId: string,
     @Query() query: StudentProgressReportQueryDto,
