@@ -524,17 +524,27 @@ export class QuizzesService {
             quiz.roundQuestionLimit,
             this.questionTypesForFormat(quiz.questionFormat),
           )
-        : await this.buildQuizQuestions(
-            schoolId,
-            userId,
-            questionConfigs,
-            undefined,
-            quiz.purpose === 'gk_growth',
-            (quiz.questionCategories ?? []) as QuestionCategory[],
-            this.questionTypesForFormat(quiz.questionFormat),
-            undefined,
-            linkedRound?.questionTopics ?? [],
-          );
+        : quiz.questionSource === 'shared_academic'
+          ? await this.buildSharedAcademicQuizQuestions(
+              questionConfigs,
+              undefined,
+              quiz.roundQuestionLimit,
+              this.questionTypesForFormat(quiz.questionFormat),
+              (quiz.questionCategories ?? []) as QuestionCategory[],
+              undefined,
+              linkedRound?.questionTopics ?? [],
+            )
+          : await this.buildQuizQuestions(
+              schoolId,
+              userId,
+              questionConfigs,
+              undefined,
+              quiz.purpose === 'gk_growth',
+              (quiz.questionCategories ?? []) as QuestionCategory[],
+              this.questionTypesForFormat(quiz.questionFormat),
+              undefined,
+              linkedRound?.questionTopics ?? [],
+            );
       quiz.totalMarks = quiz.questions.reduce((sum, q) => sum + q.marks, 0);
     }
 
