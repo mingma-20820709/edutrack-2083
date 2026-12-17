@@ -48,4 +48,15 @@ describe('ReportsService', () => {
       service.getStudentProgress('507f1f77bcf86cd799439011', { from: '2025-01-01', to: '2026-12-31' }, 'user-id', 'admin' as never),
     ).rejects.toBeInstanceOf(BadRequestException);
   });
+
+  it('rejects an invalid class id before querying models', async () => {
+    await expect(
+      service.getClassProgress('not-an-object-id', {
+        from: '2026-01-01',
+        to: '2026-01-31',
+        page: 1,
+        limit: 20,
+      }, 'user-id', 'admin' as never),
+    ).rejects.toBeInstanceOf(BadRequestException);
+  });
 });
