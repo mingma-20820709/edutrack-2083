@@ -233,7 +233,7 @@ export function AppLayout() {
                     <Badge variant="light">{unreadCount} unread</Badge>
                   </Group>
                 </Menu.Label>
-                <ScrollArea.Autosize mah={340} type="auto">
+                <ScrollArea h={340} type="auto">
                   {notificationLoading ? (
                     <Menu.Item disabled>Loading notifications…</Menu.Item>
                   ) : notificationItems.length ? notificationItems.map((item) => (
@@ -250,7 +250,7 @@ export function AppLayout() {
                   )) : (
                     <Menu.Item disabled>No notifications yet.</Menu.Item>
                   )}
-                </ScrollArea.Autosize>
+                </ScrollArea>
                 <Menu.Divider />
                 <Menu.Item disabled={unreadCount === 0} onClick={() => void markAllNotificationsRead()}>
                   Mark all as read
