@@ -11,6 +11,7 @@ import { StudentWorkPage } from './pages/StudentWorkPage';
 import { AssignmentSubmissionsPage } from './pages/AssignmentSubmissionsPage';
 import { AssessmentQuestionBankPage } from './pages/AssessmentQuestionBankPage';
 import { DailyLearningRecordPage } from './pages/DailyLearningRecordPage';
+import { ProgressReportsPage } from './pages/ProgressReportsPage';
 import { EventsPage } from './pages/EventsPage';
 import { ForgotPasswordPage } from './pages/ForgotPasswordPage';
 import { LoginPage } from './pages/LoginPage';
@@ -97,6 +98,7 @@ function AppRoutes() {
             <Route path="/students/:studentId" element={<StudentProfilePage />} />
             <Route path="/parents" element={<ParentsPage />} />
             <Route path="/parents/:parentId" element={<ParentProfilePage />} />
+            <Route path="/progress-reports" element={<ProgressReportsPage />} />
           </Route>
           <Route element={<ProtectedRoute roles={['teacher', 'eca_coordinator', 'quiz_club_coach', 'dance_coach', 'sports_coach', 'student', 'parent']} />}>
             <Route path="/my-timetable" element={<MyTimetablePage />} />
