@@ -246,7 +246,7 @@ export function AssignmentsPage() {
                     <Table.Td><Group gap="xs">
                       {item.status === 'draft' && <Button size="xs" loading={publishingId === item._id} onClick={() => void publishAssignment(item)}>Publish</Button>}
                       {item.status !== 'draft' && <Button size="xs" variant="light" onClick={() => navigate('/assignments/' + item._id + '/submissions')}>Submissions</Button>}
-                      {item.status !== 'draft' && <Button size="xs" variant="subtle" onClick={() => void loadSummary(item)}>Summary</Button>
+                      {item.status !== 'draft' && <Button size="xs" variant="subtle" onClick={() => void loadSummary(item)}>Summary</Button>}
                     </Group></Table.Td>
                   </Table.Tr>
                 );
