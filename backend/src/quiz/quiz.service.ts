@@ -151,8 +151,30 @@ export class QuizService {
       this.questionModel.countDocuments(filter),
     ]);
 
+    // Attach only this school's sharing workflow state to its own question rows.
+    // Reviewer/source metadata remains confined to the platform review endpoint.
+    const shareRecords = data.length
+      ? await this.sharedQuestionModel.find({
+          sourceSchoolId: new Types.ObjectId(schoolId),
+          sourceQuestionId: { $in: data.map((question) => question._id) },
+          sourceVersion: { $in: data.map((question) => question.version ?? 1) },
+        }).select('sourceQuestionId sourceVersion status reviewNote reviewedAt').lean()
+      : [];
+    const shareByKey = new Map(
+      shareRecords.map((record) => [`${String(record.sourceQuestionId)}:${record.sourceVersion}`, record]),
+    );
+    const dataWithSharing = data.map((question) => {
+      const share = shareByKey.get(`${String(question._id)}:${question.version ?? 1}`);
+      return {
+        ...question,
+        sharingStatus: share?.status,
+        sharingReviewNote: share?.status === 'rejected' ? share.reviewNote : undefined,
+        sharingReviewedAt: share?.reviewedAt,
+      };
+    });
+
     return {
-      data,
+      data: dataWithSharing,
       pagination: {
         total,
         page,
