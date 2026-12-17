@@ -391,10 +391,9 @@ export function QuizzesPage() {
           payload.autoPickGk = { count: autoCount, difficulty: autoDifficulty };
         } else {
           payload.autoPick = {
-            subject: quizPurpose === 'gk_growth' ? undefined : ((slot?.subjectName || subject).trim() || undefined),
+            subject: ((slot?.subjectName || subject).trim() || undefined),
             classLevel: autoClassLevel.trim() || undefined,
             difficulty: autoDifficulty,
-            category: quizPurpose === 'gk_growth' ? 'general_knowledge' : undefined,
             count: autoCount,
             includeEventSpecific: Boolean(eventId),
             eventId: eventId || undefined,
@@ -527,9 +526,6 @@ export function QuizzesPage() {
   const selectedRoundTopics = selectedEventRound?.questionTopics ?? [];
   const roundUsesGkBank = selectedRoundCategories.includes('general_knowledge');
   const filteredBankQuestions = bankQuestions.filter((q) => {
-    if (programmeType === 'subject_classroom' && quizPurpose === 'gk_growth') {
-      return q.category === 'general_knowledge' || q.subject.toLowerCase() === 'general knowledge';
-    }
     if (selectedRoundCategories.length) {
       const matchesCategory = selectedRoundCategories.some((category) =>
         q.category === category || (category === 'general_knowledge' && q.subject.toLowerCase() === 'general knowledge'),
@@ -771,9 +767,6 @@ export function QuizzesPage() {
               ))
               : bankQuestions
               .filter((question) => {
-                if (questionQuiz?.purpose === 'gk_growth') {
-                  return question.category === 'general_knowledge' || question.subject.toLowerCase() === 'general knowledge';
-                }
                 const linkedEventId = typeof questionQuiz?.eventId === 'string'
                   ? questionQuiz.eventId
                   : questionQuiz?.eventId?._id;
