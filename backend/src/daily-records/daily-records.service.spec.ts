@@ -116,6 +116,33 @@ describe('DailyRecordsService', () => {
     )).rejects.toBeInstanceOf(ForbiddenException);
   });
 
+  it('allows the explicitly designated class teacher without checking the timetable', async () => {
+    classModel.findById.mockReturnValue({
+      lean: vi.fn().mockResolvedValue({
+        _id: new Types.ObjectId(classId),
+        classTeacherId: new Types.ObjectId(teacherId),
+        className: 'Grade 5',
+      }),
+    });
+    studentModel.find.mockReturnValue({
+      select: vi.fn().mockReturnThis(),
+      sort: vi.fn().mockReturnThis(),
+      lean: vi.fn().mockResolvedValue([]),
+    });
+    attendanceModel.findOne.mockReturnValue({
+      lean: vi.fn().mockResolvedValue(null),
+    });
+
+    const result = await service.findDailyAttendance(
+      classId,
+      '2026-04-14',
+      teacherId,
+      UserRole.TEACHER,
+    );
+
+    expect(result.students).toEqual([]);
+  });
+
   it('does not allow administrators to save attendance', async () => {
     await expect(service.saveDailyAttendance(
       classId,
