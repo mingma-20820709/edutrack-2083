@@ -11,6 +11,7 @@ import type { PaginatedResponse, SchoolClass } from '../types';
 
 interface AcademicYearOption { _id: string; name: string; isCurrent?: boolean }
 interface SubjectOption { _id: string; name: string; code: string }
+interface PeriodOption { _id: string; periodNumber: number; startTime: string; endTime: string; sessionType: string }
 interface CurriculumQuestionOption { _id: string; questionText: string; questionType: string; difficulty: string; marks: number }
 interface AssignmentRow {
   _id: string;
@@ -19,6 +20,9 @@ interface AssignmentRow {
   status: 'draft' | 'published' | 'closed' | 'archived';
   classId: { className: string; section: string } | string;
   subjectId: { name: string; code: string } | string;
+  periodId?: PeriodOption | string;
+  sessionType?: string;
+  dayOfWeek?: string;
   assignedAt: string;
   sessionDate?: string;
   dueAt?: string;
@@ -35,6 +39,9 @@ export function AssignmentsPage() {
   const [classes, setClasses] = useState<SchoolClass[]>([]);
   const [academicYears, setAcademicYears] = useState<AcademicYearOption[]>([]);
   const [subjects, setSubjects] = useState<SubjectOption[]>([]);
+  const [periods, setPeriods] = useState<PeriodOption[]>([]);
+  const [sessionType, setSessionType] = useState('regular');
+  const [periodId, setPeriodId] = useState<string | null>(null);
   const [questions, setQuestions] = useState<CurriculumQuestionOption[]>([]);
   const [assignments, setAssignments] = useState<AssignmentRow[]>([]);
   const [kind, setKind] = useState<'classwork' | 'homework'>('homework');
@@ -79,6 +86,8 @@ export function AssignmentsPage() {
   useEffect(() => {
     if (!classId) {
       setSubjects([]);
+      setPeriods([]);
+      setPeriodId(null);
       setSubjectId(null);
       setAcademicYearId(null);
       return;
@@ -86,6 +95,7 @@ export function AssignmentsPage() {
     const selectedClass = classes.find((item) => item._id === classId);
     const matchingYear = academicYears.find((item) => item.name === selectedClass?.academicYear);
     setAcademicYearId(matchingYear?._id ?? null);
+    setPeriodId(null);
     setSubjectId(null);
     setQuestionIds([]);
     setLoadingSubjects(true);
@@ -94,6 +104,22 @@ export function AssignmentsPage() {
       .catch(() => notifications.show({ title: 'Subjects unavailable', message: 'Could not load subjects for this class.', color: 'red' }))
       .finally(() => setLoadingSubjects(false));
   }, [classId, classes, academicYears]);
+
+
+  useEffect(() => {
+    if (!academicYearId) {
+      setPeriods([]);
+      setPeriodId(null);
+      return;
+    }
+    setPeriodId(null);
+    api.get<PeriodOption[]>('/academic-management/periods', { params: { academicYearId, sessionType } })
+      .then(({ data }) => setPeriods(data.filter((item) => item && item._id)))
+      .catch(() => {
+        setPeriods([]);
+        notifications.show({ title: 'Periods unavailable', message: 'Could not load periods for this academic year and session.', color: 'red' });
+      });
+  }, [academicYearId, sessionType]);
 
   useEffect(() => {
     if (!classId || !subjectId) {
@@ -114,8 +140,8 @@ export function AssignmentsPage() {
   }, [classId, subjectId]);
 
   const createAssignment = async (publishNow: boolean) => {
-    if (!title.trim() || !classId || !subjectId || !academicYearId || questionIds.length === 0) {
-      notifications.show({ title: 'Complete the assignment details', message: 'Choose a title, class, subject and at least one published question.', color: 'red' });
+    if (!title.trim() || !classId || !subjectId || !academicYearId || !periodId || questionIds.length === 0) {
+      notifications.show({ title: 'Complete the assignment details', message: 'Choose a title, class, subject, timetable period and at least one published question.', color: 'red' });
       return;
     }
     if (kind === 'homework' && !dueAt) {
@@ -124,7 +150,8 @@ export function AssignmentsPage() {
     }
     const payload: Record<string, unknown> = {
       title: title.trim(), instructions: instructions.trim() || undefined,
-      classId, subjectId, academicYearId, questionIds,
+      classId, subjectId, academicYearId, questionIds, periodId, sessionType,
+      dayOfWeek: new Date((kind === 'classwork' ? sessionDate : new Date().toISOString().slice(0, 10)) + 'T00:00:00.000Z').toLocaleDateString('en-US', { weekday: 'long', timeZone: 'UTC' }).toLowerCase(),
       assignedAt: new Date().toISOString(), allowLateSubmission, maxAttempts,
     };
     if (kind === 'classwork') payload.sessionDate = new Date(sessionDate + 'T00:00:00').toISOString();
@@ -205,9 +232,18 @@ export function AssignmentsPage() {
             <Select label="Subject" placeholder={loadingSubjects ? 'Loading subjects…' : 'Select subject'} searchable data={subjectOptions} value={subjectId} onChange={setSubjectId} disabled={!classId || loadingSubjects} />
             <Select label="Academic year" placeholder="Select academic year" data={academicYears.map((year) => ({ value: year._id, label: year.name }))} value={academicYearId} onChange={setAcademicYearId} />
           </Group>
+          <Group grow>
+            <Select label="Teaching session" value={sessionType} onChange={(value) => value && setSessionType(value)} data={[
+              { value: 'morning_coaching', label: 'Morning coaching' },
+              { value: 'regular', label: 'Regular school' },
+              { value: 'evening_coaching', label: 'Evening coaching' },
+            ]} />
+            <Select label="Period" placeholder={periods.length ? 'Select period' : 'No active periods'} searchable data={periods.map((item) => ({ value: item._id, label: 'Period ' + item.periodNumber + ' · ' + item.startTime + '–' + item.endTime }))} value={periodId} onChange={setPeriodId} disabled={!academicYearId || !periods.length} />
+          </Group>
           {kind === 'classwork'
             ? <TextInput type="date" label="Class session date" value={sessionDate} onChange={(event) => setSessionDate(event.currentTarget.value)} />
             : <TextInput type="date" label="Homework due date" value={dueAt} onChange={(event) => setDueAt(event.currentTarget.value)} min={new Date().toISOString().slice(0, 10)} />}
+          <Text size="xs" c="dimmed">The selected period must match the published timetable for this class and weekday. Homework is linked to the period on which it is assigned.</Text>
           <MultiSelect
             label="Published questions"
             placeholder={loadingQuestions ? 'Loading questions…' : 'Choose one or more questions'}
@@ -231,7 +267,7 @@ export function AssignmentsPage() {
         <Group justify="space-between" mb="md"><Title order={3}>Recent assignments</Title><Badge variant="light">{assignments.length} shown</Badge></Group>
         <Table.ScrollContainer minWidth={760}>
           <Table striped highlightOnHover>
-            <Table.Thead><Table.Tr><Table.Th>Assignment</Table.Th><Table.Th>Class</Table.Th><Table.Th>Subject</Table.Th><Table.Th>Type</Table.Th><Table.Th>Status</Table.Th><Table.Th>Due / session</Table.Th><Table.Th>Actions</Table.Th></Table.Tr></Table.Thead>
+            <Table.Thead><Table.Tr><Table.Th>Assignment</Table.Th><Table.Th>Class</Table.Th><Table.Th>Subject</Table.Th><Table.Th>Type</Table.Th><Table.Th>Status</Table.Th><Table.Th>Period</Table.Th><Table.Th>Due / session</Table.Th><Table.Th>Actions</Table.Th></Table.Tr></Table.Thead>
             <Table.Tbody>
               {assignments.map((item) => {
                 const className = typeof item.classId === 'string' ? item.classId : item.classId.className + ' ' + item.classId.section;
@@ -242,7 +278,7 @@ export function AssignmentsPage() {
                     <Table.Td>{className}</Table.Td><Table.Td>{subjectName}</Table.Td>
                     <Table.Td><Badge variant="light">{item.kind}</Badge></Table.Td>
                     <Table.Td><Badge color={item.status === 'published' ? 'green' : item.status === 'draft' ? 'yellow' : 'gray'}>{item.status}</Badge></Table.Td>
-                    <Table.Td>{item.dueAt ? new Date(item.dueAt).toLocaleDateString() : item.sessionDate ? new Date(item.sessionDate).toLocaleDateString() : '—'}</Table.Td>
+                    <Table.Td>{typeof item.periodId === 'object' && item.periodId ? 'P' + item.periodId.periodNumber + ' · ' + item.periodId.startTime : '—'}<Text size="xs" c="dimmed">{item.dayOfWeek || ''} · {item.sessionType || ''}</Text></Table.Td><Table.Td>{item.dueAt ? new Date(item.dueAt).toLocaleDateString() : item.sessionDate ? new Date(item.sessionDate).toLocaleDateString() : '—'}</Table.Td>
                     <Table.Td><Group gap="xs">
                       {item.status === 'draft' && <Button size="xs" loading={publishingId === item._id} onClick={() => void publishAssignment(item)}>Publish</Button>}
                       {item.status !== 'draft' && <Button size="xs" variant="light" onClick={() => navigate('/assignments/' + item._id + '/submissions')}>Submissions</Button>}
@@ -251,7 +287,7 @@ export function AssignmentsPage() {
                   </Table.Tr>
                 );
               })}
-              {!assignments.length && !loading && <Table.Tr><Table.Td colSpan={7}><Text c="dimmed" ta="center">No assignments created yet.</Text></Table.Td></Table.Tr>}
+              {!assignments.length && !loading && <Table.Tr><Table.Td colSpan={8}><Text c="dimmed" ta="center">No assignments created yet.</Text></Table.Td></Table.Tr>}
             </Table.Tbody>
           </Table>
         </Table.ScrollContainer>
