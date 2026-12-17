@@ -373,7 +373,10 @@ export class DailyRecordsService {
         .select('assignmentId submissionAttempt revision totalMarks marksAwarded percentage evaluatedAt overallFeedback nextSteps').sort({ evaluatedAt: -1, revision: -1 }).lean(),
       ]) as [any[], any[]];
     }
-    const responseByAssignment = new Map<string, any>(responses.map((item) => [item.assignmentId.toString(), item]));
+    const responseByAssignment = new Map<string, any>();
+    for (const response of responses) {
+      responseByAssignment.set(response.assignmentId.toString(), response);
+    }
     const evaluationByAssignment = new Map<string, any>();
     for (const evaluation of evaluations) {
       const key = evaluation.assignmentId.toString();
@@ -419,11 +422,24 @@ export class DailyRecordsService {
     const student = await this.studentModel.findOne({ _id: studentId, currentClassId: schoolClass._id, status: StudentStatus.ACTIVE }).select('_id').lean();
     if (!student) throw new NotFoundException('Active student was not found in this class');
     const actorId = this.objectId(userId, 'user');
-    await this.dailyNoteModel.findOneAndUpdate({ studentId, classId: schoolClass._id, dateKey: dto.date },
-      { $set: { teacherRemarks: dto.teacherRemarks?.trim() || undefined,
-        disciplineObservations: (dto.disciplineObservations ?? []).map((item) => ({ category: item.category.trim(), observation: item.observation.trim(),
-          positive: item.positive ?? false, recordedBy: actorId, observedAt: new Date() })), updatedBy: actorId } },
-      { new: true, upsert: true, runValidators: true, setDefaultsOnInsert: true });
+    const setFields: Record<string, unknown> = { updatedBy: actorId };
+    if (dto.teacherRemarks !== undefined) {
+      setFields.teacherRemarks = dto.teacherRemarks.trim() || undefined;
+    }
+    if (dto.disciplineObservations !== undefined) {
+      setFields.disciplineObservations = dto.disciplineObservations.map((item) => ({
+        category: item.category.trim(),
+        observation: item.observation.trim(),
+        positive: item.positive ?? false,
+        recordedBy: actorId,
+        observedAt: new Date(),
+      }));
+    }
+    await this.dailyNoteModel.findOneAndUpdate(
+      { studentId, classId: schoolClass._id, dateKey: dto.date },
+      { $set: setFields },
+      { new: true, upsert: true, runValidators: true, setDefaultsOnInsert: true },
+    );
     return this.getDailyLearningRecord(dto.studentId, classId, dto.date, userId, role);
   }
   private async findClassForAccess(
