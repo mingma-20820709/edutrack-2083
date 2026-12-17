@@ -13,6 +13,8 @@ import { Assignment, AssignmentSchema } from './schemas/assignment.schema.js';
 import { AssignmentsController } from './assignments.controller.js';
 import { AssignmentsService } from './assignments.service.js';
 import { NotificationsModule } from '../notifications/notifications.module.js';
+import { AcademicPeriod, AcademicPeriodSchema } from '../academic-management/schemas/period.schema.js';
+import { Timetable, TimetableSchema } from '../academic-management/schemas/timetable.schema.js';
 
 @Module({
   imports: [
@@ -28,6 +30,8 @@ import { NotificationsModule } from '../notifications/notifications.module.js';
       { name: Teacher.name, schema: TeacherSchema },
       { name: TeacherAssignment.name, schema: TeacherAssignmentSchema },
       { name: CurriculumQuestion.name, schema: CurriculumQuestionSchema },
+      { name: AcademicPeriod.name, schema: AcademicPeriodSchema },
+      { name: Timetable.name, schema: TimetableSchema },
     ]),
   ],
   controllers: [AssignmentsController],
