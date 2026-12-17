@@ -92,6 +92,21 @@ describe('AcademicManagementService', () => {
       lean: vi.fn().mockResolvedValue({ _id: academicYearId, name: '2083' }),
     });
     timetableModel.findOne.mockResolvedValue(null);
+    classPeriodSettingModel.findOne.mockReturnValue({
+      lean: vi.fn().mockResolvedValue(null),
+    });
+    scheduleBreakModel.find.mockReturnValue({
+      lean: vi.fn().mockResolvedValue([]),
+    });
+    periodModel.find.mockReturnValue({
+      lean: vi.fn().mockResolvedValue([{
+        _id: periodId,
+        periodNumber: 1,
+        startTime: '09:00',
+        endTime: '09:45',
+        isActive: true,
+      }]),
+    });
 
     const entry = {
       dayOfWeek: 'monday' as const,
