@@ -61,6 +61,7 @@ export class DailyRecordsService {
     private readonly studentModel: Model<Student>,
     @InjectModel(User.name)
     private readonly userModel: Model<User>,
+    private readonly notificationsService: NotificationsService,
   ) {}
 
   async findClasses(userId: string, role: UserRole) {
@@ -288,7 +289,7 @@ export class DailyRecordsService {
       );
     }
 
-    await this.attendanceModel.findOneAndUpdate(
+    const attendanceRecord = await this.attendanceModel.findOneAndUpdate(
       {
         classId: schoolClass._id,
         dateKey: dto.date,
@@ -305,6 +306,24 @@ export class DailyRecordsService {
       },
       { new: true, upsert: true, runValidators: true, setDefaultsOnInsert: true },
     );
+
+    const actorUserId = this.objectId(userId, 'user');
+    for (const status of [AttendanceStatus.ABSENT, AttendanceStatus.LATE]) {
+      const affectedStudentIds = dto.entries
+        .filter((entry) => entry.status === status)
+        .map((entry) => new Types.ObjectId(entry.studentId));
+      if (affectedStudentIds.length) {
+        await this.notificationsService.notifyStudents(affectedStudentIds, {
+          category: NotificationCategory.ATTENDANCE,
+          title: status === AttendanceStatus.ABSENT ? 'Absence recorded' : 'Late arrival recorded',
+          message: `Attendance was marked ${status} for ${dto.date}.`,
+          entityType: 'daily_attendance',
+          entityId: attendanceRecord?._id ?? schoolClass._id,
+          actorUserId,
+          metadata: { date: dto.date, status, classId: schoolClass._id.toString() },
+        });
+      }
+    }
 
     return this.findDailyAttendance(classId, dto.date, userId, role);
   }
