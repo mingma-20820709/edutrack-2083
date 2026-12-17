@@ -180,6 +180,7 @@ export function QuizzesPage() {
   // Question selection mode: manual pick or auto-pick
   const [pickMode, setPickMode] = useState<'manual' | 'auto'>('manual');
   const [selectedQuestionIds, setSelectedQuestionIds] = useState<string[]>([]);
+  const [questionSearch, setQuestionSearch] = useState('');
   const [autoCount, setAutoCount] = useState(10);
   const [autoDifficulty, setAutoDifficulty] = useState<string>('mixed');
   const [autoClassLevel, setAutoClassLevel] = useState('');
@@ -349,6 +350,7 @@ export function QuizzesPage() {
     setHouseIds([]);
     setOrganizerIds([]);
     setSelectedQuestionIds([]);
+    setQuestionSearch('');
     setAcademicTopicFilters([]);
     setAutoClassLevel('');
     setScheduledAt(null);
@@ -546,7 +548,9 @@ export function QuizzesPage() {
     : selectedEvent?.competitionCategories ?? [];
   const selectedRoundTopics = selectedEventRound?.questionTopics ?? [];
   const roundUsesGkBank = selectedRoundCategories.includes('general_knowledge');
+  const normalizedQuestionSearch = questionSearch.trim().toLowerCase();
   const filteredBankQuestions = bankQuestions.filter((q) => {
+    if (normalizedQuestionSearch && ![q.text, q.textNepali, q.subject, q.topic, q.category].some((value) => value?.toLowerCase().includes(normalizedQuestionSearch))) return false;
     // Academic-based GK Growth may only use approved school-bank questions.
     if (quizPurpose === 'gk_growth' && !q.isApproved) return false;
     if (academicTopicFilters.length && !academicTopicFilters.includes(q.topic || '')) return false;
@@ -567,6 +571,7 @@ export function QuizzesPage() {
   });
 
   const filteredSharedQuestions = sharedQuestions.filter((q) => {
+    if (normalizedQuestionSearch && ![q.text, q.textNepali, q.subject, q.classLevel, q.topic, q.category].some((value) => value?.toLowerCase().includes(normalizedQuestionSearch))) return false;
     if (academicTopicFilters.length && !academicTopicFilters.includes(q.topic || '')) return false;
     if (sharedSubjectFilters.length && !sharedSubjectFilters.includes(q.subject)) return false;
     if (sharedClassFilters.length && !sharedClassFilters.includes(q.classLevel)) return false;
@@ -1432,11 +1437,18 @@ export function QuizzesPage() {
                 ) : questionSource !== 'independent_gk' ? (
                   <MultiSelect label="Filter by topic" placeholder="All topics" searchable clearable data={[...new Set(bankQuestions.map((q) => q.topic).filter((topic): topic is string => Boolean(topic)))].sort().map((topic) => ({ value: topic, label: topic }))} value={academicTopicFilters} onChange={setAcademicTopicFilters} />
                 ) : null}
+                <TextInput
+                  size="sm"
+                  label="Search questions"
+                  placeholder="Search English, Nepali, subject, topic or category"
+                  value={questionSearch}
+                  onChange={(event) => setQuestionSearch(event.currentTarget.value)}
+                />
                 <Stack gap="xs" mah={220} style={{ overflowY: 'auto' }}>
                 {questionSource === 'independent_gk' ? (
-                  gkQuestions.length === 0 ? (
+                  gkQuestions.filter((q) => !normalizedQuestionSearch || [q.text, q.textNepali, q.difficulty, typeof q.categoryId === 'object' ? q.categoryId.name : q.categoryId].some((value) => value?.toLowerCase().includes(normalizedQuestionSearch))).length === 0 ? (
                     <Text size="xs" c="dimmed">No approved Independent GK questions are available. Add and approve questions in the Global Independent GK Bank first.</Text>
-                  ) : gkQuestions.map((q) => (
+                  ) : gkQuestions.filter((q) => !normalizedQuestionSearch || [q.text, q.textNepali, q.difficulty, typeof q.categoryId === 'object' ? q.categoryId.name : q.categoryId].some((value) => value?.toLowerCase().includes(normalizedQuestionSearch))).map((q) => (
                     <Checkbox
                       key={q._id}
                       checked={selectedQuestionIds.includes(q._id)}
