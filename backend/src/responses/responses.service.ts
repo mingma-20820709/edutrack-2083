@@ -185,7 +185,7 @@ export class ResponsesService {
     const responses = await this.responseModel.find({
       assignmentId: assignment._id,
       studentId: { $in: students.map((item) => item._id) },
-    }).select('studentId status attemptCount lastSubmittedAt attempts.submittedAt attempts.isLate attempts.evaluationId').lean();
+    }).select('studentId status attemptCount lastSubmittedAt attempts.attemptNumber attempts.submittedAt attempts.isLate attempts.evaluationId attempts.answers').lean();
     const responseMap = new Map(responses.map((item) => [item.studentId.toString(), item]));
 
     const data = students.map((student) => {
@@ -201,6 +201,8 @@ export class ResponsesService {
         submittedAt: response?.lastSubmittedAt ?? null,
         isLate: latest?.isLate ?? false,
         isEvaluated: evaluated,
+        submissionAttempt: latest?.attemptNumber ?? null,
+        answers: latest?.answers ?? [],
       };
     });
     return {
