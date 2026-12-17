@@ -323,7 +323,7 @@ export class DailyRecordsService {
           entityId: attendanceRecord?._id ?? schoolClass._id,
           actorUserId,
           parentPermission: 'canViewAttendance',
-          metadata: { date: dto.date, status, classId: schoolClass._id.toString(), studentIds: affectedStudentIds.map((id) => id.toString()) },
+          metadata: { date: dto.date, status, classId: schoolClass._id.toString() },
         });
       }
     }
