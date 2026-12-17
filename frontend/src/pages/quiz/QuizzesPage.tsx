@@ -1165,7 +1165,7 @@ export function QuizzesPage() {
           />
           <Stack gap="xs" mah={300} style={{ overflowY: 'auto' }}>
             {(questionQuiz as (Quiz & { questionSource?: string }) | null)?.questionSource === 'independent_gk'
-              ? gkQuestions.map((question) => (
+              ? gkQuestions.filter((question) => !managerQuestionSearch.trim() || [question.text, question.textNepali, question.difficulty, typeof question.categoryId === 'object' ? question.categoryId?.name : question.categoryId].some((value) => value?.toLowerCase().includes(managerQuestionSearch.trim().toLowerCase()))).map((question) => (
                 <Checkbox
                   key={question._id}
                   checked={questionSelectionIds.includes(question._id)}
@@ -1181,6 +1181,7 @@ export function QuizzesPage() {
               : (questionQuiz as (Quiz & { questionSource?: string }) | null)?.questionSource === 'shared_academic'
                 ? sharedQuestions
                 .filter((question) => {
+                  if (managerQuestionSearch.trim() && ![question.text, question.textNepali, question.subject, question.classLevel, question.topic, question.category].some((value) => value?.toLowerCase().includes(managerQuestionSearch.trim().toLowerCase()))) return false;
                   const linkedEventId = typeof questionQuiz?.eventId === 'string'
                     ? questionQuiz.eventId
                     : questionQuiz?.eventId?._id;
@@ -1209,6 +1210,7 @@ export function QuizzesPage() {
                 ))
               : bankQuestions
               .filter((question) => {
+                if (managerQuestionSearch.trim() && ![question.text, question.textNepali, question.subject, question.classLevel, question.topic, question.category].some((value) => value?.toLowerCase().includes(managerQuestionSearch.trim().toLowerCase()))) return false;
                 if (questionQuiz?.purpose === 'gk_growth' && !question.isApproved) return false;
                 const linkedEventId = typeof questionQuiz?.eventId === 'string'
                   ? questionQuiz.eventId
