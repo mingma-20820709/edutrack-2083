@@ -158,10 +158,13 @@ export interface QuestionOption {
 export interface QuestionRevision {
   version: number;
   text: string;
+  textNepali?: string;
   type: QuestionType;
   options?: QuestionOption[];
   correctAnswer: string;
+  correctAnswerNepali?: string;
   explanation?: string;
+  explanationNepali?: string;
   marks: number;
   negativeMarks: number;
   editedBy?: string;
@@ -173,10 +176,13 @@ export interface Question {
   _id: string;
   schoolId: string;
   text: string;
+  textNepali?: string;
   type: QuestionType;
   options?: QuestionOption[];
   correctAnswer: string;
+  correctAnswerNepali?: string;
   explanation?: string;
+  explanationNepali?: string;
   category?: QuestionCategory;
   subject: string;
   classLevel: string;
@@ -204,10 +210,13 @@ export interface Question {
 
 export interface QuestionForm {
   text: string;
+  textNepali: string;
   type: QuestionType;
   options: QuestionOption[];
   correctAnswer: string;
+  correctAnswerNepali: string;
   explanation: string;
+  explanationNepali: string;
   category: QuestionCategory;
   subject: string;
   classLevel: string;
