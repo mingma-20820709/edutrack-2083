@@ -1056,35 +1056,6 @@ export class AcademicManagementService {
       { upsert: true, new: true, setDefaultsOnInsert: true },
     );
 
-    if (sessionType === AcademicSessionType.REGULAR) {
-      const periodRecords = await this.periodModel.find({
-        academicYearId: yearId,
-        ...this.sessionTypeFilter(AcademicSessionType.REGULAR),
-      }).select('_id periodNumber').lean();
-      const firstPeriod = periodRecords.find((period) => period.periodNumber === 1);
-      if (firstPeriod) {
-        const firstPeriodTeacher = dto.entries
-          .filter((entry) => entry.periodId === firstPeriod._id.toString())
-          .sort((a, b) => timetableDayOrder.indexOf(a.dayOfWeek)
-            - timetableDayOrder.indexOf(b.dayOfWeek))[0];
-
-        let firstPeriodTeacherUserId: Types.ObjectId | undefined;
-        if (firstPeriodTeacher) {
-          const teacher = await this.teacherModel.findById(firstPeriodTeacher.teacherId)
-            .select('userId').lean();
-          firstPeriodTeacherUserId = teacher?.userId;
-        }
-        await this.classModel.updateOne(
-          { _id: classId },
-          firstPeriodTeacherUserId
-            ? { $set: { classTeacherId: firstPeriodTeacherUserId } }
-            : { $unset: { classTeacherId: 1 } },
-        ).exec();
-      } else {
-        await this.classModel.updateOne({ _id: classId }, { $unset: { classTeacherId: 1 } }).exec();
-      }
-    }
-
     return savedTimetable;
   }
 
