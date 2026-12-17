@@ -10,6 +10,7 @@ import { AssignmentsPage } from './pages/AssignmentsPage';
 import { StudentWorkPage } from './pages/StudentWorkPage';
 import { AssignmentSubmissionsPage } from './pages/AssignmentSubmissionsPage';
 import { AssessmentQuestionBankPage } from './pages/AssessmentQuestionBankPage';
+import { DailyLearningRecordPage } from './pages/DailyLearningRecordPage';
 import { EventsPage } from './pages/EventsPage';
 import { ForgotPasswordPage } from './pages/ForgotPasswordPage';
 import { LoginPage } from './pages/LoginPage';
@@ -90,6 +91,7 @@ function AppRoutes() {
           <Route element={<ProtectedRoute roles={['admin', 'academic_coordinator', 'academic_head', 'principal', 'exam_coordinator', 'teacher']} />}>
             <Route path="/assignments" element={<AssignmentsPage />} />
             <Route path="/assessment-questions" element={<AssessmentQuestionBankPage />} />
+            <Route path="/daily-learning-records" element={<DailyLearningRecordPage />} />
             <Route path="/assignments/:assignmentId/submissions" element={<AssignmentSubmissionsPage />} />
             <Route path="/students" element={<StudentsPage />} />
             <Route path="/students/:studentId" element={<StudentProfilePage />} />
