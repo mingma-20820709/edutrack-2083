@@ -15,6 +15,8 @@ import { StudentResponse, ResponseStatus } from '../responses/schemas/response.s
 import { EvaluateResponseDto } from './dto/evaluate-response.dto.js';
 import { Evaluation } from './schemas/evaluation.schema.js';
 import { WeaknessesService } from '../weaknesses/weaknesses.service.js';
+import { NotificationsService } from '../notifications/notifications.service.js';
+import { NotificationCategory } from '../notifications/schemas/notification.schema.js';
 
 export interface EvaluationActor {
   userId: string;
@@ -35,6 +37,7 @@ export class EvaluationsService {
     @InjectModel(TeacherAssignment.name)
     private readonly teacherAssignmentModel: Model<TeacherAssignment>,
     private readonly weaknessesService: WeaknessesService,
+    private readonly notificationsService: NotificationsService,
   ) {}
 
   async evaluate(responseId: string, dto: EvaluateResponseDto, actor: EvaluationActor) {
@@ -146,6 +149,15 @@ export class EvaluationsService {
       evaluationId: evaluation._id,
       evaluatedBy: new Types.ObjectId(actor.userId),
       tags: weaknessTags,
+    });
+    await this.notificationsService.notifyStudents([response.studentId], {
+      category: NotificationCategory.EVALUATION,
+      title: 'Your work has been evaluated',
+      message: `Your submission for “${assignment.title}” has been checked. Your marks and feedback are available.`,
+      entityType: 'evaluation',
+      entityId: evaluation._id,
+      actorUserId: new Types.ObjectId(actor.userId),
+      metadata: { assignmentId: assignment._id.toString(), percentage },
     });
 
     return evaluation;
