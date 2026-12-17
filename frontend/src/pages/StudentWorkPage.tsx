@@ -32,7 +32,7 @@ interface StudentAssignment {
   subjectId?: { name: string; code: string } | string;
   topicId?: { title: string } | string;
   classId?: { className: string; section: string } | string;
-  submission: { status: string; attemptCount: number; lastSubmittedAt?: string | null; isLate: boolean };
+  submission: { status: string; attemptCount: number; lastSubmittedAt?: string | null; isLate: boolean; isEvaluated: boolean };
 }
 interface AnswerDraft { answerText: string; answerLatex: string; selectedOptionKeys: string[] }
 
@@ -136,7 +136,7 @@ export function StudentWorkPage() {
             <Card key={assignment._id} withBorder radius="lg">
               <Group justify="space-between" align="flex-start">
                 <div>
-                  <Group gap="xs"><Badge variant="light">{assignment.kind}</Badge><Badge color={statusColor(assignment.submission.status)}>{assignment.submission.status.replaceAll('_', ' ')}</Badge></Group>
+                  <Group gap="xs"><Badge variant="light">{assignment.kind}</Badge><Badge color={statusColor(assignment.submission.isEvaluated ? 'evaluated' : assignment.submission.isLate ? 'late' : assignment.submission.status)}>{assignment.submission.isEvaluated ? 'evaluated' : assignment.submission.isLate ? 'late' : assignment.submission.status.replaceAll('_', ' ')}</Badge></Group>
                   <Title order={4} mt="xs">{assignment.title}</Title>
                   <Text size="sm" c="dimmed">{subject || 'Subject'}{className ? ' · ' + className : ''}</Text>
                 </div>
