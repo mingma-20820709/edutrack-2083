@@ -7,7 +7,7 @@ import {
 } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model, Types } from 'mongoose';
-import { UserRole, ACADEMIC_STAFF_ROLES } from '../users/schemas/user.schema.js';
+import { UserRole, ACADEMIC_STAFF_ROLES, TEACHING_STAFF_ROLES } from '../users/schemas/user.schema.js';
 import { Student, StudentStatus } from '../students/schemas/student.schema.js';
 import { Teacher } from '../teachers/schemas/teacher.schema.js';
 import { TeacherAssignment } from '../teacher-assignments/schemas/teacher-assignment.schema.js';
