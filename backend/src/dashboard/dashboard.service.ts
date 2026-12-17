@@ -10,6 +10,8 @@ import { StudentResponse, ResponseStatus } from '../responses/schemas/response.s
 import { Evaluation } from '../evaluations/schemas/evaluation.schema.js';
 import { DailyAttendance, AttendanceStatus } from '../daily-records/schemas/daily-attendance.schema.js';
 import { StudentWeakness, WeaknessStatus } from '../weaknesses/schemas/student-weakness.schema.js';
+import { ParentStudent } from '../parent-students/schemas/parent-student.schema.js';
+import { ReportsService } from '../reports/reports.service.js';
 import { ACADEMIC_STAFF_ROLES, TEACHING_STAFF_ROLES, UserRole } from '../users/schemas/user.schema.js';
 
 type AttendanceCount = { _id: AttendanceStatus; count: number };
@@ -26,6 +28,8 @@ export class DashboardService {
     @InjectModel(Evaluation.name) private readonly evaluationModel: Model<Evaluation>,
     @InjectModel(DailyAttendance.name) private readonly attendanceModel: Model<DailyAttendance>,
     @InjectModel(StudentWeakness.name) private readonly weaknessModel: Model<StudentWeakness>,
+    @InjectModel(ParentStudent.name) private readonly parentStudentModel: Model<ParentStudent>,
+    private readonly reportsService: ReportsService,
   ) {}
 
   async getAdminDashboard(role: UserRole) {
@@ -165,6 +169,79 @@ export class DashboardService {
         activeWeaknessRecords,
         studentsNeedingSupport: supportStudents.length,
       },
+    };
+  }
+
+
+  async getStudentDashboard(userId: string, role: UserRole) {
+    if (role !== UserRole.STUDENT) throw new ForbiddenException('This dashboard is only available to student accounts');
+    const { from, to } = this.lastThirtyDays();
+    const report = await this.reportsService.getMyProgress(userId, { from, to }, role);
+    return {
+      generatedAt: new Date().toISOString(),
+      student: report.student,
+      period: report.period,
+      summary: report.summary,
+      upcomingWork: report.work
+        .filter((item) => item.status === 'pending' && (!item.dueAt || new Date(item.dueAt) >= new Date()))
+        .sort((a, b) => {
+          const left = a.dueAt ? new Date(a.dueAt).getTime() : Number.MAX_SAFE_INTEGER;
+          const right = b.dueAt ? new Date(b.dueAt).getTime() : Number.MAX_SAFE_INTEGER;
+          return left - right;
+        }),
+      activeWeaknesses: report.weaknesses.filter((item) => item.status === WeaknessStatus.ACTIVE),
+      skillTrends: report.skillTrends,
+    };
+  }
+
+  async getParentDashboard(userId: string, role: UserRole) {
+    if (role !== UserRole.PARENT) throw new ForbiddenException('This dashboard is only available to parent accounts');
+    if (!Types.ObjectId.isValid(userId)) throw new ForbiddenException('Invalid parent session');
+    const links = await this.parentStudentModel.find({
+      parentUserId: new Types.ObjectId(userId),
+      isActive: true,
+    }).lean();
+    const studentIds = links.map((link) => link.studentId);
+    const students = studentIds.length
+      ? await this.studentModel.find({ _id: { $in: studentIds } })
+          .select('admissionNumber firstName middleName lastName nameNepali rollNumber status currentClassId')
+          .populate('currentClassId', 'className section academicYear')
+          .lean()
+      : [];
+    const studentById = new Map(students.map((student) => [student._id.toString(), student]));
+    const { from, to } = this.lastThirtyDays();
+    const children = await Promise.all(links.map(async (link) => {
+      const student = studentById.get(link.studentId.toString());
+      if (!student) return null;
+      const canViewResults = Boolean(link.canViewResults);
+      const progress = canViewResults && student.currentClassId
+        ? await this.reportsService.getStudentProgress(student._id.toString(), { from, to }, userId, role)
+        : null;
+      return {
+        student: {
+          id: student._id,
+          admissionNumber: student.admissionNumber,
+          name: [student.firstName, student.middleName, student.lastName].filter(Boolean).join(' '),
+          nameNepali: student.nameNepali,
+          rollNumber: student.rollNumber,
+          status: student.status,
+          class: student.currentClassId,
+        },
+        relationship: link.relationship,
+        permissions: {
+          canViewResults,
+          canViewAttendance: Boolean(link.canViewAttendance),
+          canReceiveNotifications: Boolean(link.canReceiveNotifications),
+        },
+        summary: progress?.summary ?? null,
+        upcomingWork: progress?.work.filter((item) => item.status === 'pending') ?? [],
+        activeWeaknesses: progress?.weaknesses.filter((item) => item.status === WeaknessStatus.ACTIVE) ?? [],
+      };
+    }));
+    return {
+      generatedAt: new Date().toISOString(),
+      period: { from, to, days: 30 },
+      children: children.filter((child): child is NonNullable<typeof child> => child !== null),
     };
   }
 
