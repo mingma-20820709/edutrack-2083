@@ -1255,3 +1255,104 @@ h1, h2, h3, h4, h5, h6, .mantine-Title-root, .page-title {
 :root[data-edu-mode="light"] .login-page,
 :root[data-edu-mode="light"] .login-card .mantine-Text-root,
 :root[data-edu-mode="light"] .login-card .mantine-Title-root { color:var(--edu-text) !important; }
+
+
+/* Platform administration — restrained dark control-plane theme. */
+body:has(.platform-shell) {
+  background: #09090b !important;
+  color: #f4f4f5 !important;
+}
+body:has(.platform-shell)::before { display: none !important; }
+.platform-shell, .platform-main { background: #09090b !important; }
+.platform-header {
+  margin: 0 !important;
+  width: 100% !important;
+  border: 0 !important;
+  border-bottom: 1px solid #27272a !important;
+  border-radius: 0 !important;
+  background: #18181b !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+.platform-navbar {
+  margin: 0 !important;
+  border: 0 !important;
+  border-right: 1px solid #27272a !important;
+  border-radius: 0 !important;
+  background: #09090b !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+.platform-nav-link {
+  color: #d4d4d8 !important;
+  border-radius: 8px !important;
+  background: transparent !important;
+}
+.platform-nav-link:hover:not([data-disabled]) { background: #18181b !important; }
+.platform-nav-link[data-active="true"] {
+  color: #93c5fd !important;
+  background: #18181b !important;
+}
+.platform-nav-link[data-disabled] { opacity: .55; }
+.platform-main { padding: 0 !important; }
+.platform-dashboard { max-width: 1600px; margin: 0 auto; color: #f4f4f5 !important; }
+.platform-dashboard .mantine-Title-root { color: #fafafa !important; }
+.platform-dashboard .mantine-Card-root,
+.platform-dashboard .platform-panel,
+.platform-dashboard .platform-metric,
+.platform-dashboard .platform-welcome {
+  position: relative;
+  color: #f4f4f5 !important;
+  border: 1px solid #27272a !important;
+  border-radius: 14px !important;
+  background: #18181b !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+.platform-dashboard .mantine-Card-root:hover { transform: none !important; }
+.platform-dashboard .platform-metric { min-height: 150px; }
+.platform-dashboard .mantine-Table-thead,
+.platform-dashboard .mantine-Table-th { background: #27272a !important; }
+.platform-dashboard .mantine-Table-td { border-color: #27272a !important; }
+.platform-growth-chart {
+  height: 220px;
+  display: flex;
+  align-items: stretch;
+  gap: 10px;
+  padding: 12px 4px 0;
+  border-bottom: 1px solid #3f3f46;
+}
+.platform-growth-column {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 7px;
+  color: #a1a1aa;
+}
+.platform-growth-track {
+  width: min(34px, 72%);
+  height: 145px;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  border-radius: 5px 5px 0 0;
+  background: #202024;
+}
+.platform-growth-bar {
+  width: 100%;
+  min-height: 0;
+  border-radius: 5px 5px 0 0;
+  background: #3478bd;
+  transition: height 220ms ease;
+}
+@media (max-width: 48em) {
+  .platform-navbar { display: none; }
+  .platform-growth-chart { gap: 3px; }
+  .platform-growth-column .mantine-Text-root { font-size: 9px !important; }
+}
