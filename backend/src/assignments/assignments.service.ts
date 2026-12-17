@@ -160,6 +160,9 @@ export class AssignmentsService {
     if (dueAt && dueAt < assignedAt) {
       throw new BadRequestException('Homework due date cannot be earlier than its assigned date');
     }
+    const activityDate = kind === AssignmentKind.CLASSWORK ? sessionDate! : assignedAt;
+    const expectedDay = (['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'] as const)[activityDate.getUTCDay()];
+    if (expectedDay !== dto.dayOfWeek) throw new BadRequestException('The selected weekday does not match the activity date');
 
     const roster = await this.enrollmentModel.find({
       classId: new Types.ObjectId(dto.classId),
