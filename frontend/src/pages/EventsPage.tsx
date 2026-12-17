@@ -804,10 +804,10 @@ export function EventsPage() {
                       {pretty(event.scope)} · {pretty(event.participationMode)} · {event.subject} · Classes {event.classRange}
                     </Text>
                     <Text c="dimmed" size="sm">
-                      Final: {new Date(event.scheduledAt).toLocaleString()} · {event.questionCount} final questions · {pretty(event.difficulty)}
+                      Day 1 · Written selection: {event.selectionScheduledAt ? new Date(event.selectionScheduledAt).toLocaleString() : 'Not scheduled'} · {event.selectionQuestionCount ?? 30} questions · {event.selectionDurationMinutes ?? 45} min · {event.selectionTotalMarks ?? 100} marks
                     </Text>
                     <Text c="dimmed" size="sm">
-                      Written selection: {event.selectionScheduledAt ? new Date(event.selectionScheduledAt).toLocaleString() : 'Not scheduled'} · {event.selectionQuestionCount ?? 30} questions · {event.selectionDurationMinutes ?? 45} min · {event.selectionTotalMarks ?? 100} marks
+                      Day 2 · Final competition: {new Date(event.scheduledAt).toLocaleString()} · {event.questionCount} final-round questions · {pretty(event.difficulty)}
                     </Text>
                     {event.timetableSlot && (
                       <Text size="sm" c="indigo" mt={4}>
