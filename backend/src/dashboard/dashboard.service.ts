@@ -139,6 +139,7 @@ export class DashboardService {
     const published = await this.assignmentModel.find({
       ...pairFilter,
       status: AssignmentStatus.PUBLISHED,
+      createdBy: new Types.ObjectId(userId),
       assignedAt: { $gte: fromDate, $lte: toDate },
     } as never).select('_id studentIds').lean();
     const assignmentIds = published.map((item) => item._id);
