@@ -46,6 +46,7 @@ export class ResponsesService {
       .populate('subjectId', 'code name')
       .populate('topicId', 'title chapterNumber')
       .populate('classId', 'className section')
+      .populate('periodId', 'periodNumber startTime endTime sessionType')
       .sort({ dueAt: 1, assignedAt: -1 })
       .lean();
 
