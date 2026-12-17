@@ -1,11 +1,150 @@
-import { Button, Card, Text, Title } from '@mantine/core';
+import { useEffect, useState } from 'react';
+import {
+  Alert,
+  Badge,
+  Button,
+  Card,
+  Group,
+  Progress,
+  SimpleGrid,
+  Skeleton,
+  Stack,
+  Text,
+  Title,
+} from '@mantine/core';
 import { notifications } from '@mantine/notifications';
 import { useNavigate } from 'react-router-dom';
+import api from '../lib/api';
 import { useAuth } from '../lib/useAuth';
+
+interface WorkSummary {
+  assigned: number;
+  submitted: number;
+  evaluated: number;
+  awaitingEvaluation: number;
+  missing: number;
+  pending: number;
+  late: number;
+  averagePercentage: number | null;
+}
+
+interface AttendanceSummary {
+  present: number;
+  absent: number;
+  late: number;
+  leave: number;
+  recordedDays: number;
+}
+
+interface ProgressSummary {
+  overall: WorkSummary;
+  attendance: AttendanceSummary | null;
+}
+
+interface WorkItem {
+  assignmentId: string;
+  title: string;
+  kind: 'classwork' | 'homework';
+  status: string;
+  dueAt?: string;
+}
+
+interface WeaknessItem {
+  tag: string;
+  displayTag?: string;
+  status: string;
+  occurrenceCount: number;
+}
+
+interface StudentDashboard {
+  student: {
+    firstName: string;
+    middleName?: string;
+    lastName: string;
+    admissionNumber: string;
+    class?: { className: string; section: string };
+  };
+  period: { from: string; to: string };
+  summary: ProgressSummary;
+  upcomingWork: WorkItem[];
+  activeWeaknesses: WeaknessItem[];
+}
+
+interface ParentChildDashboard {
+  student: {
+    id: string;
+    admissionNumber: string;
+    name: string;
+    class?: { className: string; section: string };
+  };
+  permissions: {
+    canViewResults: boolean;
+    canViewAttendance: boolean;
+    canReceiveNotifications: boolean;
+  };
+  summary: ProgressSummary | null;
+  upcomingWork: WorkItem[];
+  activeWeaknesses: WeaknessItem[];
+}
+
+interface ParentDashboard {
+  period: { from: string; to: string };
+  children: ParentChildDashboard[];
+}
+
+type PortalDashboard = StudentDashboard | ParentDashboard;
+
+function Metric({ label, value }: { label: string; value: string | number }) {
+  return (
+    <Card withBorder radius="md" p="md">
+      <Text size="xs" c="dimmed" fw={600}>{label}</Text>
+      <Title order={3} mt={4}>{value}</Title>
+    </Card>
+  );
+}
+
+function WorkList({ items }: { items: WorkItem[] }) {
+  if (!items.length) return <Text size="sm" c="dimmed">No pending work right now.</Text>;
+  return (
+    <Stack gap="xs">
+      {items.slice(0, 5).map((item) => (
+        <Group key={item.assignmentId} justify="space-between" align="flex-start">
+          <div>
+            <Text size="sm" fw={600}>{item.title}</Text>
+            <Text size="xs" c="dimmed">{item.kind === 'homework' ? 'Homework' : 'Classwork'}{item.dueAt ? ` · Due ${new Date(item.dueAt).toLocaleDateString()}` : ''}</Text>
+          </div>
+          <Badge variant="light" color="orange">{item.status.replaceAll('_', ' ')}</Badge>
+        </Group>
+      ))}
+    </Stack>
+  );
+}
 
 export function PortalHomePage() {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
+  const isParent = user?.role === 'parent';
+  const [data, setData] = useState<PortalDashboard | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
+
+  useEffect(() => {
+    if (!user) return;
+    let cancelled = false;
+    setLoading(true);
+    setError('');
+    api.get<PortalDashboard>(isParent ? '/dashboard/parent' : '/dashboard/student')
+      .then(({ data: result }) => {
+        if (!cancelled) setData(result);
+      })
+      .catch(() => {
+        if (!cancelled) setError('Your learning dashboard could not be loaded. Please refresh and try again.');
+      })
+      .finally(() => {
+        if (!cancelled) setLoading(false);
+      });
+    return () => { cancelled = true; };
+  }, [isParent, user?._id]);
 
   const signOut = async () => {
     try {
@@ -21,24 +160,133 @@ export function PortalHomePage() {
     }
   };
 
+  const studentData = data && 'student' in data ? data : null;
+  const parentData = data && 'children' in data ? data : null;
+
   return (
     <div className="page">
-      <Card withBorder radius="md" p="xl" maw={680} mx="auto" mt="xl">
-        <Text c="dimmed" size="sm" tt="capitalize">{user?.role} portal</Text>
-        <Title order={2} mt="xs">Welcome to EduTrack</Title>
-        <Text c="dimmed" mt="sm">
-          Your account is signed in. The {user?.role} workspace is not available yet.
-          Contact your school administrator if you need access to another area.
-        </Text>
-        <Button.Group mt="xl">
-          <Button variant="light" onClick={() => navigate('/my-timetable')}>
-            View timetable
-          </Button>
-          <Button variant="default" onClick={() => void signOut()}>
-            Sign out
-          </Button>
-        </Button.Group>
-      </Card>
+      <div className="page-heading">
+        <div>
+          <Text c="dimmed" size="sm">{isParent ? 'Parent & guardian portal' : 'Student learning portal'}</Text>
+          <Title order={2}>Welcome, {user?.displayName || user?.username || 'EduTrack user'}</Title>
+        </div>
+        <Group>
+          <Button variant="light" onClick={() => navigate('/my-timetable')}>View timetable</Button>
+          <Button variant="default" onClick={() => void signOut()}>Sign out</Button>
+        </Group>
+      </div>
+
+      {error && <Alert color="red" title="Unable to load portal">{error}</Alert>}
+      {loading && !data && <SimpleGrid cols={{ base: 1, sm: 2, lg: 4 }}>{Array.from({ length: 4 }, (_, i) => <Skeleton key={i} height={100} />)}</SimpleGrid>}
+
+      {studentData && (
+        <>
+          <Card withBorder radius="lg" mb="lg">
+            <Group justify="space-between">
+              <div>
+                <Title order={3}>{[studentData.student.firstName, studentData.student.middleName, studentData.student.lastName].filter(Boolean).join(' ')}</Title>
+                <Text size="sm" c="dimmed">Admission {studentData.student.admissionNumber} · {studentData.student.class ? `${studentData.student.class.className} ${studentData.student.class.section}` : 'Class not assigned'}</Text>
+              </div>
+              <Badge variant="light">Last 30 days</Badge>
+            </Group>
+          </Card>
+          <SimpleGrid cols={{ base: 2, sm: 3, lg: 4 }} spacing="md">
+            <Metric label="Assigned work" value={studentData.summary.overall.assigned} />
+            <Metric label="Evaluated" value={studentData.summary.overall.evaluated} />
+            <Metric label="Awaiting evaluation" value={studentData.summary.overall.awaitingEvaluation} />
+            <Metric label="Missing work" value={studentData.summary.overall.missing} />
+          </SimpleGrid>
+          <Card withBorder radius="lg" mt="lg">
+            <Group justify="space-between" mb="xs">
+              <Text fw={700}>Evaluated work performance</Text>
+              <Text fw={700}>{studentData.summary.overall.averagePercentage === null ? '—' : `${studentData.summary.overall.averagePercentage.toFixed(1)}%`}</Text>
+            </Group>
+            <Progress value={studentData.summary.overall.averagePercentage ?? 0} size="lg" radius="xl" />
+            <Text size="xs" c="dimmed" mt="xs">Only evaluated submissions contribute to this percentage.</Text>
+          </Card>
+          <SimpleGrid cols={{ base: 1, md: 2 }} mt="lg">
+            <Card withBorder radius="lg">
+              <Text fw={700} mb="md">Upcoming work</Text>
+              <WorkList items={studentData.upcomingWork} />
+            </Card>
+            <Card withBorder radius="lg">
+              <Text fw={700} mb="md">Learning areas to practise</Text>
+              {studentData.activeWeaknesses.length ? (
+                <Stack gap="xs">
+                  {studentData.activeWeaknesses.slice(0, 6).map((item) => (
+                    <Group key={item.tag} justify="space-between">
+                      <Text size="sm">{item.displayTag || item.tag}</Text>
+                      <Badge color="orange" variant="light">{item.occurrenceCount} observations</Badge>
+                    </Group>
+                  ))}
+                </Stack>
+              ) : <Text size="sm" c="dimmed">No active learning-support items recorded.</Text>}
+            </Card>
+          </SimpleGrid>
+          {studentData.summary.attendance && (
+            <Card withBorder radius="lg" mt="lg">
+              <Text fw={700} mb="md">Attendance summary</Text>
+              <SimpleGrid cols={4}>
+                <Metric label="Present" value={studentData.summary.attendance.present} />
+                <Metric label="Absent" value={studentData.summary.attendance.absent} />
+                <Metric label="Late" value={studentData.summary.attendance.late} />
+                <Metric label="Leave" value={studentData.summary.attendance.leave} />
+              </SimpleGrid>
+            </Card>
+          )}
+        </>
+      )}
+
+      {parentData && (
+        <Stack gap="lg">
+          {parentData.children.length === 0 && (
+            <Alert color="blue" title="No linked students">No active student profiles are linked to this parent account yet. Please contact the school administrator.</Alert>
+          )}
+          {parentData.children.map((child) => (
+            <Card key={child.student.id} withBorder radius="lg">
+              <Group justify="space-between" align="flex-start" mb="md">
+                <div>
+                  <Title order={3}>{child.student.name}</Title>
+                  <Text size="sm" c="dimmed">Admission {child.student.admissionNumber} · {child.student.class ? `${child.student.class.className} ${child.student.class.section}` : 'Class not assigned'}</Text>
+                </div>
+                <Group gap="xs">
+                  {child.permissions.canViewResults && <Badge color="green" variant="light">Results enabled</Badge>}
+                  {child.permissions.canViewAttendance && <Badge color="blue" variant="light">Attendance enabled</Badge>}
+                </Group>
+              </Group>
+              {child.summary ? (
+                <>
+                  <SimpleGrid cols={{ base: 2, sm: 4 }}>
+                    <Metric label="Assigned work" value={child.summary.overall.assigned} />
+                    <Metric label="Evaluated" value={child.summary.overall.evaluated} />
+                    <Metric label="Awaiting evaluation" value={child.summary.overall.awaitingEvaluation} />
+                    <Metric label="Missing work" value={child.summary.overall.missing} />
+                  </SimpleGrid>
+                  <Group justify="space-between" mt="md" mb={6}>
+                    <Text size="sm" fw={600}>Evaluated work performance</Text>
+                    <Text size="sm" fw={700}>{child.summary.overall.averagePercentage === null ? '—' : `${child.summary.overall.averagePercentage.toFixed(1)}%`}</Text>
+                  </Group>
+                  <Progress value={child.summary.overall.averagePercentage ?? 0} size="md" radius="xl" />
+                  <SimpleGrid cols={{ base: 1, md: 2 }} mt="md">
+                    <div><Text fw={600} size="sm" mb="xs">Upcoming work</Text><WorkList items={child.upcomingWork} /></div>
+                    <div>
+                      <Text fw={600} size="sm" mb="xs">Learning areas to practise</Text>
+                      {child.activeWeaknesses.length ? child.activeWeaknesses.slice(0, 5).map((item) => (
+                        <Text key={item.tag} size="sm">{item.displayTag || item.tag}</Text>
+                      )) : <Text size="sm" c="dimmed">No active learning-support items.</Text>}
+                    </div>
+                  </SimpleGrid>
+                  {child.permissions.canViewAttendance && child.summary.attendance && (
+                    <Text size="sm" c="dimmed" mt="md">Attendance: {child.summary.attendance.present} present · {child.summary.attendance.absent} absent · {child.summary.attendance.late} late</Text>
+                  )}
+                </>
+              ) : (
+                <Text size="sm" c="dimmed">The school has not enabled results access for this student, or the student has no active class assignment.</Text>
+              )}
+            </Card>
+          ))}
+        </Stack>
+      )}
     </div>
   );
 }
