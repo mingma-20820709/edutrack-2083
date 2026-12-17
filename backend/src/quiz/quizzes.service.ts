@@ -342,8 +342,8 @@ export class QuizzesService {
     if (query.classId) filter.classId = new Types.ObjectId(query.classId);
     if (query.eventId) filter.eventId = new Types.ObjectId(query.eventId);
     if (query.subject) filter.subject = query.subject;
-    if (role === UserRole.STUDENT || role === UserRole.PARENT) filter.isArchived = false;
-    else filter.isArchived = query.archived === true;
+    if (role === UserRole.STUDENT || role === UserRole.PARENT) filter.isArchived = { $ne: true };
+    else filter.isArchived = query.archived === true ? true : { $ne: true };
     if (query.search?.trim()) {
       const escaped = query.search.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
       filter.$or = [
