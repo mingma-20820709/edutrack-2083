@@ -62,7 +62,11 @@ export class ReportsService {
     const fromDate = new Date(query.from + 'T00:00:00.000Z');
     const toDate = new Date(query.to + 'T23:59:59.999Z');
     const dateRange = { $gte: fromDate, $lte: toDate };
-    const requestedSubjectId = query.subjectId ? this.objectId(query.subjectId, 'subject') : undefined;\n    if (requestedSubjectId && access.subjectIds && !access.subjectIds.some((id) => id.equals(requestedSubjectId))) {\n      throw new ForbiddenException('You are not assigned to the selected subject for this class');\n    }\n    const filterSubject = requestedSubjectId ?? (access.subjectIds?.length ? { $in: access.subjectIds } : undefined);
+    const requestedSubjectId = query.subjectId ? this.objectId(query.subjectId, 'subject') : undefined;
+    if (requestedSubjectId && access.subjectIds && !access.subjectIds.some((id) => id.equals(requestedSubjectId))) {
+      throw new ForbiddenException('You are not assigned to the selected subject for this class');
+    }
+    const filterSubject = requestedSubjectId ?? (access.subjectIds?.length ? { $in: access.subjectIds } : undefined);
     const assignmentFilter: Record<string, unknown> = {
       classId,
       studentIds: studentObjectId,
@@ -256,7 +260,7 @@ export class ReportsService {
     throw new ForbiddenException('You cannot view this student progress report');
   }
 
-  private classMatchesLevel(className: string, level: AttendanceLevel) {\n    const normalized = className.trim().toLowerCase();\n    const grade = normalized === 'nursery' ? 0 : normalized === 'lkg' ? 1 : normalized === 'ukg' ? 2 : Number(normalized.match(/\d+/)?.[0]);\n    if (!Number.isFinite(grade)) return false;\n    if (level === AttendanceLevel.NURSERY_TO_3) return grade <= 3;\n    if (level === AttendanceLevel.GRADES_4_TO_7) return grade >= 4 && grade <= 7;\n    return grade >= 8 && grade <= 10;\n  }\n\n  private classMatchesLevel(className: string, level: AttendanceLevel) {
+  private classMatchesLevel(className: string, level: AttendanceLevel) {
     const normalized = className.trim().toLowerCase();
     const grade = normalized === 'nursery' ? 0 : normalized === 'lkg' ? 1 : normalized === 'ukg' ? 2 : Number(normalized.match(/\d+/)?.[0]);
     if (!Number.isFinite(grade)) return false;
