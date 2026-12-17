@@ -353,12 +353,16 @@ export class QuizService {
     const page = Math.max(Number(query.page ?? 1), 1);
     const limit = Math.min(Math.max(Number(query.limit ?? 20), 1), 100);
     const skip = (page - 1) * limit;
-    const [data, total] = await Promise.all([
-      this.sharedQuestionModel.find(filter)
-        .select(isPlatformAdmin ? '' : '-sourceSchoolId -sourceQuestionId -reviewedBy -reviewNote')
-        .sort({ createdAt: -1, _id: -1 }).skip(skip).limit(limit)
+    const dataQuery = this.sharedQuestionModel.find(filter)
+      .select(isPlatformAdmin ? '' : '-sourceSchoolId -sourceQuestionId -submittedBy -reviewedBy -reviewNote')
+      .sort({ createdAt: -1, _id: -1 }).skip(skip).limit(limit);
+    if (isPlatformAdmin) {
+      dataQuery
         .populate('submittedBy', 'displayName username')
-        .populate('sourceSchoolId', 'name code').lean(),
+        .populate('sourceSchoolId', 'name code');
+    }
+    const [data, total] = await Promise.all([
+      dataQuery.lean(),
       this.sharedQuestionModel.countDocuments(filter),
     ]);
     return {
