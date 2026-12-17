@@ -295,6 +295,7 @@ export class QuizService {
       options: question.options ?? [],
       correctAnswer: question.correctAnswer,
       explanation: question.explanation,
+      category: question.category,
       subject: question.subject,
       classLevel: question.classLevel,
       topic: question.topic,
