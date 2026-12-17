@@ -1,12 +1,13 @@
 import { useCallback, useEffect, useState } from 'react';
 import {
-  Badge, Button, Card, Group, NumberInput, Select, SimpleGrid,
+  Badge, Button, Card, Group, NumberInput, Select,
   Stack, Table, Text, TextInput, Textarea, Title,
 } from '@mantine/core';
 import { notifications } from '@mantine/notifications';
 import { IconPlus, IconRefresh } from '@tabler/icons-react';
 import api from '../lib/api';
 import type { PaginatedResponse, SchoolClass } from '../types';
+import { useAuth } from '../lib/useAuth';
 
 interface SubjectOption { _id: string; name: string; code: string }
 interface TopicOption { _id: string; title: string; chapterNumber?: string; order: number }
@@ -33,6 +34,7 @@ const questionTypes = [
 const academicRoles = ['admin', 'academic_coordinator', 'academic_head', 'principal', 'exam_coordinator'];
 
 export function AssessmentQuestionBankPage() {
+  const { user } = useAuth();
   const [classes, setClasses] = useState<SchoolClass[]>([]);
   const [subjects, setSubjects] = useState<SubjectOption[]>([]);
   const [topics, setTopics] = useState<TopicOption[]>([]);
@@ -60,7 +62,7 @@ export function AssessmentQuestionBankPage() {
   const [loading, setLoading] = useState(true);
   const [isSavingTopic, setIsSavingTopic] = useState(false);
 
-  const isAcademicStaff = academicRoles.includes(localStorage.getItem('edutrack-role') || '');
+  const isAcademicStaff = academicRoles.includes(user?.role ?? '');
 
   const loadQuestions = useCallback(async () => {
     setLoading(true);
