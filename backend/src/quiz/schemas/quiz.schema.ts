@@ -285,6 +285,9 @@ export class Quiz {
   @Prop({ type: String, enum: QUIZ_STATUSES, default: 'draft' })
   status: QuizStatus;
 
+  @Prop({ default: false, index: true })
+  isArchived: boolean;
+
   @Prop({ type: String, enum: ['draft', 'pending', 'approved', 'rejected'], default: 'approved' })
   approvalStatus: 'draft' | 'pending' | 'approved' | 'rejected';
 
