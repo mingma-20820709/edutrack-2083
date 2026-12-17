@@ -1,4 +1,4 @@
-import { Injectable, ForbiddenException, NotFoundException } from '@nestjs/common';
+import { Injectable, BadRequestException, ForbiddenException, NotFoundException } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model, Types } from 'mongoose';
 import { Student, StudentStatus } from '../students/schemas/student.schema.js';
@@ -185,7 +185,7 @@ export class DashboardService {
     }
     const dateKey = dateInput ?? new Date().toISOString().slice(0, 10);
     if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(dateKey) || Number.isNaN(Date.parse(dateKey + 'T00:00:00.000Z'))) {
-      throw new NotFoundException('Date must use YYYY-MM-DD format');
+      throw new BadRequestException('Date must use YYYY-MM-DD format');
     }
     const dayDate = new Date(dateKey + 'T00:00:00.000Z');
     const dayOfWeek = (['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'] as const)[dayDate.getUTCDay()] as TimetableDay;
