@@ -1593,7 +1593,7 @@ export class QuizzesService {
           order: index + 1,
           marks: config.marks ?? question.marks ?? 1,
           negativeMarks: config.negativeMarks ?? question.negativeMarks ?? 0,
-          timeLimitSeconds: config.timeLimitSeconds,
+          timeLimitSeconds: config.timeLimitSeconds ?? question.timeLimitSeconds,
           text: question.text,
           textNepali: question.textNepali,
           type: question.type as QuestionType,
