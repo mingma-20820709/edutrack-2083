@@ -4,6 +4,7 @@ import {
   Select, SimpleGrid, Stack, Table, Text, TextInput, Textarea, Title,
 } from '@mantine/core';
 import { notifications } from '@mantine/notifications';
+import { useNavigate } from 'react-router-dom';
 import { IconClipboardList, IconPlus, IconRefresh } from '@tabler/icons-react';
 import api from '../lib/api';
 import type { PaginatedResponse, SchoolClass } from '../types';
@@ -30,6 +31,7 @@ interface AssignmentSummary {
 }
 
 export function AssignmentsPage() {
+  const navigate = useNavigate();
   const [classes, setClasses] = useState<SchoolClass[]>([]);
   const [academicYears, setAcademicYears] = useState<AcademicYearOption[]>([]);
   const [subjects, setSubjects] = useState<SubjectOption[]>([]);
@@ -243,7 +245,8 @@ export function AssignmentsPage() {
                     <Table.Td>{item.dueAt ? new Date(item.dueAt).toLocaleDateString() : item.sessionDate ? new Date(item.sessionDate).toLocaleDateString() : '—'}</Table.Td>
                     <Table.Td><Group gap="xs">
                       {item.status === 'draft' && <Button size="xs" loading={publishingId === item._id} onClick={() => void publishAssignment(item)}>Publish</Button>}
-                      {item.status !== 'draft' && <Button size="xs" variant="light" onClick={() => void loadSummary(item)}>Summary</Button>}
+                      {item.status !== 'draft' && <Button size="xs" variant="light" onClick={() => navigate('/assignments/' + item._id + '/submissions')}>Submissions</Button>}
+                      {item.status !== 'draft' && <Button size="xs" variant="subtle" onClick={() => void loadSummary(item)}>Summary</Button>
                     </Group></Table.Td>
                   </Table.Tr>
                 );
