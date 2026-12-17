@@ -76,7 +76,7 @@ export class ReportsService {
     if (filterSubject) assignmentFilter.subjectId = filterSubject;
 
     const [assignments, basicSkills, handwriting, weaknesses, attendanceRecords, discipline] = await Promise.all([
-      this.assignmentModel.find(assignmentFilter).select('kind title subjectId topicId assignedAt sessionDate dueAt totalMarks').populate('subjectId', 'name code').populate('topicId', 'name title').sort({ assignedAt: 1 }).lean(),
+      this.assignmentModel.find(assignmentFilter as never).select('kind title subjectId topicId assignedAt sessionDate dueAt totalMarks').populate('subjectId', 'name code').populate('topicId', 'name title').sort({ assignedAt: 1 }).lean(),
       this.basicSkillModel.find({ studentId: studentObjectId, classId, observedAt: dateRange, ...(filterSubject ? { subjectId: filterSubject } : {}) }).populate('subjectId', 'name code').sort({ observedAt: 1 }).lean(),
       this.handwritingModel.find({ studentId: studentObjectId, classId, assessedAt: dateRange }).sort({ assessedAt: 1 }).lean(),
       this.weaknessModel.find({ studentId: studentObjectId, classId, lastObservedAt: dateRange, ...(filterSubject ? { subjectId: filterSubject } : {}) }).populate('subjectId', 'name code').sort({ lastObservedAt: 1 }).lean(),
@@ -194,7 +194,7 @@ export class ReportsService {
         class: { _id: schoolClass._id, className: schoolClass.className, section: schoolClass.section, academicYear: schoolClass.academicYear },
       },
       period: { from: query.from, to: query.to, days: dayCount },
-      scope: { subjectId: filterSubject ?? null, attendanceIncluded: access.canViewAttendance },
+      scope: { subjectId: requestedSubjectId ?? null, subjectIds: access.subjectIds ?? null, attendanceIncluded: access.canViewAttendance },
       summary: {
         classwork: summarizeWork(work.filter((item) => item.kind === AssignmentKind.CLASSWORK)),
         homework: summarizeWork(work.filter((item) => item.kind === AssignmentKind.HOMEWORK)),
