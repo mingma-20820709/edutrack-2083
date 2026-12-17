@@ -119,8 +119,15 @@ export class DashboardService {
         summary: { classes: 0, subjects: 0, publishedAssignments: 0, submittedResponses: 0, awaitingEvaluation: 0, activeWeaknessRecords: 0, studentsNeedingSupport: 0 },
       };
     }
-    const pairs = assignments.map((item) => ({ classId: item.classId, subjectId: item.subjectId }));
-    const pairFilter = { $or: pairs.map((item) => ({ classId: item.classId, subjectId: item.subjectId })) };
+    const pairs = assignments.map((item) => {
+      const classRef = item.classId as unknown as Types.ObjectId | { _id: Types.ObjectId };
+      const subjectRef = item.subjectId as unknown as Types.ObjectId | { _id: Types.ObjectId };
+      return {
+        classId: classRef instanceof Types.ObjectId ? classRef : classRef._id,
+        subjectId: subjectRef instanceof Types.ObjectId ? subjectRef : subjectRef._id,
+      };
+    });
+    const pairFilter = { $or: pairs };
     const { fromDate, toDate } = this.lastThirtyDays();
     const published = await this.assignmentModel.find({
       ...pairFilter,
@@ -138,8 +145,8 @@ export class DashboardService {
       this.weaknessModel.countDocuments({ ...pairFilter, status: WeaknessStatus.ACTIVE } as never),
       this.weaknessModel.distinct('studentId', { ...pairFilter, status: WeaknessStatus.ACTIVE } as never),
     ]);
-    const classIds = [...new Map(assignments.map((item) => [item.classId.toString(), item.classId])).values()];
-    const subjectIds = [...new Map(assignments.map((item) => [item.subjectId.toString(), item.subjectId])).values()];
+    const classIds = [...new Map(pairs.map((item) => [item.classId.toString(), item.classId])).values()];
+    const subjectIds = [...new Map(pairs.map((item) => [item.subjectId.toString(), item.subjectId])).values()];
     return {
       generatedAt: new Date().toISOString(),
       teacher,
