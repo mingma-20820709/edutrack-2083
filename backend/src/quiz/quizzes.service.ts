@@ -1608,7 +1608,7 @@ export class QuizzesService {
           mediaUrl: question.mediaUrl,
           mediaType: question.mediaType,
           subject: question.subject,
-          difficulty: question.difficulty as never,
+          difficulty: question.difficulty,
         };
       });
     }
@@ -1664,7 +1664,7 @@ export class QuizzesService {
       mediaUrl: question.mediaUrl,
       mediaType: question.mediaType,
       subject: question.subject,
-      difficulty: question.difficulty as never,
+      difficulty: question.difficulty,
     }));
   }
 
