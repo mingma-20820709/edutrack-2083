@@ -59,13 +59,18 @@ export class QuizzesService {
       ? await this.academicManagement.findTeacherQuestionScope(userId)
       : undefined;
     if (dto.programmeType === 'subject_classroom') {
-      if (role !== UserRole.TEACHER) {
-        throw new ForbiddenException('Only teachers can create subject-period or GK Growth quizzes');
+      if (role === UserRole.TEACHER) {
+        if (dto.adminException) {
+          throw new ForbiddenException('Teachers cannot grant themselves an administrative exception');
+        }
+        await this.assertTeacherTimetableAccess(userId, role, dto.timetableSlot, dto.classId, dto.subjectId);
+      } else if (isAcademicStaff && dto.adminException === true) {
+        if (!(dto.classId || dto.timetableSlot?.classId)) {
+          throw new BadRequestException('Select a class for an administrative subject/class exception');
+        }
+      } else {
+        throw new ForbiddenException('Only teachers with an assigned period or academic staff with an explicit exception can create subject-period quizzes');
       }
-      if (dto.adminException) {
-        throw new ForbiddenException('Subject-period quizzes must use the teacher’s assigned timetable period');
-      }
-      await this.assertTeacherTimetableAccess(userId, role, dto.timetableSlot, dto.classId, dto.subjectId);
     } else if (role === UserRole.TEACHER) {
       throw new ForbiddenException('Teachers can create quizzes only from their assigned subject periods');
     }
