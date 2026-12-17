@@ -771,7 +771,7 @@ export function QuizzesPage() {
         centered
       >
         <Stack gap="md">
-          <Text size="sm" c="dimmed">{questionQuiz?.title} · select questions from {(questionQuiz as (Quiz & { questionSource?: string }) | null)?.questionSource === 'independent_gk' ? 'Independent GK Bank' : 'Academic / existing Question Bank'}</Text>
+          <Text size="sm" c="dimmed">{questionQuiz?.title} · select questions from {(questionQuiz as (Quiz & { questionSource?: string }) | null)?.questionSource === 'independent_gk' ? 'Global Independent GK Bank' : (questionQuiz as (Quiz & { questionSource?: string }) | null)?.questionSource === 'shared_academic' ? 'Shared Academic Library' : 'School Academic Question Bank'}</Text>
           <Stack gap="xs" mah={360} style={{ overflowY: 'auto' }}>
             {(questionQuiz as (Quiz & { questionSource?: string }) | null)?.questionSource === 'independent_gk'
               ? gkQuestions.map((question) => (
@@ -787,6 +787,35 @@ export function QuizzesPage() {
                   label={<Group gap="xs"><Text size="xs" fw={500}>{question.text}</Text>{question.textNepali && <Text size="xs" c="dimmed">{question.textNepali}</Text>}<Badge size="xs" variant="light">{question.difficulty}</Badge><Badge size="xs" color="teal">Approved</Badge></Group>}
                 />
               ))
+              : (questionQuiz as (Quiz & { questionSource?: string }) | null)?.questionSource === 'shared_academic'
+                ? sharedQuestions
+                .filter((question) => {
+                  const linkedEventId = typeof questionQuiz?.eventId === 'string'
+                    ? questionQuiz.eventId
+                    : questionQuiz?.eventId?._id;
+                  const linkedRoundIndex = (questionQuiz as (Quiz & { roundIndex?: number }) | null)?.roundIndex ?? 0;
+                  const linkedRound = events.find((item) => item._id === linkedEventId)?.rounds?.[linkedRoundIndex];
+                  const categories = linkedRound?.questionCategories?.length
+                    ? linkedRound.questionCategories
+                    : events.find((item) => item._id === linkedEventId)?.competitionCategories ?? [];
+                  const topics = linkedRound?.questionTopics ?? [];
+                  if (categories.length && question.category && !categories.includes(question.category)) return false;
+                  if (topics.length && !topics.includes(question.topic || '')) return false;
+                  return true;
+                })
+                .map((question) => (
+                  <Checkbox
+                    key={question._id}
+                    checked={questionSelectionIds.includes(question._id)}
+                    onChange={(event) => {
+                      const checked = event.currentTarget.checked;
+                      setQuestionSelectionIds((previous) => checked
+                        ? [...previous, question._id]
+                        : previous.filter((id) => id !== question._id));
+                    }}
+                    label={<Group gap="xs"><Text size="xs" fw={500}>{question.text}</Text>{question.textNepali && <Text size="xs" c="dimmed">{question.textNepali}</Text>}<Badge size="xs" variant="light">{question.subject}</Badge><Badge size="xs" color="teal">Shared · Approved</Badge></Group>}
+                  />
+                ))
               : bankQuestions
               .filter((question) => {
                 if (questionQuiz?.purpose === 'gk_growth' && !question.isApproved) return false;
