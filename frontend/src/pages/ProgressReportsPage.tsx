@@ -1,0 +1,224 @@
+import { useCallback, useEffect, useState } from 'react';
+import {
+  Alert, Badge, Button, Card, Group, Progress, Select, SimpleGrid,
+  Table, Text, TextInput, Title,
+} from '@mantine/core';
+import { notifications } from '@mantine/notifications';
+import api from '../lib/api';
+import type { PaginatedResponse, SchoolClass } from '../types';
+
+interface SubjectOption { _id: string; name: string; code: string }
+interface WorkMetrics {
+  assigned: number; submitted: number; evaluated: number; awaitingEvaluation: number;
+  missing: number; pending: number; late: number; marksAwarded: number;
+  availableMarks: number; averagePercentage: number | null;
+}
+interface ClassProgressReport {
+  class: { id: string; className: string; section: string; academicYear: string };
+  period: { from: string; to: string; days: number };
+  pagination: { page: number; limit: number; total: number; pages: number };
+  summary: {
+    classwork: WorkMetrics; homework: WorkMetrics; assigned: number; submitted: number;
+    evaluated: number; awaitingEvaluation: number; missing: number; pending: number;
+    late: number; marksAwarded: number; availableMarks: number; averagePercentage: number | null;
+    studentCount: number; studentsWithEvaluatedWork: number;
+  };
+  students: Array<{
+    student: { id: string; admissionNumber: string; name: string; rollNumber?: number };
+    summary: { overall: WorkMetrics };
+  }>;
+}
+interface StudentProgressReport {
+  student: { id: string; admissionNumber: string; name: string; class: { className: string; section: string; academicYear: string } };
+  period: { from: string; to: string; days: number };
+  summary: {
+    overall: WorkMetrics;
+    classwork: WorkMetrics;
+    homework: WorkMetrics;
+    bySubject: Array<{ subject: { name: string; code: string }; assigned: number; evaluated: number; averagePercentage: number | null }>;
+    byTopic: Array<{ topic: { title: string }; assigned: number; evaluated: number; averagePercentage: number | null }>;
+    attendance: { markedDays: number; present: number; late: number; absent: number; leave: number } | null;
+    handwriting: { assessments: number; averageLevel: number | null };
+    basicSkills: { observations: number; trends: Array<{ skillKey: string; skillName: string; change: number; observations: Array<{ level: number; observedAt: string; evidence?: string; nextStep?: string }> }> };
+    weaknesses: { observed: number; active: number; improving: number; resolved: number };
+    discipline: { total: number; positive: number; concerns: number; followUpRequired: number; resolved: number };
+  };
+  work: Array<{
+    assignmentId: string; title: string; kind: string; status: string; dueAt?: string;
+    evaluation: { marksAwarded: number; totalMarks: number; percentage: number; feedback?: string; nextSteps?: string } | null;
+  }>;
+  weaknesses: Array<{ tag: string; displayTag?: string; occurrenceCount: number; status: string }>;
+}
+const pct = (value: number | null) => value === null ? '—' : value.toFixed(1) + '%';
+
+export function ProgressReportsPage() {
+  const today = new Date().toISOString().slice(0, 10);
+  const monthAgo = new Date(Date.now() - 29 * 86_400_000).toISOString().slice(0, 10);
+  const [classes, setClasses] = useState<SchoolClass[]>([]);
+  const [subjects, setSubjects] = useState<SubjectOption[]>([]);
+  const [classId, setClassId] = useState<string | null>(null);
+  const [subjectId, setSubjectId] = useState<string | null>(null);
+  const [from, setFrom] = useState(monthAgo);
+  const [to, setTo] = useState(today);
+  const [classReport, setClassReport] = useState<ClassProgressReport | null>(null);
+  const [studentReport, setStudentReport] = useState<StudentProgressReport | null>(null);
+  const [loadingClass, setLoadingClass] = useState(false);
+  const [loadingStudent, setLoadingStudent] = useState(false);
+
+  useEffect(() => {
+    api.get<PaginatedResponse<SchoolClass>>('/classes', { params: { page: 1, limit: 100, isActive: true } })
+      .then(({ data }) => setClasses(data.data))
+      .catch(() => notifications.show({ title: 'Classes unavailable', message: 'Could not load classes.', color: 'red' }));
+  }, []);
+
+  useEffect(() => {
+    if (!classId) { setSubjects([]); setSubjectId(null); return; }
+    setSubjectId(null);
+    api.get<SubjectOption[]>('/academic-management/subjects', { params: { classId } })
+      .then(({ data }) => setSubjects(data))
+      .catch(() => setSubjects([]));
+  }, [classId]);
+
+  const loadClassReport = useCallback(async (page = 1) => {
+    if (!classId) return;
+    setLoadingClass(true);
+    setStudentReport(null);
+    try {
+      const { data } = await api.get<ClassProgressReport>('/reports/classes/' + classId + '/progress', {
+        params: { from, to, page, limit: 20, subjectId: subjectId || undefined },
+      });
+      setClassReport(data);
+    } catch (error: unknown) {
+      const response = error as { response?: { data?: { message?: string } } };
+      notifications.show({ title: 'Class report unavailable', message: response.response?.data?.message || 'Could not generate the class report.', color: 'red' });
+    } finally { setLoadingClass(false); }
+  }, [classId, from, to, subjectId]);
+
+  const loadStudentReport = async (id: string) => {
+    setLoadingStudent(true);
+    try {
+      const { data } = await api.get<StudentProgressReport>('/reports/students/' + id + '/progress', {
+        params: { from, to, subjectId: subjectId || undefined },
+      });
+      setStudentReport(data);
+    } catch (error: unknown) {
+      const response = error as { response?: { data?: { message?: string } } };
+      notifications.show({ title: 'Student report unavailable', message: response.response?.data?.message || 'Could not generate the student report.', color: 'red' });
+    } finally { setLoadingStudent(false); }
+  };
+
+  const classOptions = classes.map((item) => ({ value: item._id, label: item.className + ' · ' + item.section }));
+  const subjectOptions = subjects.map((item) => ({ value: item._id, label: item.name + ' (' + item.code + ')' }));
+
+  return (
+    <div className="page">
+      <div className="page-heading">
+        <div><Text c="dimmed" size="sm">Analytics & reporting</Text><Title order={2}>Student progress reports</Title></div>
+      </div>
+      <Card withBorder radius="lg" mb="lg">
+        <Group grow align="end">
+          <Select label="Class & section" data={classOptions} value={classId} onChange={setClassId} searchable placeholder="Select class" />
+          <Select label="Subject filter (optional)" data={subjectOptions} value={subjectId} onChange={setSubjectId} searchable clearable disabled={!classId} />
+          <TextInput type="date" label="From" value={from} onChange={(event) => setFrom(event.currentTarget.value)} />
+          <TextInput type="date" label="To" value={to} onChange={(event) => setTo(event.currentTarget.value)} />
+          <Button loading={loadingClass} disabled={!classId || !from || !to} onClick={() => void loadClassReport(1)}>Generate report</Button>
+        </Group>
+      </Card>
+
+      {classReport && (
+        <>
+          <Group justify="space-between" mb="md">
+            <div><Title order={3}>{classReport.class.className} · {classReport.class.section}</Title><Text size="sm" c="dimmed">{classReport.period.from} to {classReport.period.to} · {classReport.summary.studentCount} students</Text></div>
+            <Badge variant="light">{classReport.summary.studentsWithEvaluatedWork} with evaluated work</Badge>
+          </Group>
+          <SimpleGrid cols={{ base: 2, sm: 3, lg: 5 }} mb="lg">
+            <Card withBorder radius="md"><Text size="xs" c="dimmed">Assigned</Text><Title order={3}>{classReport.summary.assigned}</Title></Card>
+            <Card withBorder radius="md"><Text size="xs" c="dimmed">Submitted</Text><Title order={3}>{classReport.summary.submitted}</Title></Card>
+            <Card withBorder radius="md"><Text size="xs" c="dimmed">Awaiting evaluation</Text><Title order={3}>{classReport.summary.awaitingEvaluation}</Title></Card>
+            <Card withBorder radius="md"><Text size="xs" c="dimmed">Missing</Text><Title order={3}>{classReport.summary.missing}</Title></Card>
+            <Card withBorder radius="md"><Text size="xs" c="dimmed">Evaluated average</Text><Title order={3}>{pct(classReport.summary.averagePercentage)}</Title></Card>
+          </SimpleGrid>
+          <Card withBorder radius="lg" mb="lg">
+            <Title order={4} mb="md">Class performance by work type</Title>
+            <SimpleGrid cols={{ base: 1, md: 2 }}>
+              {(['classwork', 'homework'] as const).map((kind) => (
+                <div key={kind}>
+                  <Group justify="space-between"><Text fw={600} tt="capitalize">{kind}</Text><Text fw={700}>{pct(classReport.summary[kind].averagePercentage)}</Text></Group>
+                  <Progress value={classReport.summary[kind].averagePercentage ?? 0} mt="xs" />
+                  <Text size="xs" c="dimmed" mt="xs">{classReport.summary[kind].evaluated} evaluated / {classReport.summary[kind].assigned} assigned · {classReport.summary[kind].missing} missing</Text>
+                </div>
+              ))}
+            </SimpleGrid>
+          </Card>
+          <Card withBorder radius="lg" mb="lg">
+            <Group justify="space-between" mb="md"><Title order={4}>Student results</Title><Text size="xs" c="dimmed">Select a student to view the full report</Text></Group>
+            <Table.ScrollContainer minWidth={680}>
+              <Table striped highlightOnHover>
+                <Table.Thead><Table.Tr><Table.Th>Student</Table.Th><Table.Th>Assigned</Table.Th><Table.Th>Evaluated</Table.Th><Table.Th>Awaiting</Table.Th><Table.Th>Missing</Table.Th><Table.Th>Average</Table.Th><Table.Th /></Table.Tr></Table.Thead>
+                <Table.Tbody>
+                  {classReport.students.map((item) => (
+                    <Table.Tr key={item.student.id}>
+                      <Table.Td><Text fw={600} size="sm">{item.student.name}</Text><Text size="xs" c="dimmed">{item.student.admissionNumber}</Text></Table.Td>
+                      <Table.Td>{item.summary.overall.assigned}</Table.Td><Table.Td>{item.summary.overall.evaluated}</Table.Td>
+                      <Table.Td>{item.summary.overall.awaitingEvaluation}</Table.Td><Table.Td>{item.summary.overall.missing}</Table.Td>
+                      <Table.Td>{pct(item.summary.overall.averagePercentage)}</Table.Td>
+                      <Table.Td><Button size="xs" variant="light" loading={loadingStudent} onClick={() => void loadStudentReport(item.student.id)}>View</Button></Table.Td>
+                    </Table.Tr>
+                  ))}
+                </Table.Tbody>
+              </Table>
+            </Table.ScrollContainer>
+            <Group justify="space-between" mt="md">
+              <Text size="xs" c="dimmed">Page {classReport.pagination.page} of {Math.max(classReport.pagination.pages, 1)} · {classReport.pagination.total} students</Text>
+              <Group gap="xs">
+                <Button size="xs" variant="default" disabled={classReport.pagination.page <= 1 || loadingClass} onClick={() => void loadClassReport(classReport.pagination.page - 1)}>Previous</Button>
+                <Button size="xs" variant="default" disabled={classReport.pagination.page >= classReport.pagination.pages || loadingClass} onClick={() => void loadClassReport(classReport.pagination.page + 1)}>Next</Button>
+              </Group>
+            </Group>
+          </Card>
+        </>
+      )}
+
+      {studentReport && (
+        <Card withBorder radius="lg">
+          <Group justify="space-between" mb="md">
+            <div><Title order={3}>{studentReport.student.name}</Title><Text size="sm" c="dimmed">Admission {studentReport.student.admissionNumber} · {studentReport.student.class.className} {studentReport.student.class.section}</Text></div>
+            <Button variant="subtle" size="xs" onClick={() => setStudentReport(null)}>Close report</Button>
+          </Group>
+          <SimpleGrid cols={{ base: 2, sm: 3, lg: 5 }}>
+            <Card withBorder radius="md"><Text size="xs" c="dimmed">Overall average</Text><Title order={3}>{pct(studentReport.summary.overall.averagePercentage)}</Title></Card>
+            <Card withBorder radius="md"><Text size="xs" c="dimmed">Evaluated</Text><Title order={3}>{studentReport.summary.overall.evaluated}</Title></Card>
+            <Card withBorder radius="md"><Text size="xs" c="dimmed">Awaiting check</Text><Title order={3}>{studentReport.summary.overall.awaitingEvaluation}</Title></Card>
+            <Card withBorder radius="md"><Text size="xs" c="dimmed">Missing</Text><Title order={3}>{studentReport.summary.overall.missing}</Title></Card>
+            <Card withBorder radius="md"><Text size="xs" c="dimmed">Late</Text><Title order={3}>{studentReport.summary.overall.late}</Title></Card>
+          </SimpleGrid>
+          <Title order={4} mt="lg" mb="sm">Subject performance</Title>
+          <Table.ScrollContainer minWidth={560}>
+            <Table striped><Table.Thead><Table.Tr><Table.Th>Subject</Table.Th><Table.Th>Assigned</Table.Th><Table.Th>Evaluated</Table.Th><Table.Th>Average</Table.Th></Table.Tr></Table.Thead>
+              <Table.Tbody>{studentReport.summary.bySubject.map((item, index) => <Table.Tr key={index}><Table.Td>{item.subject?.name || item.subject?.code || 'Subject'}</Table.Td><Table.Td>{item.assigned}</Table.Td><Table.Td>{item.evaluated}</Table.Td><Table.Td>{pct(item.averagePercentage)}</Table.Td></Table.Tr>)}</Table.Tbody>
+            </Table>
+          </Table.ScrollContainer>
+          <Title order={4} mt="lg" mb="sm">Recent work</Title>
+          <Table.ScrollContainer minWidth={620}>
+            <Table striped><Table.Thead><Table.Tr><Table.Th>Activity</Table.Th><Table.Th>Type</Table.Th><Table.Th>Status</Table.Th><Table.Th>Marks</Table.Th><Table.Th>Feedback</Table.Th></Table.Tr></Table.Thead>
+              <Table.Tbody>{studentReport.work.map((item) => <Table.Tr key={item.assignmentId}><Table.Td>{item.title}</Table.Td><Table.Td>{item.kind}</Table.Td><Table.Td><Badge color={item.status === 'evaluated' ? 'green' : item.status === 'missing' ? 'red' : 'blue'}>{item.status.replaceAll('_', ' ')}</Badge></Table.Td><Table.Td>{item.evaluation ? item.evaluation.marksAwarded + ' / ' + item.evaluation.totalMarks : '—'}</Table.Td><Table.Td>{item.evaluation?.feedback || '—'}</Table.Td></Table.Tr>)}</Table.Tbody>
+            </Table>
+          </Table.ScrollContainer>
+          <SimpleGrid cols={{ base: 2, sm: 4 }} mt="lg">
+            <Card withBorder radius="md"><Text size="xs" c="dimmed">Active weaknesses</Text><Title order={3}>{studentReport.summary.weaknesses.active}</Title></Card>
+            <Card withBorder radius="md"><Text size="xs" c="dimmed">Handwriting average</Text><Title order={3}>{studentReport.summary.handwriting.averageLevel ?? '—'}</Title></Card>
+            <Card withBorder radius="md"><Text size="xs" c="dimmed">Skill observations</Text><Title order={3}>{studentReport.summary.basicSkills.observations}</Title></Card>
+            <Card withBorder radius="md"><Text size="xs" c="dimmed">Discipline concerns</Text><Title order={3}>{studentReport.summary.discipline.concerns}</Title></Card>
+          </SimpleGrid>
+          {studentReport.summary.attendance && (
+            <Text size="sm" c="dimmed" mt="lg">Attendance: {studentReport.summary.attendance.present} present · {studentReport.summary.attendance.absent} absent · {studentReport.summary.attendance.late} late · {studentReport.summary.attendance.leave} leave</Text>
+          )}
+          <Title order={4} mt="lg" mb="sm">Learning areas to practise</Title>
+          {studentReport.weaknesses.map((item) => <Badge key={item.tag} mr="xs" mb="xs" color="orange" variant="light">{item.displayTag || item.tag} · {item.occurrenceCount}</Badge>)}
+          {!studentReport.weaknesses.length && <Text size="sm" c="dimmed">No learning weaknesses recorded in this period.</Text>}
+        </Card>
+      )}
+      {loadingStudent && <Alert color="blue" mt="md">Generating student report…</Alert>}
+    </div>
+  );
+}
