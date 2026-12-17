@@ -28,6 +28,8 @@ import { UpdateAssignmentDto } from './dto/update-assignment.dto.js';
 import { QueryAssignmentsDto } from './dto/query-assignments.dto.js';
 import { NotificationsService } from '../notifications/notifications.service.js';
 import { NotificationCategory } from '../notifications/schemas/notification.schema.js';
+import { AcademicPeriod, AcademicSessionType } from '../academic-management/schemas/period.schema.js';
+import { Timetable, TimetableStatus, TimetableDay } from '../academic-management/schemas/timetable.schema.js';
 
 export interface AssignmentActor {
   userId: string;
@@ -57,6 +59,10 @@ export class AssignmentsService {
     private readonly teacherAssignmentModel: Model<TeacherAssignment>,
     @InjectModel(CurriculumQuestion.name)
     private readonly questionModel: Model<CurriculumQuestion>,
+    @InjectModel(AcademicPeriod.name)
+    private readonly periodModel: Model<AcademicPeriod>,
+    @InjectModel(Timetable.name)
+    private readonly timetableModel: Model<Timetable>,
     private readonly notificationsService: NotificationsService,
   ) {}
 
@@ -72,6 +78,9 @@ export class AssignmentsService {
     this.assertObjectId(dto.classId);
     this.assertObjectId(dto.subjectId);
     this.assertObjectId(dto.academicYearId);
+    this.assertObjectId(dto.periodId);
+    if (!Object.values(AcademicSessionType).includes(dto.sessionType as AcademicSessionType)) throw new BadRequestException('Invalid timetable session type');
+    if (!Object.values(TimetableDay).includes(dto.dayOfWeek as TimetableDay)) throw new BadRequestException('Invalid timetable day');
     if (dto.topicId) this.assertObjectId(dto.topicId);
 
     const [schoolClass, subject, academicYear] = await Promise.all([
@@ -101,6 +110,32 @@ export class AssignmentsService {
     }
 
     await this.assertTeacherAssignment(actor, dto.classId, dto.subjectId, dto.academicYearId);
+    const period = await this.periodModel.findOne({
+      _id: new Types.ObjectId(dto.periodId),
+      academicYearId: new Types.ObjectId(dto.academicYearId),
+      sessionType: dto.sessionType,
+      isActive: true,
+    }).select('_id periodNumber').lean();
+    if (!period) throw new BadRequestException('Select an active period in the selected academic year and session');
+    const timetable = await this.timetableModel.findOne({
+      classId: new Types.ObjectId(dto.classId),
+      academicYearId: new Types.ObjectId(dto.academicYearId),
+      sessionType: dto.sessionType,
+      status: TimetableStatus.PUBLISHED,
+    }).select('entries').lean();
+    if (!timetable) throw new BadRequestException('The selected class has no published timetable for this session');
+    const timetableEntry = timetable.entries.find((entry) =>
+      entry.dayOfWeek === dto.dayOfWeek &&
+      entry.periodId.toString() === dto.periodId &&
+      entry.subjectId.toString() === dto.subjectId,
+    );
+    if (!timetableEntry) throw new BadRequestException('The selected subject is not scheduled for this class, day and period');
+    if (actor.role === UserRole.TEACHER) {
+      const teacher = await this.findTeacher(actor.userId);
+      if (timetableEntry.teacherId.toString() !== teacher._id.toString()) {
+        throw new ForbiddenException('Only the teacher assigned to this timetable period can give its classwork or homework');
+      }
+    }
 
     const assignedAt = dto.assignedAt ? new Date(dto.assignedAt) : new Date();
     const sessionDate = kind === AssignmentKind.CLASSWORK && dto.sessionDate
@@ -197,6 +232,9 @@ export class AssignmentsService {
       classId: new Types.ObjectId(dto.classId),
       subjectId: new Types.ObjectId(dto.subjectId),
       topicId: dto.topicId ? new Types.ObjectId(dto.topicId) : undefined,
+      periodId: new Types.ObjectId(dto.periodId),
+      sessionType: dto.sessionType as AcademicSessionType,
+      dayOfWeek: dto.dayOfWeek as TimetableDay,
       academicYearId: new Types.ObjectId(dto.academicYearId),
       studentIds: selectedIds.map((id) => new Types.ObjectId(id)),
       questions: snapshots,
@@ -217,6 +255,8 @@ export class AssignmentsService {
     if (query.classId) filter.classId = new Types.ObjectId(query.classId);
     if (query.subjectId) filter.subjectId = new Types.ObjectId(query.subjectId);
     if (query.academicYearId) filter.academicYearId = new Types.ObjectId(query.academicYearId);
+    if (query.periodId) filter.periodId = new Types.ObjectId(query.periodId);
+    if (query.dayOfWeek) filter.dayOfWeek = query.dayOfWeek;
     if (query.kind) filter.kind = query.kind;
     if (query.status) filter.status = query.status;
 
@@ -285,6 +325,7 @@ export class AssignmentsService {
       .populate('classId', 'className section academicYear')
       .populate('subjectId', 'code name')
       .populate('academicYearId', 'name')
+      .populate('periodId', 'periodNumber startTime endTime')
       .lean();
     return populated;
   }
