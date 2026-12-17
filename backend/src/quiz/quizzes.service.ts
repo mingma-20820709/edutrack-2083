@@ -1662,6 +1662,7 @@ export class QuizzesService {
       correctAnswer: question.correctAnswer,
       correctAnswerNepali: question.correctAnswerNepali,
       explanation: question.explanation,
+      explanationNepali: question.explanationNepali,
       mediaUrl: question.mediaUrl,
       mediaType: question.mediaType,
       subject: question.subject,
