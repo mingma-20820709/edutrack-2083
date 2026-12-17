@@ -19,7 +19,7 @@ interface DailyAssignment {
   sessionDate?: string;
   totalMarks: number;
   questions: Array<{ questionId: string }>;
-  createdBy?: { displayName?: string; username?: string };
+  createdBy?: { _id?: string; displayName?: string; username?: string };
 }
 interface PeriodEntry {
   dayOfWeek: string;
@@ -146,7 +146,12 @@ export function DailyTeachingOverviewPage() {
                                     <Text size="xs" c="dimmed">{assignment.questions.length} questions · {assignment.totalMarks} marks</Text>
                                   </div>
                                 </Group>
-                                <Badge color={assignment.kind === 'homework' ? 'violet' : 'blue'}>{assignment.kind}</Badge>
+                                <Group gap="xs">
+                                  <Badge color={assignment.kind === 'homework' ? 'violet' : 'blue'}>{assignment.kind}</Badge>
+                                  {(['admin', 'academic_coordinator', 'academic_head', 'principal', 'exam_coordinator'].includes(user?.role || '') || (user?.role === 'teacher' && assignment.createdBy?._id === user?._id)) && (
+                                    <Button size="xs" variant="subtle" onClick={() => navigate('/assignments/' + assignment._id + '/submissions')}>Submissions</Button>
+                                  )}
+                                </Group>
                               </Group>
                             ))}
                           </Stack>
