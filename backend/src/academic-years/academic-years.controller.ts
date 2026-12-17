@@ -46,13 +46,14 @@ export class AcademicYearsController {
   }
 
   @Get()
-  @Roles(...ACADEMIC_STAFF_ROLES, UserRole.MANAGER)
+  @Roles(...ACADEMIC_STAFF_ROLES, UserRole.MANAGER, UserRole.TEACHER)
   @ApiOperation({ summary: 'Get academic years with filters and pagination' })
   findAll(@Query() query: QueryAcademicYearsDto) {
     return this.academicYearsService.findAll(query);
   }
 
   @Get('current')
+  @Roles(...ACADEMIC_STAFF_ROLES, UserRole.MANAGER, UserRole.TEACHER)
   @ApiOperation({ summary: 'Get the current academic year' })
   findCurrent() {
     return this.academicYearsService.findCurrent();
