@@ -7,6 +7,7 @@ import { ChangePasswordPage } from './pages/ChangePasswordPage';
 import { UserProfilePage } from './pages/UserProfilePage';
 import { DashboardPage } from './pages/DashboardPage';
 import { AssignmentsPage } from './pages/AssignmentsPage';
+import { StudentWorkPage } from './pages/StudentWorkPage';
 import { EventsPage } from './pages/EventsPage';
 import { ForgotPasswordPage } from './pages/ForgotPasswordPage';
 import { LoginPage } from './pages/LoginPage';
@@ -129,6 +130,9 @@ function AppRoutes() {
           </Route>
           <Route element={<ProtectedRoute roles={['admin', 'academic_coordinator', 'academic_head', 'principal', 'exam_coordinator', 'manager']} />}>
             <Route path="/period-settings" element={<PeriodSettingsPage />} />
+          </Route>
+          <Route element={<ProtectedRoute roles={['student']} />}>
+            <Route path="/my-work" element={<StudentWorkPage />} />
           </Route>
           <Route element={<ProtectedRoute roles={['student', 'parent']} />}>
             <Route path="/portal" element={<PortalHomePage />} />
