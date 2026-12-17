@@ -32,8 +32,8 @@ describe('NotificationsService', () => {
       select: vi.fn().mockReturnThis(),
       lean: vi.fn().mockResolvedValue(value),
     });
-    studentModel.find.mockReturnValue(query([{ userId: studentUserId }]));
-    parentStudentModel.find.mockReturnValue(query([{ parentUserId }]));
+    studentModel.find.mockReturnValue(query([{ _id: studentId, userId: studentUserId }]));
+    parentStudentModel.find.mockReturnValue(query([{ parentUserId, studentId }]));
     userModel.find.mockReturnValue(query([{ _id: studentUserId }, { _id: parentUserId }]));
     notificationModel.insertMany.mockResolvedValue([{}, {}]);
 
@@ -52,6 +52,10 @@ describe('NotificationsService', () => {
       canViewResults: true,
     });
     expect(notificationModel.insertMany).toHaveBeenCalledOnce();
+    expect(notificationModel.insertMany.mock.calls[0][0]).toEqual(expect.arrayContaining([
+      expect.objectContaining({ recipientUserId: studentUserId, metadata: { studentIds: [studentId.toString()] } }),
+      expect.objectContaining({ recipientUserId: parentUserId, metadata: { studentIds: [studentId.toString()] } }),
+    ]));
   });
 
   it('only marks a notification belonging to the signed-in user as read', async () => {
