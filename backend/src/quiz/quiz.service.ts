@@ -203,7 +203,10 @@ export class QuizService {
 
     const contentChanged =
       dto.text !== undefined ||
+      dto.textNepali !== undefined ||
       dto.correctAnswer !== undefined ||
+      dto.correctAnswerNepali !== undefined ||
+      dto.explanationNepali !== undefined ||
       dto.type !== undefined ||
       dto.options !== undefined ||
       dto.marks !== undefined ||
@@ -214,10 +217,13 @@ export class QuizService {
       question.revisions.push({
         version: question.version ?? 1,
         text: question.text,
+        textNepali: question.textNepali,
         type: question.type,
         options: question.options,
         correctAnswer: question.correctAnswer,
+        correctAnswerNepali: question.correctAnswerNepali,
         explanation: question.explanation,
+        explanationNepali: question.explanationNepali,
         marks: question.marks ?? 1,
         negativeMarks: question.negativeMarks ?? 0,
         editedBy: new Types.ObjectId(userId),
@@ -291,10 +297,13 @@ export class QuizService {
       submittedBy: new Types.ObjectId(userId),
       sourceVersion: question.version ?? 1,
       text: question.text,
+      textNepali: question.textNepali,
       type: question.type,
       options: question.options ?? [],
       correctAnswer: question.correctAnswer,
+      correctAnswerNepali: question.correctAnswerNepali,
       explanation: question.explanation,
+      explanationNepali: question.explanationNepali,
       category: question.category,
       subject: question.subject,
       classLevel: question.classLevel,
