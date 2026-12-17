@@ -90,17 +90,6 @@ describe('DailyRecordsService', () => {
         lastName: 'Karki',
       }]),
     });
-    studentModel.find.mockReturnValue({
-      select: vi.fn().mockReturnThis(),
-      sort: vi.fn().mockReturnThis(),
-      lean: vi.fn().mockResolvedValue([{
-        _id: new Types.ObjectId(studentId),
-        admissionNumber: 'ST-01',
-        firstName: 'Asha',
-        middleName: '',
-        lastName: 'Karki',
-      }]),
-    });
     attendanceModel.findOne.mockReturnValue({
       lean: vi.fn().mockResolvedValue(null),
     });
