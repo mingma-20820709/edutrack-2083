@@ -97,6 +97,7 @@ export class QuizService {
       const escaped = query.search.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
       filter.$or = [
         { text: { $regex: escaped, $options: 'i' } },
+        { textNepali: { $regex: escaped, $options: 'i' } },
         { topic: { $regex: escaped, $options: 'i' } },
         { subject: { $regex: escaped, $options: 'i' } },
       ];
@@ -206,6 +207,7 @@ export class QuizService {
       dto.textNepali !== undefined ||
       dto.correctAnswer !== undefined ||
       dto.correctAnswerNepali !== undefined ||
+      dto.explanation !== undefined ||
       dto.explanationNepali !== undefined ||
       dto.type !== undefined ||
       dto.options !== undefined ||
