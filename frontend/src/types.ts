@@ -199,6 +199,9 @@ export interface Question {
   isApproved: boolean;
   approvalStatus?: QuestionApprovalStatus;
   rejectionReason?: string;
+  sharingStatus?: 'pending' | 'approved' | 'rejected';
+  sharingReviewNote?: string;
+  sharingReviewedAt?: string;
   version?: number;
   revisions?: QuestionRevision[];
   approvedBy?: string | { _id: string; displayName?: string; username?: string };
