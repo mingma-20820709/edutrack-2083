@@ -530,6 +530,8 @@ export function QuizzesPage() {
   const selectedRoundTopics = selectedEventRound?.questionTopics ?? [];
   const roundUsesGkBank = selectedRoundCategories.includes('general_knowledge');
   const filteredBankQuestions = bankQuestions.filter((q) => {
+    // Academic-based GK Growth may only use approved school-bank questions.
+    if (quizPurpose === 'gk_growth' && !q.isApproved) return false;
     if (academicTopicFilters.length && !academicTopicFilters.includes(q.topic || '')) return false;
     if (selectedRoundCategories.length) {
       const matchesCategory = selectedRoundCategories.some((category) =>
@@ -772,6 +774,7 @@ export function QuizzesPage() {
               ))
               : bankQuestions
               .filter((question) => {
+                if (questionQuiz?.purpose === 'gk_growth' && !question.isApproved) return false;
                 const linkedEventId = typeof questionQuiz?.eventId === 'string'
                   ? questionQuiz.eventId
                   : questionQuiz?.eventId?._id;
