@@ -11,7 +11,9 @@ export type EventRotationType = (typeof EVENT_ROTATION_TYPES)[number];
 export const EVENT_QUESTION_CATEGORY_MODES = ['category_based', 'mixed'] as const;
 export type EventQuestionCategoryMode = (typeof EVENT_QUESTION_CATEGORY_MODES)[number];
 
-export const EVENT_PARTICIPATION_MODES = ['individual', 'group', 'house'] as const;\nexport const EVENT_SELECTION_METHODS = ['overall_rank', 'section_quota', 'within_house'] as const;\nexport type EventSelectionMethod = (typeof EVENT_SELECTION_METHODS)[number];
+export const EVENT_PARTICIPATION_MODES = ['individual', 'group', 'house'] as const;
+export const EVENT_SELECTION_METHODS = ['overall_rank', 'section_quota', 'within_house'] as const;
+export type EventSelectionMethod = (typeof EVENT_SELECTION_METHODS)[number];
 export type EventParticipationMode = (typeof EVENT_PARTICIPATION_MODES)[number];
 
 // These are reusable round mechanics. Tournament stages (preliminary, semifinal,
@@ -251,6 +253,25 @@ export class QuizEvent {
 
   @Prop({ required: true })
   scheduledAt: Date;
+
+  // Written qualification exam, held before the final competition.
+  @Prop({ type: Date })
+  selectionScheduledAt?: Date;
+
+  @Prop({ type: Number, min: 1, max: 200, default: 30 })
+  selectionQuestionCount: number;
+
+  @Prop({ type: Number, min: 1, max: 300, default: 45 })
+  selectionDurationMinutes: number;
+
+  @Prop({ type: Number, min: 1, max: 1000, default: 100 })
+  selectionTotalMarks: number;
+
+  @Prop({ type: Number, min: 0, max: 1000, default: 0 })
+  selectionPassMarks: number;
+
+  @Prop({ type: String, enum: EVENT_SELECTION_METHODS, default: 'overall_rank' })
+  selectionMethod: EventSelectionMethod;
 
   @Prop({ default: 0, min: 0 })
   capacity: number;
