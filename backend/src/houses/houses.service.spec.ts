@@ -108,7 +108,7 @@ describe('HousesService (Recommendations & Competition Groups)', () => {
         { studentId: s3.toString(), score: 8, timeTakenSeconds: 60 },
       ],
       runAutoSelect: true,
-    });
+    }, new Types.ObjectId().toString(), UserRole.ADMIN);
 
     const bina = result.applicants.find((a) => String(a.studentId) === s2.toString());
     const aarav = result.applicants.find((a) => String(a.studentId) === s1.toString());
