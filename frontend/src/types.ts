@@ -17,6 +17,18 @@ export type UserRole =
   | 'student'
   | 'parent';
 
+export interface EduNotification {
+  _id: string;
+  category: 'assignment' | 'evaluation' | 'attendance' | 'system';
+  title: string;
+  message: string;
+  entityType?: string;
+  entityId?: string;
+  actionUrl?: string;
+  readAt?: string;
+  createdAt?: string;
+}
+
 export interface User {
   _id: string;
   id?: string;
