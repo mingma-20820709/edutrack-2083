@@ -7,6 +7,7 @@ import { AppService } from './app.service.js';
 import { DatabaseModule } from './database/database.module.js';
 import { UsersModule } from './users/users.module.js';
 import { AuthModule } from './auth/auth.module.js';
+import { AuditLogsModule } from './audit-logs/audit-logs.module.js';
 import { StudentsModule } from './students/students.module.js';
 import { TeachersModule } from './teachers/teachers.module.js';
 import { ClassesModule } from './classes/classes.module.js';
@@ -60,6 +61,7 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
     SchoolsModule,
     UsersModule,
     AuthModule,
+    AuditLogsModule,
     StudentsModule,
     ParentStudentsModule,
     TeachersModule,
