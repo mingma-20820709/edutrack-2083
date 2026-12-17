@@ -34,19 +34,37 @@ export class PlatformService {
   ) {}
 
   async getSummary() {
-    const customerSchoolFilter = { code: { $ne: 'EDUTRACK' } };
-    const systemSchool = await this.schoolModel.findOne({ code: 'EDUTRACK' }).select('_id').lean().exec();
-    const customerUserFilter = systemSchool ? { schoolId: { $ne: systemSchool._id } } : {};
-    const [totalSchools, activeSchools, inactiveSchools, totalUsers, pendingCredentialRequests] = await Promise.all([
-      this.schoolModel.countDocuments(customerSchoolFilter).exec(),
-      this.schoolModel.countDocuments({ ...customerSchoolFilter, isActive: true }).exec(),
-      this.schoolModel.countDocuments({ ...customerSchoolFilter, isActive: false }).exec(),
-      this.userModel.collection.countDocuments(customerUserFilter),
+    // EDUTRACK is a valid tenant school code in existing deployments. Do not
+    // exclude it by code; exclude platform-admin accounts from tenant user totals.
+    const [schoolRows, totalUsers, totalStudents, totalTeachers, pendingCredentialRequests] = await Promise.all([
+      this.schoolModel.find({}).select('_id isActive createdAt').lean().exec(),
+      this.userModel.collection.countDocuments({ role: { $ne: UserRole.PLATFORM_ADMIN } }),
+      this.userModel.db.collection('students').countDocuments({}),
+      this.userModel.collection.countDocuments({ role: UserRole.TEACHER }),
       this.requestModel.countDocuments({ status: CredentialRequestStatus.PENDING }).exec(),
     ]);
+    const schoolIds = schoolRows.map((school) => school._id);
+    const totalSchools = schoolRows.length;
+    const activeSchools = schoolRows.filter((school) => school.isActive).length;
+    const monthlyGrowth = Array.from({ length: 12 }, (_, index) => {
+      const date = new Date();
+      date.setDate(1);
+      date.setMonth(date.getMonth() - (11 - index));
+      const year = date.getFullYear();
+      const month = date.getMonth();
+      const count = schoolRows.filter((school) => {
+        const created = school.createdAt ? new Date(school.createdAt) : null;
+        return created && created.getFullYear() === year && created.getMonth() === month;
+      }).length;
+      return { month: date.toLocaleString('en', { month: 'short' }), year, count };
+    });
     return {
-      schools: { total: totalSchools, active: activeSchools, inactive: inactiveSchools },
+      schools: { total: totalSchools, active: activeSchools, inactive: totalSchools - activeSchools },
+      students: { total: totalStudents },
+      teachers: { total: totalTeachers },
       users: { total: totalUsers },
+      monthlyGrowth,
+      revenue: { monthlyRecurring: null, currency: 'NPR', available: false },
       credentialRequests: { pending: pendingCredentialRequests },
       generatedAt: new Date().toISOString(),
     };
@@ -55,7 +73,7 @@ export class PlatformService {
   async listSchools(query: SchoolListQuery) {
     const page = Math.max(Number.parseInt(query.page ?? '1', 10) || 1, 1);
     const limit = Math.min(Math.max(Number.parseInt(query.limit ?? '20', 10) || 20, 1), 100);
-    const filter: Record<string, unknown> = { code: { $ne: 'EDUTRACK' } };
+    const filter: Record<string, unknown> = {};
     if (query.status === 'active') filter.isActive = true;
     if (query.status === 'inactive') filter.isActive = false;
     if (query.search?.trim()) {
@@ -74,12 +92,16 @@ export class PlatformService {
     ]);
     const data = await Promise.all(schools.map(async (school) => {
       const schoolId = new Types.ObjectId(String(school._id));
-      const userCount = await this.userModel.collection.countDocuments({ schoolId });
+      const [userCount, studentCount, teacherCount] = await Promise.all([
+        this.userModel.collection.countDocuments({ schoolId, role: { $ne: UserRole.PLATFORM_ADMIN } }),
+        this.userModel.db.collection('students').countDocuments({ schoolId }),
+        this.userModel.collection.countDocuments({ schoolId, role: UserRole.TEACHER }),
+      ]);
       return {
         _id: String(school._id), name: school.name, code: school.code,
         contactEmail: school.contactEmail, contactPhone: school.contactPhone,
         administratorId: school.administratorId ? String(school.administratorId) : null,
-        isActive: school.isActive, createdAt: school.createdAt,
+        isActive: school.isActive, createdAt: school.createdAt, studentCount, teacherCount,
         updatedAt: school.updatedAt, userCount,
       };
     }));
