@@ -7,7 +7,7 @@ import {
 } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model, Types, type QueryFilter } from 'mongoose';
-import { ACADEMIC_STAFF_ROLES, UserRole } from '../users/schemas/user.schema.js';
+import { ACADEMIC_STAFF_ROLES, TEACHING_STAFF_ROLES, UserRole } from '../users/schemas/user.schema.js';
 import { SchoolClass } from '../classes/schemas/class.schema.js';
 import { Subject } from '../subjects/schemas/subject.schema.js';
 import { Topic } from '../topics/schemas/topic.schema.js';
@@ -130,7 +130,7 @@ export class AssignmentsService {
       entry.subjectId.toString() === dto.subjectId,
     );
     if (!timetableEntry) throw new BadRequestException('The selected subject is not scheduled for this class, day and period');
-    if (actor.role === UserRole.TEACHER) {
+    if (TEACHING_STAFF_ROLES.includes(actor.role as (typeof TEACHING_STAFF_ROLES)[number])) {
       const teacher = await this.findTeacher(actor.userId);
       if (timetableEntry.teacherId.toString() !== teacher._id.toString()) {
         throw new ForbiddenException('Only the teacher assigned to this timetable period can give its classwork or homework');
@@ -260,7 +260,7 @@ export class AssignmentsService {
     if (query.kind) filter.kind = query.kind;
     if (query.status) filter.status = query.status;
 
-    if (actor.role === UserRole.TEACHER) {
+    if (TEACHING_STAFF_ROLES.includes(actor.role as (typeof TEACHING_STAFF_ROLES)[number])) {
       const teacher = await this.findTeacher(actor.userId);
       const assigned = await this.teacherAssignmentModel.find({
         teacherId: teacher._id,
@@ -417,7 +417,7 @@ export class AssignmentsService {
   }
 
   private async assertTeacherAssignment(actor: AssignmentActor, classId: string, subjectId: string, academicYearId: string) {
-    if (actor.role !== UserRole.TEACHER) {
+    if (!TEACHING_STAFF_ROLES.includes(actor.role as (typeof TEACHING_STAFF_ROLES)[number])) {
       this.assertAcademicStaff(actor);
       return;
     }
