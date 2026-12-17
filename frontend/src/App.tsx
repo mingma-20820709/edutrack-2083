@@ -13,6 +13,7 @@ import { AssignmentSubmissionsPage } from './pages/AssignmentSubmissionsPage';
 import { AssessmentQuestionBankPage } from './pages/AssessmentQuestionBankPage';
 import { DailyLearningRecordPage } from './pages/DailyLearningRecordPage';
 import { ProgressReportsPage } from './pages/ProgressReportsPage';
+import { AuditLogsPage } from './pages/AuditLogsPage';
 import { EventsPage } from './pages/EventsPage';
 import { ForgotPasswordPage } from './pages/ForgotPasswordPage';
 import { LoginPage } from './pages/LoginPage';
@@ -100,6 +101,9 @@ function AppRoutes() {
             <Route path="/students/:studentId" element={<StudentProfilePage />} />
             <Route path="/parents" element={<ParentsPage />} />
             <Route path="/parents/:parentId" element={<ParentProfilePage />} />
+          </Route>
+          <Route element={<ProtectedRoute roles={['admin', 'academic_head', 'principal']} />}>
+            <Route path="/audit-logs" element={<AuditLogsPage />} />
           </Route>
           <Route element={<ProtectedRoute roles={['admin', 'academic_coordinator', 'academic_head', 'principal', 'exam_coordinator', 'manager', 'level_coordinator', 'teacher']} />}>
             <Route path="/progress-reports" element={<ProgressReportsPage />} />
