@@ -56,7 +56,7 @@ describe('QuizService & QuizzesService', () => {
 
   beforeEach(() => {
     vi.clearAllMocks();
-    quizService = new QuizService(questionModel as unknown as Model<Question>);
+    quizService = new QuizService(questionModel as unknown as Model<Question>, academicManagement as unknown as AcademicManagementService);
     quizzesService = new QuizzesService(
       quizModel as unknown as Model<Quiz>,
       attemptModel as unknown as Model<QuizAttempt>,
@@ -91,6 +91,7 @@ describe('QuizService & QuizzesService', () => {
       }),
     };
     questionModel.findOne.mockResolvedValue(qDoc);
+    academicManagement.findTeacherQuestionScope.mockResolvedValue([{ subject: 'Mathematics', classLevel: '7' }]);
 
     const updated = await quizService.update(
       qDoc._id.toString(),
