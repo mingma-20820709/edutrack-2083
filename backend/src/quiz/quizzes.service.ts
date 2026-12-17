@@ -466,6 +466,23 @@ export class QuizzesService {
     }
 
     const { questions: questionConfigs, houseIds, groupIds, candidateStudentIds, organizerIds, eventId, classId, scheduledAt, ...rest } = dto;
+    // Reapply the same timetable and question-bank scope used at quiz creation.
+    // Updating a quiz must never let a teacher add questions outside their assignments.
+    const teacherQuestionScope = role === UserRole.TEACHER
+      ? await this.academicManagement.findTeacherQuestionScope(userId)
+      : undefined;
+    if (quiz.programmeType === 'subject_classroom') {
+      if (role !== UserRole.TEACHER || !quiz.timetableSlot || !quiz.classId) {
+        throw new ForbiddenException('Only the assigned teacher can manage questions for this subject-period quiz');
+      }
+      await this.assertTeacherTimetableAccess(
+        userId,
+        role,
+        quiz.timetableSlot,
+        String(quiz.classId),
+        quiz.timetableSlot.subjectId,
+      );
+    }
     if (quiz.eventId && (houseIds !== undefined || groupIds !== undefined || candidateStudentIds !== undefined)) {
       throw new ForbiddenException('Manage participants and team membership through the linked quiz event');
     }
@@ -531,7 +548,7 @@ export class QuizzesService {
               quiz.roundQuestionLimit,
               this.questionTypesForFormat(quiz.questionFormat),
               (quiz.questionCategories ?? []) as QuestionCategory[],
-              undefined,
+              teacherQuestionScope,
               linkedRound?.questionTopics ?? [],
             )
           : await this.buildQuizQuestions(
@@ -542,7 +559,7 @@ export class QuizzesService {
               quiz.purpose === 'gk_growth',
               (quiz.questionCategories ?? []) as QuestionCategory[],
               this.questionTypesForFormat(quiz.questionFormat),
-              undefined,
+              teacherQuestionScope,
               linkedRound?.questionTopics ?? [],
             );
       quiz.totalMarks = quiz.questions.reduce((sum, q) => sum + q.marks, 0);
