@@ -145,7 +145,7 @@ export function PlatformSharedAcademicReviewPage() {
           items.length === 0 ? (
             <Card withBorder radius="md" padding="xl">
               <Stack align="center" gap="xs">
-                <IconBookCheck size={32} />
+                <IconBookmarkCheck size={32} />
                 <Text fw={600}>No {status} submissions</Text>
                 <Text size="sm" c="dimmed">There are no shared academic questions in this review queue.</Text>
               </Stack>
