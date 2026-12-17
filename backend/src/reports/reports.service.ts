@@ -1,7 +1,9 @@
 import { BadRequestException, ForbiddenException, Injectable, NotFoundException } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model, Types } from 'mongoose';
-import { Student, StudentStatus } from '../students/schemas/student.schema.js';
+import { Student } from '../students/schemas/student.schema.js';
+import { SchoolClass } from '../classes/schemas/class.schema.js';
+import { User, AttendanceLevel } from '../users/schemas/user.schema.js';
 import { Teacher } from '../teachers/schemas/teacher.schema.js';
 import { TeacherAssignment } from '../teacher-assignments/schemas/teacher-assignment.schema.js';
 import { ParentStudent } from '../parent-students/schemas/parent-student.schema.js';
@@ -22,6 +24,8 @@ const academicRoles = new Set<UserRole>([...ACADEMIC_STAFF_ROLES, UserRole.MANAG
 export class ReportsService {
   constructor(
     @InjectModel(Student.name) private readonly studentModel: Model<Student>,
+    @InjectModel(SchoolClass.name) private readonly classModel: Model<SchoolClass>,
+    @InjectModel(User.name) private readonly userModel: Model<User>,
     @InjectModel(Teacher.name) private readonly teacherModel: Model<Teacher>,
     @InjectModel(TeacherAssignment.name) private readonly teacherAssignmentModel: Model<TeacherAssignment>,
     @InjectModel(ParentStudent.name) private readonly parentStudentModel: Model<ParentStudent>,
@@ -57,7 +61,7 @@ export class ReportsService {
     const fromDate = new Date(query.from + 'T00:00:00.000Z');
     const toDate = new Date(query.to + 'T23:59:59.999Z');
     const dateRange = { $gte: fromDate, $lte: toDate };
-    const filterSubject = query.subjectId ? this.objectId(query.subjectId, 'subject') : undefined;
+    const requestedSubjectId = query.subjectId ? this.objectId(query.subjectId, 'subject') : undefined;\n    if (requestedSubjectId && access.subjectIds && !access.subjectIds.some((id) => id.equals(requestedSubjectId))) {\n      throw new ForbiddenException('You are not assigned to the selected subject for this class');\n    }\n    const filterSubject = requestedSubjectId ?? (access.subjectIds?.length ? { $in: access.subjectIds } : undefined);
     const assignmentFilter: Record<string, unknown> = {
       classId,
       studentIds: studentObjectId,
@@ -222,7 +226,7 @@ export class ReportsService {
     studentId: Types.ObjectId,
     userId: string,
     role: UserRole,
-  ): Promise<{ canViewAttendance: boolean }> {
+  ): Promise<{ canViewAttendance: boolean; subjectIds?: Types.ObjectId[] }> {
     if (academicRoles.has(role)) return { canViewAttendance: true };
     if (role === UserRole.STUDENT) {
       if (student.userId?.toString() !== userId) throw new ForbiddenException('Students can only view their own progress report');
@@ -247,7 +251,7 @@ export class ReportsService {
     throw new ForbiddenException('You cannot view this student progress report');
   }
 
-  private objectId(id: string, label: string) {
+  private classMatchesLevel(className: string, level: AttendanceLevel) {\n    const normalized = className.trim().toLowerCase();\n    const grade = normalized === 'nursery' ? 0 : normalized === 'lkg' ? 1 : normalized === 'ukg' ? 2 : Number(normalized.match(/\\d+/)?.[0]);\n    if (!Number.isFinite(grade)) return false;\n    if (level === AttendanceLevel.NURSERY_TO_3) return grade <= 3;\n    if (level === AttendanceLevel.GRADES_4_TO_7) return grade >= 4 && grade <= 7;\n    return grade >= 8 && grade <= 10;\n  }\n\n  private objectId(id: string, label: string) {
     if (!Types.ObjectId.isValid(id)) throw new BadRequestException(`Invalid ${label} ID`);
     return new Types.ObjectId(id);
   }
