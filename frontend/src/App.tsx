@@ -98,6 +98,8 @@ function AppRoutes() {
             <Route path="/students/:studentId" element={<StudentProfilePage />} />
             <Route path="/parents" element={<ParentsPage />} />
             <Route path="/parents/:parentId" element={<ParentProfilePage />} />
+          </Route>
+          <Route element={<ProtectedRoute roles={['admin', 'academic_coordinator', 'academic_head', 'principal', 'exam_coordinator', 'manager', 'level_coordinator', 'teacher']} />}>
             <Route path="/progress-reports" element={<ProgressReportsPage />} />
           </Route>
           <Route element={<ProtectedRoute roles={['teacher', 'eca_coordinator', 'quiz_club_coach', 'dance_coach', 'sports_coach', 'student', 'parent']} />}>
