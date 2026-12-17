@@ -154,7 +154,7 @@ export function AssignmentsPage() {
       dayOfWeek: new Date((kind === 'classwork' ? sessionDate : new Date().toISOString().slice(0, 10)) + 'T00:00:00.000Z').toLocaleDateString('en-US', { weekday: 'long', timeZone: 'UTC' }).toLowerCase(),
       assignedAt: new Date().toISOString(), allowLateSubmission, maxAttempts,
     };
-    if (kind === 'classwork') payload.sessionDate = new Date(sessionDate + 'T00:00:00').toISOString();
+    if (kind === 'classwork') payload.sessionDate = new Date(sessionDate + 'T00:00:00.000Z').toISOString();
     else payload.dueAt = new Date(dueAt + 'T23:59:00').toISOString();
 
     setSaving(true);
