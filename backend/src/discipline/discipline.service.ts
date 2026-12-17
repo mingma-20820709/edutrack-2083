@@ -56,8 +56,6 @@ export class DisciplineService {
       const assignments = await this.getTeacherAssignments(actor.userId);
       if (!assignments.length) return [];
       filter.classId = { $in: assignments.map((item) => item.classId) };
-    } else if (!this.isAcademicStaff(actor.role)) {
-      throw new ForbiddenException('You cannot view discipline observations');
     }
     return this.observationModel.find(filter as never)
       .populate('classId', 'className section')
