@@ -13,6 +13,7 @@ import { Book } from './schemas/book.schema.js';
 import { AcademicPeriod } from './schemas/period.schema.js';
 import { ClassPeriodSetting } from './schemas/class-period-setting.schema.js';
 import { Timetable } from './schemas/timetable.schema.js';
+import { ScheduleBreak } from './schemas/schedule-break.schema.js';
 
 describe('AcademicManagementService', () => {
   const academicYearModel = { findById: vi.fn(), findOne: vi.fn(), exists: vi.fn() };
@@ -24,6 +25,7 @@ describe('AcademicManagementService', () => {
   const userModel = { findById: vi.fn(), findOne: vi.fn(), find: vi.fn() };
   const periodModel = { findById: vi.fn(), findOne: vi.fn(), find: vi.fn(), create: vi.fn() };
   const classPeriodSettingModel = { findOne: vi.fn(), find: vi.fn(), findOneAndUpdate: vi.fn() };
+  const scheduleBreakModel = { find: vi.fn(), findOne: vi.fn(), create: vi.fn() };
   const timetableModel = { findById: vi.fn(), findOne: vi.fn(), findOneAndUpdate: vi.fn(), exists: vi.fn() };
   let service: AcademicManagementService;
 
@@ -41,6 +43,7 @@ describe('AcademicManagementService', () => {
         { provide: getModelToken(User.name), useValue: userModel },
         { provide: getModelToken(AcademicPeriod.name), useValue: periodModel },
         { provide: getModelToken(ClassPeriodSetting.name), useValue: classPeriodSettingModel },
+        { provide: getModelToken(ScheduleBreak.name), useValue: scheduleBreakModel },
         { provide: getModelToken(Timetable.name), useValue: timetableModel },
       ],
     }).compile();
