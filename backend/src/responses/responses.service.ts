@@ -164,6 +164,9 @@ export class ResponsesService {
     const response = await this.responseModel.findOne({
       assignmentId: new Types.ObjectId(assignmentId),
       studentId: student._id,
+    }).populate({
+      path: 'attempts.evaluationId',
+      select: 'questionResults totalMarks marksAwarded percentage overallFeedback nextSteps evaluatedAt submissionAttempt',
     }).lean();
     if (!response) throw new NotFoundException('No submission exists for this assignment');
     return response;
