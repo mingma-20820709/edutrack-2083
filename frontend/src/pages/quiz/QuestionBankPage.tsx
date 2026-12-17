@@ -718,18 +718,20 @@ export function QuestionBankPage() {
               </Button>
             </Stack>
           ) : (
-            <TextInput
-              label="Correct answer (नेपाली)"
-              value={form.correctAnswerNepali}
-              onChange={(event) => setForm({ ...form, correctAnswerNepali: event.currentTarget.value })}
-            />
-            <TextInput
-              label="Correct answer"
-              required
-              placeholder={form.type === 'true_false' ? 'True or False' : 'Exact answer'}
-              value={form.correctAnswer}
-              onChange={(event) => setForm({ ...form, correctAnswer: event.currentTarget.value })}
-            />
+            <Stack gap="xs">
+              <TextInput
+                label="Correct answer (नेपाली)"
+                value={form.correctAnswerNepali}
+                onChange={(event) => setForm({ ...form, correctAnswerNepali: event.currentTarget.value })}
+              />
+              <TextInput
+                label="Correct answer"
+                required
+                placeholder={form.type === 'true_false' ? 'True or False' : 'Exact answer'}
+                value={form.correctAnswer}
+                onChange={(event) => setForm({ ...form, correctAnswer: event.currentTarget.value })}
+              />
+            </Stack>
           )}
 
           <Textarea
