@@ -72,6 +72,7 @@ export class AcademicManagementController {
   }
 
   @Get('subjects')
+  @Roles(...ACADEMIC_STAFF_ROLES, ...TEACHING_STAFF_ROLES)
   findSubjects(@Query('classId') classId?: string) {
     return this.academicManagementService.findSubjects(classId);
   }
