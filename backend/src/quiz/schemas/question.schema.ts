@@ -59,6 +59,9 @@ export class QuestionRevision {
   @Prop({ required: true, trim: true, maxlength: 1000 })
   text: string;
 
+  @Prop({ trim: true, maxlength: 1000 })
+  textNepali?: string;
+
   @Prop({ type: String, required: true, enum: QUESTION_TYPES })
   type: QuestionType;
 
@@ -69,7 +72,13 @@ export class QuestionRevision {
   correctAnswer: string;
 
   @Prop({ trim: true, maxlength: 1000 })
+  correctAnswerNepali?: string;
+
+  @Prop({ trim: true, maxlength: 1000 })
   explanation?: string;
+
+  @Prop({ trim: true, maxlength: 1000 })
+  explanationNepali?: string;
 
   @Prop({ default: 1, min: 0.25 })
   marks: number;
