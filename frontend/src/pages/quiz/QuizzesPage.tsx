@@ -1263,10 +1263,11 @@ export function QuizzesPage() {
                 <SegmentedControl
                   size="xs"
                   value={questionSource}
-                  onChange={(value) => { setQuestionSource(value as 'academic_bank' | 'independent_gk'); setSelectedQuestionIds([]); }}
+                  onChange={(value) => { setQuestionSource(value as 'academic_bank' | 'shared_academic' | 'independent_gk'); setSelectedQuestionIds([]); }}
                   data={[
-                    { value: 'academic_bank', label: 'Academic / existing bank' },
-                    { value: 'independent_gk', label: 'Independent GK bank' },
+                    { value: 'academic_bank', label: 'My school bank' },
+                    { value: 'shared_academic', label: 'Shared academic library' },
+                    { value: 'independent_gk', label: 'Global Independent GK' },
                   ]}
                 />
               </Stack>
@@ -1283,11 +1284,11 @@ export function QuizzesPage() {
 
             {pickMode === 'manual' ? (
               <Stack gap="xs">
-                {questionSource === 'academic_bank' && <MultiSelect label="Filter by topic" placeholder="All topics" searchable clearable data={[...new Set(bankQuestions.map((q) => q.topic).filter((topic): topic is string => Boolean(topic)))].sort().map((topic) => ({ value: topic, label: topic }))} value={academicTopicFilters} onChange={setAcademicTopicFilters} />}
+                {questionSource !== 'independent_gk' && <MultiSelect label="Filter by topic" placeholder="All topics" searchable clearable data={[...new Set((questionSource === 'shared_academic' ? sharedQuestions : bankQuestions).map((q) => q.topic).filter((topic): topic is string => Boolean(topic)))].sort().map((topic) => ({ value: topic, label: topic }))} value={academicTopicFilters} onChange={setAcademicTopicFilters} />}
                 <Stack gap="xs" mah={220} style={{ overflowY: 'auto' }}>
                 {questionSource === 'independent_gk' ? (
                   gkQuestions.length === 0 ? (
-                    <Text size="xs" c="dimmed">No approved Independent GK questions are available. Add and approve questions in the Independent GK Bank first.</Text>
+                    <Text size="xs" c="dimmed">No approved Independent GK questions are available. Add and approve questions in the Global Independent GK Bank first.</Text>
                   ) : gkQuestions.map((q) => (
                     <Checkbox
                       key={q._id}
@@ -1297,6 +1298,20 @@ export function QuizzesPage() {
                         setSelectedQuestionIds((prev) => (checked ? [...prev, q._id] : prev.filter((id) => id !== q._id)));
                       }}
                       label={<Group gap="xs"><Text size="xs" fw={500}>{q.text}</Text>{q.textNepali && <Text size="xs" c="dimmed">{q.textNepali}</Text>}<Badge size="xs" variant="light">{q.difficulty}</Badge><Badge size="xs" color="teal">Approved</Badge></Group>}
+                    />
+                  ))
+                ) : questionSource === 'shared_academic' ? (
+                  filteredSharedQuestions.length === 0 ? (
+                    <Text size="xs" c="dimmed">No approved shared academic questions match these filters. Shared questions must be approved by the platform owner.</Text>
+                  ) : filteredSharedQuestions.map((q) => (
+                    <Checkbox
+                      key={q._id}
+                      checked={selectedQuestionIds.includes(q._id)}
+                      onChange={(e) => {
+                        const checked = e.currentTarget.checked;
+                        setSelectedQuestionIds((prev) => (checked ? [...prev, q._id] : prev.filter((id) => id !== q._id)));
+                      }}
+                      label={<Group gap="xs"><Text size="xs" fw={500}>{q.text}</Text>{q.textNepali && <Text size="xs" c="dimmed">{q.textNepali}</Text>}<Badge size="xs" variant="light">{q.subject}</Badge><Badge size="xs" color="teal">Shared · Approved</Badge></Group>}
                     />
                   ))
                 ) : filteredBankQuestions.length === 0 ? (
@@ -1317,8 +1332,8 @@ export function QuizzesPage() {
             ) : (
               <SimpleGrid cols={3}>
                 <NumberInput label="Question count" min={1} max={100} value={autoCount} onChange={(v) => setAutoCount(Number(v) || 10)} />
-                {questionSource === 'academic_bank' && <TextInput label="Class level (optional)" placeholder="e.g. 7" value={autoClassLevel} onChange={(e) => setAutoClassLevel(e.currentTarget.value)} />}
-                {questionSource === 'academic_bank' && <MultiSelect label="Topics (optional)" placeholder="All topics" searchable clearable data={[...new Set(bankQuestions.map((q) => q.topic).filter((topic): topic is string => Boolean(topic)))].sort().map((topic) => ({ value: topic, label: topic }))} value={academicTopicFilters} onChange={setAcademicTopicFilters} />}
+                {questionSource !== 'independent_gk' && <TextInput label="Class level (optional)" placeholder="e.g. 7" value={autoClassLevel} onChange={(e) => setAutoClassLevel(e.currentTarget.value)} />}
+                {questionSource !== 'independent_gk' && <MultiSelect label="Topics (optional)" placeholder="All topics" searchable clearable data={[...new Set((questionSource === 'shared_academic' ? sharedQuestions : bankQuestions).map((q) => q.topic).filter((topic): topic is string => Boolean(topic)))].sort().map((topic) => ({ value: topic, label: topic }))} value={academicTopicFilters} onChange={setAcademicTopicFilters} />}
                 <Select
                   label="Difficulty"
                   value={autoDifficulty}
