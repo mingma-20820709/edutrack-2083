@@ -29,6 +29,7 @@ import { useAuth } from '../lib/useAuth';
 interface DailyActivity {
   _id: string; title: string; kind: 'classwork' | 'homework'; totalMarks: number;
   questions: Array<{ questionId: string }>;
+  createdBy?: { _id?: string };
 }
 interface DailyPeriod {
   periodId: { _id?: string; periodNumber: number; startTime: string; endTime: string } | string;
@@ -204,7 +205,14 @@ export function DashboardPage() {
                       <Text size="xs" c="dimmed">{typeof entry.subjectId === 'string' ? 'Subject' : entry.subjectId.name}</Text>
                     </div>
                     <Group gap={6}>
-                      {entry.assignments.map((activity) => <Badge key={activity._id} variant="light" color={activity.kind === 'homework' ? 'violet' : 'blue'}>{activity.title}</Badge>)}
+                      {entry.assignments.map((activity) => (
+                        <Group key={activity._id} gap={4}>
+                          <Badge variant="light" color={activity.kind === 'homework' ? 'violet' : 'blue'}>{activity.title}</Badge>
+                          {(['admin', 'academic_coordinator', 'academic_head', 'principal', 'exam_coordinator'].includes(user?.role || '') || (user?.role === 'teacher' && activity.createdBy?._id === user?._id)) && (
+                            <Button size="compact-xs" variant="subtle" onClick={() => navigate('/assignments/' + activity._id + '/submissions')}>Submissions</Button>
+                          )}
+                        </Group>
+                      ))}
                       {!entry.assignments.length && <Text size="xs" c="dimmed">No work recorded</Text>}
                     </Group>
                   </Group>
