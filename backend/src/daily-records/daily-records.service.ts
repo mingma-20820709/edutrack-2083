@@ -7,6 +7,14 @@ import {
 import { InjectModel } from '@nestjs/mongoose';
 import { Model, Types } from 'mongoose';
 import { Timetable } from '../academic-management/schemas/timetable.schema.js';
+import { Assignment, AssignmentKind, AssignmentStatus } from '../assignments/schemas/assignment.schema.js';
+import { StudentResponse } from '../responses/schemas/response.schema.js';
+import { Evaluation } from '../evaluations/schemas/evaluation.schema.js';
+import { BasicSkillRecord } from '../basic-skills/schemas/basic-skill-record.schema.js';
+import { HandwritingAssessment } from '../handwriting/schemas/handwriting-assessment.schema.js';
+import { StudentWeakness } from '../weaknesses/schemas/student-weakness.schema.js';
+import { DailyStudentNote } from './schemas/daily-student-note.schema.js';
+import { SaveDailyStudentNoteDto } from './dto/daily-learning-record.dto.js';
 import { AcademicPeriod, AcademicSessionType } from '../academic-management/schemas/period.schema.js';
 import { SchoolClass } from '../classes/schemas/class.schema.js';
 import { Student, StudentStatus } from '../students/schemas/student.schema.js';
@@ -33,6 +41,20 @@ export class DailyRecordsService {
   constructor(
     @InjectModel(DailyAttendance.name)
     private readonly attendanceModel: Model<DailyAttendance>,
+    @InjectModel(DailyStudentNote.name)
+    private readonly dailyNoteModel: Model<DailyStudentNote>,
+    @InjectModel(Assignment.name)
+    private readonly assignmentModel: Model<Assignment>,
+    @InjectModel(StudentResponse.name)
+    private readonly responseModel: Model<StudentResponse>,
+    @InjectModel(Evaluation.name)
+    private readonly evaluationModel: Model<Evaluation>,
+    @InjectModel(BasicSkillRecord.name)
+    private readonly basicSkillModel: Model<BasicSkillRecord>,
+    @InjectModel(HandwritingAssessment.name)
+    private readonly handwritingModel: Model<HandwritingAssessment>,
+    @InjectModel(StudentWeakness.name)
+    private readonly weaknessModel: Model<StudentWeakness>,
     @InjectModel(SchoolClass.name)
     private readonly classModel: Model<SchoolClass>,
     @InjectModel(Student.name)
