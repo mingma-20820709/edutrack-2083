@@ -464,6 +464,14 @@ export class QuizzesService {
     if (quiz.status === 'live' && dto.questions) {
       throw new BadRequestException('Cannot replace questions while a quiz is live');
     }
+    if (dto.questions) {
+      const existingAttempts = await this.attemptModel.countDocuments({ quizId: quiz._id });
+      if (existingAttempts > 0) {
+        throw new BadRequestException(
+          'Questions cannot be changed after participants have started or registered attempts; preserve the quiz history and scoring.',
+        );
+      }
+    }
 
     const { questions: questionConfigs, houseIds, groupIds, candidateStudentIds, organizerIds, eventId, classId, scheduledAt, ...rest } = dto;
     // Reapply the same timetable and question-bank scope used at quiz creation.
