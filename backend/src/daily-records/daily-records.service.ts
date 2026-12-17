@@ -257,7 +257,7 @@ export class DailyRecordsService {
   ) {
     if (!TEACHING_STAFF_ROLES.includes(role as (typeof TEACHING_STAFF_ROLES)[number])) {
       throw new ForbiddenException(
-        'Only the regular timetable first-period teacher assigned as class teacher can modify attendance',
+        'Only the designated class teacher can modify attendance',
       );
     }
 
