@@ -1366,48 +1366,64 @@ export function EventsPage() {
             </Grid.Col>
             <Grid.Col span={12}>
               <Divider my="xs" />
-              <Text fw={700} mb="xs">4. Two-day competition schedule</Text>
-              <Grid>
-                <Grid.Col span={6}>
+              <Text fw={700} mb="xs">4. Competition schedule — selection first, final second</Text>
+              <Stack gap="sm">
+                <Card withBorder radius="md" p="md">
+                  <Group justify="space-between" mb="xs">
+                    <Badge color="blue" variant="light">DAY 1 · FIRST</Badge>
+                    <Text size="sm" fw={600}>Written selection examination</Text>
+                  </Group>
                   <DateTimePicker
-                    label="Written selection examination"
-                    description="Day 1 — all eligible students take this test."
+                    label="Selection date and time"
+                    description="All eligible students sit this written examination."
                     required
                     value={form.selectionScheduledAt}
                     onChange={(value) => setForm({ ...form, selectionScheduledAt: value })}
                   />
-                </Grid.Col>
-                <Grid.Col span={6}>
+                </Card>
+                <Card withBorder radius="md" p="md">
+                  <Group justify="space-between" mb="xs">
+                    <Badge color="green" variant="light">DAY 2 · AFTER QUALIFICATION</Badge>
+                    <Text size="sm" fw={600}>Final competition</Text>
+                  </Group>
                   <DateTimePicker
-                    label="Final competition"
-                    description="Day 2 — qualified students or teams only."
+                    label="Final date and time"
+                    description="Only qualified individuals, groups or houses compete."
                     required
+                    minDate={form.selectionScheduledAt ? new Date(form.selectionScheduledAt) : undefined}
                     value={form.scheduledAt}
                     onChange={(value) => setForm({ ...form, scheduledAt: value })}
                   />
-                </Grid.Col>
-              </Grid>
-              <Text fw={700} mt="sm">5. Written selection test</Text>
+                </Card>
+                {form.selectionScheduledAt && form.scheduledAt && (
+                  <Text size="sm" c={new Date(form.selectionScheduledAt).getTime() < new Date(form.scheduledAt).getTime() ? "teal" : "red"}>
+                    {new Date(form.selectionScheduledAt).getTime() < new Date(form.scheduledAt).getTime()
+                      ? "Schedule valid: the selection examination occurs before the final competition."
+                      : "Invalid schedule: choose a final date and time after the selection examination."}
+                  </Text>
+                )}
+              </Stack>
+              <Text fw={700} mt="sm">5. Selection examination settings</Text>
               <Grid>
                 <Grid.Col span={4}>
-                  <NumberInput label="Selection questions" min={1} max={200} value={form.selectionQuestionCount} onChange={(v) => setForm({ ...form, selectionQuestionCount: Number(v) || 1 })}/>
+                  <NumberInput label="Number of selection questions" min={1} max={200} value={form.selectionQuestionCount} onChange={(v) => setForm({ ...form, selectionQuestionCount: Number(v) || 1 })}/>
                 </Grid.Col>
                 <Grid.Col span={4}>
-                  <NumberInput label="Duration (minutes)" min={1} max={300} value={form.selectionDurationMinutes} onChange={(v) => setForm({ ...form, selectionDurationMinutes: Number(v) || 1 })}/>
+                  <NumberInput label="Selection duration (minutes)" min={1} max={300} value={form.selectionDurationMinutes} onChange={(v) => setForm({ ...form, selectionDurationMinutes: Number(v) || 1 })}/>
                 </Grid.Col>
                 <Grid.Col span={4}>
-                  <NumberInput label="Total marks" min={1} max={1000} value={form.selectionTotalMarks} onChange={(v) => setForm({ ...form, selectionTotalMarks: Number(v) || 1 })}/>
+                  <NumberInput label="Selection examination total marks" min={1} max={1000} value={form.selectionTotalMarks} onChange={(v) => setForm({ ...form, selectionTotalMarks: Number(v) || 1 })}/>
                 </Grid.Col>
                 <Grid.Col span={4}>
-                  <NumberInput label="Minimum pass marks" min={0} max={1000} value={form.selectionPassMarks} onChange={(v) => setForm({ ...form, selectionPassMarks: Number(v) || 0 })}/>
+                  <NumberInput label="Minimum qualifying marks" min={0} max={1000} value={form.selectionPassMarks} onChange={(v) => setForm({ ...form, selectionPassMarks: Number(v) || 0 })}/>
                 </Grid.Col>
                 <Grid.Col span={8}>
                   <Select
-                    label="Qualification ranking"
+                    label="How should finalists be selected?"
                     data={[
-                      { value: 'overall_rank', label: 'Overall ranking across eligible students' },
-                      { value: 'section_quota', label: 'Quota from each class section' },
-                      { value: 'within_house', label: 'Ranking separately within each house' },
+                      { value: 'overall_rank', label: 'Top-ranked students across all eligible students' },
+                      { value: 'section_quota', label: 'Top students from each class section (section quota)' },
+                      { value: 'within_house', label: 'Top students ranked separately within each house' },
                     ]}
                     value={form.participationMode === 'house' ? 'within_house' : form.selectionMethod}
                     disabled={form.participationMode === 'house'}
