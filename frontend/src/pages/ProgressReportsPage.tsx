@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import {
-  Alert, Badge, Button, Card, Group, Progress, Select, SimpleGrid,
+  Alert, Badge, Button, Card, Group, Progress, Select, SimpleGrid, Stack,
   Table, Text, TextInput, Title,
 } from '@mantine/core';
 import { notifications } from '@mantine/notifications';
@@ -198,6 +198,29 @@ export function ProgressReportsPage() {
               <Table.Tbody>{studentReport.summary.bySubject.map((item, index) => <Table.Tr key={index}><Table.Td>{item.subject?.name || item.subject?.code || 'Subject'}</Table.Td><Table.Td>{item.assigned}</Table.Td><Table.Td>{item.evaluated}</Table.Td><Table.Td>{pct(item.averagePercentage)}</Table.Td></Table.Tr>)}</Table.Tbody>
             </Table>
           </Table.ScrollContainer>
+          <Title order={4} mt="lg" mb="sm">Topic performance</Title>
+          <Table.ScrollContainer minWidth={560}>
+            <Table striped>
+              <Table.Thead><Table.Tr><Table.Th>Topic</Table.Th><Table.Th>Assigned</Table.Th><Table.Th>Evaluated</Table.Th><Table.Th>Average</Table.Th></Table.Tr></Table.Thead>
+              <Table.Tbody>{studentReport.summary.byTopic.map((item, index) => (
+                <Table.Tr key={index}><Table.Td>{item.topic?.title || 'Topic'}</Table.Td><Table.Td>{item.assigned}</Table.Td><Table.Td>{item.evaluated}</Table.Td><Table.Td>{pct(item.averagePercentage)}</Table.Td></Table.Tr>
+              ))}</Table.Tbody>
+            </Table>
+          </Table.ScrollContainer>
+          <Title order={4} mt="lg" mb="sm">Basic learning skill trends</Title>
+          {studentReport.summary.basicSkills.trends.length ? (
+            <Stack gap="xs">
+              {studentReport.summary.basicSkills.trends.map((trend) => {
+                const latest = trend.observations[trend.observations.length - 1];
+                return (
+                  <Group key={trend.skillKey} justify="space-between">
+                    <div><Text size="sm" fw={600}>{trend.skillName}</Text><Text size="xs" c="dimmed">{latest?.evidence || latest?.nextStep || 'No evidence note'}</Text></div>
+                    <Badge color={trend.change > 0 ? 'green' : trend.change < 0 ? 'orange' : 'gray'}>{trend.change > 0 ? '+' : ''}{trend.change} level</Badge>
+                  </Group>
+                );
+              })}
+            </Stack>
+          ) : <Text size="sm" c="dimmed">No basic skill trends recorded in this period.</Text>}
           <Title order={4} mt="lg" mb="sm">Recent work</Title>
           <Table.ScrollContainer minWidth={620}>
             <Table striped><Table.Thead><Table.Tr><Table.Th>Activity</Table.Th><Table.Th>Type</Table.Th><Table.Th>Status</Table.Th><Table.Th>Marks</Table.Th><Table.Th>Feedback</Table.Th></Table.Tr></Table.Thead>
