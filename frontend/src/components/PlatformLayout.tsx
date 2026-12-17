@@ -1,7 +1,7 @@
 import { AppShell, Avatar, Badge, Divider, Group, NavLink, Stack, Text } from '@mantine/core';
 import {
   IconActivity, IconBell, IconBuilding, IconChartBar, IconCreditCard,
-  IconLayoutDashboard, IconLock, IconSchool, IconShield, IconUsers, IconBookCheck,
+  IconLayoutDashboard, IconLock, IconSchool, IconShield, IconUsers, IconBook,
 } from '@tabler/icons-react';
 import { Link, Outlet, useLocation } from 'react-router-dom';
 import { useAuth } from '../lib/useAuth';
@@ -89,7 +89,7 @@ export function PlatformLayout() {
             component={Link}
             to="/platform/shared-academic-review"
             label="Shared Question Review"
-            leftSection={<IconBookCheck size={18} />}
+            leftSection={<IconBook size={18} />}
             active={location.pathname.startsWith('/platform/shared-academic-review')}
             className="platform-nav-link"
           />
