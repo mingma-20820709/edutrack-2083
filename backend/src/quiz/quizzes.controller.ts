@@ -111,6 +111,18 @@ export class QuizzesController {
     return this.quizzes.approve(id, dto, userId);
   }
 
+  @Patch('quizzes/:id/archive')
+  @Roles(...quizStaffRoles)
+  archive(@Param('id') id: string, @CurrentUser('userId') userId: string, @CurrentUser('role') role: UserRole) {
+    return this.quizzes.setArchived(id, true, userId, role);
+  }
+
+  @Patch('quizzes/:id/restore')
+  @Roles(...quizStaffRoles)
+  restore(@Param('id') id: string, @CurrentUser('userId') userId: string, @CurrentUser('role') role: UserRole) {
+    return this.quizzes.setArchived(id, false, userId, role);
+  }
+
   @Delete('quizzes/:id')
   @Roles(...quizStaffRoles)
   remove(
