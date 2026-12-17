@@ -38,6 +38,11 @@ export class QuestionOptionDto {
   @IsOptional()
   @IsBoolean()
   isCorrect?: boolean;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(500)
+  textNepali?: string;
 }
 
 export class CreateQuestionDto {
@@ -45,6 +50,11 @@ export class CreateQuestionDto {
   @IsNotEmpty()
   @MaxLength(1000)
   text: string;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(1000)
+  textNepali?: string;
 
   @IsEnum(QUESTION_TYPES)
   type: QuestionType;
@@ -63,7 +73,17 @@ export class CreateQuestionDto {
   @IsOptional()
   @IsString()
   @MaxLength(1000)
+  correctAnswerNepali?: string;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(1000)
   explanation?: string;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(1000)
+  explanationNepali?: string;
 
   @IsOptional()
   @IsEnum(QUESTION_CATEGORIES)
