@@ -4,7 +4,7 @@ import {
   SimpleGrid, Stack, Table, Text, TextInput, Title,
 } from '@mantine/core';
 import {
-  IconBuilding, IconSchool, IconUsers, IconBriefcase, IconCurrencyRupee,
+  IconBuilding, IconSchool, IconBriefcase, IconCurrencyRupee,
   IconChartBar, IconBell, IconLogout,
 } from '@tabler/icons-react';
 import api from '../lib/api';
