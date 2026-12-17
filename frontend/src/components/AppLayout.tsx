@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import {
   AppShell,
   ActionIcon,
@@ -8,7 +8,10 @@ import {
   Box,
   Burger,
   Group,
+  Indicator,
+  ScrollArea,
   Select,
+  Stack,
   Text,
   Tooltip,
   UnstyledButton,
@@ -45,6 +48,8 @@ import {
 } from '@tabler/icons-react';
 import { Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../lib/useAuth';
+import api from '../lib/api';
+import type { EduNotification } from '../types';
 
 const academicRoles = ['admin', 'academic_coordinator', 'academic_head', 'principal', 'exam_coordinator'];
 const teachingRoles = ['teacher', 'eca_coordinator', 'quiz_club_coach', 'dance_coach', 'sports_coach'];
@@ -108,6 +113,64 @@ export function AppLayout() {
   const navigate = useNavigate();
   const isMobile = useMediaQuery('(max-width: 48em)', false);
   const isNarrowSidebar = sidebarCollapsed && !isMobile;
+  const [notificationItems, setNotificationItems] = useState<EduNotification[]>([]);
+  const [unreadCount, setUnreadCount] = useState(0);
+  const [notificationLoading, setNotificationLoading] = useState(false);
+
+  const refreshUnreadCount = useCallback(async () => {
+    if (!user?._id) return;
+    try {
+      const { data } = await api.get<{ unreadCount: number }>('/notifications/unread-count');
+      setUnreadCount(data.unreadCount);
+    } catch {
+      // The rest of the workspace remains usable if notifications are unavailable.
+    }
+  }, [user?._id]);
+
+  const loadNotifications = useCallback(async () => {
+    if (!user?._id) return;
+    setNotificationLoading(true);
+    try {
+      const [listResponse, countResponse] = await Promise.all([
+        api.get<{ data: EduNotification[] }>('/notifications', { params: { page: 1, limit: 6 } }),
+        api.get<{ unreadCount: number }>('/notifications/unread-count'),
+      ]);
+      setNotificationItems(listResponse.data.data);
+      setUnreadCount(countResponse.data.unreadCount);
+    } catch {
+      notifications.show({ title: 'Notifications unavailable', message: 'Please try again shortly.', color: 'yellow' });
+    } finally {
+      setNotificationLoading(false);
+    }
+  }, [user?._id]);
+
+  const markNotificationRead = useCallback(async (item: EduNotification) => {
+    if (item.readAt) return;
+    try {
+      const { data } = await api.patch<EduNotification>(`/notifications/${item._id}/read`);
+      setNotificationItems((current) => current.map((notification) => notification._id === item._id ? data : notification));
+      setUnreadCount((current) => Math.max(0, current - 1));
+    } catch {
+      notifications.show({ title: 'Could not update notification', message: 'Please try again.', color: 'red' });
+    }
+  }, []);
+
+  const markAllNotificationsRead = useCallback(async () => {
+    try {
+      await api.patch('/notifications/read-all');
+      const readAt = new Date().toISOString();
+      setNotificationItems((current) => current.map((item) => ({ ...item, readAt: item.readAt || readAt })));
+      setUnreadCount(0);
+    } catch {
+      notifications.show({ title: 'Could not update notifications', message: 'Please try again.', color: 'red' });
+    }
+  }, []);
+
+  useEffect(() => {
+    void refreshUnreadCount();
+    const interval = window.setInterval(() => void refreshUnreadCount(), 60_000);
+    return () => window.clearInterval(interval);
+  }, [refreshUnreadCount]);
 
   const visibleGroups = [...new Set(navItems.map((item) => item.group))]
     .map((group) => ({
@@ -155,9 +218,45 @@ export function AppLayout() {
             <Text fw={800} size="lg">EduTrack</Text>
           </Group>
           <Group gap="sm">
-            <UnstyledButton className="icon-button" aria-label="Notifications">
-              <IconBell size={20} />
-            </UnstyledButton>
+            <Menu position="bottom-end" shadow="lg" width={360} withinPortal onOpen={() => void loadNotifications()}>
+              <Menu.Target>
+                <ActionIcon variant="subtle" size="lg" aria-label={`Notifications, ${unreadCount} unread`}>
+                  <Indicator color="red" label={unreadCount > 9 ? '9+' : unreadCount} disabled={unreadCount === 0} size={16}>
+                    <IconBell size={20} />
+                  </Indicator>
+                </ActionIcon>
+              </Menu.Target>
+              <Menu.Dropdown>
+                <Menu.Label>
+                  <Group justify="space-between">
+                    <Text size="sm" fw={700}>Notifications</Text>
+                    <Badge variant="light">{unreadCount} unread</Badge>
+                  </Group>
+                </Menu.Label>
+                <ScrollArea.Autosize mah={340} type="auto">
+                  {notificationLoading ? (
+                    <Menu.Item disabled>Loading notifications…</Menu.Item>
+                  ) : notificationItems.length ? notificationItems.map((item) => (
+                    <Menu.Item key={item._id} onClick={() => void markNotificationRead(item)}>
+                      <Stack gap={3}>
+                        <Group justify="space-between" gap="xs">
+                          <Text size="sm" fw={item.readAt ? 500 : 700}>{item.title}</Text>
+                          {!item.readAt && <Badge size="xs" color="blue">New</Badge>}
+                        </Group>
+                        <Text size="xs" c="dimmed" lineClamp={2}>{item.message}</Text>
+                        <Text size="xs" c="dimmed">{item.createdAt ? new Date(item.createdAt).toLocaleString() : ''}</Text>
+                      </Stack>
+                    </Menu.Item>
+                  )) : (
+                    <Menu.Item disabled>No notifications yet.</Menu.Item>
+                  )}
+                </ScrollArea.Autosize>
+                <Menu.Divider />
+                <Menu.Item disabled={unreadCount === 0} onClick={() => void markAllNotificationsRead()}>
+                  Mark all as read
+                </Menu.Item>
+              </Menu.Dropdown>
+            </Menu>
             <Select
               aria-label="Choose color theme"
               title="Choose color theme"
