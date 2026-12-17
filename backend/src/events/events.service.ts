@@ -32,7 +32,7 @@ export class EventsService {
   ) {}
 
   async create(dto: CreateEventDto, role: UserRole, userId: string) {
-    const participationMode = dto.participationMode ?? (dto.type === 'house' ? 'house' : dto.type === 'group' ? 'group' : 'individual');
+    const participationMode = dto.participationMode ?? (dto.type === 'house' ? 'house' : dto.type === 'group' ? 'group' : 'individual');\n    const finalDate = new Date(dto.scheduledAt);\n    const selectionDate = dto.selectionScheduledAt ? new Date(dto.selectionScheduledAt) : new Date(finalDate.getTime() - 24 * 60 * 60 * 1000);\n    if (Number.isNaN(finalDate.getTime()) || Number.isNaN(selectionDate.getTime()) || selectionDate >= finalDate) {\n      throw new BadRequestException('The written selection examination must be scheduled before the final competition');\n    }\n    const selectionTotalMarks = dto.selectionTotalMarks ?? 100;\n    const selectionPassMarks = dto.selectionPassMarks ?? 0;\n    if (selectionPassMarks > selectionTotalMarks) {\n      throw new BadRequestException('Selection pass marks cannot exceed the total marks');\n    }
     const scope = dto.scope ?? (dto.type === 'classroom' ? 'period' : 'school');
     const requestedClassIds = [...new Set(dto.classIds ?? [])];
     if (scope === 'period' && !dto.timetableSlot) {
