@@ -8,7 +8,7 @@ import { InjectModel } from '@nestjs/mongoose';
 import { Model, Types } from 'mongoose';
 import { Timetable } from '../academic-management/schemas/timetable.schema.js';
 import { Assignment, AssignmentKind, AssignmentStatus } from '../assignments/schemas/assignment.schema.js';
-import { StudentResponse } from '../responses/schemas/response.schema.js';
+import { ResponseStatus, StudentResponse } from '../responses/schemas/response.schema.js';
 import { Evaluation } from '../evaluations/schemas/evaluation.schema.js';
 import { BasicSkillRecord } from '../basic-skills/schemas/basic-skill-record.schema.js';
 import { HandwritingAssessment } from '../handwriting/schemas/handwriting-assessment.schema.js';
@@ -393,7 +393,7 @@ export class DailyRecordsService {
       const workStatus = !response || response.attemptCount === 0
         ? (assignment.kind === AssignmentKind.HOMEWORK && duePassed ? 'missing' : 'not_started')
         : evaluationIsCurrent ? 'evaluated'
-        : response.status === 'submitted' || currentAttempt?.submittedAt ? 'awaiting_evaluation' : 'in_progress';
+        : response.status === ResponseStatus.SUBMITTED || currentAttempt?.submittedAt ? 'awaiting_evaluation' : 'in_progress';
       const item = { assignmentId: assignment._id, title: assignment.title, subjectId: assignment.subjectId, topicId: assignment.topicId,
         assignedAt: assignment.assignedAt, sessionDate: assignment.sessionDate, dueAt: assignment.dueAt, totalMarks: assignment.totalMarks,
         status: workStatus, isLate: Boolean(currentAttempt?.isLate), attemptCount: response?.attemptCount ?? 0, submittedAt: currentAttempt?.submittedAt,
