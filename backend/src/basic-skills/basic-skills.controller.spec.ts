@@ -8,7 +8,7 @@ describe('BasicSkillsController', () => {
   beforeEach(async () => {
     const module: TestingModule = await Test.createTestingModule({
       controllers: [BasicSkillsController],
-      providers: [{ provide: BasicSkillsService, useValue: { create: jest.fn(), findForStudent: jest.fn() } }],
+      providers: [{ provide: BasicSkillsService, useValue: { create: vi.fn(), findForStudent: vi.fn() } }],
     }).compile();
 
     controller = module.get<BasicSkillsController>(BasicSkillsController);
