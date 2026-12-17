@@ -371,6 +371,9 @@ export class QuizService {
   }
 
   async reviewSharedQuestion(id: string, dto: ApproveQuestionDto, reviewerId: string) {
+    if (!dto.isApproved && !dto.rejectionReason?.trim()) {
+      throw new BadRequestException('A review note is required when rejecting a shared question');
+    }
     if (!isValidObjectId(id)) throw new BadRequestException('Invalid shared question ID');
     const question = await this.sharedQuestionModel.findById(id);
     if (!question) throw new NotFoundException('Shared academic question not found');
