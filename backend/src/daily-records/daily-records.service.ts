@@ -6,7 +6,6 @@ import {
 } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model, Types } from 'mongoose';
-import { Timetable } from '../academic-management/schemas/timetable.schema.js';
 import { Assignment, AssignmentKind, AssignmentStatus } from '../assignments/schemas/assignment.schema.js';
 import { ResponseStatus, StudentResponse } from '../responses/schemas/response.schema.js';
 import { Evaluation } from '../evaluations/schemas/evaluation.schema.js';
@@ -16,10 +15,8 @@ import { StudentWeakness } from '../weaknesses/schemas/student-weakness.schema.j
 import { DailyStudentNote } from './schemas/daily-student-note.schema.js';
 import { DisciplineObservation } from '../discipline/schemas/discipline-observation.schema.js';
 import { SaveDailyStudentNoteDto } from './dto/daily-learning-record.dto.js';
-import { AcademicPeriod, AcademicSessionType } from '../academic-management/schemas/period.schema.js';
 import { SchoolClass } from '../classes/schemas/class.schema.js';
 import { Student, StudentStatus } from '../students/schemas/student.schema.js';
-import { Teacher } from '../teachers/schemas/teacher.schema.js';
 import { AttendanceLevel, ACADEMIC_STAFF_ROLES, TEACHING_STAFF_ROLES, User, UserRole } from '../users/schemas/user.schema.js';
 import {
   MonthlyAttendanceQueryDto,
@@ -64,12 +61,6 @@ export class DailyRecordsService {
     private readonly studentModel: Model<Student>,
     @InjectModel(User.name)
     private readonly userModel: Model<User>,
-    @InjectModel(Timetable.name)
-    private readonly timetableModel: Model<Timetable>,
-    @InjectModel(Teacher.name)
-    private readonly teacherModel: Model<Teacher>,
-    @InjectModel(AcademicPeriod.name)
-    private readonly periodModel: Model<AcademicPeriod>,
   ) {}
 
   async findClasses(userId: string, role: UserRole) {
@@ -82,16 +73,19 @@ export class DailyRecordsService {
       .populate('classTeacherId', 'displayName username')
       .sort({ academicYear: -1, className: 1, section: 1 })
       .lean();
-    const firstPeriodTeachers = await Promise.all(classes.map((schoolClass) => this.firstPeriodTeacherUserId(schoolClass._id)));
-    await Promise.all(classes.map((schoolClass, index) => this.syncClassTeacher(schoolClass, firstPeriodTeachers[index])));
-
     if (role === UserRole.LEVEL_COORDINATOR) {
       const user = await this.userModel.findById(this.objectId(userId, 'user')).select('attendanceLevel').lean();
       if (!user?.attendanceLevel) return [];
       return classes.filter((schoolClass) => this.classMatchesLevel(schoolClass.className, user.attendanceLevel!));
     }
     if (TEACHING_STAFF_ROLES.includes(role as (typeof TEACHING_STAFF_ROLES)[number])) {
-      return classes.filter((_, index) => firstPeriodTeachers[index] === userId);
+      return classes.filter((schoolClass) => {
+        const reference = schoolClass.classTeacherId as unknown as Types.ObjectId | { _id?: Types.ObjectId } | undefined;
+        const classTeacherId = reference && typeof reference === 'object' && '_id' in reference
+          ? reference._id?.toString()
+          : reference?.toString();
+        return classTeacherId === userId;
+      });
     }
     return classes;
   }
@@ -457,10 +451,9 @@ export class DailyRecordsService {
         throw new ForbiddenException('You can only view attendance within your assigned grade level');
       }
     } else if (TEACHING_STAFF_ROLES.includes(role as (typeof TEACHING_STAFF_ROLES)[number])) {
-      const firstPeriodTeacherId = await this.firstPeriodTeacherUserId(schoolClass._id);
-      await this.syncClassTeacher(schoolClass, firstPeriodTeacherId);
-      if (firstPeriodTeacherId !== userId) {
-        throw new ForbiddenException('Only the first-period teacher in this section’s regular timetable can view or modify its attendance');
+      const classTeacherId = schoolClass.classTeacherId?.toString();
+      if (classTeacherId !== userId) {
+        throw new ForbiddenException('Only the designated class teacher can view or modify this class attendance');
       }
     }
     return schoolClass;
@@ -494,24 +487,6 @@ export class DailyRecordsService {
     if (level === AttendanceLevel.NURSERY_TO_3) return grade <= 3;
     if (level === AttendanceLevel.GRADES_4_TO_7) return grade >= 4 && grade <= 7;
     return grade >= 8 && grade <= 10;
-  }
-
-  private async firstPeriodTeacherUserId(classId: Types.ObjectId) {
-    const timetable = await this.timetableModel.findOne({ classId, sessionType: AcademicSessionType.REGULAR }).lean();
-    if (!timetable) return undefined;
-    const firstPeriod = await this.periodModel.findOne({
-      academicYearId: timetable.academicYearId,
-      sessionType: AcademicSessionType.REGULAR,
-      periodNumber: 1,
-    }).select('_id').lean();
-    if (!firstPeriod) return undefined;
-    const weekdayOrder = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'];
-    const entry = timetable.entries
-      .filter((item) => item.periodId.toString() === firstPeriod._id.toString())
-      .sort((a, b) => weekdayOrder.indexOf(a.dayOfWeek) - weekdayOrder.indexOf(b.dayOfWeek))[0];
-    if (!entry) return undefined;
-    const teacher = await this.teacherModel.findById(entry.teacherId).select('userId').lean();
-    return teacher?.userId?.toString();
   }
 
   private validateDateKey(dateKey: string) {
