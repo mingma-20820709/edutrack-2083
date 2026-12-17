@@ -18,6 +18,7 @@ import { UserRole } from '../users/schemas/user.schema.js';
 import { DailyRecordsService } from './daily-records.service.js';
 import { DailyAttendance } from './schemas/daily-attendance.schema.js';
 import { DailyStudentNote } from './schemas/daily-student-note.schema.js';
+import { DisciplineObservation } from '../discipline/schemas/discipline-observation.schema.js';
 
 const query = () => {
   const result: any = {};
@@ -52,6 +53,7 @@ describe('DailyRecordsService', () => {
         DailyRecordsService,
         { provide: getModelToken(DailyAttendance.name), useValue: attendanceModel },
         { provide: getModelToken(DailyStudentNote.name), useValue: modelMock() },
+        { provide: getModelToken(DisciplineObservation.name), useValue: modelMock() },
         { provide: getModelToken(Assignment.name), useValue: modelMock() },
         { provide: getModelToken(StudentResponse.name), useValue: modelMock() },
         { provide: getModelToken(Evaluation.name), useValue: modelMock() },
