@@ -1085,7 +1085,7 @@ export function EventsPage() {
                   ]}
                   onChange={(scope) => {
                     const participationMode = form.participationMode;
-                    const type = eventTypeFor(scope, participationMode);
+                    const type = eventTypeFor(scope as EventForm['scope'], participationMode as EventForm['participationMode']);
                     setForm({
                       ...form,
                       scope: scope as EventForm['scope'],
@@ -1116,7 +1116,7 @@ export function EventsPage() {
                 value={form.participationMode}
                 onChange={(participationMode) => {
                   if (!participationMode) return;
-                  const type = eventTypeFor(form.scope, participationMode);
+                  const type = eventTypeFor(form.scope, participationMode as EventForm['participationMode']);
                   setForm({
                     ...form,
                     participationMode: participationMode as EventForm['participationMode'],
