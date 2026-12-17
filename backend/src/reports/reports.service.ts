@@ -105,7 +105,27 @@ export class ReportsService {
     const evaluated = sumMetric('evaluated');
     const marksAwarded = sumMetric('marksAwarded');
     const availableMarks = sumMetric('availableMarks');
+    const aggregateKind = (kind: 'classwork' | 'homework') => {
+      const sum = (key: 'assigned' | 'submitted' | 'evaluated' | 'awaitingEvaluation' | 'missing' | 'pending' | 'late' | 'marksAwarded' | 'availableMarks') =>
+        reports.reduce((total, report) => total + report.summary[kind][key], 0);
+      const kindMarks = sum('marksAwarded');
+      const kindAvailable = sum('availableMarks');
+      return {
+        assigned: sum('assigned'),
+        submitted: sum('submitted'),
+        evaluated: sum('evaluated'),
+        awaitingEvaluation: sum('awaitingEvaluation'),
+        missing: sum('missing'),
+        pending: sum('pending'),
+        late: sum('late'),
+        marksAwarded: kindMarks,
+        availableMarks: kindAvailable,
+        averagePercentage: kindAvailable > 0 ? Number((kindMarks / kindAvailable * 100).toFixed(2)) : null,
+      };
+    };
     const aggregate = {
+      classwork: aggregateKind('classwork'),
+      homework: aggregateKind('homework'),
       assigned,
       submitted,
       evaluated,
