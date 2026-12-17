@@ -52,7 +52,7 @@ export class ResponsesService {
     const responses = await this.responseModel.find({
       studentId: student._id,
       assignmentId: { $in: assignments.map((item) => item._id) },
-    }).select('assignmentId status attemptCount lastSubmittedAt attempts.submittedAt attempts.isLate').lean();
+    }).select('assignmentId status attemptCount lastSubmittedAt attempts.submittedAt attempts.isLate attempts.evaluationId').lean();
     const responseMap = new Map(responses.map((item) => [item.assignmentId.toString(), item]));
 
     return assignments.map((assignment) => {
@@ -66,11 +66,13 @@ export class ResponsesService {
           attemptCount: response.attemptCount,
           lastSubmittedAt: response.lastSubmittedAt,
           isLate: latestAttempt?.isLate ?? false,
+          isEvaluated: Boolean(latestAttempt?.evaluationId),
         } : {
           status: expired ? 'missing' : 'pending',
           attemptCount: 0,
           lastSubmittedAt: null,
           isLate: false,
+          isEvaluated: false,
         },
       };
     });
