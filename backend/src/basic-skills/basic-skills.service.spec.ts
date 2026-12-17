@@ -13,11 +13,11 @@ describe('BasicSkillsService', () => {
 
   beforeEach(async () => {
     const model = {
-      findById: jest.fn(),
-      findOne: jest.fn(),
-      find: jest.fn(),
-      create: jest.fn(),
-      exists: jest.fn(),
+      findById: vi.fn(),
+      findOne: vi.fn(),
+      find: vi.fn(),
+      create: vi.fn(),
+      exists: vi.fn(),
     };
     const module: TestingModule = await Test.createTestingModule({
       providers: [
