@@ -42,7 +42,7 @@ export class DashboardService {
     };
     const assignmentFilter = {
       status: AssignmentStatus.PUBLISHED,
-      assignedAt: { $gte: fromDate, $lte: toDate },
+      publishedAt: { $gte: fromDate, $lte: toDate },
     };
     const [
       totalStudents, totalTeachers, totalClasses, assignments,
@@ -58,6 +58,7 @@ export class DashboardService {
         { $group: { _id: '$entries.status', count: { $sum: 1 } } },
       ]).exec() as Promise<AttendanceCount[]>,
       this.weaknessModel.countDocuments({ status: WeaknessStatus.ACTIVE }),
+      this.weaknessModel.distinct('studentId', { status: WeaknessStatus.ACTIVE }),
       this.evaluationModel.distinct('responseId', { evaluatedAt: { $gte: fromDate, $lte: toDate } }),
     ]);
     const assignmentIds = assignments.map((item) => item._id);
@@ -93,7 +94,7 @@ export class DashboardService {
         present, late, absent, leave, recordedEntries: attendanceTotal,
         attendanceRate: attendanceTotal ? Number(((present + late) / attendanceTotal * 100).toFixed(2)) : null,
       },
-      learningSupport: { activeWeaknessRecords: activeWeaknesses },
+      learningSupport: { activeWeaknessRecords: activeWeaknesses, studentsNeedingSupport: activeWeaknessStudents.length },
       assessment: { evaluatedResponsesInPeriod: recentEvaluations.length },
     };
   }
