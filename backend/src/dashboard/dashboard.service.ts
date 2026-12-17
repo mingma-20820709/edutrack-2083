@@ -253,19 +253,23 @@ export class DashboardService {
         .sort({ assignedAt: 1, _id: 1 }).lean(),
     ]);
 
+    const getRefId = (value: unknown): string => {
+      if (value && typeof value === 'object' && '_id' in value) return String((value as { _id: unknown })._id);
+      return String(value);
+    };
     const classTeacherSet = new Set(classTeacherIds.map((id) => id.toString()));
     const classRows = classes.map((schoolClass) => {
       const isClassTeacher = isAcademicStaff || classTeacherSet.has(schoolClass._id.toString());
       const timetable = timetables.find((item) => item.classId.toString() === schoolClass._id.toString());
       const dayEntries = (timetable?.entries ?? [])
         .filter((entry) => entry.dayOfWeek === dayOfWeek)
-        .filter((entry) => isAcademicStaff || isClassTeacher || entry.teacherId.toString() === teacherId?.toString())
+        .filter((entry) => isAcademicStaff || isClassTeacher || getRefId(entry.teacherId) === teacherId?.toString())
         .map((entry) => ({
           ...entry,
           assignments: assignments.filter((assignment) =>
             assignment.classId.toString() === schoolClass._id.toString() &&
-            assignment.periodId?.toString() === entry.periodId.toString() &&
-            (isAcademicStaff || isClassTeacher || assignment.createdBy.toString() === userId),
+            getRefId(assignment.periodId) === getRefId(entry.periodId) &&
+            (isAcademicStaff || isClassTeacher || getRefId(assignment.createdBy) === userId),
           ),
         }));
       const classAssignments = assignments.filter((assignment) =>
