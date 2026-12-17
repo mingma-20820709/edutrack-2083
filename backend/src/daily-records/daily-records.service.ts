@@ -364,12 +364,16 @@ export class DailyRecordsService {
       this.dailyNoteModel.findOne({ studentId: studentObjectId, classId: schoolClass._id, dateKey }).lean(),
     ]);
     const assignmentIds = assignments.map((item) => item._id);
-    const [responses, evaluations] = assignmentIds.length ? await Promise.all([
+    let responses: any[] = [];
+    let evaluations: any[] = [];
+    if (assignmentIds.length) {
+      [responses, evaluations] = await Promise.all([
       this.responseModel.find({ studentId: studentObjectId, assignmentId: { $in: assignmentIds } }).select('assignmentId attemptCount status attempts lastSubmittedAt').lean(),
       this.evaluationModel.find({ studentId: studentObjectId, assignmentId: { $in: assignmentIds } })
         .select('assignmentId submissionAttempt revision totalMarks marksAwarded percentage evaluatedAt overallFeedback nextSteps').sort({ evaluatedAt: -1, revision: -1 }).lean(),
-    ]) : [[], []];
-    const responseByAssignment = new Map(responses.map((item) => [item.assignmentId.toString(), item]));
+      ]) as [any[], any[]];
+    }
+    const responseByAssignment = new Map<string, any>(responses.map((item) => [item.assignmentId.toString(), item]));
     const evaluationByAssignment = new Map<string, any>();
     for (const evaluation of evaluations) {
       const key = evaluation.assignmentId.toString();
@@ -382,7 +386,7 @@ export class DailyRecordsService {
       const evaluation = evaluationByAssignment.get(assignment._id.toString());
       const currentAttempt = response?.attempts?.find((attempt) => attempt.attemptNumber === response.attemptCount);
       const evaluationIsCurrent = Boolean(response && evaluation && evaluation.submissionAttempt === response.attemptCount);
-      const duePassed = Boolean(assignment.dueAt && new Date(assignment.dueAt).getTime() < end.getTime());
+      const duePassed = Boolean(assignment.dueAt && assignment.dueAt.getTime() < end.getTime());
       const workStatus = !response || response.attemptCount === 0
         ? (assignment.kind === AssignmentKind.HOMEWORK && duePassed ? 'missing' : 'not_started')
         : evaluationIsCurrent ? 'evaluated'
