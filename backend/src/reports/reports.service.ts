@@ -39,7 +39,14 @@ export class ReportsService {
     @InjectModel(DisciplineObservation.name) private readonly disciplineModel: Model<DisciplineObservation>,
   ) {}
 
-  async getMyProgress(userId: string, query: StudentProgressReportQueryDto, role: UserRole) {\n    if (role !== UserRole.STUDENT) throw new ForbiddenException('Only student accounts can use this endpoint');\n    const student = await this.studentModel.findOne({ userId: this.objectId(userId, 'user') }).select('_id').lean();\n    if (!student) throw new NotFoundException('Student profile is not linked to this account');\n    return this.getStudentProgress(student._id.toString(), query, userId, role);\n  }\n\n  async getStudentProgress(studentId: string, query: StudentProgressReportQueryDto, userId: string, role: UserRole) {
+  async getMyProgress(userId: string, query: StudentProgressReportQueryDto, role: UserRole) {
+    if (role !== UserRole.STUDENT) throw new ForbiddenException('Only student accounts can use this endpoint');
+    const student = await this.studentModel.findOne({ userId: this.objectId(userId, 'user') }).select('_id').lean();
+    if (!student) throw new NotFoundException('Student profile is not linked to this account');
+    return this.getStudentProgress(student._id.toString(), query, userId, role);
+  }
+
+  async getStudentProgress(studentId: string, query: StudentProgressReportQueryDto, userId: string, role: UserRole) {
     const studentObjectId = this.objectId(studentId, 'student');
     this.validateDate(query.from);
     this.validateDate(query.to);
@@ -107,7 +114,9 @@ export class ReportsService {
       const submitted = Boolean(response?.lastSubmittedAt);
       const currentAttempt = response?.attempts?.find((attempt: { attemptNumber: number; submittedAt?: Date; isLate?: boolean }) => attempt.attemptNumber === response.attemptCount);
       const evaluation = response ? latestEvaluation.get(response._id.toString()) : undefined;
-      const overdue = assignment.kind === AssignmentKind.HOMEWORK\n        ? Boolean(assignment.dueAt && assignment.dueAt <= toDate)\n        : Boolean(assignment.sessionDate && assignment.sessionDate <= toDate);
+      const overdue = assignment.kind === AssignmentKind.HOMEWORK
+        ? Boolean(assignment.dueAt && assignment.dueAt <= toDate)
+        : Boolean(assignment.sessionDate && assignment.sessionDate <= toDate);
       const status = evaluation ? 'evaluated' : submitted ? 'awaiting_evaluation' : overdue ? 'missing' : 'pending';
       return {
         assignmentId: assignment._id,
