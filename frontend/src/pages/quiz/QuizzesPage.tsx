@@ -42,6 +42,7 @@ import type {
   PaginatedResponse,
   Question,
   Quiz,
+  QuizQuestionSnapshot,
   QuizDeliveryMode,
   QuizParticipationMode,
   QuizProgrammeType,
@@ -706,6 +707,59 @@ export function QuizzesPage() {
     return question ? [{ id, text: question.text, nepali: question.textNepali, details: [question.subject, question.topic, question.difficulty].filter(Boolean).join(' · '), options: question.options, answer: question.correctAnswer, answerNepali: question.correctAnswerNepali, explanation: question.explanation, explanationNepali: question.explanationNepali, marks: question.marks, negativeMarks: question.negativeMarks, timeLimitSeconds: question.timeLimitSeconds, mediaUrl: question.mediaUrl, mediaType: question.mediaType }] : [];
   });
 
+
+  const getManagedQuestion = (questionId: string): QuizQuestionSnapshot | undefined => {
+    const savedSnapshot = questionQuiz?.questions?.find((item) => item.questionId === questionId);
+    if (savedSnapshot) return savedSnapshot;
+
+    const source = (questionQuiz as (Quiz & { questionSource?: string }) | null)?.questionSource;
+    if (source === 'independent_gk') {
+      const question = gkQuestions.find((item) => item._id === questionId);
+      if (!question) return undefined;
+      const category = typeof question.categoryId === 'object' ? question.categoryId?.name : question.categoryId;
+      return {
+        questionId, order: questionSelectionIds.indexOf(questionId) + 1,
+        marks: question.marks ?? 1, negativeMarks: question.negativeMarks ?? 0,
+        timeLimitSeconds: question.timeLimitSeconds, text: question.text,
+        textNepali: question.textNepali, source: 'independent_gk',
+        type: question.type as QuizQuestionSnapshot['type'], options: question.options,
+        correctAnswer: question.correctAnswer, correctAnswerNepali: question.correctAnswerNepali,
+        explanation: question.explanation, mediaUrl: question.mediaUrl, mediaType: question.mediaType,
+        subject: category || 'General Knowledge', difficulty: question.difficulty,
+      };
+    }
+    if (source === 'shared_academic') {
+      const question = sharedQuestions.find((item) => item._id === questionId);
+      if (!question) return undefined;
+      return {
+        questionId, order: questionSelectionIds.indexOf(questionId) + 1,
+        marks: question.marks ?? 1, negativeMarks: question.negativeMarks ?? 0,
+        timeLimitSeconds: question.timeLimitSeconds, text: question.text,
+        textNepali: question.textNepali, source: 'shared_academic',
+        type: question.type as QuizQuestionSnapshot['type'], options: question.options,
+        correctAnswer: question.correctAnswer, correctAnswerNepali: question.correctAnswerNepali,
+        explanation: question.explanation, mediaUrl: question.mediaUrl, mediaType: question.mediaType,
+        subject: question.subject, difficulty: question.difficulty,
+      };
+    }
+    const question = bankQuestions.find((item) => item._id === questionId);
+    if (!question) return undefined;
+    return {
+      questionId, order: questionSelectionIds.indexOf(questionId) + 1,
+      marks: question.marks ?? 1, negativeMarks: question.negativeMarks ?? 0,
+      timeLimitSeconds: question.timeLimitSeconds, text: question.text,
+      textNepali: question.textNepali, source: 'academic_bank', type: question.type,
+      options: question.options, correctAnswer: question.correctAnswer,
+      correctAnswerNepali: question.correctAnswerNepali, explanation: question.explanation,
+      mediaUrl: question.mediaUrl, mediaType: question.mediaType,
+      subject: question.subject, difficulty: question.difficulty,
+    };
+  };
+
+  const managedQuestionTotalMarks = questionSelectionIds.reduce(
+    (total, questionId) => total + (getManagedQuestion(questionId)?.marks ?? 0), 0,
+  );
+
   const participantQuizSlot = (participantQuiz as (Quiz & { timetableSlot?: TeacherSlot }) | null)?.timetableSlot;
   const participantQuizClassId = participantQuiz
     ? (typeof participantQuiz.classId === 'object' && participantQuiz.classId
@@ -917,14 +971,14 @@ export function QuizzesPage() {
           <Card withBorder radius="md" padding="sm">
             <Group justify="space-between" mb="xs">
               <Text fw={700} size="sm">Current question order</Text>
-              <Badge color="teal" variant="light">{questionSelectionIds.length} selected · {questionQuiz?.questions.filter((item) => questionSelectionIds.includes(item.questionId)).reduce((sum, item) => sum + (item.marks || 0), 0) || 0} marks</Badge>
+              <Badge color="teal" variant="light">{questionSelectionIds.length} selected · {managedQuestionTotalMarks} marks</Badge>
             </Group>
             {questionSelectionIds.length === 0 ? (
               <Text size="xs" c="dimmed">No questions selected. Choose questions from the bank below.</Text>
             ) : (
               <Stack gap="xs" mah={280} style={{ overflowY: 'auto' }}>
                 {questionSelectionIds.map((questionId, index) => {
-                  const snapshot = questionQuiz?.questions.find((item) => item.questionId === questionId);
+                  const snapshot = getManagedQuestion(questionId);
                   if (!snapshot) return (
                     <Group key={questionId} justify="space-between">
                       <Text size="xs">{index + 1}. Question details will load from the selected bank below.</Text>
