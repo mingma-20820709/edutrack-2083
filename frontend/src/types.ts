@@ -297,6 +297,7 @@ export interface Quiz {
   liveDeliveryMode: QuizDeliveryMode;
   questions: QuizQuestionSnapshot[];
   status: QuizStatus;
+  isArchived?: boolean;
   approvalStatus: 'draft' | 'pending' | 'approved' | 'rejected';
   scheduledAt?: string;
   startedAt?: string;
