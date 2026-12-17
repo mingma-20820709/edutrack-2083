@@ -11,6 +11,7 @@ import { User } from '../users/schemas/user.schema.js';
 import { AcademicManagementService } from './academic-management.service.js';
 import { Book } from './schemas/book.schema.js';
 import { AcademicPeriod } from './schemas/period.schema.js';
+import { ClassPeriodSetting } from './schemas/class-period-setting.schema.js';
 import { Timetable } from './schemas/timetable.schema.js';
 
 describe('AcademicManagementService', () => {
@@ -22,6 +23,7 @@ describe('AcademicManagementService', () => {
   const assignmentModel = { findOne: vi.fn(), findOneAndUpdate: vi.fn(), exists: vi.fn() };
   const userModel = { findById: vi.fn(), findOne: vi.fn(), find: vi.fn() };
   const periodModel = { findById: vi.fn(), findOne: vi.fn(), find: vi.fn(), create: vi.fn() };
+  const classPeriodSettingModel = { findOne: vi.fn(), find: vi.fn(), findOneAndUpdate: vi.fn() };
   const timetableModel = { findById: vi.fn(), findOne: vi.fn(), findOneAndUpdate: vi.fn(), exists: vi.fn() };
   let service: AcademicManagementService;
 
@@ -38,6 +40,7 @@ describe('AcademicManagementService', () => {
         { provide: getModelToken(TeacherAssignment.name), useValue: assignmentModel },
         { provide: getModelToken(User.name), useValue: userModel },
         { provide: getModelToken(AcademicPeriod.name), useValue: periodModel },
+        { provide: getModelToken(ClassPeriodSetting.name), useValue: classPeriodSettingModel },
         { provide: getModelToken(Timetable.name), useValue: timetableModel },
       ],
     }).compile();
