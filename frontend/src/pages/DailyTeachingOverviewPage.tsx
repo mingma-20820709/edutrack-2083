@@ -2,7 +2,6 @@ import { useCallback, useEffect, useState } from 'react';
 import {
   Alert, Badge, Button, Card, Group, SimpleGrid, Stack, Text, TextInput, Title,
 } from '@mantine/core';
-import { notifications } from '@mantine/notifications';
 import { IconCalendarClock, IconClipboardList, IconRefresh } from '@tabler/icons-react';
 import api from '../lib/api';
 
