@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import {
   Alert, Badge, Button, Card, Group, SimpleGrid, Stack, Text, TextInput, Title,
 } from '@mantine/core';
@@ -54,6 +55,7 @@ function periodLabel(value: PeriodRef | string) {
 }
 
 export function DailyTeachingOverviewPage() {
+  const navigate = useNavigate();
   const [date, setDate] = useState(new Date().toISOString().slice(0, 10));
   const [data, setData] = useState<DailyOverview | null>(null);
   const [loading, setLoading] = useState(true);
@@ -101,7 +103,10 @@ export function DailyTeachingOverviewPage() {
                     <Title order={3}>{item.class.className} · Section {item.class.section}</Title>
                     <Text size="xs" c="dimmed">{item.isClassTeacher ? 'Class teacher overview · full day' : data.accessScope === 'school' ? 'School overview · full day' : 'Your subject periods'}</Text>
                   </div>
-                  <Badge color={item.isClassTeacher ? 'teal' : data.accessScope === 'school' ? 'violet' : 'blue'}>{item.isClassTeacher ? 'Class teacher' : data.accessScope === 'school' ? 'Administrator view' : 'Subject teacher'}</Badge>
+                  <Group gap="xs">
+                    {(item.isClassTeacher || data.accessScope === 'school') && <Button size="xs" variant="light" onClick={() => navigate('/daily-learning-records')}>Student performance</Button>}
+                    <Badge color={item.isClassTeacher ? 'teal' : data.accessScope === 'school' ? 'violet' : 'blue'}>{item.isClassTeacher ? 'Class teacher' : data.accessScope === 'school' ? 'Administrator view' : 'Subject teacher'}</Badge>
+                  </Group>
                 </Group>
                 {item.periods.length ? (
                   <Stack gap="sm">
