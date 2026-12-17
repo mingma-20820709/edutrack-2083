@@ -14,7 +14,7 @@ export type QuizProgrammeType = (typeof QUIZ_PROGRAMME_TYPES)[number];
 export const QUIZ_PURPOSES = ['subject', 'gk_growth'] as const;
 export type QuizPurpose = (typeof QUIZ_PURPOSES)[number];
 
-export const QUIZ_QUESTION_SOURCES = ['academic_bank', 'independent_gk'] as const;
+export const QUIZ_QUESTION_SOURCES = ['academic_bank', 'shared_academic', 'independent_gk'] as const;
 export type QuizQuestionSource = (typeof QUIZ_QUESTION_SOURCES)[number];
 
 export const QUIZ_PARTICIPATION_MODES = [
