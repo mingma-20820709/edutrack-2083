@@ -1072,7 +1072,14 @@ export function QuizzesPage() {
                             </Button>
                           )}
                           {isStaff && quiz.status !== 'live' && (
-                            <Button size="xs" variant="subtle" color="red" onClick={() => void deleteQuiz(quiz)}>
+                            <Button
+                              size="xs"
+                              variant="subtle"
+                              color="red"
+                              disabled={(quiz.attemptCount ?? 0) > 0}
+                              title={(quiz.attemptCount ?? 0) > 0 ? 'Cannot delete a quiz with participant attempts; history is preserved.' : 'Delete quiz'}
+                              onClick={() => void deleteQuiz(quiz)}
+                            >
                               <IconTrash size={14} />
                             </Button>
                           )}
