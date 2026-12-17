@@ -245,7 +245,7 @@ export interface QuizQuestionSnapshot {
   timeLimitSeconds?: number;
   text: string;
   textNepali?: string;
-  source?: 'academic_bank' | 'independent_gk';
+  source?: 'academic_bank' | 'shared_academic' | 'independent_gk';
   type: QuestionType;
   options?: QuestionOption[];
   correctAnswer?: string;
@@ -263,7 +263,7 @@ export interface Quiz {
   description?: string;
   programmeType: QuizProgrammeType;
   purpose?: QuizPurpose;
-  questionSource?: 'academic_bank' | 'independent_gk';
+  questionSource?: 'academic_bank' | 'shared_academic' | 'independent_gk';
   participationMode: QuizParticipationMode;
   rotationType?: 'unidirectional' | 'bidirectional';
   roundFormat?: string;
