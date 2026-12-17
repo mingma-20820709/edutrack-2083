@@ -592,7 +592,12 @@ export class QuizzesService {
     if (quiz.status === 'live') {
       throw new BadRequestException('Complete or cancel a live quiz before deleting');
     }
-    await this.attemptModel.deleteMany({ quizId: quiz._id });
+    const existingAttempts = await this.attemptModel.countDocuments({ quizId: quiz._id });
+    if (existingAttempts > 0) {
+      throw new BadRequestException(
+        'This quiz has participant attempts and cannot be deleted because its scoring history must be preserved. Cancel or archive it instead.',
+      );
+    }
     return quiz.deleteOne();
   }
 
