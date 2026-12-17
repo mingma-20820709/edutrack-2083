@@ -514,19 +514,6 @@ export class DailyRecordsService {
     return teacher?.userId?.toString();
   }
 
-  private async syncClassTeacher(schoolClass: SchoolClass & { _id: Types.ObjectId }, firstPeriodTeacherId?: string) {
-    const reference = schoolClass.classTeacherId as unknown as Types.ObjectId | { _id?: Types.ObjectId } | undefined;
-    const currentId = reference && typeof reference === 'object' && '_id' in reference
-      ? reference._id?.toString()
-      : reference?.toString();
-    if (currentId === firstPeriodTeacherId) return;
-    if (firstPeriodTeacherId) {
-      await this.classModel.updateOne({ _id: schoolClass._id }, { $set: { classTeacherId: new Types.ObjectId(firstPeriodTeacherId) } });
-    } else {
-      await this.classModel.updateOne({ _id: schoolClass._id }, { $unset: { classTeacherId: 1 } });
-    }
-  }
-
   private validateDateKey(dateKey: string) {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(dateKey)) {
       throw new BadRequestException('Attendance date must use YYYY-MM-DD format');
