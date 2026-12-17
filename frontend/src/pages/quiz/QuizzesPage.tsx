@@ -81,6 +81,11 @@ type IndependentGkQuestion = {
 type SharedAcademicQuestion = {
   _id: string; text: string; textNepali?: string; type: string; difficulty: string;
   subject: string; classLevel: string; topic?: string; category?: string; status: 'approved';
+  options?: Array<{ text: string; textNepali?: string; isCorrect?: boolean }>;
+  correctAnswer?: string; correctAnswerNepali?: string;
+  explanation?: string; explanationNepali?: string;
+  marks?: number; negativeMarks?: number; timeLimitSeconds?: number;
+  mediaUrl?: string; mediaType?: 'image' | 'audio' | 'video';
 };
 
 const programmeLabels: Record<QuizProgrammeType, string> = {
@@ -139,6 +144,7 @@ export function QuizzesPage() {
   const [bankQuestions, setBankQuestions] = useState<Question[]>([]);
   const [gkQuestions, setGkQuestions] = useState<IndependentGkQuestion[]>([]);
   const [sharedQuestions, setSharedQuestions] = useState<SharedAcademicQuestion[]>([]);
+  const [previewSharedQuestion, setPreviewSharedQuestion] = useState<SharedAcademicQuestion | null>(null);
   const [students, setStudents] = useState<Student[]>([]);
   const [teacherSlots, setTeacherSlots] = useState<TeacherSlot[]>([]);
   const [teacherAcademicYearName, setTeacherAcademicYearName] = useState('');
@@ -1028,6 +1034,70 @@ export function QuizzesPage() {
         </Stack>
       </Modal>
 
+      <Modal opened={Boolean(previewSharedQuestion)} onClose={() => setPreviewSharedQuestion(null)} title="Shared question preview" size="lg" centered>
+        {previewSharedQuestion && (
+          <Stack gap="sm">
+            <Group gap="xs">
+              <Badge>{previewSharedQuestion.type.replace(/_/g, ' ')}</Badge>
+              <Badge variant="light">{previewSharedQuestion.difficulty}</Badge>
+              <Badge color="teal">Approved shared question</Badge>
+            </Group>
+            <Text fw={600}>{previewSharedQuestion.text}</Text>
+            {previewSharedQuestion.textNepali && <Text>{previewSharedQuestion.textNepali}</Text>}
+            {previewSharedQuestion.mediaUrl && (
+              <Stack gap={4}>
+                {previewSharedQuestion.mediaType === 'image' ? <img src={previewSharedQuestion.mediaUrl} alt="Question media" style={{ maxWidth: '100%', maxHeight: 260, objectFit: 'contain' }} /> : null}
+                {previewSharedQuestion.mediaType === 'audio' ? <audio controls src={previewSharedQuestion.mediaUrl} /> : null}
+                {previewSharedQuestion.mediaType === 'video' ? <video controls src={previewSharedQuestion.mediaUrl} style={{ maxWidth: '100%', maxHeight: 260 }} /> : null}
+              </Stack>
+            )}
+            {previewSharedQuestion.options?.length ? (
+              <Stack gap={5}>
+                <Text size="sm" fw={600}>Options / विकल्प</Text>
+                {previewSharedQuestion.options.map((option, index) => (
+                  <Card key={index} padding="xs" withBorder>
+                    <Group justify="space-between">
+                      <Stack gap={2}><Text size="sm">{option.text}</Text>{option.textNepali && <Text size="sm" c="dimmed">{option.textNepali}</Text>}</Stack>
+                      {option.isCorrect && <Badge color="green" leftSection={<IconCheck size={12} />}>Correct</Badge>}
+                    </Group>
+                  </Card>
+                ))}
+              </Stack>
+            ) : (
+              <Card padding="sm" withBorder>
+                <Text size="xs" c="dimmed">Correct answer / सही उत्तर</Text>
+                <Text>{previewSharedQuestion.correctAnswer || '—'}</Text>
+                {previewSharedQuestion.correctAnswerNepali && <Text>{previewSharedQuestion.correctAnswerNepali}</Text>}
+              </Card>
+            )}
+            {(previewSharedQuestion.explanation || previewSharedQuestion.explanationNepali) && (
+              <Card padding="sm" withBorder>
+                <Text size="sm" fw={600}>Explanation / व्याख्या</Text>
+                {previewSharedQuestion.explanation && <Text size="sm">{previewSharedQuestion.explanation}</Text>}
+                {previewSharedQuestion.explanationNepali && <Text size="sm">{previewSharedQuestion.explanationNepali}</Text>}
+              </Card>
+            )}
+            <Group gap="xs">
+              <Badge variant="light">Class {previewSharedQuestion.classLevel}</Badge>
+              {previewSharedQuestion.category && <Badge variant="light">{previewSharedQuestion.category}</Badge>}
+              {previewSharedQuestion.topic && <Badge variant="light">{previewSharedQuestion.topic}</Badge>}
+              <Badge variant="light">{previewSharedQuestion.marks ?? 1} mark(s)</Badge>
+              <Badge variant="light">Negative: {previewSharedQuestion.negativeMarks ?? 0}</Badge>
+              {previewSharedQuestion.timeLimitSeconds && <Badge variant="light">{previewSharedQuestion.timeLimitSeconds}s</Badge>}
+            </Group>
+            <Group justify="flex-end">
+              <Button variant="default" onClick={() => setPreviewSharedQuestion(null)}>Close</Button>
+              <Button onClick={() => {
+                setSelectedQuestionIds((prev) => prev.includes(previewSharedQuestion._id) ? prev : [...prev, previewSharedQuestion._id]);
+                setPreviewSharedQuestion(null);
+              }}>
+                {selectedQuestionIds.includes(previewSharedQuestion._id) ? 'Already selected' : 'Select question'}
+              </Button>
+            </Group>
+          </Stack>
+        )}
+      </Modal>
+
       <Modal opened={opened} onClose={() => setOpened(false)} title={<Title order={3}>Create quiz</Title>} size="xl" centered>
         <Stack gap="md">
           <Text fw={700}>1. Quiz details</Text>
@@ -1333,15 +1403,18 @@ export function QuizzesPage() {
                   filteredSharedQuestions.length === 0 ? (
                     <Text size="xs" c="dimmed">No approved shared academic questions match these filters. Shared questions must be approved by the platform owner.</Text>
                   ) : filteredSharedQuestions.map((q) => (
-                    <Checkbox
-                      key={q._id}
-                      checked={selectedQuestionIds.includes(q._id)}
-                      onChange={(e) => {
-                        const checked = e.currentTarget.checked;
-                        setSelectedQuestionIds((prev) => (checked ? [...prev, q._id] : prev.filter((id) => id !== q._id)));
-                      }}
-                      label={<Group gap="xs"><Text size="xs" fw={500}>{q.text}</Text>{q.textNepali && <Text size="xs" c="dimmed">{q.textNepali}</Text>}<Badge size="xs" variant="light">{q.subject}</Badge><Badge size="xs" color="teal">Shared · Approved</Badge></Group>}
-                    />
+                    <Group key={q._id} justify="space-between" align="center" wrap="nowrap">
+                      <Checkbox
+                        style={{ flex: 1 }}
+                        checked={selectedQuestionIds.includes(q._id)}
+                        onChange={(e) => {
+                          const checked = e.currentTarget.checked;
+                          setSelectedQuestionIds((prev) => (checked ? [...prev, q._id] : prev.filter((id) => id !== q._id)));
+                        }}
+                        label={<Stack gap={2}><Text size="xs" fw={500}>{q.text}</Text>{q.textNepali && <Text size="xs" c="dimmed">{q.textNepali}</Text>}<Group gap={5}><Badge size="xs" variant="light">{q.subject}</Badge><Badge size="xs" color="teal">Shared · Approved</Badge></Group></Stack>}
+                      />
+                      <Button size="xs" variant="subtle" onClick={() => setPreviewSharedQuestion(q)}>Preview</Button>
+                    </Group>
                   ))
                 ) : filteredBankQuestions.length === 0 ? (
                   <Text size="xs" c="dimmed">No matching questions found in the Academic / existing Question Bank. Add questions first or switch to Auto-pick.</Text>
