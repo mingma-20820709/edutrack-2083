@@ -84,9 +84,9 @@ export class ReportsService {
 
     const [assignments, basicSkills, handwriting, weaknesses, attendanceRecords, discipline] = await Promise.all([
       this.assignmentModel.find(assignmentFilter as never).select('kind title subjectId topicId assignedAt sessionDate dueAt totalMarks').populate('subjectId', 'name code').populate('topicId', 'name title').sort({ assignedAt: 1 }).lean(),
-      this.basicSkillModel.find({ studentId: studentObjectId, classId, observedAt: dateRange, ...(filterSubject ? { subjectId: filterSubject } : {}) }).populate('subjectId', 'name code').sort({ observedAt: 1 }).lean(),
+      this.basicSkillModel.find({ studentId: studentObjectId, classId, observedAt: dateRange, ...(filterSubject ? { subjectId: filterSubject } : {}) } as never).populate('subjectId', 'name code').sort({ observedAt: 1 }).lean(),
       this.handwritingModel.find({ studentId: studentObjectId, classId, assessedAt: dateRange }).sort({ assessedAt: 1 }).lean(),
-      this.weaknessModel.find({ studentId: studentObjectId, classId, lastObservedAt: dateRange, ...(filterSubject ? { subjectId: filterSubject } : {}) }).populate('subjectId', 'name code').sort({ lastObservedAt: 1 }).lean(),
+      this.weaknessModel.find({ studentId: studentObjectId, classId, lastObservedAt: dateRange, ...(filterSubject ? { subjectId: filterSubject } : {}) } as never).populate('subjectId', 'name code').sort({ lastObservedAt: 1 }).lean(),
       this.attendanceModel.find({ classId, dateKey: { $gte: query.from, $lte: query.to } }).select('dateKey entries').sort({ dateKey: 1 }).lean(),
       this.disciplineModel.find({ studentId: studentObjectId, classId, observedAt: dateRange }).sort({ observedAt: 1 }).lean(),
     ]);
