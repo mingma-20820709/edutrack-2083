@@ -43,7 +43,6 @@ export class PlatformService {
       this.userModel.collection.countDocuments({ role: UserRole.TEACHER }),
       this.requestModel.countDocuments({ status: CredentialRequestStatus.PENDING }).exec(),
     ]);
-    const schoolIds = schoolRows.map((school) => school._id);
     const totalSchools = schoolRows.length;
     const activeSchools = schoolRows.filter((school) => school.isActive).length;
     const monthlyGrowth = Array.from({ length: 12 }, (_, index) => {
