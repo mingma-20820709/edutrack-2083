@@ -144,6 +144,8 @@ export class ReportsService {
 
     const summarizeWork = (items: typeof work) => {
       const evaluated = items.filter((item) => item.status === 'evaluated');
+      const marksAwarded = evaluated.reduce((sum, item) => sum + (item.evaluation?.marksAwarded ?? 0), 0);
+      const availableMarks = evaluated.reduce((sum, item) => sum + (item.evaluation?.totalMarks ?? 0), 0);
       return {
         assigned: items.length,
         submitted: items.filter((item) => item.status === 'evaluated' || item.status === 'awaiting_evaluation').length,
@@ -152,9 +154,10 @@ export class ReportsService {
         missing: items.filter((item) => item.status === 'missing').length,
         pending: items.filter((item) => item.status === 'pending').length,
         late: items.filter((item) => item.isLate).length,
-        averagePercentage: evaluated.length ? Number((evaluated.reduce((sum, item) => sum + (item.evaluation?.percentage ?? 0), 0) / evaluated.length).toFixed(2)) : null,
-        marksAwarded: evaluated.reduce((sum, item) => sum + (item.evaluation?.marksAwarded ?? 0), 0),
-        availableMarks: evaluated.reduce((sum, item) => sum + (item.evaluation?.totalMarks ?? 0), 0),
+        averagePercentage: availableMarks > 0 ? Number((marksAwarded / availableMarks * 100).toFixed(2)) : null,
+        meanAssignmentPercentage: evaluated.length ? Number((evaluated.reduce((sum, item) => sum + (item.evaluation?.percentage ?? 0), 0) / evaluated.length).toFixed(2)) : null,
+        marksAwarded,
+        availableMarks,
       };
     };
     const attendance = attendanceRecords.flatMap((record) => record.entries
