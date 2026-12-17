@@ -29,7 +29,7 @@ export class DailyStudentNote {
   @Prop({ type: Types.ObjectId, ref: 'SchoolClass', required: true, index: true })
   classId: Types.ObjectId;
 
-  @Prop({ required: true, match: /^\\d{4}-\\d{2}-\\d{2}$/ })
+  @Prop({ required: true, match: /^\d{4}-\d{2}-\d{2}$/ })
   dateKey: string;
 
   @Prop({ trim: true, maxlength: 3000 })
