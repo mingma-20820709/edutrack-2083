@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import {
-  Alert, Badge, Button, Card, Checkbox, Group, NumberInput, Select,
+  Alert, Badge, Button, Card, Checkbox, Group, Select,
   SimpleGrid, Stack, Table, Tabs, Text, TextInput, Textarea, Title,
 } from '@mantine/core';
 import { notifications } from '@mantine/notifications';
