@@ -114,6 +114,9 @@ export class QuizQuestionItem {
   explanation?: string;
 
   @Prop({ trim: true })
+  explanationNepali?: string;
+
+  @Prop({ trim: true })
   mediaUrl?: string;
 
   @Prop({ type: String, enum: ['image', 'audio', 'video'] })
