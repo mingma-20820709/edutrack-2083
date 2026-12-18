@@ -150,6 +150,7 @@ export function AppLayout() {
 
   return (
     <AppShell
+      className="edutrack-app-shell"
       header={{ height: 72 }}
       navbar={{ width: isNarrowSidebar ? 82 : 260, breakpoint: 'sm', collapsed: { mobile: !opened } }}
       padding="lg"
