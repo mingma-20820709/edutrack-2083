@@ -267,7 +267,7 @@ export function StudentProfilePage() {
             <Table.Tbody>
               <Table.Tr><Table.Th>Gender</Table.Th><Table.Td tt="capitalize">{student.gender || 'Not recorded'}</Table.Td></Table.Tr>
               <Table.Tr><Table.Th>Date of birth</Table.Th><Table.Td>{formatDualCalendarDate(student.dateOfBirth)}</Table.Td></Table.Tr>
-              <Table.Tr><Table.Th>Admission date</Table.Th><Table.Td>{student.admissionDate ? new Date(student.admissionDate).toLocaleDateString() : 'Not recorded'}</Table.Td></Table.Tr>
+              <Table.Tr><Table.Th>Admission date</Table.Th><Table.Td>{student.admissionDate ? formatNepaliDate(student.admissionDate) : 'Not recorded'}</Table.Td></Table.Tr>
               <Table.Tr><Table.Th>Current class / section / roll</Table.Th><Table.Td>{className} · Roll {student.rollNumber ?? 'Not recorded'}</Table.Td></Table.Tr>
               <Table.Tr><Table.Th>Address</Table.Th><Table.Td>{student.address || 'Not recorded'}</Table.Td></Table.Tr>
               <Table.Tr><Table.Th>Permanent address</Table.Th><Table.Td>{student.permanentAddress || 'Not recorded'}</Table.Td></Table.Tr>
@@ -380,8 +380,8 @@ export function StudentProfilePage() {
                     <Table.Td>{entry.classId.className} - {entry.classId.section}</Table.Td>
                     <Table.Td tt="capitalize">{entry.enrollmentType}</Table.Td>
                     <Table.Td tt="capitalize">{entry.status}</Table.Td>
-                    <Table.Td>{new Date(entry.enrollmentDate).toLocaleDateString()}</Table.Td>
-                    <Table.Td>{entry.completionDate ? new Date(entry.completionDate).toLocaleDateString() : '—'}</Table.Td>
+                    <Table.Td>{formatNepaliDate(entry.enrollmentDate)}</Table.Td>
+                    <Table.Td>{entry.completionDate ? formatNepaliDate(entry.completionDate) : '—'}</Table.Td>
                   </Table.Tr>
                 ))}
                 {student.enrollments.length === 0 && <Table.Tr><Table.Td colSpan={6}><Text c="dimmed">No enrollment history.</Text></Table.Td></Table.Tr>}
