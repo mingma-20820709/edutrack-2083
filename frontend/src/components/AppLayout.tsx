@@ -48,6 +48,7 @@ import {
   IconUserCircle,
   IconSettings,
   IconSun,
+  IconMoon,
 } from '@tabler/icons-react';
 import { Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../lib/useAuth';
@@ -205,7 +206,7 @@ export function AppLayout() {
           <Group gap="sm" wrap="nowrap" className="topbar-actions">
             <Popover opened={notificationsOpen} onChange={setNotificationsOpen} position="bottom-end" width={310} shadow="xl" radius="md" withinPortal>
               <Popover.Target>
-                <UnstyledButton className="icon-button edutrack-notification topbar-icon-button" aria-label="Open notifications" onClick={() => setNotificationsOpen((value) => !value)}>
+                <UnstyledButton className="icon-button edutrack-notification topbar-icon-button" aria-label="Open notifications">
                   <IconBell size={21} />
                 </UnstyledButton>
               </Popover.Target>
