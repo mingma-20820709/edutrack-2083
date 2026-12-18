@@ -8,6 +8,7 @@ import { UserRole } from '../users/schemas/user.schema.js';
 import {
   CreateEventDto,
   EventParticipantDto,
+  LinkSelectionQuizDto,
   EventParticipantStatusDto,
   EventRoundDto,
   EventScoreDto,
@@ -66,6 +67,17 @@ export class EventsController {
     @CurrentUser('role') role: UserRole,
   ) {
     return this.events.update(id, dto, userId, role);
+  }
+
+  @Roles(...organizers)
+  @Patch(':id/selection-quiz')
+  linkSelectionQuiz(
+    @Param('id') id: string,
+    @Body() dto: LinkSelectionQuizDto,
+    @CurrentUser('userId') userId: string,
+    @CurrentUser('role') role: UserRole,
+  ) {
+    return this.events.linkSelectionQuiz(id, dto.quizId, userId, role);
   }
 
   @Roles(...organizers)
