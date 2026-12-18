@@ -12,6 +12,7 @@ import {
 } from '@tabler/icons-react';
 import { notifications } from '@mantine/notifications';
 import api from '../lib/api';
+import { formatNepaliDateTime } from '../lib/calendarDates';
 import { useAuth } from '../lib/useAuth';
 import type { House, Quiz } from '../types';
 
@@ -131,7 +132,7 @@ export function QuizDashboardPage() {
                 <Badge>{pretty(event.status)}</Badge>
               </Group>
               <Text c="dimmed" size="sm" mt={4}>
-                {pretty(event.type)} · {event.subject} · Classes {event.classRange} · {new Date(event.scheduledAt).toLocaleString()}
+                {pretty(event.type)} · {event.subject} · Classes {event.classRange} · {formatNepaliDateTime(event.scheduledAt)}
               </Text>
             </div>
             <Badge size="lg" variant="light">{event.participants.length} participants</Badge>
