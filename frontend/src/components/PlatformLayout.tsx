@@ -1,9 +1,9 @@
-import { AppShell, Avatar, Badge, Divider, Group, NavLink, Stack, Text } from '@mantine/core';
+import { AppShell, Avatar, Badge, Breadcrumbs, Anchor, Divider, Group, NavLink, Stack, Text } from '@mantine/core';
 import {
   IconActivity, IconBell, IconBuilding, IconChartBar, IconCreditCard,
   IconLayoutDashboard, IconLock, IconSchool, IconShield, IconUsers, IconBook,
 } from '@tabler/icons-react';
-import { Link, Outlet, useLocation } from 'react-router-dom';
+import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../lib/useAuth';
 
 const sections = [
@@ -35,6 +35,7 @@ const sections = [
 export function PlatformLayout() {
   const { user } = useAuth();
   const location = useLocation();
+  const navigate = useNavigate();
   return (
     <AppShell
       className="platform-shell"
@@ -105,7 +106,17 @@ export function PlatformLayout() {
         <Text size="xs" c="dimmed" mt="auto" px="xs">EduTrack Platform · Nepal</Text>
       </AppShell.Navbar>
       <AppShell.Main className="platform-main">
-        <Outlet />
+        <div className="platform-main-scroll">
+          <Breadcrumbs separator="›" className="platform-breadcrumbs">
+            <Anchor component="button" type="button" onClick={() => navigate('/platform')}>Platform</Anchor>
+            <Text size="sm" fw={650}>
+              {location.pathname.startsWith('/platform/shared-academic-review') ? 'Shared Question Review'
+                : location.pathname.startsWith('/platform/credential-requests') ? 'Credential Requests'
+                  : location.pathname.startsWith('/platform/schools/') ? 'School Details' : 'Dashboard'}
+            </Text>
+          </Breadcrumbs>
+          <Outlet />
+        </div>
       </AppShell.Main>
     </AppShell>
   );
