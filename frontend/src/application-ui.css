@@ -1,0 +1,236 @@
+/* EduTrack 2083 — application-wide UI consistency layer.
+   Loaded after legacy and reference styles. Presentation only: no workflow or data rules. */
+:root {
+  --app-ink: #172b4d;
+  --app-muted: #64748b;
+  --app-line: #e5ebf3;
+  --app-canvas: #f3f6fb;
+  --app-surface: #ffffff;
+  --app-blue: #2468c7;
+  --app-radius: 14px;
+  --app-shadow: 0 3px 14px rgba(24, 48, 84, .055);
+}
+html, body, #root { color: var(--app-ink); }
+body { background: var(--app-canvas) !important; color: var(--app-ink) !important; }
+#root { background: var(--app-canvas) !important; }
+
+/* Every authenticated page shares the same readable content canvas. */
+.edutrack-app-shell .school-main-scroll,
+.edutrack-app-shell .school-main-scroll .page {
+  color: var(--app-ink) !important;
+}
+.edutrack-app-shell .school-main-scroll .page {
+  width: 100%;
+  max-width: 1580px;
+  min-width: 0;
+}
+.edutrack-app-shell .page :where(h1,h2,h3,h4,h5,h6,.mantine-Title-root) {
+  color: #172b4d !important;
+  letter-spacing: -.025em;
+}
+.edutrack-app-shell .page :where(p,.mantine-Text-root) { color: inherit; }
+.edutrack-app-shell .page :where(.mantine-Text-root[data-dimmed="true"]) {
+  color: var(--app-muted) !important;
+}
+.edutrack-app-shell .page :where(.page-heading) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin: 4px 0 22px;
+}
+.edutrack-app-shell .page :where(.page-heading h1,.page-heading .mantine-Title-root) {
+  margin: 0;
+  font-size: clamp(1.35rem, 2vw, 1.8rem);
+  line-height: 1.25;
+}
+.edutrack-app-shell .page :where(.page-description,.page-subtitle) {
+  color: var(--app-muted) !important;
+  margin-top: 4px;
+}
+
+/* Surface hierarchy: panels, cards, filters and tables. */
+.edutrack-app-shell .page :where(.mantine-Card-root,.mantine-Paper-root,.mantine-Accordion-item,.table-card,.metric-card) {
+  color: var(--app-ink) !important;
+  background: var(--app-surface) !important;
+  border: 1px solid var(--app-line) !important;
+  border-radius: var(--app-radius) !important;
+  box-shadow: var(--app-shadow) !important;
+  backdrop-filter: none !important;
+}
+.edutrack-app-shell .page :where(.mantine-Card-root,.mantine-Paper-root) {
+  min-width: 0;
+}
+.edutrack-app-shell .page :where(.mantine-Card-root) {
+  transition: border-color .16s ease, box-shadow .16s ease, transform .16s ease;
+}
+.edutrack-app-shell .page :where(.mantine-Card-root[data-card-interactive="true"]):hover {
+  border-color: #cbdcf3 !important;
+  box-shadow: 0 7px 22px rgba(24, 64, 120, .09) !important;
+  transform: translateY(-2px);
+}
+
+/* Tables: calm headers, clear row rhythm and usable overflow on narrow screens. */
+.edutrack-app-shell .page :where(.mantine-Table-table) {
+  width: 100%;
+  color: #334155 !important;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+.edutrack-app-shell .page :where(.mantine-Table-thead) {
+  background: #f6f8fc !important;
+}
+.edutrack-app-shell .page :where(.mantine-Table-th) {
+  color: #53647c !important;
+  background: #f6f8fc !important;
+  border-bottom: 1px solid var(--app-line) !important;
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: .045em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.edutrack-app-shell .page :where(.mantine-Table-td) {
+  color: #334155 !important;
+  border-bottom: 1px solid #edf1f6 !important;
+  vertical-align: middle;
+}
+.edutrack-app-shell .page :where(.mantine-Table-tbody tr:hover) {
+  background: #f8fbff !important;
+}
+.edutrack-app-shell .page :where(.mantine-Table-tbody tr:last-child td) {
+  border-bottom: 0 !important;
+}
+.edutrack-app-shell .page :where(.mantine-Table-scrollContainer) {
+  max-width: 100%;
+  border-radius: 10px;
+  scrollbar-width: thin;
+}
+
+/* Forms: consistent labels, controls, focus rings and validation visibility. */
+.edutrack-app-shell .page :where(.mantine-Input-label,.mantine-Select-label,.mantine-Textarea-label,.mantine-NumberInput-label,.mantine-DateInput-label,.mantine-MultiSelect-label) {
+  display: inline-block;
+  margin-bottom: 6px;
+  color: #42536d !important;
+  font-size: 12px;
+  font-weight: 700;
+}
+.edutrack-app-shell .page :where(.mantine-Input-input,.mantine-Select-input,.mantine-MultiSelect-input,.mantine-Textarea-input,.mantine-NumberInput-input,.mantine-DateInput-input,.mantine-TimeInput-input,.mantine-PasswordInput-input,.mantine-Combobox-input) {
+  min-height: 40px;
+  color: #1e293b !important;
+  background: #fff !important;
+  border: 1px solid #d8e1ed !important;
+  border-radius: 9px !important;
+  box-shadow: none !important;
+}
+.edutrack-app-shell .page :where(.mantine-Textarea-input) { min-height: 88px; }
+.edutrack-app-shell .page :where(.mantine-Input-input::placeholder,.mantine-Textarea-input::placeholder,.mantine-Select-placeholder,.mantine-Combobox-input::placeholder) {
+  color: #94a3b8 !important;
+}
+.edutrack-app-shell .page :where(.mantine-Input-input:focus,.mantine-Select-input:focus,.mantine-MultiSelect-input:focus,.mantine-Textarea-input:focus,.mantine-NumberInput-input:focus,.mantine-DateInput-input:focus,.mantine-TimeInput-input:focus,.mantine-PasswordInput-input:focus,.mantine-Combobox-input:focus) {
+  border-color: #78a8e8 !important;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, .11) !important;
+}
+.edutrack-app-shell .page :where(.mantine-Input-description,.mantine-Input-error) {
+  font-size: 11px;
+}
+
+/* Buttons and controls: predictable sizing and accessible keyboard focus. */
+.edutrack-app-shell .page :where(.mantine-Button-root) {
+  min-height: 36px;
+  border-radius: 9px !important;
+  font-weight: 650;
+  box-shadow: none;
+}
+.edutrack-app-shell .page :where(.mantine-Button-root[data-variant="filled"]) {
+  background: #2468c7 !important;
+  border-color: #2468c7 !important;
+  color: #fff !important;
+}
+.edutrack-app-shell .page :where(.mantine-Button-root[data-variant="light"]) {
+  color: #1d5eae !important;
+  background: #edf4ff !important;
+  border-color: #dceaff !important;
+}
+.edutrack-app-shell .page :where(.mantine-ActionIcon-root) { border-radius: 9px; }
+.edutrack-app-shell :where(button,a,input,select,textarea,[tabindex]):focus-visible {
+  outline: 3px solid rgba(37, 99, 235, .28) !important;
+  outline-offset: 2px;
+}
+
+/* Tabs, segmented controls, badges and status messages. */
+.edutrack-app-shell .page :where(.mantine-Tabs-list) {
+  border-bottom-color: var(--app-line) !important;
+}
+.edutrack-app-shell .page :where(.mantine-Tabs-tab) {
+  color: #64748b !important;
+  font-weight: 650;
+}
+.edutrack-app-shell .page :where(.mantine-Tabs-tab[data-active="true"]) {
+  color: #1d5eae !important;
+  border-bottom-color: #2875d0 !important;
+}
+.edutrack-app-shell .page :where(.mantine-Badge-root) {
+  border-radius: 999px;
+  font-weight: 700;
+  letter-spacing: .01em;
+}
+.edutrack-app-shell .page :where(.mantine-Alert-root) {
+  border-radius: 11px;
+}
+
+/* Dialogs and popovers remain legible regardless of the legacy theme. */
+.mantine-Modal-content,.mantine-Drawer-content,.mantine-Popover-dropdown,.mantine-Menu-dropdown,.mantine-Select-dropdown,.mantine-MultiSelect-dropdown,.mantine-Combobox-dropdown {
+  color: var(--app-ink) !important;
+  background: #fff !important;
+  border: 1px solid var(--app-line) !important;
+  box-shadow: 0 14px 42px rgba(20, 40, 75, .16) !important;
+}
+.mantine-Modal-title,.mantine-Drawer-title,.mantine-Menu-label { color: var(--app-ink) !important; font-weight: 750; }
+.mantine-Menu-item { color: #334155 !important; }
+.mantine-Menu-item:hover { background: #f1f6fd !important; }
+
+/* Statistical widgets use explicit semantic classes when present. */
+.edutrack-app-shell .page :where(.stat-card,.metric-card,.dashboard-stat-card) {
+  --metric-accent: #2468c7;
+  --metric-wash: #edf4ff;
+  border-top: 3px solid var(--metric-accent) !important;
+}
+.edutrack-app-shell .page :where(.stat-card.stat-green,.metric-card.stat-green) { --metric-accent:#15966d; --metric-wash:#e7f8f1; }
+.edutrack-app-shell .page :where(.stat-card.stat-violet,.metric-card.stat-violet) { --metric-accent:#7952c7; --metric-wash:#f1ebff; }
+.edutrack-app-shell .page :where(.stat-card.stat-orange,.metric-card.stat-orange) { --metric-accent:#d47a22; --metric-wash:#fff3e5; }
+.edutrack-app-shell .page :where(.stat-card.stat-red,.metric-card.stat-red) { --metric-accent:#d34b5b; --metric-wash:#fff0f1; }
+
+/* Empty/loading states should look intentional, not like broken blank space. */
+.edutrack-app-shell .page :where(.mantine-Loader-root) { color: #2875d0; }
+.edutrack-app-shell .page :where(.mantine-LoadingOverlay-root) { border-radius: inherit; }
+.edutrack-app-shell .page :where(.mantine-Table-empty) { color: var(--app-muted); }
+.edutrack-app-shell .page :where(.mantine-Pagination-control) { border-color: var(--app-line); color: #42536d; }
+.edutrack-app-shell .page :where(.mantine-Pagination-control[data-active="true"]) { color:#fff; background:#2468c7; border-color:#2468c7; }
+
+/* Dense operational screens keep their own horizontal scrolling, not the shell. */
+.edutrack-app-shell .page :where(.attendance-matrix-scroll,.timetable-scroll,.table-scroll,.data-table-scroll) {
+  max-width: 100%;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.edutrack-app-shell .page :where(.mantine-Grid-root,.mantine-SimpleGrid-root,.mantine-Group-root,.mantine-Stack-root) {
+  min-width: 0;
+}
+.edutrack-app-shell .page :where(.mantine-Card-section) { min-width: 0; }
+
+@media (max-width: 900px) {
+  .edutrack-app-shell .school-main-scroll .page :where(.page-heading) { align-items: flex-start; }
+  .edutrack-app-shell .school-main-scroll .page :where(.page-heading > .mantine-Group-root) { flex-wrap: wrap; }
+}
+@media (max-width: 640px) {
+  .edutrack-app-shell .school-main-scroll .page { padding-bottom: 18px !important; }
+  .edutrack-app-shell .school-main-scroll .page :where(.page-heading) { margin-bottom: 16px; }
+  .edutrack-app-shell .school-main-scroll .page :where(.mantine-Card-root) { border-radius: 11px !important; }
+  .edutrack-app-shell .school-main-scroll .page :where(.mantine-Table-th,.mantine-Table-td) { padding: 9px 10px !important; }
+  .edutrack-app-shell .school-main-scroll .page :where(.mantine-Button-root) { min-height: 38px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .edutrack-app-shell .page * { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+}
