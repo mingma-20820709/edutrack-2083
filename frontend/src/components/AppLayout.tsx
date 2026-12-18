@@ -14,6 +14,7 @@ import {
   Select,
   Stack,
   Text,
+  TextInput,
   Tooltip,
   UnstyledButton,
 } from '@mantine/core';
@@ -29,6 +30,7 @@ import {
   IconUsers,
   IconUserCog,
   IconBell,
+  IconSearch,
   IconLock,
   IconCash,
   IconClipboardList,
@@ -153,27 +155,20 @@ export function AppLayout() {
       padding="lg"
     >
       <AppShell.Header>
-        <Group h="100%" px="lg" justify="space-between">
-          <Group>
-            <Burger opened={opened} onClick={toggle} hiddenFrom="sm" size="sm" />
+        <Group h="100%" px="lg" justify="space-between" className="edutrack-topbar">
+          <Group gap="sm" wrap="nowrap">
+            <Burger opened={opened} onClick={toggle} hiddenFrom="sm" size="sm" color="white" />
             <Tooltip label={isNarrowSidebar ? 'Expand sidebar' : 'Collapse sidebar'} position="bottom" disabled={isMobile}>
-              <ActionIcon
-                variant="subtle"
-                color="indigo"
-                aria-label={isNarrowSidebar ? 'Expand sidebar' : 'Collapse sidebar'}
-                onClick={() => setSidebarCollapsed((collapsed) => !collapsed)}
-                visibleFrom="sm"
-              >
+              <ActionIcon variant="subtle" color="white" aria-label={isNarrowSidebar ? 'Expand sidebar' : 'Collapse sidebar'} onClick={() => setSidebarCollapsed((collapsed) => !collapsed)} visibleFrom="sm">
                 {isNarrowSidebar ? <IconChevronRight size={20} /> : <IconChevronLeft size={20} />}
               </ActionIcon>
             </Tooltip>
-            <div className="brand-mark"><IconSchool size={22} /></div>
-            <Text fw={800} size="lg">EduTrack</Text>
+            <div className="brand-mark edutrack-brand-mark"><IconSchool size={25} /></div>
+            <Box className="edutrack-brand-copy"><Text fw={850} size="lg">EduTrack 2083</Text><Text size="xs">Smart Education Platform</Text></Box>
           </Group>
-          <Group gap="sm">
-            <UnstyledButton className="icon-button" aria-label="Notifications">
-              <IconBell size={20} />
-            </UnstyledButton>
+          <TextInput className="edutrack-global-search" placeholder="Search anything... (Ctrl + K)" leftSection={<IconSearch size={18}/>} aria-label="Search anything" />
+          <Group gap="sm" wrap="nowrap">
+            <UnstyledButton className="icon-button edutrack-notification" aria-label="Notifications"><IconBell size={21} /></UnstyledButton>
             <Select
               aria-label="Choose color theme"
               title="Choose color theme"
