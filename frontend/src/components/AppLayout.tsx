@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import {
   AppShell,
+  Accordion,
   ActionIcon,
   Menu,
   Avatar,
@@ -96,6 +97,7 @@ const navItems = [
 export function AppLayout() {
   const [opened, { toggle, close }] = useDisclosure();
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  const [openedGroup, setOpenedGroup] = useState<string | null>(null);
   const [colorMode, setColorMode] = useState<'dark' | 'light'>(() => window.localStorage.getItem('edutrack-mode') === 'light' ? 'light' : 'dark');
   const [theme, setTheme] = useState<EduTheme>(() => {
     const saved = window.localStorage.getItem('edutrack-theme');
@@ -115,6 +117,12 @@ export function AppLayout() {
   const navigate = useNavigate();
   const isMobile = useMediaQuery('(max-width: 48em)', false);
   const isNarrowSidebar = sidebarCollapsed && !isMobile;
+  const activeGroup = visibleGroups.find((group) => group.items.some((item) =>
+    item.path === '/quiz' ? location.pathname === '/quiz' : location.pathname === item.path || location.pathname.startsWith(`${item.path}/`)
+  ))?.label ?? null;
+  useEffect(() => {
+    if (activeGroup) setOpenedGroup(activeGroup);
+  }, [activeGroup]);
 
   const visibleGroups = [...new Set(navItems.map((item) => item.group))]
     .map((group) => ({
@@ -208,30 +216,43 @@ export function AppLayout() {
 
       <AppShell.Navbar p={isNarrowSidebar ? 'xs' : 'md'} className={`sidebar-shell${isNarrowSidebar ? ' sidebar-collapsed' : ''}`}>
         <Box className="sidebar-navigation">
-          <Box className="sidebar-menu-list">
-            {visibleGroups.map((group) => (
-              <Box key={group.label} className="sidebar-menu-group">
-                {!isNarrowSidebar && <Text className="sidebar-menu-heading" size="xs" fw={750} tt="uppercase">{group.label}</Text>}
-                {group.items.map((item) => {
-                  const active = item.path === '/quiz'
-                    ? location.pathname === '/quiz'
-                    : location.pathname === item.path || location.pathname.startsWith(`${item.path}/`);
-                  return (
-                    <UnstyledButton
-                      key={item.path}
-                      className={`sidebar-menu-link${active ? ' is-active' : ''}`}
-                      aria-label={item.label}
-                      title={isNarrowSidebar ? item.label : undefined}
-                      onClick={() => { navigate(item.path); close(); }}
-                    >
+          {isNarrowSidebar ? (
+            <Stack gap={6}>
+              {visibleGroups.flatMap((group) => group.items).map((item) => {
+                const active = item.path === '/quiz' ? location.pathname === '/quiz'
+                  : location.pathname === item.path || location.pathname.startsWith(`${item.path}/`);
+                return (
+                  <Tooltip key={item.path} label={item.label} position="right">
+                    <UnstyledButton className={`sidebar-menu-link${active ? ' is-active' : ''}`} onClick={() => { navigate(item.path); close(); }}>
                       <item.icon size={19} stroke={1.8} />
-                      {!isNarrowSidebar && <Text size="sm" fw={600} truncate>{item.label}</Text>}
                     </UnstyledButton>
-                  );
-                })}
-              </Box>
-            ))}
-          </Box>
+                  </Tooltip>
+                );
+              })}
+            </Stack>
+          ) : (
+            <Accordion value={openedGroup} onChange={setOpenedGroup} variant="separated" radius="md" className="sidebar-accordion" chevronPosition="right">
+              {visibleGroups.map((group) => (
+                <Accordion.Item key={group.label} value={group.label}>
+                  <Accordion.Control>{group.label}</Accordion.Control>
+                  <Accordion.Panel>
+                    <Stack gap={4}>
+                      {group.items.map((item) => {
+                        const active = item.path === '/quiz' ? location.pathname === '/quiz'
+                          : location.pathname === item.path || location.pathname.startsWith(`${item.path}/`);
+                        return (
+                          <UnstyledButton key={item.path} className={`sidebar-menu-link${active ? ' is-active' : ''}`} onClick={() => { navigate(item.path); close(); }}>
+                            <item.icon size={18} stroke={1.8} />
+                            <Text size="sm" fw={600} truncate>{item.label}</Text>
+                          </UnstyledButton>
+                        );
+                      })}
+                    </Stack>
+                  </Accordion.Panel>
+                </Accordion.Item>
+              ))}
+            </Accordion>
+          )}
         </Box>
 
         <Box className={`sidebar-profile${isNarrowSidebar ? ' sidebar-profile-collapsed' : ''}`}>
