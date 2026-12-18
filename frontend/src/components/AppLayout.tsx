@@ -4,6 +4,7 @@ import {
   Accordion,
   ActionIcon,
   Menu,
+  Popover,
   Avatar,
   Badge,
   Breadcrumbs,
@@ -90,10 +91,18 @@ export function AppLayout() {
   const [opened, { toggle, close }] = useDisclosure();
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [openedGroup, setOpenedGroup] = useState<string | null>(null);
+  const [searchQuery, setSearchQuery] = useState('');
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [notificationsOpen, setNotificationsOpen] = useState(false);
+  const [themeMode, setThemeMode] = useState<'light' | 'dark'>(() => {
+    if (typeof window === 'undefined') return 'light';
+    return window.localStorage.getItem('edutrack-theme') === 'dark' ? 'dark' : 'light';
+  });
   useEffect(() => {
-    document.documentElement.dataset.eduMode = 'light';
-    document.documentElement.style.colorScheme = 'light';
-  }, []);
+    document.documentElement.dataset.eduMode = themeMode;
+    document.documentElement.style.colorScheme = themeMode;
+    window.localStorage.setItem('edutrack-theme', themeMode);
+  }, [themeMode]);
   const { user, logout } = useAuth();
   const location = useLocation();
   const navigate = useNavigate();
@@ -112,6 +121,18 @@ export function AppLayout() {
   useEffect(() => {
     if (activeGroup) setOpenedGroup(activeGroup);
   }, [activeGroup]);
+
+  const searchableItems = navItems
+    .filter((item) => item.roles.includes(user?.role ?? ''))
+    .filter((item) => !searchQuery.trim() || `${item.label} ${item.group}`.toLowerCase().includes(searchQuery.trim().toLowerCase()))
+    .slice(0, 7);
+
+  const openNavigationItem = (path: string) => {
+    navigate(path);
+    setSearchQuery('');
+    setSearchOpen(false);
+    close();
+  };
 
   const handleLogout = async () => {
     try {
@@ -146,14 +167,62 @@ export function AppLayout() {
             </Tooltip>
             <Burger className="edutrack-mobile-toggle" opened={opened} onClick={toggle} hiddenFrom="sm" size="sm" color="white" />
           </Group>
-          <Box className="topbar-search-wrap">
-            <TextInput className="edutrack-global-search" placeholder="Search students, classes, quizzes..." leftSection={<IconSearch size={18}/>} aria-label="Search anything" />
-            <Text className="topbar-search-shortcut" size="xs">Ctrl K</Text>
-          </Box>
+          <Popover opened={searchOpen} onChange={setSearchOpen} position="bottom" width="target" shadow="xl" radius="md" withinPortal>
+            <Popover.Target>
+              <Box className="topbar-search-wrap">
+                <TextInput
+                  className="edutrack-global-search"
+                  value={searchQuery}
+                  onChange={(event) => { setSearchQuery(event.currentTarget.value); setSearchOpen(true); }}
+                  onFocus={() => setSearchOpen(true)}
+                  onKeyDown={(event) => {
+                    if (event.key === 'Escape') setSearchOpen(false);
+                    if (event.key === 'Enter' && searchableItems[0]) openNavigationItem(searchableItems[0].path);
+                  }}
+                  placeholder="Search pages and modules..."
+                  leftSection={<IconSearch size={18}/>}
+                  aria-label="Search pages and modules"
+                  autoComplete="off"
+                />
+                <Text className="topbar-search-shortcut" size="xs">Enter ↵</Text>
+              </Box>
+            </Popover.Target>
+            <Popover.Dropdown className="topbar-search-dropdown">
+              <Text size="xs" fw={750} c="dimmed" px="sm" pb={6}>QUICK NAVIGATION</Text>
+              {searchableItems.length ? searchableItems.map((item) => (
+                <UnstyledButton key={item.path} className="topbar-search-result" onClick={() => openNavigationItem(item.path)}>
+                  <item.icon size={17} stroke={1.8} />
+                  <Box style={{ minWidth: 0, flex: 1 }}>
+                    <Text size="sm" fw={650}>{item.label}</Text>
+                    <Text size="xs" c="dimmed">{item.group}</Text>
+                  </Box>
+                  <IconChevronRight size={15} />
+                </UnstyledButton>
+              )) : <Text size="sm" c="dimmed" px="sm" py="md">No matching pages found.</Text>}
+              <Text size="xs" c="dimmed" px="sm" pt={7}>Search currently finds accessible pages, not student records.</Text>
+            </Popover.Dropdown>
+          </Popover>
           <Group gap="sm" wrap="nowrap" className="topbar-actions">
-            <UnstyledButton className="icon-button edutrack-notification topbar-icon-button" aria-label="Notifications"><IconBell size={21} /></UnstyledButton>
-            <ActionIcon className="topbar-icon-button topbar-display-settings" variant="subtle" color="white" aria-label="Display settings">
-              <IconSun size={19} />
+            <Popover opened={notificationsOpen} onChange={setNotificationsOpen} position="bottom-end" width={310} shadow="xl" radius="md" withinPortal>
+              <Popover.Target>
+                <UnstyledButton className="icon-button edutrack-notification topbar-icon-button" aria-label="Open notifications" onClick={() => setNotificationsOpen((value) => !value)}>
+                  <IconBell size={21} />
+                </UnstyledButton>
+              </Popover.Target>
+              <Popover.Dropdown className="topbar-notification-dropdown">
+                <Group justify="space-between" mb="sm">
+                  <Text fw={750} size="sm">Notifications</Text>
+                  <Badge variant="light" color="gray">Preview</Badge>
+                </Group>
+                <Box className="topbar-notification-empty">
+                  <IconBell size={24} stroke={1.6} />
+                  <Text size="sm" fw={650}>Notification feed not connected</Text>
+                  <Text size="xs" c="dimmed" ta="center">This button is ready for the live notification service. No sample alerts are being shown.</Text>
+                </Box>
+              </Popover.Dropdown>
+            </Popover>
+            <ActionIcon className="topbar-icon-button topbar-display-settings" variant="subtle" color="white" aria-label={themeMode === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'} title={themeMode === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'} onClick={() => setThemeMode((mode) => mode === 'dark' ? 'light' : 'dark')}>
+              {themeMode === 'dark' ? <IconSun size={19} /> : <IconMoon size={19} />}
             </ActionIcon>
             <Menu position="bottom-end" shadow="lg" width={230} withinPortal>
               <Menu.Target>
