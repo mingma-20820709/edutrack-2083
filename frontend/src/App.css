@@ -1005,3 +1005,66 @@ button,
  .dashboard-stat-card { padding:15px; }
 }
 @media(prefers-reduced-motion:reduce) { .dashboard-stat-card { transition:none; } }
+
+/* Reference-matched EduTrack dashboard */
+.dashboard-page{max-width:1600px;margin:0 auto;color:#132653}
+.dashboard-welcome{position:relative;min-height:172px;display:flex;align-items:center;overflow:hidden;margin:0 0 18px;padding:25px 28px;border:1px solid #c9e4ff;border-radius:17px;background:linear-gradient(100deg,#d9efff 0%,#eaf6ff 48%,#cce7ff 100%);box-shadow:0 5px 18px rgba(41,95,168,.09)}
+.dashboard-welcome-content{position:relative;z-index:3;max-width:62%}
+.dashboard-welcome h1{margin-top:9px;color:#081b3c;font-size:clamp(25px,2.8vw,36px);font-weight:850}
+.dashboard-welcome-subtitle{margin-top:4px;color:#102d57;font-size:clamp(15px,1.5vw,19px)}
+.dashboard-welcome-caption{margin-top:14px;color:#18365e;font-size:13px;font-style:italic}
+.dashboard-welcome-badge{color:#144d9d;background:rgba(255,255,255,.75)}
+.dashboard-welcome-landscape{position:absolute;inset:0 0 0 36%;overflow:hidden;background:linear-gradient(180deg,#8dc8f4 0%,#d7efff 68%,#b5d9ad 100%)}
+.dashboard-sun{position:absolute;right:17%;top:9%;width:48px;height:48px;border-radius:50%;background:#fff5c8;box-shadow:0 0 35px 15px rgba(255,255,255,.45)}
+.dashboard-mountain{position:absolute;bottom:0;width:0;height:0;border-left:180px solid transparent;border-right:180px solid transparent}
+.mountain-back{right:20%;border-bottom:140px solid #5b9ed3;filter:drop-shadow(0 -2px 0 #fff)}
+.mountain-front{right:42%;border-left-width:140px;border-right-width:140px;border-bottom:92px solid #78b4d0}
+.dashboard-stupa{position:absolute;right:12%;bottom:0;width:108px;height:88px;border-radius:55% 55% 8px 8px;background:linear-gradient(90deg,#fff,#f7f5e9 55%,#ddd8c7);box-shadow:0 5px 12px #527c8c}
+.dashboard-stupa:before{content:'';position:absolute;left:26px;top:-28px;width:56px;height:36px;border-radius:50% 50% 8px 8px;background:#fff9e8;border-top:8px solid #d3a332}
+.dashboard-stupa:after{content:'';position:absolute;left:48px;top:-68px;width:12px;height:42px;background:linear-gradient(90deg,#b98720,#ffe08a,#a87515);clip-path:polygon(50% 0,100% 100%,0 100%)}
+.dashboard-stupa span{position:absolute;left:50px;top:-88px;width:7px;height:24px;background:#b88722}
+.dashboard-metrics{margin-bottom:5px}
+.dashboard-stat-card{min-width:0;padding:16px 18px;border:1px solid #e0eafa!important;box-shadow:0 5px 16px rgba(30,66,130,.07);transition:transform .16s ease,box-shadow .16s ease}
+.dashboard-stat-card:hover{transform:translateY(-2px);box-shadow:0 9px 22px rgba(30,66,130,.12)}
+.dashboard-stat-blue{background:linear-gradient(135deg,#edf5ff,#fff)!important;border-color:#d8e8ff!important}
+.dashboard-stat-green{background:linear-gradient(135deg,#eafbf4,#fff)!important;border-color:#c9f1df!important}
+.dashboard-stat-violet{background:linear-gradient(135deg,#f4efff,#fff)!important;border-color:#e4d9ff!important}
+.dashboard-stat-orange{background:linear-gradient(135deg,#fff6e7,#fff)!important;border-color:#ffe5bd!important}
+.dashboard-stat-label{color:#53617b;font-size:13px;font-weight:700}
+.dashboard-stat-value{margin-top:5px;color:#101f40;font-size:clamp(24px,2vw,30px)}
+.dashboard-stat-note{color:#718096;font-size:11px}
+.dashboard-stat-icon{flex:0 0 auto}
+.dashboard-stat-blue .dashboard-stat-icon{color:#1671e8;background:#d8eaff}
+.dashboard-stat-green .dashboard-stat-icon{color:#0b9e70;background:#d5f8e9}
+.dashboard-stat-violet .dashboard-stat-icon{color:#7444d6;background:#e8ddff}
+.dashboard-stat-orange .dashboard-stat-icon{color:#d8890b;background:#ffedc9}
+.dashboard-stat-check{color:#12a66b}
+.dashboard-panel{min-width:0;border:1px solid #e0e9f7!important;background:rgba(255,255,255,.96)!important;box-shadow:0 5px 17px rgba(36,67,127,.065)}
+.dashboard-student-panel{padding:19px}
+.dashboard-legend{display:flex;justify-content:center;gap:24px;margin:4px 0 25px;color:#596782;font-size:12px}
+.dashboard-legend span{display:flex;align-items:center;gap:7px}
+.dashboard-legend i{width:10px;height:10px;border-radius:50%}
+.dashboard-dot-blue{background:#3984ed}.dashboard-dot-green{background:#16b981}.dashboard-dot-orange{background:#f59e0b}
+.dashboard-chart-bars{display:flex;flex-direction:column;gap:24px;padding:0 8px}
+.dashboard-chart-row{min-width:0}
+.dashboard-side-panel,.dashboard-lower-panel{height:100%;padding:18px}
+.dashboard-view-link{border:0;background:none;color:#1260c9;font-size:12px;font-weight:700;cursor:pointer}
+.dashboard-event-row{display:flex;align-items:center;gap:11px;min-width:0;padding:8px;border-radius:12px;background:#f8faff}
+.dashboard-event-date{display:flex;flex:0 0 58px;flex-direction:column;align-items:center;justify-content:center;min-height:58px;border-radius:12px;background:#e9eaff;color:#1e3a8a}
+.dashboard-event-info{flex:1;min-width:0}
+.dashboard-empty-state{min-height:170px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;text-align:center;color:#66738b}
+.dashboard-lower-panel .mantine-RingProgress-root{margin:14px auto 0}
+@media(max-width:48em){.dashboard-welcome{min-height:150px;padding:20px}.dashboard-welcome-content{max-width:90%}.dashboard-welcome-landscape{left:20%;opacity:.45}.dashboard-stat-card{padding:14px}.dashboard-legend{gap:12px;flex-wrap:wrap}}
+
+.edutrack-topbar{background:linear-gradient(105deg,#123d91,#0647a9);color:#fff}
+.edutrack-topbar .mantine-Text-root{color:#fff}
+.edutrack-brand-mark{width:48px;height:48px;border:2px solid rgba(255,255,255,.65);border-radius:50%;background:#fff;color:#164c9d;display:grid;place-items:center}
+.edutrack-brand-copy{line-height:1.15;min-width:155px}
+.edutrack-brand-copy .mantine-Text-root:last-child{opacity:.82;font-size:11px}
+.edutrack-global-search{flex:1;max-width:690px;margin-inline:24px}
+.edutrack-global-search .mantine-Input-input{height:42px;border:1px solid rgba(255,255,255,.2);border-radius:24px;background:rgba(255,255,255,.16);color:#fff}
+.edutrack-global-search .mantine-Input-input::placeholder{color:rgba(255,255,255,.78)}
+.edutrack-global-search .mantine-Input-section{color:#fff}
+.edutrack-notification{color:#fff!important}
+.edutrack-topbar .header-profile-trigger{color:#fff}
+@media(max-width:48em){.edutrack-brand-copy{min-width:0}.edutrack-brand-copy .mantine-Text-root:last-child{display:none}.edutrack-global-search{display:none}}
