@@ -258,6 +258,10 @@ export class QuizEvent {
   @Prop({ type: Date })
   selectionScheduledAt?: Date;
 
+  // The written qualification exam is a distinct quiz from all final-round quizzes.
+  @Prop({ type: Types.ObjectId, ref: 'Quiz' })
+  selectionQuizId?: Types.ObjectId;
+
   @Prop({ type: Number, min: 1, max: 200, default: 30 })
   selectionQuestionCount: number;
 
