@@ -3,6 +3,7 @@ import { useSearchParams } from 'react-router-dom';
 import { Badge, Button, Group, Modal, NumberInput, Select, Table, Text, TextInput, Title } from '@mantine/core';
 import { notifications } from '@mantine/notifications';
 import api from '../lib/api';
+import { formatNepaliDateTime } from '../lib/calendarDates';
 import type { FeeCharge, FeePayment, PaginatedResponse, Student } from '../types';
 
 interface FeeData {
@@ -141,7 +142,7 @@ export function FeesPage() {
             <Table.Tbody>
               {feeData?.payments.map((item) => (
                 <Table.Tr key={item._id}>
-                  <Table.Td>{new Date(item.paidAt).toLocaleString()}</Table.Td>
+                  <Table.Td>{formatNepaliDateTime(item.paidAt)}</Table.Td>
                   <Table.Td>NPR {item.amount}</Table.Td>
                   <Table.Td>{item.paymentMethod || '—'}</Table.Td>
                   <Table.Td>{item.receiptNumber || '—'}</Table.Td>
