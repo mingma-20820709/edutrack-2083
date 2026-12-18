@@ -43,7 +43,7 @@ body::before { content:none !important; display:none !important; }
 .edutrack-app-shell .mantine-AppShell-main {
   position:relative !important; display:block !important; box-sizing:border-box !important;
   width:auto !important; height:calc(100dvh - 72px) !important; min-height:0 !important;
-  margin:0 !important; margin-top:72px !important; margin-left:260px !important;
+  margin:0 !important; margin-top:72px !important; margin-left:0 !important;
   padding:0 20px 28px !important; overflow-y:auto !important; overflow-x:hidden !important;
   background:#f2f6fd !important; color:#142b50 !important;
 }
@@ -70,7 +70,7 @@ body::before { content:none !important; display:none !important; }
 }
 .edutrack-app-shell .dashboard-welcome:after {
   content:"";position:absolute;inset:0 0 0 38%;opacity:.9;pointer-events:none;
-  background:linear-gradient(90deg,rgba(205,233,255,.95),rgba(205,233,255,.05) 35%),url("/dashboard-landscape.jpg") center 48%/cover no-repeat;
+  background:linear-gradient(115deg,rgba(205,233,255,.95),rgba(205,233,255,.12) 72%),radial-gradient(ellipse at 78% 120%,#4d91c8 0 18%,transparent 18.5%),linear-gradient(165deg,transparent 55%,#6fa4ca 55.5% 68%,transparent 68.5%);
 }
 .edutrack-app-shell .dashboard-welcome * { color:#102b50 !important; }
 .edutrack-app-shell .dashboard-welcome-content { position:relative !important;z-index:2 !important; }
