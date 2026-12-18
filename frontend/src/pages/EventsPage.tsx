@@ -23,7 +23,8 @@ import {
   Textarea,
   Title,
 } from '@mantine/core';
-import { DateTimePicker } from '@mantine/dates';
+import { NepaliDateTimePicker } from '../components/NepaliDateTimePicker';
+import { formatNepaliDateTime } from '../lib/calendarDates';
 import { IconCalendarEvent, IconPlus, IconTrophy } from '@tabler/icons-react';
 import { notifications } from '@mantine/notifications';
 import api from '../lib/api';
@@ -805,10 +806,10 @@ export function EventsPage() {
                       {pretty(event.scope)} · {pretty(event.participationMode)} · {event.subject} · Classes {event.classRange}
                     </Text>
                     <Text c="dimmed" size="sm">
-                      Day 1 · Written selection: {event.selectionScheduledAt ? new Date(event.selectionScheduledAt).toLocaleString() : 'Not scheduled'} · {event.selectionQuestionCount ?? 30} questions · {event.selectionDurationMinutes ?? 45} min · {event.selectionTotalMarks ?? 100} marks
+                      वि.सं. · पहिलो दिन · लिखित छनोट: {formatNepaliDateTime(event.selectionScheduledAt)} · {event.selectionQuestionCount ?? 30} questions · {event.selectionDurationMinutes ?? 45} min · {event.selectionTotalMarks ?? 100} marks
                     </Text>
                     <Text c="dimmed" size="sm">
-                      Day 2 · Final competition: {new Date(event.scheduledAt).toLocaleString()} · {event.questionCount} final-round questions · {pretty(event.difficulty)}
+                      वि.सं. · दोस्रो दिन · अन्तिम प्रतिस्पर्धा: {formatNepaliDateTime(event.scheduledAt)} · {event.questionCount} final-round questions · {pretty(event.difficulty)}
                     </Text>
                     <Group gap="xs">
                       <Badge color={event.selectionQuizId ? 'teal' : 'yellow'} variant="light">
@@ -1392,9 +1393,9 @@ export function EventsPage() {
                     <Badge color="blue" variant="light">DAY 1 · FIRST</Badge>
                     <Text size="sm" fw={600}>Written selection examination</Text>
                   </Group>
-                  <DateTimePicker
-                    label="Selection date and time"
-                    description="All eligible students sit this written examination."
+                  <NepaliDateTimePicker
+                    label="छनोट परीक्षाको मिति र समय (वि.सं.)"
+                    description="सबै योग्य विद्यार्थीले यस लिखित परीक्षामा सहभागी हुन्छन्।"
                     required
                     value={form.selectionScheduledAt}
                     onChange={(value) => setForm({ ...form, selectionScheduledAt: value })}
@@ -1405,12 +1406,12 @@ export function EventsPage() {
                     <Badge color="green" variant="light">DAY 2 · AFTER QUALIFICATION</Badge>
                     <Text size="sm" fw={600}>Final competition</Text>
                   </Group>
-                  <DateTimePicker
-                    label="Final date and time"
-                    description="Only qualified individuals, groups or houses compete."
+                  <NepaliDateTimePicker
+                    label="अन्तिम प्रतिस्पर्धाको मिति र समय (वि.सं.)"
+                    description="छनोट भएका विद्यार्थी, समूह वा हाउस मात्र प्रतिस्पर्धा गर्छन्।"
                     required
                     minDate={form.selectionScheduledAt
-                      ? new Date(new Date(form.selectionScheduledAt).getFullYear(), new Date(form.selectionScheduledAt).getMonth(), new Date(form.selectionScheduledAt).getDate() + 1)
+                      ? (() => { const next = new Date(form.selectionScheduledAt); next.setDate(next.getDate() + 1); return next; })()
                       : undefined}
                     value={form.scheduledAt}
                     onChange={(value) => setForm({ ...form, scheduledAt: value })}
