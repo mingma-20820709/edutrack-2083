@@ -826,3 +826,20 @@ html[data-edu-mode="dark"] .topbar-notification-empty {color:#dce7f5!important;b
     display:inline-flex!important;flex:0 0 33px!important;width:33px!important;height:33px!important;min-width:33px!important;
   }
 }
+
+.topbar-profile-dropdown {min-width:260px!important;padding:8px!important}
+.topbar-profile-summary {
+  display:flex!important;align-items:center!important;gap:12px!important;
+  padding:10px!important;margin-bottom:5px!important;border-radius:10px!important;
+  background:#f3f7fc!important;color:#203653!important;
+}
+.topbar-profile-dropdown .mantine-Menu-label {
+  color:#7a8ba1!important;font-size:10px!important;font-weight:800!important;letter-spacing:.09em!important;
+}
+.topbar-profile-dropdown .mantine-Menu-item {
+  min-height:38px!important;border-radius:8px!important;font-size:13px!important;font-weight:600!important;
+}
+html[data-edu-mode="dark"] .topbar-profile-summary {
+  color:#e5edf8!important;background:#142238!important;
+}
+html[data-edu-mode="dark"] .topbar-profile-dropdown .mantine-Menu-label {color:#9fb2ca!important}
