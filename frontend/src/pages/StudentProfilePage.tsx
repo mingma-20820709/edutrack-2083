@@ -417,7 +417,7 @@ export function StudentProfilePage() {
               <Table.Tbody>
                 {student.feePayments.map((payment) => (
                   <Table.Tr key={payment._id}>
-                    <Table.Td>{new Date(payment.paidAt).toLocaleString()}</Table.Td>
+                    <Table.Td>{formatNepaliDateTime(payment.paidAt)}</Table.Td>
                     <Table.Td>{payment.feeId ? `${payment.feeId.category.replaceAll('_', ' ')}${payment.feeId.month ? ` · ${payment.feeId.month}` : ''}` : '—'}</Table.Td>
                     <Table.Td>NPR {payment.amount}</Table.Td>
                     <Table.Td>{payment.paymentMethod || '—'}</Table.Td>
