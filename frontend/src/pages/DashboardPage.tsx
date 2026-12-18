@@ -47,7 +47,7 @@ export function DashboardPage() {
   return <div className="page dashboard-page">
     <section className="dashboard-welcome">
       <div className="dashboard-welcome-content">
-        <Badge className="dashboard-welcome-badge" variant="light" leftSection={<IconCalendarStats size={13}/>}>{formatNepaliDate(new Date())} (B.S.)</Badge>
+        <Badge className="dashboard-welcome-badge" variant="light" leftSection={<IconCalendarStats size={13}/>}>{formatNepaliDate(new Date())}</Badge>
         <Title order={1}>Welcome back, {user?.username || 'there'}!</Title>
         <Text className="dashboard-welcome-subtitle">{greeting}, {formatNepaliDate(new Date())} (B.S.)</Text>
         <Text className="dashboard-welcome-caption">Education for a brighter future</Text>
@@ -77,7 +77,7 @@ export function DashboardPage() {
       <Grid.Col span={{base:12,lg:4}}>
         <Card className="dashboard-panel dashboard-side-panel" radius="lg" withBorder h="100%">
           <Group justify="space-between" mb="md"><Group gap="xs"><ThemeIcon color="violet" variant="light" radius="md"><IconCalendarEvent size={20}/></ThemeIcon><Text fw={800}>Upcoming Events</Text></Group><button className="dashboard-view-link" onClick={()=>navigate('/events')}>View all →</button></Group>
-          {loading ? <Stack gap="sm"><Skeleton height={54}/><Skeleton height={54}/></Stack> : events.length ? <Stack gap="sm">{events.map((event)=> <div className="dashboard-event-row" key={event._id}><div className="dashboard-event-date"><Text size="xs" fw={700}>{formatNepaliDate(event.scheduledAt).split(' ')[1] || 'मिति'}</Text><Title order={3}>{new Date(event.scheduledAt).getDate()}</Title></div><div className="dashboard-event-info"><Text fw={700} size="sm" lineClamp={1}>{event.name}</Text><Text c="dimmed" size="xs">{event.classRange || event.scope || 'School event'} · {new Date(event.scheduledAt).toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit'})}</Text></div><Badge color={event.type==='quiz'?'blue':'teal'} variant="light">{event.type || 'Event'}</Badge></div>)}</Stack> : <div className="dashboard-empty-state"><ThemeIcon size={42} radius="xl" color="violet" variant="light"><IconCalendarEvent size={22}/></ThemeIcon><Text fw={650} size="sm">No upcoming events</Text><Text c="dimmed" size="xs">Your scheduled school events will appear here.</Text></div>}
+          {loading ? <Stack gap="sm"><Skeleton height={54}/><Skeleton height={54}/></Stack> : events.length ? <Stack gap="sm">{events.map((event)=> <div className="dashboard-event-row" key={event._id}><div className="dashboard-event-date"><Text size="xs" fw={750} ta="center">{formatNepaliDate(event.scheduledAt)}</Text></div><div className="dashboard-event-info"><Text fw={700} size="sm" lineClamp={1}>{event.name}</Text><Text c="dimmed" size="xs">{event.classRange || event.scope || 'School event'} · {new Date(event.scheduledAt).toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit'})}</Text></div><Badge color={event.type==='quiz'?'blue':'teal'} variant="light">{event.type || 'Event'}</Badge></div>)}</Stack> : <div className="dashboard-empty-state"><ThemeIcon size={42} radius="xl" color="violet" variant="light"><IconCalendarEvent size={22}/></ThemeIcon><Text fw={650} size="sm">No upcoming events</Text><Text c="dimmed" size="xs">Your scheduled school events will appear here.</Text></div>}
         </Card>
       </Grid.Col>
       <Grid.Col span={{base:12,md:6,lg:4}}>
