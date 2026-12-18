@@ -153,7 +153,7 @@ export function StudentProfileModal({ studentId, onClose }: Props) {
             <Table striped><Table.Tbody>
               <Table.Tr><Table.Th>Gender</Table.Th><Table.Td tt="capitalize">{student.gender || 'Not recorded'}</Table.Td></Table.Tr>
               <Table.Tr><Table.Th>Date of birth</Table.Th><Table.Td>{formatDualCalendarDate(student.dateOfBirth)}</Table.Td></Table.Tr>
-              <Table.Tr><Table.Th>Admission date</Table.Th><Table.Td>{student.admissionDate ? new Date(student.admissionDate).toLocaleDateString() : 'Not recorded'}</Table.Td></Table.Tr>
+              <Table.Tr><Table.Th>Admission date</Table.Th><Table.Td>{student.admissionDate ? formatNepaliDate(student.admissionDate) : 'Not recorded'}</Table.Td></Table.Tr>
               <Table.Tr><Table.Th>Address</Table.Th><Table.Td>{student.address || 'Not recorded'}</Table.Td></Table.Tr>
               <Table.Tr><Table.Th>Permanent address</Table.Th><Table.Td>{student.permanentAddress || 'Not recorded'}</Table.Td></Table.Tr>
               <Table.Tr><Table.Th>Temporary address</Table.Th><Table.Td>{student.temporaryAddress || 'Not recorded'}</Table.Td></Table.Tr>
@@ -183,7 +183,7 @@ export function StudentProfileModal({ studentId, onClose }: Props) {
           </Tabs.Panel>
           <Tabs.Panel value="enrollment" pt="md">
             <Table.ScrollContainer minWidth={620}><Table striped><Table.Thead><Table.Tr><Table.Th>Year</Table.Th><Table.Th>Class</Table.Th><Table.Th>Type</Table.Th><Table.Th>Status</Table.Th><Table.Th>Start</Table.Th></Table.Tr></Table.Thead><Table.Tbody>
-              {student.enrollments.map((entry) => <Table.Tr key={entry._id}><Table.Td>{entry.academicYearId?.name || '—'}</Table.Td><Table.Td>{entry.classId?.className} {entry.classId?.section}</Table.Td><Table.Td tt="capitalize">{entry.enrollmentType}</Table.Td><Table.Td tt="capitalize">{entry.status}</Table.Td><Table.Td>{new Date(entry.enrollmentDate).toLocaleDateString()}</Table.Td></Table.Tr>)}
+              {student.enrollments.map((entry) => <Table.Tr key={entry._id}><Table.Td>{entry.academicYearId?.name || '—'}</Table.Td><Table.Td>{entry.classId?.className} {entry.classId?.section}</Table.Td><Table.Td tt="capitalize">{entry.enrollmentType}</Table.Td><Table.Td tt="capitalize">{entry.status}</Table.Td><Table.Td>{formatNepaliDate(entry.enrollmentDate)}</Table.Td></Table.Tr>)}
               {!student.enrollments.length && <Table.Tr><Table.Td colSpan={5}><Text c="dimmed">No enrollment history.</Text></Table.Td></Table.Tr>}
             </Table.Tbody></Table></Table.ScrollContainer>
           </Tabs.Panel>
@@ -195,7 +195,7 @@ export function StudentProfileModal({ studentId, onClose }: Props) {
             </Table.Tbody></Table></Table.ScrollContainer>
             <Divider label="Payment receipts" mt="lg" mb="sm" />
             <Table.ScrollContainer minWidth={480}><Table striped><Table.Thead><Table.Tr><Table.Th>Date</Table.Th><Table.Th>Amount</Table.Th><Table.Th>Method</Table.Th><Table.Th>Receipt</Table.Th></Table.Tr></Table.Thead><Table.Tbody>
-              {student.feePayments.map((payment) => <Table.Tr key={payment._id}><Table.Td>{new Date(payment.paidAt).toLocaleDateString()}</Table.Td><Table.Td>NPR {payment.amount}</Table.Td><Table.Td>{payment.paymentMethod || '—'}</Table.Td><Table.Td>{payment.receiptNumber || '—'}</Table.Td></Table.Tr>)}
+              {student.feePayments.map((payment) => <Table.Tr key={payment._id}><Table.Td>{formatNepaliDate(payment.paidAt)}</Table.Td><Table.Td>NPR {payment.amount}</Table.Td><Table.Td>{payment.paymentMethod || '—'}</Table.Td><Table.Td>{payment.receiptNumber || '—'}</Table.Td></Table.Tr>)}
               {!student.feePayments.length && <Table.Tr><Table.Td colSpan={4}><Text c="dimmed">No payments recorded.</Text></Table.Td></Table.Tr>}
             </Table.Tbody></Table></Table.ScrollContainer>
           </Tabs.Panel>
