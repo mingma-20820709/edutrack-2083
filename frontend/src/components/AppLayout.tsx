@@ -38,6 +38,7 @@ import {
   IconClock,
   IconChevronLeft,
   IconChevronRight,
+  IconMenu2,
   IconClipboardCheck,
   IconChartLine,
   IconBook,
@@ -161,7 +162,7 @@ export function AppLayout() {
             <Burger opened={opened} onClick={toggle} hiddenFrom="sm" size="sm" color="white" />
             <Tooltip label={isNarrowSidebar ? 'Expand sidebar' : 'Collapse sidebar'} position="bottom" disabled={isMobile}>
               <ActionIcon variant="subtle" color="white" aria-label={isNarrowSidebar ? 'Expand sidebar' : 'Collapse sidebar'} onClick={() => setSidebarCollapsed((collapsed) => !collapsed)} visibleFrom="sm">
-                {isNarrowSidebar ? <IconChevronRight size={20} /> : <IconChevronLeft size={20} />}
+                <IconMenu2 size={21} />
               </ActionIcon>
             </Tooltip>
             <div className="brand-mark edutrack-brand-mark"><img src="/favicon.svg" alt="EduTrack" /></div>
@@ -170,19 +171,8 @@ export function AppLayout() {
           <TextInput className="edutrack-global-search" placeholder="Search anything... (Ctrl + K)" leftSection={<IconSearch size={18}/>} aria-label="Search anything" />
           <Group gap="sm" wrap="nowrap">
             <UnstyledButton className="icon-button edutrack-notification" aria-label="Notifications"><IconBell size={21} /></UnstyledButton>
-            <Select
-              aria-label="Choose color theme"
-              title="Choose color theme"
-              size="xs"
-              w={142}
-              value={theme}
-              onChange={(value) => { if (value) setTheme(value as EduTheme); }}
-              data={themeOptions}
-              allowDeselect={false}
-              className="theme-switcher"
-            />
-            <ActionIcon variant="subtle" aria-label={colorMode === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'} onClick={() => setColorMode((mode) => mode === 'dark' ? 'light' : 'dark')}>
-              {colorMode === 'dark' ? <IconSun size={19} /> : <IconMoon size={19} />}
+            <ActionIcon variant="subtle" color="white" aria-label="Display settings">
+              <IconSun size={19} />
             </ActionIcon>
             <Menu position="bottom-end" shadow="lg" width={230} withinPortal>
               <Menu.Target>
@@ -228,8 +218,13 @@ export function AppLayout() {
               })}
             </Stack>
           ) : (
+            <Stack gap={5} className="sidebar-menu-stack">
+              <UnstyledButton className={`sidebar-menu-link sidebar-dashboard-link${location.pathname === '/dashboard' ? ' is-active' : ''}`} onClick={() => { navigate('/dashboard'); close(); }}>
+                <IconLayoutDashboard size={18} stroke={1.8} />
+                <Text size="sm" fw={650}>Dashboard</Text>
+              </UnstyledButton>
             <Accordion value={openedGroup} onChange={setOpenedGroup} variant="separated" radius="md" className="sidebar-accordion" chevronPosition="right">
-              {visibleGroups.map((group) => (
+              {visibleGroups.filter((group) => group.label !== 'Overview').map((group) => (
                 <Accordion.Item key={group.label} value={group.label}>
                   <Accordion.Control>{group.label}</Accordion.Control>
                   <Accordion.Panel>
@@ -249,6 +244,7 @@ export function AppLayout() {
                 </Accordion.Item>
               ))}
             </Accordion>
+            </Stack>
           )}
         </Box>
 
