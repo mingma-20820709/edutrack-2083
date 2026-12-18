@@ -2,6 +2,7 @@ import { Avatar, Badge, Card, Divider, Group, SimpleGrid, Stack, Text, Title } f
 import type { ReactNode } from 'react';
 import { IconAt, IconCalendar, IconId, IconMapPin, IconPhone, IconBriefcase, IconShieldCheck, IconUserCircle } from '@tabler/icons-react';
 import { useAuth } from '../lib/useAuth';
+import { formatNepaliDate } from '../lib/calendarDates';
 
 function Detail({ icon, label, value }: { icon: ReactNode; label: string; value?: string | null }) {
   return (
@@ -60,7 +61,7 @@ export function UserProfilePage() {
             <Divider />
             <Detail icon={<IconPhone size={18} />} label="Phone number" value={user.phoneNumber} />
             <Divider />
-            <Detail icon={<IconCalendar size={18} />} label="Account created" value={user.createdAt ? new Date(user.createdAt).toLocaleDateString() : undefined} />
+            <Detail icon={<IconCalendar size={18} />} label="Account created" value={user.createdAt ? formatNepaliDate(user.createdAt) : undefined} />
           </Stack>
         </Card>
 
