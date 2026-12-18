@@ -30,6 +30,7 @@ export function DashboardPage() {
   const [attendance, setAttendance] = useState<AttendanceDay[]>([]);
   const [events, setEvents] = useState<DashboardEvent[]>([]);
   const [activities, setActivities] = useState<Activity[]>([]);
+  const [studentHistory, setStudentHistory] = useState<Student[]>([]);
   const [loading, setLoading] = useState(true);
   const [period, setPeriod] = useState('6');
   const [attendancePeriod, setAttendancePeriod] = useState('month');
@@ -44,19 +45,20 @@ export function DashboardPage() {
       api.get<PaginatedResponse<Student>>('/students', { params: { page: 1, limit: 1 } }),
       api.get<PaginatedResponse<Student>>('/students', { params: { page: 1, limit: 1, status: 'active' } }),
       api.get<PaginatedResponse<User>>('/users', { params: { page: 1, limit: 1, role: 'teacher' } }).catch(() => null),
-      api.get<PaginatedResponse<User>>('/users', { params: { page: 1, limit: 1 } }).catch(() => null),
+      Promise.all(['admin','academic_coordinator','academic_head','principal','exam_coordinator','manager','level_coordinator','teacher','eca_coordinator','quiz_club_coach','quiz_coordinator','quiz_organizer','house_coordinator','dance_coach','sports_coach'].map(role => api.get<PaginatedResponse<User>>('/users', {params:{page:1,limit:1,role}}).then(response=>response.data.pagination.total).catch(()=>0))),
       api.get<FeeCharge[]>('/fees').catch(() => ({data: [] as FeeCharge[]})),
       api.get<DashboardEvent[]>('/events').catch(() => ({data: [] as DashboardEvent[]})),
       api.get<AttendanceClass[]>('/daily-records/classes').catch(() => ({data: [] as AttendanceClass[]})),
-      api.get<PaginatedResponse<Student>>('/students', {params:{page:1,limit:100,sort:'createdAt:desc'}}).catch(()=>null),
+      api.get<PaginatedResponse<Student>>('/students', {params:{page:1,limit:1000,sort:'createdAt:desc'}}).catch(()=>null),
     ] as const;
     Promise.all(requests).then(async ([students, active, teachers, users, feeResponse, eventResponse, classResponse, recentStudents]) => {
       if (!mounted) return;
       setStudentCount(students.data.pagination.total);
       setActiveStudents(active.data.pagination.total);
       setTeacherCount(teachers?.data.pagination.total ?? 0);
-      setEmployeeCount(users?.data.pagination.total ?? 0);
+      setEmployeeCount(users.reduce((sum,count)=>sum+count,0));
       setFees(feeResponse.data);
+      setStudentHistory(recentStudents?.data.data ?? []);
       setRevenue(feeResponse.data.reduce((sum, fee) => sum + (Number(fee.paidAmount)||0), 0));
       const now = new Date();
       setEvents(eventResponse.data.filter((event) => event.scheduledAt && new Date(event.scheduledAt) >= new Date(now.getFullYear(), now.getMonth(), now.getDate()))
@@ -89,9 +91,10 @@ export function DashboardPage() {
   const totalLeave = attendance.reduce((sum,row)=>sum+(row.leave||0),0);
   const attendanceRate = totalPresent+totalAbsent ? Math.round(totalPresent/(totalPresent+totalAbsent)*100) : 0;
   const greeting = useMemo(()=>{const hour=new Date().getHours();return hour<12?'Good Morning':hour<17?'Good Afternoon':'Good Evening';},[]);
-  const sixMonths = useMemo(()=>Array.from({length:6},(_,i)=>{const d=new Date();d.setDate(1);d.setMonth(d.getMonth()-5+i);return d;}),[]);
-  const feeChart = sixMonths.map((date)=>({month:monthLabel(date),collected:fees.filter(f=>monthKey(new Date(f.updatedAt||f.createdAt||0))===monthKey(date)).reduce((s,f)=>s+(Number(f.paidAmount)||0),0)}));
-  const studentChart = sixMonths.map((date)=>({month:monthLabel(date),enrolled:studentCount, present:attendance.filter(a=>a.dateKey.startsWith(monthKey(date))).reduce((s,a)=>s+a.present+(a.late||0),0), absent:attendance.filter(a=>a.dateKey.startsWith(monthKey(date))).reduce((s,a)=>s+a.absent,0)}));
+  const twelveMonths = useMemo(()=>Array.from({length:12},(_,i)=>{const d=new Date();d.setDate(1);d.setMonth(d.getMonth()-11+i);return d;}),[]);
+  const visibleMonths = twelveMonths.slice(-Number(period));
+  const feeChart = visibleMonths.map((date)=>({month:monthLabel(date),collected:fees.filter(f=>monthKey(new Date(f.updatedAt||f.createdAt||0))===monthKey(date)).reduce((s,f)=>s+(Number(f.paidAmount)||0),0)}));
+  const studentChart = visibleMonths.map((date)=>({month:monthLabel(date),enrolled:studentHistory.filter(student=>{const admitted=student.admissionDate || student.createdAt;return admitted && monthKey(new Date(admitted))===monthKey(date);}).length, present:attendance.filter(a=>a.dateKey.startsWith(monthKey(date))).reduce((s,a)=>s+a.present+(a.late||0),0), absent:attendance.filter(a=>a.dateKey.startsWith(monthKey(date))).reduce((s,a)=>s+a.absent,0)}));
   const cards = [
     {label:'Total Students',value:studentCount,delta:'Currently enrolled',icon:IconUsers,tone:'blue'},
     {label:'Total Teachers',value:teacherCount,delta:'Teacher accounts',icon:IconSchool,tone:'green'},
@@ -116,7 +119,7 @@ export function DashboardPage() {
         <Card className="dashboard-panel dashboard-reference-chart" radius="lg" withBorder>
           <Group justify="space-between" mb="sm"><Group gap="xs"><ThemeIcon color="blue" variant="light"><IconChartBar size={21}/></ThemeIcon><div><Text fw={800} size="lg">Student Overview</Text><Text c="dimmed" size="xs">Attendance and enrollment activity</Text></div></Group><SegmentedControl size="xs" value={period} onChange={setPeriod} data={[{label:'6 Months',value:'6'},{label:'This Year',value:'12'}]}/></Group>
           <Group justify="center" gap="lg" mb="xs"><Text size="xs"><span className="dashboard-chart-key key-blue"/> Enrolled</Text><Text size="xs"><span className="dashboard-chart-key key-green"/> Present</Text><Text size="xs"><span className="dashboard-chart-key key-orange"/> Absent</Text></Group>
-          <div className="dashboard-recharts"><ResponsiveContainer width="100%" height="100%"><BarChart data={studentChart.slice(period==='6'?0:0)} margin={{top:10,right:10,left:0,bottom:0}}><CartesianGrid strokeDasharray="3 3" vertical={false}/><XAxis dataKey="month" tick={{fontSize:11}}/><YAxis tick={{fontSize:11}}/><ChartTooltip/><Bar dataKey="enrolled" name="Enrolled" fill="#3984ed" radius={[5,5,0,0]}/><Bar dataKey="present" name="Present" fill="#20bf8f" radius={[5,5,0,0]}/><Bar dataKey="absent" name="Absent" fill="#f59b35" radius={[5,5,0,0]}/></BarChart></ResponsiveContainer></div>
+          <div className="dashboard-recharts"><ResponsiveContainer width="100%" height="100%"><BarChart data={studentChart} margin={{top:10,right:10,left:0,bottom:0}}><CartesianGrid strokeDasharray="3 3" vertical={false}/><XAxis dataKey="month" tick={{fontSize:11}}/><YAxis tick={{fontSize:11}}/><ChartTooltip/><Bar dataKey="enrolled" name="Enrolled" fill="#3984ed" radius={[5,5,0,0]}/><Bar dataKey="present" name="Present" fill="#20bf8f" radius={[5,5,0,0]}/><Bar dataKey="absent" name="Absent" fill="#f59b35" radius={[5,5,0,0]}/></BarChart></ResponsiveContainer></div>
         </Card>
       </Grid.Col>
       <Grid.Col span={{base:12,lg:4}}>
