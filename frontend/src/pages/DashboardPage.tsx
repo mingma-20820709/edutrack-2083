@@ -49,7 +49,7 @@ export function DashboardPage() {
       api.get<FeeCharge[]>('/fees').catch(() => ({data: [] as FeeCharge[]})),
       api.get<DashboardEvent[]>('/events').catch(() => ({data: [] as DashboardEvent[]})),
       api.get<AttendanceClass[]>('/daily-records/classes').catch(() => ({data: [] as AttendanceClass[]})),
-      api.get<PaginatedResponse<Student>>('/students', {params:{page:1,limit:1000,sort:'createdAt:desc'}}).catch(()=>null),
+      api.get<PaginatedResponse<Student>>('/students', {params:{page:1,limit:100,sort:'createdAt:desc'}}).catch(()=>null),
     ] as const;
     Promise.all(requests).then(async ([students, active, teachers, users, feeResponse, eventResponse, classResponse, recentStudents]) => {
       if (!mounted) return;
@@ -94,7 +94,7 @@ export function DashboardPage() {
   const twelveMonths = useMemo(()=>Array.from({length:12},(_,i)=>{const d=new Date();d.setDate(1);d.setMonth(d.getMonth()-11+i);return d;}),[]);
   const visibleMonths = twelveMonths.slice(-Number(period));
   const feeChart = visibleMonths.map((date)=>({month:monthLabel(date),collected:fees.filter(f=>monthKey(new Date(f.updatedAt||f.createdAt||0))===monthKey(date)).reduce((s,f)=>s+(Number(f.paidAmount)||0),0)}));
-  const studentChart = visibleMonths.map((date)=>({month:monthLabel(date),enrolled:studentHistory.filter(student=>{const admitted=student.admissionDate || student.createdAt;return admitted && monthKey(new Date(admitted))===monthKey(date);}).length, present:attendance.filter(a=>a.dateKey.startsWith(monthKey(date))).reduce((s,a)=>s+a.present+(a.late||0),0), absent:attendance.filter(a=>a.dateKey.startsWith(monthKey(date))).reduce((s,a)=>s+a.absent,0)}));
+  const studentChart = visibleMonths.map((date)=>({month:monthLabel(date),enrolled:studentHistory.filter(student=>{const admitted=student.admissionDate || (student as Student & {createdAt?:string}).createdAt;return admitted && monthKey(new Date(admitted))===monthKey(date);}).length, present:attendance.filter(a=>a.dateKey.startsWith(monthKey(date))).reduce((s,a)=>s+a.present+(a.late||0),0), absent:attendance.filter(a=>a.dateKey.startsWith(monthKey(date))).reduce((s,a)=>s+a.absent,0)}));
   const cards = [
     {label:'Total Students',value:studentCount,delta:'Currently enrolled',icon:IconUsers,tone:'blue'},
     {label:'Total Teachers',value:teacherCount,delta:'Teacher accounts',icon:IconSchool,tone:'green'},
