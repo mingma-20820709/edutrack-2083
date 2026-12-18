@@ -163,7 +163,7 @@ export function AppLayout() {
                 {isNarrowSidebar ? <IconChevronRight size={20} /> : <IconChevronLeft size={20} />}
               </ActionIcon>
             </Tooltip>
-            <div className="brand-mark edutrack-brand-mark"><IconSchool size={25} /></div>
+            <div className="brand-mark edutrack-brand-mark"><img src="/favicon.svg" alt="EduTrack" /></div>
             <Box className="edutrack-brand-copy"><Text fw={850} size="lg">EduTrack 2083</Text><Text size="xs">Smart Education Platform</Text></Box>
           </Group>
           <TextInput className="edutrack-global-search" placeholder="Search anything... (Ctrl + K)" leftSection={<IconSearch size={18}/>} aria-label="Search anything" />
@@ -187,7 +187,7 @@ export function AppLayout() {
               <Menu.Target>
                 <UnstyledButton className="header-profile-trigger" aria-label="Open profile and account menu">
                   <Group gap={8} wrap="nowrap">
-                    <Avatar radius="xl" color="blue">{(user?.username || user?.email || 'U').slice(0, 2).toUpperCase()}</Avatar>
+                    <Avatar radius="xl" color="blue" src={user?.profileImage}>{(user?.username || user?.email || 'U').slice(0, 2).toUpperCase()}</Avatar>
                     <Box visibleFrom="sm" style={{ textAlign: 'left', minWidth: 0 }}>
                       <Text size="sm" fw={700} truncate>{user?.username || user?.email || 'My account'}</Text>
                       <Text size="xs" c="dimmed" tt="capitalize">{user?.role?.replaceAll('_', ' ')}</Text>
@@ -253,7 +253,7 @@ export function AppLayout() {
 
         <Box className={`sidebar-profile${isNarrowSidebar ? ' sidebar-profile-collapsed' : ''}`}>
           <Group gap={isNarrowSidebar ? 0 : 'sm'} style={{ flexDirection: isNarrowSidebar ? 'column' : 'row' }}>
-            <Avatar radius="xl" color="blue" size={isNarrowSidebar ? 'sm' : 'md'}>
+            <Avatar radius="xl" color="blue" src={user?.profileImage} size={isNarrowSidebar ? 'sm' : 'md'}>
               {(user?.username || user?.email || 'U').slice(0, 2).toUpperCase()}
             </Avatar>
             {!isNarrowSidebar && (
