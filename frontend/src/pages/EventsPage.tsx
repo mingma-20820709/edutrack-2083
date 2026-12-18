@@ -425,10 +425,10 @@ export function EventsPage() {
 
   const create = async () => {
     if (!form.scheduledAt) {
-      return notifications.show({ title: 'Choose the final date', message: 'Set when the final competition will take place.', color: 'yellow' });
+      return notifications.show({ title: 'अन्तिम प्रतिस्पर्धाको मिति छान्नुहोस्', message: 'अन्तिम प्रतिस्पर्धा हुने नेपाली मिति र समय राख्नुहोस्।', color: 'yellow' });
     }
     if (!form.selectionScheduledAt) {
-      return notifications.show({ title: 'Choose the selection date', message: 'Set when the written selection examination will take place.', color: 'yellow' });
+      return notifications.show({ title: 'छनोट परीक्षाको मिति छान्नुहोस्', message: 'लिखित छनोट परीक्षा हुने नेपाली मिति र समय राख्नुहोस्।', color: 'yellow' });
     }
     const selectionDay = new Date(form.selectionScheduledAt);
     const finalDay = new Date(form.scheduledAt);
@@ -438,8 +438,8 @@ export function EventsPage() {
       selectionDay.getDate() === finalDay.getDate();
     if (selectionDay.getTime() >= finalDay.getTime() || sameCalendarDay) {
       return notifications.show({
-        title: 'Invalid two-day schedule',
-        message: 'Choose separate calendar days: written selection first, final competition on a later day.',
+        title: 'मिति मिलेन',
+        message: 'छनोट परीक्षा पहिले र अन्तिम प्रतिस्पर्धा त्यसपछिको छुट्टै नेपाली मितिमा राख्नुहोस्।',
         color: 'yellow',
       });
     }
@@ -1390,8 +1390,8 @@ export function EventsPage() {
               <Stack gap="sm">
                 <Card withBorder radius="md" p="md">
                   <Group justify="space-between" mb="xs">
-                    <Badge color="blue" variant="light">DAY 1 · FIRST</Badge>
-                    <Text size="sm" fw={600}>Written selection examination</Text>
+                    <Badge color="blue" variant="light">पहिलो दिन</Badge>
+                    <Text size="sm" fw={600}>लिखित छनोट परीक्षा</Text>
                   </Group>
                   <NepaliDateTimePicker
                     label="छनोट परीक्षाको मिति र समय (वि.सं.)"
@@ -1403,8 +1403,8 @@ export function EventsPage() {
                 </Card>
                 <Card withBorder radius="md" p="md">
                   <Group justify="space-between" mb="xs">
-                    <Badge color="green" variant="light">DAY 2 · AFTER QUALIFICATION</Badge>
-                    <Text size="sm" fw={600}>Final competition</Text>
+                    <Badge color="green" variant="light">दोस्रो दिन · छनोटपछि</Badge>
+                    <Text size="sm" fw={600}>अन्तिम प्रतिस्पर्धा</Text>
                   </Group>
                   <NepaliDateTimePicker
                     label="अन्तिम प्रतिस्पर्धाको मिति र समय (वि.सं.)"
@@ -1426,8 +1426,8 @@ export function EventsPage() {
                   }>
                     {new Date(form.selectionScheduledAt).getTime() < new Date(form.scheduledAt).getTime() &&
                     new Date(form.selectionScheduledAt).toDateString() !== new Date(form.scheduledAt).toDateString()
-                      ? "Schedule valid: selection and final competition are on separate days, in the correct order."
-                      : "Invalid schedule: set the final competition on a later calendar day than the written selection."}
+                      ? "मिति मिलेको छ: छनोट परीक्षा पहिले र अन्तिम प्रतिस्पर्धा पछिल्लो दिनमा छ।"
+                      : "मिति मिलेन: अन्तिम प्रतिस्पर्धा छनोट परीक्षाभन्दा पछिल्लो नेपाली मितिमा हुनुपर्छ।"}
                   </Text>
                 )}
               </Stack>
