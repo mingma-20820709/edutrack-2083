@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Avatar, Badge, Card, Divider, Group, Loader, Modal, SimpleGrid, Stack, Table, Tabs, Text, Title } from '@mantine/core';
 import { notifications } from '@mantine/notifications';
 import api from '../lib/api';
-import { formatDualCalendarDate } from '../lib/calendarDates';
+import { formatDualCalendarDate, formatNepaliDate } from '../lib/calendarDates';
 import type { Student } from '../types';
 
 interface StudentProfile extends Student {
