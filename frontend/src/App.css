@@ -937,3 +937,9 @@ button,
 .platform-breadcrumbs button { padding:0; color:#a1a1aa; cursor:pointer; }
 .platform-breadcrumbs button:hover { color:#93c5fd; }
 @media(max-width:48em) { .school-main-scroll { height:100dvh!important; padding:16px!important; } .platform-main-scroll { padding:18px 14px 28px; } }
+
+.platform-navbar { display:flex!important; flex-direction:column!important; min-height:0!important; overflow-y:auto!important; overflow-x:hidden!important; }
+.platform-navbar > .mantine-Stack-root { flex:1 0 auto; }
+@media (max-width:48em) {
+  .sidebar-shell { max-height:calc(100dvh - var(--app-shell-header-offset,72px)); }
+}
