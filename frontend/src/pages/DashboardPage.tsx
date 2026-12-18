@@ -48,7 +48,7 @@ export function DashboardPage() {
       api.get<FeeCharge[]>('/fees').catch(() => ({data: [] as FeeCharge[]})),
       api.get<DashboardEvent[]>('/events').catch(() => ({data: [] as DashboardEvent[]})),
       api.get<AttendanceClass[]>('/daily-records/classes').catch(() => ({data: [] as AttendanceClass[]})),
-      api.get<PaginatedResponse<Student>>('/students', {params:{page:1,limit:100,sort:'createdAt:desc'}}).catch(()=>null),
+      api.get<PaginatedResponse<Student>>('/students', {params:{page:1,limit:100,sortBy:'createdAt',sortOrder:'desc'}}).catch(()=>null),
     ] as const;
     Promise.all(requests).then(async ([students, active, teachers, users, feeResponse, eventResponse, classResponse, recentStudents]) => {
       if (!mounted) return;
