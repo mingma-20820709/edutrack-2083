@@ -36,6 +36,7 @@ import {
 import { Link } from 'react-router-dom';
 import { notifications } from '@mantine/notifications';
 import api from '../lib/api';
+import { formatNepaliDate } from '../lib/calendarDates';
 
 type SubjectType = 'compulsory' | 'optional';
 type BookDesignation = 'compulsory' | 'supplementary';
@@ -1100,7 +1101,7 @@ export function AcademicManagementPage() {
                         <Table.Td>{schoolClass.academicYear}</Table.Td>
                         <Table.Td>{sessionTypes.find((session) => session.value === timetable.sessionType)?.label || 'Regular school'}</Table.Td>
                         <Table.Td>{timetable.entries.length}</Table.Td>
-                        <Table.Td>{timetable.publishedAt ? new Date(timetable.publishedAt).toLocaleDateString() : '—'}</Table.Td>
+                        <Table.Td>{timetable.publishedAt ? formatNepaliDate(timetable.publishedAt) : '—'}</Table.Td>
                         <Table.Td>
                           <Button size="xs" variant="light" onClick={() => {
                             setSelectedClassId(schoolClass._id);
