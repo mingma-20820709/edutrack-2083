@@ -22,6 +22,7 @@ import {
 import { IconArrowLeft, IconPlus } from '@tabler/icons-react';
 import { notifications } from '@mantine/notifications';
 import api from '../lib/api';
+import { formatNepaliDate } from '../lib/calendarDates';
 import type { PaginatedResponse, SchoolClass, Student } from '../types';
 import { useAuth } from '../lib/useAuth';
 import { formatNepaliDateFromEnglish } from '../lib/calendarDates';
@@ -447,7 +448,7 @@ export function ParentProfilePage() {
                       <Table.Td>{entry.classId.className} - {entry.classId.section}</Table.Td>
                       <Table.Td tt="capitalize">{entry.enrollmentType}</Table.Td>
                       <Table.Td tt="capitalize">{entry.status}</Table.Td>
-                      <Table.Td>{new Date(entry.enrollmentDate).toLocaleDateString()}</Table.Td>
+                      <Table.Td>{formatNepaliDate(entry.enrollmentDate)}</Table.Td>
                     </Table.Tr>
                   ))}
                   {child.enrollments.length === 0 && <Table.Tr><Table.Td colSpan={5}><Text c="dimmed">No enrollment history yet.</Text></Table.Td></Table.Tr>}
@@ -479,7 +480,7 @@ export function ParentProfilePage() {
                 <Table.Tbody>
                   {child.feePayments.map((payment) => (
                     <Table.Tr key={payment._id}>
-                      <Table.Td>{new Date(payment.paidAt).toLocaleDateString()}</Table.Td>
+                      <Table.Td>{formatNepaliDate(payment.paidAt)}</Table.Td>
                       <Table.Td>{payment.feeId ? `${payment.feeId.category.replaceAll('_', ' ')}${payment.feeId.month ? ` · ${payment.feeId.month}` : ''}` : '—'}</Table.Td>
                       <Table.Td>NPR {payment.amount}</Table.Td>
                       <Table.Td>{payment.paymentMethod || '—'}</Table.Td>
