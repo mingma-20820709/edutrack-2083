@@ -35,10 +35,16 @@ export class EventsService {
     const participationMode = dto.participationMode ?? (dto.type === 'house' ? 'house' : dto.type === 'group' ? 'group' : 'individual');
     const finalDate = new Date(dto.scheduledAt);
     const selectionDate = dto.selectionScheduledAt ? new Date(dto.selectionScheduledAt) : new Date(finalDate.getTime() - 24 * 60 * 60 * 1000);
-    const isDifferentCalendarDay =
-      selectionDate.getUTCFullYear() !== finalDate.getUTCFullYear() ||
-      selectionDate.getUTCMonth() !== finalDate.getUTCMonth() ||
-      selectionDate.getUTCDate() !== finalDate.getUTCDate();
+    // Competition dates are entered in Nepal time. Compare calendar days in
+    // Asia/Kathmandu rather than UTC, which can shift dates around midnight.
+    const nepalCalendarDay = (date: Date) =>
+      new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'Asia/Kathmandu',
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit',
+      }).format(date);
+    const isDifferentCalendarDay = nepalCalendarDay(selectionDate) !== nepalCalendarDay(finalDate);
     if (
       Number.isNaN(finalDate.getTime()) ||
       Number.isNaN(selectionDate.getTime()) ||
@@ -223,10 +229,14 @@ export class EventsService {
       : event.selectionScheduledAt
         ? new Date(event.selectionScheduledAt)
         : new Date(nextFinalDate.getTime() - 24 * 60 * 60 * 1000);
-    const differentCalendarDay =
-      nextSelectionDate.getUTCFullYear() !== nextFinalDate.getUTCFullYear() ||
-      nextSelectionDate.getUTCMonth() !== nextFinalDate.getUTCMonth() ||
-      nextSelectionDate.getUTCDate() !== nextFinalDate.getUTCDate();
+    const nepalCalendarDay = (date: Date) =>
+      new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'Asia/Kathmandu',
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit',
+      }).format(date);
+    const differentCalendarDay = nepalCalendarDay(nextSelectionDate) !== nepalCalendarDay(nextFinalDate);
     if (
       Number.isNaN(nextFinalDate.getTime()) ||
       Number.isNaN(nextSelectionDate.getTime()) ||
