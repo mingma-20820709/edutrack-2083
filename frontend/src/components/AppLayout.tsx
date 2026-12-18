@@ -136,14 +136,14 @@ export function AppLayout() {
       <AppShell.Header>
         <Group h="100%" px="lg" justify="space-between" className="edutrack-topbar">
           <Group gap="sm" wrap="nowrap">
-            <Burger opened={opened} onClick={toggle} hiddenFrom="sm" size="sm" color="white" />
+            <div className="brand-mark edutrack-brand-mark"><img src="/favicon.svg" alt="EduTrack" /></div>
+            <Box className="edutrack-brand-copy"><Text fw={850} size="lg">EduTrack 2083</Text><Text size="xs">Smart Education Platform</Text></Box>
             <Tooltip label={isNarrowSidebar ? 'Expand sidebar' : 'Collapse sidebar'} position="bottom" disabled={isMobile}>
-              <ActionIcon variant="subtle" color="white" aria-label={isNarrowSidebar ? 'Expand sidebar' : 'Collapse sidebar'} onClick={() => setSidebarCollapsed((collapsed) => !collapsed)} visibleFrom="sm">
+              <ActionIcon className="edutrack-sidebar-toggle" variant="subtle" color="white" aria-label={isNarrowSidebar ? 'Expand sidebar' : 'Collapse sidebar'} onClick={() => setSidebarCollapsed((collapsed) => !collapsed)} visibleFrom="sm">
                 <IconMenu2 size={21} />
               </ActionIcon>
             </Tooltip>
-            <div className="brand-mark edutrack-brand-mark"><img src="/favicon.svg" alt="EduTrack" /></div>
-            <Box className="edutrack-brand-copy"><Text fw={850} size="lg">EduTrack 2083</Text><Text size="xs">Smart Education Platform</Text></Box>
+            <Burger className="edutrack-mobile-toggle" opened={opened} onClick={toggle} hiddenFrom="sm" size="sm" color="white" />
           </Group>
           <TextInput className="edutrack-global-search" placeholder="Search anything... (Ctrl + K)" leftSection={<IconSearch size={18}/>} aria-label="Search anything" />
           <Group gap="sm" wrap="nowrap">
