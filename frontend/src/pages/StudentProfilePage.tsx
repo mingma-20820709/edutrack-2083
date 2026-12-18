@@ -4,7 +4,7 @@ import { Avatar, Badge, Button, Card, Divider, Group, Modal, NumberInput, Select
 import { IconArrowLeft } from '@tabler/icons-react';
 import { notifications } from '@mantine/notifications';
 import api from '../lib/api';
-import { formatDualCalendarDate, formatNepaliDateFromEnglish } from '../lib/calendarDates';
+import { formatDualCalendarDate, formatNepaliDate, formatNepaliDateFromEnglish } from '../lib/calendarDates';
 import type { Student } from '../types';
 import type { PaginatedResponse, User } from '../types';
 import { useAuth } from '../lib/useAuth';
