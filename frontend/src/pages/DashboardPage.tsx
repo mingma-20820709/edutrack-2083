@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   Badge,
   Card,
@@ -7,6 +7,7 @@ import {
   Progress,
   RingProgress,
   SimpleGrid,
+  Stack,
   Text,
   ThemeIcon,
   Title,
@@ -17,10 +18,13 @@ import {
   IconUsers,
   IconChartBar,
   IconCircleCheck,
+  IconActivity,
+  IconCalendarStats,
 } from '@tabler/icons-react';
 import api from '../lib/api';
 import type { PaginatedResponse, Student, User } from '../types';
 import { useAuth } from '../lib/useAuth';
+import { formatNepaliDate } from '../lib/calendarDates';
 
 export function DashboardPage() {
   const { user } = useAuth();
@@ -30,89 +34,139 @@ export function DashboardPage() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    let mounted = true;
     Promise.all([
       api.get<PaginatedResponse<Student>>('/students', { params: { page: 1, limit: 1 } }),
       user?.role === 'admin'
         ? api.get<PaginatedResponse<User>>('/users', { params: { page: 1, limit: 100 } })
         : Promise.resolve(null),
-      api.get<PaginatedResponse<Student>>('/students', { params: { page: 1, limit: 100, status: 'active' } }),
+      api.get<PaginatedResponse<Student>>('/students', { params: { page: 1, limit: 1, status: 'active' } }),
     ]).then(([students, users, active]) => {
+      if (!mounted) return;
       setStudentCount(students.data.pagination.total);
       setActiveStudents(active.data.pagination.total);
       if (users) setUserCount(users.data.pagination.total);
     }).catch(() => {
-      // Data cards remain at zero if the API is unavailable.
-    }).finally(() => setLoading(false));
+      // Keep the dashboard usable with zero-state metrics if the API is unavailable.
+    }).finally(() => {
+      if (mounted) setLoading(false);
+    });
+    return () => { mounted = false; };
   }, [user?.role]);
 
+  const activeRate = studentCount > 0 ? Math.min(100, Math.round((activeStudents / studentCount) * 100)) : 0;
+  const inactiveStudents = Math.max(0, studentCount - activeStudents);
+  const greeting = useMemo(() => {
+    const hour = new Date().getHours();
+    return hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening';
+  }, []);
+
   const cards = [
-    { label: 'Total students', value: studentCount, icon: IconSchool, color: 'blue' },
-    { label: 'Active students', value: activeStudents, icon: IconUsers, color: 'teal' },
-    { label: 'System users', value: userCount, icon: IconUserCog, color: 'violet' },
+    { label: 'Total students', value: studentCount, note: 'All enrolled learners', icon: IconSchool, tone: 'blue' },
+    { label: 'Active students', value: activeStudents, note: 'Currently marked active', icon: IconUsers, tone: 'green' },
+    ...(user?.role === 'admin' ? [{ label: 'System users', value: userCount, note: 'Registered school accounts', icon: IconUserCog, tone: 'violet' }] : []),
+    { label: 'Active rate', value: `${activeRate}%`, note: 'Active students / total', icon: IconActivity, tone: 'orange' },
   ];
 
   return (
-    <div className="page">
-      <div className="page-heading">
-        <div>
-          <Text c="dimmed" size="sm">Monday, {new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}</Text>
-          <Title order={2}>Good morning, {user?.username || 'EduTrack user'}</Title>
+    <div className="page dashboard-page">
+      <section className="dashboard-welcome">
+        <div className="dashboard-welcome-content">
+          <Badge className="dashboard-welcome-badge" variant="light" leftSection={<IconCalendarStats size={13} />}>
+            {formatNepaliDate(new Date())}
+          </Badge>
+          <Title order={1}>{greeting}, {user?.username || 'EduTrack user'}!</Title>
+          <Text className="dashboard-welcome-subtitle">Welcome to your school overview.</Text>
+          <Text className="dashboard-welcome-caption">Learn · Grow · Excel</Text>
         </div>
-        <Badge size="lg" variant="light" leftSection={<IconCircleCheck size={14} />}>
-          System ready
-        </Badge>
-      </div>
+        <div className="dashboard-welcome-art" aria-hidden="true">
+          <div className="dashboard-orbit dashboard-orbit-one" />
+          <div className="dashboard-orbit dashboard-orbit-two" />
+          <ThemeIcon className="dashboard-welcome-icon" size={104} radius={30} variant="light">
+            <IconSchool size={58} stroke={1.35} />
+          </ThemeIcon>
+        </div>
+      </section>
 
-      <SimpleGrid cols={{ base: 1, sm: 2, lg: 3 }} spacing="lg">
+      <SimpleGrid cols={{ base: 1, xs: 2, xl: 4 }} spacing="md" className="dashboard-metrics">
         {cards.map((card) => (
-          <Card key={card.label} radius="lg" withBorder className="metric-card">
-            <Group justify="space-between" align="flex-start">
-              <div>
-                <Text c="dimmed" size="sm" fw={600}>{card.label}</Text>
-                <Title order={2} mt={8}>{loading ? '—' : card.value}</Title>
+          <Card key={card.label} className={`dashboard-stat-card dashboard-stat-${card.tone}`} radius="lg" withBorder>
+            <Group justify="space-between" align="flex-start" wrap="nowrap">
+              <div style={{ minWidth: 0 }}>
+                <Text className="dashboard-stat-label">{card.label}</Text>
+                <Title order={2} className="dashboard-stat-value">{loading ? '—' : card.value.toLocaleString()}</Title>
               </div>
-              <ThemeIcon size={46} radius="md" variant="light" color={card.color}>
-                <card.icon size={24} />
+              <ThemeIcon className="dashboard-stat-icon" size={52} radius="lg" variant="light">
+                <card.icon size={27} stroke={1.8} />
               </ThemeIcon>
             </Group>
-            <Text size="xs" c="dimmed" mt="lg">Live from the EduTrack database</Text>
+            <Group justify="space-between" align="center" mt="md">
+              <Text className="dashboard-stat-note">{card.note}</Text>
+              <IconCircleCheck className="dashboard-stat-check" size={17} />
+            </Group>
           </Card>
         ))}
       </SimpleGrid>
 
-      <Grid mt="lg">
-        <Grid.Col span={{ base: 12, md: 8 }}>
-          <Card radius="lg" withBorder h="100%">
-            <Group justify="space-between">
+      <Grid gutter="md" mt="md">
+        <Grid.Col span={{ base: 12, lg: 8 }}>
+          <Card className="dashboard-panel dashboard-student-panel" radius="lg" withBorder h="100%">
+            <Group justify="space-between" mb="xl">
               <div>
-                <Text fw={700}>Student activity</Text>
-                <Text c="dimmed" size="sm">Current student status overview</Text>
+                <Group gap="xs">
+                  <ThemeIcon color="blue" variant="light" radius="md"><IconChartBar size={20} /></ThemeIcon>
+                  <Text fw={800} size="lg">Student overview</Text>
+                </Group>
+                <Text c="dimmed" size="sm" mt={5}>Current enrollment and student status</Text>
               </div>
-              <ThemeIcon variant="light" radius="md"><IconChartBar size={20} /></ThemeIcon>
+              <Badge color="blue" variant="light">Live data</Badge>
             </Group>
-            <div className="activity-chart">
-              <div className="chart-row">
-                <Text size="sm">Active</Text>
-                <Progress value={studentCount ? Math.round((activeStudents / studentCount) * 100) : 0} color="teal" size="lg" radius="xl" />
+            <Stack gap="xl" className="dashboard-status-bars">
+              <div>
+                <Group justify="space-between" mb={8}>
+                  <Group gap="xs"><span className="dashboard-legend-dot dashboard-dot-blue" /><Text fw={600} size="sm">Total students</Text></Group>
+                  <Text fw={800} size="sm">{loading ? '—' : studentCount.toLocaleString()}</Text>
+                </Group>
+                <Progress value={100} color="blue" size="xl" radius="xl" />
               </div>
-              <div className="chart-row">
-                <Text size="sm">Other statuses</Text>
-                <Progress value={studentCount ? Math.round(((studentCount - activeStudents) / studentCount) * 100) : 0} color="orange" size="lg" radius="xl" />
+              <div>
+                <Group justify="space-between" mb={8}>
+                  <Group gap="xs"><span className="dashboard-legend-dot dashboard-dot-green" /><Text fw={600} size="sm">Active students</Text></Group>
+                  <Text fw={800} size="sm">{loading ? '—' : activeStudents.toLocaleString()}</Text>
+                </Group>
+                <Progress value={activeRate} color="teal" size="xl" radius="xl" />
               </div>
-            </div>
+              <div>
+                <Group justify="space-between" mb={8}>
+                  <Group gap="xs"><span className="dashboard-legend-dot dashboard-dot-orange" /><Text fw={600} size="sm">Other statuses</Text></Group>
+                  <Text fw={800} size="sm">{loading ? '—' : inactiveStudents.toLocaleString()}</Text>
+                </Group>
+                <Progress value={studentCount ? Math.round((inactiveStudents / studentCount) * 100) : 0} color="orange" size="xl" radius="xl" />
+              </div>
+            </Stack>
+            <Text c="dimmed" size="xs" mt="xl">Figures are retrieved from the current school database.</Text>
           </Card>
         </Grid.Col>
-        <Grid.Col span={{ base: 12, md: 4 }}>
-          <Card radius="lg" withBorder h="100%" className="completion-card">
-            <Text fw={700}>Profile readiness</Text>
-            <Text c="dimmed" size="sm">Core modules available</Text>
+        <Grid.Col span={{ base: 12, lg: 4 }}>
+          <Card className="dashboard-panel dashboard-health-panel" radius="lg" withBorder h="100%">
+            <Group gap="xs">
+              <ThemeIcon color="teal" variant="light" radius="md"><IconActivity size={20} /></ThemeIcon>
+              <Text fw={800} size="lg">Student activity</Text>
+            </Group>
+            <Text c="dimmed" size="sm" mt={5}>Active enrollment rate</Text>
             <RingProgress
-              mt="xl"
-              size={150}
-              thickness={14}
-              sections={[{ value: 45, color: 'blue' }]}
-              label={<Text ta="center" size="xl" fw={800}>45%</Text>}
+              className="dashboard-ring"
+              mt="md"
+              size={174}
+              thickness={17}
+              roundCaps
+              sections={[{ value: loading ? 0 : activeRate, color: '#10b981' }, { value: loading ? 0 : 100 - activeRate, color: '#f59e0b' }]}
+              label={<Stack gap={0} align="center"><Title order={2}>{loading ? '—' : `${activeRate}%`}</Title><Text size="xs" c="dimmed">Active</Text></Stack>}
             />
+            <Stack gap="xs" mt="md" w="100%">
+              <Group justify="space-between"><Group gap="xs"><span className="dashboard-legend-dot dashboard-dot-green" /><Text size="sm">Active</Text></Group><Text fw={700} size="sm">{loading ? '—' : activeStudents.toLocaleString()}</Text></Group>
+              <Group justify="space-between"><Group gap="xs"><span className="dashboard-legend-dot dashboard-dot-orange" /><Text size="sm">Other statuses</Text></Group><Text fw={700} size="sm">{loading ? '—' : inactiveStudents.toLocaleString()}</Text></Group>
+            </Stack>
           </Card>
         </Grid.Col>
       </Grid>
