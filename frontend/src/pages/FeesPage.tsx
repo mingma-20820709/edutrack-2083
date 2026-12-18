@@ -28,10 +28,10 @@ export function FeesPage() {
   useEffect(() => {
     void Promise.all([
       api.get<PaginatedResponse<Student>>('/students', { params: { limit: 100 } }),
-      api.get('/academic-years', { params: { limit: 500 } }),
+      api.get<PaginatedResponse<{ _id: string; name: string; isCurrent?: boolean }>>('/academic-years', { params: { page: 1, limit: 100 } }),
     ]).then(([studentResponse, yearResponse]) => {
       setStudents(studentResponse.data.data);
-      const years = Array.isArray(yearResponse.data) ? yearResponse.data : yearResponse.data.data || [];
+      const years = yearResponse.data.data || [];
       setAcademicYears(years);
       if (years.length > 0) setAcademicYearId(years.find((year: { isCurrent?: boolean }) => year.isCurrent)?._id || years[0]._id);
     }).catch(() => notifications.show({ title: 'Could not load fee data', message: 'Check the API connection.', color: 'red' }));
