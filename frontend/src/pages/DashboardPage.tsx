@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Badge, Card, Grid, Group, RingProgress, SimpleGrid, Stack, Text, ThemeIcon, Title, Skeleton, SegmentedControl } from '@mantine/core';
-import { IconSchool, IconUsers, IconUserCog, IconActivity, IconCalendarStats, IconChartBar, IconWallet, IconBolt, IconCalendarEvent, IconArrowUpRight, IconCash, IconClock, IconUsersGroup } from '@tabler/icons-react';
+import { IconSchool, IconUsers, IconUserCog, IconActivity, IconCalendarStats, IconChartBar, IconWallet, IconBolt, IconCalendarEvent, IconCash, IconClock } from '@tabler/icons-react';
 import { useNavigate } from 'react-router-dom';
-import { Bar, BarChart, CartesianGrid, Cell, Line, LineChart, ResponsiveContainer, Tooltip as ChartTooltip, XAxis, YAxis } from 'recharts';
+import { Bar, BarChart, CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip as ChartTooltip, XAxis, YAxis } from 'recharts';
 import api from '../lib/api';
 import type { PaginatedResponse, Student, User } from '../types';
 import { useAuth } from '../lib/useAuth';
@@ -33,7 +33,6 @@ export function DashboardPage() {
   const [studentHistory, setStudentHistory] = useState<Student[]>([]);
   const [loading, setLoading] = useState(true);
   const [period, setPeriod] = useState('6');
-  const [attendancePeriod, setAttendancePeriod] = useState('month');
 
   useEffect(() => {
     let mounted = true;
