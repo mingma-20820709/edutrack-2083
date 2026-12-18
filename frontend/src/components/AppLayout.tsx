@@ -238,8 +238,19 @@ export function AppLayout() {
                   </Group>
                 </UnstyledButton>
               </Menu.Target>
-              <Menu.Dropdown>
-                <Menu.Label>My account</Menu.Label>
+              <Menu.Dropdown className="topbar-profile-dropdown">
+                <Box className="topbar-profile-summary">
+                  <Avatar radius="xl" size="lg" color="blue" src={user?.profileImage}>
+                    {(user?.username || user?.email || 'U').slice(0, 2).toUpperCase()}
+                  </Avatar>
+                  <Box style={{ minWidth: 0, flex: 1 }}>
+                    <Text size="sm" fw={750} truncate>{user?.username || 'My account'}</Text>
+                    <Text size="xs" c="dimmed" truncate>{user?.email || 'Signed-in account'}</Text>
+                    <Badge mt={5} size="xs" variant="light" tt="capitalize">{user?.role?.replaceAll('_', ' ')}</Badge>
+                  </Box>
+                </Box>
+                <Menu.Divider />
+                <Menu.Label>ACCOUNT</Menu.Label>
                 <Menu.Item leftSection={<IconUserCircle size={16} />} onClick={() => navigate('/my-profile')}>My profile</Menu.Item>
                 {(user?.role === 'student' || user?.role === 'parent') && <Menu.Item leftSection={<IconSchool size={16} />} onClick={() => navigate('/portal')}>My portal</Menu.Item>}
                 <Menu.Item leftSection={<IconSettings size={16} />} onClick={() => navigate('/change-password')}>Account settings</Menu.Item>
