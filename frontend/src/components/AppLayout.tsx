@@ -136,7 +136,7 @@ export function AppLayout() {
     >
       <AppShell.Header>
         <Group h="100%" px="lg" justify="space-between" className="edutrack-topbar">
-          <Group gap="sm" wrap="nowrap">
+          <Group gap="sm" wrap="nowrap" className="topbar-brand-section">
             <div className="brand-mark edutrack-brand-mark"><img src="/favicon.svg" alt="EduTrack" /></div>
             <Box className="edutrack-brand-copy"><Text fw={850} size="lg">EduTrack 2083</Text><Text size="xs">Smart Education Platform</Text></Box>
             <Tooltip label={isNarrowSidebar ? 'Expand sidebar' : 'Collapse sidebar'} position="bottom" disabled={isMobile}>
@@ -146,15 +146,18 @@ export function AppLayout() {
             </Tooltip>
             <Burger className="edutrack-mobile-toggle" opened={opened} onClick={toggle} hiddenFrom="sm" size="sm" color="white" />
           </Group>
-          <TextInput className="edutrack-global-search" placeholder="Search anything... (Ctrl + K)" leftSection={<IconSearch size={18}/>} aria-label="Search anything" />
-          <Group gap="sm" wrap="nowrap">
-            <UnstyledButton className="icon-button edutrack-notification" aria-label="Notifications"><IconBell size={21} /></UnstyledButton>
-            <ActionIcon variant="subtle" color="white" aria-label="Display settings">
+          <Box className="topbar-search-wrap">
+            <TextInput className="edutrack-global-search" placeholder="Search students, classes, quizzes..." leftSection={<IconSearch size={18}/>} aria-label="Search anything" />
+            <Text className="topbar-search-shortcut" size="xs">Ctrl K</Text>
+          </Box>
+          <Group gap="sm" wrap="nowrap" className="topbar-actions">
+            <UnstyledButton className="icon-button edutrack-notification topbar-icon-button" aria-label="Notifications"><IconBell size={21} /></UnstyledButton>
+            <ActionIcon className="topbar-icon-button topbar-display-settings" variant="subtle" color="white" aria-label="Display settings">
               <IconSun size={19} />
             </ActionIcon>
             <Menu position="bottom-end" shadow="lg" width={230} withinPortal>
               <Menu.Target>
-                <UnstyledButton className="header-profile-trigger" aria-label="Open profile and account menu">
+                <UnstyledButton className="header-profile-trigger topbar-profile" aria-label="Open profile and account menu">
                   <Group gap={8} wrap="nowrap">
                     <Avatar radius="xl" color="blue" src={user?.profileImage}>{(user?.username || user?.email || 'U').slice(0, 2).toUpperCase()}</Avatar>
                     <Box visibleFrom="sm" style={{ textAlign: 'left', minWidth: 0 }}>
