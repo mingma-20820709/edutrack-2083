@@ -1090,3 +1090,5 @@ button,
 .dashboard-event-date .mantine-Text-root{line-height:1.2}
 @media(max-width:62em){.dashboard-recharts{height:220px}.dashboard-lower-panel{min-height:230px}}
 @media(max-width:48em){.dashboard-welcome{min-height:150px}.dashboard-welcome-content{max-width:100%}.dashboard-welcome-landscape{left:10%;opacity:.4}.dashboard-attendance-content{flex-direction:column;padding:8px}.dashboard-activity-time{font-size:10px}}
+
+.edutrack-brand-mark img{display:block;width:40px;height:40px;object-fit:contain;border-radius:50%}
