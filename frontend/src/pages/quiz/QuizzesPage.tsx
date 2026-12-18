@@ -23,7 +23,7 @@ import {
   Textarea,
   Title,
 } from '@mantine/core';
-import { DateTimePicker } from '@mantine/dates';
+import { NepaliDateTimePicker } from '../../components/NepaliDateTimePicker';
 import {
   IconArrowDown,
   IconArrowUp,
@@ -1762,9 +1762,9 @@ export function QuizzesPage() {
             </Grid.Col>
 
             <Grid.Col span={12}>
-              <DateTimePicker
-                label="Schedule date & time (optional — leave blank for draft)"
-                clearable
+              <NepaliDateTimePicker
+                label="नेपाली मिति र समय (ऐच्छिक)"
+                description="मिति नछानेसम्म क्विज ड्राफ्टमै रहनेछ।"
                 value={scheduledAt}
                 onChange={setScheduledAt}
               />
