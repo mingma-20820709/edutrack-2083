@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { ActionIcon, Button, Group, SimpleGrid, Stack, Text } from '@mantine/core';
 import { IconChevronLeft, IconChevronRight } from '@tabler/icons-react';
 import NepaliDate from 'nepali-date-converter';
@@ -29,6 +29,12 @@ export function NepaliDatePicker({ label, description, required, value, minDate,
   const initial = selected && !Number.isNaN(selected.getTime()) ? toNepaliDate(selected) : new NepaliDate();
   const [viewYear, setViewYear] = useState(initial.getYear());
   const [viewMonth, setViewMonth] = useState(initial.getMonth());
+  useEffect(() => {
+    if (!selected || Number.isNaN(selected.getTime())) return;
+    const selectedMonth = toNepaliDate(selected);
+    setViewYear(selectedMonth.getYear());
+    setViewMonth(selectedMonth.getMonth());
+  }, [value]);
   const monthStart = useMemo(() => new NepaliDate(viewYear, viewMonth, 1), [viewYear, viewMonth]);
   const dayCount = daysInMonth(viewYear, viewMonth);
   const firstWeekday = monthStart.toJsDate().getDay();
