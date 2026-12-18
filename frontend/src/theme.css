@@ -1490,3 +1490,25 @@ body::before{display:none!important}
 .login-card .mantine-Text-root{color:#667792}
 @media(max-width:900px){.edutrack-global-search{width:min(34vw,300px)}.edutrack-app-shell .mantine-AppShell-navbar{width:240px!important}}
 @media(max-width:700px){.login-page{display:flex!important;flex-direction:column!important}.login-brand{min-height:210px!important;padding:26px!important}.login-brand-inner{width:100%!important}.login-brand h1{font-size:34px!important}.login-visual{display:none!important}.login-form-wrap{flex:1;padding:22px!important}.edutrack-brand-copy{display:none}.edutrack-global-search{width:34vw}.edutrack-app-shell .mantine-AppShell-main{padding-inline:12px!important}.page-breadcrumb-wrap{margin-inline:-12px!important;padding-inline:12px!important}}
+
+
+/* Platform administration shares the same EduTrack blue/white shell. */
+body:has(.platform-shell){overflow:hidden!important;background:#f3f7ff!important;color:#172554!important}
+body:has(.platform-shell)::before{display:none!important}
+.platform-shell{height:100dvh!important;min-height:100dvh!important;overflow:hidden!important;background:#f3f7ff!important}
+.platform-header{position:relative!important;z-index:400!important;height:72px!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:linear-gradient(105deg,#123d91,#0752a4)!important;box-shadow:0 3px 14px rgba(15,55,120,.18)!important;backdrop-filter:none!important}
+.platform-header .mantine-Text-root{color:#fff!important}
+.platform-navbar{position:relative!important;z-index:300!important;width:260px!important;max-height:calc(100dvh - 72px)!important;overflow-y:auto!important;margin:0!important;padding:14px 12px!important;border:0!important;border-right:1px solid #e5ebf5!important;border-radius:0!important;background:#fff!important;box-shadow:2px 0 12px rgba(22,48,90,.04)!important}
+.platform-nav-link{min-height:38px!important;border-radius:8px!important;color:#34425e!important;background:transparent!important}
+.platform-nav-link:hover:not([data-disabled]){background:#f0f5ff!important;color:#1648a0!important}
+.platform-nav-link[data-active=true]{color:#1649a5!important;background:#e5efff!important;font-weight:750!important}
+.platform-main{height:calc(100dvh - 72px)!important;min-height:0!important;overflow-y:auto!important;overflow-x:hidden!important;margin:0!important;padding:0 22px 28px 22px!important;background:#f3f7ff!important}
+.platform-main-scroll{max-width:1600px;margin:0 auto}
+.platform-breadcrumbs{position:sticky;top:0;z-index:100;margin:0 -22px 14px!important;padding:12px 22px!important;background:rgba(243,247,255,.96)!important;border-bottom:1px solid #e7edf7!important;backdrop-filter:blur(10px)}
+.platform-breadcrumbs .mantine-Anchor-root,.platform-breadcrumbs .mantine-Text-root{color:#19376f!important}
+.platform-dashboard{max-width:1600px!important;color:#172554!important}
+.platform-dashboard .mantine-Title-root{color:#142c57!important}
+.platform-dashboard .mantine-Card-root,.platform-dashboard .platform-panel,.platform-dashboard .platform-metric,.platform-dashboard .platform-welcome{color:#243653!important;border:1px solid #e4ebf5!important;border-radius:13px!important;background:#fff!important;box-shadow:0 3px 12px rgba(30,64,120,.055)!important}
+.platform-dashboard .mantine-Card-root:hover{transform:none!important}
+.platform-dashboard .mantine-Text-root{color:inherit}
+@media(max-width:48em){.platform-navbar{display:none!important}.platform-main{padding:0 12px 20px!important}.platform-breadcrumbs{margin-inline:-12px!important;padding-inline:12px!important}}
