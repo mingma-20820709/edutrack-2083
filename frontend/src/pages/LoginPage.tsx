@@ -11,7 +11,6 @@ import {
   TextInput,
   Title,
 } from '@mantine/core';
-import { IconSchool } from '@tabler/icons-react';
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../lib/useAuth';
 import { getRoleHomePath } from '../lib/authRoutes';
@@ -64,8 +63,8 @@ export function LoginPage() {
     <main className="login-page">
       <section className="login-brand">
         <div className="login-brand-inner">
-          <div className="brand-mark brand-mark-large"><IconSchool size={30} /></div>
-          <Title order={1}>EduTrack</Title>
+          <div className="brand-mark brand-mark-large"><img src="/favicon.svg" alt="EduTrack 2083" /></div>
+          <Title order={1}>EduTrack 2083</Title>
           <Text mt="sm">School student assessment and performance management</Text>
           <div className="login-visual">
             <div className="visual-card visual-card-one">
