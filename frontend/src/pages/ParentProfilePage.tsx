@@ -21,11 +21,12 @@ import {
 } from '@mantine/core';
 import { IconArrowLeft, IconPlus } from '@tabler/icons-react';
 import { notifications } from '@mantine/notifications';
+import { NepaliDatePicker } from '../components/NepaliDatePicker';
 import api from '../lib/api';
 import { formatNepaliDate } from '../lib/calendarDates';
 import type { PaginatedResponse, SchoolClass, Student } from '../types';
 import { useAuth } from '../lib/useAuth';
-import { formatNepaliDateFromEnglish } from '../lib/calendarDates';
+import { toLocalDateInputValue } from '../lib/calendarDates';
 
 interface AcademicYear {
   _id: string;
@@ -509,8 +510,7 @@ export function ParentProfilePage() {
             <TextInput label="Last name" required value={studentForm.lastName} onChange={(event) => setStudentForm({ ...studentForm, lastName: event.currentTarget.value })} />
             <TextInput label="Student name in Nepali" value={studentForm.nameNepali} onChange={(event) => setStudentForm({ ...studentForm, nameNepali: event.currentTarget.value })} />
             <Select label="Gender" clearable value={studentForm.gender} onChange={(value) => setStudentForm({ ...studentForm, gender: value || '' })} data={[{ value: 'male', label: 'Male' }, { value: 'female', label: 'Female' }, { value: 'other', label: 'Other' }]} />
-            <TextInput label="Date of birth" type="date" value={studentForm.dateOfBirth} onChange={(event) => setStudentForm({ ...studentForm, dateOfBirth: event.currentTarget.value })} />
-            {studentForm.dateOfBirth && <Text size="sm" c="dimmed">Nepali / BS: {formatNepaliDateFromEnglish(studentForm.dateOfBirth)}</Text>}
+            <NepaliDatePicker label="जन्म मिति" value={studentForm.dateOfBirth ? new Date(`${studentForm.dateOfBirth}T12:00:00`) : null} onChange={(date) => setStudentForm({ ...studentForm, dateOfBirth: date ? toLocalDateInputValue(date) : '' })} />
             <TextInput label="Address" value={studentForm.address} onChange={(event) => setStudentForm({ ...studentForm, address: event.currentTarget.value })} />
             <TextInput label="Currently lives with" value={studentForm.livesWith} maxLength={100} onChange={(event) => setStudentForm({ ...studentForm, livesWith: event.currentTarget.value })} />
             <Select label="Blood group" clearable value={studentForm.bloodGroup || null} onChange={(value) => setStudentForm({ ...studentForm, bloodGroup: value || '' })} data={['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-']} />
