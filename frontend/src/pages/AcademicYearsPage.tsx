@@ -26,6 +26,8 @@ import { notifications } from '@mantine/notifications';
 import api from '../lib/api';
 import type { PaginatedResponse } from '../types';
 import { useAuth } from '../lib/useAuth';
+import { NepaliDatePicker } from '../components/NepaliDatePicker';
+import { formatNepaliDate, toLocalDateInputValue } from '../lib/calendarDates';
 
 type AcademicYearStatus = 'upcoming' | 'active' | 'completed';
 
@@ -158,8 +160,8 @@ export function AcademicYearsPage() {
     setEditing(year);
     setForm({
       name: year.name,
-      startDate: dateInputValue(year.startDate),
-      endDate: dateInputValue(year.endDate),
+      startDate: toLocalDateInputValue(year.startDate),
+      endDate: toLocalDateInputValue(year.endDate),
       status: year.status,
       isCurrent: year.isCurrent,
     });
@@ -315,8 +317,8 @@ export function AcademicYearsPage() {
               {years.map((year) => (
                 <Table.Tr key={year._id}>
                   <Table.Td><Text fw={700}>{year.name}</Text></Table.Td>
-                  <Table.Td>{new Date(year.startDate).toLocaleDateString()}</Table.Td>
-                  <Table.Td>{new Date(year.endDate).toLocaleDateString()}</Table.Td>
+                  <Table.Td>{formatNepaliDate(year.startDate)}</Table.Td>
+                  <Table.Td>{formatNepaliDate(year.endDate)}</Table.Td>
                   <Table.Td>
                     <Badge
                       color={year.status === 'active' ? 'teal' : year.status === 'completed' ? 'gray' : 'blue'}
@@ -416,19 +418,18 @@ export function AcademicYearsPage() {
           onChange={(event) => setForm({ ...form, name: event.currentTarget.value })}
         />
         <div className="form-grid" style={{ marginTop: 16 }}>
-          <TextInput
-            label="Start date"
-            type="date"
+          <NepaliDatePicker
+            label="सुरु मिति"
             required
-            value={form.startDate}
-            onChange={(event) => setForm({ ...form, startDate: event.currentTarget.value })}
+            value={form.startDate ? new Date(`${form.startDate}T12:00:00`) : null}
+            onChange={(date) => setForm({ ...form, startDate: date ? toLocalDateInputValue(date) : '' })}
           />
-          <TextInput
-            label="End date"
-            type="date"
+          <NepaliDatePicker
+            label="अन्तिम मिति"
             required
-            value={form.endDate}
-            onChange={(event) => setForm({ ...form, endDate: event.currentTarget.value })}
+            minDate={form.startDate ? new Date(`${form.startDate}T12:00:00`) : undefined}
+            value={form.endDate ? new Date(`${form.endDate}T12:00:00`) : null}
+            onChange={(date) => setForm({ ...form, endDate: date ? toLocalDateInputValue(date) : '' })}
           />
         </div>
         <Select
