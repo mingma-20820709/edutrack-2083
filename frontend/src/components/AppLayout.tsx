@@ -11,7 +11,6 @@ import {
   Box,
   Burger,
   Group,
-  Select,
   Stack,
   Text,
   TextInput,
@@ -36,8 +35,6 @@ import {
   IconClipboardList,
   IconUsersGroup,
   IconClock,
-  IconChevronLeft,
-  IconChevronRight,
   IconMenu2,
   IconClipboardCheck,
   IconChartLine,
@@ -49,7 +46,6 @@ import {
   IconUserCircle,
   IconSettings,
   IconSun,
-  IconMoon,
 } from '@tabler/icons-react';
 import { Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../lib/useAuth';
@@ -59,15 +55,6 @@ const academicRoles = ['admin', 'academic_coordinator', 'academic_head', 'princi
 const teachingRoles = ['teacher', 'eca_coordinator', 'quiz_club_coach', 'dance_coach', 'sports_coach'];
 const quizStaffRoles = [...academicRoles, ...teachingRoles, 'house_coordinator', 'quiz_coordinator', 'quiz_organizer'];
 const allQuizRoles = [...quizStaffRoles, 'student', 'parent'];
-
-const themeOptions = [
-  { value: 'midnight', label: 'Midnight Blue' },
-  { value: 'violet', label: 'Violet Pulse' },
-  { value: 'emerald', label: 'Emerald Glow' },
-  { value: 'sunset', label: 'Sunset Neon' },
-  { value: 'ocean', label: 'Ocean Blue' },
-];
-type EduTheme = 'midnight' | 'violet' | 'emerald' | 'sunset' | 'ocean';
 
 const navItems = [
   { group: 'Overview', label: 'Overview', icon: IconLayoutDashboard, path: '/dashboard', roles: ['admin', 'teacher', 'principal', 'academic_head'] },
@@ -102,20 +89,10 @@ export function AppLayout() {
   const [opened, { toggle, close }] = useDisclosure();
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [openedGroup, setOpenedGroup] = useState<string | null>(null);
-  const [colorMode, setColorMode] = useState<'dark' | 'light'>(() => window.localStorage.getItem('edutrack-mode') === 'light' ? 'light' : 'dark');
-  const [theme, setTheme] = useState<EduTheme>(() => {
-    const saved = window.localStorage.getItem('edutrack-theme');
-    return themeOptions.some((option) => option.value === saved) ? saved as EduTheme : 'midnight';
-  });
   useEffect(() => {
-    document.documentElement.dataset.eduTheme = theme;
-    window.localStorage.setItem('edutrack-theme', theme);
-  }, [theme]);
-  useEffect(() => {
-    document.documentElement.dataset.eduMode = colorMode;
-    document.documentElement.style.colorScheme = colorMode;
-    window.localStorage.setItem('edutrack-mode', colorMode);
-  }, [colorMode]);
+    document.documentElement.dataset.eduMode = 'light';
+    document.documentElement.style.colorScheme = 'light';
+  }, []);
   const { user, logout } = useAuth();
   const location = useLocation();
   const navigate = useNavigate();
