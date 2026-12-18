@@ -8,6 +8,7 @@ import './index.css'
 import './theme.css'
 import './clean-ui.css'
 import './reference-ui.css'
+import './application-ui.css'
 import App from './App.tsx'
 
 createRoot(document.getElementById('root')!).render(
