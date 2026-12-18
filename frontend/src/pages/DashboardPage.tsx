@@ -108,7 +108,7 @@ export function DashboardPage() {
         ))}
       </SimpleGrid>
 
-      <Grid gutter="md" mt="md">
+      <Grid gutter="md" mt="md" className="dashboard-main-grid">
         <Grid.Col span={{ base: 12, lg: 8 }}>
           <Card className="dashboard-panel dashboard-student-panel" radius="lg" withBorder h="100%">
             <Group justify="space-between" mb="xl">
@@ -120,6 +120,11 @@ export function DashboardPage() {
                 <Text c="dimmed" size="sm" mt={5}>Current enrollment and student status</Text>
               </div>
               <Badge color="blue" variant="light">Live data</Badge>
+            </Group>
+            <Group gap="lg" wrap="wrap" mb="sm">
+              <Group gap={6}><span className="dashboard-legend-dot dashboard-dot-blue" /><Text size="xs" c="dimmed">Enrolled</Text></Group>
+              <Group gap={6}><span className="dashboard-legend-dot dashboard-dot-green" /><Text size="xs" c="dimmed">Active</Text></Group>
+              <Group gap={6}><span className="dashboard-legend-dot dashboard-dot-orange" /><Text size="xs" c="dimmed">Other status</Text></Group>
             </Group>
             <Stack gap="xl" className="dashboard-status-bars">
               <div>
@@ -166,6 +171,46 @@ export function DashboardPage() {
             <Stack gap="xs" mt="md" w="100%">
               <Group justify="space-between"><Group gap="xs"><span className="dashboard-legend-dot dashboard-dot-green" /><Text size="sm">Active</Text></Group><Text fw={700} size="sm">{loading ? '—' : activeStudents.toLocaleString()}</Text></Group>
               <Group justify="space-between"><Group gap="xs"><span className="dashboard-legend-dot dashboard-dot-orange" /><Text size="sm">Other statuses</Text></Group><Text fw={700} size="sm">{loading ? '—' : inactiveStudents.toLocaleString()}</Text></Group>
+            </Stack>
+          </Card>
+        </Grid.Col>
+        <Grid.Col span={{ base: 12, lg: 4 }}>
+          <Card className="dashboard-panel dashboard-side-panel" radius="lg" withBorder h="100%">
+            <Group justify="space-between" mb="md">
+              <Group gap="xs"><ThemeIcon color="violet" variant="light" radius="md"><IconCalendarStats size={19} /></ThemeIcon><Text fw={800}>Upcoming events</Text></Group>
+              <Badge color="violet" variant="light">Events</Badge>
+            </Group>
+            <Stack align="center" justify="center" gap="xs" className="dashboard-empty-state">
+              <ThemeIcon size={48} radius="xl" color="violet" variant="light"><IconCalendarStats size={25} /></ThemeIcon>
+              <Text fw={650} size="sm">No upcoming events to display</Text>
+              <Text c="dimmed" size="xs" ta="center">Scheduled school events will appear here.</Text>
+            </Stack>
+          </Card>
+        </Grid.Col>
+        <Grid.Col span={{ base: 12, md: 6, lg: 4 }}>
+          <Card className="dashboard-panel dashboard-side-panel" radius="lg" withBorder h="100%">
+            <Group gap="xs" mb="md"><ThemeIcon color="orange" variant="light" radius="md"><IconChartBar size={19} /></ThemeIcon><Text fw={800}>Fee collection</Text></Group>
+            <Stack align="center" justify="center" className="dashboard-empty-state">
+              <Text fw={650} size="sm">Fee analytics not connected</Text>
+              <Text c="dimmed" size="xs" ta="center">Collection totals will appear when fee summary data is available.</Text>
+            </Stack>
+          </Card>
+        </Grid.Col>
+        <Grid.Col span={{ base: 12, md: 6, lg: 4 }}>
+          <Card className="dashboard-panel dashboard-side-panel" radius="lg" withBorder h="100%">
+            <Group gap="xs" mb="md"><ThemeIcon color="teal" variant="light" radius="md"><IconActivity size={19} /></ThemeIcon><Text fw={800}>Attendance rate</Text></Group>
+            <Stack align="center" justify="center" className="dashboard-empty-state">
+              <Text fw={650} size="sm">Attendance analytics not connected</Text>
+              <Text c="dimmed" size="xs" ta="center">Daily attendance summaries will appear here.</Text>
+            </Stack>
+          </Card>
+        </Grid.Col>
+        <Grid.Col span={{ base: 12, lg: 4 }}>
+          <Card className="dashboard-panel dashboard-side-panel" radius="lg" withBorder h="100%">
+            <Group gap="xs" mb="md"><ThemeIcon color="yellow" variant="light" radius="md"><IconActivity size={19} /></ThemeIcon><Text fw={800}>Recent activities</Text></Group>
+            <Stack align="center" justify="center" className="dashboard-empty-state">
+              <Text fw={650} size="sm">No recent activities available</Text>
+              <Text c="dimmed" size="xs" ta="center">Recent school actions will appear here when activity data is connected.</Text>
             </Stack>
           </Card>
         </Grid.Col>
