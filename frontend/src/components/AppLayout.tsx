@@ -36,6 +36,7 @@ import {
   IconUsersGroup,
   IconClock,
   IconMenu2,
+  IconChevronRight,
   IconClipboardCheck,
   IconChartLine,
   IconBook,
@@ -181,16 +182,39 @@ export function AppLayout() {
       <AppShell.Navbar p={isNarrowSidebar ? 'xs' : 'md'} className={`sidebar-shell${isNarrowSidebar ? ' sidebar-collapsed' : ''}`}>
         <Box className="sidebar-navigation">
           {isNarrowSidebar ? (
-            <Stack gap={6}>
-              {visibleGroups.flatMap((group) => group.items).map((item) => {
-                const active = item.path === '/quiz' ? location.pathname === '/quiz'
-                  : location.pathname === item.path || location.pathname.startsWith(`${item.path}/`);
+            <Stack gap={8} className="sidebar-collapsed-groups">
+              <Tooltip label="Dashboard" position="right" openDelay={250}>
+                <UnstyledButton className={`sidebar-collapsed-icon${location.pathname === '/dashboard' ? ' is-active' : ''}`} onClick={() => { navigate('/dashboard'); close(); }}>
+                  <IconLayoutDashboard size={20} stroke={1.9} />
+                </UnstyledButton>
+              </Tooltip>
+              {visibleGroups.filter((group) => group.label !== 'Overview').map((group) => {
+                const active = group.items.some((item) => item.path === '/quiz' ? location.pathname === '/quiz'
+                  : location.pathname === item.path || location.pathname.startsWith(`${item.path}/`));
+                const GroupIcon = group.items[0]?.icon ?? IconChevronRight;
                 return (
-                  <Tooltip key={item.path} label={item.label} position="right">
-                    <UnstyledButton className={`sidebar-menu-link${active ? ' is-active' : ''}`} onClick={() => { navigate(item.path); close(); }}>
-                      <item.icon size={19} stroke={1.8} />
-                    </UnstyledButton>
-                  </Tooltip>
+                  <Menu key={group.label} position="right-start" offset={10} shadow="md" width={230}
+                    trigger="hover" openDelay={100} closeDelay={180} withinPortal>
+                    <Menu.Target>
+                      <UnstyledButton className={`sidebar-collapsed-icon sidebar-group-trigger${active ? ' is-active' : ''}`} aria-label={group.label}>
+                        <GroupIcon size={20} stroke={1.9} />
+                      </UnstyledButton>
+                    </Menu.Target>
+                    <Menu.Dropdown className="sidebar-flyout">
+                      <Menu.Label>{group.label}</Menu.Label>
+                      {group.items.map((item) => {
+                        const itemActive = item.path === '/quiz' ? location.pathname === '/quiz'
+                          : location.pathname === item.path || location.pathname.startsWith(`${item.path}/`);
+                        return (
+                          <Menu.Item key={item.path} leftSection={<item.icon size={17} stroke={1.8} />}
+                            className={itemActive ? 'sidebar-flyout-item is-active' : 'sidebar-flyout-item'}
+                            onClick={() => { navigate(item.path); close(); }}>
+                            {item.label}
+                          </Menu.Item>
+                        );
+                      })}
+                    </Menu.Dropdown>
+                  </Menu>
                 );
               })}
             </Stack>
@@ -203,9 +227,14 @@ export function AppLayout() {
             <Accordion value={openedGroup} onChange={setOpenedGroup} variant="separated" radius="md" className="sidebar-accordion" chevronPosition="right">
               {visibleGroups.filter((group) => group.label !== 'Overview').map((group) => (
                 <Accordion.Item key={group.label} value={group.label}>
-                  <Accordion.Control>{group.label}</Accordion.Control>
+                  <Accordion.Control>
+                    <Group gap={10} wrap="nowrap" className="sidebar-group-heading">
+                      {(() => { const GroupIcon = group.items[0]?.icon ?? IconChevronRight; return <GroupIcon size={18} stroke={1.8} />; })()}
+                      <Text size="sm" fw={750}>{group.label}</Text>
+                    </Group>
+                  </Accordion.Control>
                   <Accordion.Panel>
-                    <Stack gap={4}>
+                    <Stack gap={4} className="sidebar-group-links">
                       {group.items.map((item) => {
                         const active = item.path === '/quiz' ? location.pathname === '/quiz'
                           : location.pathname === item.path || location.pathname.startsWith(`${item.path}/`);
