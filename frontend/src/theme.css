@@ -1512,3 +1512,55 @@ body:has(.platform-shell)::before{display:none!important}
 .platform-dashboard .mantine-Card-root:hover{transform:none!important}
 .platform-dashboard .mantine-Text-root{color:inherit}
 @media(max-width:48em){.platform-navbar{display:none!important}.platform-main{padding:0 12px 20px!important}.platform-breadcrumbs{margin-inline:-12px!important;padding-inline:12px!important}}
+
+
+/* Final global visual refinement — consistent light reference system. */
+:root{--edu-ink:#172b4d;--edu-muted:#71819a;--edu-blue:#1858b8;--edu-border:#e5ebf4;--edu-canvas:#f4f7fc}
+html,body,#root{font-family:Inter,"Segoe UI",system-ui,sans-serif!important}
+body{background:var(--edu-canvas)!important;color:var(--edu-ink)!important}
+.edutrack-app-shell{--app-shell-header-z-index:500;--app-shell-navbar-z-index:400}
+.edutrack-app-shell .mantine-AppShell-main{margin-top:72px!important;margin-left:260px!important;width:calc(100% - 260px)!important;height:calc(100dvh - 72px)!important;min-height:0!important;overflow:auto!important;padding:0 26px 34px!important;background:var(--edu-canvas)!important}
+.edutrack-app-shell .mantine-AppShell-navbar{top:72px!important;left:0!important;bottom:0!important;width:260px!important;height:calc(100dvh - 72px)!important}
+.edutrack-app-shell .mantine-AppShell-header{height:72px!important}
+.edutrack-app-shell .mantine-AppShell-navbar .mantine-ScrollArea-root,.sidebar-navigation{scrollbar-width:thin;scrollbar-color:#c8d4e6 transparent}
+.sidebar-accordion .mantine-Accordion-control{min-height:42px!important;font-size:13px!important;letter-spacing:.01em}
+.sidebar-accordion .mantine-Accordion-item[data-active]{background:#f7f9fd!important;border-radius:10px!important}
+.sidebar-menu-link{font-size:13px!important}
+.sidebar-profile{position:absolute!important;z-index:5!important;background:#f7f9fd!important}
+.page{width:100%!important;max-width:1540px!important;margin:0 auto!important;padding-top:4px!important}
+.page-heading{display:flex!important;align-items:center!important;justify-content:space-between!important;padding:5px 0 16px!important;border-bottom:1px solid #e7edf5!important;margin-bottom:20px!important}
+.page-heading .mantine-Title-root{font-size:clamp(22px,2vw,28px)!important;letter-spacing:-.035em!important}
+.page-heading .mantine-Text-root{font-size:12px!important;color:#7b8aa2!important}
+.mantine-Card-root,.mantine-Paper-root,.table-card,.metric-card{border:1px solid var(--edu-border)!important;border-radius:14px!important;background:#fff!important;box-shadow:0 2px 8px rgba(29,55,93,.035)!important}
+.mantine-Card-root{padding:18px!important}
+.mantine-Card-root .mantine-Title-root{letter-spacing:-.02em}
+.mantine-Table-table{border-collapse:separate!important;border-spacing:0!important}
+.mantine-Table-thead .mantine-Table-th{font-size:11px!important;text-transform:uppercase!important;letter-spacing:.045em!important;font-weight:750!important;padding:13px 14px!important;border-bottom:1px solid #e5ebf4!important}
+.mantine-Table-tbody .mantine-Table-td{padding:12px 14px!important;font-size:13px!important}
+.mantine-Table-tbody tr:hover{background:#f7faff!important}
+.mantine-Input-input,.mantine-Select-input,.mantine-MultiSelect-input,.mantine-Textarea-input,.mantine-NumberInput-input,.mantine-DateInput-input,.mantine-DateTimePicker-input,.mantine-TimeInput-input,.mantine-PasswordInput-input,.mantine-Combobox-input{min-height:40px!important;border-color:#dce5f0!important;border-radius:9px!important;background:#fff!important;font-size:13px!important;transition:border-color .15s,box-shadow .15s!important}
+.mantine-Input-input:focus,.mantine-Select-input:focus,.mantine-Textarea-input:focus,.mantine-NumberInput-input:focus,.mantine-PasswordInput-input:focus{border-color:#4d8ce5!important;box-shadow:0 0 0 3px rgba(49,119,216,.11)!important}
+.mantine-Input-label,.mantine-Select-label,.mantine-Textarea-label,.mantine-NumberInput-label{font-size:12px!important;font-weight:700!important;color:#465a78!important;margin-bottom:6px!important}
+.mantine-Button-root{min-height:36px!important;border-radius:9px!important;font-size:13px!important;letter-spacing:.005em!important;box-shadow:none!important}
+.mantine-Button-root[data-variant=light]{background:#edf4ff!important;color:#1858b8!important}
+.mantine-Badge-root{border-radius:6px!important;font-size:10px!important;letter-spacing:.02em}
+.mantine-Tabs-tab{font-size:13px!important;font-weight:650!important}
+.mantine-Modal-content,.mantine-Drawer-content{border:1px solid #e2eaf4!important;border-radius:16px!important;box-shadow:0 18px 55px rgba(18,42,79,.18)!important}
+.mantine-Modal-header,.mantine-Drawer-header{padding:18px 22px!important;border-bottom:1px solid #edf1f7!important}
+.mantine-Modal-body,.mantine-Drawer-body{padding:22px!important}
+.mantine-Menu-dropdown,.mantine-Popover-dropdown,.mantine-Select-dropdown,.mantine-MultiSelect-dropdown{border:1px solid #e2eaf4!important;border-radius:11px!important;box-shadow:0 12px 30px rgba(20,45,90,.12)!important}
+.mantine-Alert-root{border-radius:11px!important}
+.mantine-Notification-root{border:1px solid #e2eaf4!important;border-radius:12px!important;box-shadow:0 8px 28px rgba(20,45,90,.12)!important}
+.page-breadcrumb-wrap,.platform-breadcrumbs{min-height:44px!important}
+.login-page{grid-template-columns:minmax(0,1.1fr) minmax(440px,.9fr)!important}
+.login-brand{position:relative!important;display:flex!important;align-items:center!important;justify-content:center!important;min-height:100dvh!important;padding:56px!important;overflow:hidden!important}
+.login-brand:before{content:"";position:absolute;width:520px;height:520px;border:1px solid rgba(255,255,255,.13);border-radius:50%;right:-130px;bottom:-190px;box-shadow:0 0 0 50px rgba(255,255,255,.035),0 0 0 100px rgba(255,255,255,.025)}
+.login-brand-inner{position:relative!important;z-index:1!important}
+.login-form-wrap{display:flex!important;align-items:center!important;justify-content:center!important;min-height:100dvh!important}
+.login-card{max-width:460px!important}
+.login-card form{display:flex;flex-direction:column;gap:4px}
+.platform-shell .mantine-AppShell-main{margin-left:260px!important;width:calc(100% - 260px)!important;margin-top:72px!important;height:calc(100dvh - 72px)!important;overflow:auto!important}
+.platform-shell .mantine-AppShell-navbar{top:72px!important;left:0!important;height:calc(100dvh - 72px)!important}
+.platform-header{height:72px!important}
+@media(max-width:48em){.edutrack-app-shell .mantine-AppShell-navbar{width:min(290px,86vw)!important;z-index:700!important;box-shadow:10px 0 35px rgba(18,42,79,.18)!important}.edutrack-app-shell .mantine-AppShell-main{margin-left:0!important;width:100%!important;padding:0 14px 24px!important}.edutrack-app-shell .mantine-AppShell-navbar[data-hidden]{display:none!important}.platform-shell .mantine-AppShell-main{margin-left:0!important;width:100%!important;padding-inline:14px!important}.platform-navbar{width:min(290px,86vw)!important;z-index:700!important}.page-heading{align-items:flex-start!important}.login-page{display:flex!important;flex-direction:column!important}.login-brand{min-height:210px!important;padding:28px!important}.login-form-wrap{min-height:auto!important;padding:22px!important}}
+@media(min-width:48.01em) and (max-width:900px){.edutrack-app-shell .mantine-AppShell-navbar{width:230px!important}.edutrack-app-shell .mantine-AppShell-main{margin-left:230px!important;width:calc(100% - 230px)!important;padding-inline:18px!important}}
