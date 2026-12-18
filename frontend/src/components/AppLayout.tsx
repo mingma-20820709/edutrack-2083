@@ -118,19 +118,19 @@ export function AppLayout() {
   const navigate = useNavigate();
   const isMobile = useMediaQuery('(max-width: 48em)', false);
   const isNarrowSidebar = sidebarCollapsed && !isMobile;
-  const activeGroup = visibleGroups.find((group) => group.items.some((item) =>
-    item.path === '/quiz' ? location.pathname === '/quiz' : location.pathname === item.path || location.pathname.startsWith(`${item.path}/`)
-  ))?.label ?? null;
-  useEffect(() => {
-    if (activeGroup) setOpenedGroup(activeGroup);
-  }, [activeGroup]);
-
   const visibleGroups = [...new Set(navItems.map((item) => item.group))]
     .map((group) => ({
       label: group,
       items: navItems.filter((item) => item.group === group && item.roles.includes(user?.role ?? '')),
     }))
     .filter((group) => group.items.length > 0);
+
+  const activeGroup = visibleGroups.find((group) => group.items.some((item) =>
+    item.path === '/quiz' ? location.pathname === '/quiz' : location.pathname === item.path || location.pathname.startsWith(`${item.path}/`)
+  ))?.label ?? null;
+  useEffect(() => {
+    if (activeGroup) setOpenedGroup(activeGroup);
+  }, [activeGroup]);
 
   const handleLogout = async () => {
     try {
