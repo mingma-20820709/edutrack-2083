@@ -12,6 +12,7 @@ import {
   Burger,
   Group,
   Select,
+  Stack,
   Text,
   Tooltip,
   UnstyledButton,
