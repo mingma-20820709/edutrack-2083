@@ -1068,3 +1068,25 @@ button,
 .edutrack-notification{color:#fff!important}
 .edutrack-topbar .header-profile-trigger{color:#fff}
 @media(max-width:48em){.edutrack-brand-copy{min-width:0}.edutrack-brand-copy .mantine-Text-root:last-child{display:none}.edutrack-global-search{display:none}}
+
+/* Full reference dashboard chart and panel styling */
+.dashboard-reference-page{max-width:1600px;margin-inline:auto}
+.dashboard-reference-chart{padding:18px 20px;min-height:330px}
+.dashboard-recharts{width:100%;height:235px;min-width:0}
+.dashboard-fee-chart{height:190px;margin-top:14px}
+.dashboard-chart-key{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+.key-blue{background:#3984ed}.key-green{background:#20bf8f}.key-orange{background:#f59b35}
+.dashboard-lower-panel{min-height:250px;padding:18px 20px}
+.dashboard-attendance-content{display:flex;align-items:center;justify-content:center;gap:12px;min-height:175px}
+.dashboard-dot{display:inline-block;flex:0 0 9px;width:9px;height:9px;border-radius:50%}
+.dashboard-green{background:#16bd83}.dashboard-orange{background:#f59b35}.dashboard-grey{background:#aeb8c9}
+.dashboard-activity-list{position:relative;padding-left:7px}
+.dashboard-activity-row{position:relative;display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:10px;align-items:start}
+.dashboard-activity-row:not(:last-child):after{content:'';position:absolute;left:4px;top:13px;bottom:-15px;width:2px;background:#e7edf7}
+.dashboard-activity-dot{z-index:1;width:10px;height:10px;margin-top:5px;border:2px solid #fff;border-radius:50%;box-shadow:0 0 0 1px #dce5f3}
+.dashboard-activity-dot.tone-green{background:#16bd83}.dashboard-activity-dot.tone-orange{background:#f59b35}.dashboard-activity-dot.tone-blue{background:#3984ed}
+.dashboard-activity-time{white-space:nowrap}
+.dashboard-event-date{flex:0 0 68px;min-height:56px;padding:5px;background:#eeefff;color:#243b80;overflow-wrap:anywhere}
+.dashboard-event-date .mantine-Text-root{line-height:1.2}
+@media(max-width:62em){.dashboard-recharts{height:220px}.dashboard-lower-panel{min-height:230px}}
+@media(max-width:48em){.dashboard-welcome{min-height:150px}.dashboard-welcome-content{max-width:100%}.dashboard-welcome-landscape{left:10%;opacity:.4}.dashboard-attendance-content{flex-direction:column;padding:8px}.dashboard-activity-time{font-size:10px}}
