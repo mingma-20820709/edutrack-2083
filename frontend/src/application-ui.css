@@ -726,3 +726,9 @@ html body #root .edutrack-app-shell .school-main-scroll .page .mantine-Button-ro
   html body #root .edutrack-app-shell .mantine-AppShell-header .topbar-icon-button {flex-basis:33px!important;width:33px!important;height:33px!important;min-width:33px!important}
   html body #root .edutrack-app-shell .mantine-AppShell-header .topbar-profile {min-height:35px!important;padding:2px!important}
 }
+
+@media(max-width:700px) {
+  html body #root .edutrack-app-shell .mantine-AppShell-header .edutrack-global-search {
+    display:block!important;visibility:visible!important;width:100%!important;
+  }
+}
