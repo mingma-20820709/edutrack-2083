@@ -119,6 +119,7 @@ type QuizEvent = {
   questionCount: number;
   scheduledAt: string;
   selectionScheduledAt?: string;
+  selectionQuizId?: string;
   selectionQuestionCount?: number;
   selectionDurationMinutes?: number;
   selectionTotalMarks?: number;
@@ -809,6 +810,14 @@ export function EventsPage() {
                     <Text c="dimmed" size="sm">
                       Day 2 · Final competition: {new Date(event.scheduledAt).toLocaleString()} · {event.questionCount} final-round questions · {pretty(event.difficulty)}
                     </Text>
+                    <Group gap="xs">
+                      <Badge color={event.selectionQuizId ? 'teal' : 'yellow'} variant="light">
+                        {event.selectionQuizId ? 'Selection exam quiz linked' : 'Selection exam quiz not linked'}
+                      </Badge>
+                      {event.selectionQuizId && (
+                        <Text size="xs" c="dimmed">Quiz ID: {event.selectionQuizId}</Text>
+                      )}
+                    </Group>
                     {event.timetableSlot && (
                       <Text size="sm" c="indigo" mt={4}>
                         {event.timetableSlot.subjectName} · {event.timetableSlot.className} {event.timetableSlot.section} ·{' '}
