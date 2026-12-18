@@ -21,6 +21,7 @@ import {
 } from '@mantine/core';
 import { notifications } from '@mantine/notifications';
 import api from '../lib/api';
+import { formatNepaliDate } from '../lib/calendarDates';
 
 type SessionType = 'morning_coaching' | 'regular' | 'evening_coaching';
 type TimetableDay = 'sunday' | 'monday' | 'tuesday' | 'wednesday' | 'thursday' | 'friday' | 'saturday';
@@ -630,7 +631,7 @@ export function MasterTimetablePage() {
               <Text size="sm">Birthplace: {teacherDetail.birthplace || 'Not recorded'}</Text>
               <Text size="sm">Date of birth: {dualCalendarDate(teacherDetail.dateOfBirth)}</Text>
               <Text size="sm">Qualification: {teacherDetail.qualification || 'Not provided'}</Text>
-              <Text size="sm">Joined: {teacherDetail.joiningDate ? new Date(teacherDetail.joiningDate).toLocaleDateString() : 'Not recorded'}</Text>
+              <Text size="sm">Joined: {teacherDetail.joiningDate ? formatNepaliDate(teacherDetail.joiningDate) : 'Not recorded'}</Text>
               <Text size="sm">Occupation: {teacherDetail.userId.occupation || 'Not provided'}</Text>
               <Text size="sm">Employer: {teacherDetail.userId.employerName || 'Not provided'}</Text>
               <Text size="sm">Workplace: {teacherDetail.address || teacherDetail.userId.workplaceAddress || 'Not provided'}</Text>
