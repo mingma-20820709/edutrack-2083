@@ -5,6 +5,8 @@ import {
   Menu,
   Avatar,
   Badge,
+  Breadcrumbs,
+  Anchor,
   Box,
   Burger,
   Group,
@@ -206,42 +208,29 @@ export function AppLayout() {
 
       <AppShell.Navbar p={isNarrowSidebar ? 'xs' : 'md'} className={`sidebar-shell${isNarrowSidebar ? ' sidebar-collapsed' : ''}`}>
         <Box className="sidebar-navigation">
-          <Box className="sidebar-dropdown-list">
-            {visibleGroups.map((group) => {
-              const groupIsActive = group.items.some((item) =>
-                item.path === '/quiz' ? location.pathname === '/quiz' : location.pathname.startsWith(item.path)
-              );
-              return (
-                <Menu key={group.label} position="bottom-start" width={isNarrowSidebar ? 230 : 244} shadow="xl" withinPortal={false} offset={6}>
-                  <Menu.Target>
+          <Box className="sidebar-menu-list">
+            {visibleGroups.map((group) => (
+              <Box key={group.label} className="sidebar-menu-group">
+                {!isNarrowSidebar && <Text className="sidebar-menu-heading" size="xs" fw={750} tt="uppercase">{group.label}</Text>}
+                {group.items.map((item) => {
+                  const active = item.path === '/quiz'
+                    ? location.pathname === '/quiz'
+                    : location.pathname === item.path || location.pathname.startsWith(`${item.path}/`);
+                  return (
                     <UnstyledButton
-                      className={`sidebar-dropdown-trigger${groupIsActive ? ' is-active' : ''}`}
-                      aria-label={`Open ${group.label} menu`}
-                      title={group.label}
+                      key={item.path}
+                      className={`sidebar-menu-link${active ? ' is-active' : ''}`}
+                      aria-label={item.label}
+                      title={isNarrowSidebar ? item.label : undefined}
+                      onClick={() => { navigate(item.path); close(); }}
                     >
-                      <Group justify="space-between" gap="xs" wrap="nowrap">
-                        <Text size="sm" fw={650} truncate>{isNarrowSidebar ? group.label.slice(0, 1) : group.label}</Text>
-                        <IconChevronDown size={15} className="sidebar-dropdown-chevron" />
-                      </Group>
+                      <item.icon size={19} stroke={1.8} />
+                      {!isNarrowSidebar && <Text size="sm" fw={600} truncate>{item.label}</Text>}
                     </UnstyledButton>
-                  </Menu.Target>
-                  <Menu.Dropdown className="sidebar-dropdown-panel">
-                    <Menu.Label>{group.label}</Menu.Label>
-                    {group.items.map((item) => (
-                      <Menu.Item
-                        key={item.path}
-                        leftSection={<item.icon size={18} stroke={1.8} />}
-                        className="sidebar-dropdown-item"
-                        data-active={item.path === '/quiz' ? location.pathname === '/quiz' : location.pathname.startsWith(item.path) || undefined}
-                        onClick={() => { navigate(item.path); close(); }}
-                      >
-                        {item.label}
-                      </Menu.Item>
-                    ))}
-                  </Menu.Dropdown>
-                </Menu>
-              );
-            })}
+                  );
+                })}
+              </Box>
+            ))}
           </Box>
         </Box>
 
@@ -265,7 +254,25 @@ export function AppLayout() {
         </Box>
       </AppShell.Navbar>
 
-      <AppShell.Main>
+      <AppShell.Main className="school-main-scroll">
+        <Box className="page-breadcrumb-wrap">
+          <Breadcrumbs separator="›" className="page-breadcrumbs">
+            <Anchor component="button" type="button" onClick={() => navigate('/dashboard')}>Home</Anchor>
+            {(() => {
+              const current = navItems
+                .filter((item) => location.pathname === item.path || location.pathname.startsWith(`${item.path}/`))
+                .sort((left, right) => right.path.length - left.path.length)[0];
+              if (!current) return <Text size="sm" fw={600}>Page</Text>;
+              const groupHome = navItems.find((item) => item.group === current.group);
+              return (
+                <>
+                  {current.group !== 'Overview' && <Anchor component="button" type="button" onClick={() => navigate(groupHome?.path ?? current.path)}>{current.group}</Anchor>}
+                  <Text size="sm" fw={650}>{current.label}</Text>
+                </>
+              );
+            })()}
+          </Breadcrumbs>
+        </Box>
         <Outlet />
       </AppShell.Main>
     </AppShell>
