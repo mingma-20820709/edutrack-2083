@@ -1,93 +1,138 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Badge, Card, Grid, Group, Progress, RingProgress, SimpleGrid, Stack, Text, ThemeIcon, Title, Skeleton } from '@mantine/core';
-import { IconSchool, IconUsers, IconUserCog, IconActivity, IconCalendarStats, IconChartBar, IconWallet, IconBolt, IconCalendarEvent, IconArrowUpRight } from '@tabler/icons-react';
+import { Badge, Card, Grid, Group, RingProgress, SimpleGrid, Stack, Text, ThemeIcon, Title, Skeleton, SegmentedControl } from '@mantine/core';
+import { IconSchool, IconUsers, IconUserCog, IconActivity, IconCalendarStats, IconChartBar, IconWallet, IconBolt, IconCalendarEvent, IconArrowUpRight, IconCash, IconClock, IconUsersGroup } from '@tabler/icons-react';
 import { useNavigate } from 'react-router-dom';
+import { Bar, BarChart, CartesianGrid, Cell, Line, LineChart, ResponsiveContainer, Tooltip as ChartTooltip, XAxis, YAxis } from 'recharts';
 import api from '../lib/api';
 import type { PaginatedResponse, Student, User } from '../types';
 import { useAuth } from '../lib/useAuth';
 import { formatNepaliDate } from '../lib/calendarDates';
 
 type DashboardEvent = { _id: string; name: string; type?: string; scope?: string; scheduledAt: string; status?: string; classRange?: string };
+type FeeCharge = { _id: string; amount: number; paidAmount: number; createdAt?: string; updatedAt?: string; status?: string };
+type AttendanceDay = { dateKey: string; total: number; present: number; absent: number; late?: number; leave?: number };
+type AttendanceClass = { _id: string };
+type Activity = { id: string; title: string; detail: string; at: string; tone: string };
+
+const monthKey = (date: Date) => `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,'0')}`;
+const monthLabel = (date: Date) => formatNepaliDate(new Date(date.getFullYear(), date.getMonth(), 15)).split(' ').slice(1,3).join(' ');
+const money = (value: number) => `रु ${Math.round(value).toLocaleString('en-IN')}`;
+
 export function DashboardPage() {
   const { user } = useAuth();
   const navigate = useNavigate();
   const [studentCount, setStudentCount] = useState(0);
-  const [userCount, setUserCount] = useState(0);
   const [activeStudents, setActiveStudents] = useState(0);
+  const [teacherCount, setTeacherCount] = useState(0);
+  const [employeeCount, setEmployeeCount] = useState(0);
+  const [revenue, setRevenue] = useState(0);
+  const [fees, setFees] = useState<FeeCharge[]>([]);
+  const [attendance, setAttendance] = useState<AttendanceDay[]>([]);
   const [events, setEvents] = useState<DashboardEvent[]>([]);
+  const [activities, setActivities] = useState<Activity[]>([]);
   const [loading, setLoading] = useState(true);
+  const [period, setPeriod] = useState('6');
+  const [attendancePeriod, setAttendancePeriod] = useState('month');
+
   useEffect(() => {
     let mounted = true;
+    const today = new Date();
+    const from = new Date(today.getFullYear(), today.getMonth(), 1);
+    const to = new Date(today.getFullYear(), today.getMonth()+1, 0);
+    const dateKey = (d: Date) => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
     const requests = [
       api.get<PaginatedResponse<Student>>('/students', { params: { page: 1, limit: 1 } }),
       api.get<PaginatedResponse<Student>>('/students', { params: { page: 1, limit: 1, status: 'active' } }),
-      user?.role === 'admin' ? api.get<PaginatedResponse<User>>('/users', { params: { page: 1, limit: 100 } }) : Promise.resolve(null),
-      api.get<DashboardEvent[]>('/events').catch(() => ({ data: [] as DashboardEvent[] })),
+      api.get<PaginatedResponse<User>>('/users', { params: { page: 1, limit: 1, role: 'teacher' } }).catch(() => null),
+      api.get<PaginatedResponse<User>>('/users', { params: { page: 1, limit: 1 } }).catch(() => null),
+      api.get<FeeCharge[]>('/fees').catch(() => ({data: [] as FeeCharge[]})),
+      api.get<DashboardEvent[]>('/events').catch(() => ({data: [] as DashboardEvent[]})),
+      api.get<AttendanceClass[]>('/daily-records/classes').catch(() => ({data: [] as AttendanceClass[]})),
+      api.get<PaginatedResponse<Student>>('/students', {params:{page:1,limit:100,sort:'createdAt:desc'}}).catch(()=>null),
     ] as const;
-    Promise.all(requests).then(([students, active, users, eventResponse]) => {
+    Promise.all(requests).then(async ([students, active, teachers, users, feeResponse, eventResponse, classResponse, recentStudents]) => {
       if (!mounted) return;
       setStudentCount(students.data.pagination.total);
       setActiveStudents(active.data.pagination.total);
-      if (users) setUserCount(users.data.pagination.total);
+      setTeacherCount(teachers?.data.pagination.total ?? 0);
+      setEmployeeCount(users?.data.pagination.total ?? 0);
+      setFees(feeResponse.data);
+      setRevenue(feeResponse.data.reduce((sum, fee) => sum + (Number(fee.paidAmount)||0), 0));
       const now = new Date();
       setEvents(eventResponse.data.filter((event) => event.scheduledAt && new Date(event.scheduledAt) >= new Date(now.getFullYear(), now.getMonth(), now.getDate()))
         .sort((x, y) => new Date(x.scheduledAt).getTime() - new Date(y.scheduledAt).getTime()).slice(0, 4));
-    }).catch(() => undefined).finally(() => { if (mounted) setLoading(false); });
-    return () => { mounted = false; };
-  }, [user?.role]);
-  const activeRate = studentCount ? Math.min(100, Math.round(activeStudents / studentCount * 100)) : 0;
-  const otherStudents = Math.max(0, studentCount - activeStudents);
-  const greeting = useMemo(() => { const hour = new Date().getHours(); return hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening'; }, []);
+      const attendanceRows = await Promise.all(classResponse.data.slice(0,80).map(async (schoolClass) => {
+        try {
+          const response = await api.get<AttendanceDay[]>(`/daily-records/classes/${schoolClass._id}/dates`, {params:{from:dateKey(from),to:dateKey(to)}});
+          return response.data;
+        } catch { return []; }
+      }));
+      if (!mounted) return;
+      setAttendance(attendanceRows.flat());
+      const activityRows: Activity[] = [];
+      (recentStudents?.data.data ?? []).slice(0,4).forEach((student) => {
+        const createdAt = (student as Student & {createdAt?:string}).createdAt;
+        if (createdAt) activityRows.push({id:`student-${student._id}`,title:'New student enrolled',detail:`${student.firstName} ${student.lastName}`,at:createdAt,tone:'green'});
+      });
+      feeResponse.data.slice().sort((a,b)=>new Date(b.updatedAt||b.createdAt||0).getTime()-new Date(a.updatedAt||a.createdAt||0).getTime()).slice(0,3).forEach((fee) => {
+        const at=fee.updatedAt||fee.createdAt;
+        if(at && fee.paidAmount>0) activityRows.push({id:`fee-${fee._id}`,title:'Fee payment recorded',detail:money(fee.paidAmount),at,tone:'orange'});
+      });
+      setActivities(activityRows.sort((a,b)=>new Date(b.at).getTime()-new Date(a.at).getTime()).slice(0,5));
+    }).catch(()=>undefined).finally(()=>{if(mounted)setLoading(false);});
+    return ()=>{mounted=false;};
+  }, []);
+
+  const activeRate = studentCount ? Math.min(100,Math.round(activeStudents/studentCount*100)) : 0;
+  const totalPresent = attendance.reduce((sum,row)=>sum+row.present+(row.late||0),0);
+  const totalAbsent = attendance.reduce((sum,row)=>sum+row.absent,0);
+  const totalLeave = attendance.reduce((sum,row)=>sum+(row.leave||0),0);
+  const attendanceRate = totalPresent+totalAbsent ? Math.round(totalPresent/(totalPresent+totalAbsent)*100) : 0;
+  const greeting = useMemo(()=>{const hour=new Date().getHours();return hour<12?'Good Morning':hour<17?'Good Afternoon':'Good Evening';},[]);
+  const sixMonths = useMemo(()=>Array.from({length:6},(_,i)=>{const d=new Date();d.setDate(1);d.setMonth(d.getMonth()-5+i);return d;}),[]);
+  const feeChart = sixMonths.map((date)=>({month:monthLabel(date),collected:fees.filter(f=>monthKey(new Date(f.updatedAt||f.createdAt||0))===monthKey(date)).reduce((s,f)=>s+(Number(f.paidAmount)||0),0)}));
+  const studentChart = sixMonths.map((date)=>({month:monthLabel(date),enrolled:studentCount, present:attendance.filter(a=>a.dateKey.startsWith(monthKey(date))).reduce((s,a)=>s+a.present+(a.late||0),0), absent:attendance.filter(a=>a.dateKey.startsWith(monthKey(date))).reduce((s,a)=>s+a.absent,0)}));
   const cards = [
-    { label: 'Total Students', value: studentCount, note: 'Enrolled learners', icon: IconUsers, tone: 'blue' },
-    { label: 'Active Students', value: activeStudents, note: 'Currently active', icon: IconSchool, tone: 'green' },
-    ...(user?.role === 'admin' ? [{ label: 'System Users', value: userCount, note: 'Registered accounts', icon: IconUserCog, tone: 'violet' }] : []),
-    { label: 'Active Rate', value: `${activeRate}%`, note: 'Active student ratio', icon: IconActivity, tone: 'orange' },
+    {label:'Total Students',value:studentCount,delta:'Currently enrolled',icon:IconUsers,tone:'blue'},
+    {label:'Total Teachers',value:teacherCount,delta:'Teacher accounts',icon:IconSchool,tone:'green'},
+    {label:'Total Employees',value:employeeCount,delta:'Registered accounts',icon:IconUserCog,tone:'violet'},
+    {label:'Total Revenue',value:money(revenue),delta:'Recorded fee payments',icon:IconCash,tone:'orange'},
   ];
-  return <div className="page dashboard-page">
+  return <div className="page dashboard-page dashboard-reference-page">
     <section className="dashboard-welcome">
       <div className="dashboard-welcome-content">
-        <Badge className="dashboard-welcome-badge" variant="light" leftSection={<IconCalendarStats size={13}/>}>{formatNepaliDate(new Date())}</Badge>
-        <Title order={1}>Welcome back, {user?.username || 'there'}!</Title>
+        <Badge className="dashboard-welcome-badge" variant="light" leftSection={<IconCalendarStats size={13}/>}>{formatNepaliDate(new Date())} (B.S.)</Badge>
+        <Title order={1}>Welcome back, {user?.displayName || user?.username || 'there'}!</Title>
         <Text className="dashboard-welcome-subtitle">{greeting}, {formatNepaliDate(new Date())} (B.S.)</Text>
         <Text className="dashboard-welcome-caption">Education for a brighter future</Text>
       </div>
       <div className="dashboard-welcome-landscape" aria-hidden="true"><div className="dashboard-sun"/><div className="dashboard-mountain mountain-back"/><div className="dashboard-mountain mountain-front"/><div className="dashboard-stupa"><span/></div></div>
     </section>
     <SimpleGrid cols={{base:1,xs:2,xl:4}} spacing="md" className="dashboard-metrics">
-      {cards.map((card) => <Card key={card.label} className={`dashboard-stat-card dashboard-stat-${card.tone}`} radius="lg" withBorder>
-        <Group justify="space-between" align="center" wrap="nowrap">
-          <div style={{minWidth:0}}><Text className="dashboard-stat-label">{card.label}</Text><Title order={2} className="dashboard-stat-value">{loading ? '—' : card.value.toLocaleString()}</Title></div>
-          <ThemeIcon className="dashboard-stat-icon" size={58} radius="lg"><card.icon size={30}/></ThemeIcon>
-        </Group>
-        <Group justify="space-between" mt="sm"><Text className="dashboard-stat-note">{card.note}</Text><IconArrowUpRight className="dashboard-stat-check" size={18}/></Group>
-      </Card>)}
+      {cards.map((card)=><Card key={card.label} className={`dashboard-stat-card dashboard-stat-${card.tone}`} radius="lg" withBorder><Group justify="space-between" align="center" wrap="nowrap"><div style={{minWidth:0}}><Text className="dashboard-stat-label">{card.label}</Text><Title order={2} className="dashboard-stat-value">{loading?'—':typeof card.value==='number'?card.value.toLocaleString():card.value}</Title><Text className="dashboard-stat-note">{card.delta}</Text></div><ThemeIcon className="dashboard-stat-icon" size={58} radius="lg"><card.icon size={30}/></ThemeIcon></Group></Card>)}
     </SimpleGrid>
     <Grid gutter="md" mt="md" className="dashboard-main-grid">
       <Grid.Col span={{base:12,lg:8}}>
-        <Card className="dashboard-panel dashboard-student-panel" radius="lg" withBorder h="100%">
-          <Group justify="space-between" mb="lg"><Group gap="xs"><ThemeIcon color="blue" variant="light" radius="md"><IconChartBar size={21}/></ThemeIcon><div><Text fw={800} size="lg">Student Overview</Text><Text c="dimmed" size="xs">Live enrollment and status summary</Text></div></Group><Badge color="blue" variant="light">Live data</Badge></Group>
-          <div className="dashboard-legend"><span><i className="dashboard-dot-blue"/>Enrolled</span><span><i className="dashboard-dot-green"/>Active</span><span><i className="dashboard-dot-orange"/>Other status</span></div>
-          <div className="dashboard-chart-bars">
-            {[{label:'Total enrolled',value:studentCount,color:'blue',pct:100},{label:'Active students',value:activeStudents,color:'green',pct:activeRate},{label:'Other statuses',value:otherStudents,color:'orange',pct:studentCount ? otherStudents/studentCount*100 : 0}].map((item)=> <div className="dashboard-chart-row" key={item.label}><Group justify="space-between" mb={7}><Text size="sm" fw={600}>{item.label}</Text><Text size="sm" fw={800}>{loading?'—':item.value.toLocaleString()}</Text></Group><Progress value={loading?0:item.pct} color={item.color} size={17} radius="xl"/></div>)}
-          </div>
-          <Text c="dimmed" size="xs" mt="lg">Counts are supplied by your school database.</Text>
+        <Card className="dashboard-panel dashboard-reference-chart" radius="lg" withBorder>
+          <Group justify="space-between" mb="sm"><Group gap="xs"><ThemeIcon color="blue" variant="light"><IconChartBar size={21}/></ThemeIcon><div><Text fw={800} size="lg">Student Overview</Text><Text c="dimmed" size="xs">Attendance and enrollment activity</Text></div></Group><SegmentedControl size="xs" value={period} onChange={setPeriod} data={[{label:'6 Months',value:'6'},{label:'This Year',value:'12'}]}/></Group>
+          <Group justify="center" gap="lg" mb="xs"><Text size="xs"><span className="dashboard-chart-key key-blue"/> Enrolled</Text><Text size="xs"><span className="dashboard-chart-key key-green"/> Present</Text><Text size="xs"><span className="dashboard-chart-key key-orange"/> Absent</Text></Group>
+          <div className="dashboard-recharts"><ResponsiveContainer width="100%" height="100%"><BarChart data={studentChart.slice(period==='6'?0:0)} margin={{top:10,right:10,left:0,bottom:0}}><CartesianGrid strokeDasharray="3 3" vertical={false}/><XAxis dataKey="month" tick={{fontSize:11}}/><YAxis tick={{fontSize:11}}/><ChartTooltip/><Bar dataKey="enrolled" name="Enrolled" fill="#3984ed" radius={[5,5,0,0]}/><Bar dataKey="present" name="Present" fill="#20bf8f" radius={[5,5,0,0]}/><Bar dataKey="absent" name="Absent" fill="#f59b35" radius={[5,5,0,0]}/></BarChart></ResponsiveContainer></div>
         </Card>
       </Grid.Col>
       <Grid.Col span={{base:12,lg:4}}>
         <Card className="dashboard-panel dashboard-side-panel" radius="lg" withBorder h="100%">
-          <Group justify="space-between" mb="md"><Group gap="xs"><ThemeIcon color="violet" variant="light" radius="md"><IconCalendarEvent size={20}/></ThemeIcon><Text fw={800}>Upcoming Events</Text></Group><button className="dashboard-view-link" onClick={()=>navigate('/events')}>View all →</button></Group>
-          {loading ? <Stack gap="sm"><Skeleton height={54}/><Skeleton height={54}/></Stack> : events.length ? <Stack gap="sm">{events.map((event)=> <div className="dashboard-event-row" key={event._id}><div className="dashboard-event-date"><Text size="xs" fw={750} ta="center">{formatNepaliDate(event.scheduledAt)}</Text></div><div className="dashboard-event-info"><Text fw={700} size="sm" lineClamp={1}>{event.name}</Text><Text c="dimmed" size="xs">{event.classRange || event.scope || 'School event'} · {new Date(event.scheduledAt).toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit'})}</Text></div><Badge color={event.type==='quiz'?'blue':'teal'} variant="light">{event.type || 'Event'}</Badge></div>)}</Stack> : <div className="dashboard-empty-state"><ThemeIcon size={42} radius="xl" color="violet" variant="light"><IconCalendarEvent size={22}/></ThemeIcon><Text fw={650} size="sm">No upcoming events</Text><Text c="dimmed" size="xs">Your scheduled school events will appear here.</Text></div>}
+          <Group justify="space-between" mb="md"><Group gap="xs"><ThemeIcon color="violet" variant="light"><IconCalendarEvent size={20}/></ThemeIcon><Text fw={800}>Upcoming Events</Text></Group><button className="dashboard-view-link" onClick={()=>navigate('/events')}>View All →</button></Group>
+          {loading?<Stack gap="sm"><Skeleton height={54}/><Skeleton height={54}/><Skeleton height={54}/></Stack>:events.length?<Stack gap="sm">{events.map(event=><div className="dashboard-event-row" key={event._id}><div className="dashboard-event-date"><Text size="xs" fw={750} ta="center">{formatNepaliDate(event.scheduledAt)}</Text></div><div className="dashboard-event-info"><Text fw={700} size="sm" lineClamp={1}>{event.name}</Text><Text c="dimmed" size="xs">{event.classRange||event.scope||'School event'} · {new Date(event.scheduledAt).toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit'})}</Text></div><Badge color={event.type==='quiz'?'blue':'teal'} variant="light">{event.type||'Event'}</Badge></div>)}</Stack>:<div className="dashboard-empty-state"><ThemeIcon size={42} radius="xl" color="violet" variant="light"><IconCalendarEvent size={22}/></ThemeIcon><Text fw={650} size="sm">No upcoming events</Text><Text c="dimmed" size="xs">Scheduled school events appear here.</Text></div>}
         </Card>
       </Grid.Col>
       <Grid.Col span={{base:12,md:6,lg:4}}>
-        <Card className="dashboard-panel dashboard-lower-panel" radius="lg" withBorder h="100%"><Group gap="xs" mb="md"><ThemeIcon color="violet" variant="light" radius="md"><IconWallet size={20}/></ThemeIcon><Text fw={800}>Fee Collection</Text></Group><div className="dashboard-empty-state"><Text fw={650} size="sm">Fee analytics not connected</Text><Text c="dimmed" size="xs">Collection summaries will appear here when the finance summary endpoint is available.</Text></div></Card>
+        <Card className="dashboard-panel dashboard-lower-panel" radius="lg" withBorder><Group justify="space-between" mb="sm"><Group gap="xs"><ThemeIcon color="blue" variant="light"><IconWallet size={20}/></ThemeIcon><Text fw={800}>Fee Collection</Text></Group><Badge color="violet" variant="light">6 Months</Badge></Group><Title order={3} c="violet">{loading?'—':money(revenue)}</Title><Text size="xs" c="dimmed">Total recorded paid amount</Text><div className="dashboard-recharts dashboard-fee-chart"><ResponsiveContainer width="100%" height="100%"><LineChart data={feeChart} margin={{top:12,right:8,left:-18,bottom:0}}><CartesianGrid strokeDasharray="3 3" vertical={false}/><XAxis dataKey="month" tick={{fontSize:10}}/><YAxis tick={{fontSize:9}}/><ChartTooltip formatter={(v)=>money(Number(v))}/><Line type="monotone" dataKey="collected" name="Collected" stroke="#8246e8" strokeWidth={3} dot={{r:4,fill:'#8246e8'}}/></LineChart></ResponsiveContainer></div></Card>
       </Grid.Col>
       <Grid.Col span={{base:12,md:6,lg:4}}>
-        <Card className="dashboard-panel dashboard-lower-panel" radius="lg" withBorder h="100%"><Group gap="xs" mb="md"><ThemeIcon color="teal" variant="light" radius="md"><IconActivity size={20}/></ThemeIcon><Text fw={800}>Attendance Rate</Text></Group><RingProgress size={148} thickness={15} roundCaps sections={[{value:loading?0:activeRate,color:'#10b981'},{value:loading?0:100-activeRate,color:'#cbd5e1'}]} label={<Stack align="center" gap={0}><Title order={2}>{loading?'—':`${activeRate}%`}</Title><Text size="xs" c="dimmed">Active students</Text></Stack>}/><Text c="dimmed" size="xs" ta="center" mt="sm">This ring represents active enrollment, not attendance.</Text></Card>
+        <Card className="dashboard-panel dashboard-lower-panel" radius="lg" withBorder><Group gap="xs" mb="sm"><ThemeIcon color="teal" variant="light"><IconActivity size={20}/></ThemeIcon><Text fw={800}>Attendance Rate</Text></Group><div className="dashboard-attendance-content"><RingProgress size={150} thickness={15} roundCaps sections={[{value:attendanceRate,color:'#16bd83'},{value:100-attendanceRate,color:'#e6eaf2'}]} label={<Stack align="center" gap={0}><Title order={2}>{loading?'—':attendanceRate+'%'}</Title><Text size="xs" c="dimmed">Present</Text></Stack>}/><Stack gap="xs"><Group gap={7}><span className="dashboard-dot dashboard-green"/> <Text size="sm">Present</Text><Text fw={750} size="sm">{loading?'—':totalPresent.toLocaleString()}</Text></Group><Group gap={7}><span className="dashboard-dot dashboard-orange"/> <Text size="sm">Absent</Text><Text fw={750} size="sm">{loading?'—':totalAbsent.toLocaleString()}</Text></Group><Group gap={7}><span className="dashboard-dot dashboard-grey"/> <Text size="sm">Leave</Text><Text fw={750} size="sm">{loading?'—':totalLeave.toLocaleString()}</Text></Group></Stack></div><Text c="dimmed" size="xs" ta="center">Based on recorded attendance this month.</Text></Card>
       </Grid.Col>
       <Grid.Col span={{base:12,lg:4}}>
-        <Card className="dashboard-panel dashboard-lower-panel" radius="lg" withBorder h="100%"><Group gap="xs" mb="md"><ThemeIcon color="orange" variant="light" radius="md"><IconBolt size={20}/></ThemeIcon><Text fw={800}>Recent Activities</Text></Group><div className="dashboard-empty-state"><Text fw={650} size="sm">Activity feed not connected</Text><Text c="dimmed" size="xs">Recent school actions will appear here when audit activity is available.</Text></div></Card>
+        <Card className="dashboard-panel dashboard-lower-panel" radius="lg" withBorder><Group justify="space-between" mb="md"><Group gap="xs"><ThemeIcon color="orange" variant="light"><IconBolt size={20}/></ThemeIcon><Text fw={800}>Recent Activities</Text></Group><button className="dashboard-view-link" onClick={()=>navigate('/students')}>View All →</button></Group>{activities.length?<Stack gap="md" className="dashboard-activity-list">{activities.map(activity=><div className="dashboard-activity-row" key={activity.id}><span className={`dashboard-activity-dot tone-${activity.tone}`}/><div><Text size="sm" fw={700}>{activity.title}</Text><Text size="xs" c="dimmed">{activity.detail}</Text></div><Text size="xs" c="dimmed" className="dashboard-activity-time">{formatNepaliDate(activity.at)}</Text></div>)}</Stack>:<div className="dashboard-empty-state"><IconClock size={28}/><Text size="sm" fw={650}>No recent activity available</Text><Text size="xs" c="dimmed">New admissions and recorded payments appear here.</Text></div>}</Card>
       </Grid.Col>
     </Grid>
   </div>;
