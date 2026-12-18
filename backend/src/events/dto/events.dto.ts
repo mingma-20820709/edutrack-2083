@@ -121,6 +121,10 @@ export class UpdateEventDto {
   @IsOptional() @IsArray() @IsMongoId({ each: true }) organizerIds?: string[];
 }
 
+export class LinkSelectionQuizDto {
+  @IsMongoId() quizId: string;
+}
+
 export class EventRoundDto {
   @IsString() @IsNotEmpty() @MaxLength(80) name: string;
   @IsOptional() @IsEnum(EVENT_ROUND_FORMATS) format?: EventRoundFormat;
