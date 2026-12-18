@@ -4,6 +4,8 @@ import { IconPlus } from '@tabler/icons-react';
 import { notifications } from '@mantine/notifications';
 import api from '../lib/api';
 import type { PaginatedResponse, SchoolClass, Student } from '../types';
+import { NepaliDatePicker } from '../components/NepaliDatePicker';
+import { formatNepaliDate, toLocalDateInputValue } from '../lib/calendarDates';
 
 interface AcademicYear {
   _id: string;
@@ -54,7 +56,7 @@ const emptyForm: EnrollmentForm = {
   classId: '',
   rollNumber: 0,
   enrollmentType: 'new',
-  enrollmentDate: new Date().toISOString().slice(0, 10),
+  enrollmentDate: toLocalDateInputValue(new Date()),
   remarks: '',
   admissionFeeAmount: 0,
   monthlyFeeAmount: 0,
@@ -220,7 +222,7 @@ export function EnrollmentsPage() {
                   <Table.Td>{entry.academicYearId.name}</Table.Td>
                   <Table.Td>{entry.classId.className} - {entry.classId.section}</Table.Td>
                   <Table.Td tt="capitalize">{entry.enrollmentType}</Table.Td>
-                  <Table.Td>{new Date(entry.enrollmentDate).toLocaleDateString()}</Table.Td>
+                  <Table.Td>{formatNepaliDate(entry.enrollmentDate)}</Table.Td>
                   <Table.Td><Badge tt="capitalize" color={entry.status === 'active' ? 'teal' : entry.status === 'transferred' ? 'orange' : 'gray'}>{entry.status}</Badge></Table.Td>
                   <Table.Td>
                     {entry.status === 'active' && (
@@ -252,7 +254,7 @@ export function EnrollmentsPage() {
         <NumberInput label="Roll number in this class" min={1} mt="md" value={form.rollNumber || ''} onChange={(value) => setForm({ ...form, rollNumber: Number(value) || 0 })} />
         <Select label="Enrollment type" mt="md" value={form.enrollmentType} onChange={(value) => setForm({ ...form, enrollmentType: value || 'new' })}
           data={[{ value: 'new', label: 'New admission' }, { value: 'continuing', label: 'Continuing' }, { value: 'transfer', label: 'Transfer in' }, { value: 'promotion', label: 'Promoted / upgraded' }, { value: 'repetition', label: 'Repeating / failed' }, { value: 'downgrade', label: 'Downgraded' }]} />
-        <TextInput label="Enrollment date" type="date" required mt="md" value={form.enrollmentDate} onChange={(event) => setForm({ ...form, enrollmentDate: event.currentTarget.value })} />
+        <NepaliDatePicker label="भर्ना मिति" required value={form.enrollmentDate ? new Date(`${form.enrollmentDate}T12:00:00`) : null} onChange={(date) => setForm({ ...form, enrollmentDate: date ? toLocalDateInputValue(date) : '' })} />
         <Textarea label="Remarks" mt="md" maxLength={500} value={form.remarks} onChange={(event) => setForm({ ...form, remarks: event.currentTarget.value })} />
         <Title order={5} mt="lg">Enrollment and initial billing</Title>
         <div className="form-grid" style={{ marginTop: 12 }}>
@@ -291,7 +293,7 @@ export function EnrollmentsPage() {
           <div key={`${entry._id}-changes`}>
             {entry.statusHistory?.length > 1 && (
               <Text size="xs" c="dimmed" mt="xs">
-                {entry.statusHistory.slice(1).map((change) => `${change.status} · ${new Date(change.changedAt).toLocaleDateString()}${change.remarks ? ` · ${change.remarks}` : ''}`).join(' | ')}
+                {entry.statusHistory.slice(1).map((change) => `${change.status} · ${formatNepaliDate(change.changedAt)}${change.remarks ? ` · ${change.remarks}` : ''}`).join(' | ')}
               </Text>
             )}
           </div>
