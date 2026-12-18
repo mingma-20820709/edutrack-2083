@@ -253,6 +253,20 @@ export class EventsService {
     return event.save();
   }
 
+  async linkSelectionQuiz(id: string, quizId: string, userId?: string, role?: UserRole) {
+    const event = await this.find(id);
+    if (userId && role) this.assertCanManageEvent(event, userId, role);
+    if (!Types.ObjectId.isValid(quizId)) {
+      throw new BadRequestException('Invalid selection quiz ID');
+    }
+    const isUsedByFinalRound = event.rounds.some((round) => String(round.quizId ?? '') === quizId);
+    if (isUsedByFinalRound) {
+      throw new BadRequestException('The selection examination must use a different quiz from every final competition round');
+    }
+    event.selectionQuizId = new Types.ObjectId(quizId);
+    return event.save();
+  }
+
   async addRound(id: string, dto: EventRoundDto, userId?: string, role?: UserRole) {
     const event = await this.find(id);
     if (userId && role) this.assertCanManageEvent(event, userId, role);
