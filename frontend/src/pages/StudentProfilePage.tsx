@@ -3,8 +3,9 @@ import { Link, useParams } from 'react-router-dom';
 import { Avatar, Badge, Button, Card, Divider, Group, Modal, NumberInput, Select, SimpleGrid, Table, Tabs, Text, TextInput, Textarea, Title } from '@mantine/core';
 import { IconArrowLeft } from '@tabler/icons-react';
 import { notifications } from '@mantine/notifications';
+import { NepaliDatePicker } from '../components/NepaliDatePicker';
 import api from '../lib/api';
-import { formatDualCalendarDate, formatNepaliDate, formatNepaliDateFromEnglish } from '../lib/calendarDates';
+import { formatDualCalendarDate, formatNepaliDate, toLocalDateInputValue } from '../lib/calendarDates';
 import type { Student } from '../types';
 import type { PaginatedResponse, User } from '../types';
 import { useAuth } from '../lib/useAuth';
@@ -458,8 +459,7 @@ export function StudentProfilePage() {
       <Modal opened={editModalOpen} onClose={() => setEditModalOpen(false)} title="Edit student details" centered size="lg">
         <TextInput label="Name in Nepali" value={detailsForm.nameNepali} onChange={(event) => setDetailsForm({ ...detailsForm, nameNepali: event.currentTarget.value })} />
         <Select label="Gender" mt="md" clearable value={detailsForm.gender || null} onChange={(value) => setDetailsForm({ ...detailsForm, gender: value || '' })} data={[{ value: 'male', label: 'Male' }, { value: 'female', label: 'Female' }, { value: 'other', label: 'Other' }]} />
-        <TextInput label="Date of birth (English / AD)" type="date" mt="md" value={detailsForm.dateOfBirth} onChange={(event) => setDetailsForm({ ...detailsForm, dateOfBirth: event.currentTarget.value })} />
-        {detailsForm.dateOfBirth && <Text size="sm" c="dimmed" mt={4}>Nepali / BS: {formatNepaliDateFromEnglish(detailsForm.dateOfBirth)}</Text>}
+        <NepaliDatePicker label="जन्म मिति" value={detailsForm.dateOfBirth ? new Date(`${detailsForm.dateOfBirth}T12:00:00`) : null} onChange={(date) => setDetailsForm({ ...detailsForm, dateOfBirth: date ? toLocalDateInputValue(date) : '' })} />
         <TextInput label="Currently lives with" mt="md" maxLength={100} value={detailsForm.livesWith} onChange={(event) => setDetailsForm({ ...detailsForm, livesWith: event.currentTarget.value })} />
         <TextInput label="Profile photo URL" placeholder="https://..." maxLength={500} value={detailsForm.profileImage} onChange={(event) => setDetailsForm({ ...detailsForm, profileImage: event.currentTarget.value })} />
         <NumberInput label="Current roll number" min={1} value={detailsForm.rollNumber || ''} onChange={(value) => setDetailsForm({ ...detailsForm, rollNumber: Number(value) || 0 })} />
