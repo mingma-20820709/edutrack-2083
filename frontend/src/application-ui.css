@@ -4316,3 +4316,106 @@ html body #root .edutrack-app-shell > .mantine-AppShell-navbar.sidebar-shell .si
 html body #root .edutrack-app-shell.is-sidebar-collapsed > .mantine-AppShell-navbar.sidebar-shell .sidebar-navigation {
   background-color:#081f3b!important;
 }
+
+
+/* Sidebar account control: full-width profile button and compact collapsed avatar trigger. */
+html body #root .edutrack-app-shell .sidebar-profile {
+  padding:10px 10px 12px!important;
+  background:#071b35!important;
+}
+html body #root .edutrack-app-shell .sidebar-profile-trigger {
+  display:flex!important;
+  align-items:center!important;
+  gap:10px!important;
+  width:100%!important;
+  min-width:0!important;
+  min-height:54px!important;
+  padding:7px 9px!important;
+  color:#f2f7ff!important;
+  text-align:left!important;
+  border:1px solid rgba(174,205,239,.16)!important;
+  border-radius:10px!important;
+  background:#102f52!important;
+  box-shadow:none!important;
+  transition:background-color .15s ease,border-color .15s ease!important;
+}
+html body #root .edutrack-app-shell .sidebar-profile-trigger:hover,
+html body #root .edutrack-app-shell .sidebar-profile-trigger[aria-expanded="true"] {
+  color:#fff!important;
+  border-color:rgba(116,183,250,.55)!important;
+  background:#17436b!important;
+}
+html body #root .edutrack-app-shell .sidebar-profile-trigger .mantine-Avatar-root {
+  flex:0 0 36px!important;
+  width:36px!important;
+  height:36px!important;
+  border:1px solid rgba(198,225,255,.3)!important;
+  background:linear-gradient(145deg,#2789e5,#14518e)!important;
+}
+html body #root .edutrack-app-shell .sidebar-profile-identity {
+  display:flex!important;
+  flex:1 1 auto!important;
+  flex-direction:column!important;
+  min-width:0!important;
+  gap:2px!important;
+}
+html body #root .edutrack-app-shell .sidebar-profile-identity .mantine-Text-root:first-child {
+  color:#f4f8ff!important;
+  font-size:11px!important;
+}
+html body #root .edutrack-app-shell .sidebar-profile-identity .mantine-Text-root:last-child {
+  color:#a9c8e8!important;
+  font-size:10px!important;
+}
+html body #root .edutrack-app-shell .sidebar-profile-chevron {flex:0 0 auto!important;color:#9fc5ed!important}
+html body #root .edutrack-app-shell .sidebar-profile-trigger.is-collapsed {
+  justify-content:center!important;
+  width:48px!important;
+  min-width:48px!important;
+  min-height:48px!important;
+  height:48px!important;
+  margin:0 auto!important;
+  padding:5px!important;
+  border-radius:12px!important;
+  background:transparent!important;
+  border-color:transparent!important;
+}
+html body #root .edutrack-app-shell .sidebar-profile-trigger.is-collapsed:hover,
+html body #root .edutrack-app-shell .sidebar-profile-trigger.is-collapsed[aria-expanded="true"] {
+  background:#17436b!important;
+  border-color:rgba(116,183,250,.4)!important;
+}
+html body #root .edutrack-app-shell .sidebar-account-dropdown {
+  padding:7px!important;
+  border:1px solid #dce7f4!important;
+  border-radius:12px!important;
+  background:#fff!important;
+  box-shadow:0 16px 38px rgba(8,27,52,.24)!important;
+}
+html body #root .edutrack-app-shell .sidebar-account-summary {
+  display:flex!important;
+  align-items:center!important;
+  gap:11px!important;
+  padding:9px 8px 11px!important;
+}
+html body #root .edutrack-app-shell .sidebar-account-summary .mantine-Text-root {max-width:160px!important}
+html body #root .edutrack-app-shell .sidebar-account-dropdown .mantine-Menu-item {
+  min-height:37px!important;
+  border-radius:7px!important;
+  color:#29425f!important;
+  font-size:12px!important;
+  font-weight:600!important;
+}
+html body #root .edutrack-app-shell .sidebar-account-dropdown .mantine-Menu-item:hover {
+  color:#075ebc!important;
+  background:#edf5ff!important;
+}
+html body #root .edutrack-app-shell .sidebar-account-dropdown .mantine-Menu-item[data-hovered][data-variant="danger"] {
+  color:#c92a2a!important;
+  background:#fff1f1!important;
+}
+html body #root .edutrack-app-shell.is-sidebar-collapsed .sidebar-profile {
+  display:flex!important;
+  justify-content:center!important;
+  padding:10px 0 12px!important;
+}
