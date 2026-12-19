@@ -116,6 +116,10 @@ export function PlatformLayout() {
             </Text>
           </Breadcrumbs>
           <Outlet />
+          <footer className="app-copyright-bar platform-copyright-bar">
+            <Text size="xs">© {new Date().getFullYear()} EduTrack 2083. All rights reserved.</Text>
+            <Text size="xs" className="app-copyright-caption">Platform Administration · Nepal</Text>
+          </footer>
         </div>
       </AppShell.Main>
     </AppShell>
