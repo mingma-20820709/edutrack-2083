@@ -160,27 +160,6 @@ export function AppLayout() {
       <AppShell.Header>
         <Group h="100%" px={0} justify="space-between" className="edutrack-topbar">
           <Group gap="sm" wrap="nowrap" className="topbar-leading">
-            <Tooltip label={isNarrowSidebar ? 'Expand sidebar' : 'Collapse sidebar'} position="bottom" disabled={isMobile}>
-              <ActionIcon
-                className="edutrack-sidebar-toggle topbar-sidebar-toggle"
-                variant="subtle"
-                color="white"
-                aria-label={isNarrowSidebar ? 'Expand sidebar' : 'Collapse sidebar'}
-                onClick={() => setSidebarCollapsed((collapsed) => !collapsed)}
-                visibleFrom="sm"
-              >
-                <IconMenu2 size={21} />
-              </ActionIcon>
-            </Tooltip>
-            <Burger
-              className="edutrack-mobile-toggle topbar-mobile-menu"
-              opened={opened}
-              onClick={toggle}
-              hiddenFrom="sm"
-              size="sm"
-              color="white"
-              aria-label={opened ? 'Close navigation' : 'Open navigation'}
-            />
             <Popover opened={searchOpen} onChange={setSearchOpen} position="bottom-start" width="target" shadow="xl" radius="md" withinPortal>
               <Popover.Target>
                 <Box className="topbar-search-wrap">
@@ -216,6 +195,27 @@ export function AppLayout() {
                 <Text size="xs" c="dimmed" px="sm" pt={7}>Search currently finds accessible pages, not student records.</Text>
               </Popover.Dropdown>
             </Popover>
+            <Tooltip label={isNarrowSidebar ? 'Expand sidebar' : 'Collapse sidebar'} position="bottom" disabled={isMobile}>
+              <ActionIcon
+                className="edutrack-sidebar-toggle topbar-sidebar-toggle"
+                variant="subtle"
+                color="white"
+                aria-label={isNarrowSidebar ? 'Expand sidebar' : 'Collapse sidebar'}
+                onClick={() => setSidebarCollapsed((collapsed) => !collapsed)}
+                visibleFrom="sm"
+              >
+                <IconMenu2 size={21} />
+              </ActionIcon>
+            </Tooltip>
+            <Burger
+              className="edutrack-mobile-toggle topbar-mobile-menu"
+              opened={opened}
+              onClick={toggle}
+              hiddenFrom="sm"
+              size="sm"
+              color="white"
+              aria-label={opened ? 'Close navigation' : 'Open navigation'}
+            />
           </Group>
           <Group gap="sm" wrap="nowrap" className="topbar-actions">
             <Popover opened={notificationsOpen} onChange={setNotificationsOpen} position="bottom-end" width={310} shadow="xl" radius="md" withinPortal>
