@@ -4536,3 +4536,18 @@ html body #root .edutrack-app-shell .sidebar-dashboard-link.is-active {
   border-radius:0!important;
   box-shadow:inset 4px 0 #8fcaff!important;
 }
+
+
+/* FINAL SIDEBAR LINK EDGE FIX — keep the right edge completely square. */
+html body #root .edutrack-app-shell .sidebar-dashboard-link,
+html body #root .edutrack-app-shell .sidebar-dashboard-link:hover,
+html body #root .edutrack-app-shell .sidebar-dashboard-link.is-active,
+html body #root .edutrack-app-shell .sidebar-group-links .sidebar-menu-link,
+html body #root .edutrack-app-shell .sidebar-group-links .sidebar-menu-link:hover,
+html body #root .edutrack-app-shell .sidebar-group-links .sidebar-menu-link.is-active,
+html body #root .edutrack-app-shell .sidebar-flyout .sidebar-flyout-item,
+html body #root .edutrack-app-shell .sidebar-flyout .sidebar-flyout-item:hover,
+html body #root .edutrack-app-shell .sidebar-flyout .sidebar-flyout-item.is-active {
+  border-top-right-radius:0!important;
+  border-bottom-right-radius:0!important;
+}
