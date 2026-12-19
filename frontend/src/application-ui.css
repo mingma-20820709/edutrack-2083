@@ -4478,3 +4478,61 @@ html body #root .edutrack-app-shell .sidebar-group-links .sidebar-menu-link:firs
 html body #root .edutrack-app-shell .sidebar-group-links .sidebar-menu-link:last-child {
   border-radius:0!important;
 }
+
+
+/* Collapsed navigation flyouts match the dark sidebar instead of default white menus. */
+html body #root .edutrack-app-shell .sidebar-flyout {
+  padding:7px!important;
+  color:#edf5ff!important;
+  border:1px solid #24496d!important;
+  border-radius:8px!important;
+  background:#081f3b!important;
+  box-shadow:0 14px 30px rgba(0,12,29,.34)!important;
+}
+html body #root .edutrack-app-shell .sidebar-flyout .mantine-Menu-label {
+  color:#8fb6dd!important;
+}
+html body #root .edutrack-app-shell .sidebar-flyout .mantine-Menu-item,
+html body #root .edutrack-app-shell .sidebar-flyout .sidebar-flyout-item {
+  color:#c9dbef!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+html body #root .edutrack-app-shell .sidebar-flyout .mantine-Menu-item:hover,
+html body #root .edutrack-app-shell .sidebar-flyout .sidebar-flyout-item:hover {
+  color:#fff!important;
+  background:#17436b!important;
+}
+html body #root .edutrack-app-shell .sidebar-flyout .sidebar-flyout-item.is-active,
+html body #root .edutrack-app-shell .sidebar-flyout .mantine-Menu-item.sidebar-flyout-item.is-active {
+  color:#fff!important;
+  background:#096bce!important;
+  border-left:3px solid #a9d7ff!important;
+  border-radius:0!important;
+  font-weight:800!important;
+}
+html body #root .edutrack-app-shell .sidebar-flyout .mantine-Menu-item .mantine-Menu-itemSection,
+html body #root .edutrack-app-shell .sidebar-flyout .mantine-Menu-item svg {
+  color:#91bde8!important;
+}
+html body #root .edutrack-app-shell .sidebar-flyout .sidebar-flyout-item.is-active svg {color:#fff!important}
+
+/* Expanded sidebar active links are square-edged, including hover and focus states. */
+html body #root .edutrack-app-shell .sidebar-dashboard-link,
+html body #root .edutrack-app-shell .sidebar-dashboard-link.is-active,
+html body #root .edutrack-app-shell .sidebar-group-links .sidebar-menu-link,
+html body #root .edutrack-app-shell .sidebar-group-links .sidebar-menu-link:hover,
+html body #root .edutrack-app-shell .sidebar-group-links .sidebar-menu-link.is-active {
+  border-radius:0!important;
+}
+html body #root .edutrack-app-shell .sidebar-group-links .sidebar-menu-link.is-active {
+  border-top:0!important;
+  border-bottom:1px solid rgba(183,210,239,.045)!important;
+  box-shadow:none!important;
+}
+html body #root .edutrack-app-shell .sidebar-dashboard-link.is-active {
+  border-radius:0!important;
+  box-shadow:inset 4px 0 #8fcaff!important;
+}
