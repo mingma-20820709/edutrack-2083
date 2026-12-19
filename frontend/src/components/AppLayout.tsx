@@ -333,7 +333,7 @@ export function AppLayout() {
                 <IconLayoutDashboard size={18} stroke={1.8} />
                 <Text size="sm" fw={650}>Dashboard</Text>
               </UnstyledButton>
-            <Accordion value={openedGroup} onChange={setOpenedGroup} variant="separated" radius="md" className="sidebar-accordion" chevronPosition="right">
+            <Accordion value={openedGroup} onChange={setOpenedGroup} variant="default" radius="sm" className="sidebar-accordion" chevronPosition="right">
               {visibleGroups.filter((group) => group.label !== 'Overview').map((group) => (
                 <Accordion.Item key={group.label} value={group.label}>
                   <Accordion.Control>
