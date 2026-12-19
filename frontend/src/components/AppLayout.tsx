@@ -158,16 +158,7 @@ export function AppLayout() {
     >
       <AppShell.Header>
         <Group h="100%" px="lg" justify="space-between" className="edutrack-topbar">
-          <Group gap="sm" wrap="nowrap" className="topbar-brand-section">
-            <div className="brand-mark edutrack-brand-mark"><img src="/favicon.svg" alt="EduTrack" /></div>
-            <Box className="edutrack-brand-copy"><Text fw={850} size="lg">EduTrack 2083</Text><Text size="xs">Smart Education Platform</Text></Box>
-            <Tooltip label={isNarrowSidebar ? 'Expand sidebar' : 'Collapse sidebar'} position="bottom" disabled={isMobile}>
-              <ActionIcon className="edutrack-sidebar-toggle" variant="subtle" color="white" aria-label={isNarrowSidebar ? 'Expand sidebar' : 'Collapse sidebar'} onClick={() => setSidebarCollapsed((collapsed) => !collapsed)} visibleFrom="sm">
-                <IconMenu2 size={21} />
-              </ActionIcon>
-            </Tooltip>
-            <Burger className="edutrack-mobile-toggle" opened={opened} onClick={toggle} hiddenFrom="sm" size="sm" color="white" />
-          </Group>
+          <Burger className="edutrack-mobile-toggle topbar-mobile-menu" opened={opened} onClick={toggle} hiddenFrom="sm" size="sm" color="white" />
           <Popover opened={searchOpen} onChange={setSearchOpen} position="bottom" width="target" shadow="xl" radius="md" withinPortal>
             <Popover.Target>
               <Box className="topbar-search-wrap">
@@ -264,6 +255,24 @@ export function AppLayout() {
       </AppShell.Header>
 
       <AppShell.Navbar p={isNarrowSidebar ? 'xs' : 'md'} className={`sidebar-shell${isNarrowSidebar ? ' sidebar-collapsed' : ''}`}>
+        <Box className="sidebar-brand">
+          <Group gap="sm" wrap="nowrap" className="sidebar-brand-main">
+            <div className="brand-mark edutrack-brand-mark"><img src="/favicon.svg" alt="EduTrack" /></div>
+            {!isNarrowSidebar && (
+              <Box className="edutrack-brand-copy">
+                <Text fw={850} size="lg">EduTrack 2083</Text>
+                <Text size="xs">Smart Education Platform</Text>
+              </Box>
+            )}
+          </Group>
+          <Tooltip label={isNarrowSidebar ? 'Expand sidebar' : 'Collapse sidebar'} position="right" disabled={isMobile}>
+            <ActionIcon className="edutrack-sidebar-toggle" variant="subtle" color="white"
+              aria-label={isNarrowSidebar ? 'Expand sidebar' : 'Collapse sidebar'}
+              onClick={() => setSidebarCollapsed((collapsed) => !collapsed)} visibleFrom="sm">
+              <IconMenu2 size={20} />
+            </ActionIcon>
+          </Tooltip>
+        </Box>
         <Box className="sidebar-navigation">
           {isNarrowSidebar ? (
             <Stack gap={8} className="sidebar-collapsed-groups">
@@ -378,6 +387,10 @@ export function AppLayout() {
           </Breadcrumbs>
         </Box>
         <Outlet />
+        <Box component="footer" className="app-copyright-bar">
+          <Text size="xs">© {new Date().getFullYear()} EduTrack 2083. All rights reserved.</Text>
+          <Text size="xs" className="app-copyright-caption">Smart Education Platform · Nepal</Text>
+        </Box>
       </AppShell.Main>
     </AppShell>
   );
