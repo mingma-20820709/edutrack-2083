@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import {
   AppShell,
-  Accordion,
   ActionIcon,
   Menu,
   Popover,
@@ -369,7 +368,7 @@ export function AppLayout() {
         </Box>
         <Box className="sidebar-navigation">
           {isNarrowSidebar ? (
-            <Stack gap={8} className="sidebar-collapsed-groups">
+            <Stack gap={7} className="sidebar-collapsed-groups">
               <Tooltip label="Dashboard" position="right" openDelay={250}>
                 <UnstyledButton className={`sidebar-collapsed-icon${location.pathname === '/dashboard' ? ' is-active' : ''}`} onClick={() => { navigate('/dashboard'); close(); }}>
                   <IconLayoutDashboard size={20} stroke={1.9} />
@@ -380,7 +379,7 @@ export function AppLayout() {
                   : location.pathname === item.path || location.pathname.startsWith(`${item.path}/`));
                 const GroupIcon = group.items[0]?.icon ?? IconChevronRight;
                 return (
-                  <Menu key={group.label} position="right-start" offset={10} shadow="md" width={230}
+                  <Menu key={group.label} position="right-start" offset={12} shadow="md" width={236}
                     trigger="hover" openDelay={100} closeDelay={180} withinPortal>
                     <Menu.Target>
                       <UnstyledButton className={`sidebar-collapsed-icon sidebar-group-trigger${active ? ' is-active' : ''}`} aria-label={group.label}>
@@ -406,37 +405,47 @@ export function AppLayout() {
               })}
             </Stack>
           ) : (
-            <Stack gap={5} className="sidebar-menu-stack">
-              <UnstyledButton className={`sidebar-menu-link sidebar-dashboard-link${location.pathname === '/dashboard' ? ' is-active' : ''}`} onClick={() => { navigate('/dashboard'); close(); }}>
-                <IconLayoutDashboard size={18} stroke={1.8} />
-                <Text size="sm" fw={650}>Dashboard</Text>
+            <Stack gap={15} className="sidebar-menu-stack">
+              <UnstyledButton
+                className={`sidebar-dashboard-link${location.pathname === '/dashboard' ? ' is-active' : ''}`}
+                onClick={() => { navigate('/dashboard'); close(); }}
+                aria-current={location.pathname === '/dashboard' ? 'page' : undefined}
+              >
+                <span className="sidebar-nav-icon"><IconLayoutDashboard size={19} stroke={1.9} /></span>
+                <Text size="sm" fw={700}>Dashboard</Text>
+                <span className="sidebar-home-indicator">HOME</span>
               </UnstyledButton>
-            <Accordion value={openedGroup} onChange={setOpenedGroup} variant="default" radius="sm" className="sidebar-accordion" chevronPosition="right">
-              {visibleGroups.filter((group) => group.label !== 'Overview').map((group) => (
-                <Accordion.Item key={group.label} value={group.label}>
-                  <Accordion.Control>
-                    <Group gap={10} wrap="nowrap" className="sidebar-group-heading">
-                      {(() => { const GroupIcon = group.items[0]?.icon ?? IconChevronRight; return <GroupIcon size={18} stroke={1.8} />; })()}
-                      <Text size="sm" fw={750}>{group.label}</Text>
+
+              {visibleGroups.filter((group) => group.label !== 'Overview').map((group) => {
+                const GroupIcon = group.items[0]?.icon ?? IconChevronRight;
+                return (
+                  <Box key={group.label} className="sidebar-section">
+                    <Group gap={9} wrap="nowrap" className="sidebar-section-heading">
+                      <span className="sidebar-section-icon"><GroupIcon size={15} stroke={1.9} /></span>
+                      <Text size="xs" fw={850}>{group.label}</Text>
+                      <span className="sidebar-section-rule" />
                     </Group>
-                  </Accordion.Control>
-                  <Accordion.Panel>
-                    <Stack gap={4} className="sidebar-group-links">
+                    <Stack gap={3} className="sidebar-section-links">
                       {group.items.map((item) => {
                         const active = item.path === '/quiz' ? location.pathname === '/quiz'
                           : location.pathname === item.path || location.pathname.startsWith(`${item.path}/`);
                         return (
-                          <UnstyledButton key={item.path} className={`sidebar-menu-link${active ? ' is-active' : ''}`} onClick={() => { navigate(item.path); close(); }}>
-                            <item.icon size={18} stroke={1.8} />
+                          <UnstyledButton
+                            key={item.path}
+                            className={`sidebar-menu-link${active ? ' is-active' : ''}`}
+                            onClick={() => { navigate(item.path); close(); }}
+                            aria-current={active ? 'page' : undefined}
+                          >
+                            <span className="sidebar-nav-icon"><item.icon size={17} stroke={1.85} /></span>
                             <Text size="sm" fw={600} truncate>{item.label}</Text>
+                            {active && <span className="sidebar-active-marker" />}
                           </UnstyledButton>
                         );
                       })}
                     </Stack>
-                  </Accordion.Panel>
-                </Accordion.Item>
-              ))}
-            </Accordion>
+                  </Box>
+                );
+              })}
             </Stack>
           )}
         </Box>
