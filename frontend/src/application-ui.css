@@ -4220,3 +4220,99 @@ html body #root .edutrack-app-shell .sidebar-collapsed-icon {
 }
 html body #root .edutrack-app-shell .sidebar-collapsed-icon:hover {color:#fff!important;background:#19466f!important}
 html body #root .edutrack-app-shell .sidebar-collapsed-icon.is-active {color:#fff!important;background:#0877e8!important}
+
+
+/* FINAL SIDEBAR SURFACE ALIGNMENT — eliminate the light gutter and indent only expanded links. */
+html body #root .edutrack-app-shell > .mantine-AppShell-navbar.sidebar-shell,
+html body #root .edutrack-app-shell > .mantine-AppShell-navbar.sidebar-shell::before,
+html body #root .edutrack-app-shell > .mantine-AppShell-navbar.sidebar-shell::after {
+  background-color:#071b35!important;
+  background-image:linear-gradient(180deg,#0b2a4b 0%,#08213f 52%,#061a33 100%)!important;
+  border-color:#193b5d!important;
+  box-shadow:none!important;
+}
+html body #root .edutrack-app-shell > .mantine-AppShell-navbar.sidebar-shell .sidebar-brand {
+  background-color:#0a2442!important;
+  background-image:none!important;
+}
+html body #root .edutrack-app-shell > .mantine-AppShell-navbar.sidebar-shell .sidebar-navigation {
+  width:100%!important;
+  background-color:#081f3b!important;
+  background-image:none!important;
+}
+html body #root .edutrack-app-shell > .mantine-AppShell-navbar.sidebar-shell .sidebar-menu-stack,
+html body #root .edutrack-app-shell > .mantine-AppShell-navbar.sidebar-shell .sidebar-accordion {
+  width:100%!important;
+  margin:0!important;
+  padding:0!important;
+  background-color:transparent!important;
+  background-image:none!important;
+}
+html body #root .edutrack-app-shell > .mantine-AppShell-navbar.sidebar-shell .sidebar-accordion .mantine-Accordion-item {
+  background-color:transparent!important;
+  background-image:none!important;
+}
+html body #root .edutrack-app-shell > .mantine-AppShell-navbar.sidebar-shell .sidebar-accordion .mantine-Accordion-control {
+  background-color:#123657!important;
+  background-image:none!important;
+}
+html body #root .edutrack-app-shell > .mantine-AppShell-navbar.sidebar-shell .sidebar-accordion .mantine-Accordion-control:hover {
+  background-color:#19466f!important;
+  background-image:none!important;
+}
+html body #root .edutrack-app-shell > .mantine-AppShell-navbar.sidebar-shell .sidebar-accordion .mantine-Accordion-panel,
+html body #root .edutrack-app-shell > .mantine-AppShell-navbar.sidebar-shell .sidebar-accordion .mantine-Accordion-content {
+  background-color:#081f3b!important;
+  background-image:none!important;
+}
+html body #root .edutrack-app-shell > .mantine-AppShell-navbar.sidebar-shell .sidebar-group-links {
+  width:calc(100% - 16px)!important;
+  margin:0 0 0 16px!important;
+  padding:3px 0 3px 0!important;
+  border-left:1px solid #285176!important;
+  background-color:#081f3b!important;
+  background-image:none!important;
+}
+html body #root .edutrack-app-shell > .mantine-AppShell-navbar.sidebar-shell .sidebar-group-links .sidebar-menu-link {
+  width:100%!important;
+  min-height:38px!important;
+  margin:0!important;
+  padding:0 12px 0 16px!important;
+  color:#cbdcf0!important;
+  background-color:#0a2442!important;
+  background-image:none!important;
+  border-left:2px solid transparent!important;
+  border-bottom:1px solid rgba(183,210,239,.045)!important;
+  border-radius:0 6px 6px 0!important;
+}
+html body #root .edutrack-app-shell > .mantine-AppShell-navbar.sidebar-shell .sidebar-group-links .sidebar-menu-link .mantine-Text-root {
+  color:#cbdcf0!important;
+}
+html body #root .edutrack-app-shell > .mantine-AppShell-navbar.sidebar-shell .sidebar-group-links .sidebar-menu-link .sidebar-nav-icon {
+  color:#91b6dc!important;
+}
+html body #root .edutrack-app-shell > .mantine-AppShell-navbar.sidebar-shell .sidebar-group-links .sidebar-menu-link:hover {
+  color:#fff!important;
+  background-color:#17436b!important;
+  background-image:none!important;
+}
+html body #root .edutrack-app-shell > .mantine-AppShell-navbar.sidebar-shell .sidebar-group-links .sidebar-menu-link:hover .mantine-Text-root {
+  color:#fff!important;
+}
+html body #root .edutrack-app-shell > .mantine-AppShell-navbar.sidebar-shell .sidebar-group-links .sidebar-menu-link.is-active {
+  color:#fff!important;
+  background-color:#096bce!important;
+  background-image:none!important;
+  border-left-color:#a9d7ff!important;
+}
+html body #root .edutrack-app-shell > .mantine-AppShell-navbar.sidebar-shell .sidebar-group-links .sidebar-menu-link.is-active .mantine-Text-root,
+html body #root .edutrack-app-shell > .mantine-AppShell-navbar.sidebar-shell .sidebar-group-links .sidebar-menu-link.is-active .sidebar-nav-icon {
+  color:#fff!important;
+}
+html body #root .edutrack-app-shell > .mantine-AppShell-navbar.sidebar-shell .sidebar-profile {
+  background-color:#071b35!important;
+  background-image:none!important;
+}
+html body #root .edutrack-app-shell.is-sidebar-collapsed > .mantine-AppShell-navbar.sidebar-shell .sidebar-navigation {
+  background-color:#081f3b!important;
+}
