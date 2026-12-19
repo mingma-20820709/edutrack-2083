@@ -3952,3 +3952,271 @@ html body #root .edutrack-app-shell.is-sidebar-collapsed .sidebar-navigation {pa
   html body #root .edutrack-app-shell .sidebar-menu-stack {gap:14px!important}
   html body #root .edutrack-app-shell .sidebar-profile {padding-bottom:9px!important}
 }
+
+
+/* SIDEBAR CORRECTION — restore expandable groups, fix contrast, remove double inset. */
+html body #root .edutrack-app-shell > .mantine-AppShell-navbar.sidebar-shell {
+  padding:0!important;
+  gap:0!important;
+  color:#f3f7ff!important;
+  background:#071b35!important;
+  border-right:1px solid #193858!important;
+}
+html body #root .edutrack-app-shell .sidebar-brand {
+  margin:0!important;
+  padding:0 15px!important;
+  flex:0 0 78px!important;
+  min-height:78px!important;
+  height:78px!important;
+  background:#0a2342!important;
+  border-bottom:1px solid #1e3d5e!important;
+}
+html body #root .edutrack-app-shell .sidebar-navigation {
+  padding:8px 0 12px!important;
+  overflow-x:hidden!important;
+  overflow-y:auto!important;
+}
+html body #root .edutrack-app-shell .sidebar-menu-stack {
+  width:100%!important;
+  gap:5px!important;
+  padding:0!important;
+  margin:0!important;
+}
+html body #root .edutrack-app-shell .sidebar-menu-stack > * {
+  width:100%!important;
+  max-width:none!important;
+  margin:0!important;
+}
+html body #root .edutrack-app-shell .sidebar-dashboard-link,
+html body #root .edutrack-app-shell .sidebar-accordion .mantine-Accordion-control {
+  display:flex!important;
+  align-items:center!important;
+  width:100%!important;
+  min-height:43px!important;
+  margin:0!important;
+  padding:0 15px!important;
+  color:#f2f7ff!important;
+  border:0!important;
+  border-radius:0!important;
+  background:#102f52!important;
+  box-shadow:none!important;
+  transform:none!important;
+  text-align:left!important;
+  font-size:12px!important;
+  font-weight:750!important;
+  transition:background-color .14s ease,color .14s ease!important;
+}
+html body #root .edutrack-app-shell .sidebar-dashboard-link {
+  justify-content:flex-start!important;
+  gap:12px!important;
+  border-bottom:1px solid rgba(190,216,246,.08)!important;
+}
+html body #root .edutrack-app-shell .sidebar-dashboard-link .mantine-Text-root {
+  flex:1 1 auto!important;
+  color:inherit!important;
+  font-size:12px!important;
+  font-weight:800!important;
+}
+html body #root .edutrack-app-shell .sidebar-dashboard-link:hover,
+html body #root .edutrack-app-shell .sidebar-accordion .mantine-Accordion-control:hover {
+  color:#fff!important;
+  background:#19466f!important;
+  box-shadow:none!important;
+  transform:none!important;
+}
+html body #root .edutrack-app-shell .sidebar-dashboard-link.is-active {
+  color:#fff!important;
+  background:#0877e8!important;
+  box-shadow:inset 4px 0 #8fcaff!important;
+}
+html body #root .edutrack-app-shell .sidebar-nav-icon {
+  display:inline-flex!important;
+  flex:0 0 21px!important;
+  width:21px!important;
+  height:21px!important;
+  align-items:center!important;
+  justify-content:center!important;
+  color:#9fcfff!important;
+}
+html body #root .edutrack-app-shell .sidebar-dashboard-link .sidebar-nav-icon {color:#fff!important}
+
+/* Remove Mantine's separated/boxed accordion defaults and horizontal gutters. */
+html body #root .edutrack-app-shell .sidebar-accordion {
+  display:flex!important;
+  flex-direction:column!important;
+  width:100%!important;
+  gap:4px!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+html body #root .edutrack-app-shell .sidebar-accordion .mantine-Accordion-item,
+html body #root .edutrack-app-shell .sidebar-accordion .sidebar-accordion-item {
+  display:block!important;
+  width:100%!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+html body #root .edutrack-app-shell .sidebar-accordion .mantine-Accordion-control {
+  justify-content:flex-start!important;
+  gap:12px!important;
+  min-height:44px!important;
+  color:#f1f6ff!important;
+  background:#123657!important;
+  border-top:1px solid rgba(193,219,247,.08)!important;
+}
+html body #root .edutrack-app-shell .sidebar-accordion .mantine-Accordion-control .mantine-Accordion-label {
+  min-width:0!important;
+  padding:0!important;
+  color:#f1f6ff!important;
+  font-size:12px!important;
+  font-weight:800!important;
+  letter-spacing:.005em!important;
+}
+html body #root .edutrack-app-shell .sidebar-accordion .mantine-Accordion-control .sidebar-group-heading {
+  display:flex!important;
+  align-items:center!important;
+  gap:12px!important;
+  width:100%!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:0!important;
+}
+html body #root .edutrack-app-shell .sidebar-accordion .mantine-Accordion-control .sidebar-group-heading .mantine-Text-root {
+  overflow:hidden!important;
+  color:#f1f6ff!important;
+  font-size:12px!important;
+  font-weight:800!important;
+  text-overflow:ellipsis!important;
+  white-space:nowrap!important;
+}
+html body #root .edutrack-app-shell .sidebar-accordion .mantine-Accordion-control .sidebar-nav-icon {
+  color:#8fc7ff!important;
+}
+html body #root .edutrack-app-shell .sidebar-accordion .mantine-Accordion-chevron {
+  color:#b8d6f5!important;
+  opacity:1!important;
+}
+html body #root .edutrack-app-shell .sidebar-accordion .mantine-Accordion-control[data-active],
+html body #root .edutrack-app-shell .sidebar-accordion .mantine-Accordion-item[data-active] > .mantine-Accordion-control {
+  color:#fff!important;
+  background:#164b77!important;
+  box-shadow:inset 4px 0 #5eb1ff!important;
+}
+html body #root .edutrack-app-shell .sidebar-accordion .mantine-Accordion-control[data-active] .mantine-Accordion-label,
+html body #root .edutrack-app-shell .sidebar-accordion .mantine-Accordion-control[data-active] .sidebar-group-heading .mantine-Text-root {
+  color:#fff!important;
+}
+
+/* Child menu rows align to the same sidebar edge: no list indentation or row margins. */
+html body #root .edutrack-app-shell .sidebar-accordion .mantine-Accordion-panel,
+html body #root .edutrack-app-shell .sidebar-accordion .mantine-Accordion-content {
+  width:100%!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  background:#091f3a!important;
+}
+html body #root .edutrack-app-shell .sidebar-group-links {
+  display:flex!important;
+  flex-direction:column!important;
+  width:100%!important;
+  gap:0!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:#091f3a!important;
+  box-shadow:none!important;
+}
+html body #root .edutrack-app-shell .sidebar-group-links .sidebar-menu-link {
+  display:flex!important;
+  align-items:center!important;
+  gap:12px!important;
+  width:100%!important;
+  min-width:0!important;
+  min-height:39px!important;
+  margin:0!important;
+  padding:0 15px!important;
+  color:#c6d8ed!important;
+  border:0!important;
+  border-bottom:1px solid rgba(178,207,239,.055)!important;
+  border-left:3px solid transparent!important;
+  border-radius:0!important;
+  background:#0a2442!important;
+  box-shadow:none!important;
+  transform:none!important;
+  text-align:left!important;
+  font-size:11.5px!important;
+  font-weight:600!important;
+}
+html body #root .edutrack-app-shell .sidebar-group-links .sidebar-menu-link .mantine-Text-root {
+  flex:1 1 auto!important;
+  min-width:0!important;
+  color:inherit!important;
+  font-size:11.5px!important;
+  font-weight:650!important;
+}
+html body #root .edutrack-app-shell .sidebar-group-links .sidebar-menu-link .sidebar-nav-icon {
+  color:#8caed1!important;
+}
+html body #root .edutrack-app-shell .sidebar-group-links .sidebar-menu-link:hover {
+  color:#fff!important;
+  background:#153c62!important;
+  border-left-color:#5babea!important;
+}
+html body #root .edutrack-app-shell .sidebar-group-links .sidebar-menu-link:hover .sidebar-nav-icon {color:#c0e1ff!important}
+html body #root .edutrack-app-shell .sidebar-group-links .sidebar-menu-link.is-active {
+  color:#fff!important;
+  background:#096bce!important;
+  border-left-color:#a9d7ff!important;
+  box-shadow:none!important;
+  font-weight:800!important;
+}
+html body #root .edutrack-app-shell .sidebar-group-links .sidebar-menu-link.is-active .mantine-Text-root,
+html body #root .edutrack-app-shell .sidebar-group-links .sidebar-menu-link.is-active .sidebar-nav-icon {
+  color:#fff!important;
+}
+
+/* The profile dock stays aligned to the same full-width rail, without an inset card. */
+html body #root .edutrack-app-shell .sidebar-profile {
+  flex:0 0 auto!important;
+  width:100%!important;
+  margin:0!important;
+  padding:11px 14px!important;
+  color:#eff6ff!important;
+  border:0!important;
+  border-top:1px solid #214364!important;
+  border-radius:0!important;
+  background:#081f3b!important;
+  box-shadow:none!important;
+}
+html body #root .edutrack-app-shell .sidebar-profile .mantine-Text-root {color:#f0f6ff!important}
+html body #root .edutrack-app-shell .sidebar-profile .mantine-Badge-root {
+  color:#b6d7f8!important;
+  background:#163b61!important;
+  border:0!important;
+}
+
+/* Collapsed rail keeps the same edge-to-edge dark background and centered controls. */
+html body #root .edutrack-app-shell.is-sidebar-collapsed .sidebar-navigation {padding:8px 0!important}
+html body #root .edutrack-app-shell.is-sidebar-collapsed .sidebar-collapsed-groups {gap:5px!important;padding:0!important}
+html body #root .edutrack-app-shell .sidebar-collapsed-icon {
+  width:100%!important;
+  height:43px!important;
+  margin:0!important;
+  color:#b8d5f3!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+html body #root .edutrack-app-shell .sidebar-collapsed-icon:hover {color:#fff!important;background:#19466f!important}
+html body #root .edutrack-app-shell .sidebar-collapsed-icon.is-active {color:#fff!important;background:#0877e8!important}
