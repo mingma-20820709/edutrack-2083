@@ -160,7 +160,11 @@ export function AppLayout() {
       <AppShell.Header>
         <Group h="100%" px={0} justify="space-between" className="edutrack-topbar">
           <Group gap="sm" wrap="nowrap" className="topbar-leading">
-            <Tooltip label={isNarrowSidebar ? 'Expand sidebar' : 'Collapse sidebar'} position="bottom" disabled={isMobile}>
+            <Tooltip
+              label={isNarrowSidebar ? 'Expand sidebar' : 'Collapse sidebar'}
+              position="bottom"
+              disabled={isMobile}
+            >
               <ActionIcon
                 className="edutrack-sidebar-toggle topbar-sidebar-toggle"
                 variant="subtle"
@@ -171,7 +175,7 @@ export function AppLayout() {
               >
                 <IconMenu2 size={21} />
               </ActionIcon>
-          
+            </Tooltip>
             <Burger
               className="edutrack-mobile-toggle topbar-mobile-menu"
               opened={opened}
@@ -180,18 +184,31 @@ export function AppLayout() {
               size="sm"
               color="white"
               aria-label={opened ? 'Close navigation' : 'Open navigation'}
-  
-            <Popover opened={searchOpen} onChange={setSearchOpen} position="bottom-start" width="target" shadow="xl" radius="md" withinPortal>
+            />
+            <Popover
+              opened={searchOpen}
+              onChange={setSearchOpen}
+              position="bottom-start"
+              width="target"
+              shadow="xl"
+              radius="md"
+              withinPortal
+            >
               <Popover.Target>
                 <Box className="topbar-search-wrap">
                   <TextInput
                     className="edutrack-global-search"
                     value={searchQuery}
-                    onChange={(event) => { setSearchQuery(event.currentTarget.value); setSearchOpen(true); }}
+                    onChange={(event) => {
+                      setSearchQuery(event.currentTarget.value);
+                      setSearchOpen(true);
+                    }}
                     onFocus={() => setSearchOpen(true)}
                     onKeyDown={(event) => {
                       if (event.key === 'Escape') setSearchOpen(false);
-                      if (event.key === 'Enter' && searchableItems[0]) openNavigationItem(searchableItems[0].path);
+                      if (event.key === 'Enter' && searchableItems[0]) {
+                        openNavigationItem(searchableItems[0].path);
+                      }
                     }}
                     placeholder="Search pages and modules..."
                     leftSection={<IconSearch size={18} stroke={2.1} />}
@@ -202,9 +219,15 @@ export function AppLayout() {
                 </Box>
               </Popover.Target>
               <Popover.Dropdown className="topbar-search-dropdown">
-                <Text size="xs" fw={750} c="dimmed" px="sm" pb={6}>QUICK NAVIGATION</Text>
+                <Text size="xs" fw={750} c="dimmed" px="sm" pb={6}>
+                  QUICK NAVIGATION
+                </Text>
                 {searchableItems.length ? searchableItems.map((item) => (
-                  <UnstyledButton key={item.path} className="topbar-search-result" onClick={() => openNavigationItem(item.path)}>
+                  <UnstyledButton
+                    key={item.path}
+                    className="topbar-search-result"
+                    onClick={() => openNavigationItem(item.path)}
+                  >
                     <item.icon size={17} stroke={1.8} />
                     <Box style={{ minWidth: 0, flex: 1 }}>
                       <Text size="sm" fw={650}>{item.label}</Text>
@@ -212,15 +235,32 @@ export function AppLayout() {
                     </Box>
                     <IconChevronRight size={15} />
                   </UnstyledButton>
-                )) : <Text size="sm" c="dimmed" px="sm" py="md">No matching pages found.</Text>}
-                <Text size="xs" c="dimmed" px="sm" pt={7}>Search currently finds accessible pages, not student records.</Text>
+                )) : (
+                  <Text size="sm" c="dimmed" px="sm" py="md">
+                    No matching pages found.
+                  </Text>
+                )}
+                <Text size="xs" c="dimmed" px="sm" pt={7}>
+                  Search currently finds accessible pages, not student records.
+                </Text>
               </Popover.Dropdown>
-          
+            </Popover>
           </Group>
           <Group gap="sm" wrap="nowrap" className="topbar-actions">
-            <Popover opened={notificationsOpen} onChange={setNotificationsOpen} position="bottom-end" width={310} shadow="xl" radius="md" withinPortal>
+            <Popover
+              opened={notificationsOpen}
+              onChange={setNotificationsOpen}
+              position="bottom-end"
+              width={310}
+              shadow="xl"
+              radius="md"
+              withinPortal
+            >
               <Popover.Target>
-                <UnstyledButton className="icon-button edutrack-notification topbar-icon-button" aria-label="Open notifications">
+                <UnstyledButton
+                  className="icon-button edutrack-notification topbar-icon-button"
+                  aria-label="Open notifications"
+                >
                   <IconBell size={21} />
                 </UnstyledButton>
               </Popover.Target>
@@ -232,21 +272,39 @@ export function AppLayout() {
                 <Box className="topbar-notification-empty">
                   <IconBell size={24} stroke={1.6} />
                   <Text size="sm" fw={650}>Notification feed not connected</Text>
-                  <Text size="xs" c="dimmed" ta="center">This button is ready for the live notification service. No sample alerts are being shown.</Text>
+                  <Text size="xs" c="dimmed" ta="center">
+                    This button is ready for the live notification service. No sample alerts are being shown.
+                  </Text>
                 </Box>
               </Popover.Dropdown>
             </Popover>
-            <ActionIcon className="topbar-icon-button topbar-display-settings" variant="subtle" color="white" aria-label={themeMode === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'} title={themeMode === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'} onClick={() => setThemeMode((mode) => mode === 'dark' ? 'light' : 'dark')}>
+            <ActionIcon
+              className="topbar-icon-button topbar-display-settings"
+              variant="subtle"
+              color="white"
+              aria-label={themeMode === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+              title={themeMode === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+              onClick={() => setThemeMode((mode) => mode === 'dark' ? 'light' : 'dark')}
+            >
               {themeMode === 'dark' ? <IconSun size={19} /> : <IconMoon size={19} />}
             </ActionIcon>
             <Menu position="bottom-end" shadow="lg" width={230} withinPortal>
               <Menu.Target>
-                <UnstyledButton className="header-profile-trigger topbar-profile" aria-label="Open profile and account menu">
+                <UnstyledButton
+                  className="header-profile-trigger topbar-profile"
+                  aria-label="Open profile and account menu"
+                >
                   <Group gap={8} wrap="nowrap">
-                    <Avatar radius="xl" color="blue" src={user?.profileImage}>{(user?.username || user?.email || 'U').slice(0, 2).toUpperCase()}</Avatar>
+                    <Avatar radius="xl" color="blue" src={user?.profileImage}>
+                      {(user?.username || user?.email || 'U').slice(0, 2).toUpperCase()}
+                    </Avatar>
                     <Box visibleFrom="sm" style={{ textAlign: 'left', minWidth: 0 }}>
-                      <Text size="sm" fw={700} truncate>{user?.username || user?.email || 'My account'}</Text>
-                      <Text size="xs" c="dimmed" tt="capitalize">{user?.role?.replaceAll('_', ' ')}</Text>
+                      <Text size="sm" fw={700} truncate>
+                        {user?.username || user?.email || 'My account'}
+                      </Text>
+                      <Text size="xs" c="dimmed" tt="capitalize">
+                        {user?.role?.replaceAll('_', ' ')}
+                      </Text>
                     </Box>
                     <IconChevronDown size={16} />
                   </Group>
@@ -258,19 +316,39 @@ export function AppLayout() {
                     {(user?.username || user?.email || 'U').slice(0, 2).toUpperCase()}
                   </Avatar>
                   <Box style={{ minWidth: 0, flex: 1 }}>
-                    <Text size="sm" fw={750} truncate>{user?.username || 'My account'}</Text>
-                    <Text size="xs" c="dimmed" truncate>{user?.email || 'Signed-in account'}</Text>
-                    <Badge mt={5} size="xs" variant="light" tt="capitalize">{user?.role?.replaceAll('_', ' ')}</Badge>
+                    <Text size="sm" fw={750} truncate>
+                      {user?.username || 'My account'}
+                    </Text>
+                    <Text size="xs" c="dimmed" truncate>
+                      {user?.email || 'Signed-in account'}
+                    </Text>
+                    <Badge mt={5} size="xs" variant="light" tt="capitalize">
+                      {user?.role?.replaceAll('_', ' ')}
+                    </Badge>
                   </Box>
                 </Box>
                 <Menu.Divider />
                 <Menu.Label>ACCOUNT</Menu.Label>
-                <Menu.Item leftSection={<IconUserCircle size={16} />} onClick={() => navigate('/my-profile')}>My profile</Menu.Item>
-                {(user?.role === 'student' || user?.role === 'parent') && <Menu.Item leftSection={<IconSchool size={16} />} onClick={() => navigate('/portal')}>My portal</Menu.Item>}
-                <Menu.Item leftSection={<IconSettings size={16} />} onClick={() => navigate('/change-password')}>Account settings</Menu.Item>
-                {user?.role === 'admin' && <Menu.Item leftSection={<IconUserCircle size={16} />} onClick={() => navigate('/users')}>User management</Menu.Item>}
+                <Menu.Item leftSection={<IconUserCircle size={16} />} onClick={() => navigate('/my-profile')}>
+                  My profile
+                </Menu.Item>
+                {(user?.role === 'student' || user?.role === 'parent') && (
+                  <Menu.Item leftSection={<IconSchool size={16} />} onClick={() => navigate('/portal')}>
+                    My portal
+                  </Menu.Item>
+                )}
+                <Menu.Item leftSection={<IconSettings size={16} />} onClick={() => navigate('/change-password')}>
+                  Account settings
+                </Menu.Item>
+                {user?.role === 'admin' && (
+                  <Menu.Item leftSection={<IconUserCircle size={16} />} onClick={() => navigate('/users')}>
+                    User management
+                  </Menu.Item>
+                )}
                 <Menu.Divider />
-                <Menu.Item color="red" leftSection={<IconLogout size={16} />} onClick={handleLogout}>Sign out</Menu.Item>
+                <Menu.Item color="red" leftSection={<IconLogout size={16} />} onClick={handleLogout}>
+                  Sign out
+                </Menu.Item>
               </Menu.Dropdown>
             </Menu>
           </Group>
