@@ -2263,3 +2263,15 @@ html body #root .platform-shell .app-copyright-bar .mantine-Text-root {
   html body #root .platform-shell .platform-main-scroll {padding:0 12px!important}
   html body #root .platform-shell .app-copyright-bar {margin:10px -12px 0!important;padding:8px 12px!important;flex-wrap:wrap!important}
 }
+
+
+/* Mobile toolbar/search and off-canvas navigation visibility corrections. */
+@media(max-width:48em) {
+  html body #root .edutrack-app-shell > .mantine-AppShell-header .topbar-search-wrap,
+  html body #root .edutrack-app-shell > .mantine-AppShell-header .edutrack-global-search {
+    display:block!important;visibility:visible!important;
+  }
+  html body #root .edutrack-app-shell > .mantine-AppShell-navbar {
+    left:var(--app-shell-navbar-offset,0px)!important;
+  }
+}
