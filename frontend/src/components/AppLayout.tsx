@@ -152,8 +152,8 @@ export function AppLayout() {
   return (
     <AppShell
       className={`edutrack-app-shell${isNarrowSidebar ? " is-sidebar-collapsed" : ""}`}
-      header={{ height: 72 }}
-      navbar={{ width: isNarrowSidebar ? 82 : 260, breakpoint: 'sm', collapsed: { mobile: !opened } }}
+      header={{ height: 78 }}
+      navbar={{ width: isNarrowSidebar ? 84 : 256, breakpoint: 'sm', collapsed: { mobile: !opened } }}
       padding="lg"
     >
       <AppShell.Header>
@@ -268,7 +268,7 @@ export function AppLayout() {
         </Group>
       </AppShell.Header>
 
-      <AppShell.Navbar p={isNarrowSidebar ? 'xs' : 'md'} className={`sidebar-shell${isNarrowSidebar ? ' sidebar-collapsed' : ''}`}>
+      <AppShell.Navbar p={0} className={`sidebar-shell${isNarrowSidebar ? ' sidebar-collapsed' : ''}`}>
         <Box className="sidebar-brand">
           <Group gap="sm" wrap="nowrap" className="sidebar-brand-main">
             <div className="brand-mark edutrack-brand-mark"><img src="/favicon.svg" alt="EduTrack" /></div>
