@@ -4826,3 +4826,20 @@ html[data-edu-mode="dark"] body #root .edutrack-app-shell > .mantine-AppShell-he
     min-width:30px!important;
   }
 }
+
+
+/* TOPBAR FINAL: strictly solid surface, no gradient or background image. */
+html body #root .edutrack-app-shell > .mantine-AppShell-header {
+  background-color:#ffffff!important;
+  background-image:none!important;
+}
+html[data-edu-mode="dark"] body #root .edutrack-app-shell > .mantine-AppShell-header {
+  background-color:#14263c!important;
+  background-image:none!important;
+}
+@media(max-width:48em) {
+  html body #root .edutrack-app-shell > .mantine-AppShell-header {
+    background-color:#ffffff!important;
+    background-image:none!important;
+  }
+}
