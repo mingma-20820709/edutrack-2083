@@ -36,7 +36,8 @@ import {
   IconClipboardList,
   IconUsersGroup,
   IconClock,
-  IconMenu2,
+  IconLayoutSidebarLeftCollapse,
+  IconLayoutSidebarLeftExpand,
   IconChevronRight,
   IconClipboardCheck,
   IconChartLine,
@@ -178,7 +179,7 @@ export function AppLayout() {
                   }
                 }}
               >
-                <IconMenu2 size={21} />
+                {isNarrowSidebar ? <IconLayoutSidebarLeftExpand size={20} stroke={1.9} /> : <IconLayoutSidebarLeftCollapse size={20} stroke={1.9} />}
               </ActionIcon>
             </Tooltip>
             <Popover
