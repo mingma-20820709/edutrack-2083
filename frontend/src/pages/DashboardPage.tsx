@@ -100,6 +100,13 @@ export function DashboardPage() {
     {label:'Total Employees',value:employeeCount,delta:'Registered accounts',icon:IconUserCog,tone:'violet'},
     {label:'Total Revenue',value:money(revenue),delta:'Recorded fee payments',icon:IconCash,tone:'orange'},
   ];
+  const quickActions = [
+    { label: 'Open Quiz Hub', description: 'Manage quizzes and rounds', icon: IconBolt, path: '/quiz', tone: 'blue' },
+    { label: 'Add Event', description: 'Schedule a school event', icon: IconCalendarEvent, path: '/events', tone: 'green' },
+    { label: 'Students', description: 'View student records', icon: IconUsers, path: '/students', tone: 'violet' },
+    { label: 'Attendance', description: 'Open attendance register', icon: IconActivity, path: '/attendance', tone: 'orange' },
+  ];
+
   return <div className="page dashboard-page dashboard-reference-page">
     <section className="dashboard-welcome">
       <div className="dashboard-welcome-content">
@@ -108,33 +115,149 @@ export function DashboardPage() {
         <Text className="dashboard-welcome-subtitle">{greeting}, {formatNepaliDate(new Date())} (B.S.)</Text>
         <Text className="dashboard-welcome-caption">Education for a brighter future</Text>
       </div>
-      <div className="dashboard-welcome-landscape" aria-hidden="true"><div className="dashboard-sun"/><div className="dashboard-mountain mountain-back"/><div className="dashboard-mountain mountain-front"/><div className="dashboard-stupa"><span/></div></div>
+      <div className="dashboard-welcome-landscape" aria-hidden="true">
+        <div className="dashboard-sun"/>
+        <div className="dashboard-mountain mountain-back"/>
+        <div className="dashboard-mountain mountain-front"/>
+        <div className="dashboard-stupa"><span/></div>
+      </div>
     </section>
+
     <SimpleGrid cols={{base:1,xs:2,xl:4}} spacing="md" className="dashboard-metrics">
-      {cards.map((card)=><Card key={card.label} className={`dashboard-stat-card dashboard-stat-${card.tone}`} radius="lg" withBorder><Group justify="space-between" align="center" wrap="nowrap"><div style={{minWidth:0}}><Text className="dashboard-stat-label">{card.label}</Text><Title order={2} className="dashboard-stat-value">{loading?'—':typeof card.value==='number'?card.value.toLocaleString():card.value}</Title><Text className="dashboard-stat-note">{card.delta}</Text></div><ThemeIcon className="dashboard-stat-icon" size={58} radius="lg"><card.icon size={30}/></ThemeIcon></Group></Card>)}
+      {cards.map((card)=><Card key={card.label} className={`dashboard-stat-card dashboard-stat-${card.tone}`} radius="lg" withBorder>
+        <Group justify="space-between" align="center" wrap="nowrap">
+          <div style={{minWidth:0}}>
+            <Text className="dashboard-stat-label">{card.label}</Text>
+            <Title order={2} className="dashboard-stat-value">{loading?'—':typeof card.value==='number'?card.value.toLocaleString():card.value}</Title>
+            <Text className="dashboard-stat-note">{card.delta}</Text>
+          </div>
+          <ThemeIcon className="dashboard-stat-icon" size={58} radius="lg"><card.icon size={30}/></ThemeIcon>
+        </Group>
+      </Card>)}
     </SimpleGrid>
+
     <Grid gutter="md" mt="md" className="dashboard-main-grid">
-      <Grid.Col span={{base:12,lg:8}}>
-        <Card className="dashboard-panel dashboard-reference-chart" radius="lg" withBorder>
-          <Group justify="space-between" mb="sm"><Group gap="xs"><ThemeIcon color="blue" variant="light"><IconChartBar size={21}/></ThemeIcon><div><Text fw={800} size="lg">Student Overview</Text><Text c="dimmed" size="xs">Attendance and enrollment activity</Text></div></Group><SegmentedControl size="xs" value={period} onChange={setPeriod} data={[{label:'6 Months',value:'6'},{label:'This Year',value:'12'}]}/></Group>
-          <Group justify="center" gap="lg" mb="xs"><Text size="xs"><span className="dashboard-chart-key key-blue"/> Enrolled</Text><Text size="xs"><span className="dashboard-chart-key key-green"/> Present</Text><Text size="xs"><span className="dashboard-chart-key key-orange"/> Absent</Text></Group>
-          <div className="dashboard-recharts"><ResponsiveContainer width="100%" height="100%"><BarChart data={studentChart} margin={{top:10,right:10,left:0,bottom:0}}><CartesianGrid strokeDasharray="3 3" vertical={false}/><XAxis dataKey="month" tick={{fontSize:11}}/><YAxis tick={{fontSize:11}}/><ChartTooltip/><Bar dataKey="enrolled" name="Enrolled" fill="#3984ed" radius={[5,5,0,0]}/><Bar dataKey="present" name="Present" fill="#20bf8f" radius={[5,5,0,0]}/><Bar dataKey="absent" name="Absent" fill="#f59b35" radius={[5,5,0,0]}/></BarChart></ResponsiveContainer></div>
+      <Grid.Col span={{base:12,md:6,lg:4}}>
+        <Card className="dashboard-panel dashboard-reference-chart" radius="lg" withBorder h="100%">
+          <Group justify="space-between" mb="sm">
+            <Group gap="xs">
+              <ThemeIcon color="blue" variant="light"><IconChartBar size={21}/></ThemeIcon>
+              <div><Text fw={800} size="sm">Student Overview</Text><Text c="dimmed" size="xs">Enrollment and attendance activity</Text></div>
+            </Group>
+            <SegmentedControl size="xs" value={period} onChange={setPeriod} data={[{label:'6M',value:'6'},{label:'12M',value:'12'}]}/>
+          </Group>
+          <Group justify="center" gap="md" mb="xs">
+            <Text size="xs"><span className="dashboard-chart-key key-blue"/> Enrolled</Text>
+            <Text size="xs"><span className="dashboard-chart-key key-green"/> Present</Text>
+            <Text size="xs"><span className="dashboard-chart-key key-orange"/> Absent</Text>
+          </Group>
+          <div className="dashboard-recharts dashboard-primary-chart">
+            <ResponsiveContainer width="100%" height="100%">
+              <BarChart data={studentChart} margin={{top:10,right:4,left:-18,bottom:0}}>
+                <CartesianGrid strokeDasharray="3 3" vertical={false}/>
+                <XAxis dataKey="month" tick={{fontSize:10}}/>
+                <YAxis tick={{fontSize:10}}/>
+                <ChartTooltip/>
+                <Bar dataKey="enrolled" name="Enrolled" fill="#3984ed" radius={[5,5,0,0]}/>
+                <Bar dataKey="present" name="Present" fill="#20bf8f" radius={[5,5,0,0]}/>
+                <Bar dataKey="absent" name="Absent" fill="#f59b35" radius={[5,5,0,0]}/>
+              </BarChart>
+            </ResponsiveContainer>
+          </div>
         </Card>
       </Grid.Col>
-      <Grid.Col span={{base:12,lg:4}}>
+
+      <Grid.Col span={{base:12,md:6,lg:5}}>
+        <Card className="dashboard-panel dashboard-lower-panel dashboard-fee-panel" radius="lg" withBorder h="100%">
+          <Group justify="space-between" mb="sm">
+            <Group gap="xs">
+              <ThemeIcon color="violet" variant="light"><IconWallet size={20}/></ThemeIcon>
+              <div><Text fw={800} size="sm">Fee Collection</Text><Text c="dimmed" size="xs">Recorded payments over time</Text></div>
+            </Group>
+            <Badge color="violet" variant="light">6–12 months</Badge>
+          </Group>
+          <Title order={3} c="violet">{loading?'—':money(revenue)}</Title>
+          <Text size="xs" c="dimmed">Total recorded paid amount</Text>
+          <div className="dashboard-recharts dashboard-fee-chart">
+            <ResponsiveContainer width="100%" height="100%">
+              <LineChart data={feeChart} margin={{top:12,right:8,left:-18,bottom:0}}>
+                <CartesianGrid strokeDasharray="3 3" vertical={false}/>
+                <XAxis dataKey="month" tick={{fontSize:10}}/>
+                <YAxis tick={{fontSize:9}}/>
+                <ChartTooltip formatter={(v)=>money(Number(v))}/>
+                <Line type="monotone" dataKey="collected" name="Collected" stroke="#8246e8" strokeWidth={3} dot={{r:4,fill:'#8246e8'}}/>
+              </LineChart>
+            </ResponsiveContainer>
+          </div>
+        </Card>
+      </Grid.Col>
+
+      <Grid.Col span={{base:12,md:12,lg:3}}>
+        <Card className="dashboard-panel dashboard-quick-panel" radius="lg" withBorder h="100%">
+          <Group gap="xs" mb="md">
+            <ThemeIcon color="yellow" variant="light"><IconBolt size={20}/></ThemeIcon>
+            <Text fw={800} size="sm">Quick Actions</Text>
+          </Group>
+          <SimpleGrid cols={2} spacing="xs" className="dashboard-quick-grid">
+            {quickActions.map((action)=><button
+              type="button"
+              key={action.path}
+              className={`dashboard-quick-action tone-${action.tone}`}
+              onClick={()=>navigate(action.path)}
+            >
+              <span className="dashboard-quick-icon"><action.icon size={22}/></span>
+              <span className="dashboard-quick-label">{action.label}</span>
+              <span className="dashboard-quick-description">{action.description}</span>
+            </button>)}
+          </SimpleGrid>
+        </Card>
+      </Grid.Col>
+
+      <Grid.Col span={{base:12,md:6,lg:4}}>
+        <Card className="dashboard-panel dashboard-lower-panel" radius="lg" withBorder h="100%">
+          <Group justify="space-between" mb="md">
+            <Group gap="xs"><ThemeIcon color="orange" variant="light"><IconBolt size={20}/></ThemeIcon><Text fw={800} size="sm">Recent Activities</Text></Group>
+            <button className="dashboard-view-link" onClick={()=>navigate('/students')}>View All →</button>
+          </Group>
+          {loading?<Stack gap="sm"><Skeleton height={42}/><Skeleton height={42}/><Skeleton height={42}/></Stack>:activities.length
+            ?<Stack gap="md" className="dashboard-activity-list">{activities.map(activity=><div className="dashboard-activity-row" key={activity.id}>
+              <span className={`dashboard-activity-dot tone-${activity.tone}`}/>
+              <div><Text size="sm" fw={700}>{activity.title}</Text><Text size="xs" c="dimmed">{activity.detail}</Text></div>
+              <Text size="xs" c="dimmed" className="dashboard-activity-time">{formatNepaliDate(activity.at)}</Text>
+            </div>)}</Stack>
+            :<div className="dashboard-empty-state"><IconClock size={28}/><Text size="sm" fw={650}>No recent activity available</Text><Text size="xs" c="dimmed">New admissions and recorded payments appear here.</Text></div>}
+        </Card>
+      </Grid.Col>
+
+      <Grid.Col span={{base:12,md:6,lg:4}}>
         <Card className="dashboard-panel dashboard-side-panel" radius="lg" withBorder h="100%">
-          <Group justify="space-between" mb="md"><Group gap="xs"><ThemeIcon color="violet" variant="light"><IconCalendarEvent size={20}/></ThemeIcon><Text fw={800}>Upcoming Events</Text></Group><button className="dashboard-view-link" onClick={()=>navigate('/events')}>View All →</button></Group>
-          {loading?<Stack gap="sm"><Skeleton height={54}/><Skeleton height={54}/><Skeleton height={54}/></Stack>:events.length?<Stack gap="sm">{events.map(event=><div className="dashboard-event-row" key={event._id}><div className="dashboard-event-date"><Text size="xs" fw={750} ta="center">{formatNepaliDate(event.scheduledAt)}</Text></div><div className="dashboard-event-info"><Text fw={700} size="sm" lineClamp={1}>{event.name}</Text><Text c="dimmed" size="xs">{event.classRange||event.scope||'School event'} · {new Date(event.scheduledAt).toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit'})}</Text></div><Badge color={event.type==='quiz'?'blue':'teal'} variant="light">{event.type||'Event'}</Badge></div>)}</Stack>:<div className="dashboard-empty-state"><ThemeIcon size={42} radius="xl" color="violet" variant="light"><IconCalendarEvent size={22}/></ThemeIcon><Text fw={650} size="sm">No upcoming events</Text><Text c="dimmed" size="xs">Scheduled school events appear here.</Text></div>}
+          <Group justify="space-between" mb="md">
+            <Group gap="xs"><ThemeIcon color="violet" variant="light"><IconCalendarEvent size={20}/></ThemeIcon><Text fw={800} size="sm">Upcoming Events</Text></Group>
+            <button className="dashboard-view-link" onClick={()=>navigate('/events')}>View All →</button>
+          </Group>
+          {loading?<Stack gap="sm"><Skeleton height={54}/><Skeleton height={54}/><Skeleton height={54}/></Stack>:events.length
+            ?<Stack gap="sm">{events.map(event=><div className="dashboard-event-row" key={event._id}>
+              <div className="dashboard-event-date"><Text size="xs" fw={750} ta="center">{formatNepaliDate(event.scheduledAt)}</Text></div>
+              <div className="dashboard-event-info"><Text fw={700} size="sm" lineClamp={1}>{event.name}</Text><Text c="dimmed" size="xs">{event.classRange||event.scope||'School event'} · {new Date(event.scheduledAt).toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit'})}</Text></div>
+              <Badge color={event.type==='quiz'?'blue':'teal'} variant="light">{event.type||'Event'}</Badge>
+            </div>)}</Stack>
+            :<div className="dashboard-empty-state"><ThemeIcon size={42} radius="xl" color="violet" variant="light"><IconCalendarEvent size={22}/></ThemeIcon><Text fw={650} size="sm">No upcoming events</Text><Text c="dimmed" size="xs">Scheduled school events appear here.</Text></div>}
         </Card>
       </Grid.Col>
+
       <Grid.Col span={{base:12,md:6,lg:4}}>
-        <Card className="dashboard-panel dashboard-lower-panel" radius="lg" withBorder><Group justify="space-between" mb="sm"><Group gap="xs"><ThemeIcon color="blue" variant="light"><IconWallet size={20}/></ThemeIcon><Text fw={800}>Fee Collection</Text></Group><Badge color="violet" variant="light">6 Months</Badge></Group><Title order={3} c="violet">{loading?'—':money(revenue)}</Title><Text size="xs" c="dimmed">Total recorded paid amount</Text><div className="dashboard-recharts dashboard-fee-chart"><ResponsiveContainer width="100%" height="100%"><LineChart data={feeChart} margin={{top:12,right:8,left:-18,bottom:0}}><CartesianGrid strokeDasharray="3 3" vertical={false}/><XAxis dataKey="month" tick={{fontSize:10}}/><YAxis tick={{fontSize:9}}/><ChartTooltip formatter={(v)=>money(Number(v))}/><Line type="monotone" dataKey="collected" name="Collected" stroke="#8246e8" strokeWidth={3} dot={{r:4,fill:'#8246e8'}}/></LineChart></ResponsiveContainer></div></Card>
-      </Grid.Col>
-      <Grid.Col span={{base:12,md:6,lg:4}}>
-        <Card className="dashboard-panel dashboard-lower-panel" radius="lg" withBorder><Group gap="xs" mb="sm"><ThemeIcon color="teal" variant="light"><IconActivity size={20}/></ThemeIcon><Text fw={800}>Attendance Rate</Text></Group><div className="dashboard-attendance-content"><RingProgress size={150} thickness={15} roundCaps sections={[{value:attendanceRate,color:'#16bd83'},{value:100-attendanceRate,color:'#e6eaf2'}]} label={<Stack align="center" gap={0}><Title order={2}>{loading?'—':attendanceRate+'%'}</Title><Text size="xs" c="dimmed">Present</Text></Stack>}/><Stack gap="xs"><Group gap={7}><span className="dashboard-dot dashboard-green"/> <Text size="sm">Present</Text><Text fw={750} size="sm">{loading?'—':totalPresent.toLocaleString()}</Text></Group><Group gap={7}><span className="dashboard-dot dashboard-orange"/> <Text size="sm">Absent</Text><Text fw={750} size="sm">{loading?'—':totalAbsent.toLocaleString()}</Text></Group><Group gap={7}><span className="dashboard-dot dashboard-grey"/> <Text size="sm">Leave</Text><Text fw={750} size="sm">{loading?'—':totalLeave.toLocaleString()}</Text></Group></Stack></div><Text c="dimmed" size="xs" ta="center">Based on recorded attendance this month.</Text></Card>
-      </Grid.Col>
-      <Grid.Col span={{base:12,lg:4}}>
-        <Card className="dashboard-panel dashboard-lower-panel" radius="lg" withBorder><Group justify="space-between" mb="md"><Group gap="xs"><ThemeIcon color="orange" variant="light"><IconBolt size={20}/></ThemeIcon><Text fw={800}>Recent Activities</Text></Group><button className="dashboard-view-link" onClick={()=>navigate('/students')}>View All →</button></Group>{activities.length?<Stack gap="md" className="dashboard-activity-list">{activities.map(activity=><div className="dashboard-activity-row" key={activity.id}><span className={`dashboard-activity-dot tone-${activity.tone}`}/><div><Text size="sm" fw={700}>{activity.title}</Text><Text size="xs" c="dimmed">{activity.detail}</Text></div><Text size="xs" c="dimmed" className="dashboard-activity-time">{formatNepaliDate(activity.at)}</Text></div>)}</Stack>:<div className="dashboard-empty-state"><IconClock size={28}/><Text size="sm" fw={650}>No recent activity available</Text><Text size="xs" c="dimmed">New admissions and recorded payments appear here.</Text></div>}</Card>
+        <Card className="dashboard-panel dashboard-lower-panel" radius="lg" withBorder h="100%">
+          <Group gap="xs" mb="sm"><ThemeIcon color="teal" variant="light"><IconActivity size={20}/></ThemeIcon><Text fw={800} size="sm">Attendance Rate</Text></Group>
+          <div className="dashboard-attendance-content">
+            <RingProgress size={136} thickness={14} roundCaps sections={[{value:attendanceRate,color:'#16bd83'},{value:100-attendanceRate,color:'#e6eaf2'}]} label={<Stack align="center" gap={0}><Title order={2}>{loading?'—':attendanceRate+'%'}</Title><Text size="xs" c="dimmed">Present</Text></Stack>}/>
+            <Stack gap="xs">
+              <Group gap={7}><span className="dashboard-dot dashboard-green"/> <Text size="sm">Present</Text><Text fw={750} size="sm">{loading?'—':totalPresent.toLocaleString()}</Text></Group>
+              <Group gap={7}><span className="dashboard-dot dashboard-orange"/> <Text size="sm">Absent</Text><Text fw={750} size="sm">{loading?'—':totalAbsent.toLocaleString()}</Text></Group>
+              <Group gap={7}><span className="dashboard-dot dashboard-grey"/> <Text size="sm">Leave</Text><Text fw={750} size="sm">{loading?'—':totalLeave.toLocaleString()}</Text></Group>
+            </Stack>
+          </div>
+          <Text size="xs" c="dimmed" ta="center">Based on recorded attendance this month.</Text>
+        </Card>
       </Grid.Col>
     </Grid>
   </div>;
