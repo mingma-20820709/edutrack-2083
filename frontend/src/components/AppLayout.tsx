@@ -465,22 +465,61 @@ export function AppLayout() {
         </Box>
 
         <Box className={`sidebar-profile${isNarrowSidebar ? ' sidebar-profile-collapsed' : ''}`}>
-          <Group gap={isNarrowSidebar ? 0 : 'sm'} style={{ flexDirection: isNarrowSidebar ? 'column' : 'row' }}>
-            <Avatar radius="xl" color="blue" src={user?.profileImage} size={isNarrowSidebar ? 'sm' : 'md'}>
-              {(user?.username || user?.email || 'U').slice(0, 2).toUpperCase()}
-            </Avatar>
-            {!isNarrowSidebar && (
-              <Box style={{ flex: 1, minWidth: 0 }}>
-                <Text fw={700} size="sm" truncate>{user?.username || user?.email}</Text>
-                <Badge size="xs" variant="light" tt="capitalize">{user?.role?.replaceAll('_', ' ')}</Badge>
-              </Box>
-            )}
-            <Tooltip label="Log out" position="right" disabled={!isNarrowSidebar}>
-              <UnstyledButton className="icon-button" aria-label="Log out" onClick={handleLogout}>
-                <IconLogout size={18} />
+          <Menu
+            position={isNarrowSidebar ? 'right-end' : 'top-start'}
+            offset={isNarrowSidebar ? 12 : 8}
+            width={248}
+            shadow="xl"
+            radius="md"
+            withinPortal
+            trigger={isNarrowSidebar ? 'click-hover' : 'click'}
+            openDelay={120}
+            closeDelay={180}
+          >
+            <Menu.Target>
+              <UnstyledButton
+                className={`sidebar-profile-trigger${isNarrowSidebar ? ' is-collapsed' : ''}`}
+                aria-label="Open profile and account menu"
+                title={isNarrowSidebar ? (user?.username || user?.email || 'My account') : undefined}
+              >
+                <Avatar radius="xl" color="blue" src={user?.profileImage} size="md">
+                  {(user?.username || user?.email || 'U').slice(0, 2).toUpperCase()}
+                </Avatar>
+                {!isNarrowSidebar && (
+                  <>
+                    <Box className="sidebar-profile-identity">
+                      <Text fw={750} size="sm" truncate>{user?.username || user?.email || 'My account'}</Text>
+                      <Text size="xs" tt="capitalize" truncate>{user?.role?.replaceAll('_', ' ')}</Text>
+                    </Box>
+                    <IconChevronDown size={16} className="sidebar-profile-chevron" />
+                  </>
+                )}
               </UnstyledButton>
-            </Tooltip>
-          </Group>
+            </Menu.Target>
+            <Menu.Dropdown className="sidebar-account-dropdown">
+              <Box className="sidebar-account-summary">
+                <Avatar radius="xl" color="blue" size="lg" src={user?.profileImage}>
+                  {(user?.username || user?.email || 'U').slice(0, 2).toUpperCase()}
+                </Avatar>
+                <Box style={{ minWidth: 0, flex: 1 }}>
+                  <Text size="sm" fw={750} truncate>{user?.username || 'My account'}</Text>
+                  <Text size="xs" c="dimmed" truncate>{user?.email || 'Signed-in account'}</Text>
+                  <Badge mt={5} size="xs" variant="light" tt="capitalize">{user?.role?.replaceAll('_', ' ')}</Badge>
+                </Box>
+              </Box>
+              <Menu.Divider />
+              <Menu.Item leftSection={<IconUserCircle size={16} />} onClick={() => navigate('/my-profile')}>My profile</Menu.Item>
+              {(user?.role === 'student' || user?.role === 'parent') && (
+                <Menu.Item leftSection={<IconSchool size={16} />} onClick={() => navigate('/portal')}>My portal</Menu.Item>
+              )}
+              <Menu.Item leftSection={<IconSettings size={16} />} onClick={() => navigate('/change-password')}>Account settings</Menu.Item>
+              {user?.role === 'admin' && (
+                <Menu.Item leftSection={<IconUserCog size={16} />} onClick={() => navigate('/users')}>User management</Menu.Item>
+              )}
+              <Menu.Divider />
+              <Menu.Item color="red" leftSection={<IconLogout size={16} />} onClick={handleLogout}>Sign out</Menu.Item>
+            </Menu.Dropdown>
+          </Menu>
         </Box>
       </AppShell.Navbar>
 
