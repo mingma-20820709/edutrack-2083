@@ -170,21 +170,17 @@ export function AppLayout() {
                 variant="subtle"
                 color="white"
                 aria-label={isNarrowSidebar ? 'Expand sidebar' : 'Collapse sidebar'}
-                onClick={() => setSidebarCollapsed((collapsed) => !collapsed)}
-                visibleFrom="sm"
+                onClick={() => {
+                  if (isMobile) {
+                    toggle();
+                  } else {
+                    setSidebarCollapsed((collapsed) => !collapsed);
+                  }
+                }}
               >
                 <IconMenu2 size={21} />
               </ActionIcon>
             </Tooltip>
-            <Burger
-              className="edutrack-mobile-toggle topbar-mobile-menu"
-              opened={opened}
-              onClick={toggle}
-              hiddenFrom="sm"
-              size="sm"
-              color="white"
-              aria-label={opened ? 'Close navigation' : 'Open navigation'}
-            />
             <Popover
               opened={searchOpen}
               onChange={setSearchOpen}
