@@ -153,12 +153,12 @@ export function AppLayout() {
     <AppShell
       layout="alt"
       className={`edutrack-app-shell${isNarrowSidebar ? " is-sidebar-collapsed" : ""}`}
-      header={{ height: 78 }}
+      header={{ height: 76 }}
       navbar={{ width: isNarrowSidebar ? 84 : 256, breakpoint: 'sm', collapsed: { mobile: !opened } }}
-      padding="lg"
+      padding={0}
     >
       <AppShell.Header>
-        <Group h="100%" px="lg" justify="space-between" className="edutrack-topbar">
+        <Group h="100%" px={0} justify="space-between" className="edutrack-topbar">
           <Group gap="sm" wrap="nowrap" className="topbar-leading">
             <Tooltip label={isNarrowSidebar ? 'Expand sidebar' : 'Collapse sidebar'} position="bottom" disabled={isMobile}>
               <ActionIcon
@@ -169,44 +169,52 @@ export function AppLayout() {
                 onClick={() => setSidebarCollapsed((collapsed) => !collapsed)}
                 visibleFrom="sm"
               >
-                <IconMenu2 size={21} />
+                <IconMenu2 size={21} stroke={2.1} />
               </ActionIcon>
             </Tooltip>
-            <Burger className="edutrack-mobile-toggle topbar-mobile-menu" opened={opened} onClick={toggle} hiddenFrom="sm" size="sm" color="white" />
+            <Burger
+              className="edutrack-mobile-toggle topbar-mobile-menu"
+              opened={opened}
+              onClick={toggle}
+              hiddenFrom="sm"
+              size="sm"
+              color="white"
+              aria-label={opened ? 'Close navigation' : 'Open navigation'}
+            />
             <Popover opened={searchOpen} onChange={setSearchOpen} position="bottom-start" width="target" shadow="xl" radius="md" withinPortal>
-            <Popover.Target>
-              <Box className="topbar-search-wrap">
-                <TextInput
-                  className="edutrack-global-search"
-                  value={searchQuery}
-                  onChange={(event) => { setSearchQuery(event.currentTarget.value); setSearchOpen(true); }}
-                  onFocus={() => setSearchOpen(true)}
-                  onKeyDown={(event) => {
-                    if (event.key === 'Escape') setSearchOpen(false);
-                    if (event.key === 'Enter' && searchableItems[0]) openNavigationItem(searchableItems[0].path);
-                  }}
-                  placeholder="Search pages and modules..."
-                  leftSection={<IconSearch size={18}/>}
-                  aria-label="Search pages and modules"
-                  autoComplete="off"
-                />
-                <Text className="topbar-search-shortcut" size="xs">Enter ↵</Text>
-              </Box>
-            </Popover.Target>
-            <Popover.Dropdown className="topbar-search-dropdown">
-              <Text size="xs" fw={750} c="dimmed" px="sm" pb={6}>QUICK NAVIGATION</Text>
-              {searchableItems.length ? searchableItems.map((item) => (
-                <UnstyledButton key={item.path} className="topbar-search-result" onClick={() => openNavigationItem(item.path)}>
-                  <item.icon size={17} stroke={1.8} />
-                  <Box style={{ minWidth: 0, flex: 1 }}>
-                    <Text size="sm" fw={650}>{item.label}</Text>
-                    <Text size="xs" c="dimmed">{item.group}</Text>
-                  </Box>
-                  <IconChevronRight size={15} />
-                </UnstyledButton>
-              )) : <Text size="sm" c="dimmed" px="sm" py="md">No matching pages found.</Text>}
-              <Text size="xs" c="dimmed" px="sm" pt={7}>Search currently finds accessible pages, not student records.</Text>
-            </Popover.Dropdown>
+              <Popover.Target>
+                <Box className="topbar-search-wrap">
+                  <TextInput
+                    className="edutrack-global-search"
+                    value={searchQuery}
+                    onChange={(event) => { setSearchQuery(event.currentTarget.value); setSearchOpen(true); }}
+                    onFocus={() => setSearchOpen(true)}
+                    onKeyDown={(event) => {
+                      if (event.key === 'Escape') setSearchOpen(false);
+                      if (event.key === 'Enter' && searchableItems[0]) openNavigationItem(searchableItems[0].path);
+                    }}
+                    placeholder="Search pages and modules..."
+                    leftSection={<IconSearch size={18} stroke={2.1} />}
+                    aria-label="Search pages and modules"
+                    autoComplete="off"
+                  />
+                  <Text className="topbar-search-shortcut" size="xs">Enter ↵</Text>
+                </Box>
+              </Popover.Target>
+              <Popover.Dropdown className="topbar-search-dropdown">
+                <Text size="xs" fw={750} c="dimmed" px="sm" pb={6}>QUICK NAVIGATION</Text>
+                {searchableItems.length ? searchableItems.map((item) => (
+                  <UnstyledButton key={item.path} className="topbar-search-result" onClick={() => openNavigationItem(item.path)}>
+                    <item.icon size={17} stroke={1.8} />
+                    <Box style={{ minWidth: 0, flex: 1 }}>
+                      <Text size="sm" fw={650}>{item.label}</Text>
+                      <Text size="xs" c="dimmed">{item.group}</Text>
+                    </Box>
+                    <IconChevronRight size={15} />
+                  </UnstyledButton>
+                )) : <Text size="sm" c="dimmed" px="sm" py="md">No matching pages found.</Text>}
+                <Text size="xs" c="dimmed" px="sm" pt={7}>Search currently finds accessible pages, not student records.</Text>
+              </Popover.Dropdown>
             </Popover>
           </Group>
           <Group gap="sm" wrap="nowrap" className="topbar-actions">
