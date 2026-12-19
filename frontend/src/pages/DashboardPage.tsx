@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Badge, Card, Grid, Group, RingProgress, SimpleGrid, Stack, Text, ThemeIcon, Title, Skeleton, SegmentedControl } from '@mantine/core';
 import { IconSchool, IconUsers, IconUserCog, IconActivity, IconCalendarStats, IconChartBar, IconWallet, IconBolt, IconCalendarEvent, IconCash, IconClock } from '@tabler/icons-react';
 import { useNavigate } from 'react-router-dom';
-import { Bar, BarChart, CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip as ChartTooltip, XAxis, YAxis } from 'recharts';
+import { CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip as ChartTooltip, XAxis, YAxis } from 'recharts';
 import api from '../lib/api';
 import type { PaginatedResponse, Student, User } from '../types';
 import { useAuth } from '../lib/useAuth';
@@ -24,7 +24,6 @@ export function DashboardPage() {
   const [studentCount, setStudentCount] = useState(0);
   const [activeStudents, setActiveStudents] = useState(0);
   const [teacherCount, setTeacherCount] = useState(0);
-  const [employeeCount, setEmployeeCount] = useState(0);
   const [revenue, setRevenue] = useState(0);
   const [fees, setFees] = useState<FeeCharge[]>([]);
   const [attendance, setAttendance] = useState<AttendanceDay[]>([]);
@@ -44,18 +43,16 @@ export function DashboardPage() {
       api.get<PaginatedResponse<Student>>('/students', { params: { page: 1, limit: 1 } }),
       api.get<PaginatedResponse<Student>>('/students', { params: { page: 1, limit: 1, status: 'active' } }),
       api.get<PaginatedResponse<User>>('/users', { params: { page: 1, limit: 1, role: 'teacher' } }).catch(() => null),
-      Promise.all(['admin','academic_coordinator','academic_head','principal','exam_coordinator','manager','level_coordinator','teacher','eca_coordinator','quiz_club_coach','quiz_coordinator','quiz_organizer','house_coordinator','dance_coach','sports_coach'].map(role => api.get<PaginatedResponse<User>>('/users', {params:{page:1,limit:1,role}}).then(response=>response.data.pagination.total).catch(()=>0))),
       api.get<FeeCharge[]>('/fees').catch(() => ({data: [] as FeeCharge[]})),
       api.get<DashboardEvent[]>('/events').catch(() => ({data: [] as DashboardEvent[]})),
       api.get<AttendanceClass[]>('/daily-records/classes').catch(() => ({data: [] as AttendanceClass[]})),
       api.get<PaginatedResponse<Student>>('/students', {params:{page:1,limit:100,sortBy:'createdAt',sortOrder:'desc'}}).catch(()=>null),
     ] as const;
-    Promise.all(requests).then(async ([students, active, teachers, users, feeResponse, eventResponse, classResponse, recentStudents]) => {
+    Promise.all(requests).then(async ([students, active, teachers, feeResponse, eventResponse, classResponse, recentStudents]) => {
       if (!mounted) return;
       setStudentCount(students.data.pagination.total);
       setActiveStudents(active.data.pagination.total);
       setTeacherCount(teachers?.data.pagination.total ?? 0);
-      setEmployeeCount(users.reduce((sum,count)=>sum+count,0));
       setFees(feeResponse.data);
       setStudentHistory(recentStudents?.data.data ?? []);
       setRevenue(feeResponse.data.reduce((sum, fee) => sum + (Number(fee.paidAmount)||0), 0));
@@ -89,22 +86,23 @@ export function DashboardPage() {
   const totalAbsent = attendance.reduce((sum,row)=>sum+row.absent,0);
   const totalLeave = attendance.reduce((sum,row)=>sum+(row.leave||0),0);
   const attendanceRate = totalPresent+totalAbsent ? Math.round(totalPresent/(totalPresent+totalAbsent)*100) : 0;
+  const quizEventCount = events.filter((event) => (event.type || '').toLowerCase().includes('quiz')).length;
   const greeting = useMemo(()=>{const hour=new Date().getHours();return hour<12?'Good Morning':hour<17?'Good Afternoon':'Good Evening';},[]);
   const twelveMonths = useMemo(()=>Array.from({length:12},(_,i)=>{const d=new Date();d.setDate(1);d.setMonth(d.getMonth()-11+i);return d;}),[]);
   const visibleMonths = twelveMonths.slice(-Number(period));
   const feeChart = visibleMonths.map((date)=>({month:monthLabel(date),collected:fees.filter(f=>monthKey(new Date(f.updatedAt||f.createdAt||0))===monthKey(date)).reduce((s,f)=>s+(Number(f.paidAmount)||0),0)}));
   const studentChart = visibleMonths.map((date)=>({month:monthLabel(date),enrolled:studentHistory.filter(student=>{const admitted=student.admissionDate || (student as Student & {createdAt?:string}).createdAt;return admitted && monthKey(new Date(admitted))===monthKey(date);}).length, present:attendance.filter(a=>a.dateKey.startsWith(monthKey(date))).reduce((s,a)=>s+a.present+(a.late||0),0), absent:attendance.filter(a=>a.dateKey.startsWith(monthKey(date))).reduce((s,a)=>s+a.absent,0)}));
   const cards = [
-    {label:'Total Students',value:studentCount,delta:'Currently enrolled',icon:IconUsers,tone:'blue'},
+    {label:'Total Students',value:studentCount,delta:`${activeRate}% active enrollment`,icon:IconUsers,tone:'blue'},
     {label:'Total Teachers',value:teacherCount,delta:'Teacher accounts',icon:IconSchool,tone:'green'},
-    {label:'Total Employees',value:employeeCount,delta:'Registered accounts',icon:IconUserCog,tone:'violet'},
-    {label:'Total Revenue',value:money(revenue),delta:'Recorded fee payments',icon:IconCash,tone:'orange'},
+    {label:'Attendance This Month',value:totalPresent,delta:'Present and late entries',icon:IconCalendarStats,tone:'violet'},
+    {label:'Upcoming Quiz Events',value:quizEventCount,delta:'Scheduled quiz activities',icon:IconCalendarEvent,tone:'orange'},
   ];
   const quickActions = [
-    { label: 'Open Quiz Hub', description: 'Manage quizzes and rounds', icon: IconBolt, path: '/quiz', tone: 'blue' },
-    { label: 'Add Event', description: 'Schedule a school event', icon: IconCalendarEvent, path: '/events', tone: 'green' },
-    { label: 'Students', description: 'View student records', icon: IconUsers, path: '/students', tone: 'violet' },
-    { label: 'Attendance', description: 'Open attendance register', icon: IconActivity, path: '/attendance', tone: 'orange' },
+    { label: 'Create Quiz', description: 'Open quiz and event hub', icon: IconBolt, path: '/quiz', tone: 'blue' },
+    { label: 'Manage Students', description: 'Open student records', icon: IconUsers, path: '/students', tone: 'green' },
+    { label: 'View Timetable', description: 'Open your school timetable', icon: IconCalendarStats, path: user?.role === 'teacher' ? '/my-timetable' : '/master-timetable', tone: 'violet' },
+    { label: 'Attendance', description: 'View daily and monthly records', icon: IconActivity, path: '/attendance', tone: 'orange' },
   ];
 
   return <div className="page dashboard-page dashboard-reference-page">
@@ -137,55 +135,28 @@ export function DashboardPage() {
     </SimpleGrid>
 
     <Grid gutter="md" mt="md" className="dashboard-main-grid">
-      <Grid.Col span={{base:12,md:6,lg:4}}>
+      <Grid.Col span={{base:12,md:6,lg:6}}>
         <Card className="dashboard-panel dashboard-reference-chart" radius="lg" withBorder h="100%">
           <Group justify="space-between" mb="sm">
             <Group gap="xs">
               <ThemeIcon color="blue" variant="light"><IconChartBar size={21}/></ThemeIcon>
-              <div><Text fw={800} size="sm">Student Overview</Text><Text c="dimmed" size="xs">Enrollment and attendance activity</Text></div>
+              <div><Text fw={800} size="sm">Academic Overview</Text><Text c="dimmed" size="xs">Monthly attendance and class performance</Text></div>
             </Group>
             <SegmentedControl size="xs" value={period} onChange={setPeriod} data={[{label:'6M',value:'6'},{label:'12M',value:'12'}]}/>
           </Group>
           <Group justify="center" gap="md" mb="xs">
-            <Text size="xs"><span className="dashboard-chart-key key-blue"/> Enrolled</Text>
-            <Text size="xs"><span className="dashboard-chart-key key-green"/> Present</Text>
-            <Text size="xs"><span className="dashboard-chart-key key-orange"/> Absent</Text>
+            <Text size="xs"><span className="dashboard-chart-key key-blue"/> Present</Text>
+            <Text size="xs"><span className="dashboard-chart-key key-green"/> Absent</Text>
           </Group>
           <div className="dashboard-recharts dashboard-primary-chart">
             <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={studentChart} margin={{top:10,right:4,left:-18,bottom:0}}>
+              <LineChart data={studentChart} margin={{top:10,right:8,left:-18,bottom:0}}>
                 <CartesianGrid strokeDasharray="3 3" vertical={false}/>
                 <XAxis dataKey="month" tick={{fontSize:10}}/>
                 <YAxis tick={{fontSize:10}}/>
                 <ChartTooltip/>
-                <Bar dataKey="enrolled" name="Enrolled" fill="#3984ed" radius={[5,5,0,0]}/>
-                <Bar dataKey="present" name="Present" fill="#20bf8f" radius={[5,5,0,0]}/>
-                <Bar dataKey="absent" name="Absent" fill="#f59b35" radius={[5,5,0,0]}/>
-              </BarChart>
-            </ResponsiveContainer>
-          </div>
-        </Card>
-      </Grid.Col>
-
-      <Grid.Col span={{base:12,md:6,lg:5}}>
-        <Card className="dashboard-panel dashboard-lower-panel dashboard-fee-panel" radius="lg" withBorder h="100%">
-          <Group justify="space-between" mb="sm">
-            <Group gap="xs">
-              <ThemeIcon color="violet" variant="light"><IconWallet size={20}/></ThemeIcon>
-              <div><Text fw={800} size="sm">Fee Collection</Text><Text c="dimmed" size="xs">Recorded payments over time</Text></div>
-            </Group>
-            <Badge color="violet" variant="light">6–12 months</Badge>
-          </Group>
-          <Title order={3} c="violet">{loading?'—':money(revenue)}</Title>
-          <Text size="xs" c="dimmed">Total recorded paid amount</Text>
-          <div className="dashboard-recharts dashboard-fee-chart">
-            <ResponsiveContainer width="100%" height="100%">
-              <LineChart data={feeChart} margin={{top:12,right:8,left:-18,bottom:0}}>
-                <CartesianGrid strokeDasharray="3 3" vertical={false}/>
-                <XAxis dataKey="month" tick={{fontSize:10}}/>
-                <YAxis tick={{fontSize:9}}/>
-                <ChartTooltip formatter={(v)=>money(Number(v))}/>
-                <Line type="monotone" dataKey="collected" name="Collected" stroke="#8246e8" strokeWidth={3} dot={{r:4,fill:'#8246e8'}}/>
+                <Line type="monotone" dataKey="present" name="Present" stroke="#0875e8" strokeWidth={3} dot={{r:3,fill:'#0875e8'}} activeDot={{r:5}}/>
+                <Line type="monotone" dataKey="absent" name="Absent" stroke="#10ad83" strokeWidth={3} dot={{r:3,fill:'#10ad83'}} activeDot={{r:5}}/>
               </LineChart>
             </ResponsiveContainer>
           </div>
@@ -213,23 +184,7 @@ export function DashboardPage() {
         </Card>
       </Grid.Col>
 
-      <Grid.Col span={{base:12,md:6,lg:4}}>
-        <Card className="dashboard-panel dashboard-lower-panel" radius="lg" withBorder h="100%">
-          <Group justify="space-between" mb="md">
-            <Group gap="xs"><ThemeIcon color="orange" variant="light"><IconBolt size={20}/></ThemeIcon><Text fw={800} size="sm">Recent Activities</Text></Group>
-            <button className="dashboard-view-link" onClick={()=>navigate('/students')}>View All →</button>
-          </Group>
-          {loading?<Stack gap="sm"><Skeleton height={42}/><Skeleton height={42}/><Skeleton height={42}/></Stack>:activities.length
-            ?<Stack gap="md" className="dashboard-activity-list">{activities.map(activity=><div className="dashboard-activity-row" key={activity.id}>
-              <span className={`dashboard-activity-dot tone-${activity.tone}`}/>
-              <div><Text size="sm" fw={700}>{activity.title}</Text><Text size="xs" c="dimmed">{activity.detail}</Text></div>
-              <Text size="xs" c="dimmed" className="dashboard-activity-time">{formatNepaliDate(activity.at)}</Text>
-            </div>)}</Stack>
-            :<div className="dashboard-empty-state"><IconClock size={28}/><Text size="sm" fw={650}>No recent activity available</Text><Text size="xs" c="dimmed">New admissions and recorded payments appear here.</Text></div>}
-        </Card>
-      </Grid.Col>
-
-      <Grid.Col span={{base:12,md:6,lg:4}}>
+      <Grid.Col span={{base:12,md:6,lg:3}}>
         <Card className="dashboard-panel dashboard-side-panel" radius="lg" withBorder h="100%">
           <Group justify="space-between" mb="md">
             <Group gap="xs"><ThemeIcon color="violet" variant="light"><IconCalendarEvent size={20}/></ThemeIcon><Text fw={800} size="sm">Upcoming Events</Text></Group>
@@ -245,7 +200,23 @@ export function DashboardPage() {
         </Card>
       </Grid.Col>
 
-      <Grid.Col span={{base:12,md:6,lg:4}}>
+      <Grid.Col span={{base:12,md:6,lg:6}}>
+        <Card className="dashboard-panel dashboard-lower-panel" radius="lg" withBorder h="100%">
+          <Group justify="space-between" mb="md">
+            <Group gap="xs"><ThemeIcon color="orange" variant="light"><IconBolt size={20}/></ThemeIcon><Text fw={800} size="sm">Recent Activities</Text></Group>
+            <button className="dashboard-view-link" onClick={()=>navigate('/students')}>View All →</button>
+          </Group>
+          {loading?<Stack gap="sm"><Skeleton height={42}/><Skeleton height={42}/><Skeleton height={42}/></Stack>:activities.length
+            ?<Stack gap="md" className="dashboard-activity-list">{activities.map(activity=><div className="dashboard-activity-row" key={activity.id}>
+              <span className={`dashboard-activity-dot tone-${activity.tone}`}/>
+              <div><Text size="sm" fw={700}>{activity.title}</Text><Text size="xs" c="dimmed">{activity.detail}</Text></div>
+              <Text size="xs" c="dimmed" className="dashboard-activity-time">{formatNepaliDate(activity.at)}</Text>
+            </div>)}</Stack>
+            :<div className="dashboard-empty-state"><IconClock size={28}/><Text size="sm" fw={650}>No recent activity available</Text><Text size="xs" c="dimmed">New admissions and recorded payments appear here.</Text></div>}
+        </Card>
+      </Grid.Col>
+
+      <Grid.Col span={{base:12,md:6,lg:3}}>
         <Card className="dashboard-panel dashboard-lower-panel" radius="lg" withBorder h="100%">
           <Group gap="xs" mb="sm"><ThemeIcon color="teal" variant="light"><IconActivity size={20}/></ThemeIcon><Text fw={800} size="sm">Attendance Rate</Text></Group>
           <div className="dashboard-attendance-content">
@@ -257,6 +228,31 @@ export function DashboardPage() {
             </Stack>
           </div>
           <Text size="xs" c="dimmed" ta="center">Based on recorded attendance this month.</Text>
+        </Card>
+      </Grid.Col>
+
+      <Grid.Col span={{base:12,md:6,lg:3}}>
+        <Card className="dashboard-panel dashboard-lower-panel dashboard-fee-panel" radius="lg" withBorder h="100%">
+          <Group justify="space-between" mb="sm">
+            <Group gap="xs">
+              <ThemeIcon color="violet" variant="light"><IconWallet size={20}/></ThemeIcon>
+              <div><Text fw={800} size="sm">Fee Collection</Text><Text c="dimmed" size="xs">Recorded payments over time</Text></div>
+            </Group>
+            <Badge color="violet" variant="light">6–12 months</Badge>
+          </Group>
+          <Title order={3} c="violet">{loading?'—':money(revenue)}</Title>
+          <Text size="xs" c="dimmed">Total recorded paid amount</Text>
+          <div className="dashboard-recharts dashboard-fee-chart">
+            <ResponsiveContainer width="100%" height="100%">
+              <LineChart data={feeChart} margin={{top:12,right:8,left:-18,bottom:0}}>
+                <CartesianGrid strokeDasharray="3 3" vertical={false}/>
+                <XAxis dataKey="month" tick={{fontSize:10}}/>
+                <YAxis tick={{fontSize:9}}/>
+                <ChartTooltip formatter={(v)=>money(Number(v))}/>
+                <Line type="monotone" dataKey="collected" name="Collected" stroke="#8246e8" strokeWidth={3} dot={{r:4,fill:'#8246e8'}}/>
+              </LineChart>
+            </ResponsiveContainer>
+          </div>
         </Card>
       </Grid.Col>
     </Grid>
