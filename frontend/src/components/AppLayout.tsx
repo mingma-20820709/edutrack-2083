@@ -153,9 +153,9 @@ export function AppLayout() {
     <AppShell
       layout="alt"
       className={`edutrack-app-shell${isNarrowSidebar ? " is-sidebar-collapsed" : ""}`}
-      header={{ height: 76 }}
+      header={{ height: 78 }}
       navbar={{ width: isNarrowSidebar ? 84 : 256, breakpoint: 'sm', collapsed: { mobile: !opened } }}
-      padding={0}
+      padding="lg"
     >
       <AppShell.Header>
         <Group h="100%" px={0} justify="space-between" className="edutrack-topbar">
@@ -169,7 +169,7 @@ export function AppLayout() {
                 onClick={() => setSidebarCollapsed((collapsed) => !collapsed)}
                 visibleFrom="sm"
               >
-                <IconMenu2 size={21} stroke={2.1} />
+                <IconMenu2 size={21} />
               </ActionIcon>
             </Tooltip>
             <Burger
