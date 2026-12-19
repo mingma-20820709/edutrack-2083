@@ -3261,3 +3261,321 @@ html body #root .edutrack-app-shell .sidebar-flyout .sidebar-flyout-item {
   box-shadow:none!important;
   transform:none!important;
 }
+
+
+/* EDUTrack reference finish: bright workspace, navy navigation and a light toolbar. */
+html body #root .edutrack-app-shell {
+  --reference-navy:#0b2347;
+  --reference-navy-2:#102f5b;
+  --reference-blue:#0878eb;
+  --reference-ink:#132b4d;
+  --reference-muted:#71839c;
+  --reference-line:#dfe8f4;
+  --reference-canvas:#f1f6ff;
+  background:#f1f6ff!important;
+  color:#183253!important;
+}
+html body #root .edutrack-app-shell > .mantine-AppShell-header {
+  color:#17345b!important;
+  background:linear-gradient(180deg,#fafdff 0%,#edf4ff 100%)!important;
+  border:0!important;
+  border-bottom:1px solid #d9e5f4!important;
+  box-shadow:0 2px 12px rgba(22,54,93,.08)!important;
+}
+html body #root .edutrack-app-shell > .mantine-AppShell-header .edutrack-topbar {
+  color:#17345b!important;
+}
+html body #root .edutrack-app-shell > .mantine-AppShell-header .topbar-sidebar-toggle,
+html body #root .edutrack-app-shell > .mantine-AppShell-header .topbar-mobile-menu,
+html body #root .edutrack-app-shell > .mantine-AppShell-header .edutrack-notification,
+html body #root .edutrack-app-shell > .mantine-AppShell-header .topbar-display-settings {
+  color:#193d69!important;
+  border:0!important;
+  border-radius:8px!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+html body #root .edutrack-app-shell > .mantine-AppShell-header .topbar-sidebar-toggle:hover,
+html body #root .edutrack-app-shell > .mantine-AppShell-header .topbar-mobile-menu:hover,
+html body #root .edutrack-app-shell > .mantine-AppShell-header .edutrack-notification:hover,
+html body #root .edutrack-app-shell > .mantine-AppShell-header .topbar-display-settings:hover {
+  color:#075fc4!important;
+  background:#e4effd!important;
+}
+html body #root .edutrack-app-shell > .mantine-AppShell-header .topbar-search-wrap {
+  order:2!important;
+  flex:1 1 470px!important;
+  max-width:590px!important;
+  min-width:160px!important;
+}
+html body #root .edutrack-app-shell > .mantine-AppShell-header .topbar-sidebar-toggle,
+html body #root .edutrack-app-shell > .mantine-AppShell-header .topbar-mobile-menu {order:1!important}
+html body #root .edutrack-app-shell > .mantine-AppShell-header .edutrack-global-search .mantine-Input-wrapper {
+  min-height:44px!important;
+  border:1px solid #d8e4f2!important;
+  border-radius:11px!important;
+  background:#fff!important;
+  box-shadow:0 2px 7px rgba(21,54,91,.06)!important;
+}
+html body #root .edutrack-app-shell > .mantine-AppShell-header .edutrack-global-search .mantine-Input-input {
+  min-height:42px!important;
+  height:42px!important;
+  color:#243e60!important;
+  border:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  font-size:13px!important;
+}
+html body #root .edutrack-app-shell > .mantine-AppShell-header .edutrack-global-search .mantine-Input-input::placeholder {color:#8494a9!important}
+html body #root .edutrack-app-shell > .mantine-AppShell-header .edutrack-global-search .mantine-Input-section {color:#6683a8!important}
+html body #root .edutrack-app-shell > .mantine-AppShell-header .topbar-search-shortcut {
+  color:#617c9f!important;
+  border-color:#dce6f2!important;
+  background:#f0f5fc!important;
+}
+html body #root .edutrack-app-shell > .mantine-AppShell-header .topbar-profile {
+  color:#17345b!important;
+  border:0!important;
+  border-radius:10px!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+html body #root .edutrack-app-shell > .mantine-AppShell-header .topbar-profile:hover {background:#e6effb!important}
+html body #root .edutrack-app-shell > .mantine-AppShell-header .topbar-profile .mantine-Text-root {color:#17345b!important}
+html body #root .edutrack-app-shell > .mantine-AppShell-header .topbar-profile .mantine-Text-root:last-child {color:#7488a3!important}
+html body #root .edutrack-app-shell > .mantine-AppShell-header .topbar-profile .mantine-Avatar-root {
+  border:1px solid #d5e2f2!important;
+  box-shadow:none!important;
+}
+
+/* Deep navy navigation rail, with one unmistakable active state. */
+html body #root .edutrack-app-shell > .mantine-AppShell-navbar,
+html body #root .edutrack-app-shell .sidebar-shell {
+  color:#e5effc!important;
+  background:linear-gradient(180deg,#0e2b54 0%,#0a2345 58%,#081d3a 100%)!important;
+  border-right:1px solid rgba(183,207,238,.14)!important;
+  box-shadow:3px 0 16px rgba(5,22,47,.09)!important;
+}
+html body #root .edutrack-app-shell .sidebar-brand {
+  min-height:78px!important;
+  border:0!important;
+  border-bottom:1px solid rgba(190,215,246,.14)!important;
+  background:rgba(255,255,255,.025)!important;
+}
+html body #root .edutrack-app-shell .sidebar-brand .edutrack-brand-mark,
+html body #root .edutrack-app-shell .sidebar-brand .edutrack-brand-mark img {
+  width:42px!important;height:42px!important;min-width:42px!important;
+  padding:0!important;border:0!important;border-radius:0!important;
+  background:transparent!important;box-shadow:none!important;object-fit:contain!important;
+}
+html body #root .edutrack-app-shell .sidebar-brand .edutrack-brand-copy .mantine-Text-root:first-child {
+  color:#f8fbff!important;font-size:16px!important;font-weight:850!important;letter-spacing:-.025em!important;
+}
+html body #root .edutrack-app-shell .sidebar-brand .edutrack-brand-copy .mantine-Text-root:last-child {
+  color:#9fb8d8!important;font-size:10px!important;font-weight:650!important;letter-spacing:.04em!important;
+}
+html body #root .edutrack-app-shell .sidebar-navigation {padding:12px 10px!important;scrollbar-color:#385a80 transparent!important}
+html body #root .edutrack-app-shell .sidebar-menu-stack {gap:4px!important}
+html body #root .edutrack-app-shell .sidebar-dashboard-link,
+html body #root .edutrack-app-shell .sidebar-accordion .mantine-Accordion-control {
+  min-height:43px!important;
+  margin:1px 0!important;
+  padding:8px 11px!important;
+  color:#d5e2f2!important;
+  border:0!important;
+  border-radius:8px!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  transform:none!important;
+  font-size:12px!important;
+  font-weight:650!important;
+  transition:background-color .14s ease,color .14s ease!important;
+}
+html body #root .edutrack-app-shell .sidebar-dashboard-link:hover,
+html body #root .edutrack-app-shell .sidebar-accordion .mantine-Accordion-control:hover {
+  color:#fff!important;background:rgba(119,174,239,.13)!important;box-shadow:none!important;transform:none!important;
+}
+html body #root .edutrack-app-shell .sidebar-dashboard-link.is-active {
+  color:#fff!important;
+  background:linear-gradient(100deg,#0879ed 0%,#0755b5 100%)!important;
+  box-shadow:0 5px 14px rgba(0,83,179,.24)!important;
+}
+html body #root .edutrack-app-shell .sidebar-group-heading {display:flex!important;align-items:center!important;gap:10px!important}
+html body #root .edutrack-app-shell .sidebar-group-heading > svg {color:#9bb9dc!important;background:transparent!important;box-shadow:none!important}
+html body #root .edutrack-app-shell .sidebar-group-heading .mantine-Text-root {color:inherit!important}
+html body #root .edutrack-app-shell .sidebar-accordion .mantine-Accordion-chevron {color:#91accd!important}
+html body #root .edutrack-app-shell .sidebar-accordion,
+html body #root .edutrack-app-shell .sidebar-accordion .mantine-Accordion-item,
+html body #root .edutrack-app-shell .sidebar-accordion .mantine-Accordion-panel,
+html body #root .edutrack-app-shell .sidebar-accordion .mantine-Accordion-content {
+  border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;
+}
+html body #root .edutrack-app-shell .sidebar-accordion .mantine-Accordion-control[data-active],
+html body #root .edutrack-app-shell .sidebar-accordion .mantine-Accordion-item[data-active] > .mantine-Accordion-control {
+  color:#fff!important;background:rgba(63,133,207,.19)!important;box-shadow:inset 3px 0 #62adff!important;
+}
+html body #root .edutrack-app-shell .sidebar-group-links {
+  margin:3px 0 8px 18px!important;padding:3px 0 3px 12px!important;
+  border-left:1px solid rgba(179,207,240,.22)!important;background:transparent!important;
+}
+html body #root .edutrack-app-shell .sidebar-group-links .sidebar-menu-link {
+  min-height:34px!important;margin:1px 0!important;padding:6px 9px!important;
+  color:#b9cbe1!important;border:0!important;border-radius:6px!important;
+  background:transparent!important;box-shadow:none!important;transform:none!important;
+  font-size:11.5px!important;font-weight:550!important;
+}
+html body #root .edutrack-app-shell .sidebar-group-links .sidebar-menu-link > svg {color:#8eaccf!important}
+html body #root .edutrack-app-shell .sidebar-group-links .sidebar-menu-link:hover {
+  color:#fff!important;background:rgba(119,174,239,.12)!important;box-shadow:none!important;transform:none!important;
+}
+html body #root .edutrack-app-shell .sidebar-group-links .sidebar-menu-link.is-active {
+  color:#fff!important;background:rgba(23,116,213,.25)!important;
+  border-left:2px solid #72b9ff!important;border-radius:0 6px 6px 0!important;
+  box-shadow:none!important;font-weight:750!important;
+}
+html body #root .edutrack-app-shell .sidebar-group-links .sidebar-menu-link.is-active > svg {color:#b9dcff!important}
+html body #root .edutrack-app-shell .sidebar-collapsed-icon {
+  color:#b9cde6!important;background:transparent!important;border:0!important;box-shadow:none!important;
+}
+html body #root .edutrack-app-shell .sidebar-collapsed-icon:hover {color:#fff!important;background:rgba(119,174,239,.13)!important}
+html body #root .edutrack-app-shell .sidebar-collapsed-icon.is-active {
+  color:#fff!important;background:linear-gradient(120deg,#0879ed,#0755b5)!important;box-shadow:none!important;
+}
+html body #root .edutrack-app-shell .sidebar-profile {
+  color:#e4efff!important;
+  margin:8px 0 0!important;
+  border:0!important;border-top:1px solid rgba(190,215,246,.15)!important;
+  border-radius:0!important;background:rgba(255,255,255,.035)!important;box-shadow:none!important;
+}
+html body #root .edutrack-app-shell .sidebar-profile .mantine-Text-root {color:#eaf3ff!important}
+html body #root .edutrack-app-shell .sidebar-profile .mantine-Badge-root {color:#b8d3f2!important;background:rgba(146,185,230,.12)!important;border:0!important}
+
+/* Bright workspace and content rhythm shared by every authenticated screen. */
+html body #root .edutrack-app-shell > .mantine-AppShell-main,
+html body #root .edutrack-app-shell .school-main-scroll {
+  color:#1b3555!important;
+  background:linear-gradient(145deg,#f5f8ff 0%,#eef4ff 55%,#f8faff 100%)!important;
+}
+html body #root .edutrack-app-shell .page-breadcrumb-wrap {display:none!important}
+html body #root .edutrack-app-shell .school-main-scroll .page {
+  width:100%!important;max-width:1600px!important;margin-inline:auto!important;
+  color:#213b5d!important;
+}
+html body #root .edutrack-app-shell .school-main-scroll .page :where(.mantine-Title-root,h1,h2,h3,h4,h5,h6) {color:#142e52!important}
+html body #root .edutrack-app-shell .school-main-scroll .page :where(.mantine-Text-root[data-dimmed="true"]) {color:#7386a0!important}
+html body #root .edutrack-app-shell .school-main-scroll .page :where(.mantine-Card-root,.mantine-Paper-root,.table-card,.metric-card) {
+  color:#263f60!important;background:#fff!important;border:1px solid #e1eafa!important;
+  border-radius:13px!important;box-shadow:0 3px 13px rgba(24,61,110,.055)!important;
+}
+html body #root .edutrack-app-shell .school-main-scroll .page :where(.mantine-Table-th,.mantine-Table-thead) {
+  color:#526b89!important;background:#f2f6fc!important;border-color:#e1e9f4!important;
+}
+html body #root .edutrack-app-shell .school-main-scroll .page :where(.mantine-Table-td) {color:#2c4565!important;border-color:#e9eff7!important}
+html body #root .edutrack-app-shell .school-main-scroll .page :where(input,textarea,.mantine-Input-input,.mantine-Select-input,.mantine-Combobox-input) {
+  color:#203b5e!important;background:#fff!important;border-color:#d5e1f0!important;
+}
+html body #root .edutrack-app-shell .app-copyright-bar {
+  color:#d1def0!important;background:#0b2850!important;border-top:1px solid rgba(255,255,255,.12)!important;
+  box-shadow:none!important;backdrop-filter:none!important;
+}
+html body #root .edutrack-app-shell .app-copyright-bar .mantine-Text-root {color:#d1def0!important}
+html body #root .edutrack-app-shell .app-copyright-bar .app-copyright-caption {color:#a9bedb!important}
+
+/* Dashboard hero banner and its mountain/stupa illustration. */
+html body #root .edutrack-app-shell .dashboard-reference-page {display:flex!important;flex-direction:column!important;gap:16px!important}
+html body #root .edutrack-app-shell .dashboard-welcome {
+  min-height:116px!important;padding:19px 26px!important;
+  overflow:hidden!important;position:relative!important;
+  border:1px solid #cfe0f6!important;border-radius:12px!important;
+  background:linear-gradient(105deg,#cfe3ff 0%,#e6f1ff 49%,#eaf3ff 100%)!important;
+  box-shadow:0 3px 11px rgba(33,78,135,.06)!important;
+}
+html body #root .edutrack-app-shell .dashboard-welcome:after {
+  content:""!important;position:absolute!important;inset:0!important;pointer-events:none!important;
+  background:linear-gradient(90deg,rgba(255,255,255,.07),rgba(255,255,255,0) 48%,rgba(255,255,255,.08))!important;
+}
+html body #root .edutrack-app-shell .dashboard-welcome-content {position:relative!important;z-index:3!important;max-width:64%!important}
+html body #root .edutrack-app-shell .dashboard-welcome .mantine-Title-root {
+  color:#102f59!important;font-size:clamp(21px,2vw,29px)!important;font-weight:900!important;letter-spacing:-.04em!important;
+}
+html body #root .edutrack-app-shell .dashboard-welcome .dashboard-welcome-subtitle {
+  color:#244b78!important;font-size:13px!important;font-weight:650!important;
+}
+html body #root .edutrack-app-shell .dashboard-welcome .dashboard-welcome-caption {
+  color:#47688f!important;font-size:11px!important;font-weight:750!important;letter-spacing:.02em!important;
+}
+html body #root .edutrack-app-shell .dashboard-welcome .dashboard-welcome-badge {
+  color:#185a9c!important;background:rgba(255,255,255,.62)!important;border:1px solid rgba(111,157,210,.32)!important;
+}
+html body #root .edutrack-app-shell .dashboard-welcome-landscape {
+  opacity:.95!important;filter:saturate(1.08)!important;z-index:2!important;
+}
+
+/* Keep the four saturated metric tiles and tighten them to the screenshot proportions. */
+html body #root .edutrack-app-shell .dashboard-stat-card {
+  min-height:108px!important;padding:15px 17px!important;border-radius:12px!important;
+  box-shadow:0 4px 12px rgba(28,74,132,.12)!important;
+}
+html body #root .edutrack-app-shell .dashboard-stat-card:hover {transform:translateY(-1px)!important;box-shadow:0 7px 16px rgba(28,74,132,.16)!important}
+html body #root .edutrack-app-shell .dashboard-stat-card .dashboard-stat-label {font-size:11px!important}
+html body #root .edutrack-app-shell .dashboard-stat-card .dashboard-stat-value {font-size:clamp(25px,2.1vw,31px)!important}
+html body #root .edutrack-app-shell .dashboard-stat-card .dashboard-stat-note {font-size:10px!important}
+html body #root .edutrack-app-shell .dashboard-stat-card .dashboard-stat-icon {width:48px!important;height:48px!important;border-radius:12px!important}
+html body #root .edutrack-app-shell .dashboard-main-grid {row-gap:14px!important}
+html body #root .edutrack-app-shell .dashboard-panel {
+  padding:15px!important;border:1px solid #dfe8f6!important;border-radius:12px!important;
+  background:rgba(255,255,255,.96)!important;box-shadow:0 3px 12px rgba(27,67,119,.055)!important;
+}
+html body #root .edutrack-app-shell .dashboard-panel .mantine-Text-root {color:#355171}
+html body #root .edutrack-app-shell .dashboard-panel .mantine-Text-root[data-dimmed="true"] {color:#7c90aa!important}
+html body #root .edutrack-app-shell .dashboard-panel .mantine-Title-root {color:#142f55!important}
+html body #root .edutrack-app-shell .dashboard-primary-chart {height:232px!important;min-height:232px!important}
+html body #root .edutrack-app-shell .dashboard-fee-chart {height:200px!important;min-height:200px!important}
+html body #root .edutrack-app-shell .dashboard-reference-chart {border-top:2px solid #1675dc!important}
+html body #root .edutrack-app-shell .dashboard-fee-panel {border-top:2px solid #8b4cda!important}
+html body #root .edutrack-app-shell .dashboard-quick-panel {border-top:2px solid #159b83!important}
+html body #root .edutrack-app-shell .dashboard-side-panel {border-top:2px solid #8d58d0!important}
+html body #root .edutrack-app-shell .dashboard-activity-row {padding:8px 0!important}
+html body #root .edutrack-app-shell .dashboard-event-row {border-radius:9px!important;background:#fbfdff!important}
+html body #root .edutrack-app-shell .dashboard-quick-action {min-height:100px!important;border-radius:10px!important;box-shadow:none!important}
+html body #root .edutrack-app-shell .dashboard-quick-action:hover {transform:none!important;box-shadow:0 3px 10px rgba(25,65,111,.08)!important}
+html body #root .edutrack-app-shell .dashboard-activity-row .mantine-Text-root:first-child {font-size:11px!important}
+html body #root .edutrack-app-shell .dashboard-activity-row .mantine-Text-root:last-child {font-size:10px!important}
+
+/* Retain a clear dark mode for users who deliberately switch themes. */
+html[data-edu-mode="dark"] body #root .edutrack-app-shell > .mantine-AppShell-header {
+  color:#edf5ff!important;background:linear-gradient(100deg,#152f50,#1a3a62)!important;border-bottom-color:#314b69!important;
+}
+html[data-edu-mode="dark"] body #root .edutrack-app-shell > .mantine-AppShell-header .topbar-profile,
+html[data-edu-mode="dark"] body #root .edutrack-app-shell > .mantine-AppShell-header .topbar-profile .mantine-Text-root,
+html[data-edu-mode="dark"] body #root .edutrack-app-shell > .mantine-AppShell-header .topbar-sidebar-toggle,
+html[data-edu-mode="dark"] body #root .edutrack-app-shell > .mantine-AppShell-header .topbar-mobile-menu,
+html[data-edu-mode="dark"] body #root .edutrack-app-shell > .mantine-AppShell-header .edutrack-notification,
+html[data-edu-mode="dark"] body #root .edutrack-app-shell > .mantine-AppShell-header .topbar-display-settings {color:#edf5ff!important}
+html[data-edu-mode="dark"] body #root .edutrack-app-shell > .mantine-AppShell-header .edutrack-global-search .mantine-Input-wrapper {background:#1a304a!important;border-color:#3c5876!important}
+html[data-edu-mode="dark"] body #root .edutrack-app-shell > .mantine-AppShell-header .edutrack-global-search .mantine-Input-input {color:#eaf2fc!important}
+html[data-edu-mode="dark"] body #root .edutrack-app-shell > .mantine-AppShell-main,
+html[data-edu-mode="dark"] body #root .edutrack-app-shell .school-main-scroll {background:#101c2d!important;color:#e3edf9!important}
+html[data-edu-mode="dark"] body #root .edutrack-app-shell .school-main-scroll .page :where(.mantine-Card-root,.mantine-Paper-root,.table-card,.metric-card) {background:#1a2a40!important;border-color:#364d68!important;color:#e3edf9!important}
+html[data-edu-mode="dark"] body #root .edutrack-app-shell .school-main-scroll .page :where(.mantine-Title-root,h1,h2,h3,h4,h5,h6,.mantine-Text-root) {color:#e3edf9!important}
+html[data-edu-mode="dark"] body #root .edutrack-app-shell .dashboard-welcome {background:linear-gradient(105deg,#24486d,#284f77 55%,#304f78)!important;border-color:#456589!important}
+html[data-edu-mode="dark"] body #root .edutrack-app-shell .dashboard-welcome :where(.mantine-Title-root,.dashboard-welcome-subtitle,.dashboard-welcome-caption) {color:#f2f7ff!important}
+html[data-edu-mode="dark"] body #root .edutrack-app-shell .dashboard-panel {background:#192a40!important;border-color:#364d68!important}
+html[data-edu-mode="dark"] body #root .edutrack-app-shell .dashboard-event-row {background:#1d3048!important;border-color:#405672!important}
+html[data-edu-mode="dark"] body #root .edutrack-app-shell .app-copyright-bar {background:#091a31!important;border-top-color:#314863!important}
+@media(max-width:1100px) {
+  html body #root .edutrack-app-shell > .mantine-AppShell-header .topbar-search-wrap {max-width:440px!important;flex-basis:300px!important}
+}
+@media(max-width:48em) {
+  html body #root .edutrack-app-shell > .mantine-AppShell-header {background:#f5f9ff!important}
+  html body #root .edutrack-app-shell > .mantine-AppShell-header .topbar-leading {gap:7px!important}
+  html body #root .edutrack-app-shell > .mantine-AppShell-header .topbar-mobile-menu {order:1!important;flex:0 0 36px!important}
+  html body #root .edutrack-app-shell > .mantine-AppShell-header .topbar-search-wrap {order:2!important;min-width:0!important;flex:1 1 auto!important}
+  html body #root .edutrack-app-shell .dashboard-welcome {min-height:132px!important;padding:16px!important}
+  html body #root .edutrack-app-shell .dashboard-welcome-content {max-width:100%!important}
+  html body #root .edutrack-app-shell .dashboard-welcome-landscape {opacity:.22!important}
+}
+@media(max-width:390px) {
+  html body #root .edutrack-app-shell > .mantine-AppShell-header .topbar-actions {gap:3px!important}
+  html body #root .edutrack-app-shell > .mantine-AppShell-header .topbar-icon-button {width:31px!important;height:31px!important;min-width:31px!important}
+}
