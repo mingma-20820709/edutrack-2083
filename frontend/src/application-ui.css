@@ -2569,3 +2569,9 @@ html body #root .edutrack-app-shell .page :where(.mantine-Table-scrollContainer)
     width:min(290px,86vw)!important;
   }
 }
+
+
+/* Keep the school copyright strip anchored at the bottom when a page is short. */
+html body #root .edutrack-app-shell > .mantine-AppShell-main.school-main-scroll > .app-copyright-bar {
+  margin-top:auto!important;
+}
