@@ -2230,3 +2230,36 @@ html[data-edu-mode="dark"] body #root .edutrack-app-shell .app-copyright-bar .ma
   html body #root .edutrack-app-shell > .mantine-AppShell-header .topbar-actions {gap:3px!important}
   html body #root .edutrack-app-shell .app-copyright-bar .app-copyright-caption {display:none!important}
 }
+
+
+/* Small alignment refinements for the collapsed rail and platform footer. */
+html body #root .edutrack-app-shell.is-sidebar-collapsed .sidebar-brand {
+  justify-content:center!important;padding-inline:3px!important;
+}
+html body #root .edutrack-app-shell.is-sidebar-collapsed .sidebar-brand .edutrack-brand-mark {
+  flex-basis:37px!important;width:37px!important;height:37px!important;
+}
+html body #root .edutrack-app-shell.is-sidebar-collapsed .sidebar-brand .edutrack-brand-mark img {
+  width:30px!important;height:30px!important;
+}
+html body #root .edutrack-app-shell.is-sidebar-collapsed .sidebar-brand .edutrack-sidebar-toggle {
+  flex-basis:29px!important;width:29px!important;min-width:29px!important;height:31px!important;
+}
+html body #root .platform-shell .platform-main-scroll {
+  padding:0 24px!important;box-sizing:border-box!important;
+}
+html body #root .platform-shell .app-copyright-bar {
+  position:sticky!important;bottom:0!important;z-index:80!important;
+  display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;
+  flex:0 0 auto!important;min-height:42px!important;margin:14px -24px 0!important;
+  padding:9px 24px!important;color:#7185a0!important;
+  background:rgba(255,255,255,.96)!important;border-top:1px solid #dfe8f4!important;
+  box-shadow:0 -3px 12px rgba(25,56,99,.035)!important;backdrop-filter:blur(10px)!important;
+}
+html body #root .platform-shell .app-copyright-bar .mantine-Text-root {
+  color:#788ba5!important;font-size:10px!important;font-weight:650!important;
+}
+@media(max-width:48em) {
+  html body #root .platform-shell .platform-main-scroll {padding:0 12px!important}
+  html body #root .platform-shell .app-copyright-bar {margin:10px -12px 0!important;padding:8px 12px!important;flex-wrap:wrap!important}
+}
