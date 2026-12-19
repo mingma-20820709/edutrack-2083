@@ -4419,3 +4419,62 @@ html body #root .edutrack-app-shell.is-sidebar-collapsed .sidebar-profile {
   justify-content:center!important;
   padding:10px 0 12px!important;
 }
+
+
+/* FINAL COLLAPSED NAV FLYOUT — match the navy sidebar; remove rounded menu rows. */
+html body #root .edutrack-app-shell .sidebar-flyout {
+  min-width:236px!important;
+  padding:6px 0!important;
+  color:#edf5ff!important;
+  border:1px solid #24496d!important;
+  border-radius:4px!important;
+  background:#081f3b!important;
+  background-image:linear-gradient(180deg,#0c2a4a 0%,#071b35 100%)!important;
+  box-shadow:0 14px 34px rgba(0,0,0,.34)!important;
+}
+html body #root .edutrack-app-shell .sidebar-flyout .mantine-Menu-label {
+  padding:9px 14px!important;
+  color:#8fb5dc!important;
+  border-bottom:1px solid rgba(166,199,234,.13)!important;
+}
+html body #root .edutrack-app-shell .sidebar-flyout .mantine-Menu-item.sidebar-flyout-item {
+  display:flex!important;
+  min-height:39px!important;
+  margin:0!important;
+  padding:0 14px!important;
+  color:#c8daed!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  transform:none!important;
+  font-size:11.5px!important;
+  font-weight:600!important;
+}
+html body #root .edutrack-app-shell .sidebar-flyout .mantine-Menu-item.sidebar-flyout-item .mantine-Menu-itemSection {
+  color:#91b8df!important;
+}
+html body #root .edutrack-app-shell .sidebar-flyout .mantine-Menu-item.sidebar-flyout-item:hover,
+html body #root .edutrack-app-shell .sidebar-flyout .mantine-Menu-item.sidebar-flyout-item[data-hovered] {
+  color:#fff!important;
+  background:#17436b!important;
+}
+html body #root .edutrack-app-shell .sidebar-flyout .mantine-Menu-item.sidebar-flyout-item:hover .mantine-Menu-itemSection,
+html body #root .edutrack-app-shell .sidebar-flyout .mantine-Menu-item.sidebar-flyout-item[data-hovered] .mantine-Menu-itemSection {
+  color:#c6e3ff!important;
+}
+html body #root .edutrack-app-shell .sidebar-flyout .mantine-Menu-item.sidebar-flyout-item.is-active {
+  color:#fff!important;
+  border-left:3px solid #75bdff!important;
+  background:#096bce!important;
+  font-weight:800!important;
+}
+html body #root .edutrack-app-shell .sidebar-flyout .mantine-Menu-item.sidebar-flyout-item.is-active .mantine-Menu-itemSection {
+  color:#fff!important;
+}
+/* Flat expanded links: square edges on every side, including first/last rows. */
+html body #root .edutrack-app-shell .sidebar-group-links .sidebar-menu-link,
+html body #root .edutrack-app-shell .sidebar-group-links .sidebar-menu-link:first-child,
+html body #root .edutrack-app-shell .sidebar-group-links .sidebar-menu-link:last-child {
+  border-radius:0!important;
+}
