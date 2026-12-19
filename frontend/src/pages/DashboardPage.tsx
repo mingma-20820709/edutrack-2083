@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Badge, Card, Grid, Group, RingProgress, SimpleGrid, Stack, Text, ThemeIcon, Title, Skeleton, SegmentedControl } from '@mantine/core';
-import { IconSchool, IconUsers, IconUserCog, IconActivity, IconCalendarStats, IconChartBar, IconWallet, IconBolt, IconCalendarEvent, IconCash, IconClock } from '@tabler/icons-react';
+import { IconSchool, IconUsers, IconActivity, IconCalendarStats, IconChartBar, IconWallet, IconBolt, IconCalendarEvent, IconClock } from '@tabler/icons-react';
 import { useNavigate } from 'react-router-dom';
 import { CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip as ChartTooltip, XAxis, YAxis } from 'recharts';
 import api from '../lib/api';
