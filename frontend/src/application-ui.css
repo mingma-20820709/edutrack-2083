@@ -2447,3 +2447,12 @@ html body #root .platform-shell .platform-main-scroll {
 html body #root .platform-shell .platform-main-scroll > .app-copyright-bar {
   position:sticky!important;bottom:0!important;margin-top:auto!important;
 }
+
+
+/* Restore Mantine's real mobile collapse transform; desktop keeps the icon rail. */
+@media(max-width:48em) {
+  html body #root .edutrack-app-shell > .mantine-AppShell-navbar {
+    transform:var(--app-shell-navbar-transform,none)!important;
+    transition:transform .2s ease!important;
+  }
+}
