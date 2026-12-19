@@ -2560,3 +2560,12 @@ html body #root .edutrack-app-shell .page :where(.mantine-Table-scrollContainer)
   overscroll-behavior-x:contain;
   scrollbar-width:thin;
 }
+
+
+/* Keep the mobile drawer width and Mantine's translate distance identical. */
+@media(max-width:48em) {
+  html body #root .edutrack-app-shell > .mantine-AppShell-navbar {
+    --app-shell-navbar-width:min(290px,86vw)!important;
+    width:min(290px,86vw)!important;
+  }
+}
