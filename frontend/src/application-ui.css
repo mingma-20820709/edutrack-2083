@@ -2456,3 +2456,107 @@ html body #root .platform-shell .platform-main-scroll > .app-copyright-bar {
     transition:transform .2s ease!important;
   }
 }
+
+
+/* Authentication screens use the same navy/blue product identity, with readable white cards. */
+html body #root .login-page {
+  display:grid!important;
+  grid-template-columns:minmax(0,1.08fr) minmax(380px,.92fr)!important;
+  min-height:100dvh!important;width:100%!important;
+  margin:0!important;padding:0!important;
+  color:#1c3658!important;
+  background:linear-gradient(135deg,#f5f8fe 0%,#e8f1fd 100%)!important;
+  font-family:Inter,"Segoe UI",system-ui,sans-serif!important;
+}
+html body #root .login-page .login-brand {
+  position:relative!important;min-width:0!important;min-height:100dvh!important;
+  padding:clamp(30px,5vw,76px)!important;
+  color:#fff!important;
+  background:
+    radial-gradient(circle at 78% 18%,rgba(81,178,255,.28),transparent 28%),
+    radial-gradient(circle at 18% 82%,rgba(25,185,196,.18),transparent 34%),
+    linear-gradient(145deg,#071e46 0%,#0a4387 56%,#164f9f 100%)!important;
+}
+html body #root .login-page .login-brand-inner {width:min(560px,100%)!important}
+html body #root .login-page .login-brand h1 {
+  margin-top:22px!important;color:#fff!important;
+  font-size:clamp(34px,4vw,54px)!important;font-weight:900!important;
+  letter-spacing:-.055em!important;line-height:1.02!important;
+}
+html body #root .login-page .login-brand p {
+  max-width:430px!important;color:#d0e3fa!important;font-size:15px!important;line-height:1.65!important;
+}
+html body #root .login-page .login-visual {margin-top:32px!important;height:220px!important}
+html body #root .login-page .visual-card {
+  width:190px!important;padding:18px!important;
+  border:1px solid rgba(255,255,255,.22)!important;border-radius:15px!important;
+  background:rgba(255,255,255,.12)!important;
+  box-shadow:0 18px 40px rgba(1,14,38,.22)!important;backdrop-filter:blur(14px)!important;
+}
+html body #root .login-page .visual-card span {color:#c6dcf6!important;font-size:11px!important}
+html body #root .login-page .visual-card strong {color:#fff!important;font-size:26px!important}
+html body #root .login-page .login-form-wrap {
+  display:grid!important;place-items:center!important;min-width:0!important;min-height:100dvh!important;
+  padding:clamp(18px,4vw,56px)!important;background:transparent!important;backdrop-filter:none!important;
+}
+html body #root .login-page .login-card {
+  width:min(460px,100%)!important;padding:clamp(22px,3vw,36px)!important;
+  color:#1a3456!important;background:#fff!important;
+  border:1px solid #e0e9f5!important;border-radius:18px!important;
+  box-shadow:0 18px 48px rgba(26,62,110,.12)!important;
+  backdrop-filter:none!important;
+}
+html body #root .login-page .login-card .mantine-Title-root {
+  color:#173457!important;font-size:23px!important;font-weight:900!important;letter-spacing:-.04em!important;
+}
+html body #root .login-page .login-card .mantine-Text-root {color:#6f829d!important;font-size:12px!important}
+html body #root .login-page .login-card .mantine-Text-root[data-c="red"] {color:#c64256!important}
+html body #root .login-page .login-card .mantine-Text-root[data-c="green"] {color:#118363!important}
+html body #root .login-page .login-card .mantine-Input-label {
+  color:#405c7c!important;font-size:11px!important;font-weight:800!important;
+}
+html body #root .login-page .login-card .mantine-Input-input {
+  min-height:43px!important;color:#203b5d!important;background:#fbfdff!important;
+  border:1px solid #d8e4f1!important;border-radius:10px!important;font-size:12px!important;
+}
+html body #root .login-page .login-card .mantine-Input-input:focus {
+  border-color:#73a9e7!important;box-shadow:0 0 0 3px rgba(39,117,203,.13)!important;
+}
+html body #root .login-page .login-card .mantine-Button-root[data-variant="filled"],
+html body #root .login-page .login-card .mantine-Button-root:not([data-variant]) {
+  min-height:43px!important;color:#fff!important;
+  background:linear-gradient(110deg,#075ec5,#1688e9)!important;border:0!important;
+  border-radius:10px!important;font-size:12px!important;font-weight:850!important;
+  box-shadow:0 6px 14px rgba(8,104,205,.2)!important;
+}
+html body #root .login-page .login-card a {color:#176dc1!important;font-weight:750!important}
+html body #root .login-page .login-card .mantine-Checkbox-label,
+html body #root .login-page .login-card .mantine-Radio-label {color:#5c718d!important;font-size:11px!important}
+html body #root .login-page .login-card .mantine-Checkbox-input,
+html body #root .login-page .login-card .mantine-Radio-radio {border-color:#b9cbe0!important}
+@media(max-width:900px) {
+  html body #root .login-page {grid-template-columns:minmax(0,1fr)!important}
+  html body #root .login-page .login-brand {display:none!important}
+  html body #root .login-page .login-form-wrap {
+    min-height:100dvh!important;padding:22px!important;
+    background:
+      radial-gradient(ellipse at 15% 0%,rgba(65,139,221,.13),transparent 40%),
+      linear-gradient(135deg,#f4f8ff,#eaf2fc)!important;
+  }
+}
+@media(max-width:480px) {
+  html body #root .login-page .login-form-wrap {padding:14px!important}
+  html body #root .login-page .login-card {padding:20px!important;border-radius:14px!important}
+}
+
+/* Remove legacy hover lift on all pages that is too strong for dense data tables. */
+html body #root .edutrack-app-shell .page :where(.mantine-Card-root) {
+  transform:none;
+}
+html body #root .edutrack-app-shell .page :where(.mantine-Card-root:hover) {
+  transform:translateY(-1px);
+}
+html body #root .edutrack-app-shell .page :where(.mantine-Table-scrollContainer) {
+  overscroll-behavior-x:contain;
+  scrollbar-width:thin;
+}
