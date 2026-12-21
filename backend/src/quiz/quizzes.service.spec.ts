@@ -412,6 +412,43 @@ describe('QuizService & QuizzesService', () => {
     expect(attemptDoc.totalScore).toBe(1.5);
     expect(attemptDoc.wrongCount).toBe(1);
     expect(attemptDoc.unansweredCount).toBe(0);
+
+    await expect(quizzesService.submitAnswer(
+      quizId.toString(),
+      { questionId: q1.toString(), answer: '4' },
+      userId,
+      UserRole.STUDENT,
+    )).rejects.toBeInstanceOf(BadRequestException);
+  });
+
+  it('does not allow an unrelated staff member to submit a team answer or pass', async () => {
+    const quizId = new Types.ObjectId();
+    const questionId = new Types.ObjectId();
+    const attemptId = new Types.ObjectId();
+    quizModel.findById.mockResolvedValue({
+      _id: quizId,
+      status: 'live',
+      programmeType: 'competition_event',
+      participationMode: 'group',
+      allowPass: true,
+      createdBy: new Types.ObjectId(),
+      organizerIds: [],
+      questions: [{ questionId, marks: 10, type: 'short_answer', correctAnswer: 'yes' }],
+    });
+    attemptModel.findOne.mockResolvedValue({
+      _id: attemptId,
+      quizId,
+      status: 'in_progress',
+      answers: [],
+      save: vi.fn(),
+    });
+
+    await expect(quizzesService.submitAnswer(
+      quizId.toString(),
+      { attemptId: attemptId.toString(), questionId: questionId.toString(), passed: true },
+      userId,
+      UserRole.TEACHER,
+    )).rejects.toBeInstanceOf(ForbiddenException);
   });
 
   it('prevents starting a quiz that has zero questions', async () => {
