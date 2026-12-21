@@ -22,7 +22,7 @@ import type { PaginatedResponse, Quiz, QuizAttempt } from '../../types';
 
 type QuizResultsPayload = {
   quiz: Quiz;
-  leaderboard: QuizAttempt[];
+  leaderboard: Array<QuizAttempt & { passedCount?: number }>;
   houseStandings: Array<{ houseId: string; houseName: string; color?: string; score: number; participants: number }>;
   questionStats: Array<{
     questionId: string;
@@ -33,6 +33,7 @@ type QuizResultsPayload = {
     answeredCount: number;
     correctCount: number;
     accuracyPercent: number;
+    passedCount?: number;
   }>;
   summary: {
     totalParticipants: number;
@@ -156,7 +157,7 @@ export function QuizResultsPage() {
                   <Table.Th>Rank</Table.Th>
                   <Table.Th>Participant</Table.Th>
                   <Table.Th>Score</Table.Th>
-                  <Table.Th>Accuracy</Table.Th>
+                  <Table.Th>Answer breakdown</Table.Th>
                   <Table.Th>Status</Table.Th>
                   <Table.Th>Certificate</Table.Th>
                 </Table.Tr>
@@ -174,7 +175,7 @@ export function QuizResultsPage() {
                       <Text size="xs" c="dimmed" tt="capitalize">{entry.participantType}</Text>
                     </Table.Td>
                     <Table.Td>{entry.totalScore} / {entry.maxScore} ({entry.percentage}%)</Table.Td>
-                    <Table.Td>{entry.correctCount} correct · {entry.wrongCount} wrong</Table.Td>
+                    <Table.Td>{entry.correctCount} correct · {entry.wrongCount} wrong · {entry.passedCount ?? 0} passed on</Table.Td>
                     <Table.Td>
                       <Badge color={entry.passed ? 'green' : 'gray'} variant="light">
                         {entry.passed ? 'Qualified' : 'Participated'}
@@ -212,7 +213,7 @@ export function QuizResultsPage() {
               <div key={q.questionId}>
                 <Group justify="space-between" mb={4}>
                   <Text size="sm">Q{q.order}. {q.text}</Text>
-                  <Text size="xs" c="dimmed">{q.correctCount}/{q.answeredCount} correct ({q.accuracyPercent}%)</Text>
+                  <Text size="xs" c="dimmed">{q.correctCount}/{q.answeredCount} correct ({q.accuracyPercent}%) · {q.passedCount ?? 0} passed on</Text>
                 </Group>
                 <Progress value={q.accuracyPercent} color={q.accuracyPercent >= 70 ? 'teal' : q.accuracyPercent >= 40 ? 'blue' : 'red'} />
               </div>
