@@ -182,6 +182,9 @@ export class EventParticipant {
 
   @Prop({ default: false })
   isCaptain: boolean;
+
+  @Prop({ default: false })
+  isViceCaptain: boolean;
 }
 export const EventParticipantSchema = SchemaFactory.createForClass(EventParticipant);
 skipSchoolTenant(EventParticipantSchema);
