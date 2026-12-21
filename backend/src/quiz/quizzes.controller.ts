@@ -16,6 +16,7 @@ import { Roles } from '../auth/decorators/roles.decorator.js';
 import { CurrentUser } from '../auth/decorators/current-user.decorator.js';
 import { ACADEMIC_STAFF_ROLES, TEACHING_STAFF_ROLES, UserRole } from '../users/schemas/user.schema.js';
 import { QuizzesService } from './quizzes.service.js';
+import { CreateQuizRoundDto, UpdateQuizRoundDto } from './dto/quiz-rounds.dto.js';
 import {
   ApproveQuizDto,
   CreateQuizDto,
@@ -99,6 +100,38 @@ export class QuizzesController {
     @CurrentUser('schoolId') schoolId: string,
   ) {
     return this.quizzes.update(id, dto, userId, role, schoolId);
+  }
+
+  @Get('quizzes/:id/rounds')
+  @Roles(...allQuizRoles)
+  findRounds(
+    @Param('id') id: string,
+    @CurrentUser('role') role: UserRole,
+  ) {
+    return this.quizzes.findRounds(id, role);
+  }
+
+  @Post('quizzes/:id/rounds')
+  @Roles(...quizStaffRoles)
+  createRound(
+    @Param('id') id: string,
+    @Body() dto: CreateQuizRoundDto,
+    @CurrentUser('userId') userId: string,
+    @CurrentUser('role') role: UserRole,
+  ) {
+    return this.quizzes.createRound(id, dto, userId, role);
+  }
+
+  @Patch('quizzes/:id/rounds/:roundId')
+  @Roles(...quizStaffRoles)
+  updateRound(
+    @Param('id') id: string,
+    @Param('roundId') roundId: string,
+    @Body() dto: UpdateQuizRoundDto,
+    @CurrentUser('userId') userId: string,
+    @CurrentUser('role') role: UserRole,
+  ) {
+    return this.quizzes.updateRound(id, roundId, dto, userId, role);
   }
 
   @Patch('quizzes/:id/approve')
