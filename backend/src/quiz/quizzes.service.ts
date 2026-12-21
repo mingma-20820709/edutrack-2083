@@ -916,7 +916,10 @@ export class QuizzesService {
     }
     if (configuredRounds.length) {
       quiz.totalMarks = await this.calculateProgrammeMaxMarks(quiz, configuredRounds);
+      quiz.totalQuestionCount = await this.calculateProgrammeQuestionCount(quiz, configuredRounds);
       await this.activateRoundQuestionSet(quiz, configuredRounds[0]);
+    } else {
+      quiz.totalQuestionCount = quiz.questions.length;
     }
     const now = new Date();
     await this.attemptModel.updateMany(
@@ -1136,7 +1139,7 @@ export class QuizzesService {
         attempt.status = 'submitted';
         attempt.submittedAt = attempt.submittedAt ?? new Date();
       }
-      attempt.unansweredCount = Math.max(0, quiz.questions.length - attempt.answers.length);
+      attempt.unansweredCount = Math.max(0, (quiz.totalQuestionCount || quiz.questions.length) - attempt.answers.length);
       await attempt.save();
     }
     await this.recomputeRanks(quiz._id);
@@ -1975,6 +1978,20 @@ export class QuizzesService {
   // ---------------------------------------------------------------------------
   // Private Helpers
   // ---------------------------------------------------------------------------
+
+  private async calculateProgrammeQuestionCount(quiz: Quiz, rounds: QuizRound[]) {
+    let total = 0;
+    for (const round of rounds) {
+      let availableCount = quiz.questions.length;
+      if (round.questionQuizId) {
+        const source = await this.quizModel.findById(round.questionQuizId).select('questions').lean();
+        if (!source) throw new NotFoundException(`Question set for round "${round.name}" was not found`);
+        availableCount = source.questions?.length ?? 0;
+      }
+      total += round.questionCount > 0 ? Math.min(round.questionCount, availableCount) : availableCount;
+    }
+    return total;
+  }
 
   private async calculateProgrammeMaxMarks(quiz: Quiz, rounds: QuizRound[]) {
     let total = 0;
