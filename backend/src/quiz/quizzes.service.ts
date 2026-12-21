@@ -132,7 +132,7 @@ export class QuizzesService {
     if (questionSource === 'independent_gk' && dto.autoPickGk && dto.autoPickGk.count > questionLimit) {
       throw new BadRequestException(`This round allows at most ${questionLimit} questions`);
     }
-    const questions = questionSource === 'independent_gk'
+    let questions = questionSource === 'independent_gk'
       ? await this.buildIndependentGkQuizQuestions(
           dto.questions,
           dto.autoPickGk,
@@ -161,6 +161,18 @@ export class QuizzesService {
             inheritedTopics,
           );
 
+    // The quiz-level regular-answer value is the default for every selected question.
+    // Explicit per-question marks entered in the quiz setup remain overrides.
+    const defaultCorrectPoints = linkedRound?.correctPoints ?? dto.correctPoints ?? 10;
+    const explicitQuestionMarks = new Map(
+      (dto.questions ?? [])
+        .filter((item) => item.marks !== undefined)
+        .map((item) => [String(item.questionId), item.marks as number]),
+    );
+    questions = questions.map((question) => ({
+      ...question,
+      marks: explicitQuestionMarks.get(String(question.questionId)) ?? defaultCorrectPoints,
+    }));
     const totalMarks = questions.reduce((sum, q) => sum + q.marks, 0);
     const organizerIds = Array.from(new Set([...(dto.organizerIds ?? []), userId])).map(
       (id) => new Types.ObjectId(id),
