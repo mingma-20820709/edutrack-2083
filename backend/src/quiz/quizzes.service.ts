@@ -1253,6 +1253,18 @@ export class QuizzesService {
     if (dto.passed && ((dto.answer ?? '').trim() || (dto.selectedOptions?.length ?? 0) > 0)) {
       throw new BadRequestException('A passed question cannot include an answer');
     }
+    if (dto.passed) {
+      const rotationParticipants = await this.attemptModel
+        .find({ quizId: quiz._id })
+        .sort({ createdAt: 1, _id: 1 })
+        .select('_id')
+        .lean();
+      const activeIndex = quiz.liveState?.activeParticipantIndex ?? 0;
+      const activeAttemptId = rotationParticipants[activeIndex]?._id;
+      if (!activeAttemptId || String(activeAttemptId) !== String(attempt._id)) {
+        throw new BadRequestException('Only the currently active team can pass this question');
+      }
+    }
 
     const priorPasses = isTeamCompetition
       ? await this.attemptModel
@@ -1311,6 +1323,10 @@ export class QuizzesService {
         quiz.liveState.rotationDirection = direction;
         await quiz.save();
       }
+    }
+    await this.recomputeRanks(quiz._id);
+    if (quiz.eventId) {
+      await this.syncScoresToEvent(quiz as Quiz & { _id: Types.ObjectId });
     }
     return this.attemptModel.findById(attempt._id).lean();
   }
