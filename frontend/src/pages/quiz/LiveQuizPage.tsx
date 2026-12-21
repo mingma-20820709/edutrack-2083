@@ -92,6 +92,7 @@ type LiveState = {
     maxScore: number;
     correctCount: number;
     wrongCount: number;
+    passedCount?: number;
     answeredCount: number;
     percentage: number;
     status: string;
@@ -628,7 +629,7 @@ export function LiveQuizPage() {
                       <Table.Td>{s.rank}</Table.Td>
                       <Table.Td>
                         <Text size="sm" fw={500}>{s.participantName}</Text>
-                        <Text size="xs" c="dimmed">{s.correctCount}✓ · {s.wrongCount}✗</Text>
+                        <Text size="xs" c="dimmed">{s.correctCount}✓ · {s.wrongCount}✗ · {s.passedCount ?? 0} passed</Text>
                       </Table.Td>
                       <Table.Td>
                         <Badge color="indigo">{s.totalScore} / {s.maxScore}</Badge>
