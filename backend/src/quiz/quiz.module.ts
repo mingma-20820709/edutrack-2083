@@ -7,8 +7,8 @@ import { SchoolClass, SchoolClassSchema } from '../classes/schemas/class.schema.
 import { House, HouseSchema } from '../houses/schemas/house.schema.js';
 import { CompetitionGroup, CompetitionGroupSchema } from '../houses/schemas/competition-group.schema.js';
 import { Subject, SubjectSchema } from '../subjects/schemas/subject.schema.js';
-import { EventsController } from '../events/events.controller.js';
-import { EventsService } from '../events/events.service.js';
+import { EventsController } from './events.controller.js';
+import { EventsService } from './events.service.js';
 import { QuizEvent, QuizEventSchema } from './schemas/quiz-event.schema.js';
 import { Question, QuestionSchema } from './schemas/question.schema.js';
 import { SharedAcademicQuestion, SharedAcademicQuestionSchema } from './schemas/shared-academic-question.schema.js';
