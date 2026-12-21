@@ -153,6 +153,286 @@ export class ReportsService {
     };
   }
 
+
+  async getClassAnalytics(classId: string, query: ClassAnalyticsQueryDto, userId: string, role: UserRole) {
+    const classObjectId = this.objectId(classId, 'class');
+    this.validateDate(query.date);
+    const anchorDate = new Date(query.date + 'T00:00:00.000Z');
+    let fromDate: Date;
+    let toDate: Date;
+    if (query.period === ClassAnalyticsPeriod.MONTH) {
+      fromDate = new Date(Date.UTC(anchorDate.getUTCFullYear(), anchorDate.getUTCMonth(), 1));
+      toDate = new Date(Date.UTC(anchorDate.getUTCFullYear(), anchorDate.getUTCMonth() + 1, 0, 23, 59, 59, 999));
+    } else {
+      const day = anchorDate.getUTCDay();
+      const mondayOffset = day === 0 ? -6 : 1 - day;
+      fromDate = new Date(anchorDate);
+      fromDate.setUTCDate(anchorDate.getUTCDate() + mondayOffset);
+      toDate = new Date(fromDate);
+      toDate.setUTCDate(fromDate.getUTCDate() + 6);
+      toDate.setUTCHours(23, 59, 59, 999);
+    }
+    const duration = toDate.getTime() - fromDate.getTime() + 1;
+    const previousFrom = new Date(fromDate.getTime() - duration);
+    const previousTo = new Date(fromDate.getTime() - 1);
+    const dateKey = (date: Date) => date.toISOString().slice(0, 10);
+
+    const schoolClass = await this.classModel.findById(classObjectId).select('className section academicYear').lean();
+    if (!schoolClass) throw new NotFoundException('Class not found');
+
+    let allowedSubjectIds: Types.ObjectId[] | undefined;
+    let canViewAttendance = false;
+    if (academicRoles.has(role) || role === UserRole.MANAGER) {
+      canViewAttendance = true;
+    } else if (role === UserRole.LEVEL_COORDINATOR) {
+      const user = await this.userModel.findById(this.objectId(userId, 'user')).select('attendanceLevel').lean();
+      if (!user?.attendanceLevel || !this.classMatchesLevel(schoolClass.className, user.attendanceLevel)) {
+        throw new ForbiddenException('You can only view analytics within your assigned grade level');
+      }
+      canViewAttendance = true;
+    } else if (TEACHING_STAFF_ROLES.includes(role as (typeof TEACHING_STAFF_ROLES)[number])) {
+      const teacher = await this.teacherModel.findOne({ userId: this.objectId(userId, 'user'), isActive: true }).select('_id').lean();
+      if (!teacher) throw new ForbiddenException('Active teacher profile is required');
+      const assignments = await this.teacherAssignmentModel.find({ teacherId: teacher._id, classId: classObjectId, isActive: true }).select('subjectId').lean();
+      if (!assignments.length) throw new ForbiddenException('You are not assigned to this class');
+      allowedSubjectIds = assignments.map((item) => item.subjectId);
+    } else {
+      throw new ForbiddenException('You cannot view class analytics');
+    }
+
+    const requestedSubjectId = query.subjectId ? this.objectId(query.subjectId, 'subject') : undefined;
+    if (requestedSubjectId && allowedSubjectIds && !allowedSubjectIds.some((id) => id.equals(requestedSubjectId))) {
+      throw new ForbiddenException('You are not assigned to the selected subject for this class');
+    }
+    const subjectFilter = requestedSubjectId ?? (allowedSubjectIds?.length ? { $in: allowedSubjectIds } : undefined);
+    const students = await this.studentModel.find({
+      currentClassId: classObjectId,
+      status: { $nin: [StudentStatus.INACTIVE, StudentStatus.TRANSFERRED, StudentStatus.GRADUATED] },
+    } as never).select('_id firstName middleName lastName rollNumber').sort({ rollNumber: 1 }).lean();
+    const studentIds = students.map((student) => student._id);
+    const overallFrom = previousFrom;
+    const overallTo = toDate;
+    const range = { $gte: overallFrom, $lte: overallTo };
+    const assignmentFilter: Record<string, unknown> = {
+      classId: classObjectId,
+      studentIds: { $in: studentIds },
+      status: { $in: [AssignmentStatus.PUBLISHED, AssignmentStatus.CLOSED] },
+      $or: [{ assignedAt: range }, { sessionDate: range }, { dueAt: range }],
+    };
+    if (subjectFilter) assignmentFilter.subjectId = subjectFilter;
+
+    const [assignments, attendanceRecords, weaknesses] = await Promise.all([
+      this.assignmentModel.find(assignmentFilter as never)
+        .select('kind title subjectId topicId studentIds assignedAt sessionDate dueAt totalMarks')
+        .populate('subjectId', 'name code')
+        .populate('topicId', 'name title')
+        .lean(),
+      canViewAttendance
+        ? this.attendanceModel.find({ classId: classObjectId, dateKey: { $gte: dateKey(previousFrom), $lte: dateKey(toDate) } }).select('dateKey entries').sort({ dateKey: 1 }).lean()
+        : Promise.resolve([]),
+      this.weaknessModel.find({
+        classId: classObjectId,
+        ...(subjectFilter ? { subjectId: subjectFilter } : {}),
+        lastObservedAt: range,
+      } as never).populate('subjectId', 'name code').populate('topicId', 'name title').lean(),
+    ]);
+    const assignmentIds = assignments.map((assignment) => assignment._id);
+    const responses = assignmentIds.length
+      ? await this.responseModel.find({ assignmentId: { $in: assignmentIds }, studentId: { $in: studentIds } })
+        .select('assignmentId studentId attemptCount attempts').lean()
+      : [];
+    const responseByKey = new Map(responses.map((response) => [response.assignmentId.toString() + ':' + response.studentId.toString(), response]));
+    const responseIds = responses.map((response) => response._id);
+    const evaluations = responseIds.length
+      ? await this.evaluationModel.find({ responseId: { $in: responseIds } })
+        .select('responseId submissionAttempt revision percentage marksAwarded totalMarks evaluatedAt')
+        .sort({ evaluatedAt: -1, revision: -1 }).lean()
+      : [];
+    const evaluationByResponse = new Map<string, (typeof evaluations)[number]>();
+    for (const evaluation of evaluations) {
+      const response = responses.find((item) => item._id.toString() === evaluation.responseId.toString());
+      if (response && evaluation.submissionAttempt === response.attemptCount && !evaluationByResponse.has(evaluation.responseId.toString())) {
+        evaluationByResponse.set(evaluation.responseId.toString(), evaluation);
+      }
+    }
+
+    type PeriodMetrics = {
+      assigned: number; submitted: number; evaluated: number; awaitingEvaluation: number;
+      missing: number; late: number; marksAwarded: number; availableMarks: number;
+      attendancePresent: number; attendanceAbsent: number; attendanceLate: number; attendanceLeave: number;
+      evaluatedPercentages: number[];
+      byStudent: Map<string, number[]>;
+      bySubject: Map<string, { subject: unknown; assigned: number; evaluated: number; marks: number; available: number; percentages: number[] }>;
+      byTopic: Map<string, { topic: unknown; assigned: number; evaluated: number; marks: number; available: number; percentages: number[] }>;
+      daily: Map<string, { assigned: number; submitted: number; evaluated: number; marks: number; available: number; attendancePresent: number; attendanceAbsent: number }>;
+    };
+    const createMetrics = (): PeriodMetrics => ({
+      assigned: 0, submitted: 0, evaluated: 0, awaitingEvaluation: 0, missing: 0, late: 0,
+      marksAwarded: 0, availableMarks: 0, attendancePresent: 0, attendanceAbsent: 0,
+      attendanceLate: 0, attendanceLeave: 0, evaluatedPercentages: [],
+      byStudent: new Map(), bySubject: new Map(), byTopic: new Map(), daily: new Map(),
+    });
+    const current = createMetrics();
+    const previous = createMetrics();
+    const isInRange = (value?: Date) => Boolean(value && value >= fromDate && value <= toDate);
+    const inPreviousRange = (value?: Date) => Boolean(value && value >= previousFrom && value <= previousTo);
+    const addWork = (metrics: PeriodMetrics, assignment: (typeof assignments)[number], studentId: string, periodStart: Date) => {
+      metrics.assigned += 1;
+      const response = responseByKey.get(assignment._id.toString() + ':' + studentId);
+      const attempt = response?.attempts?.find((item: { attemptNumber: number; submittedAt?: Date; isLate?: boolean }) => item.attemptNumber === response.attemptCount);
+      const submitted = Boolean(attempt?.submittedAt);
+      const evaluation = response ? evaluationByResponse.get(response._id.toString()) : undefined;
+      const due = assignment.kind === AssignmentKind.HOMEWORK ? assignment.dueAt : assignment.sessionDate ?? assignment.assignedAt;
+      const missing = !submitted && Boolean(due && due < periodStart);
+      if (submitted) metrics.submitted += 1;
+      if (missing) metrics.missing += 1;
+      if (attempt?.isLate) metrics.late += 1;
+      if (submitted && !evaluation) metrics.awaitingEvaluation += 1;
+      if (evaluation) {
+        metrics.evaluated += 1;
+        metrics.marksAwarded += evaluation.marksAwarded;
+        metrics.availableMarks += evaluation.totalMarks;
+        metrics.evaluatedPercentages.push(evaluation.percentage);
+        const studentScores = metrics.byStudent.get(studentId) ?? [];
+        studentScores.push(evaluation.percentage);
+        metrics.byStudent.set(studentId, studentScores);
+      }
+      const subject = assignment.subjectId as unknown as { _id?: Types.ObjectId; name?: string; code?: string };
+      const topic = assignment.topicId as unknown as { _id?: Types.ObjectId; name?: string; title?: string } | undefined;
+      const subjectKey = subject?._id?.toString() ?? String(assignment.subjectId);
+      const subjectMetric = metrics.bySubject.get(subjectKey) ?? { subject, assigned: 0, evaluated: 0, marks: 0, available: 0, percentages: [] };
+      subjectMetric.assigned += 1;
+      if (evaluation) { subjectMetric.evaluated += 1; subjectMetric.marks += evaluation.marksAwarded; subjectMetric.available += evaluation.totalMarks; subjectMetric.percentages.push(evaluation.percentage); }
+      metrics.bySubject.set(subjectKey, subjectMetric);
+      if (topic) {
+        const topicKey = topic._id?.toString() ?? String(assignment.topicId);
+        const topicMetric = metrics.byTopic.get(topicKey) ?? { topic, assigned: 0, evaluated: 0, marks: 0, available: 0, percentages: [] };
+        topicMetric.assigned += 1;
+        if (evaluation) { topicMetric.evaluated += 1; topicMetric.marks += evaluation.marksAwarded; topicMetric.available += evaluation.totalMarks; topicMetric.percentages.push(evaluation.percentage); }
+        metrics.byTopic.set(topicKey, topicMetric);
+      }
+      const eventDate = assignment.kind === AssignmentKind.HOMEWORK ? assignment.dueAt ?? assignment.assignedAt : assignment.sessionDate ?? assignment.assignedAt;
+      const key = dateKey(eventDate);
+      const daily = metrics.daily.get(key) ?? { assigned: 0, submitted: 0, evaluated: 0, marks: 0, available: 0, attendancePresent: 0, attendanceAbsent: 0 };
+      daily.assigned += 1;
+      if (submitted) daily.submitted += 1;
+      if (evaluation) { daily.evaluated += 1; daily.marks += evaluation.marksAwarded; daily.available += evaluation.totalMarks; }
+      metrics.daily.set(key, daily);
+    };
+
+    for (const assignment of assignments) {
+      for (const assignedStudentId of assignment.studentIds) {
+        const studentKey = assignedStudentId.toString();
+        if (isInRange(assignment.assignedAt) || isInRange(assignment.sessionDate) || isInRange(assignment.dueAt)) addWork(current, assignment, studentKey, fromDate);
+        else if (inPreviousRange(assignment.assignedAt) || inPreviousRange(assignment.sessionDate) || inPreviousRange(assignment.dueAt)) addWork(previous, assignment, studentKey, previousFrom);
+      }
+    }
+    const studentName = new Map(students.map((student) => [student._id.toString(), [student.firstName, student.middleName, student.lastName].filter(Boolean).join(' ')]));
+    const studentImprovement = students.map((student) => {
+      const key = student._id.toString();
+      const currentScores = current.byStudent.get(key) ?? [];
+      const previousScores = previous.byStudent.get(key) ?? [];
+      const currentAverage = currentScores.length ? currentScores.reduce((sum, value) => sum + value, 0) / currentScores.length : null;
+      const previousAverage = previousScores.length ? previousScores.reduce((sum, value) => sum + value, 0) / previousScores.length : null;
+      return {
+        studentId: student._id,
+        name: studentName.get(key),
+        rollNumber: student.rollNumber,
+        currentEvaluated: currentScores.length,
+        previousEvaluated: previousScores.length,
+        currentAverage: currentAverage === null ? null : Number(currentAverage.toFixed(2)),
+        previousAverage: previousAverage === null ? null : Number(previousAverage.toFixed(2)),
+        change: currentAverage === null || previousAverage === null ? null : Number((currentAverage - previousAverage).toFixed(2)),
+      };
+    });
+    const attendanceByDay = new Map<string, { present: number; absent: number; late: number; leave: number }>();
+    for (const record of attendanceRecords) {
+      const counts = { present: 0, absent: 0, late: 0, leave: 0 };
+      for (const entry of record.entries) {
+        if (entry.status === AttendanceStatus.PRESENT) counts.present += 1;
+        else if (entry.status === AttendanceStatus.ABSENT) counts.absent += 1;
+        else if (entry.status === AttendanceStatus.LATE) counts.late += 1;
+        else if (entry.status === AttendanceStatus.LEAVE) counts.leave += 1;
+      }
+      attendanceByDay.set(record.dateKey, counts);
+      if (record.dateKey >= dateKey(fromDate) && record.dateKey <= dateKey(toDate)) {
+        current.attendancePresent += counts.present;
+        current.attendanceAbsent += counts.absent;
+        current.attendanceLate += counts.late;
+        current.attendanceLeave += counts.leave;
+      } else {
+        previous.attendancePresent += counts.present;
+        previous.attendanceAbsent += counts.absent;
+        previous.attendanceLate += counts.late;
+        previous.attendanceLeave += counts.leave;
+      }
+      const daily = current.daily.get(record.dateKey) ?? { assigned: 0, submitted: 0, evaluated: 0, marks: 0, available: 0, attendancePresent: 0, attendanceAbsent: 0 };
+      daily.attendancePresent = counts.present + counts.late;
+      daily.attendanceAbsent = counts.absent;
+      current.daily.set(record.dateKey, daily);
+    }
+    const weaknessCounts = new Map<string, { tag: string; displayTag: string; occurrences: number; students: Set<string>; subjects: Set<string>; topics: Set<string> }>();
+    for (const weakness of weaknesses) {
+      if (weakness.lastObservedAt < fromDate || weakness.lastObservedAt > toDate) continue;
+      const key = weakness.tag.toLowerCase();
+      const item = weaknessCounts.get(key) ?? { tag: weakness.tag, displayTag: weakness.displayTag, occurrences: 0, students: new Set<string>(), subjects: new Set<string>(), topics: new Set<string>() };
+      item.occurrences += weakness.occurrenceCount;
+      item.students.add(weakness.studentId.toString());
+      item.subjects.add(weakness.subjectId.toString());
+      if (weakness.topicId) item.topics.add(weakness.topicId.toString());
+      weaknessCounts.set(key, item);
+    }
+    const summarize = (metrics: PeriodMetrics) => ({
+      assigned: metrics.assigned, submitted: metrics.submitted, evaluated: metrics.evaluated,
+      awaitingEvaluation: metrics.awaitingEvaluation, missing: metrics.missing, late: metrics.late,
+      marksAwarded: metrics.marksAwarded, availableMarks: metrics.availableMarks,
+      averagePercentage: metrics.availableMarks ? Number((metrics.marksAwarded / metrics.availableMarks * 100).toFixed(2)) : null,
+      meanAssignmentPercentage: metrics.evaluatedPercentages.length
+        ? Number((metrics.evaluatedPercentages.reduce((sum, value) => sum + value, 0) / metrics.evaluatedPercentages.length).toFixed(2))
+        : null,
+      attendance: canViewAttendance ? {
+        present: metrics.attendancePresent, absent: metrics.attendanceAbsent,
+        late: metrics.attendanceLate, leave: metrics.attendanceLeave,
+        markedEntries: metrics.attendancePresent + metrics.attendanceAbsent + metrics.attendanceLate + metrics.attendanceLeave,
+      } : null,
+    });
+    const mapPerformance = (map: PeriodMetrics['bySubject']) => [...map.values()].map((item) => ({
+      subject: item.subject, assigned: item.assigned, evaluated: item.evaluated,
+      averagePercentage: item.available ? Number((item.marks / item.available * 100).toFixed(2)) : null,
+      meanAssignmentPercentage: item.percentages.length ? Number((item.percentages.reduce((sum, value) => sum + value, 0) / item.percentages.length).toFixed(2)) : null,
+    })).sort((a, b) => (a.subject as { name?: string })?.name?.localeCompare((b.subject as { name?: string })?.name ?? '') ?? 0);
+    const dailyTrend = [...current.daily.entries()].sort(([a], [b]) => a.localeCompare(b)).map(([date, item]) => ({
+      date, assigned: item.assigned, submitted: item.submitted, evaluated: item.evaluated,
+      evaluatedAccuracy: item.available ? Number((item.marks / item.available * 100).toFixed(2)) : null,
+      attendance: canViewAttendance ? { presentOrLate: item.attendancePresent, absent: item.attendanceAbsent } : null,
+    }));
+    return {
+      class: { id: schoolClass._id, className: schoolClass.className, section: schoolClass.section, academicYear: schoolClass.academicYear },
+      period: { type: query.period, from: dateKey(fromDate), to: dateKey(toDate), comparisonFrom: dateKey(previousFrom), comparisonTo: dateKey(previousTo), anchorDate: query.date },
+      scope: { subjectId: requestedSubjectId ?? null, subjectIds: allowedSubjectIds ?? null, attendanceIncluded: canViewAttendance },
+      summary: summarize(current),
+      comparison: summarize(previous),
+      improvement: {
+        studentsWithComparableResults: studentImprovement.filter((item) => item.change !== null).length,
+        improved: studentImprovement.filter((item) => item.change !== null && item.change > 0).length,
+        declined: studentImprovement.filter((item) => item.change !== null && item.change < 0).length,
+        unchanged: studentImprovement.filter((item) => item.change === 0).length,
+        students: studentImprovement.filter((item) => item.currentEvaluated > 0 || item.previousEvaluated > 0),
+      },
+      subjectPerformance: mapPerformance(current.bySubject),
+      topicPerformance: [...current.byTopic.values()].map((item) => ({
+        topic: item.topic, assigned: item.assigned, evaluated: item.evaluated,
+        averagePercentage: item.available ? Number((item.marks / item.available * 100).toFixed(2)) : null,
+      })),
+      recurringWeaknesses: [...weaknessCounts.values()].map((item) => ({
+        tag: item.tag, displayTag: item.displayTag, occurrences: item.occurrences,
+        affectedStudents: item.students.size, subjectCount: item.subjects.size, topicCount: item.topics.size,
+      })).sort((a, b) => b.affectedStudents - a.affectedStudents || b.occurrences - a.occurrences),
+      dailyTrend,
+      studentsNeedingSupport: weaknesses.filter((item) => item.status === 'active').length,
+    };
+  }
+
   async getMyProgress(userId: string, query: StudentProgressReportQueryDto, role: UserRole) {
     if (role !== UserRole.STUDENT) throw new ForbiddenException('Only student accounts can use this endpoint');
     const student = await this.studentModel.findOne({ userId: this.objectId(userId, 'user') }).select('_id').lean();
