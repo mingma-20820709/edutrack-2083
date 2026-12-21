@@ -1014,6 +1014,7 @@ export class QuizzesService {
       status: quiz.status,
       totalQuestions: quiz.questions.length,
       totalMarks: quiz.totalMarks,
+      passPoints: quiz.passPoints ?? 5,
       durationMinutes: quiz.durationMinutes,
       perQuestionSeconds: quiz.perQuestionSeconds,
       negativeMarkingEnabled: quiz.negativeMarkingEnabled,
