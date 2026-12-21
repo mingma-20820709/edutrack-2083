@@ -78,7 +78,7 @@ type EventItem = {
   rounds?: Array<{ name: string; format?: string; questionFormat?: string; answerMode?: string; questionCategoryMode?: string; questionCategories?: string[]; questionTopics?: string[]; questionCount?: number; timeLimitSeconds?: number }>;
 };
 type StaffUser = { _id: string; displayName?: string; username?: string; role: string };
-type ManagedQuizRound = { _id: string; order: number; name: string; status: string; format: string; questionCount: number; timeLimitSeconds: number; correctPoints: number; wrongPenalty?: number; negativeMarkingEnabled?: boolean; timeBonusPoints?: number; allowSteal?: boolean; allowPass: boolean; passPoints: number; rotationType: 'unidirectional' | 'bidirectional' };
+type ManagedQuizRound = { _id: string; order: number; name: string; status: string; format: string; questionCount: number; timeLimitSeconds: number; correctPoints: number; wrongPenalty?: number; negativeMarkingEnabled?: boolean; timeBonusPoints?: number; allowSteal?: boolean; allowPass: boolean; passPoints: number; rotationType: 'unidirectional' | 'bidirectional'; questionQuizId?: string | { _id: string; title?: string } };
 type IndependentGkQuestion = {
   _id: string; text: string; textNepali?: string; type: string; difficulty: string;
   categoryId?: { name?: string } | string; status: string;
@@ -176,6 +176,7 @@ export function QuizzesPage() {
   const [newRoundAllowPass, setNewRoundAllowPass] = useState(false);
   const [newRoundPassPoints, setNewRoundPassPoints] = useState(5);
   const [newRoundRotation, setNewRoundRotation] = useState<'unidirectional' | 'bidirectional'>('unidirectional');
+  const [newRoundQuestionQuizId, setNewRoundQuestionQuizId] = useState<string | null>(null);
 
 
   // Reference data for modal
@@ -632,6 +633,7 @@ export function QuizzesPage() {
         allowPass: newRoundAllowPass,
         passPoints: newRoundPassPoints,
         rotationType: newRoundRotation,
+        ...(newRoundQuestionQuizId ? { questionQuizId: newRoundQuestionQuizId } : {}),
       };
       if (editingRoundId) {
         const { data } = await api.patch<ManagedQuizRound>(
@@ -2166,6 +2168,7 @@ export function QuizzesPage() {
                           setNewRoundAllowPass(round.allowPass);
                           setNewRoundPassPoints(round.passPoints);
                           setNewRoundRotation(round.rotationType);
+                          setNewRoundQuestionQuizId(typeof round.questionQuizId === 'object' ? round.questionQuizId?._id ?? null : round.questionQuizId ?? null);
                         }}
                       >
                         Edit
@@ -2181,6 +2184,17 @@ export function QuizzesPage() {
           <Title order={5}>{editingRoundId ? 'Edit round' : 'Add a round'}</Title>
           <TextInput label="Round name" value={newRoundName} onChange={(event) => setNewRoundName(event.currentTarget.value)} placeholder="e.g. Rapid Fire" />
           <Select label="Round format" searchable data={roundFormatOptions} value={newRoundFormat} onChange={(value) => value && setNewRoundFormat(value)} />
+          <Select
+            label="Question set for this round"
+            description="Choose a quiz whose saved question list should be used by this round. Leave empty to use the programme quiz question set."
+            searchable
+            clearable
+            value={newRoundQuestionQuizId}
+            onChange={setNewRoundQuestionQuizId}
+            data={quizzes
+              .filter((quiz) => quiz._id !== roundProgramme?._id)
+              .map((quiz) => ({ value: quiz._id, label: quiz.title }))}
+          />
           <SimpleGrid cols={2}>
             <NumberInput label="Question count" min={0} max={200} value={newRoundQuestionCount} onChange={(value) => setNewRoundQuestionCount(Number(value) || 0)} />
             <NumberInput label="Seconds per question" min={1} max={3600} value={newRoundTimeLimit} onChange={(value) => setNewRoundTimeLimit(Number(value) || 30)} />
