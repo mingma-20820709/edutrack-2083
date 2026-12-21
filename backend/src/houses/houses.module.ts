@@ -8,7 +8,7 @@ import { HousesService } from './houses.service.js';
 import { Student, StudentSchema } from '../students/schemas/student.schema.js';
 import { SchoolClass, SchoolClassSchema } from '../classes/schemas/class.schema.js';
 import { User, UserSchema } from '../users/schemas/user.schema.js';
-import { QuizEvent, QuizEventSchema } from '../events/schemas/event.schema.js';
+import { QuizEvent, QuizEventSchema } from '../quiz/schemas/quiz-event.schema.js';
 
 @Module({
   imports: [
