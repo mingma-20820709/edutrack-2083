@@ -1542,6 +1542,12 @@ export class QuizzesService {
     if (attempt.status === 'submitted' || attempt.status === 'graded') {
       throw new BadRequestException('This attempt has already been submitted');
     }
+    const buzzerRound = ['buzzer', 'early_buzzer', 'knockout_buzzer', 'continuous_buzzer', 'fastest_finger'].includes(quiz.roundFormat)
+      || ['buzzer', 'early_buzzer'].includes(quiz.answerMode);
+    if (role === UserRole.STUDENT && buzzerRound
+      && String(quiz.liveState?.buzzedAttemptId ?? '') !== String(attempt._id)) {
+      throw new ForbiddenException('Press and win the buzzer before submitting your answer');
+    }
     if (role !== UserRole.STUDENT) {
       this.assertCanManageQuiz(quiz, userId, role);
     }
@@ -1622,6 +1628,11 @@ export class QuizzesService {
 
     this.recalculateAttemptTotals(attempt, quiz);
     await attempt.save();
+    if (buzzerRound && String(quiz.liveState?.buzzedAttemptId ?? '') === String(attempt._id)) {
+      quiz.liveState.buzzedAttemptId = undefined;
+      quiz.liveState.buzzedAt = undefined;
+      await quiz.save();
+    }
 
     // Passing hands the same live question to the next team. The next host
     // submission remains explicit, so no participant can answer on another team's behalf.
