@@ -171,6 +171,13 @@ export class QuizzesService {
       && String(programme.eventId) !== String(questionQuiz.eventId)) {
       throw new BadRequestException('The round quiz belongs to a different competition event');
     }
+    const sourceQuestions = questionQuiz?.questions ?? programme.questions;
+    const requestedQuestionIds = [...new Set(dto.questionIds ?? [])];
+    if (requestedQuestionIds.length && requestedQuestionIds.some(
+      (questionId) => !sourceQuestions.some((question) => String(question.questionId) === questionId),
+    )) {
+      throw new BadRequestException('Every selected round question must belong to the chosen question set');
+    }
     const order = await this.quizRoundModel.countDocuments({ programmeQuizId: programme._id }) + 1;
     return this.quizRoundModel.create({
       ...dto,
@@ -232,15 +239,27 @@ export class QuizzesService {
     if (!nextNegativeMarking && nextWrongPenalty > 0) {
       throw new BadRequestException('Set the wrong-answer penalty to zero or enable negative marking');
     }
-    if (questionQuizId) {
-      const linkedQuiz = await this.quizModel.findById(this.objectId(questionQuizId, 'round quiz'));
-      if (!linkedQuiz) throw new NotFoundException('Round quiz not found');
-      if (programme.eventId && linkedQuiz.eventId
-        && String(programme.eventId) !== String(linkedQuiz.eventId)) {
-        throw new BadRequestException('The round quiz belongs to a different competition event');
-      }
-      round.questionQuizId = linkedQuiz._id;
+    const linkedQuestionQuiz = questionQuizId
+      ? await this.quizModel.findById(this.objectId(questionQuizId, 'round quiz'))
+      : round.questionQuizId
+        ? await this.quizModel.findById(round.questionQuizId)
+        : null;
+    if (questionQuizId && !linkedQuestionQuiz) throw new NotFoundException('Round quiz not found');
+    if (linkedQuestionQuiz && programme.eventId && linkedQuestionQuiz.eventId
+      && String(programme.eventId) !== String(linkedQuestionQuiz.eventId)) {
+      throw new BadRequestException('The round quiz belongs to a different competition event');
     }
+    if (dto.questionIds?.length) {
+      const sourceQuestions = linkedQuestionQuiz?.questions ?? programme.questions;
+      const requestedIds = [...new Set(dto.questionIds)];
+      if (requestedIds.some((questionId) => !sourceQuestions.some(
+        (question) => String(question.questionId) === questionId,
+      ))) {
+        throw new BadRequestException('Every selected round question must belong to the chosen question set');
+      }
+      configuration.questionIds = requestedIds.map((questionId) => this.objectId(questionId, 'round question'));
+    }
+    if (linkedQuestionQuiz && questionQuizId) round.questionQuizId = linkedQuestionQuiz._id;
     if (scheduledAt) {
       const parsedSchedule = new Date(scheduledAt);
       if (Number.isNaN(parsedSchedule.getTime())) {
