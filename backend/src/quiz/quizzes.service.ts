@@ -160,7 +160,7 @@ export class QuizzesService {
     if (dto.allowSteal && !dto.allowPass) {
       throw new BadRequestException('Stealing cannot be enabled when passing is disabled');
     }
-    if (dto.negativeMarkingEnabled === false && (dto.wrongPenalty ?? 0) > 0) {
+    if (!(dto.negativeMarkingEnabled ?? false) && (dto.wrongPenalty ?? 0) > 0) {
       throw new BadRequestException('Set the wrong-answer penalty to zero or enable negative marking');
     }
     const questionQuiz = dto.questionQuizId
