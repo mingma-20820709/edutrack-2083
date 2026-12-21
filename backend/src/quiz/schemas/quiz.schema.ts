@@ -1,7 +1,43 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
 import { Types } from 'mongoose';
 import { skipSchoolTenant } from '../../schools/school-tenant.plugin.js';
-import { EVENT_ANSWER_MODES, EVENT_QUESTION_CATEGORY_MODES, EVENT_QUESTION_FORMATS, EVENT_ROTATION_TYPES, EVENT_ROUND_FORMATS, EventTimetableSlot, EventTimetableSlotSchema, type EventAnswerMode, type EventQuestionCategoryMode, type EventQuestionFormat, type EventRotationType, type EventRoundFormat } from '../../events/schemas/event.schema.js';
+import { EventTimetableSlot, EventTimetableSlotSchema } from '../../events/schemas/event.schema.js';
+
+export const QUIZ_ROTATION_TYPES = ['unidirectional', 'bidirectional'] as const;
+export type QuizRotationType = (typeof QUIZ_ROTATION_TYPES)[number];
+export const QUIZ_ROUND_FORMATS = [
+  'standard_qa', 'direct_answer', 'mcq', 'written', 'true_false', 'fill_blank', 'one_word',
+  'matching', 'multiple_select', 'odd_one_out', 'complete_statement', 'question_chain',
+  'buzzer', 'early_buzzer', 'rapid_fire', 'fastest_finger', 'lightning', 'knockout_buzzer',
+  'head_to_head', 'sudden_death', 'continuous_buzzer', 'pass', 'bounce_back', 'steal',
+  'team_discussion', 'captain_only', 'individual_representative', 'relay', 'challenge_answer',
+  'team_consensus', 'picture', 'map', 'audio', 'video', 'logo', 'silhouette', 'zoom_in',
+  'picture_connect', 'quote_completion', 'video_observation', 'what_happens_next', 'spot_difference',
+  'emoji_symbol', 'connect', 'mystery_person', 'mystery_place', 'who_am_i', 'riddle', 'pattern',
+  'number_puzzle', 'logical_reasoning', 'sequence', 'code_breaking', 'anagram', 'word_association',
+  'missing_link', 'category_choice', 'subject_specialist', 'general_knowledge', 'current_affairs',
+  'geography', 'history', 'science', 'mathematics', 'technology', 'sports', 'literature_language',
+  'culture_heritage', 'local_knowledge', 'wager', 'double_or_nothing', 'jackpot', 'mystery_points',
+  'auction', 'power_up', 'lifeline', 'risk_reward', 'closest_answer', 'ranking', 'confidence',
+  'audience_poll', 'ask_audience', 'audience_challenge', 'team_vs_audience', 'live_online', 'qr_code',
+  'multiplayer', 'jeopardy_style', 'survey_top_answers', 'millionaire_ladder', 'treasure_hunt',
+  'escape_room', 'question_grid', 'progressive_clue', 'reverse_quiz', 'peer_question',
+  'practical_experiment', 'debate_defend', 'memory',
+] as const;
+export type QuizRoundFormat = (typeof QUIZ_ROUND_FORMATS)[number];
+export const QUIZ_QUESTION_FORMATS = [
+  'mixed', 'mcq', 'single_choice', 'true_false', 'fill_blank', 'short_answer', 'written',
+  'matching', 'multiple_select', 'numerical', 'image', 'audio', 'video', 'puzzle',
+] as const;
+export type QuizQuestionFormat = (typeof QUIZ_QUESTION_FORMATS)[number];
+export const QUIZ_ANSWER_MODES = [
+  'direct', 'direct_answer', 'mcq_selection', 'oral_direct', 'written', 'buzzer', 'early_buzzer',
+  'written_submission', 'simultaneous', 'rapid_fire', 'relay', 'captain_only', 'team_consensus',
+  'audience_vote',
+] as const;
+export type QuizAnswerMode = (typeof QUIZ_ANSWER_MODES)[number];
+export const QUIZ_QUESTION_CATEGORY_MODES = ['category_based', 'mixed'] as const;
+export type QuizQuestionCategoryMode = (typeof QUIZ_QUESTION_CATEGORY_MODES)[number];
 import { QUESTION_TYPES, QuestionOption, type QuestionType } from './question.schema.js';
 
 export const QUIZ_PROGRAMME_TYPES = [
@@ -174,17 +210,17 @@ export class Quiz {
   @Prop({ type: String, required: true, enum: QUIZ_PARTICIPATION_MODES, default: 'individual' })
   participationMode: QuizParticipationMode;
 
-  @Prop({ type: String, enum: EVENT_ROTATION_TYPES, default: 'unidirectional' })
-  rotationType: EventRotationType;
+  @Prop({ type: String, enum: QUIZ_ROTATION_TYPES, default: 'unidirectional' })
+  rotationType: QuizRotationType;
 
-  @Prop({ type: String, enum: EVENT_ROUND_FORMATS, default: 'standard_qa' })
-  roundFormat: EventRoundFormat;
+  @Prop({ type: String, enum: QUIZ_ROUND_FORMATS, default: 'standard_qa' })
+  roundFormat: QuizRoundFormat;
 
-  @Prop({ type: String, enum: EVENT_QUESTION_FORMATS, default: 'mixed' })
-  questionFormat: EventQuestionFormat;
+  @Prop({ type: String, enum: QUIZ_QUESTION_FORMATS, default: 'mixed' })
+  questionFormat: QuizQuestionFormat;
 
-  @Prop({ type: String, enum: EVENT_ANSWER_MODES, default: 'direct' })
-  answerMode: EventAnswerMode;
+  @Prop({ type: String, enum: QUIZ_ANSWER_MODES, default: 'direct' })
+  answerMode: QuizAnswerMode;
 
   @Prop({ type: Number, min: 1, default: 10 })
   roundQuestionLimit: number;
@@ -192,8 +228,8 @@ export class Quiz {
   @Prop({ type: Number, min: 5, default: 30 })
   roundTimeLimitSeconds: number;
 
-  @Prop({ type: String, enum: EVENT_QUESTION_CATEGORY_MODES, default: 'mixed' })
-  questionCategoryMode: EventQuestionCategoryMode;
+  @Prop({ type: String, enum: QUIZ_QUESTION_CATEGORY_MODES, default: 'mixed' })
+  questionCategoryMode: QuizQuestionCategoryMode;
 
   @Prop({ type: [String], default: [] })
   questionCategories: string[];
