@@ -18,6 +18,7 @@ import { Question, type QuestionCategory, type QuestionType } from './schemas/qu
 import { SharedAcademicQuestion } from './schemas/shared-academic-question.schema.js';
 import { Quiz, QuizQuestionItem } from './schemas/quiz.schema.js';
 import { QuizAttempt } from './schemas/quiz-attempt.schema.js';
+import { QuizRound } from './schemas/quiz-round.schema.js';
 import { GkQuestion } from '../gk/schemas/gk-question.schema.js';
 import {
   ApproveQuizDto,
@@ -31,11 +32,13 @@ import {
   SubmitAnswerDto,
   UpdateQuizDto,
 } from './dto/quizzes.dto.js';
+import { CreateQuizRoundDto, UpdateQuizRoundDto } from './dto/quiz-rounds.dto.js';
 
 @Injectable()
 export class QuizzesService {
   constructor(
     @InjectModel(Quiz.name) private readonly quizModel: Model<Quiz>,
+    @InjectModel(QuizRound.name) private readonly quizRoundModel: Model<QuizRound>,
     @InjectModel(QuizAttempt.name) private readonly attemptModel: Model<QuizAttempt>,
     @InjectModel(Question.name) private readonly questionModel: Model<Question>,
     @InjectModel(SharedAcademicQuestion.name) private readonly sharedQuestionModel: Model<SharedAcademicQuestion>,
@@ -48,6 +51,93 @@ export class QuizzesService {
     @InjectModel(QuizEvent.name) private readonly eventModel: Model<QuizEvent>,
     private readonly academicManagement: AcademicManagementService,
   ) {}
+
+  async findRounds(programmeQuizId: string, role: UserRole) {
+    const programme = await this.findDoc(programmeQuizId);
+    if (!(ACADEMIC_STAFF_ROLES as readonly UserRole[]).includes(role)
+      && !(TEACHING_STAFF_ROLES as readonly UserRole[]).includes(role)
+      && role !== UserRole.QUIZ_COORDINATOR && role !== UserRole.QUIZ_ORGANIZER
+      && role !== UserRole.QUIZ_CLUB_COACH && role !== UserRole.HOUSE_COORDINATOR) {
+      throw new ForbiddenException('You do not have permission to view quiz rounds');
+    }
+    return this.quizRoundModel.find({ programmeQuizId: programme._id })
+      .populate('questionQuizId', 'title status totalMarks questionCount')
+      .sort({ order: 1 })
+      .lean();
+  }
+
+  async createRound(
+    programmeQuizId: string,
+    dto: CreateQuizRoundDto,
+    userId: string,
+    role: UserRole,
+  ) {
+    const programme = await this.findDoc(programmeQuizId);
+    this.assertCanManageQuiz(programme, userId, role);
+    if (!['competition_event', 'class_house'].includes(programme.programmeType)) {
+      throw new BadRequestException('Separate rounds can only be added to competition or house quiz programmes');
+    }
+    if (dto.questionCategoryMode === 'category_based' && !dto.questionCategories?.length) {
+      throw new BadRequestException('Choose at least one category for a category-based round');
+    }
+    const questionQuiz = dto.questionQuizId
+      ? await this.quizModel.findById(this.objectId(dto.questionQuizId, 'round quiz'))
+      : null;
+    if (dto.questionQuizId && !questionQuiz) throw new NotFoundException('Round quiz not found');
+    if (questionQuiz && programme.eventId && questionQuiz.eventId
+      && String(programme.eventId) !== String(questionQuiz.eventId)) {
+      throw new BadRequestException('The round quiz belongs to a different competition event');
+    }
+    const order = await this.quizRoundModel.countDocuments({ programmeQuizId: programme._id }) + 1;
+    return this.quizRoundModel.create({
+      ...dto,
+      programmeQuizId: programme._id,
+      order,
+      status: 'draft',
+      ...(dto.scheduledAt ? { scheduledAt: new Date(dto.scheduledAt) } : {}),
+      ...(dto.questionQuizId ? { questionQuizId: this.objectId(dto.questionQuizId, 'round quiz') } : {}),
+    });
+  }
+
+  async updateRound(
+    programmeQuizId: string,
+    roundId: string,
+    dto: UpdateQuizRoundDto,
+    userId: string,
+    role: UserRole,
+  ) {
+    const programme = await this.findDoc(programmeQuizId);
+    this.assertCanManageQuiz(programme, userId, role);
+    const round = await this.quizRoundModel.findOne({
+      _id: this.objectId(roundId, 'quiz round'),
+      programmeQuizId: programme._id,
+    });
+    if (!round) throw new NotFoundException('Quiz round not found');
+    if (round.status === 'completed' || round.status === 'cancelled') {
+      throw new BadRequestException('Completed or cancelled rounds cannot be changed');
+    }
+    const { scheduledAt, questionQuizId, ...configuration } = dto;
+    const hasConfigurationChange = Object.keys(configuration).some((key) => key !== 'status');
+    if (round.status === 'live' && hasConfigurationChange) {
+      throw new BadRequestException('A live round configuration is locked; pause or complete the round before editing');
+    }
+    if (dto.questionCategoryMode === 'category_based'
+      && !(dto.questionCategories ?? round.questionCategories ?? []).length) {
+      throw new BadRequestException('Choose at least one category for a category-based round');
+    }
+    if (questionQuizId) {
+      const linkedQuiz = await this.quizModel.findById(this.objectId(questionQuizId, 'round quiz'));
+      if (!linkedQuiz) throw new NotFoundException('Round quiz not found');
+      if (programme.eventId && linkedQuiz.eventId
+        && String(programme.eventId) !== String(linkedQuiz.eventId)) {
+        throw new BadRequestException('The round quiz belongs to a different competition event');
+      }
+      round.questionQuizId = linkedQuiz._id;
+    }
+    if (scheduledAt) round.scheduledAt = new Date(scheduledAt);
+    Object.assign(round, configuration);
+    return round.save();
+  }
 
   async create(dto: CreateQuizDto, userId: string, role: UserRole, schoolId: string) {
     const isAcademicStaff = (ACADEMIC_STAFF_ROLES as readonly UserRole[]).includes(role);
