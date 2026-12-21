@@ -13,6 +13,7 @@ import { AssignmentSubmissionsPage } from './pages/AssignmentSubmissionsPage';
 import { AssessmentQuestionBankPage } from './pages/AssessmentQuestionBankPage';
 import { DailyLearningRecordPage } from './pages/DailyLearningRecordPage';
 import { ClassDailyPerformancePage } from './pages/ClassDailyPerformancePage';
+import { ClassAnalyticsPage } from './pages/ClassAnalyticsPage';
 import { ProgressReportsPage } from './pages/ProgressReportsPage';
 import { AuditLogsPage } from './pages/AuditLogsPage';
 import { EventsPage } from './pages/EventsPage';
@@ -98,6 +99,7 @@ function AppRoutes() {
             <Route path="/assessment-questions" element={<AssessmentQuestionBankPage />} />
             <Route path="/daily-learning-records" element={<DailyLearningRecordPage />} />
             <Route path="/class-daily-performance" element={<ClassDailyPerformancePage />} />
+            <Route path="/class-analytics" element={<ClassAnalyticsPage />} />
             <Route path="/assignments/:assignmentId/submissions" element={<AssignmentSubmissionsPage />} />
             <Route path="/students" element={<StudentsPage />} />
             <Route path="/students/:studentId" element={<StudentProfilePage />} />
