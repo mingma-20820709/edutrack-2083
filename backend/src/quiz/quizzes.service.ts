@@ -1254,6 +1254,10 @@ export class QuizzesService {
       throw new BadRequestException('A passed question cannot include an answer');
     }
     if (dto.passed) {
+      const currentQuestion = quiz.questions[quiz.liveState?.currentQuestionIndex ?? 0];
+      if (!currentQuestion || String(currentQuestion.questionId) !== String(question.questionId)) {
+        throw new BadRequestException('Only the currently displayed question can be passed');
+      }
       const rotationParticipants = await this.attemptModel
         .find({ quizId: quiz._id })
         .sort({ createdAt: 1, _id: 1 })
@@ -1266,13 +1270,18 @@ export class QuizzesService {
       }
     }
 
-    const priorPasses = isTeamCompetition
+    const passHistory = isTeamCompetition
       ? await this.attemptModel
           .find({ quizId: quiz._id, answers: { $elemMatch: { questionId: question.questionId, passed: true } } })
-          .select('_id')
+          .select('_id answers')
           .lean()
       : [];
-    const passSource = priorPasses.find((item) => String(item._id) !== String(attempt._id));
+    const passSource = passHistory
+      .filter((item) => String(item._id) !== String(attempt._id))
+      .flatMap((item) => item.answers
+        .filter((answer) => String(answer.questionId) === String(question.questionId) && answer.passed)
+        .map((answer) => ({ attemptId: item._id, answeredAt: answer.answeredAt })))
+      .sort((a, b) => new Date(b.answeredAt ?? 0).getTime() - new Date(a.answeredAt ?? 0).getTime())[0];
     const wasPassed = Boolean(passSource);
     const evaluated = dto.passed
       ? { isCorrect: undefined, marksAwarded: 0 }
@@ -1289,7 +1298,7 @@ export class QuizzesService {
       isCorrect: evaluated.isCorrect,
       passed: Boolean(dto.passed),
       wasPassed,
-      passedFromAttemptId: wasPassed ? passSource?._id : undefined,
+      passedFromAttemptId: wasPassed ? passSource?.attemptId : undefined,
       marksAwarded,
       timeTakenSeconds: dto.timeTakenSeconds,
       answeredAt: new Date(),
