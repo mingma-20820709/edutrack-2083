@@ -13,8 +13,26 @@ permissions:
 
 jobs:
   backend:
-    name: Backend build and tests
+    name: Backend build, unit and isolated database e2e tests
     runs-on: ubuntu-latest
+    services:
+      mongodb:
+        image: mongo:7.0
+        ports:
+          - 27017:27017
+        options: >-
+          --health-cmd "mongosh --quiet --eval 'db.adminCommand({ ping: 1 })'"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      NODE_ENV: test
+      MONGODB_URI: mongodb://127.0.0.1:27017/edutrack_quiz_e2e
+      JWT_SECRET: ci-only-jwt-secret-please-never-use-in-production-12345
+      JWT_REFRESH_SECRET: ci-only-refresh-secret-never-use-in-production-12345
+      ADMIN_EMAIL: ci-admin@example.test
+      ADMIN_PASSWORD: CiOnlyStrongPassword123!
+      ADMIN_USERNAME: ci-admin
     defaults:
       run:
         working-directory: backend
@@ -28,6 +46,7 @@ jobs:
       - run: npm install --package-lock=true --legacy-peer-deps --no-audit --no-fund
       - run: npm run build
       - run: npm test
+      - run: npm run test:e2e
 
   frontend:
     name: Frontend typecheck and production build
