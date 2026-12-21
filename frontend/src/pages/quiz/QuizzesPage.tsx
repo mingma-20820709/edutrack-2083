@@ -669,7 +669,7 @@ export function QuizzesPage() {
         passPoints: newRoundPassPoints,
         maxPassesPerQuestion: newRoundMaxPasses,
         rotationType: newRoundRotation,
-        questionQuizId: newRoundQuestionQuizId,
+        ...(editingRoundId ? { questionQuizId: newRoundQuestionQuizId } : newRoundQuestionQuizId ? { questionQuizId: newRoundQuestionQuizId } : {}),
         questionIds: newRoundQuestionIds,
       };
       if (editingRoundId) {
