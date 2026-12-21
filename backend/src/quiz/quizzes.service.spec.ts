@@ -239,6 +239,7 @@ describe('QuizService & QuizzesService', () => {
       _id: new Types.ObjectId(),
       name: 'Rapid Fire',
       questionQuizId: sourceQuizId,
+      questionIds: [sourceQuestions[1].questionId],
       questionCount: 1,
       correctPoints: 15,
       wrongPenalty: 2,
@@ -269,6 +270,7 @@ describe('QuizService & QuizzesService', () => {
     })['activateRoundQuestionSet'](programme as Quiz, round);
 
     expect(programme.questions).toHaveLength(1);
+    expect(programme.questions[0].text).toBe('Question B');
     expect(programme.questions[0].marks).toBe(15);
     expect(programme.questions[0].negativeMarks).toBe(2);
     expect(programme.questions[0].timeLimitSeconds).toBe(20);
