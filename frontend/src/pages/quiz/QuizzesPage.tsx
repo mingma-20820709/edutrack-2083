@@ -78,7 +78,7 @@ type EventItem = {
   rounds?: Array<{ name: string; format?: string; questionFormat?: string; answerMode?: string; questionCategoryMode?: string; questionCategories?: string[]; questionTopics?: string[]; questionCount?: number; timeLimitSeconds?: number }>;
 };
 type StaffUser = { _id: string; displayName?: string; username?: string; role: string };
-type ManagedQuizRound = { _id: string; order: number; name: string; status: string; format: string; questionCount: number; qualificationMarks?: number; timeLimitSeconds: number; correctPoints: number; wrongPenalty?: number; negativeMarkingEnabled?: boolean; timeBonusPoints?: number; allowSteal?: boolean; allowPass: boolean; passPoints: number; rotationType: 'unidirectional' | 'bidirectional'; questionQuizId?: string | { _id: string; title?: string }; questionIds?: string[] };
+type ManagedQuizRound = { _id: string; order: number; name: string; status: string; format: string; questionCount: number; qualificationMarks?: number; timeLimitSeconds: number; correctPoints: number; wrongPenalty?: number; negativeMarkingEnabled?: boolean; timeBonusPoints?: number; allowSteal?: boolean; allowPass: boolean; passPoints: number; maxPassesPerQuestion?: number; rotationType: 'unidirectional' | 'bidirectional'; questionQuizId?: string | { _id: string; title?: string }; questionIds?: string[] };
 type IndependentGkQuestion = {
   _id: string; text: string; textNepali?: string; type: string; difficulty: string;
   categoryId?: { name?: string } | string; status: string;
@@ -176,6 +176,7 @@ export function QuizzesPage() {
   const [newRoundAllowSteal, setNewRoundAllowSteal] = useState(false);
   const [newRoundAllowPass, setNewRoundAllowPass] = useState(false);
   const [newRoundPassPoints, setNewRoundPassPoints] = useState(5);
+  const [newRoundMaxPasses, setNewRoundMaxPasses] = useState(0);
   const [newRoundRotation, setNewRoundRotation] = useState<'unidirectional' | 'bidirectional'>('unidirectional');
   const [newRoundQuestionQuizId, setNewRoundQuestionQuizId] = useState<string | null>(null);
   const [newRoundQuestionIds, setNewRoundQuestionIds] = useState<string[]>([]);
@@ -666,6 +667,7 @@ export function QuizzesPage() {
         allowSteal: newRoundAllowPass && newRoundAllowSteal,
         allowPass: newRoundAllowPass,
         passPoints: newRoundPassPoints,
+        maxPassesPerQuestion: newRoundMaxPasses,
         rotationType: newRoundRotation,
         questionQuizId: newRoundQuestionQuizId,
         questionIds: newRoundQuestionIds,
@@ -2203,6 +2205,7 @@ export function QuizzesPage() {
                           setNewRoundAllowSteal(round.allowSteal ?? false);
                           setNewRoundAllowPass(round.allowPass);
                           setNewRoundPassPoints(round.passPoints);
+                          setNewRoundMaxPasses(round.maxPassesPerQuestion ?? 0);
                           setNewRoundRotation(round.rotationType);
                           const linkedQuestionQuizId = typeof round.questionQuizId === 'object' ? round.questionQuizId?._id ?? null : round.questionQuizId ?? null;
                           setNewRoundQuestionQuizId(linkedQuestionQuizId);
@@ -2258,6 +2261,7 @@ export function QuizzesPage() {
             <NumberInput label="Time bonus points" min={0} max={1000} value={newRoundTimeBonus} onChange={(value) => setNewRoundTimeBonus(Number(value) || 0)} />
             <NumberInput label="Wrong-answer penalty" min={0} max={1000} value={newRoundWrongPenalty} disabled={!newRoundNegativeMarking} onChange={(value) => setNewRoundWrongPenalty(Number(value) || 0)} />
             <NumberInput label="Pass points" min={0} max={1000} value={newRoundPassPoints} onChange={(value) => setNewRoundPassPoints(Number(value) || 0)} />
+            <NumberInput label="Maximum passes per question (0 = unlimited)" min={0} max={50} value={newRoundMaxPasses} onChange={(value) => setNewRoundMaxPasses(Number(value) || 0)} />
           </SimpleGrid>
           <Switch label="Enable negative marking" checked={newRoundNegativeMarking} onChange={(event) => { setNewRoundNegativeMarking(event.currentTarget.checked); if (!event.currentTarget.checked) setNewRoundWrongPenalty(0); }} />
           <Switch label="Allow passing to another team" checked={newRoundAllowPass} onChange={(event) => { setNewRoundAllowPass(event.currentTarget.checked); if (!event.currentTarget.checked) setNewRoundAllowSteal(false); }} />
@@ -2288,6 +2292,7 @@ export function QuizzesPage() {
               setNewRoundAllowSteal(false);
               setNewRoundAllowPass(false);
               setNewRoundPassPoints(5);
+              setNewRoundMaxPasses(0);
               setNewRoundRotation('unidirectional');
               setNewRoundQuestionQuizId(null);
               setNewRoundQuestionIds([]);
