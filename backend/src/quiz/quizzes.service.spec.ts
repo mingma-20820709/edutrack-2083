@@ -396,6 +396,69 @@ describe('QuizService & QuizzesService', () => {
     )).rejects.toBeInstanceOf(BadRequestException);
   });
 
+  it('awards pass points to the next team that answers correctly after a handoff', async () => {
+    const quizId = new Types.ObjectId();
+    const questionId = new Types.ObjectId();
+    const firstAttemptId = new Types.ObjectId();
+    const secondAttemptId = new Types.ObjectId();
+    const firstAttempt = {
+      _id: firstAttemptId, quizId, status: 'in_progress', answers: [],
+      totalScore: 0, maxScore: 10, correctCount: 0, wrongCount: 0, unansweredCount: 1,
+      save: vi.fn().mockImplementation(function (this: unknown) { return Promise.resolve(this); }),
+    };
+    const secondAttempt = {
+      _id: secondAttemptId, quizId, status: 'in_progress', answers: [],
+      totalScore: 0, maxScore: 10, correctCount: 0, wrongCount: 0, unansweredCount: 1,
+      save: vi.fn().mockImplementation(function (this: unknown) { return Promise.resolve(this); }),
+    };
+    const quizDoc = {
+      _id: quizId, status: 'live', createdBy: new Types.ObjectId(userId), organizerIds: [],
+      participationMode: 'group', rotationType: 'unidirectional', allowPass: true,
+      maxPassesPerQuestion: 0, correctPoints: 10, passPoints: 5, totalMarks: 10,
+      questions: [{ questionId, order: 1, marks: 10, negativeMarks: 0, type: 'short_answer', text: 'Capital?', correctAnswer: 'Kathmandu' }],
+      liveState: { currentQuestionIndex: 0, activeParticipantIndex: 0, rotationDirection: 1 },
+      save: vi.fn().mockImplementation(function (this: unknown) { return Promise.resolve(this); }),
+    };
+    quizModel.findById.mockResolvedValue(quizDoc);
+    attemptModel.findOne
+      .mockResolvedValueOnce(firstAttempt)
+      .mockResolvedValueOnce(secondAttempt);
+    attemptModel.findById.mockReturnValue({ lean: vi.fn().mockImplementation(() => Promise.resolve(secondAttempt)) });
+
+    let findCall = 0;
+    attemptModel.find.mockImplementation(() => {
+      findCall += 1;
+      const passedHistory = [{ _id: firstAttemptId, answers: [{ questionId, passed: true, answeredAt: new Date() }] }];
+      const docs = findCall === 2 ? [] : findCall === 5 ? passedHistory : [firstAttempt, secondAttempt];
+      const query: Record<string, unknown> = {
+        sort: vi.fn().mockReturnThis(),
+        select: vi.fn().mockReturnThis(),
+        lean: vi.fn().mockResolvedValue(docs),
+        then: (resolve: (value: unknown) => unknown) => Promise.resolve(docs).then(resolve),
+      };
+      return query;
+    });
+
+    await quizzesService.submitAnswer(
+      quizId.toString(),
+      { attemptId: firstAttemptId.toString(), questionId: questionId.toString(), passed: true },
+      userId,
+      UserRole.ADMIN,
+    );
+    expect(quizDoc.liveState.activeParticipantIndex).toBe(1);
+    expect(firstAttempt.answers[0].passed).toBe(true);
+
+    await quizzesService.submitAnswer(
+      quizId.toString(),
+      { attemptId: secondAttemptId.toString(), questionId: questionId.toString(), answer: 'Kathmandu' },
+      userId,
+      UserRole.ADMIN,
+    );
+    expect(secondAttempt.totalScore).toBe(5);
+    expect(secondAttempt.answers[0].wasPassed).toBe(true);
+    expect(String(secondAttempt.answers[0].passedFromAttemptId)).toBe(String(firstAttemptId));
+  });
+
   it('does not allow an unrelated staff member to submit a team answer or pass', async () => {
     const quizId = new Types.ObjectId();
     const questionId = new Types.ObjectId();
