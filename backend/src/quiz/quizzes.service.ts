@@ -932,6 +932,10 @@ export class QuizzesService {
       .sort({ totalScore: -1, submittedAt: 1 })
       .lean();
 
+    const currentQuestionPassCount = attempts.reduce((total, attempt) => total + (attempt.answers ?? []).filter(
+      (answer) => String(answer.questionId) === String(rawQuestion?.questionId) && answer.passed,
+    ).length, 0);
+
     const myAttempt =
       role === UserRole.STUDENT
         ? attempts.find((a) => String(a.userId || '') === userId) ?? null
@@ -1018,6 +1022,9 @@ export class QuizzesService {
       totalQuestions: quiz.questions.length,
       totalMarks: quiz.totalMarks,
       passPoints: quiz.passPoints ?? 5,
+      allowPass: quiz.allowPass !== false,
+      maxPassesPerQuestion: quiz.maxPassesPerQuestion ?? 0,
+      currentQuestionPassCount,
       durationMinutes: quiz.durationMinutes,
       perQuestionSeconds: quiz.perQuestionSeconds,
       negativeMarkingEnabled: quiz.negativeMarkingEnabled,
