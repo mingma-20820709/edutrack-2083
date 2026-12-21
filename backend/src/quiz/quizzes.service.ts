@@ -2323,18 +2323,35 @@ export class QuizzesService {
       : 0;
   }
 
+  /**
+   * Competition ranking uses an explicit, stable tie-break sequence:
+   * total score, correct answers, fewer wrong answers, then submission time.
+   * A remaining exact tie shares the same rank (standard competition ranking).
+   */
   private async recomputeRanks(quizId: Types.ObjectId) {
     const attempts = await this.attemptModel
       .find({ quizId })
-      .sort({ totalScore: -1, submittedAt: 1, startedAt: 1 });
+      .sort({
+        totalScore: -1,
+        correctCount: -1,
+        wrongCount: 1,
+        submittedAt: 1,
+        startedAt: 1,
+        _id: 1,
+      });
     let currentRank = 0;
-    let prevScore: number | null = null;
+    let previousKey = '';
     for (let i = 0; i < attempts.length; i += 1) {
       const attempt = attempts[i];
-      if (prevScore === null || attempt.totalScore < prevScore) {
-        currentRank = i + 1;
-        prevScore = attempt.totalScore;
-      }
+      const key = [
+        Number(attempt.totalScore ?? 0),
+        Number(attempt.correctCount ?? 0),
+        Number(attempt.wrongCount ?? 0),
+        attempt.submittedAt ? new Date(attempt.submittedAt).getTime() : Number.MAX_SAFE_INTEGER,
+        attempt.startedAt ? new Date(attempt.startedAt).getTime() : Number.MAX_SAFE_INTEGER,
+      ].join(':');
+      if (i === 0 || key !== previousKey) currentRank = i + 1;
+      previousKey = key;
       attempt.rank = currentRank;
       await attempt.save();
     }
