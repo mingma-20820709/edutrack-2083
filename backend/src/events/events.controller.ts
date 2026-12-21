@@ -48,11 +48,13 @@ export class EventsController {
     return this.events.create(dto, role, userId);
   }
 
+  @Roles(...organizers, UserRole.HOUSE_COORDINATOR)
   @Get()
   findAll() {
     return this.events.findAll();
   }
 
+  @Roles(...organizers, UserRole.HOUSE_COORDINATOR)
   @Get(':id')
   findOne(@Param('id') id: string) {
     return this.events.findOne(id);
