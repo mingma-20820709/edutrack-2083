@@ -52,6 +52,86 @@ export class QuizzesService {
     private readonly academicManagement: AcademicManagementService,
   ) {}
 
+  /**
+   * Idempotently copies embedded legacy QuizEvent.rounds into quiz_rounds.
+   * Existing event documents remain untouched until the UI and all readers
+   * have been migrated and the copied records have been verified.
+   */
+  async migrateLegacyEventRounds() {
+    const legacyEvents = await this.eventModel.find({
+      rounds: { $exists: true, $ne: [] },
+    }).lean();
+    let migrated = 0;
+    let alreadyPresent = 0;
+    let skipped = 0;
+
+    for (const event of legacyEvents) {
+      for (let index = 0; index < (event.rounds ?? []).length; index += 1) {
+        const legacyRound = event.rounds[index];
+        const linkedQuizId = legacyRound.quizId;
+        if (!linkedQuizId) {
+          skipped += 1;
+          continue;
+        }
+        const programmeQuiz = await this.quizModel.findById(linkedQuizId).select('_id eventId').lean();
+        if (!programmeQuiz || (programmeQuiz.eventId
+          && String(programmeQuiz.eventId) !== String(event._id))) {
+          skipped += 1;
+          continue;
+        }
+
+        const existing = await this.quizRoundModel.findOne({
+          programmeQuizId: programmeQuiz._id,
+          order: index + 1,
+        }).select('_id').lean();
+        if (existing) {
+          alreadyPresent += 1;
+          continue;
+        }
+
+        await this.quizRoundModel.create({
+          programmeQuizId: programmeQuiz._id,
+          legacyEventId: event._id,
+          name: legacyRound.name,
+          order: index + 1,
+          status: legacyRound.status === 'live' || legacyRound.status === 'completed'
+            ? legacyRound.status
+            : 'scheduled',
+          format: legacyRound.format ?? 'standard_qa',
+          questionFormat: legacyRound.questionFormat ?? 'mixed',
+          answerMode: legacyRound.answerMode ?? 'direct',
+          questionCategoryMode: legacyRound.questionCategoryMode ?? 'mixed',
+          questionCategories: legacyRound.questionCategories ?? [],
+          questionTopics: legacyRound.questionTopics ?? [],
+          teamMechanics: legacyRound.teamMechanics ?? [],
+          timeLimitSeconds: legacyRound.timeLimitSeconds ?? 30,
+          correctPoints: legacyRound.correctPoints ?? 10,
+          wrongPenalty: legacyRound.wrongPenalty ?? 0,
+          timeBonusPoints: legacyRound.timeBonusPoints ?? 0,
+          negativeMarkingEnabled: legacyRound.negativeMarkingEnabled ?? false,
+          allowPass: legacyRound.allowPass ?? false,
+          rotationType: legacyRound.rotationType ?? 'unidirectional',
+          passPoints: legacyRound.passPoints ?? 5,
+          noPassPoints: legacyRound.noPassPoints ?? 0,
+          allowSteal: legacyRound.allowSteal ?? false,
+          maxAttempts: legacyRound.maxAttempts ?? 1,
+          questionCount: legacyRound.questionCount ?? 10,
+          scheduledAt: legacyRound.scheduledAt,
+          questionQuizId: linkedQuizId,
+        });
+        migrated += 1;
+      }
+    }
+
+    return {
+      scannedEvents: legacyEvents.length,
+      migrated,
+      alreadyPresent,
+      skipped,
+      note: 'Legacy embedded rounds were copied, not deleted. Review the result before retiring legacy fields.',
+    };
+  }
+
   async findRounds(programmeQuizId: string, userId: string, role: UserRole) {
     const programme = await this.findDoc(programmeQuizId);
     this.assertCanManageQuiz(programme, userId, role);
