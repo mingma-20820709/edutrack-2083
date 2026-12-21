@@ -5,7 +5,7 @@ import { Roles } from '../auth/decorators/roles.decorator.js';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard.js';
 import { RolesGuard } from '../auth/guards/roles.guard.js';
 import { ACADEMIC_STAFF_ROLES, TEACHING_STAFF_ROLES, UserRole } from '../users/schemas/user.schema.js';
-import { ClassProgressReportQueryDto, StudentProgressReportQueryDto } from './dto/student-progress-report.dto.js';
+import { ClassAnalyticsQueryDto, ClassProgressReportQueryDto, StudentProgressReportQueryDto } from './dto/student-progress-report.dto.js';
 import { ReportsService } from './reports.service.js';
 
 @ApiTags('Student progress reports')
@@ -25,6 +25,17 @@ export class ReportsController {
     @CurrentUser('role') role: UserRole,
   ) {
     return this.reportsService.getClassProgress(classId, query, userId, role);
+  }
+
+  @Get('classes/:classId/analytics')
+  @Roles(...ACADEMIC_STAFF_ROLES, UserRole.MANAGER, UserRole.LEVEL_COORDINATOR, ...TEACHING_STAFF_ROLES)
+  getClassAnalytics(
+    @Param('classId') classId: string,
+    @Query() query: ClassAnalyticsQueryDto,
+    @CurrentUser('userId') userId: string,
+    @CurrentUser('role') role: UserRole,
+  ) {
+    return this.reportsService.getClassAnalytics(classId, query, userId, role);
   }
 
   @Get('me/progress')
