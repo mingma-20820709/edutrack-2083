@@ -158,7 +158,7 @@ describe('QuizService & QuizzesService', () => {
       _id: quizId,
       status: 'live',
       roundFormat: 'buzzer',
-      liveState: { currentQuestionIndex: 0 },
+      liveState: { currentQuestionIndex: 0, buzzedAttemptId: undefined as Types.ObjectId | undefined, buzzedAt: undefined as Date | undefined },
       questions: [{ questionId }],
       save: vi.fn().mockResolvedValue(undefined),
     };
