@@ -101,6 +101,7 @@ describe('HousesService (Recommendations & Competition Groups)', () => {
     };
     groupModel.findById.mockResolvedValue(groupDoc);
 
+    const adminId = new Types.ObjectId().toString();
     const result = await service.scoreGroupApplicants(groupId.toString(), {
       entries: [
         { studentId: s1.toString(), score: 18, timeTakenSeconds: 120 },
@@ -108,7 +109,7 @@ describe('HousesService (Recommendations & Competition Groups)', () => {
         { studentId: s3.toString(), score: 8, timeTakenSeconds: 60 },
       ],
       runAutoSelect: true,
-    });
+    }, adminId, UserRole.ADMIN);
 
     const bina = result.applicants.find((a) => String(a.studentId) === s2.toString());
     const aarav = result.applicants.find((a) => String(a.studentId) === s1.toString());
