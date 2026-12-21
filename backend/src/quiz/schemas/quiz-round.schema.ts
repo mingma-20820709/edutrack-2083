@@ -95,6 +95,9 @@ export class QuizRound {
   @Prop({ min: 0, max: 200, default: 10 })
   questionCount: number;
 
+  @Prop({ min: 0, max: 10000, default: 0 })
+  qualificationMarks: number;
+
   @Prop({ type: Date })
   scheduledAt?: Date;
 
