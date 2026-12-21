@@ -791,6 +791,9 @@ export class EventsService {
 
     if (dto.groupNumber !== undefined) {
       if (!isGroupEvent) throw new BadRequestException('Group numbers can be assigned only in group competitions');
+      if (dto.groupNumber !== null && participant.status !== 'selected' && nextStatus !== 'selected') {
+        throw new BadRequestException('Select the participant before assigning them to a competition group');
+      }
       if (dto.groupNumber !== null && (dto.groupNumber < 1 || dto.groupNumber > activeGroupCount)) {
         throw new BadRequestException('Choose a group within the configured group limit');
       }
@@ -798,11 +801,18 @@ export class EventsService {
         const groupMemberCount = event.participants.filter(
           (item, index) => index !== participantIndex && item.status === 'selected' && item.groupNumber === dto.groupNumber,
         ).length;
-        if (groupMemberCount >= event.membersPerGroup) {
-          throw new BadRequestException('This group has reached its member limit');
+        const configuredGroup = event.groupIds?.[dto.groupNumber - 1]
+          ? await this.groupModel.findById(event.groupIds[dto.groupNumber - 1]).select('maxMembers').lean()
+          : null;
+        const effectiveLimit = Math.min(event.membersPerGroup, configuredGroup?.maxMembers ?? event.membersPerGroup);
+        if (groupMemberCount >= effectiveLimit) {
+          throw new BadRequestException(`This group has reached its member limit of ${effectiveLimit}`);
         }
       }
-      if (participant.groupNumber !== dto.groupNumber && participant.isCaptain) participant.isCaptain = false;
+      if (participant.groupNumber !== dto.groupNumber) {
+        participant.isCaptain = false;
+        participant.isViceCaptain = false;
+      }
       participant.groupNumber = dto.groupNumber ?? undefined;
     }
     if (dto.status !== undefined) participant.status = dto.status;
