@@ -37,7 +37,7 @@ describe('QuizService & QuizzesService', () => {
     find: vi.fn(),
     countDocuments: vi.fn(),
   };
-  const quizRoundModel = { create: vi.fn(), find: vi.fn(), findOne: vi.fn(), countDocuments: vi.fn() };
+  const quizRoundModel = { create: vi.fn(), find: vi.fn(), findOne: vi.fn(), countDocuments: vi.fn(), updateOne: vi.fn().mockResolvedValue({ modifiedCount: 1 }) };
   const attemptModel = {
     create: vi.fn(),
     findOne: vi.fn(),
