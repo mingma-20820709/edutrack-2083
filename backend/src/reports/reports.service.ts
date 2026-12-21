@@ -15,7 +15,7 @@ import { BasicSkillRecord } from '../basic-skills/schemas/basic-skill-record.sch
 import { HandwritingAssessment } from '../handwriting/schemas/handwriting-assessment.schema.js';
 import { StudentWeakness } from '../weaknesses/schemas/student-weakness.schema.js';
 import { DisciplineObservation } from '../discipline/schemas/discipline-observation.schema.js';
-import { ClassProgressReportQueryDto, StudentProgressReportQueryDto } from './dto/student-progress-report.dto.js';
+import { ClassAnalyticsPeriod, ClassAnalyticsQueryDto, ClassProgressReportQueryDto, StudentProgressReportQueryDto } from './dto/student-progress-report.dto.js';
 import { ACADEMIC_STAFF_ROLES, TEACHING_STAFF_ROLES, UserRole } from '../users/schemas/user.schema.js';
 
 const academicRoles = new Set<UserRole>([...ACADEMIC_STAFF_ROLES, UserRole.MANAGER]);
@@ -276,14 +276,14 @@ export class ReportsService {
     const previous = createMetrics();
     const isInRange = (value?: Date) => Boolean(value && value >= fromDate && value <= toDate);
     const inPreviousRange = (value?: Date) => Boolean(value && value >= previousFrom && value <= previousTo);
-    const addWork = (metrics: PeriodMetrics, assignment: (typeof assignments)[number], studentId: string, periodStart: Date) => {
+    const addWork = (metrics: PeriodMetrics, assignment: (typeof assignments)[number], studentId: string, periodEnd: Date) => {
       metrics.assigned += 1;
       const response = responseByKey.get(assignment._id.toString() + ':' + studentId);
       const attempt = response?.attempts?.find((item: { attemptNumber: number; submittedAt?: Date; isLate?: boolean }) => item.attemptNumber === response.attemptCount);
       const submitted = Boolean(attempt?.submittedAt);
       const evaluation = response ? evaluationByResponse.get(response._id.toString()) : undefined;
       const due = assignment.kind === AssignmentKind.HOMEWORK ? assignment.dueAt : assignment.sessionDate ?? assignment.assignedAt;
-      const missing = !submitted && Boolean(due && due < periodStart);
+      const missing = !submitted && Boolean(due && due <= periodEnd);
       if (submitted) metrics.submitted += 1;
       if (missing) metrics.missing += 1;
       if (attempt?.isLate) metrics.late += 1;
@@ -429,7 +429,7 @@ export class ReportsService {
         affectedStudents: item.students.size, subjectCount: item.subjects.size, topicCount: item.topics.size,
       })).sort((a, b) => b.affectedStudents - a.affectedStudents || b.occurrences - a.occurrences),
       dailyTrend,
-      studentsNeedingSupport: weaknesses.filter((item) => item.status === 'active').length,
+      studentsNeedingSupport: new Set(weaknesses.filter((item) => item.status === 'active' && item.lastObservedAt >= fromDate && item.lastObservedAt <= toDate).map((item) => item.studentId.toString())).size,
     };
   }
 
