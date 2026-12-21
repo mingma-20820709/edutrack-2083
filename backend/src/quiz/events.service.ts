@@ -792,29 +792,43 @@ export class EventsService {
       participant.groupNumber = dto.groupNumber ?? undefined;
     }
     if (dto.status !== undefined) participant.status = dto.status;
-    if (dto.isCaptain === true) {
-      if (nextStatus !== 'selected') {
-        throw new BadRequestException('Only selected participants can be assigned as captain');
-      }
-      if (isHouseEvent) {
-        if (!participant.houseId) throw new BadRequestException('This student must belong to a house before becoming captain');
-        event.participants.forEach((item, index) => {
-          if (index !== participantIndex && String(item.houseId || '') === String(participant.houseId || '')) item.isCaptain = false;
-        });
-      } else if (isGroupEvent) {
-        if (!participant.groupNumber) throw new BadRequestException('Assign this student to a group before making them captain');
-        event.participants.forEach((item, index) => {
-          if (index !== participantIndex && item.groupNumber === participant.groupNumber) item.isCaptain = false;
-        });
-      } else {
-        throw new BadRequestException('Captain assignment is available only for group or house competitions');
-      }
-      participant.isCaptain = true;
-    } else if (dto.isCaptain === false) {
-      participant.isCaptain = false;
+    const leadershipChanges = dto.isCaptain !== undefined || dto.isViceCaptain !== undefined;
+    if (leadershipChanges && nextStatus !== 'selected') {
+      throw new BadRequestException('Only selected participants can be assigned as captain or vice-captain');
     }
+    if (leadershipChanges && !isHouseEvent && !isGroupEvent) {
+      throw new BadRequestException('Leadership assignment is available only for group or house competitions');
+    }
+    if (leadershipChanges && isGroupEvent && !participant.groupNumber) {
+      throw new BadRequestException('Assign this student to a group before assigning team leadership');
+    }
+    if (leadershipChanges && isHouseEvent && !participant.houseId) {
+      throw new BadRequestException('This student must belong to a house before assigning house leadership');
+    }
+    if (dto.isCaptain === true || dto.isViceCaptain === true) {
+      const assigningCaptain = dto.isCaptain === true;
+      event.participants.forEach((item, index) => {
+        if (index === participantIndex) return;
+        const sameTeam = isHouseEvent
+          ? String(item.houseId || '') === String(participant.houseId || '')
+          : item.groupNumber === participant.groupNumber;
+        if (!sameTeam) return;
+        if (assigningCaptain) item.isCaptain = false;
+        else item.isViceCaptain = false;
+      });
+      if (assigningCaptain) {
+        participant.isViceCaptain = false;
+        participant.isCaptain = true;
+      } else {
+        participant.isCaptain = false;
+        participant.isViceCaptain = true;
+      }
+    }
+    if (dto.isCaptain === false) participant.isCaptain = false;
+    if (dto.isViceCaptain === false) participant.isViceCaptain = false;
     if (nextStatus !== 'selected') {
       participant.isCaptain = false;
+      participant.isViceCaptain = false;
       participant.groupNumber = undefined;
     }
     const savedEvent = await event.save();
@@ -828,6 +842,7 @@ export class EventsService {
         if (!shouldInclude) {
           if (applicant) group.applicants = group.applicants.filter((item) => String(item.studentId) !== String(participant.studentId)) as never;
           if (String(group.captainId || '') === String(participant.studentId)) group.captainId = undefined;
+          if (String(group.viceCaptainId || '') === String(participant.studentId)) group.viceCaptainId = undefined;
           await group.save();
           return;
         }
@@ -840,12 +855,13 @@ export class EventsService {
             score: participant.selectionScore,
             status: 'selected',
             isCaptain: Boolean(participant.isCaptain),
-            isViceCaptain: false,
+            isViceCaptain: Boolean(participant.isViceCaptain),
           } as never);
         } else {
           applicant.status = participant.status === 'selected' ? 'selected' : 'waitlisted';
           applicant.score = participant.selectionScore;
           applicant.isCaptain = Boolean(participant.isCaptain && participant.status === 'selected');
+          applicant.isViceCaptain = Boolean(participant.isViceCaptain && participant.status === 'selected');
         }
         if (participant.isCaptain && participant.status === 'selected') {
           group.applicants.forEach((item) => {
@@ -854,6 +870,14 @@ export class EventsService {
           group.captainId = participant.studentId;
         } else if (String(group.captainId || '') === String(participant.studentId)) {
           group.captainId = undefined;
+        }
+        if (participant.isViceCaptain && participant.status === 'selected') {
+          group.applicants.forEach((item) => {
+            if (String(item.studentId) !== String(participant.studentId)) item.isViceCaptain = false;
+          });
+          group.viceCaptainId = participant.studentId;
+        } else if (String(group.viceCaptainId || '') === String(participant.studentId)) {
+          group.viceCaptainId = undefined;
         }
         await group.save();
       };
