@@ -26,6 +26,9 @@ export class QuizRound {
   @Prop({ type: Types.ObjectId, ref: 'QuizEvent', index: true })
   legacyEventId?: Types.ObjectId;
 
+  @Prop({ min: 1 })
+  legacyOrder?: number;
+
   @Prop({ required: true, trim: true, maxlength: 80 })
   name: string;
 
@@ -101,4 +104,4 @@ export class QuizRound {
 
 export const QuizRoundSchema = SchemaFactory.createForClass(QuizRound);
 QuizRoundSchema.index({ programmeQuizId: 1, order: 1 }, { unique: true });
-QuizRoundSchema.index({ legacyEventId: 1, order: 1 });
+QuizRoundSchema.index({ legacyEventId: 1, legacyOrder: 1 }, { unique: true, sparse: true });
