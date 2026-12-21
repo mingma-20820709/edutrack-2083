@@ -388,6 +388,22 @@ describe('QuizService & QuizzesService', () => {
     }));
   });
 
+  it('restricts subject-period quiz management to its creating teacher', () => {
+    const ownerId = new Types.ObjectId();
+    const quiz = {
+      programmeType: 'subject_classroom',
+      createdBy: ownerId,
+      organizerIds: [],
+    } as unknown as Quiz;
+    const assertManage = (quizzesService as unknown as {
+      assertCanManageQuiz: (value: Quiz, actorId: string, actorRole: UserRole) => void;
+    }).assertCanManageQuiz.bind(quizzesService);
+
+    expect(() => assertManage(quiz, ownerId.toString(), UserRole.TEACHER)).not.toThrow();
+    expect(() => assertManage(quiz, userId, UserRole.TEACHER)).toThrow(ForbiddenException);
+    expect(() => assertManage(quiz, ownerId.toString(), UserRole.QUIZ_COORDINATOR)).toThrow(ForbiddenException);
+  });
+
   it.each([
     [UserRole.ADMIN, true],
     [UserRole.ACADEMIC_COORDINATOR, true],
