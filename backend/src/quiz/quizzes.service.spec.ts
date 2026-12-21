@@ -289,6 +289,46 @@ describe('QuizService & QuizzesService', () => {
     }));
   });
 
+  it('limits parent result reports to linked children with result-view permission', async () => {
+    const quizId = new Types.ObjectId();
+    const childId = new Types.ObjectId();
+    const parentId = new Types.ObjectId(userId);
+    const quiz = { _id: quizId, questions: [], passingMarks: 0, totalMarks: 0, status: 'completed' };
+    const quizQuery = {
+      populate: vi.fn().mockReturnThis(),
+      lean: vi.fn().mockResolvedValue(quiz),
+    };
+    quizModel.findById.mockReturnValue(quizQuery);
+    parentStudentModel.find.mockReturnValue({
+      select: vi.fn().mockReturnValue({
+        lean: vi.fn().mockResolvedValue([{ studentId: childId }]),
+      }),
+    });
+    const attemptsQuery = {
+      populate: vi.fn().mockReturnThis(),
+      sort: vi.fn().mockReturnThis(),
+      lean: vi.fn().mockResolvedValue([]),
+    };
+    attemptModel.find.mockReturnValue(attemptsQuery);
+    quizRoundModel.find.mockReturnValue({
+      sort: vi.fn().mockReturnValue({
+        lean: vi.fn().mockResolvedValue([]),
+      }),
+    });
+
+    await quizzesService.getResults(quizId.toString(), parentId.toString(), UserRole.PARENT);
+
+    expect(parentStudentModel.find).toHaveBeenCalledWith({
+      parentUserId: parentId,
+      isActive: true,
+      canViewResults: true,
+    });
+    expect(attemptModel.find).toHaveBeenCalledWith({
+      quizId,
+      studentId: { $in: [childId] },
+    });
+  });
+
   it('stores a revision and resets approval when an approved question content changes', async () => {
     const qDoc = {
       _id: new Types.ObjectId(),
