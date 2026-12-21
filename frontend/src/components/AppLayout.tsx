@@ -388,21 +388,34 @@ export function AppLayout() {
                       <Menu.Label>{group.label}</Menu.Label>
                       {group.items.map((item) => {
                         if (item.label === 'Quiz Management') {
+                          const quizActive = visibleQuizLinks.some((link) => location.pathname === link.path || location.pathname.startsWith(`${link.path}/`));
                           return (
-                            <Box key="quiz-management-flyout">
-                              <Menu.Divider />
-                              <Menu.Label>QUIZ MANAGEMENT</Menu.Label>
-                              {visibleQuizLinks.map((link) => {
-                                const linkActive = location.pathname === link.path || location.pathname.startsWith(`${link.path}/`);
-                                return (
-                                  <Menu.Item key={link.path} leftSection={<link.icon size={17} stroke={1.8} />}
-                                    className={linkActive ? 'sidebar-flyout-item is-active' : 'sidebar-flyout-item'}
-                                    onClick={() => { navigate(link.path); close(); }}>
-                                    {link.label}
-                                  </Menu.Item>
-                                );
-                              })}
-                            </Box>
+                            <Menu key="quiz-management-flyout" position="right-start" offset={6}
+                              trigger="hover" openDelay={80} closeDelay={220} withinPortal={false}
+                              shadow="md" width={224}>
+                              <Menu.Target>
+                                <Menu.Item
+                                  rightSection={<IconChevronRight size={15} />}
+                                  leftSection={<IconPlayerPlay size={17} stroke={1.8} />}
+                                  className={quizActive ? 'sidebar-flyout-item is-active' : 'sidebar-flyout-item'}
+                                  closeMenuOnClick={false}>
+                                  Quiz Management
+                                </Menu.Item>
+                              </Menu.Target>
+                              <Menu.Dropdown className="sidebar-flyout sidebar-flyout-nested">
+                                <Menu.Label>QUIZ MANAGEMENT</Menu.Label>
+                                {visibleQuizLinks.map((link) => {
+                                  const linkActive = location.pathname === link.path || location.pathname.startsWith(`${link.path}/`);
+                                  return (
+                                    <Menu.Item key={link.path} leftSection={<link.icon size={17} stroke={1.8} />}
+                                      className={linkActive ? 'sidebar-flyout-item is-active' : 'sidebar-flyout-item'}
+                                      onClick={() => { navigate(link.path); close(); }}>
+                                      {link.label}
+                                    </Menu.Item>
+                                  );
+                                })}
+                              </Menu.Dropdown>
+                            </Menu>
                           );
                         }
                         const itemActive = item.path === '/quiz' ? location.pathname === '/quiz'
