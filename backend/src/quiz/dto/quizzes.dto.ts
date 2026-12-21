@@ -17,8 +17,18 @@ import {
   ValidateNested,
 } from 'class-validator';
 import { EventTimetableSlotDto } from '../../events/dto/events.dto.js';
-import { EVENT_ANSWER_MODES, EVENT_QUESTION_CATEGORY_MODES, EVENT_QUESTION_FORMATS, EVENT_ROTATION_TYPES, EVENT_ROUND_FORMATS, type EventAnswerMode, type EventQuestionCategoryMode, type EventQuestionFormat, type EventRotationType, type EventRoundFormat } from '../../events/schemas/event.schema.js';
+
 import {
+  QUIZ_ANSWER_MODES,
+  QUIZ_QUESTION_CATEGORY_MODES,
+  QUIZ_QUESTION_FORMATS,
+  QUIZ_ROTATION_TYPES,
+  QUIZ_ROUND_FORMATS,
+  type QuizAnswerMode,
+  type QuizQuestionCategoryMode,
+  type QuizQuestionFormat,
+  type QuizRotationType,
+  type QuizRoundFormat,
   QUIZ_DELIVERY_MODES,
   QUIZ_PARTICIPATION_MODES,
   QUIZ_PROGRAMME_TYPES,
@@ -106,13 +116,13 @@ export class CreateQuizDto {
   @IsEnum(QUIZ_PARTICIPATION_MODES)
   participationMode?: QuizParticipationMode;
 
-  @IsOptional() @IsEnum(EVENT_ROTATION_TYPES) rotationType?: EventRotationType;
-  @IsOptional() @IsEnum(EVENT_ROUND_FORMATS) roundFormat?: EventRoundFormat;
-  @IsOptional() @IsEnum(EVENT_QUESTION_FORMATS) questionFormat?: EventQuestionFormat;
-  @IsOptional() @IsEnum(EVENT_ANSWER_MODES) answerMode?: EventAnswerMode;
+  @IsOptional() @IsEnum(QUIZ_ROTATION_TYPES) rotationType?: QuizRotationType;
+  @IsOptional() @IsEnum(QUIZ_ROUND_FORMATS) roundFormat?: QuizRoundFormat;
+  @IsOptional() @IsEnum(QUIZ_QUESTION_FORMATS) questionFormat?: QuizQuestionFormat;
+  @IsOptional() @IsEnum(QUIZ_ANSWER_MODES) answerMode?: QuizAnswerMode;
   @IsOptional() @IsInt() @Min(1) @Max(100) roundQuestionLimit?: number;
   @IsOptional() @IsInt() @Min(5) @Max(3600) roundTimeLimitSeconds?: number;
-  @IsOptional() @IsEnum(EVENT_QUESTION_CATEGORY_MODES) questionCategoryMode?: EventQuestionCategoryMode;
+  @IsOptional() @IsEnum(QUIZ_QUESTION_CATEGORY_MODES) questionCategoryMode?: QuizQuestionCategoryMode;
   @IsOptional() @IsArray() @IsEnum(QUESTION_CATEGORIES, { each: true }) questionCategories?: QuestionCategory[];
 
   @IsOptional() @IsString() @MaxLength(80) subject?: string;
@@ -170,13 +180,13 @@ export class UpdateQuizDto {
   @IsOptional() @IsString() @IsNotEmpty() @MaxLength(140) title?: string;
   @IsOptional() @IsString() @MaxLength(1000) description?: string;
   @IsOptional() @IsEnum(QUIZ_PARTICIPATION_MODES) participationMode?: QuizParticipationMode;
-  @IsOptional() @IsEnum(EVENT_ROTATION_TYPES) rotationType?: EventRotationType;
-  @IsOptional() @IsEnum(EVENT_ROUND_FORMATS) roundFormat?: EventRoundFormat;
-  @IsOptional() @IsEnum(EVENT_QUESTION_FORMATS) questionFormat?: EventQuestionFormat;
-  @IsOptional() @IsEnum(EVENT_ANSWER_MODES) answerMode?: EventAnswerMode;
+  @IsOptional() @IsEnum(QUIZ_ROTATION_TYPES) rotationType?: QuizRotationType;
+  @IsOptional() @IsEnum(QUIZ_ROUND_FORMATS) roundFormat?: QuizRoundFormat;
+  @IsOptional() @IsEnum(QUIZ_QUESTION_FORMATS) questionFormat?: QuizQuestionFormat;
+  @IsOptional() @IsEnum(QUIZ_ANSWER_MODES) answerMode?: QuizAnswerMode;
   @IsOptional() @IsInt() @Min(1) @Max(100) roundQuestionLimit?: number;
   @IsOptional() @IsInt() @Min(5) @Max(3600) roundTimeLimitSeconds?: number;
-  @IsOptional() @IsEnum(EVENT_QUESTION_CATEGORY_MODES) questionCategoryMode?: EventQuestionCategoryMode;
+  @IsOptional() @IsEnum(QUIZ_QUESTION_CATEGORY_MODES) questionCategoryMode?: QuizQuestionCategoryMode;
   @IsOptional() @IsArray() @IsEnum(QUESTION_CATEGORIES, { each: true }) questionCategories?: QuestionCategory[];
   @IsOptional() @IsString() @MaxLength(80) subject?: string;
   @IsOptional() @IsMongoId() classId?: string;
