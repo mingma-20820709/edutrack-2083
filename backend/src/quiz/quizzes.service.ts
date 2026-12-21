@@ -2034,7 +2034,7 @@ export class QuizzesService {
         availableCount = source.questions?.length ?? 0;
       }
       const count = round.questionCount > 0 ? Math.min(round.questionCount, availableCount) : availableCount;
-      total += count * (round.correctPoints ?? quiz.correctPoints ?? 10);
+      total += count * ((round.correctPoints ?? quiz.correctPoints ?? 10) + (round.timeBonusPoints ?? 0));
     }
     return total || quiz.totalMarks;
   }
