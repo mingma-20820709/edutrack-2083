@@ -1,7 +1,24 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
 import { Types } from 'mongoose';
 import { skipSchoolTenant } from '../../schools/school-tenant.plugin.js';
-import { EventTimetableSlot, EventTimetableSlotSchema } from '../../events/schemas/event.schema.js';
+
+@Schema({ _id: false })
+export class QuizTimetableSlot {
+  @Prop({ required: true, type: Types.ObjectId, ref: 'SchoolClass' }) classId: Types.ObjectId;
+  @Prop({ required: true, trim: true }) className: string;
+  @Prop({ required: true, trim: true }) section: string;
+  @Prop({ required: true, type: Types.ObjectId, ref: 'AcademicYear' }) academicYearId: Types.ObjectId;
+  @Prop({ required: true, enum: ['regular', 'morning_coaching', 'evening_coaching'] }) sessionType: string;
+  @Prop({ required: true, type: Types.ObjectId, ref: 'Subject' }) subjectId: Types.ObjectId;
+  @Prop({ required: true, trim: true }) subjectName: string;
+  @Prop({ required: true, type: Types.ObjectId }) periodId: Types.ObjectId;
+  @Prop({ required: true, min: 1, max: 20 }) periodNumber: number;
+  @Prop({ required: true, enum: ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'] }) dayOfWeek: string;
+  @Prop({ required: true }) startTime: string;
+  @Prop({ required: true }) endTime: string;
+}
+export const QuizTimetableSlotSchema = SchemaFactory.createForClass(QuizTimetableSlot);
+skipSchoolTenant(QuizTimetableSlotSchema);
 
 export const QUIZ_ROTATION_TYPES = ['unidirectional', 'bidirectional'] as const;
 export type QuizRotationType = (typeof QUIZ_ROTATION_TYPES)[number];
@@ -267,8 +284,8 @@ export class Quiz {
   @Prop({ trim: true, maxlength: 20 })
   section?: string;
 
-  @Prop({ type: EventTimetableSlotSchema })
-  timetableSlot?: EventTimetableSlot;
+  @Prop({ type: QuizTimetableSlotSchema })
+  timetableSlot?: QuizTimetableSlot;
 
   @Prop({ default: false })
   adminException: boolean;
