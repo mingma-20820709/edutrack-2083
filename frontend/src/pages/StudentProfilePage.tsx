@@ -5,7 +5,7 @@ import { IconArrowLeft } from '@tabler/icons-react';
 import { notifications } from '@mantine/notifications';
 import { NepaliDatePicker } from '../components/NepaliDatePicker';
 import api from '../lib/api';
-import { formatDualCalendarDate, formatNepaliDate, toLocalDateInputValue } from '../lib/calendarDates';
+import { formatDualCalendarDate, formatNepaliDate, formatNepaliDateTime, toLocalDateInputValue } from '../lib/calendarDates';
 import type { Student } from '../types';
 import type { PaginatedResponse, User } from '../types';
 import { useAuth } from '../lib/useAuth';
