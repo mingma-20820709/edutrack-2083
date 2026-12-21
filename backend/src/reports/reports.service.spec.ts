@@ -1,5 +1,6 @@
 import { BadRequestException, ForbiddenException } from '@nestjs/common';
 import { ReportsService } from './reports.service.js';
+import { ClassAnalyticsPeriod } from './dto/student-progress-report.dto.js';
 
 describe('ReportsService', () => {
   const service = new ReportsService(
@@ -59,4 +60,16 @@ describe('ReportsService', () => {
       }, 'user-id', 'admin' as never),
     ).rejects.toBeInstanceOf(BadRequestException);
   });
+  it('rejects an invalid class id for class analytics before querying models', async () => {
+    await expect(
+      service.getClassAnalytics('not-an-object-id', { date: '2026-12-21', period: ClassAnalyticsPeriod.WEEK }, 'user-id', 'admin' as never),
+    ).rejects.toBeInstanceOf(BadRequestException);
+  });
+
+  it('rejects malformed analytics dates before querying models', async () => {
+    await expect(
+      service.getClassAnalytics('507f1f77bcf86cd799439011', { date: '21-12-2026', period: ClassAnalyticsPeriod.WEEK }, 'user-id', 'admin' as never),
+    ).rejects.toBeInstanceOf(BadRequestException);
+  });
+
 });
