@@ -905,6 +905,7 @@ export class QuizzesService {
     if (!quiz) throw new NotFoundException('Quiz not found');
 
     const isStaff = role !== UserRole.STUDENT && role !== UserRole.PARENT;
+    if (isStaff) this.assertCanManageQuiz(quiz as Quiz, userId, role);
     const activeIndex = quiz.liveState?.currentQuestionIndex ?? 0;
     const rawQuestion = quiz.questions[activeIndex];
     const shouldReveal = isStaff || quiz.status === 'completed' || quiz.liveState?.revealedAnswer;
@@ -1443,6 +1444,9 @@ export class QuizzesService {
       .populate('groupIds', 'name color')
       .lean();
     if (!quiz) throw new NotFoundException('Quiz not found');
+    if (role !== UserRole.STUDENT && role !== UserRole.PARENT) {
+      this.assertCanManageQuiz(quiz as Quiz, userId, role);
+    }
 
     const attempts = await this.attemptModel
       .find({ quizId: quiz._id })
