@@ -32,7 +32,7 @@ type QuizResultsPayload = {
     qualificationMarks: number;
     participantCount: number;
     qualifiedCount: number;
-    standings: Array<{ attemptId: string; participantName: string; score: number; answeredCount: number; qualified: boolean }>;
+    standings: Array<{ attemptId: string; participantName: string; score: number; answeredCount: number; correctCount: number; wrongCount: number; qualified: boolean; rank: number }>;
   }>;
   questionStats: Array<{
     questionId: string;
@@ -251,18 +251,20 @@ export function QuizResultsPage() {
                     <Table withTableBorder striped>
                       <Table.Thead>
                         <Table.Tr>
+                          <Table.Th>Rank</Table.Th>
                           <Table.Th>Participant</Table.Th>
                           <Table.Th>Round score</Table.Th>
-                          <Table.Th>Answered</Table.Th>
+                          <Table.Th>Correct / Wrong</Table.Th>
                           <Table.Th>Qualification</Table.Th>
                         </Table.Tr>
                       </Table.Thead>
                       <Table.Tbody>
                         {round.standings.map((entry) => (
                           <Table.Tr key={entry.attemptId}>
+                            <Table.Td>#{entry.rank}</Table.Td>
                             <Table.Td>{entry.participantName}</Table.Td>
                             <Table.Td>{entry.score}</Table.Td>
-                            <Table.Td>{entry.answeredCount}</Table.Td>
+                            <Table.Td>{entry.correctCount} / {entry.wrongCount}</Table.Td>
                             <Table.Td>
                               <Badge color={entry.qualified ? 'green' : 'gray'} variant="light">
                                 {entry.qualified ? 'Qualified' : 'Not qualified'}
