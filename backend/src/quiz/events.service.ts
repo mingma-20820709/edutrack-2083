@@ -224,6 +224,27 @@ export class EventsService {
       }],
     });
 
+    // Reserve pre-existing groups for this event so another event cannot
+    // attach the same group between creation and participant assignment.
+    if (requestedGroupIds.length) {
+      const reservation = await this.groupModel.updateMany(
+        {
+          _id: { $in: requestedGroupIds.map((id) => new Types.ObjectId(id)) },
+          isActive: true,
+          $or: [{ eventId: { $exists: false } }, { eventId: null }],
+        },
+        { $set: { eventId: event._id } },
+      );
+      if (reservation.modifiedCount !== requestedGroupIds.length) {
+        await this.groupModel.updateMany(
+          { _id: { $in: requestedGroupIds.map((id) => new Types.ObjectId(id)) }, eventId: event._id },
+          { $unset: { eventId: 1 } },
+        );
+        await this.eventModel.deleteOne({ _id: event._id });
+        throw new BadRequestException('One or more selected groups were attached to another event while this event was being created. Refresh the group list and try again.');
+      }
+    }
+
     return event;
   }
 
