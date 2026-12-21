@@ -123,6 +123,7 @@ describe('QuizService & QuizzesService', () => {
       allowPass: false,
       allowSteal: false,
       passPoints: 5,
+      maxPassesPerQuestion: 0,
       rotationType: 'unidirectional',
     };
     const quiz = {
@@ -268,6 +269,7 @@ describe('QuizService & QuizzesService', () => {
       allowPass: true,
       allowSteal: true,
       passPoints: 5,
+      maxPassesPerQuestion: 2,
       rotationType: 'bidirectional',
       timeBonusPoints: 3,
       status: 'draft',
@@ -295,6 +297,7 @@ describe('QuizService & QuizzesService', () => {
     expect(programme.questions[0].negativeMarks).toBe(2);
     expect(programme.questions[0].timeLimitSeconds).toBe(20);
     expect(programme.allowSteal).toBe(true);
+    expect(programme.maxPassesPerQuestion).toBe(2);
     expect(programme.timeBonusPoints).toBe(3);
     expect(round.status).toBe('live');
   });
