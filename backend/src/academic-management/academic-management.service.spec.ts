@@ -8,6 +8,8 @@ import { Subject } from '../subjects/schemas/subject.schema.js';
 import { Teacher } from '../teachers/schemas/teacher.schema.js';
 import { TeacherAssignment } from '../teacher-assignments/schemas/teacher-assignment.schema.js';
 import { User } from '../users/schemas/user.schema.js';
+import { Student } from '../students/schemas/student.schema.js';
+import { ParentStudent } from '../parent-students/schemas/parent-student.schema.js';
 import { AcademicManagementService } from './academic-management.service.js';
 import { Book } from './schemas/book.schema.js';
 import { AcademicPeriod } from './schemas/period.schema.js';
@@ -26,6 +28,8 @@ describe('AcademicManagementService', () => {
   const periodModel = { findById: vi.fn(), findOne: vi.fn(), find: vi.fn(), create: vi.fn() };
   const classPeriodSettingModel = { findOne: vi.fn(), find: vi.fn(), create: vi.fn() };
   const scheduleBreakModel = { findOne: vi.fn(), find: vi.fn(), create: vi.fn() };
+  const studentModel = { find: vi.fn(), findById: vi.fn() };
+  const parentStudentModel = { find: vi.fn() };
   const timetableModel = { findById: vi.fn(), findOne: vi.fn(), findOneAndUpdate: vi.fn(), exists: vi.fn() };
   let service: AcademicManagementService;
 
@@ -45,6 +49,8 @@ describe('AcademicManagementService', () => {
         { provide: getModelToken(ClassPeriodSetting.name), useValue: classPeriodSettingModel },
         { provide: getModelToken(ScheduleBreak.name), useValue: scheduleBreakModel },
         { provide: getModelToken(Timetable.name), useValue: timetableModel },
+        { provide: getModelToken(Student.name), useValue: studentModel },
+        { provide: getModelToken(ParentStudent.name), useValue: parentStudentModel },
       ],
     }).compile();
     service = module.get<AcademicManagementService>(AcademicManagementService);
