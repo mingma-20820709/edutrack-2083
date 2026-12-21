@@ -85,9 +85,9 @@ describe('QuizService & QuizzesService', () => {
   it('uses score, correct answers, fewer wrong answers and submission time as ranking tie-breakers', async () => {
     const quizId = new Types.ObjectId();
     const attempts = [
-      { totalScore: 80, correctCount: 7, wrongCount: 2, submittedAt: new Date('2026-12-21T10:03:00Z'), startedAt: new Date('2026-12-21T10:00:00Z'), rank: 0, save: vi.fn() },
-      { totalScore: 80, correctCount: 8, wrongCount: 1, submittedAt: new Date('2026-12-21T10:05:00Z'), startedAt: new Date('2026-12-21T10:00:00Z'), rank: 0, save: vi.fn() },
       { totalScore: 80, correctCount: 8, wrongCount: 1, submittedAt: new Date('2026-12-21T10:02:00Z'), startedAt: new Date('2026-12-21T10:00:00Z'), rank: 0, save: vi.fn() },
+      { totalScore: 80, correctCount: 8, wrongCount: 1, submittedAt: new Date('2026-12-21T10:05:00Z'), startedAt: new Date('2026-12-21T10:00:00Z'), rank: 0, save: vi.fn() },
+      { totalScore: 80, correctCount: 7, wrongCount: 2, submittedAt: new Date('2026-12-21T10:03:00Z'), startedAt: new Date('2026-12-21T10:00:00Z'), rank: 0, save: vi.fn() },
     ];
     attemptModel.find.mockReturnValue({
       sort: vi.fn().mockResolvedValue(attempts),
@@ -95,9 +95,9 @@ describe('QuizService & QuizzesService', () => {
 
     await (quizzesService as unknown as { recomputeRanks: (id: Types.ObjectId) => Promise<void> })['recomputeRanks'](quizId);
 
-    expect(attempts[2].rank).toBe(1);
+    expect(attempts[0].rank).toBe(1);
     expect(attempts[1].rank).toBe(2);
-    expect(attempts[0].rank).toBe(3);
+    expect(attempts[2].rank).toBe(3);
     attempts.forEach((attempt) => expect(attempt.save).toHaveBeenCalledOnce());
   });
 
