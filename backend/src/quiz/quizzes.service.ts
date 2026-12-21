@@ -2639,7 +2639,7 @@ export class QuizzesService {
       return;
     }
     if ((ACADEMIC_STAFF_ROLES as readonly UserRole[]).includes(role)) return;
-    if (role === UserRole.ECA_COORDINATOR || role === UserRole.QUIZ_CLUB_COACH || role === UserRole.QUIZ_COORDINATOR || role === UserRole.QUIZ_ORGANIZER) return;
+    if (role === UserRole.ECA_COORDINATOR || role === UserRole.QUIZ_CLUB_COACH || role === UserRole.QUIZ_COORDINATOR || role === UserRole.QUIZ_ORGANIZER || role === UserRole.HOUSE_COORDINATOR) return;
     if (String(quiz.createdBy) === userId) return;
     if (quiz.organizerIds?.some((id) => String(id) === userId)) return;
     if ((TEACHING_STAFF_ROLES as readonly UserRole[]).includes(role) && String(quiz.createdBy) === userId) return;
