@@ -140,6 +140,9 @@ export class EventRoundDto {
   @IsOptional() @IsInt() @Min(0) @Max(1000) timeBonusPoints?: number;
   @IsOptional() @IsBoolean() negativeMarkingEnabled?: boolean;
   @IsOptional() @IsBoolean() allowPass?: boolean;
+  @IsOptional() @IsEnum(EVENT_ROTATION_TYPES) rotationType?: EventRotationType;
+  @IsOptional() @IsInt() @Min(0) @Max(1000) passPoints?: number;
+  @IsOptional() @IsInt() @Min(0) @Max(1000) noPassPoints?: number;
   @IsOptional() @IsBoolean() allowSteal?: boolean;
   @IsOptional() @IsInt() @Min(1) @Max(20) maxAttempts?: number;
   @IsOptional() @IsInt() @Min(0) @Max(200) questionCount?: number;
