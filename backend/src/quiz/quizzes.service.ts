@@ -872,13 +872,9 @@ export class QuizzesService {
     this.assertCanManageQuiz(quiz, userId, role);
     if (quiz.isArchived) throw new BadRequestException('Restore this archived quiz before starting it');
     const configuredRounds = await this.quizRoundModel
-      .find({ programmeQuizId: quiz._id, status: { $ne: 'cancelled' } })
+      .find({ programmeQuizId: quiz._id, status: { $nin: ['cancelled', 'completed'] } })
       .sort({ order: 1 });
-    if (configuredRounds.length) {
-      const firstRound = configuredRounds[0];
-      await this.activateRoundQuestionSet(quiz, firstRound);
-    }
-    if (!quiz.questions.length) {
+    if (!quiz.questions.length && !configuredRounds[0]?.questionQuizId) {
       throw new BadRequestException('Add at least one question to the programme or its first round before starting');
     }
     if (quiz.approvalStatus === 'rejected') {
@@ -917,6 +913,9 @@ export class QuizzesService {
       : quiz.participationMode === 'group' ? (quiz.eventGroups?.length || quiz.groupIds.length) : 0;
     if (registeredCount === 0 && configuredTeams === 0) {
       throw new BadRequestException('Add at least one student, house, or group before starting the quiz');
+    }
+    if (configuredRounds.length) {
+      await this.activateRoundQuestionSet(quiz, configuredRounds[0]);
     }
     const now = new Date();
     await this.attemptModel.updateMany(
@@ -1036,7 +1035,7 @@ export class QuizzesService {
       const nextRound = await this.quizRoundModel.findOne({
         programmeQuizId: quiz._id,
         order: { $gt: quiz.liveState.activeRoundIndex ?? 0 },
-        status: { $ne: 'cancelled' },
+        status: { $nin: ['cancelled', 'completed'] },
       }).sort({ order: 1 });
       if (!nextRound) {
         throw new BadRequestException('All configured rounds are complete. Complete the competition to finalize scores.');
@@ -1921,6 +1920,7 @@ export class QuizzesService {
     quiz.allowPass = round.allowPass;
     quiz.rotationType = round.rotationType;
     quiz.negativeMarkingEnabled = round.negativeMarkingEnabled;
+    quiz.timeBonusPoints = round.timeBonusPoints ?? 0;
     quiz.totalMarks = quiz.questions.reduce((sum, question) => sum + (question.marks ?? round.correctPoints), 0);
     round.status = 'live';
     await round.save();
