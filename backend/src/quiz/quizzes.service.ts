@@ -1554,6 +1554,13 @@ export class QuizzesService {
     if (attempt.answers.some((answer) => String(answer.questionId) === String(activeQuestion.questionId))) {
       throw new BadRequestException('This participant has already answered this question');
     }
+    const participants = await this.attemptModel
+      .find({ quizId: quiz._id, status: 'in_progress' })
+      .sort({ createdAt: 1, _id: 1 })
+      .select('_id')
+      .lean();
+    const winnerIndex = participants.findIndex((participant) => String(participant._id) === String(attempt._id));
+    if (winnerIndex < 0) throw new BadRequestException('Buzzer participant is not in the active team rotation');
     const buzzedAt = new Date();
     const claim = await this.quizModel.updateOne(
       {
@@ -1564,7 +1571,7 @@ export class QuizzesService {
           { 'liveState.buzzedAttemptId': null },
         ],
       },
-      { $set: { 'liveState.buzzedAttemptId': attempt._id, 'liveState.buzzedAt': buzzedAt } },
+      { $set: { 'liveState.buzzedAttemptId': attempt._id, 'liveState.buzzedAt': buzzedAt, 'liveState.activeParticipantIndex': winnerIndex } },
     );
     if (claim.modifiedCount !== 1) {
       throw new BadRequestException('Another participant won the buzzer; the host must adjudicate that response');
