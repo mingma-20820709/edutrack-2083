@@ -42,6 +42,7 @@ type Participant = {
   status: string;
   groupNumber?: number;
   isCaptain?: boolean;
+  isViceCaptain?: boolean;
   houseId?: { _id: string; name: string; color: string } | string;
   recommendedBy?: { displayName?: string; username?: string } | string;
 };
@@ -1090,15 +1091,26 @@ export function EventsPage() {
                                       />
                                     )}
                                     {person.status === 'selected' && (event.participationMode === 'group' || event.type === 'group' || event.participationMode === 'house' || event.type === 'house') && (
-                                      <Button
-                                        size="xs"
-                                        variant={person.isCaptain ? 'filled' : 'light'}
-                                        color="yellow"
-                                        disabled={!((event.participationMode === 'house' || event.type === 'house') || person.groupNumber)}
-                                        onClick={() => void updateParticipant(event._id, person.originalIndex, { isCaptain: !person.isCaptain })}
-                                      >
-                                        {person.isCaptain ? 'Captain ✓' : 'Make captain'}
-                                      </Button>
+                                      <>
+                                        <Button
+                                          size="xs"
+                                          variant={person.isCaptain ? 'filled' : 'light'}
+                                          color="yellow"
+                                          disabled={!((event.participationMode === 'house' || event.type === 'house') || person.groupNumber)}
+                                          onClick={() => void updateParticipant(event._id, person.originalIndex, { isCaptain: !person.isCaptain })}
+                                        >
+                                          {person.isCaptain ? 'Captain ✓' : 'Make captain'}
+                                        </Button>
+                                        <Button
+                                          size="xs"
+                                          variant={person.isViceCaptain ? 'filled' : 'light'}
+                                          color="violet"
+                                          disabled={!((event.participationMode === 'house' || event.type === 'house') || person.groupNumber)}
+                                          onClick={() => void updateParticipant(event._id, person.originalIndex, { isViceCaptain: !person.isViceCaptain })}
+                                        >
+                                          {person.isViceCaptain ? 'Vice-captain ✓' : 'Make vice'}
+                                        </Button>
+                                      </>
                                     )}
                                     {person.status !== 'withdrawn' && (
                                       <Button
