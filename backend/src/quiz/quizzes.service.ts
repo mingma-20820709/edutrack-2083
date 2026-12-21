@@ -1596,7 +1596,7 @@ export class QuizzesService {
   private async assertTeacherTimetableAccess(
     userId: string,
     role: UserRole,
-    timetableSlot?: CreateQuizDto['timetableSlot'],
+    timetableSlot?: CreateQuizDto['timetableSlot'] | Quiz['timetableSlot'],
     classId?: string,
     subjectId?: string,
   ) {
