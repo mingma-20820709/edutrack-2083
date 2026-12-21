@@ -46,6 +46,7 @@ type Participant = {
   recommendedBy?: { displayName?: string; username?: string } | string;
 };
 type HouseChoice = { _id: string; name: string; color: string; coordinatorId?: string | { _id: string } | null };
+type CompetitionGroupChoice = { _id: string; name: string; code?: string; maxMembers: number; isActive?: boolean; eventId?: string };
 type RosterStudent = {
   _id: string;
   firstName: string;
@@ -112,6 +113,8 @@ type QuizEvent = {
   classIds?: Array<string | { _id: string }>;
   subjectIds?: string[];
   houseIds?: Array<string | { _id: string; name: string; color?: string }>;
+  groupIds?: Array<string | { _id: string; name: string; maxMembers?: number }>;
+  configureGroupsLater?: boolean;
   levelRange?: string;
   subject: string;
   classRange: string;
@@ -153,6 +156,8 @@ type EventForm = Pick<
   timetableSlot: TeacherSlot | null;
   organizerIds: string[];
   houseIds: string[];
+  groupIds: string[];
+  configureGroupsLater: boolean;
   classIds: string[];
   subjectIds: string[];
   levelRange: string;
@@ -257,6 +262,8 @@ const blank: EventForm = {
   timetableSlot: null,
   organizerIds: [],
   houseIds: [],
+  groupIds: [],
+  configureGroupsLater: false,
   classIds: [],
   subjectIds: [],
   levelRange: '4-10',
@@ -300,6 +307,7 @@ export function EventsPage() {
   const [recommendationHouseId, setRecommendationHouseId] = useState<string | null>(null);
   const [students, setStudents] = useState<RosterStudent[]>([]);
   const [houses, setHouses] = useState<HouseChoice[]>([]);
+  const [competitionGroups, setCompetitionGroups] = useState<CompetitionGroupChoice[]>([]);
   const [studentSearch, setStudentSearch] = useState('');
   const [classes, setClasses] = useState<RosterClass[]>([]);
   const [subjectChoices, setSubjectChoices] = useState<SubjectChoice[]>([]);
@@ -312,12 +320,14 @@ export function EventsPage() {
 
   const load = useCallback(async () => {
     try {
-      const [eventsRes, housesRes] = await Promise.all([
+      const [eventsRes, housesRes, groupsRes] = await Promise.all([
         api.get<QuizEvent[]>('/events'),
         api.get<HouseChoice[]>('/houses').catch(() => ({ data: [] as HouseChoice[] })),
+        api.get<CompetitionGroupChoice[]>('/houses/groups').catch(() => ({ data: [] as CompetitionGroupChoice[] })),
       ]);
       setEvents(eventsRes.data);
       setHouses(housesRes.data);
+      setCompetitionGroups(groupsRes.data.filter((group) => group.isActive !== false && !group.eventId));
     } catch (error) {
       notifications.show({ title: 'Could not load events', message: errorMessage(error), color: 'red' });
     } finally {
@@ -452,6 +462,15 @@ export function EventsPage() {
         color: 'yellow',
       });
     }
+    if (form.participationMode === 'group' && !form.configureGroupsLater && form.groupIds.length !== form.groupCount) {
+      return notifications.show({ title: 'Complete group setup', message: 'Select the configured number of existing groups, or enable “configure groups later”.', color: 'yellow' });
+    }
+    if (form.participationMode === 'group' && form.groupIds.some((id) => {
+      const group = competitionGroups.find((item) => item._id === id);
+      return group && group.maxMembers > form.membersPerGroup;
+    })) {
+      return notifications.show({ title: 'Group capacity mismatch', message: 'Increase the event member limit or choose groups whose maximum capacity fits this event.', color: 'yellow' });
+    }
     if (form.selectionPassMarks > form.selectionTotalMarks) {
       return notifications.show({ title: 'Invalid pass marks', message: 'Pass marks cannot exceed the selection examination total.', color: 'yellow' });
     }
@@ -475,6 +494,8 @@ export function EventsPage() {
         type: eventTypeFor(form.scope, form.participationMode),
         scheduledAt: new Date(form.scheduledAt).toISOString(),
         selectionScheduledAt: new Date(form.selectionScheduledAt).toISOString(),
+        groupIds: form.participationMode === 'group' ? form.groupIds : [],
+        configureGroupsLater: form.participationMode === 'group' ? form.configureGroupsLater : false,
       });
       setOpened(false);
       setForm(blank);
@@ -1371,6 +1392,33 @@ export function EventsPage() {
                   onChange={(v) => setForm({ ...form, membersPerGroup: Number(v) || 1 })}
                 />
               </Grid.Col>
+            )}
+            {form.participationMode === 'group' && (
+              <>
+                <Grid.Col span={12}>
+                  <MultiSelect
+                    label="Attach existing competition groups"
+                    description="Choose existing unassigned groups. You can create new groups later from Academic Management → Houses."
+                    data={competitionGroups.map((group) => ({
+                      value: group._id,
+                      label: `${group.name}${group.code ? ` (${group.code})` : ''} · up to ${group.maxMembers} members`,
+                    }))}
+                    value={form.groupIds}
+                    onChange={(groupIds) => setForm({ ...form, groupIds })}
+                    maxValues={form.groupCount}
+                    searchable
+                    clearable
+                  />
+                </Grid.Col>
+                <Grid.Col span={12}>
+                  <Switch
+                    label="Configure or create groups after creating this event"
+                    description="Create the event now and attach or create its groups later."
+                    checked={form.configureGroupsLater}
+                    onChange={(e) => setForm({ ...form, configureGroupsLater: e.currentTarget.checked })}
+                  />
+                </Grid.Col>
+              </>
             )}
             {form.participationMode === 'house' && (
               <Grid.Col span={4}>
