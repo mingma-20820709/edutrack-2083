@@ -317,6 +317,7 @@ export function EventsPage() {
   const [selectedClassId, setSelectedClassId] = useState<string | null>(null);
   const [loadingStudents, setLoadingStudents] = useState(false);
   const [savingParticipant, setSavingParticipant] = useState(false);
+  const [rosterSectionFilter, setRosterSectionFilter] = useState<string | null>(null);
 
   const canOrganize = !['student', 'parent', 'house_coordinator'].includes(user?.role || '');
 
@@ -804,12 +805,18 @@ export function EventsPage() {
                 })
                 .map((house) => house._id),
             );
-            const visibleRanked = user?.role === 'house_coordinator'
+            const houseVisibleRanked = user?.role === 'house_coordinator'
               ? ranked.filter((person) => {
                   const houseId = typeof person.houseId === 'object' && person.houseId ? person.houseId._id : person.houseId;
                   return Boolean(houseId && ownHouseIds.has(houseId));
                 })
               : ranked;
+            const rosterSections = Array.from(new Set(houseVisibleRanked.map((person) =>
+              person.className ? `${person.className} ${person.section || ''}`.trim() : '',
+            ).filter(Boolean))).sort((a, b) => a.localeCompare(b));
+            const visibleRanked = rosterSectionFilter
+              ? houseVisibleRanked.filter((person) => `${person.className || ''} ${person.section || ''}`.trim() === rosterSectionFilter)
+              : houseVisibleRanked;
             const isHouseEvent = event.participationMode === 'house' || event.type === 'house';
             const canManageParticipants = canManageEvent || (user?.role === 'house_coordinator' && isHouseEvent);
             const participantPlaces = event.participationMode === 'individual'
@@ -1005,6 +1012,22 @@ export function EventsPage() {
                       </Group>
                     </Group>
 
+                    {canManageParticipants && rosterSections.length > 0 && (
+                      <Group align="end" gap="sm">
+                        <Select
+                          label="Filter roster by class / section"
+                          placeholder="All class sections"
+                          clearable
+                          searchable
+                          w={260}
+                          data={rosterSections.map((section) => ({ value: section, label: section }))}
+                          value={rosterSectionFilter}
+                          onChange={setRosterSectionFilter}
+                        />
+                        <Text size="xs" c="dimmed">{visibleRanked.length} of {houseVisibleRanked.length} participants shown</Text>
+                      </Group>
+                    )}
+
                     {visibleRanked.length > 0 && (
                       <Table striped withTableBorder>
                         <Table.Thead>
@@ -1031,6 +1054,7 @@ export function EventsPage() {
                                     : houses.find((house) => house._id === person.houseId)?.name || 'Unassigned house')
                                   : person.groupNumber ? `Group ${person.groupNumber}` : '—'}
                                 {person.isCaptain && <Badge ml={6} size="xs" color="yellow">Captain</Badge>}
+                                {person.isViceCaptain && <Badge ml={6} size="xs" color="violet">Vice-captain</Badge>}
                               </Table.Td>
                               <Table.Td>
                                 {canManageEvent || (
