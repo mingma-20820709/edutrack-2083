@@ -112,6 +112,15 @@ export class EventRound {
   @Prop({ default: false })
   allowPass: boolean;
 
+  @Prop({ type: String, enum: EVENT_ROTATION_TYPES, default: 'unidirectional' })
+  rotationType: EventRotationType;
+
+  @Prop({ min: 0, max: 1000, default: 0 })
+  passPoints: number;
+
+  @Prop({ min: 0, max: 1000, default: 0 })
+  noPassPoints: number;
+
   @Prop({ default: false })
   allowSteal: boolean;
 
