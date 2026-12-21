@@ -25,6 +25,7 @@ describe('DailyRecordsService', () => {
   const classModel = {
     find: vi.fn(),
     findById: vi.fn(),
+    updateOne: vi.fn(),
   };
   const studentModel = { find: vi.fn() };
   const userModel = { findById: vi.fn() };
@@ -95,6 +96,7 @@ describe('DailyRecordsService', () => {
   });
 
   it('rejects a teacher who is not assigned to the requested class', async () => {
+    timetableModel.findOne.mockReturnValue({ lean: vi.fn().mockResolvedValue(null) });
     classModel.findById.mockReturnValue({
       lean: vi.fn().mockResolvedValue({
         _id: new Types.ObjectId(classId),
