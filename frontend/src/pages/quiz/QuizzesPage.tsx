@@ -163,6 +163,7 @@ export function QuizzesPage() {
   const [programmeRounds, setProgrammeRounds] = useState<ManagedQuizRound[]>([]);
   const [roundModalOpened, setRoundModalOpened] = useState(false);
   const [roundSaving, setRoundSaving] = useState(false);
+  const [editingRoundId, setEditingRoundId] = useState<string | null>(null);
   const [newRoundName, setNewRoundName] = useState('');
   const [newRoundFormat, setNewRoundFormat] = useState('standard_qa');
   const [newRoundQuestionCount, setNewRoundQuestionCount] = useState(10);
@@ -596,6 +597,7 @@ export function QuizzesPage() {
   const openProgrammeRounds = async (quiz: Quiz) => {
     setRoundProgramme(quiz);
     setNewRoundName('');
+    setEditingRoundId(null);
     setRoundModalOpened(true);
     try {
       const { data } = await api.get<ManagedQuizRound[]>(`/quiz/quizzes/${quiz._id}/rounds`);
@@ -613,7 +615,7 @@ export function QuizzesPage() {
     }
     setRoundSaving(true);
     try {
-      const { data } = await api.post<ManagedQuizRound>(`/quiz/quizzes/${roundProgramme._id}/rounds`, {
+      const payload = {
         name: newRoundName.trim(),
         format: newRoundFormat,
         questionCount: newRoundQuestionCount,
@@ -622,10 +624,21 @@ export function QuizzesPage() {
         allowPass: newRoundAllowPass,
         passPoints: newRoundPassPoints,
         rotationType: newRoundRotation,
-      });
-      setProgrammeRounds((current) => [...current, data].sort((a, b) => a.order - b.order));
+      };
+      if (editingRoundId) {
+        const { data } = await api.patch<ManagedQuizRound>(
+          `/quiz/quizzes/${roundProgramme._id}/rounds/${editingRoundId}`,
+          payload,
+        );
+        setProgrammeRounds((current) => current.map((round) => round._id === data._id ? data : round));
+        notifications.show({ title: 'Round updated', message: 'Round configuration was saved.', color: 'green' });
+      } else {
+        const { data } = await api.post<ManagedQuizRound>(`/quiz/quizzes/${roundProgramme._id}/rounds`, payload);
+        setProgrammeRounds((current) => [...current, data].sort((a, b) => a.order - b.order));
+        notifications.show({ title: 'Round added', message: 'Quiz round configuration was saved.', color: 'green' });
+      }
+      setEditingRoundId(null);
       setNewRoundName('');
-      notifications.show({ title: 'Round added', message: 'Quiz round configuration was saved.', color: 'green' });
     } catch (error) {
       notifications.show({ title: 'Could not add round', message: errMsg(error), color: 'red' });
     } finally {
@@ -2120,7 +2133,27 @@ export function QuizzesPage() {
                       <Text fw={600} size="sm">{round.order}. {round.name}</Text>
                       <Text size="xs" c="dimmed">{round.format.replaceAll('_', ' ')} · {round.questionCount} questions · {round.timeLimitSeconds}s · {round.correctPoints} points</Text>
                     </Stack>
-                    <Badge variant="light" color={round.status === 'completed' ? 'teal' : 'gray'}>{round.status}</Badge>
+                    <Group gap="xs">
+                      <Badge variant="light" color={round.status === 'completed' ? 'teal' : 'gray'}>{round.status}</Badge>
+                      <Button
+                        size="xs"
+                        variant="subtle"
+                        disabled={round.status === 'completed' || round.status === 'cancelled' || round.status === 'live'}
+                        onClick={() => {
+                          setEditingRoundId(round._id);
+                          setNewRoundName(round.name);
+                          setNewRoundFormat(round.format);
+                          setNewRoundQuestionCount(round.questionCount);
+                          setNewRoundTimeLimit(round.timeLimitSeconds);
+                          setNewRoundCorrectPoints(round.correctPoints);
+                          setNewRoundAllowPass(round.allowPass);
+                          setNewRoundPassPoints(round.passPoints);
+                          setNewRoundRotation(round.rotationType);
+                        }}
+                      >
+                        Edit
+                      </Button>
+                    </Group>
                   </Group>
                   {round.allowPass && <Text size="xs" c="dimmed" mt={4}>Pass enabled · {round.passPoints} pass points · {round.rotationType}</Text>}
                 </Card>
@@ -2128,7 +2161,7 @@ export function QuizzesPage() {
             </Stack>
           )}
           <Divider />
-          <Title order={5}>Add a round</Title>
+          <Title order={5}>{editingRoundId ? 'Edit round' : 'Add a round'}</Title>
           <TextInput label="Round name" value={newRoundName} onChange={(event) => setNewRoundName(event.currentTarget.value)} placeholder="e.g. Rapid Fire" />
           <Select label="Round format" searchable data={roundFormatOptions} value={newRoundFormat} onChange={(value) => value && setNewRoundFormat(value)} />
           <SimpleGrid cols={2}>
@@ -2148,7 +2181,8 @@ export function QuizzesPage() {
           )}
           <Group justify="flex-end">
             <Button variant="default" onClick={() => setRoundModalOpened(false)}>Close</Button>
-            <Button loading={roundSaving} onClick={() => void createProgrammeRound()}>Add round</Button>
+            <Button variant="default" onClick={() => { setEditingRoundId(null); setNewRoundName(''); }}>Reset</Button>
+            <Button loading={roundSaving} onClick={() => void createProgrammeRound()}>{editingRoundId ? 'Save changes' : 'Add round'}</Button>
           </Group>
         </Stack>
       </Modal>
