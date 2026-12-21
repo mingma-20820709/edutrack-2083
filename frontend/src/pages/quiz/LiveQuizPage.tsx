@@ -117,6 +117,7 @@ export function LiveQuizPage() {
   const [answerText, setAnswerText] = useState('');
   const [selectedOpts, setSelectedOpts] = useState<string[]>([]);
   const [submitting, setSubmitting] = useState(false);
+  const [passQuestion, setPassQuestion] = useState(false);
 
   // Host team registration & grading state
   const [houses, setHouses] = useState<House[]>([]);
@@ -226,11 +227,13 @@ export function LiveQuizPage() {
         attemptId: overrideAttemptId || state?.myAttempt?._id,
         questionId: displayedQuestion.questionId,
         answer: answerText,
-        selectedOptions: selectedOpts,
+        selectedOptions: passQuestion ? [] : selectedOpts,
+        passed: isStaff && passQuestion,
       });
       notifications.show({ title: 'Answer recorded', message: 'Your response was saved.', color: 'teal' });
       setAnswerText('');
       setSelectedOpts([]);
+      setPassQuestion(false);
       await loadState();
       if (state && state.liveDeliveryMode === 'self_paced' && activeIdx + 1 < state.questions.length) {
         setActiveIdx((i) => i + 1);
@@ -522,6 +525,19 @@ export function LiveQuizPage() {
                 </Card>
               )}
 
+              {isStaff && (state.participationMode === 'group' || state.participationMode === 'house') && (
+                <Checkbox
+                  mt="md"
+                  checked={passQuestion}
+                  onChange={(event) => {
+                    const checked = event.currentTarget.checked;
+                    setPassQuestion(checked);
+                    if (checked) { setAnswerText(''); setSelectedOpts([]); }
+                  }}
+                  label={`Pass this question to the next team (${state.passPoints ?? 5} points if answered correctly)`}
+                />
+              )}
+
               <Group justify="space-between" mt="lg">
                 {!isStaff && state.liveDeliveryMode === 'self_paced' ? (
                   <Group>
@@ -563,7 +579,7 @@ export function LiveQuizPage() {
                       disabled={isStaff && !selectedAttemptId}
                       onClick={() => void submitAnswer(isStaff ? selectedAttemptId || undefined : undefined)}
                     >
-                      {isStaff ? 'Record team answer' : 'Save answer'}
+                      {isStaff && passQuestion ? 'Pass to next team' : isStaff ? 'Record team answer' : 'Save answer'}
                     </Button>
                   )}
                   {!isStaff && state.myAttempt && state.myAttempt.status === 'in_progress' && (

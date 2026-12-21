@@ -16,6 +16,15 @@ export class QuizAnswerRecord {
   @Prop()
   isCorrect?: boolean;
 
+  @Prop({ default: false })
+  passed: boolean;
+
+  @Prop({ default: false })
+  wasPassed: boolean;
+
+  @Prop({ type: Types.ObjectId, ref: 'QuizAttempt' })
+  passedFromAttemptId?: Types.ObjectId;
+
   @Prop({ default: 0 })
   marksAwarded: number;
 

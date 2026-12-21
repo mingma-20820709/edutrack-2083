@@ -264,6 +264,8 @@ export class SubmitAnswerDto {
   @IsOptional() @IsString() @MaxLength(2000) answer?: string;
   @IsOptional() @IsArray() @IsString({ each: true }) selectedOptions?: string[];
   @IsOptional() @IsNumber() @Min(0) timeTakenSeconds?: number;
+  // Only quiz hosts may pass a team question to the next participant.
+  @IsOptional() @IsBoolean() passed?: boolean;
 }
 
 export class FinishAttemptDto {

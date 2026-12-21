@@ -1245,7 +1245,26 @@ export class QuizzesService {
       throw new BadRequestException('This attempt has already been submitted');
     }
 
-    const evaluated = this.evaluateAnswer(question, dto.answer ?? '', dto.selectedOptions ?? [], quiz.negativeMarkingEnabled);
+    const isTeamCompetition = ['house', 'group', 'team'].includes(quiz.participationMode);
+    if (dto.passed && (role === UserRole.STUDENT || !isTeamCompetition)) {
+      throw new ForbiddenException('Only the quiz host can pass a question in a team or house competition');
+    }
+    if (dto.passed && ((dto.answer ?? '').trim() || (dto.selectedOptions?.length ?? 0) > 0)) {
+      throw new BadRequestException('A passed question cannot include an answer');
+    }
+
+    const priorPasses = await this.attemptModel
+      .find({ quizId: quiz._id, answers: { $elemMatch: { questionId: question.questionId, passed: true } } })
+      .select('_id')
+      .lean();
+    const passSource = priorPasses.find((item) => String(item._id) !== String(attempt._id));
+    const wasPassed = Boolean(passSource);
+    const evaluated = dto.passed
+      ? { isCorrect: undefined, marksAwarded: 0 }
+      : this.evaluateAnswer(question, dto.answer ?? '', dto.selectedOptions ?? [], quiz.negativeMarkingEnabled);
+    const marksAwarded = evaluated.isCorrect
+      ? (wasPassed ? quiz.passPoints ?? 5 : question.marks ?? quiz.correctPoints ?? 10)
+      : evaluated.marksAwarded;
 
     const existingIdx = attempt.answers.findIndex((a) => String(a.questionId) === dto.questionId);
     const record = {
@@ -1253,7 +1272,10 @@ export class QuizzesService {
       answer: dto.answer ?? (dto.selectedOptions?.join(', ') || ''),
       selectedOptions: dto.selectedOptions ?? [],
       isCorrect: evaluated.isCorrect,
-      marksAwarded: evaluated.marksAwarded,
+      passed: Boolean(dto.passed),
+      wasPassed,
+      passedFromAttemptId: wasPassed ? passSource?._id : undefined,
+      marksAwarded,
       timeTakenSeconds: dto.timeTakenSeconds,
       answeredAt: new Date(),
     };
@@ -1265,7 +1287,31 @@ export class QuizzesService {
     }
 
     this.recalculateAttemptTotals(attempt, quiz);
-    return attempt.save();
+    await attempt.save();
+
+    // Passing hands the same live question to the next team. The next host
+    // submission remains explicit, so no participant can answer on another team's behalf.
+    if (dto.passed && isTeamCompetition) {
+      const participants = await this.attemptModel.find({ quizId: quiz._id }).sort({ createdAt: 1, _id: 1 }).select('_id').lean();
+      const currentIndex = participants.findIndex((item) => String(item._id) === String(attempt._id));
+      if (currentIndex >= 0 && participants.length > 1) {
+        let nextIndex = currentIndex + (quiz.liveState?.rotationDirection ?? 1);
+        let direction = quiz.liveState?.rotationDirection ?? 1;
+        if (quiz.rotationType === 'bidirectional') {
+          if (nextIndex >= participants.length) { direction = -1; nextIndex = participants.length - 2; }
+          else if (nextIndex < 0) { direction = 1; nextIndex = 1; }
+        } else {
+          nextIndex = (currentIndex + 1) % participants.length;
+          direction = 1;
+        }
+        quiz.liveState.activeParticipantIndex = nextIndex;
+        quiz.liveState.rotationDirection = direction;
+        await quiz.save();
+      }
+    }
+    await this.recomputeRanks(quiz._id);
+    await this.syncScoresToEvent(quiz as Quiz & { _id: Types.ObjectId });
+    return this.attemptModel.findById(attempt._id).lean();
   }
 
   async finishAttempt(id: string, dto: FinishAttemptDto, userId: string, role: UserRole) {
