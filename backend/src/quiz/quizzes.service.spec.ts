@@ -396,6 +396,37 @@ describe('QuizService & QuizzesService', () => {
     )).rejects.toBeInstanceOf(BadRequestException);
   });
 
+  it('updates quiz default marks without overwriting explicit per-question marks', async () => {
+    const quizDoc = {
+      _id: new Types.ObjectId(),
+      programmeType: 'competition_event',
+      createdBy: new Types.ObjectId(userId),
+      organizerIds: [],
+      status: 'draft',
+      correctPoints: 10,
+      totalMarks: 15,
+      questions: [
+        { questionId: new Types.ObjectId(), marks: 10, usesDefaultMarks: true },
+        { questionId: new Types.ObjectId(), marks: 5, usesDefaultMarks: false },
+      ],
+      save: vi.fn().mockImplementation(function (this: unknown) { return Promise.resolve(this); }),
+    };
+    quizModel.findById.mockResolvedValue(quizDoc);
+    attemptModel.countDocuments.mockResolvedValue(0);
+
+    await quizzesService.update(
+      String(quizDoc._id),
+      { correctPoints: 12 },
+      userId,
+      UserRole.ADMIN,
+      schoolId,
+    );
+
+    expect(quizDoc.questions[0].marks).toBe(12);
+    expect(quizDoc.questions[1].marks).toBe(5);
+    expect(quizDoc.totalMarks).toBe(17);
+  });
+
   it('awards pass points to the next team that answers correctly after a handoff', async () => {
     const quizId = new Types.ObjectId();
     const questionId = new Types.ObjectId();
