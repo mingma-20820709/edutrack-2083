@@ -1481,6 +1481,41 @@ export class QuizzesService {
     });
   }
 
+  async buzz(id: string, attemptId: string, userId: string, role: UserRole) {
+    const quiz = await this.findDoc(id);
+    if (quiz.status !== 'live') throw new BadRequestException('The buzzer is available only while the quiz is live');
+    if (!['buzzer', 'early_buzzer', 'knockout_buzzer', 'continuous_buzzer', 'fastest_finger'].includes(quiz.roundFormat)
+      && !['buzzer', 'early_buzzer'].includes(quiz.answerMode)) {
+      throw new BadRequestException('This round is not configured for buzzer answers');
+    }
+    if (quiz.liveState?.buzzedAttemptId) {
+      throw new BadRequestException('The buzzer is locked; the host must adjudicate the current response first');
+    }
+    const attempt = await this.attemptModel.findOne({
+      _id: this.objectId(attemptId, 'attempt'),
+      quizId: quiz._id,
+      status: 'in_progress',
+    });
+    if (!attempt) throw new NotFoundException('Active participant attempt not found');
+    if (role !== UserRole.STUDENT || String(attempt.userId ?? '') !== userId) {
+      throw new ForbiddenException('Only the registered participant or team captain can press this buzzer');
+    }
+    const activeQuestion = quiz.questions[quiz.liveState?.currentQuestionIndex ?? 0];
+    if (!activeQuestion) throw new BadRequestException('There is no active question to buzz for');
+    if (attempt.answers.some((answer) => String(answer.questionId) === String(activeQuestion.questionId))) {
+      throw new BadRequestException('This participant has already answered this question');
+    }
+    quiz.liveState.buzzedAttemptId = attempt._id;
+    quiz.liveState.buzzedAt = new Date();
+    await quiz.save();
+    return {
+      accepted: true,
+      attemptId: attempt._id,
+      participantName: attempt.participantName,
+      buzzedAt: quiz.liveState.buzzedAt,
+    };
+  }
+
   async submitAnswer(id: string, dto: SubmitAnswerDto, userId: string, role: UserRole) {
     const quiz = await this.findDoc(id);
     if (quiz.status !== 'live') {
@@ -1858,7 +1893,7 @@ export class QuizzesService {
       const selected = round.questionCount > 0 ? available.slice(0, round.questionCount) : available;
       if (!selected.length) throw new BadRequestException(`Round "${round.name}" has no questions in its selected question set`);
       quiz.questions = selected.map((question, index) => ({
-        ...question.toObject?.() ?? question,
+        ...question,
         order: index + 1,
         marks: round.correctPoints ?? question.marks ?? 10,
         negativeMarks: round.negativeMarkingEnabled ? round.wrongPenalty ?? 0 : 0,
