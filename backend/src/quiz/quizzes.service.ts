@@ -52,14 +52,9 @@ export class QuizzesService {
     private readonly academicManagement: AcademicManagementService,
   ) {}
 
-  async findRounds(programmeQuizId: string, role: UserRole) {
+  async findRounds(programmeQuizId: string, userId: string, role: UserRole) {
     const programme = await this.findDoc(programmeQuizId);
-    if (!(ACADEMIC_STAFF_ROLES as readonly UserRole[]).includes(role)
-      && !(TEACHING_STAFF_ROLES as readonly UserRole[]).includes(role)
-      && role !== UserRole.QUIZ_COORDINATOR && role !== UserRole.QUIZ_ORGANIZER
-      && role !== UserRole.QUIZ_CLUB_COACH && role !== UserRole.HOUSE_COORDINATOR) {
-      throw new ForbiddenException('You do not have permission to view quiz rounds');
-    }
+    this.assertCanManageQuiz(programme, userId, role);
     return this.quizRoundModel.find({ programmeQuizId: programme._id })
       .populate('questionQuizId', 'title status totalMarks questionCount')
       .sort({ order: 1 })
