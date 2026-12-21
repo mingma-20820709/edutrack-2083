@@ -825,7 +825,11 @@ export function EventsPage() {
                 ? String((event.houseIds?.length || 0) * (event.membersPerHouse || event.membersPerGroup))
                 : String(event.groupCount * event.membersPerGroup);
 
+            const participatingHouseIds = new Set(
+              (event.houseIds || []).map((house) => typeof house === 'string' ? house : house._id),
+            );
             const houseStandings = houses
+              .filter((house) => participatingHouseIds.size === 0 || participatingHouseIds.has(house._id))
               .map((house) => {
                 const members = event.participants.filter((person) => {
                   const hId = typeof person.houseId === 'string' ? person.houseId : person.houseId?._id;
