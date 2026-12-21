@@ -2,7 +2,6 @@ import { Button, Card, Text, Title } from '@mantine/core';
 import { notifications } from '@mantine/notifications';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../lib/useAuth';
-import { formatNepaliDate } from '../lib/calendarDates';
 
 export function PortalHomePage() {
   const { user, logout } = useAuth();
