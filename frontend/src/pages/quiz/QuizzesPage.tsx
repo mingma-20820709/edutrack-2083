@@ -2139,7 +2139,12 @@ export function QuizzesPage() {
                   <Group justify="space-between">
                     <Stack gap={2}>
                       <Text fw={600} size="sm">{round.order}. {round.name}</Text>
-                      <Text size="xs" c="dimmed">{round.format.replaceAll('_', ' ')} · {round.questionCount} questions · {round.timeLimitSeconds}s · {round.correctPoints} points</Text>
+                      <Text size="xs" c="dimmed">{round.format.replaceAll('_', ' ')} · {round.questionCount} questions · {round.timeLimitSeconds}s · {round.correctPoints} correct points</Text>
+                      <Text size="xs" c="dimmed">
+                        {round.negativeMarkingEnabled ? `−${round.wrongPenalty ?? 0} wrong penalty` : 'No negative marking'}
+                        {' · +' + (round.timeBonusPoints ?? 0) + ' time bonus'}
+                        {round.allowSteal ? ' · Steal enabled' : ''}
+                      </Text>
                     </Stack>
                     <Group gap="xs">
                       <Badge variant="light" color={round.status === 'completed' ? 'teal' : 'gray'}>{round.status}</Badge>
@@ -2199,7 +2204,21 @@ export function QuizzesPage() {
           )}
           <Group justify="flex-end">
             <Button variant="default" onClick={() => setRoundModalOpened(false)}>Close</Button>
-            <Button variant="default" onClick={() => { setEditingRoundId(null); setNewRoundName(''); }}>Reset</Button>
+            <Button variant="default" onClick={() => {
+              setEditingRoundId(null);
+              setNewRoundName('');
+              setNewRoundFormat('standard_qa');
+              setNewRoundQuestionCount(10);
+              setNewRoundTimeLimit(30);
+              setNewRoundCorrectPoints(10);
+              setNewRoundWrongPenalty(0);
+              setNewRoundNegativeMarking(false);
+              setNewRoundTimeBonus(0);
+              setNewRoundAllowSteal(false);
+              setNewRoundAllowPass(false);
+              setNewRoundPassPoints(5);
+              setNewRoundRotation('unidirectional');
+            }}>Reset</Button>
             <Button loading={roundSaving} onClick={() => void createProgrammeRound()}>{editingRoundId ? 'Save changes' : 'Add round'}</Button>
           </Group>
         </Stack>
