@@ -103,6 +103,9 @@ export class QuizRound {
 
   @Prop({ type: Types.ObjectId, ref: 'Quiz' })
   questionQuizId?: Types.ObjectId;
+
+  @Prop({ type: [Types.ObjectId], default: [] })
+  questionIds: Types.ObjectId[];
 }
 
 export const QuizRoundSchema = SchemaFactory.createForClass(QuizRound);
