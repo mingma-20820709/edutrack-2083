@@ -36,6 +36,7 @@ type QuizResultsPayload = {
   }>;
   questionStats: Array<{
     questionId: string;
+    roundId?: string | null;
     order: number;
     text: string;
     type: string;
@@ -347,7 +348,14 @@ export function QuizResultsPage() {
             {results.questionStats.map((q) => (
               <div key={q.questionId}>
                 <Group justify="space-between" mb={4}>
-                  <Text size="sm">Q{q.order}. {q.text}</Text>
+                  <div>
+                    <Text size="sm">Q{q.order}. {q.text}</Text>
+                    {q.roundId && (
+                      <Text size="xs" c="dimmed">
+                        {results.roundResults.find((round) => round.roundId === q.roundId)?.name || 'Competition round'}
+                      </Text>
+                    )}
+                  </div>
                   <Text size="xs" c="dimmed">{q.correctCount}/{q.answeredCount} correct ({q.accuracyPercent}%) · {q.passedCount ?? 0} passed on</Text>
                 </Group>
                 <Progress value={q.accuracyPercent} color={q.accuracyPercent >= 70 ? 'teal' : q.accuracyPercent >= 40 ? 'blue' : 'red'} />
