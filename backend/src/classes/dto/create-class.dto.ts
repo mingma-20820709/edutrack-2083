@@ -3,6 +3,7 @@ import {
   IsBoolean,
   IsNotEmpty,
   IsOptional,
+  IsMongoId,
   IsString,
   MaxLength,
 } from 'class-validator';
@@ -47,6 +48,10 @@ export class CreateClassDto {
   @IsString()
   @MaxLength(500)
   description?: string;
+
+  @IsOptional()
+  @IsMongoId()
+  classTeacherId?: string;
 
   @IsOptional()
   @IsBoolean()
