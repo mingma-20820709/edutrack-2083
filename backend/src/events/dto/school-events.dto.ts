@@ -1,4 +1,3 @@
-import { Type } from 'class-transformer';
 import {
   IsArray, IsDateString, IsEnum, IsMongoId, IsOptional, IsString,
   MaxLength, MinLength,
