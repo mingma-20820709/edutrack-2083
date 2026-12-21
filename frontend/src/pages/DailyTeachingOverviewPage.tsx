@@ -106,7 +106,7 @@ export function DailyTeachingOverviewPage() {
                     <Text size="xs" c="dimmed">{item.isClassTeacher ? 'Class teacher overview · full day' : data.accessScope === 'school' ? 'School overview · full day' : 'Your subject periods'}</Text>
                   </div>
                   <Group gap="xs">
-                    {(item.isClassTeacher || ['admin', 'academic_coordinator', 'academic_head', 'principal', 'exam_coordinator'].includes(user?.role || '')) && <Button size="xs" variant="light" onClick={() => navigate('/daily-learning-records')}>Student performance</Button>}
+                    {(item.isClassTeacher || ['admin', 'academic_coordinator', 'academic_head', 'principal', 'exam_coordinator'].includes(user?.role || '')) && <Button size="xs" variant="light" onClick={() => navigate('/class-daily-performance?classId=' + item.class._id + '&date=' + date)}>Student performance</Button>}
                     <Badge color={item.isClassTeacher ? 'teal' : data.accessScope === 'school' ? 'violet' : 'blue'}>{item.isClassTeacher ? 'Class teacher' : data.accessScope === 'school' ? 'Administrator view' : 'Subject teacher'}</Badge>
                   </Group>
                 </Group>
