@@ -102,6 +102,12 @@ type SharedAcademicQuestion = {
   mediaUrl?: string; mediaType?: 'image' | 'audio' | 'video';
 };
 
+const roundFormatOptions = [
+  'standard_qa', 'direct_answer', 'mcq', 'written', 'true_false', 'fill_blank',
+  'one_word', 'matching', 'buzzer', 'rapid_fire', 'fastest_finger', 'picture',
+  'audio', 'video', 'riddle', 'sequence', 'logical_reasoning', 'sudden_death',
+].map((value) => ({ value, label: value.replaceAll('_', ' ').replace(/\\b\\w/g, (letter) => letter.toUpperCase()) }));
+
 const programmeLabels: Record<QuizProgrammeType, string> = {
   subject_classroom: 'Subject-wise classroom quiz',
   class_house: 'Class / House quiz',
