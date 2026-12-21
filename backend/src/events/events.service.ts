@@ -488,7 +488,18 @@ export class EventsService {
     }
     const activeGroupCount = event.groupCount;
     const capacity = activeGroupCount * event.membersPerGroup;
-    const selected = candidates.slice(0, capacity);
+    const passMark = event.selectionPassMarks ?? 0;
+    const passingCandidates = candidates.filter((participant) => (participant.selectionScore ?? 0) >= passMark);
+    if (!passingCandidates.length) {
+      throw new BadRequestException(`No candidates reached the selection pass mark of ${passMark}`);
+    }
+    const selected = passingCandidates.slice(0, capacity);
+    if (
+      passingCandidates.length > capacity &&
+      (passingCandidates[capacity - 1]?.selectionScore ?? 0) === (passingCandidates[capacity]?.selectionScore ?? 0)
+    ) {
+      throw new BadRequestException('A tie exists at the group qualification cutoff. Review the tied candidates manually before assigning groups.');
+    }
     const selectedSet = new Set(selected);
     event.participants.forEach((participant) => {
       participant.status = selectedSet.has(participant) ? 'selected' : 'registered';
@@ -568,8 +579,18 @@ export class EventsService {
       const candidates = event.participants
         .filter((participant) => String(participant.houseId || '') === houseId && participant.studentId && participant.status !== 'withdrawn')
         .sort((a, b) => (b.selectionScore ?? 0) - (a.selectionScore ?? 0));
-      candidates.forEach((participant, index) => {
-        participant.status = index < (event.membersPerHouse || event.membersPerGroup) ? 'selected' : 'registered';
+      const passMark = event.selectionPassMarks ?? 0;
+      const passingCandidates = candidates.filter((participant) => (participant.selectionScore ?? 0) >= passMark);
+      const memberLimit = event.membersPerHouse || event.membersPerGroup;
+      if (
+        passingCandidates.length > memberLimit &&
+        (passingCandidates[memberLimit - 1]?.selectionScore ?? 0) === (passingCandidates[memberLimit]?.selectionScore ?? 0)
+      ) {
+        throw new BadRequestException('A tie exists at the house qualification cutoff. Review the tied candidates manually before confirming house members.');
+      }
+      const selectedCandidates = new Set(passingCandidates.slice(0, memberLimit));
+      candidates.forEach((participant) => {
+        participant.status = selectedCandidates.has(participant) ? 'selected' : 'registered';
         participant.groupNumber = undefined;
         participant.isCaptain = false;
       });
