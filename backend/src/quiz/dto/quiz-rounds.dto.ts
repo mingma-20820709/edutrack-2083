@@ -38,7 +38,7 @@ export class CreateQuizRoundDto {
   @IsOptional() @IsInt() @Min(0) @Max(200) questionCount?: number;
   @IsOptional() @IsInt() @Min(0) @Max(10000) qualificationMarks?: number;
   @IsOptional() @IsDateString() scheduledAt?: string;
-  @IsOptional() @IsMongoId() questionQuizId?: string | null;
+  @IsOptional() @IsMongoId() questionQuizId?: string;
   @IsOptional() @IsArray() @IsMongoId({ each: true }) questionIds?: string[];
 }
 
@@ -60,10 +60,13 @@ export class UpdateQuizRoundDto {
   @IsOptional() @IsBoolean() allowPass?: boolean;
   @IsOptional() @IsEnum(QUIZ_ROTATION_TYPES) rotationType?: (typeof QUIZ_ROTATION_TYPES)[number];
   @IsOptional() @IsInt() @Min(0) @Max(1000) passPoints?: number;
+  @IsOptional() @IsInt() @Min(0) @Max(50) maxPassesPerQuestion?: number;
   @IsOptional() @IsInt() @Min(0) @Max(1000) noPassPoints?: number;
   @IsOptional() @IsBoolean() allowSteal?: boolean;
   @IsOptional() @IsInt() @Min(1) @Max(20) maxAttempts?: number;
   @IsOptional() @IsInt() @Min(0) @Max(200) questionCount?: number;
+  @IsOptional() @IsInt() @Min(0) @Max(10000) qualificationMarks?: number;
   @IsOptional() @IsDateString() scheduledAt?: string;
-  @IsOptional() @IsMongoId() questionQuizId?: string;
+  @IsOptional() @IsMongoId() questionQuizId?: string | null;
+  @IsOptional() @IsArray() @IsMongoId({ each: true }) questionIds?: string[];
 }
