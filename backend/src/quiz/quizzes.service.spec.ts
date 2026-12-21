@@ -82,6 +82,55 @@ describe('QuizService & QuizzesService', () => {
     );
   });
 
+  it('rejects skipping a draft round directly to completed', async () => {
+    const quizId = new Types.ObjectId();
+    const roundId = new Types.ObjectId();
+    quizModel.findById.mockResolvedValue({
+      _id: quizId,
+      programmeType: 'competition_event',
+      eventId: undefined,
+      createdBy: new Types.ObjectId(userId),
+    });
+    quizRoundModel.findOne.mockResolvedValue({
+      _id: roundId,
+      programmeQuizId: quizId,
+      status: 'draft',
+      questionCategoryMode: 'mixed',
+      questionCategories: [],
+      allowPass: false,
+      allowSteal: false,
+      negativeMarkingEnabled: false,
+      wrongPenalty: 0,
+      save: vi.fn(),
+    });
+
+    await expect(quizzesService.updateRound(
+      quizId.toString(),
+      roundId.toString(),
+      { status: 'completed' },
+      userId,
+      UserRole.ADMIN,
+    )).rejects.toBeInstanceOf(BadRequestException);
+  });
+
+  it('rejects round stealing when pass mechanics are disabled', async () => {
+    const quizId = new Types.ObjectId();
+    quizModel.findById.mockResolvedValue({
+      _id: quizId,
+      programmeType: 'competition_event',
+      eventId: undefined,
+      createdBy: new Types.ObjectId(userId),
+    });
+
+    await expect(quizzesService.createRound(
+      quizId.toString(),
+      { name: 'Steal round', allowPass: false, allowSteal: true },
+      userId,
+      UserRole.ADMIN,
+    )).rejects.toBeInstanceOf(BadRequestException);
+    expect(quizRoundModel.create).not.toHaveBeenCalled();
+  });
+
   it('copies legacy event rounds idempotently without deleting the original event data', async () => {
     const eventId = new Types.ObjectId();
     const roundQuizId = new Types.ObjectId();
