@@ -157,7 +157,9 @@ describe('QuizService & QuizzesService', () => {
       { questionId: new Types.ObjectId(), order: 2, marks: 1, text: 'Question B', type: 'short_answer', correctAnswer: 'B' },
     ];
     quizModel.findById.mockReturnValue({
-      select: vi.fn().mockResolvedValue({ questions: sourceQuestions }),
+      select: vi.fn().mockReturnValue({
+        lean: vi.fn().mockResolvedValue({ questions: sourceQuestions }),
+      }),
     });
     const round = {
       _id: new Types.ObjectId(),
