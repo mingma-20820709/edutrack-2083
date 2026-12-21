@@ -196,11 +196,32 @@ export class QuizzesService {
     const { scheduledAt, questionQuizId, ...configuration } = dto;
     const hasConfigurationChange = Object.keys(configuration).some((key) => key !== 'status');
     if (round.status === 'live' && hasConfigurationChange) {
-      throw new BadRequestException('A live round configuration is locked; pause or complete the round before editing');
+      throw new BadRequestException('A live round configuration is locked; complete or cancel the round before changing its rules');
     }
-    if (dto.questionCategoryMode === 'category_based'
-      && !(dto.questionCategories ?? round.questionCategories ?? []).length) {
+
+    // Round status is a one-way lifecycle. Prevent accidental reopening or
+    // skipping directly from a draft to a completed round.
+    const allowedTransitions: Record<string, string[]> = {
+      draft: ['scheduled', 'cancelled'],
+      scheduled: ['live', 'cancelled'],
+      live: ['completed', 'cancelled'],
+    };
+    if (dto.status && dto.status !== round.status
+      && !allowedTransitions[round.status]?.includes(dto.status)) {
+      throw new BadRequestException(`A round cannot move from ${round.status} to ${dto.status}`);
+    }
+
+    const nextCategoryMode = dto.questionCategoryMode ?? round.questionCategoryMode;
+    const nextCategories = dto.questionCategories ?? round.questionCategories ?? [];
+    if (nextCategoryMode === 'category_based' && !nextCategories.length) {
       throw new BadRequestException('Choose at least one category for a category-based round');
+    }
+    const nextAllowPass = dto.allowPass ?? round.allowPass;
+    if (!nextAllowPass && dto.allowSteal === true) {
+      throw new BadRequestException('Stealing cannot be enabled when passing is disabled');
+    }
+    if (dto.negativeMarkingEnabled === false && dto.wrongPenalty !== undefined && dto.wrongPenalty > 0) {
+      throw new BadRequestException('Set the wrong-answer penalty to zero or enable negative marking');
     }
     if (questionQuizId) {
       const linkedQuiz = await this.quizModel.findById(this.objectId(questionQuizId, 'round quiz'));
@@ -211,7 +232,13 @@ export class QuizzesService {
       }
       round.questionQuizId = linkedQuiz._id;
     }
-    if (scheduledAt) round.scheduledAt = new Date(scheduledAt);
+    if (scheduledAt) {
+      const parsedSchedule = new Date(scheduledAt);
+      if (Number.isNaN(parsedSchedule.getTime())) {
+        throw new BadRequestException('Enter a valid round schedule date and time');
+      }
+      round.scheduledAt = parsedSchedule;
+    }
     Object.assign(round, configuration);
     return round.save();
   }
