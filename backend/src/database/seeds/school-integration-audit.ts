@@ -50,7 +50,7 @@ async function runSchoolIntegrationAudit() {
     if (!year) throw new Error('Cannot continue without exactly one current academic year.');
     counts.academicYears = currentYears.length;
 
-    const [classes, students, enrollments, teachers, subjects, assignments, periods, timetables, houses, events] =
+    const [classes, students, enrollments, teachers, subjects, assignments, periods, timetables, houses, events, parentLinks] =
       await Promise.all([
         collection('schoolclasses').find({ schoolId, academicYear: year.name, isActive: true }).toArray(),
         collection('students').find({ schoolId, status: 'active' }).toArray(),
@@ -62,6 +62,7 @@ async function runSchoolIntegrationAudit() {
         collection('timetables').find({ schoolId, academicYearId: year._id, sessionType: 'regular', status: 'published' }).toArray(),
         collection('houses').find({ schoolId, isActive: true }).toArray(),
         collection('quiz_events').find({ schoolId, academicYearId: year._id }).toArray(),
+        collection('parent_student_links').find({ schoolId, isActive: true }).toArray(),
       ]);
 
     counts.classes = classes.length;
@@ -74,6 +75,7 @@ async function runSchoolIntegrationAudit() {
     counts.publishedRegularTimetables = timetables.length;
     counts.activeHouses = houses.length;
     counts.competitionEvents = events.length;
+    counts.activeParentStudentLinks = parentLinks.length;
 
     check(classes.length > 0, 'classes', 'No active class sections found for the current academic year.');
     check(students.length > 0, 'students', 'No active students found for this school.');
@@ -96,6 +98,9 @@ async function runSchoolIntegrationAudit() {
     ));
 
     const teacherUserIds = teachers.map((row) => row.userId).filter(Boolean);
+    const classTeacherUserIds = classes.map((row) => row.classTeacherId).filter(Boolean);
+    const parentUserIds = parentLinks.map((row) => row.parentUserId).filter(Boolean);
+    const parentStudentIds = parentLinks.map((row) => row.studentId).filter(Boolean);
     const teacherAccounts = teacherUserIds.length
       ? await collection('users').find({
           _id: { $in: teacherUserIds },
@@ -106,6 +111,26 @@ async function runSchoolIntegrationAudit() {
       : [];
     const validTeacherAccounts = new Set(teacherAccounts.map((row) => id(row._id)));
     check(validTeacherAccounts.size === teachers.length, 'teacher accounts', 'One or more active teacher profiles do not have an active teacher login.');
+
+    const classTeacherAccounts = classTeacherUserIds.length
+      ? await collection('users').find({ _id: { $in: classTeacherUserIds }, schoolId, role: 'teacher', isActive: true }).project({ _id: 1 }).toArray()
+      : [];
+    const validClassTeacherIds = new Set(classTeacherAccounts.map((row) => id(row._id)));
+    for (const classRow of classes) {
+      if (classRow.classTeacherId) {
+        check(validClassTeacherIds.has(id(classRow.classTeacherId)), 'class teachers', 'A class section references a missing, inactive or non-teacher class teacher account.');
+      }
+    }
+
+    const parentAccounts = parentUserIds.length
+      ? await collection('users').find({ _id: { $in: parentUserIds }, schoolId, role: 'parent', isActive: true }).project({ _id: 1 }).toArray()
+      : [];
+    const validParentIds = new Set(parentAccounts.map((row) => id(row._id)));
+    for (const link of parentLinks) {
+      check(validParentIds.has(id(link.parentUserId)), 'parent links', 'A parent-student link references a missing, inactive or non-parent account.');
+      check(studentById.has(id(link.studentId)), 'parent links', 'A parent-student link references a missing or inactive student.');
+    }
+    check(parentLinks.length === 0 || parentStudentIds.length === parentLinks.length, 'parent links', 'One or more active parent-student links are incomplete.');
 
     const timetableSlotKeys = new Set<string>();
     let timetableEntries = 0;
@@ -169,6 +194,17 @@ async function runSchoolIntegrationAudit() {
         check(classById.has(id(slot.classId)), 'competition timetable link', 'A period-based competition references a class outside the current year.');
         check(subjectById.has(id(slot.subjectId)), 'competition timetable link', 'A period-based competition references a missing subject.');
         check(periodById.has(id(slot.periodId)), 'competition timetable link', 'A period-based competition references a missing period.');
+      }
+      const organizerIds = [...(event.organizerIds ?? []), ...(event.createdBy ? [event.createdBy] : [])];
+      if (organizerIds.length) {
+        const organizerAccounts = await collection('users').find({
+          _id: { $in: organizerIds }, schoolId, isActive: true,
+          role: { $in: ['admin', 'quiz_coordinator', 'quiz_organizer', 'exam_coordinator', 'eca_coordinator'] },
+        }).project({ _id: 1 }).toArray();
+        const validOrganizerIds = new Set(organizerAccounts.map((row) => id(row._id)));
+        for (const organizerId of organizerIds) {
+          check(validOrganizerIds.has(id(organizerId)), 'competition organizers', 'A competition creator/organizer is not an active authorized school account.');
+        }
       }
       for (const participant of event.participants ?? []) {
         if (participant.status !== 'selected') continue;
