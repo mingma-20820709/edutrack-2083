@@ -1274,6 +1274,8 @@ export class QuizzesService {
       allowPass: quiz.allowPass !== false,
       maxPassesPerQuestion: quiz.maxPassesPerQuestion ?? 0,
       currentQuestionPassCount,
+      buzzedAttemptId: quiz.liveState?.buzzedAttemptId ? String(quiz.liveState.buzzedAttemptId) : null,
+      buzzedAt: quiz.liveState?.buzzedAt ?? null,
       durationMinutes: quiz.durationMinutes,
       perQuestionSeconds: quiz.perQuestionSeconds,
       negativeMarkingEnabled: quiz.negativeMarkingEnabled,
