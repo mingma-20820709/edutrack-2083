@@ -1029,8 +1029,7 @@ export class QuizzesService {
     if (nextIndex >= quiz.questions.length && quiz.liveState?.activeRoundId) {
       const currentRound = await this.quizRoundModel.findById(quiz.liveState.activeRoundId);
       if (currentRound) {
-        currentRound.status = 'completed';
-        await currentRound.save();
+        await this.quizRoundModel.updateOne({ _id: currentRound._id }, { $set: { status: 'completed' } });
       }
       const nextRound = await this.quizRoundModel.findOne({
         programmeQuizId: quiz._id,
@@ -1992,7 +1991,7 @@ export class QuizzesService {
     quiz.timeBonusPoints = round.timeBonusPoints ?? 0;
     quiz.totalMarks = quiz.questions.reduce((sum, question) => sum + (question.marks ?? round.correctPoints), 0);
     round.status = 'live';
-    await round.save();
+    await this.quizRoundModel.updateOne({ _id: round._id }, { $set: { status: 'live' } });
   }
 
   private async assertTeacherTimetableAccess(
