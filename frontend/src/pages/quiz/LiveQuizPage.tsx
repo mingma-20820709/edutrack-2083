@@ -148,7 +148,9 @@ export function LiveQuizPage() {
       const { data } = await api.get<LiveState>(`/quiz/quizzes/${quizId}/live`);
       setState(data);
       setCountdown(data.remainingSeconds);
-      if (isStaff && data.activeParticipant?.attemptId) {
+      if (isStaff && data.buzzedAttemptId) {
+        setSelectedAttemptId(data.buzzedAttemptId);
+      } else if (isStaff && data.activeParticipant?.attemptId) {
         setSelectedAttemptId(data.activeParticipant.attemptId);
       }
       if (data.liveDeliveryMode === 'host_controlled') {
