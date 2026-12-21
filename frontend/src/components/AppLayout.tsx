@@ -123,6 +123,8 @@ export function AppLayout() {
   }, [activeGroup, location.pathname]);
 
   const searchableItems = navItems
+    // Quiz Management is an accordion heading, not a destination of its own.
+    .filter((item) => item.label !== 'Quiz Management')
     .filter((item) => item.roles.includes(user?.role ?? ''))
     .filter((item) => !searchQuery.trim() || `${item.label} ${item.group}`.toLowerCase().includes(searchQuery.trim().toLowerCase()))
     .slice(0, 7);
@@ -385,6 +387,24 @@ export function AppLayout() {
                     <Menu.Dropdown className="sidebar-flyout">
                       <Menu.Label>{group.label}</Menu.Label>
                       {group.items.map((item) => {
+                        if (item.label === 'Quiz Management') {
+                          return (
+                            <Box key="quiz-management-flyout">
+                              <Menu.Divider />
+                              <Menu.Label>QUIZ MANAGEMENT</Menu.Label>
+                              {visibleQuizLinks.map((link) => {
+                                const linkActive = location.pathname === link.path || location.pathname.startsWith(`${link.path}/`);
+                                return (
+                                  <Menu.Item key={link.path} leftSection={<link.icon size={17} stroke={1.8} />}
+                                    className={linkActive ? 'sidebar-flyout-item is-active' : 'sidebar-flyout-item'}
+                                    onClick={() => { navigate(link.path); close(); }}>
+                                    {link.label}
+                                  </Menu.Item>
+                                );
+                              })}
+                            </Box>
+                          );
+                        }
                         const itemActive = item.path === '/quiz' ? location.pathname === '/quiz'
                           : location.pathname === item.path || location.pathname.startsWith(`${item.path}/`);
                         return (
