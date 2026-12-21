@@ -16,7 +16,6 @@ import {
   Min,
   ValidateNested,
 } from 'class-validator';
-import { EventTimetableSlotDto } from '../../events/dto/events.dto.js';
 
 import {
   QUIZ_ANSWER_MODES,
@@ -95,6 +94,21 @@ export class AutoPickGkQuestionsDto {
   @IsOptional() @IsArray() @IsEnum(GK_QUESTION_TYPES, { each: true }) types?: (typeof GK_QUESTION_TYPES)[number][];
 }
 
+export class QuizTimetableSlotDto {
+  @IsMongoId() classId: string;
+  @IsString() @IsNotEmpty() @MaxLength(50) className: string;
+  @IsString() @IsNotEmpty() @MaxLength(20) section: string;
+  @IsMongoId() academicYearId: string;
+  @IsIn(['regular', 'morning_coaching', 'evening_coaching']) sessionType: string;
+  @IsMongoId() subjectId: string;
+  @IsString() @IsNotEmpty() @MaxLength(80) subjectName: string;
+  @IsMongoId() periodId: string;
+  @IsInt() @Min(1) @Max(20) periodNumber: number;
+  @IsIn(['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday']) dayOfWeek: string;
+  @IsString() @IsNotEmpty() startTime: string;
+  @IsString() @IsNotEmpty() endTime: string;
+}
+
 export class CreateQuizDto {
   @IsOptional() @IsEnum(QUIZ_QUESTION_SOURCES) questionSource?: 'academic_bank' | 'shared_academic' | 'independent_gk';
   @IsString()
@@ -138,8 +152,8 @@ export class CreateQuizDto {
 
   @IsOptional()
   @ValidateNested()
-  @Type(() => EventTimetableSlotDto)
-  timetableSlot?: EventTimetableSlotDto;
+  @Type(() => QuizTimetableSlotDto)
+  timetableSlot?: QuizTimetableSlotDto;
 
   @IsOptional() @IsBoolean() adminException?: boolean;
 
