@@ -2006,7 +2006,13 @@ export class QuizzesService {
           (participant) => String(participant.studentId || '') === String(attempt.studentId),
         );
         if (!match) continue;
-        match.selectionScore = Math.max(0, Math.round(attempt.totalScore));
+        const quizMaximum = Number(quiz.totalMarks ?? 0);
+        const eventMaximum = Number(event.selectionTotalMarks ?? quizMaximum);
+        const rawScore = Number(attempt.totalScore ?? 0);
+        const normalizedScore = quizMaximum > 0
+          ? (rawScore / quizMaximum) * eventMaximum
+          : rawScore;
+        match.selectionScore = Math.max(0, Math.min(eventMaximum || normalizedScore, Math.round(normalizedScore)));
         match.selectionScoreRecorded = true;
         continue;
       }
