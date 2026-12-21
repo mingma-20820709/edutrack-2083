@@ -2588,7 +2588,7 @@ export class QuizzesService {
     attempt.maxScore = quiz.totalMarks;
     attempt.correctCount = correctCount;
     attempt.wrongCount = wrongCount;
-    attempt.unansweredCount = Math.max(0, quiz.questions.length - attempt.answers.length);
+    attempt.unansweredCount = Math.max(0, (quiz.totalQuestionCount || quiz.questions.length) - attempt.answers.length);
     attempt.percentage = quiz.totalMarks > 0
       ? Math.max(0, Math.round((attempt.totalScore / quiz.totalMarks) * 10000) / 100)
       : 0;
