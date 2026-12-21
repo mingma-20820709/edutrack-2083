@@ -139,6 +139,9 @@ export function LiveQuizPage() {
       const { data } = await api.get<LiveState>(`/quiz/quizzes/${quizId}/live`);
       setState(data);
       setCountdown(data.remainingSeconds);
+      if (isStaff && data.activeParticipant?.attemptId) {
+        setSelectedAttemptId(data.activeParticipant.attemptId);
+      }
       if (data.liveDeliveryMode === 'host_controlled') {
         setActiveIdx(data.currentQuestionIndex);
       }
@@ -147,7 +150,7 @@ export function LiveQuizPage() {
     } finally {
       setLoading(false);
     }
-  }, [quizId]);
+  }, [isStaff, quizId]);
 
   useEffect(() => {
     const initial = window.setTimeout(() => void loadState(), 0);
