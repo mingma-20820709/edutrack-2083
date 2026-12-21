@@ -1759,6 +1759,38 @@ export class QuizzesService {
       .sort({ totalScore: -1, submittedAt: 1 })
       .lean();
 
+    const configuredRounds = await this.quizRoundModel
+      .find({ programmeQuizId: quiz._id })
+      .sort({ order: 1 })
+      .lean();
+    const roundResults = configuredRounds.map((round) => {
+      const participantScores = attempts.map((attempt) => {
+        const roundAnswers = (attempt.answers ?? []).filter(
+          (answer) => String(answer.roundId ?? '') === String(round._id),
+        );
+        const score = roundAnswers.reduce((sum, answer) => sum + (answer.marksAwarded ?? 0), 0);
+        return {
+          attemptId: String(attempt._id),
+          participantName: attempt.participantName,
+          score,
+          answeredCount: roundAnswers.length,
+          qualified: round.qualificationMarks > 0 && score >= round.qualificationMarks,
+        };
+      });
+      return {
+        roundId: String(round._id),
+        order: round.order,
+        name: round.name,
+        status: round.status,
+        qualificationMarks: round.qualificationMarks ?? 0,
+        participantCount: participantScores.filter((entry) => entry.answeredCount > 0).length,
+        qualifiedCount: participantScores.filter((entry) => entry.qualified).length,
+        standings: participantScores
+          .filter((entry) => entry.answeredCount > 0)
+          .sort((a, b) => b.score - a.score || a.participantName.localeCompare(b.participantName)),
+      };
+    });
+
     // Aggregate house standings from attempts (either house attempts or student attempts with houseId)
     const houseTotals = new Map<string, { houseId: string; houseName: string; color?: string; score: number; participants: number }>();
     for (const attempt of attempts) {
@@ -1812,10 +1844,24 @@ export class QuizzesService {
         ...a,
         rank: a.rank ?? idx + 1,
         passedCount: (a.answers ?? []).filter((answer) => answer.passed).length,
+        roundScores: configuredRounds.map((round) => {
+          const roundAnswers = (a.answers ?? []).filter(
+            (answer) => String(answer.roundId ?? '') === String(round._id),
+          );
+          const score = roundAnswers.reduce((sum, answer) => sum + (answer.marksAwarded ?? 0), 0);
+          return {
+            roundId: String(round._id),
+            roundName: round.name,
+            score,
+            qualificationMarks: round.qualificationMarks ?? 0,
+            qualified: round.qualificationMarks > 0 && score >= round.qualificationMarks,
+          };
+        }),
         passed: a.totalScore >= (quiz.passingMarks ?? 0),
         answers: isStaff || quiz.status === 'completed' || String(a.userId || '') === userId ? a.answers : [],
       })),
       houseStandings: [...houseTotals.values()].sort((a, b) => b.score - a.score),
+      roundResults,
       questionStats,
       summary: {
         totalParticipants: attempts.length,
