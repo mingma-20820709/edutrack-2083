@@ -436,8 +436,13 @@ export class EventsService {
       throw new BadRequestException('Group competitions are formed from selected students');
     }
     if (dto.houseId) {
-      const house = await this.houseModel.findById(dto.houseId).lean();
-      if (!house) throw new BadRequestException('Choose an existing school house');
+      const house = await this.houseModel.findOne({ _id: dto.houseId, isActive: true }).lean();
+      if (!house) throw new BadRequestException('Choose an active school house');
+      if ((event.participationMode === 'house' || event.type === 'house')
+        && event.houseIds?.length
+        && !event.houseIds.some((houseId) => String(houseId) === String(house._id))) {
+        throw new ForbiddenException('This house is not participating in this event');
+      }
     }
     let studentHouseId: Types.ObjectId | undefined;
     let studentClassId: Types.ObjectId | undefined;
@@ -460,12 +465,17 @@ export class EventsService {
       if ((event.participationMode === 'house' || event.type === 'house') && !student.houseId) {
         throw new BadRequestException('Assign the student to a house before recommending them for a house event');
       }
-      if (
-        (event.participationMode === 'house' || event.type === 'house')
-        && event.houseIds?.length
-        && !event.houseIds.some((houseId) => String(houseId) === String(student.houseId))
-      ) {
-        throw new ForbiddenException('This student belongs to a house that is not participating in this event');
+      if (event.participationMode === 'house' || event.type === 'house') {
+        const studentHouse = await this.houseModel.findOne({ _id: student.houseId, isActive: true }).select('_id').lean();
+        if (!studentHouse) {
+          throw new BadRequestException('The student must belong to an active school house');
+        }
+        if (dto.houseId && String(dto.houseId) !== String(student.houseId)) {
+          throw new BadRequestException('A student must compete for their currently assigned school house');
+        }
+        if (!event.houseIds?.some((houseId) => String(houseId) === String(student.houseId))) {
+          throw new ForbiddenException('This student belongs to a house that is not participating in this event');
+        }
       }
       if (role === UserRole.TEACHER) {
         if (event.scope !== 'period') {
@@ -775,14 +785,19 @@ export class EventsService {
       if (!participant.houseId) {
         throw new BadRequestException('Assign this student to a house before selecting them');
       }
+      const participatingHouse = event.houseIds?.some((houseId) => String(houseId) === String(participant.houseId));
+      if (!participatingHouse) {
+        throw new BadRequestException('This student is assigned to a house that is not participating in this event');
+      }
+      const activeHouse = await this.houseModel.findOne({ _id: participant.houseId, isActive: true }).select('_id').lean();
+      if (!activeHouse) {
+        throw new BadRequestException('The student’s assigned house is inactive or unavailable');
+      }
       const houseMemberCount = event.participants.filter(
         (item, index) => index !== participantIndex && item.status === 'selected' && String(item.houseId) === String(participant.houseId),
       ).length;
       if (houseMemberCount >= (event.membersPerHouse || event.membersPerGroup)) {
         throw new BadRequestException('This house has reached its configured member limit');
-      }
-      if (event.houseIds?.length && !event.houseIds.some((houseId) => String(houseId) === String(participant.houseId))) {
-        throw new BadRequestException('This student belongs to a house that is not participating in this event');
       }
     }
 
