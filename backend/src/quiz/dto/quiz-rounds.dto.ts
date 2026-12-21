@@ -1,7 +1,6 @@
-import { Type } from 'class-transformer';
 import {
   IsArray, IsBoolean, IsDateString, IsEnum, IsInt, IsMongoId,
-  IsOptional, IsString, Max, MaxLength, Min, ValidateIf,
+  IsOptional, IsString, Max, MaxLength, Min,
 } from 'class-validator';
 import {
   QUIZ_ANSWER_MODES,
