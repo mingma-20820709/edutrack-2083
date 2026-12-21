@@ -393,6 +393,8 @@ describe('QuizService & QuizzesService', () => {
 
     quizModel.findById.mockResolvedValue(quizDoc);
     attemptModel.findOne.mockResolvedValue(attemptDoc);
+    attemptModel.findById.mockReturnValue({ lean: vi.fn().mockResolvedValue(attemptDoc) });
+    attemptModel.find.mockReturnValue({ sort: vi.fn().mockResolvedValue([]) });
 
     await quizzesService.submitAnswer(
       quizId.toString(),
