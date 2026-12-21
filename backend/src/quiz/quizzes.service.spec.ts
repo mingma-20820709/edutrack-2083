@@ -150,6 +150,57 @@ describe('QuizService & QuizzesService', () => {
     expect(quizRoundModel.create).not.toHaveBeenCalled();
   });
 
+  it('loads a round-specific question set and applies its scoring configuration', async () => {
+    const sourceQuizId = new Types.ObjectId();
+    const sourceQuestions = [
+      { questionId: new Types.ObjectId(), order: 1, marks: 1, text: 'Question A', type: 'short_answer', correctAnswer: 'A' },
+      { questionId: new Types.ObjectId(), order: 2, marks: 1, text: 'Question B', type: 'short_answer', correctAnswer: 'B' },
+    ];
+    quizModel.findById.mockReturnValue({
+      select: vi.fn().mockResolvedValue({ questions: sourceQuestions }),
+    });
+    const round = {
+      _id: new Types.ObjectId(),
+      name: 'Rapid Fire',
+      questionQuizId: sourceQuizId,
+      questionCount: 1,
+      correctPoints: 15,
+      wrongPenalty: 2,
+      timeLimitSeconds: 20,
+      negativeMarkingEnabled: true,
+      allowPass: true,
+      allowSteal: true,
+      passPoints: 5,
+      rotationType: 'bidirectional',
+      timeBonusPoints: 3,
+      status: 'draft',
+      save: vi.fn().mockResolvedValue(undefined),
+    };
+    const programme = {
+      questions: [],
+      totalMarks: 0,
+      correctPoints: 10,
+      passPoints: 5,
+      allowPass: false,
+      allowSteal: false,
+      rotationType: 'unidirectional',
+      negativeMarkingEnabled: false,
+      timeBonusPoints: 0,
+    };
+
+    await (quizzesService as unknown as {
+      activateRoundQuestionSet: (quiz: Quiz, selectedRound: typeof round) => Promise<void>;
+    })['activateRoundQuestionSet'](programme as Quiz, round);
+
+    expect(programme.questions).toHaveLength(1);
+    expect(programme.questions[0].marks).toBe(15);
+    expect(programme.questions[0].negativeMarks).toBe(2);
+    expect(programme.questions[0].timeLimitSeconds).toBe(20);
+    expect(programme.allowSteal).toBe(true);
+    expect(programme.timeBonusPoints).toBe(3);
+    expect(round.status).toBe('live');
+  });
+
   it('locks the first accepted buzzer press and rejects later presses', async () => {
     const quizId = new Types.ObjectId();
     const attemptId = new Types.ObjectId();
