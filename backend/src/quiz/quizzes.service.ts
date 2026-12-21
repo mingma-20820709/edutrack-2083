@@ -1601,8 +1601,13 @@ export class QuizzesService {
     const evaluated = dto.passed
       ? { isCorrect: undefined, marksAwarded: 0 }
       : this.evaluateAnswer(question, dto.answer ?? '', dto.selectedOptions ?? [], quiz.negativeMarkingEnabled);
+    const baseCorrectMarks = wasPassed
+      ? quiz.passPoints ?? 5
+      : question.marks ?? quiz.correctPoints ?? 10;
+    const withinTimeLimit = dto.timeTakenSeconds !== undefined
+      && dto.timeTakenSeconds <= (question.timeLimitSeconds ?? quiz.perQuestionSeconds ?? 30);
     const marksAwarded = evaluated.isCorrect
-      ? (wasPassed ? quiz.passPoints ?? 5 : question.marks ?? quiz.correctPoints ?? 10)
+      ? baseCorrectMarks + (!wasPassed && withinTimeLimit ? quiz.timeBonusPoints ?? 0 : 0)
       : evaluated.marksAwarded;
 
     const existingIdx = attempt.answers.findIndex((a) => String(a.questionId) === dto.questionId);
