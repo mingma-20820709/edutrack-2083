@@ -804,6 +804,23 @@ export class EventsService {
     const isHouseEvent = event.participationMode === 'house' || event.type === 'house';
     const isGroupEvent = event.participationMode === 'group' || event.type === 'group';
 
+    // A student's permanent house assignment may change after recommendation.
+    // Never let an old event snapshot select or appoint leadership for the
+    // wrong house; event rosters remain separate from permanent house records.
+    if (isHouseEvent && (nextStatus === 'selected' || dto.isCaptain === true || dto.isViceCaptain === true)) {
+      if (!participant.studentId || !participant.houseId) {
+        throw new BadRequestException('A house competition member must have a student and an assigned house');
+      }
+      const student = await this.studentModel.findById(participant.studentId).select('houseId status').lean();
+      if (!student || student.status !== 'active' || String(student.houseId || '') !== String(participant.houseId)) {
+        throw new BadRequestException('The student’s house assignment has changed. Refresh the participant roster before selecting this student');
+      }
+      const activeHouse = await this.houseModel.findOne({ _id: participant.houseId, isActive: true }).select('_id').lean();
+      if (!activeHouse || !event.houseIds?.some((houseId) => String(houseId) === String(participant.houseId))) {
+        throw new BadRequestException('The student’s assigned house is inactive or is not participating in this event');
+      }
+    }
+
     if (dto.groupNumber !== undefined) {
       if (!isGroupEvent) throw new BadRequestException('Group numbers can be assigned only in group competitions');
       if (dto.groupNumber !== null && participant.status !== 'selected' && nextStatus !== 'selected') {
