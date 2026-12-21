@@ -81,19 +81,21 @@ export class QuizzesService {
         }
 
         const existing = await this.quizRoundModel.findOne({
-          programmeQuizId: programmeQuiz._id,
-          order: index + 1,
+          legacyEventId: event._id,
+          legacyOrder: index + 1,
         }).select('_id').lean();
         if (existing) {
           alreadyPresent += 1;
           continue;
         }
 
+        const nextOrder = await this.quizRoundModel.countDocuments({ programmeQuizId: programmeQuiz._id }) + 1;
         await this.quizRoundModel.create({
           programmeQuizId: programmeQuiz._id,
           legacyEventId: event._id,
+          legacyOrder: index + 1,
           name: legacyRound.name,
-          order: index + 1,
+          order: nextOrder,
           status: legacyRound.status === 'live' || legacyRound.status === 'completed'
             ? legacyRound.status
             : 'scheduled',
