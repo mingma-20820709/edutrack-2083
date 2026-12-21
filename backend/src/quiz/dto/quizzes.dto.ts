@@ -190,6 +190,8 @@ export class UpdateQuizDto {
   @IsOptional() @IsEnum(QUIZ_ANSWER_MODES) answerMode?: QuizAnswerMode;
   @IsOptional() @IsInt() @Min(0) @Max(1000) correctPoints?: number;
   @IsOptional() @IsInt() @Min(0) @Max(1000) passPoints?: number;
+  @IsOptional() @IsBoolean() allowPass?: boolean;
+  @IsOptional() @IsInt() @Min(0) @Max(50) maxPassesPerQuestion?: number;
   @IsOptional() @IsInt() @Min(1) @Max(100) roundQuestionLimit?: number;
   @IsOptional() @IsInt() @Min(5) @Max(3600) roundTimeLimitSeconds?: number;
   @IsOptional() @IsEnum(QUIZ_QUESTION_CATEGORY_MODES) questionCategoryMode?: QuizQuestionCategoryMode;
