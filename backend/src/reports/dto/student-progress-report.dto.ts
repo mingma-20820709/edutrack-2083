@@ -50,7 +50,7 @@ export class ClassAnalyticsQueryDto {
 
   @ApiProperty({ example: '2026-12-21', description: 'Any date inside the requested week or month' })
   @IsNotEmpty()
-  @Matches(/^\\d{4}-\\d{2}-\\d{2}$/)
+  @Matches(/^\d{4}-\d{2}-\d{2}$/)
   date: string;
 
   @ApiPropertyOptional()
