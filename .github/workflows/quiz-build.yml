@@ -30,7 +30,7 @@ jobs:
       MONGODB_URI: mongodb://127.0.0.1:27017/edutrack_quiz_e2e
       JWT_SECRET: ci-only-jwt-secret-please-never-use-in-production-12345
       JWT_REFRESH_SECRET: ci-only-refresh-secret-never-use-in-production-12345
-      ADMIN_EMAIL: ci-admin@example.test
+      ADMIN_EMAIL: ci-admin@example.com
       ADMIN_PASSWORD: CiOnlyStrongPassword123!
       ADMIN_USERNAME: ci-admin
     defaults:
