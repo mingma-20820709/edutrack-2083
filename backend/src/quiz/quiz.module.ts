@@ -6,7 +6,10 @@ import { ParentStudent, ParentStudentSchema } from '../parent-students/schemas/p
 import { SchoolClass, SchoolClassSchema } from '../classes/schemas/class.schema.js';
 import { House, HouseSchema } from '../houses/schemas/house.schema.js';
 import { CompetitionGroup, CompetitionGroupSchema } from '../houses/schemas/competition-group.schema.js';
-import { QuizEvent, QuizEventSchema } from '../events/schemas/event.schema.js';
+import { Subject, SubjectSchema } from '../subjects/schemas/subject.schema.js';
+import { EventsController } from '../events/events.controller.js';
+import { EventsService } from '../events/events.service.js';
+import { QuizEvent, QuizEventSchema } from './schemas/quiz-event.schema.js';
 import { Question, QuestionSchema } from './schemas/question.schema.js';
 import { SharedAcademicQuestion, SharedAcademicQuestionSchema } from './schemas/shared-academic-question.schema.js';
 import { Quiz, QuizSchema } from './schemas/quiz.schema.js';
@@ -33,11 +36,12 @@ import { QuizzesService } from './quizzes.service.js';
       { name: House.name, schema: HouseSchema },
       { name: CompetitionGroup.name, schema: CompetitionGroupSchema },
       { name: QuizEvent.name, schema: QuizEventSchema },
+      { name: Subject.name, schema: SubjectSchema },
     ]),
     AcademicManagementModule,
   ],
-  controllers: [QuizController, QuizzesController],
-  providers: [QuizService, QuizzesService],
+  controllers: [QuizController, QuizzesController, EventsController],
+  providers: [QuizService, QuizzesService, EventsService],
   exports: [QuizService, QuizzesService],
 })
 export class QuizModule {}
