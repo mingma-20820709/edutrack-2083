@@ -1416,6 +1416,8 @@ export class QuizzesService {
           answer: '',
           selectedOptions: [],
           isCorrect: grade.isCorrect ?? grade.marksAwarded > 0,
+          passed: false,
+          wasPassed: false,
           marksAwarded: grade.marksAwarded,
           answeredAt: new Date(),
           gradedBy: new Types.ObjectId(userId),
