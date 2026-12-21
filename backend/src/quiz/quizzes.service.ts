@@ -1574,7 +1574,7 @@ export class QuizzesService {
       && String(quiz.liveState?.buzzedAttemptId ?? '') !== String(attempt._id)) {
       throw new ForbiddenException('Press and win the buzzer before submitting your answer');
     }
-    if (role !== UserRole.STUDENT && buzzerRound
+    if (role !== UserRole.STUDENT && buzzerRound && !dto.passed
       && String(quiz.liveState?.buzzedAttemptId ?? '') !== String(attempt._id)) {
       throw new BadRequestException('The host must adjudicate the first participant who won the buzzer');
     }
