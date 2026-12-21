@@ -517,7 +517,7 @@ export class QuizzesService {
         role,
         quiz.timetableSlot,
         String(quiz.classId),
-        quiz.timetableSlot.subjectId,
+        String(quiz.timetableSlot.subjectId),
       );
     }
     if (quiz.eventId && (houseIds !== undefined || groupIds !== undefined || candidateStudentIds !== undefined)) {
@@ -558,7 +558,7 @@ export class QuizzesService {
           role,
           quiz.timetableSlot,
           String(quiz.classId),
-          quiz.timetableSlot.subjectId,
+          String(quiz.timetableSlot.subjectId),
         );
         if (candidates.some((student) => String(student.currentClassId || '') !== String(quiz.classId))) {
           throw new ForbiddenException('You can shortlist only students from the class section assigned to this quiz period');
