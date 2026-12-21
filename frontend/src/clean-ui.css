@@ -222,3 +222,19 @@ body::before { display: none !important; }
   .dashboard-welcome { min-height: 150px; padding: 22px; }
   .dashboard-welcome-landscape { display: none; }
 }
+
+/* Visually nest Quiz Management links beneath their accordion trigger. */
+.edutrack-app-shell .sidebar-submenu-links {
+  margin: 2px 0 5px 18px;
+  padding-left: 8px;
+  border-left: 2px solid #dbe5f5;
+}
+.edutrack-app-shell .sidebar-submenu-links .sidebar-menu-link {
+  min-height: 36px;
+  padding-left: 10px;
+  gap: 9px;
+  border-radius: 7px;
+}
+.edutrack-app-shell .sidebar-submenu-links .sidebar-menu-link .sidebar-nav-icon {
+  opacity: .88;
+}
