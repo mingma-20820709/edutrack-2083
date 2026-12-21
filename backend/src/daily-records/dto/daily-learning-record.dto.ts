@@ -6,7 +6,7 @@ export class SaveDailyStudentNoteDto {
   studentId: string;
 
   @IsString()
-  @Matches(/^\\d{4}-\\d{2}-\\d{2}$/)
+  @Matches(/^\d{4}-\d{2}-\d{2}$/)
   date: string;
 
   @IsOptional()
@@ -17,13 +17,13 @@ export class SaveDailyStudentNoteDto {
 
 export class DailyLearningRecordQueryDto {
   @IsString()
-  @Matches(/^\\d{4}-\\d{2}-\\d{2}$/)
+  @Matches(/^\d{4}-\d{2}-\d{2}$/)
   date: string;
 }
 
 export class ClassDailyLearningQueryDto {
   @IsString()
-  @Matches(/^\\d{4}-\\d{2}-\\d{2}$/)
+  @Matches(/^\d{4}-\d{2}-\d{2}$/)
   date: string;
 
   @IsOptional()
