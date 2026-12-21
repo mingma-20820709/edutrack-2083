@@ -871,8 +871,15 @@ export class QuizzesService {
     const quiz = await this.findDoc(id);
     this.assertCanManageQuiz(quiz, userId, role);
     if (quiz.isArchived) throw new BadRequestException('Restore this archived quiz before starting it');
+    const configuredRounds = await this.quizRoundModel
+      .find({ programmeQuizId: quiz._id, status: { $ne: 'cancelled' } })
+      .sort({ order: 1 });
+    if (configuredRounds.length) {
+      const firstRound = configuredRounds[0];
+      await this.activateRoundQuestionSet(quiz, firstRound);
+    }
     if (!quiz.questions.length) {
-      throw new BadRequestException('Add at least one question before starting the quiz');
+      throw new BadRequestException('Add at least one question to the programme or its first round before starting');
     }
     if (quiz.approvalStatus === 'rejected') {
       throw new BadRequestException('Rejected quizzes cannot be started');
@@ -928,6 +935,10 @@ export class QuizzesService {
       revealedAnswer: false,
       activeParticipantIndex: 0,
       rotationDirection: 1,
+      activeRoundId: configuredRounds[0]?._id,
+      activeRoundIndex: 0,
+      buzzedAttemptId: undefined,
+      buzzedAt: undefined,
     };
 
     // Pre-register houses or groups if team/house/group mode
@@ -1015,8 +1026,27 @@ export class QuizzesService {
     this.assertCanManageQuiz(quiz, userId, role);
     if (quiz.status !== 'live') throw new BadRequestException('Quiz is not currently live');
 
-    const nextIndex = (quiz.liveState?.currentQuestionIndex ?? 0) + 1;
-    if (nextIndex >= quiz.questions.length) {
+    let nextIndex = (quiz.liveState?.currentQuestionIndex ?? 0) + 1;
+    if (nextIndex >= quiz.questions.length && quiz.liveState?.activeRoundId) {
+      const currentRound = await this.quizRoundModel.findById(quiz.liveState.activeRoundId);
+      if (currentRound) {
+        currentRound.status = 'completed';
+        await currentRound.save();
+      }
+      const nextRound = await this.quizRoundModel.findOne({
+        programmeQuizId: quiz._id,
+        order: { $gt: quiz.liveState.activeRoundIndex ?? 0 },
+        status: { $ne: 'cancelled' },
+      }).sort({ order: 1 });
+      if (!nextRound) {
+        throw new BadRequestException('All configured rounds are complete. Complete the competition to finalize scores.');
+      }
+      await this.activateRoundQuestionSet(quiz, nextRound);
+      quiz.liveState.currentQuestionIndex = 0;
+      quiz.liveState.activeRoundId = nextRound._id;
+      quiz.liveState.activeRoundIndex = nextRound.order - 1;
+      nextIndex = 0;
+    } else if (nextIndex >= quiz.questions.length) {
       throw new BadRequestException('Already at the last question. Complete the quiz to finalize scores.');
     }
 
@@ -1056,6 +1086,10 @@ export class QuizzesService {
       revealedAnswer: false,
       activeParticipantIndex,
       rotationDirection,
+      activeRoundId: quiz.liveState?.activeRoundId,
+      activeRoundIndex: quiz.liveState?.activeRoundIndex ?? 0,
+      buzzedAttemptId: undefined,
+      buzzedAt: undefined,
     };
     return quiz.save();
   }
@@ -1810,6 +1844,39 @@ export class QuizzesService {
   // ---------------------------------------------------------------------------
   // Private Helpers
   // ---------------------------------------------------------------------------
+
+  /**
+   * Activates the question bank and scoring rules configured for one round.
+   * Questions are copied into the programme snapshot so live delivery, answer
+   * evaluation and result analytics all use the same immutable question set.
+   */
+  private async activateRoundQuestionSet(quiz: Quiz, round: QuizRound) {
+    if (round.questionQuizId) {
+      const source = await this.quizModel.findById(round.questionQuizId).select('questions');
+      if (!source) throw new NotFoundException('The question set linked to this round no longer exists');
+      const available = source.questions ?? [];
+      const selected = round.questionCount > 0 ? available.slice(0, round.questionCount) : available;
+      if (!selected.length) throw new BadRequestException(`Round "${round.name}" has no questions in its selected question set`);
+      quiz.questions = selected.map((question, index) => ({
+        ...question.toObject?.() ?? question,
+        order: index + 1,
+        marks: round.correctPoints ?? question.marks ?? 10,
+        negativeMarks: round.negativeMarkingEnabled ? round.wrongPenalty ?? 0 : 0,
+        timeLimitSeconds: round.timeLimitSeconds,
+      })) as QuizQuestionItem[];
+    } else if (round.questionCount > 0) {
+      quiz.questions = quiz.questions.slice(0, round.questionCount);
+    }
+    if (!quiz.questions.length) throw new BadRequestException(`Round "${round.name}" has no assigned questions`);
+    quiz.correctPoints = round.correctPoints;
+    quiz.passPoints = round.passPoints;
+    quiz.allowPass = round.allowPass;
+    quiz.rotationType = round.rotationType;
+    quiz.negativeMarkingEnabled = round.negativeMarkingEnabled;
+    quiz.totalMarks = quiz.questions.reduce((sum, question) => sum + (question.marks ?? round.correctPoints), 0);
+    round.status = 'live';
+    await round.save();
+  }
 
   private async assertTeacherTimetableAccess(
     userId: string,
