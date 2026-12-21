@@ -150,6 +150,45 @@ describe('QuizService & QuizzesService', () => {
     expect(quizRoundModel.create).not.toHaveBeenCalled();
   });
 
+  it('locks the first accepted buzzer press and rejects later presses', async () => {
+    const quizId = new Types.ObjectId();
+    const attemptId = new Types.ObjectId();
+    const questionId = new Types.ObjectId();
+    const quiz = {
+      _id: quizId,
+      status: 'live',
+      roundFormat: 'buzzer',
+      liveState: { currentQuestionIndex: 0 },
+      questions: [{ questionId }],
+      save: vi.fn().mockResolvedValue(undefined),
+    };
+    const attempt = {
+      _id: attemptId,
+      userId: new Types.ObjectId(userId),
+      status: 'in_progress',
+      participantName: 'Test Captain',
+      answers: [],
+    };
+    quizModel.findById.mockResolvedValue(quiz);
+    attemptModel.findOne.mockResolvedValue(attempt);
+
+    const accepted = await quizzesService.buzz(
+      quizId.toString(),
+      attemptId.toString(),
+      userId,
+      UserRole.STUDENT,
+    );
+    expect(accepted.accepted).toBe(true);
+    expect(String(quiz.liveState.buzzedAttemptId)).toBe(String(attemptId));
+
+    await expect(quizzesService.buzz(
+      quizId.toString(),
+      attemptId.toString(),
+      userId,
+      UserRole.STUDENT,
+    )).rejects.toBeInstanceOf(BadRequestException);
+  });
+
   it('copies legacy event rounds idempotently without deleting the original event data', async () => {
     const eventId = new Types.ObjectId();
     const roundQuizId = new Types.ObjectId();
