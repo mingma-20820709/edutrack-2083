@@ -713,7 +713,7 @@ export function EventsPage() {
     }
   };
 
-  const updateParticipant = async (eventId: string, idx: number, patch: { status?: string; groupNumber?: number | null; isCaptain?: boolean }) => {
+  const updateParticipant = async (eventId: string, idx: number, patch: { status?: string; groupNumber?: number | null; isCaptain?: boolean; isViceCaptain?: boolean }) => {
     try {
       await api.patch(`/events/${eventId}/participants/${idx}`, patch);
       await load();
