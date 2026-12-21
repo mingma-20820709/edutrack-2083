@@ -625,6 +625,7 @@ export class EventsService {
       participant.status = selectedSet.has(participant) ? 'selected' : 'registered';
       participant.groupNumber = undefined;
       participant.isCaptain = false;
+      participant.isViceCaptain = false;
     });
     // Distribute by rank in round-robin order so the highest-ranked students
     // are spread across groups rather than clustered in the same group.
