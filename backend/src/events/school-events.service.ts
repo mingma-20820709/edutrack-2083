@@ -10,7 +10,7 @@ export class SchoolEventsService {
     @InjectModel(SchoolEvent.name) private readonly eventModel: Model<SchoolEvent>,
   ) {}
 
-  async create(dto: CreateSchoolEventDto, userId: string) {
+  async create(dto: CreateSchoolEventDto, userId: string, schoolId: string) {
     const startsAt = new Date(dto.startsAt);
     const endsAt = dto.endsAt ? new Date(dto.endsAt) : undefined;
     if (Number.isNaN(startsAt.getTime()) || (endsAt && Number.isNaN(endsAt.getTime()))) {
@@ -20,11 +20,13 @@ export class SchoolEventsService {
       throw new BadRequestException('Event end cannot be earlier than its start');
     }
     if (!isValidObjectId(userId)) throw new BadRequestException('Invalid creator ID');
+    if (!isValidObjectId(schoolId)) throw new BadRequestException('A valid school context is required');
 
     const organizerIds = [...new Set([...(dto.organizerIds ?? []), userId])]
       .map((id) => new Types.ObjectId(id));
     return this.eventModel.create({
       ...dto,
+      schoolId: new Types.ObjectId(schoolId),
       moduleRecordId: dto.moduleRecordId ? new Types.ObjectId(dto.moduleRecordId) : undefined,
       academicYearId: dto.academicYearId ? new Types.ObjectId(dto.academicYearId) : undefined,
       startsAt,
@@ -36,8 +38,9 @@ export class SchoolEventsService {
     });
   }
 
-  async findAll(query: ListSchoolEventsQueryDto) {
-    const filter: Record<string, unknown> = {};
+  async findAll(query: ListSchoolEventsQueryDto, schoolId: string) {
+    if (!isValidObjectId(schoolId)) throw new BadRequestException('A valid school context is required');
+    const filter: Record<string, unknown> = { schoolId: new Types.ObjectId(schoolId) };
     if (query.activityType) filter.activityType = query.activityType;
     if (query.status) filter.status = query.status;
     if (query.academicYearId) filter.academicYearId = new Types.ObjectId(query.academicYearId);
@@ -49,9 +52,10 @@ export class SchoolEventsService {
       .lean();
   }
 
-  async findOne(id: string) {
+  async findOne(id: string, schoolId: string) {
     if (!isValidObjectId(id)) throw new BadRequestException('Invalid event ID');
-    const event = await this.eventModel.findById(id)
+    if (!isValidObjectId(schoolId)) throw new BadRequestException('A valid school context is required');
+    const event = await this.eventModel.findOne({ _id: id, schoolId: new Types.ObjectId(schoolId) })
       .populate('academicYearId', 'name startDate endDate')
       .populate('createdBy', 'displayName username')
       .populate('organizerIds', 'displayName username role')
