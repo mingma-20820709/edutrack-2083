@@ -56,10 +56,6 @@ const emptyForm: AcademicYearForm = {
   isCurrent: false,
 };
 
-function dateInputValue(value: string) {
-  return new Date(value).toISOString().slice(0, 10);
-}
-
 function isAcademicYearStatus(value: string): value is AcademicYearStatus {
   return value === 'upcoming' || value === 'active' || value === 'completed';
 }
