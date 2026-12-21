@@ -493,8 +493,54 @@ export class EventsService {
     if (!passingCandidates.length) {
       throw new BadRequestException(`No candidates reached the selection pass mark of ${passMark}`);
     }
-    const selected = passingCandidates.slice(0, capacity);
-    if (
+
+    let selected = passingCandidates.slice(0, capacity);
+    if (event.selectionMethod === 'section_quota') {
+      // Give each represented class section an equal first allocation, then
+      // distribute unused places by score across the remaining candidates.
+      const sectionKey = (participant: (typeof passingCandidates)[number]) =>
+        String(participant.classId || `${participant.className || 'Unknown'}-${participant.section || 'Unknown'}`);
+      const sections = new Map<string, typeof passingCandidates>();
+      for (const participant of passingCandidates) {
+        const key = sectionKey(participant);
+        const sectionCandidates = sections.get(key) ?? [];
+        sectionCandidates.push(participant);
+        sections.set(key, sectionCandidates);
+      }
+
+      const quota = Math.floor(capacity / sections.size);
+      const quotaSelected: typeof passingCandidates = [];
+      const quotaSelectedSet = new Set<(typeof passingCandidates)[number]>();
+      if (quota > 0) {
+        for (const sectionCandidates of sections.values()) {
+          sectionCandidates.sort((a, b) => (b.selectionScore ?? 0) - (a.selectionScore ?? 0));
+          const sectionSelected = sectionCandidates.slice(0, quota);
+          if (
+            sectionCandidates.length > quota &&
+            (sectionCandidates[quota - 1]?.selectionScore ?? 0) === (sectionCandidates[quota]?.selectionScore ?? 0)
+          ) {
+            throw new BadRequestException('A tie exists at a class-section quota cutoff. Review the tied candidates manually before assigning groups.');
+          }
+          for (const participant of sectionSelected) {
+            quotaSelected.push(participant);
+            quotaSelectedSet.add(participant);
+          }
+        }
+      }
+
+      const remainingSlots = Math.max(0, capacity - quotaSelected.length);
+      const remainingCandidates = passingCandidates
+        .filter((participant) => !quotaSelectedSet.has(participant))
+        .sort((a, b) => (b.selectionScore ?? 0) - (a.selectionScore ?? 0));
+      if (
+        remainingSlots > 0 &&
+        remainingCandidates.length > remainingSlots &&
+        (remainingCandidates[remainingSlots - 1]?.selectionScore ?? 0) === (remainingCandidates[remainingSlots]?.selectionScore ?? 0)
+      ) {
+        throw new BadRequestException('A tie exists at the remaining group qualification cutoff. Review the tied candidates manually before assigning groups.');
+      }
+      selected = [...quotaSelected, ...remainingCandidates.slice(0, remainingSlots)];
+    } else if (
       passingCandidates.length > capacity &&
       (passingCandidates[capacity - 1]?.selectionScore ?? 0) === (passingCandidates[capacity]?.selectionScore ?? 0)
     ) {
