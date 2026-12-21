@@ -36,6 +36,7 @@ describe('QuizService & QuizzesService', () => {
     findById: vi.fn(),
     find: vi.fn(),
     countDocuments: vi.fn(),
+    updateOne: vi.fn(),
   };
   const quizRoundModel = { create: vi.fn(), find: vi.fn(), findOne: vi.fn(), countDocuments: vi.fn(), updateOne: vi.fn().mockResolvedValue({ modifiedCount: 1 }) };
   const attemptModel = {
@@ -223,6 +224,7 @@ describe('QuizService & QuizzesService', () => {
       answers: [],
     };
     quizModel.findById.mockResolvedValue(quiz);
+    quizModel.updateOne.mockResolvedValueOnce({ modifiedCount: 1 }).mockResolvedValueOnce({ modifiedCount: 0 });
     attemptModel.findOne.mockResolvedValue(attempt);
 
     const accepted = await quizzesService.buzz(
@@ -232,7 +234,7 @@ describe('QuizService & QuizzesService', () => {
       UserRole.STUDENT,
     );
     expect(accepted.accepted).toBe(true);
-    expect(String(quiz.liveState.buzzedAttemptId)).toBe(String(attemptId));
+    expect(quizModel.updateOne).toHaveBeenCalledWith(expect.objectContaining({ status: 'live' }), expect.objectContaining({ $set: expect.objectContaining({ 'liveState.buzzedAttemptId': attemptId }) }));
 
     await expect(quizzesService.buzz(
       quizId.toString(),
