@@ -35,3 +35,26 @@ export class ClassProgressReportQueryDto extends StudentProgressReportQueryDto {
   @Max(50)
   limit = 20;
 }
+
+
+export enum ClassAnalyticsPeriod {
+  WEEK = 'week',
+  MONTH = 'month',
+}
+
+export class ClassAnalyticsQueryDto {
+  @ApiProperty({ enum: ClassAnalyticsPeriod, default: ClassAnalyticsPeriod.WEEK })
+  @IsOptional()
+  @IsEnum(ClassAnalyticsPeriod)
+  period: ClassAnalyticsPeriod = ClassAnalyticsPeriod.WEEK;
+
+  @ApiProperty({ example: '2026-12-21', description: 'Any date inside the requested week or month' })
+  @IsNotEmpty()
+  @Matches(/^\\d{4}-\\d{2}-\\d{2}$/)
+  date: string;
+
+  @ApiPropertyOptional()
+  @IsOptional()
+  @IsMongoId()
+  subjectId?: string;
+}
