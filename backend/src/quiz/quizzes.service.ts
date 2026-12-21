@@ -13,7 +13,7 @@ import { ParentStudent } from '../parent-students/schemas/parent-student.schema.
 import { SchoolClass } from '../classes/schemas/class.schema.js';
 import { House } from '../houses/schemas/house.schema.js';
 import { CompetitionGroup } from '../houses/schemas/competition-group.schema.js';
-import { QuizEvent } from '../events/schemas/event.schema.js';
+import { QuizEvent } from './schemas/quiz-event.schema.js';
 import { Question, type QuestionCategory, type QuestionType } from './schemas/question.schema.js';
 import { SharedAcademicQuestion } from './schemas/shared-academic-question.schema.js';
 import { Quiz, QuizQuestionItem } from './schemas/quiz.schema.js';
