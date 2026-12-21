@@ -437,7 +437,6 @@ export function LiveQuizPage() {
                   <Button
                     variant="light"
                     rightSection={<IconArrowRight size={15} />}
-                    disabled={state.currentQuestionIndex + 1 >= state.totalQuestions}
                     onClick={() => void hostAction('next-question')}
                   >
                     Next question
