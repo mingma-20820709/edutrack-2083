@@ -674,6 +674,55 @@ describe('QuizService & QuizzesService', () => {
     )).rejects.toBeInstanceOf(BadRequestException);
   });
 
+  it('awards the configured time bonus only for a correct answer within the question limit', async () => {
+    const quizId = new Types.ObjectId();
+    const questionId = new Types.ObjectId();
+    const attemptId = new Types.ObjectId();
+    const attempt = {
+      _id: attemptId,
+      quizId,
+      userId: new Types.ObjectId(userId),
+      status: 'in_progress',
+      answers: [] as Array<Record<string, unknown>>,
+      totalScore: 0,
+      maxScore: 13,
+      correctCount: 0,
+      wrongCount: 0,
+      unansweredCount: 1,
+      save: vi.fn().mockImplementation(function (this: unknown) { return Promise.resolve(this); }),
+    };
+    quizModel.findById.mockResolvedValue({
+      _id: quizId,
+      status: 'live',
+      negativeMarkingEnabled: false,
+      timeBonusPoints: 3,
+      perQuestionSeconds: 30,
+      questions: [{
+        questionId,
+        order: 1,
+        marks: 10,
+        negativeMarks: 0,
+        timeLimitSeconds: 20,
+        text: 'Capital of Nepal?',
+        type: 'short_answer',
+        correctAnswer: 'Kathmandu',
+      }],
+    });
+    attemptModel.findOne.mockResolvedValue(attempt);
+    attemptModel.findById.mockReturnValue({ lean: vi.fn().mockResolvedValue(attempt) });
+    attemptModel.find.mockReturnValue({ sort: vi.fn().mockResolvedValue([attempt]) });
+
+    await quizzesService.submitAnswer(
+      quizId.toString(),
+      { questionId: questionId.toString(), answer: 'Kathmandu', timeTakenSeconds: 8 },
+      userId,
+      UserRole.STUDENT,
+    );
+
+    expect(attempt.answers[0].marksAwarded).toBe(13);
+    expect(attempt.totalScore).toBe(13);
+  });
+
   it('updates quiz default marks without overwriting explicit per-question marks', async () => {
     const quizDoc = {
       _id: new Types.ObjectId(),
