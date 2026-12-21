@@ -1653,6 +1653,10 @@ export class QuizzesService {
     const record = {
       questionId: question.questionId,
       roundId: quiz.liveState?.activeRoundId,
+      questionText: question.text,
+      questionType: question.type,
+      questionOrder: question.order,
+      questionMarks: question.marks,
       answer: dto.answer ?? (dto.selectedOptions?.join(', ') || ''),
       selectedOptions: dto.selectedOptions ?? [],
       isCorrect: evaluated.isCorrect,
