@@ -23,6 +23,8 @@ describe('QuizService & QuizzesService', () => {
   const periodId = new Types.ObjectId().toString();
   const yearId = new Types.ObjectId().toString();
 
+  const sharedQuestionModel = { find: vi.fn(), findById: vi.fn() };
+  const gkQuestionModel = { find: vi.fn(), findById: vi.fn() };
   const questionModel = {
     findOne: vi.fn(),
     find: vi.fn(),
@@ -61,6 +63,8 @@ describe('QuizService & QuizzesService', () => {
       quizModel as unknown as Model<Quiz>,
       attemptModel as unknown as Model<QuizAttempt>,
       questionModel as unknown as Model<Question>,
+      sharedQuestionModel as unknown as Model<import('./schemas/shared-academic-question.schema.js').SharedAcademicQuestion>,
+      gkQuestionModel as unknown as Model<import('../gk/schemas/gk-question.schema.js').GkQuestion>,
       studentModel as unknown as Model<Student>,
       parentStudentModel as unknown as Model<ParentStudent>,
       classModel as unknown as Model<SchoolClass>,
