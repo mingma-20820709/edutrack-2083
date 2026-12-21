@@ -5,6 +5,7 @@ import { UserRole } from '../users/schemas/user.schema.js';
 import { QuizService } from './quiz.service.js';
 import { QuizzesService } from './quizzes.service.js';
 import { Question } from './schemas/question.schema.js';
+import { SharedAcademicQuestion } from './schemas/shared-academic-question.schema.js';
 import { Quiz } from './schemas/quiz.schema.js';
 import { QuizAttempt } from './schemas/quiz-attempt.schema.js';
 import type { AcademicManagementService } from '../academic-management/academic-management.service.js';
@@ -58,7 +59,11 @@ describe('QuizService & QuizzesService', () => {
 
   beforeEach(() => {
     vi.clearAllMocks();
-    quizService = new QuizService(questionModel as unknown as Model<Question>);
+    quizService = new QuizService(
+      questionModel as unknown as Model<Question>,
+      sharedQuestionModel as unknown as Model<SharedAcademicQuestion>,
+      academicManagement as unknown as AcademicManagementService,
+    );
     quizzesService = new QuizzesService(
       quizModel as unknown as Model<Quiz>,
       attemptModel as unknown as Model<QuizAttempt>,
@@ -83,6 +88,8 @@ describe('QuizService & QuizzesService', () => {
       type: 'mcq',
       options: [{ text: '3', isCorrect: false }, { text: '4', isCorrect: true }],
       correctAnswer: '4',
+      subject: 'Mathematics',
+      classLevel: '7',
       marks: 1,
       negativeMarks: 0,
       isApproved: true,
@@ -95,6 +102,7 @@ describe('QuizService & QuizzesService', () => {
       }),
     };
     questionModel.findOne.mockResolvedValue(qDoc);
+    academicManagement.findTeacherQuestionScope.mockResolvedValue([{ subject: 'Mathematics', classLevel: '7' }]);
 
     const updated = await quizService.update(
       qDoc._id.toString(),
@@ -132,47 +140,12 @@ describe('QuizService & QuizzesService', () => {
     ).rejects.toBeInstanceOf(ForbiddenException);
   });
 
-  it('allows an admin to grant an exception for a subject classroom quiz and snapshots questions', async () => {
-    const qId = new Types.ObjectId();
-    classModel.findById.mockReturnValue({
-      lean: vi.fn().mockResolvedValue({ className: '7', section: 'A' }),
-    });
-    questionModel.find.mockReturnValue({
-      lean: vi.fn().mockResolvedValue([
-        {
-          _id: qId,
-          text: 'Capital of Nepal?',
-          type: 'mcq',
-          options: [{ text: 'Kathmandu', isCorrect: true }, { text: 'Pokhara', isCorrect: false }],
-          correctAnswer: 'Kathmandu',
-          marks: 2,
-          negativeMarks: 0.5,
-          subject: 'General Knowledge',
-          difficulty: 'easy',
-          visibility: 'school_wide',
-          createdBy: new Types.ObjectId(userId),
-        },
-      ]),
-    });
-    quizModel.create.mockImplementation((payload: unknown) => Promise.resolve(payload));
-
-    const created = await quizzesService.create(
-      {
-        title: 'Class 7A Special GK Quiz',
-        programmeType: 'subject_classroom',
-        classId,
-        adminException: true,
-        questions: [{ questionId: qId.toString() }],
-      },
-      userId,
-      UserRole.ADMIN,
-      schoolId,
-    );
-
-    expect(created.totalMarks).toBe(10);
-    expect(created.questions[0].marks).toBe(10);
-    expect(created.adminException).toBe(true);
-    expect(created.questions).toHaveLength(1);
+  it('rejects administrators from bypassing teacher-only subject-period quiz creation', async () => {
+    await expect(quizzesService.create({
+      title: 'Admin Subject Quiz',
+      programmeType: 'subject_classroom',
+      adminException: true,
+    }, userId, UserRole.ADMIN, schoolId)).rejects.toBeInstanceOf(ForbiddenException);
   });
 
   it('limits teacher quiz question auto-pick to assigned subject and class', async () => {
