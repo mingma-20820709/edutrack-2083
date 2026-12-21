@@ -1195,6 +1195,13 @@ export class QuizzesService {
     const activeRound = quiz.liveState?.activeRoundId
       ? await this.quizRoundModel.findById(quiz.liveState.activeRoundId).lean()
       : null;
+    const hasNextRound = activeRound
+      ? Boolean(await this.quizRoundModel.findOne({
+          programmeQuizId: quiz._id,
+          order: { $gt: activeRound.order },
+          status: { $nin: ['cancelled', 'completed'] },
+        }).select('_id').lean())
+      : false;
 
     const myAttempt =
       role === UserRole.STUDENT
@@ -1263,6 +1270,7 @@ export class QuizzesService {
       activeRoundName: activeRound?.name ?? quiz.roundName ?? null,
       activeRoundOrder: activeRound?.order ?? (quiz.roundIndex ?? 0) + 1,
       activeRoundQualificationMarks: activeRound?.qualificationMarks ?? 0,
+      hasNextRound,
       programmeType: quiz.programmeType,
       participationMode: quiz.participationMode,
       rotationType: quiz.rotationType,
