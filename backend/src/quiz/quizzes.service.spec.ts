@@ -206,6 +206,26 @@ describe('QuizService & QuizzesService', () => {
     )).rejects.toBeInstanceOf(BadRequestException);
   });
 
+  it('rejects round question IDs that are not in the selected question set', async () => {
+    const quizId = new Types.ObjectId();
+    const allowedQuestionId = new Types.ObjectId();
+    const unrelatedQuestionId = new Types.ObjectId();
+    quizModel.findById.mockResolvedValue({
+      _id: quizId,
+      programmeType: 'competition_event',
+      createdBy: new Types.ObjectId(userId),
+      questions: [{ questionId: allowedQuestionId }],
+    });
+
+    await expect(quizzesService.createRound(
+      quizId.toString(),
+      { name: 'Invalid selection', questionIds: [unrelatedQuestionId.toString()] },
+      userId,
+      UserRole.ADMIN,
+    )).rejects.toBeInstanceOf(BadRequestException);
+    expect(quizRoundModel.create).not.toHaveBeenCalled();
+  });
+
   it('rejects round stealing when pass mechanics are disabled', async () => {
     const quizId = new Types.ObjectId();
     quizModel.findById.mockResolvedValue({
