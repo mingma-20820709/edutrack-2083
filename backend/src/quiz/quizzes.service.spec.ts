@@ -37,6 +37,7 @@ describe('QuizService & QuizzesService', () => {
     find: vi.fn(),
     countDocuments: vi.fn(),
   };
+  const quizRoundModel = { create: vi.fn(), find: vi.fn(), findOne: vi.fn(), countDocuments: vi.fn() };
   const attemptModel = {
     create: vi.fn(),
     findOne: vi.fn(),
@@ -66,6 +67,7 @@ describe('QuizService & QuizzesService', () => {
     );
     quizzesService = new QuizzesService(
       quizModel as unknown as Model<Quiz>,
+      quizRoundModel as unknown as Model<import('./schemas/quiz-round.schema.js').QuizRound>,
       attemptModel as unknown as Model<QuizAttempt>,
       questionModel as unknown as Model<Question>,
       sharedQuestionModel as unknown as Model<import('./schemas/shared-academic-question.schema.js').SharedAcademicQuestion>,
