@@ -4,6 +4,10 @@ import { Test, TestingModule } from '@nestjs/testing';
 import { Types } from 'mongoose';
 import { SchoolClass } from '../classes/schemas/class.schema.js';
 import { Student } from '../students/schemas/student.schema.js';
+import { User } from '../users/schemas/user.schema.js';
+import { Timetable } from '../academic-management/schemas/timetable.schema.js';
+import { Teacher } from '../teachers/schemas/teacher.schema.js';
+import { AcademicPeriod } from '../academic-management/schemas/period.schema.js';
 import { UserRole } from '../users/schemas/user.schema.js';
 import { DailyRecordsService } from './daily-records.service.js';
 import { DailyAttendance } from './schemas/daily-attendance.schema.js';
@@ -22,9 +26,11 @@ describe('DailyRecordsService', () => {
     find: vi.fn(),
     findById: vi.fn(),
   };
-  const studentModel = {
-    find: vi.fn(),
-  };
+  const studentModel = { find: vi.fn() };
+  const userModel = { findById: vi.fn() };
+  const timetableModel = { findOne: vi.fn() };
+  const teacherModel = { findById: vi.fn() };
+  const periodModel = { findOne: vi.fn() };
 
   beforeEach(async () => {
     vi.clearAllMocks();
@@ -34,6 +40,10 @@ describe('DailyRecordsService', () => {
         { provide: getModelToken(DailyAttendance.name), useValue: attendanceModel },
         { provide: getModelToken(SchoolClass.name), useValue: classModel },
         { provide: getModelToken(Student.name), useValue: studentModel },
+        { provide: getModelToken(User.name), useValue: userModel },
+        { provide: getModelToken(Timetable.name), useValue: timetableModel },
+        { provide: getModelToken(Teacher.name), useValue: teacherModel },
+        { provide: getModelToken(AcademicPeriod.name), useValue: periodModel },
       ],
     }).compile();
 
@@ -49,6 +59,13 @@ describe('DailyRecordsService', () => {
         section: 'A',
       }),
     });
+    const periodId = new Types.ObjectId();
+    timetableModel.findOne.mockReturnValue({ lean: vi.fn().mockResolvedValue({
+      academicYearId: new Types.ObjectId(),
+      entries: [{ periodId, teacherId: new Types.ObjectId() , dayOfWeek: 'monday' }],
+    }) });
+    periodModel.findOne.mockReturnValue({ select: vi.fn().mockReturnThis(), lean: vi.fn().mockResolvedValue({ _id: periodId }) });
+    teacherModel.findById.mockReturnValue({ select: vi.fn().mockReturnThis(), lean: vi.fn().mockResolvedValue({ userId: new Types.ObjectId(teacherId) }) });
     studentModel.find.mockReturnValue({
       select: vi.fn().mockReturnThis(),
       sort: vi.fn().mockReturnThis(),
