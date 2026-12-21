@@ -271,6 +271,8 @@ export class QuizzesService {
       roundFormat: linkedRound?.format ?? dto.roundFormat ?? 'standard_qa',
       questionFormat: linkedRound?.questionFormat ?? dto.questionFormat ?? 'mixed',
       answerMode: linkedRound?.answerMode ?? dto.answerMode ?? 'direct',
+      correctPoints: linkedRound?.correctPoints ?? dto.correctPoints ?? 10,
+      passPoints: linkedRound?.passPoints ?? dto.passPoints ?? 5,
       roundQuestionLimit: linkedRound?.questionCount ?? dto.roundQuestionLimit ?? (questions.length || 10),
       roundTimeLimitSeconds: linkedRound?.timeLimitSeconds ?? dto.roundTimeLimitSeconds ?? dto.perQuestionSeconds ?? 30,
       questionCategoryMode: inheritedCategoryMode,
