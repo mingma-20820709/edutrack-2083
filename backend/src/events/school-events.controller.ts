@@ -33,17 +33,21 @@ export class SchoolEventsController {
   create(
     @Body() dto: CreateSchoolEventDto,
     @CurrentUser('userId') userId: string,
+    @CurrentUser('schoolId') schoolId: string,
   ) {
-    return this.events.create(dto, userId);
+    return this.events.create(dto, userId, schoolId);
   }
 
   @Get()
-  findAll(@Query() query: ListSchoolEventsQueryDto) {
-    return this.events.findAll(query);
+  findAll(
+    @Query() query: ListSchoolEventsQueryDto,
+    @CurrentUser('schoolId') schoolId: string,
+  ) {
+    return this.events.findAll(query, schoolId);
   }
 
   @Get(':id')
-  findOne(@Param('id') id: string) {
-    return this.events.findOne(id);
+  findOne(@Param('id') id: string, @CurrentUser('schoolId') schoolId: string) {
+    return this.events.findOne(id, schoolId);
   }
 }
