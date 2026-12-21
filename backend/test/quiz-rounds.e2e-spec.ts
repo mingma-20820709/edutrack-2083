@@ -8,6 +8,7 @@ import { Quiz } from '../src/quiz/schemas/quiz.schema.js';
 import { QuizRound } from '../src/quiz/schemas/quiz-round.schema.js';
 import { QuizAttempt } from '../src/quiz/schemas/quiz-attempt.schema.js';
 import { UserRole } from '../src/users/schemas/user.schema.js';
+import { withSchoolId } from '../src/schools/school-context.js';
 
 describe('Quiz round execution (isolated MongoDB e2e)', () => {
   let app: INestApplication;
@@ -33,6 +34,7 @@ describe('Quiz round execution (isolated MongoDB e2e)', () => {
   });
 
   it('starts the programme with its linked round question set and round scoring rules', async () => {
+    await withSchoolId(new Types.ObjectId().toString(), async () => {
     const actorId = new Types.ObjectId();
     const sourceQuestionId = new Types.ObjectId();
     const sourceQuiz = await quizModel.create({
@@ -108,5 +110,6 @@ describe('Quiz round execution (isolated MongoDB e2e)', () => {
     await attemptModel.deleteMany({ quizId: programme._id });
     await roundModel.deleteMany({ programmeQuizId: programme._id });
     await quizModel.deleteMany({ _id: { $in: [sourceQuiz._id, programme._id] } });
+    });
   });
 });
