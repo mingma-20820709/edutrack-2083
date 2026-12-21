@@ -395,6 +395,34 @@ async function seedWeekdayTimetable() {
     if (gradeIndex >= 6) upperClassIndex += 1;
   }
 
+  const teacherProfileById = new Map(
+    teacherRoster.map((teacher) => [teacher._id.toString(), teacher]),
+  );
+  const classTeacherUserIdByClassId = new Map<string, Types.ObjectId>();
+  for (const schoolClass of activeClasses) {
+    const classId = schoolClass._id.toString();
+    const gradeIndex = gradeIndexOf(schoolClass.className);
+    const orderedSubjects = subjectsOrderedByClass.get(classId) || [];
+    const lowerTeacher = lowerTeacherByClassId.get(classId);
+    const firstAssignedTeacherId = orderedSubjects[0]
+      ? teacherByAssignmentKey.get(`${classId}:${orderedSubjects[0]._id.toString()}`)
+      : undefined;
+    const selectedTeacher = gradeIndex < 6
+      ? lowerTeacher
+      : firstAssignedTeacherId
+        ? teacherProfileById.get(firstAssignedTeacherId.toString())
+        : undefined;
+    if (!selectedTeacher?.userId) {
+      throw new Error(
+        `A class teacher could not be resolved for ${schoolClass.className} ${schoolClass.section}.`,
+      );
+    }
+    classTeacherUserIdByClassId.set(classId, selectedTeacher.userId);
+  }
+  const classTeacherChanges = activeClasses.filter(
+    (schoolClass) => !schoolClass.classTeacherId,
+  );
+
   const existingAssignments = await assignments
     .find(
       {
@@ -555,6 +583,7 @@ async function seedWeekdayTimetable() {
   let newProfiles = 0;
   let periodCount = 0;
   let updatedAssignments = 0;
+  let assignedClassTeachers = 0;
   let publishedTimetables = 0;
   if (mode === 'apply') {
     const now = new Date();
@@ -663,6 +692,22 @@ async function seedWeekdayTimetable() {
       );
     }
 
+    for (const schoolClass of classTeacherChanges) {
+      const classTeacherId = classTeacherUserIdByClassId.get(
+        schoolClass._id.toString(),
+      );
+      if (!classTeacherId) {
+        throw new Error(
+          `A class teacher could not be resolved for ${schoolClass.className} ${schoolClass.section}.`,
+        );
+      }
+      await classes.updateOne(
+        { _id: schoolClass._id, schoolId, classTeacherId: { $exists: false } },
+        { $set: { classTeacherId, updatedAt: now } },
+      );
+      assignedClassTeachers += 1;
+    }
+
     for (const [key, teacherId] of assignmentChanges) {
       const [classId, subjectId] = key.split(':');
       const result = await assignments.updateOne(
@@ -768,6 +813,8 @@ async function seedWeekdayTimetable() {
         ),
         assignmentsToUpdate: assignmentChanges.length,
         assignmentsUpdated: updatedAssignments,
+        classTeacherDesignationsToCreate: classTeacherChanges.length,
+        classTeachersAssigned: assignedClassTeachers,
         timetablesPublished: publishedTimetables,
         periodsCreated: periodCount,
       },
