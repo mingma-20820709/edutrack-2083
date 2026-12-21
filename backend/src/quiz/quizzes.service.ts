@@ -491,6 +491,15 @@ export class QuizzesService {
     }
 
     const { questions: questionConfigs, houseIds, groupIds, candidateStudentIds, organizerIds, eventId, classId, scheduledAt, ...rest } = dto;
+    const scoringChanged = dto.correctPoints !== undefined || dto.passPoints !== undefined;
+    if (scoringChanged) {
+      const existingAttempts = await this.attemptModel.countDocuments({ quizId: quiz._id });
+      if (existingAttempts > 0) {
+        throw new BadRequestException(
+          'Scoring rules cannot be changed after participants have started; preserve the recorded scoring history.',
+        );
+      }
+    }
     // Reapply the same timetable and question-bank scope used at quiz creation.
     // Updating a quiz must never let a teacher add questions outside their assignments.
     const teacherQuestionScope = role === UserRole.TEACHER
@@ -512,6 +521,14 @@ export class QuizzesService {
       throw new ForbiddenException('Manage participants and team membership through the linked quiz event');
     }
     Object.assign(quiz, rest);
+
+    if (dto.correctPoints !== undefined) {
+      quiz.questions = quiz.questions.map((question) => ({
+        ...question,
+        marks: dto.correctPoints!,
+      }));
+      quiz.totalMarks = quiz.questions.reduce((sum, question) => sum + question.marks, 0);
+    }
 
     if (scheduledAt !== undefined) quiz.scheduledAt = scheduledAt ? new Date(scheduledAt) : undefined;
     if (eventId !== undefined) quiz.eventId = eventId ? new Types.ObjectId(eventId) : undefined;
