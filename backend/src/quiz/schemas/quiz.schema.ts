@@ -222,6 +222,14 @@ export class Quiz {
   @Prop({ type: String, enum: QUIZ_ANSWER_MODES, default: 'direct' })
   answerMode: QuizAnswerMode;
 
+  // Default award for a regular correct answer in this quiz round.
+  @Prop({ type: Number, min: 0, max: 1000, default: 10 })
+  correctPoints: number;
+
+  // Award when a team passes a question; separate from the regular answer score.
+  @Prop({ type: Number, min: 0, max: 1000, default: 5 })
+  passPoints: number;
+
   @Prop({ type: Number, min: 1, default: 10 })
   roundQuestionLimit: number;
 
