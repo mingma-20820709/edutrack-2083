@@ -149,6 +149,41 @@ export class EventsService {
       ? selectedHouseIds
       : houses.map((house) => house._id.toString());
 
+    const requestedGroupIds = [...new Set(dto.groupIds ?? [])];
+    const groupCount = dto.groupCount ?? 4;
+    const membersPerGroup = dto.membersPerGroup ?? 4;
+    const membersPerHouse = dto.membersPerHouse ?? membersPerGroup;
+    const configureGroupsLater = dto.configureGroupsLater ?? false;
+    if (participationMode !== 'group' && requestedGroupIds.length) {
+      throw new BadRequestException('Existing competition groups can only be attached to group events');
+    }
+    if (participationMode === 'group') {
+      if (requestedGroupIds.length > groupCount) {
+        throw new BadRequestException(`Choose no more than the configured ${groupCount} groups`);
+      }
+      if (!configureGroupsLater && requestedGroupIds.length !== groupCount) {
+        throw new BadRequestException('Select all configured groups or enable “configure groups later” to finish setup after creating the event');
+      }
+      if (requestedGroupIds.length) {
+        const groups = await this.groupModel.find({
+          _id: { $in: requestedGroupIds },
+          isActive: true,
+          $or: [{ eventId: { $exists: false } }, { eventId: null }],
+        }).select('_id maxMembers').lean();
+        if (groups.length !== requestedGroupIds.length) {
+          throw new BadRequestException('One or more selected groups are inactive or already assigned to another event');
+        }
+        if (groups.some((group) => group.maxMembers > membersPerGroup)) {
+          throw new BadRequestException('The event member limit cannot be lower than an existing group’s configured maximum');
+        }
+      }
+    } else if (configureGroupsLater) {
+      throw new BadRequestException('The configure-groups-later option is only available for group competitions');
+    }
+    if (participationMode === 'house' && resolvedHouseIds.length === 0) {
+      throw new BadRequestException('Create or select at least one active school house before setting up a house competition');
+    }
+
     const organizerIds = Array.from(
       new Set([...(dto.organizerIds ?? []), userId]),
     ).map((id) => new Types.ObjectId(id));
@@ -157,7 +192,12 @@ export class EventsService {
       ...dto,
       competitionCategories: [...new Set(dto.competitionCategories?.length ? dto.competitionCategories : dto.competitionCategory ? [dto.competitionCategory] : [])],
       houseIds: resolvedHouseIds.map((id) => new Types.ObjectId(id)),
-      membersPerHouse: dto.membersPerHouse ?? dto.membersPerGroup ?? 4,
+      membersPerHouse,
+      groupCount,
+      membersPerGroup,
+      groupIds: requestedGroupIds.map((id) => new Types.ObjectId(id)),
+      configureGroupsLater,
+      capacity: dto.capacity ?? 0,
       academicYearId: dto.academicYearId ? new Types.ObjectId(dto.academicYearId) : undefined,
       scope,
       participationMode,
