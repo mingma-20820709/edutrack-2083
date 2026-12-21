@@ -57,6 +57,7 @@ type LiveState = {
   activeRoundName?: string | null;
   activeRoundOrder?: number;
   activeRoundQualificationMarks?: number;
+  hasNextRound?: boolean;
   programmeType: string;
   participationMode: string;
   rotationType?: 'unidirectional' | 'bidirectional';
@@ -442,9 +443,10 @@ export function LiveQuizPage() {
                   <Button
                     variant="light"
                     rightSection={<IconArrowRight size={15} />}
+                    disabled={state.currentQuestionIndex + 1 >= state.totalQuestions && !state.hasNextRound}
                     onClick={() => void hostAction('next-question')}
                   >
-                    Next question
+                    {state.currentQuestionIndex + 1 >= state.totalQuestions && state.hasNextRound ? 'Next round' : 'Next question'}
                   </Button>
                   <Button variant="subtle" color="yellow" leftSection={<IconPlayerPause size={15} />} onClick={() => void hostAction('pause')}>
                     Pause
