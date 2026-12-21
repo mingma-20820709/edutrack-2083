@@ -77,11 +77,13 @@ export class CreateEventDto {
   @IsOptional() @IsInt() @Min(1) @Max(1000) selectionTotalMarks?: number;
   @IsOptional() @IsInt() @Min(0) @Max(1000) selectionPassMarks?: number;
   @IsOptional() @IsEnum(EVENT_SELECTION_METHODS) selectionMethod?: EventSelectionMethod;
-  @IsInt() @Min(1) @Max(500) capacity: number;
-  @IsInt() @Min(1) @Max(50) groupCount: number;
-  @IsInt() @Min(1) @Max(30) membersPerGroup: number;
+  @IsOptional() @IsInt() @Min(0) @Max(500) capacity?: number;
+  @IsOptional() @IsInt() @Min(1) @Max(50) groupCount?: number;
+  @IsOptional() @IsInt() @Min(1) @Max(30) membersPerGroup?: number;
   @IsOptional() @IsInt() @Min(1) @Max(30) membersPerHouse?: number;
   @IsOptional() @IsArray() @IsMongoId({ each: true }) houseIds?: string[];
+  @IsOptional() @IsArray() @IsMongoId({ each: true }) groupIds?: string[];
+  @IsOptional() @IsBoolean() configureGroupsLater?: boolean;
   @IsOptional() @IsArray() @IsMongoId({ each: true }) organizerIds?: string[];
 }
 
