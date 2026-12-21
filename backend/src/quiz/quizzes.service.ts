@@ -2056,6 +2056,11 @@ export class QuizzesService {
       quiz.questions = quiz.questions.slice(0, round.questionCount);
     }
     if (!quiz.questions.length) throw new BadRequestException(`Round "${round.name}" has no assigned questions`);
+    quiz.roundFormat = round.format;
+    quiz.questionFormat = round.questionFormat;
+    quiz.answerMode = round.answerMode;
+    quiz.questionCategoryMode = round.questionCategoryMode;
+    quiz.questionCategories = round.questionCategories ?? [];
     quiz.correctPoints = round.correctPoints;
     quiz.passPoints = round.passPoints;
     quiz.allowPass = round.allowPass;
