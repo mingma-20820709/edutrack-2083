@@ -280,6 +280,7 @@ describe('QuizService & QuizzesService', () => {
       totalMarks: 0,
       correctPoints: 10,
       passPoints: 5,
+      maxPassesPerQuestion: 0,
       allowPass: false,
       allowSteal: false,
       rotationType: 'unidirectional',
