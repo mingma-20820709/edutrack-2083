@@ -142,6 +142,9 @@ export class QuizQuestionItem {
   @Prop({ required: true, min: 0.25, default: 1 })
   marks: number;
 
+  @Prop({ type: Boolean, default: true })
+  usesDefaultMarks: boolean;
+
   @Prop({ min: 0, default: 0 })
   negativeMarks: number;
 
