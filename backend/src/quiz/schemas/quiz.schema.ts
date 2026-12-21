@@ -230,6 +230,13 @@ export class Quiz {
   @Prop({ type: Number, min: 0, max: 1000, default: 5 })
   passPoints: number;
 
+  // Passing is a host-controlled team mechanic. Zero pass limit means unlimited.
+  @Prop({ type: Boolean, default: true })
+  allowPass: boolean;
+
+  @Prop({ type: Number, min: 0, max: 50, default: 0 })
+  maxPassesPerQuestion: number;
+
   @Prop({ type: Number, min: 1, default: 10 })
   roundQuestionLimit: number;
 
