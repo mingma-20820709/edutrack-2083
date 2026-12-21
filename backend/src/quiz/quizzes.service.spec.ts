@@ -291,6 +291,31 @@ describe('QuizService & QuizzesService', () => {
     }));
   });
 
+  it.each([
+    [UserRole.ADMIN, true],
+    [UserRole.ACADEMIC_COORDINATOR, true],
+    [UserRole.QUIZ_COORDINATOR, true],
+    [UserRole.QUIZ_ORGANIZER, true],
+    [UserRole.HOUSE_COORDINATOR, false],
+    [UserRole.STUDENT, false],
+    [UserRole.PARENT, false],
+  ])('applies event quiz management permissions for role %s', (role, allowed) => {
+    const quiz = {
+      programmeType: 'competition_event',
+      createdBy: new Types.ObjectId(new Types.ObjectId().toString()),
+      organizerIds: [],
+    } as unknown as Quiz;
+    const assertManage = (quizzesService as unknown as {
+      assertCanManageQuiz: (value: Quiz, actorId: string, actorRole: UserRole) => void;
+    }).assertCanManageQuiz.bind(quizzesService);
+
+    if (allowed) {
+      expect(() => assertManage(quiz, userId, role)).not.toThrow();
+    } else {
+      expect(() => assertManage(quiz, userId, role)).toThrow(ForbiddenException);
+    }
+  });
+
   it('limits parent result reports to linked children with result-view permission', async () => {
     const quizId = new Types.ObjectId();
     const childId = new Types.ObjectId();
