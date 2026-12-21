@@ -521,6 +521,10 @@ export class HousesService {
     const min = dto.minMembers ?? group.minMembers;
     const max = dto.maxMembers ?? group.maxMembers;
     if (min > max) throw new BadRequestException('Minimum members cannot exceed maximum members');
+    const selectedApplicantCount = group.applicants.filter((applicant) => applicant.status === 'selected').length;
+    if (max < selectedApplicantCount) {
+      throw new BadRequestException(`This group already has ${selectedApplicantCount} selected members. Remove members before reducing its capacity.`);
+    }
 
     const { captainId, viceCaptainId, eventId, selectionQuizId, ...rest } = dto;
     if (eventId !== undefined && eventId !== String(group.eventId || '')) {
@@ -533,6 +537,21 @@ export class HousesService {
         throw new BadRequestException('Group maximum members cannot exceed the linked event setting');
       }
     }
+    const nextCaptainId = captainId !== undefined ? captainId || undefined : group.captainId?.toString();
+    const nextViceCaptainId = viceCaptainId !== undefined ? viceCaptainId || undefined : group.viceCaptainId?.toString();
+    if (nextCaptainId && nextViceCaptainId && nextCaptainId === nextViceCaptainId) {
+      throw new BadRequestException('The same student cannot be both captain and vice-captain');
+    }
+    const leaderIds = [...new Set([nextCaptainId, nextViceCaptainId].filter((value): value is string => Boolean(value)))];
+    if (leaderIds.length) {
+      const selectedLeaders = group.applicants.filter(
+        (applicant) => leaderIds.includes(String(applicant.studentId)) && applicant.status === 'selected',
+      );
+      if (selectedLeaders.length !== leaderIds.length) {
+        throw new BadRequestException('Group captain and vice-captain must be selected members of this group');
+      }
+    }
+
     Object.assign(group, rest);
     if (selectionQuizId !== undefined) group.selectionQuizId = selectionQuizId ? new Types.ObjectId(selectionQuizId) : undefined;
     if (captainId !== undefined) group.captainId = captainId ? new Types.ObjectId(captainId) : undefined;
