@@ -222,6 +222,23 @@ export class EventsService {
     if (userId && role) {
       this.assertCanManageEvent(event, userId, role);
     }
+    // Scope, audience and team identity are established at event creation.
+    // Changing them later can silently widen a teacher's authority or detach
+    // already-recommended students from the event's original eligibility rules.
+    const immutableScopeFields: Array<keyof UpdateEventDto> = [
+      'type',
+      'scope',
+      'participationMode',
+      'classIds',
+      'subjectIds',
+      'houseIds',
+      'groupIds',
+      'configureGroupsLater',
+    ];
+    const attemptedScopeChange = immutableScopeFields.some((field) => dto[field] !== undefined);
+    if (attemptedScopeChange) {
+      throw new BadRequestException('Event scope, participation mode, eligible classes/subjects and group/house configuration cannot be changed after creation. Create a new event for a different competition scope.');
+    }
     const { organizerIds, academicYearId, scheduledAt, selectionScheduledAt, classIds, subjectIds, ...rest } = dto;
     const nextFinalDate = scheduledAt ? new Date(scheduledAt) : new Date(event.scheduledAt);
     const nextSelectionDate = selectionScheduledAt
