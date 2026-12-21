@@ -429,7 +429,7 @@ export class DailyRecordsService {
         .select('subjectId skillKey skillName level observedAt evidence nextStep assessedBy').sort({ observedAt: 1 }).lean(),
       this.handwritingModel.find({ studentId: studentObjectId, classId: schoolClass._id, assessedAt: dateRange })
         .select('criteria overallLevel assessedAt remarks improvementGoal assessedBy').sort({ assessedAt: 1 }).lean(),
-      this.weaknessModel.find({ studentId: studentObjectId, classId: schoolClass._id, lastObservedAt: dateRange })
+      this.weaknessModel.find({ studentId: studentObjectId, classId: schoolClass._id, $or: [{ lastObservedAt: dateRange }, { status: WeaknessStatus.ACTIVE }] })
         .select('subjectId topicId tag displayTag occurrenceCount status firstObservedAt lastObservedAt').sort({ lastObservedAt: 1 }).lean(),
       this.attendanceModel.findOne({ classId: schoolClass._id, dateKey }).select('entries updatedAt').lean(),
       this.dailyNoteModel.findOne({ studentId: studentObjectId, classId: schoolClass._id, dateKey }).lean(),
