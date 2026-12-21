@@ -157,6 +157,12 @@ export class QuizzesService {
     if (dto.questionCategoryMode === 'category_based' && !dto.questionCategories?.length) {
       throw new BadRequestException('Choose at least one category for a category-based round');
     }
+    if (dto.allowSteal && !dto.allowPass) {
+      throw new BadRequestException('Stealing cannot be enabled when passing is disabled');
+    }
+    if (dto.negativeMarkingEnabled === false && (dto.wrongPenalty ?? 0) > 0) {
+      throw new BadRequestException('Set the wrong-answer penalty to zero or enable negative marking');
+    }
     const questionQuiz = dto.questionQuizId
       ? await this.quizModel.findById(this.objectId(dto.questionQuizId, 'round quiz'))
       : null;
@@ -217,10 +223,13 @@ export class QuizzesService {
       throw new BadRequestException('Choose at least one category for a category-based round');
     }
     const nextAllowPass = dto.allowPass ?? round.allowPass;
-    if (!nextAllowPass && dto.allowSteal === true) {
+    const nextAllowSteal = dto.allowSteal ?? round.allowSteal;
+    if (!nextAllowPass && nextAllowSteal) {
       throw new BadRequestException('Stealing cannot be enabled when passing is disabled');
     }
-    if (dto.negativeMarkingEnabled === false && dto.wrongPenalty !== undefined && dto.wrongPenalty > 0) {
+    const nextNegativeMarking = dto.negativeMarkingEnabled ?? round.negativeMarkingEnabled;
+    const nextWrongPenalty = dto.wrongPenalty ?? round.wrongPenalty;
+    if (!nextNegativeMarking && nextWrongPenalty > 0) {
       throw new BadRequestException('Set the wrong-answer penalty to zero or enable negative marking');
     }
     if (questionQuizId) {
