@@ -11,6 +11,7 @@ import { Question, QuestionSchema } from './schemas/question.schema.js';
 import { SharedAcademicQuestion, SharedAcademicQuestionSchema } from './schemas/shared-academic-question.schema.js';
 import { Quiz, QuizSchema } from './schemas/quiz.schema.js';
 import { QuizAttempt, QuizAttemptSchema } from './schemas/quiz-attempt.schema.js';
+import { QuizRound, QuizRoundSchema } from './schemas/quiz-round.schema.js';
 import { GkQuestion, GkQuestionSchema } from '../gk/schemas/gk-question.schema.js';
 import { QuizController } from './quiz.controller.js';
 import { QuizService } from './quiz.service.js';
@@ -24,6 +25,7 @@ import { QuizzesService } from './quizzes.service.js';
       { name: SharedAcademicQuestion.name, schema: SharedAcademicQuestionSchema },
       { name: Quiz.name, schema: QuizSchema },
       { name: QuizAttempt.name, schema: QuizAttemptSchema },
+      { name: QuizRound.name, schema: QuizRoundSchema },
       { name: GkQuestion.name, schema: GkQuestionSchema },
       { name: Student.name, schema: StudentSchema },
       { name: ParentStudent.name, schema: ParentStudentSchema },
