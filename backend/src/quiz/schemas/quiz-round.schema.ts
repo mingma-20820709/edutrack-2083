@@ -83,6 +83,9 @@ export class QuizRound {
   @Prop({ min: 0, max: 1000, default: 5 })
   passPoints: number;
 
+  @Prop({ min: 0, max: 50, default: 0 })
+  maxPassesPerQuestion: number;
+
   @Prop({ min: 0, max: 1000, default: 0 })
   noPassPoints: number;
 
