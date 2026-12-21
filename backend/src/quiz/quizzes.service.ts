@@ -1253,10 +1253,12 @@ export class QuizzesService {
       throw new BadRequestException('A passed question cannot include an answer');
     }
 
-    const priorPasses = await this.attemptModel
-      .find({ quizId: quiz._id, answers: { $elemMatch: { questionId: question.questionId, passed: true } } })
-      .select('_id')
-      .lean();
+    const priorPasses = isTeamCompetition
+      ? await this.attemptModel
+          .find({ quizId: quiz._id, answers: { $elemMatch: { questionId: question.questionId, passed: true } } })
+          .select('_id')
+          .lean()
+      : [];
     const passSource = priorPasses.find((item) => String(item._id) !== String(attempt._id));
     const wasPassed = Boolean(passSource);
     const evaluated = dto.passed
@@ -1309,8 +1311,6 @@ export class QuizzesService {
         await quiz.save();
       }
     }
-    await this.recomputeRanks(quiz._id);
-    await this.syncScoresToEvent(quiz as Quiz & { _id: Types.ObjectId });
     return this.attemptModel.findById(attempt._id).lean();
   }
 

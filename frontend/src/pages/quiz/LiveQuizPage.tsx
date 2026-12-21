@@ -70,6 +70,7 @@ type LiveState = {
   status: string;
   totalQuestions: number;
   totalMarks: number;
+  passPoints?: number;
   durationMinutes: number;
   perQuestionSeconds: number;
   negativeMarkingEnabled: boolean;
