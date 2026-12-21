@@ -14,7 +14,7 @@ import type { ParentStudent } from '../parent-students/schemas/parent-student.sc
 import type { SchoolClass } from '../classes/schemas/class.schema.js';
 import type { House } from '../houses/schemas/house.schema.js';
 import type { CompetitionGroup } from '../houses/schemas/competition-group.schema.js';
-import type { QuizEvent } from '../events/schemas/event.schema.js';
+import type { QuizEvent } from './schemas/quiz-event.schema.js';
 
 describe('QuizService & QuizzesService', () => {
   const schoolId = new Types.ObjectId().toString();
