@@ -81,6 +81,36 @@ export function QuizResultsPage() {
     }
   }, [quizId, isStudentOrParent]);
 
+  const exportResultsCsv = () => {
+    if (!results) return;
+    const columns = ['Rank', 'Participant', 'Participant type', 'Score', 'Maximum score', 'Percentage', 'Correct', 'Wrong', 'Unanswered', 'Passed on', 'Qualification'];
+    const rows = results.leaderboard.map((entry) => [
+      entry.rank ?? '',
+      entry.participantName,
+      entry.participantType,
+      entry.totalScore,
+      entry.maxScore,
+      entry.percentage,
+      entry.correctCount,
+      entry.wrongCount,
+      entry.unansweredCount,
+      entry.passedCount ?? 0,
+      entry.passed ? 'Qualified' : 'Participated',
+    ]);
+    const csvCell = (value: unknown) => {
+      const raw = String(value ?? '');
+      return /[",\\n\\r]/.test(raw) ? '"' + raw.replace(/"/g, '""') + '"' : raw;
+    };
+    const csv = [columns, ...rows].map((row) => row.map(csvCell).join(',')).join('\\r\\n');
+    const blob = new Blob(['\\uFEFF', csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = (results.quiz.title || 'quiz-results').replace(/[^a-z0-9-]+/gi, '-').toLowerCase() + '-results.csv';
+    link.click();
+    URL.revokeObjectURL(url);
+  };
+
   useEffect(() => {
     const t = window.setTimeout(() => void load(), 0);
     return () => window.clearTimeout(t);
@@ -105,9 +135,14 @@ export function QuizResultsPage() {
               </Text>
             </div>
           </Group>
-          <Badge size="lg" color={results.quiz.status === 'completed' ? 'teal' : 'indigo'}>
-            {results.quiz.status.toUpperCase()}
-          </Badge>
+          <Group gap="xs">
+            <Button variant="light" onClick={exportResultsCsv} disabled={results.leaderboard.length === 0}>
+              Export CSV
+            </Button>
+            <Badge size="lg" color={results.quiz.status === 'completed' ? 'teal' : 'indigo'}>
+              {results.quiz.status.toUpperCase()}
+            </Badge>
+          </Group>
         </Group>
 
         <SimpleGrid cols={{ base: 2, sm: 4 }}>
