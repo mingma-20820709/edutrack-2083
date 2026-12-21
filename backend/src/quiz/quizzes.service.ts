@@ -1183,6 +1183,9 @@ export class QuizzesService {
     const currentQuestionPassCount = attempts.reduce((total, attempt) => total + (attempt.answers ?? []).filter(
       (answer) => String(answer.questionId) === String(rawQuestion?.questionId) && answer.passed,
     ).length, 0);
+    const activeRound = quiz.liveState?.activeRoundId
+      ? await this.quizRoundModel.findById(quiz.liveState.activeRoundId).lean()
+      : null;
 
     const myAttempt =
       role === UserRole.STUDENT
@@ -1248,6 +1251,9 @@ export class QuizzesService {
     return {
       quizId: quiz._id,
       title: quiz.title,
+      activeRoundName: activeRound?.name ?? quiz.roundName ?? null,
+      activeRoundOrder: activeRound?.order ?? (quiz.roundIndex ?? 0) + 1,
+      activeRoundQualificationMarks: activeRound?.qualificationMarks ?? 0,
       programmeType: quiz.programmeType,
       participationMode: quiz.participationMode,
       rotationType: quiz.rotationType,
