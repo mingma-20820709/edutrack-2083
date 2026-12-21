@@ -627,11 +627,19 @@ export function QuizzesPage() {
     setEditingRoundId(null);
     setNewRoundQuestionQuizId(null);
     setNewRoundQuestionIds([]);
-    setRoundQuestionOptions((quiz.questions ?? []).map((question) => ({ value: question.questionId, label: `Q${question.order}. ${question.text.slice(0, 110)}` })));
+    setRoundQuestionOptions([]);
     setRoundModalOpened(true);
     try {
-      const { data } = await api.get<ManagedQuizRound[]>(`/quiz/quizzes/${quiz._id}/rounds`);
-      setProgrammeRounds(data);
+      const [programmeResponse, roundsResponse] = await Promise.all([
+        api.get<Quiz>(`/quiz/quizzes/${quiz._id}`),
+        api.get<ManagedQuizRound[]>(`/quiz/quizzes/${quiz._id}/rounds`),
+      ]);
+      setRoundProgramme(programmeResponse.data);
+      setRoundQuestionOptions((programmeResponse.data.questions ?? []).map((question) => ({
+        value: question.questionId,
+        label: `Q${question.order}. ${question.text.slice(0, 110)}`,
+      })));
+      setProgrammeRounds(roundsResponse.data);
     } catch (error) {
       setProgrammeRounds([]);
       notifications.show({ title: 'Could not load rounds', message: errMsg(error), color: 'red' });
