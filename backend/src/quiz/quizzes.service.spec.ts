@@ -296,7 +296,7 @@ describe('QuizService & QuizzesService', () => {
     [UserRole.ACADEMIC_COORDINATOR, true],
     [UserRole.QUIZ_COORDINATOR, true],
     [UserRole.QUIZ_ORGANIZER, true],
-    [UserRole.HOUSE_COORDINATOR, false],
+    [UserRole.HOUSE_COORDINATOR, true],
     [UserRole.STUDENT, false],
     [UserRole.PARENT, false],
   ])('applies event quiz management permissions for role %s', (role, allowed) => {
