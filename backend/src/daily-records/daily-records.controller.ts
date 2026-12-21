@@ -19,7 +19,7 @@ import {
   SaveDailyAttendanceDto,
 } from './dto/daily-attendance.dto.js';
 import { DailyRecordsService } from './daily-records.service.js';
-import { DailyLearningRecordQueryDto, SaveDailyStudentNoteDto } from './dto/daily-learning-record.dto.js';
+import { ClassDailyLearningQueryDto, DailyLearningRecordQueryDto, SaveDailyStudentNoteDto } from './dto/daily-learning-record.dto.js';
 
 @ApiTags('Daily attendance')
 @ApiBearerAuth()
@@ -28,6 +28,16 @@ import { DailyLearningRecordQueryDto, SaveDailyStudentNoteDto } from './dto/dail
 @Roles(...ACADEMIC_STAFF_ROLES, UserRole.MANAGER, UserRole.LEVEL_COORDINATOR, ...TEACHING_STAFF_ROLES)
 export class DailyRecordsController {
   constructor(private readonly dailyRecordsService: DailyRecordsService) {}
+
+  @Get('classes/:classId/learning')
+  getClassDailyLearningOverview(
+    @Param('classId') classId: string,
+    @Query() query: ClassDailyLearningQueryDto,
+    @CurrentUser('userId') userId: string,
+    @CurrentUser('role') role: UserRole,
+  ) {
+    return this.dailyRecordsService.getClassDailyLearningOverview(classId, query.date, query.page ?? 1, query.limit ?? 50, userId, role);
+  }
 
   @Get('classes/:classId/students/:studentId/learning')
   getDailyLearningRecord(
