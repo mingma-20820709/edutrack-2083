@@ -71,6 +71,9 @@ type LiveState = {
   totalQuestions: number;
   totalMarks: number;
   passPoints?: number;
+  allowPass?: boolean;
+  maxPassesPerQuestion?: number;
+  currentQuestionPassCount?: number;
   durationMinutes: number;
   perQuestionSeconds: number;
   negativeMarkingEnabled: boolean;
@@ -529,7 +532,7 @@ export function LiveQuizPage() {
                 </Card>
               )}
 
-              {isStaff && (state.participationMode === 'group' || state.participationMode === 'house') && (
+              {isStaff && state.allowPass !== false && (state.participationMode === 'group' || state.participationMode === 'house') && (
                 <Checkbox
                   mt="md"
                   checked={passQuestion}
@@ -538,7 +541,7 @@ export function LiveQuizPage() {
                     setPassQuestion(checked);
                     if (checked) { setAnswerText(''); setSelectedOpts([]); }
                   }}
-                  label={`Pass this question to the next team (${state.passPoints ?? 5} points if answered correctly)`}
+                  label={`Pass this question to the next team (${state.passPoints ?? 5} points if answered correctly)${state.maxPassesPerQuestion ? ` · ${Math.max(0, state.maxPassesPerQuestion - (state.currentQuestionPassCount ?? 0))} passes remaining` : ' · unlimited passes'}`} disabled={Boolean(state.maxPassesPerQuestion && (state.currentQuestionPassCount ?? 0) >= state.maxPassesPerQuestion)}
                 />
               )}
 
