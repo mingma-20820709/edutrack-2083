@@ -115,7 +115,7 @@ export class EventRound {
   @Prop({ type: String, enum: EVENT_ROTATION_TYPES, default: 'unidirectional' })
   rotationType: EventRotationType;
 
-  @Prop({ min: 0, max: 1000, default: 0 })
+  @Prop({ min: 0, max: 1000, default: 5 })
   passPoints: number;
 
   @Prop({ min: 0, max: 1000, default: 0 })
