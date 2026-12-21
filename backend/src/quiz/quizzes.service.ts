@@ -1521,14 +1521,26 @@ export class QuizzesService {
     if (attempt.answers.some((answer) => String(answer.questionId) === String(activeQuestion.questionId))) {
       throw new BadRequestException('This participant has already answered this question');
     }
-    quiz.liveState.buzzedAttemptId = attempt._id;
-    quiz.liveState.buzzedAt = new Date();
-    await quiz.save();
+    const buzzedAt = new Date();
+    const claim = await this.quizModel.updateOne(
+      {
+        _id: quiz._id,
+        status: 'live',
+        $or: [
+          { 'liveState.buzzedAttemptId': { $exists: false } },
+          { 'liveState.buzzedAttemptId': null },
+        ],
+      },
+      { $set: { 'liveState.buzzedAttemptId': attempt._id, 'liveState.buzzedAt': buzzedAt } },
+    );
+    if (claim.modifiedCount !== 1) {
+      throw new BadRequestException('Another participant won the buzzer; the host must adjudicate that response');
+    }
     return {
       accepted: true,
       attemptId: attempt._id,
       participantName: attempt.participantName,
-      buzzedAt: quiz.liveState.buzzedAt,
+      buzzedAt,
     };
   }
 
