@@ -179,13 +179,14 @@ export class QuizzesService {
       throw new BadRequestException('Every selected round question must belong to the chosen question set');
     }
     const order = await this.quizRoundModel.countDocuments({ programmeQuizId: programme._id }) + 1;
+    const { scheduledAt, questionQuizId, ...roundConfiguration } = dto;
     return this.quizRoundModel.create({
-      ...dto,
+      ...roundConfiguration,
       programmeQuizId: programme._id,
       order,
       status: 'draft',
-      ...(dto.scheduledAt ? { scheduledAt: new Date(dto.scheduledAt) } : {}),
-      ...(dto.questionQuizId ? { questionQuizId: this.objectId(dto.questionQuizId, 'round quiz') } : {}),
+      ...(scheduledAt ? { scheduledAt: new Date(scheduledAt) } : {}),
+      ...(questionQuizId ? { questionQuizId: this.objectId(questionQuizId, 'round quiz') } : {}),
     });
   }
 
