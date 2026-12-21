@@ -10,6 +10,18 @@ export class QuizAnswerRecord {
   @Prop({ type: Types.ObjectId, ref: 'QuizRound' })
   roundId?: Types.ObjectId;
 
+  @Prop({ trim: true })
+  questionText?: string;
+
+  @Prop({ trim: true })
+  questionType?: string;
+
+  @Prop({ min: 1 })
+  questionOrder?: number;
+
+  @Prop({ min: 0 })
+  questionMarks?: number;
+
   @Prop({ trim: true, default: '' })
   answer: string;
 
