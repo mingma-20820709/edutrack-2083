@@ -7,6 +7,9 @@ export class QuizAnswerRecord {
   @Prop({ required: true, type: Types.ObjectId, ref: 'Question' })
   questionId: Types.ObjectId;
 
+  @Prop({ type: Types.ObjectId, ref: 'QuizRound' })
+  roundId?: Types.ObjectId;
+
   @Prop({ trim: true, default: '' })
   answer: string;
 
