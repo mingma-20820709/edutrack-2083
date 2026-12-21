@@ -10,6 +10,7 @@ import {
   Group,
   Modal,
   MultiSelect,
+  Paper,
   NumberInput,
   Select,
   SegmentedControl,
