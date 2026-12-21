@@ -408,9 +408,12 @@ export class EventsService {
   async addParticipant(id: string, dto: EventParticipantDto, recommendedBy: string, role: UserRole) {
     const event = await this.find(id);
     if (!event.applicationsOpen) throw new BadRequestException('Applications are closed for this event');
-    if (event.participants.some((p) => p.name.toLowerCase() === dto.name.trim().toLowerCase())) {
+    if (event.participants.some((p) => p.status !== 'withdrawn' && p.name.toLowerCase() === dto.name.trim().toLowerCase())) {
       throw new BadRequestException('Participant is already registered');
     }
+    const withdrawnExistingParticipant = dto.studentId
+      ? event.participants.find((participant) => String(participant.studentId || '') === dto.studentId && participant.status === 'withdrawn')
+      : undefined;
     if (event.participationMode === 'individual' && dto.type === 'student' && event.capacity > 0) {
       const activeStudents = event.participants.filter((participant) => participant.studentId && participant.status !== 'withdrawn').length;
       if (activeStudents >= event.capacity) {
@@ -441,7 +444,7 @@ export class EventsService {
     let studentClassName: string | undefined;
     let studentSection: string | undefined;
     if (dto.studentId) {
-      if (event.participants.some((participant) => String(participant.studentId) === dto.studentId)) {
+      if (event.participants.some((participant) => String(participant.studentId) === dto.studentId && participant.status !== 'withdrawn')) {
         throw new BadRequestException('This student has already been recommended');
       }
       const student = await this.studentModel.findById(dto.studentId).lean();
@@ -513,7 +516,7 @@ export class EventsService {
       }
     }
 
-    event.participants.push({
+    const participantDetails = {
       name: dto.name.trim(),
       type: dto.type,
       studentId: dto.studentId ? new Types.ObjectId(dto.studentId) : undefined,
@@ -523,8 +526,18 @@ export class EventsService {
       houseId: dto.houseId ? new Types.ObjectId(dto.houseId) : studentHouseId,
       recommendedBy: new Types.ObjectId(recommendedBy),
       score: 0,
+      selectionScore: 0,
+      selectionScoreRecorded: false,
       status: 'registered',
-    } as never);
+      groupNumber: undefined,
+      isCaptain: false,
+      isViceCaptain: false,
+    };
+    if (withdrawnExistingParticipant) {
+      Object.assign(withdrawnExistingParticipant, participantDetails);
+    } else {
+      event.participants.push(participantDetails as never);
+    }
     return event.save();
   }
 
