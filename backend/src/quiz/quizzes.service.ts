@@ -260,6 +260,7 @@ export class QuizzesService {
       configuration.questionIds = requestedIds.map((questionId) => this.objectId(questionId, 'round question'));
     }
     if (linkedQuestionQuiz && questionQuizId) round.questionQuizId = linkedQuestionQuiz._id;
+    if (questionQuizId && !dto.questionIds) configuration.questionIds = [];
     if (scheduledAt) {
       const parsedSchedule = new Date(scheduledAt);
       if (Number.isNaN(parsedSchedule.getTime())) {
@@ -2073,7 +2074,9 @@ export class QuizzesService {
       if (round.questionQuizId) {
         const source = await this.quizModel.findById(round.questionQuizId).select('questions').lean();
         if (!source) throw new NotFoundException(`Question set for round "${round.name}" was not found`);
-        availableCount = source.questions?.length ?? 0;
+        availableCount = round.questionIds?.length ? round.questionIds.length : source.questions?.length ?? 0;
+      } else if (round.questionIds?.length) {
+        availableCount = round.questionIds.length;
       }
       total += round.questionCount > 0 ? Math.min(round.questionCount, availableCount) : availableCount;
     }
@@ -2087,7 +2090,9 @@ export class QuizzesService {
       if (round.questionQuizId) {
         const source = await this.quizModel.findById(round.questionQuizId).select('questions').lean();
         if (!source) throw new NotFoundException(`Question set for round "${round.name}" was not found`);
-        availableCount = source.questions?.length ?? 0;
+        availableCount = round.questionIds?.length ? round.questionIds.length : source.questions?.length ?? 0;
+      } else if (round.questionIds?.length) {
+        availableCount = round.questionIds.length;
       }
       const count = round.questionCount > 0 ? Math.min(round.questionCount, availableCount) : availableCount;
       total += count * ((round.correctPoints ?? quiz.correctPoints ?? 10) + (round.timeBonusPoints ?? 0));
@@ -2105,7 +2110,10 @@ export class QuizzesService {
       const source = await this.quizModel.findById(round.questionQuizId).select('questions').lean();
       if (!source) throw new NotFoundException('The question set linked to this round no longer exists');
       const available = source.questions ?? [];
-      const selected = round.questionCount > 0 ? available.slice(0, round.questionCount) : available;
+      const assigned = round.questionIds?.length
+        ? available.filter((question) => round.questionIds.some((questionId) => String(questionId) === String(question.questionId)))
+        : available;
+      const selected = round.questionCount > 0 ? assigned.slice(0, round.questionCount) : assigned;
       if (!selected.length) throw new BadRequestException(`Round "${round.name}" has no questions in its selected question set`);
       quiz.questions = selected.map((question, index) => ({
         ...question,
@@ -2116,8 +2124,15 @@ export class QuizzesService {
         negativeMarks: round.negativeMarkingEnabled ? round.wrongPenalty ?? 0 : 0,
         timeLimitSeconds: round.timeLimitSeconds,
       })) as QuizQuestionItem[];
-    } else if (round.questionCount > 0) {
-      quiz.questions = quiz.questions.slice(0, round.questionCount);
+    } else {
+      if (round.questionIds?.length) {
+        quiz.questions = quiz.questions.filter((question) =>
+          round.questionIds.some((questionId) => String(questionId) === String(question.questionId)),
+        );
+      }
+      if (round.questionCount > 0) {
+        quiz.questions = quiz.questions.slice(0, round.questionCount);
+      }
     }
     if (!quiz.questions.length) throw new BadRequestException(`Round "${round.name}" has no assigned questions`);
     quiz.roundFormat = round.format;
