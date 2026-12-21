@@ -1821,20 +1821,31 @@ export class QuizzesService {
           participantName: attempt.participantName,
           score,
           answeredCount: roundAnswers.length,
+          correctCount: roundAnswers.filter((answer) => answer.isCorrect).length,
+          wrongCount: roundAnswers.filter((answer) => answer.isCorrect === false).length,
+          firstAnswerAt: roundAnswers.length
+            ? Math.min(...roundAnswers.map((answer) => new Date(answer.answeredAt ?? 0).getTime()))
+            : Number.MAX_SAFE_INTEGER,
           qualified: round.qualificationMarks > 0 && score >= round.qualificationMarks,
         };
       });
+      const standings = participantScores
+        .filter((entry) => entry.answeredCount > 0)
+        .sort((a, b) => b.score - a.score
+          || b.correctCount - a.correctCount
+          || a.wrongCount - b.wrongCount
+          || a.firstAnswerAt - b.firstAnswerAt
+          || a.participantName.localeCompare(b.participantName))
+        .map((entry, index) => ({ ...entry, rank: index + 1 }));
       return {
         roundId: String(round._id),
         order: round.order,
         name: round.name,
         status: round.status,
         qualificationMarks: round.qualificationMarks ?? 0,
-        participantCount: participantScores.filter((entry) => entry.answeredCount > 0).length,
-        qualifiedCount: participantScores.filter((entry) => entry.qualified).length,
-        standings: participantScores
-          .filter((entry) => entry.answeredCount > 0)
-          .sort((a, b) => b.score - a.score || a.participantName.localeCompare(b.participantName)),
+        participantCount: standings.length,
+        qualifiedCount: standings.filter((entry) => entry.qualified).length,
+        standings,
       };
     });
 
