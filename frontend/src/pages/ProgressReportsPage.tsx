@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import {
   Alert, Badge, Button, Card, Group, Progress, Select, SimpleGrid, Stack,
   Table, Text, TextInput, Title,
@@ -64,6 +65,7 @@ function downloadCsv(filename: string, rows: Array<Array<string | number | null 
 }
 
 export function ProgressReportsPage() {
+  const navigate = useNavigate();
   const today = new Date().toISOString().slice(0, 10);
   const monthAgo = new Date(Date.now() - 29 * 86_400_000).toISOString().slice(0, 10);
   const [classes, setClasses] = useState<SchoolClass[]>([]);
@@ -179,6 +181,7 @@ export function ProgressReportsPage() {
       <div className="page-heading">
         <div><Text c="dimmed" size="sm">Analytics & reporting</Text><Title order={2}>Student progress reports</Title></div>
         <Group className="no-print">
+          {classId && <Button variant="light" onClick={() => navigate('/class-analytics?classId=' + classId + '&date=' + to)}>Weekly / monthly analytics</Button>}
           {classReport && <Button variant="light" leftSection={<IconDownload size={16} />} onClick={exportClassReport}>Export class CSV</Button>}
           {studentReport && <Button variant="light" leftSection={<IconDownload size={16} />} onClick={exportStudentReport}>Export student CSV</Button>}
           {(classReport || studentReport) && <Button variant="default" leftSection={<IconPrinter size={16} />} onClick={() => window.print()}>Print / Save PDF</Button>}
