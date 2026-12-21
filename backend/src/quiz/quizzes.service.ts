@@ -1247,6 +1247,15 @@ export class QuizzesService {
     if (role === UserRole.STUDENT && String(attempt.userId || '') !== userId) {
       throw new ForbiddenException('You can finish only your own attempt');
     }
+    if (role !== UserRole.STUDENT) {
+      this.assertCanManageQuiz(quiz, userId, role);
+    }
+    if (quiz.status !== 'live') {
+      throw new BadRequestException('An attempt can be finished only while the quiz is live');
+    }
+    if (attempt.status !== 'in_progress') {
+      throw new BadRequestException('This attempt is not active or has already been submitted');
+    }
 
     attempt.status = 'submitted';
     attempt.submittedAt = new Date();
