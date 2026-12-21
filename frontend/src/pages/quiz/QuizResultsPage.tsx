@@ -24,6 +24,16 @@ type QuizResultsPayload = {
   quiz: Quiz;
   leaderboard: Array<QuizAttempt & { passedCount?: number }>;
   houseStandings: Array<{ houseId: string; houseName: string; color?: string; score: number; participants: number }>;
+  roundResults: Array<{
+    roundId: string;
+    order: number;
+    name: string;
+    status: string;
+    qualificationMarks: number;
+    participantCount: number;
+    qualifiedCount: number;
+    standings: Array<{ attemptId: string; participantName: string; score: number; answeredCount: number; qualified: boolean }>;
+  }>;
   questionStats: Array<{
     questionId: string;
     order: number;
@@ -83,7 +93,7 @@ export function QuizResultsPage() {
 
   const exportResultsCsv = () => {
     if (!results) return;
-    const columns = ['Rank', 'Participant', 'Participant type', 'Score', 'Maximum score', 'Percentage', 'Correct', 'Wrong', 'Unanswered', 'Passed on', 'Qualification'];
+    const columns = ['Rank', 'Participant', 'Participant type', 'Score', 'Maximum score', 'Percentage', 'Correct', 'Wrong', 'Unanswered', 'Passed on', 'Qualification', 'Round scores'];
     const rows = results.leaderboard.map((entry) => [
       entry.rank ?? '',
       entry.participantName,
@@ -96,6 +106,7 @@ export function QuizResultsPage() {
       entry.unansweredCount,
       entry.passedCount ?? 0,
       entry.passed ? 'Qualified' : 'Participated',
+      JSON.stringify((entry as QuizAttempt & { roundScores?: Array<{ roundName: string; score: number; qualified: boolean }> }).roundScores ?? []),
     ]);
     const csvCell = (value: unknown) => {
       const raw = String(value ?? '');
@@ -178,6 +189,54 @@ export function QuizResultsPage() {
                 </Card>
               ))}
             </SimpleGrid>
+          </Card>
+        )}
+
+        {results.roundResults.length > 0 && (
+          <Card withBorder radius="md" padding="lg">
+            <Title order={4} mb="md">Round results & qualification</Title>
+            <Stack gap="md">
+              {results.roundResults.map((round) => (
+                <Card key={round.roundId} withBorder radius="sm" padding="md">
+                  <Group justify="space-between" mb="xs">
+                    <div>
+                      <Text fw={700}>Round {round.order}: {round.name}</Text>
+                      <Text size="xs" c="dimmed">
+                        {round.participantCount} scored · {round.qualifiedCount} qualified
+                        {round.qualificationMarks > 0 ? ` · threshold ${round.qualificationMarks} marks` : ' · no qualification threshold'}
+                      </Text>
+                    </div>
+                    <Badge variant="light">{round.status}</Badge>
+                  </Group>
+                  {round.standings.length > 0 ? (
+                    <Table withTableBorder striped>
+                      <Table.Thead>
+                        <Table.Tr>
+                          <Table.Th>Participant</Table.Th>
+                          <Table.Th>Round score</Table.Th>
+                          <Table.Th>Answered</Table.Th>
+                          <Table.Th>Qualification</Table.Th>
+                        </Table.Tr>
+                      </Table.Thead>
+                      <Table.Tbody>
+                        {round.standings.map((entry) => (
+                          <Table.Tr key={entry.attemptId}>
+                            <Table.Td>{entry.participantName}</Table.Td>
+                            <Table.Td>{entry.score}</Table.Td>
+                            <Table.Td>{entry.answeredCount}</Table.Td>
+                            <Table.Td>
+                              <Badge color={entry.qualified ? 'green' : 'gray'} variant="light">
+                                {entry.qualified ? 'Qualified' : 'Not qualified'}
+                              </Badge>
+                            </Table.Td>
+                          </Table.Tr>
+                        ))}
+                      </Table.Tbody>
+                    </Table>
+                  ) : <Text size="sm" c="dimmed">No round answers have been recorded yet.</Text>}
+                </Card>
+              ))}
+            </Stack>
           </Card>
         )}
 
