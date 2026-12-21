@@ -391,6 +391,72 @@ describe('QuizService & QuizzesService', () => {
     }
   });
 
+  it('reports round qualification and applies round-level tie-break metrics', async () => {
+    const quizId = new Types.ObjectId();
+    const roundId = new Types.ObjectId();
+    const questionId = new Types.ObjectId();
+    const attemptId = new Types.ObjectId();
+    const quiz = {
+      _id: quizId,
+      programmeType: 'competition_event',
+      createdBy: new Types.ObjectId(userId),
+      questions: [{ questionId, order: 1, text: 'Question?', type: 'short_answer', marks: 10 }],
+      totalMarks: 10,
+      passingMarks: 0,
+      status: 'completed',
+    };
+    quizModel.findById.mockReturnValue({
+      populate: vi.fn().mockReturnThis(),
+      lean: vi.fn().mockResolvedValue(quiz),
+    });
+    const attempt = {
+      _id: attemptId,
+      participantName: 'Qualified Participant',
+      participantType: 'student',
+      totalScore: 12,
+      maxScore: 12,
+      percentage: 100,
+      correctCount: 1,
+      wrongCount: 0,
+      unansweredCount: 0,
+      answers: [{
+        questionId,
+        roundId,
+        marksAwarded: 12,
+        isCorrect: true,
+        answeredAt: new Date('2026-12-21T10:00:05Z'),
+      }],
+    };
+    attemptModel.find.mockReturnValue({
+      populate: vi.fn().mockReturnThis(),
+      sort: vi.fn().mockReturnThis(),
+      lean: vi.fn().mockResolvedValue([attempt]),
+    });
+    quizRoundModel.find.mockReturnValue({
+      sort: vi.fn().mockReturnValue({
+        lean: vi.fn().mockResolvedValue([{
+          _id: roundId,
+          order: 1,
+          name: 'Qualification Round',
+          status: 'completed',
+          qualificationMarks: 10,
+        }]),
+      }),
+    });
+
+    const results = await quizzesService.getResults(quizId.toString(), userId, UserRole.ADMIN);
+
+    expect(results.roundResults[0].qualifiedCount).toBe(1);
+    expect(results.roundResults[0].standings[0]).toMatchObject({
+      rank: 1,
+      score: 12,
+      correctCount: 1,
+      wrongCount: 0,
+      qualified: true,
+    });
+    expect(results.leaderboard[0].roundScores[0].qualified).toBe(true);
+  });
+
   it('limits parent result reports to linked children with result-view permission', async () => {
     const quizId = new Types.ObjectId();
     const childId = new Types.ObjectId();
