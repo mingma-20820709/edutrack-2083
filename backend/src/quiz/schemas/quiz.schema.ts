@@ -269,6 +269,9 @@ export class Quiz {
   @Prop({ type: Boolean, default: true })
   allowPass: boolean;
 
+  @Prop({ type: Boolean, default: false })
+  allowSteal: boolean;
+
   @Prop({ type: Number, min: 0, max: 50, default: 0 })
   maxPassesPerQuestion: number;
 
