@@ -1555,7 +1555,7 @@ export class QuizzesService {
       throw new BadRequestException('This participant has already answered this question');
     }
     const participants = await this.attemptModel
-      .find({ quizId: quiz._id, status: 'in_progress' })
+      .find({ quizId: quiz._id })
       .sort({ createdAt: 1, _id: 1 })
       .select('_id')
       .lean();
