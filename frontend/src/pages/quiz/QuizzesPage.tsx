@@ -196,6 +196,8 @@ export function QuizzesPage() {
   const [durationMinutes, setDurationMinutes] = useState(20);
   const [perQuestionSeconds, setPerQuestionSeconds] = useState(30);
   const [passingMarks, setPassingMarks] = useState(0);
+  const [correctPoints, setCorrectPoints] = useState(10);
+  const [passPoints, setPassPoints] = useState(5);
   const [allowPass, setAllowPass] = useState(true);
   const [maxPassesPerQuestion, setMaxPassesPerQuestion] = useState(0);
   const [negativeMarkingEnabled, setNegativeMarkingEnabled] = useState(false);
@@ -463,6 +465,8 @@ export function QuizzesPage() {
     setOrganizerIds([]);
     setAllowPass(true);
     setMaxPassesPerQuestion(0);
+    setCorrectPoints(10);
+    setPassPoints(5);
     setSelectedQuestionIds([]);
     setQuestionSearch('');
     setAcademicTopicFilters([]);
@@ -514,6 +518,8 @@ export function QuizzesPage() {
         durationMinutes,
         perQuestionSeconds,
         passingMarks,
+        correctPoints,
+        passPoints,
         allowPass,
         maxPassesPerQuestion: allowPass ? maxPassesPerQuestion : 0,
         negativeMarkingEnabled,
@@ -1751,6 +1757,12 @@ export function QuizzesPage() {
             </Grid.Col>
             <Grid.Col span={3}>
               <NumberInput label="Sec / question" min={5} max={600} value={perQuestionSeconds} onChange={(v) => setPerQuestionSeconds(Number(v) || 30)} />
+            </Grid.Col>
+            <Grid.Col span={3}>
+              <NumberInput label="Regular correct points" min={0} max={1000} value={correctPoints} onChange={(v) => setCorrectPoints(Number(v) || 0)} />
+            </Grid.Col>
+            <Grid.Col span={3}>
+              <NumberInput label="Passed correct points" min={0} max={1000} value={passPoints} onChange={(v) => setPassPoints(Number(v) || 0)} disabled={!allowPass} />
             </Grid.Col>
             <Grid.Col span={3}>
               <NumberInput label="Passing marks" min={0} value={passingMarks} onChange={(v) => setPassingMarks(Number(v) || 0)} />
