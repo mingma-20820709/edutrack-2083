@@ -239,11 +239,13 @@ export class QuizzesService {
     if (!nextNegativeMarking && nextWrongPenalty > 0) {
       throw new BadRequestException('Set the wrong-answer penalty to zero or enable negative marking');
     }
-    const linkedQuestionQuiz = questionQuizId
-      ? await this.quizModel.findById(this.objectId(questionQuizId, 'round quiz'))
-      : round.questionQuizId
-        ? await this.quizModel.findById(round.questionQuizId)
-        : null;
+    const linkedQuestionQuiz = questionQuizId === null
+      ? null
+      : questionQuizId
+        ? await this.quizModel.findById(this.objectId(questionQuizId, 'round quiz'))
+        : round.questionQuizId
+          ? await this.quizModel.findById(round.questionQuizId)
+          : null;
     if (questionQuizId && !linkedQuestionQuiz) throw new NotFoundException('Round quiz not found');
     if (linkedQuestionQuiz && programme.eventId && linkedQuestionQuiz.eventId
       && String(programme.eventId) !== String(linkedQuestionQuiz.eventId)) {
@@ -259,8 +261,9 @@ export class QuizzesService {
       }
       configuration.questionIds = requestedIds.map((questionId) => this.objectId(questionId, 'round question'));
     }
-    if (linkedQuestionQuiz && questionQuizId) round.questionQuizId = linkedQuestionQuiz._id;
-    if (questionQuizId && !dto.questionIds) configuration.questionIds = [];
+    if (questionQuizId === null) round.questionQuizId = undefined;
+    else if (linkedQuestionQuiz && questionQuizId) round.questionQuizId = linkedQuestionQuiz._id;
+    if (questionQuizId !== undefined && !dto.questionIds) configuration.questionIds = [];
     if (scheduledAt) {
       const parsedSchedule = new Date(scheduledAt);
       if (Number.isNaN(parsedSchedule.getTime())) {
