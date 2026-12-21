@@ -78,7 +78,7 @@ type EventItem = {
   rounds?: Array<{ name: string; format?: string; questionFormat?: string; answerMode?: string; questionCategoryMode?: string; questionCategories?: string[]; questionTopics?: string[]; questionCount?: number; timeLimitSeconds?: number }>;
 };
 type StaffUser = { _id: string; displayName?: string; username?: string; role: string };
-type ManagedQuizRound = { _id: string; order: number; name: string; status: string; format: string; questionCount: number; timeLimitSeconds: number; correctPoints: number; wrongPenalty?: number; negativeMarkingEnabled?: boolean; timeBonusPoints?: number; allowSteal?: boolean; allowPass: boolean; passPoints: number; rotationType: 'unidirectional' | 'bidirectional'; questionQuizId?: string | { _id: string; title?: string } };
+type ManagedQuizRound = { _id: string; order: number; name: string; status: string; format: string; questionCount: number; qualificationMarks?: number; timeLimitSeconds: number; correctPoints: number; wrongPenalty?: number; negativeMarkingEnabled?: boolean; timeBonusPoints?: number; allowSteal?: boolean; allowPass: boolean; passPoints: number; rotationType: 'unidirectional' | 'bidirectional'; questionQuizId?: string | { _id: string; title?: string } };
 type IndependentGkQuestion = {
   _id: string; text: string; textNepali?: string; type: string; difficulty: string;
   categoryId?: { name?: string } | string; status: string;
@@ -167,6 +167,7 @@ export function QuizzesPage() {
   const [newRoundName, setNewRoundName] = useState('');
   const [newRoundFormat, setNewRoundFormat] = useState('standard_qa');
   const [newRoundQuestionCount, setNewRoundQuestionCount] = useState(10);
+  const [newRoundQualificationMarks, setNewRoundQualificationMarks] = useState(0);
   const [newRoundTimeLimit, setNewRoundTimeLimit] = useState(30);
   const [newRoundCorrectPoints, setNewRoundCorrectPoints] = useState(10);
   const [newRoundWrongPenalty, setNewRoundWrongPenalty] = useState(0);
@@ -624,6 +625,7 @@ export function QuizzesPage() {
         name: newRoundName.trim(),
         format: newRoundFormat,
         questionCount: newRoundQuestionCount,
+        qualificationMarks: newRoundQualificationMarks,
         timeLimitSeconds: newRoundTimeLimit,
         correctPoints: newRoundCorrectPoints,
         wrongPenalty: newRoundNegativeMarking ? newRoundWrongPenalty : 0,
@@ -2159,6 +2161,7 @@ export function QuizzesPage() {
                           setNewRoundName(round.name);
                           setNewRoundFormat(round.format);
                           setNewRoundQuestionCount(round.questionCount);
+                          setNewRoundQualificationMarks(round.qualificationMarks ?? 0);
                           setNewRoundTimeLimit(round.timeLimitSeconds);
                           setNewRoundCorrectPoints(round.correctPoints);
                           setNewRoundWrongPenalty(round.wrongPenalty ?? 0);
@@ -2197,6 +2200,7 @@ export function QuizzesPage() {
           />
           <SimpleGrid cols={2}>
             <NumberInput label="Question count" min={0} max={200} value={newRoundQuestionCount} onChange={(value) => setNewRoundQuestionCount(Number(value) || 0)} />
+            <NumberInput label="Qualification marks (0 = none)" min={0} max={10000} value={newRoundQualificationMarks} onChange={(value) => setNewRoundQualificationMarks(Number(value) || 0)} />
             <NumberInput label="Seconds per question" min={1} max={3600} value={newRoundTimeLimit} onChange={(value) => setNewRoundTimeLimit(Number(value) || 30)} />
             <NumberInput label="Correct answer points" min={0} max={1000} value={newRoundCorrectPoints} onChange={(value) => setNewRoundCorrectPoints(Number(value) || 0)} />
             <NumberInput label="Time bonus points" min={0} max={1000} value={newRoundTimeBonus} onChange={(value) => setNewRoundTimeBonus(Number(value) || 0)} />
@@ -2223,6 +2227,7 @@ export function QuizzesPage() {
               setNewRoundName('');
               setNewRoundFormat('standard_qa');
               setNewRoundQuestionCount(10);
+              setNewRoundQualificationMarks(0);
               setNewRoundTimeLimit(30);
               setNewRoundCorrectPoints(10);
               setNewRoundWrongPenalty(0);
