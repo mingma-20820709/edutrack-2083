@@ -19,10 +19,10 @@ import { Timetable } from './schemas/timetable.schema.js';
 
 describe('AcademicManagementService', () => {
   const academicYearModel = { findById: vi.fn(), findOne: vi.fn(), exists: vi.fn() };
-  const classModel = { findById: vi.fn(), find: vi.fn() };
-  const subjectModel = { findById: vi.fn(), find: vi.fn(), create: vi.fn() };
+  const classModel = { findById: vi.fn(), find: vi.fn(), updateOne: vi.fn() };
+  const subjectModel = { findById: vi.fn(), find: vi.fn(), findOne: vi.fn(), create: vi.fn() };
   const bookModel = { findById: vi.fn(), find: vi.fn(), aggregate: vi.fn(), create: vi.fn() };
-  const teacherModel = { findById: vi.fn(), exists: vi.fn(), find: vi.fn(), create: vi.fn() };
+  const teacherModel = { findById: vi.fn(), findOne: vi.fn(), exists: vi.fn(), find: vi.fn(), create: vi.fn() };
   const assignmentModel = { findOne: vi.fn(), findOneAndUpdate: vi.fn(), exists: vi.fn() };
   const userModel = { findById: vi.fn(), findOne: vi.fn(), find: vi.fn() };
   const periodModel = { findById: vi.fn(), findOne: vi.fn(), find: vi.fn(), create: vi.fn() };
@@ -35,6 +35,11 @@ describe('AcademicManagementService', () => {
 
   beforeEach(async () => {
     vi.clearAllMocks();
+    classPeriodSettingModel.findOne.mockReturnValue({ lean: vi.fn().mockResolvedValue(null) });
+    scheduleBreakModel.findOne.mockReturnValue({ lean: vi.fn().mockResolvedValue(null) });
+    scheduleBreakModel.find.mockReturnValue({ lean: vi.fn().mockResolvedValue([]) });
+    periodModel.find.mockReturnValue({ select: vi.fn().mockReturnThis(), lean: vi.fn().mockResolvedValue([]) });
+    classModel.updateOne.mockReturnValue({ exec: vi.fn().mockResolvedValue({ acknowledged: true }) });
     const module: TestingModule = await Test.createTestingModule({
       providers: [
         AcademicManagementService,
@@ -92,6 +97,11 @@ describe('AcademicManagementService', () => {
       lean: vi.fn().mockResolvedValue({ _id: academicYearId, name: '2083' }),
     });
     timetableModel.findOne.mockResolvedValue(null);
+    periodModel.find.mockReturnValue({ select: vi.fn().mockReturnThis(), lean: vi.fn().mockResolvedValue([
+      { _id: periodId, periodNumber: 1, startTime: '09:00', endTime: '09:45' },
+    ]) });
+    subjectModel.findOne.mockReturnValue({ lean: vi.fn().mockResolvedValue({ _id: subjectId }) });
+    teacherModel.findOne.mockReturnValue({ populate: vi.fn().mockReturnValue({ lean: vi.fn().mockResolvedValue({ userId: teacherId }) }) });
 
     const entry = {
       dayOfWeek: 'monday' as const,
@@ -109,8 +119,9 @@ describe('AcademicManagementService', () => {
   it('rejects overlapping period times', async () => {
     const academicYearId = new Types.ObjectId();
     academicYearModel.exists.mockResolvedValue(true);
+    academicYearModel.findById.mockReturnValue({ lean: vi.fn().mockResolvedValue({ _id: academicYearId, name: '2083' }) });
     periodModel.findOne.mockReturnValue({
-      lean: vi.fn().mockResolvedValue({ name: 'Period 1' }),
+      lean: vi.fn().mockResolvedValue({ periodNumber: 1, name: 'Period 1' }),
     });
 
     await expect(service.createPeriod({
