@@ -78,6 +78,7 @@ type EventItem = {
   rounds?: Array<{ name: string; format?: string; questionFormat?: string; answerMode?: string; questionCategoryMode?: string; questionCategories?: string[]; questionTopics?: string[]; questionCount?: number; timeLimitSeconds?: number }>;
 };
 type StaffUser = { _id: string; displayName?: string; username?: string; role: string };
+type ManagedQuizRound = { _id: string; order: number; name: string; status: string; format: string; questionCount: number; timeLimitSeconds: number; correctPoints: number; allowPass: boolean; passPoints: number; rotationType: 'unidirectional' | 'bidirectional' };
 type IndependentGkQuestion = {
   _id: string; text: string; textNepali?: string; type: string; difficulty: string;
   categoryId?: { name?: string } | string; status: string;
@@ -152,6 +153,18 @@ export function QuizzesPage() {
   const [participantPeriodFilter, setParticipantPeriodFilter] = useState<string | null>(null);
   const [participantHouseIds, setParticipantHouseIds] = useState<string[]>([]);
   const [participantTeamName, setParticipantTeamName] = useState('');
+  const [roundProgramme, setRoundProgramme] = useState<Quiz | null>(null);
+  const [programmeRounds, setProgrammeRounds] = useState<ManagedQuizRound[]>([]);
+  const [roundModalOpened, setRoundModalOpened] = useState(false);
+  const [roundSaving, setRoundSaving] = useState(false);
+  const [newRoundName, setNewRoundName] = useState('');
+  const [newRoundFormat, setNewRoundFormat] = useState('standard_qa');
+  const [newRoundQuestionCount, setNewRoundQuestionCount] = useState(10);
+  const [newRoundTimeLimit, setNewRoundTimeLimit] = useState(30);
+  const [newRoundCorrectPoints, setNewRoundCorrectPoints] = useState(10);
+  const [newRoundAllowPass, setNewRoundAllowPass] = useState(false);
+  const [newRoundPassPoints, setNewRoundPassPoints] = useState(5);
+  const [newRoundRotation, setNewRoundRotation] = useState<'unidirectional' | 'bidirectional'>('unidirectional');
 
 
   // Reference data for modal
@@ -572,6 +585,46 @@ export function QuizzesPage() {
     setQuestionQuiz(quiz);
     setQuestionSelectionIds((quiz.questions ?? []).map((question) => question.questionId));
     void loadModalRefs();
+  };
+
+  const openProgrammeRounds = async (quiz: Quiz) => {
+    setRoundProgramme(quiz);
+    setNewRoundName('');
+    setRoundModalOpened(true);
+    try {
+      const { data } = await api.get<ManagedQuizRound[]>(`/quiz/quizzes/${quiz._id}/rounds`);
+      setProgrammeRounds(data);
+    } catch (error) {
+      setProgrammeRounds([]);
+      notifications.show({ title: 'Could not load rounds', message: errMsg(error), color: 'red' });
+    }
+  };
+
+  const createProgrammeRound = async () => {
+    if (!roundProgramme || !newRoundName.trim()) {
+      notifications.show({ title: 'Round name required', message: 'Enter a name for this round.', color: 'yellow' });
+      return;
+    }
+    setRoundSaving(true);
+    try {
+      const { data } = await api.post<ManagedQuizRound>(`/quiz/quizzes/${roundProgramme._id}/rounds`, {
+        name: newRoundName.trim(),
+        format: newRoundFormat,
+        questionCount: newRoundQuestionCount,
+        timeLimitSeconds: newRoundTimeLimit,
+        correctPoints: newRoundCorrectPoints,
+        allowPass: newRoundAllowPass,
+        passPoints: newRoundPassPoints,
+        rotationType: newRoundRotation,
+      });
+      setProgrammeRounds((current) => [...current, data].sort((a, b) => a.order - b.order));
+      setNewRoundName('');
+      notifications.show({ title: 'Round added', message: 'Quiz round configuration was saved.', color: 'green' });
+    } catch (error) {
+      notifications.show({ title: 'Could not add round', message: errMsg(error), color: 'red' });
+    } finally {
+      setRoundSaving(false);
+    }
   };
 
   const saveQuizQuestions = async () => {
@@ -1092,6 +1145,11 @@ export function QuizzesPage() {
                           >
                             Results
                           </Button>
+                          {isStaff && !showArchived && ['competition_event', 'class_house'].includes(quiz.programmeType) && (
+                            <Button size="xs" variant="light" color="violet" onClick={() => void openProgrammeRounds(quiz)}>
+                              Rounds
+                            </Button>
+                          )}
                           {isStaff && !showArchived && ['draft', 'scheduled'].includes(quiz.status) && (
                             <Button size="xs" variant="light" onClick={() => openQuestionManager(quiz)}>
                               Questions
@@ -2031,6 +2089,60 @@ export function QuizzesPage() {
             >
               Create quiz
             </Button>
+          </Group>
+        </Stack>
+      </Modal>
+
+      <Modal
+        opened={roundModalOpened}
+        onClose={() => { if (!roundSaving) setRoundModalOpened(false); }}
+        title={roundProgramme ? `Rounds · ${roundProgramme.title}` : 'Quiz rounds'}
+        size="lg"
+      >
+        <Stack>
+          <Text size="sm" c="dimmed">
+            Round rules are stored in the Quiz module, independently of shared event metadata.
+          </Text>
+          {programmeRounds.length === 0 ? (
+            <Text size="sm" c="dimmed">No rounds configured yet.</Text>
+          ) : (
+            <Stack gap="xs">
+              {programmeRounds.map((round) => (
+                <Card key={round._id} withBorder padding="sm" radius="md">
+                  <Group justify="space-between">
+                    <Stack gap={2}>
+                      <Text fw={600} size="sm">{round.order}. {round.name}</Text>
+                      <Text size="xs" c="dimmed">{round.format.replaceAll('_', ' ')} · {round.questionCount} questions · {round.timeLimitSeconds}s · {round.correctPoints} points</Text>
+                    </Stack>
+                    <Badge variant="light" color={round.status === 'completed' ? 'teal' : 'gray'}>{round.status}</Badge>
+                  </Group>
+                  {round.allowPass && <Text size="xs" c="dimmed" mt={4}>Pass enabled · {round.passPoints} pass points · {round.rotationType}</Text>}
+                </Card>
+              ))}
+            </Stack>
+          )}
+          <Divider />
+          <Title order={5}>Add a round</Title>
+          <TextInput label="Round name" value={newRoundName} onChange={(event) => setNewRoundName(event.currentTarget.value)} placeholder="e.g. Rapid Fire" />
+          <Select label="Round format" searchable data={roundFormatOptions} value={newRoundFormat} onChange={(value) => value && setNewRoundFormat(value)} />
+          <SimpleGrid cols={2}>
+            <NumberInput label="Question count" min={0} max={200} value={newRoundQuestionCount} onChange={(value) => setNewRoundQuestionCount(Number(value) || 0)} />
+            <NumberInput label="Seconds per question" min={1} max={3600} value={newRoundTimeLimit} onChange={(value) => setNewRoundTimeLimit(Number(value) || 30)} />
+            <NumberInput label="Correct answer points" min={0} max={1000} value={newRoundCorrectPoints} onChange={(value) => setNewRoundCorrectPoints(Number(value) || 0)} />
+            <NumberInput label="Pass points" min={0} max={1000} value={newRoundPassPoints} onChange={(value) => setNewRoundPassPoints(Number(value) || 0)} />
+          </SimpleGrid>
+          <Switch label="Allow passing to another team" checked={newRoundAllowPass} onChange={(event) => setNewRoundAllowPass(event.currentTarget.checked)} />
+          {newRoundAllowPass && (
+            <Select
+              label="Pass direction"
+              value={newRoundRotation}
+              onChange={(value) => setNewRoundRotation((value || 'unidirectional') as 'unidirectional' | 'bidirectional')}
+              data={[{ value: 'unidirectional', label: 'One-way (unidirectional)' }, { value: 'bidirectional', label: 'Two-way (bidirectional)' }]}
+            />
+          )}
+          <Group justify="flex-end">
+            <Button variant="default" onClick={() => setRoundModalOpened(false)}>Close</Button>
+            <Button loading={roundSaving} onClick={() => void createProgrammeRound()}>Add round</Button>
           </Group>
         </Stack>
       </Modal>
