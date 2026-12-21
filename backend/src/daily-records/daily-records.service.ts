@@ -11,7 +11,7 @@ import { ResponseStatus, StudentResponse } from '../responses/schemas/response.s
 import { Evaluation } from '../evaluations/schemas/evaluation.schema.js';
 import { BasicSkillRecord } from '../basic-skills/schemas/basic-skill-record.schema.js';
 import { HandwritingAssessment } from '../handwriting/schemas/handwriting-assessment.schema.js';
-import { StudentWeakness } from '../weaknesses/schemas/student-weakness.schema.js';
+import { StudentWeakness, WeaknessStatus } from '../weaknesses/schemas/student-weakness.schema.js';
 import { DailyStudentNote } from './schemas/daily-student-note.schema.js';
 import { DisciplineObservation } from '../discipline/schemas/discipline-observation.schema.js';
 import { NotificationsService } from '../notifications/notifications.service.js';
