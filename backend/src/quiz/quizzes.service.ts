@@ -1973,6 +1973,8 @@ export class QuizzesService {
       if (!selected.length) throw new BadRequestException(`Round "${round.name}" has no questions in its selected question set`);
       quiz.questions = selected.map((question, index) => ({
         ...question,
+        sourceQuestionId: question.questionId,
+        questionId: new Types.ObjectId(),
         order: index + 1,
         marks: round.correctPoints ?? question.marks ?? 10,
         negativeMarks: round.negativeMarkingEnabled ? round.wrongPenalty ?? 0 : 0,
