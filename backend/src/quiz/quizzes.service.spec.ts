@@ -165,7 +165,8 @@ describe('QuizService & QuizzesService', () => {
       schoolId,
     );
 
-    expect(created.totalMarks).toBe(2);
+    expect(created.totalMarks).toBe(10);
+    expect(created.questions[0].marks).toBe(10);
     expect(created.adminException).toBe(true);
     expect(created.questions).toHaveLength(1);
   });
