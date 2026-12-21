@@ -172,6 +172,7 @@ export class QuizzesService {
     questions = questions.map((question) => ({
       ...question,
       marks: explicitQuestionMarks.get(String(question.questionId)) ?? defaultCorrectPoints,
+      usesDefaultMarks: !explicitQuestionMarks.has(String(question.questionId)),
     }));
     const totalMarks = questions.reduce((sum, q) => sum + q.marks, 0);
     const organizerIds = Array.from(new Set([...(dto.organizerIds ?? []), userId])).map(
@@ -528,7 +529,7 @@ export class QuizzesService {
     if (dto.correctPoints !== undefined) {
       quiz.questions = quiz.questions.map((question) => ({
         ...question,
-        marks: dto.correctPoints!,
+        ...(question.usesDefaultMarks !== false ? { marks: dto.correctPoints! } : {}),
       }));
       quiz.totalMarks = quiz.questions.reduce((sum, question) => sum + question.marks, 0);
     }
@@ -607,6 +608,16 @@ export class QuizzesService {
               teacherQuestionScope,
               linkedRound?.questionTopics ?? [],
             );
+      const explicitMarks = new Map(
+        questionConfigs.filter((item) => item.marks !== undefined)
+          .map((item) => [String(item.questionId), item.marks as number]),
+      );
+      quiz.questions = quiz.questions.map((question) => {
+        const explicitMark = explicitMarks.get(String(question.questionId));
+        return explicitMark !== undefined
+          ? { ...question, marks: explicitMark, usesDefaultMarks: false }
+          : { ...question, marks: quiz.correctPoints ?? 10, usesDefaultMarks: true };
+      });
       quiz.totalMarks = quiz.questions.reduce((sum, q) => sum + q.marks, 0);
     }
 
