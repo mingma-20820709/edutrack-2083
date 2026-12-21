@@ -244,6 +244,17 @@ export class QuizzesController {
     return this.quizzes.join(id, dto, userId, role);
   }
 
+  @Post('quizzes/:id/buzz')
+  @Roles(UserRole.STUDENT)
+  buzz(
+    @Param('id') id: string,
+    @Body('attemptId') attemptId: string,
+    @CurrentUser('userId') userId: string,
+    @CurrentUser('role') role: UserRole,
+  ) {
+    return this.quizzes.buzz(id, attemptId, userId, role);
+  }
+
   @Post('quizzes/:id/submit-answer')
   @Roles(...quizStaffRoles, UserRole.STUDENT)
   submitAnswer(
