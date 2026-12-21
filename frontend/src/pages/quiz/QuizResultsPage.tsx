@@ -122,6 +122,42 @@ export function QuizResultsPage() {
     URL.revokeObjectURL(url);
   };
 
+  const printAllCertificates = () => {
+    if (!results || results.leaderboard.length === 0) return;
+    const popup = window.open('', '_blank');
+    if (!popup) {
+      notifications.show({ title: 'Popup blocked', message: 'Allow popups to print the certificate set.', color: 'yellow' });
+      return;
+    }
+    const escapeHtml = (value: unknown) => String(value ?? '').replace(/[&<>"']/g, (character) => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+    })[character] || character);
+    const certificates = results.leaderboard.map((entry) => `
+      <section class="certificate">
+        <div class="mark">EduTrack 2083 · Quiz & Event Management</div>
+        <h1>Certificate of Achievement</h1>
+        <p>This certificate is proudly presented to</p>
+        <h2>${escapeHtml(entry.participantName)}</h2>
+        <p>for securing <strong>Rank #${escapeHtml(entry.rank ?? '—')}</strong> with a score of
+          <strong>${escapeHtml(entry.totalScore)} / ${escapeHtml(entry.maxScore)}</strong> in</p>
+        <h3>${escapeHtml(results.quiz.title)}</h3>
+        <p class="date">United English Boarding School · Manahari-8, Simpani</p>
+      </section>`).join('');
+    popup.document.write(`<!doctype html><html><head><title>${escapeHtml(results.quiz.title)} - Certificates</title>
+      <style>
+        @page { size: A4 landscape; margin: 18mm; }
+        body { font-family: Georgia, serif; color: #172554; margin: 0; }
+        .certificate { min-height: 170mm; box-sizing: border-box; border: 8px double #b08a35; padding: 24mm 18mm; text-align: center; page-break-after: always; display: flex; flex-direction: column; justify-content: center; }
+        .certificate:last-child { page-break-after: auto; }
+        .mark { font: 700 12px Arial, sans-serif; letter-spacing: 2px; text-transform: uppercase; color: #64748b; }
+        h1 { font-size: 34px; margin: 24px 0; } h2 { font-size: 42px; color: #243b80; margin: 12px 0 20px; }
+        h3 { font-size: 24px; margin: 14px 0; } p { font-size: 18px; } .date { font: 13px Arial, sans-serif; margin-top: 36px; color: #64748b; }
+      </style></head><body>${certificates}</body></html>`);
+    popup.document.close();
+    popup.focus();
+    popup.print();
+  };
+
   useEffect(() => {
     const t = window.setTimeout(() => void load(), 0);
     return () => window.clearTimeout(t);
@@ -149,6 +185,9 @@ export function QuizResultsPage() {
           <Group gap="xs">
             <Button variant="light" onClick={exportResultsCsv} disabled={results.leaderboard.length === 0}>
               Export CSV
+            </Button>
+            <Button variant="light" leftSection={<IconPrinter size={15} />} onClick={printAllCertificates} disabled={results.leaderboard.length === 0}>
+              Print certificate set
             </Button>
             <Badge size="lg" color={results.quiz.status === 'completed' ? 'teal' : 'indigo'}>
               {results.quiz.status.toUpperCase()}
