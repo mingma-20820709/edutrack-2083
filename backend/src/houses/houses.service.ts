@@ -98,7 +98,36 @@ export class HousesService {
     const max = dto.maxMembers ?? house.maxMembers ?? 100;
     if (min > max) throw new BadRequestException('Minimum members cannot exceed maximum members');
 
+    const activeMemberCount = await this.studentModel.countDocuments({
+      houseId: house._id,
+      status: StudentStatus.ACTIVE,
+    } as never);
+    if (max < activeMemberCount) {
+      throw new BadRequestException(`The house currently has ${activeMemberCount} active students. Increase the maximum or reassign students before reducing its capacity.`);
+    }
+
     const { captainId, viceCaptainId, ...rest } = dto;
+    const nextCaptainId = captainId !== undefined
+      ? captainId
+      : house.captainId?.toString();
+    const nextViceCaptainId = viceCaptainId !== undefined
+      ? viceCaptainId
+      : house.viceCaptainId?.toString();
+    if (nextCaptainId && nextViceCaptainId && nextCaptainId === nextViceCaptainId) {
+      throw new BadRequestException('The same student cannot be both captain and vice-captain');
+    }
+    const leadershipIds = [...new Set([nextCaptainId, nextViceCaptainId].filter((value): value is string => Boolean(value)))];
+    if (leadershipIds.length) {
+      const eligibleLeaders = await this.studentModel.find({
+        _id: { $in: leadershipIds },
+        houseId: house._id,
+        status: StudentStatus.ACTIVE,
+      } as never).select('_id').lean();
+      if (eligibleLeaders.length !== leadershipIds.length) {
+        throw new BadRequestException('House captain and vice-captain must be active students currently assigned to this house');
+      }
+    }
+
     Object.assign(house, rest);
     if (captainId !== undefined) {
       house.captainId = captainId ? new Types.ObjectId(captainId) : undefined;
@@ -151,6 +180,20 @@ export class HousesService {
     }
     await this.studentModel.updateMany({ houseId: house._id, _id: { $nin: uniqueIds } }, { $unset: { houseId: 1 } });
     await this.studentModel.updateMany({ _id: { $in: uniqueIds } }, { $set: { houseId: house._id } });
+
+    // Permanent house leadership must always reference a current active member.
+    const retainedLeaderIds = [house.captainId, house.viceCaptainId]
+      .filter((leaderId): leaderId is Types.ObjectId => Boolean(leaderId))
+      .filter((leaderId) => uniqueIds.includes(leaderId.toString()));
+    if (retainedLeaderIds.length !== Number(Boolean(house.captainId)) + Number(Boolean(house.viceCaptainId))) {
+      await this.houseModel.updateOne(
+        { _id: house._id },
+        {
+          ...(house.captainId && !uniqueIds.includes(house.captainId.toString()) ? { $unset: { captainId: 1 } } : {}),
+          ...(house.viceCaptainId && !uniqueIds.includes(house.viceCaptainId.toString()) ? { $unset: { viceCaptainId: 1 } } : {}),
+        },
+      );
+    }
     return this.findMembers(houseId, userId, role);
   }
 
