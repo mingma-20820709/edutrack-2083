@@ -915,6 +915,7 @@ export class QuizzesService {
       throw new BadRequestException('Add at least one student, house, or group before starting the quiz');
     }
     if (configuredRounds.length) {
+      quiz.totalMarks = await this.calculateProgrammeMaxMarks(quiz, configuredRounds);
       await this.activateRoundQuestionSet(quiz, configuredRounds[0]);
     }
     const now = new Date();
@@ -1959,6 +1960,21 @@ export class QuizzesService {
   // Private Helpers
   // ---------------------------------------------------------------------------
 
+  private async calculateProgrammeMaxMarks(quiz: Quiz, rounds: QuizRound[]) {
+    let total = 0;
+    for (const round of rounds) {
+      let availableCount = quiz.questions.length;
+      if (round.questionQuizId) {
+        const source = await this.quizModel.findById(round.questionQuizId).select('questions').lean();
+        if (!source) throw new NotFoundException(`Question set for round "${round.name}" was not found`);
+        availableCount = source.questions?.length ?? 0;
+      }
+      const count = round.questionCount > 0 ? Math.min(round.questionCount, availableCount) : availableCount;
+      total += count * (round.correctPoints ?? quiz.correctPoints ?? 10);
+    }
+    return total || quiz.totalMarks;
+  }
+
   /**
    * Activates the question bank and scoring rules configured for one round.
    * Questions are copied into the programme snapshot so live delivery, answer
@@ -1991,7 +2007,8 @@ export class QuizzesService {
     quiz.rotationType = round.rotationType;
     quiz.negativeMarkingEnabled = round.negativeMarkingEnabled;
     quiz.timeBonusPoints = round.timeBonusPoints ?? 0;
-    quiz.totalMarks = quiz.questions.reduce((sum, question) => sum + (question.marks ?? round.correctPoints), 0);
+    // Keep programme-level totalMarks stable across rounds; the active round
+    // only changes the question snapshot and per-question scoring rules.
     round.status = 'live';
     await this.quizRoundModel.updateOne({ _id: round._id }, { $set: { status: 'live' } });
   }
