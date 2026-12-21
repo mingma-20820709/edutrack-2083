@@ -206,6 +206,18 @@ export class QuizLiveState {
 
   @Prop({ type: Number, enum: [-1, 1], default: 1 })
   rotationDirection: -1 | 1;
+
+  @Prop({ type: Types.ObjectId, ref: 'QuizRound' })
+  activeRoundId?: Types.ObjectId;
+
+  @Prop({ min: 0, default: 0 })
+  activeRoundIndex: number;
+
+  @Prop({ type: Types.ObjectId, ref: 'QuizAttempt' })
+  buzzedAttemptId?: Types.ObjectId;
+
+  @Prop()
+  buzzedAt?: Date;
 }
 export const QuizLiveStateSchema = SchemaFactory.createForClass(QuizLiveState);
 skipSchoolTenant(QuizLiveStateSchema);
