@@ -1061,6 +1061,7 @@ export class QuizzesService {
             maxScore: a.maxScore,
             correctCount: a.correctCount,
             wrongCount: a.wrongCount,
+            passedCount: (a.answers ?? []).filter((answer) => answer.passed).length,
             answeredCount: a.answers.length,
             percentage: a.percentage,
             status: a.status,
