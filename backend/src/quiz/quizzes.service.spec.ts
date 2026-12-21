@@ -155,7 +155,7 @@ describe('QuizService & QuizzesService', () => {
     };
     quizModel.findById.mockResolvedValue(quiz);
     quizRoundModel.findById.mockResolvedValue(currentRound);
-    quizRoundModel.findOne.mockResolvedValue(nextRound);
+    quizRoundModel.findOne.mockReturnValue({ sort: vi.fn().mockResolvedValue(nextRound) });
     attemptModel.find.mockReturnValue({
       sort: vi.fn().mockReturnValue({
         select: vi.fn().mockReturnValue({
