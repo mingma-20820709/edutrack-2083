@@ -1986,7 +1986,7 @@ export class QuizzesService {
    * Questions are copied into the programme snapshot so live delivery, answer
    * evaluation and result analytics all use the same immutable question set.
    */
-  private async activateRoundQuestionSet(quiz: Quiz, round: QuizRound) {
+  private async activateRoundQuestionSet(quiz: Quiz, round: QuizRound & { _id: Types.ObjectId }) {
     if (round.questionQuizId) {
       const source = await this.quizModel.findById(round.questionQuizId).select('questions').lean();
       if (!source) throw new NotFoundException('The question set linked to this round no longer exists');
