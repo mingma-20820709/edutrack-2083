@@ -102,6 +102,12 @@ export class QuizzesController {
     return this.quizzes.update(id, dto, userId, role, schoolId);
   }
 
+  @Post('migrations/legacy-event-rounds')
+  @Roles(UserRole.ADMIN)
+  migrateLegacyEventRounds() {
+    return this.quizzes.migrateLegacyEventRounds();
+  }
+
   @Get('quizzes/:id/rounds')
   @Roles(...quizStaffRoles)
   findRounds(
