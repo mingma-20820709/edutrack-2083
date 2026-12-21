@@ -939,7 +939,7 @@ export class QuizzesService {
       activeParticipantIndex: 0,
       rotationDirection: 1,
       activeRoundId: configuredRounds[0]?._id,
-      activeRoundIndex: 0,
+      activeRoundIndex: configuredRounds[0]?.order ?? 0,
       buzzedAttemptId: undefined,
       buzzedAt: undefined,
     };
@@ -1046,7 +1046,7 @@ export class QuizzesService {
       await this.activateRoundQuestionSet(quiz, nextRound);
       quiz.liveState.currentQuestionIndex = 0;
       quiz.liveState.activeRoundId = nextRound._id;
-      quiz.liveState.activeRoundIndex = nextRound.order - 1;
+      quiz.liveState.activeRoundIndex = nextRound.order;
       nextIndex = 0;
     } else if (nextIndex >= quiz.questions.length) {
       throw new BadRequestException('Already at the last question. Complete the quiz to finalize scores.');
