@@ -122,8 +122,6 @@ export class CreateQuizDto {
   @IsOptional() @IsEnum(QUIZ_ANSWER_MODES) answerMode?: QuizAnswerMode;
   @IsOptional() @IsInt() @Min(0) @Max(1000) correctPoints?: number;
   @IsOptional() @IsInt() @Min(0) @Max(1000) passPoints?: number;
-  @IsOptional() @IsInt() @Min(0) @Max(1000) correctPoints?: number;
-  @IsOptional() @IsInt() @Min(0) @Max(1000) passPoints?: number;
   @IsOptional() @IsInt() @Min(1) @Max(100) roundQuestionLimit?: number;
   @IsOptional() @IsInt() @Min(5) @Max(3600) roundTimeLimitSeconds?: number;
   @IsOptional() @IsEnum(QUIZ_QUESTION_CATEGORY_MODES) questionCategoryMode?: QuizQuestionCategoryMode;
@@ -188,6 +186,8 @@ export class UpdateQuizDto {
   @IsOptional() @IsEnum(QUIZ_ROUND_FORMATS) roundFormat?: QuizRoundFormat;
   @IsOptional() @IsEnum(QUIZ_QUESTION_FORMATS) questionFormat?: QuizQuestionFormat;
   @IsOptional() @IsEnum(QUIZ_ANSWER_MODES) answerMode?: QuizAnswerMode;
+  @IsOptional() @IsInt() @Min(0) @Max(1000) correctPoints?: number;
+  @IsOptional() @IsInt() @Min(0) @Max(1000) passPoints?: number;
   @IsOptional() @IsInt() @Min(1) @Max(100) roundQuestionLimit?: number;
   @IsOptional() @IsInt() @Min(5) @Max(3600) roundTimeLimitSeconds?: number;
   @IsOptional() @IsEnum(QUIZ_QUESTION_CATEGORY_MODES) questionCategoryMode?: QuizQuestionCategoryMode;
