@@ -2145,6 +2145,7 @@ export class QuizzesService {
     quiz.questionCategories = round.questionCategories ?? [];
     quiz.correctPoints = round.correctPoints;
     quiz.passPoints = round.passPoints;
+    quiz.maxPassesPerQuestion = round.maxPassesPerQuestion ?? 0;
     quiz.allowPass = round.allowPass;
     quiz.allowSteal = round.allowSteal;
     quiz.rotationType = round.rotationType;
