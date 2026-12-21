@@ -130,7 +130,7 @@ export class QuizQuestionItem {
   @Prop({ required: true, type: Types.ObjectId })
   questionId: Types.ObjectId;
 
-  @Prop({ type: Types.ObjectId, ref: 'QuizQuestion' })
+  @Prop({ type: Types.ObjectId })
   sourceQuestionId?: Types.ObjectId;
 
   @Prop({ type: String, enum: QUIZ_QUESTION_SOURCES, default: 'academic_bank' })
