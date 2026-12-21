@@ -35,6 +35,7 @@ export class CreateQuizRoundDto {
   @IsOptional() @IsBoolean() allowSteal?: boolean;
   @IsOptional() @IsInt() @Min(1) @Max(20) maxAttempts?: number;
   @IsOptional() @IsInt() @Min(0) @Max(200) questionCount?: number;
+  @IsOptional() @IsInt() @Min(0) @Max(10000) qualificationMarks?: number;
   @IsOptional() @IsDateString() scheduledAt?: string;
   @IsOptional() @IsMongoId() questionQuizId?: string;
 }
