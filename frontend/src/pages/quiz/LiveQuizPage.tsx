@@ -54,6 +54,9 @@ type LiveTeamRoster = {
 type LiveState = {
   quizId: string;
   title: string;
+  activeRoundName?: string | null;
+  activeRoundOrder?: number;
+  activeRoundQualificationMarks?: number;
   programmeType: string;
   participationMode: string;
   rotationType?: 'unidirectional' | 'bidirectional';
@@ -471,7 +474,7 @@ export function LiveQuizPage() {
             <Card withBorder radius="md" padding="lg">
               <Group justify="space-between" mb="sm">
                 <Badge variant="light">
-                  Q{activeQuestionNumber} · {displayedQuestion.marks} marks
+                  {state.activeRoundName ? `Round ${state.activeRoundOrder ?? ''}: ${state.activeRoundName} · ` : ''}Q{activeQuestionNumber} · {displayedQuestion.marks} marks
                   {state.negativeMarkingEnabled && displayedQuestion.negativeMarks > 0
                     ? ` (-${displayedQuestion.negativeMarks})`
                     : ''}
