@@ -1601,7 +1601,7 @@ export class QuizzesService {
     const evaluated = dto.passed
       ? { isCorrect: undefined, marksAwarded: 0 }
       : this.evaluateAnswer(question, dto.answer ?? '', dto.selectedOptions ?? [], quiz.negativeMarkingEnabled);
-    const baseCorrectMarks = wasPassed
+    const baseCorrectMarks = wasPassed && !quiz.allowSteal
       ? quiz.passPoints ?? 5
       : question.marks ?? quiz.correctPoints ?? 10;
     const withinTimeLimit = dto.timeTakenSeconds !== undefined
@@ -1923,6 +1923,7 @@ export class QuizzesService {
     quiz.correctPoints = round.correctPoints;
     quiz.passPoints = round.passPoints;
     quiz.allowPass = round.allowPass;
+    quiz.allowSteal = round.allowSteal;
     quiz.rotationType = round.rotationType;
     quiz.negativeMarkingEnabled = round.negativeMarkingEnabled;
     quiz.timeBonusPoints = round.timeBonusPoints ?? 0;
