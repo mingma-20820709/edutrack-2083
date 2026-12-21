@@ -103,12 +103,13 @@ export class QuizzesController {
   }
 
   @Get('quizzes/:id/rounds')
-  @Roles(...allQuizRoles)
+  @Roles(...quizStaffRoles)
   findRounds(
     @Param('id') id: string,
+    @CurrentUser('userId') userId: string,
     @CurrentUser('role') role: UserRole,
   ) {
-    return this.quizzes.findRounds(id, role);
+    return this.quizzes.findRounds(id, userId, role);
   }
 
   @Post('quizzes/:id/rounds')
