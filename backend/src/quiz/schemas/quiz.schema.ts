@@ -143,7 +143,7 @@ export class QuizQuestionItem {
   marks: number;
 
   @Prop({ type: Boolean, default: true })
-  usesDefaultMarks: boolean;
+  usesDefaultMarks?: boolean;
 
   @Prop({ min: 0, default: 0 })
   negativeMarks: number;
