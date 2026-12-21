@@ -1751,8 +1751,24 @@ export class QuizzesService {
       this.assertCanManageQuiz(quiz as Quiz, userId, role);
     }
 
+    const attemptFilter: Record<string, unknown> = { quizId: quiz._id };
+    if (role === UserRole.STUDENT) {
+      attemptFilter.userId = new Types.ObjectId(userId);
+    } else if (role === UserRole.PARENT) {
+      const childLinks = await this.parentStudentModel.find({
+        parentUserId: new Types.ObjectId(userId),
+        isActive: true,
+        canViewResults: true,
+      }).select('studentId').lean();
+      const childIds = childLinks.map((link) => link.studentId);
+      if (!childIds.length) {
+        attemptFilter._id = { $in: [] };
+      } else {
+        attemptFilter.studentId = { $in: childIds };
+      }
+    }
     const attempts = await this.attemptModel
-      .find({ quizId: quiz._id })
+      .find(attemptFilter)
       .populate('studentId', 'firstName middleName lastName admissionNumber currentClassId houseId')
       .populate('houseId', 'name color')
       .populate('groupId', 'name color')
