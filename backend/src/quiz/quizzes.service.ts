@@ -1613,6 +1613,7 @@ export class QuizzesService {
     const existingIdx = attempt.answers.findIndex((a) => String(a.questionId) === dto.questionId);
     const record = {
       questionId: question.questionId,
+      roundId: quiz.liveState?.activeRoundId,
       answer: dto.answer ?? (dto.selectedOptions?.join(', ') || ''),
       selectedOptions: dto.selectedOptions ?? [],
       isCorrect: evaluated.isCorrect,
