@@ -79,6 +79,9 @@ type Round = {
   timeBonusPoints?: number;
   negativeMarkingEnabled?: boolean;
   allowPass?: boolean;
+  rotationType?: 'unidirectional' | 'bidirectional';
+  passPoints?: number;
+  noPassPoints?: number;
   allowSteal?: boolean;
   maxAttempts?: number;
   questionCount?: number;
@@ -170,6 +173,9 @@ type RoundForm = {
   timeBonusPoints: number;
   negativeMarkingEnabled: boolean;
   allowPass: boolean;
+  rotationType: 'unidirectional' | 'bidirectional';
+  passPoints: number;
+  noPassPoints: number;
   allowSteal: boolean;
   maxAttempts: number;
   questionCount: number;
@@ -189,6 +195,9 @@ const blankRound: RoundForm = {
   timeBonusPoints: 0,
   negativeMarkingEnabled: false,
   allowPass: false,
+  rotationType: 'unidirectional',
+  passPoints: 5,
+  noPassPoints: 0,
   allowSteal: false,
   maxAttempts: 1,
   questionCount: 10,
@@ -1631,6 +1640,24 @@ export function EventsPage() {
             </Grid.Col>
             <Grid.Col span={4}>
               <Switch label="Allow passing" checked={roundForm.allowPass} onChange={(e) => setRoundForm({ ...roundForm, allowPass: e.currentTarget.checked })}/>
+            </Grid.Col>
+            <Grid.Col span={4}>
+              <Select
+                label="Question direction"
+                description="Choose whether a passed or unanswered question can move between opponents."
+                data={[
+                  { value: 'unidirectional', label: 'Unidirectional — one-way only' },
+                  { value: 'bidirectional', label: 'Bidirectional — can move both ways' },
+                ]}
+                value={roundForm.rotationType}
+                onChange={(value) => value && setRoundForm({ ...roundForm, rotationType: value as RoundForm['rotationType'] })}
+              />
+            </Grid.Col>
+            <Grid.Col span={4}>
+              <NumberInput label="Pass points" min={0} max={1000} value={roundForm.passPoints} onChange={(v) => setRoundForm({ ...roundForm, passPoints: Number(v) || 0 })}/>
+            </Grid.Col>
+            <Grid.Col span={4}>
+              <NumberInput label="No-pass points" min={0} max={1000} value={roundForm.noPassPoints} onChange={(v) => setRoundForm({ ...roundForm, noPassPoints: Number(v) || 0 })}/>
             </Grid.Col>
             <Grid.Col span={4}>
               <Switch label="Allow stealing" checked={roundForm.allowSteal} onChange={(e) => setRoundForm({ ...roundForm, allowSteal: e.currentTarget.checked })}/>
