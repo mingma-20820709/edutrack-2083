@@ -62,5 +62,6 @@ export class SchoolEvent {
 }
 
 export const SchoolEventSchema = SchemaFactory.createForClass(SchoolEvent);
-SchoolEventSchema.index({ activityType: 1, status: 1, startsAt: 1 });
+SchoolEventSchema.index({ schoolId: 1, activityType: 1, status: 1, startsAt: 1 });
+SchoolEventSchema.index({ schoolId: 1, academicYearId: 1, startsAt: 1 });
 SchoolEventSchema.index({ moduleKey: 1, moduleRecordId: 1 });
