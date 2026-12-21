@@ -171,7 +171,7 @@ export class QuizzesService {
       && String(programme.eventId) !== String(questionQuiz.eventId)) {
       throw new BadRequestException('The round quiz belongs to a different competition event');
     }
-    const sourceQuestions = questionQuiz?.questions ?? programme.questions;
+    const sourceQuestions = questionQuiz?.questions ?? programme.questions ?? [];
     const requestedQuestionIds = [...new Set(dto.questionIds ?? [])];
     if (requestedQuestionIds.length && requestedQuestionIds.some(
       (questionId) => !sourceQuestions.some((question) => String(question.questionId) === questionId),
@@ -252,7 +252,7 @@ export class QuizzesService {
       throw new BadRequestException('The round quiz belongs to a different competition event');
     }
     if (dto.questionIds?.length) {
-      const sourceQuestions = linkedQuestionQuiz?.questions ?? programme.questions;
+      const sourceQuestions = linkedQuestionQuiz?.questions ?? programme.questions ?? [];
       const requestedIds = [...new Set(dto.questionIds)];
       if (requestedIds.some((questionId) => !sourceQuestions.some(
         (question) => String(question.questionId) === questionId,
