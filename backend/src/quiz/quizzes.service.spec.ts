@@ -38,7 +38,7 @@ describe('QuizService & QuizzesService', () => {
     countDocuments: vi.fn(),
     updateOne: vi.fn(),
   };
-  const quizRoundModel = { create: vi.fn(), find: vi.fn(), findOne: vi.fn(), countDocuments: vi.fn(), updateOne: vi.fn().mockResolvedValue({ modifiedCount: 1 }) };
+  const quizRoundModel = { create: vi.fn(), find: vi.fn(), findById: vi.fn(), findOne: vi.fn(), countDocuments: vi.fn(), updateOne: vi.fn().mockResolvedValue({ modifiedCount: 1 }) };
   const attemptModel = {
     create: vi.fn(),
     findOne: vi.fn(),
@@ -100,6 +100,79 @@ describe('QuizService & QuizzesService', () => {
     expect(attempts[1].rank).toBe(2);
     expect(attempts[2].rank).toBe(3);
     attempts.forEach((attempt) => expect(attempt.save).toHaveBeenCalledOnce());
+  });
+
+  it('advances to the next round using its actual order without replaying it', async () => {
+    const quizId = new Types.ObjectId();
+    const firstRoundId = new Types.ObjectId();
+    const secondRoundId = new Types.ObjectId();
+    const questionId = new Types.ObjectId();
+    const participantIds = [new Types.ObjectId(), new Types.ObjectId()];
+    const currentRound = { _id: firstRoundId, status: 'live' };
+    const nextRound = {
+      _id: secondRoundId,
+      name: 'Final',
+      order: 3,
+      status: 'scheduled',
+      questionCount: 0,
+      correctPoints: 10,
+      wrongPenalty: 0,
+      timeLimitSeconds: 25,
+      timeBonusPoints: 0,
+      negativeMarkingEnabled: false,
+      allowPass: false,
+      allowSteal: false,
+      passPoints: 5,
+      rotationType: 'unidirectional',
+    };
+    const quiz = {
+      _id: quizId,
+      status: 'live',
+      programmeType: 'competition_event',
+      createdBy: new Types.ObjectId(userId),
+      organizerIds: [],
+      questions: [{
+        questionId,
+        order: 1,
+        marks: 10,
+        negativeMarks: 0,
+        timeLimitSeconds: 25,
+        text: 'Final question?',
+        type: 'short_answer',
+        correctAnswer: 'Yes',
+      }],
+      totalMarks: 30,
+      perQuestionSeconds: 30,
+      rotationType: 'unidirectional',
+      liveState: {
+        currentQuestionIndex: 0,
+        activeParticipantIndex: 0,
+        rotationDirection: 1 as const,
+        activeRoundId: firstRoundId,
+        activeRoundIndex: 1,
+      },
+      save: vi.fn().mockImplementation(function (this: unknown) { return Promise.resolve(this); }),
+    };
+    quizModel.findById.mockResolvedValue(quiz);
+    quizRoundModel.findById.mockResolvedValue(currentRound);
+    quizRoundModel.findOne.mockResolvedValue(nextRound);
+    attemptModel.find.mockReturnValue({
+      sort: vi.fn().mockReturnValue({
+        select: vi.fn().mockReturnValue({
+          lean: vi.fn().mockResolvedValue(participantIds.map((_id) => ({ _id }))),
+        }),
+      }),
+    });
+
+    await quizzesService.nextQuestion(quizId.toString(), userId, UserRole.ADMIN);
+
+    expect(quiz.liveState.activeRoundId).toBe(secondRoundId);
+    expect(quiz.liveState.activeRoundIndex).toBe(3);
+    expect(quiz.liveState.currentQuestionIndex).toBe(0);
+    expect(quizRoundModel.findOne).toHaveBeenCalledWith(expect.objectContaining({
+      order: { $gt: 1 },
+      status: { $nin: ['cancelled', 'completed'] },
+    }));
   });
 
   it('rejects skipping a draft round directly to completed', async () => {
