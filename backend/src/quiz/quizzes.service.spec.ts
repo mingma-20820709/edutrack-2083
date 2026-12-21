@@ -114,6 +114,7 @@ describe('QuizService & QuizzesService', () => {
       }),
     });
     quizRoundModel.create.mockResolvedValue({ _id: new Types.ObjectId() });
+    quizRoundModel.countDocuments.mockResolvedValue(0);
 
     const result = await quizzesService.migrateLegacyEventRounds();
 
@@ -121,6 +122,7 @@ describe('QuizService & QuizzesService', () => {
     expect(quizRoundModel.create).toHaveBeenCalledWith(expect.objectContaining({
       programmeQuizId: roundQuizId,
       legacyEventId: eventId,
+      legacyOrder: 1,
       questionQuizId: roundQuizId,
       name: 'Rapid Fire',
       order: 1,
