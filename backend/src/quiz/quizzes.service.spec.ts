@@ -52,7 +52,7 @@ describe('QuizService & QuizzesService', () => {
   const classModel = { findById: vi.fn() };
   const houseModel = { find: vi.fn(), findById: vi.fn() };
   const groupModel = { find: vi.fn(), findById: vi.fn() };
-  const eventModel = { findById: vi.fn() };
+  const eventModel = { findById: vi.fn(), find: vi.fn() };
   const academicManagement = { findMyTimetables: vi.fn(), findTeacherQuestionScope: vi.fn() };
 
   let quizService: QuizService;
@@ -80,6 +80,53 @@ describe('QuizService & QuizzesService', () => {
       eventModel as unknown as Model<QuizEvent>,
       academicManagement as unknown as AcademicManagementService,
     );
+  });
+
+  it('copies legacy event rounds idempotently without deleting the original event data', async () => {
+    const eventId = new Types.ObjectId();
+    const roundQuizId = new Types.ObjectId();
+    const legacyRound = {
+      name: 'Rapid Fire',
+      status: 'scheduled',
+      format: 'rapid_fire',
+      questionFormat: 'mixed',
+      answerMode: 'direct',
+      correctPoints: 10,
+      passPoints: 5,
+      allowPass: true,
+      quizId: roundQuizId,
+    };
+    eventModel.find.mockReturnValue({
+      lean: vi.fn().mockResolvedValue([{ _id: eventId, rounds: [legacyRound] }]),
+    });
+    const programmeQuiz = {
+      _id: roundQuizId,
+      eventId,
+    };
+    quizModel.findById.mockReturnValue({
+      select: vi.fn().mockReturnValue({
+        lean: vi.fn().mockResolvedValue(programmeQuiz),
+      }),
+    });
+    quizRoundModel.findOne.mockReturnValue({
+      select: vi.fn().mockReturnValue({
+        lean: vi.fn().mockResolvedValue(null),
+      }),
+    });
+    quizRoundModel.create.mockResolvedValue({ _id: new Types.ObjectId() });
+
+    const result = await quizzesService.migrateLegacyEventRounds();
+
+    expect(result).toMatchObject({ scannedEvents: 1, migrated: 1, alreadyPresent: 0, skipped: 0 });
+    expect(quizRoundModel.create).toHaveBeenCalledWith(expect.objectContaining({
+      programmeQuizId: roundQuizId,
+      legacyEventId: eventId,
+      questionQuizId: roundQuizId,
+      name: 'Rapid Fire',
+      order: 1,
+      correctPoints: 10,
+      passPoints: 5,
+    }));
   });
 
   it('stores a revision and resets approval when an approved question content changes', async () => {
