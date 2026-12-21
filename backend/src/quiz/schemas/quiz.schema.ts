@@ -354,6 +354,9 @@ export class Quiz {
   totalMarks: number;
 
   @Prop({ min: 0, default: 0 })
+  totalQuestionCount: number;
+
+  @Prop({ min: 0, default: 0 })
   passingMarks: number;
 
   @Prop({ default: false })
