@@ -1121,6 +1121,12 @@ export class QuizzesService {
     quiz.status = 'completed';
     quiz.endedAt = new Date();
     quiz.liveState.revealedAnswer = true;
+    if (quiz.liveState?.activeRoundId) {
+      await this.quizRoundModel.updateOne(
+        { _id: quiz.liveState.activeRoundId },
+        { $set: { status: 'completed' } },
+      );
+    }
     await quiz.save();
 
     // Mark in-progress attempts as submitted & recompute ranks
