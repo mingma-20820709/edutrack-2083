@@ -1984,11 +1984,28 @@ export class QuizzesService {
     const event = await this.eventModel.findById(quiz.eventId);
     if (!event) return;
     const attempts = await this.attemptModel.find({ quizId: quiz._id }).lean();
+    const isWrittenSelectionQuiz = String(event.selectionQuizId || '') === String(quiz._id);
+
     for (const attempt of attempts) {
-      const match = event.participants.find((p) =>
-        (attempt.studentId && String(p.studentId || '') === String(attempt.studentId)) ||
-        (attempt.houseId && String(p.houseId || '') === String(attempt.houseId)) ||
-        p.name.toLowerCase() === attempt.participantName.toLowerCase(),
+      if (isWrittenSelectionQuiz) {
+        // Written qualification marks must populate the selection fields used
+        // by ranking/qualification, never the final-round score field.
+        // Match only by the registered student ID; name matching can assign
+        // one learner's marks to another learner with the same name.
+        if (!attempt.studentId) continue;
+        const match = event.participants.find(
+          (participant) => String(participant.studentId || '') === String(attempt.studentId),
+        );
+        if (!match) continue;
+        match.selectionScore = Math.max(0, Math.round(attempt.totalScore));
+        match.selectionScoreRecorded = true;
+        continue;
+      }
+
+      const match = event.participants.find((participant) =>
+        (attempt.studentId && String(participant.studentId || '') === String(attempt.studentId)) ||
+        (attempt.houseId && String(participant.houseId || '') === String(attempt.houseId)) ||
+        participant.name.toLowerCase() === attempt.participantName.toLowerCase(),
       );
       if (match) {
         match.score = Math.max(0, Math.round(attempt.totalScore));
