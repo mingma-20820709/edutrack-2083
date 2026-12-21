@@ -575,7 +575,12 @@ export function EventsPage() {
           sortOrder: 'asc',
         },
       });
-      setStudents(data.data);
+      const alreadyActive = new Set(
+        (participantEvent?.participants || [])
+          .filter((participant) => participant.status !== 'withdrawn' && participant.studentId)
+          .map((participant) => participant.studentId),
+      );
+      setStudents(data.data.filter((student) => !alreadyActive.has(student._id)));
     } catch (error) {
       notifications.show({ title: 'Could not load student roster', message: errorMessage(error), color: 'red' });
     } finally {
@@ -1730,8 +1735,28 @@ export function EventsPage() {
         </Stack>
       </Modal>
 
-      <Modal opened={participantEvent !== null} onClose={() => setParticipantEvent(null)} title={<Title order={3}>Add participant</Title>} centered>
+      <Modal opened={participantEvent !== null} onClose={() => setParticipantEvent(null)} title={<Title order={3}>Recommend participants</Title>} centered size="lg">
         <Stack>
+          {participantEvent && (
+            <Paper withBorder p="sm" radius="md">
+              <Group justify="space-between" wrap="wrap">
+                <Text fw={600}>{participantEvent.name}</Text>
+                <Group gap="xs">
+                  <Badge color="gray">{participantEvent.participants.filter((p) => p.status === 'registered').length} recommended</Badge>
+                  <Badge color="green">{participantEvent.participants.filter((p) => p.status === 'selected').length} selected</Badge>
+                  <Badge color="red">{participantEvent.participants.filter((p) => p.status === 'withdrawn').length} withdrawn</Badge>
+                </Group>
+              </Group>
+              {participantEvent.scope === 'period' && participantEvent.timetableSlot && (
+                <Text size="sm" c="dimmed" mt="xs">
+                  Timetable assignment: {participantEvent.timetableSlot.dayOfWeek} · Period {participantEvent.timetableSlot.periodNumber} · {participantEvent.timetableSlot.subjectName} · {participantEvent.timetableSlot.className} {participantEvent.timetableSlot.section}
+                </Text>
+              )}
+              {participantEvent.scope === 'period' && !participantEvent.timetableSlot && (
+                <Text size="sm" c="red" mt="xs">This period event has no timetable assignment. A teacher recommendation cannot be verified until the event is configured with its correct period.</Text>
+              )}
+            </Paper>
+          )}
           {participantEvent?.participationMode !== 'house' && participantEvent?.type !== 'house' &&
             participantEvent?.participationMode !== 'group' && participantEvent?.type !== 'group' &&
             !['teacher', 'house_coordinator'].includes(user?.role || '') && (
@@ -1813,7 +1838,7 @@ export function EventsPage() {
               {(recommendationSource === 'class' ? Boolean(selectedClassId) : Boolean(recommendationHouseId)) && (
                 <Select
                   label="Choose student to recommend"
-                  placeholder="Search active students"
+                  placeholder="Search eligible active students"
                   searchable
                   searchValue={studentSearch}
                   onSearchChange={(value) => {
@@ -1829,7 +1854,7 @@ export function EventsPage() {
                   })}
                   value={studentId}
                   onChange={(value) => value && setStudentId(value)}
-                  nothingFoundMessage={loadingStudents ? 'Loading…' : 'No students found'}
+                  nothingFoundMessage={loadingStudents ? 'Loading…' : 'No eligible students found. Students already recommended are hidden.'}
                 />
               )}
             </>
@@ -1854,11 +1879,11 @@ export function EventsPage() {
           )}
 
           <Text size="sm" c="dimmed">
-            Participants start as applicants. Mark selected students or teams in the standings after your selection test.
+            New recommendations enter the registered/applicant list. Students already active in this event are hidden; withdrawn students can be recommended again. Use the event roster to select finalists and assign group or house leadership.
           </Text>
           <Group justify="flex-end">
             <Button variant="default" onClick={() => setParticipantEvent(null)}>Cancel</Button>
-            <Button loading={savingParticipant} onClick={() => void saveParticipant()}>Add participant</Button>
+            <Button loading={savingParticipant} onClick={() => void saveParticipant()}>{participantType === 'student' ? 'Recommend student' : 'Add participant'}</Button>
           </Group>
         </Stack>
       </Modal>
