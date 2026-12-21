@@ -63,13 +63,13 @@ const navItems = [
   { group: 'My learning', label: 'My timetable', icon: IconCalendar, path: '/my-timetable', roles: [...teachingRoles, 'student', 'parent'] },
   { group: 'School operations', label: 'Attendance', icon: IconClipboardCheck, path: '/attendance', roles: ['admin', 'level_coordinator', ...academicRoles, ...teachingRoles] },
   { group: 'School operations', label: 'Monthly attendance', icon: IconChartLine, path: '/attendance/monthly', roles: ['admin', 'level_coordinator', ...academicRoles, ...teachingRoles] },
-  { group: 'Quiz & Events', label: 'Quiz & Event Hub', icon: IconLayoutDashboard, path: '/quiz', roles: allQuizRoles },
-  { group: 'Quiz & Events', label: 'Question bank', icon: IconBook, path: '/quiz/questions', roles: [...academicRoles, 'teacher', 'eca_coordinator', 'quiz_club_coach', 'quiz_coordinator', 'quiz_organizer'] },
-  { group: 'Quiz & Events', label: 'Independent GK bank', icon: IconBook, path: '/gk-bank', roles: [...academicRoles, 'teacher', 'eca_coordinator', 'quiz_club_coach', 'quiz_coordinator', 'quiz_organizer'] },
-  { group: 'Quiz & Events', label: 'Quizzes', icon: IconPlayerPlay, path: '/quiz/manage', roles: allQuizRoles },
-  { group: 'Quiz & Events', label: 'Houses & groups', icon: IconShieldCheck, path: '/houses-groups', roles: quizStaffRoles },
-  { group: 'Quiz & Events', label: 'Quiz events', icon: IconCalendarEvent, path: '/events', roles: allQuizRoles },
-  { group: 'Quiz & Events', label: 'Results & reports', icon: IconTrophy, path: '/quiz/results', roles: allQuizRoles },
+  { group: 'Events', label: 'Events', icon: IconCalendarEvent, path: '/events', roles: allQuizRoles },
+  { group: 'Events', label: 'Quiz Management', icon: IconPlayerPlay, path: '/quiz/manage', roles: allQuizRoles },
+  { group: 'Quiz Management', label: 'Question bank', icon: IconBook, path: '/quiz/questions', roles: [...academicRoles, 'teacher', 'eca_coordinator', 'quiz_club_coach', 'quiz_coordinator', 'quiz_organizer'] },
+  { group: 'Quiz Management', label: 'Independent GK bank', icon: IconBook, path: '/gk-bank', roles: [...academicRoles, 'teacher', 'eca_coordinator', 'quiz_club_coach', 'quiz_coordinator', 'quiz_organizer'] },
+  { group: 'Quiz Management', label: 'Quizzes', icon: IconPlayerPlay, path: '/quiz/manage', roles: allQuizRoles },
+  { group: 'Academic Management', label: 'Houses', icon: IconShieldCheck, path: '/houses-groups', roles: quizStaffRoles },
+  { group: 'Quiz Management', label: 'Results & reports', icon: IconTrophy, path: '/quiz/results', roles: allQuizRoles },
   { group: 'Students & families', label: 'My class students', icon: IconUsers, path: '/my-class-students', roles: ['teacher'] },
   { group: 'Students & families', label: 'Students', icon: IconSchool, path: '/students', roles: ['admin', 'teacher', 'principal', 'academic_head'] },
   { group: 'Students & families', label: 'Parents & guardians', icon: IconUsersGroup, path: '/parents', roles: ['admin', 'teacher', 'principal', 'academic_head'] },
@@ -91,6 +91,7 @@ export function AppLayout() {
   const [opened, { toggle, close }] = useDisclosure();
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [openedGroup, setOpenedGroup] = useState<string | null>(null);
+  const [quizMenuOpen, setQuizMenuOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [searchOpen, setSearchOpen] = useState(false);
   const [notificationsOpen, setNotificationsOpen] = useState(false);
@@ -109,18 +110,17 @@ export function AppLayout() {
   const isMobile = useMediaQuery('(max-width: 48em)', false);
   const isNarrowSidebar = sidebarCollapsed && !isMobile;
   const visibleGroups = [...new Set(navItems.map((item) => item.group))]
-    .map((group) => ({
-      label: group,
-      items: navItems.filter((item) => item.group === group && item.roles.includes(user?.role ?? '')),
-    }))
+    .filter((group) => group !== 'Quiz Management')
+    .map((group) => ({ label: group, items: navItems.filter((item) => item.group === group && item.roles.includes(user?.role ?? '')) }))
     .filter((group) => group.items.length > 0);
+  const visibleQuizLinks = navItems.filter((item) => item.group === 'Quiz Management' && item.roles.includes(user?.role ?? ''));
 
-  const activeGroup = visibleGroups.find((group) => group.items.some((item) =>
-    item.path === '/quiz' ? location.pathname === '/quiz' : location.pathname === item.path || location.pathname.startsWith(`${item.path}/`)
-  ))?.label ?? null;
+  const activeGroup = visibleGroups.find((group) => group.items.some((item) => location.pathname === item.path || location.pathname.startsWith(`${item.path}/`)))?.label
+    ?? (visibleQuizLinks.some((item) => location.pathname === item.path || location.pathname.startsWith(`${item.path}/`)) ? 'Events' : null);
   useEffect(() => {
     if (activeGroup) setOpenedGroup(activeGroup);
-  }, [activeGroup]);
+    if (visibleQuizLinks.some((item) => location.pathname === item.path || location.pathname.startsWith(`${item.path}/`))) setQuizMenuOpen(true);
+  }, [activeGroup, location.pathname]);
 
   const searchableItems = navItems
     .filter((item) => item.roles.includes(user?.role ?? ''))
@@ -435,19 +435,27 @@ export function AppLayout() {
                       <Accordion.Panel>
                         <Stack gap={0} className="sidebar-group-links">
                           {group.items.map((item) => {
-                            const active = item.path === '/quiz' ? location.pathname === '/quiz'
-                              : location.pathname === item.path || location.pathname.startsWith(`${item.path}/`);
-                            return (
-                              <UnstyledButton
-                                key={item.path}
-                                className={`sidebar-menu-link${active ? ' is-active' : ''}`}
-                                onClick={() => { navigate(item.path); close(); }}
-                                aria-current={active ? 'page' : undefined}
-                              >
-                                <span className="sidebar-nav-icon"><item.icon size={17} stroke={1.85} /></span>
-                                <Text size="sm" fw={600} truncate>{item.label}</Text>
-                              </UnstyledButton>
-                            );
+                            const active = location.pathname === item.path || location.pathname.startsWith(item.path + '/');
+                            if (item.label === 'Quiz Management') {
+                              const quizActive = visibleQuizLinks.some((link) => location.pathname === link.path || location.pathname.startsWith(link.path + '/'));
+                              return <Box key="quiz-management" className={'sidebar-submenu' + (quizActive ? ' has-active-route' : '')}>
+                                <UnstyledButton className={'sidebar-menu-link sidebar-submenu-trigger' + (quizActive ? ' is-active' : '')} onClick={() => setQuizMenuOpen((value) => !value)} aria-expanded={quizMenuOpen}>
+                                  <span className="sidebar-nav-icon"><IconPlayerPlay size={17} stroke={1.85} /></span>
+                                  <Text size="sm" fw={650} truncate>Quiz Management</Text><IconChevronDown size={15} className={quizMenuOpen ? 'is-rotated' : ''} />
+                                </UnstyledButton>
+                                {quizMenuOpen && <Stack gap={0} className="sidebar-submenu-links">
+                                  {visibleQuizLinks.map((link) => {
+                                    const linkActive = location.pathname === link.path || location.pathname.startsWith(link.path + '/');
+                                    return <UnstyledButton key={link.path} className={'sidebar-menu-link' + (linkActive ? ' is-active' : '')} onClick={() => { navigate(link.path); close(); }} aria-current={linkActive ? 'page' : undefined}>
+                                      <span className="sidebar-nav-icon"><link.icon size={16} stroke={1.85} /></span><Text size="sm" fw={600} truncate>{link.label}</Text>
+                                    </UnstyledButton>;
+                                  })}
+                                </Stack>}
+                              </Box>;
+                            }
+                            return <UnstyledButton key={item.path} className={'sidebar-menu-link' + (active ? ' is-active' : '')} onClick={() => { navigate(item.path); close(); }} aria-current={active ? 'page' : undefined}>
+                              <span className="sidebar-nav-icon"><item.icon size={17} stroke={1.85} /></span><Text size="sm" fw={600} truncate>{item.label}</Text>
+                            </UnstyledButton>;
                           })}
                         </Stack>
                       </Accordion.Panel>
