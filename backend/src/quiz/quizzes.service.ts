@@ -1880,31 +1880,64 @@ export class QuizzesService {
       }
     }
 
-    const questionStats = quiz.questions.map((q) => {
-      const qId = String(q.questionId);
-      let answered = 0;
-      let correct = 0;
-      let passed = 0;
-      for (const a of attempts) {
-        const ans = a.answers.find((item) => String(item.questionId) === qId);
-        if (ans) {
-          answered += 1;
-          if (ans.isCorrect) correct += 1;
-          if (ans.passed) passed += 1;
-        }
+    const questionSnapshots = new Map<string, {
+      questionId: Types.ObjectId;
+      roundId?: Types.ObjectId;
+      order: number;
+      text: string;
+      type: string;
+      marks: number;
+    }>();
+    for (const question of quiz.questions) {
+      questionSnapshots.set(String(question.questionId), {
+        questionId: question.questionId,
+        order: question.order,
+        text: question.text,
+        type: question.type,
+        marks: question.marks,
+      });
+    }
+    for (const attempt of attempts) {
+      for (const answer of attempt.answers ?? []) {
+        if (!answer.questionText || questionSnapshots.has(String(answer.questionId))) continue;
+        questionSnapshots.set(String(answer.questionId), {
+          questionId: answer.questionId,
+          roundId: answer.roundId,
+          order: answer.questionOrder ?? 0,
+          text: answer.questionText,
+          type: answer.questionType ?? 'unknown',
+          marks: answer.questionMarks ?? 0,
+        });
       }
-      return {
-        questionId: q.questionId,
-        order: q.order,
-        text: q.text,
-        type: q.type,
-        marks: q.marks,
-        answeredCount: answered,
-        correctCount: correct,
-        passedCount: passed,
-        accuracyPercent: answered > 0 ? Math.round((correct / answered) * 100) : 0,
-      };
-    });
+    }
+    const questionStats = [...questionSnapshots.values()]
+      .sort((a, b) => String(a.roundId ?? '').localeCompare(String(b.roundId ?? '')) || a.order - b.order)
+      .map((question) => {
+        const qId = String(question.questionId);
+        let answered = 0;
+        let correct = 0;
+        let passed = 0;
+        for (const attempt of attempts) {
+          const answer = (attempt.answers ?? []).find((item) => String(item.questionId) === qId);
+          if (answer) {
+            answered += 1;
+            if (answer.isCorrect) correct += 1;
+            if (answer.passed) passed += 1;
+          }
+        }
+        return {
+          questionId: question.questionId,
+          order: question.order,
+          text: question.text,
+          type: question.type,
+          marks: question.marks,
+          roundId: question.roundId ? String(question.roundId) : null,
+          answeredCount: answered,
+          correctCount: correct,
+          passedCount: passed,
+          accuracyPercent: answered > 0 ? Math.round((correct / answered) * 100) : 0,
+        };
+      });
 
     const isStaff = role !== UserRole.STUDENT && role !== UserRole.PARENT;
 
