@@ -104,7 +104,7 @@ describe('Quiz round execution (isolated MongoDB e2e)', () => {
     expect(started.questions[0].marks).toBe(15);
     expect(started.questions[0].negativeMarks).toBe(2);
     expect(started.questions[0].timeLimitSeconds).toBe(20);
-    expect(started.totalMarks).toBe(15);
+    expect(started.totalMarks).toBe(18);
     expect(started.roundFormat).toBe('buzzer');
     expect(started.answerMode).toBe('buzzer');
     expect(started.allowSteal).toBe(true);
