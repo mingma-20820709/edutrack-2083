@@ -134,7 +134,7 @@ export function DashboardPage() {
       </Card>)}
     </SimpleGrid>
 
-    <Grid gutter="md" mt="md" className="dashboard-main-grid">
+    <Grid gap="md" mt="md" className="dashboard-main-grid">
       <Grid.Col span={{base:12,md:6,lg:6}}>
         <Card className="dashboard-panel dashboard-reference-chart" radius="lg" withBorder h="100%">
           <Group justify="space-between" mb="sm">
