@@ -1,7 +1,7 @@
 import { BadRequestException, ForbiddenException, Injectable, NotFoundException } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { isValidObjectId, Model, Types } from 'mongoose';
-import { QuizEvent } from './schemas/event.schema.js';
+import { QuizEvent } from '../quiz/schemas/quiz-event.schema.js';
 import { ACADEMIC_STAFF_ROLES, UserRole } from '../users/schemas/user.schema.js';
 import { AcademicManagementService } from '../academic-management/academic-management.service.js';
 import { Student } from '../students/schemas/student.schema.js';
