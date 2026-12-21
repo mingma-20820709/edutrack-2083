@@ -702,7 +702,7 @@ async function seedWeekdayTimetable() {
         );
       }
       await classes.updateOne(
-        { _id: schoolClass._id, schoolId, classTeacherId: { $exists: false } },
+        { _id: schoolClass._id, schoolId, $or: [{ classTeacherId: { $exists: false } }, { classTeacherId: null }] },
         { $set: { classTeacherId, updatedAt: now } },
       );
       assignedClassTeachers += 1;
