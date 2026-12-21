@@ -259,7 +259,7 @@ export class QuizzesService {
       ))) {
         throw new BadRequestException('Every selected round question must belong to the chosen question set');
       }
-      configuration.questionIds = requestedIds.map((questionId) => this.objectId(questionId, 'round question'));
+      configuration.questionIds = requestedIds;
     }
     if (questionQuizId === null) round.questionQuizId = undefined;
     else if (linkedQuestionQuiz && questionQuizId) round.questionQuizId = linkedQuestionQuiz._id;
