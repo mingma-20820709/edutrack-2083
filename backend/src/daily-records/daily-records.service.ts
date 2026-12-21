@@ -359,6 +359,56 @@ export class DailyRecordsService {
     });
   }
 
+  async getClassDailyLearningOverview(classId: string, dateKey: string, page: number, limit: number, userId: string, role: UserRole) {
+    const schoolClass = await this.findClassForAccess(classId, userId, role);
+    this.validateDateKey(dateKey);
+    const studentFilter = { currentClassId: schoolClass._id, status: StudentStatus.ACTIVE };
+    const [students, totalStudents] = await Promise.all([
+      this.studentModel.find(studentFilter).select('_id admissionNumber firstName middleName lastName nameNepali rollNumber')
+        .sort({ rollNumber: 1, lastName: 1, firstName: 1 }).skip((page - 1) * limit).limit(limit).lean(),
+      this.studentModel.countDocuments(studentFilter),
+    ]);
+    const records = await Promise.all(students.map((student) =>
+      this.getDailyLearningRecord(student._id.toString(), classId, dateKey, userId, role),
+    ));
+    const count = (predicate: (record: (typeof records)[number]) => boolean) => records.filter(predicate).length;
+    const work = records.flatMap((record) => [...record.classwork, ...record.homework]);
+    const evaluated = work.filter((item) => item.status === 'evaluated' && item.evaluation);
+    const totalMarks = evaluated.reduce((sum, item) => sum + (item.evaluation?.totalMarks ?? 0), 0);
+    const marksAwarded = evaluated.reduce((sum, item) => sum + (item.evaluation?.marksAwarded ?? 0), 0);
+    return {
+      date: dateKey,
+      class: { _id: schoolClass._id, className: schoolClass.className, section: schoolClass.section },
+      pagination: { page, limit, total: totalStudents, pages: Math.ceil(totalStudents / limit) },
+      summary: {
+        students: totalStudents,
+        present: count((record) => record.attendance?.status === AttendanceStatus.PRESENT || record.attendance?.status === AttendanceStatus.LATE),
+        absent: count((record) => record.attendance?.status === AttendanceStatus.ABSENT),
+        withoutAttendanceRecord: count((record) => !record.attendance),
+        classwork: records.reduce((sum, record) => sum + record.classwork.length, 0),
+        homework: records.reduce((sum, record) => sum + record.homework.length, 0),
+        submitted: work.filter((item) => ['evaluated', 'awaiting_evaluation'].includes(item.status)).length,
+        awaitingEvaluation: work.filter((item) => item.status === 'awaiting_evaluation').length,
+        missingHomework: work.filter((item) => item.status === 'missing').length,
+        evaluated: evaluated.length,
+        evaluatedMarks: totalMarks,
+        marksAwarded,
+        evaluatedAccuracy: totalMarks > 0 ? Number((marksAwarded / totalMarks * 100).toFixed(2)) : null,
+        studentsNeedingSupport: records.filter((record) => record.weaknesses.some((weakness) => weakness.status === WeaknessStatus.ACTIVE)).length,
+      },
+      students: records.map((record) => ({
+        student: record.student,
+        attendance: record.attendance,
+        classwork: record.classwork,
+        homework: record.homework,
+        weaknesses: record.weaknesses,
+        learningSkills: record.learningSkills,
+        handwriting: record.handwriting,
+        summary: record.summary,
+      })),
+    };
+  }
+
   async getDailyLearningRecord(studentId: string, classId: string, dateKey: string, userId: string, role: UserRole) {
     const schoolClass = await this.findClassForAccess(classId, userId, role);
     this.validateDateKey(dateKey);
