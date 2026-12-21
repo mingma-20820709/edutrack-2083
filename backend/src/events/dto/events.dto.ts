@@ -188,5 +188,6 @@ export class EventScoreDto {
 export class EventParticipantStatusDto {
   @IsOptional() @IsIn(['registered', 'selected', 'withdrawn']) status?: string;
   @IsOptional() @IsBoolean() isCaptain?: boolean;
+  @IsOptional() @IsBoolean() isViceCaptain?: boolean;
   @IsOptional() @ValidateIf((dto: EventParticipantStatusDto) => dto.groupNumber !== null) @IsInt() @Min(1) groupNumber?: number | null;
 }
