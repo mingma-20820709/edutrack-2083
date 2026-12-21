@@ -1481,11 +1481,13 @@ export class QuizzesService {
       const qId = String(q.questionId);
       let answered = 0;
       let correct = 0;
+      let passed = 0;
       for (const a of attempts) {
         const ans = a.answers.find((item) => String(item.questionId) === qId);
         if (ans) {
           answered += 1;
           if (ans.isCorrect) correct += 1;
+          if (ans.passed) passed += 1;
         }
       }
       return {
@@ -1496,6 +1498,7 @@ export class QuizzesService {
         marks: q.marks,
         answeredCount: answered,
         correctCount: correct,
+        passedCount: passed,
         accuracyPercent: answered > 0 ? Math.round((correct / answered) * 100) : 0,
       };
     });
@@ -1507,6 +1510,7 @@ export class QuizzesService {
       leaderboard: attempts.map((a, idx) => ({
         ...a,
         rank: a.rank ?? idx + 1,
+        passedCount: (a.answers ?? []).filter((answer) => answer.passed).length,
         passed: a.totalScore >= (quiz.passingMarks ?? 0),
         answers: isStaff || quiz.status === 'completed' || String(a.userId || '') === userId ? a.answers : [],
       })),
