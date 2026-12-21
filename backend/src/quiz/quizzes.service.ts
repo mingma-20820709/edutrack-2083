@@ -285,6 +285,8 @@ export class QuizzesService {
       answerMode: linkedRound?.answerMode ?? dto.answerMode ?? 'direct',
       correctPoints: linkedRound?.correctPoints ?? dto.correctPoints ?? 10,
       passPoints: linkedRound?.passPoints ?? dto.passPoints ?? 5,
+      allowPass: linkedRound?.allowPass ?? dto.allowPass ?? true,
+      maxPassesPerQuestion: dto.maxPassesPerQuestion ?? 0,
       roundQuestionLimit: linkedRound?.questionCount ?? dto.roundQuestionLimit ?? (questions.length || 10),
       roundTimeLimitSeconds: linkedRound?.timeLimitSeconds ?? dto.roundTimeLimitSeconds ?? dto.perQuestionSeconds ?? 30,
       questionCategoryMode: inheritedCategoryMode,
@@ -491,7 +493,8 @@ export class QuizzesService {
     }
 
     const { questions: questionConfigs, houseIds, groupIds, candidateStudentIds, organizerIds, eventId, classId, scheduledAt, ...rest } = dto;
-    const scoringChanged = dto.correctPoints !== undefined || dto.passPoints !== undefined;
+    const scoringChanged = dto.correctPoints !== undefined || dto.passPoints !== undefined
+      || dto.allowPass !== undefined || dto.maxPassesPerQuestion !== undefined;
     if (scoringChanged) {
       const existingAttempts = await this.attemptModel.countDocuments({ quizId: quiz._id });
       if (existingAttempts > 0) {
@@ -1245,9 +1248,16 @@ export class QuizzesService {
     if (attempt.status === 'submitted' || attempt.status === 'graded') {
       throw new BadRequestException('This attempt has already been submitted');
     }
+    if (role !== UserRole.STUDENT) {
+      this.assertCanManageQuiz(quiz, userId, role);
+    }
+    const existingAnswerIndex = attempt.answers.findIndex((item) => String(item.questionId) === String(question.questionId));
+    if (existingAnswerIndex >= 0) {
+      throw new BadRequestException('This participant has already answered or passed this question');
+    }
 
     const isTeamCompetition = ['house', 'group', 'team'].includes(quiz.participationMode);
-    if (dto.passed && (role === UserRole.STUDENT || !isTeamCompetition)) {
+    if (dto.passed && (role === UserRole.STUDENT || !isTeamCompetition || quiz.allowPass === false)) {
       throw new ForbiddenException('Only the quiz host can pass a question in a team or house competition');
     }
     if (dto.passed && ((dto.answer ?? '').trim() || (dto.selectedOptions?.length ?? 0) > 0)) {
@@ -1276,6 +1286,12 @@ export class QuizzesService {
           .select('_id answers')
           .lean()
       : [];
+    const totalPassesForQuestion = passHistory.reduce((total, item) => total + item.answers.filter(
+      (answer) => String(answer.questionId) === String(question.questionId) && answer.passed,
+    ).length, 0);
+    if (dto.passed && quiz.maxPassesPerQuestion > 0 && totalPassesForQuestion >= quiz.maxPassesPerQuestion) {
+      throw new BadRequestException('The configured pass limit for this question has been reached');
+    }
     const passSource = passHistory
       .filter((item) => String(item._id) !== String(attempt._id))
       .flatMap((item) => item.answers
