@@ -1966,7 +1966,7 @@ export class QuizzesService {
    */
   private async activateRoundQuestionSet(quiz: Quiz, round: QuizRound) {
     if (round.questionQuizId) {
-      const source = await this.quizModel.findById(round.questionQuizId).select('questions');
+      const source = await this.quizModel.findById(round.questionQuizId).select('questions').lean();
       if (!source) throw new NotFoundException('The question set linked to this round no longer exists');
       const available = source.questions ?? [];
       const selected = round.questionCount > 0 ? available.slice(0, round.questionCount) : available;
