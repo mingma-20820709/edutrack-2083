@@ -72,6 +72,8 @@ describe('Quiz round execution (isolated MongoDB e2e)', () => {
       programmeQuizId: programme._id,
       name: 'First Round',
       order: 1,
+      format: 'buzzer',
+      answerMode: 'buzzer',
       status: 'draft',
       questionCount: 1,
       questionQuizId: sourceQuiz._id,
@@ -103,6 +105,8 @@ describe('Quiz round execution (isolated MongoDB e2e)', () => {
     expect(started.questions[0].negativeMarks).toBe(2);
     expect(started.questions[0].timeLimitSeconds).toBe(20);
     expect(started.totalMarks).toBe(15);
+    expect(started.roundFormat).toBe('buzzer');
+    expect(started.answerMode).toBe('buzzer');
     expect(started.allowSteal).toBe(true);
     expect(started.timeBonusPoints).toBe(3);
     expect(round?.status).toBe('live');
