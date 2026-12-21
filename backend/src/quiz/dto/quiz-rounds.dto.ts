@@ -8,6 +8,8 @@ import {
   QUIZ_QUESTION_FORMATS,
   QUIZ_ROTATION_TYPES,
   QUIZ_ROUND_FORMATS,
+} from '../schemas/quiz.schema.js';
+import {
   QUIZ_ROUND_STATUSES,
   QUIZ_TEAM_MECHANICS,
 } from '../schemas/quiz-round.schema.js';
