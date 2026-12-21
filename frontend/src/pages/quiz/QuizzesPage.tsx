@@ -196,6 +196,8 @@ export function QuizzesPage() {
   const [durationMinutes, setDurationMinutes] = useState(20);
   const [perQuestionSeconds, setPerQuestionSeconds] = useState(30);
   const [passingMarks, setPassingMarks] = useState(0);
+  const [allowPass, setAllowPass] = useState(true);
+  const [maxPassesPerQuestion, setMaxPassesPerQuestion] = useState(0);
   const [negativeMarkingEnabled, setNegativeMarkingEnabled] = useState(false);
   const [showLeaderboardLive, setShowLeaderboardLive] = useState(true);
   const [liveDeliveryMode, setLiveDeliveryMode] = useState<QuizDeliveryMode>('self_paced');
@@ -459,6 +461,8 @@ export function QuizzesPage() {
     setRoundName('');
     setHouseIds([]);
     setOrganizerIds([]);
+    setAllowPass(true);
+    setMaxPassesPerQuestion(0);
     setSelectedQuestionIds([]);
     setQuestionSearch('');
     setAcademicTopicFilters([]);
@@ -510,6 +514,8 @@ export function QuizzesPage() {
         durationMinutes,
         perQuestionSeconds,
         passingMarks,
+        allowPass,
+        maxPassesPerQuestion: allowPass ? maxPassesPerQuestion : 0,
         negativeMarkingEnabled,
         showLeaderboardLive,
         liveDeliveryMode,
@@ -1748,6 +1754,12 @@ export function QuizzesPage() {
             </Grid.Col>
             <Grid.Col span={3}>
               <NumberInput label="Passing marks" min={0} value={passingMarks} onChange={(v) => setPassingMarks(Number(v) || 0)} />
+            </Grid.Col>
+            <Grid.Col span={4}>
+              <Switch label="Allow team pass / handoff" checked={allowPass} onChange={(e) => setAllowPass(e.currentTarget.checked)} />
+            </Grid.Col>
+            <Grid.Col span={4}>
+              <NumberInput label="Maximum passes per question" description="0 = unlimited" min={0} max={50} disabled={!allowPass} value={maxPassesPerQuestion} onChange={(v) => setMaxPassesPerQuestion(Number(v) || 0)} />
             </Grid.Col>
             <Grid.Col span={3}>
               <Select
