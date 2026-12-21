@@ -24,6 +24,9 @@ export class SchoolEvent {
   @Prop({ trim: true, maxlength: 2000 })
   description?: string;
 
+  @Prop({ required: true, type: Types.ObjectId, ref: 'School', index: true })
+  schoolId: Types.ObjectId;
+
   @Prop({ required: true, type: String, enum: EVENT_ACTIVITY_TYPES, index: true })
   activityType: EventActivityType;
 
