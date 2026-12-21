@@ -182,6 +182,7 @@ export class QuizzesService {
     const { scheduledAt, questionQuizId, ...roundConfiguration } = dto;
     return this.quizRoundModel.create({
       ...roundConfiguration,
+      questionIds: requestedQuestionIds,
       programmeQuizId: programme._id,
       order,
       status: 'draft',
