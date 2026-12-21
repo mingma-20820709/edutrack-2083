@@ -74,6 +74,8 @@ type LiveState = {
   allowPass?: boolean;
   maxPassesPerQuestion?: number;
   currentQuestionPassCount?: number;
+  buzzedAttemptId?: string | null;
+  buzzedAt?: string | null;
   durationMinutes: number;
   perQuestionSeconds: number;
   negativeMarkingEnabled: boolean;
@@ -190,6 +192,17 @@ export function LiveQuizPage() {
       }
     } catch (error) {
       notifications.show({ title: 'Action failed', message: errMsg(error), color: 'red' });
+    }
+  };
+
+  const pressBuzzer = async () => {
+    if (!quizId || !state?.myAttempt?._id) return;
+    try {
+      await api.post(`/quiz/quizzes/${quizId}/buzz`, { attemptId: state.myAttempt._id });
+      await loadState();
+      notifications.show({ title: 'Buzzer locked', message: 'You won the first buzz. Wait for the host to recognize your answer.', color: 'green' });
+    } catch (error) {
+      notifications.show({ title: 'Buzzer unavailable', message: errMsg(error), color: 'red' });
     }
   };
 
@@ -580,6 +593,23 @@ export function LiveQuizPage() {
                 )}
 
                 <Group>
+                  {state.status === 'live' && !isStaff
+                    && (['buzzer', 'early_buzzer', 'knockout_buzzer', 'continuous_buzzer', 'fastest_finger'].includes(state.roundFormat || '')
+                      || ['buzzer', 'early_buzzer'].includes(state.answerMode || '')) && (
+                    <Button
+                      color="orange"
+                      variant="filled"
+                      disabled={!state.myAttempt || Boolean(state.buzzedAttemptId)}
+                      onClick={() => void pressBuzzer()}
+                    >
+                      {state.buzzedAttemptId === state.myAttempt?._id ? 'You won the buzzer' : state.buzzedAttemptId ? 'Buzzer locked' : 'BUZZ IN'}
+                    </Button>
+                  )}
+                  {state.buzzedAttemptId && (
+                    <Badge color="orange" variant="light">
+                      Buzzer claimed by {state.standings.find((entry) => entry._id === state.buzzedAttemptId)?.participantName || 'a participant'}
+                    </Badge>
+                  )}
                   {state.status === 'live' && (
                     <Button
                       loading={submitting}
