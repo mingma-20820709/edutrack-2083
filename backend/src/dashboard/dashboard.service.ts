@@ -6,6 +6,7 @@ import { Teacher } from '../teachers/schemas/teacher.schema.js';
 import { SchoolClass } from '../classes/schemas/class.schema.js';
 import { TeacherAssignment } from '../teacher-assignments/schemas/teacher-assignment.schema.js';
 import { Assignment, AssignmentStatus, AssignmentKind } from '../assignments/schemas/assignment.schema.js';
+import { ProjectActivity, ProjectActivityStatus } from '../project-activities/schemas/project-activity.schema.js';
 import { StudentResponse, ResponseStatus } from '../responses/schemas/response.schema.js';
 import { Evaluation } from '../evaluations/schemas/evaluation.schema.js';
 import { DailyAttendance, AttendanceStatus } from '../daily-records/schemas/daily-attendance.schema.js';
@@ -26,6 +27,7 @@ export class DashboardService {
     @InjectModel(SchoolClass.name) private readonly classModel: Model<SchoolClass>,
     @InjectModel(TeacherAssignment.name) private readonly teacherAssignmentModel: Model<TeacherAssignment>,
     @InjectModel(Assignment.name) private readonly assignmentModel: Model<Assignment>,
+    @InjectModel(ProjectActivity.name) private readonly projectActivityModel: Model<ProjectActivity>,
     @InjectModel(StudentResponse.name) private readonly responseModel: Model<StudentResponse>,
     @InjectModel(Evaluation.name) private readonly evaluationModel: Model<Evaluation>,
     @InjectModel(DailyAttendance.name) private readonly attendanceModel: Model<DailyAttendance>,
@@ -227,7 +229,7 @@ export class DashboardService {
       return { date: dateKey, dayOfWeek, generatedAt: new Date().toISOString(), classes: [], summary: { classes: 0, periods: 0, classwork: 0, homework: 0 } };
     }
 
-    const [classes, timetables, assignments, enrollments] = await Promise.all([
+    const [classes, timetables, assignments, projects, enrollments] = await Promise.all([
       this.classModel.find({ _id: { $in: classIds }, isActive: true })
         .select('className section academicYear classTeacherId')
         .populate('classTeacherId', 'displayName username')
@@ -250,6 +252,15 @@ export class DashboardService {
         ],
       } as never)
         .select('-questions.answerKey -questions.explanation -questions.markingRubric')
+        .populate('subjectId', 'name code')
+        .populate('periodId', 'periodNumber startTime endTime sessionType')
+        .populate('createdBy', 'displayName username')
+        .sort({ assignedAt: 1, _id: 1 }).lean(),
+      this.projectActivityModel.find({
+        classId: { $in: classIds },
+        status: { $in: [ProjectActivityStatus.PUBLISHED, ProjectActivityStatus.CLOSED] },
+        assignedAt: { $gte: dayDate, $lt: nextDate },
+      })
         .populate('subjectId', 'name code')
         .populate('periodId', 'periodNumber startTime endTime sessionType')
         .populate('createdBy', 'displayName username')
@@ -306,6 +317,11 @@ export class DashboardService {
               assignment.classId.toString() === schoolClass._id.toString() &&
               getRefId(assignment.periodId) === getRefId(entry.periodId) &&
               (isFullDay || getRefId(assignment.createdBy) === userId),
+            ),
+            projects: projects.filter((project) =>
+              project.classId.toString() === schoolClass._id.toString() &&
+              getRefId(project.periodId) === getRefId(entry.periodId) &&
+              (isFullDay || getRefId(project.createdBy) === userId),
             ),
           };
         })
@@ -406,6 +422,25 @@ export class DashboardService {
         .populate('classId', 'className section')
         .populate('createdBy', 'displayName username')
         .sort({ assignedAt: 1, _id: 1 }).lean();
+      const todayProjects = await this.projectActivityModel.find({
+        studentIds: student._id,
+        status: { $in: [ProjectActivityStatus.PUBLISHED, ProjectActivityStatus.CLOSED] },
+        assignedAt: { $gte: todayStart, $lt: tomorrowStart },
+      })
+        .select('title instructions status assignedAt dueAt periodId sessionType dayOfWeek subjectId classId createdBy')
+        .populate('periodId', 'periodNumber startTime endTime sessionType')
+        .populate('subjectId', 'name code')
+        .populate('classId', 'className section')
+        .populate('createdBy', 'displayName username')
+        .sort({ assignedAt: 1, _id: 1 }).lean();
+      const allDailyActivities = [
+        ...dailyActivities,
+        ...todayProjects.map((project) => ({ ...project, kind: 'project' as const })),
+      ].sort((a, b) => {
+        const left = (a.periodId as unknown as { periodNumber?: number })?.periodNumber ?? 999;
+        const right = (b.periodId as unknown as { periodNumber?: number })?.periodNumber ?? 999;
+        return left - right || new Date(a.assignedAt).getTime() - new Date(b.assignedAt).getTime();
+      });
       return {
         student: {
           id: student._id,
@@ -424,7 +459,7 @@ export class DashboardService {
         },
         summary: progress?.summary ?? null,
         upcomingWork: progress?.work.filter((item) => item.status === 'pending') ?? [],
-        dailyActivities,
+        dailyActivities: allDailyActivities,
         activeWeaknesses: progress?.weaknesses.filter((item) => item.status === WeaknessStatus.ACTIVE) ?? [],
       };
     }));
