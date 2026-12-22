@@ -78,6 +78,12 @@ type LiveState = {
   allowPass?: boolean;
   maxPassesPerQuestion?: number;
   currentQuestionPassCount?: number;
+  audiencePending?: boolean;
+  audienceAnswer?: string;
+  audienceIsCorrect?: boolean;
+  audiencePointsAwarded?: number;
+  passCycleCount?: number;
+  passCycleTotal?: number;
   buzzedAttemptId?: string | null;
   buzzedAt?: string | null;
   durationMinutes: number;
@@ -129,6 +135,9 @@ export function LiveQuizPage() {
   const [selectedOpts, setSelectedOpts] = useState<string[]>([]);
   const [submitting, setSubmitting] = useState(false);
   const [passQuestion, setPassQuestion] = useState(false);
+  const [audienceAnswer, setAudienceAnswer] = useState('');
+  const [audienceIsCorrect, setAudienceIsCorrect] = useState(false);
+  const [audienceSubmitting, setAudienceSubmitting] = useState(false);
 
   // Host team registration & grading state
   const [houses, setHouses] = useState<House[]>([]);
@@ -269,6 +278,29 @@ export function LiveQuizPage() {
       notifications.show({ title: 'Submit failed', message: errMsg(error), color: 'red' });
     } finally {
       setSubmitting(false);
+    }
+  };
+
+  const submitAudienceAnswer = async () => {
+    if (!quizId || !audienceAnswer.trim()) return;
+    setAudienceSubmitting(true);
+    try {
+      await api.post(`/quiz/quizzes/${quizId}/audience-answer`, {
+        answer: audienceAnswer.trim(),
+        isCorrect: audienceIsCorrect,
+      });
+      setAudienceAnswer('');
+      setAudienceIsCorrect(false);
+      await loadState();
+      notifications.show({
+        title: 'Audience response recorded',
+        message: audienceIsCorrect ? 'Audience points have been recorded separately from contestant scores.' : 'Audience response recorded as incorrect.',
+        color: audienceIsCorrect ? 'green' : 'blue',
+      });
+    } catch (error) {
+      notifications.show({ title: 'Audience response failed', message: errMsg(error), color: 'red' });
+    } finally {
+      setAudienceSubmitting(false);
     }
   };
 
@@ -476,6 +508,19 @@ export function LiveQuizPage() {
             </Card>
           ) : displayedQuestion ? (
             <Card withBorder radius="md" padding="lg">
+              {isStaff && state.audiencePending && (
+                <Card withBorder radius="md" padding="md" mb="md" bg="blue.0">
+                  <Stack gap="xs">
+                    <Badge color="blue">To Audience · Full pass cycle completed</Badge>
+                    <Text fw={600}>No contestant answered correctly. The audience now has the opportunity to answer.</Text>
+                    <TextInput label="Audience answer" value={audienceAnswer} onChange={(event) => setAudienceAnswer(event.currentTarget.value)} placeholder="Enter the audience's response" />
+                    <Checkbox checked={audienceIsCorrect} onChange={(event) => setAudienceIsCorrect(event.currentTarget.checked)} label={`Mark correct · ${state.audiencePointsAwarded ?? 0} audience points configured`} />
+                    <Group justify="flex-end">
+                      <Button loading={audienceSubmitting} disabled={!audienceAnswer.trim()} onClick={() => void submitAudienceAnswer()}>Record audience answer</Button>
+                    </Group>
+                  </Stack>
+                </Card>
+              )}
               <Group justify="space-between" mb="sm">
                 <Badge variant="light">
                   {state.activeRoundName ? `Round ${state.activeRoundOrder ?? ''}: ${state.activeRoundName} · ` : ''}Q{activeQuestionNumber} · {displayedQuestion.marks} marks
@@ -552,7 +597,7 @@ export function LiveQuizPage() {
                 </Card>
               )}
 
-              {isStaff && state.allowPass !== false && (state.participationMode === 'group' || state.participationMode === 'house') && (
+              {isStaff && !state.audiencePending && state.allowPass !== false && (state.participationMode === 'group' || state.participationMode === 'house') && (
                 <Checkbox
                   mt="md"
                   checked={passQuestion}
