@@ -130,6 +130,17 @@ export class QuizzesController {
     return this.quizzes.createRound(id, dto, userId, role);
   }
 
+  @Post('quizzes/:id/rounds/:roundId/auto-select-questions')
+  @Roles(...quizStaffRoles)
+  autoSelectRoundQuestions(
+    @Param('id') id: string,
+    @Param('roundId') roundId: string,
+    @CurrentUser('userId') userId: string,
+    @CurrentUser('role') role: UserRole,
+  ) {
+    return this.quizzes.autoSelectRoundQuestions(id, roundId, userId, role);
+  }
+
   @Patch('quizzes/:id/rounds/:roundId')
   @Roles(...quizStaffRoles)
   updateRound(
