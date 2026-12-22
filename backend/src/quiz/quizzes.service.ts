@@ -1404,6 +1404,8 @@ export class QuizzesService {
       activeRoundOrder: activeRound?.order ?? (quiz.roundIndex ?? 0) + 1,
       activeRoundQualificationMarks: activeRound?.qualificationMarks ?? 0,
       hasNextRound,
+      reserveQuestionsRemaining: activeRound?.reserveQuestions?.length ?? 0,
+      hasReserveQuestions: Boolean(activeRound?.reserveQuestions?.length),
       programmeType: quiz.programmeType,
       participationMode: quiz.participationMode,
       rotationType: activeRound?.rotationType ?? quiz.rotationType,
