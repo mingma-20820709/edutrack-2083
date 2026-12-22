@@ -213,6 +213,12 @@ export function AssignmentSubmissionsPage() {
             <div><Title order={3}>Classwork performance register</Title><Text size="xs" c="dimmed">Record each student's work for this date and period.</Text></div>
             <Button loading={savingClasswork} onClick={() => void saveClassworkRegister()}>Save student records</Button>
           </Group>
+          <SimpleGrid cols={{ base: 2, sm: 4 }} mb="md">
+            <Card withBorder><Text size="xs" c="dimmed">Completed</Text><Title order={3}>{Object.values(classworkRecords).filter((item) => item.completion === 'completed').length}</Title></Card>
+            <Card withBorder><Text size="xs" c="dimmed">Partially completed</Text><Title order={3}>{Object.values(classworkRecords).filter((item) => item.completion === 'partial').length}</Title></Card>
+            <Card withBorder><Text size="xs" c="dimmed">Not completed</Text><Title order={3}>{Object.values(classworkRecords).filter((item) => item.completion === 'not_completed').length}</Title></Card>
+            <Card withBorder><Text size="xs" c="dimmed">Missing book</Text><Title order={3}>{Object.values(classworkRecords).filter((item) => item.bookStatus === 'no_book').length}</Title></Card>
+          </SimpleGrid>
           <Table.ScrollContainer minWidth={1120}><Table striped highlightOnHover>
             <Table.Thead><Table.Tr><Table.Th>Student</Table.Th><Table.Th>Completion</Table.Th><Table.Th>Timeliness</Table.Th><Table.Th>Participation</Table.Th><Table.Th>Handwriting</Table.Th><Table.Th>Book</Table.Th><Table.Th>Remarks</Table.Th></Table.Tr></Table.Thead>
             <Table.Tbody>{submissions.map((row) => {
