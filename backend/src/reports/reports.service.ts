@@ -477,7 +477,7 @@ export class ReportsService {
     if (filterSubject) assignmentFilter.subjectId = filterSubject;
 
     const [assignments, basicSkills, handwriting, weaknesses, attendanceRecords, discipline] = await Promise.all([
-      this.assignmentModel.find(assignmentFilter as never).select('kind title subjectId topicId assignedAt sessionDate dueAt totalMarks').populate('subjectId', 'name code').populate('topicId', 'name title').sort({ assignedAt: 1 }).lean(),
+      this.assignmentModel.find(assignmentFilter as never).select('kind title subjectId topicId assignedAt sessionDate dueAt totalMarks studentRecords').populate('subjectId', 'name code').populate('topicId', 'name title').sort({ assignedAt: 1 }).lean(),
       this.basicSkillModel.find({ studentId: studentObjectId, classId, observedAt: dateRange, ...(filterSubject ? { subjectId: filterSubject } : {}) } as never).populate('subjectId', 'name code').sort({ observedAt: 1 }).lean(),
       this.handwritingModel.find({ studentId: studentObjectId, classId, assessedAt: dateRange }).sort({ assessedAt: 1 }).lean(),
       this.weaknessModel.find({ studentId: studentObjectId, classId, lastObservedAt: dateRange, ...(filterSubject ? { subjectId: filterSubject } : {}) } as never).populate('subjectId', 'name code').sort({ lastObservedAt: 1 }).lean(),
@@ -490,6 +490,48 @@ export class ReportsService {
       ? await this.responseModel.find({ studentId: studentObjectId, assignmentId: { $in: assignmentIds } }).select('assignmentId attemptCount attempts lastSubmittedAt status').lean()
       : [];
     const responseByAssignment = new Map(responses.map((item) => [item.assignmentId.toString(), item]));
+
+    // Classwork observations describe work habits and learning behaviours, not answer correctness.
+    // Keep them separate from marks, accuracy, and evaluated-work calculations.
+    const classworkObservations = assignments
+      .filter((assignment) => assignment.kind === AssignmentKind.CLASSWORK)
+      .flatMap((assignment) => {
+        const observation = (assignment.studentRecords ?? []).find(
+          (record: { studentId: Types.ObjectId }) => record.studentId.toString() === studentObjectId.toString(),
+        );
+        if (!observation) return [];
+        return [{
+          assignmentId: assignment._id,
+          title: assignment.title,
+          subject: assignment.subjectId,
+          date: assignment.sessionDate ?? assignment.assignedAt,
+          completion: observation.completion,
+          timeliness: observation.timeliness,
+          participation: observation.participation,
+          handwriting: observation.handwriting,
+          bookStatus: observation.bookStatus,
+          remarks: observation.remarks,
+          updatedAt: observation.updatedAt,
+        }];
+      })
+      .sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime());
+    const observationCount = classworkObservations.length;
+    const countObservation = (key: 'completion' | 'timeliness' | 'participation' | 'handwriting' | 'bookStatus', value: string) =>
+      classworkObservations.filter((item) => item[key] === value).length;
+    const classworkObservationSummary = {
+      recorded: observationCount,
+      completed: countObservation('completion', 'completed'),
+      partial: countObservation('completion', 'partial'),
+      notCompleted: countObservation('completion', 'not_completed'),
+      late: countObservation('timeliness', 'late'),
+      participated: countObservation('participation', 'did_work') + countObservation('participation', 'assisted'),
+      didNotWork: countObservation('participation', 'did_not_work'),
+      goodHandwriting: countObservation('handwriting', 'good'),
+      handwritingNeedsImprovement: countObservation('handwriting', 'needs_improvement'),
+      missingBook: countObservation('bookStatus', 'no_book'),
+      completionRate: observationCount ? Number((countObservation('completion', 'completed') / observationCount * 100).toFixed(2)) : null,
+      history: classworkObservations,
+    };
     const responseIds = responses.map((item) => item._id);
     const evaluations = responseIds.length
       ? await this.evaluationModel.find({ responseId: { $in: responseIds } }).select('responseId submissionAttempt revision totalMarks marksAwarded percentage evaluatedAt overallFeedback nextSteps').sort({ evaluatedAt: -1, revision: -1 }).lean()
@@ -638,6 +680,7 @@ export class ReportsService {
         bySubject: subjectPerformance,
         byTopic: topicPerformance,
         attendance: access.canViewAttendance ? attendanceCounts : null,
+        classworkObservations: classworkObservationSummary,
         handwriting: {
           assessments: handwriting.length,
           latest: handwriting.at(-1) ?? null,
@@ -653,6 +696,7 @@ export class ReportsService {
         discipline: disciplineSummary,
       },
       work,
+      classworkObservations,
       attendance: access.canViewAttendance ? attendance : undefined,
       handwriting,
       basicSkills,
