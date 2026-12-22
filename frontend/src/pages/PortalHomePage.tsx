@@ -120,6 +120,7 @@ interface StudentDashboard {
   dailyActivities?: WorkItem[];
   activeWeaknesses: WeaknessItem[];
   learningSupportFollowUps?: LearningSupportFollowUp[];
+  learningSupportActivity?: LearningSupportActivity[];
   classworkPerformance?: ClassworkPerformance | null;
 }
 
@@ -131,6 +132,15 @@ interface LearningSupportFollowUp {
   followUpAt?: string;
   followUpNote?: string;
   followUpCompletedAt?: string;
+}
+
+interface LearningSupportActivity {
+  assignmentId: string;
+  title: string;
+  subject?: { name?: string; code?: string } | string;
+  assignedAt: string;
+  status: string;
+  evaluation: { percentage: number; evaluatedAt: string; feedback?: string; nextSteps?: string } | null;
 }
 
 interface ParentChildDashboard {
@@ -401,6 +411,25 @@ export function PortalHomePage() {
                               </Group>
                             );
                           })}
+                      </Stack>
+                    </Card>
+                  )}
+                  {child.learningSupportActivity && child.learningSupportActivity.length > 0 && (
+                    <Card withBorder mt="md">
+                      <Text fw={600} size="sm" mb="xs">Targeted learning-support activity and teacher feedback</Text>
+                      <Stack gap="sm">
+                        {child.learningSupportActivity.slice().reverse().slice(0, 8).map((item) => (
+                          <Group key={item.assignmentId} justify="space-between" align="flex-start">
+                            <div>
+                              <Text size="sm" fw={600}>{item.title}</Text>
+                              <Text size="xs" c="dimmed">{typeof item.subject === 'object' && item.subject ? item.subject.name || item.subject.code : item.subject || 'Subject'} · Assigned {new Date(item.assignedAt).toLocaleDateString()}</Text>
+                              {item.evaluation && <Text size="xs" c="dimmed">Evaluated {new Date(item.evaluation.evaluatedAt).toLocaleDateString()} · {item.evaluation.percentage}%</Text>}
+                              {item.evaluation?.feedback && <Text size="sm" mt={3}>Teacher feedback: {item.evaluation.feedback}</Text>}
+                              {item.evaluation?.nextSteps && <Text size="sm">Next steps: {item.evaluation.nextSteps}</Text>}
+                            </div>
+                            <Badge color={item.status === 'evaluated' ? 'green' : item.status === 'awaiting_evaluation' ? 'blue' : item.status === 'missing' ? 'orange' : 'gray'}>{item.status.replaceAll('_', ' ')}</Badge>
+                          </Group>
+                        ))}
                       </Stack>
                     </Card>
                   )}
