@@ -226,7 +226,7 @@ export function PortalHomePage() {
         </div>
         <Group>
           <Button variant="light" onClick={() => navigate('/my-timetable')}>View timetable</Button>
-          {!isParent && <Button variant="light" onClick={() => navigate('/my-work')}>My assigned work</Button>
+          {!isParent && <Button variant="light" onClick={() => navigate('/my-work')}>My assigned work</Button>}
           {!isParent && <Button variant="light" onClick={() => navigate('/learning-profile')}>Learning profile</Button>}
           <Button variant="default" onClick={() => void signOut()}>Sign out</Button>
         </Group>
