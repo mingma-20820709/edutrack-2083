@@ -5,6 +5,8 @@ import { ACADEMIC_STAFF_ROLES, UserRole } from '../users/schemas/user.schema.js'
 import { Teacher } from '../teachers/schemas/teacher.schema.js';
 import { TeacherAssignment } from '../teacher-assignments/schemas/teacher-assignment.schema.js';
 import { StudentWeakness, WeaknessStatus } from './schemas/student-weakness.schema.js';
+import { NotificationsService } from '../notifications/notifications.service.js';
+import { NotificationCategory } from '../notifications/schemas/notification.schema.js';
 
 export interface WeaknessActor {
   userId: string;
@@ -30,6 +32,7 @@ export class WeaknessesService {
     private readonly teacherModel: Model<Teacher>,
     @InjectModel(TeacherAssignment.name)
     private readonly teacherAssignmentModel: Model<TeacherAssignment>,
+    private readonly notificationsService: NotificationsService,
   ) {}
 
   async recordEvaluation(input: RecordWeaknessesInput) {
@@ -104,7 +107,18 @@ export class WeaknessesService {
     await this.assertCanManage(weakness, actor);
     if (!weakness.followUpAt) throw new BadRequestException('Schedule a follow-up before completing it');
     weakness.followUpCompletedAt = new Date();
-    return weakness.save();
+    const saved = await weakness.save();
+    await this.notificationsService.notifyStudents([weakness.studentId], {
+      category: NotificationCategory.LEARNING_SUPPORT,
+      title: 'Learning-support review completed',
+      message: 'A teacher recorded a learning-support review. Open the learning profile to view the latest feedback and next steps.',
+      entityType: 'student_weakness',
+      entityId: weakness._id,
+      actionUrl: '/learning-profile',
+      actorUserId: new Types.ObjectId(actor.userId),
+      parentPermission: 'canViewResults',
+    });
+    return saved;
   }
 
   async findForStudent(studentId: string, actor: WeaknessActor) {
@@ -161,7 +175,18 @@ export class WeaknessesService {
     weakness.followUpAt = date;
     weakness.followUpNote = followUpNote?.trim() || undefined;
     weakness.followUpCompletedAt = undefined;
-    return weakness.save();
+    const saved = await weakness.save();
+    await this.notificationsService.notifyStudents([weakness.studentId], {
+      category: NotificationCategory.LEARNING_SUPPORT,
+      title: 'Learning-support review scheduled',
+      message: 'A teacher scheduled a learning-support review for ' + date.toLocaleDateString() + '. Open the learning profile to view the support plan.',
+      entityType: 'student_weakness',
+      entityId: weakness._id,
+      actionUrl: '/learning-profile',
+      actorUserId: new Types.ObjectId(actor.userId),
+      parentPermission: 'canViewResults',
+    });
+    return saved;
   }
 
   private async assertCanManage(weakness: StudentWeakness, actor: WeaknessActor) {
