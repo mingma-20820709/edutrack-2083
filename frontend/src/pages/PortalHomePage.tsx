@@ -132,6 +132,24 @@ interface LearningSupportFollowUp {
   followUpCompletedAt?: string;
 }
 
+interface ParentSupportPlan {
+  status: string;
+  identifiedAt: string;
+  baseline?: { score: number; maxScore: number; percentage: number; assessedAt: string; note?: string };
+  goals: Array<{ id: string; description: string; targetPercentage: number; dueAt?: string; status: string }>;
+  progress: Array<{ score: number; maxScore: number; percentage: number; assessedAt: string; note?: string; evidenceType: string }>;
+  decisions: Array<{ action: string; note: string; decidedAt: string }>;
+  closedAt?: string;
+  closureOutcome?: string;
+}
+
+interface LearningSupportPlanItem {
+  id: string;
+  learningArea: string;
+  subject?: { name?: string; code?: string } | string;
+  plan: ParentSupportPlan;
+}
+
 interface LearningSupportActivity {
   assignmentId: string;
   title: string;
@@ -158,6 +176,7 @@ interface ParentChildDashboard {
   dailyActivities?: WorkItem[];
   activeWeaknesses: WeaknessItem[];
   learningSupportFollowUps?: LearningSupportFollowUp[];
+  learningSupportPlans?: LearningSupportPlanItem[];
   learningSupportActivity?: LearningSupportActivity[];
   classworkPerformance?: ClassworkPerformance | null;
 }
@@ -411,6 +430,30 @@ export function PortalHomePage() {
                               </Group>
                             );
                           })}
+                      </Stack>
+                    </Card>
+                  )}
+                  {child.learningSupportPlans && child.learningSupportPlans.length > 0 && (
+                    <Card withBorder mt="md">
+                      <Text fw={600} size="sm" mb="xs">Individual learning-support plans and progress</Text>
+                      <Stack gap="md">
+                        {child.learningSupportPlans.map(({id,learningArea,subject,plan}) => {
+                          const latest = plan.progress.length ? [...plan.progress].sort((a,b)=>new Date(b.assessedAt).getTime()-new Date(a.assessedAt).getTime())[0] : null;
+                          const change = plan.baseline && latest ? Number((latest.percentage-plan.baseline.percentage).toFixed(1)) : null;
+                          return <div key={id}>
+                            <Group justify="space-between">
+                              <Text size="sm" fw={600}>{learningArea}</Text>
+                              <Badge color={plan.status==='closed'?'green':plan.status==='under_review'?'orange':'blue'}>{plan.status.replaceAll('_',' ')}</Badge>
+                            </Group>
+                            <Text size="xs" c="dimmed">{typeof subject==='object' && subject ? subject.name || subject.code : subject || 'Subject'}</Text>
+                            {plan.baseline && <Text size="sm" mt={4}>Starting assessment: {plan.baseline.percentage}% ({plan.baseline.score}/{plan.baseline.maxScore}) · {new Date(plan.baseline.assessedAt).toLocaleDateString()}</Text>}
+                            {latest && <Text size="sm">Latest result: {latest.percentage}% · {latest.evidenceType} · {change===null?'':(change>0?'+':'')+change+' percentage points from baseline'}</Text>}
+                            {plan.goals.length>0 && <Stack gap={3} mt={5}>{plan.goals.map(goal=><Group key={goal.id} justify="space-between"><Text size="xs">{goal.description} · target {goal.targetPercentage}%</Text><Badge size="sm" color={goal.status==='achieved'?'green':'gray'}>{goal.status}</Badge></Group>)}</Stack>}
+                            {plan.progress.length>0 && <Text size="xs" c="dimmed" mt={4}>{plan.progress.length} practice/reassessment records · latest {latest ? new Date(latest.assessedAt).toLocaleDateString() : ''}</Text>}
+                            {plan.decisions.slice(-3).reverse().map((decision,index)=><Text key={index} size="xs" c="dimmed">{new Date(decision.decidedAt).toLocaleDateString()} · Teacher decision: {decision.action} · {decision.note}</Text>)}
+                            {plan.closureOutcome && <Alert color="green" mt="xs" title="Plan outcome">{plan.closureOutcome}</Alert>}
+                          </div>;
+                        })}
                       </Stack>
                     </Card>
                   )}
