@@ -114,7 +114,7 @@ export class QuizzesService {
           allowPass: legacyRound.allowPass ?? false,
           allowAudienceFallback: legacyRound.allowAudienceFallback ?? false,
           audienceAnswerSeconds: legacyRound.audienceAnswerSeconds ?? 20,
-          audiencePoints: legacyRound.audiencePoints ?? 0;
+          audiencePoints: legacyRound.audiencePoints ?? 0,
           rotationType: legacyRound.rotationType ?? 'unidirectional',
           passPoints: legacyRound.passPoints ?? 5,
           noPassPoints: legacyRound.noPassPoints ?? 0,
@@ -527,6 +527,8 @@ export class QuizzesService {
       difficulty: dto.difficulty ?? 'mixed',
       regularQuestionSeconds: dto.regularQuestionSeconds ?? dto.perQuestionSeconds ?? 30,
       passQuestionSeconds: dto.passQuestionSeconds ?? 20,
+      selectionDate: dto.selectionDate ? new Date(dto.selectionDate) : undefined,
+      finalCompetitionDate: dto.finalCompetitionDate ? new Date(dto.finalCompetitionDate) : undefined,
       rotationType: linkedEvent?.rotationType ?? dto.rotationType ?? 'unidirectional',
       roundFormat: linkedRound?.format ?? dto.roundFormat ?? 'standard_qa',
       questionFormat: linkedRound?.questionFormat ?? dto.questionFormat ?? 'mixed',
