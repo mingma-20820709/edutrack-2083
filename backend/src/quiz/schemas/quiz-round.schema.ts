@@ -86,6 +86,16 @@ export class QuizRound {
   @Prop({ min: 0, max: 50, default: 0 })
   maxPassesPerQuestion: number;
 
+  // Audience fallback is offered only after a complete pass cycle has no correct answer.
+  @Prop({ type: Boolean, default: false })
+  allowAudienceFallback: boolean;
+
+  @Prop({ min: 1, max: 3600, default: 20 })
+  audienceAnswerSeconds: number;
+
+  @Prop({ min: 0, max: 1000, default: 0 })
+  audiencePoints: number;
+
   @Prop({ min: 0, max: 1000, default: 0 })
   noPassPoints: number;
 
