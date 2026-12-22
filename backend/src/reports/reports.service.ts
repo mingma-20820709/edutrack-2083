@@ -553,7 +553,7 @@ export class ReportsService {
       this.assignmentModel.find(assignmentFilter as never).select('kind title subjectId topicId supportWeaknessId assignedAt sessionDate dueAt totalMarks studentRecords').populate('subjectId', 'name code').populate('topicId', 'name title').sort({ assignedAt: 1 }).lean(),
       this.basicSkillModel.find({ studentId: studentObjectId, classId, observedAt: dateRange, ...(filterSubject ? { subjectId: filterSubject } : {}) } as never).populate('subjectId', 'name code').sort({ observedAt: 1 }).lean(),
       this.handwritingModel.find({ studentId: studentObjectId, classId, assessedAt: dateRange }).sort({ assessedAt: 1 }).lean(),
-      this.weaknessModel.find({ studentId: studentObjectId, classId, lastObservedAt: dateRange, ...(filterSubject ? { subjectId: filterSubject } : {}) } as never).populate('subjectId', 'name code').sort({ lastObservedAt: 1 }).lean(),
+      this.weaknessModel.find({ studentId: studentObjectId, classId, $or: [{ lastObservedAt: dateRange }, { followUpAt: { $exists: true } }], ...(filterSubject ? { subjectId: filterSubject } : {}) } as never).populate('subjectId', 'name code').sort({ lastObservedAt: 1 }).lean(),
       this.attendanceModel.find({ classId, dateKey: { $gte: query.from, $lte: query.to } }).select('dateKey entries').sort({ dateKey: 1 }).lean(),
       this.disciplineModel.find({ studentId: studentObjectId, classId, observedAt: dateRange }).sort({ observedAt: 1 }).lean(),
     ]);
@@ -876,10 +876,10 @@ export class ReportsService {
         },
         basicSkills: { observations: basicSkills.length, trends: skillTrends },
         weaknesses: {
-          observed: weaknesses.length,
-          active: weaknesses.filter((item) => item.status === 'active').length,
-          improving: weaknesses.filter((item) => item.status === 'improving').length,
-          resolved: weaknesses.filter((item) => item.status === 'resolved').length,
+          observed: weaknesses.filter((item) => item.lastObservedAt >= fromDate && item.lastObservedAt <= toDate).length,
+          active: weaknesses.filter((item) => item.lastObservedAt >= fromDate && item.lastObservedAt <= toDate && item.status === 'active').length,
+          improving: weaknesses.filter((item) => item.lastObservedAt >= fromDate && item.lastObservedAt <= toDate && item.status === 'improving').length,
+          resolved: weaknesses.filter((item) => item.lastObservedAt >= fromDate && item.lastObservedAt <= toDate && item.status === 'resolved').length,
         },
         discipline: disciplineSummary,
       },
