@@ -516,7 +516,7 @@ export class ReportsService {
     if (filterSubject) assignmentFilter.subjectId = filterSubject;
 
     const [assignments, basicSkills, handwriting, weaknesses, attendanceRecords, discipline] = await Promise.all([
-      this.assignmentModel.find(assignmentFilter as never).select('kind title subjectId topicId assignedAt sessionDate dueAt totalMarks studentRecords').populate('subjectId', 'name code').populate('topicId', 'name title').sort({ assignedAt: 1 }).lean(),
+      this.assignmentModel.find(assignmentFilter as never).select('kind title subjectId topicId supportWeaknessId assignedAt sessionDate dueAt totalMarks studentRecords').populate('subjectId', 'name code').populate('topicId', 'name title').sort({ assignedAt: 1 }).lean(),
       this.basicSkillModel.find({ studentId: studentObjectId, classId, observedAt: dateRange, ...(filterSubject ? { subjectId: filterSubject } : {}) } as never).populate('subjectId', 'name code').sort({ observedAt: 1 }).lean(),
       this.handwritingModel.find({ studentId: studentObjectId, classId, assessedAt: dateRange }).sort({ assessedAt: 1 }).lean(),
       this.weaknessModel.find({ studentId: studentObjectId, classId, lastObservedAt: dateRange, ...(filterSubject ? { subjectId: filterSubject } : {}) } as never).populate('subjectId', 'name code').sort({ lastObservedAt: 1 }).lean(),
@@ -532,8 +532,10 @@ export class ReportsService {
     };
     if (filterSubject) interventionFilter.subjectId = filterSubject;
     const interventionAssignments = await this.assignmentModel.find(interventionFilter as never)
-      .select('kind title subjectId supportWeaknessId assignedAt sessionDate dueAt totalMarks')
+      .select('kind title subjectId topicId supportWeaknessId assignedAt sessionDate dueAt totalMarks')
       .populate('subjectId', 'name code')
+      .populate('topicId', 'name title')
+      .populate('supportWeaknessId', 'tag displayTag topicId')
       .sort({ assignedAt: 1, _id: 1 })
       .lean();
 
@@ -620,7 +622,10 @@ export class ReportsService {
         : Boolean(assignment.sessionDate && assignment.sessionDate <= toDate);
       return {
         assignmentId: assignment._id,
-        supportWeaknessId: assignment.supportWeaknessId,
+        supportWeaknessId: assignment.supportWeaknessId && typeof assignment.supportWeaknessId === 'object' && 'tag' in assignment.supportWeaknessId
+          ? { tag: (assignment.supportWeaknessId as unknown as { tag?: string }).tag, displayTag: (assignment.supportWeaknessId as unknown as { displayTag?: string }).displayTag, topicId: (assignment.supportWeaknessId as unknown as { topicId?: unknown }).topicId }
+          : assignment.supportWeaknessId,
+        topic: assignment.topicId,
         title: assignment.title,
         kind: assignment.kind,
         subject: assignment.subjectId,
@@ -653,6 +658,7 @@ export class ReportsService {
       const status = evaluation ? 'evaluated' : submitted ? 'awaiting_evaluation' : overdue ? 'missing' : 'pending';
       return {
         assignmentId: assignment._id,
+        supportWeaknessId: assignment.supportWeaknessId,
         title: assignment.title,
         kind: assignment.kind,
         subject: assignment.subjectId,
@@ -672,6 +678,53 @@ export class ReportsService {
           feedback: evaluation.overallFeedback,
           nextSteps: evaluation.nextSteps,
         } : null,
+      };
+    });
+
+    const supportEffectiveness = interventionHistory.map((intervention) => {
+      const assignedDate = new Date(intervention.assignedAt);
+      const evaluationDate = intervention.evaluation?.evaluatedAt ? new Date(intervention.evaluation.evaluatedAt) : null;
+      const weakness = intervention.supportWeaknessId && typeof intervention.supportWeaknessId === 'object'
+        ? intervention.supportWeaknessId as { tag?: string; displayTag?: string; topicId?: unknown }
+        : undefined;
+      const weaknessTopicKey = weakness?.topicId ? referenceKey(weakness.topicId) : undefined;
+      const interventionSubjectKey = referenceKey(intervention.subject);
+      const comparable = work.filter((item) => {
+        if (item.status !== 'evaluated' || item.assignmentId.toString() === intervention.assignmentId.toString()) return false;
+        if (item.supportWeaknessId) return false;
+        if (referenceKey(item.subject) !== interventionSubjectKey) return false;
+        return !weaknessTopicKey || (item.topic && referenceKey(item.topic) === weaknessTopicKey);
+      });
+      const baseline = comparable.filter((item) => {
+        const date = new Date(item.sessionDate ?? item.assignedAt);
+        return date < assignedDate && date >= new Date(assignedDate.getTime() - 30 * 86_400_000);
+      });
+      const followUp = evaluationDate ? comparable.filter((item) => {
+        const date = new Date(item.sessionDate ?? item.assignedAt);
+        return date > evaluationDate && date <= new Date(evaluationDate.getTime() + 30 * 86_400_000);
+      }) : [];
+      const average = (items: typeof comparable) => items.length
+        ? Number((items.reduce((sum, item) => sum + (item.evaluation?.percentage ?? 0), 0) / items.length).toFixed(2))
+        : null;
+      const baselineAverage = average(baseline);
+      const followUpAverage = average(followUp);
+      return {
+        assignmentId: intervention.assignmentId,
+        weakness: weakness?.displayTag || weakness?.tag || 'Learning support',
+        subject: intervention.subject,
+        topic: intervention.topic,
+        assignedAt: intervention.assignedAt,
+        evaluatedAt: intervention.evaluation?.evaluatedAt ?? null,
+        interventionPercentage: intervention.evaluation?.percentage ?? null,
+        baseline: { evaluatedActivities: baseline.length, averagePercentage: baselineAverage },
+        followUp: { evaluatedActivities: followUp.length, averagePercentage: followUpAverage },
+        changePercentagePoints: baselineAverage !== null && followUpAverage !== null
+          ? Number((followUpAverage - baselineAverage).toFixed(2))
+          : null,
+        comparisonStatus: !intervention.evaluation ? 'awaiting_intervention_evaluation'
+          : baselineAverage === null ? 'insufficient_baseline'
+          : followUpAverage === null ? 'awaiting_follow_up'
+          : 'comparable',
       };
     });
 
@@ -793,6 +846,7 @@ export class ReportsService {
       },
       work,
       interventionHistory,
+      supportEffectiveness,
       classworkObservations,
       attendance: access.canViewAttendance ? attendance : undefined,
       handwriting,
