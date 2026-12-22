@@ -123,6 +123,10 @@ export class QuizRound {
   // Reserved questions are held separately and are promoted only when the host needs them.
   @Prop({ type: [Types.ObjectId], default: [] })
   reserveQuestionIds: Types.ObjectId[];
+
+  // Full snapshots let the live host promote reserve questions after the main set.
+  @Prop({ type: [Object], default: [] })
+  reserveQuestions: Array<Record<string, unknown>>;
 }
 
 export const QuizRoundSchema = SchemaFactory.createForClass(QuizRound);
