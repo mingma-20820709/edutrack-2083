@@ -1081,10 +1081,12 @@ export class QuizzesService {
     this.assertCanManageQuiz(quiz, userId, role);
     if (quiz.status !== 'live') throw new BadRequestException('Quiz is not currently live');
 
+    let roundRotationType = quiz.rotationType;
     let nextIndex = (quiz.liveState?.currentQuestionIndex ?? 0) + 1;
     if (nextIndex >= quiz.questions.length && quiz.liveState?.activeRoundId) {
       const currentRound = await this.quizRoundModel.findById(quiz.liveState.activeRoundId);
       if (currentRound) {
+        roundRotationType = currentRound.rotationType ?? quiz.rotationType;
         await this.quizRoundModel.updateOne({ _id: currentRound._id }, { $set: { status: 'completed' } });
       }
       const nextRound = await this.quizRoundModel.findOne({
@@ -1096,6 +1098,7 @@ export class QuizzesService {
         throw new BadRequestException('All configured rounds are complete. Complete the competition to finalize scores.');
       }
       await this.activateRoundQuestionSet(quiz, nextRound);
+      roundRotationType = nextRound.rotationType ?? quiz.rotationType;
       quiz.liveState.currentQuestionIndex = 0;
       quiz.liveState.activeRoundId = nextRound._id;
       quiz.liveState.activeRoundIndex = nextRound.order;
@@ -1116,7 +1119,7 @@ export class QuizzesService {
     let activeParticipantIndex = quiz.liveState?.activeParticipantIndex ?? 0;
     let rotationDirection = quiz.liveState?.rotationDirection ?? 1;
     if (participantCount > 1) {
-      if (quiz.rotationType === 'bidirectional') {
+      if (roundRotationType === 'bidirectional') {
         activeParticipantIndex += rotationDirection;
         if (activeParticipantIndex >= participantCount) {
           rotationDirection = -1;
@@ -1331,7 +1334,7 @@ export class QuizzesService {
       hasNextRound,
       programmeType: quiz.programmeType,
       participationMode: quiz.participationMode,
-      rotationType: quiz.rotationType,
+      rotationType: activeRound?.rotationType ?? quiz.rotationType,
       roundFormat: quiz.roundFormat,
       questionFormat: quiz.questionFormat,
       answerMode: quiz.answerMode,
@@ -1350,9 +1353,12 @@ export class QuizzesService {
       status: quiz.status,
       totalQuestions: quiz.questions.length,
       totalMarks: quiz.totalMarks,
-      passPoints: quiz.passPoints ?? 5,
-      allowPass: quiz.allowPass !== false,
-      maxPassesPerQuestion: quiz.maxPassesPerQuestion ?? 0,
+      passPoints: activeRound?.passPoints ?? quiz.passPoints ?? 5,
+      allowPass: activeRound?.allowPass ?? quiz.allowPass !== false,
+      maxPassesPerQuestion: activeRound?.maxPassesPerQuestion ?? quiz.maxPassesPerQuestion ?? 0,
+      audiencePoints: activeRound?.audiencePoints ?? 0,
+      audienceAnswerSeconds: activeRound?.audienceAnswerSeconds ?? 20,
+      allowAudienceFallback: activeRound?.allowAudienceFallback ?? false,
       currentQuestionPassCount,
       audiencePending: Boolean(quiz.liveState?.audiencePending),
       audienceAnswer: isStaff ? quiz.liveState?.audienceAnswer : undefined,
