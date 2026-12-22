@@ -226,10 +226,10 @@ export class DashboardService {
       classIds = [...new Map([...classTeacherIds, ...teacherClassIds].map((id) => [id.toString(), id])).values()];
     }
     if (!classIds.length) {
-      return { date: dateKey, dayOfWeek, generatedAt: new Date().toISOString(), classes: [], summary: { classes: 0, periods: 0, classwork: 0, homework: 0 } };
+      return { date: dateKey, dayOfWeek, generatedAt: new Date().toISOString(), classes: [], summary: { classes: 0, periods: 0, classwork: 0, homework: 0, attendance: { present: 0, late: 0, absent: 0, leave: 0, unmarked: 0, total: 0 } } };
     }
 
-    const [classes, timetables, assignments, projects, enrollments] = await Promise.all([
+    const [classes, timetables, assignments, projects, enrollments, attendanceRecords] = await Promise.all([
       this.classModel.find({ _id: { $in: classIds }, isActive: true })
         .select('className section academicYear classTeacherId')
         .populate('classTeacherId', 'displayName username')
@@ -268,6 +268,7 @@ export class DashboardService {
       this.enrollmentModel.find({ classId: { $in: classIds }, status: EnrollmentStatus.ACTIVE })
         .populate({ path: 'studentId', select: 'admissionNumber firstName middleName lastName rollNumber status', match: { status: StudentStatus.ACTIVE } })
         .sort({ rollNumber: 1, _id: 1 }).lean(),
+      this.attendanceModel.find({ classId: { $in: classIds }, dateKey }).select('classId entries updatedAt').lean(),
     ]);
 
     const getRefId = (value: unknown): string => {
@@ -275,6 +276,13 @@ export class DashboardService {
       return String(value);
     };
     const classTeacherSet = new Set(classTeacherIds.map((id) => id.toString()));
+    const attendanceByClass = new Map<string, { entries: Map<string, { status: AttendanceStatus; remarks?: string }>; updatedAt?: Date }>();
+    for (const record of attendanceRecords) {
+      attendanceByClass.set(record.classId.toString(), {
+        entries: new Map(record.entries.map((entry) => [entry.studentId.toString(), { status: entry.status, remarks: entry.remarks }])),
+        updatedAt: record.updatedAt,
+      });
+    }
     const rosterByClass = new Map<string, Array<Record<string, unknown>>>();
     for (const enrollment of enrollments) {
       const student = enrollment.studentId as unknown as {
@@ -284,11 +292,14 @@ export class DashboardService {
       if (!student?._id) continue;
       const key = enrollment.classId.toString();
       const roster = rosterByClass.get(key) ?? [];
+      const attendanceEntry = attendanceByClass.get(key)?.entries.get(student._id.toString());
       roster.push({
         _id: student._id,
         admissionNumber: student.admissionNumber,
         name: [student.firstName, student.middleName, student.lastName].filter(Boolean).join(' '),
         rollNumber: enrollment.rollNumber ?? student.rollNumber ?? null,
+        attendanceStatus: attendanceEntry?.status ?? null,
+        attendanceRemarks: attendanceEntry?.remarks ?? null,
       });
       rosterByClass.set(key, roster);
     }
@@ -335,6 +346,15 @@ export class DashboardService {
         (isAcademicStaff || isClassTeacher || getRefId(assignment.createdBy) === userId),
       );
       const currentPeriod = dayEntries.find((entry) => entry.isCurrentPeriod) ?? null;
+      const classAttendance = attendanceByClass.get(schoolClass._id.toString());
+      const attendanceCounts = {
+        present: 0, late: 0, absent: 0, leave: 0,
+        unmarked: rosterByClass.get(schoolClass._id.toString())?.length ?? 0,
+      };
+      for (const entry of classAttendance?.entries.values() ?? []) {
+        attendanceCounts[entry.status] += 1;
+        attendanceCounts.unmarked = Math.max(0, attendanceCounts.unmarked - 1);
+      }
       return {
         class: schoolClass,
         isClassTeacher,
@@ -342,6 +362,7 @@ export class DashboardService {
         currentPeriodId: currentPeriod ? getRefId(currentPeriod.periodId) : null,
         periods: dayEntries,
         students: isFullDay ? (rosterByClass.get(schoolClass._id.toString()) ?? []) : [],
+        attendance: isFullDay ? { ...attendanceCounts, total: attendanceCounts.present + attendanceCounts.late + attendanceCounts.absent + attendanceCounts.leave + attendanceCounts.unmarked, isMarked: Boolean(classAttendance), updatedAt: classAttendance?.updatedAt ?? null } : null,
         classwork: classAssignments.filter((item) => item.kind === AssignmentKind.CLASSWORK),
         homework: classAssignments.filter((item) => item.kind === AssignmentKind.HOMEWORK),
       };
@@ -350,13 +371,24 @@ export class DashboardService {
     const periods = classRows.reduce((sum, item) => sum + item.periods.length, 0);
     const classwork = classRows.reduce((sum, item) => sum + item.classwork.length, 0);
     const homework = classRows.reduce((sum, item) => sum + item.homework.length, 0);
+    const attendance = classRows.reduce((total, item) => {
+      if (!item.attendance) return total;
+      return {
+        present: total.present + item.attendance.present,
+        late: total.late + item.attendance.late,
+        absent: total.absent + item.attendance.absent,
+        leave: total.leave + item.attendance.leave,
+        unmarked: total.unmarked + item.attendance.unmarked,
+        total: total.total + item.attendance.total,
+      };
+    }, { present: 0, late: 0, absent: 0, leave: 0, unmarked: 0, total: 0 });
     return {
       date: dateKey,
       dayOfWeek,
       generatedAt: new Date().toISOString(),
       accessScope: isAcademicStaff ? 'school' : 'teacher_and_class_teacher',
       classes: classRows,
-      summary: { classes: classRows.length, periods, classwork, homework },
+      summary: { classes: classRows.length, periods, classwork, homework, attendance },
     };
   }
 
