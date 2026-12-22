@@ -28,6 +28,10 @@ export class CreateAssignmentDto {
   @IsMongoId()
   topicId?: string;
 
+  @IsOptional()
+  @IsMongoId()
+  supportWeaknessId?: string;
+
   @IsMongoId()
   periodId: string;
 
