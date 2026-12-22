@@ -710,6 +710,20 @@ export function EventsPage() {
     }
   };
 
+  const selectRankedIndividualParticipants = async (event: QuizEvent) => {
+    try {
+      await api.post(`/events/${event._id}/select-ranked-individuals`);
+      await load();
+      notifications.show({
+        title: 'Individual qualification completed',
+        message: `Top candidates meeting the ${event.selectionPassMarks ?? 0}-mark pass threshold have been selected within the ${event.capacity || 'available'} seat limit.`,
+        color: 'green',
+      });
+    } catch (error) {
+      notifications.show({ title: 'Individual qualification failed', message: errorMessage(error), color: 'red' });
+    }
+  };
+
   const selectRankedHouseMembers = async (event: QuizEvent) => {
     try {
       await api.post(`/events/${event._id}/select-ranked-house`);
@@ -1000,6 +1014,16 @@ export function EventsPage() {
                             checked={event.applicationsOpen}
                             onChange={(e) => void patchEvent(event, { applicationsOpen: e.currentTarget.checked })}
                           />
+                        )}
+                        {canManageEvent && event.participationMode === 'individual' && (
+                          <Button
+                            size="xs"
+                            variant="filled"
+                            disabled={event.applicationsOpen || !event.participants.some((person) => person.status !== 'withdrawn')}
+                            onClick={() => void selectRankedIndividualParticipants(event)}
+                          >
+                            Rank & select individual finalists
+                          </Button>
                         )}
                         {(canManageEvent || user?.role === 'house_coordinator') &&
                           (event.participationMode === 'house' || event.type === 'house') && (
