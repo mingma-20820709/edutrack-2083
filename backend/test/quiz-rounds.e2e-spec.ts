@@ -115,6 +115,8 @@ describe('Quiz round execution (isolated MongoDB e2e)', () => {
     await roundModel.deleteMany({ programmeQuizId: programme._id });
     await quizModel.deleteMany({ _id: { $in: [sourceQuiz._id, programme._id] } });
     });
+  });
+
   it('runs a main question, promotes a reserve, then activates the next round', async () => {
     await withSchoolId(new Types.ObjectId().toString(), async () => {
       const actorId = new Types.ObjectId();
