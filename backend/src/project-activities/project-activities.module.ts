@@ -2,6 +2,7 @@ import { Module } from '@nestjs/common';
 import { MongooseModule } from '@nestjs/mongoose';
 import { NotificationsModule } from '../notifications/notifications.module.js';
 import { ProjectActivity, ProjectActivitySchema } from './schemas/project-activity.schema.js';
+import { ProjectSubmission, ProjectSubmissionSchema } from './schemas/project-submission.schema.js';
 import { SchoolClass, SchoolClassSchema } from '../classes/schemas/class.schema.js';
 import { Subject, SubjectSchema } from '../subjects/schemas/subject.schema.js';
 import { Topic, TopicSchema } from '../topics/schemas/topic.schema.js';
@@ -18,6 +19,7 @@ import { ProjectActivitiesService } from './project-activities.service.js';
 @Module({
  imports: [NotificationsModule, MongooseModule.forFeature([
   { name: ProjectActivity.name, schema: ProjectActivitySchema },
+  { name: ProjectSubmission.name, schema: ProjectSubmissionSchema },
   { name: SchoolClass.name, schema: SchoolClassSchema }, { name: Subject.name, schema: SubjectSchema },
   { name: Topic.name, schema: TopicSchema }, { name: AcademicYear.name, schema: AcademicYearSchema },
   { name: AcademicPeriod.name, schema: AcademicPeriodSchema }, { name: Timetable.name, schema: TimetableSchema },
