@@ -22,6 +22,7 @@ import { ForgotPasswordPage } from './pages/ForgotPasswordPage';
 import { LoginPage } from './pages/LoginPage';
 import { PortalHomePage } from './pages/PortalHomePage';
 import { StudentLearningProfilePage } from './pages/StudentLearningProfilePage';
+import { TeacherFollowUpDashboardPage } from './pages/TeacherFollowUpDashboardPage';
 import { ProtectedRoute } from './pages/ProtectedRoute';
 import { QuizDashboardPage } from './pages/QuizDashboardPage';
 import { RegisterSchoolPage } from './pages/RegisterSchoolPage';
@@ -104,6 +105,7 @@ function AppRoutes() {
             <Route path="/assessment-questions" element={<AssessmentQuestionBankPage />} />
             <Route path="/daily-learning-records" element={<DailyLearningRecordPage />} />
             <Route path="/class-daily-performance" element={<ClassDailyPerformancePage />} />
+            <Route path="/teacher-follow-ups" element={<TeacherFollowUpDashboardPage />} />
             <Route path="/assignments/:assignmentId/submissions" element={<AssignmentSubmissionsPage />} />
             <Route path="/students" element={<StudentsPage />} />
             <Route path="/students/:studentId" element={<StudentProfilePage />} />
