@@ -14,7 +14,7 @@ interface ProjectRow {
   classId: { className: string; section: string } | string;
   subjectId: { name: string; code?: string } | string;
   periodId?: { periodNumber: number; startTime: string; endTime: string } | string;
-  dueAt: string; assignedAt: string; resources: Array<{label:string;url:string}>;
+  dueAt: string; assignedAt: string; resources: Array<{label:string;url:string}>;\n  submission?: { description:string; resourceUrl?:string; submittedAt:string; status:'submitted'|'reviewed'|'returned'; isLate:boolean; teacherFeedback?:string; score?:number } | null;
 }
 const today = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kathmandu' }).format(new Date());
 const weekday = (date: string) => new Date(date + 'T00:00:00.000Z').toLocaleDateString('en-US',{weekday:'long',timeZone:'UTC'}).toLowerCase();
@@ -39,7 +39,7 @@ export function ProjectActivitiesPage() {
   const [resourceUrl,setResourceUrl]=useState('');
   const [saving,setSaving]=useState(false);
   const [loading,setLoading]=useState(true);
-  const [publishing,setPublishing]=useState<string|null>(null);
+  const [publishing,setPublishing]=useState<string|null>(null);\n  const [submitting,setSubmitting]=useState<string|null>(null);\n  const [submissionText,setSubmissionText]=useState<Record<string,string>>({});\n  const [submissionLinks,setSubmissionLinks]=useState<Record<string,string>>({});
 
   const load=useCallback(async()=>{
     setLoading(true);
@@ -95,6 +95,20 @@ export function ProjectActivitiesPage() {
       notifications.show({title:'Could not save project',message:Array.isArray(m)?m.join(', '):m||'Check the selected class, subject and period.',color:'red'});
     }finally{setSaving(false);}
   };
+  const submitProject=async(row:ProjectRow)=>{
+    const description=(submissionText[row._id]??row.submission?.description??'').trim();
+    const resourceUrl=(submissionLinks[row._id]??row.submission?.resourceUrl??'').trim();
+    if(!description){notifications.show({title:'Submission description required',message:'Describe the work you completed before submitting.',color:'red'});return;}
+    setSubmitting(row._id);
+    try{
+      await api.post('/project-activities/'+row._id+'/submit',{description,resourceUrl:resourceUrl||undefined});
+      notifications.show({title:'Project submitted',message:'Your project work has been submitted to your teacher.',color:'green'});
+      await load();
+    }catch(error:unknown){
+      const e=error as {response?:{data?:{message?:string|string[]}}};const m=e.response?.data?.message;
+      notifications.show({title:'Could not submit project',message:Array.isArray(m)?m.join(', '):m||'Please try again.',color:'red'});
+    }finally{setSubmitting(null);}
+  };
   const publish=async(row:ProjectRow)=>{
     setPublishing(row._id);
     try{await api.patch('/project-activities/'+row._id+'/publish');notifications.show({title:'Project published',message:'Students and linked parents have been notified.',color:'green'});await load();}
@@ -141,7 +155,20 @@ export function ProjectActivitiesPage() {
           <Text size="sm" mt="sm" style={{whiteSpace:'pre-wrap'}}>{row.instructions}</Text>
           <Text size="xs" c="dimmed" mt="sm">Due: {new Date(row.dueAt).toLocaleDateString()}</Text>
           {!!row.resources?.length&&<Stack gap={4} mt="xs">{row.resources.map((resource,i)=><Text key={i} component="a" href={resource.url} target="_blank" rel="noreferrer" size="sm">{resource.label}</Text>)}</Stack>}
-          {!isLearner&&row.status==='draft'&&<Group justify="flex-end" mt="sm"><Button size="xs" loading={publishing===row._id} onClick={()=>void publish(row)}>Publish project</Button></Group>}
+          {isLearner&&row.submission&&<Card withBorder radius="sm" mt="sm" padding="sm">
+            <Group justify="space-between"><Text size="sm" fw={600}>Your submission</Text><Badge color={row.submission.status==='reviewed'?'green':row.submission.status==='returned'?'orange':'blue'}>{row.submission.status}{row.submission.isLate?' · late':''}</Badge></Group>
+            <Text size="sm" mt="xs">{row.submission.description}</Text>
+            {row.submission.resourceUrl&&<Text component="a" href={row.submission.resourceUrl} target="_blank" rel="noreferrer" size="sm">Open submitted work</Text>}
+            {row.submission.teacherFeedback&&<Text size="sm" mt="xs" c="dimmed">Teacher feedback: {row.submission.teacherFeedback}</Text>}
+            {row.submission.score!==undefined&&<Text size="sm">Score: {row.submission.score}/100</Text>}
+          </Card>}
+          {user?.role==='student'&&row.status==='published'&&row.submission?.status!=='reviewed'&&<Card withBorder radius="sm" mt="sm" padding="sm">
+            <Text fw={600} size="sm">{row.submission?.status==='returned'?'Update your project':'Submit your project'}</Text>
+            <Textarea mt="xs" label="Work description" minRows={3} value={submissionText[row._id]??row.submission?.description??''} onChange={e=>setSubmissionText(old=>({...old,[row._id]:e.currentTarget.value}))}/>
+            <TextInput mt="xs" label="Link to your work (optional)" placeholder="https://..." value={submissionLinks[row._id]??row.submission?.resourceUrl??''} onChange={e=>setSubmissionLinks(old=>({...old,[row._id]:e.currentTarget.value}))}/>
+            <Group justify="flex-end" mt="sm"><Button size="sm" loading={submitting===row._id} onClick={()=>void submitProject(row)}>Submit project</Button></Group>
+          </Card>}
+                    {!isLearner&&row.status==='draft'&&<Group justify="flex-end" mt="sm"><Button size="xs" loading={publishing===row._id} onClick={()=>void publish(row)}>Publish project</Button></Group>}
         </Card>;
       })}</Stack>:<Text c="dimmed" ta="center" py="lg">{loading?'Loading projects…':'No project activities yet.'}</Text>}
     </Card>
