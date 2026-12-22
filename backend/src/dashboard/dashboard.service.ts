@@ -11,6 +11,7 @@ import { Evaluation } from '../evaluations/schemas/evaluation.schema.js';
 import { DailyAttendance, AttendanceStatus } from '../daily-records/schemas/daily-attendance.schema.js';
 import { StudentWeakness, WeaknessStatus } from '../weaknesses/schemas/student-weakness.schema.js';
 import { ParentStudent } from '../parent-students/schemas/parent-student.schema.js';
+import { Enrollment, EnrollmentStatus } from '../enrollments/schemas/enrollment.schema.js';
 import { Timetable, TimetableStatus, TimetableDay } from '../academic-management/schemas/timetable.schema.js';
 import { ReportsService } from '../reports/reports.service.js';
 import { ACADEMIC_STAFF_ROLES, TEACHING_STAFF_ROLES, UserRole } from '../users/schemas/user.schema.js';
@@ -30,6 +31,7 @@ export class DashboardService {
     @InjectModel(DailyAttendance.name) private readonly attendanceModel: Model<DailyAttendance>,
     @InjectModel(StudentWeakness.name) private readonly weaknessModel: Model<StudentWeakness>,
     @InjectModel(ParentStudent.name) private readonly parentStudentModel: Model<ParentStudent>,
+    @InjectModel(Enrollment.name) private readonly enrollmentModel: Model<Enrollment>,
     @InjectModel(Timetable.name) private readonly timetableModel: Model<Timetable>,
     private readonly reportsService: ReportsService,
   ) {}
@@ -184,7 +186,8 @@ export class DashboardService {
     if (!isAcademicStaff && !isTeachingStaff) {
       throw new ForbiddenException('You cannot view the school daily teaching overview');
     }
-    const dateKey = dateInput ?? new Date().toISOString().slice(0, 10);
+    const schoolNow = this.schoolDateTime();
+    const dateKey = dateInput ?? schoolNow.dateKey;
     if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(dateKey) || Number.isNaN(Date.parse(dateKey + 'T00:00:00.000Z'))) {
       throw new BadRequestException('Date must use YYYY-MM-DD format');
     }
@@ -224,7 +227,7 @@ export class DashboardService {
       return { date: dateKey, dayOfWeek, generatedAt: new Date().toISOString(), classes: [], summary: { classes: 0, periods: 0, classwork: 0, homework: 0 } };
     }
 
-    const [classes, timetables, assignments] = await Promise.all([
+    const [classes, timetables, assignments, enrollments] = await Promise.all([
       this.classModel.find({ _id: { $in: classIds }, isActive: true })
         .select('className section academicYear classTeacherId')
         .populate('classTeacherId', 'displayName username')
@@ -251,6 +254,9 @@ export class DashboardService {
         .populate('periodId', 'periodNumber startTime endTime sessionType')
         .populate('createdBy', 'displayName username')
         .sort({ assignedAt: 1, _id: 1 }).lean(),
+      this.enrollmentModel.find({ classId: { $in: classIds }, status: EnrollmentStatus.ACTIVE })
+        .populate({ path: 'studentId', select: 'admissionNumber firstName middleName lastName rollNumber status', match: { status: StudentStatus.ACTIVE } })
+        .sort({ rollNumber: 1, _id: 1 }).lean(),
     ]);
 
     const getRefId = (value: unknown): string => {
@@ -258,6 +264,26 @@ export class DashboardService {
       return String(value);
     };
     const classTeacherSet = new Set(classTeacherIds.map((id) => id.toString()));
+    const rosterByClass = new Map<string, Array<Record<string, unknown>>>();
+    for (const enrollment of enrollments) {
+      const student = enrollment.studentId as unknown as {
+        _id: Types.ObjectId; admissionNumber: string; firstName: string; middleName?: string;
+        lastName: string; rollNumber?: number; status?: StudentStatus;
+      } | null;
+      if (!student?._id) continue;
+      const key = enrollment.classId.toString();
+      const roster = rosterByClass.get(key) ?? [];
+      roster.push({
+        _id: student._id,
+        admissionNumber: student.admissionNumber,
+        name: [student.firstName, student.middleName, student.lastName].filter(Boolean).join(' '),
+        rollNumber: enrollment.rollNumber ?? student.rollNumber ?? null,
+      });
+      rosterByClass.set(key, roster);
+    }
+    const schoolTime = schoolNow.time;
+    const nowMinutes = schoolTime.hour * 60 + schoolTime.minute;
+    const isSelectedDateToday = dateKey === schoolNow.dateKey;
     const classRows = classes.map((schoolClass) => {
       const isClassTeacher = classTeacherSet.has(schoolClass._id.toString());
       const isFullDay = isAcademicStaff || isClassTeacher;
@@ -265,23 +291,41 @@ export class DashboardService {
       const dayEntries = (timetable?.entries ?? [])
         .filter((entry) => entry.dayOfWeek === dayOfWeek)
         .filter((entry) => isFullDay || getRefId(entry.teacherId) === teacherId?.toString())
-        .map((entry) => ({
-          ...entry,
-          assignments: assignments.filter((assignment) =>
-            assignment.classId.toString() === schoolClass._id.toString() &&
-            getRefId(assignment.periodId) === getRefId(entry.periodId) &&
-            (isFullDay || getRefId(assignment.createdBy) === userId),
-          ),
-        }));
+        .map((entry) => {
+          const period = entry.periodId as unknown as { startTime?: string; endTime?: string };
+          const start = period?.startTime ? this.timeToMinutes(period.startTime) : -1;
+          const end = period?.endTime ? this.timeToMinutes(period.endTime) : -1;
+          const isCurrentPeriod = isSelectedDateToday && start >= 0 && end > start && nowMinutes >= start && nowMinutes < end;
+          const isUpcomingPeriod = isSelectedDateToday && start > nowMinutes;
+          return {
+            ...entry,
+            isCurrentPeriod,
+            isUpcomingPeriod,
+            periodState: isCurrentPeriod ? 'current' : isUpcomingPeriod ? 'upcoming' : 'completed',
+            assignments: assignments.filter((assignment) =>
+              assignment.classId.toString() === schoolClass._id.toString() &&
+              getRefId(assignment.periodId) === getRefId(entry.periodId) &&
+              (isFullDay || getRefId(assignment.createdBy) === userId),
+            ),
+          };
+        })
+        .sort((a, b) => {
+          const left = (a.periodId as unknown as { startTime?: string }).startTime ?? '';
+          const right = (b.periodId as unknown as { startTime?: string }).startTime ?? '';
+          return left.localeCompare(right);
+        });
       const classAssignments = assignments.filter((assignment) =>
         assignment.classId.toString() === schoolClass._id.toString() &&
         (isAcademicStaff || isClassTeacher || getRefId(assignment.createdBy) === userId),
       );
+      const currentPeriod = dayEntries.find((entry) => entry.isCurrentPeriod) ?? null;
       return {
         class: schoolClass,
         isClassTeacher,
         isFullDay,
+        currentPeriodId: currentPeriod ? getRefId(currentPeriod.periodId) : null,
         periods: dayEntries,
+        students: isFullDay ? (rosterByClass.get(schoolClass._id.toString()) ?? []) : [],
         classwork: classAssignments.filter((item) => item.kind === AssignmentKind.CLASSWORK),
         homework: classAssignments.filter((item) => item.kind === AssignmentKind.HOMEWORK),
       };
@@ -344,6 +388,24 @@ export class DashboardService {
       const progress = canViewResults && student.currentClassId
         ? await this.reportsService.getStudentProgress(student._id.toString(), { from, to }, userId, role)
         : null;
+      const todayKey = this.schoolDateTime().dateKey;
+      const todayStart = new Date(todayKey + 'T00:00:00.000Z');
+      const tomorrowStart = new Date(todayStart);
+      tomorrowStart.setUTCDate(tomorrowStart.getUTCDate() + 1);
+      const dailyActivities = await this.assignmentModel.find({
+        studentIds: student._id,
+        status: { $in: [AssignmentStatus.PUBLISHED, AssignmentStatus.CLOSED] },
+        $or: [
+          { kind: AssignmentKind.CLASSWORK, sessionDate: { $gte: todayStart, $lt: tomorrowStart } },
+          { kind: AssignmentKind.HOMEWORK, assignedAt: { $gte: todayStart, $lt: tomorrowStart } },
+        ],
+      })
+        .select('title kind status assignedAt sessionDate dueAt periodId sessionType dayOfWeek subjectId classId createdBy')
+        .populate('periodId', 'periodNumber startTime endTime sessionType')
+        .populate('subjectId', 'name code')
+        .populate('classId', 'className section')
+        .populate('createdBy', 'displayName username')
+        .sort({ assignedAt: 1, _id: 1 }).lean();
       return {
         student: {
           id: student._id,
@@ -362,6 +424,7 @@ export class DashboardService {
         },
         summary: progress?.summary ?? null,
         upcomingWork: progress?.work.filter((item) => item.status === 'pending') ?? [],
+        dailyActivities,
         activeWeaknesses: progress?.weaknesses.filter((item) => item.status === WeaknessStatus.ACTIVE) ?? [],
       };
     }));
@@ -370,6 +433,29 @@ export class DashboardService {
       period: { from, to, days: 30 },
       children: children.filter((child): child is NonNullable<typeof child> => child !== null),
     };
+  }
+
+  private schoolDateTime(now = new Date()) {
+    const timezone = process.env.SCHOOL_TIMEZONE || 'Asia/Kathmandu';
+    const parts = new Intl.DateTimeFormat('en-GB', {
+      timeZone: timezone,
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+      hour: '2-digit',
+      minute: '2-digit',
+      hourCycle: 'h23',
+    }).formatToParts(now);
+    const values = Object.fromEntries(parts.map((part) => [part.type, part.value]));
+    return {
+      dateKey: `${values.year}-${values.month}-${values.day}`,
+      time: { hour: Number(values.hour), minute: Number(values.minute) },
+    };
+  }
+
+  private timeToMinutes(value: string) {
+    const [hours, minutes] = value.split(':').map(Number);
+    return hours * 60 + minutes;
   }
 
   private lastThirtyDays() {
