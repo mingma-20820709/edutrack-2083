@@ -139,6 +139,8 @@ export class CreateQuizDto {
   @IsOptional() @IsIn(['easy', 'medium', 'hard', 'mixed']) difficulty?: 'easy' | 'medium' | 'hard' | 'mixed';
   @IsOptional() @IsInt() @Min(5) @Max(3600) regularQuestionSeconds?: number;
   @IsOptional() @IsInt() @Min(5) @Max(3600) passQuestionSeconds?: number;
+  @IsOptional() @IsDateString() selectionDate?: string;
+  @IsOptional() @IsDateString() finalCompetitionDate?: string;
 
   @IsOptional() @IsEnum(QUIZ_ROTATION_TYPES) rotationType?: QuizRotationType;
   @IsOptional() @IsEnum(QUIZ_ROUND_FORMATS) roundFormat?: QuizRoundFormat;
