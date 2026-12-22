@@ -76,7 +76,7 @@ type EventItem = {
   rounds?: Array<{ name: string; format?: string; questionFormat?: string; answerMode?: string; questionCategoryMode?: string; questionCategories?: string[]; questionTopics?: string[]; questionCount?: number; timeLimitSeconds?: number }>;
 };
 type StaffUser = { _id: string; displayName?: string; username?: string; role: string };
-type ManagedQuizRound = { _id: string; order: number; name: string; status: string; format: string; questionCount: number; qualificationMarks?: number; timeLimitSeconds: number; correctPoints: number; wrongPenalty?: number; negativeMarkingEnabled?: boolean; timeBonusPoints?: number; allowSteal?: boolean; allowPass: boolean; passPoints: number; maxPassesPerQuestion?: number; allowAudienceFallback?: boolean; audienceAnswerSeconds?: number; audiencePoints?: number; rotationType: 'unidirectional' | 'bidirectional'; questionQuizId?: string | { _id: string; title?: string }; questionIds?: string[] };
+type ManagedQuizRound = { _id: string; order: number; name: string; status: string; format: string; questionCount: number; qualificationMarks?: number; timeLimitSeconds: number; correctPoints: number; wrongPenalty?: number; negativeMarkingEnabled?: boolean; timeBonusPoints?: number; allowSteal?: boolean; allowPass: boolean; passPoints: number; maxPassesPerQuestion?: number; allowAudienceFallback?: boolean; audienceAnswerSeconds?: number; audiencePoints?: number; rotationType: 'unidirectional' | 'bidirectional'; questionQuizId?: string | { _id: string; title?: string }; questionIds?: string[]; reserveQuestionIds?: string[] };
 type IndependentGkQuestion = {
   _id: string; text: string; textNepali?: string; type: string; difficulty: string;
   categoryId?: { name?: string } | string; status: string;
@@ -684,6 +684,32 @@ export function QuizzesPage() {
     } catch (error) {
       setProgrammeRounds([]);
       notifications.show({ title: 'Could not load rounds', message: errMsg(error), color: 'red' });
+    }
+  };
+
+  const autoSelectRoundQuestions = async (round: ManagedQuizRound) => {
+    if (!roundProgramme) return;
+    setRoundSaving(true);
+    try {
+      const { data } = await api.post<{
+        roundId: string;
+        mainQuestionCount: number;
+        reserveQuestionCount: number;
+        questionIds: string[];
+        reserveQuestionIds: string[];
+      }>(`/quiz/quizzes/${roundProgramme._id}/rounds/${round._id}/auto-select-questions`);
+      setProgrammeRounds((current) => current.map((item) => item._id === round._id
+        ? { ...item, questionIds: data.questionIds, reserveQuestionIds: data.reserveQuestionIds }
+        : item));
+      notifications.show({
+        title: 'Round questions selected',
+        message: `${data.mainQuestionCount} main questions and ${data.reserveQuestionCount} reserve questions selected.`,
+        color: 'green',
+      });
+    } catch (error) {
+      notifications.show({ title: 'Automatic selection failed', message: errMsg(error), color: 'red' });
+    } finally {
+      setRoundSaving(false);
     }
   };
 
@@ -1815,8 +1841,20 @@ export function QuizzesPage() {
                         {' · +' + (round.timeBonusPoints ?? 0) + ' time bonus'}
                         {round.allowSteal ? ' · Steal enabled' : ''}
                       </Text>
+                      <Text size="xs" c="dimmed">
+                        Questions selected: ${round.questionIds?.length ?? 0} main · ${round.reserveQuestionIds?.length ?? 0} reserve
+                      </Text>
                     </Stack>
                     <Group gap="xs">
+                      <Button
+                        size="xs"
+                        variant="light"
+                        loading={roundSaving}
+                        disabled={round.status === 'completed' || round.status === 'cancelled' || round.status === 'live'}
+                        onClick={() => void autoSelectRoundQuestions(round)}
+                      >
+                        Select auto questions
+                      </Button>
                       <Badge variant="light" color={round.status === 'completed' ? 'teal' : 'gray'}>{round.status}</Badge>
                       <Button
                         size="xs"
