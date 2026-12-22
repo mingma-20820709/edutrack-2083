@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import axios from 'axios';
 import {
@@ -320,6 +320,7 @@ export function EventsPage() {
   const [loadingStudents, setLoadingStudents] = useState(false);
   const [savingParticipant, setSavingParticipant] = useState(false);
   const [rosterSectionFilter, setRosterSectionFilter] = useState<string | null>(null);
+  const pendingSelectionScoreSaves = useRef<Promise<void>[]>([]);
 
   const canOrganize = !['student', 'parent', 'house_coordinator'].includes(user?.role || '');
 
@@ -558,6 +559,7 @@ export function EventsPage() {
 
   const randomizeEventGroups = async (event: QuizEvent) => {
     try {
+      await Promise.all([...pendingSelectionScoreSaves.current]);
       await api.post(`/events/${event._id}/randomize-groups`);
       await load();
       notifications.show({ title: 'Teams assigned', message: 'Selected participants have been assigned into competition groups.', color: 'green' });
@@ -701,17 +703,25 @@ export function EventsPage() {
     }
   };
 
-  const updateParticipantScore = async (eventId: string, idx: number, score: number) => {
-    try {
-      await api.patch(`/events/${eventId}/participants/${idx}/score`, { score });
-      await load();
-    } catch (error) {
-      notifications.show({ title: 'Could not save selection score', message: errorMessage(error), color: 'red' });
-    }
+  const updateParticipantScore = (eventId: string, idx: number, score: number) => {
+    const save = (async () => {
+      try {
+        await api.patch(`/events/${eventId}/participants/${idx}/score`, { score });
+        await load();
+      } catch (error) {
+        notifications.show({ title: 'Could not save selection score', message: errorMessage(error), color: 'red' });
+      }
+    })();
+    pendingSelectionScoreSaves.current.push(save);
+    void save.finally(() => {
+      pendingSelectionScoreSaves.current = pendingSelectionScoreSaves.current.filter((pending) => pending !== save);
+    });
+    return save;
   };
 
   const selectRankedIndividualParticipants = async (event: QuizEvent) => {
     try {
+      await Promise.all([...pendingSelectionScoreSaves.current]);
       await api.post(`/events/${event._id}/select-ranked-individuals`);
       await load();
       notifications.show({
@@ -726,6 +736,7 @@ export function EventsPage() {
 
   const selectRankedHouseMembers = async (event: QuizEvent) => {
     try {
+      await Promise.all([...pendingSelectionScoreSaves.current]);
       await api.post(`/events/${event._id}/select-ranked-house`);
       await load();
       notifications.show({
@@ -1107,7 +1118,7 @@ export function EventsPage() {
                                     size="xs"
                                     w={88}
                                     min={0}
-                                    max={1000}
+                                    max={event.selectionTotalMarks ?? 100}
                                     defaultValue={person.selectionScore}
                                     onBlur={(blurEvent) => {
                                       const score = Number(blurEvent.currentTarget.value);
