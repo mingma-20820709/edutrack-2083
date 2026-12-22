@@ -226,7 +226,8 @@ export function PortalHomePage() {
         </div>
         <Group>
           <Button variant="light" onClick={() => navigate('/my-timetable')}>View timetable</Button>
-          {!isParent && <Button variant="light" onClick={() => navigate('/my-work')}>My assigned work</Button>}
+          {!isParent && <Button variant="light" onClick={() => navigate('/my-work')}>My assigned work</Button>
+          {!isParent && <Button variant="light" onClick={() => navigate('/learning-profile')}>Learning profile</Button>}
           <Button variant="default" onClick={() => void signOut()}>Sign out</Button>
         </Group>
       </div>
@@ -305,6 +306,7 @@ export function PortalHomePage() {
                   <Text size="sm" c="dimmed">Admission {child.student.admissionNumber} · {child.student.class ? `${child.student.class.className} ${child.student.class.section}` : 'Class not assigned'}</Text>
                 </div>
                 <Group gap="xs">
+                  {child.permissions.canViewResults && <Button size="xs" variant="light" onClick={() => navigate('/learning-profile/' + child.student.id)}>Learning profile</Button>}
                   {child.permissions.canViewResults && <Badge color="green" variant="light">Results enabled</Badge>}
                   {child.permissions.canViewAttendance && <Badge color="blue" variant="light">Attendance enabled</Badge>}
                 </Group>
