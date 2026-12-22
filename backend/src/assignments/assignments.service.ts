@@ -13,6 +13,7 @@ import { Subject } from '../subjects/schemas/subject.schema.js';
 import { Topic } from '../topics/schemas/topic.schema.js';
 import { AcademicYear } from '../academic-years/schemas/academic-year.schema.js';
 import { Student, StudentStatus } from '../students/schemas/student.schema.js';
+import { StudentWeakness } from '../weaknesses/schemas/student-weakness.schema.js';
 import { Enrollment, EnrollmentStatus } from '../enrollments/schemas/enrollment.schema.js';
 import { Teacher } from '../teachers/schemas/teacher.schema.js';
 import { TeacherAssignment } from '../teacher-assignments/schemas/teacher-assignment.schema.js';
@@ -63,6 +64,8 @@ export class AssignmentsService {
     private readonly periodModel: Model<AcademicPeriod>,
     @InjectModel(Timetable.name)
     private readonly timetableModel: Model<Timetable>,
+    @InjectModel(StudentWeakness.name)
+    private readonly weaknessModel: Model<StudentWeakness>,
     private readonly notificationsService: NotificationsService,
   ) {}
 
@@ -192,6 +195,27 @@ export class AssignmentsService {
       throw new BadRequestException('One or more selected students are inactive');
     }
 
+    let supportWeaknessId: Types.ObjectId | undefined;
+    if (dto.supportWeaknessId) {
+      this.assertObjectId(dto.supportWeaknessId);
+      if (kind !== AssignmentKind.CLASSWORK) {
+        throw new BadRequestException('Learning-support interventions must be created as classwork');
+      }
+      if (selectedIds.length !== 1) {
+        throw new BadRequestException('A learning-support intervention must target exactly one student');
+      }
+      const weakness = await this.weaknessModel.findOne({
+        _id: new Types.ObjectId(dto.supportWeaknessId),
+        studentId: new Types.ObjectId(selectedIds[0]),
+        classId: new Types.ObjectId(dto.classId),
+        subjectId: new Types.ObjectId(dto.subjectId),
+      }).select('_id').lean();
+      if (!weakness) {
+        throw new BadRequestException('The selected learning-support record must belong to the targeted student, class and subject');
+      }
+      supportWeaknessId = weakness._id;
+    }
+
     const requestedQuestionIds = dto.questionIds ?? [];
     if (kind === AssignmentKind.HOMEWORK && requestedQuestionIds.length === 0) throw new BadRequestException('Homework requires at least one question');
     const questionIds = [...new Set(requestedQuestionIds)];
@@ -244,6 +268,7 @@ export class AssignmentsService {
       classId: new Types.ObjectId(dto.classId),
       subjectId: new Types.ObjectId(dto.subjectId),
       topicId: dto.topicId ? new Types.ObjectId(dto.topicId) : undefined,
+      supportWeaknessId,
       periodId: new Types.ObjectId(dto.periodId),
       sessionType: dto.sessionType as AcademicSessionType,
       dayOfWeek: dto.dayOfWeek as TimetableDay,
