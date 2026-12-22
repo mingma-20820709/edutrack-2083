@@ -34,6 +34,11 @@ interface PeriodEntry {
   periodState?: 'current' | 'upcoming' | 'completed';
 }
 type AttendanceValue = 'present' | 'absent' | 'late' | 'leave';
+interface StudentActivitySummary {
+  classwork: { assigned: number; submitted: number; evaluated: number; awaitingEvaluation: number; inProgress: number; notStarted: number };
+  homework: { assigned: number; submitted: number; evaluated: number; awaitingEvaluation: number; inProgress: number; notStarted: number };
+  projects: { assigned: number; submitted: number; reviewed: number; returned: number; notSubmitted: number };
+}
 interface DailyClass {
   class: { _id: string; className: string; section: string; classTeacherId?: { displayName?: string; username?: string } | string };
   isClassTeacher: boolean;
@@ -42,7 +47,7 @@ interface DailyClass {
   classwork: DailyAssignment[];
   homework: DailyAssignment[];
   currentPeriodId?: string | null;
-  students?: Array<{ _id: string; admissionNumber: string; name: string; rollNumber?: number | null; attendanceStatus?: AttendanceValue | null; attendanceRemarks?: string | null }>;
+  students?: Array<{ _id: string; admissionNumber: string; name: string; rollNumber?: number | null; attendanceStatus?: AttendanceValue | null; attendanceRemarks?: string | null; activitySummary?: StudentActivitySummary }>;
   attendance?: { present: number; late: number; absent: number; leave: number; unmarked: number; total: number; isMarked: boolean; updatedAt?: string | null } | null;
 }
 interface DailyOverview {
@@ -210,7 +215,7 @@ export function DailyTeachingOverviewPage() {
                       <Stack gap={4}>
                         {item.students.map((student) => (
                           <Group key={student._id} justify="space-between" wrap="nowrap">
-                            <div><Text size="sm">{student.rollNumber ? `#${student.rollNumber} · ` : ''}{student.name}</Text><Text size="xs" c="dimmed">{student.admissionNumber}</Text></div>
+                            <div><Text size="sm">{student.rollNumber ? `#${student.rollNumber} · ` : ''}{student.name}</Text><Text size="xs" c="dimmed">{student.admissionNumber}</Text>{student.activitySummary && <Text size="xs" c="dimmed">CW {student.activitySummary.classwork.submitted}/{student.activitySummary.classwork.assigned} · HW {student.activitySummary.homework.submitted}/{student.activitySummary.homework.assigned} · Projects {student.activitySummary.projects.submitted}/{student.activitySummary.projects.assigned}</Text>}</div>
                             {item.isClassTeacher ? (
                               <Select
                                 aria-label={`Attendance for ${student.name}`}
