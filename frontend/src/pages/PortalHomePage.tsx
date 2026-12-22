@@ -63,6 +63,49 @@ interface WeaknessItem {
   occurrenceCount: number;
 }
 
+
+interface ClassworkPerformance {
+  totals: {
+    activities: number; recorded: number; completed: number; partial: number; notCompleted: number;
+    onTime: number; late: number; didWork: number; didNotWork: number; assisted: number;
+    goodHandwriting: number; satisfactoryHandwriting: number; handwritingNeedsImprovement: number;
+    handwritingAssessed: number; hasBook: number; noBook: number; bookRequired: number;
+  };
+  completionRate: number | null;
+  bookMissingRate: number | null;
+  periods: Array<{ periodNumber: number; activities: number; completed: number; notCompleted: number; recorded: number }>;
+  history: Array<{ assignmentId: string; title: string; date: string; subject: string | null; periodNumber: number | null; completion: string; timeliness: string; participation: string; handwriting: string; bookStatus: string; remarks: string | null }>;
+  patterns: { repeatedIncompleteWork: boolean; repeatedMissingBook: boolean; repeatedHandwritingSupport: boolean };
+}
+function ClassworkPerformancePanel({ data }: { data: ClassworkPerformance | null | undefined }) {
+  if (!data || !data.totals.activities) return <Card withBorder radius="lg" mt="lg"><Text fw={700}>Classwork performance trends</Text><Text size="sm" c="dimmed" mt="xs">No classwork observations have been recorded in this reporting period yet.</Text></Card>;
+  return <Card withBorder radius="lg" mt="lg">
+    <Group justify="space-between" mb="sm"><Text fw={700}>Classwork performance trends</Text><Badge variant="light">Last 30 days</Badge></Group>
+    <SimpleGrid cols={{ base: 2, sm: 4 }}>
+      <Metric label="Classwork recorded" value={data.totals.recorded + ' / ' + data.totals.activities} />
+      <Metric label="Completed" value={data.totals.completed} />
+      <Metric label="Incomplete" value={data.totals.notCompleted} />
+      <Metric label="Late" value={data.totals.late} />
+      <Metric label="Good handwriting" value={data.totals.goodHandwriting} />
+      <Metric label="Needs handwriting support" value={data.totals.handwritingNeedsImprovement} />
+      <Metric label="Missing book" value={data.totals.noBook} />
+      <Metric label="Completion rate" value={data.completionRate === null ? '—' : data.completionRate + '%'} />
+    </SimpleGrid>
+    <Text fw={600} size="sm" mt="md" mb="xs">By timetable period</Text>
+    {data.periods.length ? <Stack gap="xs">{data.periods.map((item) => <Group key={item.periodNumber} justify="space-between"><Text size="sm">Period {item.periodNumber}</Text><Text size="sm" c="dimmed">{item.completed} completed · {item.notCompleted} incomplete · {item.activities} records</Text></Group>)}</Stack> : <Text size="sm" c="dimmed">No period-wise observations yet.</Text>}
+    {(data.patterns.repeatedIncompleteWork || data.patterns.repeatedMissingBook || data.patterns.repeatedHandwritingSupport) && <Alert color="yellow" mt="md" title="Patterns to review">
+      {data.patterns.repeatedIncompleteWork && <Text size="sm">Repeated incomplete classwork observations.</Text>}
+      {data.patterns.repeatedMissingBook && <Text size="sm">Repeated missing-book observations.</Text>}
+      {data.patterns.repeatedHandwritingSupport && <Text size="sm">Handwriting support has been recorded repeatedly.</Text>}
+    </Alert>}
+    <Text fw={600} size="sm" mt="md" mb="xs">Recent observation history</Text>
+    {data.history.slice(-5).reverse().map((item) => <Group key={item.assignmentId} justify="space-between" align="flex-start" py={4}>
+      <div><Text size="sm" fw={600}>{item.title}</Text><Text size="xs" c="dimmed">{new Date(item.date).toLocaleDateString()} · {item.subject || 'Subject'} · {item.periodNumber ? 'Period ' + item.periodNumber : 'No period'}</Text></div>
+      <Badge variant="light">{item.completion.replaceAll('_', ' ')}</Badge>
+    </Group>)}
+  </Card>;
+}
+
 interface StudentDashboard {
   student: {
     firstName: string;
@@ -76,6 +119,7 @@ interface StudentDashboard {
   upcomingWork: WorkItem[];
   dailyActivities?: WorkItem[];
   activeWeaknesses: WeaknessItem[];
+  classworkPerformance?: ClassworkPerformance | null;
 }
 
 interface ParentChildDashboard {
@@ -94,6 +138,7 @@ interface ParentChildDashboard {
   upcomingWork: WorkItem[];
   dailyActivities?: WorkItem[];
   activeWeaknesses: WeaknessItem[];
+  classworkPerformance?: ClassworkPerformance | null;
 }
 
 interface ParentDashboard {
@@ -294,6 +339,7 @@ export function PortalHomePage() {
                   </Card>
               {child.summary ? (
                 <>
+                  <ClassworkPerformancePanel data={child.classworkPerformance} />
                   <SimpleGrid cols={{ base: 2, sm: 4 }}>
                     <Metric label="Assigned work" value={child.summary.overall.assigned} />
                     <Metric label="Evaluated" value={child.summary.overall.evaluated} />
