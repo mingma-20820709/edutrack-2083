@@ -1,4 +1,4 @@
-import { Body, Controller, Get, Patch, Post, Query, UseGuards } from '@nestjs/common';
+import { Body, Controller, Get, Param, Patch, Post, Query, UseGuards } from '@nestjs/common';
 import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { CurrentUser } from '../auth/decorators/current-user.decorator.js';
 import { Roles } from '../auth/decorators/roles.decorator.js';
@@ -26,7 +26,7 @@ export class ProjectActivitiesController {
   findAll(@Query() query: QueryProjectActivitiesDto, @CurrentUser() actor: Actor) { return this.service.findAll(query, actor); }
   @Patch(':id/publish')
   @Roles(...ACADEMIC_STAFF_ROLES, ...TEACHING_STAFF_ROLES)
-  publish(@CurrentUser() actor: Actor, @Query('id') _id?: string) { return this.service.publish(_id ?? '', actor); }
+  publish(@Param('id') id: string, @CurrentUser() actor: Actor) { return this.service.publish(id, actor); }
   @Get('mine')
   @Roles(UserRole.STUDENT, UserRole.PARENT)
   @ApiOperation({ summary: 'List published projects assigned to the signed-in student or linked children' })
