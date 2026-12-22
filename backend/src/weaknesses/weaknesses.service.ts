@@ -209,9 +209,10 @@ export class WeaknessesService {
     if (plan.status === 'closed') throw new BadRequestException('This support plan is already closed');
     if (input.action === 'close') {
       const activeGoals = plan.goals.filter((goal) => goal.status !== 'revised');
-      const latest = plan.progress.length ? [...plan.progress].sort((a,b)=>new Date(b.assessedAt).getTime()-new Date(a.assessedAt).getTime())[0] : undefined;
+      const latestReassessment = plan.progress.filter((entry) => entry.evidenceType === 'reassessment')
+        .sort((a,b)=>new Date(b.assessedAt).getTime()-new Date(a.assessedAt).getTime())[0];
       if (!input.closureOutcome?.trim()) throw new BadRequestException('Record the outcome when closing a support plan');
-      if (!activeGoals.length || !latest || latest.evidenceType !== 'reassessment' || activeGoals.some((goal) => latest.percentage < goal.targetPercentage)) {
+      if (!activeGoals.length || !latestReassessment || activeGoals.some((goal) => latestReassessment.percentage < goal.targetPercentage)) {
         throw new BadRequestException('All active measurable goals must be achieved in a recorded reassessment before closing this plan');
       }
       plan.status = 'closed';
