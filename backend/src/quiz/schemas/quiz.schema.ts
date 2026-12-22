@@ -257,6 +257,9 @@ export class Quiz {
   @Prop({ min: 5, max: 3600, default: 30 }) regularQuestionSeconds: number;
   @Prop({ min: 5, max: 3600, default: 20 }) passQuestionSeconds: number;
 
+  @Prop({ type: Date }) selectionDate?: Date;
+  @Prop({ type: Date }) finalCompetitionDate?: Date;
+
   @Prop({ type: String, enum: QUIZ_ROTATION_TYPES, default: 'unidirectional' })
   rotationType: QuizRotationType;
 
