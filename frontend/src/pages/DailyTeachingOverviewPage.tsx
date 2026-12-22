@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import {
   Alert, Badge, Button, Card, Group, SimpleGrid, Stack, Text, TextInput, Title,
 } from '@mantine/core';
-import { IconCalendarClock, IconClipboardList, IconRefresh } from '@tabler/icons-react';
+import { IconBook, IconCalendarClock, IconClipboardList, IconRefresh } from '@tabler/icons-react';
 import api from '../lib/api';
 import { useAuth } from '../lib/useAuth';
 
@@ -17,10 +17,9 @@ interface DailyAssignment {
   status: string;
   dueAt?: string;
   sessionDate?: string;
-  totalMarks: number;
+  totalMarks?: number;
   questions?: Array<{ questionId: string }>;
   instructions?: string;
-  dueAt?: string;
   createdBy?: { _id?: string; displayName?: string; username?: string };
 }
 interface PeriodEntry {
