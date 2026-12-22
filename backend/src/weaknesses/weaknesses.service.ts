@@ -111,7 +111,7 @@ export class WeaknessesService {
     await this.notificationsService.notifyStudents([weakness.studentId], {
       category: NotificationCategory.LEARNING_SUPPORT,
       title: 'Learning-support review completed',
-      message: 'A teacher recorded a learning-support review. Open the learning profile to view the latest feedback and next steps.',
+      message: 'A teacher recorded a learning-support review. Open the portal to view the latest feedback and next steps.',
       entityType: 'student_weakness',
       entityId: weakness._id,
       actionUrl: '/portal',
@@ -179,7 +179,7 @@ export class WeaknessesService {
     await this.notificationsService.notifyStudents([weakness.studentId], {
       category: NotificationCategory.LEARNING_SUPPORT,
       title: 'Learning-support review scheduled',
-      message: 'A teacher scheduled a learning-support review for ' + date.toLocaleDateString() + '. Open the learning profile to view the support plan.',
+      message: 'A teacher scheduled a learning-support review for ' + date.toLocaleDateString() + '. Open the portal to view the support plan.',
       entityType: 'student_weakness',
       entityId: weakness._id,
       actionUrl: '/portal',
