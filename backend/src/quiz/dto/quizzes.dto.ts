@@ -84,6 +84,7 @@ export class AutoPickQuestionsDto {
   @IsInt() @Min(1) @Max(100) count: number;
   @IsOptional() @IsBoolean() includeEventSpecific?: boolean;
   @IsOptional() @IsMongoId() eventId?: string;
+  @IsOptional() @IsArray() @IsMongoId({ each: true }) excludeQuestionIds?: string[];
 }
 
 export class AutoPickGkQuestionsDto {
