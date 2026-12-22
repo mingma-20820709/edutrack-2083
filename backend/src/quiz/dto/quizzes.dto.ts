@@ -315,3 +315,9 @@ export class GradeAttemptDto {
   @Type(() => GradeAnswerItemDto)
   grades: GradeAnswerItemDto[];
 }
+
+
+export class SubmitAudienceAnswerDto {
+  @IsString() @MaxLength(1000) answer: string;
+  @IsBoolean() isCorrect: boolean;
+}
