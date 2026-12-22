@@ -236,7 +236,7 @@ export class ReportsService {
 
     const [assignments, attendanceRecords, weaknesses] = await Promise.all([
       this.assignmentModel.find(assignmentFilter as never)
-        .select('kind title subjectId topicId studentIds assignedAt sessionDate dueAt totalMarks studentRecords')
+        .select('kind title subjectId topicId supportWeaknessId studentIds assignedAt sessionDate dueAt totalMarks studentRecords')
         .populate('subjectId', 'name code')
         .populate('topicId', 'name title')
         .lean(),
@@ -274,6 +274,7 @@ export class ReportsService {
       missing: number; late: number; marksAwarded: number; availableMarks: number;
       attendancePresent: number; attendanceAbsent: number; attendanceLate: number; attendanceLeave: number;
       evaluatedPercentages: number[];
+      interventions: { assigned: number; evaluated: number; awaitingEvaluation: number; students: Set<string>; weaknesses: Set<string>; percentages: number[] };
       classworkObservations: { recorded: number; completed: number; partial: number; notCompleted: number; late: number; participated: number; didNotWork: number; missingBook: number; handwritingNeedsImprovement: number };
       byStudent: Map<string, number[]>;
       bySubject: Map<string, { subject: unknown; assigned: number; evaluated: number; marks: number; available: number; percentages: number[] }>;
@@ -284,6 +285,7 @@ export class ReportsService {
       assigned: 0, submitted: 0, evaluated: 0, awaitingEvaluation: 0, missing: 0, late: 0,
       marksAwarded: 0, availableMarks: 0, attendancePresent: 0, attendanceAbsent: 0,
       attendanceLate: 0, attendanceLeave: 0, evaluatedPercentages: [],
+      interventions: { assigned: 0, evaluated: 0, awaitingEvaluation: 0, students: new Set<string>(), weaknesses: new Set<string>(), percentages: [] },
       classworkObservations: { recorded: 0, completed: 0, partial: 0, notCompleted: 0, late: 0, participated: 0, didNotWork: 0, missingBook: 0, handwritingNeedsImprovement: 0 },
       byStudent: new Map(), bySubject: new Map(), byTopic: new Map(), daily: new Map(),
     });
@@ -357,6 +359,28 @@ export class ReportsService {
         else if (inPreviousRange(assignment.assignedAt) || inPreviousRange(assignment.sessionDate) || inPreviousRange(assignment.dueAt)) addWork(previous, assignment, studentKey, previousFrom);
       }
     }
+    for (const assignment of assignments) {
+      if (!assignment.supportWeaknessId) continue;
+      const inCurrent = isInRange(assignment.assignedAt) || isInRange(assignment.sessionDate) || isInRange(assignment.dueAt);
+      const inPrevious = inPreviousRange(assignment.assignedAt) || inPreviousRange(assignment.sessionDate) || inPreviousRange(assignment.dueAt);
+      if (!inCurrent && !inPrevious) continue;
+      const metrics = inCurrent ? current : previous;
+      for (const assignedStudentId of assignment.studentIds) {
+        const studentKey = assignedStudentId.toString();
+        const response = responseByKey.get(assignment._id.toString() + ':' + studentKey);
+        const attempt = response?.attempts?.find((item: { attemptNumber: number; submittedAt?: Date }) => item.attemptNumber === response.attemptCount);
+        const evaluation = response ? evaluationByResponse.get(response._id.toString()) : undefined;
+        metrics.interventions.assigned += 1;
+        metrics.interventions.students.add(studentKey);
+        metrics.interventions.weaknesses.add(assignment.supportWeaknessId.toString());
+        if (evaluation) {
+          metrics.interventions.evaluated += 1;
+          metrics.interventions.percentages.push(evaluation.percentage);
+        } else if (attempt?.submittedAt) {
+          metrics.interventions.awaitingEvaluation += 1;
+        }
+      }
+    }
     const studentName = new Map(students.map((student) => [student._id.toString(), [student.firstName, student.middleName, student.lastName].filter(Boolean).join(' ')]));
     const studentImprovement = students.map((student) => {
       const key = student._id.toString();
@@ -420,6 +444,16 @@ export class ReportsService {
       meanAssignmentPercentage: metrics.evaluatedPercentages.length
         ? Number((metrics.evaluatedPercentages.reduce((sum, value) => sum + value, 0) / metrics.evaluatedPercentages.length).toFixed(2))
         : null,
+      interventions: {
+        assigned: metrics.interventions.assigned,
+        evaluated: metrics.interventions.evaluated,
+        awaitingEvaluation: metrics.interventions.awaitingEvaluation,
+        studentsReached: metrics.interventions.students.size,
+        learningAreasAddressed: metrics.interventions.weaknesses.size,
+        averagePercentage: metrics.interventions.percentages.length
+          ? Number((metrics.interventions.percentages.reduce((sum, value) => sum + value, 0) / metrics.interventions.percentages.length).toFixed(2))
+          : null,
+      },
       classworkObservations: {
         ...metrics.classworkObservations,
         completionRate: metrics.classworkObservations.recorded
