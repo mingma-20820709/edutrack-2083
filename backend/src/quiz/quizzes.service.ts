@@ -229,9 +229,15 @@ export class QuizzesService {
         && !round.questionTopics.includes(String((question as any).topic ?? ''))) return false;
       return true;
     });
-    const mainCount = Math.max(1, Number(round.questionCount || 1));
     const reserveCount = Math.max(0, Math.min(20, Number(programme.extraQuestionsPerRound ?? 2)));
+    const configuredTotal = Number(programme.plannedQuestionsPerRound ?? 0);
+    const mainCount = configuredTotal > 0
+      ? Math.max(1, configuredTotal - reserveCount)
+      : Math.max(1, Number(round.questionCount || 1));
     const requiredCount = mainCount + reserveCount;
+    if (requiredCount > 200) {
+      throw new BadRequestException('The planned main and reserve question total exceeds the 200-question round limit. Reduce the participant/group count or split the competition into more rounds.');
+    }
     if (eligible.length < requiredCount) {
       throw new BadRequestException(`Only ${eligible.length} eligible questions are available for this round; ${requiredCount} are required (${mainCount} main + ${reserveCount} reserves). Add questions or adjust the round filters.`);
     }
@@ -240,6 +246,7 @@ export class QuizzesService {
       const swapIndex = Math.floor(Math.random() * (index + 1));
       [shuffled[index], shuffled[swapIndex]] = [shuffled[swapIndex], shuffled[index]];
     }
+    round.questionCount = mainCount;
     round.questionIds = shuffled.slice(0, mainCount).map((question) => new Types.ObjectId(String(question.questionId)));
     round.reserveQuestionIds = shuffled.slice(mainCount, requiredCount)
       .map((question) => new Types.ObjectId(String(question.questionId)));
