@@ -59,6 +59,13 @@ export class WeaknessesService {
           },
           $setOnInsert: {
             firstObservedAt: now,
+            supportPlan: {
+              status: 'identified',
+              identifiedAt: now,
+              goals: [],
+              progress: [],
+              decisions: [],
+            },
           },
           $inc: { occurrenceCount: 1 },
           $addToSet: { evaluationIds: input.evaluationId },
