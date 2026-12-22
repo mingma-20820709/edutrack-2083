@@ -699,6 +699,12 @@ export class DashboardService {
           followUpNote: item.followUpNote,
           followUpCompletedAt: item.followUpCompletedAt,
         })) : [],
+        learningSupportPlans: canViewResults ? (progress?.weaknesses ?? []).filter((item) => item.supportPlan).map((item) => ({
+          id: item._id,
+          learningArea: item.displayTag || item.tag,
+          subject: item.subjectId,
+          plan: item.supportPlan,
+        })) : [],
         learningSupportActivity: canViewResults ? (progress?.interventionHistory ?? []).map((item) => ({
           assignmentId: item.assignmentId,
           title: item.title,
