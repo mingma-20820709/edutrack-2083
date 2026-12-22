@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import {
-  Alert, Badge, Button, Card, Checkbox, Group, Modal, NumberInput,
+  Alert, Badge, Button, Card, Checkbox, Group, Modal, NumberInput, Select,
   Stack, Table, Text, TextInput, Textarea, Title,
 } from '@mantine/core';
 import { notifications } from '@mantine/notifications';
@@ -28,7 +28,9 @@ interface AssignmentDetails {
   questions: AssignmentQuestion[];
   classId: { className: string; section: string };
   subjectId: { name: string; code: string };
+  studentRecords?: Array<{ studentId: string; completion: string; timeliness: string; participation: string; handwriting: string; bookStatus: string; remarks?: string }>;
 }
+interface ClassworkRecordDraft { completion: string; timeliness: string; participation: string; handwriting: string; bookStatus: string; remarks: string; }
 interface SubmittedAnswer {
   questionId: string;
   answerText?: string;
@@ -81,6 +83,8 @@ export function AssignmentSubmissionsPage() {
   const [nextSteps, setNextSteps] = useState('');
   const [saving, setSaving] = useState(false);
   const [history, setHistory] = useState<EvaluationHistoryItem[] | null>(null);
+  const [classworkRecords, setClassworkRecords] = useState<Record<string, ClassworkRecordDraft>>({});
+  const [savingClasswork, setSavingClasswork] = useState(false);
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -91,6 +95,17 @@ export function AssignmentSubmissionsPage() {
       ]);
       setAssignment(assignmentResponse.data);
       setSubmissions(submissionResponse.data.data);
+      const saved = new Map((assignmentResponse.data.studentRecords ?? []).map((item) => [item.studentId, item]));
+      const drafts: Record<string, ClassworkRecordDraft> = {};
+      submissionResponse.data.data.forEach((row) => {
+        const item = saved.get(row.student._id);
+        drafts[row.student._id] = {
+          completion: item?.completion ?? 'not_completed', timeliness: item?.timeliness ?? 'on_time',
+          participation: item?.participation ?? 'did_work', handwriting: item?.handwriting ?? 'not_assessed',
+          bookStatus: item?.bookStatus ?? 'not_required', remarks: item?.remarks ?? '',
+        };
+      });
+      setClassworkRecords(drafts);
     } catch (error: unknown) {
       const response = error as { response?: { data?: { message?: string } } };
       notifications.show({ title: 'Submissions unavailable', message: response.response?.data?.message || 'Could not load this assignment register.', color: 'red' });
@@ -154,6 +169,27 @@ export function AssignmentSubmissionsPage() {
     }
   };
 
+
+  const updateClassworkRecord = (studentId: string, patch: Partial<ClassworkRecordDraft>) => {
+    setClassworkRecords((current) => ({ ...current, [studentId]: {
+      ...(current[studentId] ?? { completion: 'not_completed', timeliness: 'on_time', participation: 'did_work', handwriting: 'not_assessed', bookStatus: 'not_required', remarks: '' }), ...patch,
+    }}));
+  };
+
+  const saveClassworkRegister = async () => {
+    const records = submissions.map((row) => ({ studentId: row.student._id, ...(classworkRecords[row.student._id] ?? {}) }));
+    setSavingClasswork(true);
+    try {
+      await api.patch('/assignments/' + assignmentId + '/student-records', { records });
+      notifications.show({ title: 'Classwork register saved', message: 'Student performance observations have been saved.', color: 'green' });
+      await load();
+    } catch (error: unknown) {
+      const response = error as { response?: { data?: { message?: string | string[] } } };
+      const message = response.response?.data?.message;
+      notifications.show({ title: 'Could not save classwork register', message: Array.isArray(message) ? message.join(', ') : message || 'Please try again.', color: 'red' });
+    } finally { setSavingClasswork(false); }
+  };
+
   const getAnswer = (row: SubmissionRow, questionId: string) => row.answers.find((answer) => answer.questionId === questionId);
 
   return (
@@ -171,9 +207,33 @@ export function AssignmentSubmissionsPage() {
         </Card>
       )}
       {loading && <Text c="dimmed">Loading submission register…</Text>}
+      {!loading && assignment && assignment.kind === 'classwork' && (
+        <Card withBorder radius="lg" mb="lg">
+          <Group justify="space-between" mb="md">
+            <div><Title order={3}>Classwork performance register</Title><Text size="xs" c="dimmed">Record each student's work for this date and period.</Text></div>
+            <Button loading={savingClasswork} onClick={() => void saveClassworkRegister()}>Save student records</Button>
+          </Group>
+          <Table.ScrollContainer minWidth={1120}><Table striped highlightOnHover>
+            <Table.Thead><Table.Tr><Table.Th>Student</Table.Th><Table.Th>Completion</Table.Th><Table.Th>Timeliness</Table.Th><Table.Th>Participation</Table.Th><Table.Th>Handwriting</Table.Th><Table.Th>Book</Table.Th><Table.Th>Remarks</Table.Th></Table.Tr></Table.Thead>
+            <Table.Tbody>{submissions.map((row) => {
+              const value = classworkRecords[row.student._id] ?? { completion: 'not_completed', timeliness: 'on_time', participation: 'did_work', handwriting: 'not_assessed', bookStatus: 'not_required', remarks: '' };
+              return <Table.Tr key={row.student._id}>
+                <Table.Td><Text fw={600} size="sm">{[row.student.firstName, row.student.middleName, row.student.lastName].filter(Boolean).join(' ')}</Text><Text size="xs" c="dimmed">{row.student.admissionNumber}</Text></Table.Td>
+                <Table.Td><Select size="xs" w={145} value={value.completion} onChange={(v) => v && updateClassworkRecord(row.student._id, { completion: v })} data={[{value:'completed',label:'Completed'},{value:'partial',label:'Partially done'},{value:'not_completed',label:'Not completed'}]} /></Table.Td>
+                <Table.Td><Select size="xs" w={120} value={value.timeliness} onChange={(v) => v && updateClassworkRecord(row.student._id, { timeliness: v })} data={[{value:'on_time',label:'On time'},{value:'late',label:'Late'},{value:'not_applicable',label:'N/A'}]} /></Table.Td>
+                <Table.Td><Select size="xs" w={125} value={value.participation} onChange={(v) => v && updateClassworkRecord(row.student._id, { participation: v })} data={[{value:'did_work',label:'Did work'},{value:'did_not_work',label:'Did not work'},{value:'assisted',label:'With help'}]} /></Table.Td>
+                <Table.Td><Select size="xs" w={145} value={value.handwriting} onChange={(v) => v && updateClassworkRecord(row.student._id, { handwriting: v })} data={[{value:'good',label:'Good'},{value:'satisfactory',label:'Satisfactory'},{value:'needs_improvement',label:'Needs improvement'},{value:'not_assessed',label:'Not assessed'}]} /></Table.Td>
+                <Table.Td><Select size="xs" w={120} value={value.bookStatus} onChange={(v) => v && updateClassworkRecord(row.student._id, { bookStatus: v })} data={[{value:'has_book',label:'Has book'},{value:'no_book',label:'No book'},{value:'not_required',label:'N/A'}]} /></Table.Td>
+                <Table.Td><TextInput size="xs" w={180} value={value.remarks} placeholder="Optional remark" onChange={(e) => updateClassworkRecord(row.student._id, { remarks: e.currentTarget.value })} /></Table.Td>
+              </Table.Tr>;
+            })}</Table.Tbody>
+          </Table></Table.ScrollContainer>
+          <Group justify="flex-end" mt="md"><Button loading={savingClasswork} onClick={() => void saveClassworkRegister()}>Save student records</Button></Group>
+        </Card>
+      )}
       {!loading && assignment && (
         <Card withBorder radius="lg">
-          <Group justify="space-between" mb="md"><Title order={3}>Students</Title><Badge variant="light">{submissions.length} shown</Badge></Group>
+          <Group justify="space-between" mb="md"><Title order={3}>Students · submissions and evaluation</Title><Badge variant="light">{submissions.length} shown</Badge></Group>
           <Table.ScrollContainer minWidth={780}>
             <Table striped highlightOnHover>
               <Table.Thead><Table.Tr><Table.Th>Student</Table.Th><Table.Th>Status</Table.Th><Table.Th>Attempts</Table.Th><Table.Th>Submitted</Table.Th><Table.Th>Actions</Table.Th></Table.Tr></Table.Thead>
