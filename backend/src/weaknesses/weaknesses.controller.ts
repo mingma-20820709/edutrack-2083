@@ -32,6 +32,18 @@ class ScheduleWeaknessFollowUpDto {
 export class WeaknessesController {
   constructor(private readonly weaknessesService: WeaknessesService) {}
 
+  @Get('follow-ups')
+  @ApiOperation({ summary: 'List scheduled learning-support reviews visible to the current staff member' })
+  findFollowUps(@CurrentUser() actor: WeaknessActor) {
+    return this.weaknessesService.findFollowUps(actor);
+  }
+
+  @Patch(':id/follow-up/complete')
+  @ApiOperation({ summary: 'Record completion of a scheduled learning-support review' })
+  completeFollowUp(@Param('id') id: string, @CurrentUser() actor: WeaknessActor) {
+    return this.weaknessesService.completeFollowUp(id, actor);
+  }
+
   @Get('students/:studentId')
   @ApiOperation({ summary: 'View a student’s recurring learning weaknesses' })
   findForStudent(
