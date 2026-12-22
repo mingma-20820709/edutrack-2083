@@ -155,9 +155,6 @@ export class WeaknessesService {
       assignmentId: input.assignmentId,
       recordedBy: new Types.ObjectId(actor.userId),
     });
-    for (const goal of plan.goals) {
-      if (goal.status !== 'revised') goal.status = percentage >= goal.targetPercentage ? 'achieved' : 'active';
-    }
     weakness.supportPlan = plan;
     weakness.markModified('supportPlan');
     await weakness.save();
@@ -185,8 +182,10 @@ export class WeaknessesService {
       recordedBy: new Types.ObjectId(actor.userId),
     });
     const latest = [...plan.progress].sort((a, b) => new Date(b.assessedAt).getTime() - new Date(a.assessedAt).getTime())[0];
-    for (const goal of plan.goals) {
-      if (goal.status !== 'revised') goal.status = latest.percentage >= goal.targetPercentage ? 'achieved' : 'active';
+    if (input.evidenceType === 'reassessment') {
+      for (const goal of plan.goals) {
+        if (goal.status !== 'revised') goal.status = latest.percentage >= goal.targetPercentage ? 'achieved' : 'active';
+      }
     }
     if (plan.status === 'identified') plan.status = 'active';
     weakness.supportPlan = plan;
@@ -204,7 +203,7 @@ export class WeaknessesService {
       const activeGoals = plan.goals.filter((goal) => goal.status !== 'revised');
       const latest = plan.progress.length ? [...plan.progress].sort((a,b)=>new Date(b.assessedAt).getTime()-new Date(a.assessedAt).getTime())[0] : undefined;
       if (!input.closureOutcome?.trim()) throw new BadRequestException('Record the outcome when closing a support plan');
-      if (!activeGoals.length || !latest || activeGoals.some((goal) => latest.percentage < goal.targetPercentage)) {
+      if (!activeGoals.length || !latest || latest.evidenceType !== 'reassessment' || activeGoals.some((goal) => latest.percentage < goal.targetPercentage)) {
         throw new BadRequestException('All active measurable goals must be achieved in a recorded reassessment before closing this plan');
       }
       plan.status = 'closed';
