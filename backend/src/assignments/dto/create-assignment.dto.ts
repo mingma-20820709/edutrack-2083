@@ -40,11 +40,12 @@ export class CreateAssignmentDto {
   @IsMongoId()
   academicYearId: string;
 
+  @IsOptional()
   @IsArray()
   @ArrayMinSize(1)
   @ArrayMaxSize(100)
   @IsMongoId({ each: true })
-  questionIds: string[];
+  questionIds?: string[];
 
   @IsOptional()
   @IsArray()
