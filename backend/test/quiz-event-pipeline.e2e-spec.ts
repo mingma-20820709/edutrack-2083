@@ -32,7 +32,7 @@ describe('Competition event qualification pipeline (isolated MongoDB e2e)', () =
   it('links a distinct written quiz, rejects cutoff ties, qualifies groups and synchronizes captain/team roster', async () => {
     await withSchoolId(new Types.ObjectId().toString(), async () => {
       const actorId = new Types.ObjectId();
-      const studentIds = [new Types.ObjectId(), new Types.ObjectId(), new Types.ObjectId(), new Types.ObjectId()];
+      const studentIds = [new Types.ObjectId(), new Types.ObjectId(), new Types.ObjectId(), new Types.ObjectId(), new Types.ObjectId()];
       const groupA = await groupModel.create({ name: 'Pipeline Group A', createdBy: actorId, maxMembers: 2, applicants: [] });
       const groupB = await groupModel.create({ name: 'Pipeline Group B', createdBy: actorId, maxMembers: 2, applicants: [] });
       const selectionQuiz = await quizModel.create({
@@ -75,7 +75,7 @@ describe('Competition event qualification pipeline (isolated MongoDB e2e)', () =
           className: '5',
           section: 'A',
           status: 'registered',
-          selectionScore: index < 2 ? 90 - index * 10 : 60 - index * 10,
+          selectionScore: [90, 80, 60, 50, 50][index],
           selectionScoreRecorded: true,
           score: 0,
         })),
@@ -87,16 +87,16 @@ describe('Competition event qualification pipeline (isolated MongoDB e2e)', () =
       await expect(events.linkSelectionQuiz(String(event._id), 'not-an-object-id', String(actorId), UserRole.ADMIN))
         .rejects.toThrow('Invalid selection quiz ID');
 
-      // Four candidates fill two groups. A tie straddling the capacity cutoff
+      // Five candidates compete for four places across two groups. A tie straddling the capacity cutoff
       // must stop automatic qualification rather than silently discard a learner.
       event.capacity = 0;
-      event.participants[2].selectionScore = 50;
       event.participants[3].selectionScore = 50;
+      event.participants[4].selectionScore = 50;
       await event.save();
       await expect(events.randomizeGroups(String(event._id), String(actorId), UserRole.ADMIN))
         .rejects.toThrow('A tie exists at the group qualification cutoff');
 
-      event.participants[3].selectionScore = 35;
+      event.participants[4].selectionScore = 35;
       await event.save();
       const qualified = await events.randomizeGroups(String(event._id), String(actorId), UserRole.ADMIN);
       const selected = qualified.participants.filter((participant) => participant.status === 'selected');
