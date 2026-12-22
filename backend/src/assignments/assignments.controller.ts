@@ -31,6 +31,15 @@ export class AssignmentsController {
     return this.assignmentsService.createHomework(dto, actor);
   }
 
+  @Patch(':id/student-records')
+  @ApiOperation({ summary: 'Save period-wise classwork performance observations for enrolled students' })
+  saveStudentRecords(@Param('id') id: string, @Body() body: { records: Array<{
+    studentId: string; completion?: string; timeliness?: string; participation?: string;
+    handwriting?: string; bookStatus?: string; remarks?: string;
+  }> }, @CurrentUser() actor: AssignmentActor) {
+    return this.assignmentsService.saveClassworkStudentRecords(id, body.records ?? [], actor);
+  }
+
   @Get()
   @ApiOperation({ summary: 'List classwork and homework assignments' })
   findAll(@Query() query: QueryAssignmentsDto, @CurrentUser() actor: AssignmentActor) {
