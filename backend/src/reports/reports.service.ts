@@ -681,19 +681,24 @@ export class ReportsService {
       };
     });
 
+    const interventionReferenceKey = (value: unknown) => {
+      if (!value) return 'unassigned';
+      if (typeof value === 'object' && '_id' in value) return String((value as { _id: unknown })._id);
+      return String(value);
+    };
     const supportEffectiveness = interventionHistory.map((intervention) => {
       const assignedDate = new Date(intervention.assignedAt);
       const evaluationDate = intervention.evaluation?.evaluatedAt ? new Date(intervention.evaluation.evaluatedAt) : null;
       const weakness = intervention.supportWeaknessId && typeof intervention.supportWeaknessId === 'object'
         ? intervention.supportWeaknessId as { tag?: string; displayTag?: string; topicId?: unknown }
         : undefined;
-      const weaknessTopicKey = weakness?.topicId ? referenceKey(weakness.topicId) : undefined;
-      const interventionSubjectKey = referenceKey(intervention.subject);
+      const weaknessTopicKey = weakness?.topicId ? interventionReferenceKey(weakness.topicId) : undefined;
+      const interventionSubjectKey = interventionReferenceKey(intervention.subject);
       const comparable = work.filter((item) => {
         if (item.status !== 'evaluated' || item.assignmentId.toString() === intervention.assignmentId.toString()) return false;
         if (item.supportWeaknessId) return false;
-        if (referenceKey(item.subject) !== interventionSubjectKey) return false;
-        return !weaknessTopicKey || (item.topic && referenceKey(item.topic) === weaknessTopicKey);
+        if (interventionReferenceKey(item.subject) !== interventionSubjectKey) return false;
+        return !weaknessTopicKey || (item.topic && interventionReferenceKey(item.topic) === weaknessTopicKey);
       });
       const baseline = comparable.filter((item) => {
         const date = new Date(item.sessionDate ?? item.assignedAt);
