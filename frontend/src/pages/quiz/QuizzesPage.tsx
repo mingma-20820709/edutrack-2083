@@ -78,7 +78,7 @@ type EventItem = {
   rounds?: Array<{ name: string; format?: string; questionFormat?: string; answerMode?: string; questionCategoryMode?: string; questionCategories?: string[]; questionTopics?: string[]; questionCount?: number; timeLimitSeconds?: number }>;
 };
 type StaffUser = { _id: string; displayName?: string; username?: string; role: string };
-type ManagedQuizRound = { _id: string; order: number; name: string; status: string; format: string; questionCount: number; qualificationMarks?: number; timeLimitSeconds: number; correctPoints: number; wrongPenalty?: number; negativeMarkingEnabled?: boolean; timeBonusPoints?: number; allowSteal?: boolean; allowPass: boolean; passPoints: number; maxPassesPerQuestion?: number; rotationType: 'unidirectional' | 'bidirectional'; questionQuizId?: string | { _id: string; title?: string }; questionIds?: string[] };
+type ManagedQuizRound = { _id: string; order: number; name: string; status: string; format: string; questionCount: number; qualificationMarks?: number; timeLimitSeconds: number; correctPoints: number; wrongPenalty?: number; negativeMarkingEnabled?: boolean; timeBonusPoints?: number; allowSteal?: boolean; allowPass: boolean; passPoints: number; maxPassesPerQuestion?: number; allowAudienceFallback?: boolean; audienceAnswerSeconds?: number; audiencePoints?: number; rotationType: 'unidirectional' | 'bidirectional'; questionQuizId?: string | { _id: string; title?: string }; questionIds?: string[] };
 type IndependentGkQuestion = {
   _id: string; text: string; textNepali?: string; type: string; difficulty: string;
   categoryId?: { name?: string } | string; status: string;
@@ -710,6 +710,9 @@ export function QuizzesPage() {
         allowPass: newRoundAllowPass,
         passPoints: newRoundPassPoints,
         maxPassesPerQuestion: newRoundMaxPasses,
+        allowAudienceFallback: newRoundAllowPass && newRoundAudienceFallback,
+        audienceAnswerSeconds: newRoundAudienceSeconds,
+        audiencePoints: newRoundAudiencePoints,
         rotationType: newRoundRotation,
         ...(editingRoundId ? { questionQuizId: newRoundQuestionQuizId } : newRoundQuestionQuizId ? { questionQuizId: newRoundQuestionQuizId } : {}),
         questionIds: newRoundQuestionIds,
@@ -1745,7 +1748,13 @@ export function QuizzesPage() {
             <Text size="xs" c="dimmed">One question per student/group/house plus {extraQuestionsPerRound} reserve questions. Across {noOfRounds} rounds: {((participationMode==='individual'?participantCount:groupCount)+extraQuestionsPerRound)*noOfRounds} questions.</Text>
           </Card>
           <Divider />
-          <Text fw={700}>3. Scoring and timing</Text>
+          <Text fw={700}>3. Competition dates</Text>
+          <SimpleGrid cols={2}>
+            <TextInput type="date" label="Selection day (written qualification)" value={selectionDate} onChange={(event) => setSelectionDate(event.currentTarget.value)} />
+            <TextInput type="date" label="Final competition day" value={finalCompetitionDate} min={selectionDate || undefined} onChange={(event) => setFinalCompetitionDate(event.currentTarget.value)} />
+          </SimpleGrid>
+          <Divider />
+          <Text fw={700}>4. Scoring and timing</Text>
           <Grid>
             <Grid.Col span={6}><NumberInput label="Regular question marks" min={0} max={1000} value={correctPoints} onChange={(v)=>setCorrectPoints(Number(v)||0)} /></Grid.Col>
             <Grid.Col span={6}><NumberInput label="Pass question marks" min={0} max={1000} value={passPoints} onChange={(v)=>setPassPoints(Number(v)||0)} /></Grid.Col>
@@ -1806,6 +1815,9 @@ export function QuizzesPage() {
                           setNewRoundAllowPass(round.allowPass);
                           setNewRoundPassPoints(round.passPoints);
                           setNewRoundMaxPasses(round.maxPassesPerQuestion ?? 0);
+                          setNewRoundAudienceFallback(round.allowAudienceFallback ?? false);
+                          setNewRoundAudienceSeconds(round.audienceAnswerSeconds ?? 20);
+                          setNewRoundAudiencePoints(round.audiencePoints ?? 0);
                           setNewRoundRotation(round.rotationType);
                           const linkedQuestionQuizId = typeof round.questionQuizId === 'object' ? round.questionQuizId?._id ?? null : round.questionQuizId ?? null;
                           setNewRoundQuestionQuizId(linkedQuestionQuizId);
@@ -1817,7 +1829,7 @@ export function QuizzesPage() {
                       </Button>
                     </Group>
                   </Group>
-                  {round.allowPass && <Text size="xs" c="dimmed" mt={4}>Pass enabled · {round.passPoints} pass points · {round.rotationType}</Text>}
+                  {round.allowPass && <Text size="xs" c="dimmed" mt={4}>Pass enabled · {round.passPoints} pass points · {round.rotationType}{round.allowAudienceFallback ? ` · audience fallback after full cycle (${round.audienceAnswerSeconds ?? 20}s)` : ''}</Text>}
                 </Card>
               ))}
             </Stack>
@@ -1868,6 +1880,8 @@ export function QuizzesPage() {
           {newRoundAllowPass && (
             <Switch label="Allow other teams to steal after a pass" checked={newRoundAllowSteal} onChange={(event) => setNewRoundAllowSteal(event.currentTarget.checked)} />
           )}
+          {newRoundAllowPass && <Switch label="Send to audience after a full unanswered pass cycle" description="The audience gets the question only after every eligible contestant has had an opportunity and nobody answers correctly." checked={newRoundAudienceFallback} onChange={(event) => setNewRoundAudienceFallback(event.currentTarget.checked)} />}
+          {newRoundAllowPass && newRoundAudienceFallback && <SimpleGrid cols={2}><NumberInput label="Audience answer time (seconds)" min={1} max={3600} value={newRoundAudienceSeconds} onChange={(value) => setNewRoundAudienceSeconds(Number(value) || 20)} /><NumberInput label="Audience points" min={0} max={1000} value={newRoundAudiencePoints} onChange={(value) => setNewRoundAudiencePoints(Number(value) || 0)} /></SimpleGrid>}
           {newRoundAllowPass && (
             <Select
               label="Pass direction"
@@ -1893,6 +1907,9 @@ export function QuizzesPage() {
               setNewRoundAllowPass(false);
               setNewRoundPassPoints(5);
               setNewRoundMaxPasses(0);
+              setNewRoundAudienceFallback(false);
+              setNewRoundAudienceSeconds(20);
+              setNewRoundAudiencePoints(0);
               setNewRoundRotation('unidirectional');
               setNewRoundQuestionQuizId(null);
               setNewRoundQuestionIds([]);
