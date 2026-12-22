@@ -9,6 +9,7 @@ export enum NotificationCategory {
   EVALUATION = 'evaluation',
   ATTENDANCE = 'attendance',
   SYSTEM = 'system',
+  LEARNING_SUPPORT = 'learning_support',
 }
 
 @Schema({ timestamps: true, collection: 'notifications' })
