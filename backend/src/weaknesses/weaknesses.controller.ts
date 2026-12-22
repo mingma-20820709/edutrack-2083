@@ -59,9 +59,6 @@ class RecordSupportProgressDto extends SupportScoreDto {
   @IsIn(['practice', 'reassessment'])
   evidenceType: 'practice' | 'reassessment';
 
-  @IsOptional()
-  @IsString()
-  assignmentId?: string;
 }
 
 class SupportPlanDecisionDto {
