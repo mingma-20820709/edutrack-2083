@@ -244,6 +244,11 @@ export function QuizzesPage() {
   const [showLeaderboardLive, setShowLeaderboardLive] = useState(true);
   const [liveDeliveryMode, setLiveDeliveryMode] = useState<QuizDeliveryMode>('self_paced');
   const [scheduledAt, setScheduledAt] = useState<Date | string | null>(null);
+  const [selectionDate, setSelectionDate] = useState<string>('');
+  const [finalCompetitionDate, setFinalCompetitionDate] = useState<string>('');
+  const [newRoundAudienceFallback, setNewRoundAudienceFallback] = useState(false);
+  const [newRoundAudienceSeconds, setNewRoundAudienceSeconds] = useState(20);
+  const [newRoundAudiencePoints, setNewRoundAudiencePoints] = useState(0);
 
   // Question selection mode: manual pick or auto-pick
   const [pickMode, setPickMode] = useState<'manual' | 'auto'>('manual');
@@ -521,6 +526,8 @@ export function QuizzesPage() {
     setAcademicTopicFilters([]);
     setAutoClassLevel('');
     setScheduledAt(null);
+    setSelectionDate('');
+    setFinalCompetitionDate('');
     void loadModalRefs();
     setOpened(true);
   };
@@ -562,6 +569,8 @@ export function QuizzesPage() {
         difficulty,
         regularQuestionSeconds,
         passQuestionSeconds,
+        selectionDate: selectionDate || undefined,
+        finalCompetitionDate: finalCompetitionDate || undefined,
         subject: (slot?.subjectName || subject).trim() || undefined,
         classId: slot?.classId || classId || undefined,
         timetableSlot: slot || undefined,
