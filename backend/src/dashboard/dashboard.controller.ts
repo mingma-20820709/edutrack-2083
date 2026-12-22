@@ -1,4 +1,4 @@
-import { Controller, Get, Query, UseGuards } from '@nestjs/common';
+import { Controller, Get, Param, Query, UseGuards } from '@nestjs/common';
 import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import { CurrentUser } from '../auth/decorators/current-user.decorator.js';
 import { Roles } from '../auth/decorators/roles.decorator.js';
@@ -28,6 +28,18 @@ export class DashboardController {
     @Query('date') date?: string,
   ) {
     return this.dashboardService.getDailyTeachingOverview(userId, role, date);
+  }
+
+  @Get('classes/:classId/classwork-analytics')
+  @Roles(...ACADEMIC_STAFF_ROLES, UserRole.MANAGER, ...TEACHING_STAFF_ROLES)
+  getClassworkAnalytics(
+    @Param('classId') classId: string,
+    @CurrentUser('userId') userId: string,
+    @CurrentUser('role') role: UserRole,
+    @Query('from') from?: string,
+    @Query('to') to?: string,
+  ) {
+    return this.dashboardService.getClassworkAnalytics(classId, userId, role, from, to);
   }
 
   @Get('student')
