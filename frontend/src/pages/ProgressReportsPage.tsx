@@ -274,7 +274,7 @@ export function ProgressReportsPage() {
                       <Table.Td>{item.summary.classworkObservations.recorded}</Table.Td>
                       <Table.Td>{item.summary.classworkObservations.completed}</Table.Td>
                       <Table.Td>{item.summary.classworkObservations.missingBook}</Table.Td>
-                      <Table.Td><Button size="xs" variant="light" loading={loadingStudent} onClick={() => void loadStudentReport(item.student.id)}>View</Button></Table.Td>
+                      <Table.Td><Group gap={4} wrap="nowrap"><Button size="xs" variant="light" loading={loadingStudent} onClick={() => void loadStudentReport(item.student.id)}>View</Button><Button size="xs" variant="subtle" onClick={() => navigate('/learning-profile/' + item.student.id)}>Full profile</Button></Group></Table.Td>
                     </Table.Tr>
                   ))}
                 </Table.Tbody>
