@@ -245,6 +245,18 @@ export class Quiz {
   @Prop({ type: String, required: true, enum: QUIZ_PARTICIPATION_MODES, default: 'individual' })
   participationMode: QuizParticipationMode;
 
+  @Prop({ min: 1, max: 30, default: 1 }) noOfRounds: number;
+  @Prop({ min: 0, max: 10000, default: 0 }) participantCount: number;
+  @Prop({ min: 0, max: 1000, default: 0 }) groupCount: number;
+  @Prop({ min: 0, max: 100, default: 0 }) membersPerGroup: number;
+  @Prop({ min: 0, max: 20, default: 2 }) extraQuestionsPerRound: number;
+  @Prop({ min: 0, max: 10000, default: 0 }) plannedQuestionsPerRound: number;
+  @Prop({ trim: true, maxlength: 100 }) category?: string;
+  @Prop({ type: [String], default: [] }) topics: string[];
+  @Prop({ type: String, enum: ['easy', 'medium', 'hard', 'mixed'], default: 'mixed' }) difficulty: string;
+  @Prop({ min: 5, max: 3600, default: 30 }) regularQuestionSeconds: number;
+  @Prop({ min: 5, max: 3600, default: 20 }) passQuestionSeconds: number;
+
   @Prop({ type: String, enum: QUIZ_ROTATION_TYPES, default: 'unidirectional' })
   rotationType: QuizRotationType;
 
