@@ -588,6 +588,14 @@ export function QuizzesPage() {
   };
 
   const openParticipants = (quiz: Quiz) => {
+    const linkedEvent = (quiz as Quiz & { eventId?: string | { _id: string } }).eventId;
+    const linkedEventId = typeof linkedEvent === 'string' ? linkedEvent : linkedEvent?._id;
+    if (linkedEventId) {
+      // Competition recommendations, shortlist approval and house/group assignment
+      // belong to the Events roster, not the quiz's classroom candidate picker.
+      navigate(`/events?eventId=${encodeURIComponent(linkedEventId)}`);
+      return;
+    }
     setParticipantQuiz(quiz);
     const savedCandidates = (quiz as Quiz & { candidateStudentIds?: Array<string | { _id: string }> }).candidateStudentIds || [];
     setParticipantStudentIds(savedCandidates.map((student) => typeof student === 'string' ? student : student._id));
