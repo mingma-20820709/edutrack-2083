@@ -1,6 +1,6 @@
-import { Body, Controller, Get, Param, Patch, UseGuards } from '@nestjs/common';
+import { Body, Controller, Get, Param, Patch, Post, UseGuards } from '@nestjs/common';
 import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
-import { IsDateString, IsEnum, IsOptional, IsString, MaxLength } from 'class-validator';
+import { IsDateString, IsEnum, IsIn, IsNumber, IsOptional, IsString, Max, MaxLength, Min } from 'class-validator';
 import { CurrentUser } from '../auth/decorators/current-user.decorator.js';
 import { Roles } from '../auth/decorators/roles.decorator.js';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard.js';
@@ -24,6 +24,60 @@ class ScheduleWeaknessFollowUpDto {
   followUpNote?: string;
 }
 
+
+class SupportScoreDto {
+  @IsNumber()
+  @Min(0)
+  score: number;
+
+  @IsNumber()
+  @Min(0.01)
+  maxScore: number;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(1000)
+  note?: string;
+}
+
+class AddSupportGoalDto {
+  @IsString()
+  @MaxLength(300)
+  description: string;
+
+  @IsNumber()
+  @Min(1)
+  @Max(100)
+  targetPercentage: number;
+
+  @IsOptional()
+  @IsDateString()
+  dueAt?: string;
+}
+
+class RecordSupportProgressDto extends SupportScoreDto {
+  @IsIn(['practice', 'reassessment'])
+  evidenceType: 'practice' | 'reassessment';
+
+  @IsOptional()
+  @IsString()
+  assignmentId?: string;
+}
+
+class SupportPlanDecisionDto {
+  @IsIn(['continue', 'change', 'close'])
+  action: 'continue' | 'change' | 'close';
+
+  @IsString()
+  @MaxLength(1000)
+  note: string;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(1000)
+  closureOutcome?: string;
+}
+
 @ApiTags('Student Learning Weaknesses')
 @ApiBearerAuth()
 @Controller('weaknesses')
@@ -31,6 +85,30 @@ class ScheduleWeaknessFollowUpDto {
 @Roles(...ACADEMIC_STAFF_ROLES, UserRole.TEACHER)
 export class WeaknessesController {
   constructor(private readonly weaknessesService: WeaknessesService) {}
+
+  @Patch(':id/support-plan/baseline')
+  @ApiOperation({ summary: 'Record the baseline assessment for a student learning-support plan' })
+  recordSupportBaseline(@Param('id') id: string, @Body() dto: SupportScoreDto, @CurrentUser() actor: WeaknessActor) {
+    return this.weaknessesService.recordSupportBaseline(id, dto, actor);
+  }
+
+  @Post(':id/support-plan/goals')
+  @ApiOperation({ summary: 'Add a measurable learning goal to a support plan' })
+  addSupportGoal(@Param('id') id: string, @Body() dto: AddSupportGoalDto, @CurrentUser() actor: WeaknessActor) {
+    return this.weaknessesService.addSupportGoal(id, dto, actor);
+  }
+
+  @Post(':id/support-plan/progress')
+  @ApiOperation({ summary: 'Record practice or reassessment evidence for a support plan' })
+  recordSupportProgress(@Param('id') id: string, @Body() dto: RecordSupportProgressDto, @CurrentUser() actor: WeaknessActor) {
+    return this.weaknessesService.recordSupportProgress(id, dto, actor);
+  }
+
+  @Patch(':id/support-plan/decision')
+  @ApiOperation({ summary: 'Continue, revise or close a student learning-support plan' })
+  decideSupportPlan(@Param('id') id: string, @Body() dto: SupportPlanDecisionDto, @CurrentUser() actor: WeaknessActor) {
+    return this.weaknessesService.decideSupportPlan(id, dto, actor);
+  }
 
   @Get('follow-ups')
   @ApiOperation({ summary: 'List scheduled learning-support reviews visible to the current staff member' })
