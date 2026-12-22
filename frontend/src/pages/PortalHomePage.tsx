@@ -449,7 +449,15 @@ export function PortalHomePage() {
                             {plan.baseline && <Text size="sm" mt={4}>Starting assessment: {plan.baseline.percentage}% ({plan.baseline.score}/{plan.baseline.maxScore}) · {new Date(plan.baseline.assessedAt).toLocaleDateString()}</Text>}
                             {latest && <Text size="sm">Latest result: {latest.percentage}% · {latest.evidenceType} · {change===null?'':(change>0?'+':'')+change+' percentage points from baseline'}</Text>}
                             {plan.goals.length>0 && <Stack gap={3} mt={5}>{plan.goals.map(goal=><Group key={goal.id} justify="space-between"><Text size="xs">{goal.description} · target {goal.targetPercentage}%</Text><Badge size="sm" color={goal.status==='achieved'?'green':'gray'}>{goal.status}</Badge></Group>)}</Stack>}
-                            {plan.progress.length>0 && <Text size="xs" c="dimmed" mt={4}>{plan.progress.length} practice/reassessment records · latest {latest ? new Date(latest.assessedAt).toLocaleDateString() : ''}</Text>}
+                            {plan.progress.length>0 && <>
+                              <Text size="xs" fw={600} mt={5}>Progress history</Text>
+                              <Stack gap={3} mt={3}>
+                                {[...plan.progress].reverse().slice(0,8).map((entry,index)=><Group key={entry.assignmentId || entry.assessedAt+index} justify="space-between">
+                                  <Text size="xs" c="dimmed">{new Date(entry.assessedAt).toLocaleDateString()} · {entry.evidenceType} · {entry.score}/{entry.maxScore}{entry.note?' · '+entry.note:''}</Text>
+                                  <Badge size="sm" variant="light" color={plan.baseline && entry.percentage>=plan.baseline.percentage?'green':'gray'}>{entry.percentage}%</Badge>
+                                </Group>)}
+                              </Stack>
+                            </>}
                             {plan.decisions.slice(-3).reverse().map((decision,index)=><Text key={index} size="xs" c="dimmed">{new Date(decision.decidedAt).toLocaleDateString()} · Teacher decision: {decision.action} · {decision.note}</Text>)}
                             {plan.closureOutcome && <Alert color="green" mt="xs" title="Plan outcome">{plan.closureOutcome}</Alert>}
                           </div>;
