@@ -542,7 +542,7 @@ export class DashboardService {
     const students = studentIds.length ? await this.studentModel.find({ _id: { $in: studentIds } })
       .select('admissionNumber firstName middleName lastName').sort({ admissionNumber: 1 }).lean() : [];
     const rows = students.map((student) => {
-      const records = activities.flatMap((activity) => activity.studentRecords
+      const records = activities.flatMap((activity) => (activity.studentRecords ?? [])
         .filter((item) => item.studentId.toString() === student._id.toString())
         .map((item) => item));
       const completed = records.filter((item) => item.completion === 'completed').length;
@@ -561,7 +561,7 @@ export class DashboardService {
         goodHandwriting: handwriting.filter((item) => item.handwriting === 'good').length,
       };
     });
-    const allRecords = activities.flatMap((item) => item.studentRecords);
+    const allRecords = activities.flatMap((item) => item.studentRecords ?? []);
     const assessedHandwriting = allRecords.filter((item) => item.handwriting !== 'not_assessed');
     const bookRequired = allRecords.filter((item) => ['has_book', 'no_book'].includes(item.bookStatus));
     const completed = allRecords.filter((item) => item.completion === 'completed').length;
