@@ -112,6 +112,9 @@ export class QuizzesService {
           timeBonusPoints: legacyRound.timeBonusPoints ?? 0,
           negativeMarkingEnabled: legacyRound.negativeMarkingEnabled ?? false,
           allowPass: legacyRound.allowPass ?? false,
+          allowAudienceFallback: legacyRound.allowAudienceFallback ?? false,
+          audienceAnswerSeconds: legacyRound.audienceAnswerSeconds ?? 20,
+          audiencePoints: legacyRound.audiencePoints ?? 0;
           rotationType: legacyRound.rotationType ?? 'unidirectional',
           passPoints: legacyRound.passPoints ?? 5,
           noPassPoints: legacyRound.noPassPoints ?? 0,
