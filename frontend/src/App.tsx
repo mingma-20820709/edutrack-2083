@@ -118,6 +118,13 @@ function AppRoutes() {
           </Route>
           <Route element={<ProtectedRoute roles={['admin', 'academic_coordinator', 'academic_head', 'principal', 'exam_coordinator', 'manager', 'level_coordinator', 'teacher']} />}>
             <Route path="/progress-reports" element={<ProgressReportsPage />} />
+            <Route path="/learning-profile/:studentId" element={<StudentLearningProfilePage />} />
+          </Route>
+          <Route element={<ProtectedRoute roles={['student']} />}>
+            <Route path="/learning-profile" element={<StudentLearningProfilePage />} />
+          </Route>
+          <Route element={<ProtectedRoute roles={['parent']} />}>
+            <Route path="/learning-profile/:studentId" element={<StudentLearningProfilePage />} />
           </Route>
           <Route element={<ProtectedRoute roles={['teacher', 'eca_coordinator', 'quiz_club_coach', 'dance_coach', 'sports_coach', 'student', 'parent']} />}>
             <Route path="/my-timetable" element={<MyTimetablePage />} />
@@ -166,8 +173,7 @@ function AppRoutes() {
           </Route>
           <Route element={<ProtectedRoute roles={['student', 'parent']} />}>
             <Route path="/portal" element={<PortalHomePage />} />
-            <Route path="/learning-profile" element={<StudentLearningProfilePage />} />
-            <Route path="/learning-profile/:studentId" element={<StudentLearningProfilePage />} />
+ 
           </Route>
         </Route>
       </Route>
