@@ -116,6 +116,9 @@ export class Assignment {
   @Prop({ type: Types.ObjectId, ref: 'Topic' })
   topicId?: Types.ObjectId;
 
+  @Prop({ type: Types.ObjectId, ref: 'StudentWeakness', index: true })
+  supportWeaknessId?: Types.ObjectId;
+
   @Prop({ type: Types.ObjectId, ref: 'AcademicPeriod', index: true })
   periodId?: Types.ObjectId;
 
