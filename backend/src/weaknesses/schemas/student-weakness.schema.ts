@@ -1,5 +1,5 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
-import { Types } from 'mongoose';
+import { Schema as MongooseSchema, Types } from 'mongoose';
 import type { HydratedDocument } from 'mongoose';
 
 export type StudentWeaknessDocument = HydratedDocument<StudentWeakness>;
@@ -47,6 +47,20 @@ export class StudentWeakness {
 
   @Prop({ type: Date })
   resolvedAt?: Date;
+
+
+  @Prop({ type: MongooseSchema.Types.Mixed })
+  supportPlan?: {
+    status: 'identified' | 'active' | 'under_review' | 'closed';
+    identifiedAt: Date;
+    startedAt?: Date;
+    baseline?: { score: number; maxScore: number; percentage: number; assessedAt: Date; note?: string; recordedBy: Types.ObjectId };
+    goals: Array<{ id: string; description: string; targetPercentage: number; dueAt?: Date; createdAt: Date; status: 'active' | 'achieved' | 'revised' }>;
+    progress: Array<{ score: number; maxScore: number; percentage: number; assessedAt: Date; note?: string; evidenceType: 'practice' | 'reassessment'; assignmentId?: Types.ObjectId; recordedBy: Types.ObjectId }>;
+    decisions: Array<{ action: 'continue' | 'change' | 'close'; note: string; decidedAt: Date; decidedBy: Types.ObjectId }>;
+    closedAt?: Date;
+    closureOutcome?: string;
+  };
 
   @Prop({ type: Date, index: true })
   followUpAt?: Date;
