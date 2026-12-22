@@ -699,6 +699,19 @@ export class DashboardService {
           followUpNote: item.followUpNote,
           followUpCompletedAt: item.followUpCompletedAt,
         })) : [],
+        learningSupportActivity: canViewResults ? (progress?.interventionHistory ?? []).map((item) => ({
+          assignmentId: item.assignmentId,
+          title: item.title,
+          subject: item.subject,
+          assignedAt: item.assignedAt,
+          status: item.status,
+          evaluation: item.evaluation ? {
+            percentage: item.evaluation.percentage,
+            evaluatedAt: item.evaluation.evaluatedAt,
+            feedback: item.evaluation.feedback,
+            nextSteps: item.evaluation.nextSteps,
+          } : null,
+        })) : [],
       };
     }));
     return {
