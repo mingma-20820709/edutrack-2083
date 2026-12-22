@@ -75,10 +75,10 @@ async function main() {
   if (mode === '--apply') {
     const now = new Date();
     const templateOps = rounds.map((round) => ({
-      updateOne: { filter: { code: round.code }, update: { $setOnInsert: { ...round, scope: 'global', isActive: true, version: 1, createdAt: now, updatedAt: now } }, upsert: true },
+      updateOne: { filter: { code: round.code }, update: { $set: { scope: 'global', ownerType: 'platform', isEditableBySchools: false, isActive: true, updatedAt: now }, $setOnInsert: { ...round, version: 1, createdAt: now } }, upsert: true },
     }));
     const exampleOps = examples.map((question) => ({
-      updateOne: { filter: { code: question.code }, update: { $setOnInsert: { ...question, scope: 'global', status: 'approved', isActive: true, createdAt: now, updatedAt: now } }, upsert: true },
+      updateOne: { filter: { code: question.code }, update: { $set: { scope: 'public_reference', status: 'reference_only', publicationStatus: 'reference_only', isSelectable: false, requiresSchoolCopy: true, isActive: true, updatedAt: now }, $setOnInsert: { ...question, createdAt: now } }, upsert: true },
     }));
     if (templateOps.length) await templateCollection.bulkWrite(templateOps, { ordered: false });
     if (exampleOps.length) await exampleCollection.bulkWrite(exampleOps, { ordered: false });
