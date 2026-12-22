@@ -58,6 +58,8 @@ type LiveState = {
   activeRoundOrder?: number;
   activeRoundQualificationMarks?: number;
   hasNextRound?: boolean;
+  hasReserveQuestions?: boolean;
+  reserveQuestionsRemaining?: number;
   programmeType: string;
   participationMode: string;
   rotationType?: 'unidirectional' | 'bidirectional';
@@ -478,10 +480,10 @@ export function LiveQuizPage() {
                   <Button
                     variant="light"
                     rightSection={<IconArrowRight size={15} />}
-                    disabled={state.currentQuestionIndex + 1 >= state.totalQuestions && !state.hasNextRound}
+                    disabled={state.currentQuestionIndex + 1 >= state.totalQuestions && !state.hasNextRound && !state.hasReserveQuestions}
                     onClick={() => void hostAction('next-question')}
                   >
-                    {state.currentQuestionIndex + 1 >= state.totalQuestions && state.hasNextRound ? 'Next round' : 'Next question'}
+                    {state.currentQuestionIndex + 1 >= state.totalQuestions && state.hasReserveQuestions ? 'Use reserve question' : state.currentQuestionIndex + 1 >= state.totalQuestions && state.hasNextRound ? 'Next round' : 'Next question'}
                   </Button>
                   <Button variant="subtle" color="yellow" leftSection={<IconPlayerPause size={15} />} onClick={() => void hostAction('pause')}>
                     Pause
@@ -531,7 +533,10 @@ export function LiveQuizPage() {
                     ? ` (-${displayedQuestion.negativeMarks})`
                     : ''}
                 </Badge>
-                <Badge variant="outline" tt="uppercase">{displayedQuestion.type.replaceAll('_', ' ')}</Badge>
+                <Group gap="xs">
+                  {Boolean(state.reserveQuestionsRemaining) && <Badge variant="light" color="blue">{state.reserveQuestionsRemaining} reserve(s)</Badge>}
+                  <Badge variant="outline" tt="uppercase">{displayedQuestion.type.replaceAll('_', ' ')}</Badge>
+                </Group>
               </Group>
 
               <Title order={3} mb="md">{displayedQuestion.text}</Title>
