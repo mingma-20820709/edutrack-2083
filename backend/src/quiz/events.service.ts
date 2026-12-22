@@ -776,6 +776,9 @@ export class EventsService {
     if (!Number.isInteger(participantIndex) || participantIndex < 0 || participantIndex >= event.participants.length) {
       throw new NotFoundException('Participant not found');
     }
+    if (dto.score > (event.selectionTotalMarks ?? 100)) {
+      throw new BadRequestException(`Selection score cannot exceed the configured total of ${event.selectionTotalMarks ?? 100} marks`);
+    }
     event.participants[participantIndex].selectionScore = dto.score;
     event.participants[participantIndex].selectionScoreRecorded = true;
     return event.save();
