@@ -1,6 +1,6 @@
 import { Body, Controller, Get, Param, Patch, UseGuards } from '@nestjs/common';
 import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
-import { IsEnum } from 'class-validator';
+import { IsDateString, IsEnum, IsOptional, IsString, MaxLength } from 'class-validator';
 import { CurrentUser } from '../auth/decorators/current-user.decorator.js';
 import { Roles } from '../auth/decorators/roles.decorator.js';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard.js';
@@ -12,6 +12,16 @@ import { WeaknessStatus } from './schemas/student-weakness.schema.js';
 class UpdateWeaknessStatusDto {
   @IsEnum(WeaknessStatus)
   status: WeaknessStatus;
+}
+
+class ScheduleWeaknessFollowUpDto {
+  @IsDateString()
+  followUpAt: string;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(1000)
+  followUpNote?: string;
 }
 
 @ApiTags('Student Learning Weaknesses')
@@ -29,6 +39,16 @@ export class WeaknessesController {
     @CurrentUser() actor: WeaknessActor,
   ) {
     return this.weaknessesService.findForStudent(studentId, actor);
+  }
+
+  @Patch(':id/follow-up')
+  @ApiOperation({ summary: 'Schedule a teacher review or follow-up assessment for a learning difficulty' })
+  scheduleFollowUp(
+    @Param('id') id: string,
+    @Body() dto: ScheduleWeaknessFollowUpDto,
+    @CurrentUser() actor: WeaknessActor,
+  ) {
+    return this.weaknessesService.scheduleFollowUp(id, dto.followUpAt, dto.followUpNote, actor);
   }
 
   @Patch(':id/status')
