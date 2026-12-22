@@ -37,17 +37,18 @@ export function StudentLearningProfilePage() {
   const { studentId } = useParams();
   const { user } = useAuth();
   const isParent = user?.role === 'parent';
+  const isStudent = user?.role === 'student';
   const [to, setTo] = useState(dateText(new Date()));
   const [from, setFrom] = useState(() => { const date = new Date(); date.setDate(date.getDate()-89); return dateText(date); });
   const [report, setReport] = useState<Report | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
-  const endpoint = isParent && studentId ? '/reports/students/' + studentId + '/progress' : '/reports/me/progress';
+  const endpoint = isStudent ? '/reports/me/progress' : studentId ? '/reports/students/' + studentId + '/progress' : '/reports/me/progress';
   const selectedDays = from && to ? Math.floor((Date.parse(to + 'T00:00:00Z') - Date.parse(from + 'T00:00:00Z')) / 86400000) + 1 : 0;
   const invalidRange = !from || !to || from > to || selectedDays > 400;
 
   const load = async () => {
-    if (isParent && !studentId) { setError('Select a linked student from the parent portal.'); setLoading(false); return; }
+    if (!isStudent && !studentId) { setError('Select a student from the appropriate student, parent or teacher page.'); setLoading(false); return; }
     if (invalidRange) { setError('Select a valid date range of no more than 400 days.'); return; }
     setLoading(true); setError('');
     try {
