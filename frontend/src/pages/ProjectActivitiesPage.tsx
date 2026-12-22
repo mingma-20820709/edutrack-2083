@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Badge, Button, Card, Group, Select, SimpleGrid, Stack, Text, TextInput, Textarea, Title } from '@mantine/core';
+import { Badge, Button, Card, Group, NumberInput, Select, SimpleGrid, Stack, Text, TextInput, Textarea, Title } from '@mantine/core';
 import { notifications } from '@mantine/notifications';
 import { IconBook, IconPlus, IconRefresh } from '@tabler/icons-react';
 import api from '../lib/api';
@@ -9,7 +9,7 @@ import type { PaginatedResponse, SchoolClass } from '../types';
 interface YearOption { _id: string; name: string; isCurrent?: boolean }
 interface SubjectOption { _id: string; name: string; code: string }
 interface PeriodOption { _id: string; periodNumber: number; startTime: string; endTime: string; sessionType: string }
-interface ProjectRow {
+interface ProjectSubmissionRow { _id:string; description:string; resourceUrl?:string; submittedAt:string; status:'submitted'|'reviewed'|'returned'; isLate:boolean; teacherFeedback?:string; score?:number; studentId:{firstName:string;middleName?:string;lastName:string;admissionNumber:string;rollNumber?:number}|string }\ninterface ProjectRow {
   _id: string; title: string; instructions: string; status: 'draft'|'published'|'closed'|'archived';
   classId: { className: string; section: string } | string;
   subjectId: { name: string; code?: string } | string;
@@ -39,7 +39,7 @@ export function ProjectActivitiesPage() {
   const [resourceUrl,setResourceUrl]=useState('');
   const [saving,setSaving]=useState(false);
   const [loading,setLoading]=useState(true);
-  const [publishing,setPublishing]=useState<string|null>(null);\n  const [submitting,setSubmitting]=useState<string|null>(null);\n  const [submissionText,setSubmissionText]=useState<Record<string,string>>({});\n  const [submissionLinks,setSubmissionLinks]=useState<Record<string,string>>({});
+  const [publishing,setPublishing]=useState<string|null>(null);\n  const [submitting,setSubmitting]=useState<string|null>(null);\n  const [submissionText,setSubmissionText]=useState<Record<string,string>>({});\n  const [submissionLinks,setSubmissionLinks]=useState<Record<string,string>>({});\n  const [selectedProject,setSelectedProject]=useState<string|null>(null);\n  const [projectSubmissions,setProjectSubmissions]=useState<ProjectSubmissionRow[]>([]);\n  const [reviewFeedback,setReviewFeedback]=useState<Record<string,string>>({});\n  const [reviewScores,setReviewScores]=useState<Record<string,number|null>>({});
 
   const load=useCallback(async()=>{
     setLoading(true);
@@ -94,6 +94,23 @@ export function ProjectActivitiesPage() {
       const e=error as {response?:{data?:{message?:string|string[]}}};const m=e.response?.data?.message;
       notifications.show({title:'Could not save project',message:Array.isArray(m)?m.join(', '):m||'Check the selected class, subject and period.',color:'red'});
     }finally{setSaving(false);}
+  };
+  const loadSubmissions=async(row:ProjectRow)=>{
+    if(selectedProject===row._id){setSelectedProject(null);setProjectSubmissions([]);return;}
+    try{const {data}=await api.get<ProjectSubmissionRow[]>('/project-activities/'+row._id+'/submissions');setProjectSubmissions(data);setSelectedProject(row._id);}
+    catch{notifications.show({title:'Submissions unavailable',message:'Could not load project submissions.',color:'red'});}
+  };
+  const reviewSubmission=async(projectId:string,submissionId:string,status:'reviewed'|'returned')=>{
+    try{
+      await api.patch('/project-activities/'+projectId+'/submissions/'+submissionId+'/review',{
+        status,teacherFeedback:reviewFeedback[submissionId]||undefined,score:reviewScores[submissionId]??undefined
+      });
+      notifications.show({title:status==='reviewed'?'Project reviewed':'Revision requested',message:'The student project record has been updated.',color:'green'});
+      const {data}=await api.get<ProjectSubmissionRow[]>('/project-activities/'+projectId+'/submissions');setProjectSubmissions(data);
+    }catch(error:unknown){
+      const e=error as {response?:{data?:{message?:string|string[]}}};const m=e.response?.data?.message;
+      notifications.show({title:'Could not update review',message:Array.isArray(m)?m.join(', '):m||'Please try again.',color:'red'});
+    }
   };
   const submitProject=async(row:ProjectRow)=>{
     const description=(submissionText[row._id]??row.submission?.description??'').trim();
@@ -167,6 +184,24 @@ export function ProjectActivitiesPage() {
             <Textarea mt="xs" label="Work description" minRows={3} value={submissionText[row._id]??row.submission?.description??''} onChange={e=>setSubmissionText(old=>({...old,[row._id]:e.currentTarget.value}))}/>
             <TextInput mt="xs" label="Link to your work (optional)" placeholder="https://..." value={submissionLinks[row._id]??row.submission?.resourceUrl??''} onChange={e=>setSubmissionLinks(old=>({...old,[row._id]:e.currentTarget.value}))}/>
             <Group justify="flex-end" mt="sm"><Button size="sm" loading={submitting===row._id} onClick={()=>void submitProject(row)}>Submit project</Button></Group>
+          </Card>}
+                    {!isLearner&&row.status!=='draft'&&<Group justify="flex-end" mt="sm"><Button size="xs" variant="light" onClick={()=>void loadSubmissions(row)}>{selectedProject===row._id?'Hide submissions':'View submissions'}</Button></Group>}
+          {!isLearner&&selectedProject===row._id&&<Card withBorder radius="sm" mt="sm" padding="sm">
+            <Text fw={700} size="sm" mb="xs">Student submissions ({projectSubmissions.length})</Text>
+            {projectSubmissions.length?projectSubmissions.map(sub=>{
+              const student=typeof sub.studentId==='string'?null:sub.studentId;
+              return <Card key={sub._id} withBorder radius="sm" mb="xs" padding="sm">
+                <Group justify="space-between"><Text fw={600} size="sm">{student?[student.firstName,student.middleName,student.lastName].filter(Boolean).join(' ')+' · '+student.admissionNumber:'Student'}</Text><Badge color={sub.status==='reviewed'?'green':sub.status==='returned'?'orange':'blue'}>{sub.status}{sub.isLate?' · late':''}</Badge></Group>
+                <Text size="sm" mt="xs" style={{whiteSpace:'pre-wrap'}}>{sub.description}</Text>
+                {sub.resourceUrl&&<Text component="a" href={sub.resourceUrl} target="_blank" rel="noreferrer" size="sm">Open submitted work</Text>}
+                {sub.status!=='reviewed'&&<Stack gap="xs" mt="sm">
+                  <Textarea label="Feedback" value={reviewFeedback[sub._id]??sub.teacherFeedback??''} onChange={e=>setReviewFeedback(old=>({...old,[sub._id]:e.currentTarget.value}))} minRows={2}/>
+                  <NumberInput label="Score (optional, out of 100)" min={0} max={100} value={reviewScores[sub._id]??sub.score??''} onChange={v=>setReviewScores(old=>({...old,[sub._id]:typeof v==='number'?v:null}))}/>
+                  <Group justify="flex-end"><Button size="xs" color="orange" variant="light" onClick={()=>void reviewSubmission(row._id,sub._id,'returned')}>Request revision</Button><Button size="xs" onClick={()=>void reviewSubmission(row._id,sub._id,'reviewed')}>Mark reviewed</Button></Group>
+                </Stack>}
+                {sub.teacherFeedback&&sub.status==='reviewed'&&<Text size="sm" c="dimmed" mt="xs">Feedback: {sub.teacherFeedback}{sub.score!==undefined?' · Score: '+sub.score+'/100':''}</Text>}
+              </Card>;
+            }):<Text size="sm" c="dimmed">No students have submitted this project yet.</Text>}
           </Card>}
                     {!isLearner&&row.status==='draft'&&<Group justify="flex-end" mt="sm"><Button size="xs" loading={publishing===row._id} onClick={()=>void publish(row)}>Publish project</Button></Group>}
         </Card>;
