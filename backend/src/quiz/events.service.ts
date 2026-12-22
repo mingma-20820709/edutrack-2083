@@ -551,6 +551,34 @@ export class EventsService {
     return event.save();
   }
 
+  async selectRankedIndividualParticipants(id: string, userId: string, role: UserRole) {
+    const event = await this.find(id);
+    this.assertCanManageEvent(event, userId, role);
+    if (event.participationMode !== 'individual') throw new BadRequestException('Automatic individual selection is available only for individual competitions');
+    if (event.applicationsOpen) throw new BadRequestException('Close recommendations before confirming individual qualification');
+    const candidates = event.participants
+      .filter((participant) => participant.studentId && participant.status !== 'withdrawn')
+      .sort((a, b) => (b.selectionScore ?? 0) - (a.selectionScore ?? 0));
+    if (!candidates.length) throw new BadRequestException('Add candidates and record their written selection scores first');
+    if (candidates.some((participant) => !participant.selectionScoreRecorded)) {
+      throw new BadRequestException('Record a written selection score for every individual candidate before qualification');
+    }
+    const passing = candidates.filter((participant) => (participant.selectionScore ?? 0) >= (event.selectionPassMarks ?? 0));
+    const capacity = event.capacity > 0 ? event.capacity : passing.length;
+    if (passing.length > capacity && (passing[capacity - 1]?.selectionScore ?? 0) === (passing[capacity]?.selectionScore ?? 0)) {
+      throw new BadRequestException('A tie exists at the individual qualification cutoff. Review tied candidates manually before confirming selection.');
+    }
+    const selected = new Set(passing.slice(0, capacity));
+    event.participants.forEach((participant) => {
+      if (participant.status === 'withdrawn') return;
+      participant.status = selected.has(participant) ? 'selected' : 'registered';
+      participant.groupNumber = undefined;
+      participant.isCaptain = false;
+      participant.isViceCaptain = false;
+    });
+    return event.save();
+  }
+
   async randomizeGroups(id: string, userId?: string, role?: UserRole) {
     const event = await this.find(id);
     if (userId && role) this.assertCanManageEvent(event, userId, role);
