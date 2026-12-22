@@ -117,6 +117,16 @@ export class EventsController {
   }
 
   @Roles(...organizers)
+  @Roles(...organizers)
+  @Post(':id/select-ranked-individuals')
+  selectRankedIndividualParticipants(
+    @Param('id') id: string,
+    @CurrentUser('userId') userId: string,
+    @CurrentUser('role') role: UserRole,
+  ) {
+    return this.events.selectRankedIndividualParticipants(id, userId, role);
+  }
+
   @Post(':id/randomize-groups')
   randomizeGroups(
     @Param('id') id: string,
