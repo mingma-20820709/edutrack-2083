@@ -129,6 +129,16 @@ export class CreateQuizDto {
   @IsOptional()
   @IsEnum(QUIZ_PARTICIPATION_MODES)
   participationMode?: QuizParticipationMode;
+  @IsOptional() @IsInt() @Min(1) @Max(30) noOfRounds?: number;
+  @IsOptional() @IsInt() @Min(0) @Max(10000) participantCount?: number;
+  @IsOptional() @IsInt() @Min(0) @Max(1000) groupCount?: number;
+  @IsOptional() @IsInt() @Min(0) @Max(100) membersPerGroup?: number;
+  @IsOptional() @IsInt() @Min(0) @Max(20) extraQuestionsPerRound?: number;
+  @IsOptional() @IsString() @MaxLength(100) category?: string;
+  @IsOptional() @IsArray() @IsString({ each: true }) topics?: string[];
+  @IsOptional() @IsIn(['easy', 'medium', 'hard', 'mixed']) difficulty?: 'easy' | 'medium' | 'hard' | 'mixed';
+  @IsOptional() @IsInt() @Min(5) @Max(3600) regularQuestionSeconds?: number;
+  @IsOptional() @IsInt() @Min(5) @Max(3600) passQuestionSeconds?: number;
 
   @IsOptional() @IsEnum(QUIZ_ROTATION_TYPES) rotationType?: QuizRotationType;
   @IsOptional() @IsEnum(QUIZ_ROUND_FORMATS) roundFormat?: QuizRoundFormat;
