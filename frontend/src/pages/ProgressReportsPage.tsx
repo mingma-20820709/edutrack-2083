@@ -261,9 +261,9 @@ export function ProgressReportsPage() {
           </Card>
           <Card withBorder radius="lg" mb="lg">
             <Group justify="space-between" mb="md"><Title order={4}>Student results</Title><Text size="xs" c="dimmed">Select a student to view the full report</Text></Group>
-            <Table.ScrollContainer minWidth={680}>
+            <Table.ScrollContainer minWidth={1050}>
               <Table striped highlightOnHover>
-                <Table.Thead><Table.Tr><Table.Th>Student</Table.Th><Table.Th>Assigned</Table.Th><Table.Th>Evaluated</Table.Th><Table.Th>Awaiting</Table.Th><Table.Th>Missing</Table.Th><Table.Th>Average</Table.Th><Table.Th /></Table.Tr></Table.Thead>
+                <Table.Thead><Table.Tr><Table.Th>Student</Table.Th><Table.Th>Assigned</Table.Th><Table.Th>Evaluated</Table.Th><Table.Th>Awaiting</Table.Th><Table.Th>Missing</Table.Th><Table.Th>Average</Table.Th><Table.Th>Classwork recorded</Table.Th><Table.Th>Completed</Table.Th><Table.Th>Missing books</Table.Th><Table.Th /></Table.Tr></Table.Thead>
                 <Table.Tbody>
                   {classReport.students.map((item) => (
                     <Table.Tr key={item.student.id}>
@@ -271,6 +271,9 @@ export function ProgressReportsPage() {
                       <Table.Td>{item.summary.overall.assigned}</Table.Td><Table.Td>{item.summary.overall.evaluated}</Table.Td>
                       <Table.Td>{item.summary.overall.awaitingEvaluation}</Table.Td><Table.Td>{item.summary.overall.missing}</Table.Td>
                       <Table.Td>{pct(item.summary.overall.averagePercentage)}</Table.Td>
+                      <Table.Td>{item.summary.classworkObservations.recorded}</Table.Td>
+                      <Table.Td>{item.summary.classworkObservations.completed}</Table.Td>
+                      <Table.Td>{item.summary.classworkObservations.missingBook}</Table.Td>
                       <Table.Td><Button size="xs" variant="light" loading={loadingStudent} onClick={() => void loadStudentReport(item.student.id)}>View</Button></Table.Td>
                     </Table.Tr>
                   ))}
