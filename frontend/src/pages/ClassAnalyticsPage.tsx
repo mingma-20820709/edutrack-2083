@@ -13,6 +13,7 @@ interface AnalyticsMetric {
   assigned: number; submitted: number; evaluated: number; awaitingEvaluation: number;
   missing: number; late: number; marksAwarded: number; availableMarks: number;
   averagePercentage: number | null; meanAssignmentPercentage: number | null;
+  interventions: { assigned: number; evaluated: number; awaitingEvaluation: number; studentsReached: number; learningAreasAddressed: number; averagePercentage: number | null };
   classworkObservations: {
     recorded: number; completed: number; partial: number; notCompleted: number; late: number;
     participated: number; didNotWork: number; missingBook: number; handwritingNeedsImprovement: number;
@@ -131,6 +132,22 @@ export function ClassAnalyticsPage() {
           <Card withBorder><Text size="xs" c="dimmed">Unchanged</Text><Title order={2}>{report.improvement.unchanged}</Title></Card>
           <Card withBorder><Text size="xs" c="dimmed">Comparable results</Text><Title order={2}>{report.improvement.studentsWithComparableResults}</Title></Card>
         </SimpleGrid>
+        <Card withBorder radius="lg" mb="lg">
+          <Title order={4} mb="xs">Targeted learning support effectiveness</Title>
+          <Text size="xs" c="dimmed" mb="md">Shows individual practice assigned to address a recorded learning difficulty. Results are based only on evaluated submissions; pending and awaiting-evaluation activities are not scored.</Text>
+          <SimpleGrid cols={{ base: 2, sm: 5 }}>
+            <Card withBorder><Text size="xs" c="dimmed">Interventions assigned</Text><Title order={2}>{report.summary.interventions.assigned}</Title></Card>
+            <Card withBorder><Text size="xs" c="dimmed">Evaluated</Text><Title order={2}>{report.summary.interventions.evaluated}</Title></Card>
+            <Card withBorder><Text size="xs" c="dimmed">Awaiting evaluation</Text><Title order={2}>{report.summary.interventions.awaitingEvaluation}</Title></Card>
+            <Card withBorder><Text size="xs" c="dimmed">Students reached</Text><Title order={2}>{report.summary.interventions.studentsReached}</Title></Card>
+            <Card withBorder><Text size="xs" c="dimmed">Learning areas addressed</Text><Title order={2}>{report.summary.interventions.learningAreasAddressed}</Title></Card>
+          </SimpleGrid>
+          <Group justify="space-between" mt="md">
+            <Text size="sm" c="dimmed">Average targeted-practice result</Text>
+            <Title order={3}>{percent(report.summary.interventions.averagePercentage)}</Title>
+          </Group>
+          <Text size="xs" c="dimmed" mt="xs">Compare this result with each student's before-and-after evidence in their learning profile. This class summary measures intervention activity and evaluated practice performance; it does not by itself prove that a learning difficulty has been resolved.</Text>
+        </Card>
         <Card withBorder radius="lg" mb="lg">
           <Title order={4} mb="xs">Classwork observations</Title>
           <Text size="xs" c="dimmed" mb="md">Teacher-recorded completion, participation, handwriting and book observations. These measures are separate from academic marks and evaluated accuracy.</Text>
