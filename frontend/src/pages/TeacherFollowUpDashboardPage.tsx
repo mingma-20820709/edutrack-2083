@@ -49,7 +49,7 @@ export function TeacherFollowUpDashboardPage() {
   const today = dayStart(new Date());
   const classified = useMemo(() => items.map((item) => {
     const date = dayStart(item.followUpAt);
-    const bucket = item.followUpCompletedAt ? 'completed' : date < today ? 'overdue' : date === today ? 'today' : 'upcoming';
+    const bucket: 'completed' | 'overdue' | 'today' | 'upcoming' = item.followUpCompletedAt ? 'completed' : date < today ? 'overdue' : date === today ? 'today' : 'upcoming';
     return { ...item, bucket };
   }), [items, today]);
 
