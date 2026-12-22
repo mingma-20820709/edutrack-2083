@@ -665,8 +665,12 @@ export class EventsService {
       participant.isCaptain = false;
       participant.isViceCaptain = false;
     });
-    // Distribute by rank in round-robin order so the highest-ranked students
-    // are spread across groups rather than clustered in the same group.
+    // Shuffle qualified students before round-robin distribution so final group membership
+    // is not predictable from written-exam rank, while preserving balanced group sizes.
+    for (let index = selected.length - 1; index > 0; index -= 1) {
+      const swapIndex = Math.floor(Math.random() * (index + 1));
+      [selected[index], selected[swapIndex]] = [selected[swapIndex], selected[index]];
+    }
     selected.forEach((participant, index) => {
       participant.groupNumber = (index % activeGroupCount) + 1;
     });
