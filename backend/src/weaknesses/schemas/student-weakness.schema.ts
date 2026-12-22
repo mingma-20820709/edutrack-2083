@@ -48,6 +48,15 @@ export class StudentWeakness {
   @Prop({ type: Date })
   resolvedAt?: Date;
 
+  @Prop({ type: Date, index: true })
+  followUpAt?: Date;
+
+  @Prop({ type: String, trim: true, maxlength: 1000 })
+  followUpNote?: string;
+
+  @Prop({ type: Date })
+  followUpCompletedAt?: Date;
+
   @Prop({ type: Types.ObjectId, ref: 'User' })
   lastUpdatedBy?: Types.ObjectId;
 }
