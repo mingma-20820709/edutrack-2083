@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
-  Alert, Badge, Button, Card, Group, SimpleGrid, Stack, Text, TextInput, Title,
+  Alert, Badge, Button, Card, Group, Select, SimpleGrid, Stack, Text, TextInput, Title,
 } from '@mantine/core';
-import { IconBook, IconCalendarClock, IconClipboardList, IconRefresh } from '@tabler/icons-react';
+import { IconBook, IconCalendarClock, IconClipboardList, IconRefresh, IconDeviceFloppy } from '@tabler/icons-react';
 import api from '../lib/api';
 import { useAuth } from '../lib/useAuth';
 
@@ -33,6 +33,7 @@ interface PeriodEntry {
   isUpcomingPeriod?: boolean;
   periodState?: 'current' | 'upcoming' | 'completed';
 }
+type AttendanceValue = 'present' | 'absent' | 'late' | 'leave';
 interface DailyClass {
   class: { _id: string; className: string; section: string; classTeacherId?: { displayName?: string; username?: string } | string };
   isClassTeacher: boolean;
@@ -41,14 +42,15 @@ interface DailyClass {
   classwork: DailyAssignment[];
   homework: DailyAssignment[];
   currentPeriodId?: string | null;
-  students?: Array<{ _id: string; admissionNumber: string; name: string; rollNumber?: number | null }>;
+  students?: Array<{ _id: string; admissionNumber: string; name: string; rollNumber?: number | null; attendanceStatus?: AttendanceValue | null; attendanceRemarks?: string | null }>;
+  attendance?: { present: number; late: number; absent: number; leave: number; unmarked: number; total: number; isMarked: boolean; updatedAt?: string | null } | null;
 }
 interface DailyOverview {
   date: string;
   dayOfWeek: string;
   accessScope: string;
   classes: DailyClass[];
-  summary: { classes: number; periods: number; classwork: number; homework: number };
+  summary: { classes: number; periods: number; classwork: number; homework: number; attendance?: { present: number; late: number; absent: number; leave: number; unmarked: number; total: number } };
 }
 
 function teacherName(value: TeacherRef | string) {
@@ -69,6 +71,9 @@ export function DailyTeachingOverviewPage() {
   const [data, setData] = useState<DailyOverview | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [attendanceDrafts, setAttendanceDrafts] = useState<Record<string, Record<string, AttendanceValue | ''>>>({});
+  const [savingClassId, setSavingClassId] = useState<string | null>(null);
+  const [attendanceNotice, setAttendanceNotice] = useState('');
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -76,12 +81,35 @@ export function DailyTeachingOverviewPage() {
     try {
       const { data: result } = await api.get<DailyOverview>('/dashboard/daily', { params: { date } });
       setData(result);
+      setAttendanceDrafts(Object.fromEntries(result.classes.map((item) => [item.class._id, Object.fromEntries((item.students ?? []).map((student) => [student._id, student.attendanceStatus ?? '']))])));
     } catch (error: unknown) {
       const response = error as { response?: { data?: { message?: string } } };
       const message = response.response?.data?.message;
       setError(message || 'The daily teaching overview could not be loaded.');
     } finally { setLoading(false); }
   }, [date]);
+
+  const saveAttendance = async (item: DailyClass) => {
+    const students = item.students ?? [];
+    const draft = attendanceDrafts[item.class._id] ?? {};
+    if (!students.length || students.some((student) => !draft[student._id])) {
+      setAttendanceNotice('Choose an attendance status for every student before saving.');
+      return;
+    }
+    setSavingClassId(item.class._id);
+    setAttendanceNotice('');
+    try {
+      await api.put(`/daily-records/classes/${item.class._id}`, {
+        date,
+        entries: students.map((student) => ({ studentId: student._id, status: draft[student._id] })),
+      });
+      setAttendanceNotice(`Attendance saved for ${item.class.className} · Section ${item.class.section}.`);
+      await load();
+    } catch (error: unknown) {
+      const response = error as { response?: { data?: { message?: string } } };
+      setAttendanceNotice(response.response?.data?.message || 'Attendance could not be saved.');
+    } finally { setSavingClassId(null); }
+  };
 
   useEffect(() => {
     void load();
@@ -99,13 +127,15 @@ export function DailyTeachingOverviewPage() {
         </Group>
       </div>
       {error && <Alert color="red" title="Unable to load daily overview">{error}</Alert>}
+      {attendanceNotice && <Alert color={attendanceNotice.includes('saved for') ? 'green' : 'yellow'} mb="md">{attendanceNotice}</Alert>}
       {data && (
         <>
-          <SimpleGrid cols={{ base: 2, sm: 4 }} mb="lg">
+          <SimpleGrid cols={{ base: 2, sm: 5 }} mb="lg">
             <Card withBorder radius="lg"><Text size="xs" c="dimmed">Classes in view</Text><Title order={2}>{data.summary.classes}</Title></Card>
             <Card withBorder radius="lg"><Text size="xs" c="dimmed">Scheduled periods</Text><Title order={2}>{data.summary.periods}</Title></Card>
             <Card withBorder radius="lg"><Text size="xs" c="dimmed">Classwork given</Text><Title order={2}>{data.summary.classwork}</Title></Card>
             <Card withBorder radius="lg"><Text size="xs" c="dimmed">Homework assigned</Text><Title order={2}>{data.summary.homework}</Title></Card>
+            <Card withBorder radius="lg"><Text size="xs" c="dimmed">Attendance marked</Text><Title order={2}>{data.summary.attendance?.total ? data.summary.attendance.present + data.summary.attendance.late + data.summary.attendance.absent + data.summary.attendance.leave : 0}<Text span size="sm" c="dimmed"> / {data.summary.attendance?.total ?? 0}</Text></Title></Card>
           </SimpleGrid>
           <Text size="sm" c="dimmed" mb="md">{data.dayOfWeek.toUpperCase()} · {data.date} · {data.accessScope === 'school' ? 'Whole-school view' : 'Your teaching periods and class-teacher classes'}</Text>
           <Stack gap="lg">
@@ -179,13 +209,27 @@ export function DailyTeachingOverviewPage() {
                     {item.students?.length ? (
                       <Stack gap={4}>
                         {item.students.map((student) => (
-                          <Group key={student._id} justify="space-between">
-                            <Text size="sm">{student.rollNumber ? `#${student.rollNumber} · ` : ''}{student.name}</Text>
-                            <Text size="xs" c="dimmed">{student.admissionNumber}</Text>
+                          <Group key={student._id} justify="space-between" wrap="nowrap">
+                            <div><Text size="sm">{student.rollNumber ? `#${student.rollNumber} · ` : ''}{student.name}</Text><Text size="xs" c="dimmed">{student.admissionNumber}</Text></div>
+                            {item.isClassTeacher ? (
+                              <Select
+                                aria-label={`Attendance for ${student.name}`}
+                                size="xs"
+                                w={132}
+                                placeholder="Not marked"
+                                value={attendanceDrafts[item.class._id]?.[student._id] || null}
+                                data={[{ value: 'present', label: 'Present' }, { value: 'late', label: 'Late' }, { value: 'absent', label: 'Absent' }, { value: 'leave', label: 'Leave' }]}
+                                onChange={(value) => setAttendanceDrafts((current) => ({ ...current, [item.class._id]: { ...(current[item.class._id] ?? {}), [student._id]: (value || '') as AttendanceValue | '' } }))}
+                              />
+                            ) : <Badge color={student.attendanceStatus === 'present' ? 'green' : student.attendanceStatus === 'late' ? 'yellow' : student.attendanceStatus === 'absent' ? 'red' : student.attendanceStatus === 'leave' ? 'blue' : 'gray'}>{student.attendanceStatus || 'Not marked'}</Badge>}
                           </Group>
                         ))}
                       </Stack>
                     ) : <Text size="xs" c="dimmed">No active student enrollments found for this class.</Text>}
+                    {item.attendance && <Group gap="xs" mt="sm" wrap="wrap">
+                      <Badge color="green">Present {item.attendance.present}</Badge><Badge color="yellow">Late {item.attendance.late}</Badge><Badge color="red">Absent {item.attendance.absent}</Badge><Badge color="blue">Leave {item.attendance.leave}</Badge><Badge color="gray">Unmarked {item.attendance.unmarked}</Badge>
+                    </Group>}
+                    {item.isClassTeacher && <Group justify="flex-end" mt="sm"><Button size="sm" leftSection={<IconDeviceFloppy size={15} />} loading={savingClassId === item.class._id} disabled={!item.students?.length || (item.students ?? []).some((student) => !attendanceDrafts[item.class._id]?.[student._id])} onClick={() => void saveAttendance(item)}>Save daily attendance</Button></Group>}
                   </Card>
                 )}
                 <Group mt="md">
