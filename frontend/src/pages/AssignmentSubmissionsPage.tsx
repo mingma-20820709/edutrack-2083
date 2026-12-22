@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import {
   Alert, Badge, Button, Card, Checkbox, Group, Modal, NumberInput, Select,
-  Stack, Table, Text, TextInput, Textarea, Title,
+  SimpleGrid, Stack, Table, Text, TextInput, Textarea, Title,
 } from '@mantine/core';
 import { notifications } from '@mantine/notifications';
 import { IconCheck, IconHistory } from '@tabler/icons-react';
