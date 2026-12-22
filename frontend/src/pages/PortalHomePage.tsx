@@ -45,7 +45,7 @@ interface WorkItem {
   assignmentId?: string;
   _id?: string;
   title: string;
-  kind: 'classwork' | 'homework';
+  kind: 'classwork' | 'homework' | 'project';
   status: string;
   dueAt?: string;
   assignedAt?: string;
@@ -266,7 +266,7 @@ export function PortalHomePage() {
               </Group>
                   <Card withBorder radius="md" mt="md">
                     <Group justify="space-between" mb="sm">
-                      <Text fw={700} size="sm">Today's classwork & homework by period</Text>
+                      <Text fw={700} size="sm">Today's learning activities by period</Text>
                       <Badge variant="light">{child.dailyActivities?.length ?? 0} activities</Badge>
                     </Group>
                     {child.dailyActivities?.length ? (
@@ -285,12 +285,12 @@ export function PortalHomePage() {
                                 <Text size="sm" fw={600}>{period ? `Period ${period.periodNumber} · ${period.startTime}–${period.endTime} · ` : ''}{activity.title}</Text>
                                 <Text size="xs" c="dimmed">{subject}{teacher ? ` · ${teacher}` : ''}{activity.dueAt ? ` · Due ${new Date(activity.dueAt).toLocaleDateString()}` : ''}</Text>
                               </div>
-                              <Badge color={activity.kind === 'homework' ? 'violet' : 'blue'} variant="light">{activity.kind}</Badge>
+                              <Badge color={activity.kind === 'homework' ? 'violet' : activity.kind === 'project' ? 'teal' : 'blue'} variant="light">{activity.kind}</Badge>
                             </Group>
                           );
                         })}
                       </Stack>
-                    ) : <Text size="sm" c="dimmed">No classwork or homework has been published for today.</Text>}
+                    ) : <Text size="sm" c="dimmed">No learning activities have been published for today.</Text>}
                   </Card>
               {child.summary ? (
                 <>
