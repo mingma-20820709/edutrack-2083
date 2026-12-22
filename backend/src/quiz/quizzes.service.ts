@@ -988,6 +988,12 @@ export class QuizzesService {
       activeRoundIndex: configuredRounds[0]?.order ?? 0,
       buzzedAttemptId: undefined,
       buzzedAt: undefined,
+      passCycleAttemptIds: [],
+      audiencePending: false,
+      audienceAnswer: undefined,
+      audienceIsCorrect: undefined,
+      audiencePointsAwarded: 0,
+      audienceAnsweredAt: undefined,
     };
 
     // Pre-register houses or groups if team/house/group mode
@@ -1138,6 +1144,12 @@ export class QuizzesService {
       activeRoundIndex: quiz.liveState?.activeRoundIndex ?? 0,
       buzzedAttemptId: undefined,
       buzzedAt: undefined,
+      passCycleAttemptIds: [],
+      audiencePending: false,
+      audienceAnswer: undefined,
+      audienceIsCorrect: undefined,
+      audiencePointsAwarded: 0,
+      audienceAnsweredAt: undefined,
     };
     return quiz.save();
   }
@@ -1648,7 +1660,16 @@ export class QuizzesService {
     }
 
     const isTeamCompetition = ['house', 'group', 'team'].includes(quiz.participationMode);
-    if (dto.passed && (role === UserRole.STUDENT || !isTeamCompetition || quiz.allowPass === false)) {
+    const activeRoundConfig = quiz.liveState?.activeRoundId
+      ? await this.quizRoundModel.findById(quiz.liveState.activeRoundId).lean()
+      : null;
+    const roundAllowsPass = activeRoundConfig?.allowPass ?? quiz.allowPass;
+    const roundMaxPasses = activeRoundConfig?.maxPassesPerQuestion ?? quiz.maxPassesPerQuestion;
+    const roundRotationType = activeRoundConfig?.rotationType ?? quiz.rotationType;
+    if (quiz.liveState?.audiencePending) {
+      throw new BadRequestException('The question has completed its pass cycle and is waiting for the audience response');
+    }
+    if (dto.passed && (role === UserRole.STUDENT || !isTeamCompetition || roundAllowsPass === false)) {
       throw new ForbiddenException('Only the quiz host can pass a question in a team or house competition');
     }
     if (dto.passed && ((dto.answer ?? '').trim() || (dto.selectedOptions?.length ?? 0) > 0)) {
@@ -1680,7 +1701,7 @@ export class QuizzesService {
     const totalPassesForQuestion = passHistory.reduce((total, item) => total + item.answers.filter(
       (answer) => String(answer.questionId) === String(question.questionId) && answer.passed,
     ).length, 0);
-    if (dto.passed && quiz.maxPassesPerQuestion > 0 && totalPassesForQuestion >= quiz.maxPassesPerQuestion) {
+    if (dto.passed && roundMaxPasses > 0 && totalPassesForQuestion >= roundMaxPasses) {
       throw new BadRequestException('The configured pass limit for this question has been reached');
     }
     const passSource = passHistory
@@ -1740,10 +1761,17 @@ export class QuizzesService {
     if (dto.passed && isTeamCompetition) {
       const participants = await this.attemptModel.find({ quizId: quiz._id }).sort({ createdAt: 1, _id: 1 }).select('_id').lean();
       const currentIndex = participants.findIndex((item) => String(item._id) === String(attempt._id));
-      if (currentIndex >= 0 && participants.length > 1) {
+      const cycleIds = (quiz.liveState?.passCycleAttemptIds ?? []).map((id) => String(id));
+      if (!cycleIds.includes(String(attempt._id))) cycleIds.push(String(attempt._id));
+      quiz.liveState.passCycleAttemptIds = cycleIds.map((id) => new Types.ObjectId(id));
+      const fullCycleCompleted = participants.length > 0 && participants.every((item) => cycleIds.includes(String(item._id)));
+      if (fullCycleCompleted && activeRoundConfig?.allowAudienceFallback) {
+        quiz.liveState.audiencePending = true;
+        quiz.liveState.questionEndsAt = new Date(Date.now() + (activeRoundConfig.audienceAnswerSeconds ?? 20) * 1000);
+      } else if (currentIndex >= 0 && participants.length > 1) {
         let nextIndex = currentIndex + (quiz.liveState?.rotationDirection ?? 1);
         let direction = quiz.liveState?.rotationDirection ?? 1;
-        if (quiz.rotationType === 'bidirectional') {
+        if (roundRotationType === 'bidirectional') {
           if (nextIndex >= participants.length) { direction = -1; nextIndex = participants.length - 2; }
           else if (nextIndex < 0) { direction = 1; nextIndex = 1; }
         } else {
@@ -1752,14 +1780,32 @@ export class QuizzesService {
         }
         quiz.liveState.activeParticipantIndex = nextIndex;
         quiz.liveState.rotationDirection = direction;
-        await quiz.save();
       }
+      await quiz.save();
     }
     await this.recomputeRanks(quiz._id);
     if (quiz.eventId) {
       await this.syncScoresToEvent(quiz as Quiz & { _id: Types.ObjectId });
     }
     return this.attemptModel.findById(attempt._id).lean();
+  }
+
+  async submitAudienceAnswer(id: string, dto: SubmitAudienceAnswerDto, userId: string, role: UserRole) {
+    const quiz = await this.findDoc(id);
+    this.assertCanManageQuiz(quiz, userId, role);
+    if (quiz.status !== 'live') throw new BadRequestException('Audience answers can only be recorded during a live quiz');
+    if (!quiz.liveState?.audiencePending) throw new BadRequestException('The audience fallback is not currently active');
+    const activeRound = quiz.liveState.activeRoundId
+      ? await this.quizRoundModel.findById(quiz.liveState.activeRoundId).lean()
+      : null;
+    if (!activeRound?.allowAudienceFallback) throw new BadRequestException('Audience fallback is disabled for this round');
+    quiz.liveState.audienceAnswer = dto.answer.trim();
+    quiz.liveState.audienceIsCorrect = dto.isCorrect;
+    quiz.liveState.audiencePointsAwarded = dto.isCorrect ? activeRound.audiencePoints ?? 0 : 0;
+    quiz.liveState.audienceAnsweredAt = new Date();
+    quiz.liveState.audiencePending = false;
+    quiz.liveState.revealedAnswer = true;
+    return quiz.save();
   }
 
   async finishAttempt(id: string, dto: FinishAttemptDto, userId: string, role: UserRole) {
