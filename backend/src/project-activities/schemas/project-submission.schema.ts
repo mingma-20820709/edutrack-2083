@@ -11,6 +11,7 @@ export class ProjectSubmission {
  @Prop({trim:true,maxlength:1000}) resourceUrl?:string;
  @Prop({type:Date,required:true}) submittedAt:Date;
  @Prop({type:String,enum:ProjectSubmissionStatus,default:ProjectSubmissionStatus.SUBMITTED}) status:ProjectSubmissionStatus;
+ @Prop({type:Boolean,default:false}) isLate:boolean;
  @Prop({trim:true,maxlength:3000}) teacherFeedback?:string;
  @Prop({type:Number,min:0,max:100}) score?:number;
  @Prop({type:Types.ObjectId,ref:'User'}) reviewedBy?:Types.ObjectId;
