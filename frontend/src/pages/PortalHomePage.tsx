@@ -119,7 +119,18 @@ interface StudentDashboard {
   upcomingWork: WorkItem[];
   dailyActivities?: WorkItem[];
   activeWeaknesses: WeaknessItem[];
+  learningSupportFollowUps?: LearningSupportFollowUp[];
   classworkPerformance?: ClassworkPerformance | null;
+}
+
+interface LearningSupportFollowUp {
+  id: string;
+  learningArea: string;
+  subject?: { name?: string; code?: string } | string;
+  status: string;
+  followUpAt?: string;
+  followUpNote?: string;
+  followUpCompletedAt?: string;
 }
 
 interface ParentChildDashboard {
@@ -362,6 +373,37 @@ export function PortalHomePage() {
                       )) : <Text size="sm" c="dimmed">No active learning-support items.</Text>}
                     </div>
                   </SimpleGrid>
+                  {child.learningSupportFollowUps && child.learningSupportFollowUps.length > 0 && (
+                    <Card withBorder mt="md">
+                      <Group justify="space-between" mb="xs">
+                        <Text fw={600} size="sm">Learning-support review updates</Text>
+                        <Badge variant="light">{child.learningSupportFollowUps.length} scheduled</Badge>
+                      </Group>
+                      <Stack gap="sm">
+                        {child.learningSupportFollowUps
+                          .slice()
+                          .sort((a, b) => new Date(a.followUpAt || 0).getTime() - new Date(b.followUpAt || 0).getTime())
+                          .map((item) => {
+                            const completed = Boolean(item.followUpCompletedAt);
+                            const due = item.followUpAt ? new Date(item.followUpAt) : null;
+                            const today = new Date();
+                            const overdue = Boolean(due && !completed && new Date(due.getFullYear(), due.getMonth(), due.getDate()).getTime() < new Date(today.getFullYear(), today.getMonth(), today.getDate()).getTime());
+                            return (
+                              <Group key={item.id} justify="space-between" align="flex-start">
+                                <div>
+                                  <Text size="sm" fw={600}>{item.learningArea}</Text>
+                                  <Text size="xs" c="dimmed">{typeof item.subject === 'object' && item.subject ? item.subject.name || item.subject.code : item.subject || 'Subject not specified'}</Text>
+                                  {due && <Text size="xs" c="dimmed">Review date: {due.toLocaleDateString()}</Text>}
+                                  {item.followUpNote && <Text size="sm" mt={3}>{item.followUpNote}</Text>}
+                                  {completed && item.followUpCompletedAt && <Text size="xs" c="dimmed">Completed: {new Date(item.followUpCompletedAt).toLocaleDateString()}</Text>}
+                                </div>
+                                <Badge color={completed ? 'green' : overdue ? 'red' : 'blue'}>{completed ? 'Completed' : overdue ? 'Overdue' : 'Scheduled'}</Badge>
+                              </Group>
+                            );
+                          })}
+                      </Stack>
+                    </Card>
+                  )}
                   {child.permissions.canViewAttendance && child.summary.attendance && (
                     <Text size="sm" c="dimmed" mt="md">Attendance: {child.summary.attendance.present} present · {child.summary.attendance.absent} absent · {child.summary.attendance.late} late</Text>
                   )}
