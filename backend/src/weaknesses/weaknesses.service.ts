@@ -75,6 +75,146 @@ export class WeaknessesService {
     }).lean();
   }
 
+  private newSupportPlan() {
+    return {
+      status: 'identified' as const,
+      identifiedAt: new Date(),
+      goals: [] as Array<{ id: string; description: string; targetPercentage: number; dueAt?: Date; createdAt: Date; status: 'active' | 'achieved' | 'revised' }>,
+      progress: [] as Array<{ score: number; maxScore: number; percentage: number; assessedAt: Date; note?: string; evidenceType: 'practice' | 'reassessment'; assignmentId?: Types.ObjectId; recordedBy: Types.ObjectId }>,
+      decisions: [] as Array<{ action: 'continue' | 'change' | 'close'; note: string; decidedAt: Date; decidedBy: Types.ObjectId }>,
+    };
+  }
+
+  private async getManagedWeakness(id: string, actor: WeaknessActor) {
+    if (!Types.ObjectId.isValid(id)) throw new BadRequestException('Invalid learning-support record ID');
+    const weakness = await this.weaknessModel.findById(id);
+    if (!weakness) throw new NotFoundException('Learning-support record not found');
+    await this.assertCanManage(weakness, actor);
+    return weakness;
+  }
+
+  async recordSupportBaseline(id: string, input: { score: number; maxScore: number; note?: string }, actor: WeaknessActor) {
+    const weakness = await this.getManagedWeakness(id, actor);
+    if (!Number.isFinite(input.score) || !Number.isFinite(input.maxScore) || input.maxScore <= 0 || input.score < 0 || input.score > input.maxScore) {
+      throw new BadRequestException('Baseline score must be between zero and the maximum score');
+    }
+    const plan = (weakness.supportPlan ?? this.newSupportPlan()) as NonNullable<StudentWeakness['supportPlan']>;
+    if (plan.status === 'closed') throw new BadRequestException('A closed support plan cannot be changed');
+    plan.baseline = {
+      score: input.score,
+      maxScore: input.maxScore,
+      percentage: Math.round((input.score / input.maxScore) * 10000) / 100,
+      assessedAt: new Date(),
+      note: input.note?.trim(),
+      recordedBy: new Types.ObjectId(actor.userId),
+    };
+    plan.status = plan.status === 'identified' ? 'active' : plan.status;
+    plan.startedAt ??= new Date();
+    weakness.supportPlan = plan;
+    weakness.markModified('supportPlan');
+    return weakness.save();
+  }
+
+  async addSupportGoal(id: string, input: { description: string; targetPercentage: number; dueAt?: string }, actor: WeaknessActor) {
+    const weakness = await this.getManagedWeakness(id, actor);
+    const plan = (weakness.supportPlan ?? this.newSupportPlan()) as NonNullable<StudentWeakness['supportPlan']>;
+    if (!plan.baseline) throw new BadRequestException('Record a baseline assessment before setting goals');
+    if (plan.status === 'closed') throw new BadRequestException('A closed support plan cannot be changed');
+    if (!input.description?.trim() || input.description.trim().length > 300) throw new BadRequestException('Goal description is required and must be under 300 characters');
+    if (!Number.isFinite(input.targetPercentage) || input.targetPercentage < 1 || input.targetPercentage > 100) throw new BadRequestException('Goal target must be between 1 and 100 percent');
+    const dueAt = input.dueAt ? new Date(input.dueAt) : undefined;
+    if (dueAt && Number.isNaN(dueAt.getTime())) throw new BadRequestException('Invalid goal due date');
+    plan.goals.push({
+      id: new Types.ObjectId().toString(),
+      description: input.description.trim(),
+      targetPercentage: input.targetPercentage,
+      dueAt,
+      createdAt: new Date(),
+      status: 'active',
+    });
+    plan.status = 'active';
+    plan.startedAt ??= new Date();
+    weakness.supportPlan = plan;
+    weakness.markModified('supportPlan');
+    return weakness.save();
+  }
+
+  async recordSupportProgress(id: string, input: { score: number; maxScore: number; note?: string; evidenceType: 'practice' | 'reassessment'; assignmentId?: string }, actor: WeaknessActor) {
+    const weakness = await this.getManagedWeakness(id, actor);
+    const plan = weakness.supportPlan as NonNullable<StudentWeakness['supportPlan']> | undefined;
+    if (!plan?.baseline) throw new BadRequestException('Record a baseline assessment before adding progress');
+    if (plan.status === 'closed') throw new BadRequestException('A closed support plan cannot receive progress records');
+    if (!Number.isFinite(input.score) || !Number.isFinite(input.maxScore) || input.maxScore <= 0 || input.score < 0 || input.score > input.maxScore) {
+      throw new BadRequestException('Progress score must be between zero and the maximum score');
+    }
+    if (input.assignmentId && !Types.ObjectId.isValid(input.assignmentId)) throw new BadRequestException('Invalid linked practice assignment');
+    const percentage = Math.round((input.score / input.maxScore) * 10000) / 100;
+    plan.progress.push({
+      score: input.score,
+      maxScore: input.maxScore,
+      percentage,
+      assessedAt: new Date(),
+      note: input.note?.trim(),
+      evidenceType: input.evidenceType,
+      assignmentId: input.assignmentId ? new Types.ObjectId(input.assignmentId) : undefined,
+      recordedBy: new Types.ObjectId(actor.userId),
+    });
+    const latest = [...plan.progress].sort((a, b) => new Date(b.assessedAt).getTime() - new Date(a.assessedAt).getTime())[0];
+    for (const goal of plan.goals) {
+      if (goal.status !== 'revised') goal.status = latest.percentage >= goal.targetPercentage ? 'achieved' : 'active';
+    }
+    if (plan.status === 'identified') plan.status = 'active';
+    weakness.supportPlan = plan;
+    weakness.markModified('supportPlan');
+    return weakness.save();
+  }
+
+  async decideSupportPlan(id: string, input: { action: 'continue' | 'change' | 'close'; note: string; closureOutcome?: string }, actor: WeaknessActor) {
+    const weakness = await this.getManagedWeakness(id, actor);
+    const plan = weakness.supportPlan as NonNullable<StudentWeakness['supportPlan']> | undefined;
+    if (!plan?.baseline) throw new BadRequestException('A baseline assessment is required before making a plan decision');
+    if (!input.note?.trim() || input.note.trim().length > 1000) throw new BadRequestException('A decision note is required');
+    if (plan.status === 'closed') throw new BadRequestException('This support plan is already closed');
+    if (input.action === 'close') {
+      const activeGoals = plan.goals.filter((goal) => goal.status !== 'revised');
+      const latest = plan.progress.length ? [...plan.progress].sort((a,b)=>new Date(b.assessedAt).getTime()-new Date(a.assessedAt).getTime())[0] : undefined;
+      if (!input.closureOutcome?.trim()) throw new BadRequestException('Record the outcome when closing a support plan');
+      if (!activeGoals.length || !latest || activeGoals.some((goal) => latest.percentage < goal.targetPercentage)) {
+        throw new BadRequestException('All active measurable goals must be achieved in a recorded reassessment before closing this plan');
+      }
+      plan.status = 'closed';
+      plan.closedAt = new Date();
+      plan.closureOutcome = input.closureOutcome.trim();
+      weakness.status = WeaknessStatus.RESOLVED;
+      weakness.resolvedAt = new Date();
+    } else {
+      plan.status = input.action === 'change' ? 'under_review' : 'active';
+      if (input.action === 'change') {
+        for (const goal of plan.goals) if (goal.status === 'active') goal.status = 'revised';
+      }
+    }
+    plan.decisions.push({
+      action: input.action,
+      note: input.note.trim(),
+      decidedAt: new Date(),
+      decidedBy: new Types.ObjectId(actor.userId),
+    });
+    weakness.supportPlan = plan;
+    weakness.markModified('supportPlan');
+    const saved = await weakness.save();
+    await this.notificationsService.notifyStudents([weakness.studentId], {
+      category: NotificationCategory.LEARNING_SUPPORT,
+      title: input.action === 'close' ? 'Learning-support plan completed' : 'Learning-support plan updated',
+      message: input.action === 'close' ? 'A teacher recorded the outcome of a learning-support plan.' : 'A teacher updated the learning-support plan. Open the portal for details.',
+      entityType: 'student_weakness',
+      entityId: weakness._id,
+      actionUrl: '/portal',
+      actorUserId: new Types.ObjectId(actor.userId),
+      parentPermission: 'canViewResults',
+    });
+    return saved;
+  }
+
   async findFollowUps(actor: WeaknessActor) {
     const filter: Record<string, unknown> = { followUpAt: { $exists: true } };
     if (actor.role === UserRole.TEACHER) {
