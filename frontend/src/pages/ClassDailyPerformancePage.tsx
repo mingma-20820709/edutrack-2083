@@ -21,6 +21,12 @@ interface StudentRow {
   handwriting: Array<{ overallLevel: number }>;
   summary: { assignments: number; submitted: number; evaluated: number; awaitingEvaluation: number; missingHomework: number; lateSubmissions: number; evaluatedMarks: number; marksAwarded: number; evaluatedAccuracy: number | null };
 }
+interface ClassworkAnalytics {
+  class: { id: string; className: string; section: string; academicYear: string };
+  period: { from: string; to: string };
+  summary: { activities: number; assignedStudentActivities: number; recordsCaptured: number; completed: number; incomplete: number; completionRate: number | null; late: number; missingBook: number; bookRequired: number; handwritingNeedsImprovement: number; handwritingAssessed: number };
+  students: Array<{ student: { _id: string; admissionNumber: string; firstName: string; middleName?: string; lastName: string }; activitiesAssigned: number; recordsCaptured: number; completed: number; incomplete: number; completionRate: number | null; late: number; missingBook: number; bookRequired: number; handwritingNeedsImprovement: number; handwritingAssessed: number; goodHandwriting: number }>;
+}
 interface ClassDailyData {
   date: string;
   class: { _id: string; className: string; section: string };
@@ -35,6 +41,7 @@ export function ClassDailyPerformancePage() {
   const [classId] = useState(searchParams.get('classId') || '');
   const [page, setPage] = useState(1);
   const [data, setData] = useState<ClassDailyData | null>(null);
+  const [classworkAnalytics, setClassworkAnalytics] = useState<ClassworkAnalytics | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
@@ -43,12 +50,19 @@ export function ClassDailyPerformancePage() {
     setLoading(true);
     setError('');
     try {
-      const response = await api.get<ClassDailyData>('/daily-records/classes/' + classId + '/learning', { params: { date, page, limit: 50 } });
+      const fromDate = new Date(date + 'T00:00:00.000Z');
+      fromDate.setUTCDate(fromDate.getUTCDate() - 29);
+      const [response, analytics] = await Promise.all([
+        api.get<ClassDailyData>('/daily-records/classes/' + classId + '/learning', { params: { date, page, limit: 50 } }),
+        api.get<ClassworkAnalytics>('/dashboard/classes/' + classId + '/classwork-analytics', { params: { from: fromDate.toISOString().slice(0, 10), to: date } }),
+      ]);
       setData(response.data);
+      setClassworkAnalytics(analytics.data);
     } catch (err: unknown) {
       const response = err as { response?: { data?: { message?: string } } };
       setError(response.response?.data?.message || 'The class daily performance report could not be loaded.');
       setData(null);
+      setClassworkAnalytics(null);
     } finally { setLoading(false); }
   }, [classId, date, page]);
 
@@ -73,6 +87,32 @@ export function ClassDailyPerformancePage() {
           <Card withBorder><Text size="xs" c="dimmed">Awaiting evaluation</Text><Title order={2}>{data.summary.awaitingEvaluation}</Title></Card>
           <Card withBorder><Text size="xs" c="dimmed">Missing homework</Text><Title order={2}>{data.summary.missingHomework}</Title></Card>
         </SimpleGrid>
+        {classworkAnalytics && <Card withBorder radius="lg" mb="lg">
+          <Group justify="space-between" mb="md">
+            <div><Title order={3}>Classwork performance comparison</Title><Text size="xs" c="dimmed">30-day window ending {date}. Only saved observations are included.</Text></div>
+            <Badge variant="light">{classworkAnalytics.summary.activities} activities</Badge>
+          </Group>
+          <SimpleGrid cols={{ base: 2, sm: 4 }} mb="md">
+            <Card withBorder><Text size="xs" c="dimmed">Completion rate</Text><Title order={3}>{classworkAnalytics.summary.completionRate === null ? '—' : classworkAnalytics.summary.completionRate + '%'}</Title></Card>
+            <Card withBorder><Text size="xs" c="dimmed">Records captured</Text><Title order={3}>{classworkAnalytics.summary.recordsCaptured}</Title></Card>
+            <Card withBorder><Text size="xs" c="dimmed">Missing book</Text><Title order={3}>{classworkAnalytics.summary.missingBook}</Title></Card>
+            <Card withBorder><Text size="xs" c="dimmed">Handwriting support</Text><Title order={3}>{classworkAnalytics.summary.handwritingNeedsImprovement}</Title></Card>
+          </SimpleGrid>
+          <Title order={4} mb="xs">Student comparison</Title>
+          <Table.ScrollContainer minWidth={900}>
+            <Table striped highlightOnHover>
+              <Table.Thead><Table.Tr><Table.Th>Student</Table.Th><Table.Th>Recorded</Table.Th><Table.Th>Completion</Table.Th><Table.Th>Incomplete</Table.Th><Table.Th>Late</Table.Th><Table.Th>Missing book</Table.Th><Table.Th>Handwriting support</Table.Th></Table.Tr></Table.Thead>
+              <Table.Tbody>{classworkAnalytics.students.map((row) => <Table.Tr key={row.student._id}>
+                <Table.Td><Text size="sm" fw={600}>{[row.student.firstName, row.student.middleName, row.student.lastName].filter(Boolean).join(' ')}</Text><Text size="xs" c="dimmed">{row.student.admissionNumber}</Text></Table.Td>
+                <Table.Td>{row.recordsCaptured} / {row.activitiesAssigned}</Table.Td>
+                <Table.Td>{row.completionRate === null ? '—' : row.completionRate + '%'}</Table.Td>
+                <Table.Td>{row.incomplete}</Table.Td><Table.Td>{row.late}</Table.Td>
+                <Table.Td>{row.missingBook} / {row.bookRequired}</Table.Td>
+                <Table.Td>{row.handwritingNeedsImprovement} / {row.handwritingAssessed}</Table.Td>
+              </Table.Tr>)}</Table.Tbody>
+            </Table>
+          </Table.ScrollContainer>
+        </Card>}
         <Group mb="md" gap="xs">
           <Badge color="orange">Students needing support: {data.summary.studentsNeedingSupport}</Badge>
           <Badge color="blue">Submitted: {data.summary.submitted}</Badge>
