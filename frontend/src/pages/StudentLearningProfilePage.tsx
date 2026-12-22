@@ -12,6 +12,7 @@ interface Report {
   summary: {
     overall: { assigned: number; evaluated: number; awaitingEvaluation: number; missing: number; averagePercentage: number | null };
     bySubject: Array<{ subject?: Ref; assigned: number; evaluated: number; averagePercentage: number | null }>;
+    byTopic: Array<{ topic?: Ref; assigned: number; evaluated: number; averagePercentage: number | null }>;
     attendance: { present: number; absent: number; late: number; leave: number } | null;
     classworkObservations: { recorded: number; completed: number; partial: number; notCompleted: number; late: number; participated: number; missingBook: number; handwritingNeedsImprovement: number };
     handwriting: { assessments: number; averageLevel: number | null };
@@ -42,9 +43,12 @@ export function StudentLearningProfilePage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const endpoint = isParent && studentId ? '/reports/students/' + studentId + '/progress' : '/reports/me/progress';
+  const selectedDays = from && to ? Math.floor((Date.parse(to + 'T00:00:00Z') - Date.parse(from + 'T00:00:00Z')) / 86400000) + 1 : 0;
+  const invalidRange = !from || !to || from > to || selectedDays > 400;
 
   const load = async () => {
     if (isParent && !studentId) { setError('Select a linked student from the parent portal.'); setLoading(false); return; }
+    if (invalidRange) { setError('Select a valid date range of no more than 400 days.'); return; }
     setLoading(true); setError('');
     try {
       const response = await api.get<Report>(endpoint, { params: { from, to } });
@@ -58,7 +62,7 @@ export function StudentLearningProfilePage() {
 
   return <div className="page">
     <Group justify="space-between" mb="lg"><div><Text size="sm" c="dimmed">Student and parent portal</Text><Title order={2}>Learning profile</Title><Text size="sm" c="dimmed">A longitudinal view of academic progress, learning skills and classroom observations.</Text></div><Button variant="default" onClick={() => window.history.back()}>Back</Button></Group>
-    <Card withBorder mb="lg"><Group align="end"><TextInput type="date" label="From" value={from} max={to} onChange={e=>setFrom(e.currentTarget.value)} /><TextInput type="date" label="To" value={to} min={from} onChange={e=>setTo(e.currentTarget.value)} /><Button onClick={()=>void load()} disabled={!from || !to || from>to}>Update profile</Button></Group><Text size="xs" c="dimmed" mt="xs">Default period: last 90 days. Maximum: 400 days.</Text></Card>
+    <Card withBorder mb="lg"><Group align="end"><TextInput type="date" label="From" value={from} max={to} onChange={e=>setFrom(e.currentTarget.value)} /><TextInput type="date" label="To" value={to} min={from} onChange={e=>setTo(e.currentTarget.value)} /><Button onClick={()=>void load()} disabled={invalidRange}>Update profile</Button></Group><Text size="xs" c="dimmed" mt="xs">Default period: last 90 days. Maximum: 400 days. Selected: {selectedDays} days.</Text></Card>
     {loading && <Group justify="center" py="xl"><Loader /><Text size="sm">Loading profile…</Text></Group>}
     {error && <Alert color="red" title="Unable to load profile">{error}</Alert>}
     {report && !loading && <>
@@ -67,6 +71,7 @@ export function StudentLearningProfilePage() {
       <SimpleGrid cols={{base:2,sm:4}} mb="md"><Metric label="Assigned work" value={report.summary.overall.assigned}/><Metric label="Evaluated" value={report.summary.overall.evaluated}/><Metric label="Awaiting evaluation" value={report.summary.overall.awaitingEvaluation}/><Metric label="Missing work" value={report.summary.overall.missing}/></SimpleGrid>
       <Card withBorder mb="lg"><Group justify="space-between"><Text fw={700}>Evaluated work average</Text><Text fw={700}>{report.summary.overall.averagePercentage === null ? '—' : report.summary.overall.averagePercentage+'%'}</Text></Group><Progress value={report.summary.overall.averagePercentage ?? 0} mt="xs"/><Text size="xs" c="dimmed" mt="xs">Only evaluated submissions count toward marks and accuracy. Missing, pending and unevaluated work is not treated as incorrect.</Text></Card>
       <Card withBorder mb="lg"><Title order={5} mb="sm">Subject progress</Title>{report.summary.bySubject.length ? <Table.ScrollContainer minWidth={420}><Table striped><Table.Thead><Table.Tr><Table.Th>Subject</Table.Th><Table.Th>Assigned</Table.Th><Table.Th>Evaluated</Table.Th><Table.Th>Average</Table.Th></Table.Tr></Table.Thead><Table.Tbody>{report.summary.bySubject.map((item,index)=><Table.Tr key={index}><Table.Td>{refName(item.subject)}</Table.Td><Table.Td>{item.assigned}</Table.Td><Table.Td>{item.evaluated}</Table.Td><Table.Td>{item.averagePercentage === null ? '—' : item.averagePercentage+'%'}</Table.Td></Table.Tr>)}</Table.Tbody></Table></Table.ScrollContainer> : <Text size="sm" c="dimmed">No subject results recorded.</Text>}</Card>
+      <Card withBorder mb="lg"><Title order={5} mb="sm">Topic progress</Title>{report.summary.byTopic.length ? <Table.ScrollContainer minWidth={420}><Table striped><Table.Thead><Table.Tr><Table.Th>Topic</Table.Th><Table.Th>Assigned</Table.Th><Table.Th>Evaluated</Table.Th><Table.Th>Average</Table.Th></Table.Tr></Table.Thead><Table.Tbody>{report.summary.byTopic.map((item,index)=><Table.Tr key={index}><Table.Td>{refName(item.topic)}</Table.Td><Table.Td>{item.assigned}</Table.Td><Table.Td>{item.evaluated}</Table.Td><Table.Td>{item.averagePercentage === null ? '—' : item.averagePercentage+'%'}</Table.Td></Table.Tr>)}</Table.Tbody></Table></Table.ScrollContainer> : <Text size="sm" c="dimmed">No topic results recorded.</Text>}</Card>
       <Title order={4} mb="sm">Classwork habits and participation</Title>
       <SimpleGrid cols={{base:2,sm:4}} mb="md"><Metric label="Recorded" value={report.summary.classworkObservations.recorded}/><Metric label="Completed" value={report.summary.classworkObservations.completed}/><Metric label="Partially completed" value={report.summary.classworkObservations.partial}/><Metric label="Not completed" value={report.summary.classworkObservations.notCompleted}/><Metric label="Late" value={report.summary.classworkObservations.late}/><Metric label="Participated" value={report.summary.classworkObservations.participated}/><Metric label="Missing book" value={report.summary.classworkObservations.missingBook}/><Metric label="Handwriting support" value={report.summary.classworkObservations.handwritingNeedsImprovement}/></SimpleGrid>
       <Card withBorder mb="lg"><Title order={5} mb="sm">Classwork observation history</Title>{report.classworkObservations.length ? <Stack>{[...report.classworkObservations].reverse().slice(0,15).map(item=><Group key={item.assignmentId} justify="space-between"><div><Text size="sm" fw={600}>{item.title}</Text><Text size="xs" c="dimmed">{new Date(item.date).toLocaleDateString()} · {refName(item.subject)} · {words(item.participation)} · {words(item.handwriting)} · {words(item.bookStatus)}</Text>{item.remarks && <Text size="xs">{item.remarks}</Text>}</div><Badge>{words(item.completion)}</Badge></Group>)}</Stack> : <Text size="sm" c="dimmed">No classwork observations.</Text>}</Card>
