@@ -43,10 +43,17 @@ interface ProgressSummary {
 
 interface WorkItem {
   assignmentId: string;
+  _id?: string;
   title: string;
   kind: 'classwork' | 'homework';
   status: string;
   dueAt?: string;
+  assignedAt?: string;
+  sessionDate?: string;
+  periodId?: { periodNumber: number; startTime: string; endTime: string; sessionType?: string } | string;
+  subjectId?: { name: string; code?: string } | string;
+  classId?: { className: string; section: string } | string;
+  createdBy?: { displayName?: string; username?: string } | string;
 }
 
 interface WeaknessItem {
@@ -67,6 +74,7 @@ interface StudentDashboard {
   period: { from: string; to: string };
   summary: ProgressSummary;
   upcomingWork: WorkItem[];
+  dailyActivities?: WorkItem[];
   activeWeaknesses: WeaknessItem[];
 }
 
@@ -268,6 +276,30 @@ export function PortalHomePage() {
                     <Text size="sm" fw={700}>{child.summary.overall.averagePercentage === null ? '—' : `${child.summary.overall.averagePercentage.toFixed(1)}%`}</Text>
                   </Group>
                   <Progress value={child.summary.overall.averagePercentage ?? 0} size="md" radius="xl" />
+                  <Card withBorder radius="md" mt="md">
+                    <Group justify="space-between" mb="sm">
+                      <Text fw={700} size="sm">Today's classwork & homework by period</Text>
+                      <Badge variant="light">{child.dailyActivities?.length ?? 0} activities</Badge>
+                    </Group>
+                    {child.dailyActivities?.length ? (
+                      <Stack gap="sm">
+                        {child.dailyActivities.map((activity) => {
+                          const period = typeof activity.periodId === 'object' ? activity.periodId : null;
+                          const subject = typeof activity.subjectId === 'object' ? activity.subjectId.name : 'Subject';
+                          const teacher = typeof activity.createdBy === 'object' ? activity.createdBy.displayName || activity.createdBy.username : '';
+                          return (
+                            <Group key={activity.assignmentId || activity._id || activity.title} justify="space-between" align="flex-start">
+                              <div>
+                                <Text size="sm" fw={600}>{period ? `Period ${period.periodNumber} · ${period.startTime}–${period.endTime} · ` : ''}{activity.title}</Text>
+                                <Text size="xs" c="dimmed">{subject}{teacher ? ` · ${teacher}` : ''}{activity.dueAt ? ` · Due ${new Date(activity.dueAt).toLocaleDateString()}` : ''}</Text>
+                              </div>
+                              <Badge color={activity.kind === 'homework' ? 'violet' : 'blue'} variant="light">{activity.kind}</Badge>
+                            </Group>
+                          );
+                        })}
+                      </Stack>
+                    ) : <Text size="sm" c="dimmed">No classwork or homework has been published for today.</Text>}
+                  </Card>
                   <SimpleGrid cols={{ base: 1, md: 2 }} mt="md">
                     <div><Text fw={600} size="sm" mb="xs">Upcoming work</Text><WorkList items={child.upcomingWork} /></div>
                     <div>
