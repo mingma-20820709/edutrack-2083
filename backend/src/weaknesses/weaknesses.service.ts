@@ -109,6 +109,45 @@ export class WeaknessesService {
       .lean();
   }
 
+  async scheduleFollowUp(
+    id: string,
+    followUpAt: string,
+    followUpNote: string | undefined,
+    actor: WeaknessActor,
+  ) {
+    if (!Types.ObjectId.isValid(id)) throw new BadRequestException('Invalid weakness ID format');
+    const date = new Date(followUpAt);
+    if (!followUpAt || Number.isNaN(date.getTime())) throw new BadRequestException('A valid follow-up date is required');
+    if (date.getTime() < Date.now() - 86400000) throw new BadRequestException('Follow-up date cannot be in the past');
+
+    const weakness = await this.weaknessModel.findById(id);
+    if (!weakness) throw new NotFoundException('Student weakness not found');
+    await this.assertCanManage(weakness, actor);
+    weakness.followUpAt = date;
+    weakness.followUpNote = followUpNote?.trim() || undefined;
+    weakness.followUpCompletedAt = undefined;
+    return weakness.save();
+  }
+
+  private async assertCanManage(weakness: StudentWeakness, actor: WeaknessActor) {
+    if (actor.role === UserRole.TEACHER) {
+      const teacher = await this.teacherModel.findOne({
+        userId: new Types.ObjectId(actor.userId),
+        isActive: true,
+      }).select('_id').lean();
+      if (!teacher) throw new ForbiddenException('Active teacher profile not found');
+      const allowed = await this.teacherAssignmentModel.exists({
+        teacherId: teacher._id,
+        classId: weakness.classId,
+        subjectId: weakness.subjectId,
+        isActive: true,
+      });
+      if (!allowed) throw new ForbiddenException('You are not assigned to this class and subject');
+    } else if (!ACADEMIC_STAFF_ROLES.includes(actor.role as (typeof ACADEMIC_STAFF_ROLES)[number])) {
+      throw new ForbiddenException('You cannot manage student learning weaknesses');
+    }
+  }
+
   async updateStatus(
     id: string,
     status: WeaknessStatus,
