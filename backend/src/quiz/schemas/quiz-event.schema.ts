@@ -112,6 +112,15 @@ export class EventRound {
   @Prop({ default: false })
   allowPass: boolean;
 
+  @Prop({ default: false })
+  allowAudienceFallback: boolean;
+
+  @Prop({ min: 1, max: 3600, default: 20 })
+  audienceAnswerSeconds: number;
+
+  @Prop({ min: 0, max: 1000, default: 0 })
+  audiencePoints: number;
+
   @Prop({ type: String, enum: EVENT_ROTATION_TYPES, default: 'unidirectional' })
   rotationType: EventRotationType;
 
