@@ -236,7 +236,7 @@ export function AssignmentsPage() {
         </Group>
         <Stack gap="md">
           <Group grow>
-            <Select label="Activity type" value={kind} onChange={(value) => value && setKind(value as 'classwork' | 'homework')} data={[{ value: 'classwork', label: 'Classwork' }, { value: 'homework', label: 'Homework' }]} />
+            <Select label="Activity type" value={kind} disabled={Boolean(supportWeaknessId)} onChange={(value) => value && setKind(value as 'classwork' | 'homework')} data={[{ value: 'classwork', label: 'Classwork' }, { value: 'homework', label: 'Homework' }]} />
             <TextInput label="Title" placeholder="e.g. Fractions practice" value={title} onChange={(event) => setTitle(event.currentTarget.value)} />
           </Group>
           <Textarea label="Instructions (optional)" value={instructions} onChange={(event) => setInstructions(event.currentTarget.value)} minRows={2} />
