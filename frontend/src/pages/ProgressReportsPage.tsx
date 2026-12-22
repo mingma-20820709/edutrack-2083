@@ -24,10 +24,17 @@ interface ClassProgressReport {
     evaluated: number; awaitingEvaluation: number; missing: number; pending: number;
     late: number; marksAwarded: number; availableMarks: number; averagePercentage: number | null;
     studentCount: number; studentsWithEvaluatedWork: number;
+    classworkObservations: {
+      recorded: number; completed: number; partial: number; notCompleted: number; late: number;
+      missingBook: number; handwritingNeedsImprovement: number; completionRate: number | null;
+    };
   };
   students: Array<{
     student: { id: string; admissionNumber: string; name: string; rollNumber?: number };
-    summary: { overall: WorkMetrics };
+    summary: {
+      overall: WorkMetrics;
+      classworkObservations: { recorded: number; completed: number; partial: number; notCompleted: number; late: number; missingBook: number; handwritingNeedsImprovement: number; completionRate: number | null };
+    };
   }>;
 }
 interface StudentProgressReport {
@@ -233,6 +240,14 @@ export function ProgressReportsPage() {
             <Card withBorder radius="md"><Text size="xs" c="dimmed">Evaluated average</Text><Title order={3}>{pct(classReport.summary.averagePercentage)}</Title></Card>
           </SimpleGrid>
           <Card withBorder radius="lg" mb="lg">
+            <Title order={4} mb="xs">Classwork observation summary</Title>
+            <Text size="xs" c="dimmed" mb="md">Counts cover students on the current report page. These teacher observations are separate from marks and answer accuracy.</Text>
+            <SimpleGrid cols={{ base: 2, sm: 4 }}>
+              <Card withBorder><Text size="xs" c="dimmed">Recorded</Text><Title order={3}>{classReport.summary.classworkObservations.recorded}</Title></Card>
+              <Card withBorder><Text size="xs" c="dimmed">Completed</Text><Title order={3}>{classReport.summary.classworkObservations.completed}</Title><Text size="xs" c="dimmed">{pct(classReport.summary.classworkObservations.completionRate)}</Text></Card>
+              <Card withBorder><Text size="xs" c="dimmed">Not completed</Text><Title order={3}>{classReport.summary.classworkObservations.notCompleted}</Title></Card>
+              <Card withBorder><Text size="xs" c="dimmed">Missing books</Text><Title order={3}>{classReport.summary.classworkObservations.missingBook}</Title></Card>
+            </SimpleGrid>
             <Title order={4} mb="md">Class performance by work type</Title>
             <SimpleGrid cols={{ base: 1, md: 2 }}>
               {(['classwork', 'homework'] as const).map((kind) => (
