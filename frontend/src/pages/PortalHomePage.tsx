@@ -119,8 +119,6 @@ interface StudentDashboard {
   upcomingWork: WorkItem[];
   dailyActivities?: WorkItem[];
   activeWeaknesses: WeaknessItem[];
-  learningSupportFollowUps?: LearningSupportFollowUp[];
-  learningSupportActivity?: LearningSupportActivity[];
   classworkPerformance?: ClassworkPerformance | null;
 }
 
@@ -159,6 +157,8 @@ interface ParentChildDashboard {
   upcomingWork: WorkItem[];
   dailyActivities?: WorkItem[];
   activeWeaknesses: WeaknessItem[];
+  learningSupportFollowUps?: LearningSupportFollowUp[];
+  learningSupportActivity?: LearningSupportActivity[];
   classworkPerformance?: ClassworkPerformance | null;
 }
 
