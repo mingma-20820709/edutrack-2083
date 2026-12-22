@@ -27,6 +27,9 @@ interface PeriodEntry {
   subjectId: SubjectRef | string;
   teacherId: TeacherRef | string;
   assignments: DailyAssignment[];
+  isCurrentPeriod?: boolean;
+  isUpcomingPeriod?: boolean;
+  periodState?: 'current' | 'upcoming' | 'completed';
 }
 interface DailyClass {
   class: { _id: string; className: string; section: string; classTeacherId?: { displayName?: string; username?: string } | string };
@@ -35,6 +38,8 @@ interface DailyClass {
   periods: PeriodEntry[];
   classwork: DailyAssignment[];
   homework: DailyAssignment[];
+  currentPeriodId?: string | null;
+  students?: Array<{ _id: string; admissionNumber: string; name: string; rollNumber?: number | null }>;
 }
 interface DailyOverview {
   date: string;
@@ -116,7 +121,7 @@ export function DailyTeachingOverviewPage() {
                       <Card key={String(typeof entry.periodId === 'string' ? entry.periodId : entry.periodId._id) + '-' + index} withBorder radius="md" padding="sm">
                         <Group justify="space-between" align="flex-start">
                           <div>
-                            <Text fw={700}>{periodLabel(entry.periodId)}</Text>
+                            <Group gap="xs"><Text fw={700}>{periodLabel(entry.periodId)}</Text>{entry.isCurrentPeriod && <Badge color="green">Current period</Badge>}{entry.isUpcomingPeriod && <Badge color="blue" variant="light">Upcoming</Badge>}</Group>
                             <Text size="sm">{subjectName(entry.subjectId)}</Text>
                             <Text size="xs" c="dimmed">{teacherName(entry.teacherId)}</Text>
                           </div>
@@ -161,6 +166,24 @@ export function DailyTeachingOverviewPage() {
                     ))}
                   </Stack>
                 ) : <Alert color="gray" icon={<IconCalendarClock size={16} />}>No published timetable periods found for this class on this day.</Alert>}
+                {item.isClassTeacher && (
+                  <Card withBorder radius="md" mt="md" padding="sm">
+                    <Group justify="space-between" mb="xs">
+                      <Text fw={700} size="sm">Class roster</Text>
+                      <Badge variant="light">{item.students?.length ?? 0} students</Badge>
+                    </Group>
+                    {item.students?.length ? (
+                      <Stack gap={4}>
+                        {item.students.map((student) => (
+                          <Group key={student._id} justify="space-between">
+                            <Text size="sm">{student.rollNumber ? `#${student.rollNumber} · ` : ''}{student.name}</Text>
+                            <Text size="xs" c="dimmed">{student.admissionNumber}</Text>
+                          </Group>
+                        ))}
+                      </Stack>
+                    ) : <Text size="xs" c="dimmed">No active student enrollments found for this class.</Text>}
+                  </Card>
+                )}
                 <Group mt="md">
                   <Badge variant="outline">{item.classwork.length} classwork activities today</Badge>
                   <Badge variant="outline">{item.homework.length} homework activities assigned today</Badge>
