@@ -8,6 +8,7 @@ import { UserProfilePage } from './pages/UserProfilePage';
 import { DashboardPage } from './pages/DashboardPage';
 import { DailyTeachingOverviewPage } from './pages/DailyTeachingOverviewPage';
 import { AssignmentsPage } from './pages/AssignmentsPage';
+import { ProjectActivitiesPage } from './pages/ProjectActivitiesPage';
 import { StudentWorkPage } from './pages/StudentWorkPage';
 import { AssignmentSubmissionsPage } from './pages/AssignmentSubmissionsPage';
 import { AssessmentQuestionBankPage } from './pages/AssessmentQuestionBankPage';
@@ -96,6 +97,7 @@ function AppRoutes() {
           </Route>
           <Route element={<ProtectedRoute roles={['admin', 'academic_coordinator', 'academic_head', 'principal', 'exam_coordinator', 'teacher']} />}>
             <Route path="/assignments" element={<AssignmentsPage />} />
+            <Route path="/project-activities" element={<ProjectActivitiesPage />} />
             <Route path="/classwork-activities" element={<Navigate to="/assignments?kind=classwork" replace />} />
             <Route path="/homework-activities" element={<Navigate to="/assignments?kind=homework" replace />} />
             <Route path="/assessment-questions" element={<AssessmentQuestionBankPage />} />
@@ -157,6 +159,9 @@ function AppRoutes() {
           </Route>
           <Route element={<ProtectedRoute roles={['student']} />}>
             <Route path="/my-work" element={<StudentWorkPage />} />
+          </Route>
+          <Route element={<ProtectedRoute roles={['student', 'parent']} />}>
+            <Route path="/my-projects" element={<ProjectActivitiesPage />} />
           </Route>
           <Route element={<ProtectedRoute roles={['student', 'parent']} />}>
             <Route path="/portal" element={<PortalHomePage />} />
