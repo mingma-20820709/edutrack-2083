@@ -40,6 +40,15 @@ interface StudentProgressReport {
     bySubject: Array<{ subject: { name: string; code: string }; assigned: number; evaluated: number; averagePercentage: number | null }>;
     byTopic: Array<{ topic: { title: string }; assigned: number; evaluated: number; averagePercentage: number | null }>;
     attendance: { markedDays: number; present: number; late: number; absent: number; leave: number } | null;
+    classworkObservations: {
+      recorded: number; completed: number; partial: number; notCompleted: number; late: number;
+      participated: number; didNotWork: number; goodHandwriting: number;
+      handwritingNeedsImprovement: number; missingBook: number; completionRate: number | null;
+      history: Array<{
+        assignmentId: string; title: string; date: string; completion: string; timeliness: string;
+        participation: string; handwriting: string; bookStatus: string; remarks?: string;
+      }>;
+    };
     handwriting: { assessments: number; averageLevel: number | null };
     basicSkills: { observations: number; trends: Array<{ skillKey: string; skillName: string; change: number; observations: Array<{ level: number; observedAt: string; evidence?: string; nextStep?: string }> }> };
     weaknesses: { observed: number; active: number; improving: number; resolved: number };
@@ -156,6 +165,19 @@ export function ProgressReportsPage() {
       ['Overall', 'Missing', studentReport.summary.overall.missing],
       ['Overall', 'Late', studentReport.summary.overall.late],
       ['Overall', 'Average percentage', studentReport.summary.overall.averagePercentage],
+      [],
+      ['Classwork observations', 'Recorded', studentReport.summary.classworkObservations.recorded],
+      ['Classwork observations', 'Completed', studentReport.summary.classworkObservations.completed],
+      ['Classwork observations', 'Partially completed', studentReport.summary.classworkObservations.partial],
+      ['Classwork observations', 'Not completed', studentReport.summary.classworkObservations.notCompleted],
+      ['Classwork observations', 'Late', studentReport.summary.classworkObservations.late],
+      ['Classwork observations', 'Missing book', studentReport.summary.classworkObservations.missingBook],
+      [],
+      ['Classwork activity', 'Date', 'Completion', 'Timeliness', 'Participation', 'Handwriting', 'Book', 'Remarks'],
+      ...studentReport.summary.classworkObservations.history.map((item) => [
+        item.title, item.date.slice(0, 10), item.completion, item.timeliness, item.participation,
+        item.handwriting, item.bookStatus, item.remarks,
+      ]),
       [],
       ['Subject', 'Assigned', 'Evaluated', 'Average percentage'],
       ...studentReport.summary.bySubject.map((item) => [item.subject?.name || item.subject?.code || 'Subject', item.assigned, item.evaluated, item.averagePercentage]),
@@ -299,6 +321,30 @@ export function ProgressReportsPage() {
               <Table.Tbody>{studentReport.work.map((item) => <Table.Tr key={item.assignmentId}><Table.Td>{item.title}</Table.Td><Table.Td>{item.kind}</Table.Td><Table.Td><Badge color={item.status === 'evaluated' ? 'green' : item.status === 'missing' ? 'red' : 'blue'}>{item.status.replaceAll('_', ' ')}</Badge></Table.Td><Table.Td>{item.evaluation ? item.evaluation.marksAwarded + ' / ' + item.evaluation.totalMarks : '—'}</Table.Td><Table.Td>{item.evaluation?.feedback || '—'}</Table.Td></Table.Tr>)}</Table.Tbody>
             </Table>
           </Table.ScrollContainer>
+          <Title order={4} mt="lg" mb="sm">Classwork observations (separate from marks)</Title>
+          <Text size="xs" c="dimmed" mb="sm">These are teacher observations about completion, participation, handwriting and materials. They do not change answer scores or academic accuracy.</Text>
+          <SimpleGrid cols={{ base: 2, sm: 4 }} mb="md">
+            <Card withBorder radius="md"><Text size="xs" c="dimmed">Activities recorded</Text><Title order={3}>{studentReport.summary.classworkObservations.recorded}</Title></Card>
+            <Card withBorder radius="md"><Text size="xs" c="dimmed">Completed</Text><Title order={3}>{studentReport.summary.classworkObservations.completed}</Title></Card>
+            <Card withBorder radius="md"><Text size="xs" c="dimmed">Not completed</Text><Title order={3}>{studentReport.summary.classworkObservations.notCompleted}</Title></Card>
+            <Card withBorder radius="md"><Text size="xs" c="dimmed">Missing book</Text><Title order={3}>{studentReport.summary.classworkObservations.missingBook}</Title></Card>
+          </SimpleGrid>
+          {studentReport.summary.classworkObservations.history.length > 0 ? (
+            <Table.ScrollContainer minWidth={900}>
+              <Table striped>
+                <Table.Thead><Table.Tr><Table.Th>Date</Table.Th><Table.Th>Activity</Table.Th><Table.Th>Completion</Table.Th><Table.Th>Participation</Table.Th><Table.Th>Handwriting</Table.Th><Table.Th>Book</Table.Th><Table.Th>Remarks</Table.Th></Table.Tr></Table.Thead>
+                <Table.Tbody>{studentReport.summary.classworkObservations.history.map((item) => (
+                  <Table.Tr key={item.assignmentId}>
+                    <Table.Td>{item.date.slice(0, 10)}</Table.Td><Table.Td>{item.title}</Table.Td>
+                    <Table.Td>{item.completion.replaceAll('_', ' ')}</Table.Td>
+                    <Table.Td>{item.participation.replaceAll('_', ' ')}</Table.Td>
+                    <Table.Td>{item.handwriting.replaceAll('_', ' ')}</Table.Td>
+                    <Table.Td>{item.bookStatus.replaceAll('_', ' ')}</Table.Td><Table.Td>{item.remarks || '—'}</Table.Td>
+                  </Table.Tr>
+                ))}</Table.Tbody>
+              </Table>
+            </Table.ScrollContainer>
+          ) : <Text size="sm" c="dimmed">No classwork observations were recorded in this period.</Text>}
           <SimpleGrid cols={{ base: 2, sm: 4 }} mt="lg">
             <Card withBorder radius="md"><Text size="xs" c="dimmed">Active weaknesses</Text><Title order={3}>{studentReport.summary.weaknesses.active}</Title></Card>
             <Card withBorder radius="md"><Text size="xs" c="dimmed">Handwriting average</Text><Title order={3}>{studentReport.summary.handwriting.averageLevel ?? '—'}</Title></Card>
