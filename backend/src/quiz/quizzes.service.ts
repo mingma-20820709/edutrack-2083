@@ -151,8 +151,8 @@ export class QuizzesService {
   ) {
     const programme = await this.findDoc(programmeQuizId);
     this.assertCanManageQuiz(programme, userId, role);
-    if (!['competition_event', 'class_house'].includes(programme.programmeType)) {
-      throw new BadRequestException('Separate rounds can only be added to competition or house quiz programmes');
+    if (!['competition_event', 'class_house', 'subject_classroom'].includes(programme.programmeType)) {
+      throw new BadRequestException('This programme type does not support separate quiz rounds');
     }
     const configuredRoundCount = Math.max(1, Number(programme.noOfRounds ?? 1));
     const existingRoundCount = await this.quizRoundModel.countDocuments({ programmeQuizId: programme._id });
@@ -518,7 +518,7 @@ export class QuizzesService {
       groupCount: dto.groupCount ?? 0,
       membersPerGroup: dto.membersPerGroup ?? 0,
       extraQuestionsPerRound: dto.extraQuestionsPerRound ?? 2,
-      plannedQuestionsPerRound: (dto.participationMode === 'individual' ? dto.participantCount ?? 0 : dto.groupCount ?? 0) + (dto.extraQuestionsPerRound ?? 2),
+      plannedQuestionsPerRound: ((linkedEvent?.participationMode ?? dto.participationMode ?? (dto.programmeType === 'class_house' ? 'house' : 'individual')) === 'individual' ? dto.participantCount ?? 0 : dto.groupCount ?? 0) + (dto.extraQuestionsPerRound ?? 2),
       category: dto.category?.trim(),
       topics: dto.topics ?? [],
       difficulty: dto.difficulty ?? 'mixed',
