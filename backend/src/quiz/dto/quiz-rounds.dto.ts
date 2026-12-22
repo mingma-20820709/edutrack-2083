@@ -64,6 +64,9 @@ export class UpdateQuizRoundDto {
   @IsOptional() @IsEnum(QUIZ_ROTATION_TYPES) rotationType?: (typeof QUIZ_ROTATION_TYPES)[number];
   @IsOptional() @IsInt() @Min(0) @Max(1000) passPoints?: number;
   @IsOptional() @IsInt() @Min(0) @Max(50) maxPassesPerQuestion?: number;
+  @IsOptional() @IsBoolean() allowAudienceFallback?: boolean;
+  @IsOptional() @IsInt() @Min(1) @Max(3600) audienceAnswerSeconds?: number;
+  @IsOptional() @IsInt() @Min(0) @Max(1000) audiencePoints?: number;
   @IsOptional() @IsInt() @Min(0) @Max(1000) noPassPoints?: number;
   @IsOptional() @IsBoolean() allowSteal?: boolean;
   @IsOptional() @IsInt() @Min(1) @Max(20) maxAttempts?: number;
