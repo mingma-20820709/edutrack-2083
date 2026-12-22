@@ -41,6 +41,7 @@ import { EventsModule } from './events/events.module.js';
 import { QuizModule } from './quiz/quiz.module.js';
 import { HousesModule } from './houses/houses.module.js';
 import { DashboardModule } from './dashboard/dashboard.module.js';
+import { ProjectActivitiesModule } from './project-activities/project-activities.module.js';
 import { NotificationsModule } from './notifications/notifications.module.js';
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -93,6 +94,7 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
     QuizModule,
     HousesModule,
     DashboardModule,
+    ProjectActivitiesModule,
     NotificationsModule,
   ],
   controllers: [AppController],
