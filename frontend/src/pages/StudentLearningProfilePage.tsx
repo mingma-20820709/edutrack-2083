@@ -36,7 +36,6 @@ function Metric({ label, value, hint }: { label: string; value: string | number;
 export function StudentLearningProfilePage() {
   const { studentId } = useParams();
   const { user } = useAuth();
-  const isParent = user?.role === 'parent';
   const isStudent = user?.role === 'student';
   const [to, setTo] = useState(dateText(new Date()));
   const [from, setFrom] = useState(() => { const date = new Date(); date.setDate(date.getDate()-89); return dateText(date); });
