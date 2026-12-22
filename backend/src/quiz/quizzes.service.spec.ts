@@ -176,6 +176,109 @@ describe('QuizService & QuizzesService', () => {
     }));
   });
 
+  it('promotes one reserve question after the active round main questions are exhausted', async () => {
+    const quizId = new Types.ObjectId();
+    const roundId = new Types.ObjectId();
+    const reserveQuestionId = new Types.ObjectId();
+    const reserveQuestion = {
+      questionId: reserveQuestionId,
+      order: 2,
+      marks: 10,
+      negativeMarks: 0,
+      text: 'Reserve question?',
+      type: 'short_answer',
+      correctAnswer: 'Reserve answer',
+    };
+    const round = {
+      _id: roundId,
+      status: 'live',
+      rotationType: 'unidirectional',
+      reserveQuestions: [reserveQuestion],
+      reserveQuestionIds: [reserveQuestionId],
+      save: vi.fn().mockResolvedValue(undefined),
+    };
+    const quiz = {
+      _id: quizId,
+      status: 'live',
+      rotationType: 'unidirectional',
+      questions: [{
+        questionId: new Types.ObjectId(),
+        order: 1,
+        marks: 10,
+        negativeMarks: 0,
+        text: 'Main question?',
+        type: 'short_answer',
+        correctAnswer: 'Main answer',
+      }],
+      liveState: {
+        currentQuestionIndex: 0,
+        activeParticipantIndex: 0,
+        rotationDirection: 1 as const,
+        activeRoundId: roundId,
+        activeRoundIndex: 1,
+      },
+      save: vi.fn().mockImplementation(function (this: unknown) { return Promise.resolve(this); }),
+    };
+    quizModel.findById.mockResolvedValue(quiz);
+    quizRoundModel.findById.mockResolvedValue(round);
+    attemptModel.find.mockReturnValue({
+      sort: vi.fn().mockReturnThis(),
+      select: vi.fn().mockReturnThis(),
+      lean: vi.fn().mockResolvedValue([{ _id: new Types.ObjectId() }]),
+    });
+
+    await quizzesService.nextQuestion(quizId.toString(), userId, UserRole.ADMIN);
+
+    expect(quiz.questions).toHaveLength(2);
+    expect(quiz.questions[1].text).toBe('Reserve question?');
+    expect(quiz.liveState.currentQuestionIndex).toBe(1);
+    expect(round.reserveQuestions).toHaveLength(0);
+    expect(round.reserveQuestionIds).toHaveLength(0);
+    expect(round.save).toHaveBeenCalledOnce();
+    expect(quiz.save).toHaveBeenCalledOnce();
+  });
+
+  it('synchronizes written selection quiz marks to selection scores, not final event scores', async () => {
+    const eventId = new Types.ObjectId();
+    const quizId = new Types.ObjectId();
+    const studentId = new Types.ObjectId();
+    const event = {
+      _id: eventId,
+      selectionQuizId: quizId,
+      selectionTotalMarks: 100,
+      participants: [{
+        studentId,
+        name: 'Selection Candidate',
+        selectionScore: 0,
+        selectionScoreRecorded: false,
+        score: 7,
+      }],
+      save: vi.fn().mockResolvedValue(undefined),
+    };
+    eventModel.findById.mockResolvedValue(event);
+    attemptModel.find.mockReturnValue({
+      lean: vi.fn().mockResolvedValue([{
+        studentId,
+        participantName: 'Selection Candidate',
+        totalScore: 8,
+      }]),
+    });
+    const quiz = {
+      _id: quizId,
+      eventId,
+      totalMarks: 10,
+    };
+
+    await (quizzesService as unknown as {
+      syncScoresToEvent: (value: typeof quiz) => Promise<void>;
+    })['syncScoresToEvent'](quiz);
+
+    expect(event.participants[0].selectionScore).toBe(80);
+    expect(event.participants[0].selectionScoreRecorded).toBe(true);
+    expect(event.participants[0].score).toBe(7);
+    expect(event.save).toHaveBeenCalledOnce();
+  });
+
   it('rejects skipping a draft round directly to completed', async () => {
     const quizId = new Types.ObjectId();
     const roundId = new Types.ObjectId();
