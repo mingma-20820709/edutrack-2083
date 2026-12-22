@@ -243,6 +243,7 @@ export class QuizzesService {
     round.questionIds = shuffled.slice(0, mainCount).map((question) => new Types.ObjectId(String(question.questionId)));
     round.reserveQuestionIds = shuffled.slice(mainCount, requiredCount)
       .map((question) => new Types.ObjectId(String(question.questionId)));
+    round.reserveQuestions = shuffled.slice(mainCount, requiredCount).map((question) => ({ ...question }));
     await round.save();
     return {
       roundId: String(round._id),
@@ -1139,11 +1140,27 @@ export class QuizzesService {
     let nextIndex = (quiz.liveState?.currentQuestionIndex ?? 0) + 1;
     if (nextIndex >= quiz.questions.length && quiz.liveState?.activeRoundId) {
       const currentRound = await this.quizRoundModel.findById(quiz.liveState.activeRoundId);
-      if (currentRound) {
-        roundRotationType = currentRound.rotationType ?? quiz.rotationType;
-        await this.quizRoundModel.updateOne({ _id: currentRound._id }, { $set: { status: 'completed' } });
-      }
-      const nextRound = await this.quizRoundModel.findOne({
+      if (currentRound?.reserveQuestions?.length) {
+        // Promote one reserve at a time only when the main round questions are exhausted.
+        const [reserveQuestion, ...remainingReserves] = currentRound.reserveQuestions;
+        quiz.questions.push({
+          ...(reserveQuestion as unknown as QuizQuestionItem),
+          order: quiz.questions.length + 1,
+          marks: currentRound.correctPoints ?? 10,
+          negativeMarks: currentRound.negativeMarkingEnabled ? currentRound.wrongPenalty ?? 0 : 0,
+          timeLimitSeconds: currentRound.timeLimitSeconds,
+        });
+        currentRound.reserveQuestions = remainingReserves;
+        currentRound.reserveQuestionIds = remainingReserves.map((question) =>
+          new Types.ObjectId(String(question.questionId)),
+        );
+        await currentRound.save();
+      } else {
+        if (currentRound) {
+          roundRotationType = currentRound.rotationType ?? quiz.rotationType;
+          await this.quizRoundModel.updateOne({ _id: currentRound._id }, { $set: { status: 'completed' } });
+        }
+        const nextRound = await this.quizRoundModel.findOne({
         programmeQuizId: quiz._id,
         order: { $gt: quiz.liveState.activeRoundIndex ?? 0 },
         status: { $nin: ['cancelled', 'completed'] },
@@ -1151,12 +1168,13 @@ export class QuizzesService {
       if (!nextRound) {
         throw new BadRequestException('All configured rounds are complete. Complete the competition to finalize scores.');
       }
-      await this.activateRoundQuestionSet(quiz, nextRound);
-      roundRotationType = nextRound.rotationType ?? quiz.rotationType;
-      quiz.liveState.currentQuestionIndex = 0;
-      quiz.liveState.activeRoundId = nextRound._id;
-      quiz.liveState.activeRoundIndex = nextRound.order;
-      nextIndex = 0;
+        await this.activateRoundQuestionSet(quiz, nextRound);
+        roundRotationType = nextRound.rotationType ?? quiz.rotationType;
+        quiz.liveState.currentQuestionIndex = 0;
+        quiz.liveState.activeRoundId = nextRound._id;
+        quiz.liveState.activeRoundIndex = nextRound.order;
+        nextIndex = 0;
+      }
     } else if (nextIndex >= quiz.questions.length) {
       throw new BadRequestException('Already at the last question. Complete the quiz to finalize scores.');
     }
