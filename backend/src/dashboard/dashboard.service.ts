@@ -444,10 +444,150 @@ export class DashboardService {
     };
   }
 
+
+  private async getStudentClassworkTrends(studentId: Types.ObjectId, fromDate: Date, toDate: Date) {
+    const activities = await this.assignmentModel.find({
+      kind: AssignmentKind.CLASSWORK,
+      studentIds: studentId,
+      status: { $in: [AssignmentStatus.PUBLISHED, AssignmentStatus.CLOSED] },
+      sessionDate: { $gte: fromDate, $lte: toDate },
+    }).select('title sessionDate periodId subjectId studentRecords')
+      .populate('periodId', 'periodNumber startTime endTime')
+      .populate('subjectId', 'name code')
+      .sort({ sessionDate: 1, _id: 1 }).lean();
+    const totals = {
+      activities: activities.length, recorded: 0, completed: 0, partial: 0,
+      notCompleted: 0, onTime: 0, late: 0, didWork: 0, didNotWork: 0,
+      assisted: 0, goodHandwriting: 0, satisfactoryHandwriting: 0,
+      handwritingNeedsImprovement: 0, handwritingAssessed: 0,
+      hasBook: 0, noBook: 0, bookRequired: 0,
+    };
+    const periodMap = new Map<string, { periodNumber: number; activities: number; completed: number; notCompleted: number; recorded: number }>();
+    const history: Array<Record<string, unknown>> = [];
+    for (const activity of activities) {
+      const record = activity.studentRecords?.find((item) => item.studentId.toString() === studentId.toString());
+      if (!record) continue;
+      totals.recorded += 1;
+      if (record.completion === 'completed') totals.completed += 1;
+      if (record.completion === 'partial') totals.partial += 1;
+      if (record.completion === 'not_completed') totals.notCompleted += 1;
+      if (record.timeliness === 'on_time') totals.onTime += 1;
+      if (record.timeliness === 'late') totals.late += 1;
+      if (record.participation === 'did_work') totals.didWork += 1;
+      if (record.participation === 'did_not_work') totals.didNotWork += 1;
+      if (record.participation === 'assisted') totals.assisted += 1;
+      if (record.handwriting !== 'not_assessed') totals.handwritingAssessed += 1;
+      if (record.handwriting === 'good') totals.goodHandwriting += 1;
+      if (record.handwriting === 'satisfactory') totals.satisfactoryHandwriting += 1;
+      if (record.handwriting === 'needs_improvement') totals.handwritingNeedsImprovement += 1;
+      if (record.bookStatus === 'has_book') { totals.hasBook += 1; totals.bookRequired += 1; }
+      if (record.bookStatus === 'no_book') { totals.noBook += 1; totals.bookRequired += 1; }
+      const period = activity.periodId as unknown as { _id?: Types.ObjectId; periodNumber?: number } | null;
+      const periodKey = period?._id?.toString() ?? 'unassigned';
+      const bucket = periodMap.get(periodKey) ?? { periodNumber: period?.periodNumber ?? 0, activities: 0, completed: 0, notCompleted: 0, recorded: 0 };
+      bucket.activities += 1; bucket.recorded += 1;
+      if (record.completion === 'completed') bucket.completed += 1;
+      if (record.completion === 'not_completed') bucket.notCompleted += 1;
+      periodMap.set(periodKey, bucket);
+      const subject = activity.subjectId as unknown as { name?: string } | null;
+      history.push({
+        assignmentId: activity._id, title: activity.title, date: activity.sessionDate,
+        subject: subject?.name ?? null, periodNumber: period?.periodNumber ?? null,
+        completion: record.completion, timeliness: record.timeliness,
+        participation: record.participation, handwriting: record.handwriting,
+        bookStatus: record.bookStatus, remarks: record.remarks ?? null,
+      });
+    }
+    return {
+      totals,
+      completionRate: totals.recorded ? Number((totals.completed / totals.recorded * 100).toFixed(1)) : null,
+      bookMissingRate: totals.bookRequired ? Number((totals.noBook / totals.bookRequired * 100).toFixed(1)) : null,
+      periods: [...periodMap.values()].sort((a, b) => a.periodNumber - b.periodNumber),
+      history,
+      trend: history.map((item) => ({
+        date: item.date, completion: item.completion, handwriting: item.handwriting,
+        title: item.title, periodNumber: item.periodNumber,
+      })),
+      patterns: {
+        repeatedIncompleteWork: totals.notCompleted >= 3,
+        repeatedMissingBook: totals.noBook >= 3,
+        repeatedHandwritingSupport: totals.handwritingNeedsImprovement >= 3,
+      },
+    };
+  }
+
+  async getClassworkAnalytics(classId: string, userId: string, role: UserRole, from?: string, to?: string) {
+    if (!Types.ObjectId.isValid(classId)) throw new BadRequestException('Invalid class ID');
+    const schoolClass = await this.classModel.findOne({ _id: new Types.ObjectId(classId), isActive: true }).lean();
+    if (!schoolClass) throw new NotFoundException('Active class not found');
+    if (![...ACADEMIC_STAFF_ROLES, UserRole.MANAGER].includes(role)) {
+      if (!TEACHING_STAFF_ROLES.includes(role as (typeof TEACHING_STAFF_ROLES)[number])) throw new ForbiddenException('You cannot view classwork analytics');
+      const teacher = await this.teacherModel.findOne({ userId: new Types.ObjectId(userId), isActive: true }).select('_id').lean();
+      if (!teacher) throw new ForbiddenException('Active teacher profile not found');
+      const isClassTeacher = schoolClass.classTeacherId?.toString() === userId;
+      const assigned = await this.teacherAssignmentModel.exists({ teacherId: teacher._id, classId: schoolClass._id, isActive: true });
+      if (!isClassTeacher && !assigned) throw new ForbiddenException('You are not assigned to this class');
+    }
+    const start = from ? new Date(from + 'T00:00:00.000Z') : new Date(Date.now() - 29 * 86400000);
+    const end = to ? new Date(to + 'T23:59:59.999Z') : new Date();
+    if (!Number.isFinite(start.getTime()) || !Number.isFinite(end.getTime()) || start > end) throw new BadRequestException('Invalid analytics date range');
+    const activities = await this.assignmentModel.find({
+      classId: schoolClass._id, kind: AssignmentKind.CLASSWORK,
+      status: { $in: [AssignmentStatus.PUBLISHED, AssignmentStatus.CLOSED] },
+      sessionDate: { $gte: start, $lte: end },
+    }).select('studentIds studentRecords periodId sessionDate')
+      .populate('periodId', 'periodNumber')
+      .lean();
+    const studentIds = [...new Set(activities.flatMap((item) => item.studentIds.map((id) => id.toString())))];
+    const students = studentIds.length ? await this.studentModel.find({ _id: { $in: studentIds } })
+      .select('admissionNumber firstName middleName lastName').sort({ admissionNumber: 1 }).lean() : [];
+    const rows = students.map((student) => {
+      const records = activities.flatMap((activity) => activity.studentRecords
+        .filter((item) => item.studentId.toString() === student._id.toString())
+        .map((item) => item));
+      const completed = records.filter((item) => item.completion === 'completed').length;
+      const incomplete = records.filter((item) => item.completion === 'not_completed').length;
+      const bookRequired = records.filter((item) => ['has_book', 'no_book'].includes(item.bookStatus));
+      const handwriting = records.filter((item) => item.handwriting !== 'not_assessed');
+      return {
+        student, activitiesAssigned: activities.filter((activity) => activity.studentIds.some((id) => id.toString() === student._id.toString())).length,
+        recordsCaptured: records.length, completed, incomplete,
+        completionRate: records.length ? Number((completed / records.length * 100).toFixed(1)) : null,
+        late: records.filter((item) => item.timeliness === 'late').length,
+        missingBook: records.filter((item) => item.bookStatus === 'no_book').length,
+        bookRequired: bookRequired.length,
+        handwritingNeedsImprovement: handwriting.filter((item) => item.handwriting === 'needs_improvement').length,
+        handwritingAssessed: handwriting.length,
+        goodHandwriting: handwriting.filter((item) => item.handwriting === 'good').length,
+      };
+    });
+    const allRecords = activities.flatMap((item) => item.studentRecords);
+    const assessedHandwriting = allRecords.filter((item) => item.handwriting !== 'not_assessed');
+    const bookRequired = allRecords.filter((item) => ['has_book', 'no_book'].includes(item.bookStatus));
+    const completed = allRecords.filter((item) => item.completion === 'completed').length;
+    return {
+      class: { id: schoolClass._id, className: schoolClass.className, section: schoolClass.section, academicYear: schoolClass.academicYear },
+      period: { from: start.toISOString().slice(0, 10), to: end.toISOString().slice(0, 10) },
+      summary: {
+        activities: activities.length, assignedStudentActivities: activities.reduce((sum, item) => sum + item.studentIds.length, 0),
+        recordsCaptured: allRecords.length, completed, incomplete: allRecords.filter((item) => item.completion === 'not_completed').length,
+        completionRate: allRecords.length ? Number((completed / allRecords.length * 100).toFixed(1)) : null,
+        late: allRecords.filter((item) => item.timeliness === 'late').length,
+        missingBook: allRecords.filter((item) => item.bookStatus === 'no_book').length,
+        bookRequired: bookRequired.length,
+        handwritingNeedsImprovement: assessedHandwriting.filter((item) => item.handwriting === 'needs_improvement').length,
+        handwritingAssessed: assessedHandwriting.length,
+      },
+      students: rows,
+    };
+  }
+
   async getStudentDashboard(userId: string, role: UserRole) {
     if (role !== UserRole.STUDENT) throw new ForbiddenException('This dashboard is only available to student accounts');
     const { from, to } = this.lastThirtyDays();
     const report = await this.reportsService.getMyProgress(userId, { from, to }, role);
+    const studentProfile = await this.studentModel.findOne({ userId: new Types.ObjectId(userId) }).select('_id').lean();
+    const classworkPerformance = studentProfile ? await this.getStudentClassworkTrends(studentProfile._id, new Date(from + 'T00:00:00.000Z'), new Date(to + 'T23:59:59.999Z')) : null;
     return {
       generatedAt: new Date().toISOString(),
       student: report.student,
@@ -462,6 +602,7 @@ export class DashboardService {
         }),
       activeWeaknesses: report.weaknesses.filter((item) => item.status === WeaknessStatus.ACTIVE),
       skillTrends: report.skillTrends,
+      classworkPerformance,
     };
   }
 
@@ -487,6 +628,9 @@ export class DashboardService {
       const canViewResults = Boolean(link.canViewResults);
       const progress = canViewResults && student.currentClassId
         ? await this.reportsService.getStudentProgress(student._id.toString(), { from, to }, userId, role)
+        : null;
+      const classworkPerformance = canViewResults
+        ? await this.getStudentClassworkTrends(student._id, new Date(from + 'T00:00:00.000Z'), new Date(to + 'T23:59:59.999Z'))
         : null;
       const todayKey = this.schoolDateTime().dateKey;
       const todayStart = new Date(todayKey + 'T00:00:00.000Z');
@@ -542,6 +686,7 @@ export class DashboardService {
           canReceiveNotifications: Boolean(link.canReceiveNotifications),
         },
         summary: progress?.summary ?? null,
+        classworkPerformance,
         upcomingWork: progress?.work.filter((item) => item.status === 'pending') ?? [],
         dailyActivities: allDailyActivities,
         activeWeaknesses: progress?.weaknesses.filter((item) => item.status === WeaknessStatus.ACTIVE) ?? [],
