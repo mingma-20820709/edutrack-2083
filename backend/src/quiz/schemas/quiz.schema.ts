@@ -221,6 +221,24 @@ export class QuizLiveState {
 
   @Prop()
   buzzedAt?: Date;
+
+  @Prop({ type: [Types.ObjectId], default: [] })
+  passCycleAttemptIds: Types.ObjectId[];
+
+  @Prop({ default: false })
+  audiencePending: boolean;
+
+  @Prop({ trim: true })
+  audienceAnswer?: string;
+
+  @Prop({ type: Boolean })
+  audienceIsCorrect?: boolean;
+
+  @Prop({ min: 0, default: 0 })
+  audiencePointsAwarded: number;
+
+  @Prop()
+  audienceAnsweredAt?: Date;
 }
 export const QuizLiveStateSchema = SchemaFactory.createForClass(QuizLiveState);
 skipSchoolTenant(QuizLiveStateSchema);
