@@ -137,7 +137,7 @@ interface ParentSupportPlan {
   identifiedAt: string;
   baseline?: { score: number; maxScore: number; percentage: number; assessedAt: string; note?: string };
   goals: Array<{ id: string; description: string; targetPercentage: number; dueAt?: string; status: string }>;
-  progress: Array<{ score: number; maxScore: number; percentage: number; assessedAt: string; note?: string; evidenceType: string }>;
+  progress: Array<{ score: number; maxScore: number; percentage: number; assessedAt: string; note?: string; evidenceType: string; assignmentId?: string }>;
   decisions: Array<{ action: string; note: string; decidedAt: string }>;
   closedAt?: string;
   closureOutcome?: string;
