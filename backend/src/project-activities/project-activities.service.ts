@@ -18,12 +18,16 @@ import { NotificationCategory } from '../notifications/schemas/notification.sche
 import { CreateProjectActivityDto } from './dto/create-project-activity.dto.js';
 import { QueryProjectActivitiesDto } from './dto/query-project-activities.dto.js';
 import { ProjectActivity, ProjectActivityStatus } from './schemas/project-activity.schema.js';
+import { ProjectSubmission, ProjectSubmissionStatus } from './schemas/project-submission.schema.js';
+import { SubmitProjectDto } from './dto/submit-project.dto.js';
+import { ReviewProjectDto } from './dto/review-project.dto.js';
 
 interface Actor { userId: string; role: UserRole }
 @Injectable()
 export class ProjectActivitiesService {
  constructor(
   @InjectModel(ProjectActivity.name) private readonly projectModel: Model<ProjectActivity>,
+  @InjectModel(ProjectSubmission.name) private readonly submissionModel: Model<ProjectSubmission>,
   @InjectModel(SchoolClass.name) private readonly classModel: Model<SchoolClass>,
   @InjectModel(Subject.name) private readonly subjectModel: Model<Subject>,
   @InjectModel(Topic.name) private readonly topicModel: Model<Topic>,
@@ -117,7 +121,57 @@ export class ProjectActivitiesService {
    studentIds=links.map(link=>link.studentId);
   }else throw new ForbiddenException('This view is for students and parents.');
   if(!studentIds.length) return [];
-  return this.projectModel.find({studentIds:{$in:studentIds},status:{$in:[ProjectActivityStatus.PUBLISHED,ProjectActivityStatus.CLOSED]}}).populate('classId','className section').populate('subjectId','name code').populate('periodId','periodNumber startTime endTime').sort({dueAt:1}).lean();
+  const projects=await this.projectModel.find({studentIds:{$in:studentIds},status:{$in:[ProjectActivityStatus.PUBLISHED,ProjectActivityStatus.CLOSED]}}).populate('classId','className section').populate('subjectId','name code').populate('periodId','periodNumber startTime endTime').sort({dueAt:1}).lean();
+  const submissions=await this.submissionModel.find({projectActivityId:{$in:projects.map(p=>p._id)},studentId:{$in:studentIds}}).lean();
+  const byProject=new Map(submissions.map(item=>[item.projectActivityId.toString(),item]));
+  return projects.map(project=>({...project,submission:byProject.get(project._id.toString())??null}));
+ }
+ async submit(projectId:string,dto:SubmitProjectDto,actor:Actor){
+  this.assertId(projectId);
+  const student=await this.studentModel.findOne({userId:new Types.ObjectId(actor.userId),status:StudentStatus.ACTIVE}).select('_id').lean();
+  if(!student) throw new ForbiddenException('Active student profile not found.');
+  const project=await this.projectModel.findOne({_id:projectId,studentIds:student._id,status:ProjectActivityStatus.PUBLISHED});
+  if(!project) throw new NotFoundException('Published project assigned to you was not found.');
+  const description=dto.description.trim();
+  if(!description) throw new BadRequestException('Submission description is required.');
+  let resourceUrl=dto.resourceUrl?.trim();
+  if(resourceUrl){let parsed:URL;try{parsed=new URL(resourceUrl)}catch{throw new BadRequestException('Submission link must be a valid HTTP or HTTPS URL.')}if(!['http:','https:'].includes(parsed.protocol)) throw new BadRequestException('Submission link must use HTTP or HTTPS.');}
+  const existing=await this.submissionModel.findOne({projectActivityId:project._id,studentId:student._id});
+  if(existing?.status===ProjectSubmissionStatus.REVIEWED) throw new BadRequestException('This project has already been reviewed. Contact your teacher if a correction is needed.');
+  const isLate=new Date()>project.dueAt;
+  if(existing){
+   existing.description=description;existing.resourceUrl=resourceUrl;existing.submittedAt=new Date();existing.isLate=isLate;
+   existing.status=ProjectSubmissionStatus.SUBMITTED;existing.teacherFeedback=undefined;existing.score=undefined;existing.reviewedAt=undefined;existing.reviewedBy=undefined;
+   await existing.save();return existing;
+  }
+  return this.submissionModel.create({projectActivityId:project._id,studentId:student._id,description,resourceUrl,submittedAt:new Date(),isLate,status:ProjectSubmissionStatus.SUBMITTED});
+ }
+ async findSubmissions(projectId:string,actor:Actor){
+  this.assertId(projectId);
+  const project=await this.projectModel.findById(projectId).select('classId subjectId academicYearId createdBy').lean();
+  if(!project) throw new NotFoundException('Project activity not found.');
+  await this.assertCanReview(project,actor);
+  return this.submissionModel.find({projectActivityId:project._id}).populate('studentId','admissionNumber firstName middleName lastName rollNumber').populate('reviewedBy','displayName username').sort({submittedAt:1}).lean();
+ }
+ async reviewSubmission(projectId:string,submissionId:string,dto:ReviewProjectDto,actor:Actor){
+  this.assertId(projectId);this.assertId(submissionId);
+  const project=await this.projectModel.findById(projectId).select('classId subjectId academicYearId createdBy').lean();
+  if(!project) throw new NotFoundException('Project activity not found.');
+  await this.assertCanReview(project,actor);
+  const submission=await this.submissionModel.findOne({_id:submissionId,projectActivityId:projectId});
+  if(!submission) throw new NotFoundException('Project submission not found.');
+  submission.status=dto.status==='reviewed'?ProjectSubmissionStatus.REVIEWED:ProjectSubmissionStatus.RETURNED;
+  submission.teacherFeedback=dto.teacherFeedback?.trim();submission.score=dto.score;
+  submission.reviewedBy=new Types.ObjectId(actor.userId);submission.reviewedAt=new Date();
+  await submission.save();return submission;
+ }
+ private async assertCanReview(project:{classId:Types.ObjectId;subjectId:Types.ObjectId;academicYearId:Types.ObjectId;createdBy:Types.ObjectId},actor:Actor){
+  if(TEACHING_STAFF_ROLES.includes(actor.role as never)){
+   const teacher=await this.teacherModel.findOne({userId:actor.userId,isActive:true}).select('_id').lean();
+   if(!teacher) throw new ForbiddenException('Active teacher profile not found.');
+   const assigned=await this.teacherAssignmentModel.exists({teacherId:teacher._id,classId:project.classId,subjectId:project.subjectId,academicYearId:project.academicYearId,isActive:true});
+   if(!assigned) throw new ForbiddenException('You are not assigned to review this project.');
+  }else if(!ACADEMIC_STAFF_ROLES.includes(actor.role as never)) throw new ForbiddenException('You cannot review project submissions.');
  }
  private async assertTeacher(actor:Actor,classId:string,subjectId:string,yearId:string){
   if(TEACHING_STAFF_ROLES.includes(actor.role as never)){
