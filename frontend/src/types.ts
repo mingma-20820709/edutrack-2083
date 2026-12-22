@@ -19,7 +19,7 @@ export type UserRole =
 
 export interface EduNotification {
   _id: string;
-  category: 'assignment' | 'evaluation' | 'attendance' | 'system';
+  category: 'assignment' | 'evaluation' | 'attendance' | 'system' | 'learning_support';
   title: string;
   message: string;
   entityType?: string;
