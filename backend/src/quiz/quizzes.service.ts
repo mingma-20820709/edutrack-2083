@@ -268,6 +268,7 @@ export class QuizzesService {
             count: requiredCount,
             difficulty: programme.difficulty === 'mixed' ? 'mixed' : programme.difficulty as 'easy' | 'medium' | 'hard',
             types: allowedTypes,
+            excludeQuestionIds: excludedIds,
           }, requiredCount, allowedTypes)
         : source === 'shared_academic'
           ? await this.buildSharedAcademicQuizQuestions(
@@ -294,6 +295,12 @@ export class QuizzesService {
     round.reserveQuestionIds = shuffled.slice(mainCount, requiredCount)
       .map((question) => new Types.ObjectId(String(question.questionId)));
     round.reserveQuestions = shuffled.slice(mainCount, requiredCount).map((question) => ({ ...question }));
+    if (!sourceQuiz) {
+      const merged = new Map((programme.questions ?? []).map((question) => [String(question.questionId), question]));
+      shuffled.slice(0, requiredCount).forEach((question) => merged.set(String(question.questionId), question));
+      programme.questions = [...merged.values()] as QuizQuestionItem[];
+      await programme.save();
+    }
     await round.save();
     return {
       roundId: String(round._id),
