@@ -218,17 +218,8 @@ export class QuizzesService {
     }
     const sourceQuiz = round.questionQuizId
       ? await this.quizModel.findById(round.questionQuizId)
-      : programme;
-    if (!sourceQuiz) throw new NotFoundException('The selected round question bank was not found');
-    const pool = sourceQuiz.questions ?? [];
-    const eligible = pool.filter((question) => {
-      if (round.questionCategoryMode === 'category_based'
-        && round.questionCategories?.length
-        && !round.questionCategories.includes(String((question as any).category ?? ''))) return false;
-      if (round.questionTopics?.length
-        && !round.questionTopics.includes(String((question as any).topic ?? ''))) return false;
-      return true;
-    });
+      : null;
+    if (round.questionQuizId && !sourceQuiz) throw new NotFoundException('The selected round question bank was not found');
     const reserveCount = Math.max(0, Math.min(20, Number(programme.extraQuestionsPerRound ?? 2)));
     const configuredTotal = Number(programme.plannedQuestionsPerRound ?? 0);
     const mainCount = configuredTotal > 0
@@ -237,6 +228,58 @@ export class QuizzesService {
     const requiredCount = mainCount + reserveCount;
     if (requiredCount > 200) {
       throw new BadRequestException('The planned main and reserve question total exceeds the 200-question round limit. Reduce the participant/group count or split the competition into more rounds.');
+    }
+    const usedByOtherRounds = await this.quizRoundModel.find({
+      programmeQuizId: programme._id,
+      _id: { $ne: round._id },
+    }).select('questionIds reserveQuestionIds').lean();
+    const excludedIds = usedByOtherRounds.flatMap((item) => [
+      ...(item.questionIds ?? []),
+      ...(item.reserveQuestionIds ?? []),
+    ]).map((id) => String(id));
+    const categories = (round.questionCategories?.length
+      ? round.questionCategories
+      : programme.questionCategories ?? []) as QuestionCategory[];
+    const allowedTypes = this.questionTypesForFormat(round.questionFormat);
+    let eligible: QuizQuestionItem[];
+    if (sourceQuiz) {
+      eligible = (sourceQuiz.questions ?? []).filter((question) =>
+        !excludedIds.includes(String(question.questionId))
+        && (!categories.length || categories.includes(question.category as QuestionCategory))
+        && (!(round.questionTopics?.length) || round.questionTopics.includes(question.topic ?? '')),
+      );
+    } else {
+      const autoPick: AutoPickQuestionsDto = {
+        count: requiredCount,
+        subject: programme.subject,
+        classLevel: programme.className,
+        difficulty: programme.difficulty as AutoPickQuestionsDto['difficulty'],
+        categories: categories.length ? categories : undefined,
+        topics: round.questionTopics?.length ? round.questionTopics : programme.topics ?? [],
+        types: allowedTypes,
+        excludeQuestionIds: excludedIds,
+      };
+      const teacherScope = role === UserRole.TEACHER
+        ? await this.academicManagement.findTeacherQuestionScope(userId)
+        : undefined;
+      const source = programme.questionSource ?? 'academic_bank';
+      eligible = source === 'independent_gk'
+        ? await this.buildIndependentGkQuizQuestions(undefined, {
+            count: requiredCount,
+            difficulty: programme.difficulty === 'mixed' ? 'mixed' : programme.difficulty as 'easy' | 'medium' | 'hard',
+            types: allowedTypes,
+          }, requiredCount, allowedTypes)
+        : source === 'shared_academic'
+          ? await this.buildSharedAcademicQuizQuestions(
+              undefined, autoPick, requiredCount, allowedTypes, categories, teacherScope, autoPick.topics ?? [],
+            )
+          : await this.buildQuizQuestions(
+              String(programme.schoolId), userId, undefined, autoPick, programme.purpose === 'gk_growth',
+              categories, allowedTypes, teacherScope, autoPick.topics ?? [],
+            );
+      if (source === 'independent_gk' && excludedIds.length) {
+        eligible = eligible.filter((question) => !excludedIds.includes(String(question.questionId)));
+      }
     }
     if (eligible.length < requiredCount) {
       throw new BadRequestException(`Only ${eligible.length} eligible questions are available for this round; ${requiredCount} are required (${mainCount} main + ${reserveCount} reserves). Add questions or adjust the round filters.`);
@@ -2460,6 +2503,9 @@ export class QuizzesService {
       const filter: Record<string, unknown> = {
         schoolId: new Types.ObjectId(schoolId),
         $or: [{ isApproved: true }],
+        ...(autoPick.excludeQuestionIds?.length
+          ? { _id: { $nin: autoPick.excludeQuestionIds.map((id) => new Types.ObjectId(id)) } }
+          : {}),
       };
       if (autoPick.includeEventSpecific && autoPick.eventId) {
         (filter.$or as Record<string, unknown>[]).push({
@@ -2600,6 +2646,9 @@ export class QuizzesService {
     }
     const filter: Record<string, unknown> = {
       status: 'approved',
+      ...(autoPick.excludeQuestionIds?.length
+        ? { _id: { $nin: autoPick.excludeQuestionIds.map((id) => new Types.ObjectId(id)) } }
+        : {}),
       ...(autoPick.subject ? { subject: autoPick.subject } : {}),
       ...(autoPick.classLevel ? { classLevel: autoPick.classLevel } : {}),
       ...(autoPick.difficulty && autoPick.difficulty !== 'mixed' ? { difficulty: autoPick.difficulty } : {}),
@@ -2709,6 +2758,9 @@ export class QuizzesService {
     const filter: Record<string, unknown> = {
       scope: 'global',
       status: 'approved',
+      ...(autoPick.excludeQuestionIds?.length
+        ? { _id: { $nin: autoPick.excludeQuestionIds.map((id) => new Types.ObjectId(id)) } }
+        : {}),
     };
     if (autoPick.categoryIds?.length) {
       filter.categoryId = { $in: autoPick.categoryIds.map((id) => new Types.ObjectId(id)) };
