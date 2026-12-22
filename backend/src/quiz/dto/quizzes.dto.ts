@@ -89,6 +89,7 @@ export class AutoPickQuestionsDto {
 
 export class AutoPickGkQuestionsDto {
   @IsInt() @Min(1) @Max(100) count: number;
+  @IsOptional() @IsArray() @IsMongoId({ each: true }) excludeQuestionIds?: string[];
   @IsOptional() @IsArray() @IsMongoId({ each: true }) categoryIds?: string[];
   @IsOptional() @IsArray() @IsMongoId({ each: true }) subcategoryIds?: string[];
   @IsOptional() @IsIn([...GK_DIFFICULTIES, 'mixed']) difficulty?: (typeof GK_DIFFICULTIES)[number] | 'mixed';
