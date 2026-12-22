@@ -7,6 +7,7 @@ import { SchoolClass } from '../classes/schemas/class.schema.js';
 import { TeacherAssignment } from '../teacher-assignments/schemas/teacher-assignment.schema.js';
 import { Assignment, AssignmentStatus, AssignmentKind } from '../assignments/schemas/assignment.schema.js';
 import { ProjectActivity, ProjectActivityStatus } from '../project-activities/schemas/project-activity.schema.js';
+import { ProjectSubmission, ProjectSubmissionStatus } from '../project-activities/schemas/project-submission.schema.js';
 import { StudentResponse, ResponseStatus } from '../responses/schemas/response.schema.js';
 import { Evaluation } from '../evaluations/schemas/evaluation.schema.js';
 import { DailyAttendance, AttendanceStatus } from '../daily-records/schemas/daily-attendance.schema.js';
@@ -28,6 +29,7 @@ export class DashboardService {
     @InjectModel(TeacherAssignment.name) private readonly teacherAssignmentModel: Model<TeacherAssignment>,
     @InjectModel(Assignment.name) private readonly assignmentModel: Model<Assignment>,
     @InjectModel(ProjectActivity.name) private readonly projectActivityModel: Model<ProjectActivity>,
+    @InjectModel(ProjectSubmission.name) private readonly projectSubmissionModel: Model<ProjectSubmission>,
     @InjectModel(StudentResponse.name) private readonly responseModel: Model<StudentResponse>,
     @InjectModel(Evaluation.name) private readonly evaluationModel: Model<Evaluation>,
     @InjectModel(DailyAttendance.name) private readonly attendanceModel: Model<DailyAttendance>,
@@ -270,11 +272,25 @@ export class DashboardService {
         .sort({ rollNumber: 1, _id: 1 }).lean(),
       this.attendanceModel.find({ classId: { $in: classIds }, dateKey }).select('classId entries updatedAt').lean(),
     ]);
+    const [responseRecords, projectSubmissions] = await Promise.all([
+      this.responseModel.find({ assignmentId: { $in: assignments.map((item) => item._id) } })
+        .select('assignmentId studentId status latestEvaluationId').lean(),
+      this.projectSubmissionModel.find({ projectActivityId: { $in: projects.map((item) => item._id) } })
+        .select('projectActivityId studentId status').lean(),
+    ]);
 
     const getRefId = (value: unknown): string => {
       if (value && typeof value === 'object' && '_id' in value) return String((value as { _id: unknown })._id);
       return String(value);
     };
+    const responseByAssignmentStudent = new Map(responseRecords.map((response) => [
+      `${response.assignmentId.toString()}:${response.studentId.toString()}`,
+      response,
+    ]));
+    const projectSubmissionByProjectStudent = new Map(projectSubmissions.map((submission) => [
+      `${submission.projectActivityId.toString()}:${submission.studentId.toString()}`,
+      submission,
+    ]));
     const classTeacherSet = new Set(classTeacherIds.map((id) => id.toString()));
     const attendanceByClass = new Map<string, { entries: Map<string, { status: AttendanceStatus; remarks?: string }>; updatedAt?: Date }>();
     for (const record of attendanceRecords) {
@@ -345,6 +361,10 @@ export class DashboardService {
         assignment.classId.toString() === schoolClass._id.toString() &&
         (isAcademicStaff || isClassTeacher || getRefId(assignment.createdBy) === userId),
       );
+      const classProjects = projects.filter((project) =>
+        project.classId.toString() === schoolClass._id.toString() &&
+        (isAcademicStaff || isClassTeacher || getRefId(project.createdBy) === userId),
+      );
       const currentPeriod = dayEntries.find((entry) => entry.isCurrentPeriod) ?? null;
       const classAttendance = attendanceByClass.get(schoolClass._id.toString());
       const attendanceCounts = {
@@ -361,7 +381,39 @@ export class DashboardService {
         isFullDay,
         currentPeriodId: currentPeriod ? getRefId(currentPeriod.periodId) : null,
         periods: dayEntries,
-        students: isFullDay ? (rosterByClass.get(schoolClass._id.toString()) ?? []) : [],
+        students: isFullDay ? (rosterByClass.get(schoolClass._id.toString()) ?? []).map((student) => {
+          const studentId = String(student._id);
+          const activitySummary = {
+            classwork: { assigned: 0, submitted: 0, evaluated: 0, awaitingEvaluation: 0, inProgress: 0, notStarted: 0 },
+            homework: { assigned: 0, submitted: 0, evaluated: 0, awaitingEvaluation: 0, inProgress: 0, notStarted: 0 },
+            projects: { assigned: 0, submitted: 0, reviewed: 0, returned: 0, notSubmitted: 0 },
+          };
+          for (const assignment of classAssignments) {
+            if (!assignment.studentIds.some((id) => id.toString() === studentId)) continue;
+            const bucket = assignment.kind === AssignmentKind.CLASSWORK ? activitySummary.classwork : activitySummary.homework;
+            bucket.assigned += 1;
+            const response = responseByAssignmentStudent.get(`${assignment._id.toString()}:${studentId}`);
+            if (!response) bucket.notStarted += 1;
+            else if (response.status === ResponseStatus.IN_PROGRESS) bucket.inProgress += 1;
+            else {
+              bucket.submitted += 1;
+              if (response.latestEvaluationId) bucket.evaluated += 1;
+              else bucket.awaitingEvaluation += 1;
+            }
+          }
+          for (const project of classProjects) {
+            if (!project.studentIds.some((id) => id.toString() === studentId)) continue;
+            activitySummary.projects.assigned += 1;
+            const submission = projectSubmissionByProjectStudent.get(`${project._id.toString()}:${studentId}`);
+            if (!submission) activitySummary.projects.notSubmitted += 1;
+            else {
+              activitySummary.projects.submitted += 1;
+              if (submission.status === ProjectSubmissionStatus.REVIEWED) activitySummary.projects.reviewed += 1;
+              if (submission.status === ProjectSubmissionStatus.RETURNED) activitySummary.projects.returned += 1;
+            }
+          }
+          return { ...student, activitySummary };
+        }) : [],
         attendance: isFullDay ? { ...attendanceCounts, total: attendanceCounts.present + attendanceCounts.late + attendanceCounts.absent + attendanceCounts.leave + attendanceCounts.unmarked, isMarked: Boolean(classAttendance), updatedAt: classAttendance?.updatedAt ?? null } : null,
         classwork: classAssignments.filter((item) => item.kind === AssignmentKind.CLASSWORK),
         homework: classAssignments.filter((item) => item.kind === AssignmentKind.HOMEWORK),
