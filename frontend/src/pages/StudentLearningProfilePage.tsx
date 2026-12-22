@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-import { Alert, Badge, Button, Card, Group, Loader, Progress, Select, SimpleGrid, Stack, Table, Text, TextInput, Title } from '@mantine/core';
+import { Alert, Badge, Button, Card, Divider, Group, Loader, Progress, Select, SimpleGrid, Stack, Table, Text, TextInput, Title } from '@mantine/core';
 import { notifications } from '@mantine/notifications';
 import api from '../lib/api';
 import { useAuth } from '../lib/useAuth';
@@ -43,6 +43,99 @@ interface Report {
 const dateText = (date: Date) => [date.getFullYear(), String(date.getMonth()+1).padStart(2,'0'), String(date.getDate()).padStart(2,'0')].join('-');
 const refName = (ref: Ref) => typeof ref === 'object' && ref ? ref.name || ref.title || '—' : ref || '—';
 const words = (value: string) => value.replaceAll('_', ' ');
+
+function SupportPlanPanel({ weakness, isStaff, onSaved }: { weakness: Report['weaknesses'][number]; isStaff: boolean; onSaved: (plan: SupportPlan) => void }) {
+  const [baselineScore, setBaselineScore] = useState('');
+  const [baselineMax, setBaselineMax] = useState('100');
+  const [baselineNote, setBaselineNote] = useState('');
+  const [goal, setGoal] = useState('');
+  const [target, setTarget] = useState('80');
+  const [dueAt, setDueAt] = useState('');
+  const [progressScore, setProgressScore] = useState('');
+  const [progressMax, setProgressMax] = useState('100');
+  const [progressNote, setProgressNote] = useState('');
+  const [evidenceType, setEvidenceType] = useState<'practice' | 'reassessment'>('reassessment');
+  const [decision, setDecision] = useState<'continue' | 'change' | 'close'>('continue');
+  const [decisionNote, setDecisionNote] = useState('');
+  const [closureOutcome, setClosureOutcome] = useState('');
+  const [saving, setSaving] = useState(false);
+  const plan = weakness.supportPlan;
+  const latest = plan?.progress?.length ? [...plan.progress].sort((a,b)=>new Date(b.assessedAt).getTime()-new Date(a.assessedAt).getTime())[0] : undefined;
+  const change = plan?.baseline && latest ? Number((latest.percentage-plan.baseline.percentage).toFixed(2)) : null;
+
+  const submit = async (method: 'patch' | 'post', path: string, payload: Record<string, unknown>) => {
+    setSaving(true);
+    try {
+      const { data } = await api[method]('/weaknesses/'+weakness._id+path,payload);
+      onSaved(data.supportPlan);
+      notifications.show({ title: 'Support plan saved', message: 'The learning-support record has been updated.', color: 'green' });
+      return true;
+    } catch (error) {
+      notifications.show({ title: 'Could not save support plan', message: 'Check the entered values and your permissions, then try again.', color: 'red' });
+      return false;
+    } finally { setSaving(false); }
+  };
+
+  return <Card withBorder radius="md" mt="xs" mb="sm">
+    <Group justify="space-between" mb="xs">
+      <Text fw={600} size="sm">Individual learning-support plan</Text>
+      <Badge color={plan?.status==='closed'?'green':plan?.status==='under_review'?'orange':plan?.status==='active'?'blue':'gray'}>{plan?.status ? words(plan.status) : 'Not started'}</Badge>
+    </Group>
+    {plan?.baseline ? <>
+      <SimpleGrid cols={{base:2,sm:3}} mb="sm">
+        <Metric label="Baseline" value={plan.baseline.percentage+'%'} hint={plan.baseline.score+'/'+plan.baseline.maxScore}/>
+        <Metric label="Latest result" value={latest ? latest.percentage+'%' : '—'} hint={latest ? latest.evidenceType+' · '+new Date(latest.assessedAt).toLocaleDateString() : 'No progress recorded'}/>
+        <Metric label="Change from baseline" value={change===null?'—':(change>0?'+':'')+change+' pp'} hint="Percentage points"/>
+      </SimpleGrid>
+      {plan.baseline.note && <Text size="xs" c="dimmed" mb="xs">Baseline note: {plan.baseline.note}</Text>}
+      <Text fw={600} size="sm" mb={4}>Measurable goals</Text>
+      {plan.goals.length ? <Stack gap={4} mb="sm">{plan.goals.map(item=><Group key={item.id} justify="space-between"><Text size="sm">{item.description} · target {item.targetPercentage}%{item.dueAt?' · due '+new Date(item.dueAt).toLocaleDateString():''}</Text><Badge color={item.status==='achieved'?'green':item.status==='revised'?'gray':'blue'}>{item.status}</Badge></Group>)}</Stack> : <Text size="xs" c="dimmed" mb="sm">No measurable goals set.</Text>}
+      <Text fw={600} size="sm" mb={4}>Progress and reassessment history</Text>
+      {plan.progress.length ? <Stack gap={4} mb="sm">{[...plan.progress].reverse().map((entry,index)=><Group key={entry.assignmentId || entry.assessedAt+index} justify="space-between" align="flex-start"><div><Text size="sm">{entry.percentage}% · {entry.score}/{entry.maxScore}</Text><Text size="xs" c="dimmed">{entry.evidenceType} · {new Date(entry.assessedAt).toLocaleDateString()}{entry.note?' · '+entry.note:''}</Text></div><Badge variant="light">{plan.baseline ? (entry.percentage-plan.baseline.percentage>0?'+':'')+(entry.percentage-plan.baseline.percentage).toFixed(1)+' pp' : 'Recorded'}</Badge></Group>)}</Stack> : <Text size="xs" c="dimmed" mb="sm">No practice or reassessment results recorded yet.</Text>}
+      {plan.decisions.length>0 && <><Text fw={600} size="sm" mb={4}>Teacher decisions</Text><Stack gap={4} mb="sm">{[...plan.decisions].reverse().map((item,index)=><Text key={index} size="xs" c="dimmed">{new Date(item.decidedAt).toLocaleDateString()} · {words(item.action)} · {item.note}</Text>)}</Stack></>}
+      {plan.status==='closed' && <Alert color="green" title="Support plan closed">{plan.closureOutcome || 'The measurable support goals were achieved.'}</Alert>}
+    </> : <Text size="sm" c="dimmed" mb="sm">No baseline has been recorded. Start with an assessment of the student's current performance.</Text>}
+
+    {isStaff && plan?.status !== 'closed' && <>
+      <Divider my="sm"/>
+      {!plan?.baseline ? <>
+        <Text fw={600} size="sm" mb="xs">1. Record baseline assessment</Text>
+        <SimpleGrid cols={{base:2,sm:3}}>
+          <TextInput label="Score" type="number" value={baselineScore} onChange={e=>setBaselineScore(e.currentTarget.value)}/>
+          <TextInput label="Maximum score" type="number" value={baselineMax} onChange={e=>setBaselineMax(e.currentTarget.value)}/>
+          <TextInput label="Assessment note" value={baselineNote} onChange={e=>setBaselineNote(e.currentTarget.value)}/>
+        </SimpleGrid>
+        <Button mt="xs" size="xs" loading={saving} disabled={!baselineScore || Number(baselineMax)<=0 || Number(baselineScore)<0 || Number(baselineScore)>Number(baselineMax)} onClick={()=>void submit('patch','/support-plan/baseline',{score:Number(baselineScore),maxScore:Number(baselineMax),note:baselineNote})}>Save baseline</Button>
+      </> : <>
+        <Text fw={600} size="sm" mb="xs">2. Set measurable learning goal</Text>
+        <Stack gap="xs">
+          <TextInput label="Goal" placeholder="e.g. Solve 8 out of 10 two-digit addition questions independently" value={goal} onChange={e=>setGoal(e.currentTarget.value)}/>
+          <SimpleGrid cols={{base:2,sm:2}}>
+            <TextInput label="Target percentage" type="number" value={target} onChange={e=>setTarget(e.currentTarget.value)}/>
+            <TextInput label="Target date" type="date" value={dueAt} onChange={e=>setDueAt(e.currentTarget.value)}/>
+          </SimpleGrid>
+          <Button size="xs" variant="light" loading={saving} disabled={!goal.trim() || Number(target)<1 || Number(target)>100} onClick={async()=>{if(await submit('post','/support-plan/goals',{description:goal,targetPercentage:Number(target),...(dueAt?{dueAt:new Date(dueAt+'T12:00:00').toISOString()}:{})})){setGoal('');setDueAt('');}}>Add goal</Button>
+        </Stack>
+        <Divider my="sm"/>
+        <Text fw={600} size="sm" mb="xs">3. Record practice or reassessment</Text>
+        <SimpleGrid cols={{base:2,sm:3}}>
+          <TextInput label="Score" type="number" value={progressScore} onChange={e=>setProgressScore(e.currentTarget.value)}/>
+          <TextInput label="Maximum score" type="number" value={progressMax} onChange={e=>setProgressMax(e.currentTarget.value)}/>
+          <Select label="Evidence type" value={evidenceType} onChange={v=>setEvidenceType(v==='practice'?'practice':'reassessment')} data={[{value:'practice',label:'Practice'},{value:'reassessment',label:'Reassessment'}]}/>
+        </SimpleGrid>
+        <TextInput mt="xs" label="Evidence / teacher note" value={progressNote} onChange={e=>setProgressNote(e.currentTarget.value)}/>
+        <Button mt="xs" size="xs" variant="light" loading={saving} disabled={!progressScore || Number(progressMax)<=0 || Number(progressScore)<0 || Number(progressScore)>Number(progressMax)} onClick={async()=>{if(await submit('post','/support-plan/progress',{score:Number(progressScore),maxScore:Number(progressMax),note:progressNote,evidenceType})){setProgressScore('');setProgressNote('');}}}>Save progress</Button>
+        <Divider my="sm"/>
+        <Text fw={600} size="sm" mb="xs">4. Teacher plan decision</Text>
+        <Select label="Decision" value={decision} onChange={v=>setDecision(v==='change'?'change':v==='close'?'close':'continue')} data={[{value:'continue',label:'Continue current plan'},{value:'change',label:'Change support approach'},{value:'close',label:'Close plan (all active goals must be achieved)'}]}/>
+        <TextInput mt="xs" label="Reason / decision note" value={decisionNote} onChange={e=>setDecisionNote(e.currentTarget.value)}/>
+        {decision==='close' && <TextInput mt="xs" label="Closure outcome" value={closureOutcome} onChange={e=>setClosureOutcome(e.currentTarget.value)}/>}
+        <Button mt="xs" size="xs" color={decision==='close'?'green':'blue'} loading={saving} disabled={!decisionNote.trim() || (decision==='close' && !closureOutcome.trim())} onClick={()=>void submit('patch','/support-plan/decision',{action:decision,note:decisionNote,...(decision==='close'?{closureOutcome}:{})})}>Save teacher decision</Button>
+      </>}
+    </>}
+  </Card>;
+}
+
 function Metric({ label, value, hint }: { label: string; value: string | number; hint?: string }) {
   return <Card withBorder radius="md" p="md"><Text size="xs" c="dimmed" fw={600}>{label}</Text><Title order={3} mt={4}>{value}</Title>{hint && <Text size="xs" c="dimmed">{hint}</Text>}</Card>;
 }
