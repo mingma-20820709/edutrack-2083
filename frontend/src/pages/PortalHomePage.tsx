@@ -42,7 +42,7 @@ interface ProgressSummary {
 }
 
 interface WorkItem {
-  assignmentId: string;
+  assignmentId?: string;
   _id?: string;
   title: string;
   kind: 'classwork' | 'homework';
