@@ -7,6 +7,17 @@ import { useAuth } from '../lib/useAuth';
 
 type Ref = string | { name?: string; title?: string } | null | undefined;
 interface SkillTrend { skillKey: string; skillName: string; subject?: Ref; change: number; observations: Array<{ level: number; observedAt: string; evidence?: string; nextStep?: string }> }
+interface SupportPlan {
+  status: 'identified' | 'active' | 'under_review' | 'closed';
+  identifiedAt: string;
+  baseline?: { score: number; maxScore: number; percentage: number; assessedAt: string; note?: string };
+  goals: Array<{ id: string; description: string; targetPercentage: number; dueAt?: string; status: 'active' | 'achieved' | 'revised' }>;
+  progress: Array<{ score: number; maxScore: number; percentage: number; assessedAt: string; note?: string; evidenceType: 'practice' | 'reassessment'; assignmentId?: string }>;
+  decisions: Array<{ action: 'continue' | 'change' | 'close'; note: string; decidedAt: string; closureOutcome?: string }>;
+  closedAt?: string;
+  closureOutcome?: string;
+}
+
 interface Report {
   student: { id: string; name: string; admissionNumber: string; rollNumber?: number; class?: { _id: string; className: string; section: string; academicYear: string } };
   period: { from: string; to: string };
@@ -23,7 +34,7 @@ interface Report {
   };
   classworkObservations: Array<{ assignmentId: string; title: string; date: string; subject?: Ref; completion: string; timeliness: string; participation: string; handwriting: string; bookStatus: string; remarks?: string }>;
   handwriting: Array<{ _id: string; assessedAt: string; overallLevel: number; remarks?: string; goal?: string }>;
-  weaknesses: Array<{ _id: string; tag: string; displayTag?: string; status: string; occurrenceCount: number; lastObservedAt: string; followUpAt?: string; followUpNote?: string; followUpCompletedAt?: string; subjectId?: Ref & { _id?: string } }>;
+  weaknesses: Array<{ _id: string; tag: string; displayTag?: string; status: string; occurrenceCount: number; lastObservedAt: string; followUpAt?: string; followUpNote?: string; followUpCompletedAt?: string; supportPlan?: SupportPlan; subjectId?: Ref & { _id?: string } }>;
   discipline: Array<{ _id: string; category: string; positive: boolean; observation: string; observedAt: string; followUpStatus?: string }>;
   work: Array<{ assignmentId: string; title: string; kind: string; status: string; subject?: Ref; evaluation?: { percentage: number } | null }>;
   interventionHistory: Array<{ assignmentId: string; supportWeaknessId: string | { tag?: string; displayTag?: string; topicId?: unknown }; title: string; kind: string; subject?: Ref; topic?: Ref; assignedAt: string; sessionDate?: string; dueAt?: string; status: string; submittedAt?: string; isLate: boolean; evaluation: { percentage: number; marksAwarded: number; totalMarks: number; evaluatedAt: string; feedback?: string; nextSteps?: string } | null }>;
