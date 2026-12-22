@@ -219,7 +219,7 @@ export function AssignmentsPage() {
   return (
     <div className="page">
       <div className="page-heading">
-        <div><Text c="dimmed" size="sm">Teaching & assessment</Text><Title order={2}>Classwork & homework</Title></div>
+        <div><Text c="dimmed" size="sm">Teaching & assessment</Text><Title order={2}>{searchParams.get('kind') === 'classwork' ? 'Classwork activities' : searchParams.get('kind') === 'homework' ? 'Homework activities' : 'Classwork & homework'}</Title></div>
         <Button leftSection={<IconRefresh size={16} />} variant="light" onClick={() => void loadAssignments()}>Refresh</Button>
       </div>
 
