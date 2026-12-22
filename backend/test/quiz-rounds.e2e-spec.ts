@@ -248,6 +248,5 @@ describe('Quiz round execution (isolated MongoDB e2e)', () => {
       await quizModel.deleteMany({ _id: { $in: [firstSource._id, secondSource._id, programme._id] } });
     });
   });
-
-  });
 });
+
