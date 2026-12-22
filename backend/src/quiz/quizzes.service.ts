@@ -19,7 +19,7 @@ import { SharedAcademicQuestion } from './schemas/shared-academic-question.schem
 import { Quiz, QuizQuestionItem } from './schemas/quiz.schema.js';
 import { QuizAttempt } from './schemas/quiz-attempt.schema.js';
 import { QuizRound } from './schemas/quiz-round.schema.js';
-import { GkQuestion } from '../gk/schemas/gk-question.schema.js';
+import { GkQuestion, GK_QUESTION_TYPES, type GkQuestionType } from '../gk/schemas/gk-question.schema.js';
 import {
   ApproveQuizDto,
   AutoPickQuestionsDto,
@@ -205,6 +205,7 @@ export class QuizzesService {
     roundId: string,
     userId: string,
     role: UserRole,
+    schoolId: string,
   ) {
     const programme = await this.findDoc(programmeQuizId);
     this.assertCanManageQuiz(programme, userId, role);
@@ -263,11 +264,14 @@ export class QuizzesService {
         ? await this.academicManagement.findTeacherQuestionScope(userId)
         : undefined;
       const source = programme.questionSource ?? 'academic_bank';
+      const gkAllowedTypes = allowedTypes.filter(
+        (type): type is GkQuestionType => (GK_QUESTION_TYPES as readonly string[]).includes(type),
+      );
       eligible = source === 'independent_gk'
         ? await this.buildIndependentGkQuizQuestions(undefined, {
             count: requiredCount,
             difficulty: programme.difficulty === 'mixed' ? 'mixed' : programme.difficulty as 'easy' | 'medium' | 'hard',
-            types: allowedTypes,
+            types: gkAllowedTypes,
             excludeQuestionIds: excludedIds,
           }, requiredCount, allowedTypes)
         : source === 'shared_academic'
@@ -275,7 +279,7 @@ export class QuizzesService {
               undefined, autoPick, requiredCount, allowedTypes, categories, teacherScope, autoPick.topics ?? [],
             )
           : await this.buildQuizQuestions(
-              String(programme.schoolId), userId, undefined, autoPick, programme.purpose === 'gk_growth',
+              schoolId, userId, undefined, autoPick, programme.purpose === 'gk_growth',
               categories, allowedTypes, teacherScope, autoPick.topics ?? [],
             );
       if (source === 'independent_gk' && excludedIds.length) {
