@@ -137,8 +137,9 @@ export class QuizzesController {
     @Param('roundId') roundId: string,
     @CurrentUser('userId') userId: string,
     @CurrentUser('role') role: UserRole,
+    @CurrentUser('schoolId') schoolId: string,
   ) {
-    return this.quizzes.autoSelectRoundQuestions(id, roundId, userId, role);
+    return this.quizzes.autoSelectRoundQuestions(id, roundId, userId, role, schoolId);
   }
 
   @Patch('quizzes/:id/rounds/:roundId')
