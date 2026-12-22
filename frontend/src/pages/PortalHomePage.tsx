@@ -100,7 +100,7 @@ function ClassworkPerformancePanel({ data }: { data: ClassworkPerformance | null
     </Alert>}
     <Text fw={600} size="sm" mt="md" mb="xs">Recent observation history</Text>
     {data.history.slice(-5).reverse().map((item) => <Group key={item.assignmentId} justify="space-between" align="flex-start" py={4}>
-      <div><Text size="sm" fw={600}>{item.title}</Text><Text size="xs" c="dimmed">{new Date(item.date).toLocaleDateString()} · {item.subject || 'Subject'} · {item.periodNumber ? 'Period ' + item.periodNumber : 'No period'}</Text></div>
+      <div><Text size="sm" fw={600}>{item.title}</Text><Text size="xs" c="dimmed">{new Date(item.date).toLocaleDateString()} · {item.subject || 'Subject'} · {item.periodNumber ? 'Period ' + item.periodNumber : 'No period'} · Handwriting: {item.handwriting.replaceAll('_', ' ')} · Book: {item.bookStatus.replaceAll('_', ' ')}</Text></div>
       <Badge variant="light">{item.completion.replaceAll('_', ' ')}</Badge>
     </Group>)}
   </Card>;
