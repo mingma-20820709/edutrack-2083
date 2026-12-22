@@ -5,6 +5,7 @@ import { Teacher, TeacherSchema } from '../teachers/schemas/teacher.schema.js';
 import { SchoolClass, SchoolClassSchema } from '../classes/schemas/class.schema.js';
 import { TeacherAssignment, TeacherAssignmentSchema } from '../teacher-assignments/schemas/teacher-assignment.schema.js';
 import { Assignment, AssignmentSchema } from '../assignments/schemas/assignment.schema.js';
+import { ProjectActivity, ProjectActivitySchema } from '../project-activities/schemas/project-activity.schema.js';
 import { StudentResponse, StudentResponseSchema } from '../responses/schemas/response.schema.js';
 import { Evaluation, EvaluationSchema } from '../evaluations/schemas/evaluation.schema.js';
 import { DailyAttendance, DailyAttendanceSchema } from '../daily-records/schemas/daily-attendance.schema.js';
@@ -25,6 +26,7 @@ import { DashboardService } from './dashboard.service.js';
       { name: SchoolClass.name, schema: SchoolClassSchema },
       { name: TeacherAssignment.name, schema: TeacherAssignmentSchema },
       { name: Assignment.name, schema: AssignmentSchema },
+      { name: ProjectActivity.name, schema: ProjectActivitySchema },
       { name: StudentResponse.name, schema: StudentResponseSchema },
       { name: Evaluation.name, schema: EvaluationSchema },
       { name: DailyAttendance.name, schema: DailyAttendanceSchema },
