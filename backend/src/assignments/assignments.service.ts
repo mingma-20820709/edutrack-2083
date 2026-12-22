@@ -260,6 +260,63 @@ export class AssignmentsService {
     return this.toSafeAssignment(created);
   }
 
+
+  async saveClassworkStudentRecords(id: string, records: Array<{
+    studentId: string; completion?: string; timeliness?: string; participation?: string;
+    handwriting?: string; bookStatus?: string; remarks?: string;
+  }>, actor: AssignmentActor) {
+    this.assertObjectId(id);
+    const assignment = await this.assignmentModel.findById(id);
+    if (!assignment) throw new NotFoundException('Classwork not found');
+    if (assignment.kind !== AssignmentKind.CLASSWORK) throw new BadRequestException('Student performance records are available only for classwork');
+    await this.assertAssignmentAccess(assignment, actor);
+    const allowed = new Set(assignment.studentIds.map((studentId) => studentId.toString()));
+    const seen = new Set<string>();
+    const choices = {
+      completion: ['completed', 'partial', 'not_completed'],
+      timeliness: ['on_time', 'late', 'not_applicable'],
+      participation: ['did_work', 'did_not_work', 'assisted'],
+      handwriting: ['good', 'satisfactory', 'needs_improvement', 'not_assessed'],
+      bookStatus: ['has_book', 'no_book', 'not_required'],
+    } as const;
+    for (const record of records) {
+      this.assertObjectId(record.studentId);
+      if (!allowed.has(record.studentId)) throw new BadRequestException('A student is not assigned to this classwork');
+      if (seen.has(record.studentId)) throw new BadRequestException('Duplicate student performance record');
+      seen.add(record.studentId);
+      for (const key of Object.keys(choices) as Array<keyof typeof choices>) {
+        const value = record[key];
+        if (value !== undefined && !choices[key].includes(value as never)) throw new BadRequestException('Invalid ' + key + ' value');
+      }
+      if ((record.remarks?.length ?? 0) > 1000) throw new BadRequestException('Student remarks cannot exceed 1000 characters');
+    }
+    for (const record of records) {
+      const existing = assignment.studentRecords.find((item) => item.studentId.toString() === record.studentId);
+      const values = {
+        completion: record.completion ?? 'not_completed',
+        timeliness: record.timeliness ?? 'on_time',
+        participation: record.participation ?? 'did_work',
+        handwriting: record.handwriting ?? 'not_assessed',
+        bookStatus: record.bookStatus ?? 'not_required',
+        remarks: record.remarks?.trim(),
+        updatedBy: new Types.ObjectId(actor.userId),
+        updatedAt: new Date(),
+      };
+      if (existing) Object.assign(existing, values);
+      else assignment.studentRecords.push({ studentId: new Types.ObjectId(record.studentId), ...values } as never);
+    }
+    await assignment.save();
+    return {
+      assignmentId: assignment._id,
+      records: assignment.studentRecords.map((item) => ({
+        studentId: item.studentId.toString(), completion: item.completion,
+        timeliness: item.timeliness, participation: item.participation,
+        handwriting: item.handwriting, bookStatus: item.bookStatus,
+        remarks: item.remarks, updatedAt: item.updatedAt,
+      })),
+    };
+  }
+
   async findAll(query: QueryAssignmentsDto, actor: AssignmentActor) {
     const filter: QueryFilter<Assignment> = {};
     if (query.classId) filter.classId = new Types.ObjectId(query.classId);
