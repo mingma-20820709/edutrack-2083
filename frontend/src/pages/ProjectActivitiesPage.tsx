@@ -1,0 +1,149 @@
+import { useCallback, useEffect, useState } from 'react';
+import { Badge, Button, Card, Group, Select, SimpleGrid, Stack, Table, Text, TextInput, Textarea, Title } from '@mantine/core';
+import { notifications } from '@mantine/notifications';
+import { IconBook, IconPlus, IconRefresh } from '@tabler/icons-react';
+import api from '../lib/api';
+import { useAuth } from '../lib/useAuth';
+import type { PaginatedResponse, SchoolClass } from '../types';
+
+interface YearOption { _id: string; name: string; isCurrent?: boolean }
+interface SubjectOption { _id: string; name: string; code: string }
+interface PeriodOption { _id: string; periodNumber: number; startTime: string; endTime: string; sessionType: string }
+interface ProjectRow {
+  _id: string; title: string; instructions: string; status: 'draft'|'published'|'closed'|'archived';
+  classId: { className: string; section: string } | string;
+  subjectId: { name: string; code?: string } | string;
+  periodId?: { periodNumber: number; startTime: string; endTime: string } | string;
+  dueAt: string; assignedAt: string; resources: Array<{label:string;url:string}>;
+}
+const today = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kathmandu' }).format(new Date());
+const weekday = (date: string) => new Date(date + 'T00:00:00.000Z').toLocaleDateString('en-US',{weekday:'long',timeZone:'UTC'}).toLowerCase();
+
+export function ProjectActivitiesPage() {
+  const { user } = useAuth();
+  const isLearner = user?.role === 'student' || user?.role === 'parent';
+  const [classes,setClasses]=useState<SchoolClass[]>([]);
+  const [years,setYears]=useState<YearOption[]>([]);
+  const [subjects,setSubjects]=useState<SubjectOption[]>([]);
+  const [periods,setPeriods]=useState<PeriodOption[]>([]);
+  const [rows,setRows]=useState<ProjectRow[]>([]);
+  const [classId,setClassId]=useState<string|null>(null);
+  const [yearId,setYearId]=useState<string|null>(null);
+  const [subjectId,setSubjectId]=useState<string|null>(null);
+  const [sessionType,setSessionType]=useState('regular');
+  const [periodId,setPeriodId]=useState<string|null>(null);
+  const [dueAt,setDueAt]=useState('');
+  const [title,setTitle]=useState('');
+  const [instructions,setInstructions]=useState('');
+  const [resourceLabel,setResourceLabel]=useState('');
+  const [resourceUrl,setResourceUrl]=useState('');
+  const [saving,setSaving]=useState(false);
+  const [loading,setLoading]=useState(true);
+  const [publishing,setPublishing]=useState<string|null>(null);
+
+  const load=useCallback(async()=>{
+    setLoading(true);
+    try {
+      if(isLearner){const {data}=await api.get<ProjectRow[]>('/project-activities/mine');setRows(data);}
+      else {const {data}=await api.get<PaginatedResponse<ProjectRow>>('/project-activities',{params:{page:1,limit:100}});setRows(data.data);}
+    } catch {notifications.show({title:'Projects unavailable',message:'Could not load project activities.',color:'red'});}
+    finally{setLoading(false);}
+  },[isLearner]);
+  useEffect(()=>{void load();},[load]);
+  useEffect(()=>{
+    if(isLearner)return;
+    Promise.all([
+      api.get<PaginatedResponse<SchoolClass>>('/classes',{params:{page:1,limit:100,isActive:true}}),
+      api.get<PaginatedResponse<YearOption>>('/academic-years',{params:{page:1,limit:100}})
+    ]).then(([c,y])=>{setClasses(c.data.data);setYears(y.data.data);})
+      .catch(()=>notifications.show({title:'Setup data unavailable',message:'Could not load classes and academic years.',color:'red'}));
+  },[isLearner]);
+  useEffect(()=>{
+    const selected=classes.find(item=>item._id===classId);
+    const year=years.find(item=>item.name===selected?.academicYear);
+    setYearId(year?._id??null);setSubjectId(null);setPeriods([]);setPeriodId(null);
+    if(!classId){setSubjects([]);return;}
+    api.get<SubjectOption[]>('/academic-management/subjects',{params:{classId}})
+      .then(({data})=>setSubjects(data.filter(item=>item?._id)))
+      .catch(()=>setSubjects([]));
+  },[classId,classes,years]);
+  useEffect(()=>{
+    if(!yearId){setPeriods([]);return;}
+    api.get<PeriodOption[]>('/academic-management/periods',{params:{academicYearId:yearId,sessionType}})
+      .then(({data})=>setPeriods(data.filter(item=>item?._id)))
+      .catch(()=>setPeriods([]));
+  },[yearId,sessionType]);
+
+  const save=async(publish:boolean)=>{
+    if(!title.trim()||!instructions.trim()||!classId||!yearId||!subjectId||!periodId||!dueAt){
+      notifications.show({title:'Complete project details',message:'Title, instructions, class, subject, period and due date are required.',color:'red'});return;
+    }
+    const payload={
+      title:title.trim(),instructions:instructions.trim(),classId,academicYearId:yearId,subjectId,periodId,sessionType,
+      dayOfWeek:weekday(today()),assignedAt:new Date().toISOString(),dueAt:new Date(dueAt+'T23:59:00+05:45').toISOString(),
+      resources:resourceUrl.trim()?[{label:resourceLabel.trim()||'Project resource',url:resourceUrl.trim()}]:[]
+    };
+    setSaving(true);
+    try{
+      const {data}=await api.post<ProjectRow>('/project-activities',payload);
+      if(publish)await api.patch('/project-activities/'+data._id+'/publish');
+      notifications.show({title:publish?'Project published':'Project draft saved',message:publish?'Students and linked parents have been notified.':'You can publish this project when ready.',color:'green'});
+      setTitle('');setInstructions('');setResourceLabel('');setResourceUrl('');setDueAt('');
+      await load();
+    }catch(error:unknown){
+      const e=error as {response?:{data?:{message?:string|string[]}}};const m=e.response?.data?.message;
+      notifications.show({title:'Could not save project',message:Array.isArray(m)?m.join(', '):m||'Check the selected class, subject and period.',color:'red'});
+    }finally{setSaving(false);}
+  };
+  const publish=async(row:ProjectRow)=>{
+    setPublishing(row._id);
+    try{await api.patch('/project-activities/'+row._id+'/publish');notifications.show({title:'Project published',message:'Students and linked parents have been notified.',color:'green'});await load();}
+    catch{notifications.show({title:'Could not publish project',message:'Only a draft you are authorized to manage can be published.',color:'red'});}
+    finally{setPublishing(null);}
+  };
+  const classOptions=classes.map(item=>({value:item._id,label:item.className+' · '+item.section+' · '+item.academicYear}));
+  return <div className="page">
+    <div className="page-heading">
+      <div><Text c="dimmed" size="sm">Teaching & learning</Text><Title order={2}>{isLearner?'My project activities':'Project activities'}</Title></div>
+      <Button leftSection={<IconRefresh size={16}/>} variant="light" onClick={()=>void load()}>Refresh</Button>
+    </div>
+    {!isLearner&&<Card withBorder radius="lg" mb="lg">
+      <Group justify="space-between" mb="md"><div><Title order={3}>Create project activity</Title><Text size="sm" c="dimmed">Projects are linked to the class timetable period and shared with enrolled students and their parents when published.</Text></div><IconBook size={24}/></Group>
+      <Stack gap="md">
+        <TextInput label="Project title" placeholder="e.g. Local environment observation project" value={title} onChange={e=>setTitle(e.currentTarget.value)}/>
+        <Textarea label="Project instructions" description="Explain the learning goal, expected work and submission requirements." minRows={4} value={instructions} onChange={e=>setInstructions(e.currentTarget.value)}/>
+        <SimpleGrid cols={{base:1,md:3}}>
+          <Select label="Class & section" searchable data={classOptions} value={classId} onChange={setClassId} placeholder="Choose class"/>
+          <Select label="Subject" searchable data={subjects.map(s=>({value:s._id,label:s.name+' ('+s.code+')'}))} value={subjectId} onChange={setSubjectId} disabled={!classId} placeholder="Choose subject"/>
+          <Select label="Academic year" data={years.map(y=>({value:y._id,label:y.name}))} value={yearId} onChange={setYearId} disabled/>
+        </SimpleGrid>
+        <SimpleGrid cols={{base:1,md:3}}>
+          <Select label="Teaching session" value={sessionType} onChange={v=>v&&setSessionType(v)} data={[{value:'morning_coaching',label:'Morning coaching'},{value:'regular',label:'Regular school'},{value:'evening_coaching',label:'Evening coaching'}]}/>
+          <Select label="Period" value={periodId} onChange={setPeriodId} data={periods.map(p=>({value:p._id,label:'Period '+p.periodNumber+' · '+p.startTime+'–'+p.endTime}))} disabled={!periods.length} placeholder="Choose period"/>
+          <TextInput type="date" label="Project due date" min={today()} value={dueAt} onChange={e=>setDueAt(e.currentTarget.value)}/>
+        </SimpleGrid>
+        <SimpleGrid cols={{base:1,md:2}}>
+          <TextInput label="Resource label (optional)" value={resourceLabel} onChange={e=>setResourceLabel(e.currentTarget.value)} placeholder="Reference material"/>
+          <TextInput label="Resource URL (optional)" value={resourceUrl} onChange={e=>setResourceUrl(e.currentTarget.value)} placeholder="https://..."/>
+        </SimpleGrid>
+        <Text size="xs" c="dimmed">The project is assigned to all active students enrolled in this class. Only the teacher scheduled for the selected period can create it.</Text>
+        <Group justify="flex-end"><Button variant="default" loading={saving} onClick={()=>void save(false)}>Save draft</Button><Button leftSection={<IconPlus size={16}/>} loading={saving} onClick={()=>void save(true)}>Create & publish</Button></Group>
+      </Stack>
+    </Card>}
+    <Card withBorder radius="lg">
+      <Group justify="space-between" mb="md"><Title order={3}>{isLearner?'Assigned projects':'Recent projects'}</Title><Badge variant="light">{rows.length} projects</Badge></Group>
+      {rows.length?<Stack gap="sm">{rows.map(row=>{
+        const cls=typeof row.classId==='string'?row.classId:row.classId.className+' · '+row.classId.section;
+        const subject=typeof row.subjectId==='string'?row.subjectId:row.subjectId.name;
+        const period=row.periodId&&typeof row.periodId!=='string'?row.periodId:null;
+        return <Card key={row._id} withBorder radius="md" padding="md">
+          <Group justify="space-between" align="flex-start"><div><Text fw={700}>{row.title}</Text><Text size="xs" c="dimmed">{cls} · {subject}{period?' · Period '+period.periodNumber+' ('+period.startTime+'–'+period.endTime+')':''}</Text></div><Badge color={row.status==='published'?'green':row.status==='draft'?'yellow':'gray'}>{row.status}</Badge></Group>
+          <Text size="sm" mt="sm" style={{whiteSpace:'pre-wrap'}}>{row.instructions}</Text>
+          <Text size="xs" c="dimmed" mt="sm">Due: {new Date(row.dueAt).toLocaleDateString()}</Text>
+          {!!row.resources?.length&&<Stack gap={4} mt="xs">{row.resources.map((resource,i)=><Text key={i} component="a" href={resource.url} target="_blank" rel="noreferrer" size="sm">{resource.label}</Text>)}</Stack>}
+          {!isLearner&&row.status==='draft'&&<Group justify="flex-end" mt="sm"><Button size="xs" loading={publishing===row._id} onClick={()=>void publish(row)}>Publish project</Button></Group>}
+        </Card>;
+      })}</Stack>:<Text c="dimmed" ta="center" py="lg">{loading?'Loading projects…':'No project activities yet.'}</Text>}
+    </Card>
+  </div>;
+}
