@@ -21,6 +21,7 @@ import { EventsPage } from './pages/EventsPage';
 import { ForgotPasswordPage } from './pages/ForgotPasswordPage';
 import { LoginPage } from './pages/LoginPage';
 import { PortalHomePage } from './pages/PortalHomePage';
+import { StudentLearningProfilePage } from './pages/StudentLearningProfilePage';
 import { ProtectedRoute } from './pages/ProtectedRoute';
 import { QuizDashboardPage } from './pages/QuizDashboardPage';
 import { RegisterSchoolPage } from './pages/RegisterSchoolPage';
@@ -165,6 +166,8 @@ function AppRoutes() {
           </Route>
           <Route element={<ProtectedRoute roles={['student', 'parent']} />}>
             <Route path="/portal" element={<PortalHomePage />} />
+            <Route path="/learning-profile" element={<StudentLearningProfilePage />} />
+            <Route path="/learning-profile/:studentId" element={<StudentLearningProfilePage />} />
           </Route>
         </Route>
       </Route>
