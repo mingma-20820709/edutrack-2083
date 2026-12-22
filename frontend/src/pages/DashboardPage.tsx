@@ -36,6 +36,9 @@ interface DailyPeriod {
   subjectId: { name: string } | string;
   teacherId: { firstName?: string; lastName?: string; userId?: { displayName?: string } } | string;
   assignments: DailyActivity[];
+  isCurrentPeriod?: boolean;
+  isUpcomingPeriod?: boolean;
+  periodState?: 'current' | 'upcoming' | 'completed';
 }
 interface DailyClass {
   class: { _id: string; className: string; section: string };
@@ -44,6 +47,7 @@ interface DailyClass {
   periods: DailyPeriod[];
   classwork: DailyActivity[];
   homework: DailyActivity[];
+  students?: Array<{ _id: string; admissionNumber: string; name: string; rollNumber?: number | null }>;
 }
 interface DailyOverview {
   date: string; dayOfWeek: string; classes: DailyClass[];
@@ -141,10 +145,14 @@ export function DashboardPage() {
   useEffect(() => {
     if (!user || !['admin', 'academic_coordinator', 'academic_head', 'principal', 'exam_coordinator', 'manager', 'teacher', 'eca_coordinator', 'quiz_club_coach', 'dance_coach', 'sports_coach'].includes(user.role)) return;
     let cancelled = false;
-    api.get<DailyOverview>('/dashboard/daily')
-      .then(({ data: result }) => { if (!cancelled) setDaily(result); })
-      .catch(() => { if (!cancelled) setDaily(null); });
-    return () => { cancelled = true; };
+    const refreshDaily = () => {
+      api.get<DailyOverview>('/dashboard/daily')
+        .then(({ data: result }) => { if (!cancelled) setDaily(result); })
+        .catch(() => { if (!cancelled) setDaily(null); });
+    };
+    refreshDaily();
+    const interval = window.setInterval(refreshDaily, 60_000);
+    return () => { cancelled = true; window.clearInterval(interval); };
   }, [user?._id, user?.role]);
 
   const periodLabel = period ? `${period.from} to ${period.to}` : 'Last 30 days';
@@ -203,6 +211,8 @@ export function DashboardPage() {
                     <div>
                       <Text size="sm" fw={600}>{typeof entry.periodId === 'string' ? 'Period' : 'P' + entry.periodId.periodNumber + ' · ' + entry.periodId.startTime}</Text>
                       <Text size="xs" c="dimmed">{typeof entry.subjectId === 'string' ? 'Subject' : entry.subjectId.name}</Text>
+                      {entry.isCurrentPeriod && <Badge color="green" mt={4}>CURRENT PERIOD</Badge>}
+                      {entry.isUpcomingPeriod && <Badge variant="light" color="blue" mt={4}>UP NEXT</Badge>}
                     </div>
                     <Group gap={6}>
                       {entry.assignments.map((activity) => (
@@ -218,6 +228,20 @@ export function DashboardPage() {
                   </Group>
                 ))}
                 {!classItem.periods.length && <Text size="xs" c="dimmed">No periods in your view today.</Text>}
+                {classItem.isClassTeacher && (
+                  <Card withBorder radius="md" mt="sm" p="sm">
+                    <Group justify="space-between" mb="xs">
+                      <Text size="sm" fw={700}>Your class roster</Text>
+                      <Badge variant="light">{classItem.students?.length ?? 0} students</Badge>
+                    </Group>
+                    <Group gap="xs">
+                      {(classItem.students ?? []).map((student) => (
+                        <Badge key={student._id} variant="outline">{student.rollNumber ? `#${student.rollNumber} ` : ''}{student.name}</Badge>
+                      ))}
+                    </Group>
+                    {!classItem.students?.length && <Text size="xs" c="dimmed">No active student enrollments found.</Text>}
+                  </Card>
+                )}
               </Card>
             ))}
             {!daily.classes.length && <Text size="sm" c="dimmed">No periods or class-teacher classes found for today.</Text>}
