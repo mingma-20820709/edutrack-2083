@@ -82,6 +82,9 @@ type LiveState = {
   audienceAnswer?: string;
   audienceIsCorrect?: boolean;
   audiencePointsAwarded?: number;
+  audiencePoints?: number;
+  audienceAnswerSeconds?: number;
+  allowAudienceFallback?: boolean;
   passCycleCount?: number;
   passCycleTotal?: number;
   buzzedAttemptId?: string | null;
@@ -514,7 +517,7 @@ export function LiveQuizPage() {
                     <Badge color="blue">To Audience · Full pass cycle completed</Badge>
                     <Text fw={600}>No contestant answered correctly. The audience now has the opportunity to answer.</Text>
                     <TextInput label="Audience answer" value={audienceAnswer} onChange={(event) => setAudienceAnswer(event.currentTarget.value)} placeholder="Enter the audience's response" />
-                    <Checkbox checked={audienceIsCorrect} onChange={(event) => setAudienceIsCorrect(event.currentTarget.checked)} label={`Mark correct · ${state.audiencePointsAwarded ?? 0} audience points configured`} />
+                    <Checkbox checked={audienceIsCorrect} onChange={(event) => setAudienceIsCorrect(event.currentTarget.checked)} label={`Mark correct · ${state.audiencePoints ?? 0} audience points`} />
                     <Group justify="flex-end">
                       <Button loading={audienceSubmitting} disabled={!audienceAnswer.trim()} onClick={() => void submitAudienceAnswer()}>Record audience answer</Button>
                     </Group>
