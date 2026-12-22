@@ -92,6 +92,7 @@ interface ParentChildDashboard {
   };
   summary: ProgressSummary | null;
   upcomingWork: WorkItem[];
+  dailyActivities?: WorkItem[];
   activeWeaknesses: WeaknessItem[];
 }
 
@@ -263,19 +264,6 @@ export function PortalHomePage() {
                   {child.permissions.canViewAttendance && <Badge color="blue" variant="light">Attendance enabled</Badge>}
                 </Group>
               </Group>
-              {child.summary ? (
-                <>
-                  <SimpleGrid cols={{ base: 2, sm: 4 }}>
-                    <Metric label="Assigned work" value={child.summary.overall.assigned} />
-                    <Metric label="Evaluated" value={child.summary.overall.evaluated} />
-                    <Metric label="Awaiting evaluation" value={child.summary.overall.awaitingEvaluation} />
-                    <Metric label="Missing work" value={child.summary.overall.missing} />
-                  </SimpleGrid>
-                  <Group justify="space-between" mt="md" mb={6}>
-                    <Text size="sm" fw={600}>Evaluated work performance</Text>
-                    <Text size="sm" fw={700}>{child.summary.overall.averagePercentage === null ? '—' : `${child.summary.overall.averagePercentage.toFixed(1)}%`}</Text>
-                  </Group>
-                  <Progress value={child.summary.overall.averagePercentage ?? 0} size="md" radius="xl" />
                   <Card withBorder radius="md" mt="md">
                     <Group justify="space-between" mb="sm">
                       <Text fw={700} size="sm">Today's classwork & homework by period</Text>
@@ -304,6 +292,19 @@ export function PortalHomePage() {
                       </Stack>
                     ) : <Text size="sm" c="dimmed">No classwork or homework has been published for today.</Text>}
                   </Card>
+              {child.summary ? (
+                <>
+                  <SimpleGrid cols={{ base: 2, sm: 4 }}>
+                    <Metric label="Assigned work" value={child.summary.overall.assigned} />
+                    <Metric label="Evaluated" value={child.summary.overall.evaluated} />
+                    <Metric label="Awaiting evaluation" value={child.summary.overall.awaitingEvaluation} />
+                    <Metric label="Missing work" value={child.summary.overall.missing} />
+                  </SimpleGrid>
+                  <Group justify="space-between" mt="md" mb={6}>
+                    <Text size="sm" fw={600}>Evaluated work performance</Text>
+                    <Text size="sm" fw={700}>{child.summary.overall.averagePercentage === null ? '—' : `${child.summary.overall.averagePercentage.toFixed(1)}%`}</Text>
+                  </Group>
+                  <Progress value={child.summary.overall.averagePercentage ?? 0} size="md" radius="xl" />
                   <SimpleGrid cols={{ base: 1, md: 2 }} mt="md">
                     <div><Text fw={600} size="sm" mb="xs">Upcoming work</Text><WorkList items={child.upcomingWork} /></div>
                     <div>
