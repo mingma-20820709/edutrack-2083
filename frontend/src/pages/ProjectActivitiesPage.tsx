@@ -9,12 +9,14 @@ import type { PaginatedResponse, SchoolClass } from '../types';
 interface YearOption { _id: string; name: string; isCurrent?: boolean }
 interface SubjectOption { _id: string; name: string; code: string }
 interface PeriodOption { _id: string; periodNumber: number; startTime: string; endTime: string; sessionType: string }
-interface ProjectSubmissionRow { _id:string; description:string; resourceUrl?:string; submittedAt:string; status:'submitted'|'reviewed'|'returned'; isLate:boolean; teacherFeedback?:string; score?:number; studentId:{firstName:string;middleName?:string;lastName:string;admissionNumber:string;rollNumber?:number}|string }\ninterface ProjectRow {
+interface ProjectSubmissionRow { _id:string; description:string; resourceUrl?:string; submittedAt:string; status:'submitted'|'reviewed'|'returned'; isLate:boolean; teacherFeedback?:string; score?:number; studentId:{firstName:string;middleName?:string;lastName:string;admissionNumber:string;rollNumber?:number}|string }
+interface ProjectRow {
   _id: string; title: string; instructions: string; status: 'draft'|'published'|'closed'|'archived';
   classId: { className: string; section: string } | string;
   subjectId: { name: string; code?: string } | string;
   periodId?: { periodNumber: number; startTime: string; endTime: string } | string;
-  dueAt: string; assignedAt: string; resources: Array<{label:string;url:string}>;\n  submission?: { description:string; resourceUrl?:string; submittedAt:string; status:'submitted'|'reviewed'|'returned'; isLate:boolean; teacherFeedback?:string; score?:number } | null;
+  dueAt: string; assignedAt: string; resources: Array<{label:string;url:string}>;
+  submission?: { description:string; resourceUrl?:string; submittedAt:string; status:'submitted'|'reviewed'|'returned'; isLate:boolean; teacherFeedback?:string; score?:number } | null;
 }
 const today = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kathmandu' }).format(new Date());
 const weekday = (date: string) => new Date(date + 'T00:00:00.000Z').toLocaleDateString('en-US',{weekday:'long',timeZone:'UTC'}).toLowerCase();
@@ -39,7 +41,14 @@ export function ProjectActivitiesPage() {
   const [resourceUrl,setResourceUrl]=useState('');
   const [saving,setSaving]=useState(false);
   const [loading,setLoading]=useState(true);
-  const [publishing,setPublishing]=useState<string|null>(null);\n  const [submitting,setSubmitting]=useState<string|null>(null);\n  const [submissionText,setSubmissionText]=useState<Record<string,string>>({});\n  const [submissionLinks,setSubmissionLinks]=useState<Record<string,string>>({});\n  const [selectedProject,setSelectedProject]=useState<string|null>(null);\n  const [projectSubmissions,setProjectSubmissions]=useState<ProjectSubmissionRow[]>([]);\n  const [reviewFeedback,setReviewFeedback]=useState<Record<string,string>>({});\n  const [reviewScores,setReviewScores]=useState<Record<string,number|null>>({});
+  const [publishing,setPublishing]=useState<string|null>(null);
+  const [submitting,setSubmitting]=useState<string|null>(null);
+  const [submissionText,setSubmissionText]=useState<Record<string,string>>({});
+  const [submissionLinks,setSubmissionLinks]=useState<Record<string,string>>({});
+  const [selectedProject,setSelectedProject]=useState<string|null>(null);
+  const [projectSubmissions,setProjectSubmissions]=useState<ProjectSubmissionRow[]>([]);
+  const [reviewFeedback,setReviewFeedback]=useState<Record<string,string>>({});
+  const [reviewScores,setReviewScores]=useState<Record<string,number|null>>({});
 
   const load=useCallback(async()=>{
     setLoading(true);
