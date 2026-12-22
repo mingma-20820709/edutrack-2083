@@ -96,6 +96,8 @@ function AppRoutes() {
           </Route>
           <Route element={<ProtectedRoute roles={['admin', 'academic_coordinator', 'academic_head', 'principal', 'exam_coordinator', 'teacher']} />}>
             <Route path="/assignments" element={<AssignmentsPage />} />
+            <Route path="/classwork-activities" element={<Navigate to="/assignments?kind=classwork" replace />} />
+            <Route path="/homework-activities" element={<Navigate to="/assignments?kind=homework" replace />} />
             <Route path="/assessment-questions" element={<AssessmentQuestionBankPage />} />
             <Route path="/daily-learning-records" element={<DailyLearningRecordPage />} />
             <Route path="/class-daily-performance" element={<ClassDailyPerformancePage />} />
