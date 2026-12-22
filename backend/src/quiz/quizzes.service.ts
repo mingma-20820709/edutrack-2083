@@ -154,6 +154,11 @@ export class QuizzesService {
     if (!['competition_event', 'class_house'].includes(programme.programmeType)) {
       throw new BadRequestException('Separate rounds can only be added to competition or house quiz programmes');
     }
+    const configuredRoundCount = Math.max(1, Number(programme.noOfRounds ?? 1));
+    const existingRoundCount = await this.quizRoundModel.countDocuments({ programmeQuizId: programme._id });
+    if (existingRoundCount >= configuredRoundCount) {
+      throw new BadRequestException(`This quiz programme is configured for ${configuredRoundCount} round(s). Increase the round count in programme settings before adding another round.`);
+    }
     if (dto.questionCategoryMode === 'category_based' && !dto.questionCategories?.length) {
       throw new BadRequestException('Choose at least one category for a category-based round');
     }
