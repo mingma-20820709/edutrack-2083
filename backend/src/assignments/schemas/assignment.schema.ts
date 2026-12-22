@@ -64,6 +64,38 @@ export class AssignmentQuestionSnapshot {
 export const AssignmentQuestionSnapshotSchema =
   SchemaFactory.createForClass(AssignmentQuestionSnapshot);
 
+
+@Schema({ _id: false })
+export class ClassworkStudentRecord {
+  @Prop({ type: Types.ObjectId, ref: 'Student', required: true })
+  studentId: Types.ObjectId;
+
+  @Prop({ type: String, enum: ['completed', 'partial', 'not_completed'], default: 'not_completed' })
+  completion: string;
+
+  @Prop({ type: String, enum: ['on_time', 'late', 'not_applicable'], default: 'on_time' })
+  timeliness: string;
+
+  @Prop({ type: String, enum: ['did_work', 'did_not_work', 'assisted'], default: 'did_work' })
+  participation: string;
+
+  @Prop({ type: String, enum: ['good', 'satisfactory', 'needs_improvement', 'not_assessed'], default: 'not_assessed' })
+  handwriting: string;
+
+  @Prop({ type: String, enum: ['has_book', 'no_book', 'not_required'], default: 'not_required' })
+  bookStatus: string;
+
+  @Prop({ trim: true, maxlength: 1000 })
+  remarks?: string;
+
+  @Prop({ type: Types.ObjectId, ref: 'User', required: true })
+  updatedBy: Types.ObjectId;
+
+  @Prop({ type: Date, required: true, default: Date.now })
+  updatedAt: Date;
+}
+export const ClassworkStudentRecordSchema = SchemaFactory.createForClass(ClassworkStudentRecord);
+
 @Schema({ timestamps: true, collection: 'assignments' })
 export class Assignment {
   @Prop({ type: String, enum: AssignmentKind, required: true, index: true })
@@ -99,8 +131,11 @@ export class Assignment {
   @Prop({ type: [Types.ObjectId], ref: 'Student', required: true, default: [] })
   studentIds: Types.ObjectId[];
 
-  @Prop({ type: [AssignmentQuestionSnapshotSchema], required: true })
+  @Prop({ type: [AssignmentQuestionSnapshotSchema], required: true, default: [] })
   questions: AssignmentQuestionSnapshot[];
+
+  @Prop({ type: [ClassworkStudentRecordSchema], default: [] })
+  studentRecords: ClassworkStudentRecord[];
 
   @Prop({ type: String, enum: AssignmentStatus, default: AssignmentStatus.DRAFT, index: true })
   status: AssignmentStatus;
