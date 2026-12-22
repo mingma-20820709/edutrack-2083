@@ -598,8 +598,16 @@ export class EventsService {
     if (candidates.some((participant) => !participant.selectionScoreRecorded)) {
       throw new BadRequestException('Record a selection-round score for every group candidate before automatic assignment');
     }
-    const activeGroupCount = event.groupCount;
-    const capacity = activeGroupCount * event.membersPerGroup;
+    const activeGroupCount = Number(event.groupCount ?? 0);
+    const membersPerGroup = Number(event.membersPerGroup ?? 0);
+    if (!Number.isInteger(activeGroupCount) || activeGroupCount < 1
+      || !Number.isInteger(membersPerGroup) || membersPerGroup < 1) {
+      throw new BadRequestException('Configure a positive group count and maximum members per group before automatic assignment');
+    }
+    if (event.groupIds?.length && event.groupIds.length !== activeGroupCount) {
+      throw new BadRequestException('The configured group count must match the number of linked competition groups');
+    }
+    const capacity = activeGroupCount * membersPerGroup;
     const passMark = event.selectionPassMarks ?? 0;
     const passingCandidates = candidates.filter((participant) => (participant.selectionScore ?? 0) >= passMark);
     if (!passingCandidates.length) {
@@ -660,6 +668,7 @@ export class EventsService {
     }
     const selectedSet = new Set(selected);
     event.participants.forEach((participant) => {
+      if (participant.status === 'withdrawn') return;
       participant.status = selectedSet.has(participant) ? 'selected' : 'registered';
       participant.groupNumber = undefined;
       participant.isCaptain = false;
@@ -744,7 +753,10 @@ export class EventsService {
         .sort((a, b) => (b.selectionScore ?? 0) - (a.selectionScore ?? 0));
       const passMark = event.selectionPassMarks ?? 0;
       const passingCandidates = candidates.filter((participant) => (participant.selectionScore ?? 0) >= passMark);
-      const memberLimit = event.membersPerHouse || event.membersPerGroup;
+      const memberLimit = Number(event.membersPerHouse || event.membersPerGroup || 0);
+      if (!Number.isInteger(memberLimit) || memberLimit < 1) {
+        throw new BadRequestException('Configure a positive maximum number of members per house before final selection');
+      }
       if (
         passingCandidates.length > memberLimit &&
         (passingCandidates[memberLimit - 1]?.selectionScore ?? 0) === (passingCandidates[memberLimit]?.selectionScore ?? 0)
