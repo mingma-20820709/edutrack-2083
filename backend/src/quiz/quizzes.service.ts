@@ -2444,6 +2444,8 @@ export class QuizzesService {
           mediaUrl: q.mediaUrl,
           mediaType: q.mediaType,
           subject: q.subject,
+          category: q.category,
+          topic: q.topic,
           difficulty: q.difficulty,
         });
       });
@@ -2504,6 +2506,8 @@ export class QuizzesService {
           mediaUrl: q.mediaUrl,
           mediaType: q.mediaType,
           subject: q.subject,
+          category: q.category,
+          topic: q.topic,
           difficulty: q.difficulty,
         });
       });
@@ -2576,6 +2580,8 @@ export class QuizzesService {
           mediaUrl: question.mediaUrl,
           mediaType: question.mediaType,
           subject: question.subject,
+          category: question.category,
+          topic: question.topic,
           difficulty: question.difficulty,
         };
       });
@@ -2633,6 +2639,8 @@ export class QuizzesService {
       mediaUrl: question.mediaUrl,
       mediaType: question.mediaType,
       subject: question.subject,
+      category: question.category,
+      topic: question.topic,
       difficulty: question.difficulty,
     }));
   }
