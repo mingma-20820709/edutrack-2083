@@ -100,6 +100,7 @@ export class WeaknessesService {
     }
     const plan = (weakness.supportPlan ?? this.newSupportPlan()) as NonNullable<StudentWeakness['supportPlan']>;
     if (plan.status === 'closed') throw new BadRequestException('A closed support plan cannot be changed');
+    if (plan.baseline) throw new BadRequestException('The baseline is already recorded. Add a reassessment to track progress.');
     plan.baseline = {
       score: input.score,
       maxScore: input.maxScore,
