@@ -63,7 +63,7 @@ function periodLabel(value: PeriodRef | string) {
 export function DailyTeachingOverviewPage() {
   const navigate = useNavigate();
   const { user } = useAuth();
-  const [date, setDate] = useState(new Date().toISOString().slice(0, 10));
+  const [date, setDate] = useState(new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kathmandu' }).format(new Date()));
   const [data, setData] = useState<DailyOverview | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -81,7 +81,11 @@ export function DailyTeachingOverviewPage() {
     } finally { setLoading(false); }
   }, [date]);
 
-  useEffect(() => { void load(); }, [load]);
+  useEffect(() => {
+    void load();
+    const interval = window.setInterval(() => { void load(); }, 60_000);
+    return () => window.clearInterval(interval);
+  }, [load]);
 
   return (
     <div className="page">
@@ -134,7 +138,7 @@ export function DailyTeachingOverviewPage() {
                               const subjectId = typeof entry.subjectId === 'string' ? entry.subjectId : entry.subjectId._id || '';
                               const sessionType = typeof entry.periodId === 'string' ? 'regular' : entry.periodId.sessionType || 'regular';
                               const canCreate = isAcademicStaff || (user?.role === 'teacher' && isAssignedTeacher);
-                              return canCreate && periodId && subjectId && date === new Date().toISOString().slice(0, 10)
+                              return canCreate && periodId && subjectId && date === new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kathmandu' }).format(new Date())
                                 ? <Button size="xs" variant="light" onClick={() => navigate(`/assignments?classId=${item.class._id}&subjectId=${subjectId}&periodId=${periodId}&sessionType=${sessionType}&date=${date}&kind=classwork`)}>Give work for this period</Button>
                                 : null;
                             })()}
