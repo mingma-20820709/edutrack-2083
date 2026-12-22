@@ -200,6 +200,59 @@ export class QuizzesService {
     });
   }
 
+  async autoSelectRoundQuestions(
+    programmeQuizId: string,
+    roundId: string,
+    userId: string,
+    role: UserRole,
+  ) {
+    const programme = await this.findDoc(programmeQuizId);
+    this.assertCanManageQuiz(programme, userId, role);
+    const round = await this.quizRoundModel.findOne({
+      _id: this.objectId(roundId, 'quiz round'),
+      programmeQuizId: programme._id,
+    });
+    if (!round) throw new NotFoundException('Quiz round not found');
+    if (round.status === 'live' || round.status === 'completed' || round.status === 'cancelled') {
+      throw new BadRequestException('Questions cannot be reselected after a round has started');
+    }
+    const sourceQuiz = round.questionQuizId
+      ? await this.quizModel.findById(round.questionQuizId)
+      : programme;
+    if (!sourceQuiz) throw new NotFoundException('The selected round question bank was not found');
+    const pool = sourceQuiz.questions ?? [];
+    const eligible = pool.filter((question) => {
+      if (round.questionCategoryMode === 'category_based'
+        && round.questionCategories?.length
+        && !round.questionCategories.includes(String((question as any).category ?? ''))) return false;
+      if (round.questionTopics?.length
+        && !round.questionTopics.includes(String((question as any).topic ?? ''))) return false;
+      return true;
+    });
+    const mainCount = Math.max(1, Number(round.questionCount || 1));
+    const reserveCount = Math.max(0, Math.min(20, Number(programme.extraQuestionsPerRound ?? 2)));
+    const requiredCount = mainCount + reserveCount;
+    if (eligible.length < requiredCount) {
+      throw new BadRequestException(`Only ${eligible.length} eligible questions are available for this round; ${requiredCount} are required (${mainCount} main + ${reserveCount} reserves). Add questions or adjust the round filters.`);
+    }
+    const shuffled = [...eligible];
+    for (let index = shuffled.length - 1; index > 0; index -= 1) {
+      const swapIndex = Math.floor(Math.random() * (index + 1));
+      [shuffled[index], shuffled[swapIndex]] = [shuffled[swapIndex], shuffled[index]];
+    }
+    round.questionIds = shuffled.slice(0, mainCount).map((question) => new Types.ObjectId(String(question.questionId)));
+    round.reserveQuestionIds = shuffled.slice(mainCount, requiredCount)
+      .map((question) => new Types.ObjectId(String(question.questionId)));
+    await round.save();
+    return {
+      roundId: String(round._id),
+      mainQuestionCount: round.questionIds.length,
+      reserveQuestionCount: round.reserveQuestionIds.length,
+      questionIds: round.questionIds,
+      reserveQuestionIds: round.reserveQuestionIds,
+    };
+  }
+
   async updateRound(
     programmeQuizId: string,
     roundId: string,
