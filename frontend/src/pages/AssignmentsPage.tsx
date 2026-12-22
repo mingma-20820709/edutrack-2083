@@ -147,8 +147,8 @@ export function AssignmentsPage() {
   }, [classId, subjectId]);
 
   const createAssignment = async (publishNow: boolean) => {
-    if (!title.trim() || !classId || !subjectId || !academicYearId || !periodId || questionIds.length === 0) {
-      notifications.show({ title: 'Complete the assignment details', message: 'Choose a title, class, subject, timetable period and at least one published question.', color: 'red' });
+    if (!title.trim() || !classId || !subjectId || !academicYearId || !periodId || (kind === 'homework' && questionIds.length === 0)) {
+      notifications.show({ title: 'Complete the assignment details', message: 'Choose a title, class, subject and timetable period. Homework also requires a published question.', color: 'red' });
       return;
     }
     if (kind === 'homework' && !dueAt) {
@@ -252,7 +252,7 @@ export function AssignmentsPage() {
             : <TextInput type="date" label="Homework due date" value={dueAt} onChange={(event) => setDueAt(event.currentTarget.value)} min={new Date().toISOString().slice(0, 10)} />}
           <Text size="xs" c="dimmed">The selected period must match the published timetable for this class and weekday. Homework is linked to the period on which it is assigned.</Text>
           <MultiSelect
-            label="Published questions"
+            label={kind === 'classwork' ? 'Questions (optional for classwork)' : 'Published questions'}
             placeholder={loadingQuestions ? 'Loading questions…' : 'Choose one or more questions'}
             data={questionOptions} value={questionIds} onChange={setQuestionIds}
             searchable clearable disabled={!subjectId || loadingQuestions}
