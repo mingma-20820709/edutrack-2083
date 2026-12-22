@@ -66,7 +66,9 @@ function SupportPlanPanel({ weakness, isStaff, onSaved }: { weakness: Report['we
   const submit = async (method: 'patch' | 'post', path: string, payload: Record<string, unknown>) => {
     setSaving(true);
     try {
-      const { data } = await api[method]('/weaknesses/'+weakness._id+path,payload);
+      const { data } = method === 'patch'
+        ? await api.patch('/weaknesses/'+weakness._id+path,payload)
+        : await api.post('/weaknesses/'+weakness._id+path,payload);
       onSaved(data.supportPlan);
       notifications.show({ title: 'Support plan saved', message: 'The learning-support record has been updated.', color: 'green' });
       return true;
