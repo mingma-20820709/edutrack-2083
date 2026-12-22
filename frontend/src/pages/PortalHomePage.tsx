@@ -283,10 +283,14 @@ export function PortalHomePage() {
                     </Group>
                     {child.dailyActivities?.length ? (
                       <Stack gap="sm">
-                        {child.dailyActivities.map((activity) => {
-                          const period = typeof activity.periodId === 'object' ? activity.periodId : null;
-                          const subject = typeof activity.subjectId === 'object' ? activity.subjectId.name : 'Subject';
-                          const teacher = typeof activity.createdBy === 'object' ? activity.createdBy.displayName || activity.createdBy.username : '';
+                        {[...(child.dailyActivities ?? [])].sort((a, b) => {
+                          const left = a.periodId && typeof a.periodId === 'object' ? a.periodId.periodNumber : 999;
+                          const right = b.periodId && typeof b.periodId === 'object' ? b.periodId.periodNumber : 999;
+                          return left - right || new Date(a.assignedAt || '').getTime() - new Date(b.assignedAt || '').getTime();
+                        }).map((activity) => {
+                          const period = activity.periodId && typeof activity.periodId === 'object' ? activity.periodId : null;
+                          const subject = activity.subjectId && typeof activity.subjectId === 'object' ? activity.subjectId.name : 'Subject';
+                          const teacher = activity.createdBy && typeof activity.createdBy === 'object' ? activity.createdBy.displayName || activity.createdBy.username : '';
                           return (
                             <Group key={activity.assignmentId || activity._id || activity.title} justify="space-between" align="flex-start">
                               <div>
