@@ -8,6 +8,8 @@ import { ACADEMIC_STAFF_ROLES, TEACHING_STAFF_ROLES, UserRole } from '../users/s
 import { ProjectActivitiesService } from './project-activities.service.js';
 import { CreateProjectActivityDto } from './dto/create-project-activity.dto.js';
 import { QueryProjectActivitiesDto } from './dto/query-project-activities.dto.js';
+import { SubmitProjectDto } from './dto/submit-project.dto.js';
+import { ReviewProjectDto } from './dto/review-project.dto.js';
 
 interface Actor { userId: string; role: UserRole }
 @ApiTags('Project Activities')
@@ -27,6 +29,18 @@ export class ProjectActivitiesController {
   @Patch(':id/publish')
   @Roles(...ACADEMIC_STAFF_ROLES, ...TEACHING_STAFF_ROLES)
   publish(@Param('id') id: string, @CurrentUser() actor: Actor) { return this.service.publish(id, actor); }
+  @Post(':id/submit')
+  @Roles(UserRole.STUDENT)
+  @ApiOperation({ summary: 'Submit or update the signed-in student project work' })
+  submit(@Param('id') id: string, @Body() dto: SubmitProjectDto, @CurrentUser() actor: Actor) { return this.service.submit(id, dto, actor); }
+  @Get(':id/submissions')
+  @Roles(...ACADEMIC_STAFF_ROLES, ...TEACHING_STAFF_ROLES)
+  @ApiOperation({ summary: 'View student submissions for a project' })
+  submissions(@Param('id') id: string, @CurrentUser() actor: Actor) { return this.service.findSubmissions(id, actor); }
+  @Patch(':id/submissions/:submissionId/review')
+  @Roles(...ACADEMIC_STAFF_ROLES, ...TEACHING_STAFF_ROLES)
+  @ApiOperation({ summary: 'Review or return a student project submission' })
+  review(@Param('id') id: string, @Param('submissionId') submissionId: string, @Body() dto: ReviewProjectDto, @CurrentUser() actor: Actor) { return this.service.reviewSubmission(id, submissionId, dto, actor); }
   @Get('mine')
   @Roles(UserRole.STUDENT, UserRole.PARENT)
   @ApiOperation({ summary: 'List published projects assigned to the signed-in student or linked children' })
