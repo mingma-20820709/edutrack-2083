@@ -211,6 +211,16 @@ export function QuizzesPage() {
     initialEventId ? 'competition_event' : user?.role === 'teacher' ? 'subject_classroom' : 'class_house',
   );
   const [participationMode, setParticipationMode] = useState<QuizParticipationMode>('individual');
+  const [noOfRounds, setNoOfRounds] = useState(1);
+  const [participantCount, setParticipantCount] = useState(30);
+  const [groupCount, setGroupCount] = useState(4);
+  const [membersPerGroup, setMembersPerGroup] = useState(8);
+  const [category, setCategory] = useState('');
+  const [topicsText, setTopicsText] = useState('');
+  const [difficulty, setDifficulty] = useState<'easy' | 'medium' | 'hard' | 'mixed'>('mixed');
+  const [regularQuestionSeconds, setRegularQuestionSeconds] = useState(30);
+  const [passQuestionSeconds, setPassQuestionSeconds] = useState(20);
+  const extraQuestionsPerRound = 2;
   const [quizPurpose, setQuizPurpose] = useState<'subject' | 'gk_growth'>('subject');
   const [questionSource, setQuestionSource] = useState<'academic_bank' | 'shared_academic' | 'independent_gk'>('academic_bank');
   const [selectedStudentIds, setSelectedStudentIds] = useState<string[]>([]);
@@ -508,8 +518,11 @@ export function QuizzesPage() {
 
   const createQuiz = async () => {
     if (!title.trim()) return notifications.show({ title: 'Quiz title required', message: 'Enter a title for this quiz.', color: 'red' });
-    if (participationMode === 'group' && !eventId) {
-      return notifications.show({ title: 'Event required', message: 'Create the group event first so its selected students can be distributed into event groups.', color: 'yellow' });
+    if (participationMode === 'individual' && participantCount < 1) {
+      return notifications.show({ title: 'Student count required', message: 'Enter the number of individual participants.', color: 'yellow' });
+    }
+    if (participationMode !== 'individual' && (groupCount < 1 || membersPerGroup < 1)) {
+      return notifications.show({ title: 'Group setup required', message: 'Enter the number of groups/houses and members in each.', color: 'yellow' });
     }
     if (addQuestionsNow && pickMode === 'manual' && selectedQuestionIds.length === 0) {
       return notifications.show({ title: 'Select questions', message: 'Choose at least one question or turn off Add questions now.', color: 'yellow' });
@@ -536,7 +549,16 @@ export function QuizzesPage() {
         purpose: programmeType === 'subject_classroom' ? quizPurpose : 'subject',
         questionSource,
         participationMode,
-        studentIds: selectedStudentIds.length ? selectedStudentIds : undefined,
+        noOfRounds,
+        participantCount: participationMode === 'individual' ? participantCount : 0,
+        groupCount: participationMode === 'individual' ? 0 : groupCount,
+        membersPerGroup: participationMode === 'individual' ? 0 : membersPerGroup,
+        extraQuestionsPerRound,
+        category: category.trim() || undefined,
+        topics: topicsText.split(',').map((topic) => topic.trim()).filter(Boolean),
+        difficulty,
+        regularQuestionSeconds,
+        passQuestionSeconds,
         subject: (slot?.subjectName || subject).trim() || undefined,
         classId: slot?.classId || classId || undefined,
         timetableSlot: slot || undefined,
@@ -1681,489 +1703,46 @@ export function QuizzesPage() {
         )}
       </Modal>
 
-      <Modal opened={opened} onClose={() => setOpened(false)} title={<Title order={3}>Create quiz</Title>} size="xl" centered>
+      <Modal opened={opened} onClose={() => setOpened(false)} title={<Title order={3}>Create quiz programme</Title>} size="lg" centered>
         <Stack gap="md">
-          <Text fw={700}>1. Quiz details</Text>
-          <TextInput label="Quiz title" required placeholder="e.g. Class 7A Mathematics Period Quiz" value={title} onChange={(e) => setTitle(e.currentTarget.value)} />
+          <Text fw={700}>1. Programme details</Text>
+          <TextInput label="Title" required placeholder="e.g. Inter-house General Knowledge Quiz" value={title} onChange={(e) => setTitle(e.currentTarget.value)} />
           <Textarea label="Description" autosize minRows={2} value={description} onChange={(e) => setDescription(e.currentTarget.value)} />
-
-          <Divider />
-          <Text fw={700}>2. Competition and participants</Text>
           <Grid>
-            <Grid.Col span={6}>
-              <Select
-                label="Programme type"
-                required
-                disabled={user?.role === 'teacher'}
-                value={programmeType}
-                onChange={(v) => {
-                  if (!v) return;
-                  const next = v as QuizProgrammeType;
-                  setProgrammeType(next);
-                  setParticipationMode(next === 'class_house' ? 'house' : 'individual');
-                }}
-                data={Object.entries(programmeLabels)
-                  .filter(([value]) => user?.role === 'teacher' ? value === 'subject_classroom' : value !== 'subject_classroom')
-                  .map(([value, label]) => ({ value, label }))}
-              />
-            </Grid.Col>
-            <Grid.Col span={6}>
-              <Select
-                label="Participation mode"
-                required
-                disabled={Boolean(eventId)}
-                value={participationMode}
-                onChange={(v) => v && setParticipationMode(v as QuizParticipationMode)}
-                data={[
-                  { value: 'individual', label: 'Individual students' },
-                  { value: 'group', label: 'Groups (event teams)' },
-                  { value: 'house', label: 'Houses' },
-                ]}
-              />
-            </Grid.Col>
-
-            {programmeType === 'subject_classroom' && (
-              <Grid.Col span={6}>
-                <Select
-                  label="Quiz purpose"
-                  value={quizPurpose}
-                  onChange={(value) => { if (value) { setQuizPurpose(value as 'subject' | 'gk_growth'); if (value === 'gk_growth') setQuestionSource('independent_gk'); } }}
-                  data={[
-                    { value: 'subject', label: 'Subject quiz' },
-                    { value: 'gk_growth', label: 'GK Growth practice' },
-                  ]}
-                />
-              </Grid.Col>
-            )}
-            {programmeType === 'subject_classroom' && user?.role === 'teacher' && (
-              <Grid.Col span={12}>
-                <Select
-                  label="Your published timetable period"
-                  placeholder="Choose an assigned class, subject and period"
-                  clearable
-                  data={teacherSlots.map((slot, index) => ({
-                    value: String(index),
-                    label: `${slot.dayOfWeek} · Period ${slot.periodNumber} (${slot.startTime}–${slot.endTime}) · ${slot.subjectName} · ${slot.className} ${slot.section}`,
-                  }))}
-                  value={selectedSlotIdx}
-                  onChange={(value) => {
-                    setSelectedSlotIdx(value);
-                    const slot = value !== null ? teacherSlots[Number(value)] : undefined;
-                    if (slot) {
-                      setSubject(slot.subjectName);
-                      setClassId(slot.classId);
-                    }
-                  }}
-                />
-              </Grid.Col>
-            )}
-
-            <Grid.Col span={6}>
-              <TextInput
-                label="Subject"
-                placeholder="Mathematics, Science, General Knowledge..."
-                value={subject}
-                disabled={user?.role === 'teacher' && programmeType === 'subject_classroom' && selectedSlotIdx !== null}
-                onChange={(e) => setSubject(e.currentTarget.value)}
-              />
-            </Grid.Col>
-            <Grid.Col span={6}>
-              <Select
-                label="Class & section (optional)"
-                clearable
-                searchable
-                disabled={user?.role === 'teacher' && programmeType === 'subject_classroom' && selectedSlotIdx !== null}
-                data={classes.map((c) => ({ value: c._id, label: `${c.className} ${c.section} (${c.academicYear})` }))}
-                value={classId}
-                onChange={setClassId}
-              />
-            </Grid.Col>
-
-            {programmeType === 'competition_event' && (
-              <>
-                <Grid.Col span={6}>
-                  <Select
-                    label="Linked event"
-                    clearable
-                    searchable
-                    data={events.map((ev) => ({ value: ev._id, label: ev.name }))}
-                    value={eventId}
-                    onChange={(value) => {
-                      setEventId(value);
-                      setRoundIndex(0);
-                      const selectedEvent = events.find((item) => item._id === value);
-                      setRoundName(selectedEvent?.rounds?.[0]?.name || '');
-                      if (selectedEvent?.participationMode) {
-                        setParticipationMode(selectedEvent.participationMode as QuizParticipationMode);
-                      }
-                    }}
-                  />
-                </Grid.Col>
-                <Grid.Col span={6}>
-                  <Select
-                    label="Event round"
-                    placeholder="Choose a round"
-                    disabled={!eventId || !(events.find((item) => item._id === eventId)?.rounds?.length)}
-                    data={(events.find((item) => item._id === eventId)?.rounds || []).map((round, index) => ({
-                      value: String(index),
-                      label: `${round.name} · ${round.format?.replaceAll('_', ' ') || 'standard'} · ${round.questionCount ?? 10} Q · ${round.timeLimitSeconds ?? 30}s`,
-                    }))}
-                    value={eventId ? String(roundIndex) : null}
-                    onChange={(value) => {
-                      if (value === null) return;
-                      const index = Number(value);
-                      setRoundIndex(index);
-                      setRoundName(events.find((item) => item._id === eventId)?.rounds?.[index]?.name || '');
-                    }}
-                  />
-                  {eventId && events.find((item) => item._id === eventId)?.rounds?.[roundIndex] && (
-                    <Text size="xs" c="dimmed" mt={5}>
-                      Inherited settings: {events.find((item) => item._id === eventId)?.rounds?.[roundIndex]?.questionFormat?.replaceAll('_', ' ') || 'mixed'} questions · {events.find((item) => item._id === eventId)?.rounds?.[roundIndex]?.answerMode?.replaceAll('_', ' ') || 'direct'} answers · {events.find((item) => item._id === eventId)?.rounds?.[roundIndex]?.questionCategoryMode?.replaceAll('_', ' ') || 'mixed'} categories.
-                    </Text>
-                  )}
-                </Grid.Col>
-              </>
-            )}
-            <Grid.Col span={12}>
-              <TextInput
-                label="Quiz round name (optional)"
-                placeholder="Preliminary / Final"
-                value={roundName}
-                onChange={(e) => setRoundName(e.currentTarget.value)}
-              />
-            </Grid.Col>
-
-            <Grid.Col span={12}><Divider my="xs" /><Text fw={700} mb="xs">3. Participant selection</Text></Grid.Col>
-            {participationMode === 'individual' && !eventId && (
-              <Grid.Col span={12}>
-                <MultiSelect
-                  label="Select individual students (optional — you can add them later)"
-                  searchable
-                  clearable
-                  data={students
-                    .filter((student) => {
-                      if (!classId) return true;
-                      return typeof student.currentClassId === 'string'
-                        ? student.currentClassId === classId
-                        : student.currentClassId?._id === classId;
-                    })
-                    .map((student) => ({
-                      value: student._id,
-                      label: `${student.firstName} ${student.middleName ? student.middleName + ' ' : ''}${student.lastName} · ${student.admissionNumber}`,
-                    }))}
-                  value={selectedStudentIds}
-                  onChange={setSelectedStudentIds}
-                />
-              </Grid.Col>
-            )}
-            {participationMode === 'house' && !eventId && (
-              <Grid.Col span={12}>
-                <MultiSelect
-                  label="Participating houses"
-                  data={houses.map((h) => ({ value: h._id, label: h.name }))}
-                  value={houseIds}
-                  onChange={setHouseIds}
-                />
-              </Grid.Col>
-            )}
-
-
-            {isAcademicStaff && staffUsers.length > 0 && (
-              <Grid.Col span={12}>
-                <MultiSelect
-                  label="Assign quiz / event organizers (optional)"
-                  searchable
-                  data={staffUsers.map((s) => ({
-                    value: s._id,
-                    label: `${s.displayName || s.username || s._id} (${s.role.replaceAll('_', ' ')})`,
-                  }))}
-                  value={organizerIds}
-                  onChange={setOrganizerIds}
-                />
-              </Grid.Col>
-            )}
-
-            <Grid.Col span={12}><Divider my="xs" /><Text fw={700} mb="xs">4. Delivery, timing and scoring</Text></Grid.Col>
-            <Grid.Col span={3}>
-              <NumberInput label="Duration (min)" min={1} max={300} value={durationMinutes} onChange={(v) => setDurationMinutes(Number(v) || 20)} />
-            </Grid.Col>
-            <Grid.Col span={3}>
-              <NumberInput label="Sec / question" min={5} max={600} value={perQuestionSeconds} onChange={(v) => setPerQuestionSeconds(Number(v) || 30)} />
-            </Grid.Col>
-            <Grid.Col span={3}>
-              <NumberInput label="Regular correct points" min={0} max={1000} value={correctPoints} onChange={(v) => setCorrectPoints(Number(v) || 0)} />
-            </Grid.Col>
-            <Grid.Col span={3}>
-              <NumberInput label="Passed correct points" min={0} max={1000} value={passPoints} onChange={(v) => setPassPoints(Number(v) || 0)} disabled={!allowPass} />
-            </Grid.Col>
-            <Grid.Col span={3}>
-              <NumberInput label="Passing marks" min={0} value={passingMarks} onChange={(v) => setPassingMarks(Number(v) || 0)} />
-            </Grid.Col>
-            <Grid.Col span={4}>
-              <Switch label="Allow team pass / handoff" checked={allowPass} onChange={(e) => setAllowPass(e.currentTarget.checked)} />
-            </Grid.Col>
-            <Grid.Col span={4}>
-              <NumberInput label="Maximum passes per question" description="0 = unlimited" min={0} max={50} disabled={!allowPass} value={maxPassesPerQuestion} onChange={(v) => setMaxPassesPerQuestion(Number(v) || 0)} />
-            </Grid.Col>
-            <Grid.Col span={3}>
-              <Select
-                label="Delivery mode"
-                value={liveDeliveryMode}
-                onChange={(v) => v && setLiveDeliveryMode(v as QuizDeliveryMode)}
-                data={[
-                  { value: 'self_paced', label: 'Self-paced' },
-                  { value: 'host_controlled', label: 'Host-controlled' },
-                ]}
-              />
-            </Grid.Col>
-
-            <Grid.Col span={12}>
-              <NepaliDateTimePicker
-                label="नेपाली मिति र समय (ऐच्छिक)"
-                description="मिति नछानेसम्म क्विज ड्राफ्टमै रहनेछ।"
-                value={scheduledAt}
-                onChange={setScheduledAt}
-              />
-            </Grid.Col>
-
-            <Grid.Col span={12}>
-              <Group gap="lg">
-                <Switch
-                  label="Enable negative marking"
-                  checked={negativeMarkingEnabled}
-                  onChange={(e) => setNegativeMarkingEnabled(e.currentTarget.checked)}
-                />
-                <Switch
-                  label="Show live leaderboard"
-                  checked={showLeaderboardLive}
-                  onChange={(e) => setShowLeaderboardLive(e.currentTarget.checked)}
-                />
-              </Group>
-            </Grid.Col>
+            <Grid.Col span={6}><Select label="Programme type" required disabled={user?.role === 'teacher'} value={programmeType} onChange={(v) => { if (!v) return; const next = v as QuizProgrammeType; setProgrammeType(next); setParticipationMode(next === 'class_house' ? 'house' : 'individual'); }} data={Object.entries(programmeLabels).filter(([value]) => user?.role === 'teacher' ? value === 'subject_classroom' : value !== 'subject_classroom').map(([value,label]) => ({value,label}))} /></Grid.Col>
+            <Grid.Col span={6}><Select label="Participation mode" required value={participationMode} onChange={(v) => v && setParticipationMode(v as QuizParticipationMode)} data={[{value:'individual',label:'Individual students'},{value:'group',label:'Groups'},{value:'house',label:'Houses'}]} /></Grid.Col>
+            <Grid.Col span={6}><NumberInput label="Number of rounds" min={1} max={30} value={noOfRounds} onChange={(v) => setNoOfRounds(Number(v)||1)} /></Grid.Col>
+            {programmeType === 'subject_classroom' && <>
+              {user?.role === 'teacher' && <Grid.Col span={12}><Select label="Your published timetable period" placeholder="Choose assigned class, subject and period" data={teacherSlots.map((slot,index)=>({value:String(index),label:`${slot.dayOfWeek} · Period ${slot.periodNumber} · ${slot.subjectName} · ${slot.className} ${slot.section}`}))} value={selectedSlotIdx} onChange={(v)=>{setSelectedSlotIdx(v);const slot=v!==null?teacherSlots[Number(v)]:undefined;if(slot){setSubject(slot.subjectName);setClassId(slot.classId);}}} /></Grid.Col>}
+              <Grid.Col span={6}><TextInput label="Subject" value={subject} onChange={(e)=>setSubject(e.currentTarget.value)} disabled={user?.role==='teacher' && selectedSlotIdx!==null} /></Grid.Col>
+              <Grid.Col span={6}><Select label="Class & section" searchable clearable data={classes.map((c)=>({value:c._id,label:`${c.className} ${c.section}`}))} value={classId} onChange={setClassId} disabled={user?.role==='teacher' && selectedSlotIdx!==null} /></Grid.Col>
+              <Grid.Col span={12}><TextInput label="Topics (comma separated)" placeholder="Fractions, algebra, geometry" value={topicsText} onChange={(e)=>setTopicsText(e.currentTarget.value)} /></Grid.Col>
+              <Grid.Col span={6}><Select label="Difficulty" value={difficulty} onChange={(v)=>v&&setDifficulty(v as typeof difficulty)} data={['easy','medium','hard','mixed'].map((v)=>({value:v,label:v.toUpperCase()}))} /></Grid.Col>
+              <Grid.Col span={6}><Select label="Purpose" value={quizPurpose} onChange={(v)=>{if(v){setQuizPurpose(v as 'subject'|'gk_growth');if(v==='gk_growth')setQuestionSource('independent_gk');}}} data={[{value:'subject',label:'Subject quiz'},{value:'gk_growth',label:'GK Growth'}]} /></Grid.Col>
+            </>}
+            {programmeType !== 'subject_classroom' && <>
+              <Grid.Col span={12}><TextInput label="Competition category" placeholder="General Knowledge, Science, Sports..." value={category} onChange={(e)=>setCategory(e.currentTarget.value)} /></Grid.Col>
+              <Grid.Col span={6}><NumberInput label={participationMode==='individual'?'Number of students':'Number of groups / houses'} min={1} max={1000} value={participationMode==='individual'?participantCount:groupCount} onChange={(v)=>participationMode==='individual'?setParticipantCount(Number(v)||1):setGroupCount(Number(v)||1)} /></Grid.Col>
+              {participationMode!=='individual' && <Grid.Col span={6}><NumberInput label="Members in each group / house" min={1} max={100} value={membersPerGroup} onChange={(v)=>setMembersPerGroup(Number(v)||1)} /></Grid.Col>}
+            </>}
           </Grid>
-
-          <Divider />
-          <Text fw={700}>5. Question setup</Text>
-          <Switch
-            label="Add questions now (optional — you can add them later)"
-            checked={addQuestionsNow}
-            onChange={(event) => setAddQuestionsNow(event.currentTarget.checked)}
-          />
-          {addQuestionsNow && (
-          <Card withBorder radius="md" padding="sm" mt="xs">
-            <Group justify="space-between" mb="xs">
-              <Stack gap={4}>
-                <Text fw={700} size="sm">Select quiz question source</Text>
-                <SegmentedControl
-                  size="xs"
-                  value={questionSource}
-                  onChange={(value) => { setQuestionSource(value as 'academic_bank' | 'shared_academic' | 'independent_gk'); setSelectedQuestionIds([]); }}
-                  data={[
-                    { value: 'academic_bank', label: 'My school bank' },
-                    { value: 'shared_academic', label: 'Shared academic library' },
-                    { value: 'independent_gk', label: 'Global Independent GK' },
-                  ]}
-                />
-              </Stack>
-              <SegmentedControl
-                size="xs"
-                value={pickMode}
-                onChange={(v) => setPickMode(v as 'manual' | 'auto')}
-                data={[
-                  { value: 'manual', label: `Manual pick (${selectedQuestionIds.length})` },
-                  { value: 'auto', label: 'Auto-pick approved' },
-                ]}
-              />
-            </Group>
-
-            {pickMode === 'manual' ? (
-              <Stack gap="xs">
-                {questionSource === 'shared_academic' ? (
-                  <Stack gap="xs">
-                    <Group justify="space-between">
-                      <Text size="sm" fw={600}>Shared library filters</Text>
-                      <Group gap="xs">
-                        <Badge color="teal" variant="light">{selectedSharedQuestionCount} selected</Badge>
-                        <Button size="compact-xs" variant="subtle" onClick={() => {
-                          setSharedSubjectFilters([]);
-                          setSharedClassFilters([]);
-                          setSharedCategoryFilters([]);
-                          setSharedDifficultyFilters([]);
-                          setAcademicTopicFilters([]);
-                        }}>Clear filters</Button>
-                      </Group>
-                    </Group>
-                    <SimpleGrid cols={{ base: 1, sm: 2, md: 3 }}>
-                      <MultiSelect label="Subject" placeholder="All subjects" searchable clearable data={[...new Set(sharedQuestions.map((q) => q.subject).filter(Boolean))].sort()} value={sharedSubjectFilters} onChange={setSharedSubjectFilters} />
-                      <MultiSelect label="Class level" placeholder="All classes" searchable clearable data={[...new Set(sharedQuestions.map((q) => q.classLevel).filter(Boolean))].sort()} value={sharedClassFilters} onChange={setSharedClassFilters} />
-                      <MultiSelect label="Category" placeholder="All categories" searchable clearable data={[...new Set(sharedQuestions.map((q) => q.category).filter((v): v is string => Boolean(v)))].sort()} value={sharedCategoryFilters} onChange={setSharedCategoryFilters} />
-                      <MultiSelect label="Topic" placeholder="All topics" searchable clearable data={[...new Set(sharedQuestions.map((q) => q.topic).filter((v): v is string => Boolean(v)))].sort()} value={academicTopicFilters} onChange={setAcademicTopicFilters} />
-                      <MultiSelect label="Difficulty" placeholder="All levels" clearable data={[...new Set(sharedQuestions.map((q) => q.difficulty).filter(Boolean))].sort()} value={sharedDifficultyFilters} onChange={setSharedDifficultyFilters} />
-                    </SimpleGrid>
-                    <Text size="xs" c="dimmed">{filteredSharedQuestions.length} approved questions match the current filters.</Text>
-                  </Stack>
-                ) : questionSource !== 'independent_gk' ? (
-                  <MultiSelect label="Filter by topic" placeholder="All topics" searchable clearable data={[...new Set(bankQuestions.map((q) => q.topic).filter((topic): topic is string => Boolean(topic)))].sort().map((topic) => ({ value: topic, label: topic }))} value={academicTopicFilters} onChange={setAcademicTopicFilters} />
-                ) : null}
-                <TextInput
-                  size="sm"
-                  label="Search questions"
-                  placeholder="Search English, Nepali, subject, topic or category"
-                  value={questionSearch}
-                  onChange={(event) => setQuestionSearch(event.currentTarget.value)}
-                />
-                <Group justify="space-between" align="center">
-                  <Group gap={6}>
-                    <Text size="xs" c="dimmed">
-                      Showing {questionSource === 'academic_bank' ? bankQuestions.length : questionSource === 'shared_academic' ? sharedQuestions.length : gkQuestions.length} of {questionPages[questionSource].total} questions.
-                    </Text>
-                    {searchingQuestions && <Text size="xs" c="blue">Searching full bank…</Text>}
-                  </Group>
-                  {questionPages[questionSource].page < questionPages[questionSource].totalPages && (
-                    <Button size="compact-xs" variant="light" loading={loadingMoreQuestions} disabled={searchingQuestions} onClick={() => void loadMoreQuestions()}>
-                      Load more (100)
-                    </Button>
-                  )}
-                </Group>
-                <Stack gap="xs" mah={220} style={{ overflowY: 'auto' }}>
-                {questionSource === 'independent_gk' ? (
-                  gkQuestions.filter((q) => !normalizedQuestionSearch || [q.text, q.textNepali, q.difficulty, typeof q.categoryId === 'object' ? q.categoryId.name : q.categoryId].some((value) => value?.toLowerCase().includes(normalizedQuestionSearch))).length === 0 ? (
-                    <Text size="xs" c="dimmed">No approved Independent GK questions are available. Add and approve questions in the Global Independent GK Bank first.</Text>
-                  ) : gkQuestions.filter((q) => !normalizedQuestionSearch || [q.text, q.textNepali, q.difficulty, typeof q.categoryId === 'object' ? q.categoryId.name : q.categoryId].some((value) => value?.toLowerCase().includes(normalizedQuestionSearch))).map((q) => (
-                    <Checkbox
-                      key={q._id}
-                      checked={selectedQuestionIds.includes(q._id)}
-                      onChange={(e) => {
-                        const checked = e.currentTarget.checked;
-                        setSelectedQuestionIds((prev) => (checked ? [...prev, q._id] : prev.filter((id) => id !== q._id)));
-                      }}
-                      label={<Group gap="xs"><Text size="xs" fw={500}>{q.text}</Text>{q.textNepali && <Text size="xs" c="dimmed">{q.textNepali}</Text>}<Badge size="xs" variant="light">{q.difficulty}</Badge><Badge size="xs" color="teal">Approved</Badge></Group>}
-                    />
-                  ))
-                ) : questionSource === 'shared_academic' ? (
-                  filteredSharedQuestions.length === 0 ? (
-                    <Text size="xs" c="dimmed">No approved shared academic questions match these filters. Shared questions must be approved by the platform owner.</Text>
-                  ) : filteredSharedQuestions.map((q) => (
-                    <Group key={q._id} justify="space-between" align="center" wrap="nowrap">
-                      <Checkbox
-                        style={{ flex: 1 }}
-                        checked={selectedQuestionIds.includes(q._id)}
-                        onChange={(e) => {
-                          const checked = e.currentTarget.checked;
-                          setSelectedQuestionIds((prev) => (checked ? [...prev, q._id] : prev.filter((id) => id !== q._id)));
-                        }}
-                        label={<Stack gap={2}><Text size="xs" fw={500}>{q.text}</Text>{q.textNepali && <Text size="xs" c="dimmed">{q.textNepali}</Text>}<Group gap={5}><Badge size="xs" variant="light">{q.subject}</Badge><Badge size="xs" color="teal">Shared · Approved</Badge></Group></Stack>}
-                      />
-                      <Button size="xs" variant="subtle" onClick={() => setPreviewSharedQuestion(q)}>Preview</Button>
-                    </Group>
-                  ))
-                ) : filteredBankQuestions.length === 0 ? (
-                  <Text size="xs" c="dimmed">No matching questions found in the Academic / existing Question Bank. Add questions first or switch to Auto-pick.</Text>
-                ) : filteredBankQuestions.map((q) => (
-                  <Checkbox
-                    key={q._id}
-                    checked={selectedQuestionIds.includes(q._id)}
-                    onChange={(e) => {
-                      const checked = e.currentTarget.checked;
-                      setSelectedQuestionIds((prev) => (checked ? [...prev, q._id] : prev.filter((id) => id !== q._id)));
-                    }}
-                    label={<Group gap="xs"><Text size="xs" fw={500}>{q.text}</Text><Badge size="xs" variant="light">{q.subject}</Badge><Badge size="xs" color={q.isApproved ? 'teal' : 'yellow'}>{q.isApproved ? 'Approved' : 'Pending'}</Badge></Group>}
-                  />
-                ))}
-                </Stack>
-                <Divider />
-                <Group justify="space-between" align="center">
-                  <Text size="sm" fw={700}>Selected questions for this quiz</Text>
-                  <Group gap="xs">
-                    <Badge color={selectedManualQuestions.length ? 'teal' : 'gray'} variant="light">
-                      {selectedManualQuestions.length} selected
-                    </Badge>
-                    {selectedQuestionIds.length > 0 && (
-                      <Button size="compact-xs" variant="subtle" color="red" onClick={() => setSelectedQuestionIds([])}>
-                        Clear all
-                      </Button>
-                    )}
-                  </Group>
-                </Group>
-                {selectedManualQuestions.length === 0 ? (
-                  <Text size="xs" c="dimmed">No questions selected yet. Select questions above to review them here.</Text>
-                ) : (
-                  <Stack gap={6}>
-                    {selectedManualQuestions.map((question, index) => (
-                      <Card key={question.id} withBorder radius="sm" padding="xs">
-                        <Group justify="space-between" align="flex-start" wrap="nowrap">
-                          <Stack gap={3} style={{ flex: 1 }}>
-                            <Text size="xs" fw={700}>{index + 1}. {question.text}</Text>
-                            {question.nepali && <Text size="xs" c="dimmed">{question.nepali}</Text>}
-                            <Text size="xs" c="dimmed">{question.details}</Text>
-                            {question.mediaUrl && (
-                              question.mediaType === 'image'
-                                ? <img src={question.mediaUrl} alt="Question media" style={{ maxWidth: 180, maxHeight: 110, objectFit: 'contain' }} />
-                                : question.mediaType === 'audio'
-                                  ? <audio controls src={question.mediaUrl} style={{ maxWidth: '100%' }} />
-                                  : <video controls src={question.mediaUrl} style={{ maxWidth: 220, maxHeight: 130 }} />
-                            )}
-                            {question.options?.length ? (
-                              <Stack gap={2} mt={3}>
-                                {question.options.map((option, optionIndex) => (
-                                  <Group key={optionIndex} gap={6} wrap="nowrap">
-                                    <Badge size="xs" color={option.isCorrect ? 'teal' : 'gray'}>{String.fromCharCode(65 + optionIndex)}</Badge>
-                                    <Text size="xs" c={option.isCorrect ? 'teal' : undefined}>{option.text}</Text>
-                                    {option.textNepali && <Text size="xs" c="dimmed">{option.textNepali}</Text>}
-                                  </Group>
-                                ))}
-                              </Stack>
-                            ) : null}
-                            {question.answer && <Text size="xs" c="teal" fw={600}>Answer: {question.answer}{question.answerNepali ? ` · ${question.answerNepali}` : ''}</Text>}
-                            {question.explanation && <Text size="xs" c="dimmed">Explanation: {question.explanation}</Text>}
-                            {question.explanationNepali && <Text size="xs" c="dimmed">{question.explanationNepali}</Text>}
-                            <Group gap={5}>
-                              {question.marks !== undefined && <Badge size="xs" variant="light">{question.marks} mark(s)</Badge>}
-                              {question.negativeMarks !== undefined && question.negativeMarks > 0 && <Badge size="xs" color="red" variant="light">−{question.negativeMarks}</Badge>}
-                              {question.timeLimitSeconds !== undefined && <Badge size="xs" variant="light">{question.timeLimitSeconds}s</Badge>}
-                            </Group>
-                          </Stack>
-                          <Stack gap={3}>
-                            <Button size="compact-xs" variant="light" disabled={index === 0} onClick={() => setSelectedQuestionIds((current) => {
-                              const next = [...current]; [next[index - 1], next[index]] = [next[index], next[index - 1]]; return next;
-                            })} aria-label="Move question up"><IconArrowUp size={13} /></Button>
-                            <Button size="compact-xs" variant="light" disabled={index === selectedManualQuestions.length - 1} onClick={() => setSelectedQuestionIds((current) => {
-                              const next = [...current]; [next[index], next[index + 1]] = [next[index + 1], next[index]]; return next;
-                            })} aria-label="Move question down"><IconArrowDown size={13} /></Button>
-                            <Button size="compact-xs" variant="subtle" color="red" leftSection={<IconTrash size={13} />} onClick={() => setSelectedQuestionIds((current) => current.filter((selectedId) => selectedId !== question.id))}>Remove</Button>
-                          </Stack>
-                        </Group>
-                      </Card>
-                    ))}
-                  </Stack>
-                )}
-              </Stack>
-            ) : (
-              <SimpleGrid cols={3}>
-                <NumberInput label="Question count" min={1} max={100} value={autoCount} onChange={(v) => setAutoCount(Number(v) || 10)} />
-                {questionSource !== 'independent_gk' && <TextInput label="Class level (optional)" placeholder="e.g. 7" value={autoClassLevel} onChange={(e) => setAutoClassLevel(e.currentTarget.value)} />}
-                {questionSource !== 'independent_gk' && <MultiSelect label="Topics (optional)" placeholder="All topics" searchable clearable data={[...new Set((questionSource === 'shared_academic' ? sharedQuestions : bankQuestions).map((q) => q.topic).filter((topic): topic is string => Boolean(topic)))].sort().map((topic) => ({ value: topic, label: topic }))} value={academicTopicFilters} onChange={setAcademicTopicFilters} />}
-                <Select
-                  label="Difficulty"
-                  value={autoDifficulty}
-                  onChange={(v) => v && setAutoDifficulty(v)}
-                  data={['mixed', 'easy', 'medium', 'hard'].map((d) => ({ value: d, label: d.toUpperCase() }))}
-                />
-              </SimpleGrid>
-            )}
+          <Card withBorder radius="md" padding="sm">
+            <Text fw={700} size="sm" mb="xs">2. Question plan (questions are selected later)</Text>
+            <Text size="sm">Planned questions per round: <b>{(participationMode==='individual'?participantCount:groupCount)+extraQuestionsPerRound}</b></Text>
+            <Text size="xs" c="dimmed">One question per student/group/house plus {extraQuestionsPerRound} reserve questions. Across {noOfRounds} rounds: {((participationMode==='individual'?participantCount:groupCount)+extraQuestionsPerRound)*noOfRounds} questions.</Text>
           </Card>
-          )}
-
-          <Group justify="flex-end" mt="md">
-            <Button variant="default" onClick={() => setOpened(false)}>Cancel</Button>
-            <Button
-              loading={saving}
-              leftSection={pickMode === 'auto' ? <IconWand size={15} /> : undefined}
-              onClick={() => void createQuiz()}
-            >
-              Create quiz
-            </Button>
-          </Group>
+          <Divider />
+          <Text fw={700}>3. Scoring and timing</Text>
+          <Grid>
+            <Grid.Col span={6}><NumberInput label="Regular question marks" min={0} max={1000} value={correctPoints} onChange={(v)=>setCorrectPoints(Number(v)||0)} /></Grid.Col>
+            <Grid.Col span={6}><NumberInput label="Pass question marks" min={0} max={1000} value={passPoints} onChange={(v)=>setPassPoints(Number(v)||0)} /></Grid.Col>
+            <Grid.Col span={6}><NumberInput label="Regular question time (seconds)" min={5} max={3600} value={regularQuestionSeconds} onChange={(v)=>setRegularQuestionSeconds(Number(v)||30)} /></Grid.Col>
+            <Grid.Col span={6}><NumberInput label="Pass question time (seconds)" min={5} max={3600} value={passQuestionSeconds} onChange={(v)=>setPassQuestionSeconds(Number(v)||20)} /></Grid.Col>
+            <Grid.Col span={6}><Switch label="Allow pass / handoff" checked={allowPass} onChange={(e)=>setAllowPass(e.currentTarget.checked)} /></Grid.Col>
+            <Grid.Col span={6}><NumberInput label="Maximum passes per question" description="0 = unlimited" min={0} max={50} disabled={!allowPass} value={maxPassesPerQuestion} onChange={(v)=>setMaxPassesPerQuestion(Number(v)||0)} /></Grid.Col>
+          </Grid>
+          <Text size="xs" c="dimmed">Round templates, participant rosters and question selection are configured in the next stages.</Text>
+          <Group justify="flex-end"><Button variant="default" onClick={()=>setOpened(false)}>Cancel</Button><Button loading={saving} onClick={()=>void createQuiz()}>Create programme</Button></Group>
         </Stack>
       </Modal>
 
