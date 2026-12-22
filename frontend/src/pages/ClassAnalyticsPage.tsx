@@ -13,6 +13,11 @@ interface AnalyticsMetric {
   assigned: number; submitted: number; evaluated: number; awaitingEvaluation: number;
   missing: number; late: number; marksAwarded: number; availableMarks: number;
   averagePercentage: number | null; meanAssignmentPercentage: number | null;
+  classworkObservations: {
+    recorded: number; completed: number; partial: number; notCompleted: number; late: number;
+    participated: number; didNotWork: number; missingBook: number; handwritingNeedsImprovement: number;
+    completionRate: number | null;
+  };
   attendance: { present: number; absent: number; late: number; leave: number; markedEntries: number } | null;
 }
 interface PerformanceItem {
@@ -33,7 +38,11 @@ interface ClassAnalytics {
   subjectPerformance: PerformanceItem[];
   topicPerformance: PerformanceItem[];
   recurringWeaknesses: Array<{ tag: string; displayTag: string; occurrences: number; affectedStudents: number; subjectCount: number; topicCount: number }>;
-  dailyTrend: Array<{ date: string; assigned: number; submitted: number; evaluated: number; evaluatedAccuracy: number | null; attendance: { presentOrLate: number; absent: number } | null }>;
+  dailyTrend: Array<{
+    date: string; assigned: number; submitted: number; evaluated: number; evaluatedAccuracy: number | null;
+    classworkObservations: number; completedClasswork: number; missingBooks: number;
+    attendance: { presentOrLate: number; absent: number } | null;
+  }>;
   studentsNeedingSupport: number;
 }
 const percent = (value: number | null | undefined) => value == null ? '—' : value.toFixed(1) + '%';
@@ -123,6 +132,28 @@ export function ClassAnalyticsPage() {
           <Card withBorder><Text size="xs" c="dimmed">Comparable results</Text><Title order={2}>{report.improvement.studentsWithComparableResults}</Title></Card>
         </SimpleGrid>
         <Card withBorder radius="lg" mb="lg">
+          <Title order={4} mb="xs">Classwork observations</Title>
+          <Text size="xs" c="dimmed" mb="md">Teacher-recorded completion, participation, handwriting and book observations. These measures are separate from academic marks and evaluated accuracy.</Text>
+          <SimpleGrid cols={{ base: 2, sm: 4 }}>
+            <Card withBorder><Text size="xs" c="dimmed">Recorded</Text><Title order={2}>{report.summary.classworkObservations.recorded}</Title></Card>
+            <Card withBorder><Text size="xs" c="dimmed">Completed</Text><Title order={2}>{report.summary.classworkObservations.completed}</Title><Text size="xs" c="dimmed">{percent(report.summary.classworkObservations.completionRate)}</Text></Card>
+            <Card withBorder><Text size="xs" c="dimmed">Not completed</Text><Title order={2}>{report.summary.classworkObservations.notCompleted}</Title></Card>
+            <Card withBorder><Text size="xs" c="dimmed">Missing books</Text><Title order={2}>{report.summary.classworkObservations.missingBook}</Title></Card>
+          </SimpleGrid>
+          <Table mt="md">
+            <Table.Thead><Table.Tr><Table.Th>Observation</Table.Th><Table.Th>Selected period</Table.Th><Table.Th>Previous period</Table.Th></Table.Tr></Table.Thead>
+            <Table.Tbody>
+              <Table.Tr><Table.Td>Recorded classwork observations</Table.Td><Table.Td>{report.summary.classworkObservations.recorded}</Table.Td><Table.Td>{report.comparison.classworkObservations.recorded}</Table.Td></Table.Tr>
+              <Table.Tr><Table.Td>Completed</Table.Td><Table.Td>{report.summary.classworkObservations.completed}</Table.Td><Table.Td>{report.comparison.classworkObservations.completed}</Table.Td></Table.Tr>
+              <Table.Tr><Table.Td>Partially completed</Table.Td><Table.Td>{report.summary.classworkObservations.partial}</Table.Td><Table.Td>{report.comparison.classworkObservations.partial}</Table.Td></Table.Tr>
+              <Table.Tr><Table.Td>Not completed</Table.Td><Table.Td>{report.summary.classworkObservations.notCompleted}</Table.Td><Table.Td>{report.comparison.classworkObservations.notCompleted}</Table.Td></Table.Tr>
+              <Table.Tr><Table.Td>Late</Table.Td><Table.Td>{report.summary.classworkObservations.late}</Table.Td><Table.Td>{report.comparison.classworkObservations.late}</Table.Td></Table.Tr>
+              <Table.Tr><Table.Td>Missing books</Table.Td><Table.Td>{report.summary.classworkObservations.missingBook}</Table.Td><Table.Td>{report.comparison.classworkObservations.missingBook}</Table.Td></Table.Tr>
+              <Table.Tr><Table.Td>Handwriting needs improvement</Table.Td><Table.Td>{report.summary.classworkObservations.handwritingNeedsImprovement}</Table.Td><Table.Td>{report.comparison.classworkObservations.handwritingNeedsImprovement}</Table.Td></Table.Tr>
+            </Table.Tbody>
+          </Table>
+        </Card>
+        <Card withBorder radius="lg" mb="lg">
           <Title order={4} mb="sm">Period comparison</Title>
           <Table>
             <Table.Thead><Table.Tr><Table.Th>Metric</Table.Th><Table.Th>Selected period</Table.Th><Table.Th>Previous period</Table.Th></Table.Tr></Table.Thead>
@@ -144,7 +175,7 @@ export function ClassAnalyticsPage() {
             {report.dailyTrend.map((item) => <div key={item.date}>
               <Group justify="space-between"><Text size="sm" fw={600}>{item.date}</Text><Text size="xs" c="dimmed">{item.evaluated} evaluated / {item.assigned} assigned · {percent(item.evaluatedAccuracy)}</Text></Group>
               <Progress value={item.assigned ? item.submitted / item.assigned * 100 : 0} size="sm" mt={4} />
-              <Text size="xs" c="dimmed">{item.submitted} submitted{item.attendance ? ' · ' + item.attendance.presentOrLate + ' present/late · ' + item.attendance.absent + ' absent' : ''}</Text>
+              <Text size="xs" c="dimmed">{item.submitted} submitted · {item.classworkObservations} observations · {item.completedClasswork} completed · {item.missingBooks} missing books{item.attendance ? ' · ' + item.attendance.presentOrLate + ' present/late · ' + item.attendance.absent + ' absent' : ''}</Text>
             </div>)}
           </Stack> : <Text size="sm" c="dimmed">No activities were recorded in this period.</Text>}
         </Card>
