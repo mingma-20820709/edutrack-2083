@@ -119,6 +119,10 @@ export class QuizRound {
 
   @Prop({ type: [Types.ObjectId], default: [] })
   questionIds: Types.ObjectId[];
+
+  // Reserved questions are held separately and are promoted only when the host needs them.
+  @Prop({ type: [Types.ObjectId], default: [] })
+  reserveQuestionIds: Types.ObjectId[];
 }
 
 export const QuizRoundSchema = SchemaFactory.createForClass(QuizRound);
