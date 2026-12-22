@@ -150,6 +150,14 @@ export class EvaluationsService {
       evaluatedBy: new Types.ObjectId(actor.userId),
       tags: weaknessTags,
     });
+    if (assignment.supportWeaknessId) {
+      await this.weaknessesService.recordLinkedPracticeResult(assignment.supportWeaknessId, {
+        percentage,
+        marksAwarded,
+        totalMarks,
+        assignmentId: assignment._id,
+      }, actor);
+    }
     await this.notificationsService.notifyStudents([response.studentId], {
       category: NotificationCategory.EVALUATION,
       title: 'Your work has been evaluated',
