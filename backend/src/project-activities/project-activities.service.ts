@@ -124,7 +124,11 @@ export class ProjectActivitiesService {
   const projects=await this.projectModel.find({studentIds:{$in:studentIds},status:{$in:[ProjectActivityStatus.PUBLISHED,ProjectActivityStatus.CLOSED]}}).populate('classId','className section').populate('subjectId','name code').populate('periodId','periodNumber startTime endTime').sort({dueAt:1}).lean();
   const submissions=await this.submissionModel.find({projectActivityId:{$in:projects.map(p=>p._id)},studentId:{$in:studentIds}}).lean();
   const byProject=new Map(submissions.map(item=>[item.projectActivityId.toString(),item]));
-  return projects.map(project=>({...project,submission:byProject.get(project._id.toString())??null}));
+  return projects.map(project=>{
+   const safeProject={...project} as Record<string,unknown>;
+   delete safeProject.studentIds;
+   return {...safeProject,submission:byProject.get(project._id.toString())??null};
+  });
  }
  async submit(projectId:string,dto:SubmitProjectDto,actor:Actor){
   this.assertId(projectId);
