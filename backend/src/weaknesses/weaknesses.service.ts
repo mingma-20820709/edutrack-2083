@@ -151,10 +151,10 @@ export class WeaknessesService {
     const weakness = await this.getManagedWeakness(id.toString(), actor);
     const plan = weakness.supportPlan as NonNullable<StudentWeakness['supportPlan']> | undefined;
     if (!plan?.baseline || plan.status === 'closed') return null;
-    if (input.totalMarks <= 0 || input.marksAwarded < 0) return null;
+    if (input.totalMarks <= 0) return null;
     const percentage = Math.max(0, Math.min(100, Number(input.percentage.toFixed(2))));
     plan.progress.push({
-      score: input.marksAwarded,
+      score: Math.max(0, input.marksAwarded),
       maxScore: input.totalMarks,
       percentage,
       assessedAt: new Date(),
