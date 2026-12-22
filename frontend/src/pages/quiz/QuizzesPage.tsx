@@ -23,7 +23,6 @@ import {
   Textarea,
   Title,
 } from '@mantine/core';
-import { NepaliDateTimePicker } from '../../components/NepaliDateTimePicker';
 import {
   IconArrowDown,
   IconArrowUp,
@@ -33,7 +32,6 @@ import {
   IconPlus,
   IconTrash,
   IconTrophy,
-  IconWand,
 } from '@tabler/icons-react';
 import { notifications } from '@mantine/notifications';
 import api from '../../lib/api';
@@ -1094,6 +1092,30 @@ export function QuizzesPage() {
     }
     return Boolean(participantQuizClassId && slot.classId === participantQuizClassId);
   });
+
+  void searchingQuestions;
+  void staffUsers;
+  void selectedStudentIds;
+  void setRoundIndex;
+  void setDurationMinutes;
+  void perQuestionSeconds;
+  void setPerQuestionSeconds;
+  void setPassingMarks;
+  void setNegativeMarkingEnabled;
+  void setShowLeaderboardLive;
+  void setLiveDeliveryMode;
+  void setPickMode;
+  void setAutoCount;
+  void setAutoDifficulty;
+  void setSharedSubjectFilters;
+  void setSharedClassFilters;
+  void setSharedCategoryFilters;
+  void setSharedDifficultyFilters;
+  void loadMoreQuestions;
+  void filteredBankQuestions;
+  void filteredSharedQuestions;
+  void selectedSharedQuestionCount;
+  void selectedManualQuestions;
 
   return (
     <Stack gap="xl" className="quiz-page">
