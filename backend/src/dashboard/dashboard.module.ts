@@ -10,6 +10,7 @@ import { Evaluation, EvaluationSchema } from '../evaluations/schemas/evaluation.
 import { DailyAttendance, DailyAttendanceSchema } from '../daily-records/schemas/daily-attendance.schema.js';
 import { StudentWeakness, StudentWeaknessSchema } from '../weaknesses/schemas/student-weakness.schema.js';
 import { ParentStudent, ParentStudentSchema } from '../parent-students/schemas/parent-student.schema.js';
+import { Enrollment, EnrollmentSchema } from '../enrollments/schemas/enrollment.schema.js';
 import { Timetable, TimetableSchema } from '../academic-management/schemas/timetable.schema.js';
 import { ReportsModule } from '../reports/reports.module.js';
 import { DashboardController } from './dashboard.controller.js';
@@ -29,6 +30,7 @@ import { DashboardService } from './dashboard.service.js';
       { name: DailyAttendance.name, schema: DailyAttendanceSchema },
       { name: StudentWeakness.name, schema: StudentWeaknessSchema },
       { name: ParentStudent.name, schema: ParentStudentSchema },
+      { name: Enrollment.name, schema: EnrollmentSchema },
       { name: Timetable.name, schema: TimetableSchema },
     ]),
   ],
