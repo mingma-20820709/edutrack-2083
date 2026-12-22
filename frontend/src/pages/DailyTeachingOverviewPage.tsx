@@ -13,12 +13,14 @@ interface TeacherRef { _id?: string; employeeId?: string; firstName?: string; mi
 interface DailyAssignment {
   _id: string;
   title: string;
-  kind: 'classwork' | 'homework';
+  kind: 'classwork' | 'homework' | 'project';
   status: string;
   dueAt?: string;
   sessionDate?: string;
   totalMarks: number;
-  questions: Array<{ questionId: string }>;
+  questions?: Array<{ questionId: string }>;
+  instructions?: string;
+  dueAt?: string;
   createdBy?: { _id?: string; displayName?: string; username?: string };
 }
 interface PeriodEntry {
@@ -27,6 +29,7 @@ interface PeriodEntry {
   subjectId: SubjectRef | string;
   teacherId: TeacherRef | string;
   assignments: DailyAssignment[];
+  projects?: DailyAssignment[];
   isCurrentPeriod?: boolean;
   isUpcomingPeriod?: boolean;
   periodState?: 'current' | 'upcoming' | 'completed';
@@ -130,7 +133,7 @@ export function DailyTeachingOverviewPage() {
                             <Text size="xs" c="dimmed">{teacherName(entry.teacherId)}</Text>
                           </div>
                           <Stack align="flex-end" gap={6}>
-                            <Badge variant="light">{entry.assignments.length} activities</Badge>
+                            <Badge variant="light">{entry.assignments.length + (entry.projects?.length ?? 0)} activities</Badge>
                             {(() => {
                               const isAcademicStaff = ['admin', 'academic_coordinator', 'academic_head', 'principal', 'exam_coordinator'].includes(user?.role || '');
                               const isAssignedTeacher = typeof entry.teacherId !== 'string' && typeof entry.teacherId.userId === 'object' && entry.teacherId.userId?._id === user?._id;
@@ -144,28 +147,26 @@ export function DailyTeachingOverviewPage() {
                             })()}
                           </Stack>
                         </Group>
-                        {entry.assignments.length > 0 && (
+                        {(entry.assignments.length > 0 || (entry.projects?.length ?? 0) > 0) && (
                           <Stack gap={6} mt="sm">
                             {entry.assignments.map((assignment) => (
                               <Group key={assignment._id} justify="space-between" wrap="nowrap">
-                                <Group gap="xs">
-                                  <IconClipboardList size={16} />
-                                  <div>
-                                    <Text size="sm" fw={600}>{assignment.title}</Text>
-                                    <Text size="xs" c="dimmed">{assignment.questions.length} questions · {assignment.totalMarks} marks</Text>
-                                  </div>
-                                </Group>
+                                <Group gap="xs"><IconClipboardList size={16}/><div><Text size="sm" fw={600}>{assignment.title}</Text><Text size="xs" c="dimmed">{assignment.questions?.length ?? 0} questions · {assignment.totalMarks} marks</Text></div></Group>
                                 <Group gap="xs">
                                   <Badge color={assignment.kind === 'homework' ? 'violet' : 'blue'}>{assignment.kind}</Badge>
-                                  {(['admin', 'academic_coordinator', 'academic_head', 'principal', 'exam_coordinator'].includes(user?.role || '') || (user?.role === 'teacher' && assignment.createdBy?._id === user?._id)) && (
-                                    <Button size="xs" variant="subtle" onClick={() => navigate('/assignments/' + assignment._id + '/submissions')}>Submissions</Button>
-                                  )}
+                                  {(['admin', 'academic_coordinator', 'academic_head', 'principal', 'exam_coordinator'].includes(user?.role || '') || (user?.role === 'teacher' && assignment.createdBy?._id === user?._id)) && <Button size="xs" variant="subtle" onClick={() => navigate('/assignments/' + assignment._id + '/submissions')}>Submissions</Button>}
                                 </Group>
+                              </Group>
+                            ))}
+                            {(entry.projects ?? []).map(project => (
+                              <Group key={project._id} justify="space-between" wrap="nowrap">
+                                <Group gap="xs"><IconBook size={16}/><div><Text size="sm" fw={600}>{project.title}</Text><Text size="xs" c="dimmed">Project · Due {project.dueAt ? new Date(project.dueAt).toLocaleDateString() : '—'}</Text></div></Group>
+                                <Badge color="teal">Project</Badge>
                               </Group>
                             ))}
                           </Stack>
                         )}
-                        {!entry.assignments.length && <Text size="xs" c="dimmed" mt="sm">No classwork or homework recorded for this period.</Text>}
+                        {!entry.assignments.length && !(entry.projects?.length ?? 0) && <Text size="xs" c="dimmed" mt="sm">No activities recorded for this period.</Text>}
                       </Card>
                     ))}
                   </Stack>
