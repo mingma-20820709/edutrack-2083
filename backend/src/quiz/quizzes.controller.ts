@@ -25,6 +25,7 @@ import {
   JoinQuizDto,
   QueryQuizzesDto,
   SubmitAnswerDto,
+  SubmitAudienceAnswerDto,
   UpdateQuizDto,
 } from './dto/quizzes.dto.js';
 
@@ -264,6 +265,17 @@ export class QuizzesController {
     @CurrentUser('role') role: UserRole,
   ) {
     return this.quizzes.submitAnswer(id, dto, userId, role);
+  }
+
+  @Post('quizzes/:id/audience-answer')
+  @Roles(...quizStaffRoles)
+  submitAudienceAnswer(
+    @Param('id') id: string,
+    @Body() dto: SubmitAudienceAnswerDto,
+    @CurrentUser('userId') userId: string,
+    @CurrentUser('role') role: UserRole,
+  ) {
+    return this.quizzes.submitAudienceAnswer(id, dto, userId, role);
   }
 
   @Post('quizzes/:id/finish')
