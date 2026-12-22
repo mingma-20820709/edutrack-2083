@@ -492,6 +492,15 @@ export function QuizzesPage() {
     setDescription('');
     setProgrammeType(initialEventId ? 'competition_event' : user?.role === 'teacher' ? 'subject_classroom' : 'class_house');
     setParticipationMode('individual');
+    setNoOfRounds(1);
+    setParticipantCount(30);
+    setGroupCount(4);
+    setMembersPerGroup(8);
+    setCategory('');
+    setTopicsText('');
+    setDifficulty('mixed');
+    setRegularQuestionSeconds(30);
+    setPassQuestionSeconds(20);
     setQuizPurpose('subject');
     setQuestionSource('academic_bank');
     setSelectedStudentIds([]);
@@ -523,12 +532,6 @@ export function QuizzesPage() {
     }
     if (participationMode !== 'individual' && (groupCount < 1 || membersPerGroup < 1)) {
       return notifications.show({ title: 'Group setup required', message: 'Enter the number of groups/houses and members in each.', color: 'yellow' });
-    }
-    if (addQuestionsNow && pickMode === 'manual' && selectedQuestionIds.length === 0) {
-      return notifications.show({ title: 'Select questions', message: 'Choose at least one question or turn off Add questions now.', color: 'yellow' });
-    }
-    if (participationMode !== 'individual' && selectedStudentIds.length) {
-      return notifications.show({ title: 'Participant mode mismatch', message: 'Select individual students only for Individual mode. Houses and groups are selected separately.', color: 'yellow' });
     }
 
     const slot = selectedSlotIdx !== null ? teacherSlots[Number(selectedSlotIdx)] : undefined;
@@ -568,7 +571,7 @@ export function QuizzesPage() {
         houseIds: houseIds.length ? houseIds : undefined,
         organizerIds: organizerIds.length ? organizerIds : undefined,
         durationMinutes,
-        perQuestionSeconds,
+        perQuestionSeconds: regularQuestionSeconds,
         passingMarks,
         correctPoints,
         passPoints,
@@ -1719,6 +1722,7 @@ export function QuizzesPage() {
               <Grid.Col span={12}><TextInput label="Topics (comma separated)" placeholder="Fractions, algebra, geometry" value={topicsText} onChange={(e)=>setTopicsText(e.currentTarget.value)} /></Grid.Col>
               <Grid.Col span={6}><Select label="Difficulty" value={difficulty} onChange={(v)=>v&&setDifficulty(v as typeof difficulty)} data={['easy','medium','hard','mixed'].map((v)=>({value:v,label:v.toUpperCase()}))} /></Grid.Col>
               <Grid.Col span={6}><Select label="Purpose" value={quizPurpose} onChange={(v)=>{if(v){setQuizPurpose(v as 'subject'|'gk_growth');if(v==='gk_growth')setQuestionSource('independent_gk');}}} data={[{value:'subject',label:'Subject quiz'},{value:'gk_growth',label:'GK Growth'}]} /></Grid.Col>
+              <Grid.Col span={6}><NumberInput label="Number of students" min={1} max={10000} value={participantCount} onChange={(v)=>setParticipantCount(Number(v)||1)} /></Grid.Col>
             </>}
             {programmeType !== 'subject_classroom' && <>
               <Grid.Col span={12}><TextInput label="Competition category" placeholder="General Knowledge, Science, Sports..." value={category} onChange={(e)=>setCategory(e.currentTarget.value)} /></Grid.Col>
