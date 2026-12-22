@@ -30,6 +30,7 @@ import {
   QueryQuizzesDto,
   QuizQuestionConfigDto,
   SubmitAnswerDto,
+  SubmitAudienceAnswerDto,
   UpdateQuizDto,
 } from './dto/quizzes.dto.js';
 import { CreateQuizRoundDto, UpdateQuizRoundDto } from './dto/quiz-rounds.dto.js';
