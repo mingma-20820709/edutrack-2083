@@ -38,6 +38,8 @@ export function AssignmentsPage() {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const [initialClassId] = useState(searchParams.get('classId'));
+  const targetStudentId = searchParams.get('studentId');
+  const supportTag = searchParams.get('supportTag');
   const [classes, setClasses] = useState<SchoolClass[]>([]);
   const [academicYears, setAcademicYears] = useState<AcademicYearOption[]>([]);
   const [subjects, setSubjects] = useState<SubjectOption[]>([]);
@@ -47,8 +49,8 @@ export function AssignmentsPage() {
   const [questions, setQuestions] = useState<CurriculumQuestionOption[]>([]);
   const [assignments, setAssignments] = useState<AssignmentRow[]>([]);
   const [kind, setKind] = useState<'classwork' | 'homework'>(() => searchParams.get('kind') === 'classwork' ? 'classwork' : 'homework');
-  const [title, setTitle] = useState('');
-  const [instructions, setInstructions] = useState('');
+  const [title, setTitle] = useState(() => supportTag ? 'Learning support practice: ' + supportTag : '');
+  const [instructions, setInstructions] = useState(() => supportTag ? 'Targeted individual practice for: ' + supportTag + '. Provide guided examples, then allow the student to practise independently. Record feedback and evaluate the work to review progress.' : '');
   const [classId, setClassId] = useState<string | null>(() => searchParams.get('classId'));
   const [subjectId, setSubjectId] = useState<string | null>(() => searchParams.get('subjectId'));
   const [academicYearId, setAcademicYearId] = useState<string | null>(null);
@@ -158,6 +160,7 @@ export function AssignmentsPage() {
     const payload: Record<string, unknown> = {
       title: title.trim(), instructions: instructions.trim() || undefined,
       classId, subjectId, academicYearId, questionIds, periodId, sessionType,
+      ...(targetStudentId ? { studentIds: [targetStudentId] } : {}),
       dayOfWeek: new Date((kind === 'classwork' ? sessionDate : new Date().toISOString().slice(0, 10)) + 'T00:00:00.000Z').toLocaleDateString('en-US', { weekday: 'long', timeZone: 'UTC' }).toLowerCase(),
       assignedAt: new Date().toISOString(), allowLateSubmission, maxAttempts,
     };
@@ -218,6 +221,7 @@ export function AssignmentsPage() {
 
   return (
     <div className="page">
+      {targetStudentId && <Card withBorder mb="md"><Badge color="blue">Individual learning support</Badge><Text size="sm" mt="xs">This activity will be assigned only to the selected student. Select the correct class, subject and timetable period before publishing.</Text></Card>}
       <div className="page-heading">
         <div><Text c="dimmed" size="sm">Teaching & assessment</Text><Title order={2}>{searchParams.get('kind') === 'classwork' ? 'Classwork activities' : searchParams.get('kind') === 'homework' ? 'Homework activities' : 'Classwork & homework'}</Title></div>
         <Button leftSection={<IconRefresh size={16} />} variant="light" onClick={() => void loadAssignments()}>Refresh</Button>
