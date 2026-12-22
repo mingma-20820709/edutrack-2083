@@ -192,8 +192,10 @@ export class AssignmentsService {
       throw new BadRequestException('One or more selected students are inactive');
     }
 
-    const questionIds = [...new Set(dto.questionIds)];
-    if (questionIds.length !== dto.questionIds.length) {
+    const requestedQuestionIds = dto.questionIds ?? [];
+    if (kind === AssignmentKind.HOMEWORK && requestedQuestionIds.length === 0) throw new BadRequestException('Homework requires at least one question');
+    const questionIds = [...new Set(requestedQuestionIds)];
+    if (questionIds.length !== requestedQuestionIds.length) {
       throw new BadRequestException('Duplicate question IDs are not allowed');
     }
     questionIds.forEach((id) => this.assertObjectId(id));
@@ -439,8 +441,8 @@ export class AssignmentsService {
     if (assignment.status !== AssignmentStatus.DRAFT) {
       throw new ConflictException('Only draft assignments can be published');
     }
-    if (assignment.studentIds.length === 0 || assignment.questions.length === 0) {
-      throw new BadRequestException('An assignment needs at least one student and one question');
+    if (assignment.studentIds.length === 0 || (assignment.kind === AssignmentKind.HOMEWORK && assignment.questions.length === 0)) {
+      throw new BadRequestException('An assignment needs students, and homework also needs at least one question');
     }
     assignment.status = AssignmentStatus.PUBLISHED;
     assignment.publishedBy = new Types.ObjectId(actor.userId);
