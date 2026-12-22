@@ -138,6 +138,19 @@ export class ReportsService {
       averagePercentage: availableMarks > 0 ? Number((marksAwarded / availableMarks * 100).toFixed(2)) : null,
       studentCount: totalStudents,
       studentsWithEvaluatedWork: reports.filter((report) => report.summary.overall.evaluated > 0).length,
+      classworkObservations: {
+        recorded: reports.reduce((sum, report) => sum + report.summary.classworkObservations.recorded, 0),
+        completed: reports.reduce((sum, report) => sum + report.summary.classworkObservations.completed, 0),
+        partial: reports.reduce((sum, report) => sum + report.summary.classworkObservations.partial, 0),
+        notCompleted: reports.reduce((sum, report) => sum + report.summary.classworkObservations.notCompleted, 0),
+        late: reports.reduce((sum, report) => sum + report.summary.classworkObservations.late, 0),
+        missingBook: reports.reduce((sum, report) => sum + report.summary.classworkObservations.missingBook, 0),
+        handwritingNeedsImprovement: reports.reduce((sum, report) => sum + report.summary.classworkObservations.handwritingNeedsImprovement, 0),
+        completionRate: reports.reduce((sum, report) => sum + report.summary.classworkObservations.recorded, 0)
+          ? Number((reports.reduce((sum, report) => sum + report.summary.classworkObservations.completed, 0)
+            / reports.reduce((sum, report) => sum + report.summary.classworkObservations.recorded, 0) * 100).toFixed(2))
+          : null,
+      },
     };
 
     return {
@@ -223,7 +236,7 @@ export class ReportsService {
 
     const [assignments, attendanceRecords, weaknesses] = await Promise.all([
       this.assignmentModel.find(assignmentFilter as never)
-        .select('kind title subjectId topicId studentIds assignedAt sessionDate dueAt totalMarks')
+        .select('kind title subjectId topicId studentIds assignedAt sessionDate dueAt totalMarks studentRecords')
         .populate('subjectId', 'name code')
         .populate('topicId', 'name title')
         .lean(),
@@ -261,15 +274,17 @@ export class ReportsService {
       missing: number; late: number; marksAwarded: number; availableMarks: number;
       attendancePresent: number; attendanceAbsent: number; attendanceLate: number; attendanceLeave: number;
       evaluatedPercentages: number[];
+      classworkObservations: { recorded: number; completed: number; partial: number; notCompleted: number; late: number; participated: number; didNotWork: number; missingBook: number; handwritingNeedsImprovement: number };
       byStudent: Map<string, number[]>;
       bySubject: Map<string, { subject: unknown; assigned: number; evaluated: number; marks: number; available: number; percentages: number[] }>;
       byTopic: Map<string, { topic: unknown; assigned: number; evaluated: number; marks: number; available: number; percentages: number[] }>;
-      daily: Map<string, { assigned: number; submitted: number; evaluated: number; marks: number; available: number; attendancePresent: number; attendanceAbsent: number }>;
+      daily: Map<string, { assigned: number; submitted: number; evaluated: number; marks: number; available: number; attendancePresent: number; attendanceAbsent: number; classworkObservations: number; completedClasswork: number; missingBooks: number }>;
     };
     const createMetrics = (): PeriodMetrics => ({
       assigned: 0, submitted: 0, evaluated: 0, awaitingEvaluation: 0, missing: 0, late: 0,
       marksAwarded: 0, availableMarks: 0, attendancePresent: 0, attendanceAbsent: 0,
       attendanceLate: 0, attendanceLeave: 0, evaluatedPercentages: [],
+      classworkObservations: { recorded: 0, completed: 0, partial: 0, notCompleted: 0, late: 0, participated: 0, didNotWork: 0, missingBook: 0, handwritingNeedsImprovement: 0 },
       byStudent: new Map(), bySubject: new Map(), byTopic: new Map(), daily: new Map(),
     });
     const current = createMetrics();
@@ -313,8 +328,23 @@ export class ReportsService {
       }
       const eventDate = assignment.kind === AssignmentKind.HOMEWORK ? assignment.dueAt ?? assignment.assignedAt : assignment.sessionDate ?? assignment.assignedAt;
       const key = dateKey(eventDate);
-      const daily = metrics.daily.get(key) ?? { assigned: 0, submitted: 0, evaluated: 0, marks: 0, available: 0, attendancePresent: 0, attendanceAbsent: 0 };
+      const daily = metrics.daily.get(key) ?? { assigned: 0, submitted: 0, evaluated: 0, marks: 0, available: 0, attendancePresent: 0, attendanceAbsent: 0, classworkObservations: 0, completedClasswork: 0, missingBooks: 0 };
       daily.assigned += 1;
+      if (assignment.kind === AssignmentKind.CLASSWORK) {
+        const observation = assignment.studentRecords?.find((record: { studentId: Types.ObjectId }) => record.studentId.toString() === studentId);
+        if (observation) {
+          metrics.classworkObservations.recorded += 1;
+          daily.classworkObservations += 1;
+          if (observation.completion === 'completed') { metrics.classworkObservations.completed += 1; daily.completedClasswork += 1; }
+          if (observation.completion === 'partial') metrics.classworkObservations.partial += 1;
+          if (observation.completion === 'not_completed') metrics.classworkObservations.notCompleted += 1;
+          if (observation.timeliness === 'late') metrics.classworkObservations.late += 1;
+          if (observation.participation === 'did_work' || observation.participation === 'assisted') metrics.classworkObservations.participated += 1;
+          if (observation.participation === 'did_not_work') metrics.classworkObservations.didNotWork += 1;
+          if (observation.bookStatus === 'no_book') { metrics.classworkObservations.missingBook += 1; daily.missingBooks += 1; }
+          if (observation.handwriting === 'needs_improvement') metrics.classworkObservations.handwritingNeedsImprovement += 1;
+        }
+      }
       if (submitted) daily.submitted += 1;
       if (evaluation) { daily.evaluated += 1; daily.marks += evaluation.marksAwarded; daily.available += evaluation.totalMarks; }
       metrics.daily.set(key, daily);
@@ -366,7 +396,7 @@ export class ReportsService {
         previous.attendanceLate += counts.late;
         previous.attendanceLeave += counts.leave;
       }
-      const daily = current.daily.get(record.dateKey) ?? { assigned: 0, submitted: 0, evaluated: 0, marks: 0, available: 0, attendancePresent: 0, attendanceAbsent: 0 };
+      const daily = current.daily.get(record.dateKey) ?? { assigned: 0, submitted: 0, evaluated: 0, marks: 0, available: 0, attendancePresent: 0, attendanceAbsent: 0, classworkObservations: 0, completedClasswork: 0, missingBooks: 0 };
       daily.attendancePresent = counts.present + counts.late;
       daily.attendanceAbsent = counts.absent;
       current.daily.set(record.dateKey, daily);
@@ -390,6 +420,12 @@ export class ReportsService {
       meanAssignmentPercentage: metrics.evaluatedPercentages.length
         ? Number((metrics.evaluatedPercentages.reduce((sum, value) => sum + value, 0) / metrics.evaluatedPercentages.length).toFixed(2))
         : null,
+      classworkObservations: {
+        ...metrics.classworkObservations,
+        completionRate: metrics.classworkObservations.recorded
+          ? Number((metrics.classworkObservations.completed / metrics.classworkObservations.recorded * 100).toFixed(2))
+          : null,
+      },
       attendance: canViewAttendance ? {
         present: metrics.attendancePresent, absent: metrics.attendanceAbsent,
         late: metrics.attendanceLate, leave: metrics.attendanceLeave,
@@ -404,6 +440,9 @@ export class ReportsService {
     const dailyTrend = [...current.daily.entries()].sort(([a], [b]) => a.localeCompare(b)).map(([date, item]) => ({
       date, assigned: item.assigned, submitted: item.submitted, evaluated: item.evaluated,
       evaluatedAccuracy: item.available ? Number((item.marks / item.available * 100).toFixed(2)) : null,
+      classworkObservations: item.classworkObservations,
+      completedClasswork: item.completedClasswork,
+      missingBooks: item.missingBooks,
       attendance: canViewAttendance ? { presentOrLate: item.attendancePresent, absent: item.attendanceAbsent } : null,
     }));
     return {
