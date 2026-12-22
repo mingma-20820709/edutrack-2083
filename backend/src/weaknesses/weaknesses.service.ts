@@ -406,6 +406,9 @@ export class WeaknessesService {
       throw new ForbiddenException('You cannot update student learning weaknesses');
     }
 
+    if (status === WeaknessStatus.RESOLVED && weakness.supportPlan && weakness.supportPlan.status !== 'closed') {
+      throw new BadRequestException('Close the learning-support plan with a recorded reassessment outcome before resolving this learning area');
+    }
     weakness.status = status;
     weakness.resolvedAt = status === WeaknessStatus.RESOLVED ? new Date() : undefined;
     return weakness.save();
