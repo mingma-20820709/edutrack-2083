@@ -114,7 +114,7 @@ export class WeaknessesService {
       message: 'A teacher recorded a learning-support review. Open the learning profile to view the latest feedback and next steps.',
       entityType: 'student_weakness',
       entityId: weakness._id,
-      actionUrl: '/learning-profile',
+      actionUrl: '/portal',
       actorUserId: new Types.ObjectId(actor.userId),
       parentPermission: 'canViewResults',
     });
@@ -182,7 +182,7 @@ export class WeaknessesService {
       message: 'A teacher scheduled a learning-support review for ' + date.toLocaleDateString() + '. Open the learning profile to view the support plan.',
       entityType: 'student_weakness',
       entityId: weakness._id,
-      actionUrl: '/learning-profile',
+      actionUrl: '/portal',
       actorUserId: new Types.ObjectId(actor.userId),
       parentPermission: 'canViewResults',
     });
