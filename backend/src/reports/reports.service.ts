@@ -524,6 +524,19 @@ export class ReportsService {
       this.disciplineModel.find({ studentId: studentObjectId, classId, observedAt: dateRange }).sort({ observedAt: 1 }).lean(),
     ]);
 
+    const interventionFilter: Record<string, unknown> = {
+      classId,
+      studentIds: studentObjectId,
+      supportWeaknessId: { $exists: true, $ne: null },
+      status: { $in: [AssignmentStatus.PUBLISHED, AssignmentStatus.CLOSED] },
+    };
+    if (filterSubject) interventionFilter.subjectId = filterSubject;
+    const interventionAssignments = await this.assignmentModel.find(interventionFilter as never)
+      .select('kind title subjectId supportWeaknessId assignedAt sessionDate dueAt totalMarks')
+      .populate('subjectId', 'name code')
+      .sort({ assignedAt: 1, _id: 1 })
+      .lean();
+
     const assignmentIds = assignments.map((item) => item._id);
     const responses = assignmentIds.length
       ? await this.responseModel.find({ studentId: studentObjectId, assignmentId: { $in: assignmentIds } }).select('assignmentId attemptCount attempts lastSubmittedAt status').lean()
@@ -583,6 +596,50 @@ export class ReportsService {
         latestEvaluation.set(key, evaluation);
       }
     }
+
+    const interventionAssignmentIds = interventionAssignments.map((item) => item._id);
+    const interventionResponses = interventionAssignmentIds.length
+      ? await this.responseModel.find({ studentId: studentObjectId, assignmentId: { $in: interventionAssignmentIds } })
+        .select('assignmentId attemptCount attempts').lean()
+      : [];
+    const interventionResponseIds = interventionResponses.map((item) => item._id);
+    const interventionEvaluations = interventionResponseIds.length
+      ? await this.evaluationModel.find({ responseId: { $in: interventionResponseIds } })
+        .select('responseId submissionAttempt totalMarks marksAwarded percentage evaluatedAt overallFeedback nextSteps')
+        .sort({ evaluatedAt: -1 }).lean()
+      : [];
+    const interventionResponseByAssignment = new Map(interventionResponses.map((item) => [item.assignmentId.toString(), item]));
+    const interventionHistory = interventionAssignments.map((assignment) => {
+      const response = interventionResponseByAssignment.get(assignment._id.toString());
+      const attempt = response?.attempts?.find((item: { attemptNumber: number; submittedAt?: Date; isLate?: boolean }) => item.attemptNumber === response.attemptCount);
+      const evaluation = response ? interventionEvaluations.find((item) =>
+        item.responseId.toString() === response._id.toString() && item.submissionAttempt === response.attemptCount,
+      ) : undefined;
+      const overdue = assignment.kind === AssignmentKind.HOMEWORK
+        ? Boolean(assignment.dueAt && assignment.dueAt <= toDate)
+        : Boolean(assignment.sessionDate && assignment.sessionDate <= toDate);
+      return {
+        assignmentId: assignment._id,
+        supportWeaknessId: assignment.supportWeaknessId,
+        title: assignment.title,
+        kind: assignment.kind,
+        subject: assignment.subjectId,
+        assignedAt: assignment.assignedAt,
+        sessionDate: assignment.sessionDate,
+        dueAt: assignment.dueAt,
+        status: evaluation ? 'evaluated' : attempt?.submittedAt ? 'awaiting_evaluation' : overdue ? 'missing' : 'pending',
+        submittedAt: attempt?.submittedAt,
+        isLate: attempt?.isLate ?? false,
+        evaluation: evaluation ? {
+          marksAwarded: evaluation.marksAwarded,
+          totalMarks: evaluation.totalMarks,
+          percentage: evaluation.percentage,
+          evaluatedAt: evaluation.evaluatedAt,
+          feedback: evaluation.overallFeedback,
+          nextSteps: evaluation.nextSteps,
+        } : null,
+      };
+    });
 
     const work = assignments.map((assignment) => {
       const response = responseByAssignment.get(assignment._id.toString());
@@ -735,6 +792,7 @@ export class ReportsService {
         discipline: disciplineSummary,
       },
       work,
+      interventionHistory,
       classworkObservations,
       attendance: access.canViewAttendance ? attendance : undefined,
       handwriting,
