@@ -76,6 +76,7 @@ const navItems = [
   { group: 'Teaching & Assessment', label: 'Daily teaching overview', icon: IconCalendarEvent, path: '/daily-teaching', roles: ['admin', 'academic_coordinator', 'academic_head', 'principal', 'exam_coordinator', 'manager', 'teacher', 'eca_coordinator', 'quiz_club_coach', 'dance_coach', 'sports_coach'] },
   { group: 'Student performance', label: 'Daily learning records', icon: IconClipboardCheck, path: '/daily-learning-records', roles: ['admin', 'academic_coordinator', 'academic_head', 'principal', 'exam_coordinator', 'teacher'] },
   { group: 'Student performance', label: 'Progress reports', icon: IconChartLine, path: '/progress-reports', roles: ['admin', 'academic_coordinator', 'academic_head', 'principal', 'exam_coordinator', 'manager', 'level_coordinator', 'teacher'] },
+  { group: 'Student performance', label: 'Teacher follow-up dashboard', icon: IconClipboardCheck, path: '/teacher-follow-ups', roles: ['admin', 'academic_coordinator', 'academic_head', 'principal', 'exam_coordinator', 'teacher'] },
   { group: 'My learning', label: 'My timetable', icon: IconCalendar, path: '/my-timetable', roles: [...teachingRoles, 'student', 'parent'] },
   { group: 'My learning', label: 'My assigned work', icon: IconBook, path: '/my-work', roles: ['student'] },
   { group: 'School operations', label: 'Attendance', icon: IconClipboardCheck, path: '/attendance', roles: ['admin', 'level_coordinator', ...academicRoles, ...teachingRoles] },
