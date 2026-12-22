@@ -139,6 +139,31 @@ export class WeaknessesService {
     return weakness.save();
   }
 
+  async recordLinkedPracticeResult(id: Types.ObjectId, input: { percentage: number; marksAwarded: number; totalMarks: number; assignmentId: Types.ObjectId }, actor: WeaknessActor) {
+    const weakness = await this.getManagedWeakness(id.toString(), actor);
+    const plan = weakness.supportPlan as NonNullable<StudentWeakness['supportPlan']> | undefined;
+    if (!plan?.baseline || plan.status === 'closed') return null;
+    if (input.totalMarks <= 0 || input.marksAwarded < 0) return null;
+    const percentage = Math.max(0, Math.min(100, Number(input.percentage.toFixed(2))));
+    plan.progress.push({
+      score: input.marksAwarded,
+      maxScore: input.totalMarks,
+      percentage,
+      assessedAt: new Date(),
+      note: 'Automatically recorded from evaluated targeted practice.',
+      evidenceType: 'practice',
+      assignmentId: input.assignmentId,
+      recordedBy: new Types.ObjectId(actor.userId),
+    });
+    for (const goal of plan.goals) {
+      if (goal.status !== 'revised') goal.status = percentage >= goal.targetPercentage ? 'achieved' : 'active';
+    }
+    weakness.supportPlan = plan;
+    weakness.markModified('supportPlan');
+    await weakness.save();
+    return weakness;
+  }
+
   async recordSupportProgress(id: string, input: { score: number; maxScore: number; note?: string; evidenceType: 'practice' | 'reassessment'; assignmentId?: string }, actor: WeaknessActor) {
     const weakness = await this.getManagedWeakness(id, actor);
     const plan = weakness.supportPlan as NonNullable<StudentWeakness['supportPlan']> | undefined;
