@@ -72,6 +72,41 @@ export class WeaknessesService {
     }).lean();
   }
 
+  async findFollowUps(actor: WeaknessActor) {
+    const filter: Record<string, unknown> = { followUpAt: { $exists: true } };
+    if (actor.role === UserRole.TEACHER) {
+      const teacher = await this.teacherModel.findOne({
+        userId: new Types.ObjectId(actor.userId),
+        isActive: true,
+      }).select('_id').lean();
+      if (!teacher) throw new ForbiddenException('Active teacher profile not found');
+      const assignments = await this.teacherAssignmentModel.find({
+        teacherId: teacher._id,
+        isActive: true,
+      }).select('classId subjectId').lean();
+      if (!assignments.length) return [];
+      filter.$or = assignments.map((item) => ({ classId: item.classId, subjectId: item.subjectId }));
+    } else if (!ACADEMIC_STAFF_ROLES.includes(actor.role as (typeof ACADEMIC_STAFF_ROLES)[number])) {
+      throw new ForbiddenException('You cannot view learning-support follow-ups');
+    }
+    return this.weaknessModel.find(filter as never)
+      .populate('studentId', 'firstName middleName lastName admissionNumber rollNumber')
+      .populate('subjectId', 'code name')
+      .populate('classId', 'className section academicYear')
+      .sort({ followUpCompletedAt: 1, followUpAt: 1 })
+      .lean();
+  }
+
+  async completeFollowUp(id: string, actor: WeaknessActor) {
+    if (!Types.ObjectId.isValid(id)) throw new BadRequestException('Invalid weakness ID format');
+    const weakness = await this.weaknessModel.findById(id);
+    if (!weakness) throw new NotFoundException('Student weakness not found');
+    await this.assertCanManage(weakness, actor);
+    if (!weakness.followUpAt) throw new BadRequestException('Schedule a follow-up before completing it');
+    weakness.followUpCompletedAt = new Date();
+    return weakness.save();
+  }
+
   async findForStudent(studentId: string, actor: WeaknessActor) {
     if (!Types.ObjectId.isValid(studentId)) {
       throw new BadRequestException('Invalid student ID format');
