@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import axios from 'axios';
 import {
   Badge,
@@ -289,6 +289,8 @@ function errorMessage(error: unknown) {
 export function EventsPage() {
   const { user } = useAuth();
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const requestedEventId = searchParams.get('eventId');
   const [events, setEvents] = useState<QuizEvent[]>([]);
   const [loading, setLoading] = useState(true);
   const [opened, setOpened] = useState(false);
@@ -342,6 +344,13 @@ export function EventsPage() {
     const t = window.setTimeout(() => void load(), 0);
     return () => window.clearTimeout(t);
   }, [load]);
+
+  // A quiz can deep-link here to its owning event so roster actions always
+  // use the event's recommendation/selection/group-assignment workflow.
+  useEffect(() => {
+    if (!requestedEventId || !events.some((event) => event._id === requestedEventId)) return;
+    setExpanded(requestedEventId);
+  }, [requestedEventId, events]);
 
   useEffect(() => {
     if (!opened || user?.role === 'teacher') return;
