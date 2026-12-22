@@ -690,6 +690,15 @@ export class DashboardService {
         upcomingWork: progress?.work.filter((item) => item.status === 'pending') ?? [],
         dailyActivities: allDailyActivities,
         activeWeaknesses: progress?.weaknesses.filter((item) => item.status === WeaknessStatus.ACTIVE) ?? [],
+        learningSupportFollowUps: canViewResults ? (progress?.weaknesses ?? []).filter((item) => item.followUpAt).map((item) => ({
+          id: item._id,
+          learningArea: item.displayTag || item.tag,
+          subject: item.subjectId,
+          status: item.status,
+          followUpAt: item.followUpAt,
+          followUpNote: item.followUpNote,
+          followUpCompletedAt: item.followUpCompletedAt,
+        })) : [],
       };
     }));
     return {
