@@ -107,7 +107,6 @@ function AppRoutes() {
             <Route path="/daily-learning-records" element={<DailyLearningRecordPage />} />
             <Route path="/class-daily-performance" element={<ClassDailyPerformancePage />} />
             <Route path="/teacher-follow-ups" element={<TeacherFollowUpDashboardPage />} />
-            <Route path="/learning-support-analytics" element={<LearningSupportAnalyticsPage />} />
             <Route path="/assignments/:assignmentId/submissions" element={<AssignmentSubmissionsPage />} />
             <Route path="/students" element={<StudentsPage />} />
             <Route path="/students/:studentId" element={<StudentProfilePage />} />
@@ -116,6 +115,9 @@ function AppRoutes() {
           </Route>
           <Route element={<ProtectedRoute roles={['admin', 'academic_coordinator', 'academic_head', 'principal', 'exam_coordinator', 'manager', 'level_coordinator', 'teacher', 'parent']} />}>
             <Route path="/class-analytics" element={<ClassAnalyticsPage />} />
+          </Route>
+          <Route element={<ProtectedRoute roles={['admin', 'academic_coordinator', 'academic_head', 'principal', 'exam_coordinator', 'manager', 'level_coordinator', 'teacher']} />}>
+            <Route path="/learning-support-analytics" element={<LearningSupportAnalyticsPage />} />
           </Route>
           <Route element={<ProtectedRoute roles={['admin', 'academic_head', 'principal']} />}>
             <Route path="/audit-logs" element={<AuditLogsPage />} />
