@@ -29,6 +29,10 @@ interface AssignmentRow {
   totalMarks: number;
   questions: Array<{ questionId: string; questionText: string; marks: number }>;
 }
+interface ManualAssignmentQuestion {
+  questionText: string; questionType: string; questionLatex?: string; marks: number;
+  difficulty: string; assessmentMode: string; assessmentCriteria: string[];
+}
 interface AssignmentSummary {
   assigned: number; submitted: number; evaluated: number; awaitingEvaluation: number;
   missing: number; pending: number; late: number; completionRate: number; evaluationRate: number;
@@ -59,6 +63,13 @@ export function AssignmentsPage() {
   const [sessionDate, setSessionDate] = useState(searchParams.get('date') || new Date().toISOString().slice(0, 10));
   const [dueAt, setDueAt] = useState('');
   const [questionIds, setQuestionIds] = useState<string[]>([]);
+  const [manualQuestions, setManualQuestions] = useState<ManualAssignmentQuestion[]>([]);
+  const [manualQuestionText, setManualQuestionText] = useState('');
+  const [manualQuestionLatex, setManualQuestionLatex] = useState('');
+  const [manualQuestionType, setManualQuestionType] = useState('short_answer');
+  const [manualQuestionMarks, setManualQuestionMarks] = useState<number>(1);
+  const [manualAssessmentMode, setManualAssessmentMode] = useState('write_only');
+  const [manualAssessmentCriteria, setManualAssessmentCriteria] = useState<string[]>(['correctness', 'independence', 'handwriting']);
   const [allowLateSubmission, setAllowLateSubmission] = useState(false);
   const [maxAttempts, setMaxAttempts] = useState<number>(1);
   const [loading, setLoading] = useState(true);
@@ -151,7 +162,7 @@ export function AssignmentsPage() {
   }, [classId, subjectId]);
 
   const createAssignment = async (publishNow: boolean) => {
-    if (!title.trim() || !classId || !subjectId || !academicYearId || !periodId || (kind === 'homework' && questionIds.length === 0)) {
+    if (!title.trim() || !classId || !subjectId || !academicYearId || !periodId || (kind === 'homework' && questionIds.length === 0 && manualQuestions.length === 0)) {
       notifications.show({ title: 'Complete the assignment details', message: 'Choose a title, class, subject and timetable period. Homework also requires a published question.', color: 'red' });
       return;
     }
@@ -161,7 +172,7 @@ export function AssignmentsPage() {
     }
     const payload: Record<string, unknown> = {
       title: title.trim(), instructions: instructions.trim() || undefined,
-      classId, subjectId, academicYearId, questionIds, periodId, sessionType,
+      classId, subjectId, academicYearId, questionIds, manualQuestions, periodId, sessionType,
       ...(targetStudentId ? { studentIds: [targetStudentId] } : {}),
       ...(supportWeaknessId ? { supportWeaknessId } : {}),
       ...(supportInterventionId ? { supportInterventionId } : {}),
@@ -183,6 +194,9 @@ export function AssignmentsPage() {
       setTitle('');
       setInstructions('');
       setQuestionIds([]);
+      setManualQuestions([]);
+      setManualQuestionText('');
+      setManualQuestionLatex('');
       await loadAssignments();
     } catch (error: unknown) {
       const response = error as { response?: { data?: { message?: string | string[] } } };
@@ -267,6 +281,52 @@ export function AssignmentsPage() {
             nothingFoundMessage="No published questions for this class and subject."
             maxDropdownHeight={260}
           />
+          <Card withBorder radius="md">
+            <Group justify="space-between" mb="sm"><Text fw={600}>Add questions manually</Text><Badge variant="light">{manualQuestions.length} added</Badge></Group>
+            <Stack gap="sm">
+              <Textarea label="Question or activity" value={manualQuestionText} onChange={(event) => setManualQuestionText(event.currentTarget.value)} minRows={2} />
+              <Group grow>
+                <Select label="Format" value={manualQuestionType} onChange={(value) => value && setManualQuestionType(value)} data={[
+                  { value: 'short_answer', label: 'Short answer' }, { value: 'long_answer', label: 'Long answer' },
+                  { value: 'mathematical', label: 'Mathematical' }, { value: 'fill_blank', label: 'Fill in the blank' },
+                  { value: 'diagram', label: 'Diagram-based' }, { value: 'practical', label: 'Practical' },
+                ]} />
+                <NumberInput label="Marks" min={1} max={1000} value={manualQuestionMarks} onChange={(value) => setManualQuestionMarks(typeof value === 'number' ? value : 1)} />
+                <Select label="Assessment mode" value={manualAssessmentMode} onChange={(value) => {
+                  if (!value) return;
+                  setManualAssessmentMode(value);
+                  setManualAssessmentCriteria(value === 'read_only' ? ['memorization', 'meaning', 'fluency']
+                    : value === 'write_only' ? ['correctness', 'independence', 'handwriting']
+                    : ['meaning', 'fluency', 'correctness', 'independence', 'handwriting']);
+                }} data={[{ value: 'read_only', label: 'Read only' }, { value: 'write_only', label: 'Write only' }, { value: 'both', label: 'Both' }]} />
+              </Group>
+              <Textarea label="Mathematical expression (LaTeX, optional)" value={manualQuestionLatex} onChange={(event) => setManualQuestionLatex(event.currentTarget.value)} minRows={1} />
+              <MultiSelect label="Assessment criteria" data={[
+                { value: 'memorization', label: 'Memorization' }, { value: 'meaning', label: 'Meaning' },
+                { value: 'fluency', label: 'Fluency' }, { value: 'pronunciation', label: 'Pronunciation' },
+                { value: 'recall', label: 'Recall' }, { value: 'correctness', label: 'Correctness' },
+                { value: 'independence', label: 'Independence / help required' }, { value: 'working_steps', label: 'Working steps' },
+                { value: 'handwriting', label: 'Handwriting' }, { value: 'letter_formation', label: 'Letter formation' },
+                { value: 'spacing', label: 'Spacing' }, { value: 'alignment', label: 'Alignment' },
+                { value: 'presentation', label: 'Presentation' },
+              ]} value={manualAssessmentCriteria} onChange={setManualAssessmentCriteria} searchable />
+              <Group justify="flex-end"><Button leftSection={<IconPlus size={15} />} disabled={!manualQuestionText.trim()} onClick={() => {
+                setManualQuestions((items) => [...items, { questionText: manualQuestionText.trim(), questionLatex: manualQuestionLatex.trim() || undefined,
+                  questionType: manualQuestionType, marks: manualQuestionMarks, difficulty: 'medium', assessmentMode: manualAssessmentMode,
+                  assessmentCriteria: manualAssessmentCriteria }]);
+                setManualQuestionText(''); setManualQuestionLatex('');
+              }}>Add to question list</Button></Group>
+            </Stack>
+            {manualQuestions.length > 0 && <Table mt="md" striped withTableBorder>
+              <Table.Thead><Table.Tr><Table.Th>#</Table.Th><Table.Th>Question</Table.Th><Table.Th>Format</Table.Th><Table.Th>Marks</Table.Th><Table.Th>Assessment</Table.Th><Table.Th /></Table.Tr></Table.Thead>
+              <Table.Tbody>{manualQuestions.map((question, index) => <Table.Tr key={index}>
+                <Table.Td>{index + 1}</Table.Td><Table.Td><Text size="sm" lineClamp={2}>{question.questionText}</Text></Table.Td>
+                <Table.Td>{question.questionType.replaceAll('_', ' ')}</Table.Td><Table.Td>{question.marks}</Table.Td>
+                <Table.Td>{question.assessmentMode.replaceAll('_', ' ')}</Table.Td>
+                <Table.Td><Button size="xs" color="red" variant="subtle" onClick={() => setManualQuestions((items) => items.filter((_, itemIndex) => itemIndex !== index))}>Remove</Button></Table.Td>
+              </Table.Tr>)}</Table.Tbody>
+            </Table>}
+          </Card>
           <Group grow>
             <NumberInput label="Maximum attempts" min={1} max={10} value={maxAttempts} onChange={(value) => setMaxAttempts(typeof value === 'number' ? value : 1)} />
             <Checkbox mt="xl" label="Allow late submissions" checked={allowLateSubmission} onChange={(event) => setAllowLateSubmission(event.currentTarget.checked)} />
