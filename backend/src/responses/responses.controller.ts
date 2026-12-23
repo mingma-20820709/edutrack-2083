@@ -25,7 +25,7 @@ export class ResponsesController {
 
   @Post(':assignmentId/submit')
   @Roles(UserRole.STUDENT)
-  @ApiOperation({ summary: 'Submit answers for the authenticated student' })
+  @ApiOperation({ summary: 'Submit student responses; read-only activities may be submitted without written answers' })
   submit(
     @Param('assignmentId') assignmentId: string,
     @Body() dto: SubmitResponseDto,
