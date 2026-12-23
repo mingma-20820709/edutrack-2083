@@ -501,8 +501,7 @@ export function EventsPage() {
         if (recommended) {
           setForm((current) => current.scope === 'period' && !current.timetableSlot
             ? { ...current, timetableSlot: recommended, subject: recommended.subjectName,
-                classRange: `${recommended.className} ${recommended.section}`, classIds: [recommended.classId],
-                academicYearId: undefined }
+                classRange: `${recommended.className} ${recommended.section}`, classIds: [recommended.classId] }
             : current);
         }
       })
