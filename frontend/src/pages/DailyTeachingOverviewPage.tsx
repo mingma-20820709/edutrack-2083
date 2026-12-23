@@ -32,6 +32,7 @@ interface PeriodEntry {
   isCurrentPeriod?: boolean;
   isUpcomingPeriod?: boolean;
   periodState?: 'current' | 'upcoming' | 'completed';
+  students?: Array<{ _id: string; admissionNumber: string; name: string; rollNumber?: number | null; activityRecords?: Array<{ assignmentId: string; title: string; kind: 'classwork' | 'homework'; completion: string; timeliness: string; participation: string; handwriting: string; bookStatus: string; remarks?: string }> }>;
 }
 type AttendanceValue = 'present' | 'absent' | 'late' | 'leave';
 interface StudentActivitySummary {
@@ -251,6 +252,22 @@ export function DailyTeachingOverviewPage() {
                           </Stack>
                         )}
                         {!entry.assignments.length && !(entry.projects?.length ?? 0) && <Text size="xs" c="dimmed" mt="sm">No activities recorded for this period.</Text>}
+                        <Card withBorder radius="sm" mt="sm" padding="xs">
+                          <Group justify="space-between" mb="xs"><Text fw={700} size="sm">Period student performance register</Text><Badge variant="light">{entry.students?.length ?? 0} students</Badge></Group>
+                          {entry.students?.length ? <Table.ScrollContainer minWidth={1050}>
+                            <Table striped highlightOnHover withTableBorder>
+                              <Table.Thead><Table.Tr><Table.Th>Roll</Table.Th><Table.Th>Student</Table.Th><Table.Th>Admission no.</Table.Th><Table.Th>Activity</Table.Th><Table.Th>Completion</Table.Th><Table.Th>Timeliness</Table.Th><Table.Th>Participation</Table.Th><Table.Th>Handwriting</Table.Th><Table.Th>Book</Table.Th><Table.Th>Register</Table.Th></Table.Tr></Table.Thead>
+                              <Table.Tbody>{entry.students.map((student) => {
+                                const records = student.activityRecords ?? [];
+                                return records.length ? records.map((record) => <Table.Tr key={student._id + '-' + record.assignmentId}>
+                                  <Table.Td>{student.rollNumber ?? '—'}</Table.Td><Table.Td>{student.name}</Table.Td><Table.Td>{student.admissionNumber}</Table.Td><Table.Td><Text size="xs" fw={600}>{record.title}</Text><Badge size="xs" variant="light">{record.kind}</Badge></Table.Td>
+                                  <Table.Td>{record.completion.replaceAll('_', ' ')}</Table.Td><Table.Td>{record.timeliness.replaceAll('_', ' ')}</Table.Td><Table.Td>{record.participation.replaceAll('_', ' ')}</Table.Td><Table.Td>{record.handwriting.replaceAll('_', ' ')}</Table.Td><Table.Td>{record.bookStatus.replaceAll('_', ' ')}</Table.Td>
+                                  <Table.Td><Button size="xs" variant="light" onClick={() => navigate('/assignments/' + record.assignmentId + '/submissions')}>Open register</Button></Table.Td>
+                                </Table.Tr>) : <Table.Tr key={student._id}><Table.Td>{student.rollNumber ?? '—'}</Table.Td><Table.Td>{student.name}</Table.Td><Table.Td>{student.admissionNumber}</Table.Td><Table.Td colSpan={7}><Text size="xs" c="dimmed">No classwork/homework assigned in this period.</Text></Table.Td></Table.Tr>;
+                              })}</Table.Tbody>
+                            </Table>
+                          </Table.ScrollContainer> : <Text size="sm" c="dimmed">No active students are enrolled in this class section.</Text>}
+                        </Card>
                       </Card>
                     ))}
                   </Stack>
