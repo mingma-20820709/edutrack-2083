@@ -999,7 +999,7 @@ export class ReportsService {
     if (query.subjectId && (isAcademic || role === UserRole.LEVEL_COORDINATOR)) filter.subjectId = this.objectId(query.subjectId, 'subject');
     const weaknesses = await this.weaknessModel.find(filter as never).populate('studentId', 'firstName middleName lastName rollNumber admissionNumber').populate('subjectId', 'name code').lean();
     const today = new Date(); today.setUTCHours(0, 0, 0, 0);
-    const plans = weaknesses.filter((item) => !allowedSubjects.has(item.classId.toString()) || !query.subjectId || allowedSubjects.get(item.classId.toString())?.some((id) => id.equals(item.subjectId as Types.ObjectId))).map((item) => {
+    const plans = weaknesses.filter((item) => { const permittedSubjects = allowedSubjects.get(item.classId.toString()); return !permittedSubjects || permittedSubjects.some((id) => id.equals(item.subjectId as Types.ObjectId)); }).map((item) => {
       const plan = item.supportPlan as NonNullable<StudentWeakness['supportPlan']>;
       const progress = [...(plan.progress ?? [])].sort((a, b) => new Date(a.assessedAt).getTime() - new Date(b.assessedAt).getTime());
       const reassessments = progress.filter((entry) => entry.evidenceType === 'reassessment');
