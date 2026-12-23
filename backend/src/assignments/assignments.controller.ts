@@ -11,6 +11,7 @@ import { UpdateAssignmentDto } from './dto/update-assignment.dto.js';
 import { CreateClassworkDto } from './dto/create-classwork.dto.js';
 import { CreateHomeworkDto } from './dto/create-homework.dto.js';
 import { AssignmentKind, AssignmentStatus } from './schemas/assignment.schema.js';
+import { AssessmentObservationValue, QuestionAssessmentCriterion } from '../questions/schemas/question.schema.js';
 
 @ApiTags('Assignments')
 @ApiBearerAuth()
@@ -37,7 +38,7 @@ export class AssignmentsController {
   saveStudentRecords(@Param('id') id: string, @Body() body: { records: Array<{
     studentId: string; completion?: string; timeliness?: string; participation?: string;
     handwriting?: string; bookStatus?: string; remarks?: string;
-    questionObservations?: Array<{ questionId: string; criterionResults?: Array<{ criterion: string; value: string; remark?: string }>; remark?: string }>;
+    questionObservations?: Array<{ questionId: string; criterionResults?: Array<{ criterion: QuestionAssessmentCriterion; value: AssessmentObservationValue; remark?: string }>; remark?: string }>;
   }> }, @CurrentUser() actor: AssignmentActor) {
     return this.assignmentsService.saveClassworkStudentRecords(id, body.records ?? [], actor);
   }
