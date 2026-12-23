@@ -191,7 +191,7 @@ export function StudentWorkPage() {
                 </div>
                 <Text size="sm" fw={700}>{assignment.questions.reduce((sum, question) => sum + (question.assessmentMode === 'read_only' ? 0 : question.marks), 0)} marks</Text>
               </Group>
-              {assignment.instructions && <Text size="sm" mt="sm">{assignment.instructions}</Text>
+              {assignment.instructions && <Text size="sm" mt="sm">{assignment.instructions}</Text>}
               {assignment.teacherRecord && <Card withBorder radius="md" mt="sm">
                 <Text fw={700} size="sm">Teacher's observations</Text>
                 <Text size="xs" c="dimmed" mt="xs">{assignment.teacherRecord.completion ? 'Completion: ' + assignment.teacherRecord.completion.replaceAll('_', ' ') : ''}{assignment.teacherRecord.handwriting ? ' · Handwriting: ' + assignment.teacherRecord.handwriting.replaceAll('_', ' ') : ''}{assignment.teacherRecord.remarks ? ' · ' + assignment.teacherRecord.remarks : ''}</Text>
