@@ -139,6 +139,11 @@ export function GkBankPage() {
       options,
       subcategoryId: form.subcategoryId || undefined,
       subtopicId: form.subtopicId || undefined,
+      sourcePublishedAt: form.sourcePublishedAt || undefined,
+      validFrom: form.validFrom || undefined,
+      validUntil: form.validUntil || undefined,
+      sourceName: form.sourceName || undefined,
+      sourceUrl: form.sourceUrl || undefined,
       status: 'draft',
     };
     try {
@@ -218,7 +223,7 @@ export function GkBankPage() {
             <Table.Tbody>
               {questions.map((question) => (
                 <Table.Tr key={question._id}>
-                  <Table.Td><Text fw={600} lineClamp={2}>{question.text}</Text>{question.textNepali && <Text size="xs" c="dimmed" lineClamp={1}>{question.textNepali}</Text>}</Table.Td>
+                  <Table.Td><Text fw={600} lineClamp={2}>{question.text}</Text>{question.textNepali && <Text size="xs" c="dimmed" lineClamp={1}>{question.textNepali}</Text>}{question.sourceName && <Text size="xs" c="dimmed">Source: {question.sourceName}</Text>}</Table.Td>
                   <Table.Td><Text size="sm">{categoryName(question.categoryId)}{question.subcategoryId ? ` / ${categoryName(question.subcategoryId)}` : ''}{question.subtopicId ? ` / ${categoryName(question.subtopicId)}` : ''}</Text></Table.Td>
                   <Table.Td><Badge variant="light" color={question.difficulty === 'hard' ? 'red' : question.difficulty === 'easy' ? 'teal' : 'blue'}>{question.difficulty}</Badge></Table.Td>
                   <Table.Td>{question.language}</Table.Td>
