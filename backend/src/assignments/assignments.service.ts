@@ -335,7 +335,7 @@ export class AssignmentsService {
     const assignment = await this.assignmentModel.findById(id);
     if (!assignment) throw new NotFoundException('Classwork not found');
     if (![AssignmentKind.CLASSWORK, AssignmentKind.HOMEWORK].includes(assignment.kind)) throw new BadRequestException('Student performance records are available only for classwork or homework');
-    await this.assertAssignmentAccess(assignment, actor);
+    await this.assertAssignmentTeachingAccess(assignment, actor);
     const allowed = new Set(assignment.studentIds.map((studentId) => studentId.toString()));
     const seen = new Set<string>();
     const choices = {
@@ -482,7 +482,7 @@ export class AssignmentsService {
       .select('-questions.answerKey -questions.explanation -questions.markingRubric')
       .lean();
     if (!assignment) throw new NotFoundException('Assignment not found');
-    await this.assertAssignmentAccess(assignment, actor);
+    await this.assertAssignmentTeachingAccess(assignment, actor);
     const populated = await this.assignmentModel.findById(id)
       .select('-questions.answerKey -questions.explanation -questions.markingRubric')
       .populate('classId', 'className section academicYear')
@@ -564,6 +564,19 @@ export class AssignmentsService {
     assignment.status = AssignmentStatus.CLOSED;
     assignment.closedAt = new Date();
     return this.toSafeAssignment(await assignment.save());
+  }
+
+  private async assertAssignmentTeachingAccess(assignment: Pick<Assignment, 'classId' | 'subjectId' | 'academicYearId'>, actor: AssignmentActor) {
+    if (TEACHING_STAFF_ROLES.includes(actor.role as (typeof TEACHING_STAFF_ROLES)[number])) {
+      await this.assertTeacherAssignment(
+        actor,
+        assignment.classId.toString(),
+        assignment.subjectId.toString(),
+        assignment.academicYearId.toString(),
+      );
+      return;
+    }
+    this.assertAcademicStaff(actor);
   }
 
   private async assertAssignmentAccess(assignment: Pick<Assignment, 'classId' | 'subjectId' | 'academicYearId' | 'createdBy'>, actor: AssignmentActor) {
