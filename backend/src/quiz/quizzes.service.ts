@@ -2659,6 +2659,7 @@ export class QuizzesService {
     }
     const filter: Record<string, unknown> = {
       status: 'approved',
+      verificationStatus: 'verified',
       ...(autoPick.excludeQuestionIds?.length
         ? { _id: { $nin: autoPick.excludeQuestionIds.map((id) => new Types.ObjectId(id)) } }
         : {}),
@@ -2729,6 +2730,7 @@ export class QuizzesService {
         _id: { $in: ids },
         scope: 'global',
         status: 'approved',
+        verificationStatus: 'verified',
       }).lean();
       const byId = new Map(docs.map((question) => [String(question._id), question]));
       return configs.map((config, index) => {
