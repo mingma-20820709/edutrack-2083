@@ -76,7 +76,7 @@ export class ProjectActivitiesService {
   const resources=(dto.resources??[]).map(item=>({label:item.label.trim(),url:item.url.trim()}));
   for(const item of resources){let parsed:URL;try{parsed=new URL(item.url)}catch{throw new BadRequestException('Project resource URLs must be valid HTTP or HTTPS links.')}if(!['http:','https:'].includes(parsed.protocol)) throw new BadRequestException('Project resource URLs must use HTTP or HTTPS.');}
   return this.projectModel.create({
-   title:dto.title.trim(),instructions:dto.instructions.trim(),classId:dto.classId,subjectId:dto.subjectId,
+   activityType:dto.activityType??'project',title:dto.title.trim(),instructions:dto.instructions.trim(),classId:dto.classId,subjectId:dto.subjectId,
    topicId:dto.topicId,academicYearId:dto.academicYearId,periodId:dto.periodId,sessionType:dto.sessionType,
    dayOfWeek:dto.dayOfWeek,studentIds:selected,resources,assignedAt,dueAt,status:ProjectActivityStatus.DRAFT,createdBy:actor.userId,
   });
@@ -86,6 +86,7 @@ export class ProjectActivitiesService {
   if(query.classId) filter.classId=new Types.ObjectId(query.classId);
   if(query.subjectId) filter.subjectId=new Types.ObjectId(query.subjectId);
   if(query.status) filter.status=query.status;
+  if(query.activityType) filter.activityType=query.activityType;
   if(TEACHING_STAFF_ROLES.includes(actor.role as never)){
    const teacher=await this.teacherModel.findOne({userId:actor.userId,isActive:true}).select('_id').lean();
    if(!teacher) throw new ForbiddenException('Active teacher profile not found.');
