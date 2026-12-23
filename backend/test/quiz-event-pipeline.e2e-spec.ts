@@ -210,7 +210,8 @@ describe('Competition event qualification pipeline (isolated MongoDB e2e)', () =
 
 
   it('transfers qualified rosters into final individual, group and house quizzes and runs the group live pipeline', async () => {
-    await withSchoolId(new Types.ObjectId().toString(), async () => {
+    const schoolId = new Types.ObjectId().toString();
+    await withSchoolId(schoolId, async () => {
       const actorId = new Types.ObjectId();
       const students = await studentModel.create(Array.from({ length: 6 }, (_, index) => ({
         admissionNumber: `PIPE-FINAL-${index + 1}`,
@@ -238,7 +239,7 @@ describe('Competition event qualification pipeline (isolated MongoDB e2e)', () =
       });
 
       const individualEvent = await eventModel.create({
-        name: 'Final Individual Pipeline', type: 'individual', scope: 'school', participationMode: 'individual',
+        name: 'Final Individual Pipeline', type: 'classroom', scope: 'school', participationMode: 'individual',
         subject: 'General Knowledge', classRange: '4-10', difficulty: 'mixed', questionCount: 1,
         status: 'upcoming', scheduledAt: new Date('2027-03-02T04:15:00.000Z'),
         capacity: 2, applicationsOpen: false, createdBy: actorId, organizerIds: [actorId],
@@ -329,11 +330,10 @@ describe('Competition event qualification pipeline (isolated MongoDB e2e)', () =
       const teamAttempts = await attemptModel.find({ quizId: groupQuiz._id }).sort({ createdAt: 1 }).lean();
       expect(live.status).toBe('live');
       expect(teamAttempts).toHaveLength(2);
-      expect(teamAttempts.map((attempt) => String(attempt.userId))).toEqual(
-        students.slice(0, 4).filter((student) => [ids[0], ids[2]].some((id) => String(id) === String(student._id)))
-          .map((student) => String(student.userId)),
-      );
       expect(teamAttempts.every((attempt) => attempt.participantType === 'group')).toBe(true);
+      expect(teamAttempts.map((attempt) => attempt.participantName).sort()).toEqual(
+        groupQuiz.eventGroups.map((group) => group.name).sort(),
+      );
 
       await quizzes.submitAnswer(String(groupQuiz._id), {
         attemptId: String(teamAttempts[0]._id), questionId: String(firstMainId), answer: 'yes',
