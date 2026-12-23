@@ -169,7 +169,7 @@ export function LearningSignalsPage() {
         </Stack>
       </>}
     </Modal>
-  return <div className="page">
+  <div className="page">
     <Group justify="space-between" align="flex-start" mb="lg">
       <div>
         <Text size="sm" c="dimmed">Student performance</Text>
@@ -241,15 +241,11 @@ export function LearningSignalsPage() {
                       </Group>
                       {signal.evidence.map((line, index) => <Text key={index} size="xs" c="dimmed">{line}</Text>)}
                       <Text size="sm" mt={6}><Text span fw={600}>Suggested next step: </Text>{signal.recommendation}</Text>
+                      <Group justify="flex-end" mt="xs"><Button size="xs" leftSection={<IconClipboardPlus size={14}/>} onClick={() => openIntervention(item.student, signal)} disabled={!signal.subjectId}>Confirm and plan support</Button></Group>
                     </Card>)}
                   </Stack>
                 </Table.Td>
-                <Table.Td>
-                  <Stack gap="xs">
-                    <Button size="xs" variant="light" onClick={() => navigate('/learning-profile/' + item.student.id)}>Open profile</Button>
-                    <Button size="xs" leftSection={<IconClipboardPlus size={14}/>} onClick={() => openIntervention(item.student, signal)} disabled={!signal.subjectId}>Plan support</Button>
-                  </Stack>
-                </Table.Td>
+                <Table.Td><Button size="xs" variant="light" onClick={() => navigate('/learning-profile/' + item.student.id)}>Open profile</Button></Table.Td>
               </Table.Tr>)}
             </Table.Tbody>
           </Table>
