@@ -5,6 +5,19 @@ import type { HydratedDocument } from 'mongoose';
 export type EvaluationDocument = HydratedDocument<Evaluation>;
 
 @Schema({ _id: false })
+export class EvaluatedCriterionResult {
+  @Prop({ type: String, required: true })
+  criterion: string;
+
+  @Prop({ type: String, required: true })
+  value: string;
+
+  @Prop({ trim: true, maxlength: 1000 })
+  remark?: string;
+}
+export const EvaluatedCriterionResultSchema = SchemaFactory.createForClass(EvaluatedCriterionResult);
+
+@Schema({ _id: false })
 export class EvaluatedQuestionResult {
   @Prop({ type: Types.ObjectId, ref: 'CurriculumQuestion', required: true })
   questionId: Types.ObjectId;
@@ -23,6 +36,9 @@ export class EvaluatedQuestionResult {
 
   @Prop({ type: [String], default: [] })
   weaknessTags: string[];
+
+  @Prop({ type: [EvaluatedCriterionResultSchema], default: [] })
+  criterionResults: EvaluatedCriterionResult[];
 
   @Prop({ type: [String], default: [] })
   strengths: string[];
