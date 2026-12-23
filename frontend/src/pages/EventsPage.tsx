@@ -505,6 +505,10 @@ export function EventsPage() {
                 subject: recommended.subjectName,
                 classRange: `${recommended.className} ${recommended.section}`,
                 classIds: [recommended.classId],
+                scheduledAt: finalDateEdited.current ? current.scheduledAt : dateForTeacherSlot(recommended),
+                selectionScheduledAt: selectionDateEdited.current
+                  ? current.selectionScheduledAt
+                  : dateForTeacherSlot(recommended, 1),
               }
             : current);
         }
@@ -570,6 +574,8 @@ export function EventsPage() {
         configureGroupsLater: form.participationMode === 'group' ? form.configureGroupsLater : false,
       });
       setOpened(false);
+      selectionDateEdited.current = false;
+      finalDateEdited.current = false;
       setForm(blank);
       await load();
       notifications.show({ title: 'Event created', message: 'Your event is ready to organize.', color: 'green' });
