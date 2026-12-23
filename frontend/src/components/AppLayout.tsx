@@ -68,9 +68,8 @@ type EduTheme = 'midnight' | 'violet' | 'emerald' | 'sunset' | 'ocean';
 const navItems = [
   { group: 'Overview', label: 'Overview', icon: IconLayoutDashboard, path: '/dashboard', roles: ['admin', 'academic_coordinator', 'academic_head', 'principal', 'exam_coordinator', 'manager', 'teacher', 'eca_coordinator', 'quiz_club_coach', 'dance_coach', 'sports_coach'] },
   { group: 'Teaching & Assessment', label: 'Question bank', icon: IconBook, path: '/assessment-questions', roles: ['admin', 'academic_coordinator', 'academic_head', 'principal', 'exam_coordinator', 'teacher'] },
-  { group: 'Teaching & Assessment', label: 'Homework', icon: IconBook, path: '/assignments?kind=homework', roles: ['admin', 'academic_coordinator', 'academic_head', 'principal', 'exam_coordinator', 'teacher'] },
-  { group: 'Teaching & Assessment', label: 'Classwork', icon: IconClipboardList, path: '/assignments?kind=classwork', roles: ['admin', 'academic_coordinator', 'academic_head', 'principal', 'exam_coordinator', 'teacher'] },
-  { group: 'Teaching & Assessment', label: 'Project activities', icon: IconBook, path: '/project-activities', roles: ['admin', 'academic_coordinator', 'academic_head', 'principal', 'exam_coordinator', 'teacher'] },
+  { group: 'Teaching & Assessment', label: 'Homework & Classwork', icon: IconClipboardList, path: '/assignments', roles: ['admin', 'academic_coordinator', 'academic_head', 'principal', 'exam_coordinator', 'teacher'] },
+  { group: 'Teaching & Assessment', label: 'Practical & Project', icon: IconBook, path: '/project-activities', roles: ['admin', 'academic_coordinator', 'academic_head', 'principal', 'exam_coordinator', 'teacher'] },
   { group: 'My learning', label: 'My projects', icon: IconBook, path: '/my-projects', roles: ['student', 'parent'] },
   { group: 'Teaching & Assessment', label: 'Daily Activities', icon: IconCalendarEvent, path: '/daily-teaching', roles: ['admin', 'academic_coordinator', 'academic_head', 'principal', 'exam_coordinator', 'manager', 'teacher', 'eca_coordinator', 'quiz_club_coach', 'dance_coach', 'sports_coach'] },
   { group: 'Student performance', label: 'Daily learning records', icon: IconClipboardCheck, path: '/daily-learning-records', roles: ['admin', 'academic_coordinator', 'academic_head', 'principal', 'exam_coordinator', 'teacher'] },
