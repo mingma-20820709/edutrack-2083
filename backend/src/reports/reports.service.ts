@@ -566,7 +566,7 @@ export class ReportsService {
     };
     if (filterSubject) interventionFilter.subjectId = filterSubject;
     const interventionAssignments = await this.assignmentModel.find(interventionFilter as never)
-      .select('kind title subjectId topicId supportWeaknessId assignedAt sessionDate dueAt totalMarks')
+      .select('kind title subjectId topicId supportWeaknessId supportInterventionId assignedAt sessionDate dueAt totalMarks')
       .populate('subjectId', 'name code')
       .populate('topicId', 'name title')
       .populate('supportWeaknessId', 'tag displayTag topicId')
@@ -660,6 +660,7 @@ export class ReportsService {
           ? { tag: (assignment.supportWeaknessId as unknown as { tag?: string }).tag, displayTag: (assignment.supportWeaknessId as unknown as { displayTag?: string }).displayTag, topicId: (assignment.supportWeaknessId as unknown as { topicId?: unknown }).topicId }
           : assignment.supportWeaknessId,
         topic: assignment.topicId,
+        supportInterventionId: assignment.supportInterventionId,
         title: assignment.title,
         kind: assignment.kind,
         subject: assignment.subjectId,
