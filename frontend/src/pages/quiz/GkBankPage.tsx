@@ -45,6 +45,7 @@ export function GkBankPage() {
   const [topicFilter, setTopicFilter] = useState<string | null>(null);
   const [subtopicFilter, setSubtopicFilter] = useState<string | null>(null);
   const [difficultyFilter, setDifficultyFilter] = useState<string | null>(null);
+  const [verificationFilter, setVerificationFilter] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [opened, setOpened] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
@@ -70,7 +71,7 @@ export function GkBankPage() {
     setLoading(true);
     try {
       const { data } = await api.get<PageResponse<GkQuestion>>('/gk/questions', {
-        params: { page: nextPage, limit: 15, search: search.trim() || undefined, categoryId: categoryFilter || undefined, subcategoryId: topicFilter || undefined, subtopicId: subtopicFilter || undefined, difficulty: difficultyFilter || undefined },
+        params: { page: nextPage, limit: 15, search: search.trim() || undefined, categoryId: categoryFilter || undefined, subcategoryId: topicFilter || undefined, subtopicId: subtopicFilter || undefined, difficulty: difficultyFilter || undefined, verificationStatus: verificationFilter || undefined },
       });
       setQuestions(data.data);
       setPage(data.pagination.page);
@@ -81,7 +82,7 @@ export function GkBankPage() {
     } finally {
       setLoading(false);
     }
-  }, [search, categoryFilter, topicFilter, subtopicFilter, difficultyFilter]);
+  }, [search, categoryFilter, topicFilter, subtopicFilter, difficultyFilter, verificationFilter]);
 
   useEffect(() => { void loadCategories(); }, [loadCategories]);
   useEffect(() => { void loadQuestions(1); }, [loadQuestions]);
@@ -221,6 +222,7 @@ export function GkBankPage() {
           <Select label="Topic" placeholder="All topics" clearable disabled={!categoryFilter} value={topicFilter} onChange={(value) => { setTopicFilter(value); setSubtopicFilter(null); }} data={filterTopics.map((item) => ({ value: item._id, label: item.name }))} />
           <Select label="Subtopic" placeholder="All subtopics" clearable disabled={!topicFilter} value={subtopicFilter} onChange={setSubtopicFilter} data={filterSubtopics.map((item) => ({ value: item._id, label: item.name }))} />
           <Select label="Difficulty" placeholder="All levels" clearable value={difficultyFilter} onChange={setDifficultyFilter} data={['easy', 'medium', 'hard'].map((value) => ({ value, label: value[0].toUpperCase() + value.slice(1) }))} />
+          <Select label="Verification" placeholder="All verification states" clearable value={verificationFilter} onChange={setVerificationFilter} data={[{ value: 'verified', label: 'Verified' }, { value: 'unverified', label: 'Unverified' }, { value: 'needs_review', label: 'Needs review' }]} />
           <Button variant="light" onClick={() => void loadQuestions(1)}>Apply</Button>
         </Group>
         <Table.ScrollContainer minWidth={760}>
