@@ -18,6 +18,8 @@ import {
   ValidateNested,
 } from 'class-validator';
 import {
+  QuestionAssessmentCriterion,
+  QuestionAssessmentMode,
   QuestionDifficulty,
   QuestionType,
 } from '../schemas/question.schema.js';
@@ -116,6 +118,16 @@ export class CreateQuestionDto {
   @IsOptional()
   @IsObject()
   markingRubric?: Record<string, unknown>;
+
+  @IsOptional()
+  @IsEnum(QuestionAssessmentMode)
+  assessmentMode?: QuestionAssessmentMode;
+
+  @IsOptional()
+  @IsArray()
+  @ArrayMaxSize(13)
+  @IsEnum(QuestionAssessmentCriterion, { each: true })
+  assessmentCriteria?: QuestionAssessmentCriterion[];
 
   @IsOptional()
   @IsEnum(QuestionDifficulty)
