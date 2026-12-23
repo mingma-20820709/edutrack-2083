@@ -297,7 +297,7 @@ export class AssignmentsService {
     }));
     const snapshots: AssignmentQuestionSnapshot[] = [...bankSnapshots, ...manualSnapshots];
 
-    const totalMarks = snapshots.reduce((sum, question) => sum + question.marks, 0);
+    const totalMarks = snapshots.reduce((sum, question) => sum + (question.assessmentMode === QuestionAssessmentMode.READ_ONLY ? 0 : question.marks), 0);
     const created = await this.assignmentModel.create({
       kind,
       title: dto.title.trim(),
