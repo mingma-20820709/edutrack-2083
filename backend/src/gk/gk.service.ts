@@ -130,7 +130,7 @@ export class GkService {
       if (!topic) throw new BadRequestException('Choose a topic before choosing a subtopic');
       if (!isValidObjectId(subtopicId)) throw new BadRequestException('Invalid GK subtopic');
       const subtopic = await this.categoryModel.findOne({
-        _id: new Types.ObjectId(subtopicId), scope: 'global', parentId: topic._id, isActive: true,
+        _id: new Types.ObjectId(subtopicId), scope: 'global', parentId: new Types.ObjectId(topicId), isActive: true,
       });
       if (!subtopic) throw new BadRequestException('Subtopic does not belong to the selected global GK topic');
     }
