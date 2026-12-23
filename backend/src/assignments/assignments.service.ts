@@ -196,6 +196,10 @@ export class AssignmentsService {
     }
 
     let supportWeaknessId: Types.ObjectId | undefined;
+    let supportInterventionId: string | undefined;
+    if (dto.supportInterventionId && !dto.supportWeaknessId) {
+      throw new BadRequestException('An intervention link requires a learning-support record');
+    }
     if (dto.supportWeaknessId) {
       this.assertObjectId(dto.supportWeaknessId);
       if (kind !== AssignmentKind.CLASSWORK) {
@@ -209,11 +213,19 @@ export class AssignmentsService {
         studentId: new Types.ObjectId(selectedIds[0]),
         classId: new Types.ObjectId(dto.classId),
         subjectId: new Types.ObjectId(dto.subjectId),
-      }).select('_id').lean();
+      }).select('_id supportPlan').lean();
       if (!weakness) {
         throw new BadRequestException('The selected learning-support record must belong to the targeted student, class and subject');
       }
       supportWeaknessId = weakness._id;
+      if (dto.supportInterventionId) {
+        const plan = weakness.supportPlan as { status?: string; interventions?: Array<{ id: string; status: string }> } | undefined;
+        const intervention = plan?.interventions?.find((item) => item.id === dto.supportInterventionId);
+        if (!intervention || !['planned', 'active'].includes(intervention.status) || plan?.status === 'closed') {
+          throw new BadRequestException('Select an active or planned intervention belonging to this learning-support record');
+        }
+        supportInterventionId = intervention.id;
+      }
     }
 
     const requestedQuestionIds = dto.questionIds ?? [];
@@ -269,6 +281,7 @@ export class AssignmentsService {
       subjectId: new Types.ObjectId(dto.subjectId),
       topicId: dto.topicId ? new Types.ObjectId(dto.topicId) : undefined,
       supportWeaknessId,
+      supportInterventionId,
       periodId: new Types.ObjectId(dto.periodId),
       sessionType: dto.sessionType as AcademicSessionType,
       dayOfWeek: dto.dayOfWeek as TimetableDay,
