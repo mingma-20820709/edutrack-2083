@@ -150,7 +150,7 @@ export class WeaknessesService {
     return weakness.save();
   }
 
-  async recordLinkedPracticeResult(id: Types.ObjectId, input: { percentage: number; marksAwarded: number; totalMarks: number; assignmentId: Types.ObjectId }, actor: WeaknessActor) {
+  async recordLinkedPracticeResult(id: Types.ObjectId, input: { percentage: number; marksAwarded: number; totalMarks: number; assignmentId: Types.ObjectId; interventionId?: string }, actor: WeaknessActor) {
     const weakness = await this.getManagedWeakness(id.toString(), actor);
     const plan = weakness.supportPlan as NonNullable<StudentWeakness['supportPlan']> | undefined;
     if (!plan?.baseline || plan.status === 'closed') return null;
@@ -164,6 +164,7 @@ export class WeaknessesService {
       note: 'Automatically recorded from evaluated targeted practice.',
       evidenceType: 'practice',
       assignmentId: input.assignmentId,
+      interventionId: input.interventionId,
       recordedBy: new Types.ObjectId(actor.userId),
     });
     weakness.supportPlan = plan;
@@ -172,7 +173,7 @@ export class WeaknessesService {
     return weakness;
   }
 
-  async recordSupportProgress(id: string, input: { score: number; maxScore: number; note?: string; evidenceType: 'practice' | 'reassessment'; assignmentId?: string }, actor: WeaknessActor) {
+  async recordSupportProgress(id: string, input: { score: number; maxScore: number; note?: string; evidenceType: 'practice' | 'reassessment'; assignmentId?: string; interventionId?: string }, actor: WeaknessActor) {
     const weakness = await this.getManagedWeakness(id, actor);
     const plan = weakness.supportPlan as NonNullable<StudentWeakness['supportPlan']> | undefined;
     if (!plan?.baseline) throw new BadRequestException('Record a baseline assessment before adding progress');
@@ -181,6 +182,15 @@ export class WeaknessesService {
       throw new BadRequestException('Progress score must be between zero and the maximum score');
     }
     if (input.assignmentId && !Types.ObjectId.isValid(input.assignmentId)) throw new BadRequestException('Invalid linked practice assignment');
+    if (input.interventionId) {
+      const intervention = plan.interventions?.find((item) => item.id === input.interventionId);
+      if (!intervention || intervention.status === 'changed') {
+        throw new BadRequestException('The selected intervention does not belong to this support plan or is no longer active');
+      }
+      if (input.evidenceType !== 'reassessment') {
+        throw new BadRequestException('Manually linked intervention evidence must be a formal reassessment');
+      }
+    }
     const percentage = Math.round((input.score / input.maxScore) * 10000) / 100;
     plan.progress.push({
       score: input.score,
@@ -190,6 +200,7 @@ export class WeaknessesService {
       note: input.note?.trim(),
       evidenceType: input.evidenceType,
       assignmentId: input.assignmentId ? new Types.ObjectId(input.assignmentId) : undefined,
+      interventionId: input.interventionId,
       recordedBy: new Types.ObjectId(actor.userId),
     });
     const latest = [...plan.progress].sort((a, b) => new Date(b.assessedAt).getTime() - new Date(a.assessedAt).getTime())[0];
