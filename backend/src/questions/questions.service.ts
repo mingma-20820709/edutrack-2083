@@ -199,7 +199,7 @@ export class QuestionsService {
     const contentChanged = [
       'subjectId', 'topicId', 'classIds', 'questionType', 'questionText',
       'questionLatex', 'options', 'media', 'answerKey', 'explanation',
-      'markingRubric', 'difficulty', 'marks', 'negativeMarks', 'tags',
+      'markingRubric', 'assessmentMode', 'assessmentCriteria', 'difficulty', 'marks', 'negativeMarks', 'tags',
     ].some((key) => JSON.stringify((previous as unknown as Record<string, unknown>)[key]) !==
       JSON.stringify((question.toObject() as unknown as Record<string, unknown>)[key]));
 
