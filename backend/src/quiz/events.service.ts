@@ -270,10 +270,13 @@ export class EventsService {
         }
       }
 
-      await this.schoolEventModel.updateOne(
+      const linkedCommonEvent = await this.schoolEventModel.updateOne(
         { _id: schoolEvent._id },
         { $set: { moduleRecordId: event._id, moduleKey: 'quiz' } },
       );
+      if (linkedCommonEvent.matchedCount !== 1) {
+        throw new Error('The common event record could not be linked to its quiz record');
+      }
       return event;
     } catch (error) {
       if (createdEventId) {
@@ -291,6 +294,7 @@ export class EventsService {
   async findAll() {
     return this.eventModel
       .find()
+      .populate('schoolEventId')
       .populate('participants.recommendedBy', 'displayName username')
       .populate('participants.houseId', 'name color')
       .populate('houseIds', 'name color')
@@ -306,6 +310,7 @@ export class EventsService {
     if (!isValidObjectId(id)) throw new BadRequestException('Invalid event ID');
     const event = await this.eventModel
       .findById(id)
+      .populate('schoolEventId')
       .populate('participants.recommendedBy', 'displayName username')
       .populate('participants.houseId', 'name color')
       .populate('houseIds', 'name color')
