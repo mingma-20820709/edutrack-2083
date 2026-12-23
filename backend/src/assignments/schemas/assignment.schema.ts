@@ -24,6 +24,9 @@ export class AssignmentQuestionSnapshot {
   @Prop({ type: Types.ObjectId, ref: 'CurriculumQuestion', required: true })
   questionId: Types.ObjectId;
 
+  @Prop({ type: String, enum: ['question_bank', 'manual'], default: 'question_bank' })
+  source: 'question_bank' | 'manual';
+
   @Prop({ required: true, min: 1 })
   questionVersion: number;
 
