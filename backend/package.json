@@ -30,7 +30,8 @@
     "seed:quiz-round-library": "node --env-file=.env --import tsx src/database/seeds/quiz-round-library.seed.ts",
     "cleanup:question-bank": "node --env-file=.env --import tsx src/database/seeds/question-bank-cleanup.seed.ts",
     "seed:platform-admin": "npm run build && node --env-file=.env dist/database/seeds/platform-admin.seed.js",
-    "audit:school-integration": "node --env-file=.env.school-test --import tsx src/database/seeds/school-integration-audit.ts"
+    "audit:school-integration": "node --env-file=.env.school-test --import tsx src/database/seeds/school-integration-audit.ts",
+    "seed:grade10-curriculum": "node --env-file=.env --import tsx src/database/seeds/grade10-curriculum.seed.ts"
   },
   "dependencies": {
     "@nestjs/common": "^12.0.1",
