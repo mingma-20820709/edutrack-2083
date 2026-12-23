@@ -139,6 +139,7 @@ interface ParentSupportPlan {
   goals: Array<{ id: string; description: string; targetPercentage: number; dueAt?: string; status: string }>;
   progress: Array<{ score: number; maxScore: number; percentage: number; assessedAt: string; note?: string; evidenceType: string; assignmentId?: string }>;
   decisions: Array<{ action: string; note: string; decidedAt: string }>;
+  interventions?: Array<{ id: string; focus: string; strategy: string; activities: string[]; startedAt: string; reviewAt: string; status: string; teacherNote?: string; outcomeNote?: string; completedAt?: string }>;
   closedAt?: string;
   closureOutcome?: string;
 }
@@ -459,6 +460,23 @@ export function PortalHomePage() {
                               </Stack>
                             </>}
                             {plan.decisions.slice(-3).reverse().map((decision,index)=><Text key={index} size="xs" c="dimmed">{new Date(decision.decidedAt).toLocaleDateString()} · Teacher decision: {decision.action} · {decision.note}</Text>)}
+                            {plan.interventions && plan.interventions.length > 0 && <Card withBorder mt="sm" padding="sm">
+                              <Text fw={600} size="sm" mb="xs">Teacher-planned support activities</Text>
+                              <Stack gap="sm">
+                                {[...plan.interventions].reverse().map((intervention) => <div key={intervention.id}>
+                                  <Group justify="space-between" align="flex-start">
+                                    <div>
+                                      <Text size="sm" fw={600}>{intervention.focus}</Text>
+                                      <Text size="xs" c="dimmed">{intervention.strategy.replaceAll('_',' ')} · Started {new Date(intervention.startedAt).toLocaleDateString()} · Review {new Date(intervention.reviewAt).toLocaleDateString()}</Text>
+                                    </div>
+                                    <Badge color={intervention.status==='completed'?'green':intervention.status==='changed'?'orange':'blue'}>{intervention.status.replaceAll('_',' ')}</Badge>
+                                  </Group>
+                                  {intervention.activities.map((activity,index)=><Text size="xs" key={index}>• {activity}</Text>)}
+                                  {intervention.teacherNote && <Text size="xs" c="dimmed">Teacher note: {intervention.teacherNote}</Text>}
+                                  {intervention.outcomeNote && <Text size="xs" c="dimmed">Review outcome: {intervention.outcomeNote}</Text>}
+                                </div>)}
+                              </Stack>
+                            </Card>}
                             {plan.closureOutcome && <Alert color="green" mt="xs" title="Plan outcome">{plan.closureOutcome}</Alert>}
                           </div>;
                         })}
