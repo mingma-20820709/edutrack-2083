@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
-  Alert, Badge, Button, Card, Group, Select, SimpleGrid, Stack, Table, Text, TextInput, Title,
+  Alert, Badge, Button, Card, Group, Select, SimpleGrid, Stack, Table, Text, TextInput, Textarea, Title,
 } from '@mantine/core';
 import { IconBook, IconCalendarClock, IconClipboardList, IconRefresh, IconDeviceFloppy } from '@tabler/icons-react';
 import api from '../lib/api';
@@ -17,7 +17,10 @@ interface DailyAssignment {
   activityType?: 'practical' | 'project';
   status: string;
   dueAt?: string;
+  assignedAt?: string;
   sessionDate?: string;
+  studentIds?: string[];
+  studentRecords?: Array<{ studentId: string; completion?: string; timeliness?: string; participation?: string; handwriting?: string; bookStatus?: string; remarks?: string; updatedAt?: string }>;
   totalMarks?: number;
   questions?: Array<{ questionId: string }>;
   instructions?: string;
@@ -56,9 +59,12 @@ interface HomeworkQueueAssignment {
   _id: string; title: string; dueAt?: string; totalMarks: number;
   questions?: Array<{ questionId: string }>;
   studentIds?: string[];
-  studentRecords?: Array<{ studentId: string; updatedAt?: string; questionObservations?: Array<{ questionId: string }> }>;
-  classId: { className: string; section: string } | string;
-  subjectId: { name: string; code?: string } | string;
+  assignedAt?: string;
+  periodId?: { _id?: string; periodNumber?: number } | string;
+  studentRecords?: Array<{ studentId: string; completion?: string; timeliness?: string; participation?: string; handwriting?: string; bookStatus?: string; remarks?: string; updatedAt?: string }>;
+  studentIds?: string[];
+  classId: { _id?: string; className: string; section: string } | string;
+  subjectId: { _id?: string; name: string; code?: string } | string;
 }
 interface DailyOverview {
   date: string;
@@ -87,6 +93,11 @@ export function DailyTeachingOverviewPage() {
   const [homeworkQueue, setHomeworkQueue] = useState<HomeworkQueueAssignment[]>([]);
   const [homeworkQueueLoading, setHomeworkQueueLoading] = useState(false);
   const [homeworkSearch, setHomeworkSearch] = useState('');
+  const [activityKinds, setActivityKinds] = useState<Record<string, 'classwork' | 'homework'>>({});
+  const [selectedActivityIds, setSelectedActivityIds] = useState<Record<string, string>>({});
+  const [recordDrafts, setRecordDrafts] = useState<Record<string, Record<string, { completion: string; timeliness: string; participation: string; handwriting: string; bookStatus: string; remarks: string }>>>({});
+  const [savingRecordId, setSavingRecordId] = useState<string | null>(null);
+  const [recordNotice, setRecordNotice] = useState('');
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [attendanceDrafts, setAttendanceDrafts] = useState<Record<string, Record<string, AttendanceValue | ''>>>({});
@@ -119,6 +130,38 @@ export function DailyTeachingOverviewPage() {
       setError(message || 'The daily teaching overview could not be loaded.');
     } finally { setLoading(false); }
   }, [date]);
+
+  const saveActivityRecords = async (assignment: DailyAssignment | HomeworkQueueAssignment, students: NonNullable<PeriodEntry['students']>) => {
+    const assignmentId = assignment._id;
+    const draft = recordDrafts[assignmentId] ?? {};
+    const assignedIds = 'studentIds' in assignment && assignment.studentIds?.length
+      ? new Set(assignment.studentIds.map(String))
+      : new Set(students.map((student) => student._id));
+    const rows = students.filter((student) => assignedIds.has(student._id)).map((student) => {
+      const existing = assignment.studentRecords?.find((record) => String(record.studentId) === student._id);
+      const current = draft[student._id];
+      return {
+        studentId: student._id,
+        completion: current?.completion ?? existing?.completion ?? 'not_completed',
+        timeliness: current?.timeliness ?? existing?.timeliness ?? 'on_time',
+        participation: current?.participation ?? existing?.participation ?? 'did_work',
+        handwriting: current?.handwriting ?? existing?.handwriting ?? 'not_assessed',
+        bookStatus: current?.bookStatus ?? existing?.bookStatus ?? 'not_required',
+        remarks: current?.remarks ?? existing?.remarks ?? '',
+      };
+    });
+    setSavingRecordId(assignmentId);
+    setRecordNotice('');
+    try {
+      await api.patch(`/assignments/${assignmentId}/student-records`, { records: rows });
+      setRecordNotice(`Saved student records for “${assignment.title}”.`);
+      await load();
+    } catch (error: unknown) {
+      const response = error as { response?: { data?: { message?: string | string[] } } };
+      const message = response.response?.data?.message;
+      setRecordNotice(Array.isArray(message) ? message.join(', ') : message || 'Student records could not be saved.');
+    } finally { setSavingRecordId(null); }
+  };
 
   const saveAttendance = async (item: DailyClass) => {
     const students = item.students ?? [];
@@ -159,6 +202,7 @@ export function DailyTeachingOverviewPage() {
       </div>
       {error && <Alert color="red" title="Unable to load daily overview">{error}</Alert>}
       {attendanceNotice && <Alert color={attendanceNotice.includes('saved for') ? 'green' : 'yellow'} mb="md">{attendanceNotice}</Alert>}
+      {recordNotice && <Alert color={recordNotice.startsWith('Saved') ? 'green' : 'yellow'} mb="md">{recordNotice}</Alert>}
       {data && (
         <>
           <SimpleGrid cols={{ base: 2, sm: 5 }} mb="lg">
@@ -169,29 +213,6 @@ export function DailyTeachingOverviewPage() {
             <Card withBorder radius="lg"><Text size="xs" c="dimmed">Attendance marked</Text><Title order={2}>{data.summary.attendance?.total ? data.summary.attendance.present + data.summary.attendance.late + data.summary.attendance.absent + data.summary.attendance.leave : 0}<Text span size="sm" c="dimmed"> / {data.summary.attendance?.total ?? 0}</Text></Title></Card>
           </SimpleGrid>
           <Text size="sm" c="dimmed" mb="md">{data.dayOfWeek.toUpperCase()} · {data.date} · {data.accessScope === 'school' ? 'Whole-school view' : 'Your teaching periods and class-teacher classes'}</Text>
-          <Card withBorder radius="lg" mb="lg">
-            <Group justify="space-between" mb="md">
-              <div><Title order={3}>Homework to check</Title><Text size="xs" c="dimmed">Published homework due during the selected day and previous seven days.</Text></div>
-              <Badge color="violet">{homeworkQueue.length} assignments</Badge>
-            </Group>
-            {homeworkQueueLoading ? <Text size="sm" c="dimmed">Loading homework checking queue…</Text> : homeworkQueue.length ? (
-              <Stack gap="xs">
-                <TextInput value={homeworkSearch} onChange={(event) => setHomeworkSearch(event.currentTarget.value)} placeholder="Filter by title, class, section or subject" size="sm" />
-                {homeworkQueue.filter((assignment) => {
-                  const classLabel = typeof assignment.classId === 'string' ? assignment.classId : assignment.classId.className + ' ' + assignment.classId.section;
-                  const subjectLabel = typeof assignment.subjectId === 'string' ? assignment.subjectId : assignment.subjectId.name;
-                  return (assignment.title + ' ' + classLabel + ' ' + subjectLabel).toLowerCase().includes(homeworkSearch.trim().toLowerCase());
-                }).map((assignment) => {
-                  const className = typeof assignment.classId === 'string' ? assignment.classId : assignment.classId.className + ' · ' + assignment.classId.section;
-                  const subject = typeof assignment.subjectId === 'string' ? assignment.subjectId : assignment.subjectId.name;
-                  return <Group key={assignment._id} justify="space-between" wrap="nowrap" p="xs" style={{ borderBottom: '1px solid var(--mantine-color-default-border)' }}>
-                    <div><Text size="sm" fw={600}>{assignment.title}</Text><Text size="xs" c="dimmed">{className} · {subject} · {assignment.questions?.length ?? 0} questions · {assignment.totalMarks} marks</Text><Text size="xs" c="dimmed">Due {assignment.dueAt ? new Date(assignment.dueAt).toLocaleString() : 'No due date'}</Text></div>
-                    <Button size="xs" variant="light" onClick={() => navigate('/assignments/' + assignment._id + '/submissions')}>Check students</Button>
-                  </Group>;
-                })}
-              </Stack>
-            ) : <Text size="sm" c="dimmed">No published homework is due in this seven-day review window.</Text>}
-          </Card>
           <Stack gap="lg">
             {data.classes.map((item) => (
               <Card key={item.class._id} withBorder radius="lg">
@@ -253,22 +274,87 @@ export function DailyTeachingOverviewPage() {
                           </Stack>
                         )}
                         {!entry.assignments.length && !(entry.projects?.length ?? 0) && <Text size="xs" c="dimmed" mt="sm">No activities recorded for this period.</Text>}
-                        <Card withBorder radius="sm" mt="sm" padding="xs">
-                          <Group justify="space-between" mb="xs"><Text fw={700} size="sm">Period student performance register</Text><Badge variant="light">{entry.students?.length ?? 0} students</Badge></Group>
-                          {entry.students?.length ? <Table.ScrollContainer minWidth={1050}>
-                            <Table striped highlightOnHover withTableBorder>
-                              <Table.Thead><Table.Tr><Table.Th>Roll</Table.Th><Table.Th>Student</Table.Th><Table.Th>Admission no.</Table.Th><Table.Th>Activity</Table.Th><Table.Th>Completion</Table.Th><Table.Th>Timeliness</Table.Th><Table.Th>Participation</Table.Th><Table.Th>Handwriting</Table.Th><Table.Th>Book</Table.Th><Table.Th>Register</Table.Th></Table.Tr></Table.Thead>
-                              <Table.Tbody>{entry.students.map((student) => {
-                                const records = student.activityRecords ?? [];
-                                return records.length ? records.map((record) => <Table.Tr key={student._id + '-' + record.assignmentId}>
-                                  <Table.Td>{student.rollNumber ?? '—'}</Table.Td><Table.Td>{student.name}</Table.Td><Table.Td>{student.admissionNumber}</Table.Td><Table.Td><Text size="xs" fw={600}>{record.title}</Text><Badge size="xs" variant="light">{record.kind}</Badge></Table.Td>
-                                  <Table.Td>{record.completion.replaceAll('_', ' ')}</Table.Td><Table.Td>{record.timeliness.replaceAll('_', ' ')}</Table.Td><Table.Td>{record.participation.replaceAll('_', ' ')}</Table.Td><Table.Td>{record.handwriting.replaceAll('_', ' ')}</Table.Td><Table.Td>{record.bookStatus.replaceAll('_', ' ')}</Table.Td>
-                                  <Table.Td><Button size="xs" variant="light" onClick={() => navigate('/assignments/' + record.assignmentId + '/submissions')}>Open register</Button></Table.Td>
-                                </Table.Tr>) : <Table.Tr key={student._id}><Table.Td>{student.rollNumber ?? '—'}</Table.Td><Table.Td>{student.name}</Table.Td><Table.Td>{student.admissionNumber}</Table.Td><Table.Td colSpan={7}><Text size="xs" c="dimmed">No classwork/homework assigned in this period.</Text></Table.Td></Table.Tr>;
-                              })}</Table.Tbody>
-                            </Table>
-                          </Table.ScrollContainer> : <Text size="sm" c="dimmed">No active students are enrolled in this class section.</Text>}
-                        </Card>
+                        {(() => {
+                          const periodId = typeof entry.periodId === 'string' ? entry.periodId : entry.periodId._id || '';
+                          const subjectId = typeof entry.subjectId === 'string' ? entry.subjectId : entry.subjectId._id || '';
+                          const periodKey = item.class._id + ':' + periodId;
+                          const activityKind = activityKinds[periodKey] ?? 'classwork';
+                          const periodHomework = homeworkQueue.filter((assignment) => {
+                            const assignmentClassId = typeof assignment.classId === 'string' ? assignment.classId : assignment.classId._id || '';
+                            const assignmentSubjectId = typeof assignment.subjectId === 'string' ? assignment.subjectId : assignment.subjectId._id || '';
+                            const assignmentPeriodId = typeof assignment.periodId === 'string' ? assignment.periodId : assignment.periodId?._id || '';
+                            return assignmentClassId === item.class._id && assignmentSubjectId === subjectId && assignmentPeriodId === periodId;
+                          });
+                          const periodClasswork = entry.assignments.filter((assignment) => assignment.kind === 'classwork');
+                          const choices = activityKind === 'classwork' ? periodClasswork : periodHomework;
+                          const selectedId = selectedActivityIds[periodKey] || choices[0]?._id || '';
+                          const selected = choices.find((assignment) => assignment._id === selectedId);
+                          const assignedIds = selected && 'studentIds' in selected && selected.studentIds?.length
+                            ? new Set(selected.studentIds.map(String))
+                            : null;
+                          const visibleStudents = (entry.students ?? []).filter((student) => !assignedIds || assignedIds.has(student._id));
+                          return <Card withBorder radius="sm" mt="sm" padding="sm">
+                            <Group justify="space-between" mb="sm">
+                              <div><Text fw={700} size="sm">Student performance register</Text><Text size="xs" c="dimmed">{item.class.className} · Section {item.class.section} · {subjectName(entry.subjectId)} · {periodLabel(entry.periodId)}</Text></div>
+                              <Badge variant="light">{visibleStudents.length} students</Badge>
+                            </Group>
+                            <Group grow align="flex-end" mb="sm">
+                              <Select label="Check activity" value={activityKind} onChange={(value) => {
+                                const next = (value || 'classwork') as 'classwork' | 'homework';
+                                setActivityKinds((current) => ({ ...current, [periodKey]: next }));
+                                setSelectedActivityIds((current) => ({ ...current, [periodKey]: '' }));
+                              }} data={[{ value: 'classwork', label: 'Classwork' }, { value: 'homework', label: 'Homework' }]} />
+                              <Select label={activityKind === 'classwork' ? 'Today’s classwork' : 'Homework assigned in the last 7 days'} placeholder={activityKind === 'classwork' ? 'Select classwork' : 'Select homework to check'} searchable value={selectedId || null} onChange={(value) => setSelectedActivityIds((current) => ({ ...current, [periodKey]: value || '' }))} data={choices.map((activity) => ({
+                                value: activity._id,
+                                label: activity.title + (activity.dueAt ? ' · due ' + new Date(activity.dueAt).toLocaleDateString() : ''),
+                              }))} />
+                            </Group>
+                            {!choices.length ? <Alert color="gray">{activityKind === 'classwork' ? 'No classwork has been assigned for this period today.' : 'No homework from the last seven days matches this class, section, subject and period.'}</Alert>
+                              : !selected ? <Text size="sm" c="dimmed">Select an activity to load its student register.</Text>
+                              : !visibleStudents.length ? <Text size="sm" c="dimmed">No students are assigned to this activity.</Text>
+                              : <Table.ScrollContainer minWidth={1320}>
+                                <Table striped highlightOnHover withTableBorder>
+                                  <Table.Thead><Table.Tr>
+                                    <Table.Th>Roll</Table.Th><Table.Th>Student</Table.Th><Table.Th>Admission no.</Table.Th>
+                                    <Table.Th>Completion</Table.Th><Table.Th>Timeliness</Table.Th><Table.Th>Participation</Table.Th>
+                                    <Table.Th>Handwriting</Table.Th><Table.Th>Book</Table.Th><Table.Th>Remarks</Table.Th>
+                                  </Table.Tr></Table.Thead>
+                                  <Table.Tbody>{visibleStudents.map((student) => {
+                                    const saved = selected.studentRecords?.find((record) => String(record.studentId) === student._id);
+                                    const draft = recordDrafts[selected._id]?.[student._id];
+                                    const values = {
+                                      completion: draft?.completion ?? saved?.completion ?? 'not_completed',
+                                      timeliness: draft?.timeliness ?? saved?.timeliness ?? 'on_time',
+                                      participation: draft?.participation ?? saved?.participation ?? 'did_work',
+                                      handwriting: draft?.handwriting ?? saved?.handwriting ?? 'not_assessed',
+                                      bookStatus: draft?.bookStatus ?? saved?.bookStatus ?? 'not_required',
+                                      remarks: draft?.remarks ?? saved?.remarks ?? '',
+                                    };
+                                    const update = (field: keyof typeof values, value: string) => setRecordDrafts((current) => ({
+                                      ...current,
+                                      [selected._id]: { ...(current[selected._id] ?? {}), [student._id]: { ...values, [field]: value } },
+                                    }));
+                                    return <Table.Tr key={student._id}>
+                                      <Table.Td>{student.rollNumber ?? '—'}</Table.Td>
+                                      <Table.Td><Text size="sm" fw={600}>{student.name}</Text></Table.Td>
+                                      <Table.Td>{student.admissionNumber}</Table.Td>
+                                      <Table.Td><Select size="xs" w={145} value={values.completion} onChange={(value) => update('completion', value || 'not_completed')} data={[{ value: 'completed', label: 'Completed' }, { value: 'partial', label: 'Partially done' }, { value: 'not_completed', label: 'Not completed' }]} /></Table.Td>
+                                      <Table.Td><Select size="xs" w={130} value={values.timeliness} onChange={(value) => update('timeliness', value || 'on_time')} data={[{ value: 'on_time', label: 'On time' }, { value: 'late', label: 'Late' }, { value: 'not_applicable', label: 'N/A' }]} /></Table.Td>
+                                      <Table.Td><Select size="xs" w={140} value={values.participation} onChange={(value) => update('participation', value || 'did_work')} data={[{ value: 'did_work', label: 'Did work' }, { value: 'did_not_work', label: 'Did not work' }, { value: 'assisted', label: 'Needed help' }]} /></Table.Td>
+                                      <Table.Td><Select size="xs" w={150} value={values.handwriting} onChange={(value) => update('handwriting', value || 'not_assessed')} data={[{ value: 'good', label: 'Good' }, { value: 'satisfactory', label: 'Satisfactory' }, { value: 'needs_improvement', label: 'Needs support' }, { value: 'not_assessed', label: 'Not assessed' }]} /></Table.Td>
+                                      <Table.Td><Select size="xs" w={125} value={values.bookStatus} onChange={(value) => update('bookStatus', value || 'not_required')} data={[{ value: 'has_book', label: 'Has book' }, { value: 'no_book', label: 'No book' }, { value: 'not_required', label: 'Not required' }]} /></Table.Td>
+                                      <Table.Td><TextInput size="xs" w={190} placeholder="Teacher remarks" value={values.remarks} onChange={(event) => update('remarks', event.currentTarget.value)} /></Table.Td>
+                                    </Table.Tr>;
+                                  })}</Table.Tbody>
+                                </Table>
+                              </Table.ScrollContainer>}
+                            {selected && visibleStudents.length > 0 && <Group justify="space-between" mt="sm">
+                              <Text size="xs" c="dimmed">Changes are saved against the selected {activityKind} and remain in the student’s learning history.</Text>
+                              <Button size="sm" leftSection={<IconDeviceFloppy size={15} />} loading={savingRecordId === selected._id} onClick={() => void saveActivityRecords(selected, visibleStudents)}>Save student records</Button>
+                            </Group>}
+                          </Card>;
+                        })()}
+                      </Card>
                       </Card>
                     ))}
                   </Stack>
