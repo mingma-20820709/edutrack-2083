@@ -2,14 +2,14 @@ import mongoose from 'mongoose';
 
 type LessonSeed = { title: string; titleNe: string; topics: string[]; topicsNe: string[] };
 type UnitSeed = { title: string; titleNe: string; lessons: LessonSeed[] };
-type SubjectSeed = { code: string; name: string; nameNe: string; units: UnitSeed[] };
+type SubjectSeed = { code: string; schoolSubjectCode: string; name: string; nameNe: string; units: UnitSeed[] };
 
 // Curriculum structure is stored as reusable national reference data, not school-owned content.
 // Unit and lesson titles follow CDC Grade 10 textbooks; topic labels are learning-content
 // headings for question-bank mapping and should be checked against the current textbook edition.
 const subjects: SubjectSeed[] = [
   {
-    code: 'NEP', name: 'Nepali', nameNe: 'नेपाली',
+    code: 'NEP', schoolSubjectCode: 'C10-NEP', name: 'Nepali', nameNe: 'नेपाली',
     units: [
       ['उज्यालो यात्रा','कविता',[ 'कविताको भाव', 'प्रतीक र बिम्ब', 'शब्दार्थ तथा सन्दर्भ' ]],
       ['घरझगडा','कथा',[ 'कथावस्तु', 'चरित्रचित्रण', 'कथाको सन्देश' ]],
@@ -31,7 +31,7 @@ const subjects: SubjectSeed[] = [
     ].map(([title, genre, topics]) => ({ title: String(title), titleNe: String(title), lessons: [{ title: String(title), titleNe: String(title), topics: [String(genre), ...(topics as string[])], topicsNe: [String(genre), ...(topics as string[])] }] })),
   },
   {
-    code: 'ENG', name: 'English', nameNe: 'अङ्ग्रेजी',
+    code: 'ENG', schoolSubjectCode: 'C10-ENG', name: 'English', nameNe: 'अङ्ग्रेजी',
     units: [
       ['Current Affairs and Issues','समसामयिक विषय र मुद्दाहरू',['Reading comprehension','Vocabulary in context','Reported speech and communication']],
       ['Festivals and Celebrations','चाडपर्व र उत्सवहरू',['Cultural traditions','Reading for details','Reported questions']],
@@ -54,7 +54,7 @@ const subjects: SubjectSeed[] = [
     ].map(([title, titleNe, topics]) => ({ title: String(title), titleNe: String(titleNe), lessons: [{ title: String(title), titleNe: String(titleNe), topics: topics as string[], topicsNe: topics as string[] }] })),
   },
   {
-    code: 'MATH', name: 'Mathematics', nameNe: 'गणित',
+    code: 'MATH', schoolSubjectCode: 'C10-MATH', name: 'Mathematics', nameNe: 'गणित',
     units: [
       ['Sets','समूह',['Representation of sets','Types of sets','Set operations','Venn diagrams and applications']],
       ['Compound Interest','चक्रवृद्धि ब्याज',['Compound amount','Compound interest','Half-yearly and quarterly compounding']],
@@ -74,7 +74,7 @@ const subjects: SubjectSeed[] = [
     ].map(([title, titleNe, topics], i) => ({ title: String(title), titleNe: String(titleNe), lessons: [{ title: String(title), titleNe: String(titleNe), topics: topics as string[], topicsNe: topics as string[] }] })),
   },
   {
-    code: 'SCI', name: 'Science and Technology', nameNe: 'विज्ञान तथा प्रविधि',
+    code: 'SCI', schoolSubjectCode: 'C10-SCI', name: 'Science and Technology', nameNe: 'विज्ञान तथा प्रविधि',
     units: [
       ['Scientific Learning','वैज्ञानिक सिकाइ',['Scientific method','Observation and experimentation','Scientific communication']],
       ['Classification of Living Beings','जीवहरूको वर्गीकरण',['Basis of classification','Kingdom classification','Plant and animal groups']],
@@ -98,7 +98,7 @@ const subjects: SubjectSeed[] = [
     ].map(([title, titleNe, topics]) => ({ title: String(title), titleNe: String(titleNe), lessons: [{ title: String(title), titleNe: String(titleNe), topics: topics as string[], topicsNe: topics as string[] }] })),
   },
   {
-    code: 'SOC', name: 'Social Studies and Human Value Education', nameNe: 'सामाजिक अध्ययन तथा मानव मूल्य शिक्षा',
+    code: 'SOC', schoolSubjectCode: 'C10-SOC', name: 'Social Studies and Human Value Education', nameNe: 'सामाजिक अध्ययन तथा मानव मूल्य शिक्षा',
     units: [
       ['हामी र हाम्रो समाज','We and Our Society',['सामाजिकीकरण','हाम्रा पहिचान','विविधतामा एकता','हाम्रा राष्ट्रिय गौरव']],
       ['विकास र विकासका पूर्वाधार','Development and Its Infrastructures',['मानव विकास सूचकाङ्क','दिगो विकास','नेपालमा सङ्घीयता','राष्ट्रिय गौरवका आयोजनाहरू']],
@@ -118,6 +118,44 @@ const subjects: SubjectSeed[] = [
         topicsNe: ['मुख्य अवधारणा', 'कारण तथा प्रभाव', 'उदाहरण र प्रयोग'],
       })),
     })),
+  },,
+
+  {
+    code: 'COMP', schoolSubjectCode: 'C10-COMP', name: 'Computer Science', nameNe: 'कम्प्युटर विज्ञान',
+    units: [
+      ['Computer Network and Communication','कम्प्युटर सञ्जाल तथा सञ्चार',['Telecommunication and terminology','Wired and wireless media','Networking devices and connectors','Network types and topologies','IP addressing and network architecture','Internet, intranet and extranet']],
+      ['Database Management System','डाटाबेस व्यवस्थापन प्रणाली',['Database concepts and applications','Data types, tables, rows and columns','Primary and foreign keys','MySQL and database operations','DDL statements: CREATE, ALTER and DROP','DML statements: SELECT, INSERT, UPDATE and DELETE']],
+      ['Multimedia','मल्टिमिडिया',['Concept and components of multimedia','Text and graphics','Image file formats and editing','Audio file formats and editing','Video file formats and editing','Animation and multimedia applications']],
+      ['Programming in Python','पाइथनमा प्रोग्रामिङ',['Python environment and revision','User-defined functions','Turtle graphics','File handling','CSV files and Pandas','Data visualisation with Matplotlib']],
+      ['AI and Contemporary Technologies','कृत्रिम बुद्धिमत्ता तथा समसामयिक प्रविधि',['Artificial intelligence and machine learning','AI applications and robotics','Generative AI tools','Ethics, bias, privacy and security in AI','Internet of Things and applications','Virtual and extended reality','Cloud computing','E-commerce, e-governance and e-education']],
+    ].map(([title, titleNe, topics]) => ({ title: String(title), titleNe: String(titleNe), lessons: [{ title: String(title), titleNe: String(titleNe), topics: topics as string[], topicsNe: topics as string[] }] })),
+  },
+  {
+    code: 'OMATH', schoolSubjectCode: 'C10-OMATH', name: 'Optional Mathematics', nameNe: 'ऐच्छिक गणित',
+    units: [
+      ['Algebra','बीजगणित',['Functions','Polynomials','Sequence and series','Linear programming','Quadratic equations and graphs']],
+      ['Continuity','सातत्य',['Concept of continuity','Continuity of functions','Properties and applications']],
+      ['Matrix','म्याट्रिक्स',['Types and order of matrices','Matrix operations','Determinants and applications']],
+      ['Coordinate Geometry','निर्देशाङ्क ज्यामिति',['Coordinates and distance','Straight lines','Conic sections and applications']],
+      ['Trigonometry','त्रिकोणमिति',['Trigonometric ratios and identities','Trigonometric equations','Applications of trigonometry']],
+      ['Vector','सदिश',['Vectors and representation','Vector operations','Applications of vectors']],
+      ['Transformation','रूपान्तरण',['Translation','Reflection','Rotation','Enlargement and combined transformations']],
+      ['Statistics','तथ्याङ्कशास्त्र',['Statistical data and representation','Measures of central tendency','Measures of dispersion','Statistical interpretation']],
+    ].map(([title, titleNe, topics]) => ({ title: String(title), titleNe: String(titleNe), lessons: [{ title: String(title), titleNe: String(titleNe), topics: topics as string[], topicsNe: topics as string[] }] })),
+  },
+  {
+    code: 'HPE', schoolSubjectCode: 'C10-HPE', name: 'Health and Physical Education', nameNe: 'स्वास्थ्य तथा शारीरिक शिक्षा',
+    units: [
+      ['Human Body and Health','मानव शरीर तथा स्वास्थ्य',['Structure and functions of body systems','Personal health and hygiene','Health behaviour and life skills']],
+      ['Community and Mental Health','समुदाय तथा मानसिक स्वास्थ्य',['Community health concepts','Mental and emotional health','Health services and community participation']],
+      ['Nutrition and Food Security','पोषण तथा खाद्य सुरक्षा',['Balanced diet and nutrients','Nutrition across the life cycle','Food safety and food security']],
+      ['Disease Prevention, Safety and First Aid','रोग रोकथाम, सुरक्षा तथा प्राथमिक उपचार',['Communicable and non-communicable diseases','Disease prevention and control','Accidents, safety and first aid']],
+      ['Sexual and Reproductive Health','यौन तथा प्रजनन स्वास्थ्य',['Adolescent health','Reproductive system and health','Responsible relationships and safety']],
+      ['Physical Fitness and Exercise','शारीरिक तन्दुरुस्ती तथा व्यायाम',['Components of physical fitness','Exercise principles and practice','Warm-up and cool-down']],
+      ['Athletics and Adventure Activities','एथलेटिक्स तथा साहसिक क्रियाकलाप',['Track and field skills','Outdoor and adventure activities','Safety and teamwork']],
+      ['Games and Sports','खेलकुद',['Fundamental skills and techniques','Rules and officiating','Teamwork, fair play and sportsmanship']],
+      ['Yoga and Wellbeing','योग तथा समग्र स्वास्थ्य',['Yoga postures','Breathing and relaxation','Meditation and stress management']],
+    ].map(([title, titleNe, topics]) => ({ title: String(title), titleNe: String(titleNe), lessons: [{ title: String(title), titleNe: String(titleNe), topics: topics as string[], topicsNe: topics as string[] }] })),
   },
 ];
 
@@ -139,8 +177,18 @@ async function main() {
   const unitsCol = db.collection('curriculum_units');
   const lessonsCol = db.collection('curriculum_lessons');
   const topicsCol = db.collection('curriculum_topics');
-  const version = 'CDC-SECONDARY-2078-GRADE-10-2082';
-  const source = 'Curriculum Development Centre (CDC), Nepal — Grade 10 textbooks';
+  const version = 'CDC-GRADE-10-REFERENCE-2082';
+  const source = 'Curriculum Development Centre (CDC), Nepal';
+  const sourceMetadata: Record<string, { sourceEdition: string; sourceType: string; sourceUrl: string; verificationStatus: string }> = {
+    NEP: { sourceEdition: '2082 textbook listing', sourceType: 'official_textbook_reference', sourceUrl: 'https://moecdc.gov.np/content/596/nepali-class---10/', verificationStatus: 'unit_headings_reference_topics_curated' },
+    ENG: { sourceEdition: '2082 textbook listing', sourceType: 'official_textbook_reference', sourceUrl: 'https://moecdc.gov.np/content/590/english-class---10/', verificationStatus: 'unit_headings_reference_topics_curated' },
+    MATH: { sourceEdition: '2023 translated textbook', sourceType: 'official_textbook_reference', sourceUrl: 'https://moecdc.gov.np/content/44/', verificationStatus: 'unit_headings_reference_topics_curated' },
+    SCI: { sourceEdition: '2023 textbook; CDC 2082 listing', sourceType: 'official_textbook_reference', sourceUrl: 'https://moecdc.gov.np/content/592/science-and-technology-class---x/', verificationStatus: 'unit_headings_reference_topics_curated' },
+    SOC: { sourceEdition: '2082 textbook listing', sourceType: 'official_textbook_reference', sourceUrl: 'https://moecdc.gov.np/content/591/social-studies-class---10/', verificationStatus: 'chapter_headings_reference_topics_curated' },
+    COMP: { sourceEdition: 'CDC Computer Science Grade 9-10 curriculum; 2082 textbook listing', sourceType: 'official_curriculum_reference', sourceUrl: 'https://moecdc.gov.np/storage/gallery/1726386456.pdf', verificationStatus: 'grade_10_learning_areas_transcribed_topics_curated' },
+    OMATH: { sourceEdition: '2076 textbook; CDC 2082 translated edition listing', sourceType: 'official_textbook_reference', sourceUrl: 'https://moecdc.gov.np/storage/gallery/1751018986.pdf', verificationStatus: 'unit_headings_transcribed_topics_curated' },
+    HPE: { sourceEdition: '2082 secondary level curriculum (Grades 9-10)', sourceType: 'official_curriculum_reference', sourceUrl: 'https://www.moecdc.gov.np/content/488/health-and-physical-education-syllabus--2082-secondary/', verificationStatus: 'curriculum_aligned_outline_requires_syllabus_crosscheck' },
+  };
   const now = new Date();
   const unitRows: Record<string, unknown>[] = [];
   const lessonRows: Record<string, unknown>[] = [];
@@ -150,17 +198,17 @@ async function main() {
     subject.units.forEach((unit, unitIndex) => {
       const unitCode = `G10-${subject.code}-U${String(unitIndex + 1).padStart(2, '0')}`;
       unitRows.push({ code: unitCode, curriculumVersion: version, classLevel: '10', subjectCode: subject.code,
-        subjectName: subject.name, subjectNameNe: subject.nameNe, title: unit.title, titleNe: unit.titleNe,
+        subjectName: subject.name, subjectNameNe: subject.nameNe, schoolSubjectCode: subject.schoolSubjectCode, ...sourceMetadata[subject.code], title: unit.title, titleNe: unit.titleNe,
         order: unitIndex + 1, source, scope: 'national', isActive: true });
       unit.lessons.forEach((lesson, lessonIndex) => {
         const lessonCode = `${unitCode}-L${String(lessonIndex + 1).padStart(2, '0')}`;
         lessonRows.push({ code: lessonCode, unitCode, curriculumVersion: version, classLevel: '10',
-          subjectCode: subject.code, title: lesson.title, titleNe: lesson.titleNe,
+          subjectCode: subject.code, schoolSubjectCode: subject.schoolSubjectCode, ...sourceMetadata[subject.code], title: lesson.title, titleNe: lesson.titleNe,
           order: lessonIndex + 1, source, scope: 'national', isActive: true });
         lesson.topics.forEach((topic, topicIndex) => {
           const topicCode = `${lessonCode}-T${String(topicIndex + 1).padStart(2, '0')}`;
           topicRows.push({ code: topicCode, lessonCode, unitCode, curriculumVersion: version,
-            classLevel: '10', subjectCode: subject.code, title: topic, titleNe: lesson.topicsNe[topicIndex] ?? topic,
+            classLevel: '10', subjectCode: subject.code, schoolSubjectCode: subject.schoolSubjectCode, ...sourceMetadata[subject.code], title: topic, titleNe: lesson.topicsNe[topicIndex] ?? topic,
             order: topicIndex + 1, source, scope: 'national', isActive: true });
         });
       });
@@ -176,7 +224,7 @@ async function main() {
     collection: name, planned: rows.length, existing: await col.countDocuments({ code: { $in: rows.map((r) => r.code) } }),
   })));
   console.log(JSON.stringify({ mode: mode.slice(2), curriculumVersion: version, source,
-    subjects: subjects.map((s) => ({ code: s.code, name: s.name, units: s.units.length })),
+    subjects: subjects.map((s) => ({ curriculumCode: s.code, schoolSubjectCode: s.schoolSubjectCode, name: s.name, units: s.units.length, sourceVerification: sourceMetadata[s.code].verificationStatus })),
     totals: { units: unitRows.length, lessons: lessonRows.length, topics: topicRows.length }, collections: counts,
     note: 'Idempotent upsert by stable code. Existing school data and unrelated curriculum versions are not deleted.' }, null, 2));
 
