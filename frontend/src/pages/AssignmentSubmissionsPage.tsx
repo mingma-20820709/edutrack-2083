@@ -13,6 +13,8 @@ interface AssignmentQuestion {
   questionText: string;
   questionLatex?: string;
   questionType: string;
+  assessmentMode?: string;
+  assessmentCriteria?: string[];
   options: Array<{ key: string; text: string }>;
   marks: number;
   negativeMarks: number;
@@ -59,6 +61,7 @@ interface GradeDraft {
   feedback: string;
   weaknessTags: string;
   strengths: string;
+  criterionResults: Record<string, string>;
 }
 interface EvaluationHistoryItem {
   _id: string;
@@ -71,6 +74,28 @@ interface EvaluationHistoryItem {
   nextSteps?: string;
   evaluatedAt: string;
 }
+
+const criterionLabels: Record<string, string> = {
+  memorization: 'Memorization', meaning: 'Understanding meaning', fluency: 'Reading fluency',
+  pronunciation: 'Pronunciation', recall: 'Recall', correctness: 'Answer correctness',
+  independence: 'Independence / help required', working_steps: 'Working steps', handwriting: 'Handwriting',
+  letter_formation: 'Letter formation', spacing: 'Spacing', alignment: 'Alignment', presentation: 'Presentation',
+};
+const criterionValueOptions: Record<string, Array<{ value: string; label: string }>> = {
+  memorization: [{value:'memorized',label:'Memorized'},{value:'partly_memorized',label:'Partly memorized'},{value:'not_memorized',label:'Not memorized'}],
+  meaning: [{value:'understands',label:'Understands meaning'},{value:'partly_understands',label:'Partly understands'},{value:'needs_explanation',label:'Needs explanation'}],
+  fluency: [{value:'fluent',label:'Fluent'},{value:'some_hesitation',label:'Some hesitation'},{value:'frequent_hesitation',label:'Frequent hesitation'}],
+  pronunciation: [{value:'clear',label:'Clear'},{value:'some_errors',label:'Some errors'},{value:'needs_practice',label:'Needs practice'}],
+  recall: [{value:'independent',label:'Independent recall'},{value:'with_prompting',label:'With prompting'},{value:'needs_support',label:'Needs support'}],
+  correctness: [{value:'correct',label:'Correct'},{value:'partly_correct',label:'Partly correct'},{value:'incorrect',label:'Incorrect'},{value:'not_evaluated',label:'Not evaluated'}],
+  independence: [{value:'independent',label:'Independent'},{value:'verbal_help',label:'Verbal help'},{value:'guided_help',label:'Guided help'},{value:'demonstration_required',label:'Demonstration required'}],
+  working_steps: [{value:'correct_steps',label:'Correct steps'},{value:'some_step_errors',label:'Some step errors'},{value:'needs_step_by_step_support',label:'Needs step-by-step support'}],
+  handwriting: [{value:'good',label:'Good'},{value:'satisfactory',label:'Satisfactory'},{value:'needs_improvement',label:'Needs improvement'}],
+  letter_formation: [{value:'clear_letter_formation',label:'Clear'},{value:'inconsistent',label:'Inconsistent'},{value:'difficult_to_read',label:'Difficult to read'}],
+  spacing: [{value:'consistent',label:'Consistent'},{value:'uneven',label:'Uneven'}],
+  alignment: [{value:'proper',label:'Proper'},{value:'irregular',label:'Irregular'}],
+  presentation: [{value:'neat',label:'Neat'},{value:'some_overwriting',label:'Some overwriting'},{value:'many_corrections',label:'Many corrections'},{value:'disorganized',label:'Disorganized'}],
+};
 
 export function AssignmentSubmissionsPage() {
   const { assignmentId = '' } = useParams();
@@ -118,7 +143,7 @@ export function AssignmentSubmissionsPage() {
     if (!assignment) return;
     const next: Record<string, GradeDraft> = {};
     assignment.questions.forEach((question) => {
-      next[question.questionId] = { marksAwarded: 0, useAutoMark: ['mcq', 'true_false'].includes(question.questionType), feedback: '', weaknessTags: '', strengths: '' };
+      next[question.questionId] = { marksAwarded: 0, useAutoMark: question.assessmentMode !== 'read_only' && ['mcq', 'true_false'].includes(question.questionType), feedback: '', weaknessTags: '', strengths: '', criterionResults: {} };
     });
     setGrades(next);
     setOverallFeedback('');
@@ -136,14 +161,15 @@ export function AssignmentSubmissionsPage() {
   const saveEvaluation = async () => {
     if (!assignment || !selected?.responseId) return;
     const questionResults = assignment.questions.map((question) => {
-      const grade = grades[question.questionId] ?? { marksAwarded: 0, useAutoMark: ['mcq', 'true_false'].includes(question.questionType), feedback: '', weaknessTags: '', strengths: '' };
+      const grade = grades[question.questionId] ?? { marksAwarded: 0, useAutoMark: question.assessmentMode !== 'read_only' && ['mcq', 'true_false'].includes(question.questionType), feedback: '', weaknessTags: '', strengths: '', criterionResults: {} };
       const result: Record<string, unknown> = {
         questionId: question.questionId,
         feedback: grade.feedback.trim() || undefined,
         weaknessTags: grade.weaknessTags.split(',').map((item) => item.trim()).filter(Boolean),
         strengths: grade.strengths.split(',').map((item) => item.trim()).filter(Boolean),
+        criterionResults: Object.entries(grade.criterionResults ?? {}).filter(([, value]) => Boolean(value)).map(([criterion, value]) => ({ criterion, value })),
       };
-      if (!grade.useAutoMark) result.marksAwarded = grade.marksAwarded;
+      if (question.assessmentMode !== 'read_only' && !grade.useAutoMark) result.marksAwarded = grade.marksAwarded;
       return result;
     });
     setSaving(true);
@@ -270,9 +296,9 @@ export function AssignmentSubmissionsPage() {
             </Alert>
             {assignment.questions.map((question, index) => {
               const answer = getAnswer(selected, question.questionId);
-              const grade = grades[question.questionId] ?? { marksAwarded: 0, feedback: '', weaknessTags: '', strengths: '' };
+              const grade = grades[question.questionId] ?? { marksAwarded: 0, feedback: '', weaknessTags: '', strengths: '', criterionResults: {} };
               const selectedOptions = question.options.filter((option) => answer?.selectedOptionKeys?.includes(option.key)).map((option) => option.text);
-              const autoMarked = ['mcq', 'true_false'].includes(question.questionType);
+              const autoMarked = question.assessmentMode !== 'read_only' && ['mcq', 'true_false'].includes(question.questionType);
               return (
                 <Card key={question.questionId} withBorder radius="md">
                   <Group justify="space-between" mb="xs"><Text fw={700}>Question {index + 1}: {question.questionText}</Text><Badge variant="light">{question.marks} marks</Badge></Group>
@@ -283,9 +309,15 @@ export function AssignmentSubmissionsPage() {
                   {autoMarked && (
                     <Checkbox mt="sm" label="Use automatic marking when an answer key is available" checked={grade.useAutoMark} onChange={(event) => updateGrade(question.questionId, { useAutoMark: event.currentTarget.checked })} />
                   )}
-                  {!grade.useAutoMark && (
+                  {question.assessmentMode !== 'read_only' && !grade.useAutoMark && (
                     <NumberInput mt="md" label="Marks awarded" min={-question.negativeMarks} max={question.marks} value={grade.marksAwarded} onChange={(value) => updateGrade(question.questionId, { marksAwarded: typeof value === 'number' ? value : 0 })} />
                   )}
+                  {(question.assessmentCriteria ?? []).length > 0 && <SimpleGrid cols={{ base: 1, sm: 2 }} mt="md">
+                    {(question.assessmentCriteria ?? []).map((criterion) => <Select key={criterion} label={criterionLabels[criterion] || criterion.replaceAll('_', ' ')} placeholder="Record observation"
+                      data={criterionValueOptions[criterion] ?? [{ value: 'not_assessed', label: 'Not assessed' }]}
+                      value={grade.criterionResults?.[criterion] || null}
+                      onChange={(value) => updateGrade(question.questionId, { criterionResults: { ...(grade.criterionResults ?? {}), [criterion]: value || '' } })} clearable />)}
+                  </SimpleGrid>}
                   <Textarea mt="sm" label="Question feedback (optional)" value={grade.feedback} onChange={(event) => updateGrade(question.questionId, { feedback: event.currentTarget.value })} minRows={2} />
                   <TextInput mt="sm" label="Weakness tags (comma separated)" value={grade.weaknessTags} onChange={(event) => updateGrade(question.questionId, { weaknessTags: event.currentTarget.value })} />
                   <TextInput mt="sm" label="Strengths (comma separated)" value={grade.strengths} onChange={(event) => updateGrade(question.questionId, { strengths: event.currentTarget.value })} />
