@@ -704,8 +704,39 @@ export class DashboardService {
           learningArea: item.displayTag || item.tag,
           subject: item.subjectId,
           plan: {
-            ...item.supportPlan,
-            interventions: (item.supportPlan?.interventions ?? []).map((intervention) => ({
+            status: item.supportPlan!.status,
+            identifiedAt: item.supportPlan!.identifiedAt,
+            startedAt: item.supportPlan!.startedAt,
+            baseline: item.supportPlan!.baseline ? {
+              score: item.supportPlan!.baseline.score,
+              maxScore: item.supportPlan!.baseline.maxScore,
+              percentage: item.supportPlan!.baseline.percentage,
+              assessedAt: item.supportPlan!.baseline.assessedAt,
+              note: item.supportPlan!.baseline.note,
+            } : undefined,
+            goals: (item.supportPlan!.goals ?? []).map((goal) => ({
+              id: goal.id,
+              description: goal.description,
+              targetPercentage: goal.targetPercentage,
+              dueAt: goal.dueAt,
+              status: goal.status,
+            })),
+            progress: (item.supportPlan!.progress ?? []).map((entry) => ({
+              score: entry.score,
+              maxScore: entry.maxScore,
+              percentage: entry.percentage,
+              assessedAt: entry.assessedAt,
+              note: entry.note,
+              evidenceType: entry.evidenceType,
+              assignmentId: entry.assignmentId,
+              interventionId: entry.interventionId,
+            })),
+            decisions: (item.supportPlan!.decisions ?? []).map((decision) => ({
+              action: decision.action,
+              note: decision.note,
+              decidedAt: decision.decidedAt,
+            })),
+            interventions: (item.supportPlan!.interventions ?? []).map((intervention) => ({
               id: intervention.id,
               signalCategory: intervention.signalCategory,
               focus: intervention.focus,
@@ -719,7 +750,34 @@ export class DashboardService {
               updatedAt: intervention.updatedAt,
               completedAt: intervention.completedAt,
             })),
+            closedAt: item.supportPlan!.closedAt,
+            closureOutcome: item.supportPlan!.closureOutcome,
           },
+          activities: (progress?.interventionHistory ?? []).filter((activity) => {
+            const linked = activity.supportWeaknessId;
+            const linkedId = linked && typeof linked === 'object' && 'id' in linked
+              ? String((linked as { id: unknown }).id)
+              : String(linked ?? '');
+            return linkedId === String(item._id);
+          }).map((activity) => ({
+            assignmentId: activity.assignmentId,
+            supportInterventionId: activity.supportInterventionId,
+            title: activity.title,
+            kind: activity.kind,
+            subject: activity.subject,
+            assignedAt: activity.assignedAt,
+            submittedAt: activity.submittedAt,
+            isLate: activity.isLate,
+            status: activity.status,
+            evaluation: activity.evaluation ? {
+              marksAwarded: activity.evaluation.marksAwarded,
+              totalMarks: activity.evaluation.totalMarks,
+              percentage: activity.evaluation.percentage,
+              evaluatedAt: activity.evaluation.evaluatedAt,
+              feedback: activity.evaluation.feedback,
+              nextSteps: activity.evaluation.nextSteps,
+            } : null,
+          })),
         })) : [],
         learningSupportActivity: canViewResults ? (progress?.interventionHistory ?? []).map((item) => ({
           assignmentId: item.assignmentId,
