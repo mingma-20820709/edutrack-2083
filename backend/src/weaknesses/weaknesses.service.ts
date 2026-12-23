@@ -219,7 +219,7 @@ export class WeaknessesService {
     } else if (!ACADEMIC_STAFF_ROLES.includes(actor.role as (typeof ACADEMIC_STAFF_ROLES)[number])) {
       throw new ForbiddenException('You cannot confirm learning-support signals');
     }
-    const tag = ('teacher-confirmed:' + input.category + ':' + input.focus).toLocaleLowerCase().replace(/\\s+/g, ' ').slice(0, 120);
+    const tag = ('teacher-confirmed:' + input.category + ':' + input.focus).toLocaleLowerCase().replace(/\s+/g, ' ').slice(0, 120);
     const now = new Date();
     const record = await this.weaknessModel.findOneAndUpdate(
       { studentId, classId, subjectId, topicId: null, tag },
