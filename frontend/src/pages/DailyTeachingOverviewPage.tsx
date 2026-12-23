@@ -91,8 +91,6 @@ export function DailyTeachingOverviewPage() {
   const [date, setDate] = useState(new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kathmandu' }).format(new Date()));
   const [data, setData] = useState<DailyOverview | null>(null);
   const [homeworkQueue, setHomeworkQueue] = useState<HomeworkQueueAssignment[]>([]);
-  const [homeworkQueueLoading, setHomeworkQueueLoading] = useState(false);
-  const [homeworkSearch, setHomeworkSearch] = useState('');
   const [activityKinds, setActivityKinds] = useState<Record<string, 'classwork' | 'homework'>>({});
   const [selectedActivityIds, setSelectedActivityIds] = useState<Record<string, string>>({});
   const [recordDrafts, setRecordDrafts] = useState<Record<string, Record<string, { completion: string; timeliness: string; participation: string; handwriting: string; bookStatus: string; remarks: string }>>>({});
@@ -111,7 +109,6 @@ export function DailyTeachingOverviewPage() {
       const { data: result } = await api.get<DailyOverview>('/dashboard/daily', { params: { date } });
       setData(result);
       setAttendanceDrafts(Object.fromEntries(result.classes.map((item) => [item.class._id, Object.fromEntries((item.students ?? []).map((student) => [student._id, student.attendanceStatus ?? '']))])));
-      setHomeworkQueueLoading(true);
       try {
         const selectedDay = new Date(date + 'T00:00:00.000Z');
         selectedDay.setUTCDate(selectedDay.getUTCDate() - 7);
@@ -123,7 +120,7 @@ export function DailyTeachingOverviewPage() {
         setHomeworkQueue(queue.data);
       } catch {
         setHomeworkQueue([]);
-      } finally { setHomeworkQueueLoading(false); }
+      }
     } catch (error: unknown) {
       const response = error as { response?: { data?: { message?: string } } };
       const message = response.response?.data?.message;
