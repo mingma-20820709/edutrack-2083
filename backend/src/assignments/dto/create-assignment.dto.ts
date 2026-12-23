@@ -3,7 +3,7 @@ import { QuestionAssessmentCriterion, QuestionAssessmentMode, QuestionDifficulty
 import { AcademicSessionType } from '../../academic-management/schemas/period.schema.js';
 import { TimetableDay } from '../../academic-management/schemas/timetable.schema.js';
 import {
-  ArrayMaxSize, ArrayMinSize, IsArray, IsBoolean, IsDateString,
+  ArrayMaxSize, IsArray, IsBoolean, IsDateString,
   IsEnum, IsInt, IsMongoId, IsNotEmpty, IsOptional, IsString, Max,
   MaxLength, Min, ValidateNested,
 } from 'class-validator';
@@ -86,7 +86,6 @@ export class CreateAssignmentDto {
 
   @IsOptional()
   @IsArray()
-  @ArrayMinSize(1)
   @ArrayMaxSize(100)
   @IsMongoId({ each: true })
   questionIds?: string[];
