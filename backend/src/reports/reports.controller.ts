@@ -38,6 +38,18 @@ export class ReportsController {
     return this.reportsService.getClassAnalytics(classId, query, userId, role);
   }
 
+  @Get('learning-signals')
+  @Roles(...ACADEMIC_STAFF_ROLES, UserRole.MANAGER, UserRole.LEVEL_COORDINATOR, ...TEACHING_STAFF_ROLES)
+  getLearningSignals(
+    @Query('classId') classId: string | undefined,
+    @Query('subjectId') subjectId: string | undefined,
+    @Query('days') days: string | undefined,
+    @CurrentUser('userId') userId: string,
+    @CurrentUser('role') role: UserRole,
+  ) {
+    return this.reportsService.getLearningSignals({ classId, subjectId, days }, userId, role);
+  }
+
   @Get('learning-support')
   @Roles(...ACADEMIC_STAFF_ROLES, UserRole.MANAGER, UserRole.LEVEL_COORDINATOR, ...TEACHING_STAFF_ROLES)
   getLearningSupportAnalytics(
