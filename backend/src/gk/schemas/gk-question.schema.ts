@@ -60,8 +60,39 @@ export class GkQuestion {
   @Prop({ required: true, type: Types.ObjectId, ref: 'GkCategory' })
   categoryId: Types.ObjectId;
 
+  // Hierarchy: categoryId -> subcategoryId (topic) -> subtopicId.
   @Prop({ type: Types.ObjectId, ref: 'GkCategory' })
   subcategoryId?: Types.ObjectId;
+
+  @Prop({ type: Types.ObjectId, ref: 'GkCategory' })
+  subtopicId?: Types.ObjectId;
+
+  @Prop({ trim: true, maxlength: 160 })
+  sourceName?: string;
+
+  @Prop({ trim: true, maxlength: 1000 })
+  sourceUrl?: string;
+
+  @Prop({ type: Date })
+  sourcePublishedAt?: Date;
+
+  @Prop({ type: String, enum: ['unverified', 'verified', 'needs_review'], default: 'unverified' })
+  verificationStatus: 'unverified' | 'verified' | 'needs_review';
+
+  @Prop({ type: Date })
+  verifiedAt?: Date;
+
+  @Prop({ type: Date })
+  validFrom?: Date;
+
+  @Prop({ type: Date })
+  validUntil?: Date;
+
+  @Prop({ type: [String], default: [] })
+  tags: string[];
+
+  @Prop({ type: [String], default: [] })
+  compatibleRoundFormats: string[];
 
   @Prop({ type: String, required: true, enum: GK_DIFFICULTIES, default: 'medium' })
   difficulty: GkDifficulty;
@@ -93,6 +124,6 @@ export class GkQuestion {
 
 export const GkQuestionSchema = SchemaFactory.createForClass(GkQuestion);
 skipSchoolTenant(GkQuestionSchema);
-GkQuestionSchema.index({ scope: 1, categoryId: 1, subcategoryId: 1, difficulty: 1, status: 1 });
+GkQuestionSchema.index({ scope: 1, categoryId: 1, subcategoryId: 1, subtopicId: 1, difficulty: 1, status: 1 });
 GkQuestionSchema.index({ scope: 1, status: 1, createdAt: -1 });
 GkQuestionSchema.index({ scope: 1, text: 'text', textNepali: 'text' });
