@@ -1,5 +1,5 @@
 import { Type } from 'class-transformer';
-import { IsArray, IsBoolean, IsEnum, IsInt, IsMongoId, IsNotEmpty, IsNumber, IsOptional, IsString, Max, MaxLength, Min, ValidateNested } from 'class-validator';
+import { IsArray, IsBoolean, IsEnum, IsInt, IsMongoId, IsNotEmpty, IsOptional, IsString, MaxLength, ValidateNested } from 'class-validator';
 import { GK_DIFFICULTIES, GK_LANGUAGES, GK_QUESTION_STATUSES, GK_QUESTION_TYPES, type GkDifficulty, type GkLanguage, type GkQuestionStatus, type GkQuestionType } from '../schemas/gk-question.schema.js';
 
 export class GkOptionDto {
@@ -49,15 +49,6 @@ export class CreateGkQuestionDto {
 
   @IsOptional() @IsEnum(GK_LANGUAGES)
   language?: GkLanguage;
-
-  @IsOptional() @IsNumber() @Min(0.25) @Max(100)
-  marks?: number;
-
-  @IsOptional() @IsNumber() @Min(0) @Max(50)
-  negativeMarks?: number;
-
-  @IsOptional() @IsInt() @Min(5) @Max(3600)
-  timeLimitSeconds?: number;
 
   @IsOptional() @IsString() @MaxLength(500)
   mediaUrl?: string;
