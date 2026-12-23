@@ -273,7 +273,7 @@ export class QuizzesService {
             difficulty: programme.difficulty === 'mixed' ? 'mixed' : programme.difficulty as 'easy' | 'medium' | 'hard',
             types: gkAllowedTypes,
             excludeQuestionIds: excludedIds,
-          }, requiredCount, allowedTypes)
+          }, requiredCount, allowedTypes, round.format)
         : source === 'shared_academic'
           ? await this.buildSharedAcademicQuizQuestions(
               undefined, autoPick, requiredCount, allowedTypes, categories, teacherScope, autoPick.topics ?? [],
