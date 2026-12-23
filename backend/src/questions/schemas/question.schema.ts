@@ -38,6 +38,19 @@ export enum QuestionDifficulty {
 // QUESTION STATUS
 // -------------------------------------
 
+export enum QuestionAssessmentMode {
+  READ_ONLY = 'read_only',
+  WRITE_ONLY = 'write_only',
+  BOTH = 'both',
+}
+
+export enum QuestionAssessmentCriterion {
+  MEMORIZATION = 'memorization', MEANING = 'meaning', FLUENCY = 'fluency',
+  PRONUNCIATION = 'pronunciation', RECALL = 'recall', CORRECTNESS = 'correctness',
+  INDEPENDENCE = 'independence', WORKING_STEPS = 'working_steps', HANDWRITING = 'handwriting',
+  LETTER_FORMATION = 'letter_formation', SPACING = 'spacing', ALIGNMENT = 'alignment', PRESENTATION = 'presentation',
+}
+
 export enum QuestionStatus {
   DRAFT = 'draft',
   PUBLISHED = 'published',
@@ -180,6 +193,12 @@ export class CurriculumQuestion {
     select: false,
   })
   markingRubric?: Record<string, unknown>;
+
+  @Prop({ type: String, enum: QuestionAssessmentMode, default: QuestionAssessmentMode.WRITE_ONLY })
+  assessmentMode: QuestionAssessmentMode;
+
+  @Prop({ type: [String], enum: QuestionAssessmentCriterion, default: [] })
+  assessmentCriteria: QuestionAssessmentCriterion[];
 
   // Difficulty level
   @Prop({
