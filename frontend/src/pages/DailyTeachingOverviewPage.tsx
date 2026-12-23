@@ -238,7 +238,7 @@ export function DailyTeachingOverviewPage() {
                                 <Group gap="xs"><IconClipboardList size={16}/><div><Text size="sm" fw={600}>{assignment.title}</Text><Text size="xs" c="dimmed">{assignment.questions?.length ?? 0} questions · {assignment.totalMarks} marks</Text></div></Group>
                                 <Group gap="xs">
                                   <Badge color={assignment.kind === 'homework' ? 'violet' : 'blue'}>{assignment.kind}</Badge>
-                                  {(['admin', 'academic_coordinator', 'academic_head', 'principal', 'exam_coordinator'].includes(user?.role || '') || (user?.role === 'teacher' && assignment.createdBy?._id === user?._id)) && <Button size="xs" variant="subtle" onClick={() => navigate('/assignments/' + assignment._id + '/submissions')}>Submissions</Button>}
+                                  {(['admin', 'academic_coordinator', 'academic_head', 'principal', 'exam_coordinator'].includes(user?.role || '') || (user?.role === 'teacher' && typeof entry.teacherId !== 'string' && typeof entry.teacherId.userId === 'object' && entry.teacherId.userId?._id === user?._id)) && <Button size="xs" variant="subtle" onClick={() => navigate('/assignments/' + assignment._id + '/submissions')}>Submissions</Button>}
                                 </Group>
                               </Group>
                             ))}
