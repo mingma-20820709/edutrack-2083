@@ -247,7 +247,7 @@ export function AssignmentsPage() {
     <div className="page">
       {targetStudentId && <Card withBorder mb="md"><Badge color="blue">Individual learning support</Badge><Text size="sm" mt="xs">This activity will be assigned only to the selected student. Select the correct class, subject and timetable period before publishing.</Text></Card>}
       <div className="page-heading">
-        <div><Text c="dimmed" size="sm">Teaching & assessment</Text><Title order={2}>{searchParams.get('kind') === 'classwork' ? 'Classwork activities' : searchParams.get('kind') === 'homework' ? 'Homework activities' : 'Classwork & homework'}</Title></div>
+        <div><Text c="dimmed" size="sm">Teaching & assessment</Text><Title order={2}>Homework & Classwork</Title></div>
         <Button leftSection={<IconRefresh size={16} />} variant="light" onClick={() => void loadAssignments()}>Refresh</Button>
       </div>
 
