@@ -32,6 +32,10 @@ export class CreateAssignmentDto {
   @IsMongoId()
   supportWeaknessId?: string;
 
+  @IsOptional()
+  @IsMongoId()
+  supportInterventionId?: string;
+
   @IsMongoId()
   periodId: string;
 
