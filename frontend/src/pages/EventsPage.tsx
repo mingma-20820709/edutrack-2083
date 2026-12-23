@@ -450,6 +450,62 @@ export function EventsPage() {
           }),
         ),
       )
+      .then(({ data }) => {
+        const slots = data.schedules
+          .filter((schedule) => {
+            if (!data.currentAcademicYearId) return true;
+            const yearRef = schedule.academicYearId;
+            return typeof yearRef !== 'string' && yearRef._id === data.currentAcademicYearId;
+          })
+          .flatMap((schedule) => {
+            const classRef = schedule.classId;
+            const yearRef = schedule.academicYearId;
+            if (typeof classRef === 'string' || typeof yearRef === 'string') return [];
+            return schedule.entries.flatMap((entry) => {
+              const periodRef = entry.periodId;
+              const subjectRef = entry.subjectId;
+              if (typeof periodRef === 'string' || typeof subjectRef === 'string') return [];
+              return [{
+                classId: classRef._id, className: classRef.className, section: classRef.section,
+                academicYearId: yearRef._id, sessionType: schedule.sessionType,
+                subjectId: subjectRef._id, subjectName: subjectRef.name,
+                periodId: periodRef._id, periodNumber: periodRef.periodNumber,
+                dayOfWeek: entry.dayOfWeek, startTime: periodRef.startTime, endTime: periodRef.endTime,
+              }];
+            });
+          });
+        const dayNames = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'];
+        const now = new Date();
+        const localParts = new Intl.DateTimeFormat('en-GB', {
+          timeZone: 'Asia/Kathmandu', weekday: 'long', hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
+        }).formatToParts(now);
+        const today = (localParts.find((part) => part.type === 'weekday')?.value || '').toLowerCase();
+        const minuteNow = Number(localParts.find((part) => part.type === 'hour')?.value || 0) * 60
+          + Number(localParts.find((part) => part.type === 'minute')?.value || 0);
+        const toMinute = (value: string) => {
+          const [hour, minute] = value.split(':').map(Number);
+          return hour * 60 + minute;
+        };
+        const dayIndex = (day: string) => dayNames.indexOf(day.toLowerCase());
+        const ordered = [...slots].sort((a, b) => {
+          const da = (dayIndex(a.dayOfWeek) - dayIndex(today) + 7) % 7;
+          const db = (dayIndex(b.dayOfWeek) - dayIndex(today) + 7) % 7;
+          return da - db || toMinute(a.startTime) - toMinute(b.startTime) || a.periodNumber - b.periodNumber;
+        });
+        const recommended = ordered.find((slot) => slot.dayOfWeek.toLowerCase() === today
+          && toMinute(slot.startTime) <= minuteNow && minuteNow < toMinute(slot.endTime))
+          || ordered.find((slot) => slot.dayOfWeek.toLowerCase() === today && toMinute(slot.startTime) > minuteNow)
+          || ordered[0]
+          || null;
+        setTeacherSlots(ordered);
+        if (recommended) {
+          setForm((current) => current.scope === 'period' && !current.timetableSlot
+            ? { ...current, timetableSlot: recommended, subject: recommended.subjectName,
+                classRange: `${recommended.className} ${recommended.section}`, classIds: [recommended.classId],
+                academicYearId: undefined }
+            : current);
+        }
+      })
       .catch((error: unknown) =>
         notifications.show({ title: 'Could not load your timetable', message: errorMessage(error), color: 'red' }),
       );
@@ -1635,7 +1691,9 @@ export function EventsPage() {
                     value: String(index),
                     label: `${slot.dayOfWeek} · Period ${slot.periodNumber} (${slot.startTime}–${slot.endTime}) · ${slot.subjectName} · ${slot.className} ${slot.section}`,
                   }))}
-                  value={form.timetableSlot ? String(teacherSlots.indexOf(form.timetableSlot)) : null}
+                  value={form.timetableSlot ? String(teacherSlots.findIndex((slot) => slot.periodId === form.timetableSlot?.periodId
+                    && slot.dayOfWeek === form.timetableSlot?.dayOfWeek && slot.classId === form.timetableSlot?.classId)) : null}
+                  description="Preselected from your current Nepal-time timetable period (or the next available period). You can change any assigned slot."
                   onChange={(value) => {
                     const slot = value === null ? null : teacherSlots[Number(value)] || null;
                     setForm({
