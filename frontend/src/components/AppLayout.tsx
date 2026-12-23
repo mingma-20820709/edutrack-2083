@@ -66,7 +66,7 @@ const navItems = [
   { group: 'Events', label: 'Events', icon: IconCalendarEvent, path: '/events', roles: allQuizRoles },
   { group: 'Events', label: 'Quiz Management', icon: IconPlayerPlay, path: '/quiz/manage', roles: allQuizRoles },
   { group: 'Quiz Management', label: 'Round Library', icon: IconTrophy, path: '/quiz/round-library', roles: quizStaffRoles },
-  { group: 'Quiz Management', label: 'Question bank', icon: IconBook, path: '/quiz/questions', roles: [...academicRoles, 'teacher', 'eca_coordinator', 'quiz_club_coach', 'quiz_coordinator', 'quiz_organizer'] },
+  { group: 'Quiz Management', label: 'Question bank', icon: IconBook, path: '/quiz/questions', roles: ['platform_admin', ...academicRoles, 'teacher', 'eca_coordinator', 'quiz_club_coach', 'quiz_coordinator', 'quiz_organizer'] },
   { group: 'Quiz Management', label: 'Independent GK bank', icon: IconBook, path: '/gk-bank', roles: [...academicRoles, 'teacher', 'eca_coordinator', 'quiz_club_coach', 'quiz_coordinator', 'quiz_organizer'] },
   { group: 'Quiz Management', label: 'Quizzes', icon: IconPlayerPlay, path: '/quiz/manage', roles: allQuizRoles },
   { group: 'Academic Management', label: 'Houses', icon: IconShieldCheck, path: '/houses-groups', roles: quizStaffRoles },
