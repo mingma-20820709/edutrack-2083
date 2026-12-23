@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
-  Badge, Button, Card, Checkbox, Group, Modal, NumberInput, Pagination,
+  Badge, Button, Card, Checkbox, Group, Modal, Pagination,
   Select, SimpleGrid, Stack, Table, Text, TextInput, Textarea, Title,
 } from '@mantine/core';
 import { IconPlus, IconSearch, IconTrash, IconEdit, IconBook } from '@tabler/icons-react';
@@ -24,7 +24,7 @@ const emptyForm = {
   explanation: '', explanationNepali: '', categoryId: '', subcategoryId: '',
   difficulty: 'medium' as 'easy' | 'medium' | 'hard',
   language: 'bilingual' as 'english' | 'nepali' | 'bilingual',
-  marks: 1, negativeMarks: 0, options: [
+  options: [
     { text: '', textNepali: '', isCorrect: false },
     { text: '', textNepali: '', isCorrect: false },
     { text: '', textNepali: '', isCorrect: false },
@@ -34,7 +34,7 @@ const emptyForm = {
 
 export function GkBankPage() {
   const { user } = useAuth();
-  const canReview = ['admin', 'academic_coordinator', 'academic_head', 'principal'].includes(user?.role || '');
+  const canManage = user?.role === 'platform_admin';
   const [categories, setCategories] = useState<GkCategory[]>([]);
   const [questions, setQuestions] = useState<GkQuestion[]>([]);
   const [page, setPage] = useState(1);
@@ -179,7 +179,7 @@ export function GkBankPage() {
           <Title order={2}>Independent GK Bank</Title>
           <Text c="dimmed" mt={6}>Create and manage standalone General Knowledge questions. Academic questions will remain in the separate Academic Question Bank.</Text>
         </div>
-        <Button leftSection={<IconPlus size={18} />} onClick={openNew}>Add GK question</Button>
+        {canManage && <Button leftSection={<IconPlus size={18} />} onClick={openNew}>Add GK question</Button>}
       </div>
 
       <SimpleGrid cols={{ base: 1, sm: 3 }} mb="lg">
@@ -210,7 +210,7 @@ export function GkBankPage() {
                   <Table.Td><Badge variant="light" color={question.difficulty === 'hard' ? 'red' : question.difficulty === 'easy' ? 'teal' : 'blue'}>{question.difficulty}</Badge></Table.Td>
                   <Table.Td>{question.language}</Table.Td>
                   <Table.Td><Badge color={question.status === 'approved' ? 'green' : question.status === 'rejected' ? 'red' : 'yellow'}>{question.status}</Badge></Table.Td>
-                  <Table.Td><Group gap={6} wrap="nowrap">{canReview && ['pending', 'draft'].includes(question.status) && <Button size="xs" color="green" variant="light" onClick={() => void review(question, 'approved')}>Approve</Button>}{canReview && question.status !== 'rejected' && <Button size="xs" color="orange" variant="subtle" onClick={() => void review(question, 'rejected')}>Reject</Button>}<Button size="xs" variant="subtle" leftSection={<IconEdit size={14} />} onClick={() => openEdit(question)}>Edit</Button><Button size="xs" color="red" variant="subtle" leftSection={<IconTrash size={14} />} onClick={() => void remove(question)}>Delete</Button></Group></Table.Td>
+                  <Table.Td><Group gap={6} wrap="nowrap">{canManage && <>{['pending', 'draft'].includes(question.status) && <Button size="xs" color="green" variant="light" onClick={() => void review(question, 'approved')}>Approve</Button>}{question.status !== 'rejected' && <Button size="xs" color="orange" variant="subtle" onClick={() => void review(question, 'rejected')}>Reject</Button>}<Button size="xs" variant="subtle" leftSection={<IconEdit size={14} />} onClick={() => openEdit(question)}>Edit</Button><Button size="xs" color="red" variant="subtle" leftSection={<IconTrash size={14} />} onClick={() => void remove(question)}>Delete</Button></>}</Group></Table.Td>
                 </Table.Tr>
               ))}
               {!questions.length && <Table.Tr><Table.Td colSpan={6}><Text ta="center" c="dimmed" py="lg">{loading ? 'Loading questions…' : 'No independent GK questions found.'}</Text></Table.Td></Table.Tr>}
@@ -231,7 +231,6 @@ export function GkBankPage() {
             <Select label="Question type" value={form.type} onChange={(value) => setForm((old) => ({ ...old, type: value || 'mcq' }))} data={[{ value: 'mcq', label: 'Single correct MCQ' }, { value: 'multiple_choice', label: 'Multiple correct' }, { value: 'true_false', label: 'True / False' }, { value: 'short_answer', label: 'Direct answer' }, { value: 'image_based', label: 'Image-based' }, { value: 'audio_based', label: 'Audio-based' }]} />
             <Select label="Difficulty" value={form.difficulty} onChange={(value) => setForm((old) => ({ ...old, difficulty: (value || 'medium') as typeof old.difficulty }))} data={['easy', 'medium', 'hard'].map((value) => ({ value, label: value[0].toUpperCase() + value.slice(1) }))} />
             <Select label="Language" value={form.language} onChange={(value) => setForm((old) => ({ ...old, language: (value || 'bilingual') as typeof old.language }))} data={[{ value: 'english', label: 'English' }, { value: 'nepali', label: 'Nepali' }, { value: 'bilingual', label: 'Bilingual' }]} />
-            <NumberInput label="Marks" min={0.25} max={100} value={form.marks} onChange={(value) => setForm((old) => ({ ...old, marks: Number(value) || 1 }))} />
           </SimpleGrid>
           {['mcq', 'multiple_choice', 'true_false'].includes(form.type) && (
             <Stack gap="xs">
