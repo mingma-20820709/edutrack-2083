@@ -42,6 +42,8 @@ export function GkBankPage() {
   const [total, setTotal] = useState(0);
   const [search, setSearch] = useState('');
   const [categoryFilter, setCategoryFilter] = useState<string | null>(null);
+  const [topicFilter, setTopicFilter] = useState<string | null>(null);
+  const [subtopicFilter, setSubtopicFilter] = useState<string | null>(null);
   const [difficultyFilter, setDifficultyFilter] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [opened, setOpened] = useState(false);
@@ -52,6 +54,8 @@ export function GkBankPage() {
   const parents = useMemo(() => categories.filter((item) => !item.parentId), [categories]);
   const children = useMemo(() => categories.filter((item) => item.parentId === form.categoryId), [categories, form.categoryId]);
   const subtopics = useMemo(() => categories.filter((item) => item.parentId === form.subcategoryId), [categories, form.subcategoryId]);
+  const filterTopics = useMemo(() => categories.filter((item) => item.parentId === categoryFilter), [categories, categoryFilter]);
+  const filterSubtopics = useMemo(() => categories.filter((item) => item.parentId === topicFilter), [categories, topicFilter]);
 
   const loadCategories = useCallback(async () => {
     try {
@@ -66,7 +70,7 @@ export function GkBankPage() {
     setLoading(true);
     try {
       const { data } = await api.get<PageResponse<GkQuestion>>('/gk/questions', {
-        params: { page: nextPage, limit: 15, search: search.trim() || undefined, categoryId: categoryFilter || undefined, difficulty: difficultyFilter || undefined },
+        params: { page: nextPage, limit: 15, search: search.trim() || undefined, categoryId: categoryFilter || undefined, subcategoryId: topicFilter || undefined, subtopicId: subtopicFilter || undefined, difficulty: difficultyFilter || undefined },
       });
       setQuestions(data.data);
       setPage(data.pagination.page);
@@ -77,7 +81,7 @@ export function GkBankPage() {
     } finally {
       setLoading(false);
     }
-  }, [search, categoryFilter, difficultyFilter]);
+  }, [search, categoryFilter, topicFilter, subtopicFilter, difficultyFilter]);
 
   useEffect(() => { void loadCategories(); }, [loadCategories]);
   useEffect(() => { void loadQuestions(1); }, [loadQuestions]);
@@ -213,7 +217,9 @@ export function GkBankPage() {
         </Group>
         <Group align="end" mb="md" grow>
           <TextInput label="Search" placeholder="Search English or Nepali question..." leftSection={<IconSearch size={16} />} value={search} onChange={(event) => setSearch(event.currentTarget.value)} onKeyDown={(event) => { if (event.key === 'Enter') void loadQuestions(1); }} />
-          <Select label="Category" placeholder="All categories" clearable value={categoryFilter} onChange={setCategoryFilter} data={parents.map((item) => ({ value: item._id, label: item.name }))} />
+          <Select label="Category" placeholder="All categories" clearable value={categoryFilter} onChange={(value) => { setCategoryFilter(value); setTopicFilter(null); setSubtopicFilter(null); }} data={parents.map((item) => ({ value: item._id, label: item.name }))} />
+          <Select label="Topic" placeholder="All topics" clearable disabled={!categoryFilter} value={topicFilter} onChange={(value) => { setTopicFilter(value); setSubtopicFilter(null); }} data={filterTopics.map((item) => ({ value: item._id, label: item.name }))} />
+          <Select label="Subtopic" placeholder="All subtopics" clearable disabled={!topicFilter} value={subtopicFilter} onChange={setSubtopicFilter} data={filterSubtopics.map((item) => ({ value: item._id, label: item.name }))} />
           <Select label="Difficulty" placeholder="All levels" clearable value={difficultyFilter} onChange={setDifficultyFilter} data={['easy', 'medium', 'hard'].map((value) => ({ value, label: value[0].toUpperCase() + value.slice(1) }))} />
           <Button variant="light" onClick={() => void loadQuestions(1)}>Apply</Button>
         </Group>
