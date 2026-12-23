@@ -2793,6 +2793,18 @@ export class QuizzesService {
     if (autoPick.difficulty && autoPick.difficulty !== 'mixed') filter.difficulty = autoPick.difficulty;
     const typeFilter = autoPick.types?.length ? autoPick.types : allowedTypes;
     if (typeFilter.length) filter.type = { $in: typeFilter };
+    const now = new Date();
+    filter.$and = [
+      { $or: [{ validFrom: { $exists: false } }, { validFrom: null }, { validFrom: { $lte: now } }] },
+      { $or: [{ validUntil: { $exists: false } }, { validUntil: null }, { validUntil: { $gte: now } }] },
+    ];
+    if (roundFormat) filter.$and.push({
+      $or: [
+        { compatibleRoundFormats: { $exists: false } },
+        { compatibleRoundFormats: { $size: 0 } },
+        { compatibleRoundFormats: roundFormat },
+      ],
+    } as never);
     const candidates = await this.gkQuestionModel.find(filter).limit(500).lean();
     if (candidates.length < autoPick.count) {
       throw new BadRequestException(`Only ${candidates.length} approved Independent GK questions match these filters; ${autoPick.count} requested`);
