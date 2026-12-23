@@ -156,6 +156,7 @@ export class EvaluationsService {
         marksAwarded,
         totalMarks,
         assignmentId: assignment._id,
+        interventionId: assignment.supportInterventionId,
       }, actor);
     }
     await this.notificationsService.notifyStudents([response.studentId], {
