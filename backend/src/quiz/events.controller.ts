@@ -44,8 +44,9 @@ export class EventsController {
     @Body() dto: CreateEventDto,
     @CurrentUser('role') role: UserRole,
     @CurrentUser('userId') userId: string,
+    @CurrentUser('schoolId') schoolId: string,
   ) {
-    return this.events.create(dto, role, userId);
+    return this.events.create(dto, role, userId, schoolId);
   }
 
   @Roles(...organizers, UserRole.HOUSE_COORDINATOR)
