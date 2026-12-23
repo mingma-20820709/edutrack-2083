@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
 import { Accordion, Badge, Card, Group, SimpleGrid, Stack, Text, Title, TextInput, Select } from '@mantine/core';
-import { IconSearch, IconTrophy } from '@tabler/icons-react';
+import { IconSearch } from '@tabler/icons-react';
 import { notifications } from '@mantine/notifications';
 import api from '../../lib/api';
-type Template={_id:string;code:string;name:string;nameNe?:string;description?:string;descriptionNe?:string;instructions?:string;instructionsNe?:string;rules?:string[];rulesNe?:string[];format?:string;questionFormat?:string;answerMode?:string;timeLimitSeconds?:number;questionCount?:number;correctPoints?:number;passPoints?:number;category?:string};
+type Template={_id:string;code:string;name:string;nameNe?:string;description?:string;descriptionNe?:string;instructions?:string;instructionsNe?:string;rules?:string[];rulesNe?:string[];format?:string;questionFormat?:string;answerMode?:string;timeLimitSeconds?:number;questionCount?:number;correctPoints?:number;passPoints?:number;category?:string;rulesNe?:string[]};
 type Example={_id:string;subject?:string;classBand?:string;topic?:string;text?:string;roundCodes?:string[]};
 export function QuizRoundLibraryPage(){
  const [templates,setTemplates]=useState<Template[]>([]); const [examples,setExamples]=useState<Example[]>([]); const [search,setSearch]=useState(''); const [category,setCategory]=useState<string|null>(null); const [loading,setLoading]=useState(true);
