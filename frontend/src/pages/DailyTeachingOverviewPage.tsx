@@ -50,6 +50,12 @@ interface DailyClass {
   students?: Array<{ _id: string; admissionNumber: string; name: string; rollNumber?: number | null; attendanceStatus?: AttendanceValue | null; attendanceRemarks?: string | null; activitySummary?: StudentActivitySummary }>;
   attendance?: { present: number; late: number; absent: number; leave: number; unmarked: number; total: number; isMarked: boolean; updatedAt?: string | null } | null;
 }
+interface HomeworkQueueAssignment {
+  _id: string; title: string; dueAt?: string; totalMarks: number;
+  questions?: Array<{ questionId: string }>;
+  classId: { className: string; section: string } | string;
+  subjectId: { name: string; code?: string } | string;
+}
 interface DailyOverview {
   date: string;
   dayOfWeek: string;
@@ -74,6 +80,8 @@ export function DailyTeachingOverviewPage() {
   const { user } = useAuth();
   const [date, setDate] = useState(new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kathmandu' }).format(new Date()));
   const [data, setData] = useState<DailyOverview | null>(null);
+  const [homeworkQueue, setHomeworkQueue] = useState<HomeworkQueueAssignment[]>([]);
+  const [homeworkQueueLoading, setHomeworkQueueLoading] = useState(false);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [attendanceDrafts, setAttendanceDrafts] = useState<Record<string, Record<string, AttendanceValue | ''>>>({});
@@ -87,6 +95,19 @@ export function DailyTeachingOverviewPage() {
       const { data: result } = await api.get<DailyOverview>('/dashboard/daily', { params: { date } });
       setData(result);
       setAttendanceDrafts(Object.fromEntries(result.classes.map((item) => [item.class._id, Object.fromEntries((item.students ?? []).map((student) => [student._id, student.attendanceStatus ?? '']))])));
+      setHomeworkQueueLoading(true);
+      try {
+        const selectedDay = new Date(date + 'T00:00:00.000Z');
+        selectedDay.setUTCDate(selectedDay.getUTCDate() - 7);
+        const dueFrom = selectedDay.toISOString();
+        const dueTo = date + 'T23:59:59.999Z';
+        const { data: queue } = await api.get<{ data: HomeworkQueueAssignment[] }>('/assignments/homework-check-queue', {
+          params: { page: 1, limit: 100, dueFrom, dueTo },
+        });
+        setHomeworkQueue(queue.data);
+      } catch {
+        setHomeworkQueue([]);
+      } finally { setHomeworkQueueLoading(false); }
     } catch (error: unknown) {
       const response = error as { response?: { data?: { message?: string } } };
       const message = response.response?.data?.message;
@@ -143,6 +164,24 @@ export function DailyTeachingOverviewPage() {
             <Card withBorder radius="lg"><Text size="xs" c="dimmed">Attendance marked</Text><Title order={2}>{data.summary.attendance?.total ? data.summary.attendance.present + data.summary.attendance.late + data.summary.attendance.absent + data.summary.attendance.leave : 0}<Text span size="sm" c="dimmed"> / {data.summary.attendance?.total ?? 0}</Text></Title></Card>
           </SimpleGrid>
           <Text size="sm" c="dimmed" mb="md">{data.dayOfWeek.toUpperCase()} · {data.date} · {data.accessScope === 'school' ? 'Whole-school view' : 'Your teaching periods and class-teacher classes'}</Text>
+          <Card withBorder radius="lg" mb="lg">
+            <Group justify="space-between" mb="md">
+              <div><Title order={3}>Homework to check</Title><Text size="xs" c="dimmed">Published homework due during the selected day and previous seven days.</Text></div>
+              <Badge color="violet">{homeworkQueue.length} assignments</Badge>
+            </Group>
+            {homeworkQueueLoading ? <Text size="sm" c="dimmed">Loading homework checking queue…</Text> : homeworkQueue.length ? (
+              <Stack gap="xs">
+                {homeworkQueue.map((assignment) => {
+                  const className = typeof assignment.classId === 'string' ? assignment.classId : assignment.classId.className + ' · ' + assignment.classId.section;
+                  const subject = typeof assignment.subjectId === 'string' ? assignment.subjectId : assignment.subjectId.name;
+                  return <Group key={assignment._id} justify="space-between" wrap="nowrap" p="xs" style={{ borderBottom: '1px solid var(--mantine-color-default-border)' }}>
+                    <div><Text size="sm" fw={600}>{assignment.title}</Text><Text size="xs" c="dimmed">{className} · {subject} · {assignment.questions?.length ?? 0} questions · {assignment.totalMarks} marks</Text><Text size="xs" c="dimmed">Due {assignment.dueAt ? new Date(assignment.dueAt).toLocaleString() : 'No due date'}</Text></div>
+                    <Button size="xs" variant="light" onClick={() => navigate('/assignments/' + assignment._id + '/submissions')}>Check students</Button>
+                  </Group>;
+                })}
+              </Stack>
+            ) : <Text size="sm" c="dimmed">No published homework is due in this seven-day review window.</Text>}
+          </Card>
           <Stack gap="lg">
             {data.classes.map((item) => (
               <Card key={item.class._id} withBorder radius="lg">
