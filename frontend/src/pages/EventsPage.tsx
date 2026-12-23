@@ -280,6 +280,32 @@ function eventTypeFor(scope: EventForm['scope'], participationMode: EventForm['p
 
 function pretty(value: string) { return value.replaceAll('_', ' ').replace(/\b\w/g, (letter) => letter.toUpperCase()); }
 
+function recommendedTeacherSlot(slots: TeacherSlot[]): TeacherSlot | null {
+  if (!slots.length) return null;
+  const days = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'];
+  const parts = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Asia/Kathmandu', weekday: 'long', hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
+  }).formatToParts(new Date());
+  const today = (parts.find((part) => part.type === 'weekday')?.value || '').toLowerCase();
+  const minuteNow = Number(parts.find((part) => part.type === 'hour')?.value || 0) * 60
+    + Number(parts.find((part) => part.type === 'minute')?.value || 0);
+  const toMinute = (value: string) => {
+    const [hour, minute] = value.split(':').map(Number);
+    return hour * 60 + minute;
+  };
+  const dayIndex = (day: string) => days.indexOf(day.toLowerCase());
+  const ordered = [...slots].sort((a, b) => {
+    const da = (dayIndex(a.dayOfWeek) - dayIndex(today) + 7) % 7;
+    const db = (dayIndex(b.dayOfWeek) - dayIndex(today) + 7) % 7;
+    return da - db || toMinute(a.startTime) - toMinute(b.startTime) || a.periodNumber - b.periodNumber;
+  });
+  return ordered.find((slot) => slot.dayOfWeek.toLowerCase() === today
+    && toMinute(slot.startTime) <= minuteNow && minuteNow < toMinute(slot.endTime))
+    || ordered.find((slot) => slot.dayOfWeek.toLowerCase() === today && toMinute(slot.startTime) > minuteNow)
+    || ordered[0]
+    || null;
+}
+
 function errorMessage(error: unknown) {
   if (!axios.isAxiosError(error)) return 'Something went wrong.';
   const message = error.response?.data?.message;
@@ -831,7 +857,7 @@ export function EventsPage() {
           <Button
             leftSection={<IconPlus size={17} />}
             onClick={() => {
-              setForm({ ...blank, scope: user?.role === 'teacher' ? 'period' : 'school', type: user?.role === 'teacher' ? 'classroom' : 'school', timetableSlot: user?.role === 'teacher' ? teacherSlots[0] ?? null : null, subject: user?.role === 'teacher' ? teacherSlots[0]?.subjectName ?? '' : '', classRange: user?.role === 'teacher' && teacherSlots[0] ? `${teacherSlots[0].className} ${teacherSlots[0].section}` : blank.classRange, classIds: user?.role === 'teacher' && teacherSlots[0] ? [teacherSlots[0].classId] : [] });
+              setForm({ ...blank, scope: user?.role === 'teacher' ? 'period' : 'school', type: user?.role === 'teacher' ? 'classroom' : 'school', timetableSlot: user?.role === 'teacher' ? recommendedTeacherSlot(teacherSlots) : null, subject: user?.role === 'teacher' ? recommendedTeacherSlot(teacherSlots)?.subjectName ?? '' : '', classRange: user?.role === 'teacher' && recommendedTeacherSlot(teacherSlots) ? `${recommendedTeacherSlot(teacherSlots)!.className} ${recommendedTeacherSlot(teacherSlots)!.section}` : blank.classRange, classIds: user?.role === 'teacher' && recommendedTeacherSlot(teacherSlots) ? [recommendedTeacherSlot(teacherSlots)!.classId] : [] });
               setOpened(true);
             }}
           >
@@ -868,7 +894,7 @@ export function EventsPage() {
             {canOrganize && (
               <Button
                 onClick={() => {
-                  setForm({ ...blank, scope: user?.role === 'teacher' ? 'period' : 'school', type: user?.role === 'teacher' ? 'classroom' : 'school', timetableSlot: user?.role === 'teacher' ? teacherSlots[0] ?? null : null, subject: user?.role === 'teacher' ? teacherSlots[0]?.subjectName ?? '' : '', classRange: user?.role === 'teacher' && teacherSlots[0] ? `${teacherSlots[0].className} ${teacherSlots[0].section}` : blank.classRange, classIds: user?.role === 'teacher' && teacherSlots[0] ? [teacherSlots[0].classId] : [] });
+                  setForm({ ...blank, scope: user?.role === 'teacher' ? 'period' : 'school', type: user?.role === 'teacher' ? 'classroom' : 'school', timetableSlot: user?.role === 'teacher' ? recommendedTeacherSlot(teacherSlots) : null, subject: user?.role === 'teacher' ? recommendedTeacherSlot(teacherSlots)?.subjectName ?? '' : '', classRange: user?.role === 'teacher' && recommendedTeacherSlot(teacherSlots) ? `${recommendedTeacherSlot(teacherSlots)!.className} ${recommendedTeacherSlot(teacherSlots)!.section}` : blank.classRange, classIds: user?.role === 'teacher' && recommendedTeacherSlot(teacherSlots) ? [recommendedTeacherSlot(teacherSlots)!.classId] : [] });
                   setOpened(true);
                 }}
               >
