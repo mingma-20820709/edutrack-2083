@@ -61,6 +61,25 @@ class RecordSupportProgressDto extends SupportScoreDto {
 
 }
 
+class ConfirmLearningSignalDto {
+  @IsString()
+  @MaxLength(80)
+  category: string;
+
+  @IsString()
+  @MaxLength(240)
+  focus: string;
+
+  @IsString()
+  studentId: string;
+
+  @IsString()
+  classId: string;
+
+  @IsString()
+  subjectId: string;
+}
+
 class CreateInterventionDto {
   @IsString()
   @MaxLength(80)
@@ -140,6 +159,12 @@ export class WeaknessesController {
   @ApiOperation({ summary: 'Record practice or reassessment evidence for a support plan' })
   recordSupportProgress(@Param('id') id: string, @Body() dto: RecordSupportProgressDto, @CurrentUser() actor: WeaknessActor) {
     return this.weaknessesService.recordSupportProgress(id, dto, actor);
+  }
+
+  @Post('confirm-signal')
+  @ApiOperation({ summary: 'Confirm a detected learning signal and create a teacher-reviewed support record' })
+  confirmLearningSignal(@Body() dto: ConfirmLearningSignalDto, @CurrentUser() actor: WeaknessActor) {
+    return this.weaknessesService.confirmLearningSignal(dto, actor);
   }
 
   @Post(':id/support-plan/interventions')
