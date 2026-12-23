@@ -232,7 +232,10 @@ export class AssignmentsService {
     }
 
     const requestedQuestionIds = dto.questionIds ?? [];
-    if (kind === AssignmentKind.HOMEWORK && requestedQuestionIds.length === 0) throw new BadRequestException('Homework requires at least one question');
+    const manualQuestions = dto.manualQuestions ?? [];
+    if (kind === AssignmentKind.HOMEWORK && requestedQuestionIds.length === 0 && manualQuestions.length === 0) {
+      throw new BadRequestException('Homework requires at least one question from the bank or a manually added question');
+    }
     const questionIds = [...new Set(requestedQuestionIds)];
     if (questionIds.length !== requestedQuestionIds.length) {
       throw new BadRequestException('Duplicate question IDs are not allowed');
@@ -259,8 +262,9 @@ export class AssignmentsService {
       }
     }
 
-    const snapshots: AssignmentQuestionSnapshot[] = orderedQuestions.map((question) => ({
+    const bankSnapshots: AssignmentQuestionSnapshot[] = orderedQuestions.map((question) => ({
       questionId: question._id,
+      source: 'question_bank',
       questionVersion: question.version,
       questionType: question.questionType,
       assessmentMode: question.assessmentMode ?? 'write_only',
@@ -276,6 +280,22 @@ export class AssignmentsService {
       explanation: question.explanation,
       markingRubric: question.markingRubric,
     }));
+    const manualSnapshots: AssignmentQuestionSnapshot[] = manualQuestions.map((question) => ({
+      questionId: new Types.ObjectId(),
+      source: 'manual',
+      questionVersion: 1,
+      questionType: question.questionType,
+      assessmentMode: question.assessmentMode ?? 'write_only',
+      assessmentCriteria: question.assessmentCriteria ?? [],
+      questionText: question.questionText.trim(),
+      questionLatex: question.questionLatex?.trim() || undefined,
+      options: [],
+      media: [],
+      difficulty: question.difficulty ?? 'medium',
+      marks: question.marks,
+      negativeMarks: 0,
+    }));
+    const snapshots: AssignmentQuestionSnapshot[] = [...bankSnapshots, ...manualSnapshots];
 
     const totalMarks = snapshots.reduce((sum, question) => sum + question.marks, 0);
     const created = await this.assignmentModel.create({
