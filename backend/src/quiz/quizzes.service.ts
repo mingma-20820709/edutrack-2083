@@ -2794,17 +2794,18 @@ export class QuizzesService {
     const typeFilter = autoPick.types?.length ? autoPick.types : allowedTypes;
     if (typeFilter.length) filter.type = { $in: typeFilter };
     const now = new Date();
-    filter.$and = [
+    const eligibilityConditions: Record<string, unknown>[] = [
       { $or: [{ validFrom: { $exists: false } }, { validFrom: null }, { validFrom: { $lte: now } }] },
       { $or: [{ validUntil: { $exists: false } }, { validUntil: null }, { validUntil: { $gte: now } }] },
     ];
-    if (roundFormat) filter.$and.push({
+    if (roundFormat) eligibilityConditions.push({
       $or: [
         { compatibleRoundFormats: { $exists: false } },
         { compatibleRoundFormats: { $size: 0 } },
         { compatibleRoundFormats: roundFormat },
       ],
-    } as never);
+    });
+    filter.$and = eligibilityConditions;
     const candidates = await this.gkQuestionModel.find(filter).limit(500).lean();
     if (candidates.length < autoPick.count) {
       throw new BadRequestException(`Only ${candidates.length} approved Independent GK questions match these filters; ${autoPick.count} requested`);
