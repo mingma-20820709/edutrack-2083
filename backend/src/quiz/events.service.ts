@@ -213,7 +213,7 @@ export class EventsService {
       organizerIds,
       tags: ['quiz', participationMode, scope],
     });
-    let event: QuizEvent;
+    let event: QuizEvent & { _id: Types.ObjectId };
     let createdEventId: Types.ObjectId | undefined;
     try {
       event = await this.eventModel.create({
