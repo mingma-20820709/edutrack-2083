@@ -59,6 +59,11 @@ class RecordSupportProgressDto extends SupportScoreDto {
   @IsIn(['practice', 'reassessment'])
   evidenceType: 'practice' | 'reassessment';
 
+  @IsOptional()
+  @IsString()
+  @MaxLength(80)
+  interventionId?: string;
+
 }
 
 class ConfirmLearningSignalDto {
