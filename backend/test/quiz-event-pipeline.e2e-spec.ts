@@ -61,6 +61,7 @@ describe('Competition event qualification pipeline (isolated MongoDB e2e)', () =
         approvalStatus: 'approved',
       });
       const event = await eventModel.create({
+        schoolEventId: new Types.ObjectId(),
         name: 'Pipeline Group Competition',
         type: 'group',
         scope: 'school',
@@ -145,6 +146,7 @@ describe('Competition event qualification pipeline (isolated MongoDB e2e)', () =
       const groupB = await groupModel.create({ name: 'Attempt Pipeline B', createdBy: actorId, maxMembers: 2, applicants: [] });
       const questionIds = Array.from({ length: 5 }, () => new Types.ObjectId());
       const event = await eventModel.create({
+        schoolEventId: new Types.ObjectId(),
         name: 'Written Attempt Pipeline', type: 'group', scope: 'school', participationMode: 'group',
         subject: 'General Knowledge', classRange: '4-10', difficulty: 'mixed', questionCount: 5,
         status: 'upcoming', scheduledAt: new Date('2027-02-02T04:15:00.000Z'),
@@ -224,6 +226,7 @@ describe('Competition event qualification pipeline (isolated MongoDB e2e)', () =
       const house = await houseModel.create({ name: 'Pipeline House', color: 'red', isActive: true });
 
       const groupEvent = await eventModel.create({
+        schoolEventId: new Types.ObjectId(),
         name: 'Final Group Pipeline', type: 'group', scope: 'school', participationMode: 'group',
         subject: 'General Knowledge', classRange: '4-10', difficulty: 'mixed', questionCount: 2,
         status: 'upcoming', scheduledAt: new Date('2027-03-02T04:15:00.000Z'),
@@ -239,6 +242,7 @@ describe('Competition event qualification pipeline (isolated MongoDB e2e)', () =
       });
 
       const individualEvent = await eventModel.create({
+        schoolEventId: new Types.ObjectId(),
         name: 'Final Individual Pipeline', type: 'classroom', scope: 'school', participationMode: 'individual',
         subject: 'General Knowledge', classRange: '4-10', difficulty: 'mixed', questionCount: 1,
         status: 'upcoming', scheduledAt: new Date('2027-03-02T04:15:00.000Z'),
@@ -250,6 +254,7 @@ describe('Competition event qualification pipeline (isolated MongoDB e2e)', () =
       });
 
       const houseEvent = await eventModel.create({
+        schoolEventId: new Types.ObjectId(),
         name: 'Final House Pipeline', type: 'house', scope: 'school', participationMode: 'house',
         subject: 'General Knowledge', classRange: '4-10', difficulty: 'mixed', questionCount: 1,
         status: 'upcoming', scheduledAt: new Date('2027-03-02T04:15:00.000Z'),
