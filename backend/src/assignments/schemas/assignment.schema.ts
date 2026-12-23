@@ -1,7 +1,7 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
 import { Schema as MongooseSchema, Types } from 'mongoose';
 import type { HydratedDocument } from 'mongoose';
-import { QuestionType, QuestionDifficulty } from '../../questions/schemas/question.schema.js';
+import { QuestionAssessmentCriterion, QuestionAssessmentMode, QuestionType, QuestionDifficulty } from '../../questions/schemas/question.schema.js';
 import { AcademicSessionType } from '../../academic-management/schemas/period.schema.js';
 import { TimetableDay } from '../../academic-management/schemas/timetable.schema.js';
 
@@ -41,6 +41,12 @@ export class AssignmentQuestionSnapshot {
 
   @Prop({ type: [{ type: String, url: String, altText: String, caption: String }], default: [] })
   media: Array<{ type: string; url: string; altText?: string; caption?: string }>;
+
+  @Prop({ type: String, enum: QuestionAssessmentMode, default: QuestionAssessmentMode.WRITE_ONLY })
+  assessmentMode: QuestionAssessmentMode;
+
+  @Prop({ type: [String], enum: QuestionAssessmentCriterion, default: [] })
+  assessmentCriteria: QuestionAssessmentCriterion[];
 
   @Prop({ type: String, enum: QuestionDifficulty, required: true })
   difficulty: QuestionDifficulty;
