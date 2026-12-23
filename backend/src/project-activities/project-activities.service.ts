@@ -86,7 +86,7 @@ export class ProjectActivitiesService {
   if(query.classId) filter.classId=new Types.ObjectId(query.classId);
   if(query.subjectId) filter.subjectId=new Types.ObjectId(query.subjectId);
   if(query.status) filter.status=query.status;
-  if(query.activityType === 'project') filter.$or=[{activityType:'project'},{activityType:{$exists:false}}] as never;
+  if(query.activityType === 'project') filter.$and=[{ $or: [{activityType:'project'},{activityType:{$exists:false}}] }] as never;
   else if(query.activityType === 'practical') filter.activityType='practical';
   if(TEACHING_STAFF_ROLES.includes(actor.role as never)){
    const teacher=await this.teacherModel.findOne({userId:actor.userId,isActive:true}).select('_id').lean();
