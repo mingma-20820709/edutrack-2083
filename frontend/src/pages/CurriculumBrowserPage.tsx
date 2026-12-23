@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Accordion, Badge, Card, Group, Select, Stack, Text, Title, Alert } from '@mantine/core';
-import { IconBook2, IconInfoCircle } from '@tabler/icons-react';
+import { IconInfoCircle } from '@tabler/icons-react';
 import { notifications } from '@mantine/notifications';
 import api from '../lib/api';
 
@@ -11,7 +11,6 @@ export function CurriculumBrowserPage() {
  const [classLevel,setClassLevel]=useState('10'); const [subjectCode,setSubjectCode]=useState<string|null>(null);
  const [data,setData]=useState<Data>({units:[],lessons:[],topics:[]}); const [loading,setLoading]=useState(false);
  useEffect(()=>{ let active=true; setLoading(true); api.get<Data>('/curriculum/reference',{params:{classLevel,subjectCode:subjectCode||undefined}}).then(r=>{if(active)setData(r.data)}).catch(e=>notifications.show({title:'Could not load curriculum',message:e?.response?.data?.message||e.message,color:'red'})).finally(()=>{if(active)setLoading(false)}); return ()=>{active=false}; },[classLevel,subjectCode]);
- const subjects=useMemo(()=>Array.from(new Set(data.units.map(x=>x.subjectCode))),[data.units]);
  const lessonsFor=(code:string)=>data.lessons.filter(x=>x.unitCode===code);
  const topicsFor=(code:string)=>data.topics.filter(x=>x.lessonCode===code);
  return <Stack className="page" gap="lg">
