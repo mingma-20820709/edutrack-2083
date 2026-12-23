@@ -1170,7 +1170,7 @@ export class ReportsService {
       const student = item.studentId as unknown as { _id: Types.ObjectId; firstName?: string; middleName?: string; lastName?: string; rollNumber?: string; admissionNumber?: string } | null;
       const subject = item.subjectId as unknown as { _id: Types.ObjectId; name?: string; code?: string } | null;
       const schoolClass = classById.get(item.classId.toString());
-      return { id: item._id, student: student ? { id: student._id, name: [student.firstName, student.middleName, student.lastName].filter(Boolean).join(' '), rollNumber: student.rollNumber, admissionNumber: student.admissionNumber } : null, class: schoolClass ? { id: schoolClass._id, className: schoolClass.className, section: schoolClass.section, academicYear: schoolClass.academicYear } : null, subject: subject ? { id: subject._id, name: subject.name, code: subject.code } : null, learningArea: item.displayTag || item.tag, weaknessStatus: item.status, planStatus: plan.status, identifiedAt: plan.identifiedAt, baseline: plan.baseline ? { score: plan.baseline.score, maxScore: plan.baseline.maxScore, percentage: plan.baseline.percentage, assessedAt: plan.baseline.assessedAt } : null, latestReassessment: latest ? { score: latest.score, maxScore: latest.maxScore, percentage: latest.percentage, assessedAt: latest.assessedAt } : null, change: plan.baseline && latest ? Number((latest.percentage - plan.baseline.percentage).toFixed(2)) : null, goals: { total: goals.length, achieved: goals.filter((goal) => goal.status === 'achieved').length, overdue: overdueGoals.length }, practiceCount: progress.filter((entry) => entry.evidenceType === 'practice').length, reassessmentCount: reassessments.length, followUpAt: item.followUpAt, followUpCompletedAt: item.followUpCompletedAt, overdueFollowUp, overdueGoals: overdueGoals.map((goal) => ({ description: goal.description, dueAt: goal.dueAt })), lastDecision: plan.decisions?.length ? { action: plan.decisions[plan.decisions.length - 1].action, note: plan.decisions[plan.decisions.length - 1].note, decidedAt: plan.decisions[plan.decisions.length - 1].decidedAt } : null };
+      return { id: item._id, student: student ? { id: student._id, name: [student.firstName, student.middleName, student.lastName].filter(Boolean).join(' '), rollNumber: student.rollNumber, admissionNumber: student.admissionNumber } : null, class: schoolClass ? { id: schoolClass._id, className: schoolClass.className, section: schoolClass.section, academicYear: schoolClass.academicYear } : null, subject: subject ? { id: subject._id, name: subject.name, code: subject.code } : null, learningArea: item.displayTag || item.tag, weaknessStatus: item.status, planStatus: plan.status, identifiedAt: plan.identifiedAt, baseline: plan.baseline ? { score: plan.baseline.score, maxScore: plan.baseline.maxScore, percentage: plan.baseline.percentage, assessedAt: plan.baseline.assessedAt } : null, latestReassessment: latest ? { score: latest.score, maxScore: latest.maxScore, percentage: latest.percentage, assessedAt: latest.assessedAt } : null, change: plan.baseline && latest ? Number((latest.percentage - plan.baseline.percentage).toFixed(2)) : null, goals: { total: goals.length, achieved: goals.filter((goal) => goal.status === 'achieved').length, overdue: overdueGoals.length }, practiceCount: progress.filter((entry) => entry.evidenceType === 'practice').length, reassessmentCount: reassessments.length, followUpAt: item.followUpAt, followUpCompletedAt: item.followUpCompletedAt, overdueFollowUp, overdueGoals: overdueGoals.map((goal) => ({ description: goal.description, dueAt: goal.dueAt })), lastDecision: plan.decisions?.length ? { action: plan.decisions[plan.decisions.length - 1].action, note: plan.decisions[plan.decisions.length - 1].note, decidedAt: plan.decisions[plan.decisions.length - 1].decidedAt } : null, interventions: (plan.interventions ?? []).map((entry) => ({ id: entry.id, focus: entry.focus, strategy: entry.strategy, status: entry.status, startedAt: entry.startedAt, reviewAt: entry.reviewAt, completedAt: entry.completedAt, outcomeNote: entry.outcomeNote })) };
     });
     const average = (values: number[]) => values.length ? Number((values.reduce((sum, value) => sum + value, 0) / values.length).toFixed(2)) : null;
     const count = (status: string) => plans.filter((item) => item.planStatus === status).length;
@@ -1195,4 +1195,76 @@ export class ReportsService {
     };
     return { summary: { plans: plans.length, identified: count('identified'), active: count('active'), underReview: count('under_review'), closed: count('closed'), overdueFollowUps: plans.filter((item) => item.overdueFollowUp).length, overdueGoals: plans.reduce((sum, item) => sum + item.goals.overdue, 0), goals: plans.reduce((sum, item) => sum + item.goals.total, 0), achievedGoals: plans.reduce((sum, item) => sum + item.goals.achieved, 0), reassessments: plans.reduce((sum, item) => sum + item.reassessmentCount, 0), averageBaseline: average(baselineValues), averageLatestReassessment: average(latestValues), averageChange: average(changes) }, classes: groupBy('class'), subjects: groupBy('subject'), plans: plans.sort((a, b) => Number(b.overdueFollowUp || b.goals.overdue > 0) - Number(a.overdueFollowUp || a.goals.overdue > 0) || (a.student?.name ?? '').localeCompare(b.student?.name ?? '')) };
   }
+
+  async getSchoolWideInterventionMonitoring(query: { classId?: string }, userId: string, role: UserRole) {
+    if (!ACADEMIC_STAFF_ROLES.includes(role as (typeof ACADEMIC_STAFF_ROLES)[number]) && role !== UserRole.MANAGER) {
+      throw new ForbiddenException('Only academic coordinators and administrators can view school-wide intervention monitoring');
+    }
+    const analytics = await this.getLearningSupportAnalytics({ classId: query.classId }, userId, role);
+    const today = new Date();
+    today.setUTCHours(0, 0, 0, 0);
+    const interventionRows = analytics.plans.flatMap((plan) =>
+      (plan.interventions ?? []).map((intervention: {
+        id: string; focus: string; strategy: string; status: string;
+        startedAt: Date; reviewAt: Date; completedAt?: Date; outcomeNote?: string;
+      }) => ({
+        id: intervention.id,
+        supportPlanId: plan.id,
+        student: plan.student,
+        class: plan.class,
+        subject: plan.subject,
+        learningArea: plan.learningArea,
+        planStatus: plan.planStatus,
+        focus: intervention.focus,
+        strategy: intervention.strategy,
+        status: intervention.status,
+        startedAt: intervention.startedAt,
+        reviewAt: intervention.reviewAt,
+        completedAt: intervention.completedAt ?? null,
+        overdue: ['planned', 'active'].includes(intervention.status) && !!intervention.reviewAt && new Date(intervention.reviewAt) < today && plan.planStatus !== 'closed',
+        outcomeNote: intervention.outcomeNote ?? null,
+        baseline: plan.baseline,
+        latestReassessment: plan.latestReassessment,
+        change: plan.change,
+        reassessmentCount: plan.reassessmentCount,
+        lastDecision: plan.lastDecision,
+      })),
+    );
+    const active = interventionRows.filter((item) => ['planned', 'active'].includes(item.status));
+    const overdue = interventionRows.filter((item) => item.overdue);
+    const awaitingDecision = analytics.plans.filter((plan) => plan.planStatus === 'under_review');
+    const changes = analytics.plans.flatMap((plan) => plan.change === null ? [] : [plan.change]);
+    const averageChange = changes.length
+      ? Number((changes.reduce((sum, value) => sum + value, 0) / changes.length).toFixed(2))
+      : null;
+    const reassessmentTrend = analytics.plans
+      .filter((plan) => plan.baseline && plan.latestReassessment)
+      .map((plan) => ({
+        supportPlanId: plan.id,
+        studentName: plan.student?.name ?? 'Student',
+        className: plan.class ? plan.class.className + ' ' + plan.class.section : '—',
+        baseline: plan.baseline!.percentage,
+        latest: plan.latestReassessment!.percentage,
+        change: plan.change,
+        reassessmentCount: plan.reassessmentCount,
+        assessedAt: plan.latestReassessment!.assessedAt,
+      }))
+      .sort((a, b) => b.change! - a.change!);
+    return {
+      summary: {
+        supportPlans: analytics.summary.plans,
+        activeInterventions: active.length,
+        overdueReviews: overdue.length,
+        reassessments: analytics.summary.reassessments,
+        plansAwaitingDecision: awaitingDecision.length,
+        averageImprovement: averageChange,
+      },
+      interventions: interventionRows.sort((a, b) => Number(b.overdue) - Number(a.overdue) || new Date(a.reviewAt).getTime() - new Date(b.reviewAt).getTime()),
+      overdueReviews: overdue,
+      awaitingDecision,
+      reassessmentTrend,
+      classGroups: analytics.classes,
+    };
+  }
+
 }
