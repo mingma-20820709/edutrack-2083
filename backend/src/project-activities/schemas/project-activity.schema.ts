@@ -9,6 +9,7 @@ export enum ProjectActivityStatus { DRAFT = 'draft', PUBLISHED = 'published', CL
 
 @Schema({ timestamps: true, collection: 'project_activities' })
 export class ProjectActivity {
+  @Prop({ type: String, enum: ['practical', 'project'], default: 'project', index: true }) activityType: 'practical' | 'project';
   @Prop({ required: true, trim: true, maxlength: 180 }) title: string;
   @Prop({ required: true, trim: true, maxlength: 10000 }) instructions: string;
   @Prop({ type: Types.ObjectId, ref: 'SchoolClass', required: true, index: true }) classId: Types.ObjectId;
