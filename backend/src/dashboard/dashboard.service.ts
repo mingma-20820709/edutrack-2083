@@ -644,12 +644,33 @@ export class DashboardService {
           { kind: AssignmentKind.HOMEWORK, assignedAt: { $gte: todayStart, $lt: tomorrowStart } },
         ],
       })
-        .select('title kind status assignedAt sessionDate dueAt periodId sessionType dayOfWeek subjectId classId createdBy')
+        .select('title kind status assignedAt sessionDate dueAt periodId sessionType dayOfWeek subjectId classId createdBy studentRecords questions.questionId questions.questionText')
         .populate('periodId', 'periodNumber startTime endTime sessionType')
         .populate('subjectId', 'name code')
         .populate('classId', 'className section')
         .populate('createdBy', 'displayName username')
         .sort({ assignedAt: 1, _id: 1 }).lean();
+      const studentDailyActivities = dailyActivities.map((activity) => {
+        const ownRecord = (activity.studentRecords ?? []).find((record) => record.studentId.toString() === student._id.toString());
+        const questionTextById = new Map((activity.questions ?? []).map((question) => [question.questionId.toString(), question.questionText]));
+        return {
+          ...activity,
+          studentRecords: undefined,
+          teacherRecord: canViewResults && ownRecord ? {
+            completion: ownRecord.completion,
+            timeliness: ownRecord.timeliness,
+            participation: ownRecord.participation,
+            handwriting: ownRecord.handwriting,
+            bookStatus: ownRecord.bookStatus,
+            remarks: ownRecord.remarks,
+            questionObservations: (ownRecord.questionObservations ?? []).map((observation) => ({
+              questionText: questionTextById.get(observation.questionId.toString()) ?? 'Question',
+              criterionResults: observation.criterionResults,
+              remark: observation.remark,
+            })),
+          } : undefined,
+        };
+      });
       const todayProjects = await this.projectActivityModel.find({
         studentIds: student._id,
         status: { $in: [ProjectActivityStatus.PUBLISHED, ProjectActivityStatus.CLOSED] },
@@ -662,7 +683,7 @@ export class DashboardService {
         .populate('createdBy', 'displayName username')
         .sort({ assignedAt: 1, _id: 1 }).lean();
       const allDailyActivities = [
-        ...dailyActivities,
+        ...studentDailyActivities,
         ...todayProjects.map((project) => ({ ...project, kind: 'project' as const })),
       ].sort((a, b) => {
         const left = (a.periodId as unknown as { periodNumber?: number })?.periodNumber ?? 999;
