@@ -177,7 +177,7 @@ export function AssignmentsPage() {
       ...(supportWeaknessId ? { supportWeaknessId } : {}),
       ...(supportInterventionId ? { supportInterventionId } : {}),
       dayOfWeek: new Date((kind === 'classwork' ? sessionDate : new Date().toISOString().slice(0, 10)) + 'T00:00:00.000Z').toLocaleDateString('en-US', { weekday: 'long', timeZone: 'UTC' }).toLowerCase(),
-      assignedAt: new Date().toISOString(), allowLateSubmission, maxAttempts,
+      assignedAt: new Date(sessionDate + 'T00:00:00.000Z').toISOString(), allowLateSubmission, maxAttempts,
     };
     if (kind === 'classwork') payload.sessionDate = new Date(sessionDate + 'T00:00:00.000Z').toISOString();
     else payload.dueAt = new Date(dueAt + 'T23:59:00').toISOString();
@@ -271,7 +271,7 @@ export function AssignmentsPage() {
           </Group>
           {kind === 'classwork'
             ? <TextInput type="date" label="Class session date" value={sessionDate} onChange={(event) => setSessionDate(event.currentTarget.value)} />
-            : <TextInput type="date" label="Homework due date" value={dueAt} onChange={(event) => setDueAt(event.currentTarget.value)} min={new Date().toISOString().slice(0, 10)} />}
+            : <Group grow><TextInput type="date" label="Homework assigned date" value={sessionDate} onChange={(event) => setSessionDate(event.currentTarget.value)} /><TextInput type="date" label="Homework due date" value={dueAt} onChange={(event) => setDueAt(event.currentTarget.value)} min={sessionDate} /></Group>}
           <Text size="xs" c="dimmed">The selected period must match the published timetable for this class and weekday. Homework is linked to the period on which it is assigned.</Text>
           <MultiSelect
             label={kind === 'classwork' ? 'Questions (optional for classwork)' : 'Published questions'}
