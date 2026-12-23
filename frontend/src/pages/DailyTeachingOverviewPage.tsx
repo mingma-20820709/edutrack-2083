@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
-  Alert, Badge, Button, Card, Group, Select, SimpleGrid, Stack, Text, TextInput, Title,
+  Alert, Badge, Button, Card, Group, Select, SimpleGrid, Stack, Table, Text, TextInput, Title,
 } from '@mantine/core';
 import { IconBook, IconCalendarClock, IconClipboardList, IconRefresh, IconDeviceFloppy } from '@tabler/icons-react';
 import api from '../lib/api';
@@ -262,24 +262,54 @@ export function DailyTeachingOverviewPage() {
                       <Badge variant="light">{item.students?.length ?? 0} students</Badge>
                     </Group>
                     {item.students?.length ? (
-                      <Stack gap={4}>
-                        {item.students.map((student) => (
-                          <Group key={student._id} justify="space-between" wrap="nowrap">
-                            <div><Text size="sm">{student.rollNumber ? `#${student.rollNumber} · ` : ''}{student.name}</Text><Text size="xs" c="dimmed">{student.admissionNumber}</Text>{student.activitySummary && <Text size="xs" c="dimmed">CW {student.activitySummary.classwork.submitted}/{student.activitySummary.classwork.assigned} · HW {student.activitySummary.homework.submitted}/{student.activitySummary.homework.assigned} · Projects {student.activitySummary.projects.submitted}/{student.activitySummary.projects.assigned}</Text>}</div>
-                            {item.isClassTeacher ? (
-                              <Select
-                                aria-label={`Attendance for ${student.name}`}
-                                size="xs"
-                                w={132}
-                                placeholder="Not marked"
-                                value={attendanceDrafts[item.class._id]?.[student._id] || null}
-                                data={[{ value: 'present', label: 'Present' }, { value: 'late', label: 'Late' }, { value: 'absent', label: 'Absent' }, { value: 'leave', label: 'Leave' }]}
-                                onChange={(value) => setAttendanceDrafts((current) => ({ ...current, [item.class._id]: { ...(current[item.class._id] ?? {}), [student._id]: (value || '') as AttendanceValue | '' } }))}
-                              />
-                            ) : <Badge color={student.attendanceStatus === 'present' ? 'green' : student.attendanceStatus === 'late' ? 'yellow' : student.attendanceStatus === 'absent' ? 'red' : student.attendanceStatus === 'leave' ? 'blue' : 'gray'}>{student.attendanceStatus || 'Not marked'}</Badge>}
-                          </Group>
-                        ))}
-                      </Stack>
+                      <Table.ScrollContainer minWidth={920}>
+                        <Table striped highlightOnHover withTableBorder>
+                          <Table.Thead>
+                            <Table.Tr>
+                              <Table.Th>Roll</Table.Th>
+                              <Table.Th>Student</Table.Th>
+                              <Table.Th>Admission no.</Table.Th>
+                              <Table.Th>Classwork</Table.Th>
+                              <Table.Th>Homework</Table.Th>
+                              <Table.Th>Projects</Table.Th>
+                              <Table.Th>Attendance</Table.Th>
+                            </Table.Tr>
+                          </Table.Thead>
+                          <Table.Tbody>
+                            {item.students.map((student) => (
+                              <Table.Tr key={student._id}>
+                                <Table.Td>{student.rollNumber ?? '—'}</Table.Td>
+                                <Table.Td><Text size="sm" fw={500}>{student.name}</Text></Table.Td>
+                                <Table.Td><Text size="xs" c="dimmed">{student.admissionNumber}</Text></Table.Td>
+                                <Table.Td>{student.activitySummary ? (
+                                  <Stack gap={2}>
+                                    <Text size="sm">{student.activitySummary.classwork.submitted}/{student.activitySummary.classwork.assigned} submitted</Text>
+                                    <Text size="xs" c="dimmed">{student.activitySummary.classwork.evaluated} evaluated · {student.activitySummary.classwork.awaitingEvaluation} awaiting · {student.activitySummary.classwork.notStarted} not started</Text>
+                                  </Stack>
+                                ) : '—'}</Table.Td>
+                                <Table.Td>{student.activitySummary ? (
+                                  <Stack gap={2}>
+                                    <Text size="sm">{student.activitySummary.homework.submitted}/{student.activitySummary.homework.assigned} submitted</Text>
+                                    <Text size="xs" c="dimmed">{student.activitySummary.homework.evaluated} evaluated · {student.activitySummary.homework.awaitingEvaluation} awaiting · {student.activitySummary.homework.notStarted} not started</Text>
+                                  </Stack>
+                                ) : '—'}</Table.Td>
+                                <Table.Td>{student.activitySummary ? <Text size="sm">{student.activitySummary.projects.submitted}/{student.activitySummary.projects.assigned} submitted</Text> : '—'}</Table.Td>
+                                <Table.Td>
+                                  <Select
+                                    aria-label={`Attendance for ${student.name}`}
+                                    size="xs"
+                                    w={132}
+                                    placeholder="Not marked"
+                                    value={attendanceDrafts[item.class._id]?.[student._id] || null}
+                                    data={[{ value: 'present', label: 'Present' }, { value: 'late', label: 'Late' }, { value: 'absent', label: 'Absent' }, { value: 'leave', label: 'Leave' }]}
+                                    onChange={(value) => setAttendanceDrafts((current) => ({ ...current, [item.class._id]: { ...(current[item.class._id] ?? {}), [student._id]: (value || '') as AttendanceValue | '' } }))}
+                                  />
+                                </Table.Td>
+                              </Table.Tr>
+                            ))}
+                          </Table.Tbody>
+                        </Table>
+                      </Table.ScrollContainer>
                     ) : <Text size="xs" c="dimmed">No active student enrollments found for this class.</Text>}
                     {item.attendance && <Group gap="xs" mt="sm" wrap="wrap">
                       <Badge color="green">Present {item.attendance.present}</Badge><Badge color="yellow">Late {item.attendance.late}</Badge><Badge color="red">Absent {item.attendance.absent}</Badge><Badge color="blue">Leave {item.attendance.leave}</Badge><Badge color="gray">Unmarked {item.attendance.unmarked}</Badge>
