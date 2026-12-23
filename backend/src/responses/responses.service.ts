@@ -75,7 +75,7 @@ export class ResponsesService {
           remark: observation.remark,
         })),
       } : undefined;
-      const { studentRecords: _privateStudentRecords, ...safeAssignment } = assignment;
+      const safeAssignment = { ...assignment, studentRecords: undefined };
       return {
         ...safeAssignment,
         teacherRecord,
