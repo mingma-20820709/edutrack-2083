@@ -214,6 +214,7 @@ export class EventsService {
       tags: ['quiz', participationMode, scope],
     });
     let event: QuizEvent;
+    let createdEventId: Types.ObjectId | undefined;
     try {
       event = await this.eventModel.create({
       ...dto,
@@ -251,6 +252,7 @@ export class EventsService {
         questionTopics: [],
       }],
       });
+      createdEventId = event._id;
 
       // Reserve pre-existing groups for this event so another event cannot
       // attach the same group between creation and participant assignment.
@@ -274,12 +276,12 @@ export class EventsService {
       );
       return event;
     } catch (error) {
-      if (event?._id) {
+      if (createdEventId) {
         await this.groupModel.updateMany(
-          { _id: { $in: requestedGroupIds.map((id) => new Types.ObjectId(id)) }, eventId: event._id },
+          { _id: { $in: requestedGroupIds.map((id) => new Types.ObjectId(id)) }, eventId: createdEventId },
           { $unset: { eventId: 1 } },
         );
-        await this.eventModel.deleteOne({ _id: event._id });
+        await this.eventModel.deleteOne({ _id: createdEventId });
       }
       await this.schoolEventModel.deleteOne({ _id: schoolEvent._id });
       throw error;
@@ -376,7 +378,23 @@ export class EventsService {
     if ((event.participationMode === 'house' || event.type === 'house') && (dto.houseIds?.length ?? 0) > 4) {
       throw new BadRequestException('A house event can include at most four permanent school houses');
     }
-    return event.save();
+    const savedEvent = await event.save();
+    const commonStatus = savedEvent.status === 'live' ? 'ongoing'
+      : savedEvent.status === 'completed' ? 'completed'
+        : savedEvent.status === 'cancelled' ? 'cancelled'
+          : savedEvent.status === 'draft' ? 'draft' : 'scheduled';
+    await this.schoolEventModel.updateOne(
+      { _id: savedEvent.schoolEventId },
+      { $set: {
+        title: savedEvent.name,
+        description: savedEvent.description,
+        startsAt: savedEvent.scheduledAt,
+        academicYearId: savedEvent.academicYearId,
+        status: commonStatus,
+        organizerIds: savedEvent.organizerIds,
+      } },
+    );
+    return savedEvent;
   }
 
   async linkSelectionQuiz(id: string, quizId: string, userId?: string, role?: UserRole) {
