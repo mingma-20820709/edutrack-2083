@@ -953,6 +953,161 @@ export class ReportsService {
       throw new BadRequestException('Report date is invalid');
     }
   }
+  async getLearningSignals(query: { classId?: string; subjectId?: string; days?: string }, userId: string, role: UserRole) {
+    if (!query.classId) throw new BadRequestException('Select a class to review learning-support signals');
+    const classId = this.objectId(query.classId, 'class');
+    const days = query.days === undefined ? 60 : Number(query.days);
+    if (!Number.isInteger(days) || days < 14 || days > 120) throw new BadRequestException('The review period must be between 14 and 120 days');
+    const schoolClass = await this.classModel.findOne({ _id: classId, isActive: true })
+      .select('_id className section academicYear').lean();
+    if (!schoolClass) throw new NotFoundException('Active class not found');
+
+    let permittedSubjectIds: Types.ObjectId[] | undefined;
+    if (role === UserRole.LEVEL_COORDINATOR) {
+      const user = await this.userModel.findById(this.objectId(userId, 'user')).select('attendanceLevel').lean();
+      if (!user?.attendanceLevel || !this.classMatchesLevel(schoolClass.className, user.attendanceLevel)) {
+        throw new ForbiddenException('You can only review learning signals within your assigned grade level');
+      }
+    } else if (TEACHING_STAFF_ROLES.includes(role as (typeof TEACHING_STAFF_ROLES)[number])) {
+      const teacher = await this.teacherModel.findOne({ userId: this.objectId(userId, 'user'), isActive: true }).select('_id').lean();
+      if (!teacher) throw new ForbiddenException('Active teacher profile is required');
+      const assignments = await this.teacherAssignmentModel.find({ teacherId: teacher._id, classId, isActive: true }).select('subjectId').lean();
+      if (!assignments.length) throw new ForbiddenException('You are not assigned to this class');
+      permittedSubjectIds = [...new Map(assignments.map((item) => [item.subjectId.toString(), item.subjectId])).values()];
+    } else if (!academicRoles.has(role) && role !== UserRole.MANAGER) {
+      throw new ForbiddenException('You cannot review learning-support signals');
+    }
+
+    const requestedSubject = query.subjectId ? this.objectId(query.subjectId, 'subject') : undefined;
+    if (requestedSubject && permittedSubjectIds && !permittedSubjectIds.some((id) => id.equals(requestedSubject))) {
+      throw new ForbiddenException('You are not assigned to the selected subject for this class');
+    }
+    const subjectIds = requestedSubject ? [requestedSubject] : permittedSubjectIds;
+    const since = new Date(Date.now() - days * 86_400_000);
+    const [students, weaknesses, skills, assignments] = await Promise.all([
+      this.studentModel.find({
+        currentClassId: classId,
+        status: { $nin: [StudentStatus.INACTIVE, StudentStatus.TRANSFERRED, StudentStatus.GRADUATED] },
+      }).select('_id firstName middleName lastName rollNumber admissionNumber').sort({ rollNumber: 1, lastName: 1, firstName: 1 }).lean(),
+      this.weaknessModel.find({
+        classId,
+        status: 'active',
+        lastObservedAt: { $gte: since },
+        occurrenceCount: { $gte: 2 },
+        ...(subjectIds ? { subjectId: { $in: subjectIds } } : {}),
+      }).select('studentId subjectId displayTag occurrenceCount firstObservedAt lastObservedAt').lean(),
+      this.basicSkillModel.find({
+        classId,
+        observedAt: { $gte: since },
+        level: { $lte: 2 },
+        ...(subjectIds ? { subjectId: { $in: subjectIds } } : {}),
+      }).select('studentId subjectId skillKey skillName level observedAt evidence nextStep').sort({ observedAt: -1 }).lean(),
+      this.assignmentModel.find({
+        classId,
+        kind: AssignmentKind.CLASSWORK,
+        status: { $in: [AssignmentStatus.PUBLISHED, AssignmentStatus.CLOSED] },
+        assignedAt: { $gte: since },
+        ...(subjectIds ? { subjectId: { $in: subjectIds } } : {}),
+      }).select('studentRecords subjectId title assignedAt').lean(),
+    ]);
+
+    type Signal = { key: string; category: string; title: string; evidence: string[]; recommendation: string; subjectId?: string; severity: 'review' | 'priority_review' };
+    const studentMap = new Map(students.map((student) => [student._id.toString(), {
+      student: { id: student._id, name: [student.firstName, student.middleName, student.lastName].filter(Boolean).join(' '), rollNumber: student.rollNumber, admissionNumber: student.admissionNumber },
+      signals: [] as Signal[],
+    }]));
+    for (const item of weaknesses) {
+      const row = studentMap.get(item.studentId.toString());
+      if (!row) continue;
+      row.signals.push({
+        key: 'recurring:' + item._id.toString(),
+        category: 'recurring_concept_error',
+        title: 'Repeated learning-area difficulty',
+        evidence: [item.displayTag + ' was recorded ' + item.occurrenceCount + ' times during the review period.'],
+        recommendation: 'Review the student’s understanding with a short diagnostic conversation, reteach the specific concept using worked examples, then check understanding with a fresh question.',
+        subjectId: item.subjectId.toString(),
+        severity: item.occurrenceCount >= 4 ? 'priority_review' : 'review',
+      });
+    }
+    const latestSkills = new Map<string, typeof skills[number]>();
+    for (const item of skills) {
+      const key = item.studentId.toString() + ':' + item.subjectId.toString() + ':' + item.skillKey;
+      if (!latestSkills.has(key)) latestSkills.set(key, item);
+    }
+    for (const item of latestSkills.values()) {
+      const row = studentMap.get(item.studentId.toString());
+      if (!row) continue;
+      row.signals.push({
+        key: 'skill:' + item._id.toString(),
+        category: 'foundational_skill',
+        title: 'Foundational skill needs support',
+        evidence: [item.skillName + ' was most recently assessed at level ' + item.level + ' of 5.' + (item.evidence ? ' Evidence: ' + item.evidence : '')],
+        recommendation: item.nextStep || 'Teach the skill in small steps, use concrete examples and guided practice, then reassess independently.',
+        subjectId: item.subjectId.toString(),
+        severity: item.level === 1 ? 'priority_review' : 'review',
+      });
+    }
+    const observations = new Map<string, { count: number; incomplete: number; noParticipation: number; titles: string[]; subjectId: string }>();
+    for (const assignment of assignments) {
+      for (const record of assignment.studentRecords ?? []) {
+        const key = record.studentId.toString() + ':' + assignment.subjectId.toString();
+        const row = observations.get(key) ?? { count: 0, incomplete: 0, noParticipation: 0, titles: [], subjectId: assignment.subjectId.toString() };
+        row.count++;
+        if (record.completion === 'not_completed' || record.completion === 'partial') row.incomplete++;
+        if (record.participation === 'did_not_work') row.noParticipation++;
+        if (row.titles.length < 3) row.titles.push(assignment.title);
+        observations.set(key, row);
+      }
+    }
+    for (const [key, item] of observations) {
+      const [studentId] = key.split(':');
+      const row = studentMap.get(studentId);
+      if (!row || item.count < 3) continue;
+      if (item.incomplete >= 2 && item.incomplete / item.count >= 0.4) {
+        row.signals.push({
+          key: 'classwork-completion:' + key,
+          category: 'classwork_completion_pattern',
+          title: 'Repeated incomplete classwork',
+          evidence: [item.incomplete + ' of ' + item.count + ' recorded classwork observations were partial or not completed.', 'Examples: ' + item.titles.join(', ')],
+          recommendation: 'Check whether the task instructions, prerequisite knowledge, time available or classroom support are creating a barrier. Break the next task into smaller checkpoints and review again.',
+          subjectId: item.subjectId,
+          severity: item.incomplete / item.count >= 0.7 ? 'priority_review' : 'review',
+        });
+      }
+      if (item.noParticipation >= 2 && item.noParticipation / item.count >= 0.4) {
+        row.signals.push({
+          key: 'classwork-participation:' + key,
+          category: 'classwork_participation_pattern',
+          title: 'Repeated low participation in recorded classwork',
+          evidence: ['Participation was recorded as “did not work” in ' + item.noParticipation + ' of ' + item.count + ' observations.'],
+          recommendation: 'Speak privately with the student, clarify the task and check access to materials and understanding before deciding on further support.',
+          subjectId: item.subjectId,
+          severity: item.noParticipation / item.count >= 0.7 ? 'priority_review' : 'review',
+        });
+      }
+    }
+    const results = [...studentMap.values()].filter((row) => row.signals.length > 0).map((row) => ({
+      ...row,
+      priority: row.signals.some((signal) => signal.severity === 'priority_review') ? 'priority_review' : 'review',
+      signalCount: row.signals.length,
+    })).sort((a, b) => b.signalCount - a.signalCount || a.student.name.localeCompare(b.student.name));
+    return {
+      class: { id: schoolClass._id, className: schoolClass.className, section: schoolClass.section, academicYear: schoolClass.academicYear },
+      periodDays: days,
+      generatedAt: new Date(),
+      summary: {
+        studentsReviewed: students.length,
+        studentsFlagged: results.length,
+        priorityReviews: results.filter((item) => item.priority === 'priority_review').length,
+        recurringConceptSignals: results.reduce((sum, item) => sum + item.signals.filter((signal) => signal.category === 'recurring_concept_error').length, 0),
+        foundationalSkillSignals: results.reduce((sum, item) => sum + item.signals.filter((signal) => signal.category === 'foundational_skill').length, 0),
+        classworkPatternSignals: results.reduce((sum, item) => sum + item.signals.filter((signal) => signal.category.startsWith('classwork_')).length, 0),
+      },
+      students: results,
+      guidance: 'These are screening signals from recorded school evidence, not diagnoses. Review context with the student and family before confirming a learning need or starting an intervention. Missing or unrecorded observations are not treated as poor performance.',
+    };
+  }
+
   async getLearningSupportAnalytics(query: { classId?: string; subjectId?: string }, userId: string, role: UserRole) {
     const isAcademic = academicRoles.has(role) || role === UserRole.MANAGER;
     let classIds: Types.ObjectId[] = [];
