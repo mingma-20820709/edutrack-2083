@@ -118,7 +118,7 @@ const subjects: SubjectSeed[] = [
         topicsNe: ['मुख्य अवधारणा', 'कारण तथा प्रभाव', 'उदाहरण र प्रयोग'],
       })),
     })),
-  },,
+  },
 
   {
     code: 'COMP', schoolSubjectCode: 'C10-COMP', name: 'Computer Science', nameNe: 'कम्प्युटर विज्ञान',
