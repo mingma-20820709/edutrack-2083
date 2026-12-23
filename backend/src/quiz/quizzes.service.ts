@@ -2741,6 +2741,10 @@ export class QuizzesService {
         if (!question) {
           throw new NotFoundException(`GK question ${config.questionId} was not found or is not approved in the global bank`);
         }
+        const now = new Date();
+        if ((question.validFrom && question.validFrom > now) || (question.validUntil && question.validUntil < now)) {
+          throw new BadRequestException('This GK question is outside its valid date range');
+        }
         if (roundFormat && question.compatibleRoundFormats?.length && !question.compatibleRoundFormats.includes(roundFormat)) {
           throw new BadRequestException(`GK question is not marked compatible with the ${roundFormat} round`);
         }
@@ -2789,6 +2793,9 @@ export class QuizzesService {
     }
     if (autoPick.subcategoryIds?.length) {
       filter.subcategoryId = { $in: autoPick.subcategoryIds.map((id) => new Types.ObjectId(id)) };
+    }
+    if (autoPick.subtopicIds?.length) {
+      filter.subtopicId = { $in: autoPick.subtopicIds.map((id) => new Types.ObjectId(id)) };
     }
     if (autoPick.difficulty && autoPick.difficulty !== 'mixed') filter.difficulty = autoPick.difficulty;
     const typeFilter = autoPick.types?.length ? autoPick.types : allowedTypes;
