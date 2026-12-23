@@ -6,5 +6,6 @@ export class QueryProjectActivitiesDto {
   @IsOptional() @Type(() => Number) @IsInt() @Min(1) @Max(100) limit = 20;
   @IsOptional() @IsMongoId() classId?: string;
   @IsOptional() @IsMongoId() subjectId?: string;
+  @IsOptional() @IsEnum(['practical', 'project']) activityType?: 'practical' | 'project';
   @IsOptional() @IsEnum(ProjectActivityStatus) status?: ProjectActivityStatus;
 }
