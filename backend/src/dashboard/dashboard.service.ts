@@ -343,7 +343,7 @@ export class DashboardService {
             assignments: assignments.filter((assignment) =>
               assignment.classId.toString() === schoolClass._id.toString() &&
               getRefId(assignment.periodId) === getRefId(entry.periodId) &&
-              (isFullDay || getRefId(assignment.createdBy) === userId),
+              getRefId(assignment.subjectId) === getRefId(entry.subjectId),
             ),
             projects: projects.filter((project) =>
               project.classId.toString() === schoolClass._id.toString() &&
@@ -355,7 +355,7 @@ export class DashboardService {
               activityRecords: assignments
                 .filter((assignment) => assignment.classId.toString() === schoolClass._id.toString() &&
                   getRefId(assignment.periodId) === getRefId(entry.periodId) &&
-                  (isFullDay || getRefId(assignment.createdBy) === userId) &&
+                  getRefId(assignment.subjectId) === getRefId(entry.subjectId) &&
                   assignment.studentIds.some((id) => id.toString() === String(student._id)))
                 .map((assignment) => {
                   const record = assignment.studentRecords?.find((item) => item.studentId.toString() === String(student._id));
