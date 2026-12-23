@@ -94,11 +94,18 @@ export class EventsService {
       const isAssigned = schedules.some((schedule) => {
         const classId = typeof schedule.classId === 'string' ? schedule.classId : schedule.classId._id.toString();
         const yearId = typeof schedule.academicYearId === 'string' ? schedule.academicYearId : schedule.academicYearId._id.toString();
+        const classRef = typeof schedule.classId === 'string' ? null : schedule.classId;
         return classId === slot.classId && yearId === slot.academicYearId && schedule.sessionType === slot.sessionType
+          && (!classRef || (classRef.className === slot.className && classRef.section === slot.section))
           && schedule.entries.some((entry) => {
+            const periodRef = typeof entry.periodId === 'string' ? null : entry.periodId;
+            const subjectRef = typeof entry.subjectId === 'string' ? null : entry.subjectId;
             const periodId = typeof entry.periodId === 'string' ? entry.periodId : entry.periodId._id.toString();
             const subjectId = typeof entry.subjectId === 'string' ? entry.subjectId : entry.subjectId._id.toString();
-            return periodId === slot.periodId && subjectId === slot.subjectId && entry.dayOfWeek === slot.dayOfWeek;
+            return periodId === slot.periodId && subjectId === slot.subjectId && entry.dayOfWeek === slot.dayOfWeek
+              && (!periodRef || (periodRef.periodNumber === slot.periodNumber
+                && periodRef.startTime === slot.startTime && periodRef.endTime === slot.endTime))
+              && (!subjectRef || subjectRef.name === slot.subjectName);
           });
       });
       if (!isAssigned) {
