@@ -1,5 +1,5 @@
 import { Type } from 'class-transformer';
-import { IsArray, IsBoolean, IsEnum, IsInt, IsMongoId, IsNotEmpty, IsOptional, IsString, Min, Max, MaxLength, ValidateNested } from 'class-validator';
+import { IsArray, IsBoolean, IsDate, IsEnum, IsInt, IsMongoId, IsNotEmpty, IsOptional, IsString, Min, Max, MaxLength, ValidateNested } from 'class-validator';
 import { GK_DIFFICULTIES, GK_LANGUAGES, GK_QUESTION_STATUSES, GK_QUESTION_TYPES, type GkDifficulty, type GkLanguage, type GkQuestionStatus, type GkQuestionType } from '../schemas/gk-question.schema.js';
 
 const VERIFICATION_STATES = ['unverified', 'verified', 'needs_review'] as const;
@@ -30,11 +30,11 @@ export class CreateGkQuestionDto {
   @IsOptional() @IsEnum(GK_QUESTION_STATUSES) status?: GkQuestionStatus;
   @IsOptional() @IsString() @MaxLength(160) sourceName?: string;
   @IsOptional() @IsString() @MaxLength(1000) sourceUrl?: string;
-  @IsOptional() @Type(() => Date) sourcePublishedAt?: Date;
+  @IsOptional() @Type(() => Date) @IsDate() sourcePublishedAt?: Date;
   @IsOptional() @IsEnum(VERIFICATION_STATES) verificationStatus?: typeof VERIFICATION_STATES[number];
-  @IsOptional() @Type(() => Date) verifiedAt?: Date;
-  @IsOptional() @Type(() => Date) validFrom?: Date;
-  @IsOptional() @Type(() => Date) validUntil?: Date;
+  @IsOptional() @Type(() => Date) @IsDate() verifiedAt?: Date;
+  @IsOptional() @Type(() => Date) @IsDate() validFrom?: Date;
+  @IsOptional() @Type(() => Date) @IsDate() validUntil?: Date;
   @IsOptional() @IsArray() @IsString({ each: true }) tags?: string[];
   @IsOptional() @IsArray() @IsString({ each: true }) compatibleRoundFormats?: string[];
 }
