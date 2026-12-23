@@ -17,7 +17,7 @@ import { StudentWeakness } from '../weaknesses/schemas/student-weakness.schema.j
 import { Enrollment, EnrollmentStatus } from '../enrollments/schemas/enrollment.schema.js';
 import { Teacher } from '../teachers/schemas/teacher.schema.js';
 import { TeacherAssignment } from '../teacher-assignments/schemas/teacher-assignment.schema.js';
-import { CurriculumQuestion, QuestionStatus } from '../questions/schemas/question.schema.js';
+import { CurriculumQuestion, QuestionAssessmentMode, QuestionDifficulty, QuestionStatus } from '../questions/schemas/question.schema.js';
 import {
   Assignment,
   AssignmentKind,
@@ -267,7 +267,7 @@ export class AssignmentsService {
       source: 'question_bank',
       questionVersion: question.version,
       questionType: question.questionType,
-      assessmentMode: question.assessmentMode ?? 'write_only',
+      assessmentMode: question.assessmentMode ?? QuestionAssessmentMode.WRITE_ONLY,
       assessmentCriteria: question.assessmentCriteria ?? [],
       questionText: question.questionText,
       questionLatex: question.questionLatex,
@@ -285,13 +285,13 @@ export class AssignmentsService {
       source: 'manual',
       questionVersion: 1,
       questionType: question.questionType,
-      assessmentMode: question.assessmentMode ?? 'write_only',
+      assessmentMode: question.assessmentMode ?? QuestionAssessmentMode.WRITE_ONLY,
       assessmentCriteria: question.assessmentCriteria ?? [],
       questionText: question.questionText.trim(),
       questionLatex: question.questionLatex?.trim() || undefined,
       options: [],
       media: [],
-      difficulty: question.difficulty ?? 'medium',
+      difficulty: question.difficulty ?? QuestionDifficulty.MEDIUM,
       marks: question.marks,
       negativeMarks: 0,
     }));
