@@ -201,6 +201,42 @@ export class WeaknessesService {
     return weakness.save();
   }
 
+  async confirmLearningSignal(input: { studentId: string; classId: string; subjectId: string; category: string; focus: string }, actor: WeaknessActor) {
+    if (![input.studentId, input.classId, input.subjectId].every((id) => Types.ObjectId.isValid(id))) {
+      throw new BadRequestException('Valid student, class and subject IDs are required');
+    }
+    if (!input.category?.trim() || input.category.length > 80 || !input.focus?.trim() || input.focus.length > 240) {
+      throw new BadRequestException('A valid signal category and learning focus are required');
+    }
+    const studentId = new Types.ObjectId(input.studentId);
+    const classId = new Types.ObjectId(input.classId);
+    const subjectId = new Types.ObjectId(input.subjectId);
+    if (actor.role === UserRole.TEACHER) {
+      const teacher = await this.teacherModel.findOne({ userId: new Types.ObjectId(actor.userId), isActive: true }).select('_id').lean();
+      if (!teacher) throw new ForbiddenException('Active teacher profile is required');
+      const allowed = await this.teacherAssignmentModel.exists({ teacherId: teacher._id, classId, subjectId, isActive: true });
+      if (!allowed) throw new ForbiddenException('You are not assigned to this class and subject');
+    } else if (!ACADEMIC_STAFF_ROLES.includes(actor.role as (typeof ACADEMIC_STAFF_ROLES)[number])) {
+      throw new ForbiddenException('You cannot confirm learning-support signals');
+    }
+    const tag = ('teacher-confirmed:' + input.category + ':' + input.focus).toLocaleLowerCase().replace(/\\s+/g, ' ').slice(0, 120);
+    const now = new Date();
+    const record = await this.weaknessModel.findOneAndUpdate(
+      { studentId, classId, subjectId, topicId: null, tag },
+      {
+        $set: { displayTag: input.focus.trim(), lastObservedAt: now, lastUpdatedBy: new Types.ObjectId(actor.userId) },
+        $setOnInsert: {
+          firstObservedAt: now,
+          occurrenceCount: 1,
+          status: WeaknessStatus.ACTIVE,
+          supportPlan: { status: 'identified', identifiedAt: now, goals: [], progress: [], decisions: [], interventions: [] },
+        },
+      },
+      { upsert: true, new: true, setDefaultsOnInsert: true },
+    );
+    return { id: record._id, studentId: record.studentId, classId: record.classId, subjectId: record.subjectId, displayTag: record.displayTag };
+  }
+
   async createIntervention(
     id: string,
     input: {
