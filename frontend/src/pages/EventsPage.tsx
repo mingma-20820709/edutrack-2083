@@ -831,7 +831,7 @@ export function EventsPage() {
           <Button
             leftSection={<IconPlus size={17} />}
             onClick={() => {
-              setForm({ ...blank, scope: user?.role === 'teacher' ? 'period' : 'school', type: user?.role === 'teacher' ? 'classroom' : 'school' });
+              setForm({ ...blank, scope: user?.role === 'teacher' ? 'period' : 'school', type: user?.role === 'teacher' ? 'classroom' : 'school', timetableSlot: user?.role === 'teacher' ? teacherSlots[0] ?? null : null, subject: user?.role === 'teacher' ? teacherSlots[0]?.subjectName ?? '' : '', classRange: user?.role === 'teacher' && teacherSlots[0] ? `${teacherSlots[0].className} ${teacherSlots[0].section}` : blank.classRange, classIds: user?.role === 'teacher' && teacherSlots[0] ? [teacherSlots[0].classId] : [] });
               setOpened(true);
             }}
           >
@@ -868,7 +868,7 @@ export function EventsPage() {
             {canOrganize && (
               <Button
                 onClick={() => {
-                  setForm({ ...blank, scope: user?.role === 'teacher' ? 'period' : 'school', type: user?.role === 'teacher' ? 'classroom' : 'school' });
+                  setForm({ ...blank, scope: user?.role === 'teacher' ? 'period' : 'school', type: user?.role === 'teacher' ? 'classroom' : 'school', timetableSlot: user?.role === 'teacher' ? teacherSlots[0] ?? null : null, subject: user?.role === 'teacher' ? teacherSlots[0]?.subjectName ?? '' : '', classRange: user?.role === 'teacher' && teacherSlots[0] ? `${teacherSlots[0].className} ${teacherSlots[0].section}` : blank.classRange, classIds: user?.role === 'teacher' && teacherSlots[0] ? [teacherSlots[0].classId] : [] });
                   setOpened(true);
                 }}
               >
