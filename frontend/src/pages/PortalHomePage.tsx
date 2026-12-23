@@ -503,7 +503,7 @@ export function PortalHomePage() {
                       </Stack>
                     </Card>
                   )}
-                  {child.learningSupportActivity && child.learningSupportActivity.length > 0 && (
+                  {child.learningSupportActivity && child.learningSupportActivity.some((item) => !item.supportInterventionId) && (
                     <Card withBorder mt="md">
                       <Text fw={600} size="sm" mb="xs">Other targeted learning-support activity and teacher feedback</Text>
                       <Stack gap="sm">
