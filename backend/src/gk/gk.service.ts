@@ -34,7 +34,7 @@ export class GkService {
       subcategoryId: dto.subcategoryId ? new Types.ObjectId(dto.subcategoryId) : undefined,
       subtopicId: dto.subtopicId ? new Types.ObjectId(dto.subtopicId) : undefined,
       createdBy: new Types.ObjectId(userId),
-      status: dto.status ?? 'approved',
+      status: dto.status ?? 'draft',
     }).save();
   }
 
