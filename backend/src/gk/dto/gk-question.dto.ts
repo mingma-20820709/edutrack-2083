@@ -2,62 +2,41 @@ import { Type } from 'class-transformer';
 import { IsArray, IsBoolean, IsEnum, IsInt, IsMongoId, IsNotEmpty, IsOptional, IsString, Min, Max, MaxLength, ValidateNested } from 'class-validator';
 import { GK_DIFFICULTIES, GK_LANGUAGES, GK_QUESTION_STATUSES, GK_QUESTION_TYPES, type GkDifficulty, type GkLanguage, type GkQuestionStatus, type GkQuestionType } from '../schemas/gk-question.schema.js';
 
+const VERIFICATION_STATES = ['unverified', 'verified', 'needs_review'] as const;
+
 export class GkOptionDto {
-  @IsString() @IsNotEmpty() @MaxLength(500)
-  text: string;
-
-  @IsOptional() @IsString() @MaxLength(500)
-  textNepali?: string;
-
-  @IsOptional() @IsBoolean()
-  isCorrect?: boolean;
+  @IsString() @IsNotEmpty() @MaxLength(500) text: string;
+  @IsOptional() @IsString() @MaxLength(500) textNepali?: string;
+  @IsOptional() @IsBoolean() isCorrect?: boolean;
 }
 
 export class CreateGkQuestionDto {
-  @IsString() @IsNotEmpty() @MaxLength(1500)
-  text: string;
-
-  @IsOptional() @IsString() @MaxLength(1500)
-  textNepali?: string;
-
-  @IsEnum(GK_QUESTION_TYPES)
-  type: GkQuestionType;
-
-  @IsOptional() @IsArray() @ValidateNested({ each: true }) @Type(() => GkOptionDto)
-  options?: GkOptionDto[];
-
-  @IsString() @IsNotEmpty() @MaxLength(1000)
-  correctAnswer: string;
-
-  @IsOptional() @IsString() @MaxLength(1000)
-  correctAnswerNepali?: string;
-
-  @IsOptional() @IsString() @MaxLength(1500)
-  explanation?: string;
-
-  @IsOptional() @IsString() @MaxLength(1500)
-  explanationNepali?: string;
-
-  @IsMongoId()
-  categoryId: string;
-
-  @IsOptional() @IsMongoId()
-  subcategoryId?: string;
-
-  @IsOptional() @IsEnum(GK_DIFFICULTIES)
-  difficulty?: GkDifficulty;
-
-  @IsOptional() @IsEnum(GK_LANGUAGES)
-  language?: GkLanguage;
-
-  @IsOptional() @IsString() @MaxLength(500)
-  mediaUrl?: string;
-
-  @IsOptional() @IsEnum(['image', 'audio'])
-  mediaType?: 'image' | 'audio';
-
-  @IsOptional() @IsEnum(GK_QUESTION_STATUSES)
-  status?: GkQuestionStatus;
+  @IsString() @IsNotEmpty() @MaxLength(1500) text: string;
+  @IsOptional() @IsString() @MaxLength(1500) textNepali?: string;
+  @IsEnum(GK_QUESTION_TYPES) type: GkQuestionType;
+  @IsOptional() @IsArray() @ValidateNested({ each: true }) @Type(() => GkOptionDto) options?: GkOptionDto[];
+  @IsString() @IsNotEmpty() @MaxLength(1000) correctAnswer: string;
+  @IsOptional() @IsString() @MaxLength(1000) correctAnswerNepali?: string;
+  @IsOptional() @IsString() @MaxLength(1500) explanation?: string;
+  @IsOptional() @IsString() @MaxLength(1500) explanationNepali?: string;
+  @IsMongoId() categoryId: string;
+  // subcategoryId is the topic-level field retained for compatibility.
+  @IsOptional() @IsMongoId() subcategoryId?: string;
+  @IsOptional() @IsMongoId() subtopicId?: string;
+  @IsOptional() @IsEnum(GK_DIFFICULTIES) difficulty?: GkDifficulty;
+  @IsOptional() @IsEnum(GK_LANGUAGES) language?: GkLanguage;
+  @IsOptional() @IsString() @MaxLength(500) mediaUrl?: string;
+  @IsOptional() @IsEnum(['image', 'audio']) mediaType?: 'image' | 'audio';
+  @IsOptional() @IsEnum(GK_QUESTION_STATUSES) status?: GkQuestionStatus;
+  @IsOptional() @IsString() @MaxLength(160) sourceName?: string;
+  @IsOptional() @IsString() @MaxLength(1000) sourceUrl?: string;
+  @IsOptional() @Type(() => Date) sourcePublishedAt?: Date;
+  @IsOptional() @IsEnum(VERIFICATION_STATES) verificationStatus?: typeof VERIFICATION_STATES[number];
+  @IsOptional() @Type(() => Date) verifiedAt?: Date;
+  @IsOptional() @Type(() => Date) validFrom?: Date;
+  @IsOptional() @Type(() => Date) validUntil?: Date;
+  @IsOptional() @IsArray() @IsString({ each: true }) tags?: string[];
+  @IsOptional() @IsArray() @IsString({ each: true }) compatibleRoundFormats?: string[];
 }
 
 export class UpdateGkQuestionDto {
@@ -72,32 +51,20 @@ export class UpdateGkQuestionDto {
   @IsOptional() @IsMongoId() categoryId?: string;
   @IsOptional() @IsMongoId() subcategoryId?: string;
   @IsOptional() @IsMongoId() subtopicId?: string;
-  @IsOptional() @IsString() @MaxLength(160) sourceName?: string;
-  @IsOptional() @IsString() @MaxLength(1000) sourceUrl?: string;
-  @IsOptional() @Type(() => Date) sourcePublishedAt?: Date;
-  @IsOptional() @IsEnum(['unverified', 'verified', 'needs_review']) verificationStatus?: 'unverified' | 'verified' | 'needs_review';
-  @IsOptional() @Type(() => Date) verifiedAt?: Date;
-  @IsOptional() @Type(() => Date) validFrom?: Date;
-  @IsOptional() @Type(() => Date) validUntil?: Date;
-  @IsOptional() @IsArray() @IsString({ each: true }) tags?: string[];
-  @IsOptional() @IsArray() @IsString({ each: true }) compatibleRoundFormats?: string[];
-
-  @IsOptional() @IsMongoId() subtopicId?: string;
-
-  @IsOptional() @IsString() @MaxLength(160) sourceName?: string;
-  @IsOptional() @IsString() @MaxLength(1000) sourceUrl?: string;
-  @IsOptional() @Type(() => Date) sourcePublishedAt?: Date;
-  @IsOptional() @IsEnum(['unverified', 'verified', 'needs_review']) verificationStatus?: 'unverified' | 'verified' | 'needs_review';
-  @IsOptional() @Type(() => Date) verifiedAt?: Date;
-  @IsOptional() @Type(() => Date) validFrom?: Date;
-  @IsOptional() @Type(() => Date) validUntil?: Date;
-  @IsOptional() @IsArray() @IsString({ each: true }) tags?: string[];
-  @IsOptional() @IsArray() @IsString({ each: true }) compatibleRoundFormats?: string[];
   @IsOptional() @IsEnum(GK_DIFFICULTIES) difficulty?: GkDifficulty;
   @IsOptional() @IsEnum(GK_LANGUAGES) language?: GkLanguage;
   @IsOptional() @IsString() @MaxLength(500) mediaUrl?: string;
   @IsOptional() @IsEnum(['image', 'audio']) mediaType?: 'image' | 'audio';
   @IsOptional() @IsEnum(GK_QUESTION_STATUSES) status?: GkQuestionStatus;
+  @IsOptional() @IsString() @MaxLength(160) sourceName?: string;
+  @IsOptional() @IsString() @MaxLength(1000) sourceUrl?: string;
+  @IsOptional() @Type(() => Date) sourcePublishedAt?: Date;
+  @IsOptional() @IsEnum(VERIFICATION_STATES) verificationStatus?: typeof VERIFICATION_STATES[number];
+  @IsOptional() @Type(() => Date) verifiedAt?: Date;
+  @IsOptional() @Type(() => Date) validFrom?: Date;
+  @IsOptional() @Type(() => Date) validUntil?: Date;
+  @IsOptional() @IsArray() @IsString({ each: true }) tags?: string[];
+  @IsOptional() @IsArray() @IsString({ each: true }) compatibleRoundFormats?: string[];
 }
 
 export class QueryGkQuestionsDto {
@@ -109,11 +76,11 @@ export class QueryGkQuestionsDto {
   @IsOptional() @IsEnum(GK_LANGUAGES) language?: GkLanguage;
   @IsOptional() @IsEnum(GK_QUESTION_TYPES) type?: GkQuestionType;
   @IsOptional() @IsEnum(GK_QUESTION_STATUSES) status?: GkQuestionStatus;
+  @IsOptional() @IsEnum(VERIFICATION_STATES) verificationStatus?: typeof VERIFICATION_STATES[number];
   @IsOptional() @Type(() => Number) @IsInt() @Min(1) page = 1;
   @IsOptional() @Type(() => Number) @IsInt() @Min(1) @Max(100) limit = 20;
 }
 
 export class ReviewGkQuestionDto {
-  @IsEnum(['approved', 'rejected'])
-  status: 'approved' | 'rejected';
+  @IsEnum(['approved', 'rejected']) status: 'approved' | 'rejected';
 }
