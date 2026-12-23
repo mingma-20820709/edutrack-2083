@@ -165,6 +165,55 @@ interface LearningSupportActivity {
   evaluation: { marksAwarded: number; totalMarks: number; percentage: number; evaluatedAt: string; feedback?: string; nextSteps?: string } | null;
 }
 
+function InterventionTimeline({ intervention, plan, activities }: {
+  intervention: NonNullable<ParentSupportPlan['interventions']>[number];
+  plan: ParentSupportPlan;
+  activities: LearningSupportActivity[];
+}) {
+  const events = [
+    ...activities.filter((activity) => activity.supportInterventionId === intervention.id).map((activity) => ({
+      type: 'activity' as const,
+      date: activity.assignedAt,
+      activity,
+    })),
+    ...plan.progress.filter((entry) => entry.interventionId === intervention.id && entry.evidenceType === 'reassessment').map((entry) => ({
+      type: 'reassessment' as const,
+      date: entry.assessedAt,
+      entry,
+    })),
+  ].sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime());
+
+  if (!events.length) return null;
+
+  return (
+    <Card withBorder padding="xs" mt="xs">
+      <Text size="xs" fw={600} mb={4}>Intervention timeline</Text>
+      <Stack gap="xs">
+        {events.map((event) => event.type === 'activity' ? (
+          <Group key={'activity-' + event.activity.assignmentId} justify="space-between" align="flex-start">
+            <div>
+              <Text size="xs" fw={600}>{event.activity.title}</Text>
+              <Text size="xs" c="dimmed">Practice assigned {new Date(event.activity.assignedAt).toLocaleDateString()}{event.activity.submittedAt ? ' · Submitted ' + new Date(event.activity.submittedAt).toLocaleDateString() : ''}{event.activity.isLate ? ' · Late' : ''}</Text>
+              {event.activity.evaluation && <Text size="xs">Evaluated {new Date(event.activity.evaluation.evaluatedAt).toLocaleDateString()} · {event.activity.evaluation.marksAwarded}/{event.activity.evaluation.totalMarks} ({event.activity.evaluation.percentage}%)</Text>}
+              {event.activity.evaluation?.feedback && <Text size="xs" c="dimmed">Teacher feedback: {event.activity.evaluation.feedback}</Text>}
+              {event.activity.evaluation?.nextSteps && <Text size="xs" c="dimmed">Next steps: {event.activity.evaluation.nextSteps}</Text>}
+            </div>
+            <Badge size="sm" color={event.activity.status==='evaluated'?'green':event.activity.status==='awaiting_evaluation'?'blue':event.activity.status==='missing'?'orange':'gray'}>{event.activity.status.replaceAll('_',' ')}</Badge>
+          </Group>
+        ) : (
+          <Group key={'reassessment-' + event.entry.assessedAt} justify="space-between" align="flex-start">
+            <div>
+              <Text size="xs" fw={600}>Formal reassessment</Text>
+              <Text size="xs" c="dimmed">{new Date(event.entry.assessedAt).toLocaleDateString()} · {event.entry.score}/{event.entry.maxScore}{event.entry.note ? ' · ' + event.entry.note : ''}</Text>
+            </div>
+            <Badge size="sm" variant="light">{event.entry.percentage}%</Badge>
+          </Group>
+        ))}
+      </Stack>
+    </Card>
+  );
+}
+
 interface ParentChildDashboard {
   student: {
     id: string;
@@ -479,21 +528,7 @@ export function PortalHomePage() {
                                   {intervention.activities.map((activity,index)=><Text size="xs" key={index}>• {activity}</Text>)}
                                   {intervention.teacherNote && <Text size="xs" c="dimmed">Teacher note: {intervention.teacherNote}</Text>}
                                   {intervention.outcomeNote && <Text size="xs" c="dimmed">Review outcome: {intervention.outcomeNote}</Text>}
-                                  {plan.activities.filter((activity) => activity.supportInterventionId === intervention.id).length > 0 && <Card withBorder padding="xs" mt="xs">
-                                    <Text size="xs" fw={600} mb={4}>Activities and results</Text>
-                                    <Stack gap="xs">
-                                      {plan.activities.filter((activity) => activity.supportInterventionId === intervention.id).slice().sort((a,b)=>new Date(a.assignedAt).getTime()-new Date(b.assignedAt).getTime()).map((activity) => <Group key={activity.assignmentId} justify="space-between" align="flex-start">
-                                        <div>
-                                          <Text size="xs" fw={600}>{activity.title}</Text>
-                                          <Text size="xs" c="dimmed">Assigned {new Date(activity.assignedAt).toLocaleDateString()}{activity.submittedAt ? ' · Submitted '+new Date(activity.submittedAt).toLocaleDateString() : ''}{activity.isLate ? ' · Late' : ''}</Text>
-                                          {activity.evaluation && <Text size="xs">Evaluated {new Date(activity.evaluation.evaluatedAt).toLocaleDateString()} · {activity.evaluation.marksAwarded}/{activity.evaluation.totalMarks} ({activity.evaluation.percentage}%)</Text>}
-                                          {activity.evaluation?.feedback && <Text size="xs" c="dimmed">Teacher feedback: {activity.evaluation.feedback}</Text>}
-                                          {activity.evaluation?.nextSteps && <Text size="xs" c="dimmed">Next steps: {activity.evaluation.nextSteps}</Text>}
-                                        </div>
-                                        <Badge size="sm" color={activity.status==='evaluated'?'green':activity.status==='awaiting_evaluation'?'blue':activity.status==='missing'?'orange':'gray'}>{activity.status.replaceAll('_',' ')}</Badge>
-                                      </Group>)}
-                                    </Stack>
-                                  </Card>}
+                                  <InterventionTimeline intervention={intervention} plan={plan} activities={plan.activities} />
                                 </div>)}
                               </Stack>
                             </Card>}
