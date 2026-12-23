@@ -30,9 +30,10 @@ interface AssignmentDetails {
   questions: AssignmentQuestion[];
   classId: { className: string; section: string };
   subjectId: { name: string; code: string };
-  studentRecords?: Array<{ studentId: string; completion: string; timeliness: string; participation: string; handwriting: string; bookStatus: string; remarks?: string }>;
+  studentRecords?: Array<{ studentId: string; completion: string; timeliness: string; participation: string; handwriting: string; bookStatus: string; remarks?: string; questionObservations?: Array<{ questionId: string; criterionResults?: Array<{ criterion: string; value: string; remark?: string }>; remark?: string }> }>;
 }
 interface ClassworkRecordDraft { completion: string; timeliness: string; participation: string; handwriting: string; bookStatus: string; remarks: string; }
+interface QuestionObservationDraft { questionId: string; criterionResults: Record<string, string>; }
 interface SubmittedAnswer {
   questionId: string;
   answerText?: string;
@@ -110,6 +111,8 @@ export function AssignmentSubmissionsPage() {
   const [history, setHistory] = useState<EvaluationHistoryItem[] | null>(null);
   const [classworkRecords, setClassworkRecords] = useState<Record<string, ClassworkRecordDraft>>({});
   const [savingClasswork, setSavingClasswork] = useState(false);
+  const [questionObservations, setQuestionObservations] = useState<Record<string, QuestionObservationDraft[]>>({});
+  const [selectedObservationStudentId, setSelectedObservationStudentId] = useState<string | null>(null);
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -131,6 +134,13 @@ export function AssignmentSubmissionsPage() {
         };
       });
       setClassworkRecords(drafts);
+      setQuestionObservations(Object.fromEntries((assignmentResponse.data.studentRecords ?? []).map((item) => [
+        item.studentId,
+        (item.questionObservations ?? []).map((observation) => ({
+          questionId: observation.questionId,
+          criterionResults: Object.fromEntries((observation.criterionResults ?? []).map((result) => [result.criterion, result.value])),
+        })),
+      ])));
     } catch (error: unknown) {
       const response = error as { response?: { data?: { message?: string } } };
       notifications.show({ title: 'Submissions unavailable', message: response.response?.data?.message || 'Could not load this assignment register.', color: 'red' });
@@ -202,8 +212,26 @@ export function AssignmentSubmissionsPage() {
     }}));
   };
 
+  const updateQuestionObservation = (studentId: string, questionId: string, criterion: string, value: string) => {
+    setQuestionObservations((current) => {
+      const rows = current[studentId] ?? [];
+      const existing = rows.find((item) => item.questionId === questionId);
+      const next = existing
+        ? rows.map((item) => item.questionId === questionId ? { ...item, criterionResults: { ...item.criterionResults, [criterion]: value } } : item)
+        : [...rows, { questionId, criterionResults: { [criterion]: value } }];
+      return { ...current, [studentId]: next };
+    });
+  };
+
   const saveClassworkRegister = async () => {
-    const records = submissions.map((row) => ({ studentId: row.student._id, ...(classworkRecords[row.student._id] ?? {}) }));
+    const records = submissions.map((row) => ({
+      studentId: row.student._id,
+      ...(classworkRecords[row.student._id] ?? {}),
+      questionObservations: (questionObservations[row.student._id] ?? []).map((observation) => ({
+        questionId: observation.questionId,
+        criterionResults: Object.entries(observation.criterionResults).filter(([, value]) => Boolean(value)).map(([criterion, value]) => ({ criterion, value })),
+      })),
+    }));
     setSavingClasswork(true);
     try {
       await api.patch('/assignments/' + assignmentId + '/student-records', { records });
@@ -233,10 +261,10 @@ export function AssignmentSubmissionsPage() {
         </Card>
       )}
       {loading && <Text c="dimmed">Loading submission register…</Text>}
-      {!loading && assignment && assignment.kind === 'classwork' && (
+      {!loading && assignment && ['classwork', 'homework'].includes(assignment.kind) && (
         <Card withBorder radius="lg" mb="lg">
           <Group justify="space-between" mb="md">
-            <div><Title order={3}>Classwork performance register</Title><Text size="xs" c="dimmed">Record each student's work for this date and period.</Text></div>
+            <div><Title order={3}>{assignment.kind === 'homework' ? 'Homework checking register' : 'Classwork performance register'}</Title><Text size="xs" c="dimmed">Record each student's completion, work habits and question-level learning observations.</Text></div>
             <Button loading={savingClasswork} onClick={() => void saveClassworkRegister()}>Save student records</Button>
           </Group>
           <SimpleGrid cols={{ base: 2, sm: 4 }} mb="md">
@@ -246,7 +274,7 @@ export function AssignmentSubmissionsPage() {
             <Card withBorder><Text size="xs" c="dimmed">Missing book</Text><Title order={3}>{Object.values(classworkRecords).filter((item) => item.bookStatus === 'no_book').length}</Title></Card>
           </SimpleGrid>
           <Table.ScrollContainer minWidth={1120}><Table striped highlightOnHover>
-            <Table.Thead><Table.Tr><Table.Th>Student</Table.Th><Table.Th>Completion</Table.Th><Table.Th>Timeliness</Table.Th><Table.Th>Participation</Table.Th><Table.Th>Handwriting</Table.Th><Table.Th>Book</Table.Th><Table.Th>Remarks</Table.Th></Table.Tr></Table.Thead>
+            <Table.Thead><Table.Tr><Table.Th>Student</Table.Th><Table.Th>Completion</Table.Th><Table.Th>Timeliness</Table.Th><Table.Th>Participation</Table.Th><Table.Th>Handwriting</Table.Th><Table.Th>Book</Table.Th><Table.Th>Question assessment</Table.Th><Table.Th>Remarks</Table.Th></Table.Tr></Table.Thead>
             <Table.Tbody>{submissions.map((row) => {
               const value = classworkRecords[row.student._id] ?? { completion: 'not_completed', timeliness: 'on_time', participation: 'did_work', handwriting: 'not_assessed', bookStatus: 'not_required', remarks: '' };
               return <Table.Tr key={row.student._id}>
@@ -256,6 +284,7 @@ export function AssignmentSubmissionsPage() {
                 <Table.Td><Select size="xs" w={125} value={value.participation} onChange={(v) => v && updateClassworkRecord(row.student._id, { participation: v })} data={[{value:'did_work',label:'Did work'},{value:'did_not_work',label:'Did not work'},{value:'assisted',label:'With help'}]} /></Table.Td>
                 <Table.Td><Select size="xs" w={145} value={value.handwriting} onChange={(v) => v && updateClassworkRecord(row.student._id, { handwriting: v })} data={[{value:'good',label:'Good'},{value:'satisfactory',label:'Satisfactory'},{value:'needs_improvement',label:'Needs improvement'},{value:'not_assessed',label:'Not assessed'}]} /></Table.Td>
                 <Table.Td><Select size="xs" w={120} value={value.bookStatus} onChange={(v) => v && updateClassworkRecord(row.student._id, { bookStatus: v })} data={[{value:'has_book',label:'Has book'},{value:'no_book',label:'No book'},{value:'not_required',label:'N/A'}]} /></Table.Td>
+                <Table.Td><Button size="xs" variant="light" disabled={!assignment.questions.some((question) => (question.assessmentCriteria ?? []).length > 0)} onClick={() => setSelectedObservationStudentId(row.student._id)}>Assess questions</Button><Text size="xs" c="dimmed">{(questionObservations[row.student._id] ?? []).length} questions recorded</Text></Table.Td>
                 <Table.Td><TextInput size="xs" w={180} value={value.remarks} placeholder="Optional remark" onChange={(e) => updateClassworkRecord(row.student._id, { remarks: e.currentTarget.value })} /></Table.Td>
               </Table.Tr>;
             })}</Table.Tbody>
@@ -263,6 +292,30 @@ export function AssignmentSubmissionsPage() {
           <Group justify="flex-end" mt="md"><Button loading={savingClasswork} onClick={() => void saveClassworkRegister()}>Save student records</Button></Group>
         </Card>
       )}
+      <Modal opened={Boolean(selectedObservationStudentId)} onClose={() => setSelectedObservationStudentId(null)} title={(() => {
+        const student = submissions.find((row) => row.student._id === selectedObservationStudentId)?.student;
+        return student ? 'Question observations · ' + [student.firstName, student.middleName, student.lastName].filter(Boolean).join(' ') : 'Question observations';
+      })()} size="xl" centered>
+        {selectedObservationStudentId && assignment && <Stack gap="md">
+          <Text size="sm" c="dimmed">Record what the student demonstrated for each question. These are observations, not automatic diagnoses or a single combined score.</Text>
+          {assignment.questions.map((question, index) => {
+            const saved = (questionObservations[selectedObservationStudentId] ?? []).find((item) => item.questionId === question.questionId);
+            const criteria = question.assessmentCriteria ?? [];
+            if (!criteria.length) return null;
+            return <Card key={question.questionId} withBorder radius="md">
+              <Group justify="space-between"><Text fw={600}>Question {index + 1}: {question.questionText}</Text><Badge>{(question.assessmentMode || 'write_only').replaceAll('_', ' ')}</Badge></Group>
+              <SimpleGrid cols={{ base: 1, sm: 2 }} mt="sm">
+                {criteria.map((criterion) => <Select key={criterion} label={criterionLabels[criterion] || criterion.replaceAll('_', ' ')} placeholder="Record observation"
+                  data={criterionValueOptions[criterion] ?? [{ value: 'not_assessed', label: 'Not assessed' }]}
+                  value={saved?.criterionResults[criterion] || null}
+                  onChange={(value) => updateQuestionObservation(selectedObservationStudentId, question.questionId, criterion, value || '')} clearable />)}
+              </SimpleGrid>
+            </Card>;
+          })}
+          <Group justify="flex-end"><Button onClick={() => setSelectedObservationStudentId(null)}>Done</Button></Group>
+        </Stack>}
+      </Modal>
+
       {!loading && assignment && (
         <Card withBorder radius="lg">
           <Group justify="space-between" mb="md"><Title order={3}>Students · submissions and evaluation</Title><Badge variant="light">{submissions.length} shown</Badge></Group>
