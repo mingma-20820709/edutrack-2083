@@ -416,10 +416,11 @@ export class AssignmentsService {
     if (query.kind) filter.kind = query.kind;
     if (query.status) filter.status = query.status;
     if (query.dueFrom || query.dueTo) {
-      filter.dueAt = {
+      const dateField = query.kind === AssignmentKind.HOMEWORK ? 'assignedAt' : 'dueAt';
+      filter[dateField] = {
         ...(query.dueFrom ? { $gte: new Date(query.dueFrom) } : {}),
         ...(query.dueTo ? { $lte: new Date(query.dueTo) } : {}),
-      };
+      } as never;
     }
 
     if (TEACHING_STAFF_ROLES.includes(actor.role as (typeof TEACHING_STAFF_ROLES)[number])) {
@@ -446,7 +447,6 @@ export class AssignmentsService {
         ]),
       );
       filter.$or = [...tuples.values()];
-      filter.createdBy = new Types.ObjectId(actor.userId);
     } else {
       this.assertAcademicStaff(actor);
     }
