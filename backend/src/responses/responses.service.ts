@@ -12,6 +12,7 @@ import { Student, StudentStatus } from '../students/schemas/student.schema.js';
 import { Teacher } from '../teachers/schemas/teacher.schema.js';
 import { TeacherAssignment } from '../teacher-assignments/schemas/teacher-assignment.schema.js';
 import { Assignment, AssignmentStatus } from '../assignments/schemas/assignment.schema.js';
+import { QuestionAssessmentMode } from '../questions/schemas/question.schema.js';
 import { StudentResponse, ResponseStatus } from './schemas/response.schema.js';
 import { SubmitResponseDto } from './dto/submit-response.dto.js';
 import { QuerySubmissionsDto } from './dto/query-submissions.dto.js';
@@ -281,6 +282,7 @@ export class ResponsesService {
       const question = expected.get(answer.questionId)!;
       const hasText = Boolean(answer.answerText?.trim() || answer.answerLatex?.trim());
       const hasAttachment = Boolean(answer.attachmentUrl?.trim());
+      if (question.assessmentMode === QuestionAssessmentMode.READ_ONLY) continue;
       if (question.questionType === 'mcq') {
         const keys = answer.selectedOptionKeys ?? [];
         if (keys.length === 0 || new Set(keys).size !== keys.length) {
