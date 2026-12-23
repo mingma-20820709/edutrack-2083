@@ -201,6 +201,105 @@ export class WeaknessesService {
     return weakness.save();
   }
 
+  async createIntervention(
+    id: string,
+    input: {
+      signalCategory: string;
+      focus: string;
+      strategy: 'reteach' | 'guided_practice' | 'small_group' | 'worked_examples' | 'visual_materials' | 'scaffolded_tasks' | 'diagnostic_check' | 'other';
+      activities: string[];
+      reviewAt: string;
+      teacherNote?: string;
+    },
+    actor: WeaknessActor,
+  ) {
+    const weakness = await this.getManagedWeakness(id, actor);
+    const plan = (weakness.supportPlan ?? this.newSupportPlan()) as NonNullable<StudentWeakness['supportPlan']>;
+    if (plan.status === 'closed') throw new BadRequestException('A closed support plan cannot receive a new intervention');
+    if (!input.focus?.trim() || input.focus.trim().length > 240) throw new BadRequestException('Intervention focus is required and must be under 240 characters');
+    if (!input.signalCategory?.trim() || input.signalCategory.length > 80) throw new BadRequestException('A valid learning signal category is required');
+    if (!Array.isArray(input.activities) || input.activities.length < 1 || input.activities.length > 8 ||
+        input.activities.some((activity) => typeof activity !== 'string' || !activity.trim() || activity.trim().length > 240)) {
+      throw new BadRequestException('Provide between one and eight short intervention activities');
+    }
+    const reviewAt = new Date(input.reviewAt);
+    if (!input.reviewAt || Number.isNaN(reviewAt.getTime()) || reviewAt.getTime() < Date.now()) {
+      throw new BadRequestException('Choose a valid review date that is not in the past');
+    }
+    if (input.teacherNote && input.teacherNote.length > 1000) throw new BadRequestException('Teacher note must be under 1000 characters');
+    const intervention = {
+      id: new Types.ObjectId().toString(),
+      signalCategory: input.signalCategory.trim(),
+      focus: input.focus.trim(),
+      strategy: input.strategy,
+      activities: input.activities.map((activity) => activity.trim()),
+      startedAt: new Date(),
+      reviewAt,
+      status: 'active' as const,
+      teacherNote: input.teacherNote?.trim(),
+      createdBy: new Types.ObjectId(actor.userId),
+      updatedAt: new Date(),
+    };
+    plan.interventions ??= [];
+    plan.interventions.push(intervention);
+    plan.status = plan.status === 'identified' ? 'active' : plan.status;
+    plan.startedAt ??= new Date();
+    weakness.supportPlan = plan;
+    weakness.markModified('supportPlan');
+    const saved = await weakness.save();
+    await this.notificationsService.notifyStudents([weakness.studentId], {
+      category: NotificationCategory.LEARNING_SUPPORT,
+      title: 'Learning-support activity planned',
+      message: 'A teacher has recorded a learning-support activity and review date. Open the portal to see the learning focus and next steps.',
+      entityType: 'student_weakness',
+      entityId: weakness._id,
+      actionUrl: '/portal',
+      actorUserId: new Types.ObjectId(actor.userId),
+      parentPermission: 'canViewResults',
+    });
+    return saved;
+  }
+
+  async updateIntervention(
+    id: string,
+    interventionId: string,
+    input: { status: 'planned' | 'active' | 'completed' | 'changed'; outcomeNote?: string; reviewAt?: string },
+    actor: WeaknessActor,
+  ) {
+    const weakness = await this.getManagedWeakness(id, actor);
+    const plan = weakness.supportPlan as NonNullable<StudentWeakness['supportPlan']> | undefined;
+    if (!plan || plan.status === 'closed') throw new BadRequestException('An active support plan is required to update an intervention');
+    const intervention = (plan.interventions ?? []).find((item) => item.id === interventionId);
+    if (!intervention) throw new NotFoundException('Intervention record not found');
+    if (input.reviewAt) {
+      const reviewAt = new Date(input.reviewAt);
+      if (Number.isNaN(reviewAt.getTime())) throw new BadRequestException('Invalid intervention review date');
+      intervention.reviewAt = reviewAt;
+    }
+    if (['completed', 'changed'].includes(input.status) && !input.outcomeNote?.trim()) {
+      throw new BadRequestException('Record a brief outcome or reason before completing or changing an intervention');
+    }
+    if (input.outcomeNote && input.outcomeNote.length > 1000) throw new BadRequestException('Outcome note must be under 1000 characters');
+    intervention.status = input.status;
+    intervention.outcomeNote = input.outcomeNote?.trim() || intervention.outcomeNote;
+    intervention.updatedAt = new Date();
+    intervention.completedAt = input.status === 'completed' ? new Date() : undefined;
+    weakness.supportPlan = plan;
+    weakness.markModified('supportPlan');
+    const saved = await weakness.save();
+    await this.notificationsService.notifyStudents([weakness.studentId], {
+      category: NotificationCategory.LEARNING_SUPPORT,
+      title: input.status === 'completed' ? 'Learning-support activity reviewed' : 'Learning-support activity updated',
+      message: input.status === 'completed' ? 'A teacher recorded the outcome of a learning-support activity.' : 'A teacher updated a learning-support activity. Open the portal for the latest next steps.',
+      entityType: 'student_weakness',
+      entityId: weakness._id,
+      actionUrl: '/portal',
+      actorUserId: new Types.ObjectId(actor.userId),
+      parentPermission: 'canViewResults',
+    });
+    return saved;
+  }
+
   async decideSupportPlan(id: string, input: { action: 'continue' | 'change' | 'close'; note: string; closureOutcome?: string }, actor: WeaknessActor) {
     const weakness = await this.getManagedWeakness(id, actor);
     const plan = weakness.supportPlan as NonNullable<StudentWeakness['supportPlan']> | undefined;
