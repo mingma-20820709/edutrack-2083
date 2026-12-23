@@ -226,11 +226,13 @@ export function StudentWorkPage() {
                 <Card key={question.questionId} withBorder radius="md">
                   <Group justify="space-between" mb="sm">
                     <Text fw={700}>Question {index + 1}</Text>
-                    <Badge variant="light">{question.marks} marks · {question.difficulty}</Badge>
+                    <Badge variant="light">{question.assessmentMode === 'read_only' ? 'Read-only activity' : question.marks + ' marks · ' + question.difficulty}</Badge>
                   </Group>
                   <Text>{question.questionText}</Text>
                   {question.questionLatex && <Text size="sm" c="dimmed" mt="xs">{question.questionLatex}</Text>}
-                  {isChoice ? (
+                  {question.assessmentMode === 'read_only' ? (
+                    <Alert color="blue" mt="md">Read or review this activity. Your teacher will record reading, understanding, fluency and recall observations during the lesson.</Alert>
+                  ) : isChoice ? (
                     <Radio.Group
                       mt="md"
                       value={answer.selectedOptionKeys[0] || ''}
