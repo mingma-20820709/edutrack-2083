@@ -1,0 +1,66 @@
+import { BadRequestException } from '@nestjs/common';
+import { Types } from 'mongoose';
+import type { Model } from 'mongoose';
+import { UserRole } from '../users/schemas/user.schema.js';
+import { GkService } from './gk.service.js';
+import { GkCategory } from './schemas/gk-category.schema.js';
+import { GkQuestion } from './schemas/gk-question.schema.js';
+
+describe('GkService', () => {
+  const categoryModel = { findOne: vi.fn(), find: vi.fn() };
+  const questionModel = { findOne: vi.fn(), find: vi.fn(), countDocuments: vi.fn() };
+  let service: GkService;
+
+  beforeEach(() => {
+    vi.clearAllMocks();
+    service = new GkService(
+      categoryModel as unknown as Model<GkCategory>,
+      questionModel as unknown as Model<GkQuestion>,
+    );
+  });
+
+  it('accepts a valid category → topic → subtopic hierarchy', async () => {
+    const categoryId = new Types.ObjectId();
+    const topicId = new Types.ObjectId();
+    const subtopicId = new Types.ObjectId();
+    categoryModel.findOne
+      .mockResolvedValueOnce({ _id: categoryId, parentId: null })
+      .mockResolvedValueOnce({ _id: topicId, parentId: categoryId })
+      .mockResolvedValueOnce({ _id: subtopicId, parentId: topicId });
+
+    await expect(
+      (service as unknown as { assertCategory: (category: string, topic: string, subtopic: string) => Promise<void> })
+        .assertCategory(String(categoryId), String(topicId), String(subtopicId)),
+    ).resolves.toBeUndefined();
+  });
+
+  it('rejects a subtopic that does not belong to the selected topic', async () => {
+    const categoryId = new Types.ObjectId();
+    const topicId = new Types.ObjectId();
+    const subtopicId = new Types.ObjectId();
+    categoryModel.findOne
+      .mockResolvedValueOnce({ _id: categoryId, parentId: null })
+      .mockResolvedValueOnce({ _id: topicId, parentId: categoryId })
+      .mockResolvedValueOnce(null);
+
+    await expect(
+      (service as unknown as { assertCategory: (category: string, topic: string, subtopic: string) => Promise<void> })
+        .assertCategory(String(categoryId), String(topicId), String(subtopicId)),
+    ).rejects.toBeInstanceOf(BadRequestException);
+  });
+
+  it('does not approve a GK question until its source is verified', async () => {
+    const questionId = new Types.ObjectId();
+    questionModel.findOne.mockResolvedValue({
+      _id: questionId,
+      scope: 'global',
+      verificationStatus: 'unverified',
+      status: 'draft',
+      save: vi.fn(),
+    });
+
+    await expect(
+      service.review(String(questionId), { status: 'approved' }, new Types.ObjectId().toString()),
+    ).rejects.toBeInstanceOf(BadRequestException);
+  });
+});
