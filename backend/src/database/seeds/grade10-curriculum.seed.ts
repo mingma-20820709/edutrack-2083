@@ -1,0 +1,198 @@
+import mongoose from 'mongoose';
+
+type LessonSeed = { title: string; titleNe: string; topics: string[]; topicsNe: string[] };
+type UnitSeed = { title: string; titleNe: string; lessons: LessonSeed[] };
+type SubjectSeed = { code: string; name: string; nameNe: string; units: UnitSeed[] };
+
+// Curriculum structure is stored as reusable national reference data, not school-owned content.
+// Unit and lesson titles follow CDC Grade 10 textbooks; topic labels are learning-content
+// headings for question-bank mapping and should be checked against the current textbook edition.
+const subjects: SubjectSeed[] = [
+  {
+    code: 'NEP', name: 'Nepali', nameNe: 'नेपाली',
+    units: [
+      ['उज्यालो यात्रा','कविता',[ 'कविताको भाव', 'प्रतीक र बिम्ब', 'शब्दार्थ तथा सन्दर्भ' ]],
+      ['घरझगडा','कथा',[ 'कथावस्तु', 'चरित्रचित्रण', 'कथाको सन्देश' ]],
+      ['चिकित्सा विज्ञान र आयुर्वेद चिकित्सा','निबन्ध',[ 'आधुनिक चिकित्सा', 'आयुर्वेद चिकित्सा', 'तुलनात्मक अध्ययन' ]],
+      ['यस्तो कहिल्यै नहोस्','मनोवाद',[ 'मनोवादको संरचना', 'भाव र मनोदशा', 'भाषाशैली' ]],
+      ['लक्ष्मीप्रसाद देवकोटा','जीवनी',[ 'जीवन परिचय', 'साहित्यिक योगदान', 'व्यक्तित्व र कृतित्व' ]],
+      ['अधिकार ठुलो कि कर्तव्य ठुलो ?','वादविवाद',[ 'तर्क प्रस्तुति', 'अधिकार र कर्तव्य', 'वादविवाद सीप' ]],
+      ['शत्रु','कथा',[ 'कथावस्तु', 'द्वन्द्व र चरित्र', 'कथाको उद्देश्य' ]],
+      ['नेपाली हाम्रो श्रम र सिप','कविता',[ 'श्रमको सम्मान', 'सीप र आत्मनिर्भरता', 'काव्य भाव' ]],
+      ['मेरो देशको शिक्षा','निबन्ध',[ 'शिक्षाको उद्देश्य', 'शिक्षा प्रणाली', 'शिक्षा सुधार' ]],
+      ['व्यावसायिक चिठी','चिठी',[ 'चिठीको ढाँचा', 'औपचारिक भाषा', 'व्यावसायिक पत्र लेखन' ]],
+      ['कर्तव्य','कथा',[ 'कथावस्तु', 'नैतिक मूल्य', 'चरित्र र परिवेश' ]],
+      ['पाब्लो पिकासो','जीवनी',[ 'जीवन परिचय', 'कलात्मक योगदान', 'जीवनबाट सिकाइ' ]],
+      ['पल्नोस्','निबन्ध',[ 'विचार विश्लेषण', 'निबन्धको संरचना', 'भाषिक अभिव्यक्ति' ]],
+      ['घरको माया','एकाङ्की',[ 'नाटकीय संरचना', 'संवाद र पात्र', 'पारिवारिक सम्बन्ध' ]],
+      ['गाउँमाथि एउटा कविता','कविता',[ 'ग्रामीण जीवन', 'कविताको भाव', 'काव्य शिल्प' ]],
+      ['आयाम','कथा',[ 'कथावस्तु', 'दृष्टिकोण', 'सन्देश र शैली' ]],
+      ['सन्दुक रुइत','जीवनी',[ 'जीवन परिचय', 'चिकित्सकीय योगदान', 'सामाजिक सेवा' ]],
+    ].map(([title, genre, topics]) => ({ title: String(title), titleNe: String(title), lessons: [{ title: String(title), titleNe: String(title), topics: [String(genre), ...(topics as string[])], topicsNe: [String(genre), ...(topics as string[])] }] })),
+  },
+  {
+    code: 'ENG', name: 'English', nameNe: 'अङ्ग्रेजी',
+    units: [
+      ['Current Affairs and Issues','समसामयिक विषय र मुद्दाहरू',['Reading comprehension','Vocabulary in context','Reported speech and communication']],
+      ['Festivals and Celebrations','चाडपर्व र उत्सवहरू',['Cultural traditions','Reading for details','Reported questions']],
+      ['Health and Wellness','स्वास्थ्य र आरोग्य',['Healthy lifestyle','Advice and suggestions','Reported commands']],
+      ['Work and Leisure','काम र फुर्सद',['Work-life balance','Poetry and literary response','Modals and imperatives']],
+      ['Science and Experiment','विज्ञान र प्रयोग',['Scientific explanation','Experiment and observation','Conditional sentences']],
+      ['Food and Cuisine','खाना र पाककला',['Food cultures','Instructions and descriptions','Connectives of reason and result']],
+      ['Cyber Security','साइबर सुरक्षा',['Internet safety','Digital citizenship','Modals and articles']],
+      ['Hobbies and Interests','रुचि र अभिरुचि',['Hobbies and personal interests','Descriptive language','Passive voice']],
+      ['History and Culture','इतिहास र संस्कृति',['Historical accounts','Cultural comparison','Past tenses']],
+      ['Games and Sports','खेलकुद',['Sports and Olympic values','Data and comparison','Perfect tenses and passive voice']],
+      ['Ethics and Morality','नैतिकता र सदाचार',['Moral choices','Narrative interpretation','Subject-verb agreement']],
+      ['Nature and Development','प्रकृति र विकास',['Environment and infrastructure','Poetry appreciation','Future forms']],
+      ['Population and Migration','जनसङ्ख्या र बसाइँसराइ',['Population trends','Migration and nature','Contrast connectors']],
+      ['Travel and Adventure','यात्रा र साहसिकता',['Travel narratives','Weather and adventure','Question tags']],
+      ['People and Places','व्यक्ति र स्थानहरू',['Biography and description','Places and landmarks','Relative clauses and prepositions']],
+      ['Success and Celebration','सफलता र उत्सव',['Achievement and perseverance','Poetry and values','Prepositions and phrases']],
+      ['Countries and Towns','देश र सहरहरू',['Comparing places','Narrative texts','Adjectives and adverbs']],
+      ['Media and Entertainment','सञ्चारमाध्यम र मनोरञ्जन',['Media literacy','Stories and entertainment','Causative verbs and question word order']],
+    ].map(([title, titleNe, topics]) => ({ title: String(title), titleNe: String(titleNe), lessons: [{ title: String(title), titleNe: String(titleNe), topics: topics as string[], topicsNe: topics as string[] }] })),
+  },
+  {
+    code: 'MATH', name: 'Mathematics', nameNe: 'गणित',
+    units: [
+      ['Sets','समूह',['Representation of sets','Types of sets','Set operations','Venn diagrams and applications']],
+      ['Compound Interest','चक्रवृद्धि ब्याज',['Compound amount','Compound interest','Half-yearly and quarterly compounding']],
+      ['Growth and Depreciation','वृद्धि र ह्रास',['Population growth','Compound growth','Depreciation and value reduction']],
+      ['Currency and Exchange Rate','मुद्रा र विनिमय दर',['Foreign currency','Buying and selling rates','Currency conversion']],
+      ['Area and Volume','क्षेत्रफल र आयतन',['Prism and cylinder','Pyramid and cone','Sphere and hemisphere','Combined solids']],
+      ['Sequence and Series','अनुक्रम र श्रेणी',['Arithmetic sequence','Common difference','Arithmetic series','Sum of terms']],
+      ['Quadratic Equation','वर्ग समीकरण',['Quadratic equations','Factorisation method','Completing the square','Quadratic formula']],
+      ['Algebraic Fraction','बीजीय भिन्न',['Simplification','Multiplication and division','Addition and subtraction']],
+      ['Indices','घाताङ्क',['Laws of indices','Zero and negative indices','Fractional indices']],
+      ['Triangles and Quadrilaterals','त्रिभुज र चतुर्भुजहरू',['Similar triangles','Theorems of triangles','Properties of quadrilaterals']],
+      ['Construction','रचना',['Geometrical construction','Construction of triangles','Practical construction problems']],
+      ['Circle','वृत्त',['Angles in a circle','Cyclic quadrilaterals','Tangent properties']],
+      ['Statistics','तथ्याङ्कशास्त्र',['Measures of central tendency','Quartiles and dispersion','Grouped data and interpretation']],
+      ['Probability','सम्भाव्यता',['Random experiments','Events and sample space','Probability calculations']],
+      ['Trigonometry','त्रिकोणमिति',['Trigonometric ratios','Angles of elevation and depression','Applications of trigonometry']],
+    ].map(([title, titleNe, topics], i) => ({ title: String(title), titleNe: String(titleNe), lessons: [{ title: String(title), titleNe: String(titleNe), topics: topics as string[], topicsNe: topics as string[] }] })),
+  },
+  {
+    code: 'SCI', name: 'Science and Technology', nameNe: 'विज्ञान तथा प्रविधि',
+    units: [
+      ['Scientific Learning','वैज्ञानिक सिकाइ',['Scientific method','Observation and experimentation','Scientific communication']],
+      ['Classification of Living Beings','जीवहरूको वर्गीकरण',['Basis of classification','Kingdom classification','Plant and animal groups']],
+      ['Honey Bee','महुरी',['Social organisation','Life cycle','Economic and ecological importance']],
+      ['Heredity','वंशाणुक्रम',['Heredity and variation','Genes and chromosomes','Mendelian concepts']],
+      ['Physiological Structure and Life Process','शारीरिक संरचना तथा जीवन प्रक्रिया',['Human body systems','Life processes','Coordination and regulation']],
+      ['Nature and Environment','प्रकृति तथा वातावरण',['Ecosystems','Environmental balance','Conservation and sustainability']],
+      ['Motion and Force','बल तथा गति',['Motion','Newton laws','Work energy and power']],
+      ['Pressure','चाप',['Pressure in solids and fluids','Atmospheric pressure','Applications of pressure']],
+      ['Heat','ताप',['Temperature and heat','Expansion','Heat transfer']],
+      ['Wave','तरङ्ग',['Wave properties','Sound waves','Wave applications']],
+      ['Electricity and Magnetism','विद्युत् तथा चुम्बकत्व',['Electric circuits','Current voltage and resistance','Magnetism and electromagnetism']],
+      ['Universe','ब्रह्माण्ड',['Solar system','Stars and galaxies','Earth and space exploration']],
+      ['Information and Communication Technology','सूचना तथा सञ्चार प्रविधि',['Digital communication','Computer networks','ICT applications and safety']],
+      ['Classification of Elements','तत्त्वहरूको वर्गीकरण',['Periodic table','Groups and periods','Properties of elements']],
+      ['Chemical Reaction','रासायनिक प्रतिक्रिया',['Types of reactions','Balancing equations','Factors affecting reactions']],
+      ['Gases','ग्यास',['Properties of gases','Gas laws','Applications of gases']],
+      ['Metals and Non-metals','धातु तथा अधातु',['Physical properties','Chemical properties','Uses and extraction']],
+      ['Hydrocarbon and its Compounds','हाइड्रोकार्बन तथा तिनका यौगिक',['Hydrocarbon classification','Saturated and unsaturated compounds','Uses and environmental effects']],
+      ['Chemicals Used in Daily Life','दैनिक जीवनमा प्रयोग हुने रसायनहरू',['Household chemicals','Medicines and agrochemicals','Safe handling and environmental impact']],
+    ].map(([title, titleNe, topics]) => ({ title: String(title), titleNe: String(titleNe), lessons: [{ title: String(title), titleNe: String(titleNe), topics: topics as string[], topicsNe: topics as string[] }] })),
+  },
+  {
+    code: 'SOC', name: 'Social Studies and Human Value Education', nameNe: 'सामाजिक अध्ययन तथा मानव मूल्य शिक्षा',
+    units: [
+      ['हामी र हाम्रो समाज','We and Our Society',['सामाजिकीकरण','हाम्रा पहिचान','विविधतामा एकता','हाम्रा राष्ट्रिय गौरव']],
+      ['विकास र विकासका पूर्वाधार','Development and Its Infrastructures',['मानव विकास सूचकाङ्क','दिगो विकास','नेपालमा सङ्घीयता','राष्ट्रिय गौरवका आयोजनाहरू']],
+      ['हाम्रा सामाजिक मूल्य र मान्यता','Our Social Values and Norms',['हाम्रा राष्ट्रिय सम्पदा','हाम्रा लोकगीत','नेपाली लोकबाजा','हाम्रा लोक तथा शास्त्रीय नृत्य','हाम्रा राष्ट्रिय दिवसहरू','अन्तर्राष्ट्रिय व्यक्तित्वहरू','विश्वबन्धुत्व र मानवता','हाम्रो सामाजिक दायित्व']],
+      ['सामाजिक समस्या र समाधान','Social Problems and Solutions',['मानव बेचविखन : एक गम्भीर सामाजिक समस्या','यौन विकृति र विसङ्गति','घरेलु हिंसा','सामाजिक विकृतिका रूपमा भ्रष्टाचार','अन्धविश्वास हटाऔँ','सामाजिक समस्याको पहिचान र समस्या समाधान सिप','सामाजिक समस्या समाधानमा अन्तर्राष्ट्रिय सङ्घसंस्थाको भूमिका']],
+      ['नागरिक चेतना','Civic Awareness',['व्यवस्थापिका','सङ्घीय कार्यपालिका','न्यायपालिका','राजनीतिक दल','निर्वाचन प्रक्रिया र नागरिकको भूमिका','मानव अधिकार','मानव अधिकार संरक्षणमा सङ्घसंस्थाको भूमिका','उपभोक्ता अधिकार']],
+      ['हाम्रो पृथ्वी','Our Earth',['हावापानीमा प्रभाव पार्ने तत्त्वहरू','विश्वका हावापानीका प्रकारहरू','उष्ण मण्डल','समशीतोष्ण मण्डल','शीत प्रदेश','विश्वको हावापानी : धरातलीय विविधता र प्रभाव','उत्तर अमेरिका महादेश','दक्षिण अमेरिका महादेश','अफ्रिका महादेश','प्राकृतिक प्रकोप : भूकम्प','नक्सा कार्य','नक्सासम्बन्धी आधुनिक प्रविधि']],
+      ['हाम्रो विगत','Our Past',['वि.सं. २००७ सालको क्रान्ति र दिल्ली सम्झौता','प्रजातान्त्रिक व्यवस्थाको एक दशक (वि.सं. २००७ देखि २०१७)','वि.सं. २०१७ देखि २०४६ सम्मका राजनीतिक घटनाहरू','वि.सं. २०४६ देखि वि.सं. २०६३ सम्मका प्रमुख राजनीतिक घटनाहरू','वि.सं. २०६३ देखि २०७९ सम्मका राजनीतिक घटनाक्रम','प्रथम विश्वयुद्ध : कारण र घटनाक्रम','प्रथम विश्वयुद्धका परिणाम','दोस्रो विश्वयुद्ध र यसका कारण','दोस्रो विश्वयुद्धका परिणाम र नेपालको भूमिका','स्थानीय क्षेत्रका ऐतिहासिक स्थलको पहिचान र संरक्षण']],
+      ['आर्थिक क्रियाकलाप','Economic Activities',['ऊर्जा र विकास','पर्यटन प्रवर्धन','रोजगारी','वित्तीय शिक्षा','वित्तीय उपकरण','सहकारी','बचत र बिमा','राजस्व','आवधिक योजना']],
+      ['हाम्रो अन्तर्राष्ट्रिय सम्बन्ध र सहयोग','Our International Relations and Cooperation',['नेपालको परराष्ट्र नीति','संयुक्त राष्ट्रसङ्घ','संयुक्त राष्ट्रसङ्घका विशिष्टीकृत संस्थाहरू','विश्वव्यापीकरण र स्थानीयकरण','सूचना तथा सञ्चार प्रविधि','समसामयिक घटना']],
+      ['जनसङ्ख्या र यसको व्यवस्थापन','Population and Its Management',['नेपालको जनसङ्ख्याको आकार र वृद्धिदर','नेपालको जनसङ्ख्याको बनोट','जनसङ्ख्याको वितरण','पारिवारिक योजना र गुणस्तरीय जीवन','जनसङ्ख्या र वातावरणबिचको अन्तरसम्बन्ध','सामुदायिक स्वास्थ्य']],
+    ].map(([titleNe, title, lessonNames]) => ({
+      title: String(title), titleNe: String(titleNe),
+      lessons: (lessonNames as string[]).map((lesson) => ({
+        title: lesson, titleNe: lesson,
+        topics: ['मुख्य अवधारणा', 'कारण तथा प्रभाव', 'उदाहरण र प्रयोग'],
+        topicsNe: ['मुख्य अवधारणा', 'कारण तथा प्रभाव', 'उदाहरण र प्रयोग'],
+      })),
+    })),
+  },
+];
+
+function args() {
+  const mode = process.argv[2];
+  if (!['--dry-run', '--apply'].includes(mode) || process.argv.length !== 3) {
+    throw new Error('Usage: npm run seed:grade10-curriculum -- --dry-run | --apply');
+  }
+  return mode;
+}
+
+async function main() {
+  const mode = args();
+  if (!process.env.MONGODB_URI) throw new Error('MONGODB_URI is not configured.');
+  await mongoose.connect(process.env.MONGODB_URI);
+  const db = mongoose.connection.db;
+  if (!db) throw new Error('Database connection was not established.');
+
+  const unitsCol = db.collection('curriculum_units');
+  const lessonsCol = db.collection('curriculum_lessons');
+  const topicsCol = db.collection('curriculum_topics');
+  const version = 'CDC-SECONDARY-2078-GRADE-10-2082';
+  const source = 'Curriculum Development Centre (CDC), Nepal — Grade 10 textbooks';
+  const now = new Date();
+  const unitRows: Record<string, unknown>[] = [];
+  const lessonRows: Record<string, unknown>[] = [];
+  const topicRows: Record<string, unknown>[] = [];
+
+  for (const subject of subjects) {
+    subject.units.forEach((unit, unitIndex) => {
+      const unitCode = `G10-${subject.code}-U${String(unitIndex + 1).padStart(2, '0')}`;
+      unitRows.push({ code: unitCode, curriculumVersion: version, classLevel: '10', subjectCode: subject.code,
+        subjectName: subject.name, subjectNameNe: subject.nameNe, title: unit.title, titleNe: unit.titleNe,
+        order: unitIndex + 1, source, scope: 'national', isActive: true });
+      unit.lessons.forEach((lesson, lessonIndex) => {
+        const lessonCode = `${unitCode}-L${String(lessonIndex + 1).padStart(2, '0')}`;
+        lessonRows.push({ code: lessonCode, unitCode, curriculumVersion: version, classLevel: '10',
+          subjectCode: subject.code, title: lesson.title, titleNe: lesson.titleNe,
+          order: lessonIndex + 1, source, scope: 'national', isActive: true });
+        lesson.topics.forEach((topic, topicIndex) => {
+          const topicCode = `${lessonCode}-T${String(topicIndex + 1).padStart(2, '0')}`;
+          topicRows.push({ code: topicCode, lessonCode, unitCode, curriculumVersion: version,
+            classLevel: '10', subjectCode: subject.code, title: topic, titleNe: lesson.topicsNe[topicIndex] ?? topic,
+            order: topicIndex + 1, source, scope: 'national', isActive: true });
+        });
+      });
+    });
+  }
+
+  const collections = [
+    { name: 'curriculum_units', col: unitsCol, rows: unitRows },
+    { name: 'curriculum_lessons', col: lessonsCol, rows: lessonRows },
+    { name: 'curriculum_topics', col: topicsCol, rows: topicRows },
+  ];
+  const counts = await Promise.all(collections.map(async ({ name, col, rows }) => ({
+    collection: name, planned: rows.length, existing: await col.countDocuments({ code: { $in: rows.map((r) => r.code) } }),
+  })));
+  console.log(JSON.stringify({ mode: mode.slice(2), curriculumVersion: version, source,
+    subjects: subjects.map((s) => ({ code: s.code, name: s.name, units: s.units.length })),
+    totals: { units: unitRows.length, lessons: lessonRows.length, topics: topicRows.length }, collections: counts,
+    note: 'Idempotent upsert by stable code. Existing school data and unrelated curriculum versions are not deleted.' }, null, 2));
+
+  if (mode === '--apply') {
+    for (const { col, rows } of collections) {
+      if (rows.length) await col.bulkWrite(rows.map((row) => ({
+        updateOne: { filter: { code: row.code }, update: { $set: { ...row, updatedAt: now }, $setOnInsert: { createdAt: now } }, upsert: true },
+      })), { ordered: false });
+      await col.createIndex({ code: 1 }, { unique: true });
+      await col.createIndex({ curriculumVersion: 1, classLevel: 1, subjectCode: 1, order: 1 });
+    }
+    console.log('CDC Grade 10 curriculum units, lessons and topics seeded.');
+  }
+}
+
+main().catch((error: unknown) => {
+  console.error('Grade 10 curriculum seed failed:', error instanceof Error ? error.message : error);
+  process.exitCode = 1;
+}).finally(async () => { await mongoose.disconnect(); });
