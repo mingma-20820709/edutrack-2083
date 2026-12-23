@@ -13,6 +13,8 @@ interface AssignedQuestion {
   questionText: string;
   questionLatex?: string;
   questionType: string;
+  assessmentMode?: string;
+  assessmentCriteria?: string[];
   options: QuestionOption[];
   marks: number;
   difficulty: string;
@@ -36,6 +38,10 @@ interface StudentAssignment {
   sessionType?: string;
   topicId?: { title: string } | string;
   classId?: { className: string; section: string } | string;
+  teacherRecord?: {
+    completion?: string; timeliness?: string; participation?: string; handwriting?: string; bookStatus?: string; remarks?: string;
+    questionObservations?: Array<{ questionText: string; criterionResults?: Array<{ criterion: string; value: string; remark?: string }>; remark?: string }>;
+  };
   submission: { status: string; attemptCount: number; lastSubmittedAt?: string | null; isLate: boolean; isEvaluated: boolean };
 }
 interface AnswerDraft { answerText: string; answerLatex: string; attachmentUrl: string; selectedOptionKeys: string[] }
@@ -50,6 +56,7 @@ interface EvaluationFeedback {
     feedback?: string;
     weaknessTags: string[];
     strengths: string[];
+    criterionResults?: Array<{ criterion: string; value: string; remark?: string }>;
   }>;
   overallFeedback?: string;
   nextSteps?: string;
@@ -182,9 +189,14 @@ export function StudentWorkPage() {
                   <Text size="sm" c="dimmed">{subject || 'Subject'}{className ? ' · ' + className : ''}</Text>
                   <Text size="xs" c="dimmed">{typeof assignment.periodId === 'object' && assignment.periodId ? 'Period ' + assignment.periodId.periodNumber + ' · ' + assignment.periodId.startTime + '–' + assignment.periodId.endTime : 'Period not specified'}{assignment.dayOfWeek ? ' · ' + assignment.dayOfWeek : ''}{assignment.sessionType ? ' · ' + assignment.sessionType.replaceAll('_', ' ') : ''}</Text>
                 </div>
-                <Text size="sm" fw={700}>{assignment.questions.reduce((sum, question) => sum + question.marks, 0)} marks</Text>
+                <Text size="sm" fw={700}>{assignment.questions.reduce((sum, question) => sum + (question.assessmentMode === 'read_only' ? 0 : question.marks), 0)} marks</Text>
               </Group>
-              {assignment.instructions && <Text size="sm" mt="sm">{assignment.instructions}</Text>}
+              {assignment.instructions && <Text size="sm" mt="sm">{assignment.instructions}</Text>
+              {assignment.teacherRecord && <Card withBorder radius="md" mt="sm">
+                <Text fw={700} size="sm">Teacher's observations</Text>
+                <Text size="xs" c="dimmed" mt="xs">{assignment.teacherRecord.completion ? 'Completion: ' + assignment.teacherRecord.completion.replaceAll('_', ' ') : ''}{assignment.teacherRecord.handwriting ? ' · Handwriting: ' + assignment.teacherRecord.handwriting.replaceAll('_', ' ') : ''}{assignment.teacherRecord.remarks ? ' · ' + assignment.teacherRecord.remarks : ''}</Text>
+                {assignment.teacherRecord.questionObservations?.map((observation, observationIndex) => <Text key={observationIndex} size="xs" mt="xs">{observation.questionText}: {(observation.criterionResults ?? []).map((item) => item.criterion.replaceAll('_', ' ') + ' — ' + item.value.replaceAll('_', ' ')).join('; ')}</Text>)}
+              </Card>}}
               <SimpleGrid cols={{ base: 2, sm: 3 }} mt="md">
                 <div><Text size="xs" c="dimmed">Questions</Text><Text fw={600}>{assignment.questions.length}</Text></div>
                 <div><Text size="xs" c="dimmed">{assignment.kind === 'homework' ? 'Due date' : 'Class date'}</Text><Text fw={600}>{assignment.dueAt ? new Date(assignment.dueAt).toLocaleDateString() : assignment.sessionDate ? new Date(assignment.sessionDate).toLocaleDateString() : '—'}</Text></div>
@@ -282,6 +294,7 @@ export function StudentWorkPage() {
                   {result.feedback && <Text size="sm" mt="xs">{result.feedback}</Text>}
                   {result.strengths.length > 0 && <Text size="xs" c="green" mt="xs">Strengths: {result.strengths.join(', ')}</Text>}
                   {result.weaknessTags.length > 0 && <Text size="xs" c="orange" mt="xs">Practice: {result.weaknessTags.join(', ')}</Text>}
+                  {result.criterionResults?.length ? <Text size="xs" c="dimmed" mt="xs">Observations: {result.criterionResults.map((item) => item.criterion.replaceAll('_', ' ') + ' — ' + item.value.replaceAll('_', ' ')).join('; ')}</Text> : null}
                 </Card>
               );
             })}
