@@ -318,9 +318,6 @@ export class ResponsesService {
     const assignment = await this.assignmentModel.findById(id);
     if (!assignment) throw new NotFoundException('Assignment not found');
     if (TEACHING_STAFF_ROLES.includes(actor.role as (typeof TEACHING_STAFF_ROLES)[number])) {
-      if (assignment.createdBy.toString() !== actor.userId) {
-        throw new ForbiddenException('You can only evaluate submissions for assignments that you created');
-      }
       const teacher = await this.teacherModel.findOne({
         userId: new Types.ObjectId(actor.userId),
         isActive: true,
