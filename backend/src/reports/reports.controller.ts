@@ -50,6 +50,16 @@ export class ReportsController {
     return this.reportsService.getLearningSignals({ classId, subjectId, days }, userId, role);
   }
 
+  @Get('intervention-monitoring')
+  @Roles(...ACADEMIC_STAFF_ROLES, UserRole.MANAGER)
+  getSchoolWideInterventionMonitoring(
+    @Query('classId') classId: string | undefined,
+    @CurrentUser('userId') userId: string,
+    @CurrentUser('role') role: UserRole,
+  ) {
+    return this.reportsService.getSchoolWideInterventionMonitoring({ classId }, userId, role);
+  }
+
   @Get('learning-support')
   @Roles(...ACADEMIC_STAFF_ROLES, UserRole.MANAGER, UserRole.LEVEL_COORDINATOR, ...TEACHING_STAFF_ROLES)
   getLearningSupportAnalytics(
