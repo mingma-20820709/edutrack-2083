@@ -10,7 +10,7 @@ import { ACADEMIC_STAFF_ROLES, UserRole } from '../users/schemas/user.schema.js'
 import { Teacher } from '../teachers/schemas/teacher.schema.js';
 import { TeacherAssignment } from '../teacher-assignments/schemas/teacher-assignment.schema.js';
 import { Assignment } from '../assignments/schemas/assignment.schema.js';
-import { QuestionType } from '../questions/schemas/question.schema.js';
+import { AssessmentObservationValue, QuestionAssessmentMode, QuestionType } from '../questions/schemas/question.schema.js';
 import { StudentResponse, ResponseStatus } from '../responses/schemas/response.schema.js';
 import { EvaluateResponseDto } from './dto/evaluate-response.dto.js';
 import { Evaluation } from './schemas/evaluation.schema.js';
@@ -79,7 +79,9 @@ export class EvaluationsService {
 
       let marksAwarded = input.marksAwarded;
       let autoMarked = false;
-      if (marksAwarded === undefined) {
+      if (marksAwarded === undefined && question.assessmentMode === QuestionAssessmentMode.READ_ONLY) {
+        marksAwarded = 0;
+      } else if (marksAwarded === undefined) {
         const automatic = this.autoMark(question, answer);
         if (automatic === null) {
           throw new BadRequestException(
@@ -93,11 +95,26 @@ export class EvaluationsService {
         throw new BadRequestException('Awarded marks must be within the configured question mark range');
       }
 
+      const allowedCriteria = new Set(question.assessmentCriteria ?? []);
+      const seenCriteria = new Set<string>();
+      const criterionResults = (input.criterionResults ?? []).map((item) => {
+        if (!allowedCriteria.has(item.criterion)) {
+          throw new BadRequestException('An assessment result contains a criterion not configured for this question');
+        }
+        if (seenCriteria.has(item.criterion)) throw new BadRequestException('A question criterion can be recorded only once');
+        seenCriteria.add(item.criterion);
+        if (!Object.values(AssessmentObservationValue).includes(item.value)) {
+          throw new BadRequestException('Invalid assessment observation value');
+        }
+        return { criterion: item.criterion, value: item.value, remark: item.remark?.trim() };
+      });
+
       return {
         questionId: question.questionId,
         marksAwarded,
         maxMarks: question.marks,
         autoMarked,
+        criterionResults,
         feedback: input.feedback?.trim(),
         weaknessTags: [...new Set((input.weaknessTags ?? []).map((tag) => tag.trim()).filter(Boolean))],
         strengths: [...new Set((input.strengths ?? []).map((tag) => tag.trim()).filter(Boolean))],
