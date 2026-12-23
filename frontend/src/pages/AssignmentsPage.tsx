@@ -55,6 +55,11 @@ export function AssignmentsPage() {
   const [questions, setQuestions] = useState<CurriculumQuestionOption[]>([]);
   const [assignments, setAssignments] = useState<AssignmentRow[]>([]);
   const [kind, setKind] = useState<'classwork' | 'homework'>(() => searchParams.get('kind') === 'classwork' ? 'classwork' : 'homework');
+
+  useEffect(() => {
+    const requestedKind = searchParams.get('kind');
+    if (requestedKind === 'classwork' || requestedKind === 'homework') setKind(requestedKind);
+  }, [searchParams]);
   const [title, setTitle] = useState(() => supportTag ? 'Learning support practice: ' + supportTag : '');
   const [instructions, setInstructions] = useState(() => supportTag ? 'Targeted individual practice for: ' + supportTag + '. Provide guided examples, then allow the student to practise independently. Record feedback and evaluate the work to review progress.' : '');
   const [classId, setClassId] = useState<string | null>(() => searchParams.get('classId'));
@@ -230,6 +235,7 @@ export function AssignmentsPage() {
     }
   };
 
+  const visibleAssignments = assignments.filter((item) => item.kind === kind);
   const classOptions = classes.map((item) => ({ value: item._id, label: item.className + ' · ' + item.section + ' · ' + item.academicYear }));
   const subjectOptions = subjects.map((item) => ({ value: item._id, label: item.name + ' (' + item.code + ')' }));
   const questionOptions = questions.map((item) => ({
@@ -339,12 +345,12 @@ export function AssignmentsPage() {
       </Card>
 
       <Card withBorder radius="lg">
-        <Group justify="space-between" mb="md"><Title order={3}>Recent assignments</Title><Badge variant="light">{assignments.length} shown</Badge></Group>
+        <Group justify="space-between" mb="md"><Title order={3}>{kind === 'homework' ? 'Homework register' : 'Classwork register'}</Title><Badge variant="light">{visibleAssignments.length} shown</Badge></Group>
         <Table.ScrollContainer minWidth={760}>
           <Table striped highlightOnHover>
             <Table.Thead><Table.Tr><Table.Th>Assignment</Table.Th><Table.Th>Class</Table.Th><Table.Th>Subject</Table.Th><Table.Th>Type</Table.Th><Table.Th>Status</Table.Th><Table.Th>Period</Table.Th><Table.Th>Due / session</Table.Th><Table.Th>Actions</Table.Th></Table.Tr></Table.Thead>
             <Table.Tbody>
-              {assignments.map((item) => {
+              {visibleAssignments.map((item) => {
                 const className = typeof item.classId === 'string' ? item.classId : item.classId.className + ' ' + item.classId.section;
                 const subjectName = typeof item.subjectId === 'string' ? item.subjectId : item.subjectId.name;
                 return (
@@ -362,7 +368,7 @@ export function AssignmentsPage() {
                   </Table.Tr>
                 );
               })}
-              {!assignments.length && !loading && <Table.Tr><Table.Td colSpan={8}><Text c="dimmed" ta="center">No assignments created yet.</Text></Table.Td></Table.Tr>}
+              {!assignments.length && !loading && <Table.Tr><Table.Td colSpan={8}><Text c="dimmed" ta="center">{'No ' + kind + ' activities found for this selection.'}</Text></Table.Td></Table.Tr>}
             </Table.Tbody>
           </Table>
         </Table.ScrollContainer>
