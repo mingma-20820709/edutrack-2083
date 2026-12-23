@@ -69,15 +69,6 @@ export class GkQuestion {
   @Prop({ type: String, enum: GK_LANGUAGES, default: 'english' })
   language: GkLanguage;
 
-  @Prop({ default: 1, min: 0.25, max: 100 })
-  marks: number;
-
-  @Prop({ default: 0, min: 0, max: 50 })
-  negativeMarks: number;
-
-  @Prop({ min: 5, max: 3600 })
-  timeLimitSeconds?: number;
-
   @Prop({ trim: true, maxlength: 500 })
   mediaUrl?: string;
 
