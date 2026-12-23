@@ -41,6 +41,8 @@ import { QuizzesPage } from './pages/quiz/QuizzesPage';
 import { LiveQuizPage } from './pages/quiz/LiveQuizPage';
 import { QuizResultsPage } from './pages/quiz/QuizResultsPage';
 import { HousesGroupsPage } from './pages/quiz/HousesGroupsPage';
+import { CurriculumBrowserPage } from './pages/CurriculumBrowserPage';
+import { QuizRoundLibraryPage } from './pages/quiz/QuizRoundLibraryPage';
 import { getRoleHomePath } from './lib/authRoutes';
 import { useAuth } from './lib/useAuth';
 
@@ -126,6 +128,7 @@ function AppRoutes() {
             <Route path="/quiz" element={<QuizDashboardPage />} />
             <Route path="/quiz-dashboard/:eventId" element={<QuizDashboardPage />} />
             <Route path="/quiz/manage" element={<QuizzesPage />} />
+            <Route path="/quiz/round-library" element={<QuizRoundLibraryPage />} />
             <Route path="/quiz/live/:quizId" element={<LiveQuizPage />} />
             <Route path="/quiz/results" element={<QuizResultsPage />} />
             <Route path="/quiz/results/:quizId" element={<QuizResultsPage />} />
@@ -141,6 +144,7 @@ function AppRoutes() {
           </Route>
           <Route element={<ProtectedRoute roles={['admin', 'academic_coordinator', 'academic_head', 'principal']} />}>
             <Route path="/classes" element={<ClassesPage />} />
+            <Route path="/curriculum" element={<CurriculumBrowserPage />} />
           </Route>
           <Route element={<ProtectedRoute roles={['admin']} />}>
             <Route path="/student-roster" element={<StudentRosterReportPage />} />
