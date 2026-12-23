@@ -146,7 +146,7 @@ export function DailyTeachingOverviewPage() {
   return (
     <div className="page">
       <div className="page-heading">
-        <div><Text c="dimmed" size="sm">Timetable · classwork · homework</Text><Title order={2}>Daily teaching overview</Title></div>
+        <div><Text c="dimmed" size="sm">Timetable · classwork · homework</Text><Title order={2}>Daily Activities</Title></div>
         <Group>
           <TextInput type="date" value={date} onChange={(event) => setDate(event.currentTarget.value)} />
           <Button variant="light" leftSection={<IconRefresh size={16} />} onClick={() => void load()}>Refresh</Button>
