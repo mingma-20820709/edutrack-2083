@@ -50,7 +50,7 @@ export class GkService {
     if (query.categoryId) filter.categoryId = new Types.ObjectId(query.categoryId);
     if (query.subcategoryId) filter.subcategoryId = new Types.ObjectId(query.subcategoryId);
     if (query.subtopicId) filter.subtopicId = new Types.ObjectId(query.subtopicId);
-    if (query.verificationStatus) filter.verificationStatus = query.verificationStatus;
+    if (role === UserRole.PLATFORM_ADMIN && query.verificationStatus) filter.verificationStatus = query.verificationStatus;
     filter.$and = [{ $or: [{ validFrom: { $exists: false } }, { validFrom: null }, { validFrom: { $lte: new Date() } }] }, { $or: [{ validUntil: { $exists: false } }, { validUntil: null }, { validUntil: { $gte: new Date() } }] }];
     if (query.difficulty) filter.difficulty = query.difficulty;
     if (query.language) filter.language = query.language;
