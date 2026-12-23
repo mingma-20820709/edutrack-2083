@@ -492,7 +492,7 @@ export function PortalHomePage() {
                     <Card withBorder mt="md">
                       <Text fw={600} size="sm" mb="xs">Individual learning-support plans and progress</Text>
                       <Stack gap="md">
-                        {child.learningSupportPlans.map(({id,learningArea,subject,plan}) => {
+                        {child.learningSupportPlans.map(({id,learningArea,subject,plan,activities}) => {
                           const latest = plan.progress.length ? [...plan.progress].sort((a,b)=>new Date(b.assessedAt).getTime()-new Date(a.assessedAt).getTime())[0] : null;
                           const change = plan.baseline && latest ? Number((latest.percentage-plan.baseline.percentage).toFixed(1)) : null;
                           return <div key={id}>
@@ -528,7 +528,7 @@ export function PortalHomePage() {
                                   {intervention.activities.map((activity,index)=><Text size="xs" key={index}>• {activity}</Text>)}
                                   {intervention.teacherNote && <Text size="xs" c="dimmed">Teacher note: {intervention.teacherNote}</Text>}
                                   {intervention.outcomeNote && <Text size="xs" c="dimmed">Review outcome: {intervention.outcomeNote}</Text>}
-                                  <InterventionTimeline intervention={intervention} plan={plan} activities={plan.activities} />
+                                  <InterventionTimeline intervention={intervention} plan={plan} activities={activities} />
                                 </div>)}
                               </Stack>
                             </Card>}
