@@ -38,6 +38,17 @@ export class ReportsController {
     return this.reportsService.getClassAnalytics(classId, query, userId, role);
   }
 
+  @Get('learning-support')
+  @Roles(...ACADEMIC_STAFF_ROLES, UserRole.MANAGER, UserRole.LEVEL_COORDINATOR, ...TEACHING_STAFF_ROLES)
+  getLearningSupportAnalytics(
+    @Query('classId') classId: string | undefined,
+    @Query('subjectId') subjectId: string | undefined,
+    @CurrentUser('userId') userId: string,
+    @CurrentUser('role') role: UserRole,
+  ) {
+    return this.reportsService.getLearningSupportAnalytics({ classId, subjectId }, userId, role);
+  }
+
   @Get('me/progress')
   @Roles(UserRole.STUDENT)
   getMyProgress(
