@@ -42,7 +42,7 @@ export class ResponsesService {
       studentIds: student._id,
       status: { $in: [AssignmentStatus.PUBLISHED, AssignmentStatus.CLOSED] },
     })
-      .select('-studentIds -createdBy -publishedBy -questions.answerKey -questions.explanation -questions.markingRubric')
+      .select('-studentIds -createdBy -publishedBy -questions.answerKey -questions.explanation -questions.markingRubric studentRecords')
       .populate('subjectId', 'code name')
       .populate('topicId', 'title chapterNumber')
       .populate('classId', 'className section')
@@ -60,8 +60,25 @@ export class ResponsesService {
       const response = responseMap.get(assignment._id.toString());
       const expired = this.isSubmissionExpired(assignment);
       const latestAttempt = response?.attempts?.[response.attempts.length - 1];
+      const ownRecord = (assignment.studentRecords ?? []).find((record) => record.studentId.toString() === student._id.toString());
+      const questionTextById = new Map((assignment.questions ?? []).map((question) => [question.questionId.toString(), question.questionText]));
+      const teacherRecord = ownRecord ? {
+        completion: ownRecord.completion,
+        timeliness: ownRecord.timeliness,
+        participation: ownRecord.participation,
+        handwriting: ownRecord.handwriting,
+        bookStatus: ownRecord.bookStatus,
+        remarks: ownRecord.remarks,
+        questionObservations: (ownRecord.questionObservations ?? []).map((observation) => ({
+          questionText: questionTextById.get(observation.questionId.toString()) ?? 'Question',
+          criterionResults: observation.criterionResults,
+          remark: observation.remark,
+        })),
+      } : undefined;
+      const { studentRecords: _privateStudentRecords, ...safeAssignment } = assignment;
       return {
-        ...assignment,
+        ...safeAssignment,
+        teacherRecord,
         submission: response ? {
           status: response.status,
           attemptCount: response.attemptCount,
