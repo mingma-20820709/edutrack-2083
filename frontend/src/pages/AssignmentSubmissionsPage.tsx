@@ -113,6 +113,8 @@ export function AssignmentSubmissionsPage() {
   const [savingClasswork, setSavingClasswork] = useState(false);
   const [questionObservations, setQuestionObservations] = useState<Record<string, QuestionObservationDraft[]>>({});
   const [selectedObservationStudentId, setSelectedObservationStudentId] = useState<string | null>(null);
+  const [studentSearch, setStudentSearch] = useState('');
+  const [submissionStatusFilter, setSubmissionStatusFilter] = useState<string | null>(null);
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -245,6 +247,17 @@ export function AssignmentSubmissionsPage() {
   };
 
   const getAnswer = (row: SubmissionRow, questionId: string) => row.answers.find((answer) => answer.questionId === questionId);
+  const filteredSubmissions = submissions.filter((row) => {
+    const name = [row.student.firstName, row.student.middleName, row.student.lastName].filter(Boolean).join(' ');
+    const matchesSearch = (name + ' ' + row.student.admissionNumber).toLowerCase().includes(studentSearch.trim().toLowerCase());
+    return matchesSearch && (!submissionStatusFilter || row.status === submissionStatusFilter);
+  });
+  const submissionCounts = {
+    submitted: submissions.filter((row) => row.responseId && row.status !== 'missing').length,
+    evaluated: submissions.filter((row) => row.isEvaluated).length,
+    awaiting: submissions.filter((row) => row.responseId && !row.isEvaluated).length,
+    missing: submissions.filter((row) => row.status === 'missing').length,
+  };
 
   return (
     <div className="page">
@@ -275,7 +288,7 @@ export function AssignmentSubmissionsPage() {
           </SimpleGrid>
           <Table.ScrollContainer minWidth={1120}><Table striped highlightOnHover>
             <Table.Thead><Table.Tr><Table.Th>Student</Table.Th><Table.Th>Completion</Table.Th><Table.Th>Timeliness</Table.Th><Table.Th>Participation</Table.Th><Table.Th>Handwriting</Table.Th><Table.Th>Book</Table.Th><Table.Th>Question assessment</Table.Th><Table.Th>Remarks</Table.Th></Table.Tr></Table.Thead>
-            <Table.Tbody>{submissions.map((row) => {
+            <Table.Tbody>{filteredSubmissions.map((row) => {
               const value = classworkRecords[row.student._id] ?? { completion: 'not_completed', timeliness: 'on_time', participation: 'did_work', handwriting: 'not_assessed', bookStatus: 'not_required', remarks: '' };
               return <Table.Tr key={row.student._id}>
                 <Table.Td><Text fw={600} size="sm">{[row.student.firstName, row.student.middleName, row.student.lastName].filter(Boolean).join(' ')}</Text><Text size="xs" c="dimmed">{row.student.admissionNumber}</Text></Table.Td>
@@ -318,12 +331,22 @@ export function AssignmentSubmissionsPage() {
 
       {!loading && assignment && (
         <Card withBorder radius="lg">
-          <Group justify="space-between" mb="md"><Title order={3}>Students · submissions and evaluation</Title><Badge variant="light">{submissions.length} shown</Badge></Group>
+          <Group justify="space-between" mb="md"><Title order={3}>Students · submissions and evaluation</Title><Badge variant="light">{filteredSubmissions.length} of {submissions.length} shown</Badge></Group>
+          <SimpleGrid cols={{ base: 2, sm: 4 }} mb="md">
+            <Card withBorder><Text size="xs" c="dimmed">Submitted</Text><Title order={3}>{submissionCounts.submitted}</Title></Card>
+            <Card withBorder><Text size="xs" c="dimmed">Evaluated</Text><Title order={3}>{submissionCounts.evaluated}</Title></Card>
+            <Card withBorder><Text size="xs" c="dimmed">Awaiting evaluation</Text><Title order={3}>{submissionCounts.awaiting}</Title></Card>
+            <Card withBorder><Text size="xs" c="dimmed">Not submitted</Text><Title order={3}>{submissionCounts.missing}</Title></Card>
+          </SimpleGrid>
+          <SimpleGrid cols={{ base: 1, sm: 2 }} mb="md">
+            <TextInput value={studentSearch} onChange={(event) => setStudentSearch(event.currentTarget.value)} placeholder="Search student name or admission number" />
+            <Select clearable placeholder="All submission statuses" value={submissionStatusFilter} onChange={setSubmissionStatusFilter} data={[{value:'submitted',label:'Submitted'},{value:'evaluated',label:'Evaluated'},{value:'awaiting_evaluation',label:'Awaiting evaluation'},{value:'missing',label:'Not submitted'},{value:'late',label:'Late'}]} />
+          </SimpleGrid>
           <Table.ScrollContainer minWidth={780}>
             <Table striped highlightOnHover>
               <Table.Thead><Table.Tr><Table.Th>Student</Table.Th><Table.Th>Status</Table.Th><Table.Th>Attempts</Table.Th><Table.Th>Submitted</Table.Th><Table.Th>Actions</Table.Th></Table.Tr></Table.Thead>
               <Table.Tbody>
-                {submissions.map((row) => (
+                {filteredSubmissions.map((row) => (
                   <Table.Tr key={row.student._id}>
                     <Table.Td><Text fw={600} size="sm">{[row.student.firstName, row.student.middleName, row.student.lastName].filter(Boolean).join(' ')}</Text><Text size="xs" c="dimmed">{row.student.admissionNumber}</Text></Table.Td>
                     <Table.Td><Badge color={row.status === 'evaluated' ? 'green' : row.status === 'missing' ? 'red' : row.status === 'late' ? 'orange' : 'blue'}>{row.status.replaceAll('_', ' ')}</Badge></Table.Td>
