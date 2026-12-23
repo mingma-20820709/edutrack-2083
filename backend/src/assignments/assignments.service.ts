@@ -219,10 +219,13 @@ export class AssignmentsService {
       }
       supportWeaknessId = weakness._id;
       if (dto.supportInterventionId) {
-        const plan = weakness.supportPlan as { status?: string; interventions?: Array<{ id: string; status: string }> } | undefined;
+        const plan = weakness.supportPlan as { status?: string; baseline?: unknown; interventions?: Array<{ id: string; status: string }> } | undefined;
         const intervention = plan?.interventions?.find((item) => item.id === dto.supportInterventionId);
         if (!intervention || !['planned', 'active'].includes(intervention.status) || plan?.status === 'closed') {
           throw new BadRequestException('Select an active or planned intervention belonging to this learning-support record');
+        }
+        if (!plan?.baseline) {
+          throw new BadRequestException('Record the student baseline before assigning intervention-linked practice');
         }
         supportInterventionId = intervention.id;
       }
