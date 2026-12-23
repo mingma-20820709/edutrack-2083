@@ -17,7 +17,7 @@ import { StudentWeakness } from '../weaknesses/schemas/student-weakness.schema.j
 import { Enrollment, EnrollmentStatus } from '../enrollments/schemas/enrollment.schema.js';
 import { Teacher } from '../teachers/schemas/teacher.schema.js';
 import { TeacherAssignment } from '../teacher-assignments/schemas/teacher-assignment.schema.js';
-import { CurriculumQuestion, QuestionAssessmentMode, QuestionDifficulty, QuestionStatus } from '../questions/schemas/question.schema.js';
+import { AssessmentObservationValue, CurriculumQuestion, QuestionAssessmentMode, QuestionAssessmentCriterion, QuestionDifficulty, QuestionStatus } from '../questions/schemas/question.schema.js';
 import {
   Assignment,
   AssignmentKind,
@@ -329,11 +329,12 @@ export class AssignmentsService {
   async saveClassworkStudentRecords(id: string, records: Array<{
     studentId: string; completion?: string; timeliness?: string; participation?: string;
     handwriting?: string; bookStatus?: string; remarks?: string;
+    questionObservations?: Array<{ questionId: string; criterionResults?: Array<{ criterion: QuestionAssessmentCriterion; value: AssessmentObservationValue; remark?: string }>; remark?: string }>;
   }>, actor: AssignmentActor) {
     this.assertObjectId(id);
     const assignment = await this.assignmentModel.findById(id);
     if (!assignment) throw new NotFoundException('Classwork not found');
-    if (assignment.kind !== AssignmentKind.CLASSWORK) throw new BadRequestException('Student performance records are available only for classwork');
+    if (![AssignmentKind.CLASSWORK, AssignmentKind.HOMEWORK].includes(assignment.kind)) throw new BadRequestException('Student performance records are available only for classwork or homework');
     await this.assertAssignmentAccess(assignment, actor);
     const allowed = new Set(assignment.studentIds.map((studentId) => studentId.toString()));
     const seen = new Set<string>();
@@ -354,6 +355,24 @@ export class AssignmentsService {
         if (value !== undefined && !choices[key].includes(value as never)) throw new BadRequestException('Invalid ' + key + ' value');
       }
       if ((record.remarks?.length ?? 0) > 1000) throw new BadRequestException('Student remarks cannot exceed 1000 characters');
+      const questionIds = new Set<string>();
+      const assignedQuestions = new Map(assignment.questions.map((question) => [question.questionId.toString(), question]));
+      for (const observation of record.questionObservations ?? []) {
+        this.assertObjectId(observation.questionId);
+        if (!assignedQuestions.has(observation.questionId)) throw new BadRequestException('A question observation must belong to this assignment');
+        if (questionIds.has(observation.questionId)) throw new BadRequestException('A question can have only one observation per student');
+        questionIds.add(observation.questionId);
+        if ((observation.remark?.length ?? 0) > 1000) throw new BadRequestException('Question observation remarks cannot exceed 1000 characters');
+        const allowedCriteria = new Set(assignedQuestions.get(observation.questionId)?.assessmentCriteria ?? []);
+        const seenCriteria = new Set<string>();
+        for (const criterionResult of observation.criterionResults ?? []) {
+          if (!allowedCriteria.has(criterionResult.criterion)) throw new BadRequestException('An observation criterion is not configured for this question');
+          if (seenCriteria.has(criterionResult.criterion)) throw new BadRequestException('A question criterion can be recorded only once');
+          seenCriteria.add(criterionResult.criterion);
+          if (!Object.values(AssessmentObservationValue).includes(criterionResult.value)) throw new BadRequestException('Invalid assessment observation value');
+          if ((criterionResult.remark?.length ?? 0) > 1000) throw new BadRequestException('Criterion remarks cannot exceed 1000 characters');
+        }
+      }
     }
     for (const record of records) {
       const existing = assignment.studentRecords.find((item) => item.studentId.toString() === record.studentId);
@@ -364,6 +383,11 @@ export class AssignmentsService {
         handwriting: record.handwriting ?? 'not_assessed',
         bookStatus: record.bookStatus ?? 'not_required',
         remarks: record.remarks?.trim(),
+        ...(record.questionObservations !== undefined ? { questionObservations: record.questionObservations.map((observation) => ({
+          questionId: new Types.ObjectId(observation.questionId),
+          criterionResults: (observation.criterionResults ?? []).map((item) => ({ criterion: item.criterion, value: item.value, remark: item.remark?.trim() })),
+          remark: observation.remark?.trim(),
+        })) } : {}),
         updatedBy: new Types.ObjectId(actor.userId),
         updatedAt: new Date(),
       };
