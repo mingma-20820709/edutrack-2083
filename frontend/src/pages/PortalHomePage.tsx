@@ -54,6 +54,10 @@ interface WorkItem {
   subjectId?: { name: string; code?: string } | string;
   classId?: { className: string; section: string } | string;
   createdBy?: { displayName?: string; username?: string } | string;
+  teacherRecord?: {
+    completion?: string; timeliness?: string; participation?: string; handwriting?: string; bookStatus?: string; remarks?: string;
+    questionObservations?: Array<{ questionText: string; criterionResults?: Array<{ criterion: string; value: string; remark?: string }>; remark?: string }>;
+  };
 }
 
 interface WeaknessItem {
@@ -426,6 +430,8 @@ export function PortalHomePage() {
                               <div>
                                 <Text size="sm" fw={600}>{period ? `Period ${period.periodNumber} · ${period.startTime}–${period.endTime} · ` : ''}{activity.title}</Text>
                                 <Text size="xs" c="dimmed">{subject}{teacher ? ` · ${teacher}` : ''}{activity.dueAt ? ` · Due ${new Date(activity.dueAt).toLocaleDateString()}` : ''}</Text>
+                                {activity.teacherRecord && <Text size="xs" c="dimmed">Teacher observation: {(activity.teacherRecord.completion || '').replaceAll('_', ' ')}{activity.teacherRecord.handwriting ? ' · Handwriting: ' + activity.teacherRecord.handwriting.replaceAll('_', ' ') : ''}{activity.teacherRecord.remarks ? ' · ' + activity.teacherRecord.remarks : ''}</Text>}
+                                {activity.teacherRecord?.questionObservations?.map((observation, observationIndex) => <Text key={observationIndex} size="xs" c="dimmed">{observation.questionText}: {(observation.criterionResults ?? []).map((item) => item.criterion.replaceAll('_', ' ') + ' — ' + item.value.replaceAll('_', ' ')).join('; ')}{observation.remark ? ' · ' + observation.remark : ''}</Text>)}
                               </div>
                               <Badge color={activity.kind === 'homework' ? 'violet' : activity.kind === 'project' ? 'teal' : 'blue'} variant="light">{activity.kind}</Badge>
                             </Group>
