@@ -4,6 +4,7 @@ import { Model, Types } from 'mongoose';
 import { ACADEMIC_STAFF_ROLES, UserRole } from '../users/schemas/user.schema.js';
 import { Teacher } from '../teachers/schemas/teacher.schema.js';
 import { TeacherAssignment } from '../teacher-assignments/schemas/teacher-assignment.schema.js';
+import { Student } from '../students/schemas/student.schema.js';
 import { StudentWeakness, WeaknessStatus } from './schemas/student-weakness.schema.js';
 import { NotificationsService } from '../notifications/notifications.service.js';
 import { NotificationCategory } from '../notifications/schemas/notification.schema.js';
@@ -32,6 +33,8 @@ export class WeaknessesService {
     private readonly teacherModel: Model<Teacher>,
     @InjectModel(TeacherAssignment.name)
     private readonly teacherAssignmentModel: Model<TeacherAssignment>,
+    @InjectModel(Student.name)
+    private readonly studentModel: Model<Student>,
     private readonly notificationsService: NotificationsService,
   ) {}
 
@@ -211,6 +214,8 @@ export class WeaknessesService {
     const studentId = new Types.ObjectId(input.studentId);
     const classId = new Types.ObjectId(input.classId);
     const subjectId = new Types.ObjectId(input.subjectId);
+    const enrolledStudent = await this.studentModel.findOne({ _id: studentId, currentClassId: classId }).select('_id').lean();
+    if (!enrolledStudent) throw new BadRequestException('The selected student is not currently enrolled in this class');
     if (actor.role === UserRole.TEACHER) {
       const teacher = await this.teacherModel.findOne({ userId: new Types.ObjectId(actor.userId), isActive: true }).select('_id').lean();
       if (!teacher) throw new ForbiddenException('Active teacher profile is required');
