@@ -340,7 +340,7 @@ export function AssignmentSubmissionsPage() {
           </SimpleGrid>
           <SimpleGrid cols={{ base: 1, sm: 2 }} mb="md">
             <TextInput value={studentSearch} onChange={(event) => setStudentSearch(event.currentTarget.value)} placeholder="Search student name or admission number" />
-            <Select clearable placeholder="All submission statuses" value={submissionStatusFilter} onChange={setSubmissionStatusFilter} data={[{value:'submitted',label:'Submitted'},{value:'evaluated',label:'Evaluated'},{value:'awaiting_evaluation',label:'Awaiting evaluation'},{value:'missing',label:'Not submitted'},{value:'late',label:'Late'}]} />
+            <Select clearable placeholder="All submission statuses" value={submissionStatusFilter} onChange={setSubmissionStatusFilter} data={[{value:'pending',label:'Not yet submitted (not due)'},{value:'missing',label:'Missing / overdue'},{value:'submitted',label:'Submitted · awaiting evaluation'},{value:'evaluated',label:'Evaluated'},{value:'late',label:'Submitted late'}]} />
           </SimpleGrid>
           <Table.ScrollContainer minWidth={780}>
             <Table striped highlightOnHover>
