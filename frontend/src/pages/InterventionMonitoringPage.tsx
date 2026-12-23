@@ -58,6 +58,26 @@ interface MonitoringData {
     reassessmentCount: number;
     assessedAt: string;
   }>;
+  effectiveness: {
+    improving: number;
+    unchanged: number;
+    declining: number;
+    awaitingReassessment: number;
+  };
+  attentionQueue: Array<{
+    id: string;
+    student: { id: string; name: string } | null;
+    class: { id: string; className: string; section: string } | null;
+    subject: { id: string; name?: string; code?: string } | null;
+    learningArea: string;
+    planStatus: string;
+    reasons: string[];
+    followUpAt: string | null;
+    overdueGoals: Array<{ description: string; dueAt: string }>;
+    baseline: { percentage: number } | null;
+    latestReassessment: { percentage: number } | null;
+    change: number | null;
+  }>;
 }
 const percent = (value: number | null) => value === null ? '—' : value.toFixed(1) + '%';
 const points = (value: number | null) => value === null ? 'No reassessment' : (value > 0 ? '+' : '') + value.toFixed(1) + ' pp';
@@ -156,6 +176,48 @@ export function InterventionMonitoringPage() {
           <Text size="xs" c="dimmed">Latest formal reassessment vs baseline</Text>
         </Card>
       </SimpleGrid>
+
+      <Card withBorder mb="md">
+        <Title order={4} mb="sm">Intervention effectiveness</Title>
+        <Text size="xs" c="dimmed" mb="sm">Classification uses formal reassessment compared with the recorded baseline. Plans without a completed reassessment are kept separate rather than assumed ineffective.</Text>
+        <SimpleGrid cols={{ base: 2, sm: 4 }}>
+          <Card withBorder>
+            <Text size="xs" c="dimmed">Improving</Text>
+            <Title order={2} c="green">{data.effectiveness.improving}</Title>
+          </Card>
+          <Card withBorder>
+            <Text size="xs" c="dimmed">No measured change</Text>
+            <Title order={2}>{data.effectiveness.unchanged}</Title>
+          </Card>
+          <Card withBorder>
+            <Text size="xs" c="dimmed">Below baseline</Text>
+            <Title order={2} c={data.effectiveness.declining ? 'red' : undefined}>{data.effectiveness.declining}</Title>
+          </Card>
+          <Card withBorder>
+            <Text size="xs" c="dimmed">Awaiting reassessment</Text>
+            <Title order={2}>{data.effectiveness.awaitingReassessment}</Title>
+          </Card>
+        </SimpleGrid>
+      </Card>
+
+      <Card withBorder mb="md">
+        <Group justify="space-between" mb="sm">
+          <Title order={4}>Plans needing attention</Title>
+          <Badge color={data.attentionQueue.length ? 'orange' : 'green'}>{data.attentionQueue.length}</Badge>
+        </Group>
+        <Text size="xs" c="dimmed" mb="sm">Includes overdue follow-ups, overdue measurable goals, and plans whose latest reassessment is unchanged or below baseline. These are review prompts, not automatic decisions.</Text>
+        {data.attentionQueue.length ? <Table.ScrollContainer minWidth={850}><Table striped highlightOnHover>
+          <Table.Thead><Table.Tr><Table.Th>Student</Table.Th><Table.Th>Class</Table.Th><Table.Th>Learning area</Table.Th><Table.Th>Progress</Table.Th><Table.Th>Reasons for review</Table.Th><Table.Th>Action</Table.Th></Table.Tr></Table.Thead>
+          <Table.Tbody>{data.attentionQueue.map(plan => <Table.Tr key={plan.id}>
+            <Table.Td>{plan.student?.name || 'Student'}</Table.Td>
+            <Table.Td>{plan.class ? plan.class.className + ' · ' + plan.class.section : '—'}</Table.Td>
+            <Table.Td>{plan.subject?.name || plan.subject?.code || '—'}<Text size="xs" c="dimmed">{plan.learningArea}</Text></Table.Td>
+            <Table.Td>{points(plan.change)}</Table.Td>
+            <Table.Td>{plan.reasons.map(reason => <Badge key={reason} color="orange" variant="light" mr={4} mb={4}>{reason}</Badge>)}</Table.Td>
+            <Table.Td><Button size="xs" variant="light" disabled={!plan.student?.id} onClick={() => plan.student?.id && navigate('/learning-profile/' + plan.student.id)}>Review plan</Button></Table.Td>
+          </Table.Tr>)}</Table.Tbody>
+        </Table></Table.ScrollContainer> : <Text size="sm" c="dimmed">No plans currently meet the attention criteria.</Text>}
+      </Card>
 
       <Card withBorder mb="md">
         <Group justify="space-between" mb="sm">
