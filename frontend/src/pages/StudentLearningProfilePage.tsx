@@ -14,6 +14,7 @@ interface SupportPlan {
   goals: Array<{ id: string; description: string; targetPercentage: number; dueAt?: string; status: 'active' | 'achieved' | 'revised' }>;
   progress: Array<{ score: number; maxScore: number; percentage: number; assessedAt: string; note?: string; evidenceType: 'practice' | 'reassessment'; assignmentId?: string }>;
   decisions: Array<{ action: 'continue' | 'change' | 'close'; note: string; decidedAt: string; closureOutcome?: string }>;
+  interventions?: Array<{ id: string; signalCategory: string; focus: string; strategy: string; activities: string[]; startedAt: string; reviewAt: string; status: 'planned' | 'active' | 'completed' | 'changed'; teacherNote?: string; outcomeNote?: string; createdBy?: string; updatedAt: string; completedAt?: string }>;
   closedAt?: string;
   closureOutcome?: string;
 }
@@ -95,6 +96,44 @@ function SupportPlanPanel({ weakness, isStaff, onSaved }: { weakness: Report['we
       <Text fw={600} size="sm" mb={4}>Progress and reassessment history</Text>
       {plan.progress.length ? <Stack gap={4} mb="sm">{[...plan.progress].reverse().map((entry,index)=><Group key={entry.assignmentId || entry.assessedAt+index} justify="space-between" align="flex-start"><div><Text size="sm">{entry.percentage}% · {entry.score}/{entry.maxScore}</Text><Text size="xs" c="dimmed">{entry.evidenceType} · {new Date(entry.assessedAt).toLocaleDateString()}{entry.note?' · '+entry.note:''}</Text></div><Badge variant="light">{plan.baseline ? (entry.percentage-plan.baseline.percentage>0?'+':'')+(entry.percentage-plan.baseline.percentage).toFixed(1)+' pp' : 'Recorded'}</Badge></Group>)}</Stack> : <Text size="xs" c="dimmed" mb="sm">No practice or reassessment results recorded yet.</Text>}
       {plan.decisions.length>0 && <><Text fw={600} size="sm" mb={4}>Teacher decisions</Text><Stack gap={4} mb="sm">{[...plan.decisions].reverse().map((item,index)=><Text key={index} size="xs" c="dimmed">{new Date(item.decidedAt).toLocaleDateString()} · {words(item.action)} · {item.note}</Text>)}</Stack></>}
+      {plan.interventions && plan.interventions.length > 0 && <>
+        <Divider my="sm" />
+        <Text fw={600} size="sm" mb={4}>Teacher-confirmed interventions</Text>
+        <Stack gap="sm" mb="sm">
+          {[...plan.interventions].slice().reverse().map((item) => <Card key={item.id} withBorder padding="sm">
+            <Group justify="space-between" align="flex-start">
+              <div>
+                <Text size="sm" fw={600}>{item.focus}</Text>
+                <Text size="xs" c="dimmed">{words(item.strategy)} · Started {new Date(item.startedAt).toLocaleDateString()} · Review {new Date(item.reviewAt).toLocaleDateString()}</Text>
+              </div>
+              <Badge color={item.status==='completed'?'green':item.status==='changed'?'orange':'blue'}>{words(item.status)}</Badge>
+            </Group>
+            {item.activities.map((activity,index)=><Text size="xs" key={index}>• {activity}</Text>)}
+            {item.teacherNote && <Text size="xs" c="dimmed">Teacher note: {item.teacherNote}</Text>}
+            {item.outcomeNote && <Text size="xs" c="dimmed">Review outcome: {item.outcomeNote}</Text>}
+            {isStaff && !['completed','changed'].includes(item.status) && <Group gap="xs" mt="xs">
+              <Button size="xs" color="green" variant="light" onClick={async()=>{
+                const outcomeNote=window.prompt('Record what was observed and the next step before completing this intervention.');
+                if(!outcomeNote?.trim())return;
+                try {
+                  const {data}=await api.patch('/weaknesses/'+weakness._id+'/support-plan/interventions/'+item.id,{status:'completed',outcomeNote});
+                  onSaved(data.supportPlan);
+                  notifications.show({title:'Intervention reviewed',message:'The outcome was saved.',color:'green'});
+                } catch { notifications.show({title:'Could not update intervention',message:'Please try again.',color:'red'}); }
+              }}>Complete and record outcome</Button>
+              <Button size="xs" color="orange" variant="light" onClick={async()=>{
+                const outcomeNote=window.prompt('Record why this intervention is being changed and what should happen next.');
+                if(!outcomeNote?.trim())return;
+                try {
+                  const {data}=await api.patch('/weaknesses/'+weakness._id+'/support-plan/interventions/'+item.id,{status:'changed',outcomeNote});
+                  onSaved(data.supportPlan);
+                  notifications.show({title:'Intervention updated',message:'The change and reason were saved.',color:'green'});
+                } catch { notifications.show({title:'Could not update intervention',message:'Please try again.',color:'red'}); }
+              }}>Change intervention</Button>
+            </Group>}
+          </Card>)}
+        </Stack>
+      </>}
       {plan.status==='closed' && <Alert color="green" title="Support plan closed">{plan.closureOutcome || 'The measurable support goals were achieved.'}</Alert>}
     </> : <Text size="sm" c="dimmed" mb="sm">No baseline has been recorded. Start with an assessment of the student's current performance.</Text>}
 
