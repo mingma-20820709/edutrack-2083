@@ -21,6 +21,7 @@ export class GkService {
   async create(dto: CreateGkQuestionDto, userId: string) {
     await this.assertCategory(dto.categoryId, dto.subcategoryId, dto.subtopicId);
     this.assertValidityWindow(dto.validFrom, dto.validUntil);
+    this.assertVerificationSource(dto.verificationStatus, dto.sourceName, dto.sourceUrl);
     const options = dto.options ?? [];
     if (['mcq', 'multiple_choice', 'true_false'].includes(dto.type) &&
         (!options.length || !options.some((option) => option.isCorrect))) {
@@ -90,6 +91,11 @@ export class GkService {
       : (question.subtopicId ? String(question.subtopicId) : undefined);
     await this.assertCategory(categoryId, subcategoryId, subtopicId);
     this.assertValidityWindow(dto.validFrom ?? question.validFrom, dto.validUntil ?? question.validUntil);
+    this.assertVerificationSource(
+      dto.verificationStatus ?? question.verificationStatus,
+      dto.sourceName ?? question.sourceName,
+      dto.sourceUrl ?? question.sourceUrl,
+    );
     Object.assign(question, dto);
     if (dto.verificationStatus === 'verified' && !question.verifiedAt) question.verifiedAt = new Date();
     question.categoryId = new Types.ObjectId(categoryId);
@@ -147,6 +153,12 @@ export class GkService {
         _id: new Types.ObjectId(subtopicId), scope: 'global', parentId: new Types.ObjectId(topicId), isActive: true,
       });
       if (!subtopic) throw new BadRequestException('Subtopic does not belong to the selected global GK topic');
+    }
+  }
+
+  private assertVerificationSource(status?: string, sourceName?: string, sourceUrl?: string) {
+    if (status === 'verified' && !sourceName?.trim() && !sourceUrl?.trim()) {
+      throw new BadRequestException('Add a source name or reference URL before marking a GK question verified');
     }
   }
 
