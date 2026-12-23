@@ -196,7 +196,7 @@ export function StudentWorkPage() {
                 <Text fw={700} size="sm">Teacher's observations</Text>
                 <Text size="xs" c="dimmed" mt="xs">{assignment.teacherRecord.completion ? 'Completion: ' + assignment.teacherRecord.completion.replaceAll('_', ' ') : ''}{assignment.teacherRecord.handwriting ? ' · Handwriting: ' + assignment.teacherRecord.handwriting.replaceAll('_', ' ') : ''}{assignment.teacherRecord.remarks ? ' · ' + assignment.teacherRecord.remarks : ''}</Text>
                 {assignment.teacherRecord.questionObservations?.map((observation, observationIndex) => <Text key={observationIndex} size="xs" mt="xs">{observation.questionText}: {(observation.criterionResults ?? []).map((item) => item.criterion.replaceAll('_', ' ') + ' — ' + item.value.replaceAll('_', ' ')).join('; ')}</Text>)}
-              </Card>}}
+              </Card>}
               <SimpleGrid cols={{ base: 2, sm: 3 }} mt="md">
                 <div><Text size="xs" c="dimmed">Questions</Text><Text fw={600}>{assignment.questions.length}</Text></div>
                 <div><Text size="xs" c="dimmed">{assignment.kind === 'homework' ? 'Due date' : 'Class date'}</Text><Text fw={600}>{assignment.dueAt ? new Date(assignment.dueAt).toLocaleDateString() : assignment.sessionDate ? new Date(assignment.sessionDate).toLocaleDateString() : '—'}</Text></div>
