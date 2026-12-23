@@ -316,9 +316,10 @@ export function AppLayout() {
         <Box className="sidebar-navigation">
           <Box className="sidebar-dropdown-list">
             {visibleGroups.map((group) => {
-              const groupIsActive = group.items.some((item) =>
-                item.path === '/quiz' ? location.pathname === '/quiz' : location.pathname.startsWith(item.path)
-              );
+              const groupIsActive = group.items.some((item) => {
+                const itemPath = item.path.split('?')[0];
+                return itemPath === '/quiz' ? location.pathname === '/quiz' : location.pathname.startsWith(itemPath);
+              });
               return (
                 <Menu key={group.label} position="bottom-start" width={isNarrowSidebar ? 230 : 244} shadow="xl" withinPortal={false} offset={6}>
                   <Menu.Target>
@@ -340,7 +341,7 @@ export function AppLayout() {
                         key={item.path}
                         leftSection={<item.icon size={18} stroke={1.8} />}
                         className="sidebar-dropdown-item"
-                        data-active={item.path === '/quiz' ? location.pathname === '/quiz' : location.pathname.startsWith(item.path) || undefined}
+                        data-active={(item.path.split('?')[0] === '/quiz' ? location.pathname === '/quiz' : location.pathname.startsWith(item.path.split('?')[0])) || undefined}
                         onClick={() => { navigate(item.path); close(); }}
                       >
                         {item.label}
