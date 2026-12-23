@@ -37,6 +37,7 @@ export class AssignmentsController {
   saveStudentRecords(@Param('id') id: string, @Body() body: { records: Array<{
     studentId: string; completion?: string; timeliness?: string; participation?: string;
     handwriting?: string; bookStatus?: string; remarks?: string;
+    questionObservations?: Array<{ questionId: string; criterionResults?: Array<{ criterion: string; value: string; remark?: string }>; remark?: string }>;
   }> }, @CurrentUser() actor: AssignmentActor) {
     return this.assignmentsService.saveClassworkStudentRecords(id, body.records ?? [], actor);
   }
