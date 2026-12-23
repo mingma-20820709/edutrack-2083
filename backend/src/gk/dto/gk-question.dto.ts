@@ -71,6 +71,28 @@ export class UpdateGkQuestionDto {
   @IsOptional() @IsString() @MaxLength(1500) explanationNepali?: string;
   @IsOptional() @IsMongoId() categoryId?: string;
   @IsOptional() @IsMongoId() subcategoryId?: string;
+  @IsOptional() @IsMongoId() subtopicId?: string;
+  @IsOptional() @IsString() @MaxLength(160) sourceName?: string;
+  @IsOptional() @IsString() @MaxLength(1000) sourceUrl?: string;
+  @IsOptional() @Type(() => Date) sourcePublishedAt?: Date;
+  @IsOptional() @IsEnum(['unverified', 'verified', 'needs_review']) verificationStatus?: 'unverified' | 'verified' | 'needs_review';
+  @IsOptional() @Type(() => Date) verifiedAt?: Date;
+  @IsOptional() @Type(() => Date) validFrom?: Date;
+  @IsOptional() @Type(() => Date) validUntil?: Date;
+  @IsOptional() @IsArray() @IsString({ each: true }) tags?: string[];
+  @IsOptional() @IsArray() @IsString({ each: true }) compatibleRoundFormats?: string[];
+
+  @IsOptional() @IsMongoId() subtopicId?: string;
+
+  @IsOptional() @IsString() @MaxLength(160) sourceName?: string;
+  @IsOptional() @IsString() @MaxLength(1000) sourceUrl?: string;
+  @IsOptional() @Type(() => Date) sourcePublishedAt?: Date;
+  @IsOptional() @IsEnum(['unverified', 'verified', 'needs_review']) verificationStatus?: 'unverified' | 'verified' | 'needs_review';
+  @IsOptional() @Type(() => Date) verifiedAt?: Date;
+  @IsOptional() @Type(() => Date) validFrom?: Date;
+  @IsOptional() @Type(() => Date) validUntil?: Date;
+  @IsOptional() @IsArray() @IsString({ each: true }) tags?: string[];
+  @IsOptional() @IsArray() @IsString({ each: true }) compatibleRoundFormats?: string[];
   @IsOptional() @IsEnum(GK_DIFFICULTIES) difficulty?: GkDifficulty;
   @IsOptional() @IsEnum(GK_LANGUAGES) language?: GkLanguage;
   @IsOptional() @IsString() @MaxLength(500) mediaUrl?: string;
@@ -82,6 +104,7 @@ export class QueryGkQuestionsDto {
   @IsOptional() @IsString() search?: string;
   @IsOptional() @IsMongoId() categoryId?: string;
   @IsOptional() @IsMongoId() subcategoryId?: string;
+  @IsOptional() @IsMongoId() subtopicId?: string;
   @IsOptional() @IsEnum(GK_DIFFICULTIES) difficulty?: GkDifficulty;
   @IsOptional() @IsEnum(GK_LANGUAGES) language?: GkLanguage;
   @IsOptional() @IsEnum(GK_QUESTION_TYPES) type?: GkQuestionType;
