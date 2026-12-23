@@ -350,6 +350,23 @@ export class DashboardService {
               getRefId(project.periodId) === getRefId(entry.periodId) &&
               (isFullDay || getRefId(project.createdBy) === userId),
             ),
+            students: (rosterByClass.get(schoolClass._id.toString()) ?? []).map((student) => ({
+              ...student,
+              activityRecords: assignments
+                .filter((assignment) => assignment.classId.toString() === schoolClass._id.toString() &&
+                  getRefId(assignment.periodId) === getRefId(entry.periodId) &&
+                  (isFullDay || getRefId(assignment.createdBy) === userId) &&
+                  assignment.studentIds.some((id) => id.toString() === String(student._id)))
+                .map((assignment) => {
+                  const record = assignment.studentRecords?.find((item) => item.studentId.toString() === String(student._id));
+                  return {
+                    assignmentId: assignment._id, title: assignment.title, kind: assignment.kind,
+                    completion: record?.completion ?? 'not_recorded', timeliness: record?.timeliness ?? 'not_recorded',
+                    participation: record?.participation ?? 'not_recorded', handwriting: record?.handwriting ?? 'not_recorded',
+                    bookStatus: record?.bookStatus ?? 'not_recorded', remarks: record?.remarks,
+                  };
+                }),
+            })),
           };
         })
         .sort((a, b) => {
