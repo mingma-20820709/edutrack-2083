@@ -41,6 +41,7 @@ export function AssignmentsPage() {
   const targetStudentId = searchParams.get('studentId');
   const supportTag = searchParams.get('supportTag');
   const supportWeaknessId = searchParams.get('supportWeaknessId');
+  const supportInterventionId = searchParams.get('supportInterventionId');
   const [classes, setClasses] = useState<SchoolClass[]>([]);
   const [academicYears, setAcademicYears] = useState<AcademicYearOption[]>([]);
   const [subjects, setSubjects] = useState<SubjectOption[]>([]);
@@ -163,6 +164,7 @@ export function AssignmentsPage() {
       classId, subjectId, academicYearId, questionIds, periodId, sessionType,
       ...(targetStudentId ? { studentIds: [targetStudentId] } : {}),
       ...(supportWeaknessId ? { supportWeaknessId } : {}),
+      ...(supportInterventionId ? { supportInterventionId } : {}),
       dayOfWeek: new Date((kind === 'classwork' ? sessionDate : new Date().toISOString().slice(0, 10)) + 'T00:00:00.000Z').toLocaleDateString('en-US', { weekday: 'long', timeZone: 'UTC' }).toLowerCase(),
       assignedAt: new Date().toISOString(), allowLateSubmission, maxAttempts,
     };
