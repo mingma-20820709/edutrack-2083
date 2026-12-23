@@ -2345,7 +2345,9 @@ export class QuizzesService {
       quiz.questions = selected.map((question, index) => ({
         ...question,
         sourceQuestionId: question.questionId,
-        questionId: new Types.ObjectId(),
+        // Preserve the source-bank question ID so live answers, scoring, reserves,
+        // and audit records all refer to the same stable question identity.
+        questionId: question.questionId,
         order: index + 1,
         marks: round.correctPoints ?? question.marks ?? 10,
         negativeMarks: round.negativeMarkingEnabled ? round.wrongPenalty ?? 0 : 0,
