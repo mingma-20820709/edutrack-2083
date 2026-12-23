@@ -10,6 +10,7 @@ import { QueryAssignmentsDto } from './dto/query-assignments.dto.js';
 import { UpdateAssignmentDto } from './dto/update-assignment.dto.js';
 import { CreateClassworkDto } from './dto/create-classwork.dto.js';
 import { CreateHomeworkDto } from './dto/create-homework.dto.js';
+import { AssignmentKind, AssignmentStatus } from './schemas/assignment.schema.js';
 
 @ApiTags('Assignments')
 @ApiBearerAuth()
@@ -44,6 +45,16 @@ export class AssignmentsController {
   @ApiOperation({ summary: 'List classwork and homework assignments' })
   findAll(@Query() query: QueryAssignmentsDto, @CurrentUser() actor: AssignmentActor) {
     return this.assignmentsService.findAll(query, actor);
+  }
+
+  @Get('homework-check-queue')
+  @ApiOperation({ summary: 'List published homework due within a selected review window' })
+  homeworkCheckQueue(@Query() query: QueryAssignmentsDto, @CurrentUser() actor: AssignmentActor) {
+    return this.assignmentsService.findAll({
+      ...query,
+      kind: AssignmentKind.HOMEWORK,
+      status: AssignmentStatus.PUBLISHED,
+    }, actor);
   }
 
   @Get(':id')
