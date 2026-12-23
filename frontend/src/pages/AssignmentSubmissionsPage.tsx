@@ -154,7 +154,7 @@ export function AssignmentSubmissionsPage() {
   const updateGrade = (questionId: string, patch: Partial<GradeDraft>) => {
     setGrades((current) => ({
       ...current,
-      [questionId]: { ...(current[questionId] ?? { marksAwarded: 0, useAutoMark: false, feedback: '', weaknessTags: '', strengths: '' }), ...patch },
+      [questionId]: { ...(current[questionId] ?? { marksAwarded: 0, useAutoMark: false, feedback: '', weaknessTags: '', strengths: '', criterionResults: {} }), ...patch },
     }));
   };
 
@@ -301,7 +301,7 @@ export function AssignmentSubmissionsPage() {
               const autoMarked = question.assessmentMode !== 'read_only' && ['mcq', 'true_false'].includes(question.questionType);
               return (
                 <Card key={question.questionId} withBorder radius="md">
-                  <Group justify="space-between" mb="xs"><Text fw={700}>Question {index + 1}: {question.questionText}</Text><Badge variant="light">{question.marks} marks</Badge></Group>
+                  <Group justify="space-between" mb="xs"><Text fw={700}>Question {index + 1}: {question.questionText}</Text><Badge variant="light">{question.assessmentMode === 'read_only' ? 'Observation only' : question.marks + ' marks'}</Badge></Group>
                   {question.questionLatex && <Text size="sm" c="dimmed">{question.questionLatex}</Text>}
                   <Text size="xs" fw={700} c="dimmed" mt="sm">STUDENT ANSWER</Text>
                   <Text size="sm" style={{ whiteSpace: 'pre-wrap' }}>{selectedOptions.length ? selectedOptions.join(', ') : answer?.answerText || answer?.answerLatex || 'No answer text recorded'}</Text>
