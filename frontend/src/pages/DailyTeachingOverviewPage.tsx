@@ -14,6 +14,7 @@ interface DailyAssignment {
   _id: string;
   title: string;
   kind: 'classwork' | 'homework' | 'project';
+  activityType?: 'practical' | 'project';
   status: string;
   dueAt?: string;
   sessionDate?: string;
@@ -245,7 +246,7 @@ export function DailyTeachingOverviewPage() {
                             ))}
                             {(entry.projects ?? []).map(project => (
                               <Group key={project._id} justify="space-between" wrap="nowrap">
-                                <Group gap="xs"><IconBook size={16}/><div><Text size="sm" fw={600}>{project.title}</Text><Text size="xs" c="dimmed">Project · Due {project.dueAt ? new Date(project.dueAt).toLocaleDateString() : '—'}</Text></div></Group>
+                                <Group gap="xs"><IconBook size={16}/><div><Text size="sm" fw={600}>{project.title}</Text><Text size="xs" c="dimmed">{project.activityType ?? 'project'} · Due {project.dueAt ? new Date(project.dueAt).toLocaleDateString() : '—'}</Text></div></Group>
                                 <Badge color="teal">Project</Badge>
                               </Group>
                             ))}
