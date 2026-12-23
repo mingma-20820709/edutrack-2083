@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import {
-  Badge, Button, Card, Group, NumberInput, Select,
+  Badge, Button, Card, Group, MultiSelect, NumberInput, Select,
   Stack, Table, Text, TextInput, Textarea, Title,
 } from '@mantine/core';
 import { notifications } from '@mantine/notifications';
@@ -15,6 +15,8 @@ interface QuestionRow {
   _id: string;
   questionText: string;
   questionType: string;
+  assessmentMode?: string;
+  assessmentCriteria?: string[];
   difficulty: string;
   marks: number;
   status: string;
@@ -31,6 +33,27 @@ const questionTypes = [
   { value: 'diagram', label: 'Diagram-based' },
   { value: 'practical', label: 'Practical' },
 ];
+const readCriteria = [
+  { value: 'memorization', label: 'Memorization' }, { value: 'meaning', label: 'Understanding meaning' },
+  { value: 'fluency', label: 'Reading fluency' }, { value: 'pronunciation', label: 'Pronunciation' },
+  { value: 'recall', label: 'Recall' },
+];
+const writeCriteria = [
+  { value: 'correctness', label: 'Answer correctness' }, { value: 'independence', label: 'Independent work / help required' },
+  { value: 'working_steps', label: 'Working steps' }, { value: 'handwriting', label: 'Handwriting' },
+  { value: 'letter_formation', label: 'Letter formation' }, { value: 'spacing', label: 'Spacing' },
+  { value: 'alignment', label: 'Alignment' }, { value: 'presentation', label: 'Presentation and corrections' },
+];
+const subjectQuestionFormats: Record<string, string[]> = {
+  mathematics: ['mathematical', 'short_answer', 'long_answer', 'fill_blank', 'mcq', 'diagram', 'practical'],
+  math: ['mathematical', 'short_answer', 'long_answer', 'fill_blank', 'mcq', 'diagram', 'practical'],
+  english: ['short_answer', 'long_answer', 'fill_blank', 'mcq', 'true_false', 'practical', 'diagram'],
+  nepali: ['short_answer', 'long_answer', 'fill_blank', 'mcq', 'true_false', 'practical'],
+  science: ['mcq', 'true_false', 'short_answer', 'long_answer', 'fill_blank', 'diagram', 'practical'],
+  'social studies': ['mcq', 'true_false', 'short_answer', 'long_answer', 'fill_blank', 'diagram'],
+  social: ['mcq', 'true_false', 'short_answer', 'long_answer', 'fill_blank', 'diagram'],
+  computer: ['mcq', 'true_false', 'short_answer', 'long_answer', 'fill_blank', 'practical'],
+};
 const academicRoles = ['admin', 'academic_coordinator', 'academic_head', 'principal', 'exam_coordinator'];
 
 export function AssessmentQuestionBankPage() {
@@ -43,6 +66,8 @@ export function AssessmentQuestionBankPage() {
   const [subjectId, setSubjectId] = useState<string | null>(null);
   const [topicId, setTopicId] = useState<string | null>(null);
   const [questionType, setQuestionType] = useState('mcq');
+  const [assessmentMode, setAssessmentMode] = useState('write_only');
+  const [assessmentCriteria, setAssessmentCriteria] = useState<string[]>(['correctness', 'independence', 'handwriting']);
   const [questionText, setQuestionText] = useState('');
   const [questionLatex, setQuestionLatex] = useState('');
   const [difficulty, setDifficulty] = useState('medium');
@@ -63,6 +88,18 @@ export function AssessmentQuestionBankPage() {
   const [isSavingTopic, setIsSavingTopic] = useState(false);
 
   const isAcademicStaff = academicRoles.includes(user?.role ?? '');
+  const selectedSubjectName = subjects.find((item) => item._id === subjectId)?.name.toLowerCase().trim() ?? '';
+  const subjectFormatKey = Object.keys(subjectQuestionFormats).find((key) => selectedSubjectName.includes(key));
+  const recommendedQuestionTypes = subjectFormatKey ? subjectQuestionFormats[subjectFormatKey] : questionTypes.map((item) => item.value);
+  const availableQuestionTypes = questionTypes.filter((item) => recommendedQuestionTypes.includes(item.value));
+  const availableAssessmentCriteria = assessmentMode === 'read_only' ? readCriteria
+    : assessmentMode === 'write_only' ? writeCriteria : [...readCriteria, ...writeCriteria];
+
+  useEffect(() => {
+    if (recommendedQuestionTypes.length > 0 && !recommendedQuestionTypes.includes(questionType)) {
+      setQuestionType(recommendedQuestionTypes[0]);
+    }
+  }, [subjectId, recommendedQuestionTypes.join('|')]);
 
   const loadQuestions = useCallback(async () => {
     setLoading(true);
@@ -143,7 +180,7 @@ export function AssessmentQuestionBankPage() {
     }
     const payload: Record<string, unknown> = {
       subjectId, topicId, classIds: classId ? [classId] : [],
-      questionType, questionText: questionText.trim(),
+      questionType, assessmentMode, assessmentCriteria, questionText: questionText.trim(),
       questionLatex: questionLatex.trim() || undefined,
       options, answerKey, explanation: explanation.trim() || undefined,
       difficulty, marks, negativeMarks,
@@ -210,11 +247,26 @@ export function AssessmentQuestionBankPage() {
             </Card>
           )}
           <Group grow>
-            <Select label="Question type" data={questionTypes} value={questionType} onChange={(value) => value && setQuestionType(value)} />
+            <Select label="Question format for this subject" data={availableQuestionTypes} value={questionType} onChange={(value) => value && setQuestionType(value)} />
             <Select label="Difficulty" data={[{ value: 'easy', label: 'Easy' }, { value: 'medium', label: 'Medium' }, { value: 'hard', label: 'Hard' }]} value={difficulty} onChange={(value) => value && setDifficulty(value)} />
             <NumberInput label="Marks" min={0.1} max={1000} value={marks} onChange={(value) => setMarks(typeof value === 'number' ? value : 1)} />
             <NumberInput label="Negative marks" min={0} max={1000} value={negativeMarks} onChange={(value) => setNegativeMarks(typeof value === 'number' ? value : 0)} />
           </Group>
+          <Group grow>
+            <Select label="Assessment mode" data={[
+              { value: 'read_only', label: 'Read only' }, { value: 'write_only', label: 'Write only' },
+              { value: 'both', label: 'Reading and writing' },
+            ]} value={assessmentMode} onChange={(value) => {
+              if (!value) return;
+              setAssessmentMode(value);
+              setAssessmentCriteria(value === 'read_only' ? ['memorization', 'meaning', 'fluency', 'recall']
+                : value === 'write_only' ? ['correctness', 'independence', 'handwriting', 'presentation']
+                : ['meaning', 'fluency', 'correctness', 'independence', 'handwriting']);
+            }} />
+            <MultiSelect label="Assessment criteria" data={availableAssessmentCriteria} value={assessmentCriteria} onChange={setAssessmentCriteria}
+              searchable clearable placeholder="Choose what the teacher should observe" />
+          </Group>
+          <Text size="xs" c="dimmed">Recommended question formats adapt to the selected subject. Assessment criteria are stored with the question and copied into assignments.</Text>
           <Textarea label="Question text" value={questionText} onChange={(event) => setQuestionText(event.currentTarget.value)} minRows={3} />
           <Textarea label="Mathematical expression (LaTeX, optional)" value={questionLatex} onChange={(event) => setQuestionLatex(event.currentTarget.value)} minRows={2} />
           {questionType === 'mcq' && (
@@ -247,19 +299,19 @@ export function AssessmentQuestionBankPage() {
         <Group justify="space-between" mb="md"><Title order={3}>Questions</Title><Badge variant="light">{questions.length} shown</Badge></Group>
         <Table.ScrollContainer minWidth={760}>
           <Table striped highlightOnHover>
-            <Table.Thead><Table.Tr><Table.Th>Question</Table.Th><Table.Th>Subject</Table.Th><Table.Th>Topic</Table.Th><Table.Th>Type</Table.Th><Table.Th>Difficulty</Table.Th><Table.Th>Marks</Table.Th><Table.Th>Status</Table.Th><Table.Th>Action</Table.Th></Table.Tr></Table.Thead>
+            <Table.Thead><Table.Tr><Table.Th>Question</Table.Th><Table.Th>Subject</Table.Th><Table.Th>Topic</Table.Th><Table.Th>Type</Table.Th><Table.Th>Assessment</Table.Th><Table.Th>Difficulty</Table.Th><Table.Th>Marks</Table.Th><Table.Th>Status</Table.Th><Table.Th>Action</Table.Th></Table.Tr></Table.Thead>
             <Table.Tbody>
               {questions.map((item) => (
                 <Table.Tr key={item._id}>
                   <Table.Td><Text size="sm" fw={600} lineClamp={2}>{item.questionText}</Text></Table.Td>
                   <Table.Td>{typeof item.subjectId === 'string' ? item.subjectId : item.subjectId.name}</Table.Td>
                   <Table.Td>{typeof item.topicId === 'string' ? item.topicId : item.topicId.title}</Table.Td>
-                  <Table.Td>{item.questionType}</Table.Td><Table.Td>{item.difficulty}</Table.Td><Table.Td>{item.marks}</Table.Td>
+                  <Table.Td>{item.questionType}</Table.Td><Table.Td><Badge variant="light">{(item.assessmentMode || 'write_only').replaceAll('_', ' ')}</Badge></Table.Td><Table.Td>{item.difficulty}</Table.Td><Table.Td>{item.marks}</Table.Td>
                   <Table.Td><Badge color={item.status === 'published' ? 'green' : 'yellow'}>{item.status}</Badge></Table.Td>
                   <Table.Td>{item.status === 'draft' && <Button size="xs" loading={publishingId === item._id} onClick={() => void publishQuestion(item)}>Publish</Button>}</Table.Td>
                 </Table.Tr>
               ))}
-              {!questions.length && !loading && <Table.Tr><Table.Td colSpan={8}><Text c="dimmed" ta="center">No questions found for the selected filters.</Text></Table.Td></Table.Tr>}
+              {!questions.length && !loading && <Table.Tr><Table.Td colSpan={9}><Text c="dimmed" ta="center">No questions found for the selected filters.</Text></Table.Td></Table.Tr>}
             </Table.Tbody>
           </Table>
         </Table.ScrollContainer>
