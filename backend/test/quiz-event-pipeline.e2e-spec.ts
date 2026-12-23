@@ -9,6 +9,9 @@ import { QuizAttempt } from '../src/quiz/schemas/quiz-attempt.schema.js';
 import { QuizEvent } from '../src/quiz/schemas/quiz-event.schema.js';
 import { Quiz } from '../src/quiz/schemas/quiz.schema.js';
 import { CompetitionGroup } from '../src/houses/schemas/competition-group.schema.js';
+import { Student } from '../src/students/schemas/student.schema.js';
+import { House } from '../src/houses/schemas/house.schema.js';
+import { QuizRound } from '../src/quiz/schemas/quiz-round.schema.js';
 import { UserRole } from '../src/users/schemas/user.schema.js';
 import { withSchoolId } from '../src/schools/school-context.js';
 
@@ -20,6 +23,9 @@ describe('Competition event qualification pipeline (isolated MongoDB e2e)', () =
   let eventModel: Model<QuizEvent>;
   let quizModel: Model<Quiz>;
   let groupModel: Model<CompetitionGroup>;
+  let studentModel: Model<Student>;
+  let houseModel: Model<House>;
+  let roundModel: Model<QuizRound>;
 
   beforeAll(async () => {
     const moduleFixture: TestingModule = await Test.createTestingModule({ imports: [AppModule] }).compile();
@@ -31,6 +37,9 @@ describe('Competition event qualification pipeline (isolated MongoDB e2e)', () =
     eventModel = app.get<Model<QuizEvent>>(getModelToken(QuizEvent.name));
     quizModel = app.get<Model<Quiz>>(getModelToken(Quiz.name));
     groupModel = app.get<Model<CompetitionGroup>>(getModelToken(CompetitionGroup.name));
+    studentModel = app.get<Model<Student>>(getModelToken(Student.name));
+    houseModel = app.get<Model<House>>(getModelToken(House.name));
+    roundModel = app.get<Model<QuizRound>>(getModelToken(QuizRound.name));
   });
 
   afterAll(async () => { await app?.close(); });
@@ -196,6 +205,155 @@ describe('Competition event qualification pipeline (isolated MongoDB e2e)', () =
       await eventModel.deleteOne({ _id: event._id });
       await quizModel.deleteOne({ _id: writtenQuiz._id });
       await groupModel.deleteMany({ _id: { $in: [groupA._id, groupB._id] } });
+    });
+  });
+
+
+  it('transfers qualified rosters into final individual, group and house quizzes and runs the group live pipeline', async () => {
+    await withSchoolId(new Types.ObjectId().toString(), async () => {
+      const actorId = new Types.ObjectId();
+      const students = await studentModel.create(Array.from({ length: 6 }, (_, index) => ({
+        admissionNumber: `PIPE-FINAL-${index + 1}`,
+        firstName: `Final`, lastName: `Candidate${index + 1}`,
+        status: 'active',
+      })));
+      const ids = students.map((student) => student._id);
+      const groupA = await groupModel.create({ name: 'Final Pipeline Group A', createdBy: actorId, maxMembers: 2, applicants: [] });
+      const groupB = await groupModel.create({ name: 'Final Pipeline Group B', createdBy: actorId, maxMembers: 2, applicants: [] });
+      const house = await houseModel.create({ name: 'Pipeline House', color: 'red', isActive: true });
+
+      const groupEvent = await eventModel.create({
+        name: 'Final Group Pipeline', type: 'group', scope: 'school', participationMode: 'group',
+        subject: 'General Knowledge', classRange: '4-10', difficulty: 'mixed', questionCount: 2,
+        status: 'upcoming', scheduledAt: new Date('2027-03-02T04:15:00.000Z'),
+        selectionTotalMarks: 100, selectionPassMarks: 0, selectionMethod: 'overall_rank',
+        groupCount: 2, membersPerGroup: 2, groupIds: [groupA._id, groupB._id],
+        applicationsOpen: false, createdBy: actorId, organizerIds: [actorId],
+        participants: ids.slice(0, 4).map((studentId, index) => ({
+          name: `Final Candidate${index + 1}`, type: 'student', studentId,
+          status: 'selected', selectionScore: 90 - index, selectionScoreRecorded: true,
+          groupNumber: index < 2 ? 1 : 2, isCaptain: index === 0 || index === 2, score: 0,
+        })),
+        rounds: [],
+      });
+
+      const individualEvent = await eventModel.create({
+        name: 'Final Individual Pipeline', type: 'individual', scope: 'school', participationMode: 'individual',
+        subject: 'General Knowledge', classRange: '4-10', difficulty: 'mixed', questionCount: 1,
+        status: 'upcoming', scheduledAt: new Date('2027-03-02T04:15:00.000Z'),
+        capacity: 2, applicationsOpen: false, createdBy: actorId, organizerIds: [actorId],
+        participants: ids.slice(0, 2).map((studentId, index) => ({
+          name: `Final Candidate${index + 1}`, type: 'student', studentId, status: 'selected',
+          selectionScore: 90 - index, selectionScoreRecorded: true, score: 0,
+        })), rounds: [],
+      });
+
+      const houseEvent = await eventModel.create({
+        name: 'Final House Pipeline', type: 'house', scope: 'school', participationMode: 'house',
+        subject: 'General Knowledge', classRange: '4-10', difficulty: 'mixed', questionCount: 1,
+        status: 'upcoming', scheduledAt: new Date('2027-03-02T04:15:00.000Z'),
+        houseIds: [house._id], applicationsOpen: false, createdBy: actorId, organizerIds: [actorId],
+        participants: ids.slice(0, 2).map((studentId, index) => ({
+          name: `Final Candidate${index + 1}`, type: 'student', studentId, houseId: house._id,
+          status: 'selected', selectionScore: 90 - index, selectionScoreRecorded: true,
+          isCaptain: index === 0, score: 0,
+        })), rounds: [],
+      });
+
+      const finalQuestionId = new Types.ObjectId();
+      const createFinal = async (title: string, eventId: Types.ObjectId) => {
+        const created = await quizzes.create({
+          title, programmeType: 'competition_event', eventId: String(eventId),
+          questions: [],
+        } as never, String(actorId), UserRole.ADMIN, 'isolated-school');
+        created.questions = [{
+          questionId: finalQuestionId, order: 1, marks: 10, negativeMarks: 0,
+          text: 'Final live question?', type: 'short_answer', correctAnswer: 'yes',
+        }];
+        created.totalMarks = 10;
+        await created.save();
+        return created;
+      };
+
+      const individualQuiz = await createFinal('Transferred Individual Final', individualEvent._id);
+      expect(individualQuiz.participationMode).toBe('individual');
+      expect(individualQuiz.candidateStudentIds.map(String)).toEqual(ids.slice(0, 2).map(String));
+
+      const groupQuiz = await createFinal('Transferred Group Final', groupEvent._id);
+      expect(groupQuiz.participationMode).toBe('group');
+      expect(groupQuiz.eventGroups).toHaveLength(2);
+      expect(groupQuiz.eventGroups.map((group) => group.studentIds.length)).toEqual([2, 2]);
+      expect(groupQuiz.eventGroups.map((group) => String(group.captainStudentId)))
+        .toEqual([String(ids[0]), String(ids[2])]);
+
+      const houseQuiz = await createFinal('Transferred House Final', houseEvent._id);
+      expect(houseQuiz.participationMode).toBe('house');
+      expect(houseQuiz.eventHouses).toHaveLength(1);
+      expect(houseQuiz.eventHouses[0].studentIds.map(String)).toEqual(ids.slice(0, 2).map(String));
+      expect(String(houseQuiz.eventHouses[0].captainStudentId)).toBe(String(ids[0]));
+
+      // Start group final through the live service: team attempts are created from
+      // the transferred roster and the selected captains are attached to attempts.
+      const firstMainId = new Types.ObjectId();
+      const reserveId = new Types.ObjectId();
+      const nextId = new Types.ObjectId();
+      groupQuiz.questions = [];
+      await groupQuiz.save();
+      const firstBank = await quizModel.create({
+        title: 'Transferred Group Main Bank', programmeType: 'competition_event', participationMode: 'individual',
+        createdBy: actorId, questions: [
+          { questionId: firstMainId, order: 1, marks: 1, negativeMarks: 0, text: 'Main question?', type: 'short_answer', correctAnswer: 'yes' },
+          { questionId: reserveId, order: 2, marks: 1, negativeMarks: 0, text: 'Reserve question?', type: 'short_answer', correctAnswer: 'yes' },
+        ], totalMarks: 2, status: 'draft', approvalStatus: 'approved',
+      });
+      const nextBank = await quizModel.create({
+        title: 'Transferred Group Next Bank', programmeType: 'competition_event', participationMode: 'individual',
+        createdBy: actorId, questions: [
+          { questionId: nextId, order: 1, marks: 1, negativeMarks: 0, text: 'Next round question?', type: 'short_answer', correctAnswer: 'yes' },
+        ], totalMarks: 1, status: 'draft', approvalStatus: 'approved',
+      });
+      const opening = await roundModel.create({
+        programmeQuizId: groupQuiz._id, name: 'Opening Round', order: 1, format: 'standard_qa',
+        status: 'draft', questionCount: 1, questionQuizId: firstBank._id, questionIds: [firstMainId],
+        reserveQuestionIds: [reserveId], reserveQuestions: [{
+          questionId: reserveId, order: 2, marks: 10, negativeMarks: 0,
+          text: 'Reserve question?', type: 'short_answer', correctAnswer: 'yes',
+        }], correctPoints: 10, timeLimitSeconds: 20, allowPass: false,
+      });
+      const finalRound = await roundModel.create({
+        programmeQuizId: groupQuiz._id, name: 'Final Round', order: 2, format: 'rapid_fire',
+        status: 'scheduled', questionCount: 1, questionQuizId: nextBank._id, questionIds: [nextId],
+        correctPoints: 20, timeLimitSeconds: 15, allowPass: false,
+      });
+      const live = await quizzes.start(String(groupQuiz._id), String(actorId), UserRole.ADMIN);
+      const teamAttempts = await attemptModel.find({ quizId: groupQuiz._id }).sort({ createdAt: 1 }).lean();
+      expect(live.status).toBe('live');
+      expect(teamAttempts).toHaveLength(2);
+      expect(teamAttempts.map((attempt) => String(attempt.userId))).toEqual(
+        students.slice(0, 4).filter((student) => [ids[0], ids[2]].some((id) => String(id) === String(student._id)))
+          .map((student) => String(student.userId)),
+      );
+      expect(teamAttempts.every((attempt) => attempt.participantType === 'group')).toBe(true);
+
+      await quizzes.submitAnswer(String(groupQuiz._id), {
+        attemptId: String(teamAttempts[0]._id), questionId: String(firstMainId), answer: 'yes',
+      }, String(actorId), UserRole.ADMIN);
+      const scored = await attemptModel.findById(teamAttempts[0]._id).lean();
+      expect(scored?.totalScore).toBe(10);
+      const afterReserve = await quizzes.nextQuestion(String(groupQuiz._id), String(actorId), UserRole.ADMIN);
+      expect(afterReserve.questions.at(-1)?.text).toBe('Reserve question?');
+      const afterNextRound = await quizzes.nextQuestion(String(groupQuiz._id), String(actorId), UserRole.ADMIN);
+      expect(afterNextRound.questions[0].text).toBe('Next round question?');
+      expect(String(afterNextRound.liveState.activeRoundId)).toBe(String(finalRound._id));
+      expect((await roundModel.findById(opening._id).lean())?.status).toBe('completed');
+
+      await attemptModel.deleteMany({ quizId: { $in: [individualQuiz._id, groupQuiz._id, houseQuiz._id] } });
+      await roundModel.deleteMany({ programmeQuizId: groupQuiz._id });
+      await quizModel.deleteMany({ _id: { $in: [individualQuiz._id, groupQuiz._id, houseQuiz._id, firstBank._id, nextBank._id] } });
+      await eventModel.deleteMany({ _id: { $in: [groupEvent._id, individualEvent._id, houseEvent._id] } });
+      await groupModel.deleteMany({ _id: { $in: [groupA._id, groupB._id] } });
+      await houseModel.deleteOne({ _id: house._id });
+      await studentModel.deleteMany({ _id: { $in: ids } });
     });
   });
 
