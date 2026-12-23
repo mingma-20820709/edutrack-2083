@@ -953,4 +953,86 @@ export class ReportsService {
       throw new BadRequestException('Report date is invalid');
     }
   }
+  async getLearningSupportAnalytics(query: { classId?: string; subjectId?: string }, userId: string, role: UserRole) {
+    const isAcademic = academicRoles.has(role) || role === UserRole.MANAGER;
+    let classIds: Types.ObjectId[] = [];
+    const allowedSubjects = new Map<string, Types.ObjectId[]>();
+    if (isAcademic || role === UserRole.LEVEL_COORDINATOR) {
+      const classFilter: Record<string, unknown> = { isActive: true };
+      if (query.classId) classFilter._id = this.objectId(query.classId, 'class');
+      const rows = await this.classModel.find(classFilter).select('_id className section academicYear').sort({ className: 1, section: 1 }).lean();
+      if (role === UserRole.LEVEL_COORDINATOR) {
+        const user = await this.userModel.findById(this.objectId(userId, 'user')).select('attendanceLevel').lean();
+        if (!user?.attendanceLevel) throw new ForbiddenException('An assigned grade level is required');
+        const permitted = rows.filter((row) => this.classMatchesLevel(row.className, user.attendanceLevel!));
+        if (query.classId && !permitted.length) throw new ForbiddenException('You can only view support plans within your assigned grade level');
+        classIds = permitted.map((row) => row._id);
+      } else classIds = rows.map((row) => row._id);
+    } else if (TEACHING_STAFF_ROLES.includes(role as (typeof TEACHING_STAFF_ROLES)[number])) {
+      const teacher = await this.teacherModel.findOne({ userId: this.objectId(userId, 'user'), isActive: true }).select('_id').lean();
+      if (!teacher) throw new ForbiddenException('Active teacher profile is required');
+      const assignmentFilter: Record<string, unknown> = { teacherId: teacher._id, isActive: true };
+      if (query.classId) assignmentFilter.classId = this.objectId(query.classId, 'class');
+      const assignments = await this.teacherAssignmentModel.find(assignmentFilter as never).select('classId subjectId').lean();
+      if (query.classId && !assignments.length) throw new ForbiddenException('You are not assigned to this class');
+      for (const assignment of assignments) {
+        const key = assignment.classId.toString();
+        classIds.push(assignment.classId);
+        const ids = allowedSubjects.get(key) ?? [];
+        if (!ids.some((id) => id.equals(assignment.subjectId))) ids.push(assignment.subjectId);
+        allowedSubjects.set(key, ids);
+      }
+      classIds = [...new Map(classIds.map((id) => [id.toString(), id])).values()];
+    } else throw new ForbiddenException('You cannot view learning-support analytics');
+    if (query.subjectId && !isAcademic && role !== UserRole.LEVEL_COORDINATOR) {
+      const subjectId = this.objectId(query.subjectId, 'subject');
+      for (const [key, ids] of allowedSubjects) {
+        if (ids.some((id) => id.equals(subjectId))) allowedSubjects.set(key, [subjectId]);
+        else allowedSubjects.delete(key);
+      }
+      classIds = classIds.filter((id) => allowedSubjects.has(id.toString()));
+    }
+    if (!classIds.length) return { summary: { plans: 0, identified: 0, active: 0, underReview: 0, closed: 0, overdueFollowUps: 0, overdueGoals: 0, goals: 0, achievedGoals: 0, reassessments: 0, averageBaseline: null, averageLatestReassessment: null, averageChange: null }, classes: [], subjects: [], plans: [] };
+    const classRows = await this.classModel.find({ _id: { $in: classIds } }).select('_id className section academicYear').lean();
+    const classById = new Map(classRows.map((row) => [row._id.toString(), row]));
+    const filter: Record<string, unknown> = { classId: { $in: classIds }, supportPlan: { $exists: true } };
+    if (query.subjectId && (isAcademic || role === UserRole.LEVEL_COORDINATOR)) filter.subjectId = this.objectId(query.subjectId, 'subject');
+    const weaknesses = await this.weaknessModel.find(filter as never).populate('studentId', 'firstName middleName lastName rollNumber admissionNumber').populate('subjectId', 'name code').lean();
+    const today = new Date(); today.setUTCHours(0, 0, 0, 0);
+    const plans = weaknesses.filter((item) => !allowedSubjects.has(item.classId.toString()) || !query.subjectId || allowedSubjects.get(item.classId.toString())?.some((id) => id.equals(item.subjectId as Types.ObjectId))).map((item) => {
+      const plan = item.supportPlan as NonNullable<StudentWeakness['supportPlan']>;
+      const progress = [...(plan.progress ?? [])].sort((a, b) => new Date(a.assessedAt).getTime() - new Date(b.assessedAt).getTime());
+      const reassessments = progress.filter((entry) => entry.evidenceType === 'reassessment');
+      const latest = reassessments[reassessments.length - 1];
+      const goals = (plan.goals ?? []).filter((goal) => goal.status !== 'revised');
+      const overdueGoals = goals.filter((goal) => goal.status !== 'achieved' && goal.dueAt && new Date(goal.dueAt) < today);
+      const overdueFollowUp = !!item.followUpAt && new Date(item.followUpAt) < today && !item.followUpCompletedAt && plan.status !== 'closed';
+      const student = item.studentId as unknown as { _id: Types.ObjectId; firstName?: string; middleName?: string; lastName?: string; rollNumber?: string; admissionNumber?: string } | null;
+      const subject = item.subjectId as unknown as { _id: Types.ObjectId; name?: string; code?: string } | null;
+      const schoolClass = classById.get(item.classId.toString());
+      return { id: item._id, student: student ? { id: student._id, name: [student.firstName, student.middleName, student.lastName].filter(Boolean).join(' '), rollNumber: student.rollNumber, admissionNumber: student.admissionNumber } : null, class: schoolClass ? { id: schoolClass._id, className: schoolClass.className, section: schoolClass.section, academicYear: schoolClass.academicYear } : null, subject: subject ? { id: subject._id, name: subject.name, code: subject.code } : null, learningArea: item.displayTag || item.tag, weaknessStatus: item.status, planStatus: plan.status, identifiedAt: plan.identifiedAt, baseline: plan.baseline ? { score: plan.baseline.score, maxScore: plan.baseline.maxScore, percentage: plan.baseline.percentage, assessedAt: plan.baseline.assessedAt } : null, latestReassessment: latest ? { score: latest.score, maxScore: latest.maxScore, percentage: latest.percentage, assessedAt: latest.assessedAt } : null, change: plan.baseline && latest ? Number((latest.percentage - plan.baseline.percentage).toFixed(2)) : null, goals: { total: goals.length, achieved: goals.filter((goal) => goal.status === 'achieved').length, overdue: overdueGoals.length }, practiceCount: progress.filter((entry) => entry.evidenceType === 'practice').length, reassessmentCount: reassessments.length, followUpAt: item.followUpAt, followUpCompletedAt: item.followUpCompletedAt, overdueFollowUp, overdueGoals: overdueGoals.map((goal) => ({ description: goal.description, dueAt: goal.dueAt })), lastDecision: plan.decisions?.length ? plan.decisions[plan.decisions.length - 1] : null };
+    });
+    const average = (values: number[]) => values.length ? Number((values.reduce((sum, value) => sum + value, 0) / values.length).toFixed(2)) : null;
+    const count = (status: string) => plans.filter((item) => item.planStatus === status).length;
+    const baselineValues = plans.flatMap((item) => item.baseline ? [item.baseline.percentage] : []);
+    const latestValues = plans.flatMap((item) => item.latestReassessment ? [item.latestReassessment.percentage] : []);
+    const changes = plans.flatMap((item) => item.change !== null ? [item.change] : []);
+    const groupBy = (kind: 'class' | 'subject') => {
+      const map = new Map<string, { label: string; plans: number; active: number; closed: number; overdue: number; changes: number[] }>();
+      for (const item of plans) {
+        const key = kind === 'class' ? item.class?.id.toString() : item.subject?.id.toString();
+        const label = kind === 'class' ? (item.class ? item.class.className + ' ' + item.class.section : '') : (item.subject?.name ?? item.subject?.code ?? '');
+        if (!key) continue;
+        const row = map.get(key) ?? { label, plans: 0, active: 0, closed: 0, overdue: 0, changes: [] };
+        row.plans++;
+        if (['identified', 'active', 'under_review'].includes(item.planStatus)) row.active++;
+        if (item.planStatus === 'closed') row.closed++;
+        if (item.overdueFollowUp || item.goals.overdue) row.overdue++;
+        if (item.change !== null) row.changes.push(item.change);
+        map.set(key, row);
+      }
+      return [...map.entries()].map(([key, row]) => ({ key, label: row.label, plans: row.plans, active: row.active, closed: row.closed, overdue: row.overdue, averageChange: average(row.changes) }));
+    };
+    return { summary: { plans: plans.length, identified: count('identified'), active: count('active'), underReview: count('under_review'), closed: count('closed'), overdueFollowUps: plans.filter((item) => item.overdueFollowUp).length, overdueGoals: plans.reduce((sum, item) => sum + item.goals.overdue, 0), goals: plans.reduce((sum, item) => sum + item.goals.total, 0), achievedGoals: plans.reduce((sum, item) => sum + item.goals.achieved, 0), reassessments: plans.reduce((sum, item) => sum + item.reassessmentCount, 0), averageBaseline: average(baselineValues), averageLatestReassessment: average(latestValues), averageChange: average(changes) }, classes: groupBy('class'), subjects: groupBy('subject'), plans: plans.sort((a, b) => Number(b.overdueFollowUp || b.goals.overdue > 0) - Number(a.overdueFollowUp || a.goals.overdue > 0) || (a.student?.name ?? '').localeCompare(b.student?.name ?? '')) };
+  }
 }
