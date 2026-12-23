@@ -6,17 +6,6 @@ import { GkCategory } from './schemas/gk-category.schema.js';
 import { GkQuestion } from './schemas/gk-question.schema.js';
 import { CreateGkQuestionDto, QueryGkQuestionsDto, ReviewGkQuestionDto, UpdateGkQuestionDto } from './dto/gk-question.dto.js';
 
-const DEFAULT_CATEGORIES = [
-  { name: 'Nepal GK', slug: 'nepal-gk', children: ['Geography', 'History', 'Politics and Constitution', 'Culture and Heritage', 'Economy'] },
-  { name: 'World GK', slug: 'world-gk', children: ['Countries and Capitals', 'Continents and Oceans', 'International Organizations', 'World History'] },
-  { name: 'Science GK', slug: 'science-gk', children: ['Physics', 'Chemistry', 'Biology', 'Space and Astronomy', 'Inventions and Discoveries'] },
-  { name: 'Sports GK', slug: 'sports-gk', children: ['Cricket', 'Football', 'Olympics', 'Other Sports'] },
-  { name: 'Environment GK', slug: 'environment-gk', children: ['Climate and Weather', 'Biodiversity', 'Conservation'] },
-  { name: 'Literature GK', slug: 'literature-gk', children: ['Nepali Literature', 'World Literature', 'Language and Authors'] },
-  { name: 'Current Affairs', slug: 'current-affairs', children: ['Nepal', 'World', 'Science and Technology', 'Sports'] },
-  { name: 'Miscellaneous GK', slug: 'miscellaneous-gk', children: ['General Facts', 'Awards and Records', 'Important Days'] },
-];
-
 @Injectable()
 export class GkService {
   constructor(
@@ -24,29 +13,7 @@ export class GkService {
     @InjectModel(GkQuestion.name) private readonly questionModel: Model<GkQuestion>,
   ) {}
 
-  async ensureDefaultCategories() {
-    for (let i = 0; i < DEFAULT_CATEGORIES.length; i++) {
-      const item = DEFAULT_CATEGORIES[i];
-      const parent = await this.categoryModel.findOneAndUpdate(
-        { scope: 'global', slug: item.slug },
-        { $setOnInsert: { scope: 'global', name: item.name, slug: item.slug, isSystem: true, isActive: true, sortOrder: i } },
-        { upsert: true, new: true, setDefaultsOnInsert: true },
-      );
-      if (!parent) throw new BadRequestException('Could not initialize global GK category');
-      for (let j = 0; j < item.children.length; j++) {
-        const name = item.children[j];
-        const slug = `${item.slug}-${name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
-        await this.categoryModel.updateOne(
-          { scope: 'global', slug },
-          { $setOnInsert: { scope: 'global', name, slug, parentId: parent._id, isSystem: true, isActive: true, sortOrder: j } },
-          { upsert: true, setDefaultsOnInsert: true },
-        );
-      }
-    }
-  }
-
   async categories() {
-    await this.ensureDefaultCategories();
     return this.categoryModel.find({ scope: 'global', isActive: true })
       .sort({ parentId: 1, sortOrder: 1, name: 1 }).lean();
   }
