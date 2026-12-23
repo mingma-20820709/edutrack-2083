@@ -8,6 +8,7 @@ class ProjectResourceDto {
   @IsString() @IsNotEmpty() @MaxLength(1000) url: string;
 }
 export class CreateProjectActivityDto {
+  @IsOptional() @IsEnum(['practical', 'project']) activityType?: 'practical' | 'project';
   @IsString() @IsNotEmpty() @MaxLength(180) title: string;
   @IsString() @IsNotEmpty() @MaxLength(10000) instructions: string;
   @IsMongoId() classId: string;
