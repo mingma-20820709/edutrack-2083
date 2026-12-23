@@ -53,6 +53,8 @@ interface DailyClass {
 interface HomeworkQueueAssignment {
   _id: string; title: string; dueAt?: string; totalMarks: number;
   questions?: Array<{ questionId: string }>;
+  studentIds?: string[];
+  studentRecords?: Array<{ studentId: string; updatedAt?: string; questionObservations?: Array<{ questionId: string }> }>;
   classId: { className: string; section: string } | string;
   subjectId: { name: string; code?: string } | string;
 }
@@ -82,6 +84,7 @@ export function DailyTeachingOverviewPage() {
   const [data, setData] = useState<DailyOverview | null>(null);
   const [homeworkQueue, setHomeworkQueue] = useState<HomeworkQueueAssignment[]>([]);
   const [homeworkQueueLoading, setHomeworkQueueLoading] = useState(false);
+  const [homeworkSearch, setHomeworkSearch] = useState('');
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [attendanceDrafts, setAttendanceDrafts] = useState<Record<string, Record<string, AttendanceValue | ''>>>({});
@@ -171,7 +174,12 @@ export function DailyTeachingOverviewPage() {
             </Group>
             {homeworkQueueLoading ? <Text size="sm" c="dimmed">Loading homework checking queue…</Text> : homeworkQueue.length ? (
               <Stack gap="xs">
-                {homeworkQueue.map((assignment) => {
+                <TextInput value={homeworkSearch} onChange={(event) => setHomeworkSearch(event.currentTarget.value)} placeholder="Filter by title, class, section or subject" size="sm" />
+                {homeworkQueue.filter((assignment) => {
+                  const classLabel = typeof assignment.classId === 'string' ? assignment.classId : assignment.classId.className + ' ' + assignment.classId.section;
+                  const subjectLabel = typeof assignment.subjectId === 'string' ? assignment.subjectId : assignment.subjectId.name;
+                  return (assignment.title + ' ' + classLabel + ' ' + subjectLabel).toLowerCase().includes(homeworkSearch.trim().toLowerCase());
+                }).map((assignment) => {
                   const className = typeof assignment.classId === 'string' ? assignment.classId : assignment.classId.className + ' · ' + assignment.classId.section;
                   const subject = typeof assignment.subjectId === 'string' ? assignment.subjectId : assignment.subjectId.name;
                   return <Group key={assignment._id} justify="space-between" wrap="nowrap" p="xs" style={{ borderBottom: '1px solid var(--mantine-color-default-border)' }}>
