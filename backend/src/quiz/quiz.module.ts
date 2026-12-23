@@ -18,6 +18,7 @@ import { QuizAttempt, QuizAttemptSchema } from './schemas/quiz-attempt.schema.js
 import { QuizRound, QuizRoundSchema } from './schemas/quiz-round.schema.js';
 import { GkQuestion, GkQuestionSchema } from '../gk/schemas/gk-question.schema.js';
 import { QuizController } from './quiz.controller.js';
+import { QuizReferenceDataController } from './quiz-reference-data.controller.js';
 import { QuizService } from './quiz.service.js';
 import { QuizzesController } from './quizzes.controller.js';
 import { QuizzesService } from './quizzes.service.js';
@@ -42,7 +43,7 @@ import { QuizzesService } from './quizzes.service.js';
     ]),
     AcademicManagementModule,
   ],
-  controllers: [QuizController, QuizzesController, EventsController],
+  controllers: [QuizController, QuizzesController, EventsController, QuizReferenceDataController],
   providers: [QuizService, QuizzesService, EventsService],
   exports: [QuizService, QuizzesService],
 })
