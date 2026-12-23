@@ -391,6 +391,12 @@ export class AssignmentsService {
     if (query.dayOfWeek) filter.dayOfWeek = query.dayOfWeek as TimetableDay;
     if (query.kind) filter.kind = query.kind;
     if (query.status) filter.status = query.status;
+    if (query.dueFrom || query.dueTo) {
+      filter.dueAt = {
+        ...(query.dueFrom ? { $gte: new Date(query.dueFrom) } : {}),
+        ...(query.dueTo ? { $lte: new Date(query.dueTo) } : {}),
+      };
+    }
 
     if (TEACHING_STAFF_ROLES.includes(actor.role as (typeof TEACHING_STAFF_ROLES)[number])) {
       const teacher = await this.findTeacher(actor.userId);
