@@ -13,7 +13,7 @@ type GkOption = { text: string; textNepali?: string; isCorrect: boolean };
 type GkQuestion = {
   _id: string; text: string; textNepali?: string; type: string; options: GkOption[];
   correctAnswer: string; correctAnswerNepali?: string; explanation?: string;
-  categoryId: GkCategory | string; subcategoryId?: GkCategory | string;
+  categoryId: GkCategory | string; subcategoryId?: GkCategory | string; subtopicId?: GkCategory | string; sourceName?: string; sourceUrl?: string; verificationStatus?: string; compatibleRoundFormats?: string[];
   difficulty: 'easy' | 'medium' | 'hard'; language: 'english' | 'nepali' | 'bilingual';
   status: 'draft' | 'pending' | 'approved' | 'rejected'; createdBy?: { _id: string; displayName?: string; username?: string };
 };
@@ -21,7 +21,7 @@ type PageResponse<T> = { data: T[]; pagination: { total: number; page: number; l
 
 const emptyForm = {
   text: '', textNepali: '', type: 'mcq', correctAnswer: '', correctAnswerNepali: '',
-  explanation: '', explanationNepali: '', categoryId: '', subcategoryId: '',
+  explanation: '', explanationNepali: '', categoryId: '', subcategoryId: '', subtopicId: '', sourceName: '', sourceUrl: '', verificationStatus: 'unverified', compatibleRoundFormats: [] as string[],
   difficulty: 'medium' as 'easy' | 'medium' | 'hard',
   language: 'bilingual' as 'english' | 'nepali' | 'bilingual',
   options: [
@@ -51,6 +51,7 @@ export function GkBankPage() {
 
   const parents = useMemo(() => categories.filter((item) => !item.parentId), [categories]);
   const children = useMemo(() => categories.filter((item) => item.parentId === form.categoryId), [categories, form.categoryId]);
+  const subtopics = useMemo(() => categories.filter((item) => item.parentId === form.subcategoryId), [categories, form.subcategoryId]);
 
   const loadCategories = useCallback(async () => {
     try {
@@ -92,6 +93,9 @@ export function GkBankPage() {
     const subcategoryId = question.subcategoryId
       ? (typeof question.subcategoryId === 'string' ? question.subcategoryId : question.subcategoryId._id)
       : '';
+    const subtopicId = question.subtopicId
+      ? (typeof question.subtopicId === 'string' ? question.subtopicId : question.subtopicId._id)
+      : '';
     setEditingId(question._id);
     setForm({
       ...emptyForm,
@@ -103,6 +107,11 @@ export function GkBankPage() {
       explanation: question.explanation || '',
       categoryId,
       subcategoryId,
+      subtopicId,
+      sourceName: question.sourceName || '',
+      sourceUrl: question.sourceUrl || '',
+      verificationStatus: question.verificationStatus || 'unverified',
+      compatibleRoundFormats: question.compatibleRoundFormats || [],
       difficulty: question.difficulty,
       language: question.language,
       options: question.options?.length ? question.options.map((option) => ({ ...option })) : emptyForm.options.map((option) => ({ ...option })),
@@ -126,6 +135,7 @@ export function GkBankPage() {
       ...form,
       options,
       subcategoryId: form.subcategoryId || undefined,
+      subtopicId: form.subtopicId || undefined,
       status: 'draft',
     };
     try {
@@ -227,7 +237,8 @@ export function GkBankPage() {
           <Textarea label="Question (Nepali)" minRows={2} value={form.textNepali} onChange={(event) => setForm((old) => ({ ...old, textNepali: event.currentTarget.value }))} />
           <SimpleGrid cols={{ base: 1, sm: 2 }}>
             <Select label="Category" required value={form.categoryId || null} onChange={(value) => setForm((old) => ({ ...old, categoryId: value || '', subcategoryId: '' }))} data={parents.map((item) => ({ value: item._id, label: item.name }))} />
-            <Select label="Subcategory" clearable value={form.subcategoryId || null} onChange={(value) => setForm((old) => ({ ...old, subcategoryId: value || '' }))} data={children.map((item) => ({ value: item._id, label: item.name }))} />
+            <Select label="Topic" clearable value={form.subcategoryId || null} onChange={(value) => setForm((old) => ({ ...old, subcategoryId: value || '', subtopicId: '' }))} data={children.map((item) => ({ value: item._id, label: item.name }))} />
+            <Select label="Subtopic" clearable disabled={!form.subcategoryId} value={form.subtopicId || null} onChange={(value) => setForm((old) => ({ ...old, subtopicId: value || '' }))} data={subtopics.map((item) => ({ value: item._id, label: item.name }))} />
             <Select label="Question type" value={form.type} onChange={(value) => setForm((old) => ({ ...old, type: value || 'mcq' }))} data={[{ value: 'mcq', label: 'Single correct MCQ' }, { value: 'multiple_choice', label: 'Multiple correct' }, { value: 'true_false', label: 'True / False' }, { value: 'short_answer', label: 'Direct answer' }, { value: 'image_based', label: 'Image-based' }, { value: 'audio_based', label: 'Audio-based' }]} />
             <Select label="Difficulty" value={form.difficulty} onChange={(value) => setForm((old) => ({ ...old, difficulty: (value || 'medium') as typeof old.difficulty }))} data={['easy', 'medium', 'hard'].map((value) => ({ value, label: value[0].toUpperCase() + value.slice(1) }))} />
             <Select label="Language" value={form.language} onChange={(value) => setForm((old) => ({ ...old, language: (value || 'bilingual') as typeof old.language }))} data={[{ value: 'english', label: 'English' }, { value: 'nepali', label: 'Nepali' }, { value: 'bilingual', label: 'Bilingual' }]} />
@@ -251,6 +262,13 @@ export function GkBankPage() {
             <Textarea label="Correct answer (Nepali)" value={form.correctAnswerNepali} onChange={(event) => setForm((old) => ({ ...old, correctAnswerNepali: event.currentTarget.value }))} />
             <Textarea label="Explanation (English)" value={form.explanation} onChange={(event) => setForm((old) => ({ ...old, explanation: event.currentTarget.value }))} />
             <Textarea label="Explanation (Nepali)" value={form.explanationNepali} onChange={(event) => setForm((old) => ({ ...old, explanationNepali: event.currentTarget.value }))} />
+          </SimpleGrid>
+          <SimpleGrid cols={{ base: 1, sm: 2 }}>
+            <TextInput label="Source / reference name" value={form.sourceName} onChange={(event) => setForm((old) => ({ ...old, sourceName: event.currentTarget.value }))} placeholder="e.g. Nepal Tourism Board" />
+            <TextInput label="Source URL" value={form.sourceUrl} onChange={(event) => setForm((old) => ({ ...old, sourceUrl: event.currentTarget.value }))} placeholder="https://..." />
+            <Select label="Verification" value={form.verificationStatus} onChange={(value) => setForm((old) => ({ ...old, verificationStatus: value || 'unverified' }))} data={[{ value: 'unverified', label: 'Unverified' }, { value: 'verified', label: 'Verified' }, { value: 'needs_review', label: 'Needs review' }]} />
+            <Select label="Compatible round formats" placeholder="Choose formats" clearable searchable value={null} onChange={(value) => { if (value) setForm((old) => ({ ...old, compatibleRoundFormats: old.compatibleRoundFormats.includes(value) ? old.compatibleRoundFormats : [...old.compatibleRoundFormats, value] })); }} data={['standard_qa', 'mcq', 'rapid_fire', 'buzzer', 'written_test', 'picture_identification', 'audio_identification', 'riddle_logic'].map((value) => ({ value, label: value.replaceAll('_', ' ') }))} />
+            {form.compatibleRoundFormats.length > 0 && <Text size="xs" c="dimmed">Compatible: {form.compatibleRoundFormats.join(', ')}</Text>}
           </SimpleGrid>
           <Group justify="flex-end"><Button variant="default" onClick={() => setOpened(false)}>Cancel</Button><Button loading={saving} onClick={() => void save()}>{editingId ? 'Save changes' : 'Save GK question'}</Button></Group>
         </Stack>
