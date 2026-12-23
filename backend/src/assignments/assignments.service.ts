@@ -263,6 +263,8 @@ export class AssignmentsService {
       questionId: question._id,
       questionVersion: question.version,
       questionType: question.questionType,
+      assessmentMode: question.assessmentMode ?? 'write_only',
+      assessmentCriteria: question.assessmentCriteria ?? [],
       questionText: question.questionText,
       questionLatex: question.questionLatex,
       options: question.options ?? [],
