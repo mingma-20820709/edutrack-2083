@@ -2542,6 +2542,11 @@ export class QuizzesService {
         }];
       }
       if (autoPick.difficulty && autoPick.difficulty !== 'mixed') filter.difficulty = autoPick.difficulty;
+    if (roundFormat) filter.$or = [
+      { compatibleRoundFormats: { $exists: false } },
+      { compatibleRoundFormats: { $size: 0 } },
+      { compatibleRoundFormats: roundFormat },
+    ];
       if (autoPick.types?.length) filter.type = { $in: autoPick.types };
       if (autoPick.categories?.length) filter.category = { $in: autoPick.categories };
       else if (autoPick.category) filter.category = autoPick.category;
@@ -2719,6 +2724,7 @@ export class QuizzesService {
     autoPick?: CreateQuizDto['autoPickGk'],
     questionLimit = 100,
     allowedTypes: QuestionType[] = [],
+    roundFormat?: string,
   ): Promise<QuizQuestionItem[]> {
     if (configs?.length) {
       if (autoPick) throw new BadRequestException('Choose manual GK questions or automatic GK selection, not both');
@@ -2734,6 +2740,9 @@ export class QuizzesService {
         const question = byId.get(config.questionId);
         if (!question) {
           throw new NotFoundException(`GK question ${config.questionId} was not found or is not approved in the global bank`);
+        }
+        if (roundFormat && question.compatibleRoundFormats?.length && !question.compatibleRoundFormats.includes(roundFormat)) {
+          throw new BadRequestException(`GK question is not marked compatible with the ${roundFormat} round`);
         }
         if (allowedTypes.length && !allowedTypes.includes(question.type as QuestionType)) {
           throw new BadRequestException('A selected GK question does not match this round question format');
