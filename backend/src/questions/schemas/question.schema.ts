@@ -51,6 +51,22 @@ export enum QuestionAssessmentCriterion {
   LETTER_FORMATION = 'letter_formation', SPACING = 'spacing', ALIGNMENT = 'alignment', PRESENTATION = 'presentation',
 }
 
+export enum AssessmentObservationValue {
+  MEMORIZED = 'memorized', PARTLY_MEMORIZED = 'partly_memorized', NOT_MEMORIZED = 'not_memorized',
+  UNDERSTANDS = 'understands', PARTLY_UNDERSTANDS = 'partly_understands', NEEDS_EXPLANATION = 'needs_explanation',
+  FLUENT = 'fluent', SOME_HESITATION = 'some_hesitation', FREQUENT_HESITATION = 'frequent_hesitation',
+  CLEAR = 'clear', SOME_ERRORS = 'some_errors', NEEDS_PRACTICE = 'needs_practice',
+  INDEPENDENT = 'independent', WITH_PROMPTING = 'with_prompting', VERBAL_HELP = 'verbal_help',
+  GUIDED_HELP = 'guided_help', DEMONSTRATION_REQUIRED = 'demonstration_required', NEEDS_SUPPORT = 'needs_support',
+  CORRECT = 'correct', PARTLY_CORRECT = 'partly_correct', INCORRECT = 'incorrect',
+  CORRECT_STEPS = 'correct_steps', SOME_STEP_ERRORS = 'some_step_errors', NEEDS_STEP_BY_STEP_SUPPORT = 'needs_step_by_step_support',
+  GOOD = 'good', SATISFACTORY = 'satisfactory', NEEDS_IMPROVEMENT = 'needs_improvement',
+  CLEAR_LETTER_FORMATION = 'clear_letter_formation', INCONSISTENT = 'inconsistent', DIFFICULT_TO_READ = 'difficult_to_read',
+  CONSISTENT = 'consistent', UNEVEN = 'uneven', PROPER = 'proper', IRREGULAR = 'irregular',
+  NEAT = 'neat', SOME_OVERWRITING = 'some_overwriting', MANY_CORRECTIONS = 'many_corrections', DISORGANIZED = 'disorganized',
+  NOT_ASSESSED = 'not_assessed', NOT_EVALUATED = 'not_evaluated',
+}
+
 export enum QuestionStatus {
   DRAFT = 'draft',
   PUBLISHED = 'published',
