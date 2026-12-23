@@ -218,6 +218,9 @@ skipSchoolTenant(EventTimetableSlotSchema);
 
 @Schema({ timestamps: true, collection: 'quiz_events' })
 export class QuizEvent {
+  @Prop({ type: Types.ObjectId, ref: 'SchoolEvent', required: true, unique: true, index: true })
+  schoolEventId: Types.ObjectId;
+
   @Prop({ required: true, trim: true, maxlength: 120 })
   name: string;
 
