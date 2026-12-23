@@ -13,7 +13,7 @@ type GkOption = { text: string; textNepali?: string; isCorrect: boolean };
 type GkQuestion = {
   _id: string; text: string; textNepali?: string; type: string; options: GkOption[];
   correctAnswer: string; correctAnswerNepali?: string; explanation?: string;
-  categoryId: GkCategory | string; subcategoryId?: GkCategory | string; subtopicId?: GkCategory | string; sourceName?: string; sourceUrl?: string; verificationStatus?: string; compatibleRoundFormats?: string[];
+  categoryId: GkCategory | string; subcategoryId?: GkCategory | string; subtopicId?: GkCategory | string; sourceName?: string; sourceUrl?: string; sourcePublishedAt?: string; validFrom?: string; validUntil?: string; verificationStatus?: string; compatibleRoundFormats?: string[];
   difficulty: 'easy' | 'medium' | 'hard'; language: 'english' | 'nepali' | 'bilingual';
   status: 'draft' | 'pending' | 'approved' | 'rejected'; createdBy?: { _id: string; displayName?: string; username?: string };
 };
@@ -21,7 +21,7 @@ type PageResponse<T> = { data: T[]; pagination: { total: number; page: number; l
 
 const emptyForm = {
   text: '', textNepali: '', type: 'mcq', correctAnswer: '', correctAnswerNepali: '',
-  explanation: '', explanationNepali: '', categoryId: '', subcategoryId: '', subtopicId: '', sourceName: '', sourceUrl: '', verificationStatus: 'unverified', compatibleRoundFormats: [] as string[],
+  explanation: '', explanationNepali: '', categoryId: '', subcategoryId: '', subtopicId: '', sourceName: '', sourceUrl: '', sourcePublishedAt: '', validFrom: '', validUntil: '', verificationStatus: 'unverified', compatibleRoundFormats: [] as string[],
   difficulty: 'medium' as 'easy' | 'medium' | 'hard',
   language: 'bilingual' as 'english' | 'nepali' | 'bilingual',
   options: [
@@ -110,6 +110,9 @@ export function GkBankPage() {
       subtopicId,
       sourceName: question.sourceName || '',
       sourceUrl: question.sourceUrl || '',
+      sourcePublishedAt: question.sourcePublishedAt?.slice(0, 10) || '',
+      validFrom: question.validFrom?.slice(0, 10) || '',
+      validUntil: question.validUntil?.slice(0, 10) || '',
       verificationStatus: question.verificationStatus || 'unverified',
       compatibleRoundFormats: question.compatibleRoundFormats || [],
       difficulty: question.difficulty,
@@ -216,10 +219,10 @@ export function GkBankPage() {
               {questions.map((question) => (
                 <Table.Tr key={question._id}>
                   <Table.Td><Text fw={600} lineClamp={2}>{question.text}</Text>{question.textNepali && <Text size="xs" c="dimmed" lineClamp={1}>{question.textNepali}</Text>}</Table.Td>
-                  <Table.Td><Text size="sm">{categoryName(question.categoryId)}{question.subcategoryId ? ` / ${categoryName(question.subcategoryId)}` : ''}</Text></Table.Td>
+                  <Table.Td><Text size="sm">{categoryName(question.categoryId)}{question.subcategoryId ? ` / ${categoryName(question.subcategoryId)}` : ''}{question.subtopicId ? ` / ${categoryName(question.subtopicId)}` : ''}</Text></Table.Td>
                   <Table.Td><Badge variant="light" color={question.difficulty === 'hard' ? 'red' : question.difficulty === 'easy' ? 'teal' : 'blue'}>{question.difficulty}</Badge></Table.Td>
                   <Table.Td>{question.language}</Table.Td>
-                  <Table.Td><Badge color={question.status === 'approved' ? 'green' : question.status === 'rejected' ? 'red' : 'yellow'}>{question.status}</Badge></Table.Td>
+                  <Table.Td><Stack gap={4}><Badge color={question.status === 'approved' ? 'green' : question.status === 'rejected' ? 'red' : 'yellow'}>{question.status}</Badge><Badge variant="outline" color={question.verificationStatus === 'verified' ? 'teal' : 'gray'}>{question.verificationStatus || 'unverified'}</Badge></Stack></Table.Td>
                   <Table.Td><Group gap={6} wrap="nowrap">{canManage && <>{['pending', 'draft'].includes(question.status) && <Button size="xs" color="green" variant="light" onClick={() => void review(question, 'approved')}>Approve</Button>}{question.status !== 'rejected' && <Button size="xs" color="orange" variant="subtle" onClick={() => void review(question, 'rejected')}>Reject</Button>}<Button size="xs" variant="subtle" leftSection={<IconEdit size={14} />} onClick={() => openEdit(question)}>Edit</Button><Button size="xs" color="red" variant="subtle" leftSection={<IconTrash size={14} />} onClick={() => void remove(question)}>Delete</Button></>}</Group></Table.Td>
                 </Table.Tr>
               ))}
@@ -266,6 +269,9 @@ export function GkBankPage() {
           <SimpleGrid cols={{ base: 1, sm: 2 }}>
             <TextInput label="Source / reference name" value={form.sourceName} onChange={(event) => setForm((old) => ({ ...old, sourceName: event.currentTarget.value }))} placeholder="e.g. Nepal Tourism Board" />
             <TextInput label="Source URL" value={form.sourceUrl} onChange={(event) => setForm((old) => ({ ...old, sourceUrl: event.currentTarget.value }))} placeholder="https://..." />
+            <TextInput type="date" label="Source publication date" value={form.sourcePublishedAt} onChange={(event) => setForm((old) => ({ ...old, sourcePublishedAt: event.currentTarget.value }))} />
+            <TextInput type="date" label="Valid from" value={form.validFrom} onChange={(event) => setForm((old) => ({ ...old, validFrom: event.currentTarget.value }))} />
+            <TextInput type="date" label="Valid until (current affairs expiry)" value={form.validUntil} onChange={(event) => setForm((old) => ({ ...old, validUntil: event.currentTarget.value }))} />
             <Select label="Verification" value={form.verificationStatus} onChange={(value) => setForm((old) => ({ ...old, verificationStatus: value || 'unverified' }))} data={[{ value: 'unverified', label: 'Unverified' }, { value: 'verified', label: 'Verified' }, { value: 'needs_review', label: 'Needs review' }]} />
             <Select label="Compatible round formats" placeholder="Choose formats" clearable searchable value={null} onChange={(value) => { if (value) setForm((old) => ({ ...old, compatibleRoundFormats: old.compatibleRoundFormats.includes(value) ? old.compatibleRoundFormats : [...old.compatibleRoundFormats, value] })); }} data={['standard_qa', 'mcq', 'rapid_fire', 'buzzer', 'written_test', 'picture_identification', 'audio_identification', 'riddle_logic'].map((value) => ({ value, label: value.replaceAll('_', ' ') }))} />
             {form.compatibleRoundFormats.length > 0 && <Text size="xs" c="dimmed">Compatible: {form.compatibleRoundFormats.join(', ')}</Text>}
