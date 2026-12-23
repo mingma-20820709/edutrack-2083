@@ -2542,11 +2542,6 @@ export class QuizzesService {
         }];
       }
       if (autoPick.difficulty && autoPick.difficulty !== 'mixed') filter.difficulty = autoPick.difficulty;
-    if (roundFormat) filter.$or = [
-      { compatibleRoundFormats: { $exists: false } },
-      { compatibleRoundFormats: { $size: 0 } },
-      { compatibleRoundFormats: roundFormat },
-    ];
       if (autoPick.types?.length) filter.type = { $in: autoPick.types };
       if (autoPick.categories?.length) filter.category = { $in: autoPick.categories };
       else if (autoPick.category) filter.category = autoPick.category;
