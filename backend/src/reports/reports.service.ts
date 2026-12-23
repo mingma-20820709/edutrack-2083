@@ -657,7 +657,7 @@ export class ReportsService {
       return {
         assignmentId: assignment._id,
         supportWeaknessId: assignment.supportWeaknessId && typeof assignment.supportWeaknessId === 'object' && 'tag' in assignment.supportWeaknessId
-          ? { tag: (assignment.supportWeaknessId as unknown as { tag?: string }).tag, displayTag: (assignment.supportWeaknessId as unknown as { displayTag?: string }).displayTag, topicId: (assignment.supportWeaknessId as unknown as { topicId?: unknown }).topicId }
+          ? { id: String((assignment.supportWeaknessId as unknown as { _id: unknown })._id), tag: (assignment.supportWeaknessId as unknown as { tag?: string }).tag, displayTag: (assignment.supportWeaknessId as unknown as { displayTag?: string }).displayTag, topicId: (assignment.supportWeaknessId as unknown as { topicId?: unknown }).topicId }
           : assignment.supportWeaknessId,
         topic: assignment.topicId,
         supportInterventionId: assignment.supportInterventionId,
