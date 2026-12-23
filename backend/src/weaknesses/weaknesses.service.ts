@@ -283,6 +283,9 @@ export class WeaknessesService {
     };
     plan.interventions ??= [];
     plan.interventions.push(intervention);
+    weakness.followUpAt = reviewAt;
+    weakness.followUpNote = 'Review intervention: ' + intervention.focus;
+    weakness.followUpCompletedAt = undefined;
     plan.status = plan.status === 'identified' ? 'active' : plan.status;
     plan.startedAt ??= new Date();
     weakness.supportPlan = plan;
