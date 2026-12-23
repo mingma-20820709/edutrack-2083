@@ -1,5 +1,5 @@
 import { Type } from 'class-transformer';
-import { IsEnum, IsInt, IsMongoId, IsOptional, Max, Min } from 'class-validator';
+import { IsDateString, IsEnum, IsInt, IsMongoId, IsOptional, Max, Min } from 'class-validator';
 import { AssignmentKind, AssignmentStatus } from '../schemas/assignment.schema.js';
 import { TimetableDay } from '../../academic-management/schemas/timetable.schema.js';
 
@@ -36,6 +36,14 @@ export class QueryAssignmentsDto {
   @IsOptional()
   @IsEnum(TimetableDay)
   dayOfWeek?: TimetableDay;
+
+  @IsOptional()
+  @IsDateString()
+  dueFrom?: string;
+
+  @IsOptional()
+  @IsDateString()
+  dueTo?: string;
 
   @IsOptional()
   @IsEnum(AssignmentKind)
