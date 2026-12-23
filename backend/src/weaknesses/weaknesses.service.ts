@@ -212,7 +212,25 @@ export class WeaknessesService {
     if (plan.status === 'identified') plan.status = 'active';
     weakness.supportPlan = plan;
     weakness.markModified('supportPlan');
-    return weakness.save();
+    const saved = await weakness.save();
+    if (input.evidenceType === 'reassessment') {
+      const intervention = input.interventionId
+        ? plan.interventions?.find((item) => item.id === input.interventionId)
+        : undefined;
+      await this.notificationsService.notifyStudents([weakness.studentId], {
+        category: NotificationCategory.LEARNING_SUPPORT,
+        title: 'Learning-support reassessment recorded',
+        message: intervention
+          ? `A teacher recorded a formal reassessment for the intervention: ${intervention.focus}. Open the portal to review the result and progress history.`
+          : 'A teacher recorded a formal reassessment for a learning-support plan. Open the portal to review the result and progress history.',
+        entityType: 'student_weakness',
+        entityId: weakness._id,
+        actionUrl: '/portal',
+        actorUserId: new Types.ObjectId(actor.userId),
+        parentPermission: 'canViewResults',
+      });
+    }
+    return saved;
   }
 
   async confirmLearningSignal(input: { studentId: string; classId: string; subjectId: string; category: string; focus: string }, actor: WeaknessActor) {
@@ -326,10 +344,16 @@ export class WeaknessesService {
     if (!plan || plan.status === 'closed') throw new BadRequestException('An active support plan is required to update an intervention');
     const intervention = (plan.interventions ?? []).find((item) => item.id === interventionId);
     if (!intervention) throw new NotFoundException('Intervention record not found');
+    const previousReviewAt = intervention.reviewAt ? new Date(intervention.reviewAt).getTime() : null;
+    let reviewDateChanged = false;
     if (input.reviewAt) {
       const reviewAt = new Date(input.reviewAt);
       if (Number.isNaN(reviewAt.getTime())) throw new BadRequestException('Invalid intervention review date');
+      reviewDateChanged = previousReviewAt !== reviewAt.getTime();
       intervention.reviewAt = reviewAt;
+      weakness.followUpAt = reviewAt;
+      weakness.followUpNote = 'Review intervention: ' + intervention.focus;
+      weakness.followUpCompletedAt = undefined;
     }
     if (['completed', 'changed'].includes(input.status) && !input.outcomeNote?.trim()) {
       throw new BadRequestException('Record a brief outcome or reason before completing or changing an intervention');
@@ -342,16 +366,26 @@ export class WeaknessesService {
     weakness.supportPlan = plan;
     weakness.markModified('supportPlan');
     const saved = await weakness.save();
-    await this.notificationsService.notifyStudents([weakness.studentId], {
-      category: NotificationCategory.LEARNING_SUPPORT,
-      title: input.status === 'completed' ? 'Learning-support activity reviewed' : 'Learning-support activity updated',
-      message: input.status === 'completed' ? 'A teacher recorded the outcome of a learning-support activity.' : 'A teacher updated a learning-support activity. Open the portal for the latest next steps.',
-      entityType: 'student_weakness',
-      entityId: weakness._id,
-      actionUrl: '/portal',
-      actorUserId: new Types.ObjectId(actor.userId),
-      parentPermission: 'canViewResults',
-    });
+    if (input.status === 'completed' || input.status === 'changed' || reviewDateChanged) {
+      await this.notificationsService.notifyStudents([weakness.studentId], {
+        category: NotificationCategory.LEARNING_SUPPORT,
+        title: input.status === 'completed'
+          ? 'Learning-support activity completed'
+          : input.status === 'changed'
+            ? 'Learning-support activity changed'
+            : 'Learning-support review date changed',
+        message: input.status === 'completed'
+          ? 'A teacher completed a learning-support activity and recorded its outcome.'
+          : input.status === 'changed'
+            ? 'A teacher changed a learning-support activity and recorded the reason.'
+            : 'A teacher changed the review date for a learning-support activity. Open the portal to see the updated schedule.',
+        entityType: 'student_weakness',
+        entityId: weakness._id,
+        actionUrl: '/portal',
+        actorUserId: new Types.ObjectId(actor.userId),
+        parentPermission: 'canViewResults',
+      });
+    }
     return saved;
   }
 
@@ -391,8 +425,16 @@ export class WeaknessesService {
     const saved = await weakness.save();
     await this.notificationsService.notifyStudents([weakness.studentId], {
       category: NotificationCategory.LEARNING_SUPPORT,
-      title: input.action === 'close' ? 'Learning-support plan completed' : 'Learning-support plan updated',
-      message: input.action === 'close' ? 'A teacher recorded the outcome of a learning-support plan.' : 'A teacher updated the learning-support plan. Open the portal for details.',
+      title: input.action === 'close'
+        ? 'Learning-support plan completed'
+        : input.action === 'change'
+          ? 'Learning-support plan revised'
+          : 'Learning-support plan continued',
+      message: input.action === 'close'
+        ? 'A teacher completed the learning-support plan and recorded its outcome.'
+        : input.action === 'change'
+          ? 'A teacher revised the learning-support plan. Open the portal to review the updated direction.'
+          : 'A teacher confirmed that the learning-support plan will continue.',
       entityType: 'student_weakness',
       entityId: weakness._id,
       actionUrl: '/portal',
