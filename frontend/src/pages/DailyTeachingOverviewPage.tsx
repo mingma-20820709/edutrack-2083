@@ -222,8 +222,11 @@ export function DailyTeachingOverviewPage() {
                               const subjectId = typeof entry.subjectId === 'string' ? entry.subjectId : entry.subjectId._id || '';
                               const sessionType = typeof entry.periodId === 'string' ? 'regular' : entry.periodId.sessionType || 'regular';
                               const canCreate = isAcademicStaff || (user?.role === 'teacher' && isAssignedTeacher);
-                              return canCreate && periodId && subjectId && date === new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kathmandu' }).format(new Date())
-                                ? <Button size="xs" variant="light" onClick={() => navigate(`/assignments?classId=${item.class._id}&subjectId=${subjectId}&periodId=${periodId}&sessionType=${sessionType}&date=${date}&kind=classwork`)}>Give work for this period</Button>
+                              return canCreate && periodId && subjectId
+                                ? <Group gap={6}>
+                                    <Button size="xs" variant="light" onClick={() => navigate(`/assignments?classId=${item.class._id}&subjectId=${subjectId}&periodId=${periodId}&sessionType=${sessionType}&date=${date}&kind=classwork`)}>Give classwork</Button>
+                                    <Button size="xs" variant="light" color="violet" onClick={() => navigate(`/assignments?classId=${item.class._id}&subjectId=${subjectId}&periodId=${periodId}&sessionType=${sessionType}&date=${date}&kind=homework`)}>Give homework</Button>
+                                  </Group>
                                 : null;
                             })()}
                           </Stack>
