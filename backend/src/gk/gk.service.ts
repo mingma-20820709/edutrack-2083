@@ -19,7 +19,8 @@ export class GkService {
   }
 
   async create(dto: CreateGkQuestionDto, userId: string) {
-    await this.assertCategory(dto.categoryId, dto.subcategoryId);
+    await this.assertCategory(dto.categoryId, dto.subcategoryId, dto.subtopicId);
+    this.assertValidityWindow(dto.validFrom, dto.validUntil);
     const options = dto.options ?? [];
     if (['mcq', 'multiple_choice', 'true_false'].includes(dto.type) &&
         (!options.length || !options.some((option) => option.isCorrect))) {
@@ -30,6 +31,7 @@ export class GkService {
       scope: 'global',
       categoryId: new Types.ObjectId(dto.categoryId),
       subcategoryId: dto.subcategoryId ? new Types.ObjectId(dto.subcategoryId) : undefined,
+      subtopicId: dto.subtopicId ? new Types.ObjectId(dto.subtopicId) : undefined,
       createdBy: new Types.ObjectId(userId),
       status: dto.status ?? 'approved',
     }).save();
@@ -43,6 +45,9 @@ export class GkService {
     else if (query.status) filter.status = query.status;
     if (query.categoryId) filter.categoryId = new Types.ObjectId(query.categoryId);
     if (query.subcategoryId) filter.subcategoryId = new Types.ObjectId(query.subcategoryId);
+    if (query.subtopicId) filter.subtopicId = new Types.ObjectId(query.subtopicId);
+    if (query.verificationStatus) filter.verificationStatus = query.verificationStatus;
+    filter.$and = [{ $or: [{ validFrom: { $exists: false } }, { validFrom: null }, { validFrom: { $lte: new Date() } }] }, { $or: [{ validUntil: { $exists: false } }, { validUntil: null }, { validUntil: { $gte: new Date() } }] }];
     if (query.difficulty) filter.difficulty = query.difficulty;
     if (query.language) filter.language = query.language;
     if (query.type) filter.type = query.type;
@@ -56,7 +61,8 @@ export class GkService {
     const [data, total] = await Promise.all([
       this.questionModel.find(filter).sort({ createdAt: -1, _id: -1 }).skip(skip).limit(limit)
         .populate('categoryId', 'name nameNepali slug')
-        .populate('subcategoryId', 'name nameNepali slug')
+        .populate('subcategoryId', 'name nameNepali slug parentId')
+        .populate('subtopicId', 'name nameNepali slug parentId')
         .populate('createdBy', 'displayName username').lean(),
       this.questionModel.countDocuments(filter),
     ]);
@@ -69,10 +75,15 @@ export class GkService {
     const subcategoryId = dto.subcategoryId !== undefined
       ? dto.subcategoryId
       : (question.subcategoryId ? String(question.subcategoryId) : undefined);
-    await this.assertCategory(categoryId, subcategoryId);
+    const subtopicId = dto.subtopicId !== undefined
+      ? dto.subtopicId
+      : (question.subtopicId ? String(question.subtopicId) : undefined);
+    await this.assertCategory(categoryId, subcategoryId, subtopicId);
+    this.assertValidityWindow(dto.validFrom ?? question.validFrom, dto.validUntil ?? question.validUntil);
     Object.assign(question, dto);
     question.categoryId = new Types.ObjectId(categoryId);
     question.subcategoryId = subcategoryId ? new Types.ObjectId(subcategoryId) : undefined;
+    question.subtopicId = subtopicId ? new Types.ObjectId(subtopicId) : undefined;
     if (['mcq', 'multiple_choice', 'true_false'].includes(question.type) &&
         (!question.options?.length || !question.options.some((option) => option.isCorrect))) {
       throw new BadRequestException('Choice questions need options and at least one correct option');
@@ -100,18 +111,34 @@ export class GkService {
     return question;
   }
 
-  private async assertCategory(categoryId: string, subcategoryId?: string) {
+  private async assertCategory(categoryId: string, topicId?: string, subtopicId?: string) {
     if (!isValidObjectId(categoryId)) throw new BadRequestException('Invalid GK category');
-    const parent = await this.categoryModel.findOne({
+    const category = await this.categoryModel.findOne({
       _id: new Types.ObjectId(categoryId), scope: 'global', isActive: true,
     });
-    if (!parent || parent.parentId) throw new BadRequestException('Select an active top-level global GK category');
-    if (subcategoryId) {
-      if (!isValidObjectId(subcategoryId)) throw new BadRequestException('Invalid GK subcategory');
-      const child = await this.categoryModel.findOne({
-        _id: new Types.ObjectId(subcategoryId), scope: 'global', parentId: parent._id, isActive: true,
+    if (!category || category.parentId) throw new BadRequestException('Select an active top-level global GK category');
+
+    let topic: GkCategory | null = null;
+    if (topicId) {
+      if (!isValidObjectId(topicId)) throw new BadRequestException('Invalid GK topic');
+      topic = await this.categoryModel.findOne({
+        _id: new Types.ObjectId(topicId), scope: 'global', parentId: category._id, isActive: true,
       });
-      if (!child) throw new BadRequestException('Subcategory does not belong to the selected global GK category');
+      if (!topic) throw new BadRequestException('Topic does not belong to the selected global GK category');
+    }
+    if (subtopicId) {
+      if (!topic) throw new BadRequestException('Choose a topic before choosing a subtopic');
+      if (!isValidObjectId(subtopicId)) throw new BadRequestException('Invalid GK subtopic');
+      const subtopic = await this.categoryModel.findOne({
+        _id: new Types.ObjectId(subtopicId), scope: 'global', parentId: topic._id, isActive: true,
+      });
+      if (!subtopic) throw new BadRequestException('Subtopic does not belong to the selected global GK topic');
+    }
+  }
+
+  private assertValidityWindow(validFrom?: Date, validUntil?: Date) {
+    if (validFrom && validUntil && new Date(validUntil).getTime() < new Date(validFrom).getTime()) {
+      throw new BadRequestException('Question validity end date must be after its start date');
     }
   }
 }
