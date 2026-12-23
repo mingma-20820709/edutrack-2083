@@ -22,6 +22,9 @@ export class GkService {
     await this.assertCategory(dto.categoryId, dto.subcategoryId, dto.subtopicId);
     this.assertValidityWindow(dto.validFrom, dto.validUntil);
     this.assertVerificationSource(dto.verificationStatus, dto.sourceName, dto.sourceUrl);
+    if (dto.status === 'approved' && dto.verificationStatus !== 'verified') {
+      throw new BadRequestException('A GK question must be source-verified before it can be published');
+    }
     const options = dto.options ?? [];
     if (['mcq', 'multiple_choice', 'true_false'].includes(dto.type) &&
         (!options.length || !options.some((option) => option.isCorrect))) {
@@ -91,11 +94,15 @@ export class GkService {
       : (question.subtopicId ? String(question.subtopicId) : undefined);
     await this.assertCategory(categoryId, subcategoryId, subtopicId);
     this.assertValidityWindow(dto.validFrom ?? question.validFrom, dto.validUntil ?? question.validUntil);
+    const nextVerificationStatus = dto.verificationStatus ?? question.verificationStatus;
     this.assertVerificationSource(
-      dto.verificationStatus ?? question.verificationStatus,
+      nextVerificationStatus,
       dto.sourceName ?? question.sourceName,
       dto.sourceUrl ?? question.sourceUrl,
     );
+    if (dto.status === 'approved' && nextVerificationStatus !== 'verified') {
+      throw new BadRequestException('A GK question must be source-verified before it can be published');
+    }
     Object.assign(question, dto);
     if (dto.verificationStatus === 'verified' && !question.verifiedAt) question.verifiedAt = new Date();
     question.categoryId = new Types.ObjectId(categoryId);
