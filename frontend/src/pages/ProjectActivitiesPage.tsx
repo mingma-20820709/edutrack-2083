@@ -11,7 +11,7 @@ interface SubjectOption { _id: string; name: string; code: string }
 interface PeriodOption { _id: string; periodNumber: number; startTime: string; endTime: string; sessionType: string }
 interface ProjectSubmissionRow { _id:string; description:string; resourceUrl?:string; submittedAt:string; status:'submitted'|'reviewed'|'returned'; isLate:boolean; teacherFeedback?:string; score?:number; studentId:{firstName:string;middleName?:string;lastName:string;admissionNumber:string;rollNumber?:number}|string }
 interface ProjectRow {
-  _id: string; title: string; instructions: string; status: 'draft'|'published'|'closed'|'archived';
+  _id: string; activityType?: 'practical'|'project'; title: string; instructions: string; status: 'draft'|'published'|'closed'|'archived';
   classId: { className: string; section: string } | string;
   subjectId: { name: string; code?: string } | string;
   periodId?: { periodNumber: number; startTime: string; endTime: string } | string;
@@ -29,6 +29,7 @@ export function ProjectActivitiesPage() {
   const [subjects,setSubjects]=useState<SubjectOption[]>([]);
   const [periods,setPeriods]=useState<PeriodOption[]>([]);
   const [rows,setRows]=useState<ProjectRow[]>([]);
+  const [activityType,setActivityType]=useState<'practical'|'project'>('project');
   const [classId,setClassId]=useState<string|null>(null);
   const [yearId,setYearId]=useState<string|null>(null);
   const [subjectId,setSubjectId]=useState<string|null>(null);
@@ -54,10 +55,10 @@ export function ProjectActivitiesPage() {
     setLoading(true);
     try {
       if(isLearner){const {data}=await api.get<ProjectRow[]>('/project-activities/mine');setRows(data);}
-      else {const {data}=await api.get<PaginatedResponse<ProjectRow>>('/project-activities',{params:{page:1,limit:100}});setRows(data.data);}
+      else {const {data}=await api.get<PaginatedResponse<ProjectRow>>('/project-activities',{params:{page:1,limit:100,activityType}});setRows(data.data);}
     } catch {notifications.show({title:'Projects unavailable',message:'Could not load project activities.',color:'red'});}
     finally{setLoading(false);}
-  },[isLearner]);
+  },[isLearner,activityType]);
   useEffect(()=>{void load();},[load]);
   useEffect(()=>{
     if(isLearner)return;
@@ -88,7 +89,7 @@ export function ProjectActivitiesPage() {
       notifications.show({title:'Complete project details',message:'Title, instructions, class, subject, period and due date are required.',color:'red'});return;
     }
     const payload={
-      title:title.trim(),instructions:instructions.trim(),classId,academicYearId:yearId,subjectId,periodId,sessionType,
+      activityType,title:title.trim(),instructions:instructions.trim(),classId,academicYearId:yearId,subjectId,periodId,sessionType,
       dayOfWeek:weekday(today()),assignedAt:new Date().toISOString(),dueAt:new Date(dueAt+'T23:59:00+05:45').toISOString(),
       resources:resourceUrl.trim()?[{label:resourceLabel.trim()||'Project resource',url:resourceUrl.trim()}]:[]
     };
@@ -144,13 +145,14 @@ export function ProjectActivitiesPage() {
   const classOptions=classes.map(item=>({value:item._id,label:item.className+' · '+item.section+' · '+item.academicYear}));
   return <div className="page">
     <div className="page-heading">
-      <div><Text c="dimmed" size="sm">Teaching & learning</Text><Title order={2}>{isLearner?'My project activities':'Project activities'}</Title></div>
+      <div><Text c="dimmed" size="sm">Teaching & learning</Text><Title order={2}>{isLearner?'My practical & project activities':'Practical & Project activities'}</Title></div>
       <Button leftSection={<IconRefresh size={16}/>} variant="light" onClick={()=>void load()}>Refresh</Button>
     </div>
     {!isLearner&&<Card withBorder radius="lg" mb="lg">
-      <Group justify="space-between" mb="md"><div><Title order={3}>Create project activity</Title><Text size="sm" c="dimmed">Projects are linked to the class timetable period and shared with enrolled students and their parents when published.</Text></div><IconBook size={24}/></Group>
+      <Group justify="space-between" mb="md"><div><Title order={3}>Create {activityType} activity</Title><Text size="sm" c="dimmed">Practical work and projects are linked to the selected class timetable period and shared with enrolled students and their parents when published.</Text></div><IconBook size={24}/></Group>
       <Stack gap="md">
-        <TextInput label="Project title" placeholder="e.g. Local environment observation project" value={title} onChange={e=>setTitle(e.currentTarget.value)}/>
+        <Select label="Activity type" value={activityType} onChange={(value)=>{if(value==='practical'||value==='project')setActivityType(value);}} data={[{value:'practical',label:'Practical'},{value:'project',label:'Project'}]}/>
+        <TextInput label={activityType==='practical'?'Practical title':'Project title'} placeholder="e.g. Local environment observation project" value={title} onChange={e=>setTitle(e.currentTarget.value)}/>
         <Textarea label="Project instructions" description="Explain the learning goal, expected work and submission requirements." minRows={4} value={instructions} onChange={e=>setInstructions(e.currentTarget.value)}/>
         <SimpleGrid cols={{base:1,md:3}}>
           <Select label="Class & section" searchable data={classOptions} value={classId} onChange={setClassId} placeholder="Choose class"/>
@@ -171,13 +173,13 @@ export function ProjectActivitiesPage() {
       </Stack>
     </Card>}
     <Card withBorder radius="lg">
-      <Group justify="space-between" mb="md"><Title order={3}>{isLearner?'Assigned projects':'Recent projects'}</Title><Badge variant="light">{rows.length} projects</Badge></Group>
+      <Group justify="space-between" mb="md"><div><Title order={3}>{isLearner?'Assigned activities':'Recent '+activityType+' activities'}</Title>{!isLearner&&<Select mt="xs" w={220} label="Show activity type" value={activityType} onChange={(value)=>{if(value==='practical'||value==='project')setActivityType(value);}} data={[{value:'practical',label:'Practical'},{value:'project',label:'Project'}]}/>}</div><Badge variant="light">{rows.length} activities</Badge></Group>
       {rows.length?<Stack gap="sm">{rows.map(row=>{
         const cls=typeof row.classId==='string'?row.classId:row.classId.className+' · '+row.classId.section;
         const subject=typeof row.subjectId==='string'?row.subjectId:row.subjectId.name;
         const period=row.periodId&&typeof row.periodId!=='string'?row.periodId:null;
         return <Card key={row._id} withBorder radius="md" padding="md">
-          <Group justify="space-between" align="flex-start"><div><Text fw={700}>{row.title}</Text><Text size="xs" c="dimmed">{cls} · {subject}{period?' · Period '+period.periodNumber+' ('+period.startTime+'–'+period.endTime+')':''}</Text></div><Badge color={row.status==='published'?'green':row.status==='draft'?'yellow':'gray'}>{row.status}</Badge></Group>
+          <Group justify="space-between" align="flex-start"><div><Text fw={700}>{row.title}</Text><Text size="xs" c="dimmed">{cls} · {subject}{period?' · Period '+period.periodNumber+' ('+period.startTime+'–'+period.endTime+')':''}</Text></div><Badge color={row.status==='published'?'green':row.status==='draft'?'yellow':'gray'}>{row.status}</Badge><Badge variant="light">{row.activityType??'project'}</Badge></Group>
           <Text size="sm" mt="sm" style={{whiteSpace:'pre-wrap'}}>{row.instructions}</Text>
           <Text size="xs" c="dimmed" mt="sm">Due: {new Date(row.dueAt).toLocaleDateString()}</Text>
           {!!row.resources?.length&&<Stack gap={4} mt="xs">{row.resources.map((resource,i)=><Text key={i} component="a" href={resource.url} target="_blank" rel="noreferrer" size="sm">{resource.label}</Text>)}</Stack>}
