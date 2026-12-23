@@ -1,7 +1,7 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
 import { Schema as MongooseSchema, Types } from 'mongoose';
 import type { HydratedDocument } from 'mongoose';
-import { QuestionAssessmentCriterion, QuestionAssessmentMode, QuestionType, QuestionDifficulty } from '../../questions/schemas/question.schema.js';
+import { AssessmentObservationValue, QuestionAssessmentCriterion, QuestionAssessmentMode, QuestionType, QuestionDifficulty } from '../../questions/schemas/question.schema.js';
 import { AcademicSessionType } from '../../academic-management/schemas/period.schema.js';
 import { TimetableDay } from '../../academic-management/schemas/timetable.schema.js';
 
@@ -75,6 +75,32 @@ export const AssignmentQuestionSnapshotSchema =
 
 
 @Schema({ _id: false })
+export class StudentCriterionObservation {
+  @Prop({ type: String, enum: QuestionAssessmentCriterion, required: true })
+  criterion: QuestionAssessmentCriterion;
+
+  @Prop({ type: String, enum: AssessmentObservationValue, required: true })
+  value: AssessmentObservationValue;
+
+  @Prop({ trim: true, maxlength: 1000 })
+  remark?: string;
+}
+export const StudentCriterionObservationSchema = SchemaFactory.createForClass(StudentCriterionObservation);
+
+@Schema({ _id: false })
+export class StudentQuestionObservation {
+  @Prop({ type: Types.ObjectId, required: true })
+  questionId: Types.ObjectId;
+
+  @Prop({ type: [StudentCriterionObservationSchema], default: [] })
+  criterionResults: StudentCriterionObservation[];
+
+  @Prop({ trim: true, maxlength: 1000 })
+  remark?: string;
+}
+export const StudentQuestionObservationSchema = SchemaFactory.createForClass(StudentQuestionObservation);
+
+@Schema({ _id: false })
 export class ClassworkStudentRecord {
   @Prop({ type: Types.ObjectId, ref: 'Student', required: true })
   studentId: Types.ObjectId;
@@ -93,6 +119,9 @@ export class ClassworkStudentRecord {
 
   @Prop({ type: String, enum: ['has_book', 'no_book', 'not_required'], default: 'not_required' })
   bookStatus: string;
+
+  @Prop({ type: [StudentQuestionObservationSchema], default: [] })
+  questionObservations: StudentQuestionObservation[];
 
   @Prop({ trim: true, maxlength: 1000 })
   remarks?: string;
