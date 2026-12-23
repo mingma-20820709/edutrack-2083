@@ -999,7 +999,6 @@ export class ReportsService {
       this.basicSkillModel.find({
         classId,
         observedAt: { $gte: since },
-        level: { $lte: 2 },
         ...(subjectIds ? { subjectId: { $in: subjectIds } } : {}),
       }).select('studentId subjectId skillKey skillName level observedAt evidence nextStep').sort({ observedAt: -1 }).lean(),
       this.assignmentModel.find({
@@ -1023,7 +1022,7 @@ export class ReportsService {
         key: 'recurring:' + item._id.toString(),
         category: 'recurring_concept_error',
         title: 'Repeated learning-area difficulty',
-        evidence: [item.displayTag + ' was recorded ' + item.occurrenceCount + ' times during the review period.'],
+        evidence: [item.displayTag + ' has ' + item.occurrenceCount + ' recorded occurrence(s); the latest observation was within the selected review period.'],
         recommendation: 'Review the student’s understanding with a short diagnostic conversation, reteach the specific concept using worked examples, then check understanding with a fresh question.',
         subjectId: item.subjectId.toString(),
         severity: item.occurrenceCount >= 4 ? 'priority_review' : 'review',
@@ -1035,6 +1034,7 @@ export class ReportsService {
       if (!latestSkills.has(key)) latestSkills.set(key, item);
     }
     for (const item of latestSkills.values()) {
+      if (item.level > 2) continue;
       const row = studentMap.get(item.studentId.toString());
       if (!row) continue;
       row.signals.push({
