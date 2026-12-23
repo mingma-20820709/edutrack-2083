@@ -14,11 +14,12 @@ import {
   TextInput,
   Title,
 } from '@mantine/core';
-import { IconEdit, IconPlus, IconSearch } from '@tabler/icons-react';
+import { IconBook, IconEdit, IconPlus, IconSearch } from '@tabler/icons-react';
 import { notifications } from '@mantine/notifications';
 import api from '../lib/api';
 import type { PaginatedResponse, SchoolClass } from '../types';
 import { useAuth } from '../lib/useAuth';
+import { useNavigate } from 'react-router-dom';
 
 interface ClassForm {
   className: string;
@@ -53,6 +54,7 @@ function classTeacherName(reference: SchoolClass['classTeacherId']) {
 
 export function ClassesPage() {
   const { user } = useAuth();
+  const navigate = useNavigate();
   const canManageClasses = ['admin', 'academic_coordinator', 'academic_head', 'principal'].includes(user?.role || '');
   const [classes, setClasses] = useState<SchoolClass[]>([]);
   const [pagination, setPagination] = useState({ total: 0, page: 1, limit: 10, totalPages: 1 });
@@ -197,11 +199,14 @@ export function ClassesPage() {
           <Text c="dimmed" size="sm">Academic records</Text>
           <Title order={2}>Classes</Title>
         </div>
-        {canManageClasses && (
+        <Group>
+          <Button variant="light" leftSection={<IconBook size={18} />} onClick={() => navigate('/curriculum')}>View curriculum</Button>
+          {canManageClasses && (
           <Button leftSection={<IconPlus size={18} />} onClick={openCreate}>
             Add class
           </Button>
-        )}
+          )}
+        </Group>
       </div>
 
       <div className="table-toolbar">
