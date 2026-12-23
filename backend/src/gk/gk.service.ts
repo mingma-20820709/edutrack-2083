@@ -28,6 +28,7 @@ export class GkService {
     }
     return new this.questionModel({
       ...dto,
+      verifiedAt: dto.verificationStatus === 'verified' ? (dto.verifiedAt ?? new Date()) : dto.verifiedAt,
       scope: 'global',
       categoryId: new Types.ObjectId(dto.categoryId),
       subcategoryId: dto.subcategoryId ? new Types.ObjectId(dto.subcategoryId) : undefined,
@@ -41,7 +42,10 @@ export class GkService {
     const filter: Record<string, unknown> = { scope: 'global' };
     // School users can consume approved global questions only. Draft, pending,
     // rejected and review metadata remain visible only to platform administrators.
-    if (role !== UserRole.PLATFORM_ADMIN) filter.status = 'approved';
+    if (role !== UserRole.PLATFORM_ADMIN) {
+      filter.status = 'approved';
+      filter.verificationStatus = 'verified';
+    }
     else if (query.status) filter.status = query.status;
     if (query.categoryId) filter.categoryId = new Types.ObjectId(query.categoryId);
     if (query.subcategoryId) filter.subcategoryId = new Types.ObjectId(query.subcategoryId);
@@ -81,6 +85,7 @@ export class GkService {
     await this.assertCategory(categoryId, subcategoryId, subtopicId);
     this.assertValidityWindow(dto.validFrom ?? question.validFrom, dto.validUntil ?? question.validUntil);
     Object.assign(question, dto);
+    if (dto.verificationStatus === 'verified' && !question.verifiedAt) question.verifiedAt = new Date();
     question.categoryId = new Types.ObjectId(categoryId);
     question.subcategoryId = subcategoryId ? new Types.ObjectId(subcategoryId) : undefined;
     question.subtopicId = subtopicId ? new Types.ObjectId(subtopicId) : undefined;
@@ -93,6 +98,9 @@ export class GkService {
 
   async review(id: string, dto: ReviewGkQuestionDto, reviewerId: string) {
     const question = await this.getQuestion(id);
+    if (dto.status === 'approved' && question.verificationStatus !== 'verified') {
+      throw new BadRequestException('Verify the source and accuracy before approving this GK question');
+    }
     question.status = dto.status;
     question.reviewedBy = new Types.ObjectId(reviewerId);
     question.reviewedAt = new Date();
