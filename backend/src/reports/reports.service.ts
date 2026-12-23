@@ -1237,6 +1237,35 @@ export class ReportsService {
     const averageChange = changes.length
       ? Number((changes.reduce((sum, value) => sum + value, 0) / changes.length).toFixed(2))
       : null;
+    const reassessedPlans = analytics.plans.filter((plan) => plan.change !== null);
+    const effectiveness = {
+      improving: reassessedPlans.filter((plan) => plan.change! > 0).length,
+      unchanged: reassessedPlans.filter((plan) => plan.change === 0).length,
+      declining: reassessedPlans.filter((plan) => plan.change! < 0).length,
+      awaitingReassessment: analytics.plans.filter((plan) => !plan.baseline || !plan.latestReassessment).length,
+    };
+    const attentionQueue = analytics.plans.flatMap((plan) => {
+      const reasons: string[] = [];
+      if (plan.overdueFollowUp) reasons.push('Follow-up review is overdue');
+      if (plan.goals.overdue > 0) reasons.push(`${plan.goals.overdue} measurable goal(s) are overdue`);
+      if (plan.change !== null && plan.change < 0) reasons.push('Latest reassessment is below baseline');
+      else if (plan.change === 0) reasons.push('Latest reassessment shows no change from baseline');
+      if (!reasons.length) return [];
+      return [{
+        id: plan.id,
+        student: plan.student,
+        class: plan.class,
+        subject: plan.subject,
+        learningArea: plan.learningArea,
+        planStatus: plan.planStatus,
+        reasons,
+        followUpAt: plan.followUpAt,
+        overdueGoals: plan.overdueGoals,
+        baseline: plan.baseline,
+        latestReassessment: plan.latestReassessment,
+        change: plan.change,
+      }];
+    }).sort((a, b) => b.reasons.length - a.reasons.length);
     const reassessmentTrend = analytics.plans
       .filter((plan) => plan.baseline && plan.latestReassessment)
       .map((plan) => ({
@@ -1263,6 +1292,8 @@ export class ReportsService {
       overdueReviews: overdue,
       awaitingDecision,
       reassessmentTrend,
+      effectiveness,
+      attentionQueue,
       classGroups: analytics.classes,
     };
   }
