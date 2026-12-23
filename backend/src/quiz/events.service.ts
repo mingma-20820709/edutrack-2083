@@ -2,6 +2,7 @@ import { BadRequestException, ForbiddenException, Injectable, NotFoundException 
 import { InjectModel } from '@nestjs/mongoose';
 import { isValidObjectId, Model, Types } from 'mongoose';
 import { QuizEvent } from './schemas/quiz-event.schema.js';
+import { SchoolEvent } from '../events/schemas/school-event.schema.js';
 import { ACADEMIC_STAFF_ROLES, UserRole } from '../users/schemas/user.schema.js';
 import { AcademicManagementService } from '../academic-management/academic-management.service.js';
 import { Student } from '../students/schemas/student.schema.js';
@@ -23,6 +24,7 @@ import {
 export class EventsService {
   constructor(
     @InjectModel(QuizEvent.name) private readonly eventModel: Model<QuizEvent>,
+    @InjectModel(SchoolEvent.name) private readonly schoolEventModel: Model<SchoolEvent>,
     @InjectModel(Student.name) private readonly studentModel: Model<Student>,
     @InjectModel(SchoolClass.name) private readonly classModel: Model<SchoolClass>,
     @InjectModel(House.name) private readonly houseModel: Model<House>,
@@ -31,7 +33,7 @@ export class EventsService {
     private readonly academicManagement: AcademicManagementService,
   ) {}
 
-  async create(dto: CreateEventDto, role: UserRole, userId: string) {
+  async create(dto: CreateEventDto, role: UserRole, userId: string, schoolId: string) {
     const participationMode = dto.participationMode ?? (dto.type === 'house' ? 'house' : dto.type === 'group' ? 'group' : 'individual');
     const finalDate = new Date(dto.scheduledAt);
     const selectionDate = dto.selectionScheduledAt ? new Date(dto.selectionScheduledAt) : new Date(finalDate.getTime() - 24 * 60 * 60 * 1000);
@@ -195,8 +197,27 @@ export class EventsService {
       new Set([...(dto.organizerIds ?? []), userId]),
     ).map((id) => new Types.ObjectId(id));
 
-    const event = await this.eventModel.create({
+    if (!isValidObjectId(schoolId)) throw new BadRequestException('A valid school context is required');
+    // The shared event envelope is deliberately persisted before its quiz detail.
+    // If the quiz record or group reservation fails, the envelope is removed below.
+    const schoolEvent = await this.schoolEventModel.create({
+      title: dto.name,
+      description: dto.description,
+      schoolId: new Types.ObjectId(schoolId),
+      activityType: 'quiz',
+      moduleKey: 'quiz',
+      academicYearId: dto.academicYearId ? new Types.ObjectId(dto.academicYearId) : undefined,
+      startsAt: finalDate,
+      status: 'scheduled',
+      createdBy: new Types.ObjectId(userId),
+      organizerIds,
+      tags: ['quiz', participationMode, scope],
+    });
+    let event: QuizEvent;
+    try {
+      event = await this.eventModel.create({
       ...dto,
+      schoolEventId: schoolEvent._id,
       competitionCategories: [...new Set(dto.competitionCategories?.length ? dto.competitionCategories : dto.competitionCategory ? [dto.competitionCategory] : [])],
       houseIds: resolvedHouseIds.map((id) => new Types.ObjectId(id)),
       membersPerHouse,
@@ -229,30 +250,40 @@ export class EventsService {
           : [],
         questionTopics: [],
       }],
-    });
+      });
 
-    // Reserve pre-existing groups for this event so another event cannot
-    // attach the same group between creation and participant assignment.
-    if (requestedGroupIds.length) {
-      const reservation = await this.groupModel.updateMany(
-        {
-          _id: { $in: requestedGroupIds.map((id) => new Types.ObjectId(id)) },
-          isActive: true,
-          $or: [{ eventId: { $exists: false } }, { eventId: null }],
-        },
-        { $set: { eventId: event._id } },
+      // Reserve pre-existing groups for this event so another event cannot
+      // attach the same group between creation and participant assignment.
+      if (requestedGroupIds.length) {
+        const reservation = await this.groupModel.updateMany(
+          {
+            _id: { $in: requestedGroupIds.map((id) => new Types.ObjectId(id)) },
+            isActive: true,
+            $or: [{ eventId: { $exists: false } }, { eventId: null }],
+          },
+          { $set: { eventId: event._id } },
+        );
+        if (reservation.modifiedCount !== requestedGroupIds.length) {
+          throw new BadRequestException('One or more selected groups were attached to another event while this event was being created. Refresh the group list and try again.');
+        }
+      }
+
+      await this.schoolEventModel.updateOne(
+        { _id: schoolEvent._id },
+        { $set: { moduleRecordId: event._id, moduleKey: 'quiz' } },
       );
-      if (reservation.modifiedCount !== requestedGroupIds.length) {
+      return event;
+    } catch (error) {
+      if (event?._id) {
         await this.groupModel.updateMany(
           { _id: { $in: requestedGroupIds.map((id) => new Types.ObjectId(id)) }, eventId: event._id },
           { $unset: { eventId: 1 } },
         );
         await this.eventModel.deleteOne({ _id: event._id });
-        throw new BadRequestException('One or more selected groups were attached to another event while this event was being created. Refresh the group list and try again.');
       }
+      await this.schoolEventModel.deleteOne({ _id: schoolEvent._id });
+      throw error;
     }
-
-    return event;
   }
 
   async findAll() {
