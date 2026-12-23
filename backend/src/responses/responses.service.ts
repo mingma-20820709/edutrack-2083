@@ -42,7 +42,7 @@ export class ResponsesService {
       studentIds: student._id,
       status: { $in: [AssignmentStatus.PUBLISHED, AssignmentStatus.CLOSED] },
     })
-      .select('-studentIds -createdBy -publishedBy -questions.answerKey -questions.explanation -questions.markingRubric studentRecords')
+      .select('-studentIds -createdBy -publishedBy -questions.answerKey -questions.explanation -questions.markingRubric')
       .populate('subjectId', 'code name')
       .populate('topicId', 'title chapterNumber')
       .populate('classId', 'className section')
