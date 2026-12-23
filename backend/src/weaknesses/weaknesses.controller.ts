@@ -1,6 +1,6 @@
 import { Body, Controller, Get, Param, Patch, Post, UseGuards } from '@nestjs/common';
 import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
-import { IsDateString, IsEnum, IsIn, IsNumber, IsOptional, IsString, Max, MaxLength, Min } from 'class-validator';
+import { ArrayMaxSize, ArrayMinSize, IsArray, IsDateString, IsEnum, IsIn, IsNumber, IsOptional, IsString, Max, MaxLength, Min } from 'class-validator';
 import { CurrentUser } from '../auth/decorators/current-user.decorator.js';
 import { Roles } from '../auth/decorators/roles.decorator.js';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard.js';
@@ -61,6 +61,47 @@ class RecordSupportProgressDto extends SupportScoreDto {
 
 }
 
+class CreateInterventionDto {
+  @IsString()
+  @MaxLength(80)
+  signalCategory: string;
+
+  @IsString()
+  @MaxLength(240)
+  focus: string;
+
+  @IsIn(['reteach', 'guided_practice', 'small_group', 'worked_examples', 'visual_materials', 'scaffolded_tasks', 'diagnostic_check', 'other'])
+  strategy: 'reteach' | 'guided_practice' | 'small_group' | 'worked_examples' | 'visual_materials' | 'scaffolded_tasks' | 'diagnostic_check' | 'other';
+
+  @IsArray()
+  @ArrayMinSize(1)
+  @ArrayMaxSize(8)
+  @IsString({ each: true })
+  activities: string[];
+
+  @IsDateString()
+  reviewAt: string;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(1000)
+  teacherNote?: string;
+}
+
+class UpdateInterventionDto {
+  @IsIn(['planned', 'active', 'completed', 'changed'])
+  status: 'planned' | 'active' | 'completed' | 'changed';
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(1000)
+  outcomeNote?: string;
+
+  @IsOptional()
+  @IsDateString()
+  reviewAt?: string;
+}
+
 class SupportPlanDecisionDto {
   @IsIn(['continue', 'change', 'close'])
   action: 'continue' | 'change' | 'close';
@@ -99,6 +140,23 @@ export class WeaknessesController {
   @ApiOperation({ summary: 'Record practice or reassessment evidence for a support plan' })
   recordSupportProgress(@Param('id') id: string, @Body() dto: RecordSupportProgressDto, @CurrentUser() actor: WeaknessActor) {
     return this.weaknessesService.recordSupportProgress(id, dto, actor);
+  }
+
+  @Post(':id/support-plan/interventions')
+  @ApiOperation({ summary: 'Create a teacher-confirmed learning-support intervention' })
+  createIntervention(@Param('id') id: string, @Body() dto: CreateInterventionDto, @CurrentUser() actor: WeaknessActor) {
+    return this.weaknessesService.createIntervention(id, dto, actor);
+  }
+
+  @Patch(':id/support-plan/interventions/:interventionId')
+  @ApiOperation({ summary: 'Update an intervention and record its review outcome' })
+  updateIntervention(
+    @Param('id') id: string,
+    @Param('interventionId') interventionId: string,
+    @Body() dto: UpdateInterventionDto,
+    @CurrentUser() actor: WeaknessActor,
+  ) {
+    return this.weaknessesService.updateIntervention(id, interventionId, dto, actor);
   }
 
   @Patch(':id/support-plan/decision')
