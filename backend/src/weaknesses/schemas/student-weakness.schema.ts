@@ -58,6 +58,7 @@ export class StudentWeakness {
     goals: Array<{ id: string; description: string; targetPercentage: number; dueAt?: Date; createdAt: Date; status: 'active' | 'achieved' | 'revised' }>;
     progress: Array<{ score: number; maxScore: number; percentage: number; assessedAt: Date; note?: string; evidenceType: 'practice' | 'reassessment'; assignmentId?: Types.ObjectId; recordedBy: Types.ObjectId }>;
     decisions: Array<{ action: 'continue' | 'change' | 'close'; note: string; decidedAt: Date; decidedBy: Types.ObjectId }>;
+    interventions?: Array<{ id: string; signalCategory: string; focus: string; strategy: 'reteach' | 'guided_practice' | 'small_group' | 'worked_examples' | 'visual_materials' | 'scaffolded_tasks' | 'diagnostic_check' | 'other'; activities: string[]; startedAt: Date; reviewAt: Date; status: 'planned' | 'active' | 'completed' | 'changed'; teacherNote?: string; outcomeNote?: string; createdBy: Types.ObjectId; updatedAt: Date; completedAt?: Date }>;
     closedAt?: Date;
     closureOutcome?: string;
   };
