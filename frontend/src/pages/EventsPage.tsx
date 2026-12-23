@@ -841,7 +841,20 @@ export function EventsPage() {
           <Button
             leftSection={<IconPlus size={17} />}
             onClick={() => {
-              setForm({ ...blank, scope: user?.role === 'teacher' ? 'period' : 'school', type: user?.role === 'teacher' ? 'classroom' : 'school', timetableSlot: user?.role === 'teacher' ? recommendedTeacherSlot(teacherSlots) : null, subject: user?.role === 'teacher' ? recommendedTeacherSlot(teacherSlots)?.subjectName ?? '' : '', classRange: user?.role === 'teacher' && recommendedTeacherSlot(teacherSlots) ? `${recommendedTeacherSlot(teacherSlots)!.className} ${recommendedTeacherSlot(teacherSlots)!.section}` : blank.classRange, classIds: user?.role === 'teacher' && recommendedTeacherSlot(teacherSlots) ? [recommendedTeacherSlot(teacherSlots)!.classId] : [] });
+              const recommended = user?.role === 'teacher' ? recommendedTeacherSlot(teacherSlots) : null;
+              selectionDateEdited.current = false;
+              finalDateEdited.current = false;
+              setForm({
+                ...blank,
+                scope: user?.role === 'teacher' ? 'period' : 'school',
+                type: user?.role === 'teacher' ? 'classroom' : 'school',
+                timetableSlot: recommended,
+                subject: recommended?.subjectName ?? '',
+                classRange: recommended ? `${recommended.className} ${recommended.section}` : blank.classRange,
+                classIds: recommended ? [recommended.classId] : [],
+                scheduledAt: recommended ? dateForTeacherSlot(recommended) : null,
+                selectionScheduledAt: recommended ? dateForTeacherSlot(recommended, 1) : null,
+              });
               setOpened(true);
             }}
           >
