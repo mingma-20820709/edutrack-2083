@@ -13,7 +13,7 @@ import { Evaluation } from '../evaluations/schemas/evaluation.schema.js';
 import { DailyAttendance, AttendanceStatus } from '../daily-records/schemas/daily-attendance.schema.js';
 import { BasicSkillRecord } from '../basic-skills/schemas/basic-skill-record.schema.js';
 import { HandwritingAssessment } from '../handwriting/schemas/handwriting-assessment.schema.js';
-import { StudentWeakness } from '../weaknesses/schemas/student-weakness.schema.js';
+import { StudentWeakness, WeaknessStatus } from '../weaknesses/schemas/student-weakness.schema.js';
 import { DisciplineObservation } from '../discipline/schemas/discipline-observation.schema.js';
 import { ClassAnalyticsPeriod, ClassAnalyticsQueryDto, ClassProgressReportQueryDto, StudentProgressReportQueryDto } from './dto/student-progress-report.dto.js';
 import { ACADEMIC_STAFF_ROLES, TEACHING_STAFF_ROLES, UserRole } from '../users/schemas/user.schema.js';
@@ -991,11 +991,14 @@ export class ReportsService {
       }).select('_id firstName middleName lastName rollNumber admissionNumber').sort({ rollNumber: 1, lastName: 1, firstName: 1 }).lean(),
       this.weaknessModel.find({
         classId,
-        status: 'active',
+        status: WeaknessStatus.ACTIVE,
         lastObservedAt: { $gte: since },
         occurrenceCount: { $gte: 2 },
         ...(subjectIds ? { subjectId: { $in: subjectIds } } : {}),
-      }).select('studentId subjectId displayTag occurrenceCount firstObservedAt lastObservedAt').lean(),
+      } as never).select('studentId subjectId displayTag occurrenceCount firstObservedAt lastObservedAt').lean() as unknown as Array<{
+        _id: Types.ObjectId; studentId: Types.ObjectId; subjectId: Types.ObjectId;
+        displayTag: string; occurrenceCount: number;
+      }>,
       this.basicSkillModel.find({
         classId,
         observedAt: { $gte: since },
