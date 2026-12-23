@@ -1,10 +1,11 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
-  Alert, Badge, Button, Card, Group, Loader, Select, SimpleGrid, Stack,
-  Table, Text, Title,
+  Alert, Badge, Button, Card, Group, Loader, Modal, Select, SimpleGrid, Stack,
+  Table, Text, TextInput, Textarea, Title,
 } from '@mantine/core';
-import { IconRefresh } from '@tabler/icons-react';
+import { IconRefresh, IconClipboardPlus } from '@tabler/icons-react';
+import { notifications } from '@mantine/notifications';
 import api from '../lib/api';
 import type { PaginatedResponse, SchoolClass } from '../types';
 
@@ -55,6 +56,13 @@ export function LearningSignalsPage() {
   const [loading, setLoading] = useState(false);
   const [classLoading, setClassLoading] = useState(true);
   const [error, setError] = useState('');
+  const [selected, setSelected] = useState<{ student: FlaggedStudent['student']; signal: LearningSignal } | null>(null);
+  const [focus, setFocus] = useState('');
+  const [strategy, setStrategy] = useState<string>('guided_practice');
+  const [activities, setActivities] = useState('');
+  const [reviewAt, setReviewAt] = useState(() => { const date = new Date(); date.setDate(date.getDate() + 7); return date.toISOString().slice(0, 10); });
+  const [teacherNote, setTeacherNote] = useState('');
+  const [savingIntervention, setSavingIntervention] = useState(false);
 
   useEffect(() => {
     api.get<PaginatedResponse<SchoolClass>>('/classes', { params: { page: 1, limit: 100, isActive: true } })
@@ -86,11 +94,81 @@ export function LearningSignalsPage() {
 
   useEffect(() => { void load(); }, [load]);
 
+  const openIntervention = (student: FlaggedStudent['student'], signal: LearningSignal) => {
+    setSelected({ student, signal });
+    setFocus(signal.title);
+    setStrategy(signal.category === 'recurring_concept_error' ? 'reteach' : signal.category === 'classwork_completion_pattern' ? 'scaffolded_tasks' : 'guided_practice');
+    setActivities(signal.recommendation);
+    setTeacherNote('');
+  };
+
+  const saveIntervention = async () => {
+    if (!selected || !report || !selected.signal.subjectId) return;
+    const activityList = activities.split(/\r?\n/).map((item) => item.trim()).filter(Boolean);
+    if (!focus.trim() || activityList.length === 0 || !reviewAt) {
+      notifications.show({ title: 'Complete the intervention details', message: 'Add a focus, at least one activity and a review date.', color: 'yellow' });
+      return;
+    }
+    setSavingIntervention(true);
+    try {
+      const { data: confirmed } = await api.post<{ id: string }>('/weaknesses/confirm-signal', {
+        studentId: selected.student.id,
+        classId: report.class.id,
+        subjectId: selected.signal.subjectId,
+        category: selected.signal.category,
+        focus: focus.trim(),
+      });
+      await api.post('/weaknesses/' + confirmed.id + '/support-plan/interventions', {
+        signalCategory: selected.signal.category,
+        focus: focus.trim(),
+        strategy,
+        activities: activityList.slice(0, 8),
+        reviewAt: new Date(reviewAt + 'T12:00:00').toISOString(),
+        teacherNote: teacherNote.trim() || undefined,
+      });
+      notifications.show({ title: 'Intervention recorded', message: 'The signal is now teacher-confirmed and the learning-support activity has been added to the student plan.', color: 'green' });
+      setSelected(null);
+      await load();
+    } catch (err: unknown) {
+      const response = err as { response?: { data?: { message?: string } } };
+      notifications.show({ title: 'Could not save intervention', message: response.response?.data?.message || 'Please review the details and try again.', color: 'red' });
+    } finally {
+      setSavingIntervention(false);
+    }
+  };
+
   const classOptions = classes.map((item) => ({
     value: item._id,
     label: item.className + ' · ' + item.section + ' · ' + item.academicYear,
   }));
 
+  return <>
+    <Modal opened={!!selected} onClose={() => setSelected(null)} title="Confirm signal and plan learning support" size="lg">
+      {selected && <>
+        <Text size="sm" c="dimmed" mb="sm">{selected.student.name} · {categoryLabel(selected.signal.category)}</Text>
+        <Alert color="blue" mb="md">Creating this activity confirms that you have reviewed the signal and decided that additional teaching support is appropriate. It does not create a diagnosis.</Alert>
+        <Stack gap="sm">
+          <TextInput label="Learning focus" value={focus} onChange={(event) => setFocus(event.currentTarget.value)} maxLength={240} required />
+          <Select label="Teaching strategy" value={strategy} onChange={(value) => setStrategy(value || 'guided_practice')} data={[
+            { value: 'reteach', label: 'Reteach the concept' },
+            { value: 'guided_practice', label: 'Guided practice' },
+            { value: 'small_group', label: 'Small-group support' },
+            { value: 'worked_examples', label: 'Worked examples' },
+            { value: 'visual_materials', label: 'Visual or concrete materials' },
+            { value: 'scaffolded_tasks', label: 'Scaffolded tasks / smaller steps' },
+            { value: 'diagnostic_check', label: 'Short diagnostic check' },
+            { value: 'other', label: 'Other teacher-selected strategy' },
+          ]} />
+          <Textarea label="Planned activities (one per line)" description="You can edit the suggested activity. Add up to eight activities." minRows={3} value={activities} onChange={(event) => setActivities(event.currentTarget.value)} required />
+          <TextInput type="date" label="Review date" value={reviewAt} onChange={(event) => setReviewAt(event.currentTarget.value)} required />
+          <Textarea label="Teacher note (optional)" value={teacherNote} onChange={(event) => setTeacherNote(event.currentTarget.value)} maxLength={1000} />
+          <Group justify="flex-end">
+            <Button variant="default" onClick={() => setSelected(null)}>Cancel</Button>
+            <Button onClick={() => void saveIntervention()} loading={savingIntervention}>Confirm and create intervention</Button>
+          </Group>
+        </Stack>
+      </>}
+    </Modal>
   return <div className="page">
     <Group justify="space-between" align="flex-start" mb="lg">
       <div>
@@ -166,7 +244,12 @@ export function LearningSignalsPage() {
                     </Card>)}
                   </Stack>
                 </Table.Td>
-                <Table.Td><Button size="xs" variant="light" onClick={() => navigate('/learning-profile/' + item.student.id)}>Open profile</Button></Table.Td>
+                <Table.Td>
+                  <Stack gap="xs">
+                    <Button size="xs" variant="light" onClick={() => navigate('/learning-profile/' + item.student.id)}>Open profile</Button>
+                    <Button size="xs" leftSection={<IconClipboardPlus size={14}/>} onClick={() => openIntervention(item.student, signal)} disabled={!signal.subjectId}>Plan support</Button>
+                  </Stack>
+                </Table.Td>
               </Table.Tr>)}
             </Table.Tbody>
           </Table>
@@ -177,5 +260,6 @@ export function LearningSignalsPage() {
       </Alert>
       <Text size="xs" c="dimmed" mt="xs">Generated {new Date(report.generatedAt).toLocaleString()} · {report.periodDays}-day review period.</Text>
     </>}
-  </div>;
+  </div>
+  </>;
 }
