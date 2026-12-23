@@ -176,7 +176,7 @@ export function AssignmentsPage() {
       ...(targetStudentId ? { studentIds: [targetStudentId] } : {}),
       ...(supportWeaknessId ? { supportWeaknessId } : {}),
       ...(supportInterventionId ? { supportInterventionId } : {}),
-      dayOfWeek: new Date((kind === 'classwork' ? sessionDate : new Date().toISOString().slice(0, 10)) + 'T00:00:00.000Z').toLocaleDateString('en-US', { weekday: 'long', timeZone: 'UTC' }).toLowerCase(),
+      dayOfWeek: new Date(sessionDate + 'T00:00:00.000Z').toLocaleDateString('en-US', { weekday: 'long', timeZone: 'UTC' }).toLowerCase(),
       assignedAt: new Date(sessionDate + 'T00:00:00.000Z').toISOString(), allowLateSubmission, maxAttempts,
     };
     if (kind === 'classwork') payload.sessionDate = new Date(sessionDate + 'T00:00:00.000Z').toISOString();
