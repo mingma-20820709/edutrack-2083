@@ -8,7 +8,7 @@ import { Roles } from '../auth/decorators/roles.decorator.js';
 import { UserRole } from '../users/schemas/user.schema.js';
 
 const academicRoles = [UserRole.ADMIN, UserRole.ACADEMIC_COORDINATOR, UserRole.ACADEMIC_HEAD, UserRole.PRINCIPAL, UserRole.EXAM_COORDINATOR, UserRole.TEACHER];
-const quizRoles = [...academicRoles, UserRole.ECA_COORDINATOR, UserRole.QUIZ_CLUB_COACH, UserRole.QUIZ_COORDINATOR, UserRole.QUIZ_ORGANIZER];
+const quizRoles = [...academicRoles, UserRole.ECA_COORDINATOR, UserRole.QUIZ_CLUB_COACH, UserRole.QUIZ_COORDINATOR, UserRole.QUIZ_ORGANIZER, UserRole.HOUSE_COORDINATOR, UserRole.DANCE_COACH, UserRole.SPORTS_COACH];
 
 @ApiTags('Quiz reference data')
 @ApiBearerAuth()
