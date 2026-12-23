@@ -306,6 +306,28 @@ function recommendedTeacherSlot(slots: TeacherSlot[]): TeacherSlot | null {
     || null;
 }
 
+function dateForTeacherSlot(slot: TeacherSlot, daysBefore = 0): Date {
+  const dayNames = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'];
+  const now = new Date();
+  const targetDay = dayNames.indexOf(slot.dayOfWeek.toLowerCase());
+  const todayDay = dayNames.indexOf(new Intl.DateTimeFormat('en-US', {
+    timeZone: 'Asia/Kathmandu', weekday: 'long',
+  }).format(now).toLowerCase());
+  let dayOffset = (targetDay - todayDay + 7) % 7;
+  const [endHour, endMinute] = slot.endTime.split(':').map(Number);
+  const currentParts = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Asia/Kathmandu', hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
+  }).formatToParts(now);
+  const currentMinutes = Number(currentParts.find((part) => part.type === 'hour')?.value || 0) * 60
+    + Number(currentParts.find((part) => part.type === 'minute')?.value || 0);
+  if (dayOffset === 0 && currentMinutes >= endHour * 60 + endMinute) dayOffset = 7;
+  const result = new Date(now);
+  result.setDate(result.getDate() + dayOffset - daysBefore);
+  const [startHour, startMinute] = slot.startTime.split(':').map(Number);
+  result.setHours(startHour || 0, startMinute || 0, 0, 0);
+  return result;
+}
+
 function errorMessage(error: unknown) {
   if (!axios.isAxiosError(error)) return 'Something went wrong.';
   const message = error.response?.data?.message;
@@ -347,6 +369,8 @@ export function EventsPage() {
   const [savingParticipant, setSavingParticipant] = useState(false);
   const [rosterSectionFilter, setRosterSectionFilter] = useState<string | null>(null);
   const pendingSelectionScoreSaves = useRef<Promise<void>[]>([]);
+  const selectionDateEdited = useRef(false);
+  const finalDateEdited = useRef(false);
 
   const canOrganize = !['student', 'parent', 'house_coordinator'].includes(user?.role || '');
 
@@ -440,42 +464,6 @@ export function EventsPage() {
     };
     api
       .get<TimetableResponse>('/academic-management/my-timetable')
-      .then(({ data }) =>
-        setTeacherSlots(
-          data.schedules
-            .filter((schedule) => {
-              if (!data.currentAcademicYearId) return true;
-              const yearRef = schedule.academicYearId;
-              return typeof yearRef !== 'string' && yearRef._id === data.currentAcademicYearId;
-            })
-            .flatMap((schedule) => {
-            const classRef = schedule.classId;
-            const yearRef = schedule.academicYearId;
-            if (typeof classRef === 'string' || typeof yearRef === 'string') return [];
-            return schedule.entries.flatMap((entry) => {
-              const periodRef = entry.periodId;
-              const subjectRef = entry.subjectId;
-              if (typeof periodRef === 'string' || typeof subjectRef === 'string') return [];
-              return [
-                {
-                  classId: classRef._id,
-                  className: classRef.className,
-                  section: classRef.section,
-                  academicYearId: yearRef._id,
-                  sessionType: schedule.sessionType,
-                  subjectId: subjectRef._id,
-                  subjectName: subjectRef.name,
-                  periodId: periodRef._id,
-                  periodNumber: periodRef.periodNumber,
-                  dayOfWeek: entry.dayOfWeek,
-                  startTime: periodRef.startTime,
-                  endTime: periodRef.endTime,
-                },
-              ];
-            });
-          }),
-        ),
-      )
       .then(({ data }) => {
         const slots = data.schedules
           .filter((schedule) => {
@@ -492,42 +480,32 @@ export function EventsPage() {
               const subjectRef = entry.subjectId;
               if (typeof periodRef === 'string' || typeof subjectRef === 'string') return [];
               return [{
-                classId: classRef._id, className: classRef.className, section: classRef.section,
-                academicYearId: yearRef._id, sessionType: schedule.sessionType,
-                subjectId: subjectRef._id, subjectName: subjectRef.name,
-                periodId: periodRef._id, periodNumber: periodRef.periodNumber,
-                dayOfWeek: entry.dayOfWeek, startTime: periodRef.startTime, endTime: periodRef.endTime,
+                classId: classRef._id,
+                className: classRef.className,
+                section: classRef.section,
+                academicYearId: yearRef._id,
+                sessionType: schedule.sessionType,
+                subjectId: subjectRef._id,
+                subjectName: subjectRef.name,
+                periodId: periodRef._id,
+                periodNumber: periodRef.periodNumber,
+                dayOfWeek: entry.dayOfWeek,
+                startTime: periodRef.startTime,
+                endTime: periodRef.endTime,
               }];
             });
           });
-        const dayNames = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'];
-        const now = new Date();
-        const localParts = new Intl.DateTimeFormat('en-GB', {
-          timeZone: 'Asia/Kathmandu', weekday: 'long', hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
-        }).formatToParts(now);
-        const today = (localParts.find((part) => part.type === 'weekday')?.value || '').toLowerCase();
-        const minuteNow = Number(localParts.find((part) => part.type === 'hour')?.value || 0) * 60
-          + Number(localParts.find((part) => part.type === 'minute')?.value || 0);
-        const toMinute = (value: string) => {
-          const [hour, minute] = value.split(':').map(Number);
-          return hour * 60 + minute;
-        };
-        const dayIndex = (day: string) => dayNames.indexOf(day.toLowerCase());
-        const ordered = [...slots].sort((a, b) => {
-          const da = (dayIndex(a.dayOfWeek) - dayIndex(today) + 7) % 7;
-          const db = (dayIndex(b.dayOfWeek) - dayIndex(today) + 7) % 7;
-          return da - db || toMinute(a.startTime) - toMinute(b.startTime) || a.periodNumber - b.periodNumber;
-        });
-        const recommended = ordered.find((slot) => slot.dayOfWeek.toLowerCase() === today
-          && toMinute(slot.startTime) <= minuteNow && minuteNow < toMinute(slot.endTime))
-          || ordered.find((slot) => slot.dayOfWeek.toLowerCase() === today && toMinute(slot.startTime) > minuteNow)
-          || ordered[0]
-          || null;
-        setTeacherSlots(ordered);
+        const recommended = recommendedTeacherSlot(slots);
+        setTeacherSlots(slots);
         if (recommended) {
           setForm((current) => current.scope === 'period' && !current.timetableSlot
-            ? { ...current, timetableSlot: recommended, subject: recommended.subjectName,
-                classRange: `${recommended.className} ${recommended.section}`, classIds: [recommended.classId] }
+            ? {
+                ...current,
+                timetableSlot: recommended,
+                subject: recommended.subjectName,
+                classRange: `${recommended.className} ${recommended.section}`,
+                classIds: [recommended.classId],
+              }
             : current);
         }
       })
@@ -1626,7 +1604,7 @@ export function EventsPage() {
                     description="सबै योग्य विद्यार्थीले यस लिखित परीक्षामा सहभागी हुन्छन्।"
                     required
                     value={form.selectionScheduledAt}
-                    onChange={(value) => setForm({ ...form, selectionScheduledAt: value })}
+                    onChange={(value) => { selectionDateEdited.current = true; setForm({ ...form, selectionScheduledAt: value }); }}
                   />
                 </Card>
                 <Card withBorder radius="md" p="md">
@@ -1642,7 +1620,7 @@ export function EventsPage() {
                       ? (() => { const next = new Date(form.selectionScheduledAt); next.setDate(next.getDate() + 1); return next; })()
                       : undefined}
                     value={form.scheduledAt}
-                    onChange={(value) => setForm({ ...form, scheduledAt: value })}
+                    onChange={(value) => { finalDateEdited.current = true; setForm({ ...form, scheduledAt: value }); }}
                   />
                 </Card>
                 {form.selectionScheduledAt && form.scheduledAt && (
@@ -1721,12 +1699,20 @@ export function EventsPage() {
                   description="Preselected from your current Nepal-time timetable period (or the next available period). You can change any assigned slot."
                   onChange={(value) => {
                     const slot = value === null ? null : teacherSlots[Number(value)] || null;
+                    if (!slot) {
+                      setForm({ ...form, timetableSlot: null });
+                      return;
+                    }
+                    const finalDate = dateForTeacherSlot(slot);
+                    const selectionDate = dateForTeacherSlot(slot, 1);
                     setForm({
                       ...form,
                       timetableSlot: slot,
-                      subject: slot?.subjectName || '',
-                      classRange: slot ? `${slot.className} ${slot.section}` : form.classRange,
-                      classIds: slot ? [slot.classId] : [],
+                      subject: slot.subjectName,
+                      classRange: `${slot.className} ${slot.section}`,
+                      classIds: [slot.classId],
+                      scheduledAt: finalDateEdited.current ? form.scheduledAt : finalDate,
+                      selectionScheduledAt: selectionDateEdited.current ? form.selectionScheduledAt : selectionDate,
                     });
                   }}
                   nothingFoundMessage="No published teaching periods found"
