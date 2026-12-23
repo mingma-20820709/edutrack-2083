@@ -781,11 +781,17 @@ export class DashboardService {
         })) : [],
         learningSupportActivity: canViewResults ? (progress?.interventionHistory ?? []).map((item) => ({
           assignmentId: item.assignmentId,
+          supportInterventionId: item.supportInterventionId,
           title: item.title,
+          kind: item.kind,
           subject: item.subject,
           assignedAt: item.assignedAt,
+          submittedAt: item.submittedAt,
+          isLate: item.isLate,
           status: item.status,
           evaluation: item.evaluation ? {
+            marksAwarded: item.evaluation.marksAwarded,
+            totalMarks: item.evaluation.totalMarks,
             percentage: item.evaluation.percentage,
             evaluatedAt: item.evaluation.evaluatedAt,
             feedback: item.evaluation.feedback,
