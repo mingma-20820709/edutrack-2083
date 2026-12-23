@@ -24,6 +24,7 @@ import { PortalHomePage } from './pages/PortalHomePage';
 import { StudentLearningProfilePage } from './pages/StudentLearningProfilePage';
 import { TeacherFollowUpDashboardPage } from './pages/TeacherFollowUpDashboardPage';
 import { LearningSupportAnalyticsPage } from './pages/LearningSupportAnalyticsPage';
+import { InterventionMonitoringPage } from './pages/InterventionMonitoringPage';
 import { LearningSignalsPage } from './pages/LearningSignalsPage';
 import { ProtectedRoute } from './pages/ProtectedRoute';
 import { QuizDashboardPage } from './pages/QuizDashboardPage';
@@ -119,6 +120,7 @@ function AppRoutes() {
           </Route>
           <Route element={<ProtectedRoute roles={['admin', 'academic_coordinator', 'academic_head', 'principal', 'exam_coordinator', 'manager', 'level_coordinator', 'teacher']} />}>
             <Route path="/learning-support-analytics" element={<LearningSupportAnalyticsPage />} />
+            <Route path="/intervention-monitoring" element={<InterventionMonitoringPage />} />
             <Route path="/learning-signals" element={<LearningSignalsPage />} />
           </Route>
           <Route element={<ProtectedRoute roles={['admin', 'academic_head', 'principal']} />}>
