@@ -137,7 +137,7 @@ interface ParentSupportPlan {
   identifiedAt: string;
   baseline?: { score: number; maxScore: number; percentage: number; assessedAt: string; note?: string };
   goals: Array<{ id: string; description: string; targetPercentage: number; dueAt?: string; status: string }>;
-  progress: Array<{ score: number; maxScore: number; percentage: number; assessedAt: string; note?: string; evidenceType: string; assignmentId?: string }>;
+  progress: Array<{ score: number; maxScore: number; percentage: number; assessedAt: string; note?: string; evidenceType: string; assignmentId?: string; interventionId?: string }>;
   decisions: Array<{ action: string; note: string; decidedAt: string }>;
   interventions?: Array<{ id: string; focus: string; strategy: string; activities: string[]; startedAt: string; reviewAt: string; status: string; teacherNote?: string; outcomeNote?: string; completedAt?: string }>;
   closedAt?: string;
@@ -149,15 +149,20 @@ interface LearningSupportPlanItem {
   learningArea: string;
   subject?: { name?: string; code?: string } | string;
   plan: ParentSupportPlan;
+  activities: LearningSupportActivity[];
 }
 
 interface LearningSupportActivity {
   assignmentId: string;
+  supportInterventionId?: string;
   title: string;
+  kind: string;
   subject?: { name?: string; code?: string } | string;
   assignedAt: string;
+  submittedAt?: string;
+  isLate: boolean;
   status: string;
-  evaluation: { percentage: number; evaluatedAt: string; feedback?: string; nextSteps?: string } | null;
+  evaluation: { marksAwarded: number; totalMarks: number; percentage: number; evaluatedAt: string; feedback?: string; nextSteps?: string } | null;
 }
 
 interface ParentChildDashboard {
@@ -454,7 +459,7 @@ export function PortalHomePage() {
                               <Text size="xs" fw={600} mt={5}>Progress history</Text>
                               <Stack gap={3} mt={3}>
                                 {[...plan.progress].reverse().slice(0,8).map((entry,index)=><Group key={entry.assignmentId || entry.assessedAt+index} justify="space-between">
-                                  <Text size="xs" c="dimmed">{new Date(entry.assessedAt).toLocaleDateString()} · {entry.evidenceType} · {entry.score}/{entry.maxScore}{entry.note?' · '+entry.note:''}</Text>
+                                  <Text size="xs" c="dimmed">{new Date(entry.assessedAt).toLocaleDateString()} · {entry.evidenceType}{entry.interventionId ? ' · ' + (plan.interventions?.find((intervention) => intervention.id === entry.interventionId)?.focus || 'Linked intervention') : ''} · {entry.score}/{entry.maxScore}{entry.note?' · '+entry.note:''}</Text>
                                   <Badge size="sm" variant="light" color={plan.baseline && entry.percentage>=plan.baseline.percentage?'green':'gray'}>{entry.percentage}%</Badge>
                                 </Group>)}
                               </Stack>
@@ -474,6 +479,21 @@ export function PortalHomePage() {
                                   {intervention.activities.map((activity,index)=><Text size="xs" key={index}>• {activity}</Text>)}
                                   {intervention.teacherNote && <Text size="xs" c="dimmed">Teacher note: {intervention.teacherNote}</Text>}
                                   {intervention.outcomeNote && <Text size="xs" c="dimmed">Review outcome: {intervention.outcomeNote}</Text>}
+                                  {plan.activities.filter((activity) => activity.supportInterventionId === intervention.id).length > 0 && <Card withBorder padding="xs" mt="xs">
+                                    <Text size="xs" fw={600} mb={4}>Activities and results</Text>
+                                    <Stack gap="xs">
+                                      {plan.activities.filter((activity) => activity.supportInterventionId === intervention.id).slice().sort((a,b)=>new Date(a.assignedAt).getTime()-new Date(b.assignedAt).getTime()).map((activity) => <Group key={activity.assignmentId} justify="space-between" align="flex-start">
+                                        <div>
+                                          <Text size="xs" fw={600}>{activity.title}</Text>
+                                          <Text size="xs" c="dimmed">Assigned {new Date(activity.assignedAt).toLocaleDateString()}{activity.submittedAt ? ' · Submitted '+new Date(activity.submittedAt).toLocaleDateString() : ''}{activity.isLate ? ' · Late' : ''}</Text>
+                                          {activity.evaluation && <Text size="xs">Evaluated {new Date(activity.evaluation.evaluatedAt).toLocaleDateString()} · {activity.evaluation.marksAwarded}/{activity.evaluation.totalMarks} ({activity.evaluation.percentage}%)</Text>}
+                                          {activity.evaluation?.feedback && <Text size="xs" c="dimmed">Teacher feedback: {activity.evaluation.feedback}</Text>}
+                                          {activity.evaluation?.nextSteps && <Text size="xs" c="dimmed">Next steps: {activity.evaluation.nextSteps}</Text>}
+                                        </div>
+                                        <Badge size="sm" color={activity.status==='evaluated'?'green':activity.status==='awaiting_evaluation'?'blue':activity.status==='missing'?'orange':'gray'}>{activity.status.replaceAll('_',' ')}</Badge>
+                                      </Group>)}
+                                    </Stack>
+                                  </Card>}
                                 </div>)}
                               </Stack>
                             </Card>}
@@ -485,9 +505,9 @@ export function PortalHomePage() {
                   )}
                   {child.learningSupportActivity && child.learningSupportActivity.length > 0 && (
                     <Card withBorder mt="md">
-                      <Text fw={600} size="sm" mb="xs">Targeted learning-support activity and teacher feedback</Text>
+                      <Text fw={600} size="sm" mb="xs">Other targeted learning-support activity and teacher feedback</Text>
                       <Stack gap="sm">
-                        {child.learningSupportActivity.slice().reverse().slice(0, 8).map((item) => (
+                        {child.learningSupportActivity.filter((item) => !item.supportInterventionId).slice().sort((a,b)=>new Date(b.assignedAt).getTime()-new Date(a.assignedAt).getTime()).slice(0, 8).map((item) => (
                           <Group key={item.assignmentId} justify="space-between" align="flex-start">
                             <div>
                               <Text size="sm" fw={600}>{item.title}</Text>
