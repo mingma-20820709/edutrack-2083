@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
   Alert, Badge, Button, Card, Group, Loader, Progress, Select, SimpleGrid,
-  Stack, Table, Text, Title,
+  Table, Text, Title,
 } from '@mantine/core';
 import { IconRefresh } from '@tabler/icons-react';
 import api from '../lib/api';
