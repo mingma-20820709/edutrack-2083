@@ -1,8 +1,22 @@
 import { Type } from 'class-transformer';
+import { AssessmentObservationValue, QuestionAssessmentCriterion } from '../../questions/schemas/question.schema.js';
 import {
-  ArrayMaxSize, ArrayMinSize, IsArray, IsMongoId, IsNumber,
+  ArrayMaxSize, ArrayMinSize, IsArray, IsEnum, IsMongoId, IsNumber,
   IsOptional, IsString, Max, MaxLength, Min, ValidateNested,
 } from 'class-validator';
+
+export class EvaluateCriterionResultDto {
+  @IsEnum(QuestionAssessmentCriterion)
+  criterion: QuestionAssessmentCriterion;
+
+  @IsEnum(AssessmentObservationValue)
+  value: AssessmentObservationValue;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(1000)
+  remark?: string;
+}
 
 export class EvaluateQuestionResultDto {
   @IsMongoId()
@@ -25,6 +39,13 @@ export class EvaluateQuestionResultDto {
   @ArrayMaxSize(30)
   @IsString({ each: true })
   weaknessTags?: string[];
+
+  @IsOptional()
+  @IsArray()
+  @ArrayMaxSize(13)
+  @ValidateNested({ each: true })
+  @Type(() => EvaluateCriterionResultDto)
+  criterionResults?: EvaluateCriterionResultDto[];
 
   @IsOptional()
   @IsArray()
