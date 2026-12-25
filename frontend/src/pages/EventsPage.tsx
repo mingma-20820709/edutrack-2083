@@ -1668,6 +1668,7 @@ export function EventsPage() {
                 )}
               </Stack>
               {form.competitionPath === 'with_selection' && (
+                <>
               <Text fw={700} mt="sm">5. Selection examination settings</Text>
               <Grid>
                 <Grid.Col span={4}>
@@ -1696,6 +1697,7 @@ export function EventsPage() {
                   <Text size="xs" c="dimmed">The written test is separate from final-round questions. Individual finalists are limited by the individual student count; group and house finalists are determined by the team and member limits above.</Text>
                 </Grid.Col>
               </Grid>
+                </>
               )}
               <Text fw={700} mb="xs">6. Organizers</Text>
             </Grid.Col>
