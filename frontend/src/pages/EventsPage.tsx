@@ -1776,7 +1776,7 @@ export function EventsPage() {
                           searchable
                           data={Array.from(new Map(teacherSlots.map((slot) => [slot.periodId, {
                             value: slot.periodId,
-                            label: `Period ${slot.periodNumber} · ${slot.startTime}–${slot.endTime} · ${Math.max(0, (Number(slot.endTime.slice(0, 2)) * 60 + Number(slot.endTime.slice(3, 5))) - (Number(slot.startTime.slice(0, 2)) * 60 + Number(slot.startTime.slice(3, 5)))} min`,
+                            label: `Period ${slot.periodNumber} · ${slot.startTime}–${slot.endTime} · ${Math.max(0, (Number(slot.endTime.slice(0, 2)) * 60 + Number(slot.endTime.slice(3, 5))) - (Number(slot.startTime.slice(0, 2)) * 60 + Number(slot.startTime.slice(3, 5))))} min`,
                           }])).values())}
                           value={form.timetableSlot?.periodId || null}
                           onChange={(value) => value && applyTeacherSlotFilter('periodId', value)}
