@@ -127,6 +127,7 @@ type QuizEvent = {
   difficulty: string;
   questionCount: number;
   scheduledAt: string;
+  competitionPath: 'direct_final' | 'with_selection';
   selectionScheduledAt?: string;
   selectionQuizId?: string;
   selectionQuestionCount?: number;
@@ -148,6 +149,7 @@ type EventForm = Pick<
   QuizEvent,
   'name' | 'description' | 'type' | 'scope' | 'participationMode' | 'subject' | 'classRange' | 'difficulty' | 'questionCount' | 'groupCount' | 'membersPerGroup' | 'membersPerHouse' | 'capacity' | 'rotationType' | 'competitionCategory' | 'competitionCategories'
 > & {
+  competitionPath: 'direct_final' | 'with_selection';
   scheduledAt: Date | string | null;
   selectionScheduledAt: Date | string | null;
   selectionQuestionCount: number;
@@ -251,6 +253,7 @@ const blank: EventForm = {
   difficulty: 'mixed',
   questionCount: 20,
   capacity: 30,
+  competitionPath: 'direct_final',
   scheduledAt: null,
   selectionScheduledAt: null,
   selectionQuestionCount: 30,
@@ -506,9 +509,9 @@ export function EventsPage() {
                 classRange: `${recommended.className} ${recommended.section}`,
                 classIds: [recommended.classId],
                 scheduledAt: finalDateEdited.current ? current.scheduledAt : dateForTeacherSlot(recommended),
-                selectionScheduledAt: selectionDateEdited.current
-                  ? current.selectionScheduledAt
-                  : dateForTeacherSlot(recommended, 1),
+                selectionScheduledAt: current.competitionPath === 'with_selection'
+                  ? (selectionDateEdited.current ? current.selectionScheduledAt : dateForTeacherSlot(recommended, 1))
+                  : null,
               }
             : current);
         }
@@ -522,16 +525,15 @@ export function EventsPage() {
     if (!form.scheduledAt) {
       return notifications.show({ title: 'अन्तिम प्रतिस्पर्धाको मिति छान्नुहोस्', message: 'अन्तिम प्रतिस्पर्धा हुने नेपाली मिति र समय राख्नुहोस्।', color: 'yellow' });
     }
-    if (!form.selectionScheduledAt) {
+    if (form.competitionPath === 'with_selection' && !form.selectionScheduledAt) {
       return notifications.show({ title: 'छनोट परीक्षाको मिति छान्नुहोस्', message: 'लिखित छनोट परीक्षा हुने नेपाली मिति र समय राख्नुहोस्।', color: 'yellow' });
     }
-    const selectionDay = new Date(form.selectionScheduledAt);
+    const selectionDay = form.selectionScheduledAt ? new Date(form.selectionScheduledAt) : null;
     const finalDay = new Date(form.scheduledAt);
-    const sameCalendarDay =
-      selectionDay.getFullYear() === finalDay.getFullYear() &&
-      selectionDay.getMonth() === finalDay.getMonth() &&
-      selectionDay.getDate() === finalDay.getDate();
-    if (selectionDay.getTime() >= finalDay.getTime() || sameCalendarDay) {
+    const sameCalendarDay = selectionDay && selectionDay.getFullYear() === finalDay.getFullYear()
+      && selectionDay.getMonth() === finalDay.getMonth() && selectionDay.getDate() === finalDay.getDate();
+    if (form.competitionPath === 'with_selection' && selectionDay
+      && (selectionDay.getTime() >= finalDay.getTime() || sameCalendarDay)) {
       return notifications.show({
         title: 'मिति मिलेन',
         message: 'छनोट परीक्षा पहिले र अन्तिम प्रतिस्पर्धा त्यसपछिको छुट्टै नेपाली मितिमा राख्नुहोस्।',
@@ -547,7 +549,7 @@ export function EventsPage() {
     })) {
       return notifications.show({ title: 'Group capacity mismatch', message: 'Increase the event member limit or choose groups whose maximum capacity fits this event.', color: 'yellow' });
     }
-    if (form.selectionPassMarks > form.selectionTotalMarks) {
+    if (form.competitionPath === 'with_selection' && form.selectionPassMarks > form.selectionTotalMarks) {
       return notifications.show({ title: 'Invalid pass marks', message: 'Pass marks cannot exceed the selection examination total.', color: 'yellow' });
     }
     if (form.scope === 'subject' && form.subjectIds.length === 0) {
@@ -569,7 +571,9 @@ export function EventsPage() {
         ...form,
         type: eventTypeFor(form.scope, form.participationMode),
         scheduledAt: new Date(form.scheduledAt).toISOString(),
-        selectionScheduledAt: new Date(form.selectionScheduledAt).toISOString(),
+        selectionScheduledAt: form.competitionPath === 'with_selection' && form.selectionScheduledAt
+          ? new Date(form.selectionScheduledAt).toISOString()
+          : undefined,
         groupIds: form.participationMode === 'group' ? form.groupIds : [],
         configureGroupsLater: form.participationMode === 'group' ? form.configureGroupsLater : false,
       });
@@ -853,7 +857,8 @@ export function EventsPage() {
                 classRange: recommended ? `${recommended.className} ${recommended.section}` : blank.classRange,
                 classIds: recommended ? [recommended.classId] : [],
                 scheduledAt: recommended ? dateForTeacherSlot(recommended) : null,
-                selectionScheduledAt: recommended ? dateForTeacherSlot(recommended, 1) : null,
+                competitionPath: 'direct_final',
+                selectionScheduledAt: null,
               });
               setOpened(true);
             }}
@@ -1611,41 +1616,60 @@ export function EventsPage() {
             </Grid.Col>
             <Grid.Col span={12}>
               <Divider my="xs" />
-              <Text fw={700} mb="xs">4. Competition schedule — selection first, final second</Text>
+              <Text fw={700} mb="xs">4. Competition schedule</Text>
+              <SegmentedControl
+                fullWidth
+                value={form.competitionPath}
+                data={[
+                  { value: 'direct_final', label: 'Direct final round' },
+                  { value: 'with_selection', label: 'With selection round' },
+                ]}
+                onChange={(value) => setForm({
+                  ...form,
+                  competitionPath: value as EventForm['competitionPath'],
+                  selectionScheduledAt: value === 'with_selection'
+                    ? (form.selectionScheduledAt || (form.timetableSlot ? dateForTeacherSlot(form.timetableSlot, 1) : null))
+                    : null,
+                })}
+              />
               <Stack gap="sm">
+                {form.competitionPath === 'with_selection' && (
+                  <Card withBorder radius="md" p="md">
+                    <Group justify="space-between" mb="xs">
+                      <Badge color="blue" variant="light">पहिलो दिन</Badge>
+                      <Text size="sm" fw={600}>लिखित छनोट परीक्षा</Text>
+                    </Group>
+                    <NepaliDateTimePicker
+                      label="छनोट परीक्षाको मिति र समय (वि.सं.)"
+                      description="सबै योग्य विद्यार्थीले यस लिखित परीक्षामा सहभागी हुन्छन्।"
+                      required
+                      value={form.selectionScheduledAt}
+                      onChange={(value) => { selectionDateEdited.current = true; setForm({ ...form, selectionScheduledAt: value }); }}
+                    />
+                  </Card>
+                )}
                 <Card withBorder radius="md" p="md">
                   <Group justify="space-between" mb="xs">
-                    <Badge color="blue" variant="light">पहिलो दिन</Badge>
-                    <Text size="sm" fw={600}>लिखित छनोट परीक्षा</Text>
-                  </Group>
-                  <NepaliDateTimePicker
-                    label="छनोट परीक्षाको मिति र समय (वि.सं.)"
-                    description="सबै योग्य विद्यार्थीले यस लिखित परीक्षामा सहभागी हुन्छन्।"
-                    required
-                    value={form.selectionScheduledAt}
-                    onChange={(value) => { selectionDateEdited.current = true; setForm({ ...form, selectionScheduledAt: value }); }}
-                  />
-                </Card>
-                <Card withBorder radius="md" p="md">
-                  <Group justify="space-between" mb="xs">
-                    <Badge color="green" variant="light">दोस्रो दिन · छनोटपछि</Badge>
+                    <Badge color="green" variant="light">
+                      {form.competitionPath === 'with_selection' ? 'दोस्रो दिन · छनोटपछि' : 'प्रत्यक्ष अन्तिम चरण'}
+                    </Badge>
                     <Text size="sm" fw={600}>अन्तिम प्रतिस्पर्धा</Text>
                   </Group>
                   <NepaliDateTimePicker
                     label="अन्तिम प्रतिस्पर्धाको मिति र समय (वि.सं.)"
-                    description="छनोट भएका विद्यार्थी, समूह वा हाउस मात्र प्रतिस्पर्धा गर्छन्।"
+                    description="यस समयमा अन्तिम प्रतिस्पर्धा सञ्चालन हुनेछ।"
                     required
-                    minDate={form.selectionScheduledAt
+                    minDate={form.competitionPath === 'with_selection' && form.selectionScheduledAt
                       ? (() => { const next = new Date(form.selectionScheduledAt); next.setDate(next.getDate() + 1); return next; })()
                       : undefined}
                     value={form.scheduledAt}
                     onChange={(value) => { finalDateEdited.current = true; setForm({ ...form, scheduledAt: value }); }}
                   />
                 </Card>
-                {form.selectionScheduledAt && form.scheduledAt && (
+                {form.competitionPath === 'with_selection' && form.selectionScheduledAt && form.scheduledAt && (
                   <Text size="sm" c={
                     new Date(form.selectionScheduledAt).getTime() < new Date(form.scheduledAt).getTime() &&
-                    (new Date(form.selectionScheduledAt).toDateString() !== new Date(form.scheduledAt).toDateString())
+                    new Date(form.selectionScheduledAt).toDateString() !== new Date(form.scheduledAt).toDateString()
                       ? "teal"
                       : "red"
                   }>
@@ -1656,6 +1680,7 @@ export function EventsPage() {
                   </Text>
                 )}
               </Stack>
+              {form.competitionPath === 'with_selection' && (
               <Text fw={700} mt="sm">5. Selection examination settings</Text>
               <Grid>
                 <Grid.Col span={4}>
@@ -1687,6 +1712,7 @@ export function EventsPage() {
                   <Text size="xs" c="dimmed">The written test is separate from final-round questions. Individual finalists are limited by the individual student count; group and house finalists are determined by the team and member limits above.</Text>
                 </Grid.Col>
               </Grid>
+              )}
               <Text fw={700} mb="xs">6. Organizers</Text>
             </Grid.Col>
             {staffOptions.length > 0 && (
@@ -1731,7 +1757,9 @@ export function EventsPage() {
                       classRange: `${slot.className} ${slot.section}`,
                       classIds: [slot.classId],
                       scheduledAt: finalDateEdited.current ? form.scheduledAt : finalDate,
-                      selectionScheduledAt: selectionDateEdited.current ? form.selectionScheduledAt : selectionDate,
+                      selectionScheduledAt: form.competitionPath === 'with_selection'
+                        ? (selectionDateEdited.current ? form.selectionScheduledAt : selectionDate)
+                        : null,
                     });
                   }}
                   nothingFoundMessage="No published teaching periods found"
@@ -1749,7 +1777,7 @@ export function EventsPage() {
             <Button
               loading={saving}
               onClick={() => void create()}
-              disabled={!form.name.trim() || !form.subject.trim() || !form.classRange.trim() || !form.scheduledAt || !form.selectionScheduledAt}
+              disabled={!form.name.trim() || !form.subject.trim() || !form.classRange.trim() || !form.scheduledAt || (form.competitionPath === 'with_selection' && !form.selectionScheduledAt)}
             >
               {form.scope === 'period' && !form.timetableSlot ? 'Choose a period first' : 'Create event'}
             </Button>
