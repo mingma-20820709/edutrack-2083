@@ -1930,30 +1930,55 @@ export function QuizzesPage() {
                     {loadingSubjectTopics ? <Text size="sm" c="dimmed">Loading units, lessons and topics…</Text>
                     : curriculum.units.length ? curriculum.units.map((unit) => {
                       const unitLessons = curriculum.lessons.filter((lesson) => lesson.unitCode === unit.code);
+                      const unitTopicIds = curriculum.topics
+                        .filter((topic) => unitLessons.some((lesson) => lesson.code === topic.lessonCode))
+                        .map((topic) => topic._id);
+                      const unitSelected = unitTopicIds.length > 0 && unitTopicIds.every((id) => topicsText.includes(id));
                       return (
                         <Paper key={unit.code} withBorder radius="md" p="sm">
-                          <Group justify="space-between" mb="xs">
-                            <div>
-                              <Text fw={700}>Unit {unit.order}. {unit.title}</Text>
-                              {unit.titleNe && <Text size="xs" c="dimmed">{unit.titleNe}</Text>}
-                            </div>
+                          <Group justify="space-between" mb="xs" align="center">
+                            <Checkbox
+                              checked={unitSelected}
+                              disabled={!unitTopicIds.length}
+                              onChange={(event) => {
+                                const checked = event.currentTarget.checked;
+                                setTopicsText((current) => checked
+                                  ? Array.from(new Set([...current, ...unitTopicIds]))
+                                  : current.filter((id) => !unitTopicIds.includes(id)));
+                              }}
+                              label={<Group gap="xs"><Text fw={700}>Unit {unit.order}. {unit.title}</Text>{unit.titleNe && <Text size="xs" c="dimmed">{unit.titleNe}</Text>}</Group>}
+                            />
                             <Badge variant="light">{unitLessons.length} lessons</Badge>
                           </Group>
                           <Stack gap="xs">
                             {unitLessons.map((lesson) => {
                               const lessonTopics = curriculum.topics.filter((topic) => topic.lessonCode === lesson.code);
+                              const lessonTopicIds = lessonTopics.map((topic) => topic._id);
+                              const lessonSelected = lessonTopicIds.length > 0 && lessonTopicIds.every((id) => topicsText.includes(id));
                               return (
                                 <Box key={lesson.code} pl="sm" style={{ borderLeft: '2px solid var(--mantine-color-default-border)' }}>
-                                  <Text fw={600} size="sm">{lesson.title}</Text>
-                                  {lesson.titleNe && <Text size="xs" c="dimmed">{lesson.titleNe}</Text>}
-                                  <Stack gap={4} mt={6}>
+                                  <Checkbox
+                                    checked={lessonSelected}
+                                    disabled={!lessonTopicIds.length}
+                                    onChange={(event) => {
+                                      const checked = event.currentTarget.checked;
+                                      setTopicsText((current) => checked
+                                        ? Array.from(new Set([...current, ...lessonTopicIds]))
+                                        : current.filter((id) => !lessonTopicIds.includes(id)));
+                                    }}
+                                    label={<Stack gap={0}><Text fw={600} size="sm">{lesson.title}</Text>{lesson.titleNe && <Text size="xs" c="dimmed">{lesson.titleNe}</Text>}</Stack>}
+                                  />
+                                  <Stack gap={4} mt={6} pl="md">
                                     {lessonTopics.map((topic) => (
                                       <Checkbox
                                         key={topic._id}
                                         checked={topicsText.includes(topic._id)}
-                                        onChange={(event) => setTopicsText((current) => event.currentTarget.checked
-                                          ? [...current, topic._id]
-                                          : current.filter((id) => id !== topic._id))}
+                                        onChange={(event) => {
+                                          const checked = event.currentTarget.checked;
+                                          setTopicsText((current) => checked
+                                            ? (current.includes(topic._id) ? current : [...current, topic._id])
+                                            : current.filter((id) => id !== topic._id));
+                                        }}
                                         label={<Group gap="xs"><Text size="sm">{topic.title}</Text>{topic.titleNe && <Text size="xs" c="dimmed">{topic.titleNe}</Text>}</Group>}
                                       />
                                     ))}
