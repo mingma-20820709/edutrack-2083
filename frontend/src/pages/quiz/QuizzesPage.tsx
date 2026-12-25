@@ -49,6 +49,8 @@ import type {
   Student,
 } from '../../types';
 
+type TopicOption = { _id: string; title: string; chapterNumber?: string; order: number };
+
 type TeacherSlot = {
   classId: string;
   className: string;
@@ -222,6 +224,8 @@ export function QuizzesPage() {
   const [previewSharedQuestion, setPreviewSharedQuestion] = useState<SharedAcademicQuestion | null>(null);
   const [students, setStudents] = useState<Student[]>([]);
   const [teacherSlots, setTeacherSlots] = useState<TeacherSlot[]>([]);
+  const [subjectTopics, setSubjectTopics] = useState<TopicOption[]>([]);
+  const [loadingSubjectTopics, setLoadingSubjectTopics] = useState(false);
   const [teacherAcademicYearName, setTeacherAcademicYearName] = useState('');
   const [staffUsers, setStaffUsers] = useState<StaffUser[]>([]);
 
@@ -237,7 +241,7 @@ export function QuizzesPage() {
   const [groupCount, setGroupCount] = useState(4);
   const [membersPerGroup, setMembersPerGroup] = useState(8);
   const [category, setCategory] = useState('');
-  const [topicsText, setTopicsText] = useState('');
+  const [topicsText, setTopicsText] = useState<string[]>([]);
   const [difficulty, setDifficulty] = useState<'easy' | 'medium' | 'hard' | 'mixed'>('mixed');
   const [regularQuestionSeconds, setRegularQuestionSeconds] = useState(30);
   const [passQuestionSeconds, setPassQuestionSeconds] = useState(20);
@@ -524,7 +528,7 @@ export function QuizzesPage() {
     setGroupCount(4);
     setMembersPerGroup(8);
     setCategory('');
-    setTopicsText('');
+    setTopicsText([]);
     setDifficulty('mixed');
     setRegularQuestionSeconds(30);
     setPassQuestionSeconds(20);
@@ -569,6 +573,37 @@ export function QuizzesPage() {
     }
   }, [opened, user?.role, programmeType, teacherSlots, selectedSlotIdx]);
 
+  const activeTeacherSlot = selectedSlotIdx !== null ? teacherSlots[Number(selectedSlotIdx)] : undefined;
+
+  useEffect(() => {
+    if (!opened || user?.role !== 'teacher' || programmeType !== 'subject_classroom' || !activeTeacherSlot?.subjectId) {
+      setSubjectTopics([]);
+      setTopicsText([]);
+      return;
+    }
+    let cancelled = false;
+    setLoadingSubjectTopics(true);
+    setSubjectTopics([]);
+    setTopicsText([]);
+    api.get<TopicOption[]>('/topics', {
+      params: { subjectId: activeTeacherSlot.subjectId, classId: activeTeacherSlot.classId },
+    }).then(({ data }) => {
+      if (!cancelled) setSubjectTopics([...data].sort((a, b) => a.order - b.order));
+    }).catch(() => {
+      if (!cancelled) {
+        setSubjectTopics([]);
+        notifications.show({
+          title: 'Could not load subject topics',
+          message: 'The unit, lesson and topic list for this timetable subject could not be loaded.',
+          color: 'yellow',
+        });
+      }
+    }).finally(() => {
+      if (!cancelled) setLoadingSubjectTopics(false);
+    });
+    return () => { cancelled = true; };
+  }, [opened, user?.role, programmeType, activeTeacherSlot?.subjectId, activeTeacherSlot?.classId]);
+
   const createQuiz = async () => {
     if (!title.trim()) return notifications.show({ title: 'Quiz title required', message: 'Enter a title for this quiz.', color: 'red' });
     if (participationMode === 'individual' && participantCount < 1) {
@@ -602,7 +637,7 @@ export function QuizzesPage() {
         membersPerGroup: participationMode === 'individual' ? 0 : membersPerGroup,
         extraQuestionsPerRound,
         category: category.trim() || undefined,
-        topics: topicsText.split(',').map((topic) => topic.trim()).filter(Boolean),
+        topics: topicsText.map((topic) => topic.trim()).filter(Boolean),
         difficulty,
         regularQuestionSeconds,
         passQuestionSeconds,
@@ -1865,7 +1900,44 @@ export function QuizzesPage() {
                 <Grid.Col span={6}><TextInput label="Subject" value={subject} onChange={(e)=>setSubject(e.currentTarget.value)} /></Grid.Col>
                 <Grid.Col span={6}><Select label="Class & section" searchable clearable data={classes.map((c)=>({value:c._id,label:`${c.className} ${c.section}`}))} value={classId} onChange={setClassId} /></Grid.Col>
               </>}
-              <Grid.Col span={12}><TextInput label="Topics (comma separated)" placeholder="Fractions, algebra, geometry" value={topicsText} onChange={(e)=>setTopicsText(e.currentTarget.value)} /></Grid.Col>
+              {user?.role === 'teacher' ? (
+                <Grid.Col span={12}>
+                  <MultiSelect
+                    label="Units / lessons / topics"
+                    placeholder={loadingSubjectTopics ? 'Loading topics for selected subject…' : subjectTopics.length ? 'Select one or more units, lessons or topics' : 'No topics available for this subject'}
+                    data={subjectTopics.map((topic) => ({
+                      value: topic.title,
+                      label: `${topic.chapterNumber ? `Unit ${topic.chapterNumber} · ` : ''}${topic.title}`,
+                    }))}
+                    value={topicsText}
+                    onChange={setTopicsText}
+                    searchable
+                    clearable
+                    hidePickedOptions
+                    disabled={loadingSubjectTopics || !activeTeacherSlot}
+                    nothingFoundMessage="No units, lessons or topics found for this subject"
+                    description="Options are loaded from the selected timetable subject. You can select multiple topics."
+                  />
+                </Grid.Col>
+              ) : (
+                <Grid.Col span={12}>
+                  <MultiSelect
+                    label="Topics"
+                    placeholder="Enter or select multiple topics"
+                    data={[]}
+                    value={topicsText}
+                    onChange={setTopicsText}
+                    searchable
+                    clearable
+                    creatable
+                    getCreateLabel={(query) => `+ Add "${query}"`}
+                    onCreate={(query) => {
+                      const value = query.trim();
+                      return value;
+                    }}
+                  />
+                </Grid.Col>
+              )}
               <Grid.Col span={6}><Select label="Difficulty" value={difficulty} onChange={(v)=>v&&setDifficulty(v as typeof difficulty)} data={['easy','medium','hard','mixed'].map((v)=>({value:v,label:v.toUpperCase()}))} /></Grid.Col>
               <Grid.Col span={6}><Select label="Purpose" value={quizPurpose} onChange={(v)=>{if(v){setQuizPurpose(v as 'subject'|'gk_growth');if(v==='gk_growth')setQuestionSource('independent_gk');}}} data={[{value:'subject',label:'Subject quiz'},{value:'gk_growth',label:'GK Growth'}]} /></Grid.Col>
               <Grid.Col span={6}><NumberInput label="Number of students" min={1} max={10000} value={participantCount} onChange={(v)=>setParticipantCount(Number(v)||1)} /></Grid.Col>
