@@ -121,6 +121,29 @@ const statusColors: Record<string, string> = {
   cancelled: 'red',
 };
 
+function recommendedTeacherSlotIndex(slots: TeacherSlot[]): number | null {
+  if (!slots.length) return null;
+  const now = new Date();
+  const days = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'];
+  const today = days[now.getDay()];
+  const minutes = (value: string) => Number(value.slice(0, 2)) * 60 + Number(value.slice(3, 5));
+  const nowMinutes = now.getHours() * 60 + now.getMinutes();
+  const indexed = slots.map((slot, index) => ({ slot, index }));
+  const todaySlots = indexed.filter(({ slot }) => slot.dayOfWeek.toLowerCase() === today)
+    .sort((a, b) => a.slot.periodNumber - b.slot.periodNumber);
+  const active = todaySlots.find(({ slot }) => minutes(slot.startTime) <= nowMinutes && nowMinutes < minutes(slot.endTime));
+  if (active) return active.index;
+  const nextToday = todaySlots.find(({ slot }) => minutes(slot.startTime) > nowMinutes);
+  if (nextToday) return nextToday.index;
+  for (let offset = 1; offset <= 7; offset += 1) {
+    const day = days[(now.getDay() + offset) % 7];
+    const next = indexed.filter(({ slot }) => slot.dayOfWeek.toLowerCase() === day)
+      .sort((a, b) => a.slot.periodNumber - b.slot.periodNumber)[0];
+    if (next) return next.index;
+  }
+  return indexed[0].index;
+}
+
 function errMsg(err: unknown) {
   if (!axios.isAxiosError(err)) return 'Something went wrong';
   const msg = err.response?.data?.message;
@@ -226,6 +249,7 @@ export function QuizzesPage() {
   const [subject, setSubject] = useState('');
   const [classId, setClassId] = useState<string | null>(null);
   const [selectedSlotIdx, setSelectedSlotIdx] = useState<string | null>(null);
+  const [selectedDay, setSelectedDay] = useState<string | null>(null);
   const [eventId, setEventId] = useState<string | null>(initialEventId || null);
   const [roundIndex, setRoundIndex] = useState(0);
   const [roundName, setRoundName] = useState('');
@@ -511,6 +535,7 @@ export function QuizzesPage() {
     setSubject('');
     setClassId(null);
     setSelectedSlotIdx(null);
+    setSelectedDay(null);
     setEventId(initialEventId || null);
     setRoundName('');
     setHouseIds([]);
@@ -529,6 +554,20 @@ export function QuizzesPage() {
     void loadModalRefs();
     setOpened(true);
   };
+
+  useEffect(() => {
+    if (!opened || user?.role !== 'teacher' || programmeType !== 'subject_classroom' || !teacherSlots.length) return;
+    if (selectedSlotIdx === null) {
+      const recommendedIndex = recommendedTeacherSlotIndex(teacherSlots);
+      if (recommendedIndex !== null) {
+        const slot = teacherSlots[recommendedIndex];
+        setSelectedSlotIdx(String(recommendedIndex));
+        setSelectedDay(slot.dayOfWeek);
+        setSubject(slot.subjectName);
+        setClassId(slot.classId);
+      }
+    }
+  }, [opened, user?.role, programmeType, teacherSlots, selectedSlotIdx]);
 
   const createQuiz = async () => {
     if (!title.trim()) return notifications.show({ title: 'Quiz title required', message: 'Enter a title for this quiz.', color: 'red' });
@@ -1776,9 +1815,56 @@ export function QuizzesPage() {
             <Grid.Col span={6}><Select label="Participation mode" required value={participationMode} onChange={(v) => v && setParticipationMode(v as QuizParticipationMode)} data={[{value:'individual',label:'Individual students'},{value:'group',label:'Groups'},{value:'house',label:'Houses'}]} /></Grid.Col>
             <Grid.Col span={6}><NumberInput label="Number of rounds" min={1} max={30} value={noOfRounds} onChange={(v) => setNoOfRounds(Number(v)||1)} /></Grid.Col>
             {programmeType === 'subject_classroom' && <>
-              {user?.role === 'teacher' && <Grid.Col span={12}><Select label="Your published timetable period" placeholder="Choose assigned class, subject and period" data={teacherSlots.map((slot,index)=>({value:String(index),label:`${slot.dayOfWeek} · Period ${slot.periodNumber} · ${slot.subjectName} · ${slot.className} ${slot.section}`}))} value={selectedSlotIdx} onChange={(v)=>{setSelectedSlotIdx(v);const slot=v!==null?teacherSlots[Number(v)]:undefined;if(slot){setSubject(slot.subjectName);setClassId(slot.classId);}}} /></Grid.Col>}
-              <Grid.Col span={6}><TextInput label="Subject" value={subject} onChange={(e)=>setSubject(e.currentTarget.value)} disabled={user?.role==='teacher' && selectedSlotIdx!==null} /></Grid.Col>
-              <Grid.Col span={6}><Select label="Class & section" searchable clearable data={classes.map((c)=>({value:c._id,label:`${c.className} ${c.section}`}))} value={classId} onChange={setClassId} disabled={user?.role==='teacher' && selectedSlotIdx!==null} /></Grid.Col>
+              {user?.role === 'teacher' ? (() => {
+                const selectedSlot = selectedSlotIdx !== null ? teacherSlots[Number(selectedSlotIdx)] : undefined;
+                const dayOptions = Array.from(new Set(teacherSlots.map((slot) => slot.dayOfWeek))).map((day) => ({
+                  value: day, label: day.charAt(0).toUpperCase() + day.slice(1),
+                }));
+                const periodOptions = teacherSlots.map((slot, index) => ({ slot, index }))
+                  .filter(({ slot }) => slot.dayOfWeek === selectedDay)
+                  .sort((a, b) => a.slot.periodNumber - b.slot.periodNumber)
+                  .map(({ slot, index }) => {
+                    const duration = Math.max(0, (Number(slot.endTime.slice(0, 2)) * 60 + Number(slot.endTime.slice(3, 5)))
+                      - (Number(slot.startTime.slice(0, 2)) * 60 + Number(slot.startTime.slice(3, 5))));
+                    const duplicates = teacherSlots.filter((candidate) => candidate.dayOfWeek === slot.dayOfWeek && candidate.periodId === slot.periodId).length > 1;
+                    const assignment = duplicates ? ` · ${slot.className} ${slot.section} · ${slot.subjectName}` : '';
+                    return { value: String(index), label: `Period ${slot.periodNumber} · ${slot.startTime}–${slot.endTime} · ${duration} min${assignment}` };
+                  });
+                const duration = selectedSlot
+                  ? Math.max(0, (Number(selectedSlot.endTime.slice(0, 2)) * 60 + Number(selectedSlot.endTime.slice(3, 5)))
+                    - (Number(selectedSlot.startTime.slice(0, 2)) * 60 + Number(selectedSlot.startTime.slice(3, 5))))
+                  : 0;
+                return <>
+                  <Grid.Col span={6}>
+                    <Select label="Day" placeholder="Choose day" data={dayOptions} value={selectedDay}
+                      onChange={(day) => {
+                        setSelectedDay(day);
+                        const first = teacherSlots.map((slot, index) => ({ slot, index }))
+                          .filter(({ slot }) => slot.dayOfWeek === day)
+                          .sort((a, b) => a.slot.periodNumber - b.slot.periodNumber)[0];
+                        setSelectedSlotIdx(first ? String(first.index) : null);
+                        if (first) { setSubject(first.slot.subjectName); setClassId(first.slot.classId); }
+                      }} />
+                  </Grid.Col>
+                  <Grid.Col span={6}>
+                    <Select label="Period" placeholder="Choose period" data={periodOptions}
+                      value={selectedSlotIdx} disabled={!selectedDay || !periodOptions.length}
+                      onChange={(value) => {
+                        setSelectedSlotIdx(value);
+                        const slot = value !== null ? teacherSlots[Number(value)] : undefined;
+                        if (slot) { setSubject(slot.subjectName); setClassId(slot.classId); }
+                      }} />
+                  </Grid.Col>
+                  <Grid.Col span={4}><NumberInput label="Time duration (minutes)" value={duration} readOnly hideControls /></Grid.Col>
+                  <Grid.Col span={4}><TextInput label="Subject" value={selectedSlot?.subjectName || ''} readOnly /></Grid.Col>
+                  <Grid.Col span={4}><TextInput label="Class & section" value={selectedSlot ? `${selectedSlot.className} ${selectedSlot.section}` : ''} readOnly /></Grid.Col>
+                  {selectedSlot && <Grid.Col span={12}><Text size="xs" c="dimmed">Selected timetable: {selectedSlot.dayOfWeek} · Period {selectedSlot.periodNumber} · {selectedSlot.startTime}–{selectedSlot.endTime}</Text></Grid.Col>}
+                  {!teacherSlots.length && <Grid.Col span={12}><Text size="xs" c="red">No published timetable assignments were found for the current academic year.</Text></Grid.Col>}
+                </>;
+              })() : <>
+                <Grid.Col span={6}><TextInput label="Subject" value={subject} onChange={(e)=>setSubject(e.currentTarget.value)} /></Grid.Col>
+                <Grid.Col span={6}><Select label="Class & section" searchable clearable data={classes.map((c)=>({value:c._id,label:`${c.className} ${c.section}`}))} value={classId} onChange={setClassId} /></Grid.Col>
+              </>}
               <Grid.Col span={12}><TextInput label="Topics (comma separated)" placeholder="Fractions, algebra, geometry" value={topicsText} onChange={(e)=>setTopicsText(e.currentTarget.value)} /></Grid.Col>
               <Grid.Col span={6}><Select label="Difficulty" value={difficulty} onChange={(v)=>v&&setDifficulty(v as typeof difficulty)} data={['easy','medium','hard','mixed'].map((v)=>({value:v,label:v.toUpperCase()}))} /></Grid.Col>
               <Grid.Col span={6}><Select label="Purpose" value={quizPurpose} onChange={(v)=>{if(v){setQuizPurpose(v as 'subject'|'gk_growth');if(v==='gk_growth')setQuestionSource('independent_gk');}}} data={[{value:'subject',label:'Subject quiz'},{value:'gk_growth',label:'GK Growth'}]} /></Grid.Col>
