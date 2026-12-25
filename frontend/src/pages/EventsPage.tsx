@@ -519,6 +519,31 @@ export function EventsPage() {
       );
   }, [user?.role]);
 
+  const applyTeacherSlotFilter = (field: keyof Pick<TeacherSlot, 'dayOfWeek' | 'periodId' | 'classId' | 'section' | 'subjectId'>, value: string) => {
+    const current = form.timetableSlot;
+    const candidates = teacherSlots.filter((slot) => slot[field] === value);
+    if (!candidates.length) return;
+    const compatible = candidates.find((slot) =>
+      (!current || field === 'dayOfWeek' || slot.dayOfWeek === current.dayOfWeek)
+      && (!current || field === 'periodId' || slot.periodId === current.periodId)
+      && (!current || field === 'classId' || slot.classId === current.classId)
+      && (!current || field === 'section' || slot.section === current.section)
+      && (!current || field === 'subjectId' || slot.subjectId === current.subjectId),
+    );
+    const slot = compatible || candidates[0];
+    setForm((currentForm) => ({
+      ...currentForm,
+      timetableSlot: slot,
+      subject: slot.subjectName,
+      classRange: `${slot.className} ${slot.section}`,
+      classIds: [slot.classId],
+      scheduledAt: finalDateEdited.current ? currentForm.scheduledAt : dateForTeacherSlot(slot),
+      selectionScheduledAt: currentForm.competitionPath === 'with_selection'
+        ? (selectionDateEdited.current ? currentForm.selectionScheduledAt : dateForTeacherSlot(slot, 1))
+        : null,
+    }));
+  };
+
   const create = async () => {
     if (!form.scheduledAt) {
       return notifications.show({ title: 'अन्तिम प्रतिस्पर्धाको मिति छान्नुहोस्', message: 'अन्तिम प्रतिस्पर्धा हुने नेपाली मिति र समय राख्नुहोस्।', color: 'yellow' });
@@ -1718,43 +1743,111 @@ export function EventsPage() {
             )}
             {user?.role === 'teacher' && form.scope === 'period' && (
               <Grid.Col span={12}>
-                <Select
-                  label="Assigned class, subject and period"
-                  placeholder="Choose a lesson from your published timetable"
-                  data={teacherSlots.map((slot, index) => ({
-                    value: String(index),
-                    label: `${slot.dayOfWeek} · Period ${slot.periodNumber} (${slot.startTime}–${slot.endTime}) · ${slot.subjectName} · ${slot.className} ${slot.section}`,
-                  }))}
-                  value={form.timetableSlot ? String(teacherSlots.findIndex((slot) => slot.periodId === form.timetableSlot?.periodId
-                    && slot.dayOfWeek === form.timetableSlot?.dayOfWeek && slot.classId === form.timetableSlot?.classId)) : null}
-                  description="Preselected from your current Nepal-time timetable period (or the next available period). You can change any assigned slot."
-                  onChange={(value) => {
-                    const slot = value === null ? null : teacherSlots[Number(value)] || null;
-                    if (!slot) {
-                      setForm({ ...form, timetableSlot: null });
-                      return;
-                    }
-                    const finalDate = dateForTeacherSlot(slot);
-                    const selectionDate = dateForTeacherSlot(slot, 1);
-                    setForm({
-                      ...form,
-                      timetableSlot: slot,
-                      subject: slot.subjectName,
-                      classRange: `${slot.className} ${slot.section}`,
-                      classIds: [slot.classId],
-                      scheduledAt: finalDateEdited.current ? form.scheduledAt : finalDate,
-                      selectionScheduledAt: form.competitionPath === 'with_selection'
-                        ? (selectionDateEdited.current ? form.selectionScheduledAt : selectionDate)
-                        : null,
-                    });
-                  }}
-                  nothingFoundMessage="No published teaching periods found"
-                />
-                {!teacherSlots.length && (
-                  <Text size="xs" c="dimmed" mt={5}>
-                    Your account needs a published timetable assignment to create a classroom quiz.
-                  </Text>
-                )}
+                <Paper withBorder radius="md" p="md">
+                  <Stack gap="sm">
+                    <Group justify="space-between" align="center">
+                      <Text fw={700}>Your timetable lesson</Text>
+                      <Badge color={form.timetableSlot ? 'teal' : 'yellow'} variant="light">
+                        {form.timetableSlot ? 'Timetable slot selected' : 'Select a timetable slot'}
+                      </Badge>
+                    </Group>
+                    <Text size="sm" c="dimmed">
+                      Defaults come from your current Nepal-time lesson, or the next scheduled lesson. Change each field independently; only lessons assigned to your account are available.
+                    </Text>
+                    <Grid>
+                      <Grid.Col span={{ base: 12, sm: 6 }}>
+                        <Select
+                          label="Day"
+                          placeholder="Choose day"
+                          searchable
+                          data={Array.from(new Map(teacherSlots.map((slot) => [slot.dayOfWeek, {
+                            value: slot.dayOfWeek,
+                            label: slot.dayOfWeek.charAt(0).toUpperCase() + slot.dayOfWeek.slice(1),
+                          }])).values())}
+                          value={form.timetableSlot?.dayOfWeek || null}
+                          onChange={(value) => value && applyTeacherSlotFilter('dayOfWeek', value)}
+                          disabled={!teacherSlots.length}
+                        />
+                      </Grid.Col>
+                      <Grid.Col span={{ base: 12, sm: 6 }}>
+                        <Select
+                          label="Period and time duration"
+                          placeholder="Choose period"
+                          searchable
+                          data={Array.from(new Map(teacherSlots.map((slot) => [slot.periodId, {
+                            value: slot.periodId,
+                            label: `Period ${slot.periodNumber} · ${slot.startTime}–${slot.endTime} · ${Math.max(0, (Number(slot.endTime.slice(0, 2)) * 60 + Number(slot.endTime.slice(3, 5))) - (Number(slot.startTime.slice(0, 2)) * 60 + Number(slot.startTime.slice(3, 5)))} min`,
+                          }])).values())}
+                          value={form.timetableSlot?.periodId || null}
+                          onChange={(value) => value && applyTeacherSlotFilter('periodId', value)}
+                          disabled={!teacherSlots.length}
+                        />
+                      </Grid.Col>
+                      <Grid.Col span={{ base: 12, sm: 6 }}>
+                        <Select
+                          label="Class"
+                          placeholder="Choose class"
+                          searchable
+                          data={Array.from(new Map(teacherSlots.map((slot) => [slot.classId, {
+                            value: slot.classId,
+                            label: slot.className,
+                          }])).values())}
+                          value={form.timetableSlot?.classId || null}
+                          onChange={(value) => value && applyTeacherSlotFilter('classId', value)}
+                          disabled={!teacherSlots.length}
+                        />
+                      </Grid.Col>
+                      <Grid.Col span={{ base: 12, sm: 6 }}>
+                        <Select
+                          label="Section"
+                          placeholder="Choose section"
+                          searchable
+                          data={Array.from(new Set(teacherSlots
+                            .filter((slot) => !form.timetableSlot || slot.classId === form.timetableSlot.classId)
+                            .map((slot) => slot.section))).map((section) => ({ value: section, label: section }))}
+                          value={form.timetableSlot?.section || null}
+                          onChange={(value) => value && applyTeacherSlotFilter('section', value)}
+                          disabled={!teacherSlots.length}
+                        />
+                      </Grid.Col>
+                      <Grid.Col span={12}>
+                        <Select
+                          label="Subject"
+                          placeholder="Choose subject"
+                          searchable
+                          data={Array.from(new Map(teacherSlots.map((slot) => [slot.subjectId, {
+                            value: slot.subjectId,
+                            label: slot.subjectName,
+                          }])).values())}
+                          value={form.timetableSlot?.subjectId || null}
+                          onChange={(value) => value && applyTeacherSlotFilter('subjectId', value)}
+                          disabled={!teacherSlots.length}
+                        />
+                      </Grid.Col>
+                    </Grid>
+                    {form.timetableSlot && (
+                      <Paper radius="md" p="sm" bg="var(--mantine-color-default-hover)">
+                        <Group justify="space-between" wrap="wrap">
+                          <Text size="sm" fw={600}>
+                            {form.timetableSlot.dayOfWeek} · Period {form.timetableSlot.periodNumber}
+                          </Text>
+                          <Badge variant="light">
+                            {Math.max(0, (Number(form.timetableSlot.endTime.slice(0, 2)) * 60 + Number(form.timetableSlot.endTime.slice(3, 5)))
+                              - (Number(form.timetableSlot.startTime.slice(0, 2)) * 60 + Number(form.timetableSlot.startTime.slice(3, 5))))} minutes
+                          </Badge>
+                        </Group>
+                        <Text size="sm" c="dimmed">
+                          {form.timetableSlot.startTime}–{form.timetableSlot.endTime} · {form.timetableSlot.subjectName} · {form.timetableSlot.className} {form.timetableSlot.section}
+                        </Text>
+                      </Paper>
+                    )}
+                    {!teacherSlots.length && (
+                      <Text size="xs" c="dimmed">
+                        Your account needs a published timetable assignment to create a classroom quiz.
+                      </Text>
+                    )}
+                  </Stack>
+                </Paper>
               </Grid.Col>
             )}
           </Grid>
