@@ -51,7 +51,7 @@ import type {
   Student,
 } from '../../types';
 
-type TopicOption = { _id: string; title: string; chapterNumber?: string; order: number };
+type CurriculumRow = { _id: string; code: string; title: string; titleNe?: string; order: number; unitCode?: string; lessonCode?: string; source?: string; verificationStatus?: string };
 
 type TeacherSlot = {
   classId: string;
@@ -226,7 +226,7 @@ export function QuizzesPage() {
   const [previewSharedQuestion, setPreviewSharedQuestion] = useState<SharedAcademicQuestion | null>(null);
   const [students, setStudents] = useState<Student[]>([]);
   const [teacherSlots, setTeacherSlots] = useState<TeacherSlot[]>([]);
-  const [subjectTopics, setSubjectTopics] = useState<TopicOption[]>([]);
+  const [curriculum, setCurriculum] = useState<{ units: CurriculumRow[]; lessons: CurriculumRow[]; topics: CurriculumRow[] }>({ units: [], lessons: [], topics: [] });
   const [loadingSubjectTopics, setLoadingSubjectTopics] = useState(false);
   const [teacherAcademicYearName, setTeacherAcademicYearName] = useState('');
   const [staffUsers, setStaffUsers] = useState<StaffUser[]>([]);
@@ -579,7 +579,7 @@ export function QuizzesPage() {
 
   useEffect(() => {
     if (!opened || user?.role !== 'teacher' || programmeType !== 'subject_classroom' || !activeTeacherSlot?.subjectId) {
-      setSubjectTopics([]);
+      setCurriculum({ units: [], lessons: [], topics: [] });
       setTopicsText([]);
       return;
     }
@@ -587,10 +587,10 @@ export function QuizzesPage() {
     setLoadingSubjectTopics(true);
     setSubjectTopics([]);
     setTopicsText([]);
-    api.get<TopicOption[]>('/topics', {
-      params: { subjectId: activeTeacherSlot.subjectId, classId: activeTeacherSlot.classId },
+    api.get<{ units: CurriculumRow[]; lessons: CurriculumRow[]; topics: CurriculumRow[] }>('/curriculum/reference', {
+      params: { classLevel: activeTeacherSlot.className.replace(/\\D/g, ''), subjectCode: undefined, subjectId: activeTeacherSlot.subjectId, classId: activeTeacherSlot.classId },
     }).then(({ data }) => {
-      if (!cancelled) setSubjectTopics([...data].sort((a, b) => a.order - b.order));
+      if (!cancelled) setCurriculum({ units: data.units || [], lessons: data.lessons || [], topics: data.topics || [] });
     }).catch(() => {
       if (!cancelled) {
         setSubjectTopics([]);
@@ -640,7 +640,7 @@ export function QuizzesPage() {
         extraQuestionsPerRound,
         category: category.trim() || undefined,
         topics: (user?.role === 'teacher' && programmeType === 'subject_classroom'
-          ? topicsText.map((id) => subjectTopics.find((topic) => topic._id === id)?.title).filter((topic): topic is string => Boolean(topic))
+          ? topicsText.map((id) => curriculum.topics.find((topic) => topic._id === id)?.title).filter((topic): topic is string => Boolean(topic))
           : topicsText).map((topic) => topic.trim()).filter(Boolean),
         difficulty,
         regularQuestionSeconds,
@@ -1906,22 +1906,55 @@ export function QuizzesPage() {
               </>}
               {user?.role === 'teacher' ? (
                 <Grid.Col span={12}>
-                  <MultiSelect
-                    label="Units / lessons / topics"
-                    placeholder={loadingSubjectTopics ? 'Loading topics for selected subject…' : subjectTopics.length ? 'Select one or more units, lessons or topics' : 'No topics available for this subject'}
-                    data={subjectTopics.map((topic) => ({
-                      value: topic._id,
-                      label: `${topic.chapterNumber ? `Unit ${topic.chapterNumber} · ` : ''}${topic.title}`,
-                    }))}
-                    value={topicsText}
-                    onChange={setTopicsText}
-                    searchable
-                    clearable
-                    hidePickedOptions
-                    disabled={loadingSubjectTopics || !activeTeacherSlot}
-                    nothingFoundMessage="No units, lessons or topics found for this subject"
-                    description="Options are loaded from the selected timetable subject. You can select multiple topics."
-                  />
+                  <Stack gap="sm">
+                    <Group justify="space-between" align="center">
+                      <div>
+                        <Text fw={600}>National curriculum topics</Text>
+                        <Text size="xs" c="dimmed">Class {activeTeacherSlot?.className} · {activeTeacherSlot?.subjectName}. Select topics under the relevant unit and lesson.</Text>
+                      </div>
+                      <Badge variant="light">{topicsText.length} selected</Badge>
+                    </Group>
+                    {loadingSubjectTopics ? <Text size="sm" c="dimmed">Loading units, lessons and topics…</Text>
+                    : curriculum.units.length ? curriculum.units.map((unit) => {
+                      const unitLessons = curriculum.lessons.filter((lesson) => lesson.unitCode === unit.code);
+                      return (
+                        <Paper key={unit.code} withBorder radius="md" p="sm">
+                          <Group justify="space-between" mb="xs">
+                            <div>
+                              <Text fw={700}>Unit {unit.order}. {unit.title}</Text>
+                              {unit.titleNe && <Text size="xs" c="dimmed">{unit.titleNe}</Text>}
+                            </div>
+                            <Badge variant="light">{unitLessons.length} lessons</Badge>
+                          </Group>
+                          <Stack gap="xs">
+                            {unitLessons.map((lesson) => {
+                              const lessonTopics = curriculum.topics.filter((topic) => topic.lessonCode === lesson.code);
+                              return (
+                                <Box key={lesson.code} pl="sm" style={{ borderLeft: '2px solid var(--mantine-color-default-border)' }}>
+                                  <Text fw={600} size="sm">{lesson.title}</Text>
+                                  {lesson.titleNe && <Text size="xs" c="dimmed">{lesson.titleNe}</Text>}
+                                  <Stack gap={4} mt={6}>
+                                    {lessonTopics.map((topic) => (
+                                      <Checkbox
+                                        key={topic._id}
+                                        checked={topicsText.includes(topic._id)}
+                                        onChange={(event) => setTopicsText((current) => event.currentTarget.checked
+                                          ? [...current, topic._id]
+                                          : current.filter((id) => id !== topic._id))}
+                                        label={<Group gap="xs"><Text size="sm">{topic.title}</Text>{topic.titleNe && <Text size="xs" c="dimmed">{topic.titleNe}</Text>}</Group>}
+                                      />
+                                    ))}
+                                    {!lessonTopics.length && <Text size="xs" c="dimmed">No topics recorded for this lesson.</Text>}
+                                  </Stack>
+                                </Box>
+                              );
+                            })}
+                          </Stack>
+                          <Text size="xs" c="dimmed" mt="sm">Source: {unit.source || 'Not specified'} · {unit.verificationStatus || 'Verification not specified'}</Text>
+                        </Paper>
+                      );
+                    }) : <Alert color="yellow" variant="light">No national curriculum units were found for this class and subject. Check the Curriculum Library records.</Alert>}
+                  </Stack>
                 </Grid.Col>
               ) : (
                 <Grid.Col span={12}>
