@@ -1746,16 +1746,16 @@ export function EventsPage() {
                 <Paper withBorder radius="md" p="md">
                   <Stack gap="sm">
                     <Group justify="space-between" align="center">
-                      <Text fw={700}>Your timetable lesson</Text>
+                      <Text fw={700}>Timetable schedule</Text>
                       <Badge color={form.timetableSlot ? 'teal' : 'yellow'} variant="light">
-                        {form.timetableSlot ? 'Timetable slot selected' : 'Select a timetable slot'}
+                        {form.timetableSlot ? 'Schedule selected' : 'Choose a day and period'}
                       </Badge>
                     </Group>
                     <Text size="sm" c="dimmed">
-                      Defaults come from your current Nepal-time lesson, or the next scheduled lesson. Change each field independently; only lessons assigned to your account are available.
+                      The current or next available lesson is selected by default. Choose a different day and period to update the class, section and subject automatically.
                     </Text>
                     <Grid>
-                      <Grid.Col span={{ base: 12, sm: 6 }}>
+                      <Grid.Col span={{ base: 12, sm: 4 }}>
                         <Select
                           label="Day"
                           placeholder="Choose day"
@@ -1769,59 +1769,32 @@ export function EventsPage() {
                           disabled={!teacherSlots.length}
                         />
                       </Grid.Col>
-                      <Grid.Col span={{ base: 12, sm: 6 }}>
+                      <Grid.Col span={{ base: 12, sm: 4 }}>
                         <Select
-                          label="Period and time duration"
+                          label="Period"
                           placeholder="Choose period"
                           searchable
-                          data={Array.from(new Map(teacherSlots.map((slot) => [slot.periodId, {
-                            value: slot.periodId,
-                            label: `Period ${slot.periodNumber} · ${slot.startTime}–${slot.endTime} · ${Math.max(0, (Number(slot.endTime.slice(0, 2)) * 60 + Number(slot.endTime.slice(3, 5))) - (Number(slot.startTime.slice(0, 2)) * 60 + Number(slot.startTime.slice(3, 5))))} min`,
-                          }])).values())}
+                          data={Array.from(new Map(teacherSlots
+                            .filter((slot) => !form.timetableSlot?.dayOfWeek || slot.dayOfWeek === form.timetableSlot.dayOfWeek)
+                            .map((slot) => [slot.periodId, {
+                              value: slot.periodId,
+                              label: `Period ${slot.periodNumber} · ${slot.startTime}–${slot.endTime}`,
+                            }])).values())}
                           value={form.timetableSlot?.periodId || null}
                           onChange={(value) => value && applyTeacherSlotFilter('periodId', value)}
-                          disabled={!teacherSlots.length}
+                          disabled={!teacherSlots.length || !form.timetableSlot?.dayOfWeek}
                         />
                       </Grid.Col>
-                      <Grid.Col span={{ base: 12, sm: 6 }}>
-                        <Select
-                          label="Class"
-                          placeholder="Choose class"
-                          searchable
-                          data={Array.from(new Map(teacherSlots.map((slot) => [slot.classId, {
-                            value: slot.classId,
-                            label: slot.className,
-                          }])).values())}
-                          value={form.timetableSlot?.classId || null}
-                          onChange={(value) => value && applyTeacherSlotFilter('classId', value)}
-                          disabled={!teacherSlots.length}
-                        />
-                      </Grid.Col>
-                      <Grid.Col span={{ base: 12, sm: 6 }}>
-                        <Select
-                          label="Section"
-                          placeholder="Choose section"
-                          searchable
-                          data={Array.from(new Set(teacherSlots
-                            .filter((slot) => !form.timetableSlot || slot.classId === form.timetableSlot.classId)
-                            .map((slot) => slot.section))).map((section) => ({ value: section, label: section }))}
-                          value={form.timetableSlot?.section || null}
-                          onChange={(value) => value && applyTeacherSlotFilter('section', value)}
-                          disabled={!teacherSlots.length}
-                        />
-                      </Grid.Col>
-                      <Grid.Col span={12}>
-                        <Select
-                          label="Subject"
-                          placeholder="Choose subject"
-                          searchable
-                          data={Array.from(new Map(teacherSlots.map((slot) => [slot.subjectId, {
-                            value: slot.subjectId,
-                            label: slot.subjectName,
-                          }])).values())}
-                          value={form.timetableSlot?.subjectId || null}
-                          onChange={(value) => value && applyTeacherSlotFilter('subjectId', value)}
-                          disabled={!teacherSlots.length}
+                      <Grid.Col span={{ base: 12, sm: 4 }}>
+                        <NumberInput
+                          label="Time duration (minutes)"
+                          value={form.timetableSlot
+                            ? Math.max(0, (Number(form.timetableSlot.endTime.slice(0, 2)) * 60 + Number(form.timetableSlot.endTime.slice(3, 5)))
+                              - (Number(form.timetableSlot.startTime.slice(0, 2)) * 60 + Number(form.timetableSlot.startTime.slice(3, 5))))
+                            : 0}
+                          readOnly
+                          min={0}
+                          hideControls
                         />
                       </Grid.Col>
                     </Grid>
@@ -1832,12 +1805,11 @@ export function EventsPage() {
                             {form.timetableSlot.dayOfWeek} · Period {form.timetableSlot.periodNumber}
                           </Text>
                           <Badge variant="light">
-                            {Math.max(0, (Number(form.timetableSlot.endTime.slice(0, 2)) * 60 + Number(form.timetableSlot.endTime.slice(3, 5)))
-                              - (Number(form.timetableSlot.startTime.slice(0, 2)) * 60 + Number(form.timetableSlot.startTime.slice(3, 5))))} minutes
+                            {form.timetableSlot.startTime}–{form.timetableSlot.endTime}
                           </Badge>
                         </Group>
                         <Text size="sm" c="dimmed">
-                          {form.timetableSlot.startTime}–{form.timetableSlot.endTime} · {form.timetableSlot.subjectName} · {form.timetableSlot.className} {form.timetableSlot.section}
+                          Automatically selected: {form.timetableSlot.subjectName} · {form.timetableSlot.className} {form.timetableSlot.section}
                         </Text>
                       </Paper>
                     )}
@@ -1846,6 +1818,10 @@ export function EventsPage() {
                         Your account needs a published timetable assignment to create a classroom quiz.
                       </Text>
                     )}
+                  </Stack>
+                </Paper>
+              </Grid.Col>
+            )}
                   </Stack>
                 </Paper>
               </Grid.Col>
