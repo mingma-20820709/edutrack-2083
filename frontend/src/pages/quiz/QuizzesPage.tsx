@@ -585,15 +585,25 @@ export function QuizzesPage() {
     }
     let cancelled = false;
     setLoadingSubjectTopics(true);
-    setSubjectTopics([]);
+    setCurriculum({ units: [], lessons: [], topics: [] });
     setTopicsText([]);
+    const subjectName = activeTeacherSlot.subjectName.toLowerCase();
+    const subjectCode = subjectName.includes('science') ? 'SCI'
+      : subjectName.includes('social') ? 'SOC'
+      : subjectName.includes('english') ? 'ENG'
+      : subjectName.includes('nepali') ? 'NEP'
+      : subjectName.includes('computer') ? 'COMP'
+      : subjectName.includes('optional') && subjectName.includes('math') ? 'OMATH'
+      : subjectName.includes('math') ? 'MATH'
+      : subjectName.includes('health') || subjectName.includes('physical') ? 'HPE'
+      : '';
     api.get<{ units: CurriculumRow[]; lessons: CurriculumRow[]; topics: CurriculumRow[] }>('/curriculum/reference', {
-      params: { classLevel: activeTeacherSlot.className.replace(/\\D/g, ''), subjectCode: undefined, subjectId: activeTeacherSlot.subjectId, classId: activeTeacherSlot.classId },
+      params: { classLevel: activeTeacherSlot.className.replace(/\\D/g, ''), subjectCode },
     }).then(({ data }) => {
       if (!cancelled) setCurriculum({ units: data.units || [], lessons: data.lessons || [], topics: data.topics || [] });
     }).catch(() => {
       if (!cancelled) {
-        setSubjectTopics([]);
+        setCurriculum({ units: [], lessons: [], topics: [] });
         notifications.show({
           title: 'Could not load subject topics',
           message: 'The unit, lesson and topic list for this timetable subject could not be loaded.',
