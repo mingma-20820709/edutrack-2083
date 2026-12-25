@@ -275,6 +275,9 @@ export class QuizEvent {
   @Prop({ required: true, enum: ['draft', 'upcoming', 'live', 'completed', 'cancelled'], default: 'upcoming' })
   status: string;
 
+  @Prop({ type: String, enum: ['direct_final', 'with_selection'], default: 'with_selection', required: true })
+  competitionPath: 'direct_final' | 'with_selection';
+
   @Prop({ required: true })
   scheduledAt: Date;
 
