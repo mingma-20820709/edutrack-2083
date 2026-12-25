@@ -1097,8 +1097,7 @@ export function EventsPage() {
                           <Card key={house._id} withBorder radius="md" padding="sm">
                             <Group justify="space-between">
                               <Text fw={700}>
-                                {index + 1}. {house.name}
-                              </Text>
+                                {index + 1}. {house.name}                              </Text>
                               <Badge color={house.color}>{score} pts</Badge>
                             </Group>
                             <Text size="xs" c="dimmed">{members.length} selected members</Text>
@@ -1818,10 +1817,6 @@ export function EventsPage() {
                         Your account needs a published timetable assignment to create a classroom quiz.
                       </Text>
                     )}
-                  </Stack>
-                </Paper>
-              </Grid.Col>
-            )}
                   </Stack>
                 </Paper>
               </Grid.Col>
