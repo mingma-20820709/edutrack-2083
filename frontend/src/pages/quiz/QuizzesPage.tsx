@@ -637,7 +637,9 @@ export function QuizzesPage() {
         membersPerGroup: participationMode === 'individual' ? 0 : membersPerGroup,
         extraQuestionsPerRound,
         category: category.trim() || undefined,
-        topics: topicsText.map((topic) => topic.trim()).filter(Boolean),
+        topics: (user?.role === 'teacher' && programmeType === 'subject_classroom'
+          ? topicsText.map((id) => subjectTopics.find((topic) => topic._id === id)?.title).filter((topic): topic is string => Boolean(topic))
+          : topicsText).map((topic) => topic.trim()).filter(Boolean),
         difficulty,
         regularQuestionSeconds,
         passQuestionSeconds,
@@ -1906,7 +1908,7 @@ export function QuizzesPage() {
                     label="Units / lessons / topics"
                     placeholder={loadingSubjectTopics ? 'Loading topics for selected subject…' : subjectTopics.length ? 'Select one or more units, lessons or topics' : 'No topics available for this subject'}
                     data={subjectTopics.map((topic) => ({
-                      value: topic.title,
+                      value: topic._id,
                       label: `${topic.chapterNumber ? `Unit ${topic.chapterNumber} · ` : ''}${topic.title}`,
                     }))}
                     value={topicsText}
