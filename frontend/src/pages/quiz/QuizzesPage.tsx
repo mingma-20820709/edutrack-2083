@@ -35,6 +35,8 @@ import {
 } from '@tabler/icons-react';
 import { notifications } from '@mantine/notifications';
 import api from '../../lib/api';
+import { NepaliDatePicker } from '../../components/NepaliDatePicker';
+import { toLocalDateInputValue } from '../../lib/calendarDates';
 import { useAuth } from '../../lib/useAuth';
 import type {
   House,
@@ -1957,9 +1959,20 @@ export function QuizzesPage() {
           </Card>
           <Divider />
           <Text fw={700}>3. Competition dates</Text>
-          <SimpleGrid cols={2}>
-            <TextInput type="date" label="Selection day (written qualification)" value={selectionDate} onChange={(event) => setSelectionDate(event.currentTarget.value)} />
-            <TextInput type="date" label="Final competition day" value={finalCompetitionDate} min={selectionDate || undefined} onChange={(event) => setFinalCompetitionDate(event.currentTarget.value)} />
+          <SimpleGrid cols={{ base: 1, sm: 2 }}>
+            <NepaliDatePicker
+              label="Selection day (written qualification)"
+              description="नेपाली पात्रो अनुसार छनोट परीक्षाको मिति छान्नुहोस्।"
+              value={selectionDate ? new Date(`${selectionDate}T12:00:00`) : null}
+              onChange={(value) => setSelectionDate(value ? toLocalDateInputValue(value) : '')}
+            />
+            <NepaliDatePicker
+              label="Final competition day"
+              description="नेपाली पात्रो अनुसार अन्तिम प्रतिस्पर्धाको मिति छान्नुहोस्।"
+              value={finalCompetitionDate ? new Date(`${finalCompetitionDate}T12:00:00`) : null}
+              minDate={selectionDate ? new Date(`${selectionDate}T12:00:00`) : undefined}
+              onChange={(value) => setFinalCompetitionDate(value ? toLocalDateInputValue(value) : '')}
+            />
           </SimpleGrid>
           <Divider />
           <Text fw={700}>4. Scoring and timing</Text>
