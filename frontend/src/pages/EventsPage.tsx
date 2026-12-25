@@ -1423,7 +1423,7 @@ export function EventsPage() {
                       form.scope === 'level' ? 'Academic level setup' :
                         form.scope === 'category' ? 'Category competition setup' : 'School-wide competition setup'}
               </Text>
-           
+            </Grid.Col>
             {user?.role === 'teacher' && form.scope === 'period' && (
               <Grid.Col span={12}>
                 <Paper withBorder radius="md" p="md">
@@ -1505,7 +1505,6 @@ export function EventsPage() {
                 </Paper>
               </Grid.Col>
             )}
- </Grid.Col>
             {!(user?.role === 'teacher' && form.scope === 'period') && (
             <Grid.Col span={6}>
               <TextInput
@@ -1518,8 +1517,7 @@ export function EventsPage() {
               />
             </Grid.Col>
             )}
-            {!(user?.role === 'teacher' && form.scope === 'period') && (
-            {form.scope === 'level' ? (
+            {!(user?.role === 'teacher' && form.scope === 'period') && (form.scope === 'level' ? (
               <Grid.Col span={6}>
                 <TextInput
                   label="Level / grade range"
@@ -1539,7 +1537,6 @@ export function EventsPage() {
                   onChange={(e) => setForm({ ...form, classRange: e.currentTarget.value })}
                 />
               </Grid.Col>
-            )}
             )}
             {['subject', 'class', 'level'].includes(form.scope) && (
               <Grid.Col span={12}>
