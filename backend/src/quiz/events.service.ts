@@ -35,8 +35,11 @@ export class EventsService {
 
   async create(dto: CreateEventDto, role: UserRole, userId: string, schoolId: string) {
     const participationMode = dto.participationMode ?? (dto.type === 'house' ? 'house' : dto.type === 'group' ? 'group' : 'individual');
+    const competitionPath = dto.competitionPath ?? 'with_selection';
     const finalDate = new Date(dto.scheduledAt);
-    const selectionDate = dto.selectionScheduledAt ? new Date(dto.selectionScheduledAt) : new Date(finalDate.getTime() - 24 * 60 * 60 * 1000);
+    const selectionDate = competitionPath === 'with_selection'
+      ? (dto.selectionScheduledAt ? new Date(dto.selectionScheduledAt) : new Date(finalDate.getTime() - 24 * 60 * 60 * 1000))
+      : undefined;
     // Competition dates are entered in Nepal time. Compare calendar days in
     // Asia/Kathmandu rather than UTC, which can shift dates around midnight.
     const nepalCalendarDay = (date: Date) =>
@@ -46,18 +49,18 @@ export class EventsService {
         month: '2-digit',
         day: '2-digit',
       }).format(date);
-    const isDifferentCalendarDay = nepalCalendarDay(selectionDate) !== nepalCalendarDay(finalDate);
-    if (
-      Number.isNaN(finalDate.getTime()) ||
-      Number.isNaN(selectionDate.getTime()) ||
-      selectionDate >= finalDate ||
-      !isDifferentCalendarDay
-    ) {
-      throw new BadRequestException('The written selection examination and final competition must be on separate calendar days, with selection first');
+    if (Number.isNaN(finalDate.getTime())) {
+      throw new BadRequestException('Enter a valid final competition date and time');
+    }
+    if (competitionPath === 'with_selection') {
+      const isDifferentCalendarDay = Boolean(selectionDate && nepalCalendarDay(selectionDate) !== nepalCalendarDay(finalDate));
+      if (!selectionDate || Number.isNaN(selectionDate.getTime()) || selectionDate >= finalDate || !isDifferentCalendarDay) {
+        throw new BadRequestException('The written selection examination and final competition must be on separate calendar days, with selection first');
+      }
     }
     const selectionTotalMarks = dto.selectionTotalMarks ?? 100;
     const selectionPassMarks = dto.selectionPassMarks ?? 0;
-    if (selectionPassMarks > selectionTotalMarks) {
+    if (competitionPath === 'with_selection' && selectionPassMarks > selectionTotalMarks) {
       throw new BadRequestException('Selection pass marks cannot exceed the total marks');
     }
     const scope = dto.scope ?? (dto.type === 'classroom' ? 'period' : 'school');
@@ -218,6 +221,7 @@ export class EventsService {
     try {
       event = await this.eventModel.create({
       ...dto,
+      competitionPath,
       schoolEventId: schoolEvent._id,
       competitionCategories: [...new Set(dto.competitionCategories?.length ? dto.competitionCategories : dto.competitionCategory ? [dto.competitionCategory] : [])],
       houseIds: resolvedHouseIds.map((id) => new Types.ObjectId(id)),
