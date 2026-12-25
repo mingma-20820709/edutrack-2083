@@ -2025,6 +2025,7 @@ export function QuizzesPage() {
             <Grid.Col span={6}><NumberInput label="Regular question marks" min={0} max={1000} value={correctPoints} onChange={(v)=>setCorrectPoints(Number(v)||0)} /></Grid.Col>
             <Grid.Col span={6}><NumberInput label="Pass question marks" min={0} max={1000} value={passPoints} onChange={(v)=>setPassPoints(Number(v)||0)} /></Grid.Col>
             <Grid.Col span={6}><NumberInput label="Regular question time (seconds)" min={5} max={3600} value={regularQuestionSeconds} onChange={(v)=>setRegularQuestionSeconds(Number(v)||30)} /></Grid.Col>
+          </Grid>
           <Group justify="flex-end"><Button variant="default" onClick={()=>setOpened(false)}>Cancel</Button><Button loading={saving} onClick={()=>void createQuiz()}>Create programme</Button></Group>
         </Stack>
       </Modal>
