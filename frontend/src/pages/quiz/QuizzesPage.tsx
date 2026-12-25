@@ -599,7 +599,7 @@ export function QuizzesPage() {
       : subjectName.includes('health') || subjectName.includes('physical') ? 'HPE'
       : '';
     api.get<{ units: CurriculumRow[]; lessons: CurriculumRow[]; topics: CurriculumRow[] }>('/curriculum/reference', {
-      params: { classLevel: activeTeacherSlot.className.replace(/\\D/g, ''), subjectCode },
+      params: { classLevel: activeTeacherSlot.className.replace(/\D/g, ''), subjectCode },
     }).then(({ data }) => {
       if (!cancelled) setCurriculum({ units: data.units || [], lessons: data.lessons || [], topics: data.topics || [] });
     }).catch(() => {
