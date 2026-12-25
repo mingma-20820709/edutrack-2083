@@ -70,6 +70,7 @@ export class CreateEventDto {
   @IsOptional() @ValidateNested() @Type(() => EventTimetableSlotDto) timetableSlot?: EventTimetableSlotDto;
   @IsIn(['easy', 'medium', 'hard', 'mixed']) difficulty: string;
   @IsInt() @Min(1) @Max(200) questionCount: number;
+  @IsIn(['direct_final', 'with_selection']) competitionPath: 'direct_final' | 'with_selection';
   @IsDateString() scheduledAt: string;
   @IsOptional() @IsDateString() selectionScheduledAt?: string;
   @IsOptional() @IsInt() @Min(1) @Max(200) selectionQuestionCount?: number;
