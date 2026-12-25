@@ -1537,7 +1537,7 @@ export function EventsPage() {
                   onChange={(e) => setForm({ ...form, classRange: e.currentTarget.value })}
                 />
               </Grid.Col>
-            )}
+            ))}
             {['subject', 'class', 'level'].includes(form.scope) && (
               <Grid.Col span={12}>
                 <MultiSelect
