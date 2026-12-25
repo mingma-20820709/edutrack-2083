@@ -13,6 +13,7 @@ import {
   Modal,
   MultiSelect,
   NumberInput,
+  Paper,
   SegmentedControl,
   Select,
   SimpleGrid,
@@ -1439,7 +1440,7 @@ export function QuizzesPage() {
       <Modal
         opened={Boolean(questionQuiz)}
         onClose={() => setQuestionQuiz(null)}
-        title={<Title order={3}>Manage quiz questions</Title>}
+        title="Manage quiz questions"
         size="lg"
         centered
       >
@@ -1630,7 +1631,7 @@ export function QuizzesPage() {
       <Modal
         opened={Boolean(participantQuiz)}
         onClose={() => setParticipantQuiz(null)}
-        title={<Title order={3}>Manage quiz participants</Title>}
+        title="Manage quiz participants"
         centered
       >
         <Stack gap="md">
@@ -1855,7 +1856,7 @@ export function QuizzesPage() {
         )}
       </Modal>
 
-      <Modal opened={opened} onClose={() => setOpened(false)} title={<Title order={3}>Create quiz programme</Title>} size="lg" centered>
+      <Modal opened={opened} onClose={() => setOpened(false)} title="Create quiz programme" size="lg" centered>
         <Stack gap="md">
           <Text fw={700}>1. Programme details</Text>
           <TextInput label="Title" required placeholder="e.g. Inter-house General Knowledge Quiz" value={title} onChange={(e) => setTitle(e.currentTarget.value)} />
@@ -2024,10 +2025,7 @@ export function QuizzesPage() {
             <Grid.Col span={6}><NumberInput label="Regular question marks" min={0} max={1000} value={correctPoints} onChange={(v)=>setCorrectPoints(Number(v)||0)} /></Grid.Col>
             <Grid.Col span={6}><NumberInput label="Pass question marks" min={0} max={1000} value={passPoints} onChange={(v)=>setPassPoints(Number(v)||0)} /></Grid.Col>
             <Grid.Col span={6}><NumberInput label="Regular question time (seconds)" min={5} max={3600} value={regularQuestionSeconds} onChange={(v)=>setRegularQuestionSeconds(Number(v)||30)} /></Grid.Col>
-            <Grid.Col span={6}><NumberInput label="Pass question time (seconds)" min={5} max={3600} value={passQuestionSeconds} onChange={(v)=>setPassQuestionSeconds(Number(v)||20)} /></Grid.Col>
-            <Grid.Col span={6}><Switch label="Allow pass / handoff" checked={allowPass} onChange={(e)=>setAllowPass(e.currentTarget.checked)} /></Grid.Col>
             <Grid.Col span={6}><NumberInput label="Maximum passes per question" description="0 = unlimited" min={0} max={50} disabled={!allowPass} value={maxPassesPerQuestion} onChange={(v)=>setMaxPassesPerQuestion(Number(v)||0)} /></Grid.Col>
-          </Grid>
           <Text size="xs" c="dimmed">Round templates, participant rosters and question selection are configured in the next stages.</Text>
           <Group justify="flex-end"><Button variant="default" onClick={()=>setOpened(false)}>Cancel</Button><Button loading={saving} onClick={()=>void createQuiz()}>Create programme</Button></Group>
         </Stack>
