@@ -147,7 +147,7 @@ type QuizEvent = {
 };
 type EventForm = Pick<
   QuizEvent,
-  'name' | 'description' | 'type' | 'scope' | 'participationMode' | 'subject' | 'classRange' | 'difficulty' | 'questionCount' | 'groupCount' | 'membersPerGroup' | 'membersPerHouse' | 'capacity' | 'rotationType' | 'competitionCategory' | 'competitionCategories'
+  'name' | 'description' | 'type' | 'scope' | 'participationMode' | 'subject' | 'classRange' | 'difficulty' | 'questionCount' | 'groupCount' | 'membersPerGroup' | 'membersPerHouse' | 'capacity' | 'competitionCategory' | 'competitionCategories'
 > & {
   competitionPath: 'direct_final' | 'with_selection';
   scheduledAt: Date | string | null;
@@ -167,7 +167,6 @@ type EventForm = Pick<
   levelRange: string;
   competitionCategory: string;
   competitionCategories: string[];
-  rotationType: 'unidirectional' | 'bidirectional';
 };
 
 type RoundForm = {
@@ -245,7 +244,6 @@ const blank: EventForm = {
   type: 'school',
   scope: 'school',
   participationMode: 'individual',
-  rotationType: 'unidirectional',
   subject: '',
   competitionCategory: '',
   competitionCategories: [],
@@ -548,9 +546,6 @@ export function EventsPage() {
       return group && group.maxMembers > form.membersPerGroup;
     })) {
       return notifications.show({ title: 'Group capacity mismatch', message: 'Increase the event member limit or choose groups whose maximum capacity fits this event.', color: 'yellow' });
-    }
-    if (form.competitionPath === 'with_selection' && form.selectionPassMarks > form.selectionTotalMarks) {
-      return notifications.show({ title: 'Invalid pass marks', message: 'Pass marks cannot exceed the selection examination total.', color: 'yellow' });
     }
     if (form.scope === 'subject' && form.subjectIds.length === 0) {
       return notifications.show({ title: 'Choose subjects', message: 'Select at least one active subject offered to the chosen class sections.', color: 'yellow' });
@@ -1406,14 +1401,6 @@ export function EventsPage() {
               </Text>
             </Grid.Col>
             <Grid.Col span={6}>
-              <Select
-                label="Participant rotation"
-                data={[{ value: 'unidirectional', label: 'Unidirectional' }, { value: 'bidirectional', label: 'Bidirectional' }]}
-                value={form.rotationType}
-                onChange={(rotationType) => rotationType && setForm({ ...form, rotationType: rotationType as EventForm['rotationType'] })}
-              />
-            </Grid.Col>
-            <Grid.Col span={6}>
               <TextInput
                 label="Subject"
                 placeholder="General knowledge"
@@ -1691,9 +1678,6 @@ export function EventsPage() {
                 </Grid.Col>
                 <Grid.Col span={4}>
                   <NumberInput label="Selection examination total marks" min={1} max={1000} value={form.selectionTotalMarks} onChange={(v) => setForm({ ...form, selectionTotalMarks: Number(v) || 1 })}/>
-                </Grid.Col>
-                <Grid.Col span={4}>
-                  <NumberInput label="Minimum qualifying marks" min={0} max={1000} value={form.selectionPassMarks} onChange={(v) => setForm({ ...form, selectionPassMarks: Number(v) || 0 })}/>
                 </Grid.Col>
                 <Grid.Col span={8}>
                   <Select
