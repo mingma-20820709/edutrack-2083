@@ -3071,6 +3071,7 @@ export class QuizzesService {
           subject: q.subject,
           category: q.category,
           topic: q.topic,
+          compatibleRoundFormats: q.compatibleRoundFormats ?? [],
           difficulty: q.difficulty,
         });
       });
@@ -3145,6 +3146,10 @@ export class QuizzesService {
           subject: question.subject,
           category: question.category,
           topic: question.topic,
+          curriculumUnitTitle: question.curriculumUnitTitle,
+          curriculumLessonTitle: question.curriculumLessonTitle,
+          curriculumTopicTitle: question.curriculumTopicTitle,
+          compatibleRoundFormats: question.compatibleRoundFormats ?? [],
           difficulty: question.difficulty,
         };
       });
