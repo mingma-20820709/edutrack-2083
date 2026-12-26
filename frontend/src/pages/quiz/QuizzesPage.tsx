@@ -771,10 +771,11 @@ export function QuizzesPage() {
     setRoundModalOpened(true);
     try {
       const [programmeResponse, roundsResponse] = await Promise.all([
-        api.get<Quiz>(`/quiz/quizzes/${quiz._id}`),
+        api.get<Quiz & { audienceAnswerSeconds?: number }>(`/quiz/quizzes/${quiz._id}`),
         api.get<ManagedQuizRound[]>(`/quiz/quizzes/${quiz._id}/rounds`),
       ]);
       setRoundProgramme(programmeResponse.data);
+      setNewRoundAudienceSeconds(programmeResponse.data.audienceAnswerSeconds ?? 20);
       setRoundQuestionOptions((programmeResponse.data.questions ?? []).map((question) => ({
         value: question.questionId,
         label: `Q${question.order}. ${question.text.slice(0, 110)}`,
