@@ -143,6 +143,9 @@ export class CreateQuizDto {
   @IsOptional() @IsInt() @Min(0) @Max(20) extraQuestionsPerRound?: number;
   @IsOptional() @IsString() @MaxLength(100) category?: string;
   @IsOptional() @IsArray() @IsString({ each: true }) topics?: string[];
+  @IsOptional() @IsArray() @IsString({ each: true }) curriculumUnits?: string[];
+  @IsOptional() @IsArray() @IsString({ each: true }) curriculumLessons?: string[];
+  @IsOptional() @IsArray() @IsObject({ each: true }) curriculumDetails?: Array<{ unitTitle: string; unitOrder?: number; lessonTitle: string; topics: string[] }>;
   @IsOptional() @IsIn(['easy', 'medium', 'hard', 'mixed']) difficulty?: 'easy' | 'medium' | 'hard' | 'mixed';
   @IsOptional() @IsInt() @Min(5) @Max(3600) regularQuestionSeconds?: number;
   @IsOptional() @IsInt() @Min(5) @Max(3600) passQuestionSeconds?: number;
