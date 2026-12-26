@@ -292,6 +292,7 @@ export interface Quiz {
   organizerIds?: Array<{ _id: string; displayName?: string; username?: string; role?: string } | string>;
   durationMinutes: number;
   perQuestionSeconds: number;
+  audienceAnswerSeconds?: number;
   totalMarks: number;
   passingMarks: number;
   negativeMarkingEnabled: boolean;
