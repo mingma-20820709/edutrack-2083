@@ -48,13 +48,13 @@ export class QuizzesService {
     @InjectModel(SharedAcademicQuestion.name) private readonly sharedQuestionModel: Model<SharedAcademicQuestion>,
     @InjectModel(GkQuestion.name) private readonly gkQuestionModel: Model<GkQuestion>,
     @InjectModel(Student.name) private readonly studentModel: Model<Student>,
-    @InjectModel(DailyAttendance.name) private readonly attendanceModel: Model<DailyAttendance>,
     @InjectModel(ParentStudent.name) private readonly parentStudentModel: Model<ParentStudent>,
     @InjectModel(SchoolClass.name) private readonly classModel: Model<SchoolClass>,
     @InjectModel(House.name) private readonly houseModel: Model<House>,
     @InjectModel(CompetitionGroup.name) private readonly groupModel: Model<CompetitionGroup>,
     @InjectModel(QuizEvent.name) private readonly eventModel: Model<QuizEvent>,
     private readonly academicManagement: AcademicManagementService,
+    @InjectModel(DailyAttendance.name) private readonly attendanceModel: Model<DailyAttendance>,
   ) {}
 
   /**
