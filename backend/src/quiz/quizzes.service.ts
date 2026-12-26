@@ -2263,6 +2263,20 @@ export class QuizzesService {
       else assessment.paperResults.push(value as never);
     }
     await quiz.save();
+    if (quiz.eventId) {
+      const event = await this.eventModel.findById(quiz.eventId);
+      if (event && String(event.selectionQuizId ?? '') === String(quiz._id)) {
+        const eventMaximum = Number(event.selectionTotalMarks ?? maxMarks);
+        for (const result of assessment.paperResults) {
+          const participant = event.participants.find((item) => String(item.studentId ?? '') === String(result.studentId));
+          if (!participant) continue;
+          const normalized = maxMarks > 0 ? (Number(result.marks ?? 0) / maxMarks) * eventMaximum : Number(result.marks ?? 0);
+          participant.selectionScore = Math.max(0, Math.min(eventMaximum || normalized, Math.round(normalized)));
+          participant.selectionScoreRecorded = !result.absent;
+        }
+        await event.save();
+      }
+    }
     return { saved: body.results?.length ?? 0, totalStudents: assessment.studentIds.length };
   }
 
