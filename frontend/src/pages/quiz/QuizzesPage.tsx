@@ -793,6 +793,17 @@ export function QuizzesPage() {
     }
   };
 
+  useEffect(() => {
+    if (!selectionQuiz?._id) return;
+    const refreshRoster = () => {
+      void api.get<{ rows: typeof selectionRoster }>(`/quiz/quizzes/${selectionQuiz._id}/selection-roster`)
+        .then(({ data }) => setSelectionRoster(data.rows ?? []))
+        .catch(() => {});
+    };
+    const interval = window.setInterval(refreshRoster, 5_000);
+    return () => window.clearInterval(interval);
+  }, [selectionQuiz?._id]);
+
   const openQuestionManager = (quiz: Quiz) => {
     setQuestionQuiz(quiz);
     setQuestionSelectionIds((quiz.questions ?? []).map((question) => question.questionId));
