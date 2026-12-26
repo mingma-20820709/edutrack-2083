@@ -773,11 +773,25 @@ export class QuizzesService {
         .select('_id')
         .lean();
       const groupIds = groups.map((g) => g._id);
+      const selectionEvents = await this.eventModel
+        .find({
+          participants: {
+            $elemMatch: {
+              studentId: student._id,
+              status: { $in: ['selected', 'recommended', 'qualified'] },
+            },
+          },
+        })
+        .select('_id')
+        .lean();
       const visibilityOr: Record<string, unknown>[] = [
         { programmeType: 'subject_classroom', classId: student.currentClassId },
         { programmeType: 'class_house', classId: student.currentClassId },
-        { programmeType: 'competition_event' },
+        { candidateStudentIds: student._id },
       ];
+      if (selectionEvents.length) {
+        visibilityOr.push({ eventId: { $in: selectionEvents.map((event) => event._id) } });
+      }
       if (student.houseId) visibilityOr.push({ houseIds: student.houseId });
       if (groupIds.length) visibilityOr.push({ groupIds: { $in: groupIds } });
 
