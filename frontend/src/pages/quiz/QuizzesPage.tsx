@@ -2185,7 +2185,6 @@ export function QuizzesPage() {
           <Stack gap="xs">
             {Array.from({ length: Math.max(1, roundProgramme?.noOfRounds ?? 1) }, (_, index) => {
               const round = programmeRounds.find((item) => item.order === index + 1);
-              const nextUnconfigured = !programmeRounds.some((item) => item.order < index + 1 && item.order > 0 && item.order <= index);
               return (
                 <Card key={index + 1} withBorder padding="sm">
                   {round ? (
@@ -2239,18 +2238,7 @@ export function QuizzesPage() {
           {editingRoundId && <>
           <Divider />
           <Title order={5}>Edit round settings</Title>
-          {false && !editingRoundId && (
-            <Select
-              label="Choose a predefined round"
-              description="Select a seeded round type to load its format and default timing and scoring rules. You can adjust the settings below."
-              searchable
-              clearable
-              placeholder={roundTemplates.length ? 'Choose a round from the library' : 'No round templates available'}
-              data={roundTemplates.map((template) => ({ value: template.code, label: `${template.name}${template.category ? ` · ${template.category.replaceAll('_', ' ')}` : ''}` }))}
-              value={selectedRoundTemplateCode}
-              onChange={applyRoundTemplate}
-            />
-          )}
+
           {selectedRoundTemplateCode && (() => {
             const template = roundTemplates.find((item) => item.code === selectedRoundTemplateCode);
             return template ? (
