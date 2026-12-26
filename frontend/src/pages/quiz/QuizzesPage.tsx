@@ -2075,7 +2075,7 @@ export function QuizzesPage() {
                           placeholder="Choose one or more units"
                           searchable
                           clearable
-                          data={curriculum.units.map((unit) => ({ value: unit.code, label: `Unit ${unit.order}. ${unit.title}${unit.titleNe ? ` · ${unit.titleNe}` : ''}` }))}
+                          data={Array.from(new Map(curriculum.units.map((unit) => [unit.code, unit])).values()).map((unit) => ({ value: unit.code, label: `Unit ${unit.order}. ${unit.title}${unit.titleNe ? ` · ${unit.titleNe}` : ''}` }))}
                           value={selectedCurriculumUnits}
                           onChange={(values) => {
                             const removed = selectedCurriculumUnits.filter((code) => !values.includes(code));
