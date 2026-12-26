@@ -74,6 +74,18 @@ export class SharedAcademicQuestion {
   @Prop({ trim: true })
   topic?: string;
 
+  @Prop({ trim: true, maxlength: 500 })
+  curriculumUnitTitle?: string;
+
+  @Prop({ trim: true, maxlength: 500 })
+  curriculumLessonTitle?: string;
+
+  @Prop({ trim: true, maxlength: 500 })
+  curriculumTopicTitle?: string;
+
+  @Prop({ type: [String], default: [] })
+  compatibleRoundFormats: string[];
+
   @Prop({ required: true, trim: true })
   difficulty: string;
 
