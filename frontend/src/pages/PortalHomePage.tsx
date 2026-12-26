@@ -81,7 +81,7 @@ export function PortalHomePage() {
   const openStudentQuiz = async (quiz: StudentQuiz) => {
     if (quiz.status !== 'live') return;
     const pin = selectionPins[quiz._id]?.trim();
-    if (quiz.selectionDate && !/^\\d{6}$/.test(pin ?? '')) {
+    if (quiz.selectionDate && !/^\d{6}$/.test(pin ?? '')) {
       notifications.show({ title: 'Enter the session PIN', message: 'Ask your quiz organizer for the six-digit selection PIN.', color: 'yellow' });
       return;
     }
@@ -185,7 +185,7 @@ export function PortalHomePage() {
                               maxLength={6}
                               inputMode="numeric"
                               value={selectionPins[quiz._id] ?? ''}
-                              onChange={(event) => setSelectionPins((current) => ({ ...current, [quiz._id]: event.currentTarget.value.replace(/\\D/g, '').slice(0, 6) }))}
+                              onChange={(event) => setSelectionPins((current) => ({ ...current, [quiz._id]: event.currentTarget.value.replace(/\D/g, '').slice(0, 6) }))}
                             />
                           )}
                           <Button
