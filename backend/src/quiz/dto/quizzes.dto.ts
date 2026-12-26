@@ -9,6 +9,7 @@ import {
   IsMongoId,
   IsNotEmpty,
   IsNumber,
+  IsObject,
   IsOptional,
   IsString,
   Max,
@@ -82,6 +83,7 @@ export class AutoPickQuestionsDto {
   @IsOptional() @IsArray() @IsString({ each: true }) topics?: string[];
   @IsOptional() @IsArray() @IsString({ each: true }) curriculumUnits?: string[];
   @IsOptional() @IsArray() @IsString({ each: true }) curriculumLessons?: string[];
+  @IsOptional() @IsArray() @IsObject({ each: true }) curriculumDetails?: Array<{ unitTitle: string; unitOrder?: number; lessonTitle: string; topics: string[] }>;
   @IsOptional() @IsArray() @IsEnum(QUESTION_TYPES, { each: true }) types?: QuestionType[];
   @IsInt() @Min(1) @Max(100) count: number;
   @IsOptional() @IsBoolean() includeEventSpecific?: boolean;
