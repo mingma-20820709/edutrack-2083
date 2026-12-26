@@ -248,7 +248,9 @@ export function QuizzesPage() {
   const [membersPerGroup, setMembersPerGroup] = useState(8);
   const [category, setCategory] = useState('');
   const [topicsText, setTopicsText] = useState<string[]>([]);
-  const [selectedCurriculumUnit, setSelectedCurriculumUnit] = useState<string | null>(null);
+  const [selectedCurriculumUnits, setSelectedCurriculumUnits] = useState<string[]>([]);
+  const [selectedCurriculumLessons, setSelectedCurriculumLessons] = useState<string[]>([]);
+  const [datePickerTarget, setDatePickerTarget] = useState<'selection' | 'final' | null>(null);
   const [openUnitCodes, setOpenUnitCodes] = useState<string[]>([]);
   const [openLessonCodes, setOpenLessonCodes] = useState<string[]>([]);
   const [audienceAnswerSeconds, setAudienceAnswerSeconds] = useState(20);
@@ -1948,100 +1950,76 @@ export function QuizzesPage() {
                     </Group>
                     {loadingSubjectTopics ? <Text size="sm" c="dimmed">Loading units, lessons and topics…</Text>
                     : curriculum.units.length ? (() => {
-                      const selectedUnit = curriculum.units.find((unit) => unit.code === selectedCurriculumUnit);
-                      const unitLessons = selectedUnit
-                        ? curriculum.lessons.filter((lesson) => lesson.unitCode === selectedUnit.code)
-                        : [];
-                      const unitTopicIds = curriculum.topics
-                        .filter((topic) => unitLessons.some((lesson) => lesson.code === topic.lessonCode))
-                        .map((topic) => topic._id);
-                      const unitSelectedCount = unitTopicIds.filter((id) => topicsText.includes(id)).length;
-                      const unitSelected = unitTopicIds.length > 0 && unitSelectedCount === unitTopicIds.length;
+                      const selectedUnits = curriculum.units.filter((unit) => selectedCurriculumUnits.includes(unit.code));
+                      const availableLessons = curriculum.lessons.filter((lesson) => selectedCurriculumUnits.includes(lesson.unitCode || ''));
+                      const selectedLessons = availableLessons.filter((lesson) => selectedCurriculumLessons.includes(lesson.code));
+                      const selectedTopicIds = new Set([
+                        ...curriculum.topics.filter((topic) => selectedCurriculumUnits.includes(curriculum.lessons.find((lesson) => lesson.code === topic.lessonCode)?.unitCode || '')).map((topic) => topic._id),
+                        ...curriculum.topics.filter((topic) => selectedCurriculumLessons.includes(topic.lessonCode || '')).map((topic) => topic._id),
+                      ]);
+                      const addTopicIds = (ids: string[]) => setTopicsText((current) => Array.from(new Set([...current, ...ids])));
+                      const removeTopicIds = (ids: string[]) => setTopicsText((current) => current.filter((id) => !ids.includes(id)));
                       return <>
-                        <Select
-                          label="Choose a curriculum unit"
-                          placeholder="Select a unit to view its lessons"
+                        <MultiSelect
+                          label="Select units"
+                          placeholder="Choose one or more units"
                           searchable
                           clearable
-                          data={curriculum.units.map((unit) => ({
-                            value: unit.code,
-                            label: `Unit ${unit.order}. ${unit.title}${unit.titleNe ? ` · ${unit.titleNe}` : ''}`,
-                          }))}
-                          value={selectedCurriculumUnit}
-                          onChange={(value) => {
-                            setSelectedCurriculumUnit(value);
-                            setOpenLessonCodes([]);
+                          data={curriculum.units.map((unit) => ({ value: unit.code, label: `Unit ${unit.order}. ${unit.title}${unit.titleNe ? ` · ${unit.titleNe}` : ''}` }))}
+                          value={selectedCurriculumUnits}
+                          onChange={(values) => {
+                            const removed = selectedCurriculumUnits.filter((code) => !values.includes(code));
+                            const removedLessonCodes = curriculum.lessons.filter((lesson) => removed.includes(lesson.unitCode || '')).map((lesson) => lesson.code);
+                            const removedTopicIds = curriculum.topics.filter((topic) => removed.includes(curriculum.lessons.find((lesson) => lesson.code === topic.lessonCode)?.unitCode || '')).map((topic) => topic._id);
+                            setSelectedCurriculumUnits(values);
+                            setSelectedCurriculumLessons((current) => current.filter((code) => !removedLessonCodes.includes(code)));
+                            removeTopicIds(removedTopicIds);
+                            const added = values.filter((code) => !selectedCurriculumUnits.includes(code));
+                            const addedTopicIds = curriculum.topics.filter((topic) => added.includes(curriculum.lessons.find((lesson) => lesson.code === topic.lessonCode)?.unitCode || '')).map((topic) => topic._id);
+                            addTopicIds(addedTopicIds);
                           }}
                         />
-                        {selectedUnit && <>
-                          <Paper withBorder radius="md" p="sm">
-                            <Group justify="space-between" align="center">
-                              <Text fw={700}>Unit {selectedUnit.order}. {selectedUnit.title}{selectedUnit.titleNe ? ` · ${selectedUnit.titleNe}` : ''}</Text>
-                              <Checkbox
-                                checked={unitSelected}
-                                indeterminate={unitSelectedCount > 0 && !unitSelected}
-                                disabled={!unitTopicIds.length}
-                                onChange={(event) => {
-                                  const checked = event.currentTarget.checked;
-                                  setTopicsText((current) => checked
-                                    ? Array.from(new Set([...current, ...unitTopicIds]))
-                                    : current.filter((id) => !unitTopicIds.includes(id)));
-                                }}
-                                label="Select all unit topics"
-                              />
-                            </Group>
-                            <Text size="xs" c="dimmed" mt={4}>Source: {selectedUnit.source || 'Not specified'} · {selectedUnit.verificationStatus || 'Verification not specified'}</Text>
-                          </Paper>
+                        <MultiSelect
+                          label="Select lessons"
+                          placeholder={selectedCurriculumUnits.length ? "Choose one or more lessons" : "Select units first"}
+                          searchable
+                          clearable
+                          disabled={!selectedCurriculumUnits.length}
+                          data={availableLessons.map((lesson) => ({ value: lesson.code, label: `${lesson.title}${lesson.titleNe ? ` · ${lesson.titleNe}` : ''}` }))}
+                          value={selectedCurriculumLessons}
+                          onChange={(values) => {
+                            const removed = selectedCurriculumLessons.filter((code) => !values.includes(code));
+                            const added = values.filter((code) => !selectedCurriculumLessons.includes(code));
+                            removeTopicIds(curriculum.topics.filter((topic) => removed.includes(topic.lessonCode || '')).map((topic) => topic._id));
+                            addTopicIds(curriculum.topics.filter((topic) => added.includes(topic.lessonCode || '')).map((topic) => topic._id));
+                            setSelectedCurriculumLessons(values);
+                          }}
+                        />
+                        {(selectedUnits.length > 0 || selectedLessons.length > 0) && <Paper withBorder radius="md" p="sm">
+                          <Text fw={700} size="sm" mb="xs">Selected units and lessons</Text>
                           <Stack gap="xs">
-                            {unitLessons.map((lesson) => {
-                              const lessonTopics = curriculum.topics.filter((topic) => topic.lessonCode === lesson.code);
-                              const lessonTopicIds = lessonTopics.map((topic) => topic._id);
-                              const lessonSelectedCount = lessonTopicIds.filter((id) => topicsText.includes(id)).length;
-                              const lessonSelected = lessonTopicIds.length > 0 && lessonSelectedCount === lessonTopicIds.length;
-                              const lessonOpen = openLessonCodes.includes(lesson.code);
-                              return (
-                                <Paper key={lesson.code} withBorder radius="md" p="sm">
-                                  <Group justify="space-between" align="center" wrap="nowrap">
-                                    <Checkbox
-                                      checked={lessonSelected}
-                                      indeterminate={lessonSelectedCount > 0 && !lessonSelected}
-                                      disabled={!lessonTopicIds.length}
-                                      onChange={(event) => {
-                                        const checked = event.currentTarget.checked;
-                                        setTopicsText((current) => checked
-                                          ? Array.from(new Set([...current, ...lessonTopicIds]))
-                                          : current.filter((id) => !lessonTopicIds.includes(id)));
-                                      }}
-                                      label={<Text fw={600} size="sm">{lesson.title}{lesson.titleNe ? ` · ${lesson.titleNe}` : ''}</Text>}
-                                    />
-                                    <Button size="compact-xs" variant="subtle" color="gray"
-                                      rightSection={<IconChevronDown size={13} style={{ transform: lessonOpen ? 'rotate(180deg)' : undefined, transition: 'transform 150ms ease' }} />}
-                                      onClick={() => setOpenLessonCodes((current) => lessonOpen ? current.filter((code) => code !== lesson.code) : [...current, lesson.code])}>
-                                      {lessonOpen ? 'Hide topics' : `View topics (${lessonTopics.length})`}
-                                    </Button>
-                                  </Group>
-                                  {lessonOpen && <Stack gap={4} mt={6} pl="md">
-                                    {lessonTopics.map((topic) => (
-                                      <Checkbox
-                                        key={topic._id}
-                                        checked={topicsText.includes(topic._id)}
-                                        onChange={(event) => {
-                                          const checked = event.currentTarget.checked;
-                                          setTopicsText((current) => checked
-                                            ? (current.includes(topic._id) ? current : [...current, topic._id])
-                                            : current.filter((id) => id !== topic._id));
-                                        }}
-                                        label={<Group gap="xs"><Text size="sm">{topic.title}</Text>{topic.titleNe && <Text size="xs" c="dimmed">{topic.titleNe}</Text>}</Group>}
-                                      />
-                                    ))}
-                                    {!lessonTopics.length && <Text size="xs" c="dimmed">No topics recorded for this lesson.</Text>}
-                                  </Stack>}
-                                </Paper>
-                              );
-                            })}
-                            {!unitLessons.length && <Text size="sm" c="dimmed">No lessons recorded for this unit.</Text>}
+                            {selectedUnits.map((unit) => <Box key={unit.code}>
+                              <Group justify="space-between" wrap="nowrap">
+                                <Text size="sm" fw={600}>Unit {unit.order}. {unit.title}{unit.titleNe ? ` · ${unit.titleNe}` : ''}</Text>
+                                <Button size="compact-xs" variant="subtle" color="red" onClick={() => {
+                                  setSelectedCurriculumUnits((current) => current.filter((code) => code !== unit.code));
+                                  const lessonCodes = curriculum.lessons.filter((lesson) => lesson.unitCode === unit.code).map((lesson) => lesson.code);
+                                  setSelectedCurriculumLessons((current) => current.filter((code) => !lessonCodes.includes(code)));
+                                  removeTopicIds(curriculum.topics.filter((topic) => lessonCodes.includes(topic.lessonCode || '')).map((topic) => topic._id));
+                                }}>Remove</Button>
+                              </Group>
+                              <Text size="xs" c="dimmed">{unit.source || 'Curriculum'} · {curriculum.lessons.filter((lesson) => lesson.unitCode === unit.code).length} lessons</Text>
+                            </Box>)}
+                            {selectedLessons.map((lesson) => <Group key={lesson.code} justify="space-between" wrap="nowrap" pl="md">
+                              <Text size="sm">{lesson.title}{lesson.titleNe ? ` · ${lesson.titleNe}` : ''}</Text>
+                              <Button size="compact-xs" variant="subtle" color="red" onClick={() => {
+                                setSelectedCurriculumLessons((current) => current.filter((code) => code !== lesson.code));
+                                removeTopicIds(curriculum.topics.filter((topic) => topic.lessonCode === lesson.code).map((topic) => topic._id));
+                              }}>Remove</Button>
+                            </Group>)}
                           </Stack>
-                        </>}
+                        </Paper>}
+                        <Text size="xs" c="dimmed">{selectedTopicIds.size} curriculum topics covered by selected units/lessons · {topicsText.length} topics selected in total</Text>
                       </>;
                     })() : <Alert color="yellow" variant="light">No national curriculum units were found for this class and subject. Check the Curriculum Library records.</Alert>}
                   </Stack>
@@ -2093,20 +2071,19 @@ export function QuizzesPage() {
             ]}
           />
           <SimpleGrid cols={{ base: 1, sm: 2 }}>
-            {finalRoundSetup === 'selection_then_final' && <NepaliDatePicker
-              label="Selection day (written qualification)"
-              description="नेपाली पात्रो अनुसार छनोट परीक्षाको मिति छान्नुहोस्।"
-              value={selectionDate ? new Date(`${selectionDate}T12:00:00`) : null}
-              onChange={(value) => setSelectionDate(value ? toLocalDateInputValue(value) : '')}
-            />}
-            <NepaliDatePicker
-              label="Final competition day"
-              description="नेपाली पात्रो अनुसार अन्तिम प्रतिस्पर्धाको मिति छान्नुहोस्।"
-              value={finalCompetitionDate ? new Date(`${finalCompetitionDate}T12:00:00`) : null}
-              minDate={finalRoundSetup === 'selection_then_final' && selectionDate ? new Date(`${selectionDate}T12:00:00`) : undefined}
-              onChange={(value) => setFinalCompetitionDate(value ? toLocalDateInputValue(value) : '')}
-            />
+            {finalRoundSetup === 'selection_then_final' && <Stack gap={4}>
+              <Text size="sm" fw={600}>Selection day</Text>
+              <Button variant="default" leftSection={<IconChevronDown size={14} />} onClick={() => setDatePickerTarget('selection')}>{selectionDate || 'Choose selection date'}</Button>
+            </Stack>}
+            <Stack gap={4}>
+              <Text size="sm" fw={600}>Final competition day</Text>
+              <Button variant="default" leftSection={<IconChevronDown size={14} />} onClick={() => setDatePickerTarget('final')}>{finalCompetitionDate || 'Choose final date'}</Button>
+            </Stack>
           </SimpleGrid>
+          <Modal opened={datePickerTarget !== null} onClose={() => setDatePickerTarget(null)} title={datePickerTarget === 'selection' ? 'Choose selection day' : 'Choose final competition day'} centered size="sm">
+            {datePickerTarget === 'selection' && <NepaliDatePicker label="Selection day" value={selectionDate ? new Date(`${selectionDate}T12:00:00`) : null} onChange={(value) => { setSelectionDate(value ? toLocalDateInputValue(value) : ''); setDatePickerTarget(null); }} />}
+            {datePickerTarget === 'final' && <NepaliDatePicker label="Final competition day" value={finalCompetitionDate ? new Date(`${finalCompetitionDate}T12:00:00`) : null} minDate={finalRoundSetup === 'selection_then_final' && selectionDate ? new Date(`${selectionDate}T12:00:00`) : undefined} onChange={(value) => { setFinalCompetitionDate(value ? toLocalDateInputValue(value) : ''); setDatePickerTarget(null); }} />}
+          </Modal>
           <Divider />
           <Text fw={700}>4. Scoring and timing</Text>
           <Grid>
