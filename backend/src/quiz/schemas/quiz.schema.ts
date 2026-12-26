@@ -429,6 +429,16 @@ export class Quiz {
   @Prop()
   scheduledAt?: Date;
 
+  // Selection-session access PIN is stored only as a one-way hash.
+  @Prop({ select: false })
+  accessPinHash?: string;
+
+  @Prop()
+  accessPinIssuedAt?: Date;
+
+  @Prop()
+  accessPinRevokedAt?: Date;
+
   @Prop()
   startedAt?: Date;
 
