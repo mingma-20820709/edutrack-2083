@@ -11,7 +11,6 @@ import {
   Checkbox,
   Grid,
   Group,
-  Loader,
   Modal,
   MultiSelect,
   TagsInput,
@@ -556,8 +555,6 @@ export function QuizzesPage() {
     setTopicsText([]);
     setSelectedCurriculumUnits([]);
     setSelectedCurriculumLessons([]);
-    setOpenUnitCodes([]);
-    setOpenLessonCodes([]);
     setAudienceAnswerSeconds(20);
     setDifficulty('mixed');
     setRegularQuestionSeconds(30);
@@ -613,7 +610,6 @@ export function QuizzesPage() {
       setTopicsText([]);
       setSelectedCurriculumUnits([]);
       setSelectedCurriculumLessons([]);
-      setOpenLessonCodes([]);
       return;
     }
     let cancelled = false;
