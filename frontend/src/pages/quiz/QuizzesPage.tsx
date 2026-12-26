@@ -248,6 +248,7 @@ export function QuizzesPage() {
   const [membersPerGroup, setMembersPerGroup] = useState(8);
   const [category, setCategory] = useState('');
   const [topicsText, setTopicsText] = useState<string[]>([]);
+  const [selectedCurriculumUnit, setSelectedCurriculumUnit] = useState<string | null>(null);
   const [openUnitCodes, setOpenUnitCodes] = useState<string[]>([]);
   const [openLessonCodes, setOpenLessonCodes] = useState<string[]>([]);
   const [audienceAnswerSeconds, setAudienceAnswerSeconds] = useState(20);
@@ -279,8 +280,10 @@ export function QuizzesPage() {
   const [showLeaderboardLive, setShowLeaderboardLive] = useState(true);
   const [liveDeliveryMode, setLiveDeliveryMode] = useState<QuizDeliveryMode>('self_paced');
   const [scheduledAt, setScheduledAt] = useState<Date | string | null>(null);
-  const [selectionDate, setSelectionDate] = useState<string>('');
-  const [finalCompetitionDate, setFinalCompetitionDate] = useState<string>('');
+  const [finalRoundSetup, setFinalRoundSetup] = useState<'direct_final' | 'selection_then_final'>('direct_final');
+  const todayInputDate = toLocalDateInputValue(new Date());
+  const [selectionDate, setSelectionDate] = useState<string>(todayInputDate);
+  const [finalCompetitionDate, setFinalCompetitionDate] = useState<string>(todayInputDate);
   const [newRoundAudienceFallback, setNewRoundAudienceFallback] = useState(false);
   const [newRoundAudienceSeconds, setNewRoundAudienceSeconds] = useState(20);
   const [newRoundAudiencePoints, setNewRoundAudiencePoints] = useState(0);
@@ -538,6 +541,7 @@ export function QuizzesPage() {
     setMembersPerGroup(8);
     setCategory('');
     setTopicsText([]);
+    setSelectedCurriculumUnit(null);
     setOpenUnitCodes([]);
     setOpenLessonCodes([]);
     setAudienceAnswerSeconds(20);
@@ -565,8 +569,10 @@ export function QuizzesPage() {
     setAcademicTopicFilters([]);
     setAutoClassLevel('');
     setScheduledAt(null);
-    setSelectionDate('');
-    setFinalCompetitionDate('');
+    const today = toLocalDateInputValue(new Date());
+    setFinalRoundSetup('direct_final');
+    setSelectionDate(today);
+    setFinalCompetitionDate(today);
     void loadModalRefs();
     setOpened(true);
   };
@@ -666,8 +672,9 @@ export function QuizzesPage() {
         regularQuestionSeconds,
         passQuestionSeconds,
         audienceAnswerSeconds,
-        selectionDate: selectionDate || undefined,
+        selectionDate: finalRoundSetup === 'selection_then_final' ? selectionDate || undefined : undefined,
         finalCompetitionDate: finalCompetitionDate || undefined,
+        finalRoundSetup,
         subject: (slot?.subjectName || subject).trim() || undefined,
         classId: slot?.classId || classId || undefined,
         timetableSlot: slot || undefined,
@@ -1937,42 +1944,52 @@ export function QuizzesPage() {
                       <Badge variant="light">{topicsText.length} selected</Badge>
                     </Group>
                     {loadingSubjectTopics ? <Text size="sm" c="dimmed">Loading units, lessons and topics…</Text>
-                    : curriculum.units.length ? curriculum.units.map((unit) => {
-                      const unitLessons = curriculum.lessons.filter((lesson) => lesson.unitCode === unit.code);
+                    : curriculum.units.length ? (() => {
+                      const selectedUnit = curriculum.units.find((unit) => unit.code === selectedCurriculumUnit);
+                      const unitLessons = selectedUnit
+                        ? curriculum.lessons.filter((lesson) => lesson.unitCode === selectedUnit.code)
+                        : [];
                       const unitTopicIds = curriculum.topics
                         .filter((topic) => unitLessons.some((lesson) => lesson.code === topic.lessonCode))
                         .map((topic) => topic._id);
                       const unitSelectedCount = unitTopicIds.filter((id) => topicsText.includes(id)).length;
                       const unitSelected = unitTopicIds.length > 0 && unitSelectedCount === unitTopicIds.length;
-                      const unitOpen = openUnitCodes.includes(unit.code);
-                      return (
-                        <Paper key={unit.code} withBorder radius="md" p="sm">
-                          <Group justify="space-between" align="center" wrap="nowrap">
-                            <Checkbox
-                              checked={unitSelected}
-                              indeterminate={unitSelectedCount > 0 && !unitSelected}
-                              disabled={!unitTopicIds.length}
-                              onChange={(event) => {
-                                const checked = event.currentTarget.checked;
-                                setTopicsText((current) => checked
-                                  ? Array.from(new Set([...current, ...unitTopicIds]))
-                                  : current.filter((id) => !unitTopicIds.includes(id)));
-                              }}
-                              label={<Text fw={700}>Unit {unit.order}. {unit.title}{unit.titleNe ? ` · ${unit.titleNe}` : ''}</Text>}
-                            />
-                            <Group gap="xs" wrap="nowrap">
-                              <Badge variant="light">{unitLessons.length} lessons</Badge>
-                              <Button size="compact-sm" variant="subtle" color="gray"
-                                rightSection={<IconChevronDown size={14} style={{ transform: unitOpen ? 'rotate(180deg)' : undefined, transition: 'transform 150ms ease' }} />}
-                                onClick={() => {
-                                  setOpenUnitCodes((current) => unitOpen ? current.filter((code) => code !== unit.code) : [...current, unit.code]);
-                                  if (unitOpen) setOpenLessonCodes((current) => current.filter((code) => !unitLessons.some((lesson) => lesson.code === code)));
-                                }}>
-                                {unitOpen ? 'Hide' : 'View lessons'}
-                              </Button>
+                      return <>
+                        <Select
+                          label="Choose a curriculum unit"
+                          placeholder="Select a unit to view its lessons"
+                          searchable
+                          clearable
+                          data={curriculum.units.map((unit) => ({
+                            value: unit.code,
+                            label: `Unit ${unit.order}. ${unit.title}${unit.titleNe ? ` · ${unit.titleNe}` : ''}`,
+                          }))}
+                          value={selectedCurriculumUnit}
+                          onChange={(value) => {
+                            setSelectedCurriculumUnit(value);
+                            setOpenLessonCodes([]);
+                          }}
+                        />
+                        {selectedUnit && <>
+                          <Paper withBorder radius="md" p="sm">
+                            <Group justify="space-between" align="center">
+                              <Text fw={700}>Unit {selectedUnit.order}. {selectedUnit.title}{selectedUnit.titleNe ? ` · ${selectedUnit.titleNe}` : ''}</Text>
+                              <Checkbox
+                                checked={unitSelected}
+                                indeterminate={unitSelectedCount > 0 && !unitSelected}
+                                disabled={!unitTopicIds.length}
+                                onChange={(event) => {
+                                  const checked = event.currentTarget.checked;
+                                  setTopicsText((current) => checked
+                                    ? Array.from(new Set([...current, ...unitTopicIds]))
+                                    : current.filter((id) => !unitTopicIds.includes(id)));
+                                }}
+                                label="Select all unit topics"
+                              />
                             </Group>
-                          </Group>
-                          {unitOpen && <Stack gap="xs" mt="sm" pl="sm">
+                            <Text size="xs" c="dimmed" mt={4}>Source: {selectedUnit.source || 'Not specified'} · {selectedUnit.verificationStatus || 'Verification not specified'}</Text>
+                          </Paper>
+                          <Stack gap="xs">
                             {unitLessons.map((lesson) => {
                               const lessonTopics = curriculum.topics.filter((topic) => topic.lessonCode === lesson.code);
                               const lessonTopicIds = lessonTopics.map((topic) => topic._id);
@@ -1980,7 +1997,7 @@ export function QuizzesPage() {
                               const lessonSelected = lessonTopicIds.length > 0 && lessonSelectedCount === lessonTopicIds.length;
                               const lessonOpen = openLessonCodes.includes(lesson.code);
                               return (
-                                <Box key={lesson.code} pl="sm" style={{ borderLeft: '2px solid var(--mantine-color-default-border)' }}>
+                                <Paper key={lesson.code} withBorder radius="md" p="sm">
                                   <Group justify="space-between" align="center" wrap="nowrap">
                                     <Checkbox
                                       checked={lessonSelected}
@@ -2016,14 +2033,14 @@ export function QuizzesPage() {
                                     ))}
                                     {!lessonTopics.length && <Text size="xs" c="dimmed">No topics recorded for this lesson.</Text>}
                                   </Stack>}
-                                </Box>
+                                </Paper>
                               );
                             })}
-                          </Stack>}
-                          <Text size="xs" c="dimmed" mt="sm">Source: {unit.source || 'Not specified'} · {unit.verificationStatus || 'Verification not specified'}</Text>
-                        </Paper>
-                      );
-                    }) : <Alert color="yellow" variant="light">No national curriculum units were found for this class and subject. Check the Curriculum Library records.</Alert>}
+                            {!unitLessons.length && <Text size="sm" c="dimmed">No lessons recorded for this unit.</Text>}
+                          </Stack>
+                        </>}
+                      </>;
+                    })() : <Alert color="yellow" variant="light">No national curriculum units were found for this class and subject. Check the Curriculum Library records.</Alert>}
                   </Stack>
                 </Grid.Col>
               ) : (
@@ -2061,19 +2078,29 @@ export function QuizzesPage() {
             <Text size="xs" c="dimmed">One question per student/group/house plus {extraQuestionsPerRound} reserve questions. Across {noOfRounds} rounds: {((participationMode==='individual'?participantCount:groupCount)+extraQuestionsPerRound)*noOfRounds} questions.</Text>
           </Card>
           <Divider />
-          <Text fw={700}>3. Competition dates</Text>
+          <Text fw={700}>3. Final round setup</Text>
+          <Select
+            label="Final round selection"
+            description="Choose whether this programme goes directly to the final or has a written selection round first."
+            value={finalRoundSetup}
+            onChange={(value) => setFinalRoundSetup((value || 'direct_final') as 'direct_final' | 'selection_then_final')}
+            data={[
+              { value: 'direct_final', label: 'Direct final round' },
+              { value: 'selection_then_final', label: 'With selection round, then final' },
+            ]}
+          />
           <SimpleGrid cols={{ base: 1, sm: 2 }}>
-            <NepaliDatePicker
+            {finalRoundSetup === 'selection_then_final' && <NepaliDatePicker
               label="Selection day (written qualification)"
               description="नेपाली पात्रो अनुसार छनोट परीक्षाको मिति छान्नुहोस्।"
               value={selectionDate ? new Date(`${selectionDate}T12:00:00`) : null}
               onChange={(value) => setSelectionDate(value ? toLocalDateInputValue(value) : '')}
-            />
+            />}
             <NepaliDatePicker
               label="Final competition day"
               description="नेपाली पात्रो अनुसार अन्तिम प्रतिस्पर्धाको मिति छान्नुहोस्।"
               value={finalCompetitionDate ? new Date(`${finalCompetitionDate}T12:00:00`) : null}
-              minDate={selectionDate ? new Date(`${selectionDate}T12:00:00`) : undefined}
+              minDate={finalRoundSetup === 'selection_then_final' && selectionDate ? new Date(`${selectionDate}T12:00:00`) : undefined}
               onChange={(value) => setFinalCompetitionDate(value ? toLocalDateInputValue(value) : '')}
             />
           </SimpleGrid>
