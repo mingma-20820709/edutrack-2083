@@ -195,6 +195,7 @@ export function QuizzesPage() {
   const [programmeRounds, setProgrammeRounds] = useState<ManagedQuizRound[]>([]);
   const [roundTemplates, setRoundTemplates] = useState<RoundTemplate[]>([]);
   const [selectedRoundTemplateCode, setSelectedRoundTemplateCode] = useState<string | null>(null);
+  const [newRoundRulesText, setNewRoundRulesText] = useState('');
   const [nextSlotTemplateCode, setNextSlotTemplateCode] = useState<string | null>(null);
   const [roundModalOpened, setRoundModalOpened] = useState(false);
   const [roundSaving, setRoundSaving] = useState(false);
@@ -792,6 +793,7 @@ export function QuizzesPage() {
     setNewRoundQuestionIds([]);
     setRoundQuestionOptions([]);
     setSelectedRoundTemplateCode(null);
+    setNextSlotTemplateCode(null);
     setRoundModalOpened(true);
     try {
       const [programmeResponse, roundsResponse, libraryResponse] = await Promise.all([
@@ -885,6 +887,7 @@ export function QuizzesPage() {
     const template = roundTemplates.find((item) => item.code === code);
     if (!template) return;
     setNewRoundName(template.name);
+    setNewRoundRulesText((template.rules ?? []).join('\n'));
     setNewRoundFormat(template.format || 'standard_qa');
     setNewRoundQuestionFormat((template.questionFormat as RoundQuestionFormat) || 'mixed');
     setNewRoundAnswerMode((template.answerMode as RoundAnswerMode) || 'direct');
@@ -903,7 +906,8 @@ export function QuizzesPage() {
     try {
       const payload = {
         name: newRoundName.trim(),
-        ...(selectedRoundTemplateCode ? { templateCode: selectedRoundTemplateCode, templateRules: roundTemplates.find((item) => item.code === selectedRoundTemplateCode)?.rules ?? [] } : {}),
+        ...(selectedRoundTemplateCode ? { templateCode: selectedRoundTemplateCode } : {}),
+        templateRules: newRoundRulesText.split('\n').map((rule) => rule.trim()).filter(Boolean),
         format: newRoundFormat,
         questionFormat: newRoundQuestionFormat,
         answerMode: newRoundAnswerMode,
@@ -2197,6 +2201,7 @@ export function QuizzesPage() {
                       <Button size="xs" variant="light" onClick={() => {
                         setEditingRoundId(round._id);
                         setNewRoundName(round.name);
+                        setNewRoundRulesText((round.templateRules ?? []).join('\n'));
                         setSelectedRoundTemplateCode(round.templateCode ?? null);
                         setNewRoundFormat(round.format);
                         setNewRoundQuestionFormat(round.questionFormat ?? 'mixed');
@@ -2256,6 +2261,7 @@ export function QuizzesPage() {
             ) : null;
           })()}
           <TextInput label="Round name" value={newRoundName} onChange={(event) => setNewRoundName(event.currentTarget.value)} placeholder="e.g. Rapid Fire" />
+          <Textarea label="Round rules and instructions" description="One rule per line. These rules are saved separately for this round and can be edited at any time." minRows={3} autosize value={newRoundRulesText} onChange={(event) => setNewRoundRulesText(event.currentTarget.value)} />
           <Select label="Round format" searchable data={roundFormatOptions} value={newRoundFormat} onChange={(value) => value && setNewRoundFormat(value)} />
           <SimpleGrid cols={2}>
             <Select label="Question format" searchable value={newRoundQuestionFormat} onChange={(value) => value && setNewRoundQuestionFormat(value as RoundQuestionFormat)} data={['mixed','mcq','single_choice','true_false','fill_blank','short_answer','written','matching','multiple_select','numerical','image','audio','video','puzzle'].map((value) => ({value,label:value.replaceAll('_',' ')}))} />
@@ -2318,6 +2324,7 @@ export function QuizzesPage() {
             <Button variant="default" onClick={() => {
               setEditingRoundId(null);
               setNewRoundName('');
+              setNewRoundRulesText('');
               setSelectedRoundTemplateCode(null);
               setNewRoundFormat('standard_qa');
               setNewRoundQuestionFormat('mixed');
