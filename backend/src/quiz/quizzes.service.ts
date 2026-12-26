@@ -2195,12 +2195,24 @@ export class QuizzesService {
       }
       return order;
     };
+    const variants: Types.ObjectId[][] = [];
+    for (let index = 0; index < 4; index += 1) {
+      let candidate = makeVariant();
+      let retries = 0;
+      while (questionIds.length > 1
+        && variants.some((existing) => existing.every((value, position) => String(value) === String(candidate[position])))
+        && retries < 24) {
+        candidate = makeVariant();
+        retries += 1;
+      }
+      variants.push(candidate);
+    }
     quiz.selectionAssessment = {
       mode: body.mode,
       topics,
       studentIds: eligibleIds,
       questionIds,
-      variantQuestionIds: Array.from({ length: 4 }, makeVariant),
+      variantQuestionIds: variants,
       questionCount,
       totalMarks: selected.reduce((sum, question) => sum + Number(question.marks ?? 1), 0),
       paperResults: [],
@@ -2295,7 +2307,7 @@ export class QuizzesService {
     let previousMarks: number | null = null, rank = 0;
     rows.forEach((row,index) => { if(previousMarks !== row.marks) rank=index+1; (row as typeof row & {rank:number}).rank=rank; previousMarks=row.marks; });
     return { quiz: { _id: quiz._id, title: quiz.title, selectionDate: quiz.selectionDate },
-      totalStudents: rows.length, attemptedCount: rows.filter((row) => row.attemptStatus !== 'not_attempted').length, rows };
+      totalStudents: rows.length, attemptedCount: rows.filter((row) => !['not_attempted', 'not_marked', 'absent'].includes(row.attemptStatus)).length, rows };
   }
 
   async getResults(id: string, userId: string, role: UserRole) {
