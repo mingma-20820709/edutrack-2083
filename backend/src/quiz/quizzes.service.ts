@@ -2207,8 +2207,20 @@ export class QuizzesService {
     const topics = [...new Set((body.topics ?? []).map((value) => value.trim()).filter(Boolean))];
     const eligibleIds = (body.studentIds?.length ? body.studentIds : quiz.candidateStudentIds ?? [])
       .map((value) => this.objectId(String(value), 'student'));
-    if (!eligibleIds.length) throw new BadRequestException('Select at least one eligible student');
-    const students = await this.studentModel.find({ _id: { $in: eligibleIds }, status: StudentStatus.ACTIVE }).select('_id').lean();
+    if (!eligibleIds.length) throw new BadRequestException('No students are marked present in today’s attendance register');
+    if (!quiz.classId) throw new BadRequestException('Attendance-based selection requires a class and section linked to this quiz');
+    const todayNepal = new Date(Date.now() + 345 * 60 * 1000).toISOString().slice(0, 10);
+    const attendance = await this.attendanceModel.findOne({ classId: quiz.classId, dateKey: todayNepal }).select('entries').lean();
+    if (!attendance) throw new BadRequestException(`Attendance has not been marked for ${todayNepal}. Mark attendance before generating the selection papers.`);
+    const presentIds = new Set((attendance.entries ?? [])
+      .filter((entry) => entry.status === AttendanceStatus.PRESENT || entry.status === AttendanceStatus.LATE)
+      .map((entry) => String(entry.studentId)));
+    if (eligibleIds.some((studentId) => !presentIds.has(String(studentId)))) {
+      throw new BadRequestException('Only students marked present in today’s attendance register can enter the selection round. Refresh the roster and generate again.');
+    }
+    const students = await this.studentModel.find({
+      _id: { $in: eligibleIds }, currentClassId: quiz.classId, status: StudentStatus.ACTIVE,
+    }).select('_id').lean();
     if (students.length !== eligibleIds.length) throw new BadRequestException('One or more selected students are inactive or unavailable');
     const sourceQuestionPool = quiz.selectionAssessment?.questionPool?.length
       ? quiz.selectionAssessment.questionPool
@@ -2393,9 +2405,7 @@ export class QuizzesService {
     if (!quiz.classId) throw new BadRequestException('Attendance-based selection requires a class and section linked to this quiz');
 
     // Use the scheduled selection date, falling back to today's Nepal calendar date.
-    const attendanceDate = quiz.selectionDate
-      ? new Date(quiz.selectionDate).toISOString().slice(0, 10)
-      : new Date(Date.now() + 5 * 60 * 60 * 1000 + 45 * 60 * 1000).toISOString().slice(0, 10);
+    const attendanceDate = new Date(Date.now() + 345 * 60 * 1000).toISOString().slice(0, 10);
     const [schoolClass, attendance] = await Promise.all([
       this.classModel.findById(quiz.classId).select('className section').lean(),
       this.attendanceModel.findOne({ classId: quiz.classId, dateKey: attendanceDate }).select('entries').lean(),
