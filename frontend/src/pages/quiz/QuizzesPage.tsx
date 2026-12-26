@@ -197,7 +197,6 @@ export function QuizzesPage() {
   const [roundTemplates, setRoundTemplates] = useState<RoundTemplate[]>([]);
   const [selectedRoundTemplateCode, setSelectedRoundTemplateCode] = useState<string | null>(null);
   const [newRoundRulesText, setNewRoundRulesText] = useState('');
-  const [nextSlotTemplateCode, setNextSlotTemplateCode] = useState<string | null>(null);
   const [roundDrafts, setRoundDrafts] = useState<Record<number, RoundDraft>>({});
   const [saveRoundDefaultsGlobally, setSaveRoundDefaultsGlobally] = useState(false);
   const [roundModalOpened, setRoundModalOpened] = useState(false);
@@ -796,7 +795,6 @@ export function QuizzesPage() {
     setNewRoundQuestionIds([]);
     setRoundQuestionOptions([]);
     setSelectedRoundTemplateCode(null);
-    setNextSlotTemplateCode(null);
     setRoundDrafts({});
     setSaveRoundDefaultsGlobally(false);
     setRoundModalOpened(true);
@@ -878,7 +876,8 @@ export function QuizzesPage() {
     if (!roundProgramme) return;
     const slots = Object.entries(roundDrafts).sort(([a], [b]) => Number(a) - Number(b));
     const expected = Math.max(1, roundProgramme.noOfRounds ?? 1) - programmeRounds.length;
-    if (slots.length !== expected) {
+    const expectedSlots = Array.from({ length: expected }, (_, index) => String(programmeRounds.length + index + 1));
+    if (slots.length !== expected || expectedSlots.some((slot) => !roundDrafts[Number(slot)])) {
       notifications.show({ title: 'Complete every round', message: `Choose a round type for all ${expected} remaining slot(s) before saving.`, color: 'yellow' });
       return;
     }
@@ -938,47 +937,6 @@ export function QuizzesPage() {
     }
   };
 
-  const createRoundFromTemplate = async () => {
-    if (!roundProgramme || !nextSlotTemplateCode) return;
-    const template = roundTemplates.find((item) => item.code === nextSlotTemplateCode);
-    if (!template) return;
-    setRoundSaving(true);
-    try {
-      const payload = {
-        name: template.name,
-        templateCode: template.code,
-        templateRules: template.rules ?? [],
-        format: template.format || 'standard_qa',
-        questionFormat: template.questionFormat || 'mixed',
-        answerMode: template.answerMode || 'direct',
-        questionCount: template.questionCount ?? 10,
-        qualificationMarks: 0,
-        timeLimitSeconds: template.timeLimitSeconds ?? 30,
-        correctPoints: template.correctPoints ?? 10,
-        wrongPenalty: 0,
-        negativeMarkingEnabled: false,
-        timeBonusPoints: 0,
-        allowSteal: false,
-        allowPass: false,
-        passPoints: template.passPoints ?? 5,
-        maxPassesPerQuestion: 0,
-        allowAudienceFallback: false,
-        audienceAnswerSeconds: roundProgramme.audienceAnswerSeconds ?? 20,
-        audiencePoints: 0,
-        rotationType: 'unidirectional',
-        questionIds: [],
-      };
-      const { data } = await api.post<ManagedQuizRound>(`/quiz/quizzes/${roundProgramme._id}/rounds`, payload);
-      setProgrammeRounds((current) => [...current, data].sort((a, b) => a.order - b.order));
-      setNextSlotTemplateCode(null);
-      notifications.show({ title: `Round ${data.order} added`, message: `${template.name} is ready. Open Edit to customize its settings and rules.`, color: 'green' });
-    } catch (error) {
-      notifications.show({ title: 'Could not add round', message: errMsg(error), color: 'red' });
-    } finally {
-      setRoundSaving(false);
-    }
-  };
-
   const applyRoundTemplate = (code: string | null) => {
     setSelectedRoundTemplateCode(code);
     const template = roundTemplates.find((item) => item.code === code);
@@ -1032,7 +990,21 @@ export function QuizzesPage() {
           payload,
         );
         setProgrammeRounds((current) => current.map((round) => round._id === data._id ? data : round));
-        notifications.show({ title: 'Round updated', message: 'Round configuration was saved.', color: 'green' });
+        if (saveRoundDefaultsGlobally && selectedRoundTemplateCode) {
+          const { data: updatedTemplate } = await api.patch<RoundTemplate>(`/quiz/round-library/${encodeURIComponent(selectedRoundTemplateCode)}`, {
+            name: newRoundName.trim(),
+            rules: newRoundRulesText.split('\\n').map((rule) => rule.trim()).filter(Boolean),
+            format: newRoundFormat,
+            questionFormat: newRoundQuestionFormat,
+            answerMode: newRoundAnswerMode,
+            questionCount: newRoundQuestionCount,
+            timeLimitSeconds: newRoundTimeLimit,
+            correctPoints: newRoundCorrectPoints,
+            passPoints: newRoundPassPoints,
+          });
+          setRoundTemplates((current) => current.map((template) => template.code === updatedTemplate.code ? updatedTemplate : template));
+        }
+        notifications.show({ title: 'Round updated', message: saveRoundDefaultsGlobally ? 'Round saved and shared defaults updated for future competitions.' : 'Round configuration was saved.', color: 'green' });
       } else {
         const { data } = await api.post<ManagedQuizRound>(`/quiz/quizzes/${roundProgramme._id}/rounds`, payload);
         setProgrammeRounds((current) => [...current, data].sort((a, b) => a.order - b.order));
@@ -1041,6 +1013,7 @@ export function QuizzesPage() {
       setEditingRoundId(null);
       setNewRoundName('');
       setSelectedRoundTemplateCode(null);
+      setSaveRoundDefaultsGlobally(false);
     } catch (error) {
       notifications.show({ title: 'Could not add round', message: errMsg(error), color: 'red' });
     } finally {
@@ -2435,8 +2408,9 @@ export function QuizzesPage() {
               data={[{ value: 'unidirectional', label: 'One-way (unidirectional)' }, { value: 'bidirectional', label: 'Two-way (bidirectional)' }]}
             />
           )}
+          <Checkbox checked={saveRoundDefaultsGlobally} onChange={(event) => setSaveRoundDefaultsGlobally(event.currentTarget.checked)} label="Also update this round type's shared defaults for future competitions" disabled={!selectedRoundTemplateCode} />
           <Group justify="flex-end">
-            <Button variant="default" onClick={() => setEditingRoundId(null)}>Cancel editing</Button>
+            <Button variant="default" onClick={() => { setEditingRoundId(null); setSaveRoundDefaultsGlobally(false); }}>Cancel editing</Button>
             <Button variant="default" onClick={() => {
               setEditingRoundId(null);
               setNewRoundName('');
