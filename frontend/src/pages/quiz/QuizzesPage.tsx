@@ -14,6 +14,7 @@ import {
   Loader,
   Modal,
   MultiSelect,
+  TagsInput,
   NumberInput,
   Paper,
   SegmentedControl,
@@ -263,8 +264,6 @@ export function QuizzesPage() {
   const [selectedCurriculumUnits, setSelectedCurriculumUnits] = useState<string[]>([]);
   const [selectedCurriculumLessons, setSelectedCurriculumLessons] = useState<string[]>([]);
   const [datePickerTarget, setDatePickerTarget] = useState<'selection' | 'final' | null>(null);
-  const [openUnitCodes, setOpenUnitCodes] = useState<string[]>([]);
-  const [openLessonCodes, setOpenLessonCodes] = useState<string[]>([]);
   const [audienceAnswerSeconds, setAudienceAnswerSeconds] = useState(20);
   const [difficulty, setDifficulty] = useState<'easy' | 'medium' | 'hard' | 'mixed'>('mixed');
   const [regularQuestionSeconds, setRegularQuestionSeconds] = useState(30);
@@ -819,32 +818,6 @@ export function QuizzesPage() {
     }
   };
 
-  const autoSelectRoundQuestions = async (round: ManagedQuizRound) => {
-    if (!roundProgramme) return;
-    setRoundSaving(true);
-    try {
-      const { data } = await api.post<{
-        roundId: string;
-        mainQuestionCount: number;
-        reserveQuestionCount: number;
-        questionIds: string[];
-        reserveQuestionIds: string[];
-      }>(`/quiz/quizzes/${roundProgramme._id}/rounds/${round._id}/auto-select-questions`);
-      setProgrammeRounds((current) => current.map((item) => item._id === round._id
-        ? { ...item, questionIds: data.questionIds, reserveQuestionIds: data.reserveQuestionIds }
-        : item));
-      notifications.show({
-        title: 'Round questions selected',
-        message: `${data.mainQuestionCount} main questions and ${data.reserveQuestionCount} reserve questions selected.`,
-        color: 'green',
-      });
-    } catch (error) {
-      notifications.show({ title: 'Automatic selection failed', message: errMsg(error), color: 'red' });
-    } finally {
-      setRoundSaving(false);
-    }
-  };
-
   const updateRoundDraft = (slot: number, patch: Partial<RoundDraft>) => {
     setRoundDrafts((current) => ({ ...current, [slot]: { ...current[slot], ...patch } as RoundDraft }));
   };
@@ -937,21 +910,6 @@ export function QuizzesPage() {
     } finally {
       setRoundSaving(false);
     }
-  };
-
-  const applyRoundTemplate = (code: string | null) => {
-    setSelectedRoundTemplateCode(code);
-    const template = roundTemplates.find((item) => item.code === code);
-    if (!template) return;
-    setNewRoundName(template.name);
-    setNewRoundRulesText((template.rules ?? []).join('\n'));
-    setNewRoundFormat(template.format || 'standard_qa');
-    setNewRoundQuestionFormat((template.questionFormat as RoundQuestionFormat) || 'mixed');
-    setNewRoundAnswerMode((template.answerMode as RoundAnswerMode) || 'direct');
-    setNewRoundQuestionCount(template.questionCount ?? 10);
-    setNewRoundTimeLimit(template.timeLimitSeconds ?? 30);
-    setNewRoundCorrectPoints(template.correctPoints ?? 10);
-    setNewRoundPassPoints(template.passPoints ?? 5);
   };
 
   const createProgrammeRound = async () => {
@@ -2183,20 +2141,13 @@ export function QuizzesPage() {
                 </Grid.Col>
               ) : (
                 <Grid.Col span={12}>
-                  <MultiSelect
+                  <TagsInput
                     label="Topics"
-                    placeholder="Enter or select multiple topics"
+                    placeholder="Enter topics and press Enter"
                     data={[]}
                     value={topicsText}
                     onChange={setTopicsText}
-                    searchable
                     clearable
-                    creatable
-                    getCreateLabel={(query) => `+ Add "${query}"`}
-                    onCreate={(query) => {
-                      const value = query.trim();
-                      return value;
-                    }}
                   />
                 </Grid.Col>
               )}
