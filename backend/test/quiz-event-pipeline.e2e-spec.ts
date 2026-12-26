@@ -250,7 +250,7 @@ describe('Competition event qualification pipeline (isolated MongoDB e2e)', () =
 
       const groupEvent = await eventModel.create({
         schoolEventId: new Types.ObjectId(),
-        name: 'Final Group Pipeline', type: 'group', scope: 'school', participationMode: 'group',
+        name: 'Final Group Pipeline', type: 'group', scope: 'school', participationMode: 'group', competitionPath: 'with_selection', qualificationConfirmed: true,
         subject: 'General Knowledge', classRange: '4-10', difficulty: 'mixed', questionCount: 2,
         status: 'upcoming', scheduledAt: new Date('2027-03-02T04:15:00.000Z'),
         selectionTotalMarks: 100, selectionPassMarks: 0, selectionMethod: 'overall_rank',
@@ -266,7 +266,7 @@ describe('Competition event qualification pipeline (isolated MongoDB e2e)', () =
 
       const individualEvent = await eventModel.create({
         schoolEventId: new Types.ObjectId(),
-        name: 'Final Individual Pipeline', type: 'classroom', scope: 'school', participationMode: 'individual',
+        name: 'Final Individual Pipeline', type: 'classroom', scope: 'school', participationMode: 'individual', competitionPath: 'with_selection', qualificationConfirmed: true,
         subject: 'General Knowledge', classRange: '4-10', difficulty: 'mixed', questionCount: 1,
         status: 'upcoming', scheduledAt: new Date('2027-03-02T04:15:00.000Z'),
         capacity: 2, applicationsOpen: false, createdBy: actorId, organizerIds: [actorId],
@@ -278,7 +278,7 @@ describe('Competition event qualification pipeline (isolated MongoDB e2e)', () =
 
       const houseEvent = await eventModel.create({
         schoolEventId: new Types.ObjectId(),
-        name: 'Final House Pipeline', type: 'house', scope: 'school', participationMode: 'house',
+        name: 'Final House Pipeline', type: 'house', scope: 'school', participationMode: 'house', competitionPath: 'with_selection', qualificationConfirmed: true,
         subject: 'General Knowledge', classRange: '4-10', difficulty: 'mixed', questionCount: 1,
         status: 'upcoming', scheduledAt: new Date('2027-03-02T04:15:00.000Z'),
         houseIds: [house._id], applicationsOpen: false, createdBy: actorId, organizerIds: [actorId],
