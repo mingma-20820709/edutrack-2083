@@ -879,7 +879,7 @@ export class QuizzesService {
     if (!quiz) throw new NotFoundException('Quiz not found');
 
     if (role === UserRole.STUDENT || role === UserRole.PARENT) {
-      const safeQuiz = this.redactQuizAnswers(quiz) as Record<string, unknown>;
+      const safeQuiz = this.redactQuizAnswers(quiz) as unknown as Record<string, unknown>;
       delete safeQuiz.questions;
       return safeQuiz;
     }
@@ -2210,6 +2210,7 @@ export class QuizzesService {
       }
       variants.push(candidate);
     }
+    const generatedAt = new Date();
     quiz.selectionAssessment = {
       mode: body.mode,
       topics,
@@ -2219,7 +2220,7 @@ export class QuizzesService {
       questionCount,
       totalMarks: selected.reduce((sum, question) => sum + Number(question.marks ?? 1), 0),
       paperResults: [],
-      generatedAt: new Date(),
+      generatedAt,
     } as never;
     quiz.candidateStudentIds = eligibleIds;
     await quiz.save();
@@ -2233,7 +2234,7 @@ export class QuizzesService {
         name,
         questionIds: quiz.selectionAssessment?.variantQuestionIds[index]?.map(String) ?? [],
       })),
-      generatedAt: quiz.selectionAssessment?.generatedAt,
+      generatedAt,
     };
   }
 
