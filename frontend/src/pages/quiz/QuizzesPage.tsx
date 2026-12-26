@@ -84,6 +84,7 @@ type EventItem = {
   rounds?: Array<{ name: string; format?: string; questionFormat?: string; answerMode?: string; questionCategoryMode?: string; questionCategories?: string[]; questionTopics?: string[]; questionCount?: number; timeLimitSeconds?: number }>;
 };
 type StaffUser = { _id: string; displayName?: string; username?: string; role: string };
+type RoundTemplate = { _id: string; code: string; name: string; nameNe?: string; description?: string; descriptionNe?: string; instructions?: string; instructionsNe?: string; rules?: string[]; rulesNe?: string[]; format?: string; questionFormat?: string; answerMode?: string; timeLimitSeconds?: number; questionCount?: number; correctPoints?: number; passPoints?: number; category?: string };
 type ManagedQuizRound = { _id: string; order: number; name: string; status: string; format: string; questionCount: number; qualificationMarks?: number; timeLimitSeconds: number; correctPoints: number; wrongPenalty?: number; negativeMarkingEnabled?: boolean; timeBonusPoints?: number; allowSteal?: boolean; allowPass: boolean; passPoints: number; maxPassesPerQuestion?: number; allowAudienceFallback?: boolean; audienceAnswerSeconds?: number; audiencePoints?: number; rotationType: 'unidirectional' | 'bidirectional'; questionQuizId?: string | { _id: string; title?: string }; questionIds?: string[]; reserveQuestionIds?: string[] };
 type IndependentGkQuestion = {
   _id: string; text: string; textNepali?: string; type: string; difficulty: string;
@@ -190,6 +191,8 @@ export function QuizzesPage() {
   const [participantTeamName, setParticipantTeamName] = useState('');
   const [roundProgramme, setRoundProgramme] = useState<Quiz | null>(null);
   const [programmeRounds, setProgrammeRounds] = useState<ManagedQuizRound[]>([]);
+  const [roundTemplates, setRoundTemplates] = useState<RoundTemplate[]>([]);
+  const [selectedRoundTemplateCode, setSelectedRoundTemplateCode] = useState<string | null>(null);
   const [roundModalOpened, setRoundModalOpened] = useState(false);
   const [roundSaving, setRoundSaving] = useState(false);
   const [editingRoundId, setEditingRoundId] = useState<string | null>(null);
@@ -783,11 +786,13 @@ export function QuizzesPage() {
     setNewRoundQuestionQuizId(null);
     setNewRoundQuestionIds([]);
     setRoundQuestionOptions([]);
+    setSelectedRoundTemplateCode(null);
     setRoundModalOpened(true);
     try {
-      const [programmeResponse, roundsResponse] = await Promise.all([
+      const [programmeResponse, roundsResponse, libraryResponse] = await Promise.all([
         api.get<Quiz & { audienceAnswerSeconds?: number }>(`/quiz/quizzes/${quiz._id}`),
         api.get<ManagedQuizRound[]>(`/quiz/quizzes/${quiz._id}/rounds`),
+        api.get<{ templates: RoundTemplate[] }>('/quiz/round-library'),
       ]);
       setRoundProgramme(programmeResponse.data);
       setNewRoundAudienceSeconds(programmeResponse.data.audienceAnswerSeconds ?? 20);
@@ -796,6 +801,7 @@ export function QuizzesPage() {
         label: `Q${question.order}. ${question.text.slice(0, 110)}`,
       })));
       setProgrammeRounds(roundsResponse.data);
+      setRoundTemplates(libraryResponse.data.templates ?? []);
     } catch (error) {
       setProgrammeRounds([]);
       notifications.show({ title: 'Could not load rounds', message: errMsg(error), color: 'red' });
@@ -826,6 +832,18 @@ export function QuizzesPage() {
     } finally {
       setRoundSaving(false);
     }
+  };
+
+  const applyRoundTemplate = (code: string | null) => {
+    setSelectedRoundTemplateCode(code);
+    const template = roundTemplates.find((item) => item.code === code);
+    if (!template) return;
+    setNewRoundName(template.name);
+    setNewRoundFormat(template.format || template.questionFormat || 'standard_qa');
+    setNewRoundQuestionCount(template.questionCount ?? 10);
+    setNewRoundTimeLimit(template.timeLimitSeconds ?? 30);
+    setNewRoundCorrectPoints(template.correctPoints ?? 10);
+    setNewRoundPassPoints(template.passPoints ?? 5);
   };
 
   const createProgrammeRound = async () => {
@@ -1419,7 +1437,7 @@ export function QuizzesPage() {
                           >
                             Results
                           </Button>
-                          {isStaff && !showArchived && ['competition_event', 'class_house'].includes(quiz.programmeType) && (
+                          {isStaff && !showArchived && (
                             <Button size="xs" variant="light" color="violet" onClick={() => void openProgrammeRounds(quiz)}>
                               Rounds
                             </Button>
@@ -2180,6 +2198,34 @@ export function QuizzesPage() {
           )}
           <Divider />
           <Title order={5}>{editingRoundId ? 'Edit round' : 'Add a round'}</Title>
+          {!editingRoundId && (
+            <Select
+              label="Choose a predefined round"
+              description="Select a seeded round type to load its format and default timing and scoring rules. You can adjust the settings below."
+              searchable
+              clearable
+              placeholder={roundTemplates.length ? 'Choose a round from the library' : 'No round templates available'}
+              data={roundTemplates.map((template) => ({ value: template.code, label: `${template.name}${template.category ? ` · ${template.category.replaceAll('_', ' ')}` : ''}` }))}
+              value={selectedRoundTemplateCode}
+              onChange={applyRoundTemplate}
+            />
+          )}
+          {selectedRoundTemplateCode && (() => {
+            const template = roundTemplates.find((item) => item.code === selectedRoundTemplateCode);
+            return template ? (
+              <Card withBorder padding="sm" radius="md">
+                <Stack gap={6}>
+                  <Text fw={600} size="sm">{template.name}</Text>
+                  {template.nameNe && <Text size="sm" c="dimmed">{template.nameNe}</Text>}
+                  {template.description && <Text size="sm">{template.description}</Text>}
+                  {template.instructions && <Text size="sm" c="dimmed">{template.instructions}</Text>}
+                  {(template.rules ?? []).map((rule, index) => <Text size="sm" key={index}>• {rule}</Text>)}
+                  {(template.rulesNe ?? []).map((rule, index) => <Text size="sm" c="dimmed" key={`ne-${index}`}>• {rule}</Text>)}
+                  {template.answerMode && <Badge variant="light">Answer: {template.answerMode.replaceAll('_', ' ')}</Badge>}
+                </Stack>
+              </Card>
+            ) : null;
+          })()}
           <TextInput label="Round name" value={newRoundName} onChange={(event) => setNewRoundName(event.currentTarget.value)} placeholder="e.g. Rapid Fire" />
           <Select label="Round format" searchable data={roundFormatOptions} value={newRoundFormat} onChange={(value) => value && setNewRoundFormat(value)} />
           <Select
@@ -2239,6 +2285,7 @@ export function QuizzesPage() {
             <Button variant="default" onClick={() => {
               setEditingRoundId(null);
               setNewRoundName('');
+              setSelectedRoundTemplateCode(null);
               setNewRoundFormat('standard_qa');
               setNewRoundQuestionCount(10);
               setNewRoundQualificationMarks(0);
