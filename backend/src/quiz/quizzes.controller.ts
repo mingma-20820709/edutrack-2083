@@ -324,6 +324,26 @@ export class QuizzesController {
     return this.quizzes.gradeAttempt(id, attemptId, dto, userId, role);
   }
 
+  @Post('quizzes/:id/access-pin')
+  @Roles(...quizStaffRoles)
+  generateAccessPin(
+    @Param('id') id: string,
+    @CurrentUser('userId') userId: string,
+    @CurrentUser('role') role: UserRole,
+  ) {
+    return this.quizzes.generateAccessPin(id, userId, role);
+  }
+
+  @Delete('quizzes/:id/access-pin')
+  @Roles(...quizStaffRoles)
+  revokeAccessPin(
+    @Param('id') id: string,
+    @CurrentUser('userId') userId: string,
+    @CurrentUser('role') role: UserRole,
+  ) {
+    return this.quizzes.revokeAccessPin(id, userId, role);
+  }
+
   @Get('quizzes/:id/selection-roster')
   @Roles(...quizStaffRoles)
   getSelectionRoster(@Param('id') id: string, @CurrentUser('userId') userId: string, @CurrentUser('role') role: UserRole) {
