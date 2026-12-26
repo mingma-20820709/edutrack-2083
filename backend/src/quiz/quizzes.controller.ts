@@ -142,6 +142,17 @@ export class QuizzesController {
     return this.quizzes.autoSelectRoundQuestions(id, roundId, userId, role, schoolId);
   }
 
+  @Delete('quizzes/:id/rounds/:roundId')
+  @Roles(...quizStaffRoles)
+  removeRound(
+    @Param('id') id: string,
+    @Param('roundId') roundId: string,
+    @CurrentUser('userId') userId: string,
+    @CurrentUser('role') role: UserRole,
+  ) {
+    return this.quizzes.removeRound(id, roundId, userId, role);
+  }
+
   @Patch('quizzes/:id/rounds/:roundId')
   @Roles(...quizStaffRoles)
   updateRound(
