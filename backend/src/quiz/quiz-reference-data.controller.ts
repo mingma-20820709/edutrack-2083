@@ -49,7 +49,7 @@ export class QuizReferenceDataController {
     return { templates, examples };
   }
   @Patch('quiz/round-library/:code')
-  @Roles(...academicRoles)
+  @Roles(...quizRoles)
   async updateRoundTemplate(
     @Param('code') code: string,
     @Body() body: Record<string, unknown>,
