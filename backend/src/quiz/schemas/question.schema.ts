@@ -159,6 +159,9 @@ export class Question {
   @Prop({ trim: true })
   topic?: string;
 
+  @Prop({ type: [String], default: [] })
+  compatibleRoundFormats: string[];
+
   @Prop({ type: String, required: true, enum: QUESTION_DIFFICULTIES })
   difficulty: QuestionDifficulty;
 
