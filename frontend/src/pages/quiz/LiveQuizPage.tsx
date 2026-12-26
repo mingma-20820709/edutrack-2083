@@ -357,6 +357,7 @@ export function LiveQuizPage() {
             <Group gap="xs">
               <Title order={2}>{state.title}</Title>
               <Badge color={state.status === 'live' ? 'green' : 'indigo'} size="lg">{state.status.toUpperCase()}</Badge>
+              {!isStaff && state.myAttempt?.selectionSet !== undefined && <Badge color="violet" variant="light">Your set: {['A', 'B', 'C', 'D'][state.myAttempt.selectionSet] ?? '—'}</Badge>}
             </Group>
             <Text size="xs" c="dimmed">
               Question {activeQuestionNumber} of {state.totalQuestions} · {state.totalMarks} total marks ·{' '}
