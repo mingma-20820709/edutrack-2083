@@ -285,6 +285,7 @@ export class ApproveQuizDto {
 }
 
 export class JoinQuizDto {
+  @IsOptional() @IsString() @MaxLength(12) pin?: string;
   @IsOptional() @IsEnum(['student', 'house', 'group', 'team']) participantType?: 'student' | 'house' | 'group' | 'team';
   @IsOptional() @IsMongoId() studentId?: string;
   @IsOptional() @IsMongoId() houseId?: string;
