@@ -16,6 +16,8 @@ import {
 
 export class CreateQuizRoundDto {
   @IsString() @MaxLength(80) name: string;
+  @IsOptional() @IsString() @MaxLength(80) templateCode?: string;
+  @IsOptional() @IsArray() @IsString({ each: true }) templateRules?: string[];
   @IsOptional() @IsEnum(QUIZ_ROUND_FORMATS) format?: (typeof QUIZ_ROUND_FORMATS)[number];
   @IsOptional() @IsEnum(QUIZ_QUESTION_FORMATS) questionFormat?: (typeof QUIZ_QUESTION_FORMATS)[number];
   @IsOptional() @IsEnum(QUIZ_ANSWER_MODES) answerMode?: (typeof QUIZ_ANSWER_MODES)[number];
@@ -47,6 +49,8 @@ export class CreateQuizRoundDto {
 
 export class UpdateQuizRoundDto {
   @IsOptional() @IsString() @MaxLength(80) name?: string;
+  @IsOptional() @IsString() @MaxLength(80) templateCode?: string;
+  @IsOptional() @IsArray() @IsString({ each: true }) templateRules?: string[];
   @IsOptional() @IsEnum(QUIZ_ROUND_STATUSES) status?: (typeof QUIZ_ROUND_STATUSES)[number];
   @IsOptional() @IsEnum(QUIZ_ROUND_FORMATS) format?: (typeof QUIZ_ROUND_FORMATS)[number];
   @IsOptional() @IsEnum(QUIZ_QUESTION_FORMATS) questionFormat?: (typeof QUIZ_QUESTION_FORMATS)[number];
