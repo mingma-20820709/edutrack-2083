@@ -2185,7 +2185,10 @@ export class QuizzesService {
     if (!eligibleIds.length) throw new BadRequestException('Select at least one eligible student');
     const students = await this.studentModel.find({ _id: { $in: eligibleIds }, status: StudentStatus.ACTIVE }).select('_id').lean();
     if (students.length !== eligibleIds.length) throw new BadRequestException('One or more selected students are inactive or unavailable');
-    let available = quiz.questions ?? [];
+    const sourceQuestionPool = quiz.selectionAssessment?.questionPool?.length
+      ? quiz.selectionAssessment.questionPool
+      : quiz.questions ?? [];
+    let available = sourceQuestionPool;
     if (body.questionIds?.length) {
       const ids = new Set(body.questionIds.map(String));
       available = available.filter((question) => ids.has(String(question.questionId)));
@@ -2238,6 +2241,7 @@ export class QuizzesService {
       topics,
       studentIds: eligibleIds,
       questionIds,
+      questionPool: sourceQuestionPool,
       variantQuestionIds: variants,
       studentSetAssignments,
       questionCount,
