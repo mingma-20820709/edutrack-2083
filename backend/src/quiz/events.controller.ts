@@ -128,6 +128,16 @@ export class EventsController {
   }
 
   @Roles(...organizers)
+  @Post(':id/confirm-qualification')
+  confirmQualification(
+    @Param('id') id: string,
+    @CurrentUser('userId') userId: string,
+    @CurrentUser('role') role: UserRole,
+  ) {
+    return this.events.confirmQualification(id, userId, role);
+  }
+
+  @Roles(...organizers)
   @Post(':id/randomize-groups')
   randomizeGroups(
     @Param('id') id: string,
