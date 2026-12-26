@@ -321,6 +321,8 @@ export class Quiz {
   @Prop({ min: 0, max: 10000, default: 0 }) plannedQuestionsPerRound: number;
   @Prop({ trim: true, maxlength: 100 }) category?: string;
   @Prop({ type: [String], default: [] }) topics: string[];
+  @Prop({ type: [String], default: [] }) curriculumUnits: string[];
+  @Prop({ type: [String], default: [] }) curriculumLessons: string[];
   @Prop({ type: String, enum: ['easy', 'medium', 'hard', 'mixed'], default: 'mixed' }) difficulty: string;
   @Prop({ min: 5, max: 3600, default: 30 }) regularQuestionSeconds: number;
   @Prop({ min: 5, max: 3600, default: 20 }) passQuestionSeconds: number;
