@@ -2146,7 +2146,7 @@ export function QuizzesPage() {
                   <Group justify="space-between">
                     <Stack gap={2}>
                       <Text fw={600} size="sm">{round.order}. {round.name}</Text>
-                      <Text size="xs" c="dimmed">{round.format.replaceAll('_', ' ')} · {round.questionCount} questions · {round.timeLimitSeconds}s · {round.correctPoints} correct points</Text>
+                      <Text size="xs" c="dimmed">{round.format.replaceAll('_', ' ')} · {(round.questionFormat ?? 'mixed').replaceAll('_', ' ')} · {(round.answerMode ?? 'direct').replaceAll('_', ' ')} · {round.questionCount} questions · {round.timeLimitSeconds}s · {round.correctPoints} correct points</Text>
                       <Text size="xs" c="dimmed">
                         {round.negativeMarkingEnabled ? `−${round.wrongPenalty ?? 0} wrong penalty` : 'No negative marking'}
                         {' · +' + (round.timeBonusPoints ?? 0) + ' time bonus'}
