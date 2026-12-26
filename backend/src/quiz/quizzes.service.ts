@@ -1728,9 +1728,11 @@ export class QuizzesService {
       if (existing) return existing;
 
       const participantName = [student.firstName, student.middleName, student.lastName].filter(Boolean).join(' ');
-      const studentHex = String(student._id);
+      const assignedSet = quiz.selectionAssessment?.studentSetAssignments?.find(
+        (item) => String(item.studentId) === String(student._id),
+      )?.setIndex;
       const selectionSet = quiz.selectionAssessment?.mode === 'online' && quiz.selectionAssessment.variantQuestionIds?.length === 4
-        ? Number.parseInt(studentHex.slice(-1), 16) % 4
+        ? assignedSet ?? Number.parseInt(String(student._id).slice(-1), 16) % 4
         : undefined;
       return this.attemptModel.create({
         quizId: quiz._id,
@@ -2209,6 +2211,15 @@ export class QuizzesService {
       }
       return order;
     };
+    const shuffledStudents = [...eligibleIds];
+    for (let index = shuffledStudents.length - 1; index > 0; index -= 1) {
+      const swapIndex = randomInt(index + 1);
+      [shuffledStudents[index], shuffledStudents[swapIndex]] = [shuffledStudents[swapIndex], shuffledStudents[index]];
+    }
+    const studentSetAssignments = shuffledStudents.map((studentId, index) => ({
+      studentId,
+      setIndex: index % 4,
+    }));
     const variants: Types.ObjectId[][] = [];
     for (let index = 0; index < 4; index += 1) {
       let candidate = makeVariant();
@@ -2228,6 +2239,7 @@ export class QuizzesService {
       studentIds: eligibleIds,
       questionIds,
       variantQuestionIds: variants,
+      studentSetAssignments,
       questionCount,
       totalMarks: selected.reduce((sum, question) => sum + Number(question.marks ?? 1), 0),
       paperResults: [],
@@ -2310,7 +2322,7 @@ export class QuizzesService {
       .select('firstName middleName lastName admissionNumber rollNumber currentClassId houseId')
       .populate('currentClassId', 'className section').populate('houseId', 'name color')
       .sort({ rollNumber: 1, firstName: 1, lastName: 1 }).lean();
-    const attempts = await this.attemptModel.find({ quizId: quiz._id }).select('studentId totalScore status submittedAt').lean();
+    const attempts = await this.attemptModel.find({ quizId: quiz._id }).select('studentId totalScore status submittedAt selectionSet').lean();
     const bestByStudent = new Map<string, typeof attempts[number]>();
     for (const attempt of attempts) {
       if (!attempt.studentId) continue;
@@ -2331,6 +2343,9 @@ export class QuizzesService {
         name: [student.firstName, student.middleName, student.lastName].filter(Boolean).join(' '),
         rollNumber: student.rollNumber ?? null, className: cls?.className ?? '', section: cls?.section ?? '',
         houseName: house?.name ?? '', marks: recordedMarks ?? 0,
+        questionSet: quiz.selectionAssessment?.studentSetAssignments?.find((item) => String(item.studentId) === String(student._id))
+          ? ['A', 'B', 'C', 'D'][quiz.selectionAssessment.studentSetAssignments.find((item) => String(item.studentId) === String(student._id))!.setIndex]
+          : attempt?.selectionSet !== undefined ? ['A', 'B', 'C', 'D'][attempt.selectionSet] : null,
         attemptStatus: recordedStatus, submittedAt: attempt?.submittedAt ?? paperResult?.updatedAt ?? null };
     }).sort((a,b) => b.marks-a.marks || (a.rollNumber ?? Number.MAX_SAFE_INTEGER)-(b.rollNumber ?? Number.MAX_SAFE_INTEGER) || a.name.localeCompare(b.name));
     let previousMarks: number | null = null, rank = 0;
