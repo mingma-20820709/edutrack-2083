@@ -367,6 +367,16 @@ export class QuizzesController {
     return this.quizzes.recordPaperSelectionMarks(id, body, userId, role);
   }
 
+  @Post('quizzes/:id/selection-assessment/qualify')
+  @Roles(...quizStaffRoles)
+  qualifyPaperSelection(
+    @Param('id') id: string,
+    @CurrentUser('userId') userId: string,
+    @CurrentUser('role') role: UserRole,
+  ) {
+    return this.quizzes.qualifyPaperSelection(id, userId, role);
+  }
+
   @Get('quizzes/:id/selection-roster')
   @Roles(...quizStaffRoles)
   getSelectionRoster(@Param('id') id: string, @CurrentUser('userId') userId: string, @CurrentUser('role') role: UserRole) {
