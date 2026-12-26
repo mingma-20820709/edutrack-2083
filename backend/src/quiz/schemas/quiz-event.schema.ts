@@ -328,6 +328,11 @@ export class QuizEvent {
   @Prop({ default: true })
   applicationsOpen: boolean;
 
+  // Explicit organizer sign-off is required before a written-selection roster
+  // can be copied into a final quiz. Any subsequent roster/score edit clears it.
+  @Prop({ type: Boolean, default: false })
+  qualificationConfirmed: boolean;
+
   @Prop({ type: Types.ObjectId, ref: 'User' })
   createdBy?: Types.ObjectId;
 
