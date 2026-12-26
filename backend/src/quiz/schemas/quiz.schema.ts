@@ -266,6 +266,9 @@ export class QuizSelectionAssessment {
   @Prop({ type: [[Types.ObjectId]], default: [] })
   variantQuestionIds: Types.ObjectId[][];
 
+  @Prop({ type: [Object], default: [] })
+  studentSetAssignments: Array<{ studentId: Types.ObjectId; setIndex: number }>;
+
   @Prop({ min: 1, max: 200, default: 20 })
   questionCount: number;
 
