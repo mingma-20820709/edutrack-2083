@@ -274,7 +274,7 @@ export function SelectionManagementPage() {
         </Card>
       )}
 
-      {sets.length > 0 && (
+      {roster.length > 0 && (
         <Card withBorder p="md">
           <Group justify="space-between" mb="sm">
             <div><Title order={4}>2. Eligible students & selection ranking</Title><Text size="xs" c="dimmed">{mode === 'paper' ? `Enter marks out of ${total}; ranking updates automatically as you type.` : 'Online attempts and rankings refresh automatically.'}</Text></div>
@@ -292,13 +292,13 @@ export function SelectionManagementPage() {
                   <Table.Td><Text fw={500}>{row.name}</Text><Text size="xs" c="dimmed">{row.className} {row.section}</Text></Table.Td>
                   <Table.Td><Badge color="green">Present</Badge></Table.Td>
                   <Table.Td>{row.questionSet ?? '—'}</Table.Td>
-                  <Table.Td>{mode === 'paper' ? <TextInput type="number" min={0} max={total} value={value} onChange={(event) => setMarks((old) => ({ ...old, [row.studentId]: event.currentTarget.value }))} placeholder="Enter marks" /> : row.hasMarks ? row.marks : 'Not attempted'}</Table.Td>
+                  <Table.Td>{mode === 'paper' && sets.length > 0 ? <TextInput type="number" min={0} max={total} value={value} onChange={(event) => setMarks((old) => ({ ...old, [row.studentId]: event.currentTarget.value }))} placeholder="Enter marks" /> : row.hasMarks ? row.marks : mode === 'paper' ? 'Generate papers first' : 'Not attempted'}</Table.Td>
                   <Table.Td>{mode === 'paper' && row.liveRank ? qualified ? <Badge color="green">Top {targetQualified}</Badge> : <Badge color="gray">Not qualified</Badge> : row.qualified ? <Badge color="green">Qualified</Badge> : 'Pending'}</Table.Td>
                 </Table.Tr>;
               })}</Table.Tbody>
             </Table>
           </Table.ScrollContainer>
-          {mode === 'paper' ? <Group justify="space-between" mt="md">
+          {mode === 'paper' && sets.length > 0 ? <Group justify="space-between" mt="md">
             <Text size="sm" c="dimmed">{rankedRows.filter((row) => row.liveMarks !== null).length} / {students.length} marks entered · top {targetQualified} qualify</Text>
             <Button color="violet" loading={qualifying} disabled={!targetQualified || students.length === 0 || students.some((id) => !marks[id]?.trim() && !roster.find((row) => row.studentId === id)?.hasMarks)} onClick={() => void rankAndQualify()}>Save marks & confirm top {targetQualified}</Button>
           </Group> : null}
