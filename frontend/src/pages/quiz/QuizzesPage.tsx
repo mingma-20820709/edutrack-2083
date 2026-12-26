@@ -195,6 +195,7 @@ export function QuizzesPage() {
   const [programmeRounds, setProgrammeRounds] = useState<ManagedQuizRound[]>([]);
   const [roundTemplates, setRoundTemplates] = useState<RoundTemplate[]>([]);
   const [selectedRoundTemplateCode, setSelectedRoundTemplateCode] = useState<string | null>(null);
+  const [nextSlotTemplateCode, setNextSlotTemplateCode] = useState<string | null>(null);
   const [roundModalOpened, setRoundModalOpened] = useState(false);
   const [roundSaving, setRoundSaving] = useState(false);
   const [editingRoundId, setEditingRoundId] = useState<string | null>(null);
@@ -833,6 +834,47 @@ export function QuizzesPage() {
       });
     } catch (error) {
       notifications.show({ title: 'Automatic selection failed', message: errMsg(error), color: 'red' });
+    } finally {
+      setRoundSaving(false);
+    }
+  };
+
+  const createRoundFromTemplate = async () => {
+    if (!roundProgramme || !nextSlotTemplateCode) return;
+    const template = roundTemplates.find((item) => item.code === nextSlotTemplateCode);
+    if (!template) return;
+    setRoundSaving(true);
+    try {
+      const payload = {
+        name: template.name,
+        templateCode: template.code,
+        templateRules: template.rules ?? [],
+        format: template.format || 'standard_qa',
+        questionFormat: template.questionFormat || 'mixed',
+        answerMode: template.answerMode || 'direct',
+        questionCount: template.questionCount ?? 10,
+        qualificationMarks: 0,
+        timeLimitSeconds: template.timeLimitSeconds ?? 30,
+        correctPoints: template.correctPoints ?? 10,
+        wrongPenalty: 0,
+        negativeMarkingEnabled: false,
+        timeBonusPoints: 0,
+        allowSteal: false,
+        allowPass: false,
+        passPoints: template.passPoints ?? 5,
+        maxPassesPerQuestion: 0,
+        allowAudienceFallback: false,
+        audienceAnswerSeconds: roundProgramme.audienceAnswerSeconds ?? 20,
+        audiencePoints: 0,
+        rotationType: 'unidirectional',
+        questionIds: [],
+      };
+      const { data } = await api.post<ManagedQuizRound>(`/quiz/quizzes/${roundProgramme._id}/rounds`, payload);
+      setProgrammeRounds((current) => [...current, data].sort((a, b) => a.order - b.order));
+      setNextSlotTemplateCode(null);
+      notifications.show({ title: `Round ${data.order} added`, message: `${template.name} is ready. Open Edit to customize its settings and rules.`, color: 'green' });
+    } catch (error) {
+      notifications.show({ title: 'Could not add round', message: errMsg(error), color: 'red' });
     } finally {
       setRoundSaving(false);
     }
@@ -2138,7 +2180,63 @@ export function QuizzesPage() {
           <Text size="sm" c="dimmed">
             Round rules are stored in the Quiz module, independently of shared event metadata.
           </Text>
-          {programmeRounds.length === 0 ? (
+          <Text fw={700}>Round setup · {programmeRounds.length}/{roundProgramme?.noOfRounds ?? 1} configured</Text>
+          <Text size="xs" c="dimmed">Each round gets its own round type, default rules and timing. Select a template for each slot, then edit any round manually.</Text>
+          <Stack gap="xs">
+            {Array.from({ length: Math.max(1, roundProgramme?.noOfRounds ?? 1) }, (_, index) => {
+              const round = programmeRounds.find((item) => item.order === index + 1);
+              const nextUnconfigured = !programmeRounds.some((item) => item.order < index + 1 && item.order > 0 && item.order <= index);
+              return (
+                <Card key={index + 1} withBorder padding="sm">
+                  {round ? (
+                    <Group justify="space-between" align="center">
+                      <Stack gap={2}>
+                        <Text fw={600} size="sm">{index + 1}. {round.name}</Text>
+                        <Text size="xs" c="dimmed">{round.format.replaceAll('_', ' ')} · {(round.questionFormat ?? 'mixed').replaceAll('_', ' ')} · {(round.answerMode ?? 'direct').replaceAll('_', ' ')} · {round.questionCount} questions · {round.timeLimitSeconds}s</Text>
+                        <Text size="xs" c="dimmed">{round.templateRules?.length ? round.templateRules.join(' · ') : 'Custom round rules'}</Text>
+                      </Stack>
+                      <Button size="xs" variant="light" onClick={() => {
+                        setEditingRoundId(round._id);
+                        setNewRoundName(round.name);
+                        setSelectedRoundTemplateCode(round.templateCode ?? null);
+                        setNewRoundFormat(round.format);
+                        setNewRoundQuestionFormat(round.questionFormat ?? 'mixed');
+                        setNewRoundAnswerMode(round.answerMode ?? 'direct');
+                        setNewRoundQuestionCount(round.questionCount);
+                        setNewRoundQualificationMarks(round.qualificationMarks ?? 0);
+                        setNewRoundTimeLimit(round.timeLimitSeconds);
+                        setNewRoundCorrectPoints(round.correctPoints);
+                        setNewRoundWrongPenalty(round.wrongPenalty ?? 0);
+                        setNewRoundNegativeMarking(round.negativeMarkingEnabled ?? false);
+                        setNewRoundTimeBonus(round.timeBonusPoints ?? 0);
+                        setNewRoundAllowSteal(round.allowSteal ?? false);
+                        setNewRoundAllowPass(round.allowPass ?? false);
+                        setNewRoundPassPoints(round.passPoints ?? 5);
+                        setNewRoundMaxPasses(round.maxPassesPerQuestion ?? 0);
+                        setNewRoundAudienceFallback(round.allowAudienceFallback ?? false);
+                        setNewRoundAudienceSeconds(round.audienceAnswerSeconds ?? 20);
+                        setNewRoundAudiencePoints(round.audiencePoints ?? 0);
+                        setNewRoundRotation(round.rotationType);
+                        const linkedQuestionQuizId = typeof round.questionQuizId === 'object' ? round.questionQuizId?._id ?? null : round.questionQuizId ?? null;
+                        setNewRoundQuestionQuizId(linkedQuestionQuizId);
+                        setNewRoundQuestionIds(round.questionIds ?? []);
+                        void loadRoundQuestionOptions(linkedQuestionQuizId);
+                      }}>Edit rules & settings</Button>
+                    </Group>
+                  ) : (
+                    <Stack gap="xs">
+                      <Text fw={600} size="sm">{index + 1}. Round {index + 1} · Not configured</Text>
+                      <Group align="end">
+                        <Select style={{ flex: 1 }} label="Choose round type" searchable clearable placeholder="Select a seeded round type" data={roundTemplates.map((template) => ({ value: template.code, label: template.name }))} value={nextSlotTemplateCode} onChange={setNextSlotTemplateCode} />
+                        <Button size="sm" loading={roundSaving} disabled={!nextSlotTemplateCode || programmeRounds.length !== index} onClick={() => void createRoundFromTemplate()}>Add round</Button>
+                      </Group>
+                    </Stack>
+                  )}
+                </Card>
+              );
+            })}
+          </Stack>
+          {false && (programmeRounds.length === 0 ? (
             <Text size="sm" c="dimmed">No rounds configured yet.</Text>
           ) : (
             <Stack gap="xs">
