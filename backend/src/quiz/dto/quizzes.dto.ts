@@ -80,6 +80,8 @@ export class AutoPickQuestionsDto {
   @IsOptional() @IsEnum(QUESTION_CATEGORIES) category?: QuestionCategory;
   @IsOptional() @IsArray() @IsEnum(QUESTION_CATEGORIES, { each: true }) categories?: QuestionCategory[];
   @IsOptional() @IsArray() @IsString({ each: true }) topics?: string[];
+  @IsOptional() @IsArray() @IsString({ each: true }) curriculumUnits?: string[];
+  @IsOptional() @IsArray() @IsString({ each: true }) curriculumLessons?: string[];
   @IsOptional() @IsArray() @IsEnum(QUESTION_TYPES, { each: true }) types?: QuestionType[];
   @IsInt() @Min(1) @Max(100) count: number;
   @IsOptional() @IsBoolean() includeEventSpecific?: boolean;
