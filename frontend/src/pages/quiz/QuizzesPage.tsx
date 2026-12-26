@@ -1964,7 +1964,10 @@ export function QuizzesPage() {
                               <Badge variant="light">{unitLessons.length} lessons</Badge>
                               <Button size="compact-sm" variant="subtle" color="gray"
                                 rightSection={<IconChevronDown size={14} style={{ transform: unitOpen ? 'rotate(180deg)' : undefined, transition: 'transform 150ms ease' }} />}
-                                onClick={() => setOpenUnitCodes((current) => unitOpen ? current.filter((code) => code !== unit.code) : [...current, unit.code])}>
+                                onClick={() => {
+                                  setOpenUnitCodes((current) => unitOpen ? current.filter((code) => code !== unit.code) : [...current, unit.code]);
+                                  if (unitOpen) setOpenLessonCodes((current) => current.filter((code) => !unitLessons.some((lesson) => lesson.code === code)));
+                                }}>
                                 {unitOpen ? 'Hide' : 'View lessons'}
                               </Button>
                             </Group>
