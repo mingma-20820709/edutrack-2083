@@ -1627,7 +1627,7 @@ export class QuizzesService {
           throw new ForbiddenException('The organizer has not opened PIN access for this selection yet');
         }
         const submittedPin = (dto.pin ?? '').trim();
-        if (!/^\\d{6}$/.test(submittedPin)) {
+        if (!/^\d{6}$/.test(submittedPin)) {
           throw new ForbiddenException('Enter the six-digit PIN provided by your quiz organizer');
         }
         const submittedHash = createHash('sha256').update(submittedPin).digest();
