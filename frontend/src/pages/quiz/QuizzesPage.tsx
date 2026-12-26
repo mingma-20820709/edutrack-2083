@@ -31,6 +31,7 @@ import {
   IconArrowUp,
   IconArchive,
   IconCheck,
+  IconChevronDown,
   IconPlayerPlay,
   IconPlus,
   IconTrash,
@@ -247,6 +248,9 @@ export function QuizzesPage() {
   const [membersPerGroup, setMembersPerGroup] = useState(8);
   const [category, setCategory] = useState('');
   const [topicsText, setTopicsText] = useState<string[]>([]);
+  const [openUnitCodes, setOpenUnitCodes] = useState<string[]>([]);
+  const [openLessonCodes, setOpenLessonCodes] = useState<string[]>([]);
+  const [audienceAnswerSeconds, setAudienceAnswerSeconds] = useState(20);
   const [difficulty, setDifficulty] = useState<'easy' | 'medium' | 'hard' | 'mixed'>('mixed');
   const [regularQuestionSeconds, setRegularQuestionSeconds] = useState(30);
   const [passQuestionSeconds, setPassQuestionSeconds] = useState(20);
@@ -534,6 +538,9 @@ export function QuizzesPage() {
     setMembersPerGroup(8);
     setCategory('');
     setTopicsText([]);
+    setOpenUnitCodes([]);
+    setOpenLessonCodes([]);
+    setAudienceAnswerSeconds(20);
     setDifficulty('mixed');
     setRegularQuestionSeconds(30);
     setPassQuestionSeconds(20);
@@ -658,6 +665,7 @@ export function QuizzesPage() {
         difficulty,
         regularQuestionSeconds,
         passQuestionSeconds,
+        audienceAnswerSeconds,
         selectionDate: selectionDate || undefined,
         finalCompetitionDate: finalCompetitionDate || undefined,
         subject: (slot?.subjectName || subject).trim() || undefined,
@@ -1933,12 +1941,15 @@ export function QuizzesPage() {
                       const unitTopicIds = curriculum.topics
                         .filter((topic) => unitLessons.some((lesson) => lesson.code === topic.lessonCode))
                         .map((topic) => topic._id);
-                      const unitSelected = unitTopicIds.length > 0 && unitTopicIds.every((id) => topicsText.includes(id));
+                      const unitSelectedCount = unitTopicIds.filter((id) => topicsText.includes(id)).length;
+                      const unitSelected = unitTopicIds.length > 0 && unitSelectedCount === unitTopicIds.length;
+                      const unitOpen = openUnitCodes.includes(unit.code);
                       return (
                         <Paper key={unit.code} withBorder radius="md" p="sm">
-                          <Group justify="space-between" mb="xs" align="center">
+                          <Group justify="space-between" align="center" wrap="nowrap">
                             <Checkbox
                               checked={unitSelected}
+                              indeterminate={unitSelectedCount > 0 && !unitSelected}
                               disabled={!unitTopicIds.length}
                               onChange={(event) => {
                                 const checked = event.currentTarget.checked;
@@ -1946,29 +1957,46 @@ export function QuizzesPage() {
                                   ? Array.from(new Set([...current, ...unitTopicIds]))
                                   : current.filter((id) => !unitTopicIds.includes(id)));
                               }}
-                              label={<Group gap="xs"><Text fw={700}>Unit {unit.order}. {unit.title}</Text>{unit.titleNe && <Text size="xs" c="dimmed">{unit.titleNe}</Text>}</Group>}
+                              label={<Text fw={700}>Unit {unit.order}. {unit.title}{unit.titleNe ? ` · ${unit.titleNe}` : ''}</Text>}
                             />
-                            <Badge variant="light">{unitLessons.length} lessons</Badge>
+                            <Group gap="xs" wrap="nowrap">
+                              <Badge variant="light">{unitLessons.length} lessons</Badge>
+                              <Button size="compact-sm" variant="subtle" color="gray"
+                                rightSection={<IconChevronDown size={14} style={{ transform: unitOpen ? 'rotate(180deg)' : undefined, transition: 'transform 150ms ease' }} />}
+                                onClick={() => setOpenUnitCodes((current) => unitOpen ? current.filter((code) => code !== unit.code) : [...current, unit.code])}>
+                                {unitOpen ? 'Hide' : 'View lessons'}
+                              </Button>
+                            </Group>
                           </Group>
-                          <Stack gap="xs">
+                          {unitOpen && <Stack gap="xs" mt="sm" pl="sm">
                             {unitLessons.map((lesson) => {
                               const lessonTopics = curriculum.topics.filter((topic) => topic.lessonCode === lesson.code);
                               const lessonTopicIds = lessonTopics.map((topic) => topic._id);
-                              const lessonSelected = lessonTopicIds.length > 0 && lessonTopicIds.every((id) => topicsText.includes(id));
+                              const lessonSelectedCount = lessonTopicIds.filter((id) => topicsText.includes(id)).length;
+                              const lessonSelected = lessonTopicIds.length > 0 && lessonSelectedCount === lessonTopicIds.length;
+                              const lessonOpen = openLessonCodes.includes(lesson.code);
                               return (
                                 <Box key={lesson.code} pl="sm" style={{ borderLeft: '2px solid var(--mantine-color-default-border)' }}>
-                                  <Checkbox
-                                    checked={lessonSelected}
-                                    disabled={!lessonTopicIds.length}
-                                    onChange={(event) => {
-                                      const checked = event.currentTarget.checked;
-                                      setTopicsText((current) => checked
-                                        ? Array.from(new Set([...current, ...lessonTopicIds]))
-                                        : current.filter((id) => !lessonTopicIds.includes(id)));
-                                    }}
-                                    label={<Stack gap={0}><Text fw={600} size="sm">{lesson.title}</Text>{lesson.titleNe && <Text size="xs" c="dimmed">{lesson.titleNe}</Text>}</Stack>}
-                                  />
-                                  <Stack gap={4} mt={6} pl="md">
+                                  <Group justify="space-between" align="center" wrap="nowrap">
+                                    <Checkbox
+                                      checked={lessonSelected}
+                                      indeterminate={lessonSelectedCount > 0 && !lessonSelected}
+                                      disabled={!lessonTopicIds.length}
+                                      onChange={(event) => {
+                                        const checked = event.currentTarget.checked;
+                                        setTopicsText((current) => checked
+                                          ? Array.from(new Set([...current, ...lessonTopicIds]))
+                                          : current.filter((id) => !lessonTopicIds.includes(id)));
+                                      }}
+                                      label={<Text fw={600} size="sm">{lesson.title}{lesson.titleNe ? ` · ${lesson.titleNe}` : ''}</Text>}
+                                    />
+                                    <Button size="compact-xs" variant="subtle" color="gray"
+                                      rightSection={<IconChevronDown size={13} style={{ transform: lessonOpen ? 'rotate(180deg)' : undefined, transition: 'transform 150ms ease' }} />}
+                                      onClick={() => setOpenLessonCodes((current) => lessonOpen ? current.filter((code) => code !== lesson.code) : [...current, lesson.code])}>
+                                      {lessonOpen ? 'Hide topics' : `View topics (${lessonTopics.length})`}
+                                    </Button>
+                                  </Group>
+                                  {lessonOpen && <Stack gap={4} mt={6} pl="md">
                                     {lessonTopics.map((topic) => (
                                       <Checkbox
                                         key={topic._id}
@@ -1983,11 +2011,11 @@ export function QuizzesPage() {
                                       />
                                     ))}
                                     {!lessonTopics.length && <Text size="xs" c="dimmed">No topics recorded for this lesson.</Text>}
-                                  </Stack>
+                                  </Stack>}
                                 </Box>
                               );
                             })}
-                          </Stack>
+                          </Stack>}
                           <Text size="xs" c="dimmed" mt="sm">Source: {unit.source || 'Not specified'} · {unit.verificationStatus || 'Verification not specified'}</Text>
                         </Paper>
                       );
@@ -2051,6 +2079,8 @@ export function QuizzesPage() {
             <Grid.Col span={6}><NumberInput label="Regular question marks" min={0} max={1000} value={correctPoints} onChange={(v)=>setCorrectPoints(Number(v)||0)} /></Grid.Col>
             <Grid.Col span={6}><NumberInput label="Pass question marks" min={0} max={1000} value={passPoints} onChange={(v)=>setPassPoints(Number(v)||0)} /></Grid.Col>
             <Grid.Col span={6}><NumberInput label="Regular question time (seconds)" min={5} max={3600} value={regularQuestionSeconds} onChange={(v)=>setRegularQuestionSeconds(Number(v)||30)} /></Grid.Col>
+            <Grid.Col span={6}><NumberInput label="Pass question time (seconds)" min={5} max={3600} value={passQuestionSeconds} onChange={(v)=>setPassQuestionSeconds(Number(v)||20)} /></Grid.Col>
+            <Grid.Col span={6}><NumberInput label="Audience answer time (seconds)" min={5} max={3600} value={audienceAnswerSeconds} onChange={(v)=>setAudienceAnswerSeconds(Number(v)||20)} /> </Grid.Col>
           </Grid>
           <Group justify="flex-end"><Button variant="default" onClick={()=>setOpened(false)}>Cancel</Button><Button loading={saving} onClick={()=>void createQuiz()}>Create programme</Button></Group>
         </Stack>
