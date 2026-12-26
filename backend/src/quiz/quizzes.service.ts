@@ -1411,24 +1411,6 @@ export class QuizzesService {
 
     const isStaff = role !== UserRole.STUDENT && role !== UserRole.PARENT;
     if (isStaff) this.assertCanManageQuiz(quiz as Quiz, userId, role);
-    const activeIndex = quiz.liveState?.currentQuestionIndex ?? 0;
-    const rawQuestion = quiz.questions[activeIndex];
-    const shouldReveal = isStaff || quiz.status === 'completed' || quiz.liveState?.revealedAnswer;
-
-    const currentQuestion = rawQuestion
-      ? {
-          ...rawQuestion,
-          correctAnswer: shouldReveal ? rawQuestion.correctAnswer : undefined,
-          correctAnswerNepali: shouldReveal ? rawQuestion.correctAnswerNepali : undefined,
-          explanation: shouldReveal ? rawQuestion.explanation : undefined,
-          options: rawQuestion.options?.map((opt) => ({
-            text: opt.text,
-            textNepali: opt.textNepali,
-            ...(shouldReveal ? { isCorrect: opt.isCorrect } : {}),
-          })),
-        }
-      : null;
-
     const nowMs = Date.now();
     const endsMs = quiz.liveState?.questionEndsAt ? new Date(quiz.liveState.questionEndsAt).getTime() : 0;
     const remainingSeconds = endsMs > nowMs ? Math.ceil((endsMs - nowMs) / 1000) : 0;
@@ -1466,6 +1448,29 @@ export class QuizzesService {
         throw new ForbiddenException('The scheduled selection access window is not open');
       }
     }
+    const activeIndex = quiz.liveState?.currentQuestionIndex ?? 0;
+    const assignedIds = role === UserRole.STUDENT && myAttempt?.selectionSet !== undefined
+      ? quiz.selectionAssessment?.variantQuestionIds?.[myAttempt.selectionSet]?.map(String)
+      : undefined;
+    const questionSequence = assignedIds?.length
+      ? assignedIds.map((questionId) => quiz.questions.find((question) => String(question.questionId) === questionId)).filter(Boolean)
+      : quiz.questions;
+    const rawQuestion = questionSequence[activeIndex];
+    const shouldReveal = isStaff || quiz.status === 'completed' || quiz.liveState?.revealedAnswer;
+    const currentQuestion = rawQuestion
+      ? {
+          ...rawQuestion,
+          correctAnswer: shouldReveal ? rawQuestion.correctAnswer : undefined,
+          correctAnswerNepali: shouldReveal ? rawQuestion.correctAnswerNepali : undefined,
+          explanation: shouldReveal ? rawQuestion.explanation : undefined,
+          options: rawQuestion.options?.map((opt) => ({
+            text: opt.text,
+            textNepali: opt.textNepali,
+            ...(shouldReveal ? { isCorrect: opt.isCorrect } : {}),
+          })),
+        }
+      : null;
+
     const rotationParticipants = [...attempts].sort((a, b) => {
       const aTime = a.createdAt ? new Date(a.createdAt).getTime() : 0;
       const bTime = b.createdAt ? new Date(b.createdAt).getTime() : 0;
