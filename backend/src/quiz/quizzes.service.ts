@@ -471,6 +471,9 @@ export class QuizzesService {
 
     const linkedEvent = dto.eventId ? await this.eventModel.findById(dto.eventId).lean() : null;
     if (dto.eventId && !linkedEvent) throw new NotFoundException('Linked quiz event not found');
+    if (linkedEvent?.competitionPath === 'with_selection' && !linkedEvent.qualificationConfirmed) {
+      throw new BadRequestException('Confirm the written-selection qualification roster before creating the final competition quiz');
+    }
     if (
       linkedEvent && (linkedEvent.scope === 'period' || linkedEvent.scope === 'subject')
       && (role === UserRole.ECA_COORDINATOR || role === UserRole.QUIZ_CLUB_COACH || role === UserRole.QUIZ_COORDINATOR || role === UserRole.QUIZ_ORGANIZER)
