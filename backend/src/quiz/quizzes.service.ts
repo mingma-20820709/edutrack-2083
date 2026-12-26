@@ -2139,6 +2139,9 @@ export class QuizzesService {
     if (quiz.isArchived || ['completed', 'cancelled'].includes(quiz.status)) {
       throw new BadRequestException('PIN access cannot be enabled for an archived, completed, or cancelled quiz');
     }
+    if (quiz.selectionAssessment?.mode !== 'online') {
+      throw new BadRequestException('Configure this selection as online before generating a student PIN');
+    }
     if (!quiz.selectionDate && !quiz.scheduledAt) {
       throw new BadRequestException('Set the selection date and scheduled start time before generating a PIN');
     }
