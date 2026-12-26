@@ -2990,6 +2990,9 @@ export class QuizzesService {
           subject: q.subject,
           category: q.category,
           topic: q.topic,
+          curriculumUnitTitle: q.curriculumUnitTitle,
+          curriculumLessonTitle: q.curriculumLessonTitle,
+          curriculumTopicTitle: q.curriculumTopicTitle,
           difficulty: q.difficulty,
         });
       });
@@ -3027,6 +3030,8 @@ export class QuizzesService {
       if (autoPick.categories?.length) filter.category = { $in: autoPick.categories };
       else if (autoPick.category) filter.category = autoPick.category;
       if (autoPick.topics?.length) filter.topic = { $in: autoPick.topics };
+      if (autoPick.curriculumUnits?.length) filter.curriculumUnitTitle = { $in: autoPick.curriculumUnits };
+      if (autoPick.curriculumLessons?.length) filter.curriculumLessonTitle = { $in: autoPick.curriculumLessons };
 
       const candidates = await this.questionModel.find(filter).limit(autoPick.count * 3).lean();
       if (candidates.length < autoPick.count) {
