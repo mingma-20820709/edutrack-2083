@@ -3378,7 +3378,10 @@ export class QuizzesService {
   }
 
   private async findDoc(id: string) {
-    const quiz = await this.quizModel.findById(this.objectId(id, 'quiz')).select('+accessPinHash');
+    const quizQuery = this.quizModel.findById(this.objectId(id, 'quiz'));
+    const quiz = await (typeof quizQuery.select === 'function'
+      ? quizQuery.select('+accessPinHash')
+      : quizQuery);
     if (!quiz) throw new NotFoundException('Quiz not found');
 
     // Backward compatibility for quiz records created before title and
