@@ -2296,6 +2296,9 @@ export class QuizzesService {
     const assessment = quiz.selectionAssessment;
     if (!assessment || assessment.mode !== 'paper') throw new BadRequestException('Generate a paper-based selection first');
     const maxMarks = Number(assessment.totalMarks ?? 0);
+    // Any mark edit invalidates the previous qualification decision.
+    assessment.qualifiedStudentIds = [];
+    assessment.qualifiedAt = undefined;
     for (const row of body.results ?? []) {
       const studentId = this.objectId(row.studentId, 'student');
       if (!assessment.studentIds.some((idValue) => String(idValue) === String(studentId))) {
