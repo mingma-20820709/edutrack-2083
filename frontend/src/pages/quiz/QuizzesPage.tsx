@@ -87,7 +87,7 @@ type StaffUser = { _id: string; displayName?: string; username?: string; role: s
 type RoundTemplate = { _id: string; code: string; name: string; nameNe?: string; description?: string; descriptionNe?: string; instructions?: string; instructionsNe?: string; rules?: string[]; rulesNe?: string[]; format?: string; questionFormat?: string; answerMode?: string; timeLimitSeconds?: number; questionCount?: number; correctPoints?: number; passPoints?: number; category?: string };
 type RoundQuestionFormat = 'mixed' | 'mcq' | 'single_choice' | 'true_false' | 'fill_blank' | 'short_answer' | 'written' | 'matching' | 'multiple_select' | 'numerical' | 'image' | 'audio' | 'video' | 'puzzle';
 type RoundAnswerMode = 'direct' | 'direct_answer' | 'mcq_selection' | 'oral_direct' | 'written' | 'buzzer' | 'early_buzzer' | 'written_submission' | 'simultaneous' | 'rapid_fire' | 'relay' | 'captain_only' | 'team_consensus' | 'audience_vote';
-type ManagedQuizRound = { _id: string; order: number; name: string; status: string; format: string; questionFormat?: RoundQuestionFormat; answerMode?: RoundAnswerMode; questionCount: number; qualificationMarks?: number; timeLimitSeconds: number; correctPoints: number; wrongPenalty?: number; negativeMarkingEnabled?: boolean; timeBonusPoints?: number; allowSteal?: boolean; allowPass: boolean; passPoints: number; maxPassesPerQuestion?: number; allowAudienceFallback?: boolean; audienceAnswerSeconds?: number; audiencePoints?: number; rotationType: 'unidirectional' | 'bidirectional'; questionQuizId?: string | { _id: string; title?: string }; questionIds?: string[]; reserveQuestionIds?: string[] };
+type ManagedQuizRound = { _id: string; order: number; name: string; status: string; format: string; questionFormat?: RoundQuestionFormat; answerMode?: RoundAnswerMode; templateCode?: string; templateRules?: string[]; questionCount: number; qualificationMarks?: number; timeLimitSeconds: number; correctPoints: number; wrongPenalty?: number; negativeMarkingEnabled?: boolean; timeBonusPoints?: number; allowSteal?: boolean; allowPass: boolean; passPoints: number; maxPassesPerQuestion?: number; allowAudienceFallback?: boolean; audienceAnswerSeconds?: number; audiencePoints?: number; rotationType: 'unidirectional' | 'bidirectional'; questionQuizId?: string | { _id: string; title?: string }; questionIds?: string[]; reserveQuestionIds?: string[] };
 type IndependentGkQuestion = {
   _id: string; text: string; textNepali?: string; type: string; difficulty: string;
   categoryId?: { name?: string } | string; status: string;
@@ -861,6 +861,7 @@ export function QuizzesPage() {
     try {
       const payload = {
         name: newRoundName.trim(),
+        ...(selectedRoundTemplateCode ? { templateCode: selectedRoundTemplateCode, templateRules: roundTemplates.find((item) => item.code === selectedRoundTemplateCode)?.rules ?? [] } : {}),
         format: newRoundFormat,
         questionFormat: newRoundQuestionFormat,
         answerMode: newRoundAnswerMode,
@@ -2173,6 +2174,7 @@ export function QuizzesPage() {
                         onClick={() => {
                           setEditingRoundId(round._id);
                           setNewRoundName(round.name);
+                          setSelectedRoundTemplateCode(round.templateCode ?? null);
                           setNewRoundFormat(round.format);
                           setNewRoundQuestionFormat(round.questionFormat ?? 'mixed');
                           setNewRoundAnswerMode(round.answerMode ?? 'direct');
