@@ -18,7 +18,7 @@ export class QuizReferenceDataController {
   constructor(@InjectConnection() private readonly connection: Connection) {}
 
   @Get('curriculum/reference')
-  @Roles(...academicRoles)
+  @Roles(...quizRoles)
   async curriculum(
     @Query('classLevel') classLevel = '10',
     @Query('subjectCode') subjectCode?: string,
