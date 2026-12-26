@@ -685,6 +685,15 @@ export function QuizzesPage() {
           : topicsText).map((topic) => topic.trim()).filter(Boolean),
         curriculumUnits: selectedCurriculumUnits.map((code) => curriculum.units.find((unit) => unit.code === code)?.title).filter((value): value is string => Boolean(value)),
         curriculumLessons: selectedCurriculumLessons.map((id) => curriculum.lessons.find((lesson) => lesson._id === id)?.title).filter((value): value is string => Boolean(value)),
+        curriculumDetails: selectedCurriculumUnits.flatMap((unitCode) => {
+          const unit = curriculum.units.find((item) => item.code === unitCode);
+          return curriculum.lessons.filter((lesson) => lesson.unitCode === unitCode).map((lesson) => ({
+            unitTitle: unit?.title ?? unitCode,
+            unitOrder: unit?.order,
+            lessonTitle: lesson.title,
+            topics: curriculum.topics.filter((topic) => topic.lessonCode === lesson.code && topicsText.includes(topic._id)).map((topic) => topic.title),
+          })).filter((item) => item.topics.length > 0 || selectedCurriculumLessons.includes(curriculum.lessons.find((lesson) => lesson.title === item.lessonTitle && lesson.unitCode === unitCode)?._id ?? ''));
+        }),
         difficulty,
         regularQuestionSeconds,
         passQuestionSeconds,
