@@ -1420,9 +1420,6 @@ export class QuizzesService {
       .sort({ totalScore: -1, submittedAt: 1 })
       .lean();
 
-    const currentQuestionPassCount = attempts.reduce((total, attempt) => total + (attempt.answers ?? []).filter(
-      (answer) => String(answer.questionId) === String(rawQuestion?.questionId) && answer.passed,
-    ).length, 0);
     const activeRound = quiz.liveState?.activeRoundId
       ? await this.quizRoundModel.findById(quiz.liveState.activeRoundId).lean()
       : null;
@@ -1470,6 +1467,10 @@ export class QuizzesService {
           })),
         }
       : null;
+
+    const currentQuestionPassCount = attempts.reduce((total, attempt) => total + (attempt.answers ?? []).filter(
+      (answer) => String(answer.questionId) === String(rawQuestion?.questionId) && answer.passed,
+    ).length, 0);
 
     const rotationParticipants = [...attempts].sort((a, b) => {
       const aTime = a.createdAt ? new Date(a.createdAt).getTime() : 0;
