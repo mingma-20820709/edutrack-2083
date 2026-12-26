@@ -600,7 +600,8 @@ export function QuizzesPage() {
     if (!opened || user?.role !== 'teacher' || programmeType !== 'subject_classroom' || !activeTeacherSlot?.subjectId) {
       setCurriculum({ units: [], lessons: [], topics: [] });
       setTopicsText([]);
-      setSelectedCurriculumUnit(null);
+      setSelectedCurriculumUnits([]);
+      setSelectedCurriculumLessons([]);
       setOpenLessonCodes([]);
       return;
     }
@@ -608,7 +609,8 @@ export function QuizzesPage() {
     setLoadingSubjectTopics(true);
     setCurriculum({ units: [], lessons: [], topics: [] });
     setTopicsText([]);
-    setSelectedCurriculumUnit(null);
+    setSelectedCurriculumUnits([]);
+      setSelectedCurriculumLessons([]);
     setOpenLessonCodes([]);
     const subjectName = activeTeacherSlot.subjectName.toLowerCase();
     const subjectCode = subjectName.includes('science') ? 'SCI'
