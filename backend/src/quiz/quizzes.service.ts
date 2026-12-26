@@ -2059,6 +2059,48 @@ export class QuizzesService {
   // Results, Leaderboards & Analytics
   // ---------------------------------------------------------------------------
 
+
+  async getSelectionRoster(id: string, userId: string, role: UserRole) {
+    const quiz = await this.quizModel.findById(this.objectId(id, 'quiz')).lean();
+    if (!quiz) throw new NotFoundException('Quiz not found');
+    this.assertCanManageQuiz(quiz as Quiz, userId, role);
+    const candidateIds = (quiz.candidateStudentIds ?? []).map((value) => new Types.ObjectId(String(value)));
+    const classId = quiz.classId ? new Types.ObjectId(String(quiz.classId)) : undefined;
+    const rosterFilter: Record<string, unknown> = { status: StudentStatus.ACTIVE };
+    if (candidateIds.length) rosterFilter._id = { $in: candidateIds };
+    else if (classId) rosterFilter.currentClassId = classId;
+    else if (quiz.eventId) {
+      const event = await this.eventModel.findById(quiz.eventId).lean();
+      const eventIds = (event?.participants ?? []).filter((p) => p.studentId && ['selected', 'recommended', 'qualified'].includes(p.status)).map((p) => p.studentId);
+      rosterFilter._id = { $in: eventIds };
+    } else rosterFilter._id = { $in: [] };
+    const students = await this.studentModel.find(rosterFilter)
+      .select('firstName middleName lastName admissionNumber rollNumber currentClassId houseId')
+      .populate('currentClassId', 'className section').populate('houseId', 'name color')
+      .sort({ rollNumber: 1, firstName: 1, lastName: 1 }).lean();
+    const attempts = await this.attemptModel.find({ quizId: quiz._id }).select('studentId totalScore status submittedAt').lean();
+    const bestByStudent = new Map<string, typeof attempts[number]>();
+    for (const attempt of attempts) {
+      if (!attempt.studentId) continue;
+      const key = String(attempt.studentId), previous = bestByStudent.get(key);
+      if (!previous || attempt.totalScore > previous.totalScore) bestByStudent.set(key, attempt);
+    }
+    const rows = students.map((student) => {
+      const attempt = bestByStudent.get(String(student._id));
+      const cls = student.currentClassId as unknown as { className?: string; section?: string } | null;
+      const house = student.houseId as unknown as { name?: string } | null;
+      return { studentId: String(student._id), admissionNumber: student.admissionNumber,
+        name: [student.firstName, student.middleName, student.lastName].filter(Boolean).join(' '),
+        rollNumber: student.rollNumber ?? null, className: cls?.className ?? '', section: cls?.section ?? '',
+        houseName: house?.name ?? '', marks: attempt?.totalScore ?? 0,
+        attemptStatus: attempt?.status ?? 'not_attempted', submittedAt: attempt?.submittedAt ?? null };
+    }).sort((a,b) => b.marks-a.marks || (a.rollNumber ?? Number.MAX_SAFE_INTEGER)-(b.rollNumber ?? Number.MAX_SAFE_INTEGER) || a.name.localeCompare(b.name));
+    let previousMarks: number | null = null, rank = 0;
+    rows.forEach((row,index) => { if(previousMarks !== row.marks) rank=index+1; (row as typeof row & {rank:number}).rank=rank; previousMarks=row.marks; });
+    return { quiz: { _id: quiz._id, title: quiz.title, selectionDate: quiz.selectionDate },
+      totalStudents: rows.length, attemptedCount: rows.filter((row) => row.attemptStatus !== 'not_attempted').length, rows };
+  }
+
   async getResults(id: string, userId: string, role: UserRole) {
     const quiz = await this.quizModel
       .findById(this.objectId(id, 'quiz'))
