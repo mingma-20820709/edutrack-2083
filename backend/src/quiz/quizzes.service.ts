@@ -6,7 +6,8 @@ import {
 } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { isValidObjectId, Model, Types } from 'mongoose';
-import { createHash, randomInt, timingSafeEqual } from 'node:crypto';
+import { randomInt } from 'node:crypto';
+import * as bcrypt from 'bcryptjs';
 import { ACADEMIC_STAFF_ROLES, TEACHING_STAFF_ROLES, UserRole } from '../users/schemas/user.schema.js';
 import { AcademicManagementService } from '../academic-management/academic-management.service.js';
 import { Student, StudentStatus } from '../students/schemas/student.schema.js';
@@ -1651,9 +1652,7 @@ export class QuizzesService {
         if (!/^\d{6}$/.test(submittedPin)) {
           throw new ForbiddenException('Enter the six-digit PIN provided by your quiz organizer');
         }
-        const submittedHash = createHash('sha256').update(submittedPin).digest();
-        const storedHash = Buffer.from(quiz.accessPinHash, 'hex');
-        if (storedHash.length !== submittedHash.length || !timingSafeEqual(storedHash, submittedHash)) {
+        if (!await bcrypt.compare(submittedPin, quiz.accessPinHash)) {
           throw new ForbiddenException('The selection PIN is incorrect');
         }
         const opensAt = quiz.scheduledAt ?? quiz.selectionDate;
@@ -2150,7 +2149,7 @@ export class QuizzesService {
       throw new BadRequestException('Set the selection date and scheduled start time before generating a PIN');
     }
     const pin = String(randomInt(0, 1_000_000)).padStart(6, '0');
-    quiz.accessPinHash = createHash('sha256').update(pin).digest('hex');
+    quiz.accessPinHash = await bcrypt.hash(pin, 10);
     quiz.accessPinIssuedAt = new Date();
     quiz.accessPinRevokedAt = undefined;
     await quiz.save();
