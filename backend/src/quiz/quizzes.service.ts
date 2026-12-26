@@ -2543,6 +2543,12 @@ export class QuizzesService {
     const isStaff = role !== UserRole.STUDENT && role !== UserRole.PARENT;
 
     const safeQuiz = isStaff ? quiz : this.redactQuizAnswers(quiz);
+    if (!isStaff) {
+      delete safeQuiz.selectionAssessment;
+      delete safeQuiz.accessPinHash;
+      delete safeQuiz.candidateStudentIds;
+      delete safeQuiz.organizerIds;
+    }
     if (!isStaff && selectionResultQuestionIds) {
       safeQuiz.questions = (safeQuiz.questions ?? []).filter((question) =>
         selectionResultQuestionIds.includes(String(question.questionId)),
