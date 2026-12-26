@@ -200,7 +200,7 @@ export class QuizQuestionItem {
   curriculumTopicTitle?: string;
 
   @Prop({ type: [String], default: [] })
-  compatibleRoundFormats: string[];
+  compatibleRoundFormats?: string[];
 
   @Prop({ trim: true })
   difficulty?: string;
