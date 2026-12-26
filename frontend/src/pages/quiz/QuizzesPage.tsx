@@ -770,7 +770,7 @@ export function QuizzesPage() {
       const source = sourceQuizId
         ? (await api.get<Quiz>(`/quiz/quizzes/${sourceQuizId}`)).data
         : roundProgramme;
-      setRoundQuestionOptions((source?.questions ?? []).map((question) => ({
+      setRoundQuestionOptions(Array.from(new Map((source?.questions ?? []).map((question) => [question.questionId, question])).values()).map((question) => ({
         value: question.questionId,
         label: `Q${question.order}. ${question.text.slice(0, 110)}`,
       })));
@@ -801,7 +801,7 @@ export function QuizzesPage() {
       ]);
       setRoundProgramme(programmeResponse.data);
       setNewRoundAudienceSeconds(programmeResponse.data.audienceAnswerSeconds ?? 20);
-      setRoundQuestionOptions((programmeResponse.data.questions ?? []).map((question) => ({
+      setRoundQuestionOptions(Array.from(new Map((programmeResponse.data.questions ?? []).map((question) => [question.questionId, question])).values()).map((question) => ({
         value: question.questionId,
         label: `Q${question.order}. ${question.text.slice(0, 110)}`,
       })));
@@ -2271,7 +2271,7 @@ export function QuizzesPage() {
                   ) : (
                     <Stack gap="xs">
                       <Text fw={600} size="sm">Round {slot}</Text>
-                      <Select label="Choose round type" searchable clearable placeholder="Select a seeded round type" data={roundTemplates.map((template) => ({ value: template.code, label: template.name }))} value={draft?.templateCode ?? null} onChange={(value) => chooseRoundTemplate(slot, value)} />
+                      <Select label="Choose round type" searchable clearable placeholder="Select a seeded round type" data={Array.from(new Map(roundTemplates.map((template) => [template.code, template])).values()).map((template) => ({ value: template.code, label: template.name }))} value={draft?.templateCode ?? null} onChange={(value) => chooseRoundTemplate(slot, value)} />
                       {draft && <>
                         <TextInput label="Round name" value={draft.name} onChange={(event) => updateRoundDraft(slot, { name: event.currentTarget.value })} />
                         <Textarea label="Rules (one per line)" minRows={2} autosize value={draft.rules.join('\\n')} onChange={(event) => updateRoundDraft(slot, { rules: event.currentTarget.value.split('\\n') })} />
