@@ -85,7 +85,9 @@ type EventItem = {
 };
 type StaffUser = { _id: string; displayName?: string; username?: string; role: string };
 type RoundTemplate = { _id: string; code: string; name: string; nameNe?: string; description?: string; descriptionNe?: string; instructions?: string; instructionsNe?: string; rules?: string[]; rulesNe?: string[]; format?: string; questionFormat?: string; answerMode?: string; timeLimitSeconds?: number; questionCount?: number; correctPoints?: number; passPoints?: number; category?: string };
-type ManagedQuizRound = { _id: string; order: number; name: string; status: string; format: string; questionCount: number; qualificationMarks?: number; timeLimitSeconds: number; correctPoints: number; wrongPenalty?: number; negativeMarkingEnabled?: boolean; timeBonusPoints?: number; allowSteal?: boolean; allowPass: boolean; passPoints: number; maxPassesPerQuestion?: number; allowAudienceFallback?: boolean; audienceAnswerSeconds?: number; audiencePoints?: number; rotationType: 'unidirectional' | 'bidirectional'; questionQuizId?: string | { _id: string; title?: string }; questionIds?: string[]; reserveQuestionIds?: string[] };
+type RoundQuestionFormat = 'mixed' | 'mcq' | 'single_choice' | 'true_false' | 'fill_blank' | 'short_answer' | 'written' | 'matching' | 'multiple_select' | 'numerical' | 'image' | 'audio' | 'video' | 'puzzle';
+type RoundAnswerMode = 'direct' | 'direct_answer' | 'mcq_selection' | 'oral_direct' | 'written' | 'buzzer' | 'early_buzzer' | 'written_submission' | 'simultaneous' | 'rapid_fire' | 'relay' | 'captain_only' | 'team_consensus' | 'audience_vote';
+type ManagedQuizRound = { _id: string; order: number; name: string; status: string; format: string; questionFormat?: RoundQuestionFormat; answerMode?: RoundAnswerMode; questionCount: number; qualificationMarks?: number; timeLimitSeconds: number; correctPoints: number; wrongPenalty?: number; negativeMarkingEnabled?: boolean; timeBonusPoints?: number; allowSteal?: boolean; allowPass: boolean; passPoints: number; maxPassesPerQuestion?: number; allowAudienceFallback?: boolean; audienceAnswerSeconds?: number; audiencePoints?: number; rotationType: 'unidirectional' | 'bidirectional'; questionQuizId?: string | { _id: string; title?: string }; questionIds?: string[]; reserveQuestionIds?: string[] };
 type IndependentGkQuestion = {
   _id: string; text: string; textNepali?: string; type: string; difficulty: string;
   categoryId?: { name?: string } | string; status: string;
@@ -198,6 +200,8 @@ export function QuizzesPage() {
   const [editingRoundId, setEditingRoundId] = useState<string | null>(null);
   const [newRoundName, setNewRoundName] = useState('');
   const [newRoundFormat, setNewRoundFormat] = useState('standard_qa');
+  const [newRoundQuestionFormat, setNewRoundQuestionFormat] = useState<RoundQuestionFormat>('mixed');
+  const [newRoundAnswerMode, setNewRoundAnswerMode] = useState<RoundAnswerMode>('direct');
   const [newRoundQuestionCount, setNewRoundQuestionCount] = useState(10);
   const [newRoundQualificationMarks, setNewRoundQualificationMarks] = useState(0);
   const [newRoundTimeLimit, setNewRoundTimeLimit] = useState(30);
@@ -839,7 +843,9 @@ export function QuizzesPage() {
     const template = roundTemplates.find((item) => item.code === code);
     if (!template) return;
     setNewRoundName(template.name);
-    setNewRoundFormat(template.format || template.questionFormat || 'standard_qa');
+    setNewRoundFormat(template.format || 'standard_qa');
+    setNewRoundQuestionFormat((template.questionFormat as RoundQuestionFormat) || 'mixed');
+    setNewRoundAnswerMode((template.answerMode as RoundAnswerMode) || 'direct');
     setNewRoundQuestionCount(template.questionCount ?? 10);
     setNewRoundTimeLimit(template.timeLimitSeconds ?? 30);
     setNewRoundCorrectPoints(template.correctPoints ?? 10);
@@ -856,6 +862,8 @@ export function QuizzesPage() {
       const payload = {
         name: newRoundName.trim(),
         format: newRoundFormat,
+        questionFormat: newRoundQuestionFormat,
+        answerMode: newRoundAnswerMode,
         questionCount: newRoundQuestionCount,
         qualificationMarks: newRoundQualificationMarks,
         timeLimitSeconds: newRoundTimeLimit,
@@ -2166,6 +2174,9 @@ export function QuizzesPage() {
                           setEditingRoundId(round._id);
                           setNewRoundName(round.name);
                           setNewRoundFormat(round.format);
+                          setNewRoundQuestionFormat(round.questionFormat ?? 'mixed');
+                          setNewRoundAnswerMode(round.answerMode ?? 'direct');
+                          setSelectedRoundTemplateCode(null);
                           setNewRoundQuestionCount(round.questionCount);
                           setNewRoundQualificationMarks(round.qualificationMarks ?? 0);
                           setNewRoundTimeLimit(round.timeLimitSeconds);
@@ -2228,6 +2239,10 @@ export function QuizzesPage() {
           })()}
           <TextInput label="Round name" value={newRoundName} onChange={(event) => setNewRoundName(event.currentTarget.value)} placeholder="e.g. Rapid Fire" />
           <Select label="Round format" searchable data={roundFormatOptions} value={newRoundFormat} onChange={(value) => value && setNewRoundFormat(value)} />
+          <SimpleGrid cols={2}>
+            <Select label="Question format" searchable value={newRoundQuestionFormat} onChange={(value) => value && setNewRoundQuestionFormat(value as RoundQuestionFormat)} data={['mixed','mcq','single_choice','true_false','fill_blank','short_answer','written','matching','multiple_select','numerical','image','audio','video','puzzle'].map((value) => ({value,label:value.replaceAll('_',' ')}))} />
+            <Select label="Answer mode" searchable value={newRoundAnswerMode} onChange={(value) => value && setNewRoundAnswerMode(value as RoundAnswerMode)} data={['direct','direct_answer','mcq_selection','oral_direct','written','buzzer','early_buzzer','written_submission','simultaneous','rapid_fire','relay','captain_only','team_consensus','audience_vote'].map((value) => ({value,label:value.replaceAll('_',' ')}))} />
+          </SimpleGrid>
           <Select
             label="Question set for this round"
             description="Choose a quiz whose saved question list should be used by this round. Leave empty to use the programme quiz question set."
@@ -2287,6 +2302,8 @@ export function QuizzesPage() {
               setNewRoundName('');
               setSelectedRoundTemplateCode(null);
               setNewRoundFormat('standard_qa');
+              setNewRoundQuestionFormat('mixed');
+              setNewRoundAnswerMode('direct');
               setNewRoundQuestionCount(10);
               setNewRoundQualificationMarks(0);
               setNewRoundTimeLimit(30);
