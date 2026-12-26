@@ -688,6 +688,7 @@ export class EventsService {
       participant.isCaptain = false;
       participant.isViceCaptain = false;
     });
+    event.qualificationConfirmed = false;
     return event.save();
   }
 
@@ -825,6 +826,7 @@ export class EventsService {
         await group.save();
       }
     }
+    event.qualificationConfirmed = false;
     return event.save();
   }
 
@@ -882,6 +884,54 @@ export class EventsService {
         participant.isCaptain = false;
       });
     }
+    event.qualificationConfirmed = false;
+    return event.save();
+  }
+
+  async confirmQualification(id: string, userId: string, role: UserRole) {
+    const event = await this.find(id);
+    this.assertCanManageEvent(event, userId, role);
+    if (event.competitionPath !== 'with_selection') {
+      throw new BadRequestException('Direct-final events do not require written-selection qualification');
+    }
+    if (event.applicationsOpen) {
+      throw new BadRequestException('Close recommendations before confirming the final roster');
+    }
+    const candidates = event.participants.filter((participant) =>
+      participant.studentId && participant.status !== 'withdrawn',
+    );
+    if (!candidates.length || candidates.some((participant) => !participant.selectionScoreRecorded)) {
+      throw new BadRequestException('Every candidate must have a recorded written-selection score before qualification can be confirmed');
+    }
+    const selected = candidates.filter((participant) => participant.status === 'selected');
+    if (!selected.length) throw new BadRequestException('Select at least one qualified participant before confirming');
+    if (event.participationMode === 'individual') {
+      if (event.capacity > 0 && selected.length > event.capacity) {
+        throw new BadRequestException(`The individual roster exceeds its capacity of ${event.capacity}`);
+      }
+    } else if (event.participationMode === 'group') {
+      const capacity = Number(event.groupCount) * Number(event.membersPerGroup);
+      if (!Number.isInteger(capacity) || capacity < 1 || selected.length > capacity) {
+        throw new BadRequestException('The selected group roster exceeds the configured group capacity');
+      }
+      if (selected.some((participant) => !participant.groupNumber || participant.groupNumber > event.groupCount)) {
+        throw new BadRequestException('Assign every selected student to a valid group before confirming qualification');
+      }
+      const counts = new Map<number, number>();
+      selected.forEach((participant) => counts.set(participant.groupNumber!, (counts.get(participant.groupNumber!) ?? 0) + 1));
+      if ([...counts.values()].some((count) => count > event.membersPerGroup)) {
+        throw new BadRequestException('A group exceeds its configured member limit');
+      }
+    } else if (event.participationMode === 'house') {
+      const limit = Number(event.membersPerHouse || event.membersPerGroup);
+      for (const houseId of event.houseIds ?? []) {
+        const houseMembers = selected.filter((participant) => String(participant.houseId || '') === String(houseId));
+        if (!houseMembers.length || houseMembers.length > limit) {
+          throw new BadRequestException('Every participating house must have at least one selected member and stay within its member limit');
+        }
+      }
+    }
+    event.qualificationConfirmed = true;
     return event.save();
   }
 
@@ -905,6 +955,7 @@ export class EventsService {
     }
     event.participants[participantIndex].selectionScore = dto.score;
     event.participants[participantIndex].selectionScoreRecorded = true;
+    event.qualificationConfirmed = false;
     return event.save();
   }
 
@@ -1007,6 +1058,7 @@ export class EventsService {
       participant.groupNumber = dto.groupNumber ?? undefined;
     }
     if (dto.status !== undefined) participant.status = dto.status;
+    event.qualificationConfirmed = false;
     const leadershipChanges = dto.isCaptain !== undefined || dto.isViceCaptain !== undefined;
     if (leadershipChanges && nextStatus !== 'selected') {
       throw new BadRequestException('Only selected participants can be assigned as captain or vice-captain');
