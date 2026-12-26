@@ -2206,9 +2206,6 @@ export class QuizzesService {
     }
     if (!['online', 'paper'].includes(body.mode)) throw new BadRequestException('Choose online or paper-based selection');
     const topics = [...new Set((body.topics ?? []).map((value) => value.trim()).filter(Boolean))];
-    const eligibleIds = (body.studentIds?.length ? body.studentIds : quiz.candidateStudentIds ?? [])
-      .map((value) => this.objectId(String(value), 'student'));
-    if (!eligibleIds.length) throw new BadRequestException('No students are marked present in today’s attendance register');
     const todayNepal = new Date(Date.now() + 345 * 60 * 1000).toISOString().slice(0, 10);
     const attendanceFilter: Record<string, unknown> = { dateKey: todayNepal };
     if (quiz.classId) attendanceFilter.classId = quiz.classId;
@@ -2217,6 +2214,22 @@ export class QuizzesService {
     const presentIds = new Set(attendanceRecords.flatMap((record) => record.entries ?? [])
       .filter((entry) => entry.status === AttendanceStatus.PRESENT || entry.status === AttendanceStatus.LATE)
       .map((entry) => String(entry.studentId)));
+    // If the organizer has not manually shortlisted anyone, all active students
+    // marked Present/Late in the linked class are automatically eligible.
+    let defaultEligibleIds = (quiz.candidateStudentIds ?? []).map(String);
+    if (!body.studentIds?.length && !defaultEligibleIds.length && !quiz.classId && quiz.eventId) {
+      const event = await this.eventModel.findById(quiz.eventId).select('participants').lean();
+      defaultEligibleIds = (event?.participants ?? [])
+        .filter((participant) => participant.studentId && ['selected', 'recommended', 'qualified', 'registered'].includes(participant.status))
+        .map((participant) => String(participant.studentId));
+    }
+    const eligibleIds = (body.studentIds?.length
+      ? body.studentIds
+      : quiz.classId
+        ? [...presentIds]
+        : defaultEligibleIds.filter((studentId) => presentIds.has(studentId)))
+      .map((value) => this.objectId(String(value), 'student'));
+    if (!eligibleIds.length) throw new BadRequestException('No students marked Present or Late are eligible for this selection round. Check today’s attendance and the linked class/event roster.');
     if (eligibleIds.some((studentId) => !presentIds.has(String(studentId)))) {
       throw new BadRequestException('Only students marked present in today’s attendance register can enter the selection round. Refresh the roster and generate again.');
     }
