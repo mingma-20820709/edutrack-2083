@@ -186,6 +186,9 @@ export function QuizzesPage() {
   const [selectionQuiz, setSelectionQuiz] = useState<Quiz | null>(null);
   const [selectionRoster, setSelectionRoster] = useState<Array<{ studentId: string; admissionNumber: string; name: string; rollNumber: number | null; className: string; section: string; houseName: string; marks: number; attemptStatus: string; rank: number }>>([]);
   const [selectionLoading, setSelectionLoading] = useState(false);
+  const [pinQuiz, setPinQuiz] = useState<Quiz | null>(null);
+  const [generatedPin, setGeneratedPin] = useState('');
+  const [pinGenerating, setPinGenerating] = useState(false);
   const [questionQuiz, setQuestionQuiz] = useState<Quiz | null>(null);
   const [questionSelectionIds, setQuestionSelectionIds] = useState<string[]>([]);
   const [managerQuestionSearch, setManagerQuestionSearch] = useState('');
@@ -772,6 +775,22 @@ export function QuizzesPage() {
     try { const { data } = await api.get<{ rows: typeof selectionRoster }>(`/quiz/quizzes/${quiz._id}/selection-roster`); setSelectionRoster(data.rows ?? []); }
     catch (error) { notifications.show({ title: 'Could not load selection roster', message: errMsg(error), color: 'red' }); }
     finally { setSelectionLoading(false); }
+  };
+
+  const generateSelectionPin = async (quiz: Quiz) => {
+    setPinQuiz(quiz);
+    setGeneratedPin('');
+    setPinGenerating(true);
+    try {
+      const { data } = await api.post<{ pin: string }>(`/quiz/quizzes/${quiz._id}/access-pin`);
+      setGeneratedPin(data.pin);
+      notifications.show({ title: 'Selection PIN generated', message: 'Share this one-time PIN with eligible students. Generate a new PIN to replace it.', color: 'green' });
+    } catch (error) {
+      setPinQuiz(null);
+      notifications.show({ title: 'Could not generate PIN', message: errMsg(error), color: 'red' });
+    } finally {
+      setPinGenerating(false);
+    }
   };
 
   const openQuestionManager = (quiz: Quiz) => {
@@ -1538,6 +1557,7 @@ export function QuizzesPage() {
                           {isStaff && !showArchived && Boolean(quiz.selectionDate) && (
                             <>
                               <Button size="xs" variant="light" color="orange" onClick={() => void openSelectionRoster(quiz)}>Selection</Button>
+                              <Button size="xs" variant="light" color="teal" onClick={() => void generateSelectionPin(quiz)}>Session PIN</Button>
                               <Button size="xs" variant="filled" color="violet" onClick={() => void openProgrammeRounds(quiz)}>Final rounds</Button>
                             </>
                           )}
@@ -1623,6 +1643,20 @@ export function QuizzesPage() {
           </Table.ScrollContainer>
         </Card>
       )}
+
+      <Modal opened={Boolean(pinQuiz)} onClose={() => { setPinQuiz(null); setGeneratedPin(''); }} title={`Student access PIN · ${pinQuiz?.title ?? ''}`} centered>
+        <Stack gap="md">
+          <Text size="sm" c="dimmed">Generate a six-digit PIN for this selection session. Students must sign in with their own accounts and enter this PIN during the scheduled live window.</Text>
+          {pinGenerating ? <Loader /> : generatedPin ? (
+            <>
+              <Alert color="teal" title="Share this PIN with eligible students">This PIN is shown only now. Keep it private and share it only with the students taking this selection.</Alert>
+              <Title order={1} ta="center" ff="monospace" style={{ letterSpacing: 8 }}>{generatedPin}</Title>
+              <Button variant="light" onClick={() => { void navigator.clipboard?.writeText(generatedPin); notifications.show({ title: 'PIN copied', message: 'The session PIN was copied.', color: 'green' }); }}>Copy PIN</Button>
+              <Button variant="default" onClick={() => { setPinQuiz(null); setGeneratedPin(''); }}>Close</Button>
+            </>
+          ) : <Text c="dimmed" size="sm">Preparing a secure PIN…</Text>}
+        </Stack>
+      </Modal>
 
       <Modal opened={Boolean(selectionQuiz)} onClose={() => setSelectionQuiz(null)} title={`Selection ranking · ${selectionQuiz?.title ?? ''}`} size="xl" centered>
         <Stack gap="sm">
