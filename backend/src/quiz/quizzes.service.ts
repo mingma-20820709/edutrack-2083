@@ -1639,6 +1639,9 @@ export class QuizzesService {
       if (!student) throw new BadRequestException('Active student profile not found');
 
       if (quiz.selectionDate) {
+        if (quiz.selectionAssessment?.mode !== 'online') {
+          throw new ForbiddenException('This selection is not configured for online student attempts');
+        }
         if (!quiz.accessPinHash || quiz.accessPinRevokedAt) {
           throw new ForbiddenException('The organizer has not opened PIN access for this selection yet');
         }
@@ -2165,6 +2168,11 @@ export class QuizzesService {
     const quiz = await this.findDoc(id);
     this.assertCanManageQuiz(quiz, userId, role);
     if (!quiz.selectionDate) throw new BadRequestException('This quiz is not configured with a selection round');
+    if (['live', 'completed', 'cancelled'].includes(quiz.status)) throw new BadRequestException('Selection settings cannot be changed after the session starts');
+    const existingAttempts = await this.attemptModel.countDocuments({ quizId: quiz._id });
+    if (existingAttempts || (quiz.selectionAssessment?.paperResults?.length ?? 0) > 0) {
+      throw new BadRequestException('Selection sets cannot be regenerated after attempts or paper marks have been recorded');
+    }
     if (!['online', 'paper'].includes(body.mode)) throw new BadRequestException('Choose online or paper-based selection');
     const topics = [...new Set((body.topics ?? []).map((value) => value.trim()).filter(Boolean))];
     const eligibleIds = (body.studentIds?.length ? body.studentIds : quiz.candidateStudentIds ?? [])
