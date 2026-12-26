@@ -3,6 +3,7 @@ import { MongooseModule } from '@nestjs/mongoose';
 import { AcademicManagementModule } from '../academic-management/academic-management.module.js';
 import { SchoolEvent, SchoolEventSchema } from '../events/schemas/school-event.schema.js';
 import { Student, StudentSchema } from '../students/schemas/student.schema.js';
+import { DailyAttendance, DailyAttendanceSchema } from '../daily-records/schemas/daily-attendance.schema.js';
 import { ParentStudent, ParentStudentSchema } from '../parent-students/schemas/parent-student.schema.js';
 import { SchoolClass, SchoolClassSchema } from '../classes/schemas/class.schema.js';
 import { House, HouseSchema } from '../houses/schemas/house.schema.js';
@@ -33,6 +34,7 @@ import { QuizzesService } from './quizzes.service.js';
       { name: QuizRound.name, schema: QuizRoundSchema },
       { name: GkQuestion.name, schema: GkQuestionSchema },
       { name: Student.name, schema: StudentSchema },
+      { name: DailyAttendance.name, schema: DailyAttendanceSchema },
       { name: ParentStudent.name, schema: ParentStudentSchema },
       { name: SchoolClass.name, schema: SchoolClassSchema },
       { name: House.name, schema: HouseSchema },
