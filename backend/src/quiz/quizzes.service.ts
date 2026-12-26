@@ -2142,6 +2142,100 @@ export class QuizzesService {
     return { success: true, revokedAt: quiz.accessPinRevokedAt };
   }
 
+  async configureSelectionAssessment(
+    id: string,
+    body: { mode: 'online' | 'paper'; topics?: string[]; studentIds?: string[]; questionCount?: number; questionIds?: string[] },
+    userId: string,
+    role: UserRole,
+  ) {
+    const quiz = await this.findDoc(id);
+    this.assertCanManageQuiz(quiz, userId, role);
+    if (!quiz.selectionDate) throw new BadRequestException('This quiz is not configured with a selection round');
+    if (!['online', 'paper'].includes(body.mode)) throw new BadRequestException('Choose online or paper-based selection');
+    const topics = [...new Set((body.topics ?? []).map((value) => value.trim()).filter(Boolean))];
+    const eligibleIds = (body.studentIds?.length ? body.studentIds : quiz.candidateStudentIds ?? [])
+      .map((value) => this.objectId(String(value), 'student'));
+    if (!eligibleIds.length) throw new BadRequestException('Select at least one eligible student');
+    const students = await this.studentModel.find({ _id: { $in: eligibleIds }, status: StudentStatus.ACTIVE }).select('_id').lean();
+    if (students.length !== eligibleIds.length) throw new BadRequestException('One or more selected students are inactive or unavailable');
+    let available = quiz.questions ?? [];
+    if (body.questionIds?.length) {
+      const ids = new Set(body.questionIds.map(String));
+      available = available.filter((question) => ids.has(String(question.questionId)));
+    } else if (topics.length) {
+      const normalizedTopics = new Set(topics.map((topic) => topic.toLocaleLowerCase()));
+      available = available.filter((question) => question.topic && normalizedTopics.has(question.topic.toLocaleLowerCase()));
+    }
+    const questionCount = Math.max(1, Math.min(200, Number(body.questionCount ?? available.length)));
+    if (available.length < questionCount) {
+      throw new BadRequestException(`Only ${available.length} questions match the selected topics; reduce the question count or choose more topics`);
+    }
+    const selected = [...available].sort(() => Math.random() - 0.5).slice(0, questionCount);
+    const questionIds = selected.map((question) => question.questionId);
+    const makeVariant = () => {
+      const order = [...questionIds];
+      for (let i = order.length - 1; i > 0; i -= 1) {
+        const j = randomInt(i + 1);
+        [order[i], order[j]] = [order[j], order[i]];
+      }
+      return order;
+    };
+    quiz.selectionAssessment = {
+      mode: body.mode,
+      topics,
+      studentIds: eligibleIds,
+      questionIds,
+      variantQuestionIds: Array.from({ length: 4 }, makeVariant),
+      questionCount,
+      totalMarks: selected.reduce((sum, question) => sum + Number(question.marks ?? 1), 0),
+      paperResults: [],
+      generatedAt: new Date(),
+    } as never;
+    quiz.candidateStudentIds = eligibleIds;
+    await quiz.save();
+    return {
+      mode: body.mode,
+      topics,
+      studentCount: eligibleIds.length,
+      questionCount,
+      totalMarks: quiz.selectionAssessment.totalMarks,
+      sets: ['A', 'B', 'C', 'D'].map((name, index) => ({
+        name,
+        questionIds: quiz.selectionAssessment?.variantQuestionIds[index]?.map(String) ?? [],
+      })),
+      generatedAt: quiz.selectionAssessment.generatedAt,
+    };
+  }
+
+  async recordPaperSelectionMarks(
+    id: string,
+    body: { results: Array<{ studentId: string; marks: number; absent?: boolean; remarks?: string }> },
+    userId: string,
+    role: UserRole,
+  ) {
+    const quiz = await this.findDoc(id);
+    this.assertCanManageQuiz(quiz, userId, role);
+    const assessment = quiz.selectionAssessment;
+    if (!assessment || assessment.mode !== 'paper') throw new BadRequestException('Generate a paper-based selection first');
+    const maxMarks = Number(assessment.totalMarks ?? 0);
+    for (const row of body.results ?? []) {
+      const studentId = this.objectId(row.studentId, 'student');
+      if (!assessment.studentIds.some((idValue) => String(idValue) === String(studentId))) {
+        throw new BadRequestException('A result contains a student outside the selection roster');
+      }
+      const marks = Number(row.marks ?? 0);
+      if (!Number.isFinite(marks) || marks < 0 || marks > maxMarks) {
+        throw new BadRequestException(`Marks must be between 0 and ${maxMarks}`);
+      }
+      const existing = assessment.paperResults.find((item) => String(item.studentId) === String(studentId));
+      const value = { studentId, marks, absent: Boolean(row.absent), remarks: row.remarks?.slice(0, 250), updatedAt: new Date() };
+      if (existing) Object.assign(existing, value);
+      else assessment.paperResults.push(value as never);
+    }
+    await quiz.save();
+    return { saved: body.results?.length ?? 0, totalStudents: assessment.studentIds.length };
+  }
+
   async getSelectionRoster(id: string, userId: string, role: UserRole) {
     const quiz = await this.quizModel.findById(this.objectId(id, 'quiz')).lean();
     if (!quiz) throw new NotFoundException('Quiz not found');
