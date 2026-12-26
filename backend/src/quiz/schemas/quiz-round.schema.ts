@@ -32,6 +32,12 @@ export class QuizRound {
   @Prop({ required: true, trim: true, maxlength: 80 })
   name: string;
 
+  @Prop({ trim: true, maxlength: 80 })
+  templateCode?: string;
+
+  @Prop({ type: [String], default: [] })
+  templateRules: string[];
+
   @Prop({ required: true, min: 1 })
   order: number;
 
