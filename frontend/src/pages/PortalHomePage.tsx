@@ -76,6 +76,8 @@ export function PortalHomePage() {
 
   useEffect(() => {
     void loadStudentPortal();
+    const refresh = window.setInterval(() => void loadStudentPortal(), 15_000);
+    return () => window.clearInterval(refresh);
   }, [loadStudentPortal]);
 
   const openStudentQuiz = async (quiz: StudentQuiz) => {
