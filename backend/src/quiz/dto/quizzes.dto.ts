@@ -142,6 +142,7 @@ export class CreateQuizDto {
   @IsOptional() @IsIn(['easy', 'medium', 'hard', 'mixed']) difficulty?: 'easy' | 'medium' | 'hard' | 'mixed';
   @IsOptional() @IsInt() @Min(5) @Max(3600) regularQuestionSeconds?: number;
   @IsOptional() @IsInt() @Min(5) @Max(3600) passQuestionSeconds?: number;
+  @IsOptional() @IsInt() @Min(5) @Max(3600) audienceAnswerSeconds?: number;
   @IsOptional() @IsDateString() selectionDate?: string;
   @IsOptional() @IsDateString() finalCompetitionDate?: string;
 
