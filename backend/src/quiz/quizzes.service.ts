@@ -2216,6 +2216,8 @@ export class QuizzesService {
     const presentIds = new Set(attendanceRecords.flatMap((record) => record.entries ?? [])
       .filter((entry) => entry.status === AttendanceStatus.PRESENT || entry.status === AttendanceStatus.LATE)
       .map((entry) => String(entry.studentId)));
+    const attendanceStatusByStudent = new Map(attendanceRecords.flatMap((record) => record.entries ?? [])
+      .map((entry) => [String(entry.studentId), entry.status] as const));
     if (eligibleIds.some((studentId) => !presentIds.has(String(studentId)))) {
       throw new BadRequestException('Only students marked present in today’s attendance register can enter the selection round. Refresh the roster and generate again.');
     }
@@ -2462,7 +2464,7 @@ export class QuizzesService {
         name: [student.firstName, student.middleName, student.lastName].filter(Boolean).join(' '),
         rollNumber: student.rollNumber ?? null, className: cls?.className ?? schoolClass?.className ?? '',
         section: cls?.section ?? schoolClass?.section ?? '', houseName: house?.name ?? '',
-        attendanceStatus: 'present', marks: recordedMarks ?? 0,
+        attendanceStatus: attendanceStatusByStudent.get(String(student._id)) ?? AttendanceStatus.PRESENT, marks: recordedMarks ?? 0,
         hasMarks: paperResult !== undefined || attempt !== undefined,
         qualified: qualifiedIds.has(String(student._id)),
         questionSet: setAssignment ? ['A', 'B', 'C', 'D'][setAssignment.setIndex]
