@@ -11,6 +11,7 @@ import {
   Checkbox,
   Grid,
   Group,
+  Loader,
   Modal,
   MultiSelect,
   NumberInput,
