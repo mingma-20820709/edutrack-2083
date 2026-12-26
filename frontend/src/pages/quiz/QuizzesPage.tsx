@@ -910,6 +910,7 @@ export function QuizzesPage() {
           questionIds: [],
         });
         created.push(data);
+        setRoundDrafts((current) => { const next = { ...current }; delete next[Number(slotKey)]; return next; });
         if (saveRoundDefaultsGlobally) {
           await api.patch(`/quiz/round-library/${encodeURIComponent(draft.templateCode)}`, {
             name: draft.name,
