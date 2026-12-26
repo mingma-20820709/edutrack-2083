@@ -251,7 +251,8 @@ export class QuizzesService {
       eligible = (sourceQuiz.questions ?? []).filter((question) =>
         !excludedIds.includes(String(question.questionId))
         && (!categories.length || categories.includes(question.category as QuestionCategory))
-        && (!(round.questionTopics?.length) || round.questionTopics.includes(question.topic ?? '')),
+        && (!(round.questionTopics?.length) || round.questionTopics.includes(question.topic ?? ''))
+        && (!question.compatibleRoundFormats?.length || question.compatibleRoundFormats.includes(round.format)),
       );
     } else {
       const autoPick: AutoPickQuestionsDto = {
