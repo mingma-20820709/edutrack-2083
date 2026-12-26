@@ -280,6 +280,7 @@ export class Quiz {
   @Prop({ type: String, enum: ['easy', 'medium', 'hard', 'mixed'], default: 'mixed' }) difficulty: string;
   @Prop({ min: 5, max: 3600, default: 30 }) regularQuestionSeconds: number;
   @Prop({ min: 5, max: 3600, default: 20 }) passQuestionSeconds: number;
+  @Prop({ min: 5, max: 3600, default: 20 }) audienceAnswerSeconds: number;
 
   @Prop({ type: Date }) selectionDate?: Date;
   @Prop({ type: Date }) finalCompetitionDate?: Date;
