@@ -60,6 +60,7 @@ const allQuizRoles = [...quizStaffRoles, 'student', 'parent'];
 
 const navItems = [
   { group: 'Overview', label: 'Overview', icon: IconLayoutDashboard, path: '/dashboard', roles: ['admin', 'teacher', 'principal', 'academic_head'] },
+  { group: 'My learning', label: 'My quiz portal', icon: IconPlayerPlay, path: '/portal', roles: ['student'] },
   { group: 'My learning', label: 'My timetable', icon: IconCalendar, path: '/my-timetable', roles: [...teachingRoles, 'student', 'parent'] },
   { group: 'School operations', label: 'Attendance', icon: IconClipboardCheck, path: '/attendance', roles: ['admin', 'level_coordinator', ...academicRoles, ...teachingRoles] },
   { group: 'School operations', label: 'Monthly attendance', icon: IconChartLine, path: '/attendance/monthly', roles: ['admin', 'level_coordinator', ...academicRoles, ...teachingRoles] },
