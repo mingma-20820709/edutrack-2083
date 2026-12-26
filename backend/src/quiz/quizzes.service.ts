@@ -2333,6 +2333,7 @@ export class QuizzesService {
     const rows = students.map((student) => {
       const attempt = bestByStudent.get(String(student._id));
       const paperResult = paperByStudent.get(String(student._id));
+      const setAssignment = quiz.selectionAssessment?.studentSetAssignments?.find((item) => String(item.studentId) === String(student._id));
       const recordedMarks = quiz.selectionAssessment?.mode === 'paper' ? paperResult?.marks : attempt?.totalScore;
       const recordedStatus = quiz.selectionAssessment?.mode === 'paper'
         ? paperResult?.absent ? 'absent' : paperResult ? 'graded' : 'not_marked'
@@ -2343,8 +2344,7 @@ export class QuizzesService {
         name: [student.firstName, student.middleName, student.lastName].filter(Boolean).join(' '),
         rollNumber: student.rollNumber ?? null, className: cls?.className ?? '', section: cls?.section ?? '',
         houseName: house?.name ?? '', marks: recordedMarks ?? 0,
-        questionSet: quiz.selectionAssessment?.studentSetAssignments?.find((item) => String(item.studentId) === String(student._id))
-          ? ['A', 'B', 'C', 'D'][quiz.selectionAssessment.studentSetAssignments.find((item) => String(item.studentId) === String(student._id))!.setIndex]
+        questionSet: setAssignment ? ['A', 'B', 'C', 'D'][setAssignment.setIndex]
           : attempt?.selectionSet !== undefined ? ['A', 'B', 'C', 'D'][attempt.selectionSet] : null,
         attemptStatus: recordedStatus, submittedAt: attempt?.submittedAt ?? paperResult?.updatedAt ?? null };
     }).sort((a,b) => b.marks-a.marks || (a.rollNumber ?? Number.MAX_SAFE_INTEGER)-(b.rollNumber ?? Number.MAX_SAFE_INTEGER) || a.name.localeCompare(b.name));
