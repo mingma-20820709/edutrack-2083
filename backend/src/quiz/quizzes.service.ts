@@ -2993,6 +2993,7 @@ export class QuizzesService {
           curriculumUnitTitle: q.curriculumUnitTitle,
           curriculumLessonTitle: q.curriculumLessonTitle,
           curriculumTopicTitle: q.curriculumTopicTitle,
+          compatibleRoundFormats: q.compatibleRoundFormats ?? [],
           difficulty: q.difficulty,
         });
       });
@@ -3032,6 +3033,15 @@ export class QuizzesService {
       if (autoPick.topics?.length) filter.topic = { $in: autoPick.topics };
       if (autoPick.curriculumUnits?.length) filter.curriculumUnitTitle = { $in: autoPick.curriculumUnits };
       if (autoPick.curriculumLessons?.length) filter.curriculumLessonTitle = { $in: autoPick.curriculumLessons };
+      if (autoPick.roundFormat) {
+        const roundCompatibility = { $or: [
+          { compatibleRoundFormats: { $exists: false } },
+          { compatibleRoundFormats: { $size: 0 } },
+          { compatibleRoundFormats: autoPick.roundFormat },
+        ] };
+        const existingAnd = Array.isArray(filter.$and) ? filter.$and as Record<string, unknown>[] : [];
+        filter.$and = [...existingAnd, roundCompatibility];
+      }
 
       const candidates = await this.questionModel.find(filter).limit(autoPick.count * 3).lean();
       if (candidates.length < autoPick.count) {
