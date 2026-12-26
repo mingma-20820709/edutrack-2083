@@ -15,7 +15,7 @@ type SelectionQuiz = Quiz & {
   participantCount?: number;
   timetableSlot?: TimetableSlot;
   selectionAssessment?: {
-    mode?: 'online' | 'paper'; topics?: string[]; studentIds?: string[]; questionCount?: number;
+    mode?: 'online' | 'paper'; topics?: string[]; studentIds?: string[]; questionCount?: number; questionPool?: QuizQuestionSnapshot[];
     variantQuestionIds?: string[][]; paperResults?: Array<{ studentId: string; marks: number; absent?: boolean }>;
     qualifiedStudentIds?: string[]; qualifiedAt?: string;
   };
@@ -132,6 +132,11 @@ export function SelectionManagementPage() {
   };
 
   const rankAndQualify = async () => {
+    const missingMarks = students.filter((studentId) => !absent[studentId] && (marks[studentId] === undefined || marks[studentId].trim() === ''));
+    if (missingMarks.length) {
+      notifications.show({ title: 'Marks are incomplete', message: `Enter obtained marks or mark absent for all students. ${missingMarks.length} result(s) remain.`, color: 'yellow' });
+      return;
+    }
     setQualifying(true);
     try {
       await api.post(`/quiz/quizzes/${quizId}/selection-assessment/paper-marks`, {
