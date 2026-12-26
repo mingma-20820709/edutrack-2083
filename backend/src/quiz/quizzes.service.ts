@@ -679,6 +679,7 @@ export class QuizzesService {
       topics: dto.topics ?? [],
       curriculumUnits: dto.curriculumUnits ?? [],
       curriculumLessons: dto.curriculumLessons ?? [],
+      curriculumDetails: dto.curriculumDetails ?? [],
       difficulty: dto.difficulty ?? 'mixed',
       regularQuestionSeconds: dto.regularQuestionSeconds ?? dto.perQuestionSeconds ?? 30,
       passQuestionSeconds: dto.passQuestionSeconds ?? 20,
