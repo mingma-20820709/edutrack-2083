@@ -675,6 +675,8 @@ export class QuizzesService {
       plannedQuestionsPerRound: ((linkedEvent?.participationMode ?? dto.participationMode ?? (dto.programmeType === 'class_house' ? 'house' : 'individual')) === 'individual' ? dto.participantCount ?? 0 : dto.groupCount ?? 0) + (dto.extraQuestionsPerRound ?? 2),
       category: dto.category?.trim(),
       topics: dto.topics ?? [],
+      curriculumUnits: dto.curriculumUnits ?? [],
+      curriculumLessons: dto.curriculumLessons ?? [],
       difficulty: dto.difficulty ?? 'mixed',
       regularQuestionSeconds: dto.regularQuestionSeconds ?? dto.perQuestionSeconds ?? 30,
       passQuestionSeconds: dto.passQuestionSeconds ?? 20,
