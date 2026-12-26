@@ -825,7 +825,7 @@ export class QuizzesService {
     const [quizzes, total] = await Promise.all([
       this.quizModel
         .find(filter)
-        .select(role === UserRole.STUDENT || role === UserRole.PARENT ? '-questions.correctAnswer -questions.options.isCorrect' : '')
+        .select(role === UserRole.STUDENT || role === UserRole.PARENT ? '-questions' : '')
         .populate('classId', 'className section academicYear')
         .populate('eventId', 'name type status')
         .populate('houseIds', 'name color')
@@ -879,7 +879,9 @@ export class QuizzesService {
     if (!quiz) throw new NotFoundException('Quiz not found');
 
     if (role === UserRole.STUDENT || role === UserRole.PARENT) {
-      return this.redactQuizAnswers(quiz);
+      const safeQuiz = this.redactQuizAnswers(quiz) as Record<string, unknown>;
+      delete safeQuiz.questions;
+      return safeQuiz;
     }
     return quiz;
   }
@@ -1447,6 +1449,16 @@ export class QuizzesService {
       role === UserRole.STUDENT
         ? attempts.find((a) => String(a.userId || '') === userId) ?? null
         : null;
+    if (role === UserRole.STUDENT && quiz.selectionDate) {
+      if (!myAttempt || !quiz.accessPinIssuedAt || quiz.accessPinRevokedAt || quiz.status !== 'live') {
+        throw new ForbiddenException('Enter the session PIN from your student portal after the organizer opens the scheduled selection');
+      }
+      const opensAt = quiz.scheduledAt ?? quiz.selectionDate;
+      const closesAt = new Date(new Date(opensAt).getTime() + Math.max(1, quiz.durationMinutes ?? 20) * 60_000);
+      if (Date.now() < new Date(opensAt).getTime() || Date.now() > closesAt.getTime()) {
+        throw new ForbiddenException('The scheduled selection access window is not open');
+      }
+    }
     const rotationParticipants = [...attempts].sort((a, b) => {
       const aTime = a.createdAt ? new Date(a.createdAt).getTime() : 0;
       const bTime = b.createdAt ? new Date(b.createdAt).getTime() : 0;
