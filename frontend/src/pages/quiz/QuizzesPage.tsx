@@ -770,40 +770,6 @@ export function QuizzesPage() {
     void loadModalRefs();
   };
 
-  const openSelectionRoster = async (quiz: Quiz) => {
-    setSelectionQuiz(quiz); setSelectionRoster([]); setSelectionLoading(true);
-    try { const { data } = await api.get<{ rows: typeof selectionRoster }>(`/quiz/quizzes/${quiz._id}/selection-roster`); setSelectionRoster(data.rows ?? []); }
-    catch (error) { notifications.show({ title: 'Could not load selection roster', message: errMsg(error), color: 'red' }); }
-    finally { setSelectionLoading(false); }
-  };
-
-  const generateSelectionPin = async (quiz: Quiz) => {
-    setPinQuiz(quiz);
-    setGeneratedPin('');
-    setPinGenerating(true);
-    try {
-      const { data } = await api.post<{ pin: string }>(`/quiz/quizzes/${quiz._id}/access-pin`);
-      setGeneratedPin(data.pin);
-      notifications.show({ title: 'Selection PIN generated', message: 'Share this one-time PIN with eligible students. Generate a new PIN to replace it.', color: 'green' });
-    } catch (error) {
-      setPinQuiz(null);
-      notifications.show({ title: 'Could not generate PIN', message: errMsg(error), color: 'red' });
-    } finally {
-      setPinGenerating(false);
-    }
-  };
-
-  useEffect(() => {
-    if (!selectionQuiz?._id) return;
-    const refreshRoster = () => {
-      void api.get<{ rows: typeof selectionRoster }>(`/quiz/quizzes/${selectionQuiz._id}/selection-roster`)
-        .then(({ data }) => setSelectionRoster(data.rows ?? []))
-        .catch(() => {});
-    };
-    const interval = window.setInterval(refreshRoster, 5_000);
-    return () => window.clearInterval(interval);
-  }, [selectionQuiz?._id]);
-
   const openQuestionManager = (quiz: Quiz) => {
     setQuestionQuiz(quiz);
     setQuestionSelectionIds((quiz.questions ?? []).map((question) => question.questionId));
