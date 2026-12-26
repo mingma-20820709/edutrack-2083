@@ -54,6 +54,8 @@ type LiveTeamRoster = {
 type LiveState = {
   quizId: string;
   title: string;
+  requiresSelectionPin?: boolean;
+  selectionPinAvailable?: boolean;
   activeRoundName?: string | null;
   activeRoundOrder?: number;
   activeRoundQualificationMarks?: number;
@@ -133,6 +135,7 @@ export function LiveQuizPage() {
   const [state, setState] = useState<LiveState | null>(null);
   const [loading, setLoading] = useState(true);
   const [countdown, setCountdown] = useState(0);
+  const [selectionPin, setSelectionPin] = useState('');
 
   // Participant answer state
   const [activeIdx, setActiveIdx] = useState(0);
@@ -229,7 +232,7 @@ export function LiveQuizPage() {
   const joinAsStudent = async () => {
     if (!quizId) return;
     try {
-      await api.post(`/quiz/quizzes/${quizId}/join`, {});
+      await api.post(`/quiz/quizzes/${quizId}/join`, state?.requiresSelectionPin ? { pin: selectionPin.trim() } : {});
       await loadState();
       notifications.show({ title: 'Joined quiz!', message: 'You can now answer the questions.', color: 'green' });
     } catch (error) {
@@ -507,8 +510,10 @@ export function LiveQuizPage() {
             <Card withBorder radius="md" padding="xl">
               <Stack align="center" py="lg">
                 <Title order={3}>Ready to begin?</Title>
-                <Text c="dimmed" ta="center">Click below to start your attempt for {state.title}.</Text>
-                <Button size="md" onClick={() => void joinAsStudent()}>Join & Start Quiz</Button>
+                <Text c="dimmed" ta="center">{state.requiresSelectionPin ? 'Enter the shared six-digit code supplied by your quiz organizer. Your assigned question order will load after verification.' : `Click below to start your attempt for ${state.title}.`}</Text>
+                {state.requiresSelectionPin && <TextInput label="Shared selection code" placeholder="Enter 6-digit code" value={selectionPin} onChange={(event) => setSelectionPin(event.currentTarget.value.replace(/\\D/g, '').slice(0, 6))} maxLength={6} inputMode="numeric" />}
+                {state.requiresSelectionPin && !state.selectionPinAvailable && <Text size="sm" c="orange">The organizer has not opened code access yet. Please wait for the organizer.</Text>}
+                <Button size="md" disabled={state.requiresSelectionPin ? !state.selectionPinAvailable || !/^\\d{6}$/.test(selectionPin) : false} onClick={() => void joinAsStudent()}>{state.requiresSelectionPin ? 'Verify code & start selection' : 'Join & Start Quiz'}</Button>
               </Stack>
             </Card>
           ) : displayedQuestion ? (
