@@ -191,6 +191,15 @@ export class QuizQuestionItem {
   topic?: string;
 
   @Prop({ trim: true })
+  curriculumUnitTitle?: string;
+
+  @Prop({ trim: true })
+  curriculumLessonTitle?: string;
+
+  @Prop({ trim: true })
+  curriculumTopicTitle?: string;
+
+  @Prop({ trim: true })
   difficulty?: string;
 }
 export const QuizQuestionItemSchema = SchemaFactory.createForClass(QuizQuestionItem);
