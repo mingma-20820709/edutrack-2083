@@ -1450,7 +1450,10 @@ export class QuizzesService {
       ? quiz.selectionAssessment?.variantQuestionIds?.[myAttempt.selectionSet]?.map(String)
       : undefined;
     const questionSequence = assignedIds?.length
-      ? assignedIds.map((questionId) => quiz.questions.find((question) => String(question.questionId) === questionId)).filter(Boolean)
+      ? assignedIds.flatMap((questionId) => {
+          const question = quiz.questions.find((item) => String(item.questionId) === questionId);
+          return question ? [question] : [];
+        })
       : quiz.questions;
     const rawQuestion = questionSequence[activeIndex];
     const shouldReveal = isStaff || quiz.status === 'completed' || quiz.liveState?.revealedAnswer;
@@ -1582,11 +1585,11 @@ export class QuizzesService {
       revealedAnswer: Boolean(quiz.liveState?.revealedAnswer),
       remainingSeconds,
       currentQuestion,
-      questions: isStaff || quiz.status === 'completed'
+      questions: isStaff
         ? quiz.questions
-        : quiz.questions.map((q) => ({
+        : questionSequence.map((q, index) => ({
             questionId: q.questionId,
-            order: q.order,
+            order: index + 1,
             marks: q.marks,
             negativeMarks: q.negativeMarks,
             timeLimitSeconds: q.timeLimitSeconds,
