@@ -683,6 +683,8 @@ export function QuizzesPage() {
         topics: (user?.role === 'teacher' && programmeType === 'subject_classroom'
           ? topicsText.map((id) => curriculum.topics.find((topic) => topic._id === id)?.title).filter((topic): topic is string => Boolean(topic))
           : topicsText).map((topic) => topic.trim()).filter(Boolean),
+        curriculumUnits: selectedCurriculumUnits.map((code) => curriculum.units.find((unit) => unit.code === code)?.title).filter((value): value is string => Boolean(value)),
+        curriculumLessons: selectedCurriculumLessons.map((id) => curriculum.lessons.find((lesson) => lesson._id === id)?.title).filter((value): value is string => Boolean(value)),
         difficulty,
         regularQuestionSeconds,
         passQuestionSeconds,
