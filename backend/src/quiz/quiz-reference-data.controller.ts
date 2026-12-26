@@ -1,4 +1,4 @@
-import { Controller, Get, Query, UseGuards } from '@nestjs/common';
+import { BadRequestException, Body, Controller, Get, NotFoundException, Param, Patch, Query, UseGuards } from '@nestjs/common';
 import { InjectConnection } from '@nestjs/mongoose';
 import type { Connection } from 'mongoose';
 import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
@@ -48,4 +48,27 @@ export class QuizReferenceDataController {
     ]);
     return { templates, examples };
   }
+  @Patch('quiz/round-library/:code')
+  @Roles(...academicRoles)
+  async updateRoundTemplate(
+    @Param('code') code: string,
+    @Body() body: Record<string, unknown>,
+  ) {
+    const db = this.connection.db;
+    if (!db) throw new BadRequestException('Database is unavailable');
+    const allowed = ['name', 'rules', 'format', 'questionFormat', 'answerMode', 'questionCount', 'timeLimitSeconds', 'correctPoints', 'passPoints'];
+    const updates: Record<string, unknown> = {};
+    for (const key of allowed) {
+      if (body[key] !== undefined) updates[key] = body[key];
+    }
+    if (!Object.keys(updates).length) throw new BadRequestException('No round defaults were provided');
+    updates.updatedAt = new Date();
+    const result = await db.collection('quiz_round_templates').updateOne(
+      { code, scope: 'global', isActive: true },
+      { $set: updates },
+    );
+    if (!result.matchedCount) throw new NotFoundException('Round template not found');
+    return db.collection('quiz_round_templates').findOne({ code, scope: 'global' });
+  }
+
 }
