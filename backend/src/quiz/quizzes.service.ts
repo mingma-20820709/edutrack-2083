@@ -2499,6 +2499,7 @@ export class QuizzesService {
     }
     for (const attempt of attempts) {
       for (const answer of attempt.answers ?? []) {
+        if (selectionResultQuestionIds && !selectionResultQuestionIds.includes(String(answer.questionId))) continue;
         if (!answer.questionText || questionSnapshots.has(String(answer.questionId))) continue;
         questionSnapshots.set(String(answer.questionId), {
           questionId: answer.questionId,
