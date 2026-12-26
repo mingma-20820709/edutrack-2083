@@ -100,8 +100,31 @@ describe('Competition event qualification pipeline (isolated MongoDB e2e)', () =
 
       const linked = await events.linkSelectionQuiz(String(event._id), String(selectionQuiz._id), String(actorId), UserRole.ADMIN);
       expect(String(linked.selectionQuizId)).toBe(String(selectionQuiz._id));
+      const linkedQuiz = await quizModel.findById(selectionQuiz._id).lean();
+      expect(String(linkedQuiz?.eventId)).toBe(String(event._id));
+
+      const competingEvent = await eventModel.create({
+        schoolEventId: new Types.ObjectId(),
+        name: 'Second Event Cannot Reuse Selection',
+        type: 'classroom',
+        scope: 'school',
+        participationMode: 'individual',
+        subject: 'General Knowledge',
+        classRange: '5',
+        difficulty: 'mixed',
+        questionCount: 5,
+        status: 'upcoming',
+        scheduledAt: new Date('2027-01-03T04:15:00.000Z'),
+        createdBy: actorId,
+        organizerIds: [actorId],
+        participants: [],
+        rounds: [],
+      });
+      await expect(events.linkSelectionQuiz(String(competingEvent._id), String(selectionQuiz._id), String(actorId), UserRole.ADMIN))
+        .rejects.toThrow('This quiz is already linked to another competition event');
       await expect(events.linkSelectionQuiz(String(event._id), 'not-an-object-id', String(actorId), UserRole.ADMIN))
         .rejects.toThrow('Invalid selection quiz ID');
+      await eventModel.deleteOne({ _id: competingEvent._id });
 
       // Five candidates compete for four places across two groups. A tie straddling the capacity cutoff
       // must stop automatic qualification rather than silently discard a learner.
