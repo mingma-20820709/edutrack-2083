@@ -618,7 +618,6 @@ export function QuizzesPage() {
     setTopicsText([]);
     setSelectedCurriculumUnits([]);
       setSelectedCurriculumLessons([]);
-    setOpenLessonCodes([]);
     const subjectName = activeTeacherSlot.subjectName.toLowerCase();
     const subjectCode = subjectName.includes('science') ? 'SCI'
       : subjectName.includes('social') ? 'SOC'
