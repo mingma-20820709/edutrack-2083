@@ -40,7 +40,7 @@ import {
 import { notifications } from '@mantine/notifications';
 import api from '../../lib/api';
 import { NepaliDatePicker } from '../../components/NepaliDatePicker';
-import { toLocalDateInputValue } from '../../lib/calendarDates';
+import { formatNepaliDate, toLocalDateInputValue } from '../../lib/calendarDates';
 import { useAuth } from '../../lib/useAuth';
 import type {
   House,
@@ -1407,6 +1407,11 @@ export function QuizzesPage() {
                       </Table.Td>
                       <Table.Td>
                         <Group gap="xs">
+                          {isStaff && !showArchived && (
+                            <Button size="xs" variant="filled" color="violet" leftSection={<IconPlus size={13} />} onClick={() => void openProgrammeRounds(quiz)}>
+                              Rounds
+                            </Button>
+                          )}
                           {isStaff && !showArchived && (quiz.status === 'draft' || quiz.status === 'scheduled') && (
                             <Button
                               size="xs"
@@ -1447,11 +1452,6 @@ export function QuizzesPage() {
                           >
                             Results
                           </Button>
-                          {isStaff && !showArchived && (
-                            <Button size="xs" variant="light" color="violet" onClick={() => void openProgrammeRounds(quiz)}>
-                              Rounds
-                            </Button>
-                          )}
                           {isStaff && !showArchived && ['draft', 'scheduled'].includes(quiz.status) && (
                             <Button size="xs" variant="light" onClick={() => openQuestionManager(quiz)}>
                               Questions
@@ -2104,11 +2104,11 @@ export function QuizzesPage() {
           <SimpleGrid cols={{ base: 1, sm: 2 }}>
             {finalRoundSetup === 'selection_then_final' && <Stack gap={4}>
               <Text size="sm" fw={600}>Selection day</Text>
-              <Button variant="default" leftSection={<IconChevronDown size={14} />} onClick={() => setDatePickerTarget('selection')}>{selectionDate || 'Choose selection date'}</Button>
+              <Button variant="default" leftSection={<IconChevronDown size={14} />} onClick={() => setDatePickerTarget('selection')}>{selectionDate ? formatNepaliDate(selectionDate) : 'Choose selection date'}</Button>
             </Stack>}
             <Stack gap={4}>
               <Text size="sm" fw={600}>Final competition day</Text>
-              <Button variant="default" leftSection={<IconChevronDown size={14} />} onClick={() => setDatePickerTarget('final')}>{finalCompetitionDate || 'Choose final date'}</Button>
+              <Button variant="default" leftSection={<IconChevronDown size={14} />} onClick={() => setDatePickerTarget('final')}>{finalCompetitionDate ? formatNepaliDate(finalCompetitionDate) : 'Choose final date'}</Button>
             </Stack>
           </SimpleGrid>
           <Modal opened={datePickerTarget !== null} onClose={() => setDatePickerTarget(null)} title={datePickerTarget === 'selection' ? 'Choose selection day' : 'Choose final competition day'} centered size="sm">
