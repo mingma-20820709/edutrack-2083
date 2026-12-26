@@ -3213,6 +3213,10 @@ export class QuizzesService {
       subject: question.subject,
       category: question.category,
       topic: question.topic,
+      curriculumUnitTitle: question.curriculumUnitTitle,
+      curriculumLessonTitle: question.curriculumLessonTitle,
+      curriculumTopicTitle: question.curriculumTopicTitle,
+      compatibleRoundFormats: question.compatibleRoundFormats ?? [],
       difficulty: question.difficulty,
     }));
   }
@@ -3271,6 +3275,7 @@ export class QuizzesService {
           explanationNepali: question.explanationNepali,
           mediaUrl: question.mediaUrl,
           mediaType: question.mediaType,
+          compatibleRoundFormats: question.compatibleRoundFormats ?? [],
           subject: 'General Knowledge',
           difficulty: question.difficulty,
         };
@@ -3340,6 +3345,7 @@ export class QuizzesService {
       explanation: question.explanation,
       mediaUrl: question.mediaUrl,
       mediaType: question.mediaType,
+      compatibleRoundFormats: question.compatibleRoundFormats ?? [],
       subject: 'General Knowledge',
       difficulty: question.difficulty,
     }));
