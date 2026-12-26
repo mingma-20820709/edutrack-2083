@@ -1442,8 +1442,9 @@ export class QuizzesService {
         ? attempts.find((a) => String(a.userId || '') === userId) ?? null
         : null;
     if (role === UserRole.STUDENT && quiz.selectionDate) {
-      if (quiz.selectionAssessment?.mode !== 'online' || !myAttempt || !quiz.accessPinIssuedAt || quiz.accessPinRevokedAt || quiz.status !== 'live') {
-        throw new ForbiddenException('Enter the session PIN from your student portal after the organizer opens the scheduled selection');
+      if (quiz.selectionAssessment?.mode !== 'online' || quiz.status !== 'live'
+        || (myAttempt && (!quiz.accessPinIssuedAt || quiz.accessPinRevokedAt))) {
+        throw new ForbiddenException('This online selection is not currently available to students');
       }
       const opensAt = quiz.scheduledAt ?? quiz.selectionDate;
       const closesAt = new Date(new Date(opensAt).getTime() + Math.max(1, quiz.durationMinutes ?? 20) * 60_000);
@@ -1455,12 +1456,14 @@ export class QuizzesService {
     const assignedIds = role === UserRole.STUDENT && myAttempt?.selectionSet !== undefined
       ? quiz.selectionAssessment?.variantQuestionIds?.[myAttempt.selectionSet]?.map(String)
       : undefined;
-    const questionSequence = assignedIds?.length
-      ? assignedIds.flatMap((questionId) => {
-          const question = quiz.questions.find((item) => String(item.questionId) === questionId);
-          return question ? [question] : [];
-        })
-      : quiz.questions;
+    const questionSequence = role === UserRole.STUDENT && quiz.selectionDate && !myAttempt
+      ? []
+      : assignedIds?.length
+        ? assignedIds.flatMap((questionId) => {
+            const question = quiz.questions.find((item) => String(item.questionId) === questionId);
+            return question ? [question] : [];
+          })
+        : quiz.questions;
     const rawQuestion = questionSequence[activeIndex];
     const shouldReveal = isStaff || quiz.status === 'completed' || quiz.liveState?.revealedAnswer;
     const currentQuestion = rawQuestion
@@ -1541,6 +1544,8 @@ export class QuizzesService {
     return {
       quizId: quiz._id,
       title: quiz.title,
+      requiresSelectionPin: Boolean(quiz.selectionDate),
+      selectionPinAvailable: Boolean(quiz.accessPinIssuedAt && !quiz.accessPinRevokedAt),
       activeRoundName: activeRound?.name ?? quiz.roundName ?? null,
       activeRoundOrder: activeRound?.order ?? (quiz.roundIndex ?? 0) + 1,
       activeRoundQualificationMarks: activeRound?.qualificationMarks ?? 0,
@@ -1608,7 +1613,7 @@ export class QuizzesService {
           })),
       participantCount: attempts.length,
       myAttempt,
-      standings: isStaff || quiz.showLeaderboardLive || quiz.status === 'completed'
+      standings: isStaff || (!quiz.selectionDate && (quiz.showLeaderboardLive || quiz.status === 'completed'))
         ? attempts.map((a, idx) => ({
             _id: a._id,
             participantName: a.participantName,
@@ -1895,6 +1900,14 @@ export class QuizzesService {
     }
     if (role === UserRole.STUDENT && String(attempt.userId || '') !== userId) {
       throw new ForbiddenException('You can only submit answers for your own attempt');
+    }
+    if (role === UserRole.STUDENT && quiz.selectionDate && quiz.selectionAssessment?.mode === 'online') {
+      const assignedQuestionIds = attempt.selectionSet === undefined
+        ? []
+        : quiz.selectionAssessment.variantQuestionIds?.[attempt.selectionSet]?.map(String) ?? [];
+      if (!assignedQuestionIds.includes(String(question.questionId))) {
+        throw new ForbiddenException('This question is not part of your assigned selection set');
+      }
     }
     if (attempt.status === 'submitted' || attempt.status === 'graded') {
       throw new BadRequestException('This attempt has already been submitted');
