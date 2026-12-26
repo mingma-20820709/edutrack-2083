@@ -1080,6 +1080,13 @@ export class QuizzesService {
   async start(id: string, userId: string, role: UserRole) {
     const quiz = await this.findDoc(id);
     this.assertCanManageQuiz(quiz, userId, role);
+    const scheduledStart = quiz.scheduledAt ?? quiz.selectionDate;
+    if (scheduledStart) {
+      const opensAt = new Date(scheduledStart).getTime();
+      const closesAt = opensAt + Math.max(1, quiz.durationMinutes ?? 20) * 60_000;
+      if (Date.now() < opensAt) throw new BadRequestException('This selection cannot start before its scheduled date and time');
+      if (Date.now() > closesAt) throw new BadRequestException('The scheduled selection window has ended');
+    }
     if (quiz.isArchived) throw new BadRequestException('Restore this archived quiz before starting it');
     const configuredRounds = await this.quizRoundModel
       .find({ programmeQuizId: quiz._id, status: { $nin: ['cancelled', 'completed'] } })
