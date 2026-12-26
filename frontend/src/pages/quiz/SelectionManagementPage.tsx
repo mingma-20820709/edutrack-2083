@@ -9,7 +9,8 @@ type SetData={name:string;questionIds:string[]};
 export function SelectionManagementPage(){
  const {quizId=''}=useParams(),navigate=useNavigate();
  const [quiz,setQuiz]=useState<Quiz|null>(null),[roster,setRoster]=useState<Row[]>([]),[mode,setMode]=useState<'online'|'paper'>('online'),[topics,setTopics]=useState<string[]>([]),[students,setStudents]=useState<string[]>([]),[count,setCount]=useState(20),[sets,setSets]=useState<SetData[]>([]),[pin,setPin]=useState(''),[marks,setMarks]=useState<Record<string,string>>({}),[absent,setAbsent]=useState<Record<string,boolean>>({}),[loading,setLoading]=useState(true),[saving,setSaving]=useState(false),[savingMarks,setSavingMarks]=useState(false);
- const questions=(quiz?.questions??[]) as Array<QuizQuestionSnapshot&{topic?:string;lessonName?:string;unitName?:string}>;
+ const sourcePool=(quiz as (Quiz&{selectionAssessment?:{questionPool?:QuizQuestionSnapshot[]}})|null)?.selectionAssessment?.questionPool;
+ const questions=(sourcePool?.length?sourcePool:quiz?.questions??[]) as Array<QuizQuestionSnapshot&{topic?:string;lessonName?:string;unitName?:string}>;
  const topicOptions=useMemo(()=>[...new Set(questions.flatMap(q=>[q.topic,q.lessonName,q.unitName].filter(Boolean) as string[]))].sort().map(value=>({value,label:value})),[quiz]);
  const pool=useMemo(()=>topics.length?questions.filter(q=>[q.topic,q.lessonName,q.unitName].some(v=>v&&topics.includes(v))):questions,[questions,topics]);
  const questionMap=useMemo(()=>new Map(questions.map(q=>[q.questionId,q])),[questions]);
