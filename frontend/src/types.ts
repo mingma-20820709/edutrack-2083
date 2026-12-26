@@ -326,6 +326,7 @@ export interface QuizAttemptAnswer {
 export interface QuizAttempt {
   _id: string;
   quizId: string | Quiz;
+  selectionSet?: number;
   participantType: 'student' | 'house' | 'group' | 'team';
   studentId?: { _id: string; firstName: string; middleName?: string; lastName: string; admissionNumber: string } | string;
   houseId?: { _id: string; name: string; color: string } | string;
