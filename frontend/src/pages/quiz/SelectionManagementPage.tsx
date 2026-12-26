@@ -87,9 +87,7 @@ export function SelectionManagementPage() {
       if (config?.variantQuestionIds?.length === 4) {
         setSets(config.variantQuestionIds.map((ids, index) => ({ name: ['A', 'B', 'C', 'D'][index], questionIds: ids.map(String) })));
       }
-      if (config?.paperResults) {
-        setMarks(Object.fromEntries(config.paperResults.map((result) => [result.studentId, String(result.marks)])));
-      }
+      setMarks(Object.fromEntries((config?.paperResults ?? []).map((result) => [result.studentId, String(result.marks)])));
     } catch {
       notifications.show({ title: 'Could not load selection', message: 'Check the quiz and organizer permissions.', color: 'red' });
     } finally {
@@ -272,7 +270,7 @@ export function SelectionManagementPage() {
         <Card withBorder p="md">
           <Group justify="space-between" mb="sm">
             <div><Title order={4}>Eligible students & selection ranking</Title><Text size="xs" c="dimmed">{mode === 'paper' ? `Enter marks out of ${total}; ranking updates automatically as you type.` : 'Online attempts and rankings refresh automatically.'}</Text></div>
-            <Badge color="teal">{roster.length} present</Badge>
+            <Group gap="xs"><Badge color="teal">{roster.length} present</Badge><Button size="xs" variant="light" onClick={() => void load()}>Refresh attendance</Button></Group>
           </Group>
           <Table.ScrollContainer minWidth={850}>
             <Table striped highlightOnHover>
