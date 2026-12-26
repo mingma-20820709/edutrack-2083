@@ -141,6 +141,7 @@ type QuizEvent = {
   membersPerGroup: number;
   membersPerHouse?: number;
   applicationsOpen: boolean;
+  qualificationConfirmed?: boolean;
   organizerIds?: Array<StaffUser | string>;
   participants: Participant[];
   rounds: Round[];
@@ -823,6 +824,21 @@ export function EventsPage() {
     }
   };
 
+  const confirmQualification = async (event: QuizEvent) => {
+    try {
+      await Promise.all([...pendingSelectionScoreSaves.current]);
+      await api.post(`/events/${event._id}/confirm-qualification`);
+      await load();
+      notifications.show({
+        title: 'Final roster confirmed',
+        message: 'The written-selection roster is approved. You can now create and link the final competition quiz.',
+        color: 'green',
+      });
+    } catch (error) {
+      notifications.show({ title: 'Could not confirm qualification', message: errorMessage(error), color: 'red' });
+    }
+  };
+
   const selectRankedHouseMembers = async (event: QuizEvent) => {
     try {
       await Promise.all([...pendingSelectionScoreSaves.current]);
@@ -1161,6 +1177,48 @@ export function EventsPage() {
                         )}
                       </Group>
                     </Group>
+
+                    {event.competitionPath === 'with_selection' && (
+                      <Card withBorder padding="md" radius="md">
+                        <Group justify="space-between" align="center">
+                          <div>
+                            <Text fw={700}>Written-selection qualification</Text>
+                            <Text size="sm" c="dimmed">
+                              {event.participants.filter((person) => person.studentId && person.status !== 'withdrawn' && person.selectionScoreRecorded).length}
+                              {' / '}
+                              {event.participants.filter((person) => person.studentId && person.status !== 'withdrawn').length}
+                              {' '}candidates scored · {event.participants.filter((person) => person.status === 'selected').length} selected
+                            </Text>
+                          </div>
+                          <Badge color={event.qualificationConfirmed ? 'green' : 'yellow'} variant="light">
+                            {event.qualificationConfirmed ? 'Qualification confirmed' : 'Awaiting confirmation'}
+                          </Badge>
+                        </Group>
+                        {canManageEvent && (
+                          <Group justify="space-between" mt="sm">
+                            <Text size="xs" c="dimmed">
+                              Review scores and selected candidates below. You can manually select or withdraw candidates when a cutoff tie needs resolution.
+                            </Text>
+                            <Button
+                              size="sm"
+                              color="green"
+                              disabled={event.applicationsOpen
+                                || !event.participants.some((person) => person.status === 'selected')
+                                || event.participants.some((person) => person.studentId && person.status !== 'withdrawn' && !person.selectionScoreRecorded)
+                                || !!event.qualificationConfirmed}
+                              onClick={() => void confirmQualification(event)}
+                            >
+                              Confirm final roster
+                            </Button>
+                          </Group>
+                        )}
+                        {event.qualificationConfirmed && (
+                          <Text size="sm" c="green" mt="xs">
+                            The final roster is approved. Any later score or participant-status change will require confirmation again.
+                          </Text>
+                        )}
+                      </Card>
+                    )}
 
                     {canManageParticipants && rosterSections.length > 0 && (
                       <Group align="end" gap="sm">
