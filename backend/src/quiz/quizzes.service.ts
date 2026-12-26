@@ -881,6 +881,8 @@ export class QuizzesService {
     if (role === UserRole.STUDENT || role === UserRole.PARENT) {
       const safeQuiz = this.redactQuizAnswers(quiz) as unknown as Record<string, unknown>;
       delete safeQuiz.questions;
+      delete safeQuiz.selectionAssessment;
+      delete safeQuiz.accessPinHash;
       return safeQuiz;
     }
     return quiz;
