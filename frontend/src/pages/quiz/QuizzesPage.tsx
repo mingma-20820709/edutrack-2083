@@ -1567,8 +1567,7 @@ export function QuizzesPage() {
                         <Group gap="xs">
                           {isStaff && !showArchived && Boolean(quiz.selectionDate) && (
                             <>
-                              <Button size="xs" variant="light" color="orange" onClick={() => void openSelectionRoster(quiz)}>Selection</Button>
-                              <Button size="xs" variant="light" color="teal" onClick={() => void generateSelectionPin(quiz)}>Session PIN</Button>
+                              <Button size="xs" variant="light" color="orange" onClick={() => navigate(`/quiz/selections/${quiz._id}`)}>Manage selection</Button>
                               <Button size="xs" variant="filled" color="violet" onClick={() => void openProgrammeRounds(quiz)}>Final rounds</Button>
                             </>
                           )}
