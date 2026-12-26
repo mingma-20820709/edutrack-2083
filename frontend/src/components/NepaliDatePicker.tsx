@@ -41,6 +41,7 @@ export function NepaliDatePicker({ label, description, required, value, minDate,
   const minKey = minDate ? toNepaliDate(minDate).format('YYYY-MM-DD') : null;
   const selectedNepali = selected && !Number.isNaN(selected.getTime()) ? toNepaliDate(selected) : null;
   const selectedKey = selectedNepali?.format('YYYY-MM-DD');
+  const todayKey = new NepaliDate().format('YYYY-MM-DD');
 
   const moveMonth = (amount: number) => {
     const next = new NepaliDate(viewYear, viewMonth + amount, 1);
@@ -72,7 +73,17 @@ export function NepaliDatePicker({ label, description, required, value, minDate,
           const key = bsDate.format('YYYY-MM-DD');
           const disabled = Boolean(minKey && key < minKey);
           const active = key === selectedKey;
-          return <Button key={key} size="compact-sm" variant={active ? 'filled' : 'subtle'} color={active ? 'indigo' : 'gray'} disabled={disabled} onClick={() => chooseDay(day)}>{bsDate.format('D', 'np')}</Button>;
+          const today = key === todayKey;
+          return <Button
+            key={key}
+            size="compact-sm"
+            variant={active ? 'filled' : today ? 'light' : 'subtle'}
+            color={active ? 'indigo' : today ? 'teal' : 'gray'}
+            disabled={disabled}
+            onClick={() => chooseDay(day)}
+            aria-label={today ? `आज, ${bsDate.format('D MMMM YYYY', 'np')}` : bsDate.format('D MMMM YYYY', 'np')}
+            title={today ? 'आज / Today' : undefined}
+          >{bsDate.format('D', 'np')}{today && !active ? ' •' : ''}</Button>;
         })}
       </SimpleGrid>
       <Group justify="space-between" align="center">
