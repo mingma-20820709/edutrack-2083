@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Badge, Button, Card, Divider, Group, SimpleGrid, Stack, Text, Title } from '@mantine/core';
+import { Badge, Button, Card, Divider, Group, SimpleGrid, Stack, Text, TextInput, Title } from '@mantine/core';
 import { notifications } from '@mantine/notifications';
 import { useNavigate } from 'react-router-dom';
 import api from '../lib/api';
@@ -51,6 +51,8 @@ export function PortalHomePage() {
   const [quizzes, setQuizzes] = useState<StudentQuiz[]>([]);
   const [results, setResults] = useState<StudentQuizResult[]>([]);
   const [loading, setLoading] = useState(true);
+  const [selectionPins, setSelectionPins] = useState<Record<string, string>>({});
+  const [joiningQuizId, setJoiningQuizId] = useState<string | null>(null);
 
   const loadStudentPortal = useCallback(async () => {
     if (user?.role !== 'student') return;
@@ -75,6 +77,29 @@ export function PortalHomePage() {
   useEffect(() => {
     void loadStudentPortal();
   }, [loadStudentPortal]);
+
+  const openStudentQuiz = async (quiz: StudentQuiz) => {
+    if (quiz.status !== 'live') return;
+    const pin = selectionPins[quiz._id]?.trim();
+    if (quiz.selectionDate && !/^\\d{6}$/.test(pin ?? '')) {
+      notifications.show({ title: 'Enter the session PIN', message: 'Ask your quiz organizer for the six-digit selection PIN.', color: 'yellow' });
+      return;
+    }
+    setJoiningQuizId(quiz._id);
+    try {
+      await api.post(`/quiz/quizzes/${quiz._id}/join`, quiz.selectionDate ? { pin } : {});
+      navigate(`/quiz/live/${quiz._id}`);
+    } catch (error) {
+      const message = (error as { response?: { data?: { message?: string | string[] } } })?.response?.data?.message;
+      notifications.show({
+        title: 'Could not enter selection',
+        message: Array.isArray(message) ? message.join(', ') : message || 'Check the PIN and scheduled session time.',
+        color: 'red',
+      });
+    } finally {
+      setJoiningQuizId(null);
+    }
+  };
 
   const signOut = async () => {
     try {
@@ -153,12 +178,23 @@ export function PortalHomePage() {
                           {(quiz.selectionDate || quiz.scheduledAt) && (
                             <Text size="xs" c="dimmed">Selection: {formatNepaliDateTime(quiz.selectionDate || quiz.scheduledAt!)}</Text>
                           )}
+                          {quiz.selectionDate && quiz.status === 'live' && (
+                            <TextInput
+                              label="Live selection PIN"
+                              placeholder="Enter 6-digit PIN"
+                              maxLength={6}
+                              inputMode="numeric"
+                              value={selectionPins[quiz._id] ?? ''}
+                              onChange={(event) => setSelectionPins((current) => ({ ...current, [quiz._id]: event.currentTarget.value.replace(/\\D/g, '').slice(0, 6) }))}
+                            />
+                          )}
                           <Button
                             fullWidth
                             disabled={quiz.status !== 'live'}
-                            onClick={() => navigate(`/quiz/live/${quiz._id}`)}
+                            loading={joiningQuizId === quiz._id}
+                            onClick={() => void openStudentQuiz(quiz)}
                           >
-                            {quiz.status === 'live' ? 'Open selection quiz' : quiz.status === 'paused' ? 'Quiz paused' : 'Waiting for organizer'}
+                            {quiz.status === 'live' ? (quiz.selectionDate ? 'Verify PIN & enter selection' : 'Open quiz') : quiz.status === 'paused' ? 'Quiz paused' : 'Waiting for organizer'}
                           </Button>
                         </Stack>
                       </Card>
