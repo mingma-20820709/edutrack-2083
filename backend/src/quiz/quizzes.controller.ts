@@ -6,6 +6,7 @@ import {
   Param,
   Patch,
   Post,
+  Put,
   Query,
   UseGuards,
 } from '@nestjs/common';
@@ -342,6 +343,28 @@ export class QuizzesController {
     @CurrentUser('role') role: UserRole,
   ) {
     return this.quizzes.revokeAccessPin(id, userId, role);
+  }
+
+  @Put('quizzes/:id/selection-assessment')
+  @Roles(...quizStaffRoles)
+  configureSelectionAssessment(
+    @Param('id') id: string,
+    @Body() body: { mode: 'online' | 'paper'; topics?: string[]; studentIds?: string[]; questionCount?: number; questionIds?: string[] },
+    @CurrentUser('userId') userId: string,
+    @CurrentUser('role') role: UserRole,
+  ) {
+    return this.quizzes.configureSelectionAssessment(id, body, userId, role);
+  }
+
+  @Post('quizzes/:id/selection-assessment/paper-marks')
+  @Roles(...quizStaffRoles)
+  recordPaperSelectionMarks(
+    @Param('id') id: string,
+    @Body() body: { results: Array<{ studentId: string; marks: number; absent?: boolean; remarks?: string }> },
+    @CurrentUser('userId') userId: string,
+    @CurrentUser('role') role: UserRole,
+  ) {
+    return this.quizzes.recordPaperSelectionMarks(id, body, userId, role);
   }
 
   @Get('quizzes/:id/selection-roster')
