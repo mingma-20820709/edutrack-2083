@@ -170,7 +170,7 @@ describe('Competition event qualification pipeline (isolated MongoDB e2e)', () =
       const questionIds = Array.from({ length: 5 }, () => new Types.ObjectId());
       const event = await eventModel.create({
         schoolEventId: new Types.ObjectId(),
-        name: 'Written Attempt Pipeline', type: 'group', scope: 'school', participationMode: 'group',
+        name: 'Written Attempt Pipeline', type: 'group', scope: 'school', participationMode: 'group', competitionPath: 'with_selection',
         subject: 'General Knowledge', classRange: '4-10', difficulty: 'mixed', questionCount: 5,
         status: 'upcoming', scheduledAt: new Date('2027-02-02T04:15:00.000Z'),
         selectionTotalMarks: 100, selectionPassMarks: 20, selectionMethod: 'overall_rank',
@@ -221,12 +221,48 @@ describe('Competition event qualification pipeline (isolated MongoDB e2e)', () =
         .toEqual([100, 80, 60, 40, 20]);
       expect(synchronized?.participants.every((participant) => participant.selectionScoreRecorded)).toBe(true);
 
+      // A linked event must not create its final quiz until the organizer confirms
+      // the roster, even though written marks have already synchronized.
+      await expect(quizzes.create({
+        title: 'Premature Final Quiz',
+        programmeType: 'competition_event',
+        eventId: String(event._id),
+        questions: [],
+      } as never, String(actorId), UserRole.ADMIN, 'isolated-school'))
+        .rejects.toThrow('Confirm the written-selection qualification roster');
+
       const qualified = await events.randomizeGroups(String(event._id), String(actorId), UserRole.ADMIN);
       const selected = qualified.participants.filter((participant) => participant.status === 'selected');
       expect(selected).toHaveLength(4);
       expect(new Set(selected.map((participant) => participant.groupNumber)).size).toBe(2);
 
+      const confirmed = await events.confirmQualification(String(event._id), String(actorId), UserRole.ADMIN);
+      expect(confirmed.qualificationConfirmed).toBe(true);
+      const finalQuiz = await quizzes.create({
+        title: 'Confirmed Group Final Quiz',
+        programmeType: 'competition_event',
+        eventId: String(event._id),
+        questions: [],
+      } as never, String(actorId), UserRole.ADMIN, 'isolated-school');
+      expect(finalQuiz.participationMode).toBe('group');
+      expect(finalQuiz.eventGroups).toHaveLength(2);
+      expect(finalQuiz.eventGroups.map((group) => group.studentIds.length)).toEqual([2, 2]);
+
+      // Any organizer adjustment to written marks invalidates the approval and
+      // closes the final-quiz creation gate again.
+      await events.updateScore(String(event._id), 0, { score: 99 }, String(actorId), UserRole.ADMIN);
+      const invalidated = await eventModel.findById(event._id).lean();
+      expect(invalidated?.qualificationConfirmed).toBe(false);
+      await expect(quizzes.create({
+        title: 'Final Quiz After Roster Change',
+        programmeType: 'competition_event',
+        eventId: String(event._id),
+        questions: [],
+      } as never, String(actorId), UserRole.ADMIN, 'isolated-school'))
+        .rejects.toThrow('Confirm the written-selection qualification roster');
+
       await attemptModel.deleteMany({ quizId: writtenQuiz._id });
+      await quizModel.deleteOne({ _id: finalQuiz._id });
       await eventModel.deleteOne({ _id: event._id });
       await quizModel.deleteOne({ _id: writtenQuiz._id });
       await groupModel.deleteMany({ _id: { $in: [groupA._id, groupB._id] } });
