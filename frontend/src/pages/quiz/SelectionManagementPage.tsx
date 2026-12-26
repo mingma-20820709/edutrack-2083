@@ -1,11 +1,11 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-import { Alert, Badge, Button, Card, Group, Loader, MultiSelect, NumberInput, SegmentedControl, Stack, Table, Text, TextInput, Title } from '@mantine/core';
+import { Alert, Badge, Button, Card, Group, Loader, NumberInput, SegmentedControl, SimpleGrid, Stack, Table, Text, TextInput, Title } from '@mantine/core';
 import { notifications } from '@mantine/notifications';
 import api from '../../lib/api';
 import type { Quiz, QuizQuestionSnapshot } from '../../types';
 
-type Row = { studentId: string; name: string; rollNumber: number | null; className: string; section: string; marks: number; attemptStatus: string; rank: number; questionSet?: string | null; qualified?: boolean };
+type Row = { studentId: string; name: string; rollNumber: number | null; className: string; section: string; marks: number; hasMarks?: boolean; attemptStatus: string; rank: number | null; questionSet?: string | null; qualified?: boolean; attendanceStatus?: string; admissionNumber?: string };
 type SetData = { name: string; questionIds: string[] };
 type TimetableSlot = { dayOfWeek?: string; periodNumber?: number; startTime?: string; endTime?: string; className?: string; section?: string; subjectName?: string };
 type SelectionQuiz = Quiz & {
@@ -28,15 +28,16 @@ export function SelectionManagementPage() {
   const [roster, setRoster] = useState<Row[]>([]);
   const [mode, setMode] = useState<'online' | 'paper'>('online');
   const [topics, setTopics] = useState<string[]>([]);
-  const [students, setStudents] = useState<string[]>([]);
+  const students = roster.map((row) => row.studentId);
   const [count, setCount] = useState(20);
   const [sets, setSets] = useState<SetData[]>([]);
   const [pin, setPin] = useState('');
   const [marks, setMarks] = useState<Record<string, string>>({});
-  const [absent, setAbsent] = useState<Record<string, boolean>>({});
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [qualifying, setQualifying] = useState(false);
+  const [attendanceDate, setAttendanceDate] = useState('');
+  const [attendanceMarked, setAttendanceMarked] = useState(false);
 
   const sourcePool = quiz?.selectionAssessment?.questionPool;
   const questions = (sourcePool?.length ? sourcePool : quiz?.questions ?? []) as Array<QuizQuestionSnapshot & { topic?: string; lessonName?: string; unitName?: string }>;
@@ -47,6 +48,24 @@ export function SelectionManagementPage() {
   const questionMap = useMemo(() => new Map(questions.map((question) => [question.questionId, question])), [questions]);
   const total = pool.slice(0, count).reduce((sum, question) => sum + question.marks, 0);
   const targetQualified = Math.max(0, Number(quiz?.participantCount ?? 0));
+  const rankedRows = useMemo(() => {
+    const scored = roster.map((row) => {
+      const raw = marks[row.studentId] ?? (row.hasMarks ? String(row.marks) : '');
+      const score = raw.trim() === '' ? null : Number(raw);
+      return { ...row, liveMarks: score !== null && Number.isFinite(score) ? score : null };
+    }).sort((a, b) => {
+      if (a.liveMarks === null && b.liveMarks !== null) return 1;
+      if (a.liveMarks !== null && b.liveMarks === null) return -1;
+      return (b.liveMarks ?? -1) - (a.liveMarks ?? -1) || (a.rollNumber ?? Number.MAX_SAFE_INTEGER) - (b.rollNumber ?? Number.MAX_SAFE_INTEGER) || a.name.localeCompare(b.name);
+    });
+    let previous: number | null = null, rank = 0;
+    return scored.map((row, index) => {
+      if (row.liveMarks === null) return { ...row, liveRank: null };
+      if (previous !== row.liveMarks) rank = index + 1;
+      previous = row.liveMarks;
+      return { ...row, liveRank: rank };
+    });
+  }, [roster, marks]);
   const timetable = quiz?.timetableSlot;
   const classSection = [timetable?.className || quiz?.className, timetable?.section || quiz?.section].filter(Boolean).join(' ');
   const periodText = timetable?.periodNumber
@@ -63,8 +82,9 @@ export function SelectionManagementPage() {
       const currentQuiz = quizResponse.data;
       setQuiz(currentQuiz);
       setRoster(rosterResponse.data.rows ?? []);
+      setAttendanceDate((rosterResponse.data as { attendanceDate?: string }).attendanceDate ?? '');
+      setAttendanceMarked(Boolean((rosterResponse.data as { attendanceMarked?: boolean }).attendanceMarked));
       const config = currentQuiz.selectionAssessment;
-      setStudents(config?.studentIds ?? rosterResponse.data.rows.map((row) => row.studentId));
       setTopics(config?.topics?.length ? config.topics : currentQuiz.topics ?? []);
       if (!config?.questionCount) setCount(Math.max(1, Math.min(20, currentQuiz.questions?.length ?? 1)));
       if (config?.mode) setMode(config.mode);
@@ -74,7 +94,6 @@ export function SelectionManagementPage() {
       }
       if (config?.paperResults) {
         setMarks(Object.fromEntries(config.paperResults.map((result) => [result.studentId, String(result.marks)])));
-        setAbsent(Object.fromEntries(config.paperResults.map((result) => [result.studentId, !!result.absent])));
       }
     } catch {
       notifications.show({ title: 'Could not load selection', message: 'Check the quiz and organizer permissions.', color: 'red' });
@@ -132,7 +151,7 @@ export function SelectionManagementPage() {
   };
 
   const rankAndQualify = async () => {
-    const missingMarks = students.filter((studentId) => !absent[studentId] && (marks[studentId] === undefined || marks[studentId].trim() === ''));
+    const missingMarks = students.filter((studentId) => marks[studentId] === undefined || marks[studentId].trim() === '');
     if (missingMarks.length) {
       notifications.show({ title: 'Marks are incomplete', message: `Enter obtained marks or mark absent for all students. ${missingMarks.length} result(s) remain.`, color: 'yellow' });
       return;
@@ -143,7 +162,7 @@ export function SelectionManagementPage() {
         results: students.map((studentId) => ({
           studentId,
           marks: Number(marks[studentId] || 0),
-          absent: !!absent[studentId],
+          absent: false,
         })),
       });
       const { data } = await api.post<{ qualifiedStudentIds: string[]; qualifiedCount: number; targetCount: number }>(
@@ -183,13 +202,16 @@ export function SelectionManagementPage() {
             <Badge variant="light">{timetable?.dayOfWeek ? timetable.dayOfWeek.charAt(0).toUpperCase() + timetable.dayOfWeek.slice(1) : 'Day not linked'}</Badge>
             <Badge variant="light">{periodText}</Badge>
           </Group>
-          <Text size="sm" fw={600}>Selected curriculum units, lessons and topics</Text>
-          {quiz.curriculumUnits?.length ? <Group gap={6}>{quiz.curriculumUnits.map((unit) => <Badge key={unit} variant="light" color="gray">{unit}</Badge>)}</Group> : null}
-          {quiz.curriculumLessons?.length ? <Group gap={6}>{quiz.curriculumLessons.map((lesson) => <Badge key={lesson} variant="light" color="cyan">{lesson}</Badge>)}</Group> : null}
-          {topics.length
-            ? <Group gap={6}>{topics.map((topic) => <Badge key={topic} variant="outline" color="blue">{topic}</Badge>)}</Group>
-            : <Text size="sm" c="dimmed">No topics were selected during quiz creation; the full saved quiz question pool will be used.</Text>}
-          <Text size="xs" c="dimmed">These details are read-only here. Change them in quiz creation before starting the selection round.</Text>
+          <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="md">
+            <div><Text size="xs" c="dimmed" fw={700}>CLASS & SECTION</Text><Text fw={600}>{classSection || 'Not linked'}</Text></div>
+            <div><Text size="xs" c="dimmed" fw={700}>SCHOOL DAY</Text><Text fw={600}>{timetable?.dayOfWeek ? timetable.dayOfWeek.charAt(0).toUpperCase() + timetable.dayOfWeek.slice(1) : 'Not linked'}</Text></div>
+            <div><Text size="xs" c="dimmed" fw={700}>PERIOD & TIME</Text><Text fw={600}>{periodText}</Text></div>
+            <div><Text size="xs" c="dimmed" fw={700}>SUBJECT</Text><Text fw={600}>{quiz.subject || timetable?.subjectName || 'Not specified'}</Text></div>
+          </SimpleGrid>
+          <div><Text size="xs" c="dimmed" fw={700}>UNIT / CHAPTER</Text>{quiz.curriculumUnits?.length ? <Group gap={6} mt={4}>{quiz.curriculumUnits.map((unit) => <Badge key={unit} variant="light" color="gray">{unit}</Badge>)}</Group> : <Text size="sm" c="dimmed">No unit or chapter specified.</Text>}</div>
+          <div><Text size="xs" c="dimmed" fw={700}>LESSON</Text>{quiz.curriculumLessons?.length ? <Group gap={6} mt={4}>{quiz.curriculumLessons.map((lesson) => <Badge key={lesson} variant="light" color="cyan">{lesson}</Badge>)}</Group> : <Text size="sm" c="dimmed">No lesson specified.</Text>}</div>
+          <div><Text size="xs" c="dimmed" fw={700}>TOPICS</Text>{topics.length ? <Group gap={6} mt={4}>{topics.map((topic) => <Badge key={topic} variant="outline" color="blue">{topic}</Badge>)}</Group> : <Text size="sm" c="dimmed">No topics were selected.</Text>}</div>
+          <Text size="xs" c="dimmed">All timetable and curriculum details are read-only and inherited from quiz creation.</Text>
         </Stack>
       </Card>
 
@@ -201,13 +223,9 @@ export function SelectionManagementPage() {
             if (value === 'paper') void api.delete(`/quiz/quizzes/${quizId}/access-pin`).catch(() => {});
           }} data={[{ label: 'Online selection', value: 'online' }, { label: 'Paper-based selection', value: 'paper' }]} />
           <Text size="sm" c="dimmed">{mode === 'online' ? 'One shared code for all selected students. Each student signs in and enters the code before starting.' : 'Generate four printable papers and enter each student’s obtained marks.'}</Text>
-          <MultiSelect
-            label="Eligible students"
-            data={roster.map((row) => ({ value: row.studentId, label: `${row.rollNumber ?? '—'} · ${row.name} · ${row.className} ${row.section}` }))}
-            value={students}
-            onChange={(value) => { setStudents(value); setSets([]); setPin(''); }}
-            searchable
-          />
+          <Alert color={attendanceMarked ? 'teal' : 'yellow'} title={attendanceMarked ? 'Attendance register loaded' : 'Attendance has not been marked'}>
+            {attendanceDate ? `Attendance date: ${attendanceDate}. ` : ''}{roster.length} student(s) marked present are eligible. Absent and leave students are excluded automatically.
+          </Alert>
           <NumberInput label="Question count" min={1} max={Math.max(1, pool.length)} value={count} onChange={(value) => { setCount(typeof value === 'number' ? value : 1); setSets([]); setPin(''); }} />
           <Group justify="space-between">
             <Text size="sm" c="dimmed">{pool.length} matching questions · {total} marks</Text>
@@ -250,45 +268,36 @@ export function SelectionManagementPage() {
         </Card>
       )}
 
-      {mode === 'paper' && sets.length > 0 && (
+      {sets.length > 0 && (
         <Card withBorder p="md">
           <Group justify="space-between" mb="sm">
-            <div><Title order={4}>3. Enter obtained marks</Title><Text size="xs" c="dimmed">Enter the marks earned by each student out of {total}. The button below saves, ranks and qualifies in one step.</Text></div>
+            <div><Title order={4}>2. Eligible students & selection ranking</Title><Text size="xs" c="dimmed">{mode === 'paper' ? `Enter marks out of ${total}; ranking updates automatically as you type.` : 'Online attempts and rankings refresh automatically.'}</Text></div>
+            <Badge color="teal">{roster.length} present</Badge>
           </Group>
-          <Table.ScrollContainer minWidth={650}>
-            <Table striped>
-              <Table.Thead><Table.Tr><Table.Th>Student</Table.Th><Table.Th>Roll</Table.Th><Table.Th>Set</Table.Th><Table.Th>Obtained marks / {total}</Table.Th><Table.Th>Absent</Table.Th></Table.Tr></Table.Thead>
-              <Table.Tbody>{roster.filter((row) => students.includes(row.studentId)).map((row) => (
-                <Table.Tr key={row.studentId}>
-                  <Table.Td>{row.name}</Table.Td><Table.Td>{row.rollNumber ?? '—'}</Table.Td><Table.Td>{row.questionSet ?? '—'}</Table.Td>
-                  <Table.Td><TextInput type="number" min={0} max={total} value={marks[row.studentId] ?? ''} onChange={(event) => setMarks((old) => ({ ...old, [row.studentId]: event.currentTarget.value }))} disabled={absent[row.studentId]} /></Table.Td>
-                  <Table.Td><Button size="xs" color={absent[row.studentId] ? 'red' : 'gray'} variant="light" onClick={() => setAbsent((old) => ({ ...old, [row.studentId]: !old[row.studentId] }))}>{absent[row.studentId] ? 'Absent' : 'Present'}</Button></Table.Td>
-                </Table.Tr>
-              ))}</Table.Tbody>
+          <Table.ScrollContainer minWidth={850}>
+            <Table striped highlightOnHover>
+              <Table.Thead><Table.Tr><Table.Th>Rank</Table.Th><Table.Th>Roll</Table.Th><Table.Th>Student</Table.Th><Table.Th>Attendance</Table.Th><Table.Th>Set</Table.Th><Table.Th>Obtained marks / {total}</Table.Th><Table.Th>Qualification</Table.Th></Table.Tr></Table.Thead>
+              <Table.Tbody>{rankedRows.map((row) => {
+                const value = marks[row.studentId] ?? (row.hasMarks ? String(row.marks) : '');
+                const qualified = row.liveRank !== null && row.liveRank !== undefined && row.liveRank <= targetQualified;
+                return <Table.Tr key={row.studentId}>
+                  <Table.Td>{row.liveRank ? `#${row.liveRank}` : '—'}</Table.Td>
+                  <Table.Td>{row.rollNumber ?? '—'}</Table.Td>
+                  <Table.Td><Text fw={500}>{row.name}</Text><Text size="xs" c="dimmed">{row.className} {row.section}</Text></Table.Td>
+                  <Table.Td><Badge color="green">Present</Badge></Table.Td>
+                  <Table.Td>{row.questionSet ?? '—'}</Table.Td>
+                  <Table.Td>{mode === 'paper' ? <TextInput type="number" min={0} max={total} value={value} onChange={(event) => setMarks((old) => ({ ...old, [row.studentId]: event.currentTarget.value }))} placeholder="Enter marks" /> : row.hasMarks ? row.marks : 'Not attempted'}</Table.Td>
+                  <Table.Td>{mode === 'paper' && row.liveRank ? qualified ? <Badge color="green">Top {targetQualified}</Badge> : <Badge color="gray">Not qualified</Badge> : row.qualified ? <Badge color="green">Qualified</Badge> : 'Pending'}</Table.Td>
+                </Table.Tr>;
+              })}</Table.Tbody>
             </Table>
           </Table.ScrollContainer>
-          <Group justify="space-between" mt="md">
-            <Text size="sm" c="dimmed">Qualification target from quiz creation: top {targetQualified} student(s).</Text>
-            <Button color="violet" loading={qualifying} disabled={!targetQualified} onClick={() => void rankAndQualify()}>Save marks, rank & qualify top {targetQualified}</Button>
-          </Group>
+          {mode === 'paper' ? <Group justify="space-between" mt="md">
+            <Text size="sm" c="dimmed">{rankedRows.filter((row) => row.liveMarks !== null).length} / {students.length} marks entered · top {targetQualified} qualify</Text>
+            <Button color="violet" loading={qualifying} disabled={!targetQualified || students.length === 0 || students.some((id) => !marks[id]?.trim() && !roster.find((row) => row.studentId === id)?.hasMarks)} onClick={() => void rankAndQualify()}>Save marks & confirm top {targetQualified}</Button>
+          </Group> : null}
         </Card>
       )}
-
-      <Card withBorder p="md">
-        <Group justify="space-between"><Title order={4}>Selection rankings</Title><Badge>{roster.filter((row) => students.includes(row.studentId)).length} students</Badge></Group>
-        <Table.ScrollContainer minWidth={650}>
-          <Table striped>
-            <Table.Thead><Table.Tr><Table.Th>Rank</Table.Th><Table.Th>Student</Table.Th><Table.Th>Class</Table.Th><Table.Th>Set</Table.Th><Table.Th>Marks</Table.Th><Table.Th>Status</Table.Th><Table.Th>Qualification</Table.Th></Table.Tr></Table.Thead>
-            <Table.Tbody>{roster.filter((row) => students.includes(row.studentId)).map((row) => (
-              <Table.Tr key={row.studentId}>
-                <Table.Td>#{row.rank}</Table.Td><Table.Td>{row.name}</Table.Td><Table.Td>{row.className} {row.section}</Table.Td><Table.Td>{row.questionSet ?? '—'}</Table.Td><Table.Td>{row.marks}</Table.Td>
-                <Table.Td>{row.attemptStatus.replaceAll('_', ' ')}</Table.Td>
-                <Table.Td>{row.qualified ? <Badge color="green">Qualified</Badge> : quiz.selectionAssessment?.qualifiedStudentIds ? <Badge color="gray">Not qualified</Badge> : 'Pending'}</Table.Td>
-              </Table.Tr>
-            ))}</Table.Tbody>
-          </Table>
-        </Table.ScrollContainer>
-      </Card>
       <style>{`@media print{body *{visibility:hidden!important}.selection-print-area,.selection-print-area *{visibility:visible!important}.selection-print-area{position:absolute;inset:0;width:100%}.selection-print-set{page-break-after:always;padding:12mm;color:#000}.selection-print-set:last-child{page-break-after:auto}}`}</style>
     </Stack>
   );
