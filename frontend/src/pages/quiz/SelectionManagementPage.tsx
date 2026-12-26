@@ -12,6 +12,7 @@ type SelectionQuiz = Quiz & {
   topics?: string[];
   curriculumUnits?: string[];
   curriculumLessons?: string[];
+  curriculumDetails?: Array<{ unitTitle: string; unitOrder?: number; lessonTitle: string; topics: string[] }>;
   participantCount?: number;
   timetableSlot?: TimetableSlot;
   selectionAssessment?: {
@@ -58,13 +59,7 @@ export function SelectionManagementPage() {
       if (a.liveMarks !== null && b.liveMarks === null) return -1;
       return (b.liveMarks ?? -1) - (a.liveMarks ?? -1) || (a.rollNumber ?? Number.MAX_SAFE_INTEGER) - (b.rollNumber ?? Number.MAX_SAFE_INTEGER) || a.name.localeCompare(b.name);
     });
-    let previous: number | null = null, rank = 0;
-    return scored.map((row, index) => {
-      if (row.liveMarks === null) return { ...row, liveRank: null };
-      if (previous !== row.liveMarks) rank = index + 1;
-      previous = row.liveMarks;
-      return { ...row, liveRank: rank };
-    });
+    return scored.map((row, index) => ({ ...row, liveRank: row.liveMarks === null ? null : index + 1 }));
   }, [roster, marks]);
   const timetable = quiz?.timetableSlot;
   const classSection = [timetable?.className || quiz?.className, timetable?.section || quiz?.section].filter(Boolean).join(' ');
@@ -208,9 +203,20 @@ export function SelectionManagementPage() {
             <div><Text size="xs" c="dimmed" fw={700}>PERIOD & TIME</Text><Text fw={600}>{periodText}</Text></div>
             <div><Text size="xs" c="dimmed" fw={700}>SUBJECT</Text><Text fw={600}>{quiz.subject || timetable?.subjectName || 'Not specified'}</Text></div>
           </SimpleGrid>
-          <div><Text size="xs" c="dimmed" fw={700}>UNIT / CHAPTER</Text>{quiz.curriculumUnits?.length ? <Group gap={6} mt={4}>{quiz.curriculumUnits.map((unit) => <Badge key={unit} variant="light" color="gray">{unit}</Badge>)}</Group> : <Text size="sm" c="dimmed">No unit or chapter specified.</Text>}</div>
-          <div><Text size="xs" c="dimmed" fw={700}>LESSON</Text>{quiz.curriculumLessons?.length ? <Group gap={6} mt={4}>{quiz.curriculumLessons.map((lesson) => <Badge key={lesson} variant="light" color="cyan">{lesson}</Badge>)}</Group> : <Text size="sm" c="dimmed">No lesson specified.</Text>}</div>
-          <div><Text size="xs" c="dimmed" fw={700}>TOPICS</Text>{topics.length ? <Group gap={6} mt={4}>{topics.map((topic) => <Badge key={topic} variant="outline" color="blue">{topic}</Badge>)}</Group> : <Text size="sm" c="dimmed">No topics were selected.</Text>}</div>
+          <div>
+            <Text size="xs" c="dimmed" fw={700} mb={4}>CURRICULUM BREAKDOWN · CHAPTER → LESSON → TOPICS</Text>
+            {quiz.curriculumDetails?.length ? <Stack gap="xs">
+              {quiz.curriculumDetails.map((detail, index) => <Card key={`${detail.unitTitle}-${detail.lessonTitle}-${index}`} withBorder padding="sm" radius="md">
+                <Text size="sm" fw={700}>{detail.unitOrder ? `Unit ${detail.unitOrder} · ` : ''}{detail.unitTitle}</Text>
+                <Text size="sm" fw={600} mt={4}>{detail.lessonTitle}</Text>
+                {detail.topics.length ? <Group gap={6} mt={6}>{detail.topics.map((topic, topicIndex) => <Badge key={`${topic}-${topicIndex}`} variant="outline" color="blue">{topic}</Badge>)}</Group> : <Text size="xs" c="dimmed">No individual topics selected for this lesson.</Text>}
+              </Card>)}
+            </Stack> : <Stack gap={4}>
+              <Text size="sm">Units / chapters: {quiz.curriculumUnits?.join(', ') || 'Not specified'}</Text>
+              <Text size="sm">Lessons: {quiz.curriculumLessons?.join(', ') || 'Not specified'}</Text>
+              <Text size="sm">Topics: {topics.join(', ') || 'Not specified'}</Text>
+            </Stack>}
+          </div>
           <Text size="xs" c="dimmed">All timetable and curriculum details are read-only and inherited from quiz creation.</Text>
         </Stack>
       </Card>
