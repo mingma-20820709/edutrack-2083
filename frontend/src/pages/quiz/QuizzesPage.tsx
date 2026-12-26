@@ -897,6 +897,7 @@ export function QuizzesPage() {
       }
       setEditingRoundId(null);
       setNewRoundName('');
+      setSelectedRoundTemplateCode(null);
     } catch (error) {
       notifications.show({ title: 'Could not add round', message: errMsg(error), color: 'red' });
     } finally {
