@@ -2474,6 +2474,11 @@ export class QuizzesService {
       }
     }
 
+    const selectionResultQuestionIds = role === UserRole.STUDENT && quiz.selectionDate
+      ? (attempts[0]?.selectionSet === undefined
+          ? []
+          : quiz.selectionAssessment?.variantQuestionIds?.[attempts[0].selectionSet]?.map(String) ?? [])
+      : null;
     const questionSnapshots = new Map<string, {
       questionId: Types.ObjectId;
       roundId?: Types.ObjectId;
@@ -2483,6 +2488,7 @@ export class QuizzesService {
       marks: number;
     }>();
     for (const question of quiz.questions) {
+      if (selectionResultQuestionIds && !selectionResultQuestionIds.includes(String(question.questionId))) continue;
       questionSnapshots.set(String(question.questionId), {
         questionId: question.questionId,
         order: question.order,
@@ -2535,8 +2541,15 @@ export class QuizzesService {
 
     const isStaff = role !== UserRole.STUDENT && role !== UserRole.PARENT;
 
+    const safeQuiz = isStaff ? quiz : this.redactQuizAnswers(quiz);
+    if (!isStaff && selectionResultQuestionIds) {
+      safeQuiz.questions = (safeQuiz.questions ?? []).filter((question) =>
+        selectionResultQuestionIds.includes(String(question.questionId)),
+      );
+    }
+
     return {
-      quiz: isStaff ? quiz : this.redactQuizAnswers(quiz),
+      quiz: safeQuiz,
       leaderboard: attempts.map((a, idx) => ({
         ...a,
         rank: a.rank ?? idx + 1,
