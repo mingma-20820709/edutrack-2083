@@ -278,6 +278,12 @@ export class QuizSelectionAssessment {
   @Prop({ min: 0, default: 0 })
   totalMarks: number;
 
+  @Prop({ type: [Types.ObjectId], ref: 'Student', default: [] })
+  qualifiedStudentIds: Types.ObjectId[];
+
+  @Prop()
+  qualifiedAt?: Date;
+
   @Prop({ type: [Object], default: [] })
   paperResults: Array<{ studentId: Types.ObjectId; marks: number; absent?: boolean; remarks?: string; updatedAt?: Date }>;
 
