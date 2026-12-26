@@ -2236,9 +2236,10 @@ export function QuizzesPage() {
               );
             })}
           </Stack>
+          {editingRoundId && <>
           <Divider />
-          <Title order={5}>{editingRoundId ? 'Edit round' : 'Add a round'}</Title>
-          {!editingRoundId && (
+          <Title order={5}>Edit round settings</Title>
+          {false && !editingRoundId && (
             <Select
               label="Choose a predefined round"
               description="Select a seeded round type to load its format and default timing and scoring rules. You can adjust the settings below."
@@ -2325,7 +2326,7 @@ export function QuizzesPage() {
             />
           )}
           <Group justify="flex-end">
-            <Button variant="default" onClick={() => setRoundModalOpened(false)}>Close</Button>
+            <Button variant="default" onClick={() => setEditingRoundId(null)}>Cancel editing</Button>
             <Button variant="default" onClick={() => {
               setEditingRoundId(null);
               setNewRoundName('');
@@ -2354,7 +2355,8 @@ export function QuizzesPage() {
             }}>Reset</Button>
             <Button loading={roundSaving} onClick={() => void createProgrammeRound()}>{editingRoundId ? 'Save changes' : 'Add round'}</Button>
           </Group>
-        </Stack>
+
+          </>}        </Stack>
       </Modal>
     </Stack>
   );
