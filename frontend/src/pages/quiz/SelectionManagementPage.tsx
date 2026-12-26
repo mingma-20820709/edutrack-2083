@@ -108,8 +108,12 @@ export function SelectionManagementPage() {
   }, [quizId, mode, sets.length]);
 
   const generate = async () => {
-    if (!students.length || count < 1 || count > pool.length) {
-      notifications.show({ title: 'Check selection settings', message: `Choose students and a question count up to ${pool.length}.`, color: 'yellow' });
+    if (pool.length === 0) {
+      notifications.show({ title: 'No questions available', message: 'Add or select questions in the quiz question pool before generating the selection sets.', color: 'yellow' });
+      return;
+    }
+    if (count < 1 || count > pool.length) {
+      notifications.show({ title: 'Check question count', message: `Enter a question count between 1 and ${pool.length}.`, color: 'yellow' });
       return;
     }
     setSaving(true);
