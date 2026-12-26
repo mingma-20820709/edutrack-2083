@@ -2062,10 +2062,10 @@ export function QuizzesPage() {
                     : curriculum.units.length ? (() => {
                       const selectedUnits = curriculum.units.filter((unit) => selectedCurriculumUnits.includes(unit.code));
                       const availableLessons = curriculum.lessons.filter((lesson) => selectedCurriculumUnits.includes(lesson.unitCode || ''));
-                      const selectedLessons = availableLessons.filter((lesson) => selectedCurriculumLessons.includes(lesson.code));
+                      const selectedLessons = availableLessons.filter((lesson) => selectedCurriculumLessons.includes(lesson._id));
                       const selectedTopicIds = new Set([
                         ...curriculum.topics.filter((topic) => selectedCurriculumUnits.includes(curriculum.lessons.find((lesson) => lesson.code === topic.lessonCode)?.unitCode || '')).map((topic) => topic._id),
-                        ...curriculum.topics.filter((topic) => selectedCurriculumLessons.includes(topic.lessonCode || '')).map((topic) => topic._id),
+                        ...curriculum.topics.filter((topic) => selectedLessons.some((lesson) => lesson.code === topic.lessonCode)).map((topic) => topic._id),
                       ]);
                       const addTopicIds = (ids: string[]) => setTopicsText((current) => Array.from(new Set([...current, ...ids])));
                       const removeTopicIds = (ids: string[]) => setTopicsText((current) => current.filter((id) => !ids.includes(id)));
@@ -2079,10 +2079,11 @@ export function QuizzesPage() {
                           value={selectedCurriculumUnits}
                           onChange={(values) => {
                             const removed = selectedCurriculumUnits.filter((code) => !values.includes(code));
-                            const removedLessonCodes = curriculum.lessons.filter((lesson) => removed.includes(lesson.unitCode || '')).map((lesson) => lesson.code);
+                            const removedLessons = curriculum.lessons.filter((lesson) => removed.includes(lesson.unitCode || ''));
+                             const removedLessonCodes = removedLessons.map((lesson) => lesson.code);
                             const removedTopicIds = curriculum.topics.filter((topic) => removed.includes(curriculum.lessons.find((lesson) => lesson.code === topic.lessonCode)?.unitCode || '')).map((topic) => topic._id);
                             setSelectedCurriculumUnits(values);
-                            setSelectedCurriculumLessons((current) => current.filter((code) => !removedLessonCodes.includes(code)));
+                            setSelectedCurriculumLessons((current) => current.filter((id) => !removedLessons.some((lesson) => lesson._id === id)));
                             removeTopicIds(removedTopicIds);
                             const added = values.filter((code) => !selectedCurriculumUnits.includes(code));
                             const addedTopicIds = curriculum.topics.filter((topic) => added.includes(curriculum.lessons.find((lesson) => lesson.code === topic.lessonCode)?.unitCode || '')).map((topic) => topic._id);
@@ -2095,13 +2096,15 @@ export function QuizzesPage() {
                           searchable
                           clearable
                           disabled={!selectedCurriculumUnits.length}
-                          data={availableLessons.map((lesson) => ({ value: lesson.code, label: `${lesson.title}${lesson.titleNe ? ` · ${lesson.titleNe}` : ''}` }))}
+                          data={availableLessons.map((lesson) => ({ value: lesson._id, label: `${lesson.title}${lesson.titleNe ? ` · ${lesson.titleNe}` : ''}` }))}
                           value={selectedCurriculumLessons}
                           onChange={(values) => {
-                            const removed = selectedCurriculumLessons.filter((code) => !values.includes(code));
-                            const added = values.filter((code) => !selectedCurriculumLessons.includes(code));
-                            removeTopicIds(curriculum.topics.filter((topic) => removed.includes(topic.lessonCode || '')).map((topic) => topic._id));
-                            addTopicIds(curriculum.topics.filter((topic) => added.includes(topic.lessonCode || '')).map((topic) => topic._id));
+                            const removed = selectedCurriculumLessons.filter((id) => !values.includes(id));
+                            const added = values.filter((id) => !selectedCurriculumLessons.includes(id));
+                            const removedCodes = availableLessons.filter((lesson) => removed.includes(lesson._id)).map((lesson) => lesson.code);
+                             const addedCodes = availableLessons.filter((lesson) => added.includes(lesson._id)).map((lesson) => lesson.code);
+                             removeTopicIds(curriculum.topics.filter((topic) => removedCodes.includes(topic.lessonCode || '')).map((topic) => topic._id));
+                            addTopicIds(curriculum.topics.filter((topic) => addedCodes.includes(topic.lessonCode || '')).map((topic) => topic._id));
                             setSelectedCurriculumLessons(values);
                           }}
                         />
