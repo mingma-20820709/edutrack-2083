@@ -72,6 +72,9 @@ export class QuizAttempt {
   @Prop({ type: Types.ObjectId, ref: 'User' })
   userId?: Types.ObjectId;
 
+  @Prop({ min: 0, max: 3 })
+  selectionSet?: number;
+
   @Prop({ type: Types.ObjectId, ref: 'House' })
   houseId?: Types.ObjectId;
 
