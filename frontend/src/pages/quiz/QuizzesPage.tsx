@@ -2095,7 +2095,6 @@ export function QuizzesPage() {
                           onChange={(values) => {
                             const removed = selectedCurriculumUnits.filter((code) => !values.includes(code));
                             const removedLessons = curriculum.lessons.filter((lesson) => removed.includes(lesson.unitCode || ''));
-                             const removedLessonCodes = removedLessons.map((lesson) => lesson.code);
                             const removedTopicIds = curriculum.topics.filter((topic) => removed.includes(curriculum.lessons.find((lesson) => lesson.code === topic.lessonCode)?.unitCode || '')).map((topic) => topic._id);
                             setSelectedCurriculumUnits(values);
                             setSelectedCurriculumLessons((current) => current.filter((id) => !removedLessons.some((lesson) => lesson._id === id)));
