@@ -2208,19 +2208,22 @@ export class QuizzesService {
     const eligibleIds = (body.studentIds?.length ? body.studentIds : quiz.candidateStudentIds ?? [])
       .map((value) => this.objectId(String(value), 'student'));
     if (!eligibleIds.length) throw new BadRequestException('No students are marked present in today’s attendance register');
-    if (!quiz.classId) throw new BadRequestException('Attendance-based selection requires a class and section linked to this quiz');
     const todayNepal = new Date(Date.now() + 345 * 60 * 1000).toISOString().slice(0, 10);
-    const attendance = await this.attendanceModel.findOne({ classId: quiz.classId, dateKey: todayNepal }).select('entries').lean();
-    if (!attendance) throw new BadRequestException(`Attendance has not been marked for ${todayNepal}. Mark attendance before generating the selection papers.`);
-    const presentIds = new Set((attendance.entries ?? [])
+    const attendanceFilter: Record<string, unknown> = { dateKey: todayNepal };
+    if (quiz.classId) attendanceFilter.classId = quiz.classId;
+    const attendanceRecords = await this.attendanceModel.find(attendanceFilter).select('entries').lean();
+    if (!attendanceRecords.length) throw new BadRequestException(`Attendance has not been marked for ${todayNepal}. Mark attendance before generating the selection papers.`);
+    const presentIds = new Set(attendanceRecords.flatMap((record) => record.entries ?? [])
       .filter((entry) => entry.status === AttendanceStatus.PRESENT || entry.status === AttendanceStatus.LATE)
       .map((entry) => String(entry.studentId)));
     if (eligibleIds.some((studentId) => !presentIds.has(String(studentId)))) {
       throw new BadRequestException('Only students marked present in today’s attendance register can enter the selection round. Refresh the roster and generate again.');
     }
-    const students = await this.studentModel.find({
-      _id: { $in: eligibleIds }, currentClassId: quiz.classId, status: StudentStatus.ACTIVE,
-    }).select('_id').lean();
+    const studentFilter: Record<string, unknown> = {
+      _id: { $in: eligibleIds }, status: StudentStatus.ACTIVE,
+    };
+    if (quiz.classId) studentFilter.currentClassId = quiz.classId;
+    const students = await this.studentModel.find(studentFilter).select('_id').lean();
     if (students.length !== eligibleIds.length) throw new BadRequestException('One or more selected students are inactive or unavailable');
     const sourceQuestionPool = quiz.selectionAssessment?.questionPool?.length
       ? quiz.selectionAssessment.questionPool
@@ -2402,21 +2405,36 @@ export class QuizzesService {
     const quiz = await this.quizModel.findById(this.objectId(id, 'quiz')).lean();
     if (!quiz) throw new NotFoundException('Quiz not found');
     this.assertCanManageQuiz(quiz as Quiz, userId, role);
-    if (!quiz.classId) throw new BadRequestException('Attendance-based selection requires a class and section linked to this quiz');
-
-    // Use the scheduled selection date, falling back to today's Nepal calendar date.
+    // The live daily attendance register is the only source of eligible students.
     const attendanceDate = new Date(Date.now() + 345 * 60 * 1000).toISOString().slice(0, 10);
-    const [schoolClass, attendance] = await Promise.all([
-      this.classModel.findById(quiz.classId).select('className section').lean(),
-      this.attendanceModel.findOne({ classId: quiz.classId, dateKey: attendanceDate }).select('entries').lean(),
+    const attendanceFilter: Record<string, unknown> = { dateKey: attendanceDate };
+    if (quiz.classId) attendanceFilter.classId = quiz.classId;
+    const [schoolClass, attendanceRecords] = await Promise.all([
+      quiz.classId ? this.classModel.findById(quiz.classId).select('className section').lean() : Promise.resolve(null),
+      this.attendanceModel.find(attendanceFilter).select('entries').lean(),
     ]);
-    if (!schoolClass) throw new NotFoundException('The quiz class or section could not be found');
-    const presentIds = (attendance?.entries ?? [])
+    const presentIds = new Set(attendanceRecords.flatMap((record) => record.entries ?? [])
       .filter((entry) => entry.status === AttendanceStatus.PRESENT || entry.status === AttendanceStatus.LATE)
-      .map((entry) => entry.studentId);
-    const students = presentIds.length ? await this.studentModel.find({
-      _id: { $in: presentIds }, currentClassId: quiz.classId, status: StudentStatus.ACTIVE,
-    }).select('firstName middleName lastName admissionNumber rollNumber currentClassId houseId')
+      .map((entry) => String(entry.studentId)));
+    let allowedIds: string[] = [];
+    if (!quiz.classId) {
+      allowedIds = (quiz.candidateStudentIds ?? []).map(String);
+      if (!allowedIds.length && quiz.eventId) {
+        const event = await this.eventModel.findById(quiz.eventId).select('participants').lean();
+        allowedIds = (event?.participants ?? [])
+          .filter((participant) => participant.studentId && ['selected', 'recommended', 'qualified', 'registered'].includes(participant.status))
+          .map((participant) => String(participant.studentId));
+      }
+    }
+    const eligiblePresentIds = quiz.classId
+      ? [...presentIds]
+      : [...presentIds].filter((studentId) => allowedIds.includes(studentId));
+    const studentFilter: Record<string, unknown> = {
+      _id: { $in: eligiblePresentIds }, status: StudentStatus.ACTIVE,
+    };
+    if (quiz.classId) studentFilter.currentClassId = quiz.classId;
+    const students = eligiblePresentIds.length ? await this.studentModel.find(studentFilter)
+      .select('firstName middleName lastName admissionNumber rollNumber currentClassId houseId')
       .populate('currentClassId', 'className section').populate('houseId', 'name color')
       .sort({ rollNumber: 1, firstName: 1, lastName: 1 }).lean() : [];
     const attempts = await this.attemptModel.find({ quizId: quiz._id }).select('studentId totalScore status submittedAt selectionSet').lean();
@@ -2461,7 +2479,7 @@ export class QuizzesService {
     });
     return {
       quiz: { _id: quiz._id, title: quiz.title, selectionDate: quiz.selectionDate },
-      attendanceDate, attendanceMarked: Boolean(attendance),
+      attendanceDate, attendanceMarked: attendanceRecords.length > 0,
       totalStudents: rows.length, attemptedCount: rows.filter((row) => row.hasMarks).length, rows,
     };
   }
