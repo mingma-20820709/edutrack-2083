@@ -324,6 +324,12 @@ export class QuizzesController {
     return this.quizzes.gradeAttempt(id, attemptId, dto, userId, role);
   }
 
+  @Get('quizzes/:id/selection-roster')
+  @Roles(...quizStaffRoles)
+  getSelectionRoster(@Param('id') id: string, @CurrentUser('userId') userId: string, @CurrentUser('role') role: UserRole) {
+    return this.quizzes.getSelectionRoster(id, userId, role);
+  }
+
   @Get('quizzes/:id/results')
   @Roles(...allQuizRoles)
   getResults(
