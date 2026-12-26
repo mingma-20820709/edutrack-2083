@@ -1524,7 +1524,13 @@ export function QuizzesPage() {
                       </Table.Td>
                       <Table.Td>
                         <Group gap="xs">
-                          {isStaff && !showArchived && (
+                          {isStaff && !showArchived && Boolean(quiz.selectionDate) && (
+                            <>
+                              <Button size="xs" variant="light" color="orange" onClick={() => openQuestionManager(quiz)}>Selection</Button>
+                              <Button size="xs" variant="filled" color="violet" onClick={() => void openProgrammeRounds(quiz)}>Final rounds</Button>
+                            </>
+                          )}
+                          {isStaff && !showArchived && !quiz.selectionDate && (
                             <Button size="xs" variant="filled" color="violet" leftSection={<IconPlus size={13} />} onClick={() => void openProgrammeRounds(quiz)}>
                               Rounds
                             </Button>
@@ -2299,6 +2305,16 @@ export function QuizzesPage() {
                         setNewRoundQuestionIds(round.questionIds ?? []);
                         void loadRoundQuestionOptions(linkedQuestionQuizId);
                       }}>Edit rules & settings</Button>
+                      <Button size="xs" color="red" variant="subtle" leftSection={<IconTrash size={13} />} disabled={round.status === 'live' || round.status === 'completed'} onClick={async () => {
+                        if (!window.confirm(`Remove Round ${round.order} — ${round.name}? You can select a different round type afterwards.`)) return;
+                        try {
+                          await api.delete(`/quiz/quizzes/${roundProgramme?._id}/rounds/${round._id}`);
+                          setProgrammeRounds((current) => current.filter((item) => item._id !== round._id).map((item, index) => ({ ...item, order: index + 1 })));
+                          notifications.show({ title: 'Round removed', message: 'Choose a new round type for this slot.', color: 'green' });
+                        } catch (error) {
+                          notifications.show({ title: 'Could not remove round', message: errMsg(error), color: 'red' });
+                        }
+                      }}>Remove</Button>
                     </Group>
                   ) : (
                     <Stack gap="xs">
