@@ -6,6 +6,7 @@ import {
 } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { isValidObjectId, Model, Types } from 'mongoose';
+import { createHash, randomInt, timingSafeEqual } from 'node:crypto';
 import { ACADEMIC_STAFF_ROLES, TEACHING_STAFF_ROLES, UserRole } from '../users/schemas/user.schema.js';
 import { AcademicManagementService } from '../academic-management/academic-management.service.js';
 import { Student, StudentStatus } from '../students/schemas/student.schema.js';
@@ -1609,6 +1610,28 @@ export class QuizzesService {
         .lean();
       if (!student) throw new BadRequestException('Active student profile not found');
 
+      if (quiz.selectionDate) {
+        if (!quiz.accessPinHash || quiz.accessPinRevokedAt) {
+          throw new ForbiddenException('The organizer has not opened PIN access for this selection yet');
+        }
+        const submittedPin = (dto.pin ?? '').trim();
+        if (!/^\\d{6}$/.test(submittedPin)) {
+          throw new ForbiddenException('Enter the six-digit PIN provided by your quiz organizer');
+        }
+        const submittedHash = createHash('sha256').update(submittedPin).digest();
+        const storedHash = Buffer.from(quiz.accessPinHash, 'hex');
+        if (storedHash.length !== submittedHash.length || !timingSafeEqual(storedHash, submittedHash)) {
+          throw new ForbiddenException('The selection PIN is incorrect');
+        }
+        const opensAt = quiz.scheduledAt ?? quiz.selectionDate;
+        const opensMs = new Date(opensAt).getTime();
+        const closesMs = opensMs + Math.max(1, quiz.durationMinutes ?? 20) * 60_000;
+        const now = Date.now();
+        if (now < opensMs) throw new ForbiddenException('This selection is not open yet. Please return at the scheduled time');
+        if (now > closesMs) throw new ForbiddenException('The scheduled selection window has ended');
+        if (quiz.status !== 'live') throw new ForbiddenException('The organizer has not started the live selection yet');
+      }
+
       if (quiz.programmeType === 'subject_classroom' && quiz.classId) {
         if (String(student.currentClassId || '') !== String(quiz.classId)) {
           throw new ForbiddenException('This classroom quiz is restricted to students of the assigned class section');
@@ -2073,6 +2096,32 @@ export class QuizzesService {
   // Results, Leaderboards & Analytics
   // ---------------------------------------------------------------------------
 
+
+  async generateAccessPin(id: string, userId: string, role: UserRole) {
+    const quiz = await this.findDoc(id);
+    this.assertCanManageQuiz(quiz, userId, role);
+    if (quiz.isArchived || ['completed', 'cancelled'].includes(quiz.status)) {
+      throw new BadRequestException('PIN access cannot be enabled for an archived, completed, or cancelled quiz');
+    }
+    if (!quiz.selectionDate && !quiz.scheduledAt) {
+      throw new BadRequestException('Set the selection date and scheduled start time before generating a PIN');
+    }
+    const pin = String(randomInt(0, 1_000_000)).padStart(6, '0');
+    quiz.accessPinHash = createHash('sha256').update(pin).digest('hex');
+    quiz.accessPinIssuedAt = new Date();
+    quiz.accessPinRevokedAt = undefined;
+    await quiz.save();
+    return { quizId: String(quiz._id), pin, issuedAt: quiz.accessPinIssuedAt };
+  }
+
+  async revokeAccessPin(id: string, userId: string, role: UserRole) {
+    const quiz = await this.findDoc(id);
+    this.assertCanManageQuiz(quiz, userId, role);
+    quiz.accessPinHash = undefined;
+    quiz.accessPinRevokedAt = new Date();
+    await quiz.save();
+    return { success: true, revokedAt: quiz.accessPinRevokedAt };
+  }
 
   async getSelectionRoster(id: string, userId: string, role: UserRole) {
     const quiz = await this.quizModel.findById(this.objectId(id, 'quiz')).lean();
@@ -3131,7 +3180,7 @@ export class QuizzesService {
   }
 
   private async findDoc(id: string) {
-    const quiz = await this.quizModel.findById(this.objectId(id, 'quiz'));
+    const quiz = await this.quizModel.findById(this.objectId(id, 'quiz')).select('+accessPinHash');
     if (!quiz) throw new NotFoundException('Quiz not found');
 
     // Backward compatibility for quiz records created before title and
