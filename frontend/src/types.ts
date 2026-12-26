@@ -269,6 +269,8 @@ export interface Quiz {
   questionSource?: 'academic_bank' | 'shared_academic' | 'independent_gk';
   participationMode: QuizParticipationMode;
   noOfRounds?: number;
+  selectionDate?: string;
+  finalCompetitionDate?: string;
   rotationType?: 'unidirectional' | 'bidirectional';
   roundFormat?: string;
   questionFormat?: string;
