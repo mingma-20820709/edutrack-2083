@@ -263,6 +263,9 @@ export class QuizSelectionAssessment {
   @Prop({ type: [Types.ObjectId], default: [] })
   questionIds: Types.ObjectId[];
 
+  @Prop({ type: [QuizQuestionItemSchema], default: [] })
+  questionPool: QuizQuestionItem[];
+
   @Prop({ type: [[Types.ObjectId]], default: [] })
   variantQuestionIds: Types.ObjectId[][];
 
