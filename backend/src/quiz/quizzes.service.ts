@@ -2328,6 +2328,56 @@ export class QuizzesService {
     return { saved: body.results?.length ?? 0, totalStudents: assessment.studentIds.length };
   }
 
+  async qualifyPaperSelection(id: string, userId: string, role: UserRole) {
+    const quiz = await this.findDoc(id);
+    this.assertCanManageQuiz(quiz, userId, role);
+    const assessment = quiz.selectionAssessment;
+    if (!assessment || assessment.mode !== 'paper') {
+      throw new BadRequestException('Generate a paper-based selection first');
+    }
+    const targetCount = Number(quiz.participantCount ?? 0);
+    if (!Number.isInteger(targetCount) || targetCount < 1) {
+      throw new BadRequestException('Set the number of students to qualify in quiz creation first');
+    }
+    const results = assessment.paperResults ?? [];
+    const resultByStudent = new Map(results.map((result) => [String(result.studentId), result]));
+    const missing = assessment.studentIds.filter((studentId) => !resultByStudent.has(String(studentId)));
+    if (missing.length) {
+      throw new BadRequestException(`Enter marks or mark absent for all selected students before ranking. ${missing.length} student(s) still need a result.`);
+    }
+    const eligible = assessment.studentIds
+      .map((studentId) => ({ studentId, result: resultByStudent.get(String(studentId))! }))
+      .filter((item) => !item.result.absent);
+    if (eligible.length < targetCount) {
+      throw new BadRequestException(`Only ${eligible.length} students have valid marks; the quiz requires ${targetCount} qualifiers.`);
+    }
+    const students = await this.studentModel.find({
+      _id: { $in: eligible.map((item) => item.studentId) },
+    }).select('_id rollNumber firstName middleName lastName').lean();
+    const studentById = new Map(students.map((student) => [String(student._id), student]));
+    eligible.sort((a, b) => {
+      const scoreDifference = Number(b.result.marks ?? 0) - Number(a.result.marks ?? 0);
+      if (scoreDifference) return scoreDifference;
+      const studentA = studentById.get(String(a.studentId));
+      const studentB = studentById.get(String(b.studentId));
+      const rollDifference = (studentA?.rollNumber ?? Number.MAX_SAFE_INTEGER) - (studentB?.rollNumber ?? Number.MAX_SAFE_INTEGER);
+      if (rollDifference) return rollDifference;
+      const nameA = [studentA?.firstName, studentA?.middleName, studentA?.lastName].filter(Boolean).join(' ');
+      const nameB = [studentB?.firstName, studentB?.middleName, studentB?.lastName].filter(Boolean).join(' ');
+      return nameA.localeCompare(nameB);
+    });
+    const qualifiedStudentIds = eligible.slice(0, targetCount).map((item) => item.studentId);
+    assessment.qualifiedStudentIds = qualifiedStudentIds as never;
+    assessment.qualifiedAt = new Date();
+    await quiz.save();
+    return {
+      targetCount,
+      qualifiedCount: qualifiedStudentIds.length,
+      qualifiedStudentIds: qualifiedStudentIds.map(String),
+      qualifiedAt: assessment.qualifiedAt,
+    };
+  }
+
   async getSelectionRoster(id: string, userId: string, role: UserRole) {
     const quiz = await this.quizModel.findById(this.objectId(id, 'quiz')).lean();
     if (!quiz) throw new NotFoundException('Quiz not found');
@@ -2354,6 +2404,7 @@ export class QuizzesService {
       if (!previous || attempt.totalScore > previous.totalScore) bestByStudent.set(key, attempt);
     }
     const paperByStudent = new Map((quiz.selectionAssessment?.paperResults ?? []).map((result) => [String(result.studentId), result]));
+    const qualifiedIds = new Set((quiz.selectionAssessment?.qualifiedStudentIds ?? []).map(String));
     const rows = students.map((student) => {
       const attempt = bestByStudent.get(String(student._id));
       const paperResult = paperByStudent.get(String(student._id));
@@ -2367,7 +2418,7 @@ export class QuizzesService {
       return { studentId: String(student._id), admissionNumber: student.admissionNumber,
         name: [student.firstName, student.middleName, student.lastName].filter(Boolean).join(' '),
         rollNumber: student.rollNumber ?? null, className: cls?.className ?? '', section: cls?.section ?? '',
-        houseName: house?.name ?? '', marks: recordedMarks ?? 0,
+        houseName: house?.name ?? '', marks: recordedMarks ?? 0, qualified: qualifiedIds.has(String(student._id)),
         questionSet: setAssignment ? ['A', 'B', 'C', 'D'][setAssignment.setIndex]
           : attempt?.selectionSet !== undefined ? ['A', 'B', 'C', 'D'][attempt.selectionSet] : null,
         attemptStatus: recordedStatus, submittedAt: attempt?.submittedAt ?? paperResult?.updatedAt ?? null };
