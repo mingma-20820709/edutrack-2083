@@ -1436,7 +1436,7 @@ export class QuizzesService {
         ? attempts.find((a) => String(a.userId || '') === userId) ?? null
         : null;
     if (role === UserRole.STUDENT && quiz.selectionDate) {
-      if (!myAttempt || !quiz.accessPinIssuedAt || quiz.accessPinRevokedAt || quiz.status !== 'live') {
+      if (quiz.selectionAssessment?.mode !== 'online' || !myAttempt || !quiz.accessPinIssuedAt || quiz.accessPinRevokedAt || quiz.status !== 'live') {
         throw new ForbiddenException('Enter the session PIN from your student portal after the organizer opens the scheduled selection');
       }
       const opensAt = quiz.scheduledAt ?? quiz.selectionDate;
