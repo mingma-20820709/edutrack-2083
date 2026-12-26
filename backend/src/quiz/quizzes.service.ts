@@ -798,7 +798,10 @@ export class QuizzesService {
       if (groupIds.length) visibilityOr.push({ groupIds: { $in: groupIds } });
 
       filter.status = query.status ?? { $in: ['scheduled', 'live', 'paused', 'completed'] };
-      filter.$and = [{ $or: visibilityOr }];
+      filter.$and = [
+        { $or: visibilityOr },
+        { $or: [{ selectionDate: { $exists: false } }, { 'selectionAssessment.mode': 'online' }] },
+      ];
     } else if (role === UserRole.PARENT) {
       const links = await this.parentStudentModel
         .find({ parentUserId: new Types.ObjectId(userId), isActive: true, canViewResults: true })
