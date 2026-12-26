@@ -10,6 +10,8 @@ type SetData = { name: string; questionIds: string[] };
 type TimetableSlot = { dayOfWeek?: string; periodNumber?: number; startTime?: string; endTime?: string; className?: string; section?: string; subjectName?: string };
 type SelectionQuiz = Quiz & {
   topics?: string[];
+  curriculumUnits?: string[];
+  curriculumLessons?: string[];
   participantCount?: number;
   timetableSlot?: TimetableSlot;
   selectionAssessment?: {
@@ -34,7 +36,6 @@ export function SelectionManagementPage() {
   const [absent, setAbsent] = useState<Record<string, boolean>>({});
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
-  const [savingMarks, setSavingMarks] = useState(false);
   const [qualifying, setQualifying] = useState(false);
 
   const sourcePool = quiz?.selectionAssessment?.questionPool;
@@ -64,7 +65,7 @@ export function SelectionManagementPage() {
       setRoster(rosterResponse.data.rows ?? []);
       const config = currentQuiz.selectionAssessment;
       setStudents(config?.studentIds ?? rosterResponse.data.rows.map((row) => row.studentId));
-      setTopics(config?.topics ?? currentQuiz.topics ?? []);
+      setTopics(config?.topics?.length ? config.topics : currentQuiz.topics ?? []);
       if (!config?.questionCount) setCount(Math.max(1, Math.min(20, currentQuiz.questions?.length ?? 1)));
       if (config?.mode) setMode(config.mode);
       if (config?.questionCount) setCount(config.questionCount);
@@ -130,26 +131,16 @@ export function SelectionManagementPage() {
     }
   };
 
-  const saveMarks = async () => {
-    setSavingMarks(true);
-    try {
-      await api.post(`/quiz/quizzes/${quizId}/selection-assessment/paper-marks`, {
-        results: students.filter((studentId) => (marks[studentId] !== undefined && marks[studentId] !== '') || !!absent[studentId])
-          .map((studentId) => ({ studentId, marks: Number(marks[studentId] || 0), absent: !!absent[studentId] })),
-      });
-      notifications.show({ title: 'Marks saved', message: 'Paper marks have been saved. Use Rank & qualify when all scripts are entered.', color: 'green' });
-      await load();
-    } catch (error) {
-      const message = (error as { response?: { data?: { message?: string | string[] } } }).response?.data?.message;
-      notifications.show({ title: 'Could not save marks', message: Array.isArray(message) ? message.join(', ') : message || 'Check marks and try again.', color: 'red' });
-    } finally {
-      setSavingMarks(false);
-    }
-  };
-
   const rankAndQualify = async () => {
     setQualifying(true);
     try {
+      await api.post(`/quiz/quizzes/${quizId}/selection-assessment/paper-marks`, {
+        results: students.map((studentId) => ({
+          studentId,
+          marks: Number(marks[studentId] || 0),
+          absent: !!absent[studentId],
+        })),
+      });
       const { data } = await api.post<{ qualifiedStudentIds: string[]; qualifiedCount: number; targetCount: number }>(
         `/quiz/quizzes/${quizId}/selection-assessment/qualify`,
       );
@@ -188,6 +179,8 @@ export function SelectionManagementPage() {
             <Badge variant="light">{periodText}</Badge>
           </Group>
           <Text size="sm" fw={600}>Selected curriculum units, lessons and topics</Text>
+          {quiz.curriculumUnits?.length ? <Group gap={6}>{quiz.curriculumUnits.map((unit) => <Badge key={unit} variant="light" color="gray">{unit}</Badge>)}</Group> : null}
+          {quiz.curriculumLessons?.length ? <Group gap={6}>{quiz.curriculumLessons.map((lesson) => <Badge key={lesson} variant="light" color="cyan">{lesson}</Badge>)}</Group> : null}
           {topics.length
             ? <Group gap={6}>{topics.map((topic) => <Badge key={topic} variant="outline" color="blue">{topic}</Badge>)}</Group>
             : <Text size="sm" c="dimmed">No topics were selected during quiz creation; the full saved quiz question pool will be used.</Text>}
@@ -255,8 +248,7 @@ export function SelectionManagementPage() {
       {mode === 'paper' && sets.length > 0 && (
         <Card withBorder p="md">
           <Group justify="space-between" mb="sm">
-            <div><Title order={4}>3. Enter obtained marks</Title><Text size="xs" c="dimmed">Enter the marks earned by each student out of {total}.</Text></div>
-            <Button loading={savingMarks} onClick={() => void saveMarks()}>Save marks</Button>
+            <div><Title order={4}>3. Enter obtained marks</Title><Text size="xs" c="dimmed">Enter the marks earned by each student out of {total}. The button below saves, ranks and qualifies in one step.</Text></div>
           </Group>
           <Table.ScrollContainer minWidth={650}>
             <Table striped>
@@ -272,7 +264,7 @@ export function SelectionManagementPage() {
           </Table.ScrollContainer>
           <Group justify="space-between" mt="md">
             <Text size="sm" c="dimmed">Qualification target from quiz creation: top {targetQualified} student(s).</Text>
-            <Button color="violet" loading={qualifying} disabled={!targetQualified} onClick={() => void rankAndQualify()}>Rank & qualify top {targetQualified}</Button>
+            <Button color="violet" loading={qualifying} disabled={!targetQualified} onClick={() => void rankAndQualify()}>Save marks, rank & qualify top {targetQualified}</Button>
           </Group>
         </Card>
       )}
