@@ -1716,6 +1716,10 @@ export class QuizzesService {
       if (existing) return existing;
 
       const participantName = [student.firstName, student.middleName, student.lastName].filter(Boolean).join(' ');
+      const studentHex = String(student._id);
+      const selectionSet = quiz.selectionAssessment?.mode === 'online' && quiz.selectionAssessment.variantQuestionIds?.length === 4
+        ? Number.parseInt(studentHex.slice(-1), 16) % 4
+        : undefined;
       return this.attemptModel.create({
         quizId: quiz._id,
         participantType: 'student',
@@ -1723,8 +1727,9 @@ export class QuizzesService {
         userId: new Types.ObjectId(userId),
         houseId: student.houseId,
         participantName,
+        selectionSet,
         status: 'in_progress',
-        maxScore: quiz.totalMarks,
+        maxScore: quiz.selectionAssessment?.mode === 'online' ? quiz.selectionAssessment.totalMarks : quiz.totalMarks,
         startedAt: new Date(),
       });
     }
