@@ -2182,6 +2182,10 @@ export class QuizzesService {
     }
     const selected = [...available].sort(() => Math.random() - 0.5).slice(0, questionCount);
     const questionIds = selected.map((question) => question.questionId);
+    // The selection is its own quiz record: retain only this generated question pool.
+    quiz.questions = selected.map((question, index) => ({ ...question, order: index + 1 }));
+    quiz.totalQuestionCount = selected.length;
+    quiz.totalMarks = selected.reduce((sum, question) => sum + Number(question.marks ?? 1), 0);
     const makeVariant = () => {
       const order = [...questionIds];
       for (let i = order.length - 1; i > 0; i -= 1) {
