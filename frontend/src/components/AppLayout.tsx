@@ -56,7 +56,6 @@ import { useAuth } from '../lib/useAuth';
 const academicRoles = ['admin', 'academic_coordinator', 'academic_head', 'principal', 'exam_coordinator'];
 const teachingRoles = ['teacher', 'eca_coordinator', 'quiz_club_coach', 'dance_coach', 'sports_coach'];
 const quizStaffRoles = [...academicRoles, ...teachingRoles, 'house_coordinator', 'quiz_coordinator', 'quiz_organizer'];
-const allQuizRoles = [...quizStaffRoles, 'student', 'parent'];
 
 const navItems = [
   { group: 'Overview', label: 'Overview', icon: IconLayoutDashboard, path: '/dashboard', roles: ['admin', 'teacher', 'principal', 'academic_head'] },
