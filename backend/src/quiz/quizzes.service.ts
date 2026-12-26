@@ -1563,12 +1563,12 @@ export class QuizzesService {
       roundQuestionLimit: quiz.roundQuestionLimit,
       roundTimeLimitSeconds: quiz.roundTimeLimitSeconds,
       activeParticipantIndex: quiz.liveState?.activeParticipantIndex ?? 0,
-      activeParticipant: activeParticipant ? {
+      activeParticipant: isStaff || !quiz.selectionDate ? (activeParticipant ? {
         attemptId: activeParticipant._id,
         participantName: activeParticipant.participantName,
         participantType: activeParticipant.participantType,
         ...getTeamRoster(activeParticipant),
-      } : null,
+      } : null) : null,
       liveDeliveryMode: quiz.liveDeliveryMode,
       status: quiz.status,
       totalQuestions: quiz.questions.length,
