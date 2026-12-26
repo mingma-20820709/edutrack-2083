@@ -249,6 +249,38 @@ export class QuizLiveState {
 export const QuizLiveStateSchema = SchemaFactory.createForClass(QuizLiveState);
 skipSchoolTenant(QuizLiveStateSchema);
 
+@Schema({ _id: false })
+export class QuizSelectionAssessment {
+  @Prop({ type: String, enum: ['online', 'paper'] })
+  mode?: 'online' | 'paper';
+
+  @Prop({ type: [String], default: [] })
+  topics: string[];
+
+  @Prop({ type: [Types.ObjectId], ref: 'Student', default: [] })
+  studentIds: Types.ObjectId[];
+
+  @Prop({ type: [Types.ObjectId], default: [] })
+  questionIds: Types.ObjectId[];
+
+  @Prop({ type: [[Types.ObjectId]], default: [] })
+  variantQuestionIds: Types.ObjectId[][];
+
+  @Prop({ min: 1, max: 200, default: 20 })
+  questionCount: number;
+
+  @Prop({ min: 0, default: 0 })
+  totalMarks: number;
+
+  @Prop({ type: [Object], default: [] })
+  paperResults: Array<{ studentId: Types.ObjectId; marks: number; absent?: boolean; remarks?: string; updatedAt?: Date }>;
+
+  @Prop()
+  generatedAt?: Date;
+}
+export const QuizSelectionAssessmentSchema = SchemaFactory.createForClass(QuizSelectionAssessment);
+skipSchoolTenant(QuizSelectionAssessmentSchema);
+
 @Schema({ timestamps: true, collection: 'quizzes' })
 export class Quiz {
   @Prop({ required: true, trim: true, maxlength: 140 })
@@ -284,6 +316,9 @@ export class Quiz {
 
   @Prop({ type: Date }) selectionDate?: Date;
   @Prop({ type: Date }) finalCompetitionDate?: Date;
+
+  @Prop({ type: QuizSelectionAssessmentSchema })
+  selectionAssessment?: QuizSelectionAssessment;
 
   @Prop({ type: String, enum: QUIZ_ROTATION_TYPES, default: 'unidirectional' })
   rotationType: QuizRotationType;
