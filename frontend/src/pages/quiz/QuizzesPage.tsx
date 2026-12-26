@@ -183,12 +183,6 @@ export function QuizzesPage() {
   const [opened, setOpened] = useState(false);
   const [saving, setSaving] = useState(false);
   const [participantQuiz, setParticipantQuiz] = useState<Quiz | null>(null);
-  const [selectionQuiz, setSelectionQuiz] = useState<Quiz | null>(null);
-  const [selectionRoster, setSelectionRoster] = useState<Array<{ studentId: string; admissionNumber: string; name: string; rollNumber: number | null; className: string; section: string; houseName: string; marks: number; attemptStatus: string; rank: number }>>([]);
-  const [selectionLoading, setSelectionLoading] = useState(false);
-  const [pinQuiz, setPinQuiz] = useState<Quiz | null>(null);
-  const [generatedPin, setGeneratedPin] = useState('');
-  const [pinGenerating, setPinGenerating] = useState(false);
   const [questionQuiz, setQuestionQuiz] = useState<Quiz | null>(null);
   const [questionSelectionIds, setQuestionSelectionIds] = useState<string[]>([]);
   const [managerQuestionSearch, setManagerQuestionSearch] = useState('');
@@ -1620,34 +1614,7 @@ export function QuizzesPage() {
         </Card>
       )}
 
-      <Modal opened={Boolean(pinQuiz)} onClose={() => { setPinQuiz(null); setGeneratedPin(''); }} title={`Student access PIN · ${pinQuiz?.title ?? ''}`} centered>
-        <Stack gap="md">
-          <Text size="sm" c="dimmed">Generate a six-digit PIN for this selection session. Students must sign in with their own accounts and enter this PIN during the scheduled live window.</Text>
-          {pinGenerating ? <Loader /> : generatedPin ? (
-            <>
-              <Alert color="teal" title="Share this PIN with eligible students">This PIN is shown only now. Keep it private and share it only with the students taking this selection.</Alert>
-              <Title order={1} ta="center" ff="monospace" style={{ letterSpacing: 8 }}>{generatedPin}</Title>
-              <Button variant="light" onClick={() => { void navigator.clipboard?.writeText(generatedPin); notifications.show({ title: 'PIN copied', message: 'The session PIN was copied.', color: 'green' }); }}>Copy PIN</Button>
-              <Button variant="default" onClick={() => { setPinQuiz(null); setGeneratedPin(''); }}>Close</Button>
-            </>
-          ) : <Text c="dimmed" size="sm">Preparing a secure PIN…</Text>}
-        </Stack>
-      </Modal>
 
-      <Modal opened={Boolean(selectionQuiz)} onClose={() => setSelectionQuiz(null)} title={`Selection ranking · ${selectionQuiz?.title ?? ''}`} size="xl" centered>
-        <Stack gap="sm">
-          <Group justify="space-between"><Text size="sm" c="dimmed">Eligible students from the quiz's configured candidate list, class/section or linked event.</Text><Badge color="blue">{selectionRoster.length} students</Badge></Group>
-          {selectionLoading ? <Loader /> : selectionRoster.length === 0 ? <Alert color="yellow" title="No eligible students found">Check the class/section or candidate roster configured when this quiz was created.</Alert> : (
-            <Table.ScrollContainer minWidth={760}><Table striped highlightOnHover>
-              <Table.Thead><Table.Tr><Table.Th>Rank</Table.Th><Table.Th>Roll</Table.Th><Table.Th>Admission no.</Table.Th><Table.Th>Student</Table.Th><Table.Th>Class</Table.Th><Table.Th>House</Table.Th><Table.Th ta="right">Marks</Table.Th><Table.Th>Status</Table.Th></Table.Tr></Table.Thead>
-              <Table.Tbody>{selectionRoster.map((student) => <Table.Tr key={student.studentId}>
-                <Table.Td><Badge color={student.rank <= 3 ? 'yellow' : 'gray'}>#{student.rank}</Badge></Table.Td><Table.Td>{student.rollNumber ?? '—'}</Table.Td><Table.Td>{student.admissionNumber}</Table.Td><Table.Td fw={600}>{student.name}</Table.Td><Table.Td>{student.className} {student.section}</Table.Td><Table.Td>{student.houseName || '—'}</Table.Td><Table.Td ta="right"><Text fw={700} ff="monospace">{student.marks}</Text></Table.Td><Table.Td><Badge color={student.attemptStatus === 'not_attempted' ? 'gray' : 'teal'}>{student.attemptStatus.replaceAll('_',' ')}</Badge></Table.Td>
-              </Table.Tr>)}</Table.Tbody>
-            </Table></Table.ScrollContainer>
-          )}
-          <Group justify="flex-end"><Button variant="default" onClick={() => setSelectionQuiz(null)}>Close</Button></Group>
-        </Stack>
-      </Modal>
 
       <Modal
         opened={Boolean(questionQuiz)}
