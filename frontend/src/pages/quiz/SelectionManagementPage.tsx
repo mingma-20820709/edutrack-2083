@@ -282,7 +282,7 @@ export function SelectionManagementPage() {
                   <Table.Td>{row.liveRank ? `#${row.liveRank}` : '—'}</Table.Td>
                   <Table.Td>{row.rollNumber ?? '—'}</Table.Td>
                   <Table.Td><Text fw={500}>{row.name}</Text><Text size="xs" c="dimmed">{row.className} {row.section}</Text></Table.Td>
-                  <Table.Td><Badge color="green">Present</Badge></Table.Td>
+                  <Table.Td><Badge color={row.attendanceStatus === 'late' ? 'yellow' : 'green'}>{row.attendanceStatus === 'late' ? 'Late' : 'Present'}</Badge></Table.Td>
                   <Table.Td>{row.questionSet ?? '—'}</Table.Td>
                   <Table.Td>{mode === 'paper' && sets.length > 0 ? <TextInput type="number" min={0} max={total} value={value} onChange={(event) => setMarks((old) => ({ ...old, [row.studentId]: event.currentTarget.value }))} placeholder="Enter marks" /> : row.hasMarks ? row.marks : mode === 'paper' ? 'Generate papers first' : 'Not attempted'}</Table.Td>
                   <Table.Td>{mode === 'paper' && row.liveRank ? qualified ? <Badge color="green">Top {targetQualified}</Badge> : <Badge color="gray">Not qualified</Badge> : row.qualified ? <Badge color="green">Qualified</Badge> : 'Pending'}</Table.Td>
