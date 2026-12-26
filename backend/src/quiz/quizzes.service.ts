@@ -2212,12 +2212,12 @@ export class QuizzesService {
       topics,
       studentCount: eligibleIds.length,
       questionCount,
-      totalMarks: quiz.selectionAssessment.totalMarks,
+      totalMarks: selected.reduce((sum, question) => sum + Number(question.marks ?? 1), 0),
       sets: ['A', 'B', 'C', 'D'].map((name, index) => ({
         name,
         questionIds: quiz.selectionAssessment?.variantQuestionIds[index]?.map(String) ?? [],
       })),
-      generatedAt: quiz.selectionAssessment.generatedAt,
+      generatedAt: quiz.selectionAssessment?.generatedAt,
     };
   }
 
