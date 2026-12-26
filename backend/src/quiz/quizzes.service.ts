@@ -331,8 +331,8 @@ export class QuizzesService {
     if (['live', 'completed'].includes(round.status)) {
       throw new BadRequestException('A live or completed round cannot be removed');
     }
-    if (round.status !== 'draft' && round.status !== 'cancelled') {
-      throw new BadRequestException('Only draft or cancelled rounds can be removed');
+    if (!['draft', 'scheduled', 'cancelled'].includes(round.status)) {
+      throw new BadRequestException('Only draft or scheduled rounds can be removed before they go live');
     }
     await this.quizRoundModel.deleteOne({ _id: round._id, programmeQuizId: programme._id });
     const remaining = await this.quizRoundModel.find({ programmeQuizId: programme._id }).sort({ order: 1 });
