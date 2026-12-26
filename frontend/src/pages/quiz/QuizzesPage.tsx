@@ -597,12 +597,16 @@ export function QuizzesPage() {
     if (!opened || user?.role !== 'teacher' || programmeType !== 'subject_classroom' || !activeTeacherSlot?.subjectId) {
       setCurriculum({ units: [], lessons: [], topics: [] });
       setTopicsText([]);
+      setSelectedCurriculumUnit(null);
+      setOpenLessonCodes([]);
       return;
     }
     let cancelled = false;
     setLoadingSubjectTopics(true);
     setCurriculum({ units: [], lessons: [], topics: [] });
     setTopicsText([]);
+    setSelectedCurriculumUnit(null);
+    setOpenLessonCodes([]);
     const subjectName = activeTeacherSlot.subjectName.toLowerCase();
     const subjectCode = subjectName.includes('science') ? 'SCI'
       : subjectName.includes('social') ? 'SOC'
@@ -674,7 +678,6 @@ export function QuizzesPage() {
         audienceAnswerSeconds,
         selectionDate: finalRoundSetup === 'selection_then_final' ? selectionDate || undefined : undefined,
         finalCompetitionDate: finalCompetitionDate || undefined,
-        finalRoundSetup,
         subject: (slot?.subjectName || subject).trim() || undefined,
         classId: slot?.classId || classId || undefined,
         timetableSlot: slot || undefined,
