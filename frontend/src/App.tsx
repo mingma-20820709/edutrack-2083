@@ -126,12 +126,14 @@ function AppRoutes() {
           </Route>
           <Route element={<ProtectedRoute roles={allQuizParticipantRoles} />}>
             <Route path="/quiz" element={<QuizDashboardPage />} />
-            <Route path="/quiz-dashboard/:eventId" element={<QuizDashboardPage />} />
-            <Route path="/quiz/manage" element={<QuizzesPage />} />
-            <Route path="/quiz/round-library" element={<QuizRoundLibraryPage />} />
             <Route path="/quiz/live/:quizId" element={<LiveQuizPage />} />
             <Route path="/quiz/results" element={<QuizResultsPage />} />
             <Route path="/quiz/results/:quizId" element={<QuizResultsPage />} />
+          </Route>
+          <Route element={<ProtectedRoute roles={quizStaffRoles} />}>
+            <Route path="/quiz-dashboard/:eventId" element={<QuizDashboardPage />} />
+            <Route path="/quiz/manage" element={<QuizzesPage />} />
+            <Route path="/quiz/round-library" element={<QuizRoundLibraryPage />} />
             <Route path="/events" element={<EventsPage />} />
           </Route>
           <Route element={<ProtectedRoute roles={quizStaffRoles} />}>
