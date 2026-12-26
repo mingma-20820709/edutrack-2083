@@ -182,6 +182,9 @@ export function QuizzesPage() {
   const [opened, setOpened] = useState(false);
   const [saving, setSaving] = useState(false);
   const [participantQuiz, setParticipantQuiz] = useState<Quiz | null>(null);
+  const [selectionQuiz, setSelectionQuiz] = useState<Quiz | null>(null);
+  const [selectionRoster, setSelectionRoster] = useState<Array<{ studentId: string; admissionNumber: string; name: string; rollNumber: number | null; className: string; section: string; houseName: string; marks: number; attemptStatus: string; rank: number }>>([]);
+  const [selectionLoading, setSelectionLoading] = useState(false);
   const [questionQuiz, setQuestionQuiz] = useState<Quiz | null>(null);
   const [questionSelectionIds, setQuestionSelectionIds] = useState<string[]>([]);
   const [managerQuestionSearch, setManagerQuestionSearch] = useState('');
@@ -761,6 +764,13 @@ export function QuizzesPage() {
     setParticipantTeamName('');
     setParticipantHouseIds((quiz.houseIds ?? []).map((item) => typeof item === 'string' ? item : item._id));
     void loadModalRefs();
+  };
+
+  const openSelectionRoster = async (quiz: Quiz) => {
+    setSelectionQuiz(quiz); setSelectionRoster([]); setSelectionLoading(true);
+    try { const { data } = await api.get<{ rows: typeof selectionRoster }>(`/quiz/quizzes/${quiz._id}/selection-roster`); setSelectionRoster(data.rows ?? []); }
+    catch (error) { notifications.show({ title: 'Could not load selection roster', message: errMsg(error), color: 'red' }); }
+    finally { setSelectionLoading(false); }
   };
 
   const openQuestionManager = (quiz: Quiz) => {
@@ -1526,7 +1536,7 @@ export function QuizzesPage() {
                         <Group gap="xs">
                           {isStaff && !showArchived && Boolean(quiz.selectionDate) && (
                             <>
-                              <Button size="xs" variant="light" color="orange" onClick={() => openQuestionManager(quiz)}>Selection</Button>
+                              <Button size="xs" variant="light" color="orange" onClick={() => void openSelectionRoster(quiz)}>Selection</Button>
                               <Button size="xs" variant="filled" color="violet" onClick={() => void openProgrammeRounds(quiz)}>Final rounds</Button>
                             </>
                           )}
@@ -1612,6 +1622,21 @@ export function QuizzesPage() {
           </Table.ScrollContainer>
         </Card>
       )}
+
+      <Modal opened={Boolean(selectionQuiz)} onClose={() => setSelectionQuiz(null)} title={`Selection ranking · ${selectionQuiz?.title ?? ''}`} size="xl" centered>
+        <Stack gap="sm">
+          <Group justify="space-between"><Text size="sm" c="dimmed">Eligible students from the quiz's configured candidate list, class/section or linked event.</Text><Badge color="blue">{selectionRoster.length} students</Badge></Group>
+          {selectionLoading ? <Loader /> : selectionRoster.length === 0 ? <Alert color="yellow" title="No eligible students found">Check the class/section or candidate roster configured when this quiz was created.</Alert> : (
+            <Table.ScrollContainer minWidth={760}><Table striped highlightOnHover>
+              <Table.Thead><Table.Tr><Table.Th>Rank</Table.Th><Table.Th>Roll</Table.Th><Table.Th>Admission no.</Table.Th><Table.Th>Student</Table.Th><Table.Th>Class</Table.Th><Table.Th>House</Table.Th><Table.Th ta="right">Marks</Table.Th><Table.Th>Status</Table.Th></Table.Tr></Table.Thead>
+              <Table.Tbody>{selectionRoster.map((student) => <Table.Tr key={student.studentId}>
+                <Table.Td><Badge color={student.rank <= 3 ? 'yellow' : 'gray'}>#{student.rank}</Badge></Table.Td><Table.Td>{student.rollNumber ?? '—'}</Table.Td><Table.Td>{student.admissionNumber}</Table.Td><Table.Td fw={600}>{student.name}</Table.Td><Table.Td>{student.className} {student.section}</Table.Td><Table.Td>{student.houseName || '—'}</Table.Td><Table.Td ta="right"><Text fw={700} ff="monospace">{student.marks}</Text></Table.Td><Table.Td><Badge color={student.attemptStatus === 'not_attempted' ? 'gray' : 'teal'}>{student.attemptStatus.replaceAll('_',' ')}</Badge></Table.Td>
+              </Table.Tr>)}</Table.Tbody>
+            </Table></Table.ScrollContainer>
+          )}
+          <Group justify="flex-end"><Button variant="default" onClick={() => setSelectionQuiz(null)}>Close</Button></Group>
+        </Stack>
+      </Modal>
 
       <Modal
         opened={Boolean(questionQuiz)}
