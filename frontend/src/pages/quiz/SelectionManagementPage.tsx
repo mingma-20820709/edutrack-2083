@@ -191,12 +191,6 @@ export function SelectionManagementPage() {
       <Card withBorder p="md">
         <Stack gap="sm">
           <Title order={4}>Quiz setup (from quiz creation)</Title>
-          <Group gap="xs">
-            <Badge variant="light">{quiz.subject || 'Subject not specified'}</Badge>
-            {classSection && <Badge variant="light">Class {classSection}</Badge>}
-            <Badge variant="light">{timetable?.dayOfWeek ? timetable.dayOfWeek.charAt(0).toUpperCase() + timetable.dayOfWeek.slice(1) : 'Day not linked'}</Badge>
-            <Badge variant="light">{periodText}</Badge>
-          </Group>
           <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="md">
             <div><Text size="xs" c="dimmed" fw={700}>CLASS & SECTION</Text><Text fw={600}>{classSection || 'Not linked'}</Text></div>
             <div><Text size="xs" c="dimmed" fw={700}>SCHOOL DAY</Text><Text fw={600}>{timetable?.dayOfWeek ? timetable.dayOfWeek.charAt(0).toUpperCase() + timetable.dayOfWeek.slice(1) : 'Not linked'}</Text></div>
@@ -242,7 +236,7 @@ export function SelectionManagementPage() {
 
       {sets.length > 0 && (
         <Card withBorder p="md">
-          <Group justify="space-between"><Title order={4}>2. Generated sets</Title><Badge color="green">Same questions · shuffled order</Badge></Group>
+          <Group justify="space-between"><Title order={4}>Generated question sets</Title><Badge color="green">Same questions · shuffled order</Badge></Group>
           <Group grow mt="sm">{sets.map((set) => <Card withBorder key={set.name}><Title order={3} ta="center">Set {set.name}</Title><Text size="xs" ta="center">{set.questionIds.length} questions</Text></Card>)}</Group>
           {mode === 'online' ? (
             <Alert color="teal" mt="md" title="Shared selection code">
@@ -277,7 +271,7 @@ export function SelectionManagementPage() {
       {roster.length > 0 && (
         <Card withBorder p="md">
           <Group justify="space-between" mb="sm">
-            <div><Title order={4}>2. Eligible students & selection ranking</Title><Text size="xs" c="dimmed">{mode === 'paper' ? `Enter marks out of ${total}; ranking updates automatically as you type.` : 'Online attempts and rankings refresh automatically.'}</Text></div>
+            <div><Title order={4}>Eligible students & selection ranking</Title><Text size="xs" c="dimmed">{mode === 'paper' ? `Enter marks out of ${total}; ranking updates automatically as you type.` : 'Online attempts and rankings refresh automatically.'}</Text></div>
             <Badge color="teal">{roster.length} present</Badge>
           </Group>
           <Table.ScrollContainer minWidth={850}>
