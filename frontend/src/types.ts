@@ -257,6 +257,7 @@ export interface QuizQuestionSnapshot {
   mediaUrl?: string;
   mediaType?: 'image' | 'audio' | 'video';
   subject?: string;
+  topic?: string;
   difficulty?: string;
 }
 
