@@ -2,6 +2,7 @@ import { BadRequestException, ForbiddenException, Injectable, NotFoundException 
 import { InjectModel } from '@nestjs/mongoose';
 import { isValidObjectId, Model, Types } from 'mongoose';
 import { QuizEvent } from './schemas/quiz-event.schema.js';
+import { Quiz } from './schemas/quiz.schema.js';
 import { SchoolEvent } from '../events/schemas/school-event.schema.js';
 import { ACADEMIC_STAFF_ROLES, UserRole } from '../users/schemas/user.schema.js';
 import { AcademicManagementService } from '../academic-management/academic-management.service.js';
@@ -24,6 +25,7 @@ import {
 export class EventsService {
   constructor(
     @InjectModel(QuizEvent.name) private readonly eventModel: Model<QuizEvent>,
+    @InjectModel(Quiz.name) private readonly quizModel: Model<Quiz>,
     @InjectModel(SchoolEvent.name) private readonly schoolEventModel: Model<SchoolEvent>,
     @InjectModel(Student.name) private readonly studentModel: Model<Student>,
     @InjectModel(SchoolClass.name) private readonly classModel: Model<SchoolClass>,
@@ -412,12 +414,57 @@ export class EventsService {
     if (!Types.ObjectId.isValid(quizId)) {
       throw new BadRequestException('Invalid selection quiz ID');
     }
+    if (event.competitionPath !== 'with_selection') {
+      throw new BadRequestException('A written selection quiz can only be linked to an event configured with a selection round');
+    }
     const isUsedByFinalRound = event.rounds.some((round) => String(round.quizId ?? '') === quizId);
     if (isUsedByFinalRound) {
       throw new BadRequestException('The selection examination must use a different quiz from every final competition round');
     }
-    event.selectionQuizId = new Types.ObjectId(quizId);
-    return event.save();
+
+    const selectionQuiz = await this.quizModel.findById(new Types.ObjectId(quizId));
+    if (!selectionQuiz) throw new NotFoundException('Selection quiz not found in this school');
+    if (selectionQuiz.programmeType !== 'competition_event') {
+      throw new BadRequestException('Choose a competition quiz for the written selection round');
+    }
+    if (['live', 'completed', 'cancelled'].includes(selectionQuiz.status)) {
+      throw new BadRequestException('A selection quiz that has started or ended cannot be linked to an event');
+    }
+    if (selectionQuiz.eventId && String(selectionQuiz.eventId) !== String(event._id)) {
+      throw new BadRequestException('This quiz is already linked to another competition event');
+    }
+    const alreadyLinkedElsewhere = await this.eventModel.findOne({
+      _id: { $ne: event._id },
+      selectionQuizId: selectionQuiz._id,
+    }).select('_id').lean();
+    if (alreadyLinkedElsewhere) {
+      throw new BadRequestException('This quiz is already used as the selection round for another competition');
+    }
+
+    const previousSelectionQuizId = event.selectionQuizId ? String(event.selectionQuizId) : undefined;
+    const previousQuizEventId = selectionQuiz.eventId;
+    selectionQuiz.eventId = event._id as Types.ObjectId;
+    try {
+      await selectionQuiz.save();
+      event.selectionQuizId = selectionQuiz._id as Types.ObjectId;
+      const savedEvent = await event.save();
+
+      if (previousSelectionQuizId && previousSelectionQuizId !== String(selectionQuiz._id)) {
+        await this.quizModel.updateOne(
+          { _id: new Types.ObjectId(previousSelectionQuizId), eventId: event._id },
+          { $unset: { eventId: 1 } },
+        );
+      }
+      return savedEvent;
+    } catch (error) {
+      await this.quizModel.updateOne(
+        { _id: selectionQuiz._id, eventId: event._id },
+        previousQuizEventId
+          ? { $set: { eventId: previousQuizEventId } }
+          : { $unset: { eventId: 1 } },
+      );
+      throw error;
+    }
   }
 
   async addRound(id: string, dto: EventRoundDto, userId?: string, role?: UserRole) {
