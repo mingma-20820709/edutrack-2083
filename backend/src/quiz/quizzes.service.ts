@@ -315,6 +315,36 @@ export class QuizzesService {
     };
   }
 
+  async removeRound(
+    programmeQuizId: string,
+    roundId: string,
+    userId: string,
+    role: UserRole,
+  ) {
+    const programme = await this.findDoc(programmeQuizId);
+    this.assertCanManageQuiz(programme, userId, role);
+    const round = await this.quizRoundModel.findOne({
+      _id: this.objectId(roundId, 'quiz round'),
+      programmeQuizId: programme._id,
+    });
+    if (!round) throw new NotFoundException('Quiz round not found');
+    if (['live', 'completed'].includes(round.status)) {
+      throw new BadRequestException('A live or completed round cannot be removed');
+    }
+    if (round.status !== 'draft' && round.status !== 'cancelled') {
+      throw new BadRequestException('Only draft or cancelled rounds can be removed');
+    }
+    await this.quizRoundModel.deleteOne({ _id: round._id, programmeQuizId: programme._id });
+    const remaining = await this.quizRoundModel.find({ programmeQuizId: programme._id }).sort({ order: 1 });
+    for (let index = 0; index < remaining.length; index += 1) {
+      if (remaining[index].order !== index + 1) {
+        remaining[index].order = index + 1;
+        await remaining[index].save();
+      }
+    }
+    return { success: true, removedRoundId: roundId };
+  }
+
   async updateRound(
     programmeQuizId: string,
     roundId: string,
