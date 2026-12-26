@@ -2474,10 +2474,10 @@ export class QuizzesService {
       }
     }
 
-    const selectionResultQuestionIds = role === UserRole.STUDENT && quiz.selectionDate
-      ? (attempts[0]?.selectionSet === undefined
+    const selectionResultQuestionIds = (role === UserRole.STUDENT || role === UserRole.PARENT) && quiz.selectionDate
+      ? [...new Set(attempts.flatMap((attempt) => attempt.selectionSet === undefined
           ? []
-          : quiz.selectionAssessment?.variantQuestionIds?.[attempts[0].selectionSet]?.map(String) ?? [])
+          : quiz.selectionAssessment?.variantQuestionIds?.[attempt.selectionSet]?.map(String) ?? []))]
       : null;
     const questionSnapshots = new Map<string, {
       questionId: Types.ObjectId;
