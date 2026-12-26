@@ -2460,8 +2460,8 @@ export class QuizzesService {
       return {
         studentId: String(student._id), admissionNumber: student.admissionNumber,
         name: [student.firstName, student.middleName, student.lastName].filter(Boolean).join(' '),
-        rollNumber: student.rollNumber ?? null, className: cls?.className ?? schoolClass.className ?? '',
-        section: cls?.section ?? schoolClass.section ?? '', houseName: house?.name ?? '',
+        rollNumber: student.rollNumber ?? null, className: cls?.className ?? schoolClass?.className ?? '',
+        section: cls?.section ?? schoolClass?.section ?? '', houseName: house?.name ?? '',
         attendanceStatus: 'present', marks: recordedMarks ?? 0,
         hasMarks: paperResult !== undefined || attempt !== undefined,
         qualified: qualifiedIds.has(String(student._id)),
