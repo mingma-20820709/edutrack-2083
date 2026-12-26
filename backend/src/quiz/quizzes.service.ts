@@ -643,6 +643,7 @@ export class QuizzesService {
       difficulty: dto.difficulty ?? 'mixed',
       regularQuestionSeconds: dto.regularQuestionSeconds ?? dto.perQuestionSeconds ?? 30,
       passQuestionSeconds: dto.passQuestionSeconds ?? 20,
+      audienceAnswerSeconds: dto.audienceAnswerSeconds ?? 20,
       selectionDate: dto.selectionDate ? new Date(dto.selectionDate) : undefined,
       finalCompetitionDate: dto.finalCompetitionDate ? new Date(dto.finalCompetitionDate) : undefined,
       rotationType: linkedEvent?.rotationType ?? dto.rotationType ?? 'unidirectional',
