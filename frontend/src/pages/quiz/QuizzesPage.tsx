@@ -543,7 +543,8 @@ export function QuizzesPage() {
     setMembersPerGroup(8);
     setCategory('');
     setTopicsText([]);
-    setSelectedCurriculumUnit(null);
+    setSelectedCurriculumUnits([]);
+    setSelectedCurriculumLessons([]);
     setOpenUnitCodes([]);
     setOpenLessonCodes([]);
     setAudienceAnswerSeconds(20);
