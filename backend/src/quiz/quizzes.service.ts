@@ -11,6 +11,7 @@ import * as bcrypt from 'bcryptjs';
 import { ACADEMIC_STAFF_ROLES, TEACHING_STAFF_ROLES, UserRole } from '../users/schemas/user.schema.js';
 import { AcademicManagementService } from '../academic-management/academic-management.service.js';
 import { Student, StudentStatus } from '../students/schemas/student.schema.js';
+import { DailyAttendance, AttendanceStatus } from '../daily-records/schemas/daily-attendance.schema.js';
 import { ParentStudent } from '../parent-students/schemas/parent-student.schema.js';
 import { SchoolClass } from '../classes/schemas/class.schema.js';
 import { House } from '../houses/schemas/house.schema.js';
@@ -47,6 +48,7 @@ export class QuizzesService {
     @InjectModel(SharedAcademicQuestion.name) private readonly sharedQuestionModel: Model<SharedAcademicQuestion>,
     @InjectModel(GkQuestion.name) private readonly gkQuestionModel: Model<GkQuestion>,
     @InjectModel(Student.name) private readonly studentModel: Model<Student>,
+    @InjectModel(DailyAttendance.name) private readonly attendanceModel: Model<DailyAttendance>,
     @InjectModel(ParentStudent.name) private readonly parentStudentModel: Model<ParentStudent>,
     @InjectModel(SchoolClass.name) private readonly classModel: Model<SchoolClass>,
     @InjectModel(House.name) private readonly houseModel: Model<House>,
@@ -2387,20 +2389,25 @@ export class QuizzesService {
     const quiz = await this.quizModel.findById(this.objectId(id, 'quiz')).lean();
     if (!quiz) throw new NotFoundException('Quiz not found');
     this.assertCanManageQuiz(quiz as Quiz, userId, role);
-    const candidateIds = (quiz.candidateStudentIds ?? []).map((value) => new Types.ObjectId(String(value)));
-    const classId = quiz.classId ? new Types.ObjectId(String(quiz.classId)) : undefined;
-    const rosterFilter: Record<string, unknown> = { status: StudentStatus.ACTIVE };
-    if (candidateIds.length) rosterFilter._id = { $in: candidateIds };
-    else if (classId) rosterFilter.currentClassId = classId;
-    else if (quiz.eventId) {
-      const event = await this.eventModel.findById(quiz.eventId).lean();
-      const eventIds = (event?.participants ?? []).filter((p) => p.studentId && ['selected', 'recommended', 'qualified'].includes(p.status)).map((p) => p.studentId);
-      rosterFilter._id = { $in: eventIds };
-    } else rosterFilter._id = { $in: [] };
-    const students = await this.studentModel.find(rosterFilter)
-      .select('firstName middleName lastName admissionNumber rollNumber currentClassId houseId')
+    if (!quiz.classId) throw new BadRequestException('Attendance-based selection requires a class and section linked to this quiz');
+
+    // Use the scheduled selection date, falling back to today's Nepal calendar date.
+    const attendanceDate = quiz.selectionDate
+      ? new Date(quiz.selectionDate).toISOString().slice(0, 10)
+      : new Date(Date.now() + 5 * 60 * 60 * 1000 + 45 * 60 * 1000).toISOString().slice(0, 10);
+    const [schoolClass, attendance] = await Promise.all([
+      this.classModel.findById(quiz.classId).select('className section').lean(),
+      this.attendanceModel.findOne({ classId: quiz.classId, dateKey: attendanceDate }).select('entries').lean(),
+    ]);
+    if (!schoolClass) throw new NotFoundException('The quiz class or section could not be found');
+    const presentIds = (attendance?.entries ?? [])
+      .filter((entry) => entry.status === AttendanceStatus.PRESENT || entry.status === AttendanceStatus.LATE)
+      .map((entry) => entry.studentId);
+    const students = presentIds.length ? await this.studentModel.find({
+      _id: { $in: presentIds }, currentClassId: quiz.classId, status: StudentStatus.ACTIVE,
+    }).select('firstName middleName lastName admissionNumber rollNumber currentClassId houseId')
       .populate('currentClassId', 'className section').populate('houseId', 'name color')
-      .sort({ rollNumber: 1, firstName: 1, lastName: 1 }).lean();
+      .sort({ rollNumber: 1, firstName: 1, lastName: 1 }).lean() : [];
     const attempts = await this.attemptModel.find({ quizId: quiz._id }).select('studentId totalScore status submittedAt selectionSet').lean();
     const bestByStudent = new Map<string, typeof attempts[number]>();
     for (const attempt of attempts) {
@@ -2410,28 +2417,42 @@ export class QuizzesService {
     }
     const paperByStudent = new Map((quiz.selectionAssessment?.paperResults ?? []).map((result) => [String(result.studentId), result]));
     const qualifiedIds = new Set((quiz.selectionAssessment?.qualifiedStudentIds ?? []).map(String));
+    const setAssignments = quiz.selectionAssessment?.studentSetAssignments ?? [];
     const rows = students.map((student) => {
       const attempt = bestByStudent.get(String(student._id));
       const paperResult = paperByStudent.get(String(student._id));
-      const setAssignment = quiz.selectionAssessment?.studentSetAssignments?.find((item) => String(item.studentId) === String(student._id));
+      const setAssignment = setAssignments.find((item) => String(item.studentId) === String(student._id));
       const recordedMarks = quiz.selectionAssessment?.mode === 'paper' ? paperResult?.marks : attempt?.totalScore;
       const recordedStatus = quiz.selectionAssessment?.mode === 'paper'
         ? paperResult?.absent ? 'absent' : paperResult ? 'graded' : 'not_marked'
         : attempt?.status ?? 'not_attempted';
       const cls = student.currentClassId as unknown as { className?: string; section?: string } | null;
       const house = student.houseId as unknown as { name?: string } | null;
-      return { studentId: String(student._id), admissionNumber: student.admissionNumber,
+      return {
+        studentId: String(student._id), admissionNumber: student.admissionNumber,
         name: [student.firstName, student.middleName, student.lastName].filter(Boolean).join(' '),
-        rollNumber: student.rollNumber ?? null, className: cls?.className ?? '', section: cls?.section ?? '',
-        houseName: house?.name ?? '', marks: recordedMarks ?? 0, qualified: qualifiedIds.has(String(student._id)),
+        rollNumber: student.rollNumber ?? null, className: cls?.className ?? schoolClass.className ?? '',
+        section: cls?.section ?? schoolClass.section ?? '', houseName: house?.name ?? '',
+        attendanceStatus: 'present', marks: recordedMarks ?? 0,
+        hasMarks: paperResult !== undefined || attempt !== undefined,
+        qualified: qualifiedIds.has(String(student._id)),
         questionSet: setAssignment ? ['A', 'B', 'C', 'D'][setAssignment.setIndex]
           : attempt?.selectionSet !== undefined ? ['A', 'B', 'C', 'D'][attempt.selectionSet] : null,
-        attemptStatus: recordedStatus, submittedAt: attempt?.submittedAt ?? paperResult?.updatedAt ?? null };
+        attemptStatus: recordedStatus, submittedAt: attempt?.submittedAt ?? paperResult?.updatedAt ?? null,
+      };
     }).sort((a,b) => b.marks-a.marks || (a.rollNumber ?? Number.MAX_SAFE_INTEGER)-(b.rollNumber ?? Number.MAX_SAFE_INTEGER) || a.name.localeCompare(b.name));
     let previousMarks: number | null = null, rank = 0;
-    rows.forEach((row,index) => { if(previousMarks !== row.marks) rank=index+1; (row as typeof row & {rank:number}).rank=rank; previousMarks=row.marks; });
-    return { quiz: { _id: quiz._id, title: quiz.title, selectionDate: quiz.selectionDate },
-      totalStudents: rows.length, attemptedCount: rows.filter((row) => !['not_attempted', 'not_marked', 'absent'].includes(row.attemptStatus)).length, rows };
+    rows.forEach((row,index) => {
+      if (!row.hasMarks) return;
+      if (previousMarks !== row.marks) rank=index+1;
+      (row as typeof row & {rank:number}).rank=rank;
+      previousMarks=row.marks;
+    });
+    return {
+      quiz: { _id: quiz._id, title: quiz.title, selectionDate: quiz.selectionDate },
+      attendanceDate, attendanceMarked: Boolean(attendance),
+      totalStudents: rows.length, attemptedCount: rows.filter((row) => row.hasMarks).length, rows,
+    };
   }
 
   async getResults(id: string, userId: string, role: UserRole) {
