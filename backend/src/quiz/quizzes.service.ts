@@ -825,7 +825,7 @@ export class QuizzesService {
     const [quizzes, total] = await Promise.all([
       this.quizModel
         .find(filter)
-        .select(role === UserRole.STUDENT || role === UserRole.PARENT ? '-questions' : '')
+        .select(role === UserRole.STUDENT || role === UserRole.PARENT ? '-questions -selectionAssessment' : '')
         .populate('classId', 'className section academicYear')
         .populate('eventId', 'name type status')
         .populate('houseIds', 'name color')
