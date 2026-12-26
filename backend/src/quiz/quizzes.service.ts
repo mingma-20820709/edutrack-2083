@@ -2232,7 +2232,7 @@ export class QuizzesService {
       totalMarks: selected.reduce((sum, question) => sum + Number(question.marks ?? 1), 0),
       sets: ['A', 'B', 'C', 'D'].map((name, index) => ({
         name,
-        questionIds: quiz.selectionAssessment?.variantQuestionIds[index]?.map(String) ?? [],
+        questionIds: variants[index]?.map(String) ?? [],
       })),
       generatedAt,
     };
