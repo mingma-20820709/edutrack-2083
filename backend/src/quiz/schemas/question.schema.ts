@@ -134,6 +134,28 @@ export class Question {
   @Prop({ required: true, trim: true })
   classLevel: string;
 
+  // CDC curriculum mapping keeps chapter-level question selection precise.
+  @Prop({ trim: true, maxlength: 80 })
+  curriculumVersion?: string;
+
+  @Prop({ trim: true, maxlength: 100 })
+  curriculumUnitCode?: string;
+
+  @Prop({ trim: true, maxlength: 160 })
+  curriculumUnitTitle?: string;
+
+  @Prop({ trim: true, maxlength: 120 })
+  curriculumLessonCode?: string;
+
+  @Prop({ trim: true, maxlength: 160 })
+  curriculumLessonTitle?: string;
+
+  @Prop({ trim: true, maxlength: 140 })
+  curriculumTopicCode?: string;
+
+  @Prop({ trim: true, maxlength: 200 })
+  curriculumTopicTitle?: string;
+
   @Prop({ trim: true })
   topic?: string;
 
@@ -195,5 +217,6 @@ export class Question {
 export const QuestionSchema = SchemaFactory.createForClass(Question);
 skipSchoolTenant(QuestionSchema);
 QuestionSchema.index({ schoolId: 1, subject: 1, classLevel: 1, difficulty: 1 });
+QuestionSchema.index({ schoolId: 1, classLevel: 1, subject: 1, curriculumUnitTitle: 1, curriculumLessonTitle: 1 });
 QuestionSchema.index({ schoolId: 1, category: 1, visibility: 1 });
 QuestionSchema.index({ schoolId: 1, isApproved: 1, approvalStatus: 1 });
