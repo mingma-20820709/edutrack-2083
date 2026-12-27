@@ -9,8 +9,8 @@
     "grade": "10",
     "subject": "Social Studies",
     "curriculumEdition": "2082 BS",
-    "completeness": "verified-grade-specific-curriculum-with-first-detailed-content-row",
-    "notes": "Grade 10-specific social studies curriculum slice from the CDC 2082 Grades 9–10 curriculum. Includes the official 10 subject areas, all 32 Grade 10 learning outcomes from the grade-wise outcomes table, and prescribed 4 credit hours / 128 annual working hours. Detailed learning-content tables, activities and assessment criteria are not yet fully extracted. Detailed table extraction has begun: Grade 10 content expansion 1.1 (Socialisation), four topic items, three suggested learning activities, two assessment methods, and the official 8-hour allocation are included. Remaining detailed rows still require extraction."
+    "completeness": "verified-grade-specific-curriculum-with-first-detailed-content-row-and-project-work",
+    "notes": "Grade 10-specific social studies curriculum slice from the CDC 2082 Grades 9–10 curriculum. Includes the official 10 subject areas, all 32 Grade 10 learning outcomes from the grade-wise outcomes table, and prescribed 4 credit hours / 128 annual working hours. Detailed learning-content tables, activities and assessment criteria are not yet fully extracted. Detailed table extraction has begun: Grade 10 content expansion 1.1 (Socialisation), four topic items, three suggested learning activities, two assessment methods, and the official 8-hour allocation are included. Remaining detailed rows still require extraction. The official Grade 10 suggested project/practical-work table has also been extracted for all 10 subject areas: 28 project/practical tasks across printed pages 53–54. Project tasks are stored as PROJECT_WORK nodes, separate from learning outcomes and detailed content."
   },
   "sources": [
     {
@@ -457,6 +457,538 @@
         "gradeCode": "G10",
         "subjectCode": "SOC",
         "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-PROJECT-01",
+        "title": "परियोजना/प्रयोगात्मक कार्य 1: छिमेकीको कुनै एक घरका क्रियाकलाप अवलोकन गर्नुहोस् र तपाईंको परिवारमा भएका स",
+        "nodeType": "PROJECT_WORK",
+        "order": 1,
+        "parentCode": "SEC2082-G10-SOC-AREA-01",
+        "description": "छिमेकीको कुनै एक घरका क्रियाकलाप अवलोकन गर्नुहोस् र तपाईंको परिवारमा भएका सामाजिकीकरणका अभ्याससँग तुलना गरी प्राप्त विवरण कक्षामा प्रस्तुत गर्नुहोस्।",
+        "projectKind": "SUGGESTED_PROJECT_OR_PRACTICAL",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "sourcePage": "53",
+        "pdfPage": 55,
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-PROJECT-02",
+        "title": "परियोजना/प्रयोगात्मक कार्य 2: विविधताविच एकता र सद्भाव देखाउन ‘हामी सबै एउटै समाजका अङ्ग हौँ’ भन्ने नारास",
+        "nodeType": "PROJECT_WORK",
+        "order": 2,
+        "parentCode": "SEC2082-G10-SOC-AREA-01",
+        "description": "विविधताविच एकता र सद्भाव देखाउन ‘हामी सबै एउटै समाजका अङ्ग हौँ’ भन्ने नारासहितको पोस्टर तयार गर्नुहोस्।",
+        "projectKind": "SUGGESTED_PROJECT_OR_PRACTICAL",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "sourcePage": "53",
+        "pdfPage": 55,
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-PROJECT-03",
+        "title": "परियोजना/प्रयोगात्मक कार्य 3: आफ्नो समुदायमा भएका विकास निर्माणका कार्यहरू, जस्तै: बाटो, पुल, जलविद्युत्,",
+        "nodeType": "PROJECT_WORK",
+        "order": 3,
+        "parentCode": "SEC2082-G10-SOC-AREA-02",
+        "description": "आफ्नो समुदायमा भएका विकास निर्माणका कार्यहरू, जस्तै: बाटो, पुल, जलविद्युत्, सञ्चार आदिको अवस्था अध्ययन गरी विवरण कक्षामा प्रस्तुत गर्नुहोस्।",
+        "projectKind": "SUGGESTED_PROJECT_OR_PRACTICAL",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "sourcePage": "53",
+        "pdfPage": 55,
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-PROJECT-04",
+        "title": "परियोजना/प्रयोगात्मक कार्य 4: यदि तपाईं ऊर्जा मन्त्री हुनुभयो भने नेपालको ऊर्जा विकासका लागि गर्ने कार्य ",
+        "nodeType": "PROJECT_WORK",
+        "order": 4,
+        "parentCode": "SEC2082-G10-SOC-AREA-02",
+        "description": "यदि तपाईं ऊर्जा मन्त्री हुनुभयो भने नेपालको ऊर्जा विकासका लागि गर्ने कार्य समेटेर एक योजना तयार पार्नुहोस्।",
+        "projectKind": "SUGGESTED_PROJECT_OR_PRACTICAL",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "sourcePage": "53",
+        "pdfPage": 55,
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-PROJECT-05",
+        "title": "परियोजना/प्रयोगात्मक कार्य 5: तपाईंको समुदाय नजिकै पर्ने कुनै जलविद्युत् आयोजनाको अध्ययन गर्नुहोस् र त्यस",
+        "nodeType": "PROJECT_WORK",
+        "order": 5,
+        "parentCode": "SEC2082-G10-SOC-AREA-02",
+        "description": "तपाईंको समुदाय नजिकै पर्ने कुनै जलविद्युत् आयोजनाको अध्ययन गर्नुहोस् र त्यसको उत्पादन क्षमता र अवस्थालाई समेटेर प्रतिवेदन तयार पार्नुहोस्।",
+        "projectKind": "SUGGESTED_PROJECT_OR_PRACTICAL",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "sourcePage": "53",
+        "pdfPage": 55,
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-PROJECT-06",
+        "title": "परियोजना/प्रयोगात्मक कार्य 6: आफ्नो समुदायमा रहेका ऐतिहासिक सम्पदाको संरक्षणका लागि एउटा योजना निर्माण गर",
+        "nodeType": "PROJECT_WORK",
+        "order": 6,
+        "parentCode": "SEC2082-G10-SOC-AREA-03",
+        "description": "आफ्नो समुदायमा रहेका ऐतिहासिक सम्पदाको संरक्षणका लागि एउटा योजना निर्माण गर्नुहोस्।",
+        "projectKind": "SUGGESTED_PROJECT_OR_PRACTICAL",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "sourcePage": "53",
+        "pdfPage": 55,
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-PROJECT-07",
+        "title": "परियोजना/प्रयोगात्मक कार्य 7: स्वास्थ्य सचेतताका लागि ‘स्वस्थ शरीर, स्वस्थ दिमाग’, ‘नियमित व्यायामको महत्",
+        "nodeType": "PROJECT_WORK",
+        "order": 7,
+        "parentCode": "SEC2082-G10-SOC-AREA-03",
+        "description": "स्वास्थ्य सचेतताका लागि ‘स्वस्थ शरीर, स्वस्थ दिमाग’, ‘नियमित व्यायामको महत्त्व’, ‘अल्पपोषक खाना होइन, पोष्टिक आहार’ विषयहरूमा समूहमा पोस्टर बनाई प्रदर्शन गर्नुहोस्।",
+        "projectKind": "SUGGESTED_PROJECT_OR_PRACTICAL",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "sourcePage": "53",
+        "pdfPage": 55,
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-PROJECT-08",
+        "title": "परियोजना/प्रयोगात्मक कार्य 8: आफ्नो गाउँ/सहरको लोकगीत, नृत्य वा बाजाको भिडियो खिची समूहमा मिलेर एउटा डकुम",
+        "nodeType": "PROJECT_WORK",
+        "order": 8,
+        "parentCode": "SEC2082-G10-SOC-AREA-03",
+        "description": "आफ्नो गाउँ/सहरको लोकगीत, नृत्य वा बाजाको भिडियो खिची समूहमा मिलेर एउटा डकुमेन्ट्री तयार गर्नुहोस्।",
+        "projectKind": "SUGGESTED_PROJECT_OR_PRACTICAL",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "sourcePage": "53",
+        "pdfPage": 55,
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-PROJECT-09",
+        "title": "परियोजना/प्रयोगात्मक कार्य 9: आफ्नो समुदायका असहाय तथा अपाङ्गता भएका व्यक्तिसँग साक्षात्कार गरी उनीहरूको ",
+        "nodeType": "PROJECT_WORK",
+        "order": 9,
+        "parentCode": "SEC2082-G10-SOC-AREA-03",
+        "description": "आफ्नो समुदायका असहाय तथा अपाङ्गता भएका व्यक्तिसँग साक्षात्कार गरी उनीहरूको अनुभव, उनीहरूप्रतिको समाजको व्यवहार र सहयोगको सम्बन्धमा जानकारी सङ्कलन गरी त्यसका आधारमा लेख लेख्नुहोस्।",
+        "projectKind": "SUGGESTED_PROJECT_OR_PRACTICAL",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "sourcePage": "53",
+        "pdfPage": 55,
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-PROJECT-10",
+        "title": "परियोजना/प्रयोगात्मक कार्य 10: मानव बेचबिखनविरुद्ध जनचेतना जगाउने नारासहित प्लेकार्ड, पर्चा वा पम्प्लेट तय",
+        "nodeType": "PROJECT_WORK",
+        "order": 10,
+        "parentCode": "SEC2082-G10-SOC-AREA-04",
+        "description": "मानव बेचबिखनविरुद्ध जनचेतना जगाउने नारासहित प्लेकार्ड, पर्चा वा पम्प्लेट तयार पारी विद्यालय वरिपरिको समुदायमा र्‍याली आयोजना गर्नुहोस् वा विद्यालयमा प्रदर्शन गर्नुहोस्।",
+        "projectKind": "SUGGESTED_PROJECT_OR_PRACTICAL",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "sourcePage": "53",
+        "pdfPage": 55,
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-PROJECT-11",
+        "title": "परियोजना/प्रयोगात्मक कार्य 11: सामाजिक सुधारमा विद्यार्थी र नागरिक समाजको भूमिका अभिनयका लागि स्क्रिप्ट तय",
+        "nodeType": "PROJECT_WORK",
+        "order": 11,
+        "parentCode": "SEC2082-G10-SOC-AREA-04",
+        "description": "सामाजिक सुधारमा विद्यार्थी र नागरिक समाजको भूमिका अभिनयका लागि स्क्रिप्ट तयार गरी कक्षामा प्रदर्शन गर्नुहोस्।",
+        "projectKind": "SUGGESTED_PROJECT_OR_PRACTICAL",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "sourcePage": "53",
+        "pdfPage": 55,
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-PROJECT-12",
+        "title": "परियोजना/प्रयोगात्मक कार्य 12: आफ्नो निर्वाचन क्षेत्रको प्रतिनिधि सभाका सदस्य वा स्थानीय राजनीतिक व्यक्तित",
+        "nodeType": "PROJECT_WORK",
+        "order": 12,
+        "parentCode": "SEC2082-G10-SOC-AREA-05",
+        "description": "आफ्नो निर्वाचन क्षेत्रको प्रतिनिधि सभाका सदस्य वा स्थानीय राजनीतिक व्यक्तित्वसँग सङ्घीय व्यवस्थापिका संसदले कानुन निर्माण गर्ने प्रक्रिया सम्बन्धमा सोधपुछ गरेर विवरण टिपोट गरी कक्षामा प्रस्तुत गर्नुहोस्।",
+        "projectKind": "SUGGESTED_PROJECT_OR_PRACTICAL",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "sourcePage": "53",
+        "pdfPage": 55,
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-PROJECT-13",
+        "title": "परियोजना/प्रयोगात्मक कार्य 13: नेपालमा न्यायपालिकाले सम्पादन गरेको न्यायिक कार्यको निष्पक्षता, पारदर्शिता ",
+        "nodeType": "PROJECT_WORK",
+        "order": 13,
+        "parentCode": "SEC2082-G10-SOC-AREA-05",
+        "description": "नेपालमा न्यायपालिकाले सम्पादन गरेको न्यायिक कार्यको निष्पक्षता, पारदर्शिता र प्रभावकारितासम्बन्धमा कुनै एक जना कानुनविद्सँग सोध्नका लागि प्रश्नावली निर्माण गर्नुहोस्।",
+        "projectKind": "SUGGESTED_PROJECT_OR_PRACTICAL",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "sourcePage": "53",
+        "pdfPage": 55,
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-PROJECT-14",
+        "title": "परियोजना/प्रयोगात्मक कार्य 14: मानव अधिकार संरक्षण र प्रवर्द्धनमा नागरिकको भूमिका विषयमा स्थानीय पत्रिकाका",
+        "nodeType": "PROJECT_WORK",
+        "order": 14,
+        "parentCode": "SEC2082-G10-SOC-AREA-05",
+        "description": "मानव अधिकार संरक्षण र प्रवर्द्धनमा नागरिकको भूमिका विषयमा स्थानीय पत्रिकाका लागि सम्पादकीय तयार पारी कक्षामा प्रस्तुत गर्नुहोस्।",
+        "projectKind": "SUGGESTED_PROJECT_OR_PRACTICAL",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "sourcePage": "53",
+        "pdfPage": 55,
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-PROJECT-15",
+        "title": "परियोजना/प्रयोगात्मक कार्य 15: विश्वको रेखाङ्कित नक्सामा उष्ण प्रदेश, समशीतोष्ण प्रदेश र शीत प्रदेशमध्ये क",
+        "nodeType": "PROJECT_WORK",
+        "order": 15,
+        "parentCode": "SEC2082-G10-SOC-AREA-06",
+        "description": "विश्वको रेखाङ्कित नक्सामा उष्ण प्रदेश, समशीतोष्ण प्रदेश र शीत प्रदेशमध्ये कुनै एक प्रदेश देखाई उक्त प्रदेशका विशेषता नक्सामै उल्लेख गरी वा टाँसी कक्षामा प्रदर्शन गर्नुहोस्।",
+        "projectKind": "SUGGESTED_PROJECT_OR_PRACTICAL",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "sourcePage": "53",
+        "pdfPage": 55,
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-PROJECT-16",
+        "title": "परियोजना/प्रयोगात्मक कार्य 16: जलवायु परिवर्तनका कारण, प्रभाव तथा न्यूनीकरण र अनुकूलनका उपाय झल्कने एउटा प",
+        "nodeType": "PROJECT_WORK",
+        "order": 16,
+        "parentCode": "SEC2082-G10-SOC-AREA-06",
+        "description": "जलवायु परिवर्तनका कारण, प्रभाव तथा न्यूनीकरण र अनुकूलनका उपाय झल्कने एउटा पोस्टर तयार पार्नुहोस्।",
+        "projectKind": "SUGGESTED_PROJECT_OR_PRACTICAL",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "sourcePage": "53",
+        "pdfPage": 55,
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-PROJECT-17",
+        "title": "परियोजना/प्रयोगात्मक कार्य 17: जलवायु परिवर्तनका असर न्यूनीकरण र अनुकूलनका लागि राष्ट्रिय तथा अन्तर्राष्ट्",
+        "nodeType": "PROJECT_WORK",
+        "order": 17,
+        "parentCode": "SEC2082-G10-SOC-AREA-06",
+        "description": "जलवायु परिवर्तनका असर न्यूनीकरण र अनुकूलनका लागि राष्ट्रिय तथा अन्तर्राष्ट्रिय प्रयासहरू समेटेर प्रतिवेदन तयार गर्नुहोस्।",
+        "projectKind": "SUGGESTED_PROJECT_OR_PRACTICAL",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "sourcePage": "53",
+        "pdfPage": 55,
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-PROJECT-18",
+        "title": "परियोजना/प्रयोगात्मक कार्य 18: आफ्नो क्षेत्रमा रहेका होटल, रेस्टुरेन्ट, टुरिस्ट एजेन्सी वा होमस्टेबाट स्था",
+        "nodeType": "PROJECT_WORK",
+        "order": 18,
+        "parentCode": "SEC2082-G10-SOC-AREA-07",
+        "description": "आफ्नो क्षेत्रमा रहेका होटल, रेस्टुरेन्ट, टुरिस्ट एजेन्सी वा होमस्टेबाट स्थानीय समुदायले कसरी लाभ उठाएको छ, खोजी गरी प्रतिवेदन तयार गर्नुहोस्।",
+        "projectKind": "SUGGESTED_PROJECT_OR_PRACTICAL",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "sourcePage": "54",
+        "pdfPage": 56,
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-PROJECT-19",
+        "title": "परियोजना/प्रयोगात्मक कार्य 19: आफ्नो क्षेत्रमा रहेको कुनै वित्तीय संस्था (बैङ्क वा सहकारी) भ्रमण गरी संस्थ",
+        "nodeType": "PROJECT_WORK",
+        "order": 19,
+        "parentCode": "SEC2082-G10-SOC-AREA-07",
+        "description": "आफ्नो क्षेत्रमा रहेको कुनै वित्तीय संस्था (बैङ्क वा सहकारी) भ्रमण गरी संस्थाको नाम/ठेगाना, बचत प्रक्रिया/सेवा सुविधा र कर्जा लिने/फिर्ता गर्ने प्रक्रियासहित प्रतिवेदन तयार गर्नुहोस्।",
+        "projectKind": "SUGGESTED_PROJECT_OR_PRACTICAL",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "sourcePage": "54",
+        "pdfPage": 56,
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-PROJECT-20",
+        "title": "परियोजना/प्रयोगात्मक कार्य 20: बिमाको महत्त्व समेटी जनमानसमा सकारात्मक भाव जगाउने लेख, कविता, गीत, नाटकको ",
+        "nodeType": "PROJECT_WORK",
+        "order": 20,
+        "parentCode": "SEC2082-G10-SOC-AREA-07",
+        "description": "बिमाको महत्त्व समेटी जनमानसमा सकारात्मक भाव जगाउने लेख, कविता, गीत, नाटकको स्क्रिप्ट वा संवाद तयार पारी कक्षामा प्रस्तुत गर्नुहोस्।",
+        "projectKind": "SUGGESTED_PROJECT_OR_PRACTICAL",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "sourcePage": "54",
+        "pdfPage": 56,
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-PROJECT-21",
+        "title": "परियोजना/प्रयोगात्मक कार्य 21: सहकारीलाई प्रभावकारी र सफल बनाउन सरकार र सहकारी संस्थाले खेल्नुपर्ने भूमिका",
+        "nodeType": "PROJECT_WORK",
+        "order": 21,
+        "parentCode": "SEC2082-G10-SOC-AREA-07",
+        "description": "सहकारीलाई प्रभावकारी र सफल बनाउन सरकार र सहकारी संस्थाले खेल्नुपर्ने भूमिकाबारे स्थानीय सरोकारवालाका विचार सङ्कलन गरी प्रतिवेदन लेख्नुहोस्।",
+        "projectKind": "SUGGESTED_PROJECT_OR_PRACTICAL",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "sourcePage": "54",
+        "pdfPage": 56,
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-PROJECT-22",
+        "title": "परियोजना/प्रयोगात्मक कार्य 22: वि.सं. २००७ देखि २०१७ सालसम्मको सामाजिक र आर्थिक उपलब्धि तथा प्रभावसम्बन्धी",
+        "nodeType": "PROJECT_WORK",
+        "order": 22,
+        "parentCode": "SEC2082-G10-SOC-AREA-08",
+        "description": "वि.सं. २००७ देखि २०१७ सालसम्मको सामाजिक र आर्थिक उपलब्धि तथा प्रभावसम्बन्धी तथ्य समेटी छोटो लेख तयार गर्नुहोस्।",
+        "projectKind": "SUGGESTED_PROJECT_OR_PRACTICAL",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "sourcePage": "54",
+        "pdfPage": 56,
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-PROJECT-23",
+        "title": "परियोजना/प्रयोगात्मक कार्य 23: पुस्तकालयका इतिहासका पुस्तक वा इन्टरनेटबाट वि.सं. २०४६ सालको जनआन्दोलन, यसक",
+        "nodeType": "PROJECT_WORK",
+        "order": 23,
+        "parentCode": "SEC2082-G10-SOC-AREA-08",
+        "description": "पुस्तकालयका इतिहासका पुस्तक वा इन्टरनेटबाट वि.सं. २०४६ सालको जनआन्दोलन, यसका कारण र परिणाम खोजी गरी विवरण तयार गर्नुहोस्।",
+        "projectKind": "SUGGESTED_PROJECT_OR_PRACTICAL",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "sourcePage": "54",
+        "pdfPage": 56,
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-PROJECT-24",
+        "title": "परियोजना/प्रयोगात्मक कार्य 24: विभिन्न स्रोत र जानकारसँग अन्तरक्रिया गरी पुनर्जागरणको पृष्ठभूमि, दैनिक जीव",
+        "nodeType": "PROJECT_WORK",
+        "order": 24,
+        "parentCode": "SEC2082-G10-SOC-AREA-08",
+        "description": "विभिन्न स्रोत र जानकारसँग अन्तरक्रिया गरी पुनर्जागरणको पृष्ठभूमि, दैनिक जीवनशैली, सामाजिक/राजनीतिक अवस्था र वर्तमान समाजमा प्रभावबारे प्रतिवेदन तयार गर्नुहोस्।",
+        "projectKind": "SUGGESTED_PROJECT_OR_PRACTICAL",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "sourcePage": "54",
+        "pdfPage": 56,
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-PROJECT-25",
+        "title": "परियोजना/प्रयोगात्मक कार्य 25: नेपालको असंलग्न परराष्ट्र नीतिले विश्वशान्तिमा पुर्‍याएको योगदान र कूटनीतिक",
+        "nodeType": "PROJECT_WORK",
+        "order": 25,
+        "parentCode": "SEC2082-G10-SOC-AREA-09",
+        "description": "नेपालको असंलग्न परराष्ट्र नीतिले विश्वशान्तिमा पुर्‍याएको योगदान र कूटनीतिक सम्बन्धमा पारेको प्रभाव विभिन्न स्रोतबाट खोजी गरी कक्षामा प्रस्तुत गर्नुहोस्।",
+        "projectKind": "SUGGESTED_PROJECT_OR_PRACTICAL",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "sourcePage": "54",
+        "pdfPage": 56,
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-PROJECT-26",
+        "title": "परियोजना/प्रयोगात्मक कार्य 26: बिमस्टेकको स्थापना, उद्देश्य, लोगो, सदस्य राष्ट्र, मुख्य गतिविधि र नेपालले ",
+        "nodeType": "PROJECT_WORK",
+        "order": 26,
+        "parentCode": "SEC2082-G10-SOC-AREA-09",
+        "description": "बिमस्टेकको स्थापना, उद्देश्य, लोगो, सदस्य राष्ट्र, मुख्य गतिविधि र नेपालले प्राप्त गरेका उपलब्धि समेटी ‘बिमस्टेक एवम् नेपाल’ शीर्षकमा लेख तयार गर्नुहोस्।",
+        "projectKind": "SUGGESTED_PROJECT_OR_PRACTICAL",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "sourcePage": "54",
+        "pdfPage": 56,
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-PROJECT-27",
+        "title": "परियोजना/प्रयोगात्मक कार्य 27: वि.सं. २०७८ को जनगणनाअनुसार बृहत् उमेर समूहअनुसार नेपालको जनसङ्ख्या बनोटको ",
+        "nodeType": "PROJECT_WORK",
+        "order": 27,
+        "parentCode": "SEC2082-G10-SOC-AREA-10",
+        "description": "वि.सं. २०७८ को जनगणनाअनुसार बृहत् उमेर समूहअनुसार नेपालको जनसङ्ख्या बनोटको तथ्याङ्क सङ्कलन गरी स्तम्भचित्रमा देखाउनुहोस्।",
+        "projectKind": "SUGGESTED_PROJECT_OR_PRACTICAL",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "sourcePage": "54",
+        "pdfPage": 56,
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-PROJECT-28",
+        "title": "परियोजना/प्रयोगात्मक कार्य 28: आफ्नो स्थानीय तहमा गुणस्तरीय जीवनको अवस्था शिक्षा र स्वास्थ्यमा पहुँच, खुसी",
+        "nodeType": "PROJECT_WORK",
+        "order": 28,
+        "parentCode": "SEC2082-G10-SOC-AREA-10",
+        "description": "आफ्नो स्थानीय तहमा गुणस्तरीय जीवनको अवस्था शिक्षा र स्वास्थ्यमा पहुँच, खुसी/आनन्द र आधारभूत आवश्यकता परिपूर्तिका आधारमा अध्ययन गरी प्रतिवेदन तयार गर्नुहोस्।",
+        "projectKind": "SUGGESTED_PROJECT_OR_PRACTICAL",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "sourcePage": "54",
+        "pdfPage": 56,
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-G9-10-SOCIAL-CURRICULUM-2082"
