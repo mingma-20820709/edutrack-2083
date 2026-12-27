@@ -10,6 +10,7 @@ import { QuizSettingsPage } from './QuizSettingsPage';
 import { QuizRoundsPage } from './QuizRoundsPage';
 import { QuizQuestionsPage } from './QuizQuestionsPage';
 import { QuizParticipantsPage } from './QuizParticipantsPage';
+import { QuizReviewPage } from './QuizReviewPage';
 
 type QuizData = {
   _id: string; title: string; description?: string; status: string; programmeType?: string;
@@ -61,6 +62,7 @@ export function QuizWorkspacePage() {
   if (section === 'questions') return <QuizQuestionsPage />;
   if (section === 'participants') return <QuizParticipantsPage />;
   if (section === 'selection') return <SelectionManagementPage />;
+  if (section === 'review') return <QuizReviewPage />;
   if (section === 'live') return <LiveQuizPage />;
   if (section === 'results') return <QuizResultsPage />;
 
