@@ -215,12 +215,12 @@ export function QuizzesPage() {
         </div>
         <Group>
           <Button variant={archived ? 'light' : 'default'} color="gray" onClick={() => setArchived((value) => !value)}>{archived ? 'View active quizzes' : 'View archive'}</Button>
-          {isStaff && !archived && <Button leftSection={<IconPlus size={16}/>} onClick={() => setCreateOpened(true)}>Create quiz</Button>}
+          {isStaff && !archived && <Button leftSection={<IconPlus size={16}/>} onClick={() => { setTitle(''); setDescription(''); setDraftQuizId(null); setCurriculum([]); setSelectedUnits([]); setSelectedLessons([]); setSelectedTopics([]); setCurriculumStep(false); setCreateOpened(true); }}>Create quiz</Button>}
         </Group>
       </Group>
 
       {loading ? <SimpleGrid cols={{ base: 1, md: 2, xl: 3 }}><Skeleton height={190}/><Skeleton height={190}/><Skeleton height={190}/></SimpleGrid>
-      : quizzes.length === 0 ? <Card withBorder radius="lg" p="xl"><Stack align="center" gap="sm"><IconTrophy size={34}/><Title order={4}>No {archived ? 'archived' : 'quizzes'} yet</Title><Text c="dimmed" ta="center">Create a quiz to open its dedicated management workspace.</Text>{isStaff && !archived && <Button onClick={() => setCreateOpened(true)}>Create your first quiz</Button>}</Stack></Card>
+      : quizzes.length === 0 ? <Card withBorder radius="lg" p="xl"><Stack align="center" gap="sm"><IconTrophy size={34}/><Title order={4}>No {archived ? 'archived' : 'quizzes'} yet</Title><Text c="dimmed" ta="center">Create a quiz to open its dedicated management workspace.</Text>{isStaff && !archived && <Button onClick={() => { setTitle(''); setDescription(''); setDraftQuizId(null); setCurriculum([]); setSelectedUnits([]); setSelectedLessons([]); setSelectedTopics([]); setCurriculumStep(false); setCreateOpened(true); }}>Create your first quiz</Button>}</Stack></Card>
       : <SimpleGrid cols={{ base: 1, md: 2, xl: 3 }} spacing="md">
           {quizzes.map((quiz) => (
             <Card key={quiz._id} withBorder radius="lg" padding="lg">
@@ -288,7 +288,7 @@ export function QuizzesPage() {
             </>}
           </>}
           <Group justify="space-between">
-            {curriculumStep ? <Button variant="default" onClick={() => { setCurriculumStep(false); setDraftQuizId(null); setCurriculum([]); setSelectedUnits([]); setSelectedLessons([]); setSelectedTopics([]); }} disabled={saving}>Back</Button> : <Button variant="default" onClick={() => setCreateOpened(false)} disabled={saving}>Cancel</Button>}
+            {curriculumStep ? <Button variant="default" onClick={() => setCreateOpened(false)} disabled={saving}>Keep draft & close</Button> : <Button variant="default" onClick={() => setCreateOpened(false)} disabled={saving}>Cancel</Button>}
             <Button loading={saving || curriculumLoading} disabled={curriculumStep && (curriculumLoading || curriculum.length === 0)} onClick={() => void createQuiz()}>{curriculumStep ? 'Save scope & open workspace' : programmeType === 'subject_classroom' ? 'Continue to curriculum' : 'Create & open workspace'}</Button>
           </Group>
         </Stack>
