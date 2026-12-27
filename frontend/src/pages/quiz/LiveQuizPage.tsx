@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import axios from 'axios';
 import {
   Avatar,
@@ -129,6 +129,8 @@ export function LiveQuizPage() {
   const { quizId } = useParams<{ quizId: string }>();
   const { user } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
+  const inWorkspace = location.pathname.startsWith('/quiz-workspace/');
 
   const isStaff = !['student', 'parent'].includes(user?.role || '');
 
@@ -211,7 +213,7 @@ export function LiveQuizPage() {
       await loadState();
       if (action === 'complete') {
         notifications.show({ title: 'Quiz completed & ranked!', message: 'Final leaderboard is ready.', color: 'green' });
-        navigate(`/quiz/results/${quizId}`);
+        navigate(inWorkspace ? `/quiz-workspace/${quizId}/results` : `/quiz/results/${quizId}`);
       }
     } catch (error) {
       notifications.show({ title: 'Action failed', message: errMsg(error), color: 'red' });
