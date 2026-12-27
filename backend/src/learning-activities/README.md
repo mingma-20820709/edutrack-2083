@@ -117,3 +117,15 @@ The Grades 1-3 learning-outcome scale (printed page 9) is:
 The guide states that learners should reach at least level 3 in each learning outcome to move ahead. An outcome-area percentage is calculated as the sum of achievement-level scores multiplied by 100, divided by four times the number of assessed learning outcomes. Its percentage/letter bands (printed page 10) are 90-100 A*, 75-<90 A, 60-<75 B, 45-<60 C, 30-<45 D and 0-<30 E. These Grades 1-3 bands are stored separately and must not be replaced by the Grades 4-5 scale.
 
 The guide contains subject/theme learning-outcome forms in its annexes. The current import stores the general assessment procedure and achievement scales; detailed outcome indicators from each subject and grade still require structured extraction and mapping to the curriculum tree. This upload does not establish a general Grades 1-3 practical/project activity catalogue by itself.
+
+
+## Grades 1-3 subject/theme learning-outcome data model
+
+A separate `cdc_learning_outcomes` collection and read endpoint have been added. Each outcome stores grade, subject code/name, theme or unit, skill area, indicator text, suggested assessment tasks/tools, source version and exact PDF page reference. This keeps curriculum learning outcomes separate from activity catalogue entries and from student assessment attempts.
+
+Endpoint:
+- `GET /api/learning-activities/learning-outcomes?grade=1&subjectCode=ENG&themeTitle=Alphabet&skillArea=listening`
+
+The seed currently contains a small, explicitly limited Grade 1-3 English sample (Grade 1 Alphabet, Grade 2 Me and My Family, Grade 3 Me and My Family) to validate the data model and API. It is not a complete annex import. The uploaded guide contains many more English theme indicators and subject-level assessment forms for Nepali, Mathematics and Hamro Serophero; the remaining indicators and subject mappings must be extracted and reviewed before claiming full Grades 1-3 coverage. PDF page references point to the physical PDF page number, not the printed footer number.
+
+Important distinction: the guide's pages 15-80 include subject-wise outcome assessment forms/rubric criteria for Nepali, Mathematics and Hamro Serophero, while the English annex contains theme-wise outcomes with listening, speaking, reading and writing areas. Preserve those subject-specific structures when importing the remaining annexes; do not flatten every subject into the English skill model.
