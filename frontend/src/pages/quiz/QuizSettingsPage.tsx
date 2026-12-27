@@ -194,7 +194,11 @@ export function QuizSettingsPage() {
             return (lesson?.topics || []).map(topic => ({ value: item.unitTitle + '::' + (item.chapterTitle || '') + '::' + item.lessonTitle + '::' + topic, label: [item.unitTitle, item.chapterTitle, item.lessonTitle, topic].filter(Boolean).join(' — ') }));
           })} value={form.curriculumDetails.flatMap(item => item.topics.map(topic => item.unitTitle + '::' + (item.chapterTitle || '') + '::' + item.lessonTitle + '::' + topic))} onChange={(values) => {
             const selected = new Set(values);
-            const details = form.curriculumDetails.map(item => ({ ...item, topics: item.topics.filter(topic => selected.has(item.unitTitle + '::' + (item.chapterTitle || '') + '::' + item.lessonTitle + '::' + topic)) }));
+            const details = form.curriculumDetails.map(item => {
+              const unit = curriculum.find(entry => entry.title === item.unitTitle);
+              const lesson = item.chapterTitle ? unit?.chapters?.find(chapter => chapter.title === item.chapterTitle)?.lessons.find(entry => entry.title === item.lessonTitle) : unit?.lessons.find(entry => entry.title === item.lessonTitle);
+              return { ...item, topics: (lesson?.topics || []).filter(topic => selected.has(item.unitTitle + '::' + (item.chapterTitle || '') + '::' + item.lessonTitle + '::' + topic)) };
+            });
             setForm(current => ({ ...current, topics: details.flatMap(item => item.topics), curriculumDetails: details }));
           }} disabled={form.curriculumDetails.length === 0}/>}
           {curriculum.length === 0 && !curriculumLoading && <Alert color="yellow" title="No curriculum options found">No approved questions with unit, lesson and topic metadata were found for this quiz’s current class, subject and question source.</Alert>}
