@@ -2202,11 +2202,166 @@ export class QuizzesService {
     return { success: true, revokedAt: quiz.accessPinRevokedAt };
   }
 
+  async getSelectionQuestionPool(id: string, userId: string, role: UserRole, schoolId: string) {
+    const quiz = await this.findDoc(id);
+    this.assertCanManageQuiz(quiz, userId, role);
+    const topics = quiz.selectionAssessment?.topics?.length
+      ? quiz.selectionAssessment.topics
+      : quiz.topics ?? [];
+    const questions = await this.buildSelectionQuestionPool(quiz, schoolId, topics);
+    return {
+      count: questions.length,
+      source: quiz.questionSource,
+      questions,
+    };
+  }
+
+  private async buildSelectionQuestionPool(
+    quiz: Quiz,
+    schoolId: string,
+    selectedTopics: string[] = [],
+  ): Promise<QuizQuestionItem[]> {
+    const detailUnits = (quiz.curriculumDetails ?? []).map((item) => item.unitTitle).filter(Boolean);
+    const detailLessons = (quiz.curriculumDetails ?? []).map((item) => item.lessonTitle).filter(Boolean);
+    const detailTopics = (quiz.curriculumDetails ?? []).flatMap((item) => item.topics ?? []);
+    const topics = [...new Set([...selectedTopics, ...(quiz.topics ?? []), ...detailTopics].map((item) => item.trim()).filter(Boolean))];
+    const units = [...new Set([...(quiz.curriculumUnits ?? []), ...detailUnits].filter(Boolean))];
+    const lessons = [...new Set([...(quiz.curriculumLessons ?? []), ...detailLessons].filter(Boolean))];
+    const subject = quiz.subject || quiz.timetableSlot?.subjectName;
+    const classLevel = quiz.className;
+    const difficulty = quiz.difficulty && quiz.difficulty !== 'mixed' ? quiz.difficulty : undefined;
+    const now = new Date();
+
+    if (quiz.questionSource === 'independent_gk') {
+      const filter: Record<string, unknown> = {
+        scope: 'global',
+        status: 'approved',
+        verificationStatus: 'verified',
+        $and: [
+          { $or: [{ validFrom: { $exists: false } }, { validFrom: null }, { validFrom: { $lte: now } }] },
+          { $or: [{ validUntil: { $exists: false } }, { validUntil: null }, { validUntil: { $gte: now } }] },
+        ],
+      };
+      if (topics.length) filter.tags = { $in: topics };
+      if (difficulty) filter.difficulty = difficulty;
+      const docs = await this.gkQuestionModel.find(filter).limit(500).lean();
+      return docs.map((question, index) => ({
+        questionId: question._id,
+        source: 'independent_gk',
+        order: index + 1,
+        marks: 1,
+        negativeMarks: 0,
+        text: question.text,
+        textNepali: question.textNepali,
+        type: question.type as QuestionType,
+        options: (question.options ?? []).map((option) => ({ text: option.text, textNepali: option.textNepali, isCorrect: option.isCorrect })),
+        correctAnswer: question.correctAnswer,
+        correctAnswerNepali: question.correctAnswerNepali,
+        explanation: question.explanation,
+        explanationNepali: question.explanationNepali,
+        mediaUrl: question.mediaUrl,
+        mediaType: question.mediaType,
+        subject: 'General Knowledge',
+        topic: question.tags?.[0],
+        compatibleRoundFormats: question.compatibleRoundFormats ?? [],
+        difficulty: question.difficulty,
+      }));
+    }
+
+    if (quiz.questionSource === 'shared_academic') {
+      const filter: Record<string, unknown> = { status: 'approved', verificationStatus: 'verified' };
+      if (subject) filter.subject = subject;
+      if (classLevel) filter.classLevel = classLevel;
+      if (difficulty) filter.difficulty = difficulty;
+      const and: Record<string, unknown>[] = [];
+      if (topics.length) and.push({ $or: [{ topic: { $in: topics } }, { curriculumTopicTitle: { $in: topics } }] });
+      if (units.length) and.push({ curriculumUnitTitle: { $in: units } });
+      if (lessons.length) and.push({ curriculumLessonTitle: { $in: lessons } });
+      if (and.length) filter.$and = and;
+      const docs = await this.sharedQuestionModel.find(filter).limit(500).lean();
+      return docs.map((question, index) => ({
+        questionId: question._id,
+        source: 'shared_academic',
+        order: index + 1,
+        marks: 1,
+        negativeMarks: 0,
+        text: question.text,
+        textNepali: question.textNepali,
+        type: question.type as QuestionType,
+        options: (question.options ?? []).map((option) => ({ text: option.text, textNepali: option.textNepali, isCorrect: option.isCorrect })),
+        correctAnswer: question.correctAnswer,
+        correctAnswerNepali: question.correctAnswerNepali,
+        explanation: question.explanation,
+        explanationNepali: question.explanationNepali,
+        mediaUrl: question.mediaUrl,
+        mediaType: question.mediaType,
+        subject: question.subject,
+        category: question.category,
+        topic: question.topic,
+        curriculumUnitTitle: question.curriculumUnitTitle,
+        curriculumLessonTitle: question.curriculumLessonTitle,
+        curriculumTopicTitle: question.curriculumTopicTitle,
+        compatibleRoundFormats: question.compatibleRoundFormats ?? [],
+        difficulty: question.difficulty,
+      }));
+    }
+
+    const filter: Record<string, unknown> = {
+      schoolId: new Types.ObjectId(schoolId),
+      isApproved: true,
+      visibility: quiz.eventId
+        ? { $in: ['school_wide', 'event_specific'] }
+        : 'school_wide',
+    };
+    if (quiz.eventId) {
+      filter.$or = [
+        { visibility: 'school_wide' },
+        { visibility: 'event_specific', eventId: quiz.eventId },
+      ];
+    }
+    if (subject) filter.subject = subject;
+    if (classLevel) filter.classLevel = classLevel;
+    if (difficulty) filter.difficulty = difficulty;
+    const and: Record<string, unknown>[] = [];
+    if (topics.length) and.push({ $or: [{ topic: { $in: topics } }, { curriculumTopicTitle: { $in: topics } }] });
+    if (units.length) and.push({ curriculumUnitTitle: { $in: units } });
+    if (lessons.length) and.push({ curriculumLessonTitle: { $in: lessons } });
+    if (and.length) filter.$and = and;
+    const docs = await this.questionModel.find(filter).limit(500).lean();
+    return docs.map((question, index) => ({
+      questionId: question._id,
+      source: 'academic_bank',
+      order: index + 1,
+      marks: question.marks ?? 1,
+      negativeMarks: question.negativeMarks ?? 0,
+      timeLimitSeconds: question.timeLimitSeconds,
+      text: question.text,
+      textNepali: question.textNepali,
+      type: question.type,
+      options: question.options ?? [],
+      correctAnswer: question.correctAnswer,
+      correctAnswerNepali: question.correctAnswerNepali,
+      explanation: question.explanation,
+      explanationNepali: question.explanationNepali,
+      mediaUrl: question.mediaUrl,
+      mediaType: question.mediaType,
+      subject: question.subject,
+      category: question.category,
+      topic: question.topic,
+      curriculumUnitTitle: question.curriculumUnitTitle,
+      curriculumLessonTitle: question.curriculumLessonTitle,
+      curriculumTopicTitle: question.curriculumTopicTitle,
+      compatibleRoundFormats: question.compatibleRoundFormats ?? [],
+      difficulty: question.difficulty,
+    }));
+  }
+
   async configureSelectionAssessment(
     id: string,
     body: { mode: 'online' | 'paper'; topics?: string[]; studentIds?: string[]; questionCount?: number; questionIds?: string[] },
     userId: string,
     role: UserRole,
+    schoolId: string,
   ) {
     const quiz = await this.findDoc(id);
     this.assertCanManageQuiz(quiz, userId, role);
@@ -2251,9 +2406,12 @@ export class QuizzesService {
     if (quiz.classId) studentFilter.currentClassId = quiz.classId;
     const students = await this.studentModel.find(studentFilter).select('_id').lean();
     if (students.length !== eligibleIds.length) throw new BadRequestException('One or more selected students are inactive or unavailable');
-    const sourceQuestionPool = quiz.selectionAssessment?.questionPool?.length
+    const existingQuestionPool = quiz.selectionAssessment?.questionPool?.length
       ? quiz.selectionAssessment.questionPool
       : quiz.questions ?? [];
+    const sourceQuestionPool = existingQuestionPool.length
+      ? existingQuestionPool
+      : await this.buildSelectionQuestionPool(quiz, schoolId, topics);
     let available = sourceQuestionPool;
     if (body.questionIds?.length) {
       const ids = new Set(body.questionIds.map(String));
