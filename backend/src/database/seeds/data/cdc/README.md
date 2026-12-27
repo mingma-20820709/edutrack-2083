@@ -85,3 +85,17 @@ npm run seed:cdc:master -- --dry-run --strict --dataset src/database/seeds/data/
 ```
 
 Use `--strict` in automation so any validation error returns a failing process status. Applying a verified dataset is a separate, explicit database operation.
+
+## Grade 10 Science and Technology textbook (2080 BS)
+
+`grade10-science-technology-textbook-2080.dataset.json` records the CDC Grade 10 Science and Technology first-edition textbook (2080 BS / 2023). It contains the official 19 unit headings and the page at which each unit begins, taken from the textbook's contents pages. The book preface states that it is aligned with the Secondary Level Curriculum, Grades 9–10, 2078.
+
+This is a textbook-edition content tree, not a claim that the complete curriculum has been imported. The contents source does not expose the full lesson/topic hierarchy in the extracted contents pages, so no such children, learning outcomes or workload values are fabricated. The textbook edition is kept separate from the curriculum-version record.
+
+Official source: https://moecdc.gov.np/storage/gallery/1692097269.pdf
+
+Strict dry-run:
+
+```bash
+npm run seed:cdc:master -- --dry-run --strict --dataset src/database/seeds/data/cdc/grade10-science-technology-textbook-2080.dataset.json
+```
