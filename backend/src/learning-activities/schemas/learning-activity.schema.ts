@@ -255,7 +255,7 @@ export class AssessmentMethod {
   @Prop({ required: true, enum: ['formative', 'summative', 'both'] })
   assessmentPurpose: string;
 
-  @Prop({ required: true, enum: Object.values(ActivityType) })
+  @Prop({ required: true, trim: true })
   methodType: string;
 
   @Prop({ type: [Number], required: true })
