@@ -1,0 +1,34 @@
+import { useEffect, useState } from 'react';
+import { Badge, Card, Grid, Group, Loader, Select, Stack, Table, Text, TextInput, Title } from '@mantine/core';
+import { notifications } from '@mantine/notifications';
+import api from '../lib/api';
+
+type Overview = { collections: { collection: string; count: number }[]; totalRecords: number; versions: Record<string, unknown>[] };
+type RecordResponse = { items: Record<string, unknown>[]; count: number };
+const collections = [
+  'cdc_curriculum_frameworks','cdc_curriculum_versions','cdc_education_levels','cdc_grades',
+  'cdc_programmes','cdc_subjects','cdc_curriculum_subjects','cdc_workload_rules',
+  'cdc_subject_workloads','cdc_textbooks','cdc_textbook_editions','cdc_content_nodes',
+  'cdc_learning_outcomes','cdc_sources',
+];
+const titleOf = (row: Record<string, unknown>) => String(row.title ?? row.name ?? row.code ?? '—');
+
+export function CdcMasterPage() {
+  const [overview,setOverview]=useState<Overview|null>(null);
+  const [collection,setCollection]=useState('cdc_curriculum_frameworks');
+  const [search,setSearch]=useState('');
+  const [rows,setRows]=useState<Record<string,unknown>[]>([]);
+  const [loading,setLoading]=useState(true);
+  const [recordsLoading,setRecordsLoading]=useState(false);
+
+  useEffect(()=>{ api.get<Overview>('/cdc-curriculum/overview').then(r=>setOverview(r.data)).catch(e=>notifications.show({title:'CDC overview unavailable',message:e?.response?.data?.message||e.message,color:'red'})).finally(()=>setLoading(false)); },[]);
+  useEffect(()=>{ let active=true; setRecordsLoading(true); api.get<RecordResponse>(`/cdc-curriculum/records/${collection}`,{params:{search:search||undefined,limit:200}}).then(r=>{if(active)setRows(r.data.items)}).catch(e=>{if(active)notifications.show({title:'Could not load CDC records',message:e?.response?.data?.message||e.message,color:'red'})}).finally(()=>{if(active)setRecordsLoading(false)}); return ()=>{active=false}; },[collection,search]);
+
+  return <Stack className="page" gap="lg">
+    <Group justify="space-between" align="end"><div><Text c="dimmed" size="sm">Academic Management / National Master Data</Text><Title order={2}>CDC Curriculum Master</Title><Text c="dimmed" size="sm">Protected national reference data, curriculum versions, workload and textbook structures.</Text></div><Badge color="blue" variant="light">Read-only master browser</Badge></Group>
+    {loading?<Loader size="sm"/>:<Grid>{(overview?.collections||[]).map(item=><Grid.Col key={item.collection} span={{base:6,sm:3,lg:2}}><Card withBorder padding="sm"><Text size="xs" c="dimmed">{item.collection.replace('cdc_','').replaceAll('_',' ')}</Text><Title order={3}>{item.count.toLocaleString()}</Title></Card></Grid.Col>)}</Grid>}
+    <Card withBorder><Group justify="space-between"><div><Text fw={700}>Master data inventory</Text><Text size="xs" c="dimmed">Total records: {(overview?.totalRecords||0).toLocaleString()}</Text></div><Badge variant="light">{rows.length} displayed</Badge></Group></Card>
+    <Group grow align="end"><Select label="CDC collection" searchable value={collection} onChange={v=>setCollection(v||collections[0])} data={collections.map(v=>({value:v,label:v.replace('cdc_','').replaceAll('_',' ')}))}/><TextInput label="Search records" placeholder="Search code or title" value={search} onChange={e=>setSearch(e.currentTarget.value)}/></Group>
+    <Card withBorder padding={0}><Table.ScrollContainer minWidth={650}><Table striped highlightOnHover><Table.Thead><Table.Tr><Table.Th>Code</Table.Th><Table.Th>Title</Table.Th><Table.Th>Grade</Table.Th><Table.Th>Subject</Table.Th><Table.Th>Verification</Table.Th></Table.Tr></Table.Thead><Table.Tbody>{recordsLoading?<Table.Tr><Table.Td colSpan={5}><Loader size="sm"/></Table.Td></Table.Tr>:rows.length===0?<Table.Tr><Table.Td colSpan={5}><Text c="dimmed" ta="center" py="lg">No records in this collection yet.</Text></Table.Td></Table.Tr>:rows.map((row,i)=><Table.Tr key={String(row._id??row.code??i)}><Table.Td><Text size="sm" fw={600}>{String(row.code??'—')}</Text></Table.Td><Table.Td><Text size="sm">{titleOf(row)}</Text>{row.titleNe?<Text size="xs" c="dimmed">{String(row.titleNe)}</Text>:null}</Table.Td><Table.Td>{String(row.gradeCode??'—')}</Table.Td><Table.Td>{String(row.subjectCode??'—')}</Table.Td><Table.Td><Badge color={row.verificationStatus==='verified'?'green':row.verificationStatus==='needs_review'?'yellow':'gray'}>{String(row.verificationStatus??'not set')}</Badge></Table.Td></Table.Tr>)}</Table.Tbody></Table></Table.ScrollContainer></Card>
+  </Stack>;
+}
