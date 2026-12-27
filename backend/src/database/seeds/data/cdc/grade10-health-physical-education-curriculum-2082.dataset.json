@@ -4,7 +4,7 @@
   "datasetVersion": "1.0.0",
   "status": "verified",
   "generatedAt": "2026-12-27",
-  "coverageNote": "Verified Grade 10 slice: nine subject areas, all 36 detailed-content section headings and explicitly listed subtopics; all 36 Grade 10 learning outcomes; nine official area-wise project/practical-work groups (summarized from the source); and prescribed workload. Grade 9 content and Grade 10 learning-facilitation/assessment sections are not included in this slice.",
+  "coverageNote": "Verified Grade 10 HPE slice: nine subject areas, all 36 detailed-content section headings, 61 explicitly listed subtopics, 45 Grade 10 learning outcomes, nine area-wise project/practical-work summaries, learning-facilitation principles and 12 listed methods, and the internal/external assessment framework with CDC-prescribed marks and weighting. The project summaries are concise structured summaries, not verbatim transcription. Shared Grade 9-10 learning-facilitation and assessment guidance is linked to the Grade 10 slice; the Grade 9-specific outcomes/content are excluded.",
   "sources": [
     {
       "code": "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10",
@@ -1984,6 +1984,523 @@
           "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
         ],
         "areaTitle": "खेलहरू"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-FACILITATION",
+        "title": "सिकाइ सहजीकरण प्रक्रिया",
+        "nodeType": "LEARNING_FACILITATION",
+        "description": "सैद्धान्तिक र प्रयोगात्मक दुवै पक्षलाई जोड्ने; स्थानीय स्रोत र विद्यालय वरपरका क्षेत्र उपयोग गर्ने; विद्यार्थीको रुचि, क्षमता, आवश्यकता, बहुबौद्धिकता र विविध सिकाइ क्षमताअनुसार विधि छनोट गर्ने। शिक्षकले सीप/व्यवहार प्रदर्शन गरेपछि विद्यार्थीलाई अभ्यासको समय र अवसर दिने।",
+        "order": 1,
+        "sourcePage": "19",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ]
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-FACILITATION-METHOD-01",
+        "title": "प्रश्नोत्तर",
+        "nodeType": "TEACHING_METHOD",
+        "description": "CDC मा उल्लेखित सिकाइ सहजीकरण विधि: Question Answer। विषयवस्तुको प्रकृति, स्थानीय परिवेश, विद्यार्थीको तह/उमेर/रुचि, फरक सिकाइ क्षमता, कक्षा आकार, पूर्वाधार र सामग्री उपलब्धताअनुसार उपयुक्त रूपमा प्रयोग गर्ने।",
+        "order": 2,
+        "sourcePage": "19-20",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "parentCode": "CDC-SEC2082-G10-HPE-FACILITATION",
+        "englishTitle": "Question Answer"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-FACILITATION-METHOD-02",
+        "title": "व्याख्यान",
+        "nodeType": "TEACHING_METHOD",
+        "description": "CDC मा उल्लेखित सिकाइ सहजीकरण विधि: Explanation। विषयवस्तुको प्रकृति, स्थानीय परिवेश, विद्यार्थीको तह/उमेर/रुचि, फरक सिकाइ क्षमता, कक्षा आकार, पूर्वाधार र सामग्री उपलब्धताअनुसार उपयुक्त रूपमा प्रयोग गर्ने।",
+        "order": 3,
+        "sourcePage": "19-20",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "parentCode": "CDC-SEC2082-G10-HPE-FACILITATION",
+        "englishTitle": "Explanation"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-FACILITATION-METHOD-03",
+        "title": "शैक्षिक भ्रमण",
+        "nodeType": "TEACHING_METHOD",
+        "description": "CDC मा उल्लेखित सिकाइ सहजीकरण विधि: Field Trip। विषयवस्तुको प्रकृति, स्थानीय परिवेश, विद्यार्थीको तह/उमेर/रुचि, फरक सिकाइ क्षमता, कक्षा आकार, पूर्वाधार र सामग्री उपलब्धताअनुसार उपयुक्त रूपमा प्रयोग गर्ने।",
+        "order": 4,
+        "sourcePage": "19-20",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "parentCode": "CDC-SEC2082-G10-HPE-FACILITATION",
+        "englishTitle": "Field Trip"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-FACILITATION-METHOD-04",
+        "title": "कलामा आधारित सिकाइ",
+        "nodeType": "TEACHING_METHOD",
+        "description": "CDC मा उल्लेखित सिकाइ सहजीकरण विधि: Art-based Learning। विषयवस्तुको प्रकृति, स्थानीय परिवेश, विद्यार्थीको तह/उमेर/रुचि, फरक सिकाइ क्षमता, कक्षा आकार, पूर्वाधार र सामग्री उपलब्धताअनुसार उपयुक्त रूपमा प्रयोग गर्ने।",
+        "order": 5,
+        "sourcePage": "19-20",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "parentCode": "CDC-SEC2082-G10-HPE-FACILITATION",
+        "englishTitle": "Art-based Learning"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-FACILITATION-METHOD-05",
+        "title": "प्रदर्शन",
+        "nodeType": "TEACHING_METHOD",
+        "description": "CDC मा उल्लेखित सिकाइ सहजीकरण विधि: Demonstration। विषयवस्तुको प्रकृति, स्थानीय परिवेश, विद्यार्थीको तह/उमेर/रुचि, फरक सिकाइ क्षमता, कक्षा आकार, पूर्वाधार र सामग्री उपलब्धताअनुसार उपयुक्त रूपमा प्रयोग गर्ने।",
+        "order": 6,
+        "sourcePage": "19-20",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "parentCode": "CDC-SEC2082-G10-HPE-FACILITATION",
+        "englishTitle": "Demonstration"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-FACILITATION-METHOD-06",
+        "title": "भूमिका निर्वाह र नाटक",
+        "nodeType": "TEACHING_METHOD",
+        "description": "CDC मा उल्लेखित सिकाइ सहजीकरण विधि: Role Play and Dramatization। विषयवस्तुको प्रकृति, स्थानीय परिवेश, विद्यार्थीको तह/उमेर/रुचि, फरक सिकाइ क्षमता, कक्षा आकार, पूर्वाधार र सामग्री उपलब्धताअनुसार उपयुक्त रूपमा प्रयोग गर्ने।",
+        "order": 7,
+        "sourcePage": "19-20",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "parentCode": "CDC-SEC2082-G10-HPE-FACILITATION",
+        "englishTitle": "Role Play and Dramatization"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-FACILITATION-METHOD-07",
+        "title": "सहकार्यात्मक सिकाइ",
+        "nodeType": "TEACHING_METHOD",
+        "description": "CDC मा उल्लेखित सिकाइ सहजीकरण विधि: Cooperative Learning। विषयवस्तुको प्रकृति, स्थानीय परिवेश, विद्यार्थीको तह/उमेर/रुचि, फरक सिकाइ क्षमता, कक्षा आकार, पूर्वाधार र सामग्री उपलब्धताअनुसार उपयुक्त रूपमा प्रयोग गर्ने।",
+        "order": 8,
+        "sourcePage": "19-20",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "parentCode": "CDC-SEC2082-G10-HPE-FACILITATION",
+        "englishTitle": "Cooperative Learning"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-FACILITATION-METHOD-08",
+        "title": "अन्तरक्रियात्मक छलफल",
+        "nodeType": "TEACHING_METHOD",
+        "description": "CDC मा उल्लेखित सिकाइ सहजीकरण विधि: Interactive Discussion। विषयवस्तुको प्रकृति, स्थानीय परिवेश, विद्यार्थीको तह/उमेर/रुचि, फरक सिकाइ क्षमता, कक्षा आकार, पूर्वाधार र सामग्री उपलब्धताअनुसार उपयुक्त रूपमा प्रयोग गर्ने।",
+        "order": 9,
+        "sourcePage": "19-20",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "parentCode": "CDC-SEC2082-G10-HPE-FACILITATION",
+        "englishTitle": "Interactive Discussion"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-FACILITATION-METHOD-09",
+        "title": "ड्रिल तथा अभ्यास",
+        "nodeType": "TEACHING_METHOD",
+        "description": "CDC मा उल्लेखित सिकाइ सहजीकरण विधि: Drill and Practice। विषयवस्तुको प्रकृति, स्थानीय परिवेश, विद्यार्थीको तह/उमेर/रुचि, फरक सिकाइ क्षमता, कक्षा आकार, पूर्वाधार र सामग्री उपलब्धताअनुसार उपयुक्त रूपमा प्रयोग गर्ने।",
+        "order": 10,
+        "sourcePage": "19-20",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "parentCode": "CDC-SEC2082-G10-HPE-FACILITATION",
+        "englishTitle": "Drill and Practice"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-FACILITATION-METHOD-10",
+        "title": "मामिला अध्ययन",
+        "nodeType": "TEACHING_METHOD",
+        "description": "CDC मा उल्लेखित सिकाइ सहजीकरण विधि: Case Study। विषयवस्तुको प्रकृति, स्थानीय परिवेश, विद्यार्थीको तह/उमेर/रुचि, फरक सिकाइ क्षमता, कक्षा आकार, पूर्वाधार र सामग्री उपलब्धताअनुसार उपयुक्त रूपमा प्रयोग गर्ने।",
+        "order": 11,
+        "sourcePage": "19-20",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "parentCode": "CDC-SEC2082-G10-HPE-FACILITATION",
+        "englishTitle": "Case Study"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-FACILITATION-METHOD-11",
+        "title": "अवलोकन",
+        "nodeType": "TEACHING_METHOD",
+        "description": "CDC मा उल्लेखित सिकाइ सहजीकरण विधि: Observation। विषयवस्तुको प्रकृति, स्थानीय परिवेश, विद्यार्थीको तह/उमेर/रुचि, फरक सिकाइ क्षमता, कक्षा आकार, पूर्वाधार र सामग्री उपलब्धताअनुसार उपयुक्त रूपमा प्रयोग गर्ने।",
+        "order": 12,
+        "sourcePage": "19-20",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "parentCode": "CDC-SEC2082-G10-HPE-FACILITATION",
+        "englishTitle": "Observation"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-FACILITATION-METHOD-12",
+        "title": "फ्लिप्ड सिकाइ",
+        "nodeType": "TEACHING_METHOD",
+        "description": "CDC मा उल्लेखित सिकाइ सहजीकरण विधि: Flipped Learning। विषयवस्तुको प्रकृति, स्थानीय परिवेश, विद्यार्थीको तह/उमेर/रुचि, फरक सिकाइ क्षमता, कक्षा आकार, पूर्वाधार र सामग्री उपलब्धताअनुसार उपयुक्त रूपमा प्रयोग गर्ने।",
+        "order": 13,
+        "sourcePage": "19-20",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "parentCode": "CDC-SEC2082-G10-HPE-FACILITATION",
+        "englishTitle": "Flipped Learning"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-FACILITATION-GUIDANCE-01",
+        "title": "विद्यार्थी सक्रिय सहभागिता",
+        "nodeType": "TEACHING_GUIDANCE",
+        "description": "विद्यार्थीलाई कार्य गरेर, प्रयोग गरेर र खोज गरेर सिक्ने अवसर दिने; कण्ठस्थमा मात्र निर्भर नरहने।",
+        "order": 14,
+        "sourcePage": "19-20",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "parentCode": "CDC-SEC2082-G10-HPE-FACILITATION"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-FACILITATION-GUIDANCE-02",
+        "title": "प्रदर्शनपछि अभ्यास",
+        "nodeType": "TEACHING_GUIDANCE",
+        "description": "शिक्षकले सम्बन्धित सीप वा व्यवहार प्रदर्शन गरेपछि विद्यार्थीलाई पर्याप्त अभ्यास समय र अवसर दिने।",
+        "order": 15,
+        "sourcePage": "19-20",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "parentCode": "CDC-SEC2082-G10-HPE-FACILITATION"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-FACILITATION-GUIDANCE-03",
+        "title": "सहकार्य र परियोजना",
+        "nodeType": "TEACHING_GUIDANCE",
+        "description": "साना परियोजना, छलफल, प्रतिवेदन प्रस्तुति र खोज अनुसन्धानमा विद्यार्थीलाई संलग्न गराउने।",
+        "order": 16,
+        "sourcePage": "19-20",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "parentCode": "CDC-SEC2082-G10-HPE-FACILITATION"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-FACILITATION-GUIDANCE-04",
+        "title": "समावेशी सहजीकरण र उपचारात्मक सहयोग",
+        "nodeType": "TEACHING_GUIDANCE",
+        "description": "विद्यार्थीका कमजोरी पहिचान गरी तत्काल सहयोग गर्ने; आवश्यकताअनुसार उपचारात्मक शिक्षण तथा बहुबौद्धिकताअनुकूल अवसर, मूल्याङ्कन साधन र स्रोत प्रयोग गर्ने।",
+        "order": 17,
+        "sourcePage": "19-20",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "parentCode": "CDC-SEC2082-G10-HPE-FACILITATION"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-ASSESSMENT",
+        "title": "विद्यार्थी मूल्याङ्कन",
+        "nodeType": "ASSESSMENT_FRAMEWORK",
+        "description": "मूल्याङ्कन सक्षमता, सिकाइ उपलब्धि र विषयवस्तुमा आधारित हुन्छ; सैद्धान्तिक र प्रयोगात्मक दुवै पक्ष समेटिन्छन्। कुल मूल्याङ्कनमा ५० प्रतिशत आन्तरिक र ५० प्रतिशत बाह्य मूल्याङ्कन हुन्छ। सैद्धान्तिक भाग लिखित परीक्षा तथा प्रयोगात्मक भाग परियोजना कार्य, ड्रिल र अभ्यासबाट मूल्याङ्कन गरिन्छ।",
+        "order": 18,
+        "sourcePage": "20-21",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "internalWeight": 50,
+        "externalWeight": 50,
+        "weightUnit": "percent"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-ASSESSMENT-INTERNAL",
+        "title": "आन्तरिक मूल्याङ्कन",
+        "nodeType": "ASSESSMENT_COMPONENT",
+        "description": "कक्षा शिक्षणकै क्रममा परियोजना, गृहकार्य, कक्षाकार्य, प्रस्तुतीकरण, ड्रिल तथा अभ्यास र उपलब्धि परीक्षाबाट सिकाइ सुधारका लागि निरन्तर अभिलेख राख्ने; सिकाइ कठिनाइ देखिए पुनःसिकाइ/सुधारात्मक सिकाइ गर्ने।",
+        "order": 19,
+        "sourcePage": "20",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "parentCode": "CDC-SEC2082-G10-HPE-ASSESSMENT",
+        "weight": 50,
+        "weightUnit": "percent"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-ASSESSMENT-INTERNAL-ITEM-1",
+        "title": "कक्षा उपस्थिति, कक्षाकार्य र गृहकार्य",
+        "nodeType": "ASSESSMENT_CRITERION",
+        "description": "आन्तरिक मूल्याङ्कनको CDC निर्धारित अङ्कभार।",
+        "order": 20,
+        "sourcePage": "20",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "parentCode": "CDC-SEC2082-G10-HPE-ASSESSMENT-INTERNAL",
+        "marks": 10,
+        "assessmentWeight": 10,
+        "weightUnit": "marks"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-ASSESSMENT-INTERNAL-ITEM-2",
+        "title": "स्वास्थ्य शिक्षाबाट परियोजना तथा प्रयोगात्मक कार्य",
+        "nodeType": "ASSESSMENT_CRITERION",
+        "description": "आन्तरिक मूल्याङ्कनको CDC निर्धारित अङ्कभार।",
+        "order": 21,
+        "sourcePage": "20",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "parentCode": "CDC-SEC2082-G10-HPE-ASSESSMENT-INTERNAL",
+        "marks": 15,
+        "assessmentWeight": 15,
+        "weightUnit": "marks"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-ASSESSMENT-INTERNAL-ITEM-3",
+        "title": "शारीरिक शिक्षाबाट खेल अभ्यास र प्रयोगात्मक कार्य",
+        "nodeType": "ASSESSMENT_CRITERION",
+        "description": "आन्तरिक मूल्याङ्कनको CDC निर्धारित अङ्कभार।",
+        "order": 22,
+        "sourcePage": "20",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "parentCode": "CDC-SEC2082-G10-HPE-ASSESSMENT-INTERNAL",
+        "marks": 25,
+        "assessmentWeight": 25,
+        "weightUnit": "marks"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-ASSESSMENT-PRACTICAL-RUBRIC",
+        "title": "प्रयोगात्मक तथा परियोजना कार्यको मूल्याङ्कनका आधार",
+        "nodeType": "ASSESSMENT_RUBRIC",
+        "description": "स्वास्थ्य शिक्षा र शारीरिक शिक्षाका परियोजना तथा प्रयोगात्मक कार्य सञ्चालन, सम्पादन र अभिलेखीकरणका लागि छुट्टाछुट्टै अङ्कभार।",
+        "order": 23,
+        "sourcePage": "21",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "parentCode": "CDC-SEC2082-G10-HPE-ASSESSMENT",
+        "totalMarks": 40
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-ASSESSMENT-PRACTICAL-RUBRIC-ITEM-1",
+        "title": "स्वास्थ्य शिक्षा: कार्य सञ्चालन तथा सम्पादन",
+        "nodeType": "ASSESSMENT_CRITERION",
+        "description": "प्रयोगात्मक तथा परियोजना कार्य मूल्याङ्कनको CDC निर्धारित अङ्कभार।",
+        "order": 24,
+        "sourcePage": "21",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "parentCode": "CDC-SEC2082-G10-HPE-ASSESSMENT-PRACTICAL-RUBRIC",
+        "marks": 12,
+        "assessmentWeight": 12,
+        "weightUnit": "marks"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-ASSESSMENT-PRACTICAL-RUBRIC-ITEM-2",
+        "title": "स्वास्थ्य शिक्षा: कार्यसम्पादन अभिलेखीकरण",
+        "nodeType": "ASSESSMENT_CRITERION",
+        "description": "प्रयोगात्मक तथा परियोजना कार्य मूल्याङ्कनको CDC निर्धारित अङ्कभार।",
+        "order": 25,
+        "sourcePage": "21",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "parentCode": "CDC-SEC2082-G10-HPE-ASSESSMENT-PRACTICAL-RUBRIC",
+        "marks": 3,
+        "assessmentWeight": 3,
+        "weightUnit": "marks"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-ASSESSMENT-PRACTICAL-RUBRIC-ITEM-3",
+        "title": "शारीरिक शिक्षा: प्रयोगात्मक कार्य सञ्चालन तथा सम्पादन",
+        "nodeType": "ASSESSMENT_CRITERION",
+        "description": "प्रयोगात्मक तथा परियोजना कार्य मूल्याङ्कनको CDC निर्धारित अङ्कभार।",
+        "order": 26,
+        "sourcePage": "21",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "parentCode": "CDC-SEC2082-G10-HPE-ASSESSMENT-PRACTICAL-RUBRIC",
+        "marks": 22,
+        "assessmentWeight": 22,
+        "weightUnit": "marks"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-ASSESSMENT-PRACTICAL-RUBRIC-ITEM-4",
+        "title": "शारीरिक शिक्षा: प्रयोगात्मक कार्य अभिलेखीकरण",
+        "nodeType": "ASSESSMENT_CRITERION",
+        "description": "प्रयोगात्मक तथा परियोजना कार्य मूल्याङ्कनको CDC निर्धारित अङ्कभार।",
+        "order": 27,
+        "sourcePage": "21",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "parentCode": "CDC-SEC2082-G10-HPE-ASSESSMENT-PRACTICAL-RUBRIC",
+        "marks": 3,
+        "assessmentWeight": 3,
+        "weightUnit": "marks"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-ASSESSMENT-EXTERNAL",
+        "title": "बाह्य मूल्याङ्कन",
+        "nodeType": "ASSESSMENT_COMPONENT",
+        "description": "अन्तिम परीक्षाको भार ५० प्रतिशत हुन्छ। यसमध्ये ८० प्रतिशत स्वास्थ्य शिक्षा र २० प्रतिशत शारीरिक शिक्षाबाट समावेश गर्नुपर्नेछ। प्रश्नहरू शैक्षिक सत्रको सुरुदेखि पढाइएका सबै पाठबाट समेटिने र ज्ञान/बोध, प्रयोग तथा उच्च दक्षतामा आधारित हुनेछन्। CDC को विशिष्टीकरण तालिका आधार मानी प्रश्नपत्र तयार गर्ने र आवश्यकताअनुसार reasonable accommodation गर्ने।",
+        "order": 28,
+        "sourcePage": "21",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "parentCode": "CDC-SEC2082-G10-HPE-ASSESSMENT",
+        "weight": 50,
+        "weightUnit": "percent",
+        "healthEducationShare": 80,
+        "physicalEducationShare": 20
       }
     ],
     "cdc_learning_outcomes": [
