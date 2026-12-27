@@ -123,6 +123,15 @@ const sources: SourceSeed[] = [
     verificationStatus: 'document_verified',
     verificationNote: 'Official CDC curriculum PDF checked. Grade 9 Agronomy practical activities and the internal/external evaluation scheme were extracted.',
   },
+  {
+    sourceCode: 'CDC-STUDENT-ASSESSMENT-GUIDE-G4-5-2083',
+    title: 'Student Assessment Guidelines 2083: Basic Level Grades 4-5',
+    titleNe: 'आधारभूत तह कक्षा ४-५ मा विद्यार्थी मूल्याङ्कन मार्गदर्शन २०८३',
+    documentType: 'student_assessment_guideline', curriculumVersion: '2083', publishedYearBs: 2083,
+    officialUrl: 'https://moecdc.gov.np/',
+    verificationStatus: 'document_verified',
+    verificationNote: 'Official Government of Nepal / Curriculum Development Centre PDF supplied and inspected (149 pages). This guide is specifically for Grades 4-5; assessment methods are extracted from printed pages 4-8 and the achievement scale from printed page 15. Subject learning-outcome forms appear in the annexes.',
+  },
 ];
 
 type ActivitySeed = {
@@ -321,6 +330,170 @@ const rubrics = [
   },
 ];
 
+const assessmentMethods = [
+  {
+    methodCode: 'CDC-G45-CLASS-PARTICIPATION-2083',
+    sourceCode: 'CDC-STUDENT-ASSESSMENT-GUIDE-G4-5-2083',
+    title: 'Class participation and attendance observation',
+    titleNe: 'कक्षा सहभागिता तथा उपस्थिति अवलोकन',
+    assessmentPurpose: 'formative', methodType: 'class_participation', grades: [4,5],
+    description: 'Observe regular attendance, participation and engagement in classroom learning activities. Use evidence to identify support needs, not as a substitute for assessing learning outcomes.',
+    implementationSteps: ['Observe participation during normal classroom activities.', 'Use outcome-aligned indicators or a checklist.', 'Record evidence and provide timely feedback.'],
+    evidenceTypes: ['Attendance record', 'Class participation checklist', 'Teacher observation notes'],
+    sourceLocation: { page: 6, section: 'Assessment methods and tools; class participation' },
+  },
+  {
+    methodCode: 'CDC-G45-WRITTEN-ORAL-2083',
+    sourceCode: 'CDC-STUDENT-ASSESSMENT-GUIDE-G4-5-2083',
+    title: 'Short written and oral work',
+    titleNe: 'छोटो लिखित तथा मौखिक कार्य',
+    assessmentPurpose: 'formative', methodType: 'written_oral', grades: [4,5],
+    description: 'Use discussion, oral questions, short written responses and brief informal achievement checks aligned to specific learning outcomes. Avoid long, high-pressure formal tests.',
+    implementationSteps: ['Select a learning outcome to check.', 'Ask a short oral or written question or set a brief task.', 'Review the response and give corrective feedback.'],
+    evidenceTypes: ['Short written response', 'Oral response record', 'Brief achievement-check result'],
+    sourceLocation: { page: 6, section: 'Assessment methods and tools; written and oral work' },
+  },
+  {
+    methodCode: 'CDC-G45-PROJECT-WORK-2083',
+    sourceCode: 'CDC-STUDENT-ASSESSMENT-GUIDE-G4-5-2083',
+    title: 'Project work linked to local and community contexts',
+    titleNe: 'स्थानीय तथा सामुदायिक परिवेशसँग सम्बन्धित परियोजना कार्य',
+    assessmentPurpose: 'formative', methodType: 'project', grades: [4,5],
+    description: 'Assign projects matched to learner ability, grade level and curriculum outcomes. Projects may connect subject or interdisciplinary learning with home and community contexts and may involve inquiry, research, further study, data collection and analysis.',
+    implementationSteps: ['Map the project to one or more curriculum learning outcomes.', 'Choose a relevant home or community context and a feasible scope.', 'Plan inquiry, research or data collection and analysis as appropriate.', 'Have learners present project progress or outputs in class.', 'Assess the project and record the outcome level and feedback.'],
+    evidenceTypes: ['Project plan', 'Collected information or data', 'Analysis', 'Project artefact or report', 'Class presentation'],
+    recordTemplate: { fields: ['subjectAreaOrUnit', 'learningOutcomesCovered', 'projectTitleOrDescription', 'achievementLevel1To4', 'teacherFeedback'] },
+    sourceLocation: { page: 7, section: 'Project work and project record format' },
+  },
+  {
+    methodCode: 'CDC-G45-PRACTICAL-WORK-2083',
+    sourceCode: 'CDC-STUDENT-ASSESSMENT-GUIDE-G4-5-2083',
+    title: 'Practical work applying theoretical learning',
+    titleNe: 'सैद्धान्तिक सिकाइको प्रयोगात्मक कार्य',
+    assessmentPurpose: 'formative', methodType: 'practical', grades: [4,5],
+    description: 'Use practical tasks to translate theoretical knowledge into real-life application and develop skills and confidence. Tasks may be conducted inside or outside the classroom, aligned with curriculum learning outcomes and available local resources.',
+    implementationSteps: ['Select a practical task aligned to a learning outcome.', 'Use locally available resources where possible.', 'Explain safe working practices and foreseeable hazards.', 'Observe task performance and provide feedback.', 'Record the practical task and achievement level.'],
+    evidenceTypes: ['Practical performance', 'Completed product or task', 'Teacher observation', 'Practical record'],
+    recordTemplate: { fields: ['subjectAreaOrUnit', 'learningOutcomesCovered', 'practicalTaskTitleOrDescription', 'achievementLevel1To4', 'teacherFeedback', 'safetyNotes'] },
+    sourceLocation: { page: 7, section: 'Practical work and practical record format' },
+  },
+  {
+    methodCode: 'CDC-G45-BEHAVIOUR-OBSERVATION-2083',
+    sourceCode: 'CDC-STUDENT-ASSESSMENT-GUIDE-G4-5-2083',
+    title: 'Observation of behaviour and application of learning',
+    titleNe: 'व्यवहार तथा सिकाइको प्रयोग अवलोकन',
+    assessmentPurpose: 'formative', methodType: 'behavior_observation', grades: [4,5],
+    description: 'Observe whether learners apply what they have learned in behaviour and whether they can perform relevant tasks. Use observations to provide feedback.',
+    implementationSteps: ['Identify observable behaviours linked to learning.', 'Observe learners in relevant classroom or real-life situations.', 'Record specific examples rather than unsupported impressions.', 'Provide constructive feedback and follow-up support.'],
+    evidenceTypes: ['Dated observation notes', 'Outcome-linked behaviour checklist', 'Performance notes'],
+    sourceLocation: { page: 8, section: 'Behaviour observation' },
+  },
+  {
+    methodCode: 'CDC-G45-STUDENT-WORK-SHOWCASE-2083',
+    sourceCode: 'CDC-STUDENT-ASSESSMENT-GUIDE-G4-5-2083',
+    title: 'Demonstration and exhibition of student work',
+    titleNe: 'विद्यार्थी कार्यको प्रदर्शन',
+    assessmentPurpose: 'formative', methodType: 'performance_demonstration', grades: [4,5],
+    description: 'Assess completed learner work through demonstration or exhibition, including creative outputs such as poems, essays, stories and drawings.',
+    implementationSteps: ['Select work that demonstrates a stated learning outcome.', 'Ask the learner to demonstrate, explain or exhibit the work.', 'Assess the work and explanation against outcome-aligned criteria.', 'Record evidence and feedback.'],
+    evidenceTypes: ['Creative work', 'Demonstration', 'Exhibition record', 'Teacher feedback'],
+    sourceLocation: { page: 8, section: 'Student work demonstration' },
+  },
+  {
+    methodCode: 'CDC-G45-ANECDOTAL-RECORD-2083',
+    sourceCode: 'CDC-STUDENT-ASSESSMENT-GUIDE-G4-5-2083',
+    title: 'Anecdotal record of significant learning events',
+    titleNe: 'घटनावृत्त अभिलेख',
+    assessmentPurpose: 'formative', methodType: 'anecdotal_record', grades: [4,5],
+    description: 'Collect and interpret descriptions of significant learner behaviours and actions observed during learning. Use these records as evidence for assessment and support planning.',
+    implementationSteps: ['Record a specific significant behaviour or learning event.', 'Include date and context.', 'Describe what was observed without unsupported judgement.', 'Interpret its relevance to learning and plan feedback or support.'],
+    evidenceTypes: ['Dated anecdotal record', 'Teacher interpretation', 'Follow-up action'],
+    recordTemplate: { fields: ['date', 'context', 'observedAction', 'learningOutcomeLink', 'interpretation', 'feedbackOrFollowUp'] },
+    sourceLocation: { page: 8, section: 'Anecdotal record' },
+  },
+  {
+    methodCode: 'CDC-G45-SELF-ASSESSMENT-2083',
+    sourceCode: 'CDC-STUDENT-ASSESSMENT-GUIDE-G4-5-2083',
+    title: 'Student self-assessment and reflection',
+    titleNe: 'स्वमूल्याङ्कन तथा प्रतिबिम्बन',
+    assessmentPurpose: 'formative', methodType: 'self_assessment', grades: [4,5],
+    description: 'Enable learners to reflect on what they have learned, the quality of their work, their experiences and the improvements they need.',
+    implementationSteps: ['Provide age-appropriate reflection prompts.', 'Ask learners to review their own learning evidence.', 'Record their reflection and improvement goals.', 'Use the reflection to plan learning support.'],
+    evidenceTypes: ['Learner reflection', 'Self-assessment checklist', 'Improvement goal'],
+    sourceLocation: { page: 8, section: 'Self and peer assessment' },
+  },
+  {
+    methodCode: 'CDC-G45-PEER-ASSESSMENT-2083',
+    sourceCode: 'CDC-STUDENT-ASSESSMENT-GUIDE-G4-5-2083',
+    title: 'Peer assessment and collaborative feedback',
+    titleNe: 'सहपाठी मूल्याङ्कन तथा सहकार्यात्मक पृष्ठपोषण',
+    assessmentPurpose: 'formative', methodType: 'peer_assessment', grades: [4,5],
+    description: 'Provide opportunities for learners to review one another’s work or collaborative tasks and exchange constructive feedback.',
+    implementationSteps: ['Set respectful, age-appropriate feedback criteria.', 'Let learners review a peer or shared task.', 'Record feedback and learning reflections.', 'Support learners to use feedback for improvement.'],
+    evidenceTypes: ['Peer feedback sheet', 'Group task review', 'Reflection note'],
+    sourceLocation: { page: 8, section: 'Self and peer assessment' },
+  },
+  {
+    methodCode: 'CDC-G45-PARENT-FEEDBACK-2083',
+    sourceCode: 'CDC-STUDENT-ASSESSMENT-GUIDE-G4-5-2083',
+    title: 'Parent feedback and periodic learning discussion',
+    titleNe: 'अभिभावक प्रतिक्रिया तथा आवधिक सिकाइ छलफल',
+    assessmentPurpose: 'formative', methodType: 'parent_feedback', grades: [4,5],
+    description: 'Use parent or guardian feedback about learner performance, behaviour changes and learning progress. The guide recommends at least a quarterly discussion involving the parent, subject teacher and learner.',
+    implementationSteps: ['Collect relevant parent feedback.', 'Discuss learning progress with the learner and parent.', 'Agree on practical improvement or support actions.', 'Record the discussion and follow-up.'],
+    evidenceTypes: ['Parent feedback', 'Quarterly discussion record', 'Agreed support plan'],
+    recordTemplate: { fields: ['discussionDate', 'participants', 'learningProgress', 'parentFeedback', 'agreedActions', 'followUpDate'] },
+    sourceLocation: { page: 8, section: 'Parent feedback' },
+  },
+  {
+    methodCode: 'CDC-G45-PORTFOLIO-2083',
+    sourceCode: 'CDC-STUDENT-ASSESSMENT-GUIDE-G4-5-2083',
+    title: 'Individual student learning portfolio',
+    titleNe: 'विद्यार्थीको व्यक्तिगत सिकाइ कार्यसञ्चयिका',
+    assessmentPurpose: 'both', methodType: 'portfolio', grades: [4,5],
+    description: 'Maintain a chronological, representative collection of learner work and evidence. The guide suggests selecting around one to three representative items from each subject area or unit rather than including every piece of work, and continuing the Grade 4 portfolio into Grade 5.',
+    implementationSteps: ['Collect representative classwork, projects, creative work and assessment evidence.', 'Organize entries chronologically and by subject area or unit.', 'Include a contents list and dates.', 'Use the portfolio to monitor progress, plan support and communicate with families.', 'Transfer the portfolio when the learner changes teacher and continue it across Grades 4 and 5.'],
+    evidenceTypes: ['Dated student work samples', 'Project and practical evidence', 'Assessment records', 'Reflection notes', 'Portfolio contents list'],
+    recordTemplate: { fields: ['date', 'subjectAreaOrUnit', 'evidenceType', 'learningOutcome', 'achievementLevel', 'studentReflection', 'teacherFeedback'] },
+    sourceLocation: { page: 3, section: 'Student portfolio purpose and use' },
+  },
+];
+
+const assessmentScales = [
+  {
+    scaleCode: 'CDC-G45-LEARNING-OUTCOME-LEVEL-2083',
+    sourceCode: 'CDC-STUDENT-ASSESSMENT-GUIDE-G4-5-2083',
+    title: 'Learning outcome achievement level scale (1-4)',
+    grades: [4,5], scaleType: 'learning_outcome_level',
+    levels: [
+      { level: 4, title: 'Highest achievement', description: 'Highest level on the four-point learning-outcome achievement scale.' },
+      { level: 3, title: 'Advanced achievement', description: 'Third level on the four-point learning-outcome achievement scale.' },
+      { level: 2, title: 'Developing achievement', description: 'Second level; provide additional formative support and reassess.' },
+      { level: 1, title: 'Beginning achievement', description: 'Lowest level; identify learning difficulty, provide corrective or remedial support and reassess.' },
+    ],
+    calculationRule: 'Record each assessed learning outcome on a 1-4 scale. Achievement percentage = sum of achievement-level scores / (4 × number of assessed learning outcomes) × 100. Provide additional support and reassessment for outcomes at levels 1 or 2; do not leave learners behind at lower levels.',
+    sourceLocation: { page: 14, section: 'Recording and interpreting learning outcome achievement' },
+  },
+  {
+    scaleCode: 'CDC-G45-PERCENT-LETTER-GRADE-2083',
+    sourceCode: 'CDC-STUDENT-ASSESSMENT-GUIDE-G4-5-2083',
+    title: 'Achievement percentage to letter-grade scale',
+    grades: [4,5], scaleType: 'percentage_grade',
+    levels: [
+      { minPercent: 90, maxPercent: 100, grade: 'A+', gpa: 4.0, title: 'Outstanding' },
+      { minPercent: 80, maxPercent: 90, grade: 'A', gpa: 3.6, title: 'Excellent' },
+      { minPercent: 70, maxPercent: 80, grade: 'B+', gpa: 3.2, title: 'Very Good' },
+      { minPercent: 60, maxPercent: 70, grade: 'B', gpa: 2.8, title: 'Good' },
+      { minPercent: 50, maxPercent: 60, grade: 'C+', gpa: 2.4, title: 'Satisfactory' },
+      { minPercent: 40, maxPercent: 50, grade: 'C', gpa: 2.0, title: 'Acceptable' },
+      { minPercent: 35, maxPercent: 40, grade: 'D', gpa: 1.6, title: 'Basic' },
+      { minPercent: 0, maxPercent: 35, grade: 'NG', title: 'Not graded' },
+    ],
+    calculationRule: 'Use lower-inclusive and upper-exclusive percentage intervals except the top band, which includes 100. The guide prints the achievement bands and corresponding grade/GPA values.',
+    sourceLocation: { page: 15, section: 'Achievement percentage to letter grade conversion' },
+  },
+];
+
 async function main() {
   const mode = process.argv.includes('--apply') ? 'apply' : process.argv.includes('--dry-run') ? 'dry-run' : undefined;
   if (!mode || process.argv.filter((arg) => arg === '--apply' || arg === '--dry-run').length !== 1) {
@@ -335,6 +508,8 @@ async function main() {
   const activityCollection = db.collection('cdc_learning_activities');
   const schemeCollection = db.collection('cdc_assessment_schemes');
   const rubricCollection = db.collection('cdc_assessment_rubrics');
+  const methodCollection = db.collection('cdc_assessment_methods');
+  const scaleCollection = db.collection('cdc_assessment_scales');
 
   const sourceIds = new Map<string, Types.ObjectId>();
   for (const source of sources) {
@@ -350,10 +525,17 @@ async function main() {
   const rubricDocs = rubrics.map((item) => ({
     ...item, sourceId: sourceIds.get(item.sourceCode), isActive: true,
   }));
+  const methodDocs = assessmentMethods.map((item) => ({
+    ...item, sourceId: sourceIds.get(item.sourceCode), isActive: true,
+  }));
+  const scaleDocs = assessmentScales.map((item) => ({
+    ...item, sourceId: sourceIds.get(item.sourceCode), isActive: true,
+  }));
 
   const preview = {
     mode, sources: sources.length, activities: activityDocs.length,
     assessmentSchemes: schemeDocs.length, rubrics: rubricDocs.length,
+    assessmentMethods: methodDocs.length, assessmentScales: scaleDocs.length,
     byGrade: [4,5,9,11].map((grade) => ({ grade, activities: activityDocs.filter((item) => item.grades.includes(grade)).length })),
     note: 'Listing-only sources are registered but no activity or assessment details are inferred from them.',
   };
@@ -371,6 +553,12 @@ async function main() {
   }
   for (const item of rubricDocs) {
     await rubricCollection.updateOne({ rubricCode: item.rubricCode }, { $setOnInsert: { ...item, createdAt: new Date(), updatedAt: new Date() } }, { upsert: true });
+  }
+  for (const item of methodDocs) {
+    await methodCollection.updateOne({ methodCode: item.methodCode }, { $setOnInsert: { ...item, createdAt: new Date(), updatedAt: new Date() } }, { upsert: true });
+  }
+  for (const item of scaleDocs) {
+    await scaleCollection.updateOne({ scaleCode: item.scaleCode }, { $setOnInsert: { ...item, createdAt: new Date(), updatedAt: new Date() } }, { upsert: true });
   }
   console.log('CDC learning activity master seed completed. Existing records were preserved.');
 }
