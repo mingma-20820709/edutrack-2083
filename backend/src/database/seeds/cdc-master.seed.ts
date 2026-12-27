@@ -74,7 +74,7 @@ const REFERENCE_FIELDS: Partial<Record<CdcCollectionName, Record<string, CdcColl
   cdc_subject_workloads: { curriculumVersionCode: 'cdc_curriculum_versions', gradeCode: 'cdc_grades', subjectCode: 'cdc_subjects' },
   cdc_textbooks: { curriculumVersionCode: 'cdc_curriculum_versions', gradeCode: 'cdc_grades', subjectCode: 'cdc_subjects' },
   cdc_textbook_editions: { textbookCode: 'cdc_textbooks' },
-  cdc_content_nodes: { curriculumVersionCode: 'cdc_curriculum_versions', gradeCode: 'cdc_grades', subjectCode: 'cdc_subjects', textbookCode: 'cdc_textbooks' },
+  cdc_content_nodes: { curriculumVersionCode: 'cdc_curriculum_versions', gradeCode: 'cdc_grades', subjectCode: 'cdc_subjects', textbookCode: 'cdc_textbooks', curriculumSubjectCode: 'cdc_curriculum_subjects' },
   cdc_learning_outcomes: { curriculumVersionCode: 'cdc_curriculum_versions' },
 };
 
@@ -157,6 +157,9 @@ function validateDataset(dataset: Dataset) {
         if (typeof value !== 'string' || !value.trim()) {
           errors.push(`${name}/${row.code}: ${field} is required.`);
         }
+      }
+      if (name === 'cdc_content_nodes' && !row.textbookCode && !row.curriculumSubjectCode) {
+        errors.push(`cdc_content_nodes/${row.code}: either textbookCode or curriculumSubjectCode is required.`);
       }
       for (const [field, targetCollection] of Object.entries(REFERENCE_FIELDS[name] ?? {})) {
         const value = row[field];
