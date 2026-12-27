@@ -30,6 +30,16 @@ export class LearningActivitiesController {
     return this.service.listAssessmentSchemes(grade ? Number(grade) : undefined, subjectCode);
   }
 
+  @Get('assessment-methods')
+  assessmentMethods(@Query('grade') grade?: string, @Query('methodType') methodType?: string) {
+    return this.service.listAssessmentMethods(grade ? Number(grade) : undefined, methodType);
+  }
+
+  @Get('assessment-scales')
+  assessmentScales(@Query('grade') grade?: string, @Query('scaleType') scaleType?: string) {
+    return this.service.listAssessmentScales(grade ? Number(grade) : undefined, scaleType);
+  }
+
   @Get('rubrics')
   rubrics(@Query('grade') grade?: string, @Query('activityType') activityType?: string) {
     return this.service.listRubrics(grade ? Number(grade) : undefined, activityType);
