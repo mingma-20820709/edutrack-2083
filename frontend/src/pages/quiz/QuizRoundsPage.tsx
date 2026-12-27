@@ -32,7 +32,6 @@ export function QuizRoundsPage() {
   const [configuredLimit,setConfiguredLimit]=useState(1);
   const [loading,setLoading]=useState(true);
   const [saving,setSaving]=useState(false);
-  const [deleted,setDeleted]=useState<string[]>([]);
 
   const load=async()=>{
     setLoading(true);
@@ -43,7 +42,6 @@ export function QuizRoundsPage() {
       ]);
       setRounds(roundResponse.data.map((round)=>({...blankRound(0),...round})));
       setConfiguredLimit(Number(quizResponse.data.noOfRounds||1));
-      setDeleted([]);
     }catch(error){
       const message=(error as {response?:{data?:{message?:string}}}).response?.data?.message;
       notifications.show({title:'Could not load rounds',message:message||'Check quiz access and try again.',color:'red'});
@@ -61,7 +59,6 @@ export function QuizRoundsPage() {
       catch(error){const message=(error as {response?:{data?:{message?:string}}}).response?.data?.message;notifications.show({title:'Could not remove round',message:message||'This round may already be active.',color:'red'});return;}
     }
     setRounds(current=>current.filter((_,i)=>i!==index));
-    if(round._id)setDeleted(current=>[...current,round._id!]);
   };
 
   const save=async()=>{
@@ -69,12 +66,11 @@ export function QuizRoundsPage() {
     if(rounds.length!==configuredLimit){notifications.show({title:'Round count mismatch',message:`Settings allow ${configuredLimit} rounds; configure exactly ${configuredLimit} before saving.`,color:'yellow'});return;}
     setSaving(true);
     try{
-      await Promise.all(rounds.map(round=>{
+      for (const round of rounds) {
         const { _id,...payload }=round;
-        return _id
-          ? api.patch(`/quiz/quizzes/${quizId}/rounds/${_id}`,payload)
-          : api.post(`/quiz/quizzes/${quizId}/rounds`,payload);
-      }));
+        if (_id) await api.patch(`/quiz/quizzes/${quizId}/rounds/${_id}`,payload);
+        else await api.post(`/quiz/quizzes/${quizId}/rounds`,payload);
+      }
       notifications.show({title:'Rounds saved',message:`Saved ${rounds.length} round configuration(s).`,color:'green'});
       await load();
     }catch(error){
