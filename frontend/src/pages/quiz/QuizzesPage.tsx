@@ -8,6 +8,20 @@ import api from '../../lib/api';
 import { useAuth } from '../../lib/useAuth';
 import type { PaginatedResponse, Quiz, QuizProgrammeType } from '../../types';
 
+type TeacherSlot = {
+  classId: string; className: string; section: string; academicYearId: string;
+  sessionType: string; subjectId: string; subjectName: string; periodId: string;
+  periodNumber: number; dayOfWeek: string; startTime: string; endTime: string;
+};
+
+function slotDuration(slot: TeacherSlot) {
+  const toMinutes = (value: string) => {
+    const [hours, minutes] = value.split(':').map(Number);
+    return hours * 60 + minutes;
+  };
+  return Math.max(0, toMinutes(slot.endTime) - toMinutes(slot.startTime));
+}
+
 const programmeLabels: Record<QuizProgrammeType, string> = {
   subject_classroom: 'Subject-wise classroom quiz',
   class_house: 'Class / House quiz',
@@ -36,6 +50,39 @@ export function QuizzesPage() {
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
   const [programmeType, setProgrammeType] = useState<QuizProgrammeType>(user?.role === 'teacher' ? 'subject_classroom' : 'competition_event');
+  const [teacherSlots, setTeacherSlots] = useState<TeacherSlot[]>([]);
+  const [selectedDay, setSelectedDay] = useState<string | null>(null);
+  const [selectedPeriodId, setSelectedPeriodId] = useState<string | null>(null);
+  const selectedSlot = teacherSlots.find((slot) => slot.dayOfWeek === selectedDay && slot.periodId === selectedPeriodId) || null;
+
+  useEffect(() => {
+    if (user?.role !== 'teacher') return;
+    api.get<{ currentAcademicYearId?: string; schedules: Array<{
+      classId: { _id: string; className: string; section: string } | string;
+      academicYearId: { _id: string } | string; sessionType: string;
+      entries: Array<{ dayOfWeek: string; periodId: { _id: string; periodNumber: number; startTime: string; endTime: string } | string; subjectId: { _id: string; name: string } | string }>;
+    }> }>('/academic-management/my-timetable').then(({ data }) => {
+      const slots = data.schedules.filter((schedule) => {
+        const year = schedule.academicYearId;
+        return !data.currentAcademicYearId || (typeof year !== 'string' && year._id === data.currentAcademicYearId);
+      }).flatMap((schedule) => {
+        const cls = schedule.classId, year = schedule.academicYearId;
+        if (typeof cls === 'string' || typeof year === 'string') return [];
+        return schedule.entries.flatMap((entry) => {
+          const period = entry.periodId, subject = entry.subjectId;
+          if (typeof period === 'string' || typeof subject === 'string') return [];
+          return [{
+            classId: cls._id, className: cls.className, section: cls.section, academicYearId: year._id,
+            sessionType: schedule.sessionType, subjectId: subject._id, subjectName: subject.name,
+            periodId: period._id, periodNumber: period.periodNumber, dayOfWeek: entry.dayOfWeek,
+            startTime: period.startTime, endTime: period.endTime,
+          }];
+        });
+      });
+      setTeacherSlots(slots);
+      if (slots[0]) { setSelectedDay(slots[0].dayOfWeek); setSelectedPeriodId(slots[0].periodId); }
+    }).catch((error) => notifications.show({ title: 'Could not load timetable', message: errorMessage(error), color: 'red' }));
+  }, [user?.role]);
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -50,6 +97,10 @@ export function QuizzesPage() {
   useEffect(() => { void load(); }, [load]);
 
   const createQuiz = async () => {
+    if (programmeType === 'subject_classroom' && !selectedSlot) {
+      notifications.show({ title: 'Timetable period required', message: 'Choose a day and period from your published timetable.', color: 'yellow' });
+      return;
+    }
     if (!title.trim()) {
       notifications.show({ title: 'Quiz title required', message: 'Enter a name for this quiz.', color: 'yellow' });
       return;
@@ -61,6 +112,16 @@ export function QuizzesPage() {
         description: description.trim() || undefined,
         programmeType,
         eventId,
+        ...(selectedSlot ? {
+          timetableSlot: selectedSlot,
+          classId: selectedSlot.classId,
+          className: selectedSlot.className,
+          section: selectedSlot.section,
+          academicYearId: selectedSlot.academicYearId,
+          subjectId: selectedSlot.subjectId,
+          subject: selectedSlot.subjectName,
+          durationMinutes: slotDuration(selectedSlot),
+        } : {}),
       });
       notifications.show({ title: 'Quiz created', message: 'Your quiz workspace is ready. Configure the competition in its dedicated pages.', color: 'green' });
       setCreateOpened(false);
@@ -145,6 +206,18 @@ export function QuizzesPage() {
           <TextInput label="Quiz title" required maxLength={140} placeholder="e.g. Inter-house General Knowledge Quiz" value={title} onChange={(event) => setTitle(event.currentTarget.value)}/>
           <Textarea label="Description" maxLength={1000} autosize minRows={3} value={description} onChange={(event) => setDescription(event.currentTarget.value)}/>
           <Select label="Quiz category" required value={programmeType} onChange={(value) => value && setProgrammeType(value as QuizProgrammeType)} data={Object.entries(programmeLabels).filter(([value]) => user?.role === 'teacher' ? value === 'subject_classroom' : true).map(([value,label]) => ({ value, label }))}/>
+          {programmeType === 'subject_classroom' && <>
+            <Alert color="blue" title="Academic scope from timetable">The selected timetable assignment defines the class, section, subject and period duration for this quiz.</Alert>
+            <Select label="Day" required placeholder="Choose day" value={selectedDay} onChange={(value) => { setSelectedDay(value); const first = teacherSlots.find((slot) => slot.dayOfWeek === value); setSelectedPeriodId(first?.periodId || null); }} data={[...new Set(teacherSlots.map((slot) => slot.dayOfWeek))].map((day) => ({ value: day, label: day.charAt(0).toUpperCase() + day.slice(1) }))}/>
+            <Select label="Period" required placeholder="Choose period" value={selectedPeriodId} onChange={setSelectedPeriodId} data={teacherSlots.filter((slot) => slot.dayOfWeek === selectedDay).map((slot) => ({ value: slot.periodId, label: 'Period ' + slot.periodNumber + ' · ' + slot.startTime + '–' + slot.endTime }))}/>
+            {selectedSlot && <Card withBorder radius="md" p="sm"><Stack gap={4}>
+              <Text size="sm"><b>Class and section:</b> {selectedSlot.className} · {selectedSlot.section}</Text>
+              <Text size="sm"><b>Subject:</b> {selectedSlot.subjectName}</Text>
+              <Text size="sm"><b>Period time:</b> {selectedSlot.startTime}–{selectedSlot.endTime}</Text>
+              <Text size="sm"><b>Duration:</b> {slotDuration(selectedSlot)} minutes (from timetable)</Text>
+            </Stack></Card>}
+            {teacherSlots.length === 0 && <Alert color="yellow">No published timetable periods were found for the current academic year.</Alert>}
+          </>}
           <Group justify="flex-end"><Button variant="default" onClick={() => setCreateOpened(false)} disabled={saving}>Cancel</Button><Button loading={saving} onClick={() => void createQuiz()}>Create & open workspace</Button></Group>
         </Stack>
       </Modal>
