@@ -134,11 +134,11 @@ export function SelectionManagementPage() {
         questionIds: pool.slice(0, count).map((question) => question.questionId),
       });
       setSets(data.sets);
+      markQuizWorkspaceSaved(quizId);
       if (mode === 'online') {
         const pinResponse = await api.post<{ pin: string }>(`/quiz/quizzes/${quizId}/access-pin`);
         setPin(pinResponse.data.pin);
       }
-      markQuizWorkspaceSaved(quizId);
       notifications.show({ title: 'Four sets generated', message: 'The configured quiz topics are used automatically; question order is shuffled across sets.', color: 'green' });
       await load();
     } catch (error) {
