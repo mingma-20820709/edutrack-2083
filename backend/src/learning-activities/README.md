@@ -96,3 +96,24 @@ ECED, Grades 1-3, general Grades 4-8 activity catalogues, general Grades 9-10 su
 - Preserve historical schemes once assessments have been recorded against them.
 - Keep CDC official rubrics separate from school-created rubrics.
 - Group projects must support group evidence and individual student evidence/assessment independently.
+
+
+## Official Grades 1-3 Student Assessment Guide 2076 import
+
+The uploaded CDC document `STUDENTS-EVALUATION-GRADE-1-3.pdf` (149 pages) is registered as source `CDC-STUDENT-ASSESSMENT-GUIDE-G1-3-2076`. It is a distinct Grades 1-3 source and is not merged with the Grades 4-5 guide.
+
+Imported assessment methods (printed pages 6-7):
+- Continuous classroom-based formative assessment integrated with teaching and learning.
+- Theme-wise Regular Assessment (RA) after completing a theme.
+- Assessment After Remedial Class (AARC), recorded after remedial support using the same learning-outcome record.
+- Oral tasks, written tasks and observation; individual, pair or whole-group task arrangements are selected according to the task.
+
+The Grades 1-3 learning-outcome scale (printed page 9) is:
+- 1: Below basic — learner cannot perform the task and needs remedial class.
+- 2: Basic — learner can partly perform the task but still needs remedial class.
+- 3: Proficient — learner can satisfactorily perform the task.
+- 4: Advanced — learner can perfectly perform the task.
+
+The guide states that learners should reach at least level 3 in each learning outcome to move ahead. An outcome-area percentage is calculated as the sum of achievement-level scores multiplied by 100, divided by four times the number of assessed learning outcomes. Its percentage/letter bands (printed page 10) are 90-100 A*, 75-<90 A, 60-<75 B, 45-<60 C, 30-<45 D and 0-<30 E. These Grades 1-3 bands are stored separately and must not be replaced by the Grades 4-5 scale.
+
+The guide contains subject/theme learning-outcome forms in its annexes. The current import stores the general assessment procedure and achievement scales; detailed outcome indicators from each subject and grade still require structured extraction and mapping to the curriculum tree. This upload does not establish a general Grades 1-3 practical/project activity catalogue by itself.
