@@ -1,0 +1,139 @@
+import { useEffect, useState } from 'react';
+import { Alert, Badge, Button, Card, Group, NumberInput, Select, SimpleGrid, Skeleton, Stack, Text, TextInput, Textarea, Title } from '@mantine/core';
+import { notifications } from '@mantine/notifications';
+import { useParams } from 'react-router-dom';
+import api from '../../lib/api';
+
+type Settings = {
+  title: string;
+  description?: string;
+  participationMode: 'individual' | 'team' | 'house' | 'group';
+  questionSource: 'academic_bank' | 'shared_academic' | 'independent_gk';
+  purpose: 'subject' | 'gk_growth';
+  noOfRounds: number;
+  participantCount: number;
+  groupCount: number;
+  membersPerGroup: number;
+  extraQuestionsPerRound: number;
+  selectionDate?: string;
+  finalCompetitionDate?: string;
+};
+
+const defaults: Settings = {
+  title: '', description: '', participationMode: 'individual',
+  questionSource: 'academic_bank', purpose: 'subject', noOfRounds: 1,
+  participantCount: 0, groupCount: 0, membersPerGroup: 0,
+  extraQuestionsPerRound: 2, selectionDate: '', finalCompetitionDate: '',
+};
+
+function dateValue(value?: string) {
+  return value ? new Date(value).toISOString().slice(0, 10) : '';
+}
+
+export function QuizSettingsPage() {
+  const { quizId = '' } = useParams();
+  const [form, setForm] = useState<Settings>(defaults);
+  const [loading, setLoading] = useState(true);
+  const [saving, setSaving] = useState(false);
+  const [hasSelection, setHasSelection] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+    api.get<Record<string, unknown>>(`/quiz/quizzes/${quizId}`)
+      .then(({ data }) => {
+        if (!active) return;
+        setForm({
+          title: String(data.title || ''),
+          description: String(data.description || ''),
+          participationMode: (data.participationMode as Settings['participationMode']) || 'individual',
+          questionSource: (data.questionSource as Settings['questionSource']) || 'academic_bank',
+          purpose: (data.purpose as Settings['purpose']) || 'subject',
+          noOfRounds: Number(data.noOfRounds ?? 1),
+          participantCount: Number(data.participantCount ?? 0),
+          groupCount: Number(data.groupCount ?? 0),
+          membersPerGroup: Number(data.membersPerGroup ?? 0),
+          extraQuestionsPerRound: Number(data.extraQuestionsPerRound ?? 2),
+          selectionDate: dateValue(data.selectionDate as string | undefined),
+          finalCompetitionDate: dateValue(data.finalCompetitionDate as string | undefined),
+        });
+        setHasSelection(Boolean(data.selectionDate || data.finalCompetitionDate));
+      })
+      .catch(() => notifications.show({ title: 'Could not load settings', message: 'Check your access and try again.', color: 'red' }))
+      .finally(() => { if (active) setLoading(false); });
+    return () => { active = false; };
+  }, [quizId]);
+
+  const change = <K extends keyof Settings>(key: K, value: Settings[K]) => setForm((current) => ({ ...current, [key]: value }));
+
+  const save = async () => {
+    if (!form.title.trim()) {
+      notifications.show({ title: 'Quiz title required', message: 'Enter a title before saving.', color: 'yellow' });
+      return;
+    }
+    setSaving(true);
+    try {
+      const payload = {
+        ...form,
+        title: form.title.trim(),
+        description: form.description?.trim() || '',
+        selectionDate: hasSelection && form.selectionDate ? new Date(form.selectionDate).toISOString() : undefined,
+        finalCompetitionDate: hasSelection && form.finalCompetitionDate ? new Date(form.finalCompetitionDate).toISOString() : undefined,
+      };
+      await api.patch(`/quiz/quizzes/${quizId}`, payload);
+      notifications.show({ title: 'Settings saved', message: 'Your quiz configuration has been updated.', color: 'green' });
+    } catch (error) {
+      const response = (error as { response?: { data?: { message?: string | string[] } } }).response?.data?.message;
+      notifications.show({ title: 'Could not save settings', message: Array.isArray(response) ? response.join(', ') : response || 'Please review the fields and try again.', color: 'red' });
+    } finally { setSaving(false); }
+  };
+
+  if (loading) return <Stack><Skeleton height={38}/><Skeleton height={180}/><Skeleton height={180}/></Stack>;
+
+  return (
+    <Stack gap="lg">
+      <Group justify="space-between" align="flex-start">
+        <div><Title order={2}>Quiz settings</Title><Text c="dimmed" mt={4}>Configure the programme structure here. Round mechanics, passing and rotation belong in Round Setup.</Text></div>
+        <Badge color="blue" variant="light">Draft configuration</Badge>
+      </Group>
+      <Card withBorder radius="lg" p="lg">
+        <Stack gap="md">
+          <Title order={4}>Basic information</Title>
+          <TextInput label="Quiz title" required value={form.title} onChange={(event) => change('title', event.currentTarget.value)} maxLength={140}/>
+          <Textarea label="Description" value={form.description || ''} onChange={(event) => change('description', event.currentTarget.value)} minRows={3} maxLength={1000}/>
+          <SimpleGrid cols={{ base: 1, sm: 2 }}>
+            <Select label="Purpose" value={form.purpose} onChange={(value) => value && change('purpose', value as Settings['purpose'])} data={[{ value: 'subject', label: 'Subject / academic quiz' }, { value: 'gk_growth', label: 'GK growth quiz' }]}/>
+            <Select label="Question bank" value={form.questionSource} onChange={(value) => value && change('questionSource', value as Settings['questionSource'])} data={[{ value: 'academic_bank', label: 'School academic question bank' }, { value: 'shared_academic', label: 'Shared academic question bank' }, { value: 'independent_gk', label: 'Independent GK question bank' }]}/>
+          </SimpleGrid>
+        </Stack>
+      </Card>
+      <Card withBorder radius="lg" p="lg">
+        <Stack gap="md">
+          <Title order={4}>Competition structure</Title>
+          <SimpleGrid cols={{ base: 1, sm: 2 }}>
+            <Select label="Participation mode" value={form.participationMode} onChange={(value) => value && change('participationMode', value as Settings['participationMode'])} data={[{ value: 'individual', label: 'Individual students' }, { value: 'team', label: 'Teams' }, { value: 'house', label: 'Houses' }, { value: 'group', label: 'Groups' }]}/>
+            <NumberInput label="Number of rounds" min={1} max={30} value={form.noOfRounds} onChange={(value) => change('noOfRounds', Number(value) || 1)}/>
+            <NumberInput label="Expected participants" min={0} max={10000} value={form.participantCount} onChange={(value) => change('participantCount', Number(value) || 0)}/>
+            <NumberInput label="Reserve questions per round" min={0} max={20} value={form.extraQuestionsPerRound} onChange={(value) => change('extraQuestionsPerRound', Number(value) || 0)}/>
+            {['team', 'group', 'house'].includes(form.participationMode) && <>
+              <NumberInput label="Number of groups / teams" min={0} max={1000} value={form.groupCount} onChange={(value) => change('groupCount', Number(value) || 0)}/>
+              <NumberInput label="Members per group" min={0} max={100} value={form.membersPerGroup} onChange={(value) => change('membersPerGroup', Number(value) || 0)}/>
+            </>}
+          </SimpleGrid>
+          <Alert color="blue" title="Round-level rules are configured separately">Negative marking, pass marks, passing time, audience fallback and participant rotation are intentionally not configured on this page.</Alert>
+        </Stack>
+      </Card>
+      <Card withBorder radius="lg" p="lg">
+        <Stack gap="md">
+          <Title order={4}>Competition stages</Title>
+          <Select label="Competition flow" value={hasSelection ? 'selection' : 'direct'} onChange={(value) => setHasSelection(value === 'selection')} data={[{ value: 'direct', label: 'Direct final round' }, { value: 'selection', label: 'Selection round followed by final' }]}/>
+          {hasSelection && <SimpleGrid cols={{ base: 1, sm: 2 }}>
+            <TextInput type="date" label="Selection date" value={form.selectionDate || ''} onChange={(event) => change('selectionDate', event.currentTarget.value)}/>
+            <TextInput type="date" label="Final competition date" value={form.finalCompetitionDate || ''} onChange={(event) => change('finalCompetitionDate', event.currentTarget.value)}/>
+          </SimpleGrid>}
+          <Text size="xs" c="dimmed">Selection workflow and qualified roster are managed in Selection Management. Choose dates here to define the stages.</Text>
+        </Stack>
+      </Card>
+      <Group justify="flex-end"><Button loading={saving} onClick={() => void save()}>Save settings</Button></Group>
+    </Stack>
+  );
+}
