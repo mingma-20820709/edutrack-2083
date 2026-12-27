@@ -194,6 +194,9 @@ export class QuizQuestionItem {
   curriculumUnitTitle?: string;
 
   @Prop({ trim: true })
+  curriculumChapterTitle?: string;
+
+  @Prop({ trim: true })
   curriculumLessonTitle?: string;
 
   @Prop({ trim: true })
@@ -335,7 +338,8 @@ export class Quiz {
   @Prop({ type: [String], default: [] }) topics: string[];
   @Prop({ type: [String], default: [] }) curriculumUnits: string[];
   @Prop({ type: [String], default: [] }) curriculumLessons: string[];
-  @Prop({ type: [Object], default: [] }) curriculumDetails: Array<{ unitTitle: string; unitOrder?: number; lessonTitle: string; topics: string[] }>;
+  @Prop({ type: [String], default: [] }) curriculumChapters: string[];
+  @Prop({ type: [Object], default: [] }) curriculumDetails: Array<{ unitTitle: string; unitOrder?: number; chapterTitle?: string; lessonTitle: string; topics: string[] }>;
   @Prop({ type: String, enum: ['easy', 'medium', 'hard', 'mixed'], default: 'mixed' }) difficulty: string;
   @Prop({ min: 5, max: 3600, default: 30 }) regularQuestionSeconds: number;
   @Prop({ min: 5, max: 3600, default: 20 }) passQuestionSeconds: number;
