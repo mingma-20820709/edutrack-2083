@@ -233,3 +233,86 @@ export class AssessmentRubric {
 }
 export const AssessmentRubricSchema = SchemaFactory.createForClass(AssessmentRubric);
 skipSchoolTenant(AssessmentRubricSchema);
+
+
+@Schema({ timestamps: true, collection: 'cdc_assessment_methods' })
+export class AssessmentMethod {
+  @Prop({ required: true, unique: true, trim: true, uppercase: true })
+  methodCode: string;
+
+  @Prop({ type: Types.ObjectId, ref: CurriculumSource.name, required: true })
+  sourceId: Types.ObjectId;
+
+  @Prop({ required: true, trim: true })
+  sourceCode: string;
+
+  @Prop({ required: true, trim: true })
+  title: string;
+
+  @Prop({ trim: true })
+  titleNe?: string;
+
+  @Prop({ required: true, enum: ['formative', 'summative', 'both'] })
+  assessmentPurpose: string;
+
+  @Prop({ required: true, enum: Object.values(ActivityType) })
+  methodType: string;
+
+  @Prop({ type: [Number], required: true })
+  grades: number[];
+
+  @Prop({ trim: true })
+  description?: string;
+
+  @Prop({ type: [String], default: [] })
+  implementationSteps: string[];
+
+  @Prop({ type: [String], default: [] })
+  evidenceTypes: string[];
+
+  @Prop({ type: Object })
+  recordTemplate?: Record<string, unknown>;
+
+  @Prop({ type: Object, required: true })
+  sourceLocation: { page?: number; section?: string };
+
+  @Prop({ default: true })
+  isActive: boolean;
+}
+export const AssessmentMethodSchema = SchemaFactory.createForClass(AssessmentMethod);
+skipSchoolTenant(AssessmentMethodSchema);
+
+@Schema({ timestamps: true, collection: 'cdc_assessment_scales' })
+export class AssessmentScale {
+  @Prop({ required: true, unique: true, trim: true, uppercase: true })
+  scaleCode: string;
+
+  @Prop({ type: Types.ObjectId, ref: CurriculumSource.name, required: true })
+  sourceId: Types.ObjectId;
+
+  @Prop({ required: true, trim: true })
+  sourceCode: string;
+
+  @Prop({ required: true, trim: true })
+  title: string;
+
+  @Prop({ type: [Number], required: true })
+  grades: number[];
+
+  @Prop({ required: true, enum: ['learning_outcome_level', 'percentage_grade'] })
+  scaleType: string;
+
+  @Prop({ type: [Object], default: [] })
+  levels: Array<{ level?: number; minPercent?: number; maxPercent?: number; grade?: string; gpa?: number; title?: string; description?: string }>;
+
+  @Prop({ trim: true })
+  calculationRule?: string;
+
+  @Prop({ type: Object, required: true })
+  sourceLocation: { page?: number; section?: string };
+
+  @Prop({ default: true })
+  isActive: boolean;
+}
+export const AssessmentScaleSchema = SchemaFactory.createForClass(AssessmentScale);
+skipSchoolTenant(AssessmentScaleSchema);
