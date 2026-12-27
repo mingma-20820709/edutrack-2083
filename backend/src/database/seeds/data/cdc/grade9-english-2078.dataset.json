@@ -1066,7 +1066,7 @@
       },
       {
         "code": "SEC2078-G9-ENG-LISTENING-05",
-        "title": "Understand and pick out/identify the main ideas and supporting details from recorded or broadcasted audio materials on familiar subjects delivered in clear standard speech/dialect.",
+        "title": "Understand and pick out/identify the main ideas and supporting details from news bulletins and simple recorded materials about familiar subjects delivered at normal speed.",
         "skillArea": "LISTENING",
         "order": 5,
         "curriculumVersionCode": "SEC-2078-G9-10",
@@ -1351,7 +1351,7 @@
       },
       {
         "code": "SEC2078-G9-ENG-READING-06",
-        "title": "Understand and identify the gist from argumentative and persuasive texts.",
+        "title": "Understand and identify the gist from argumentative texts.",
         "skillArea": "READING",
         "order": 6,
         "curriculumVersionCode": "SEC-2078-G9-10",
