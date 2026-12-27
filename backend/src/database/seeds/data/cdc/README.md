@@ -176,3 +176,8 @@ Official source: https://giwmscdnone.gov.np/media/pdf_upload/social%209-10_oe5hq
 
 The current dataset contains all **27 Grade 10 detailed-content section headings** visible in the 2082 curriculum tables: 1.1–1.2; 2.1–2.3; 3.1–3.4; 4.1–4.2; 5.1; 6.1–6.3; 7.1–7.4; 8.1–8.5; 9.1; and 10.1–10.2. The latest addition, **7.2 वित्तीय शिक्षा**, is based on printed page 42 (PDF page 44). All 32 Grade 10 learning outcomes and the 28 suggested project/practical tasks are also represented. The extracted activities and assessment methods are included where the detailed table exposes them; a final cell-by-cell completeness audit remains appropriate before declaring this one subject dataset fully exhaustive.
 
+
+
+## Current verified import inventory
+
+The six versioned dataset files currently contain **804 records** in total. This is a verified partial inventory, not full national coverage. The HPE Grade 10 dataset contains 196 records: 143 content nodes and 45 learning outcomes, plus eight framework/workload/subject metadata records. Its content nodes include 12 learning-facilitation methods, four facilitation-guidance records, the assessment framework and component/rubric criteria. The 804-record total is a file-level count; the two English grade datasets share a curriculum edition and are not six unique curriculum versions.
