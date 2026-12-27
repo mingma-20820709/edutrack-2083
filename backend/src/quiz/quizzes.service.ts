@@ -941,7 +941,7 @@ export class QuizzesService {
     const teacherQuestionScope = role === UserRole.TEACHER
       ? await this.academicManagement.findTeacherQuestionScope(userId)
       : undefined;
-    if (quiz.programmeType === 'subject_classroom') {
+    if (quiz.programmeType === 'subject_classroom' && (quiz.timetableSlot || quiz.classId || questionConfigs || candidateStudentIds)) {
       if (role !== UserRole.TEACHER || !quiz.timetableSlot || !quiz.classId) {
         throw new ForbiddenException('Only the assigned teacher can manage questions for this subject-period quiz');
       }
@@ -956,7 +956,15 @@ export class QuizzesService {
     if (quiz.eventId && (houseIds !== undefined || groupIds !== undefined || candidateStudentIds !== undefined)) {
       throw new ForbiddenException('Manage participants and team membership through the linked quiz event');
     }
+    if (dto.noOfRounds !== undefined) {
+      const existingRounds = await this.quizRoundModel.countDocuments({ programmeQuizId: quiz._id });
+      if (dto.noOfRounds < existingRounds) {
+        throw new BadRequestException(`Round count cannot be lower than the ${existingRounds} round(s) already configured`);
+      }
+    }
     Object.assign(quiz, rest);
+    if (dto.selectionDate !== undefined) quiz.selectionDate = dto.selectionDate ? new Date(dto.selectionDate) : undefined;
+    if (dto.finalCompetitionDate !== undefined) quiz.finalCompetitionDate = dto.finalCompetitionDate ? new Date(dto.finalCompetitionDate) : undefined;
 
     if (dto.correctPoints !== undefined) {
       quiz.questions = quiz.questions.map((question) => ({
