@@ -10,7 +10,7 @@
     "subject": "Social Studies",
     "curriculumEdition": "2082 BS",
     "completeness": "verified-grade-specific-curriculum-with-detailed-content-expansion-in-progress-and-project-work",
-    "notes": "Grade 10-specific Social Studies curriculum slice: 10 official subject areas, 32 grade-wise learning outcomes, 4 credit hours / 128 annual working hours, detailed content rows 1.1–1.2, 2.1–2.3, 3.1–3.4, 4.1–4.2, 5.1 and 6.1–6.3, source-prescribed topics, suggested activities and assessment approaches where extracted, plus 28 project/practical tasks and common project assessment guidance. Remaining detailed rows still require extraction. Individual row hour allocations are stored only where explicitly printed."
+    "notes": "Grade 10-specific Social Studies curriculum slice: 10 official subject areas, 32 grade-wise learning outcomes, 4 credit hours / 128 annual working hours, detailed content rows 1.1–1.2, 2.1–2.3, 3.1–3.4, 4.1–4.2, 5.1, 6.1–6.3, 7.1, 7.3–7.4, selected history rows (Panchayat and multiparty eras), 9.1 and 10.1–10.2, with source-prescribed topics, suggested activities and assessment approaches where extracted, plus 28 project/practical tasks and common project assessment guidance. Detailed row 7.2 (financial literacy), some intervening history rows and other rows still require extraction. Individual row hour allocations are stored only where explicitly printed."
   },
   "sources": [
     {
@@ -3721,6 +3721,1445 @@
         "method": "PRACTICAL_ASSESSMENT",
         "sourcePage": "40",
         "pdfPage": 42,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-7-1-TOURISM",
+        "title": "पर्यटन",
+        "nodeType": "CONTENT_SECTION",
+        "order": 1,
+        "parentCode": "SEC2082-G10-SOC-AREA-07",
+        "allocatedHours": 18,
+        "sourcePage": "41",
+        "pdfPage": 43,
+        "description": "Official Grade 10 detailed content row; no separate working-hour value is recorded unless stated.",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-7-1-TOURISM-TOPIC-01",
+        "title": "पर्यटन र पर्यापर्यटनको अवधारणा",
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-7-1-TOURISM",
+        "sourcePage": "41",
+        "pdfPage": 43,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-7-1-TOURISM-TOPIC-02",
+        "title": "पर्यटनको महत्व",
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-7-1-TOURISM",
+        "sourcePage": "41",
+        "pdfPage": 43,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-7-1-TOURISM-TOPIC-03",
+        "title": "पर्यटनका सम्भावना",
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-7-1-TOURISM",
+        "sourcePage": "41",
+        "pdfPage": 43,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-7-1-TOURISM-TOPIC-04",
+        "title": "पर्यटन प्रवर्द्धनका उपाय",
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-7-1-TOURISM",
+        "sourcePage": "41",
+        "pdfPage": 43,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-7-1-TOURISM-ACT-01",
+        "title": "पर्यटनसम्बन्धी दृश्य सामग्री विश्लेषण",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 1,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-7-1-TOURISM",
+        "description": "पर्यटन र पर्यापर्यटनसम्बन्धी फोटो, भिडियो, वृत्तचित्र, समाचार, लेख वा पोस्टर प्रदर्शन गरी मस्तिष्कमन्थन, प्रश्नोत्तर र छलफल गर्ने।",
+        "method": "BRAINSTORMING_AND_DISCUSSION",
+        "sourcePage": "41",
+        "pdfPage": 43,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-7-1-TOURISM-ACT-02",
+        "title": "पर्यटन व्यवसायको महत्व पहिचान",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 2,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-7-1-TOURISM",
+        "description": "पर्यटनबाट हुने फाइदाबारे विद्यार्थीका बुँदा सङ्कलन गरी पर्यटन व्यवसायको महत्व स्पष्ट पार्ने।",
+        "method": "CLASS_DISCUSSION",
+        "sourcePage": "41",
+        "pdfPage": 43,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-7-1-TOURISM-ACT-03",
+        "title": "स्थानीय पर्यटन प्रवर्द्धन योजना",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 3,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-7-1-TOURISM",
+        "description": "नेपालमा पर्यटन व्यवसायका सम्भावना र प्रवर्द्धनका उपायमा समूह छलफल गरी निष्कर्ष प्रस्तुत गर्ने।",
+        "method": "GROUP_DISCUSSION",
+        "sourcePage": "41",
+        "pdfPage": 43,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-7-1-TOURISM-ASSESS-01",
+        "title": "पर्यटन र पर्यापर्यटन परिभाषित गर्ने नमुना प्रश्न",
+        "nodeType": "ASSESSMENT_METHOD",
+        "order": 1,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-7-1-TOURISM",
+        "sourcePage": "41",
+        "pdfPage": 43,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-7-1-TOURISM-ASSESS-02",
+        "title": "स्थानीय पर्यटकीय स्थलका लागि पोस्टर वा सञ्चार सन्देश तयार गर्ने",
+        "nodeType": "ASSESSMENT_METHOD",
+        "order": 2,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-7-1-TOURISM",
+        "sourcePage": "41",
+        "pdfPage": 43,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-7-1-TOURISM-ASSESS-03",
+        "title": "छलफल, सहभागिता, टिपोट र प्रस्तुतिको अवलोकन",
+        "nodeType": "ASSESSMENT_METHOD",
+        "order": 3,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-7-1-TOURISM",
+        "sourcePage": "41",
+        "pdfPage": 43,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-7-3-INSURANCE",
+        "title": "बिमा",
+        "nodeType": "CONTENT_SECTION",
+        "order": 1,
+        "parentCode": "SEC2082-G10-SOC-AREA-07",
+        "sourcePage": "43",
+        "pdfPage": 45,
+        "description": "Official Grade 10 detailed content row; no separate working-hour value is recorded unless stated.",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-7-3-INSURANCE-TOPIC-01",
+        "title": "बिमाको परिचय",
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-7-3-INSURANCE",
+        "sourcePage": "43",
+        "pdfPage": 45,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-7-3-INSURANCE-TOPIC-02",
+        "title": "बिमाका प्रकार: जीवन, निर्जीवन र लघु",
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-7-3-INSURANCE",
+        "sourcePage": "43",
+        "pdfPage": 45,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-7-3-INSURANCE-TOPIC-03",
+        "title": "बिमाको महत्व",
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-7-3-INSURANCE",
+        "sourcePage": "43",
+        "pdfPage": 45,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-7-3-INSURANCE-ACT-01",
+        "title": "परिवारमा बिमाको अवस्था छलफल",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 1,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-7-3-INSURANCE",
+        "description": "परिवारका सदस्यले बिमा गरेको अवस्था र बिमाको अर्थबारे सामूहिक प्रश्नोत्तर गर्ने।",
+        "method": "QUESTION_AND_ANSWER",
+        "sourcePage": "43",
+        "pdfPage": 45,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-7-3-INSURANCE-ACT-02",
+        "title": "बिमाका प्रकार पहिचान",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 2,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-7-3-INSURANCE",
+        "description": "जीवन, निर्जीवन र लघु बिमाका प्रकार तथा परिचय चार्ट वा स्लाइडबाट प्रस्तुत गरी छलफल गर्ने।",
+        "method": "CHART_PRESENTATION",
+        "sourcePage": "43",
+        "pdfPage": 45,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-7-3-INSURANCE-ACT-03",
+        "title": "बिमाको महत्वका घटना विश्लेषण",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 3,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-7-3-INSURANCE",
+        "description": "बिमा भुक्तानी, जोखिम न्यूनीकरण र आश्रित परिवारलाई क्षतिपूर्तिसम्बन्धी उदाहरण कथाकथनबाट विश्लेषण गर्ने।",
+        "method": "CASE_STORY",
+        "sourcePage": "43",
+        "pdfPage": 45,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-7-3-INSURANCE-ACT-04",
+        "title": "बिमाका पारिभाषिक शब्द अभ्यास",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 4,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-7-3-INSURANCE",
+        "description": "बिमित, बिमक, बिमा प्रस्ताव र क्षतिपूर्तिजस्ता शब्दको अर्थ खेलमार्फत अभ्यास गर्ने।",
+        "method": "LEARNING_GAME",
+        "sourcePage": "43",
+        "pdfPage": 45,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-7-3-INSURANCE-ASSESS-01",
+        "title": "बिमाका पारिभाषिक शब्दको परिभाषा",
+        "nodeType": "ASSESSMENT_METHOD",
+        "order": 1,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-7-3-INSURANCE",
+        "sourcePage": "43",
+        "pdfPage": 45,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-7-3-INSURANCE-ASSESS-02",
+        "title": "बिमाका प्रकारको परिचय",
+        "nodeType": "ASSESSMENT_METHOD",
+        "order": 2,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-7-3-INSURANCE",
+        "sourcePage": "43",
+        "pdfPage": 45,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-7-3-INSURANCE-ASSESS-03",
+        "title": "बिमा गर्दा हुने फाइदाबारे आफ्नै शब्दमा व्याख्या",
+        "nodeType": "ASSESSMENT_METHOD",
+        "order": 3,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-7-3-INSURANCE",
+        "sourcePage": "43",
+        "pdfPage": 45,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-7-4-COOPERATIVES",
+        "title": "सहकारी",
+        "nodeType": "CONTENT_SECTION",
+        "order": 1,
+        "parentCode": "SEC2082-G10-SOC-AREA-07",
+        "sourcePage": "44",
+        "pdfPage": 46,
+        "description": "Official Grade 10 detailed content row; no separate working-hour value is recorded unless stated.",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-7-4-COOPERATIVES-TOPIC-01",
+        "title": "सहकारीको परिचय",
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-7-4-COOPERATIVES",
+        "sourcePage": "44",
+        "pdfPage": 46,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-7-4-COOPERATIVES-TOPIC-02",
+        "title": "सहकारीको महत्व",
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-7-4-COOPERATIVES",
+        "sourcePage": "44",
+        "pdfPage": 46,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-7-4-COOPERATIVES-TOPIC-03",
+        "title": "आर्थिक तथा सामाजिक विकासमा सहकारीको भूमिका",
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-7-4-COOPERATIVES",
+        "sourcePage": "44",
+        "pdfPage": 46,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-7-4-COOPERATIVES-ACT-01",
+        "title": "सहकारीको परिचय खोज",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 1,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-7-4-COOPERATIVES",
+        "description": "सहकारी भनेको के हो भन्ने प्रश्नको उत्तर जोडीमा खोजी गरी कक्षामा प्रस्तुत गर्ने।",
+        "method": "PAIR_INQUIRY",
+        "sourcePage": "44",
+        "pdfPage": 46,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-7-4-COOPERATIVES-ACT-02",
+        "title": "सहकारी उद्यमीको केस अध्ययन",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 2,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-7-4-COOPERATIVES",
+        "description": "सहकारीको सदस्य भएर आर्थिक प्रगति गरेको उद्यमीको उदाहरणमा आधारित मामला अध्ययन प्रतिवेदन प्रस्तुत गरी छलफल गर्ने।",
+        "method": "CASE_STUDY",
+        "sourcePage": "44",
+        "pdfPage": 46,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-7-4-COOPERATIVES-ACT-03",
+        "title": "स्थानीय सहकारीसँग अन्तर्क्रिया",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 3,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-7-4-COOPERATIVES",
+        "description": "स्थानीय सहकारीका पदाधिकारी वा सहकारीमा कार्यरत व्यक्तिसँग समुदायमा सहकारीको योगदानबारे अन्तर्क्रिया गर्ने।",
+        "method": "RESOURCE_PERSON_INTERACTION",
+        "sourcePage": "44",
+        "pdfPage": 46,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-7-4-COOPERATIVES-ASSESS-01",
+        "title": "सहकारीको परिचय र महत्व व्याख्या",
+        "nodeType": "ASSESSMENT_METHOD",
+        "order": 1,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-7-4-COOPERATIVES",
+        "sourcePage": "44",
+        "pdfPage": 46,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-7-4-COOPERATIVES-ASSESS-02",
+        "title": "आर्थिक तथा सामाजिक रूपान्तरणमा सहकारीको भूमिका उदाहरणसहित वर्णन",
+        "nodeType": "ASSESSMENT_METHOD",
+        "order": 2,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-7-4-COOPERATIVES",
+        "sourcePage": "44",
+        "pdfPage": 46,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-7-4-COOPERATIVES-ASSESS-03",
+        "title": "छलफल र अन्तर्क्रियामा सहभागिता तथा सक्रियताको अवलोकन",
+        "nodeType": "ASSESSMENT_METHOD",
+        "order": 3,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-7-4-COOPERATIVES",
+        "sourcePage": "44",
+        "pdfPage": 46,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-8-2-PANCHAYAT",
+        "title": "पञ्चायती शासन व्यवस्था (२०१७ देखि २०४६)",
+        "nodeType": "CONTENT_SECTION",
+        "order": 1,
+        "parentCode": "SEC2082-G10-SOC-AREA-08",
+        "sourcePage": "45",
+        "pdfPage": 47,
+        "description": "Official Grade 10 detailed content row; no separate working-hour value is recorded unless stated.",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-8-2-PANCHAYAT-TOPIC-01",
+        "title": "वि.स. २०१७ को राजनीतिक घटना",
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-8-2-PANCHAYAT",
+        "sourcePage": "45",
+        "pdfPage": 47,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-8-2-PANCHAYAT-TOPIC-02",
+        "title": "वि.स. २०३६ को जनमत सङ्ग्रह",
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-8-2-PANCHAYAT",
+        "sourcePage": "45",
+        "pdfPage": 47,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-8-2-PANCHAYAT-TOPIC-03",
+        "title": "वि.स. २०१७–२०४६ सम्मका सामाजिक तथा आर्थिक उपलब्धि र प्रभाव",
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-8-2-PANCHAYAT",
+        "sourcePage": "45",
+        "pdfPage": 47,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-8-2-PANCHAYAT-ACT-01",
+        "title": "वि.स. २०१७ को राजनीतिक घटना",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 1,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-8-2-PANCHAYAT",
+        "description": "वि.स. २०१७ को राजनीतिक घटनाबारे कथाकथन र छलफल गर्ने।",
+        "method": "STORYTELLING_AND_DISCUSSION",
+        "sourcePage": "45",
+        "pdfPage": 47,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-8-2-PANCHAYAT-ACT-02",
+        "title": "जनमत सङ्ग्रह अध्ययन",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 2,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-8-2-PANCHAYAT",
+        "description": "वि.स. २०३६ को जनमत सङ्ग्रहसम्बन्धी विवरण विभिन्न सन्दर्भ सामग्रीबाट सङ्कलन गरी छलफल गर्ने।",
+        "method": "SOURCE_BASED_DISCUSSION",
+        "sourcePage": "45",
+        "pdfPage": 47,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-8-2-PANCHAYAT-ACT-03",
+        "title": "पञ्चायती शासनकालको उपलब्धि विश्लेषण",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 3,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-8-2-PANCHAYAT",
+        "description": "समूहमा अध्ययन गरी पञ्चायती शासनकालका सामाजिक तथा आर्थिक उपलब्धि र प्रभावको सूची बनाएर प्रस्तुत गर्ने।",
+        "method": "GROUP_RESEARCH",
+        "sourcePage": "45",
+        "pdfPage": 47,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-8-2-PANCHAYAT-ASSESS-01",
+        "title": "जनमत सङ्ग्रहको अर्थ स्पष्ट गर्ने",
+        "nodeType": "ASSESSMENT_METHOD",
+        "order": 1,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-8-2-PANCHAYAT",
+        "sourcePage": "45",
+        "pdfPage": 47,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-8-2-PANCHAYAT-ASSESS-02",
+        "title": "पञ्चायती शासनकालका सामाजिक तथा आर्थिक उपलब्धि र प्रभाव विश्लेषण",
+        "nodeType": "ASSESSMENT_METHOD",
+        "order": 2,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-8-2-PANCHAYAT",
+        "sourcePage": "45",
+        "pdfPage": 47,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-8-2-PANCHAYAT-ASSESS-03",
+        "title": "छलफलमा सहभागिता र सक्रियताको अवलोकन",
+        "nodeType": "ASSESSMENT_METHOD",
+        "order": 3,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-8-2-PANCHAYAT",
+        "sourcePage": "45",
+        "pdfPage": 47,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-8-3-MULTIPARTY",
+        "title": "बहुदलीय शासन व्यवस्था (२०४६–२०६३)",
+        "nodeType": "CONTENT_SECTION",
+        "order": 1,
+        "parentCode": "SEC2082-G10-SOC-AREA-08",
+        "sourcePage": "45",
+        "pdfPage": 47,
+        "description": "Official Grade 10 detailed content row; no separate working-hour value is recorded unless stated.",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-8-3-MULTIPARTY-TOPIC-01",
+        "title": "वि.स. २०४६ सालको राजनीतिक घटना",
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-8-3-MULTIPARTY",
+        "sourcePage": "45",
+        "pdfPage": 47,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-8-3-MULTIPARTY-TOPIC-02",
+        "title": "वि.स. २०४६–२०६३ सम्मका सामाजिक तथा आर्थिक उपलब्धि",
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-8-3-MULTIPARTY",
+        "sourcePage": "45",
+        "pdfPage": 47,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-8-3-MULTIPARTY-ACT-01",
+        "title": "वि.स. २०४६ को राजनीतिक घटना अध्ययन",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 1,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-8-3-MULTIPARTY",
+        "description": "वि.स. २०४६ सालका राजनीतिक घटनासम्बन्धी फोटो, भिडियो, स्लाइड वा चार्ट प्रस्तुत गरी छलफल गर्ने।",
+        "method": "VISUAL_SOURCE_DISCUSSION",
+        "sourcePage": "45",
+        "pdfPage": 47,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-8-3-MULTIPARTY-ACT-02",
+        "title": "बहुदलीय शासनकालका उपलब्धि खोज",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 2,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-8-3-MULTIPARTY",
+        "description": "सन्दर्भ सामग्री अध्ययन गरी सामाजिक र आर्थिक उपलब्धि समूहमा छलफल, टिपोट र प्रस्तुति गर्ने।",
+        "method": "GROUP_RESEARCH",
+        "sourcePage": "45",
+        "pdfPage": 47,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-8-3-MULTIPARTY-ACT-03",
+        "title": "हाजिरीजवाफ प्रतियोगिता",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 3,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-8-3-MULTIPARTY",
+        "description": "बहुदलीय शासन व्यवस्थासम्बन्धी प्रश्न निर्माण गरी कक्षामा हाजिरीजवाफ प्रतियोगिता सञ्चालन गर्ने।",
+        "method": "QUIZ_COMPETITION",
+        "sourcePage": "45",
+        "pdfPage": 47,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-8-3-MULTIPARTY-ASSESS-01",
+        "title": "अन्तरिम सरकारका मुख्य कार्यबारे नमुना प्रश्न",
+        "nodeType": "ASSESSMENT_METHOD",
+        "order": 1,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-8-3-MULTIPARTY",
+        "sourcePage": "45",
+        "pdfPage": 47,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-8-3-MULTIPARTY-ASSESS-02",
+        "title": "बहुदलीय शासनकालका सामाजिक तथा आर्थिक उपलब्धिको विश्लेषण",
+        "nodeType": "ASSESSMENT_METHOD",
+        "order": 2,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-8-3-MULTIPARTY",
+        "sourcePage": "45",
+        "pdfPage": 47,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-8-3-MULTIPARTY-ASSESS-03",
+        "title": "हाजिरीजवाफमा सहभागिता, सक्रियता र विषयज्ञानको श्रेणीमापन",
+        "nodeType": "ASSESSMENT_METHOD",
+        "order": 3,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-8-3-MULTIPARTY",
+        "sourcePage": "45",
+        "pdfPage": 47,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-9-1-UN-NEPAL",
+        "title": "संयुक्त राष्ट्रसङ्घ र नेपाल",
+        "nodeType": "CONTENT_SECTION",
+        "order": 1,
+        "parentCode": "SEC2082-G10-SOC-AREA-09",
+        "sourcePage": "48",
+        "pdfPage": 50,
+        "description": "Official Grade 10 detailed content row; no separate working-hour value is recorded unless stated.",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-9-1-UN-NEPAL-TOPIC-01",
+        "title": "संयुक्त राष्ट्रसङ्घसँग नेपालको सम्बन्ध र सहयोग",
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-9-1-UN-NEPAL",
+        "sourcePage": "48",
+        "pdfPage": 50,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-9-1-UN-NEPAL-TOPIC-02",
+        "title": "शान्ति स्थापनामा नेपालको योगदान",
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-9-1-UN-NEPAL",
+        "sourcePage": "48",
+        "pdfPage": 50,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-9-1-UN-NEPAL-ACT-01",
+        "title": "नेपालको सदस्यता प्रयास अध्ययन",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 1,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-9-1-UN-NEPAL",
+        "description": "नेपालले संयुक्त राष्ट्रसङ्घको सदस्यता प्राप्त गर्न गरेको प्रयास र सदस्यता प्राप्त गरेको मितिबारे जोडीमा छलफल गर्ने।",
+        "method": "PAIR_DISCUSSION",
+        "sourcePage": "48",
+        "pdfPage": 50,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-9-1-UN-NEPAL-ACT-02",
+        "title": "संयुक्त राष्ट्रसङ्घका निकायमा नेपालको भूमिका",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 2,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-9-1-UN-NEPAL",
+        "description": "सन्दर्भ सामग्री अध्ययन गरी संयुक्त राष्ट्रसङ्घका समिति तथा निकायमा नेपालको भूमिका टिपोट र प्रस्तुति गर्ने।",
+        "method": "SOURCE_BASED_GROUP_RESEARCH",
+        "sourcePage": "48",
+        "pdfPage": 50,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-9-1-UN-NEPAL-ACT-03",
+        "title": "शान्ति स्थापनामा नेपालको योगदान",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 3,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-9-1-UN-NEPAL",
+        "description": "नेपालको योगदानबारे वक्तृत्वकला प्रतियोगिता गर्ने र शान्ति स्थापना मिसनमा नेपाली सेनाको योगदानसम्बन्धी समाचार, सम्पादकीय र चित्र सङ्कलन गर्ने।",
+        "method": "SPEECH_AND_MEDIA_COLLECTION",
+        "sourcePage": "48",
+        "pdfPage": 50,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-9-1-UN-NEPAL-ASSESS-01",
+        "title": "नेपालको सुरक्षा परिषद् अस्थायी सदस्यताबारे प्रश्न",
+        "nodeType": "ASSESSMENT_METHOD",
+        "order": 1,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-9-1-UN-NEPAL",
+        "sourcePage": "48",
+        "pdfPage": 50,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-9-1-UN-NEPAL-ASSESS-02",
+        "title": "नेपालले संयुक्त राष्ट्रसङ्घमा खेलेको भूमिका समीक्षा",
+        "nodeType": "ASSESSMENT_METHOD",
+        "order": 2,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-9-1-UN-NEPAL",
+        "sourcePage": "48",
+        "pdfPage": 50,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-9-1-UN-NEPAL-ASSESS-03",
+        "title": "छलफल, वक्तृत्वकला र सिर्जनात्मक प्रस्तुतिको अवलोकन",
+        "nodeType": "ASSESSMENT_METHOD",
+        "order": 3,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-9-1-UN-NEPAL",
+        "sourcePage": "48",
+        "pdfPage": 50,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-10-1-POPULATION-DISTRIBUTION",
+        "title": "जनसङ्ख्याको वितरण",
+        "nodeType": "CONTENT_SECTION",
+        "order": 1,
+        "parentCode": "SEC2082-G10-SOC-AREA-10",
+        "allocatedHours": 5,
+        "sourcePage": "48",
+        "pdfPage": 50,
+        "description": "Official Grade 10 detailed content row; no separate working-hour value is recorded unless stated.",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-10-1-POPULATION-DISTRIBUTION-TOPIC-01",
+        "title": "भौगोलिक प्रदेशअनुसार जनसङ्ख्या वितरण",
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-10-1-POPULATION-DISTRIBUTION",
+        "sourcePage": "48",
+        "pdfPage": 50,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-10-1-POPULATION-DISTRIBUTION-TOPIC-02",
+        "title": "सङ्घीय प्रदेशअनुसार जनसङ्ख्या वितरण",
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-10-1-POPULATION-DISTRIBUTION",
+        "sourcePage": "48",
+        "pdfPage": 50,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-10-1-POPULATION-DISTRIBUTION-TOPIC-03",
+        "title": "नेपालमा जनसङ्ख्या वितरणको आर्थिक र सामाजिक प्रभाव",
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-10-1-POPULATION-DISTRIBUTION",
+        "sourcePage": "48",
+        "pdfPage": 50,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-10-1-POPULATION-DISTRIBUTION-ACT-01",
+        "title": "प्रदेशगत जनसङ्ख्या वितरण विश्लेषण",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 1,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-10-1-POPULATION-DISTRIBUTION",
+        "description": "हिमाल, पहाड र तराई तथा सात प्रदेशको जनसङ्ख्या वितरण प्रतिशत तालिकाबाट अध्ययन गरी छलफल गर्ने।",
+        "method": "DATA_TABLE_DISCUSSION",
+        "sourcePage": "48",
+        "pdfPage": 50,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-10-1-POPULATION-DISTRIBUTION-ACT-02",
+        "title": "जनसङ्ख्या वितरणको प्रभाव दृश्याङ्कन",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 2,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-10-1-POPULATION-DISTRIBUTION",
+        "description": "भौगोलिक तथा सङ्घीय प्रदेशमा जनसङ्ख्या वितरणको प्रभाव झल्काउने चित्र वा भिडियो प्रदर्शन गरी छलफल गर्ने।",
+        "method": "VISUAL_ANALYSIS",
+        "sourcePage": "48",
+        "pdfPage": 50,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-10-1-POPULATION-DISTRIBUTION-ACT-03",
+        "title": "जनसङ्ख्या वितरण चार्ट निर्माण",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 3,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-10-1-POPULATION-DISTRIBUTION",
+        "description": "भौगोलिक प्रदेशको जनसङ्ख्या वितरणलाई वृत्तचित्र र प्रदेशगत वितरणलाई स्तम्भचित्रमा प्रस्तुत गर्ने।",
+        "method": "CHART_CONSTRUCTION",
+        "sourcePage": "48",
+        "pdfPage": 50,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-10-1-POPULATION-DISTRIBUTION-ASSESS-01",
+        "title": "सबैभन्दा बढी र कम जनसङ्ख्या भएका भौगोलिक प्रदेश पहिचान",
+        "nodeType": "ASSESSMENT_METHOD",
+        "order": 1,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-10-1-POPULATION-DISTRIBUTION",
+        "sourcePage": "48",
+        "pdfPage": 50,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-10-1-POPULATION-DISTRIBUTION-ASSESS-02",
+        "title": "सात प्रदेशमा जनसङ्ख्या वितरण असमान हुनुका कारण सूचीबद्ध",
+        "nodeType": "ASSESSMENT_METHOD",
+        "order": 2,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-10-1-POPULATION-DISTRIBUTION",
+        "sourcePage": "48",
+        "pdfPage": 50,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-10-1-POPULATION-DISTRIBUTION-ASSESS-03",
+        "title": "जनसङ्ख्या वितरणका प्रभाव विश्लेषण",
+        "nodeType": "ASSESSMENT_METHOD",
+        "order": 3,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-10-1-POPULATION-DISTRIBUTION",
+        "sourcePage": "48",
+        "pdfPage": 50,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-10-1-POPULATION-DISTRIBUTION-ASSESS-04",
+        "title": "विद्यार्थीले बनाएका चार्टको अवलोकन",
+        "nodeType": "ASSESSMENT_METHOD",
+        "order": 4,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-10-1-POPULATION-DISTRIBUTION",
+        "sourcePage": "48",
+        "pdfPage": 50,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-10-2-FAMILY-PLAN",
+        "title": "गुणस्तरीय जीवनका लागि पारिवारिक योजना",
+        "nodeType": "CONTENT_SECTION",
+        "order": 1,
+        "parentCode": "SEC2082-G10-SOC-AREA-10",
+        "sourcePage": "49",
+        "pdfPage": 51,
+        "description": "Official Grade 10 detailed content row; no separate working-hour value is recorded unless stated.",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-10-2-FAMILY-PLAN-TOPIC-01",
+        "title": "गुणस्तरीय जीवनको परिचय र आधार",
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-10-2-FAMILY-PLAN",
+        "sourcePage": "49",
+        "pdfPage": 51,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-10-2-FAMILY-PLAN-TOPIC-02",
+        "title": "पारिवारिक योजना निर्माण र प्रयोग",
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-10-2-FAMILY-PLAN",
+        "sourcePage": "49",
+        "pdfPage": 51,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-10-2-FAMILY-PLAN-ACT-01",
+        "title": "गुणस्तरीय जीवन र पारिवारिक योजना छलफल",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 1,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-10-2-FAMILY-PLAN",
+        "description": "प्रश्नोत्तरमार्फत गुणस्तरीय जीवन र पारिवारिक योजनाको अवधारणा स्पष्ट पार्ने।",
+        "method": "QUESTION_AND_ANSWER",
+        "sourcePage": "49",
+        "pdfPage": 51,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-10-2-FAMILY-PLAN-ACT-02",
+        "title": "पारिवारिक योजनाको आधारमा राउन्ड डिस्कसन",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 2,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-10-2-FAMILY-PLAN",
+        "description": "गुणस्तरीय जीवनका लागि पारिवारिक योजनाका आधारबारे राउन्ड डिस्कसन गर्ने।",
+        "method": "ROUND_DISCUSSION",
+        "sourcePage": "49",
+        "pdfPage": 51,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-10-2-FAMILY-PLAN-ACT-03",
+        "title": "वक्तृत्वकला प्रतियोगिता",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 3,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-10-2-FAMILY-PLAN",
+        "description": "पारिवारिक योजना र गुणस्तरीय जीवनबीचको सम्बन्ध विषयमा वक्तृत्वकला प्रतियोगिता गर्ने।",
+        "method": "SPEECH_COMPETITION",
+        "sourcePage": "49",
+        "pdfPage": 51,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-10-2-FAMILY-PLAN-ACT-04",
+        "title": "गुणस्तरीय जीवनका लागि पारिवारिक योजना",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 4,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-10-2-FAMILY-PLAN",
+        "description": "समूहगत रूपमा गुणस्तरीय जीवनका लागि पारिवारिक योजना बनाई प्रस्तुत गर्ने।",
+        "method": "GROUP_PROJECT",
+        "sourcePage": "49",
+        "pdfPage": 51,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-10-2-FAMILY-PLAN-ASSESS-01",
+        "title": "गुणस्तरीय जीवनको अर्थ र पारिवारिक योजनासँगको सम्बन्ध व्याख्या",
+        "nodeType": "ASSESSMENT_METHOD",
+        "order": 1,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-10-2-FAMILY-PLAN",
+        "sourcePage": "49",
+        "pdfPage": 51,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-10-2-FAMILY-PLAN-ASSESS-02",
+        "title": "गुणस्तरीय जीवनका लागि पारिवारिक योजना आवश्यक हुनुको कारण उदाहरणसहित स्पष्ट गर्ने",
+        "nodeType": "ASSESSMENT_METHOD",
+        "order": 2,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-10-2-FAMILY-PLAN",
+        "sourcePage": "49",
+        "pdfPage": 51,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-10-2-FAMILY-PLAN-ASSESS-03",
+        "title": "विद्यार्थीले बनाएको पारिवारिक योजनाको अवलोकन",
+        "nodeType": "ASSESSMENT_METHOD",
+        "order": 3,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-10-2-FAMILY-PLAN",
+        "sourcePage": "49",
+        "pdfPage": 51,
         "curriculumVersionCode": "SEC-2082-G9-10",
         "gradeCode": "G10",
         "subjectCode": "SOC",
