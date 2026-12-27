@@ -25,6 +25,21 @@ export class LearningActivitiesController {
     });
   }
 
+
+  @Get('learning-outcomes')
+  learningOutcomes(
+    @Query('grade') grade?: string,
+    @Query('subjectCode') subjectCode?: string,
+    @Query('themeTitle') themeTitle?: string,
+    @Query('skillArea') skillArea?: string,
+    @Query('sourceCode') sourceCode?: string,
+  ) {
+    return this.service.listLearningOutcomes({
+      grade: grade ? Number(grade) : undefined,
+      subjectCode, themeTitle, skillArea, sourceCode,
+    });
+  }
+
   @Get('assessment-schemes')
   assessmentSchemes(@Query('grade') grade?: string, @Query('subjectCode') subjectCode?: string) {
     return this.service.listAssessmentSchemes(grade ? Number(grade) : undefined, subjectCode);
