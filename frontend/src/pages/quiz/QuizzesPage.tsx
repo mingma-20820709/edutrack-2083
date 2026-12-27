@@ -1462,6 +1462,7 @@ export function QuizzesPage() {
                     <Table.Tr key={quiz._id}>
                       <Table.Td>
                         <Text fw={600} size="sm">{quiz.title}</Text>
+                        {isStaff && !showArchived && <Button size="xs" variant="subtle" px={0} mt={4} onClick={() => navigate(`/quiz-workspace/${quiz._id}/dashboard`)}>Open quiz workspace →</Button>}
                         <Text size="xs" c="dimmed">
                           {quiz.subject || 'General'} · {quiz.questions.length} Qs · {quiz.totalMarks} marks
                         </Text>
