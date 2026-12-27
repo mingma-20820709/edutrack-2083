@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model } from 'mongoose';
-import { AssessmentMethod, AssessmentRubric, AssessmentScale, AssessmentScheme, CurriculumSource, LearningActivity } from './schemas/learning-activity.schema.js';
+import { AssessmentMethod, AssessmentRubric, AssessmentScale, AssessmentScheme, CurriculumSource, LearningActivity, LearningOutcome, ActivityType } from './schemas/learning-activity.schema.js';
 
 @Injectable()
 export class LearningActivitiesService {
@@ -19,12 +19,12 @@ export class LearningActivitiesService {
     return this.sources.find({ isActive: true }).sort({ sourceCode: 1 }).lean().exec();
   }
 
-  listActivities(filters: { grade?: number; subjectCode?: string; activityType?: string; sourceCode?: string }) {
+  listActivities(filters: { grade?: number; subjectCode?: string; activityType?: ActivityType; sourceCode?: string }) {
     const query: {
       isActive: boolean;
       grades?: number;
       subjectCode?: string;
-      activityType?: string;
+      activityType?: ActivityType;
       sourceCode?: string;
     } = { isActive: true };
     if (filters.grade) query.grades = filters.grade;
