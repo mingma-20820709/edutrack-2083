@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useNavigate, useParams, useLocation, Outlet } from 'react-router-dom';
-import { ActionIcon, AppShell, Badge, Box, Button, Divider, Group, ScrollArea, Stack, Text, ThemeIcon, Title } from '@mantine/core';
-import { IconArrowLeft, IconBook, IconChartBar, IconClipboardCheck, IconHome2, IconListCheck, IconSettings, IconShieldCheck, IconUsersGroup, IconTrophy, IconPlayerPlay } from '@tabler/icons-react';
+import { AppShell, Badge, Box, Button, Divider, Group, ScrollArea, Stack, Text, ThemeIcon, Title } from '@mantine/core';
+import { IconArrowLeft, IconBook, IconChartBar, IconClipboardCheck, IconHome2, IconSettings, IconShieldCheck, IconUsersGroup, IconTrophy, IconPlayerPlay } from '@tabler/icons-react';
 import api from '../lib/api';
 
 const links = [
