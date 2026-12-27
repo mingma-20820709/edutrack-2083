@@ -22,6 +22,11 @@ type Settings = {
   curriculumLessons: string[];
   topics: string[];
   curriculumDetails: Array<{ unitTitle: string; unitOrder?: number; lessonTitle: string; topics: string[] }>;
+  subject: string;
+  className: string;
+  section: string;
+  durationMinutes: number;
+  timetableSlot?: { dayOfWeek: string; periodNumber: number; startTime: string; endTime: string; subjectName: string };
 };
 
 const defaults: Settings = {
@@ -29,6 +34,7 @@ const defaults: Settings = {
   questionSource: 'academic_bank', purpose: 'subject', noOfRounds: 1,
   participantCount: 0, groupCount: 0, membersPerGroup: 0,
   extraQuestionsPerRound: 2, selectionDate: '', finalCompetitionDate: '', curriculumUnits: [], curriculumLessons: [], topics: [], curriculumDetails: [],
+  subject: '', className: '', section: '', durationMinutes: 0, timetableSlot: undefined,
 };
 
 function dateValue(value?: string) {
@@ -68,6 +74,11 @@ export function QuizSettingsPage() {
           curriculumLessons: Array.isArray(data.curriculumLessons) ? data.curriculumLessons as string[] : [],
           topics: Array.isArray(data.topics) ? data.topics as string[] : [],
           curriculumDetails: Array.isArray(data.curriculumDetails) ? data.curriculumDetails as Settings['curriculumDetails'] : [],
+          subject: String(data.subject || ''),
+          className: String(data.className || ''),
+          section: String(data.section || ''),
+          durationMinutes: Number(data.durationMinutes || 0),
+          timetableSlot: data.timetableSlot && typeof data.timetableSlot === 'object' ? data.timetableSlot as Settings['timetableSlot'] : undefined,
         });
         setHasSelection(Boolean(data.selectionDate || data.finalCompetitionDate));
         setCurriculumLoading(true);
@@ -128,8 +139,22 @@ export function QuizSettingsPage() {
       </Card>
       <Card withBorder radius="lg" p="lg">
         <Stack gap="md">
+          <Title order={4}>Timetable and academic scope</Title>
+          <Text size="sm" c="dimmed">This is the master scope inherited by question selection, selection assessment, every round and student eligibility.</Text>
+          <SimpleGrid cols={{ base: 1, sm: 2 }}>
+            <Text size="sm"><b>Day:</b> {form.timetableSlot?.dayOfWeek || 'Not assigned'}</Text>
+            <Text size="sm"><b>Period:</b> {form.timetableSlot?.periodNumber ? 'Period ' + form.timetableSlot.periodNumber : 'Not assigned'}</Text>
+            <Text size="sm"><b>Class / section:</b> {form.className || '—'} {form.section || ''}</Text>
+            <Text size="sm"><b>Subject:</b> {form.subject || 'Not assigned'}</Text>
+            <Text size="sm"><b>Period time:</b> {form.timetableSlot ? form.timetableSlot.startTime + '–' + form.timetableSlot.endTime : '—'}</Text>
+            <Text size="sm"><b>Period duration:</b> {form.durationMinutes ? form.durationMinutes + ' minutes (from timetable)' : 'Not assigned'}</Text>
+          </SimpleGrid>
+        </Stack>
+      </Card>
+      <Card withBorder radius="lg" p="lg">
+        <Stack gap="md">
           <Title order={4}>Curriculum scope</Title>
-          <Text size="sm" c="dimmed">Select units or chapters, then choose lessons and their topics. Options are taken from approved questions matching this quiz’s class, subject and question bank.</Text>
+          <Text size="sm" c="dimmed">Select units or chapters, then choose lessons and their topics. Choose the unit/chapter and lesson that students have studied. The selected curriculum scope is applied to selection-question generation and all quiz rounds; selecting individual topics is optional.</Text>
           <MultiSelect searchable clearable label="Units / chapters" placeholder={curriculumLoading ? 'Loading curriculum…' : 'Select units or chapters'} data={curriculum.map(unit => ({ value: unit.title, label: unit.title }))} value={form.curriculumUnits} onChange={(values) => {
             const selectedUnits = curriculum.filter(unit => values.includes(unit.title));
             const lessons = selectedUnits.flatMap(unit => unit.lessons.filter(lesson => form.curriculumLessons.includes(lesson.title)).map(lesson => `${unit.title}::${lesson.title}`));
