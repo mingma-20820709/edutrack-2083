@@ -67,7 +67,7 @@ export function QuizWorkspaceLayout() {
           {links.map((item) => {
             const active = location.pathname.endsWith('/' + item.path);
             const Icon = item.icon;
-            return <Button key={item.path} variant={active ? 'light' : 'subtle'} color={active ? 'indigo' : 'gray'} justify="flex-start" fullWidth leftSection={<Icon size={18}/>} onClick={() => navigate(`/quiz-workspace/${quizId}/${item.path}`)}><Group gap="xs" justify="space-between" wrap="nowrap" w="100%"><Text>{item.label}</Text>{savedSections.includes(item.path) && <ThemeIcon size={20} radius="xl" color="green" variant="light"><IconCheck size={13}/></ThemeIcon>}</Group></Button>;
+            return <Button key={item.path} variant={active ? 'light' : 'subtle'} color={active ? 'indigo' : 'gray'} justify="flex-start" fullWidth leftSection={<Icon size={18}/>} onClick={() => navigate(`/quiz-workspace/${quizId}/${item.path}`)}><Group gap="xs" justify="space-between" wrap="nowrap" w="100%"><Text>{item.label}</Text>{savedSections.includes(item.path) && <ThemeIcon size={20} radius="xl" color="green" variant="light" title="Saved"><IconCheck size={13}/></ThemeIcon>}</Group></Button>;
           })}
         </Stack>
         <Box style={{ flex: 1 }}/>
