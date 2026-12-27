@@ -149,6 +149,58 @@ export const LearningActivitySchema = SchemaFactory.createForClass(LearningActiv
 skipSchoolTenant(LearningActivitySchema);
 LearningActivitySchema.index({ educationLevel: 1, grades: 1, subjectCode: 1, activityType: 1 });
 
+
+@Schema({ timestamps: true, collection: 'cdc_learning_outcomes' })
+export class LearningOutcome {
+  @Prop({ required: true, unique: true, trim: true, uppercase: true })
+  outcomeCode: string;
+
+  @Prop({ type: Types.ObjectId, ref: CurriculumSource.name, required: true })
+  sourceId: Types.ObjectId;
+
+  @Prop({ required: true, trim: true })
+  sourceCode: string;
+
+  @Prop({ required: true, trim: true })
+  sourceVersion: string;
+
+  @Prop({ required: true, min: 1, max: 12 })
+  grade: number;
+
+  @Prop({ required: true, trim: true })
+  subjectCode: string;
+
+  @Prop({ required: true, trim: true })
+  subjectName: string;
+
+  @Prop({ trim: true })
+  unitTitle?: string;
+
+  @Prop({ trim: true })
+  themeTitle?: string;
+
+  @Prop({ trim: true })
+  skillArea?: string;
+
+  @Prop({ required: true, trim: true })
+  indicator: string;
+
+  @Prop({ type: [String], default: [] })
+  suggestedAssessmentTasks: string[];
+
+  @Prop({ type: [String], default: [] })
+  suggestedAssessmentTools: string[];
+
+  @Prop({ type: Object, required: true })
+  sourceLocation: { pdfPage?: number; printedPage?: number; section?: string };
+
+  @Prop({ default: true })
+  isActive: boolean;
+}
+export const LearningOutcomeSchema = SchemaFactory.createForClass(LearningOutcome);
+skipSchoolTenant(LearningOutcomeSchema);
+LearningOutcomeSchema.index({ grade: 1, subjectCode: 1, themeTitle: 1, skillArea: 1 });
+
 @Schema({ timestamps: true, collection: 'cdc_assessment_schemes' })
 export class AssessmentScheme {
   @Prop({ required: true, unique: true, trim: true, uppercase: true })
