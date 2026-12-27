@@ -1293,6 +1293,21 @@ const gradeThreeNepaliLearningOutcomes = gradeThreeNepaliThemeRows.flatMap(([the
   })),
 );
 
+const gradeTwoMathLearningOutcomes = [{"code":"DAILY-001","theme":"मेरो दैनिक जीवन","page":62,"text":"घडी हेरी घण्टा र मिनेटमा समय भन्न र लेख्न।"},{"code":"DAILY-002","theme":"मेरो दैनिक जीवन","page":62,"text":"क्यालेन्डर हेरी कुनै दिनको मिति (साल, महिना, गते र बार) भन्न र लेख्न।"},{"code":"COMMUNITY-001","theme":"हाम्रो समुदाय","page":63,"text":"तीन अङ्कसम्मका सङ्ख्याहरू तुलना गरी बढ्दो वा घट्दो क्रममा पढ्न र लेख्न।"},{"code":"COMMUNITY-002","theme":"हाम्रो समुदाय","page":63,"text":"तीन अङ्कसम्म बनेका सङ्ख्याहरूमा जोर र बिजोर सङ्ख्या पहिचान गर्न।"},{"code":"COMMUNITY-003","theme":"हाम्रो समुदाय","page":63,"text":"किलोग्राम र ग्रामको सम्बन्ध बताउन।"},{"code":"COMMUNITY-004","theme":"हाम्रो समुदाय","page":63,"text":"१०० ग्रामदेखि १ किलोग्रामसम्मका प्रमाणिक ढक प्रयोग गरी वरपरका वस्तुको तौल लिन।"},{"code":"SCHOOL-001","theme":"हाम्रो विद्यालय","page":64,"text":"लम्बाइको नापको प्रमाणिक एकाइ पहिचान गरी रुलरको प्रयोगबाट वस्तुको नाप सेन्टिमिटर र मिलिमिटर स्केलमा पढ्न।"},{"code":"SCHOOL-002","theme":"हाम्रो विद्यालय","page":64,"text":"विभिन्न वस्तुको लम्बाइ सेन्टिमिटर स्केलमा अनुमान गर्न, नाप्न र पुष्टि गर्न।"},{"code":"SCHOOL-003","theme":"हाम्रो विद्यालय","page":64,"text":"समान प्रकृतिका वर्गाकार वा आयताकार सतहको अवलोकन गरी धेरै र थोरै क्षेत्रफल तुलना गर्न।"},{"code":"SCHOOL-004","theme":"हाम्रो विद्यालय","page":64,"text":"गुणनलाई दोहोरिएको जोडको रूपमा व्यक्त गर्न।"},{"code":"SCHOOL-005","theme":"हाम्रो विद्यालय","page":65,"text":"सिङ्गो, आधा र एक चौथाइको अवधारणाका आधारमा वस्तुहरूको तुलना गर्न।"},{"code":"CREATION-001","theme":"मेरो सिर्जना","page":66,"text":"सिन्का, तार, बाँस, किला, बाँसका चोया र डोरीजस्ता ठोस वस्तु प्रयोग गरी त्रिभुज र चतुर्भुजका आकार बनाउन।"},{"code":"CREATION-002","theme":"मेरो सिर्जना","page":66,"text":"त्रिभुज, चतुर्भुज र वृत्तका आकार ट्रेस गर्न।"},{"code":"CREATION-003","theme":"मेरो सिर्जना","page":66,"text":"भुजा र कुनाका आधारमा त्रिभुज र चतुर्भुज पहिचान गरी तिनका भुजा र कुनाको सङ्ख्या बताउन।"},{"code":"COMMUNICATION-001","theme":"सञ्चार प्रविधि र बजार","page":67,"text":"रु. १००० सम्मका सिक्का तथा नोट चिन्न।"},{"code":"COMMUNICATION-002","theme":"सञ्चार प्रविधि र बजार","page":67,"text":"रुपान्तर गर्न नपर्ने मुद्रा सम्बन्धी जोड र घटाउ गर्न।"},{"code":"COMMUNICATION-003","theme":"सञ्चार प्रविधि र बजार","page":67,"text":"दिइएको तालिकाबाट जानकारी लिन र दिन।"},{"code":"COMMUNICATION-004","theme":"सञ्चार प्रविधि र बजार","page":67,"text":"दिइएको चित्रग्राफबाट सदस्यहरूको सङ्ख्या गनेर तालिकामा प्रस्तुत गर्न।"},{"code":"NUMBER-001","theme":"सङ्ख्याको ज्ञान","page":68,"text":"१००० सम्मका सङ्ख्यालाई देवनागरी सङ्ख्याङ्कन पद्धतिमा स्थानमान तालिकामा प्रस्तुत गर्न, स्थानमान भन्न, पढ्न र लेख्न।"},{"code":"NUMBER-002","theme":"सङ्ख्याको ज्ञान","page":68,"text":"१०० सम्मका सङ्ख्यालाई देवनागरी सङ्ख्याङ्कन पद्धतिअनुसार अक्षरमा पढ्न र लेख्न।"},{"code":"NUMBER-003","theme":"सङ्ख्याको ज्ञान","page":68,"text":"१००० सम्मका सङ्ख्यालाई हिन्दु-अरेबिक सङ्ख्याङ्कन पद्धतिमा स्थानमान तालिकामा प्रस्तुत गर्न, स्थानमान भन्न, पढ्न र लेख्न।"},{"code":"NUMBER-004","theme":"सङ्ख्याको ज्ञान","page":68,"text":"१०० सम्मका सङ्ख्यालाई हिन्दु-अरेबिक सङ्ख्याङ्कन पद्धतिअनुसार अक्षरमा पढ्न र लेख्न।"},{"code":"OPERATIONS-001","theme":"गणितका आधारभूत क्रिया","page":69,"text":"ठोस सामग्री, चित्र, स्थानमान तालिका र सङ्केत प्रयोग गरी हात नलाई वा हात लगाई योगफल १००० आउनेसम्मका सङ्ख्याहरूको जोड गर्न।"},{"code":"OPERATIONS-002","theme":"गणितका आधारभूत क्रिया","page":69,"text":"ठोस सामग्री, चित्र, स्थानमान तालिका र सङ्केत प्रयोग गरी तीन अङ्कसम्मका सङ्ख्याको सापटी लिनुपर्ने वा नपर्ने घटाउ गर्न।"},{"code":"OPERATIONS-003","theme":"गणितका आधारभूत क्रिया","page":69,"text":"१० सम्मको गुणन तालिका निर्माण गर्न।"},{"code":"OPERATIONS-004","theme":"गणितका आधारभूत क्रिया","page":69,"text":"१० सम्मको गुणन तालिकामा आधारित रहेर दुई अङ्कसम्मका सङ्ख्यालाई १० सम्मको सङ्ख्याले निःशेष भाग जाने भाग गर्न।"}].map((item) => ({
+  outcomeCode: `CDC-G2-MATH-${item.code}`,
+  sourceCode: 'CDC-STUDENT-ASSESSMENT-GUIDE-G1-3-2076',
+  sourceVersion: '2076',
+  grade: 2,
+  subjectCode: 'MATH',
+  subjectName: 'Mathematics',
+  themeTitle: item.theme,
+  skillArea: 'mathematical_reasoning',
+  indicator: item.text,
+  suggestedAssessmentTasks: ['मौखिक कार्य', 'लिखित कार्य', 'प्रयोगात्मक कार्य', 'अवलोकन'],
+  suggestedAssessmentTools: ['रुजुसूची', 'विद्यार्थी कार्य नमुना', 'व्यावहारिक प्रदर्शन'],
+  sourceLocation: { pdfPage: item.page, printedPage: item.page - 53, section: `Grade 2 Mathematics learning achievement assessment form: ${item.theme}; first-pass transcription` },
+}));
+
 const gradeOneMathLearningOutcomes = [
   { code: 'G1-MATH-FAMILY-001', theme: 'म र मेरो परिवार', page: 54, indicator: 'स्थानका आधारमा वस्तुहरूलाई भित्र र बाहिर, अगाडि र पछाडि, तल र माथि, दायाँ र बायाँ तथा बीच, नजिक र टाढा छुट्याउन।' },
   { code: 'G1-MATH-FAMILY-002', theme: 'म र मेरो परिवार', page: 54, indicator: 'देवनागरी सङ्ख्याङ्कन पद्धतिमा १० सम्म गन्ती गर्न, पढ्न, लेख्न र तुलना गर्न।' },
@@ -1433,7 +1448,7 @@ async function main() {
   const methodDocs = assessmentMethods.map((item) => ({
     ...item, sourceId: sourceIds.get(item.sourceCode), isActive: true,
   }));
-  const outcomeDocs = [...learningOutcomes, ...nepaliLearningOutcomes, ...nepaliDailyLifeLearningOutcomes, ...nepaliThemeLearningOutcomes, ...gradeTwoNepaliLearningOutcomes, ...gradeThreeNepaliLearningOutcomes, ...gradeOneMathLearningOutcomes].map((item) => ({ ...item, sourceId: sourceIds.get(item.sourceCode), isActive: true }));
+  const outcomeDocs = [...learningOutcomes, ...nepaliLearningOutcomes, ...nepaliDailyLifeLearningOutcomes, ...nepaliThemeLearningOutcomes, ...gradeTwoNepaliLearningOutcomes, ...gradeThreeNepaliLearningOutcomes, ...gradeOneMathLearningOutcomes, ...gradeTwoMathLearningOutcomes].map((item) => ({ ...item, sourceId: sourceIds.get(item.sourceCode), isActive: true }));
   const scaleDocs = assessmentScales.map((item) => ({
     ...item, sourceId: sourceIds.get(item.sourceCode), isActive: true,
   }));
