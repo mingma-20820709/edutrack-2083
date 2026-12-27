@@ -230,6 +230,10 @@ export class UpdateQuizDto {
   @IsOptional() @IsInt() @Min(0) @Max(20) extraQuestionsPerRound?: number;
   @IsOptional() @IsDateString() selectionDate?: string;
   @IsOptional() @IsDateString() finalCompetitionDate?: string;
+  @IsOptional() @IsArray() @IsString({ each: true }) topics?: string[];
+  @IsOptional() @IsArray() @IsString({ each: true }) curriculumUnits?: string[];
+  @IsOptional() @IsArray() @IsString({ each: true }) curriculumLessons?: string[];
+  @IsOptional() @IsArray() @IsObject({ each: true }) curriculumDetails?: Array<{ unitTitle: string; unitOrder?: number; lessonTitle: string; topics: string[] }>;
   @IsOptional() @IsEnum(QUIZ_ROTATION_TYPES) rotationType?: QuizRotationType;
   @IsOptional() @IsEnum(QUIZ_ROUND_FORMATS) roundFormat?: QuizRoundFormat;
   @IsOptional() @IsEnum(QUIZ_QUESTION_FORMATS) questionFormat?: QuizQuestionFormat;
