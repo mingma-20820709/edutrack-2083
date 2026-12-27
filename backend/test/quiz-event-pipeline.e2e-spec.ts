@@ -165,6 +165,13 @@ describe('Competition event qualification pipeline (isolated MongoDB e2e)', () =
     await withSchoolId(new Types.ObjectId().toString(), async () => {
       const actorId = new Types.ObjectId();
       const studentIds = Array.from({ length: 5 }, () => new Types.ObjectId());
+      await studentModel.insertMany(studentIds.map((studentId, index) => ({
+        _id: studentId,
+        admissionNumber: `PIPELINE-${studentId.toString()}`,
+        firstName: 'Attempt',
+        lastName: `Candidate ${index + 1}`,
+        status: 'active',
+      })));
       const groupA = await groupModel.create({ name: 'Attempt Pipeline A', createdBy: actorId, maxMembers: 2, applicants: [] });
       const groupB = await groupModel.create({ name: 'Attempt Pipeline B', createdBy: actorId, maxMembers: 2, applicants: [] });
       const questionIds = Array.from({ length: 5 }, () => new Types.ObjectId());
