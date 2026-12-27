@@ -61,7 +61,6 @@ export class CurriculumSource {
 }
 export const CurriculumSourceSchema = SchemaFactory.createForClass(CurriculumSource);
 skipSchoolTenant(CurriculumSourceSchema);
-CurriculumSourceSchema.index({ sourceCode: 1 }, { unique: true });
 
 @Schema({ timestamps: true, collection: 'cdc_learning_activities' })
 export class LearningActivity {
@@ -145,7 +144,6 @@ export class LearningActivity {
 }
 export const LearningActivitySchema = SchemaFactory.createForClass(LearningActivity);
 skipSchoolTenant(LearningActivitySchema);
-LearningActivitySchema.index({ activityCode: 1 }, { unique: true });
 LearningActivitySchema.index({ educationLevel: 1, grades: 1, subjectCode: 1, activityType: 1 });
 
 @Schema({ timestamps: true, collection: 'cdc_assessment_schemes' })
@@ -191,7 +189,6 @@ export class AssessmentScheme {
 }
 export const AssessmentSchemeSchema = SchemaFactory.createForClass(AssessmentScheme);
 skipSchoolTenant(AssessmentSchemeSchema);
-AssessmentSchemeSchema.index({ schemeCode: 1 }, { unique: true });
 
 @Schema({ timestamps: true, collection: 'cdc_assessment_rubrics' })
 export class AssessmentRubric {
@@ -236,4 +233,3 @@ export class AssessmentRubric {
 }
 export const AssessmentRubricSchema = SchemaFactory.createForClass(AssessmentRubric);
 skipSchoolTenant(AssessmentRubricSchema);
-AssessmentRubricSchema.index({ rubricCode: 1 }, { unique: true });
