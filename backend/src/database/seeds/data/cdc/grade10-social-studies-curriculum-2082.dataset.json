@@ -1,0 +1,767 @@
+{
+  "formatVersion": 1,
+  "datasetCode": "CDC-SEC-2082-G10-SOCIAL-CURRICULUM",
+  "datasetVersion": "1.0.0",
+  "status": "verified",
+  "generatedAt": "2026-12-27",
+  "coverage": {
+    "level": "secondary",
+    "grade": "10",
+    "subject": "Social Studies",
+    "curriculumEdition": "2082 BS",
+    "completeness": "verified-grade-specific-curriculum-slice",
+    "notes": "Grade 10-specific social studies curriculum slice from the CDC 2082 Grades 9–10 curriculum. Includes the official 10 subject areas, all 32 Grade 10 learning outcomes from the grade-wise outcomes table, and prescribed 4 credit hours / 128 annual working hours. Detailed learning-content tables, activities and assessment criteria are not yet fully extracted."
+  },
+  "sources": [
+    {
+      "code": "CDC-G9-10-SOCIAL-CURRICULUM-2082",
+      "title": "सामाजिक अध्ययन पाठ्यक्रम, २०८२ — माध्यमिक तह (कक्षा ९–१०)",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://giwmscdnone.gov.np/media/pdf_upload/social%209-10_oe5hq7v.pdf",
+      "publicationYear": "2082 BS",
+      "retrievedAt": "2026-12-27"
+    }
+  ],
+  "collections": {
+    "cdc_curriculum_frameworks": [
+      {
+        "code": "NCF-2076",
+        "title": "National Curriculum Framework for School Education, 2076",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      }
+    ],
+    "cdc_curriculum_versions": [
+      {
+        "code": "SEC-2082-G9-10",
+        "title": "Social Studies Curriculum 2082 — Grades 9 and 10",
+        "parentCode": "NCF-2076",
+        "frameworkCode": "NCF-2076",
+        "edition": "2082 BS",
+        "coverage": "Grades 9 and 10",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      }
+    ],
+    "cdc_education_levels": [
+      {
+        "code": "SECONDARY",
+        "title": "Secondary Education",
+        "order": 3,
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      }
+    ],
+    "cdc_grades": [
+      {
+        "code": "G10",
+        "title": "Grade 10",
+        "parentCode": "SECONDARY",
+        "gradeNumber": 10,
+        "order": 10,
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      }
+    ],
+    "cdc_programmes": [
+      {
+        "code": "GENERAL-SECONDARY",
+        "title": "General Secondary Education",
+        "educationLevelCode": "SECONDARY",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      }
+    ],
+    "cdc_subjects": [
+      {
+        "code": "SOC",
+        "title": "Social Studies",
+        "subjectArea": "Social Sciences",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      }
+    ],
+    "cdc_curriculum_subjects": [
+      {
+        "code": "SEC2082-G10-SOC",
+        "title": "Social Studies — Grade 10",
+        "parentCode": "SOC",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "programmeCode": "GENERAL-SECONDARY",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      }
+    ],
+    "cdc_workload_rules": [],
+    "cdc_subject_workloads": [
+      {
+        "code": "SEC2082-G10-SOC-WORKLOAD",
+        "title": "Grade 10 Social Studies prescribed workload",
+        "parentCode": "SOC",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "programmeCode": "GENERAL-SECONDARY",
+        "creditHours": 4,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      }
+    ],
+    "cdc_textbooks": [],
+    "cdc_textbook_editions": [],
+    "cdc_content_nodes": [
+      {
+        "code": "SEC2082-G10-SOC-AREA-01",
+        "title": "हामी र हाम्रो समाज",
+        "nodeType": "THEME",
+        "order": 1,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "sourcePage": "2-4",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-AREA-02",
+        "title": "विकासका पूर्वाधार",
+        "nodeType": "THEME",
+        "order": 2,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "sourcePage": "2-4",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-AREA-03",
+        "title": "हाम्रा मूल्यमान्यता",
+        "nodeType": "THEME",
+        "order": 3,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "sourcePage": "2-4",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-AREA-04",
+        "title": "सामाजिक सुधार",
+        "nodeType": "THEME",
+        "order": 4,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "sourcePage": "2-4",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-AREA-05",
+        "title": "नागरिक चेतना",
+        "nodeType": "THEME",
+        "order": 5,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "sourcePage": "2-4",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-AREA-06",
+        "title": "हाम्रो पृथ्वी",
+        "nodeType": "THEME",
+        "order": 6,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "sourcePage": "2-4",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-AREA-07",
+        "title": "आर्थिक क्रियाकलाप",
+        "nodeType": "THEME",
+        "order": 7,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "sourcePage": "2-4",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-AREA-08",
+        "title": "हाम्रो विगत",
+        "nodeType": "THEME",
+        "order": 8,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "sourcePage": "2-4",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-AREA-09",
+        "title": "अन्तर्राष्ट्रिय सम्बन्ध र सहयोग",
+        "nodeType": "THEME",
+        "order": 9,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "sourcePage": "2-4",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-AREA-10",
+        "title": "जनसङ्ख्या व्यवस्थापन",
+        "nodeType": "THEME",
+        "order": 10,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "sourcePage": "2-4",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      }
+    ],
+    "cdc_learning_outcomes": [
+      {
+        "code": "SEC2082-G10-SOC-LO-01-SOCIALISATION",
+        "title": "सामाजिकीकरणको अवधारणा बताई सोअनुरूपको व्यवहार प्रदर्शन गर्न",
+        "skillArea": "SOCIAL_STUDIES",
+        "order": 1,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "sourcePage": "2-4",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-LO-02-SOCIAL-DIVERSITY",
+        "title": "सामाजिक/सांस्कृतिक विविधतासँग परिचित भई सामाजिक सद्भाव कायम गर्न",
+        "skillArea": "SOCIAL_STUDIES",
+        "order": 2,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "sourcePage": "2-4",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-LO-03-SUSTAINABLE-DEVELOPMENT",
+        "title": "दिगो विकासको परिचय दिई यसको औचित्य बताउन",
+        "skillArea": "SOCIAL_STUDIES",
+        "order": 3,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "sourcePage": "2-4",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-LO-04-ENERGY",
+        "title": "नेपालमा ऊर्जाको महत्त्व तथा सम्भावना एवम् ऊर्जा र आर्थिक विकासबिचको अन्तरसम्बन्ध खोजी गर्न",
+        "skillArea": "SOCIAL_STUDIES",
+        "order": 4,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "sourcePage": "2-4",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-LO-05-TRADITIONAL-KNOWLEDGE",
+        "title": "परम्परागत ज्ञान, सिप र प्रविधिको महत्त्व बताउन तथा तिनको सिर्जनशील प्रयोग गर्न",
+        "skillArea": "SOCIAL_STUDIES",
+        "order": 5,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "sourcePage": "2-4",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-LO-06-HERITAGE",
+        "title": "हाम्रो सम्पदाको पहिचान गरी संरक्षण कार्यमा सहभागी हुन",
+        "skillArea": "SOCIAL_STUDIES",
+        "order": 6,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "sourcePage": "2-4",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-LO-07-SELF-MANAGEMENT",
+        "title": "स्वव्यवस्थापनका सिप अवलम्बन गर्न",
+        "skillArea": "SOCIAL_STUDIES",
+        "order": 7,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "sourcePage": "2-4",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-LO-08-ARTS",
+        "title": "नेपाली लोक तथा शास्त्रीय कलाको प्रवर्द्धन गर्न",
+        "skillArea": "SOCIAL_STUDIES",
+        "order": 8,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "sourcePage": "2-4",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-LO-09-DIGNITY",
+        "title": "असहाय र अपाङ्गता भएका व्यक्तिको योगदानको सम्मान गर्दै उहाँबाट प्रेरणा लिन",
+        "skillArea": "SOCIAL_STUDIES",
+        "order": 9,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "sourcePage": "2-4",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-LO-10-SOCIAL-REFORM",
+        "title": "समाज सुधारका बाधकत्व पहिचान गरी समाधानका उपाय अवलम्बन गर्न",
+        "skillArea": "SOCIAL_STUDIES",
+        "order": 10,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "sourcePage": "2-4",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-LO-11-CIVIL-SOCIETY",
+        "title": "समाज सुधारमा नागरिक समाजको भूमिका खोजी गरी आफ्नो भूमिका निर्वाह गर्न",
+        "skillArea": "SOCIAL_STUDIES",
+        "order": 11,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "sourcePage": "2-4",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-LO-12-GOVERNANCE",
+        "title": "शासकीय स्वरूपको परिचय दिई नेपालको संसदीय शासन प्रणालीका विशेषता प्रस्तुत गर्न",
+        "skillArea": "SOCIAL_STUDIES",
+        "order": 12,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "sourcePage": "2-4",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-LO-13-FEDERAL-LEGISLATURE",
+        "title": "सङ्घीय व्यवस्थापिकाको परिचय र कार्य उल्लेख गर्न",
+        "skillArea": "SOCIAL_STUDIES",
+        "order": 13,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "sourcePage": "2-4",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-LO-14-FEDERAL-EXECUTIVE",
+        "title": "सङ्घीय कार्यपालिकाको परिचय र कार्य उल्लेख गर्न",
+        "skillArea": "SOCIAL_STUDIES",
+        "order": 14,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "sourcePage": "2-4",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-LO-15-JUDICIARY",
+        "title": "न्यायपालिकाको परिचय र कार्य उल्लेख गर्न",
+        "skillArea": "SOCIAL_STUDIES",
+        "order": 15,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "sourcePage": "2-4",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-LO-16-HUMAN-RIGHTS",
+        "title": "मानव अधिकार संरक्षणमा राष्ट्रिय मानव अधिकार आयोगको भूमिका प्रस्तुत गर्न",
+        "skillArea": "SOCIAL_STUDIES",
+        "order": 16,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "sourcePage": "2-4",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-LO-17-CLIMATE",
+        "title": "विश्वको हावापानीमा प्रभाव पार्ने तत्त्व, हावापानीका प्रकार र त्यसले वनस्पति, जीवजन्तु र मानवीय जनजीवनमा पार्ने प्रभाव उल्लेख गर्न",
+        "skillArea": "SOCIAL_STUDIES",
+        "order": 17,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "sourcePage": "2-4",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-LO-18-CLIMATE-CHANGE",
+        "title": "जलवायु परिवर्तनका असर न्यूनीकरण र अनुकूलनको अभ्यास गर्न",
+        "skillArea": "SOCIAL_STUDIES",
+        "order": 18,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "sourcePage": "2-4",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-LO-19-MAP-SKILLS",
+        "title": "नेपालको नक्सा कोर्ने सिपको अभ्यास र नक्साको प्रयोग गर्न",
+        "skillArea": "SOCIAL_STUDIES",
+        "order": 19,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "sourcePage": "2-4",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-LO-20-TOURISM",
+        "title": "नेपालमा पर्यटनको महत्व र सम्भावनाका क्षेत्र खोजी गरी पर्यटन प्रवर्द्धनमा सहभागी हुन",
+        "skillArea": "SOCIAL_STUDIES",
+        "order": 20,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "sourcePage": "2-4",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-LO-21-FINANCIAL-LITERACY",
+        "title": "वित्तीय साक्षरताको व्यावहारिक प्रयोग गर्ने",
+        "skillArea": "SOCIAL_STUDIES",
+        "order": 21,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "sourcePage": "2-4",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-LO-22-INSURANCE",
+        "title": "बिमाको परिचय दिई यसका प्रकार र महत्व उल्लेख गर्न",
+        "skillArea": "SOCIAL_STUDIES",
+        "order": 22,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "sourcePage": "2-4",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-LO-23-COOPERATIVES",
+        "title": "सहकारीको परिचय दिन र नेपालको आर्थिक विकासमा सहकारीको भूमिका उल्लेख गर्न",
+        "skillArea": "SOCIAL_STUDIES",
+        "order": 23,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "sourcePage": "2-4",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-LO-24-DEMOCRATIC-ERA",
+        "title": "वि. स. २००७ देखि २०१७ सम्म (प्रजातान्त्रिक व्यवस्था) को सामाजिक, आर्थिक उपलब्धि र प्रभाव बताउन",
+        "skillArea": "SOCIAL_STUDIES",
+        "order": 24,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "sourcePage": "2-4",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-LO-25-PANCHAYAT-ERA",
+        "title": "वि. स. २०१७ देखि २०४६ सम्म (पञ्चायती शासन व्यवस्था) को प्रमुख सामाजिक तथा आर्थिक उपलब्धि र प्रभाव बताउन",
+        "skillArea": "SOCIAL_STUDIES",
+        "order": 25,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "sourcePage": "2-4",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-LO-26-MULTIPARTY-ERA",
+        "title": "वि.स. २०४६ देखि २०६३ सम्म (बहुदलीय शासन व्यवस्था) को सामाजिक र आर्थिक उपलब्धि खोजी गर्न",
+        "skillArea": "SOCIAL_STUDIES",
+        "order": 26,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "sourcePage": "2-4",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-LO-27-REPUBLIC-ERA",
+        "title": "वि.स. २०६३ देखि हालसम्म (लोकतान्त्रिक गणतन्त्रात्मक शासन व्यवस्था) को सामाजिक र आर्थिक उपलब्धि विश्लेषण गर्न",
+        "skillArea": "SOCIAL_STUDIES",
+        "order": 27,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "sourcePage": "2-4",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-LO-28-RENAISSANCE",
+        "title": "पुनर्जागरणको परिचय दिई यसले मानव जीवनमा पारेको प्रभाव बताउन",
+        "skillArea": "SOCIAL_STUDIES",
+        "order": 28,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "sourcePage": "2-4",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-LO-29-UNITED-NATIONS",
+        "title": "संयुक्त राष्ट्रसङ्घको परिचय दिई यसका अङ्गका कार्य उल्लेख गर्न",
+        "skillArea": "SOCIAL_STUDIES",
+        "order": 29,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "sourcePage": "2-4",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-LO-30-NEPAL-UN",
+        "title": "संयुक्त राष्ट्रसङ्घमा नेपालको भूमिका उल्लेख गर्न",
+        "skillArea": "SOCIAL_STUDIES",
+        "order": 30,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "sourcePage": "2-4",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-LO-31-POPULATION-DISTRIBUTION",
+        "title": "नेपालको वर्तमान जनसङ्ख्याको वितरण र यसले पारेको प्रभाव विश्लेषण गर्न",
+        "skillArea": "SOCIAL_STUDIES",
+        "order": 31,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "sourcePage": "2-4",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-LO-32-FAMILY-PLANNING",
+        "title": "गुणस्तरीय जीवनका लागि पारिवारिक योजना निर्माण गर्न",
+        "skillArea": "SOCIAL_STUDIES",
+        "order": 32,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "sourcePage": "2-4",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      }
+    ]
+  }
+}
