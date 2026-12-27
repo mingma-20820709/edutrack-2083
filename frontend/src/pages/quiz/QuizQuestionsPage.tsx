@@ -3,6 +3,7 @@ import { Alert, Badge, Button, Card, Group, Skeleton, Stack, Text, TextInput, Ti
 import { notifications } from '@mantine/notifications';
 import { useParams } from 'react-router-dom';
 import api from '../../lib/api';
+import { markQuizWorkspaceSaved } from '../../lib/quizWorkspace';
 
 type Question = {
   questionId: string; text: string; type?: string; category?: string; topic?: string;
@@ -60,6 +61,7 @@ export function QuizQuestionsPage() {
         questionCategories: splitValues(value.categories),
         questionTopics: splitValues(value.topics),
       });
+      markQuizWorkspaceSaved(quizId);
       notifications.show({ title: 'Question filters saved', message: `${round.name} filters updated.`, color: 'green' });
       await load();
     } catch (error) {
@@ -74,6 +76,7 @@ export function QuizQuestionsPage() {
       const { data } = await api.post<{ mainQuestionCount: number; reserveQuestionCount: number }>(
         `/quiz/quizzes/${quizId}/rounds/${round._id}/auto-select-questions`,
       );
+      markQuizWorkspaceSaved(quizId);
       notifications.show({
         title: 'Questions allocated',
         message: `${data.mainQuestionCount} main and ${data.reserveQuestionCount} reserve questions assigned to ${round.name}.`,
