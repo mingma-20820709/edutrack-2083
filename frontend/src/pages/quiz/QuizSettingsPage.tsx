@@ -76,8 +76,8 @@ export function QuizSettingsPage() {
         ...form,
         title: form.title.trim(),
         description: form.description?.trim() || '',
-        selectionDate: hasSelection && form.selectionDate ? new Date(form.selectionDate).toISOString() : undefined,
-        finalCompetitionDate: hasSelection && form.finalCompetitionDate ? new Date(form.finalCompetitionDate).toISOString() : undefined,
+        selectionDate: hasSelection && form.selectionDate ? new Date(form.selectionDate).toISOString() : null,
+        finalCompetitionDate: hasSelection && form.finalCompetitionDate ? new Date(form.finalCompetitionDate).toISOString() : null,
       };
       await api.patch(`/quiz/quizzes/${quizId}`, payload);
       notifications.show({ title: 'Settings saved', message: 'Your quiz configuration has been updated.', color: 'green' });
