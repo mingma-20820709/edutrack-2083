@@ -132,6 +132,13 @@ function validateDataset(dataset: Dataset) {
     }
   }
 
+  const contentNodeCodes = codesByCollection.get('cdc_content_nodes');
+  for (const row of dataset.collections?.cdc_content_nodes ?? []) {
+    if (row.parentCode && !contentNodeCodes?.has(row.parentCode)) {
+      errors.push(`cdc_content_nodes/${row.code}: parentCode must reference another content node in this dataset version.`);
+    }
+  }
+
   if (dataset.status !== 'verified') {
     errors.push('Dataset status is draft. It may be dry-run inspected but cannot be applied.');
   }
