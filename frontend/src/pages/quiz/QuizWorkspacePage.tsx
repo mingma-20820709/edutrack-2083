@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useLocation, useNavigate, useOutletContext, useParams } from 'react-router-dom';
 import { Alert, Badge, Button, Card, Group, SimpleGrid, Skeleton, Stack, Text, ThemeIcon, Title } from '@mantine/core';
-import { IconBook, IconClipboardCheck, IconClock, IconPlayerPlay, IconSettings, IconTrophy, IconUsersGroup } from '@tabler/icons-react';
+import { IconBook, IconClipboardCheck, IconPlayerPlay, IconSettings, IconTrophy, IconUsersGroup } from '@tabler/icons-react';
 import api from '../../lib/api';
 
 type QuizData = {
