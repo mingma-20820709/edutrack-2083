@@ -117,7 +117,7 @@ npm run seed:cdc:master -- --dry-run --strict --dataset src/database/seeds/data/
 
 ## Grade 10 Social Studies curriculum (2082 BS)
 
-`grade10-social-studies-curriculum-2082.dataset.json` is a verified Grade 10 slice of the CDC Social Studies curriculum, 2082, for Grades 9–10. It records the 10 official subject areas, all 32 Grade 10 learning outcomes, the prescribed workload of 4 credit hours / 128 annual working hours, the detailed-content rows 1.1–1.2, 2.1–2.3, 3.1–3.4, 4.1–4.2, 5.1 and 6.1–6.3 (with source-prescribed activities and assessment methods), and 28 suggested project/practical tasks. It remains a partial detailed-content extraction; the other detailed-content rows are not yet imported.
+`grade10-social-studies-curriculum-2082.dataset.json` is a verified Grade 10 slice of the CDC Social Studies curriculum, 2082, for Grades 9–10. It records the 10 official subject areas, all 32 Grade 10 learning outcomes, the prescribed workload of 4 credit hours / 128 annual working hours, the detailed-content rows 1.1–1.2, 2.1–2.3, 3.1–3.4, 4.1–4.2, 5.1, 6.1–6.3, 7.1, 7.3–7.4, selected history rows, 9.1 and 10.1–10.2 (with source-prescribed activities and assessment methods), and 28 suggested project/practical tasks. It remains a partial detailed-content extraction. Additional verified rows 7.1, 7.3–7.4, selected history rows (Panchayat and multiparty eras), 9.1, and 10.1–10.2 have since been added; row 7.2 (financial literacy), intervening history rows and other remaining rows still require extraction.
 
 Official CDC curriculum PDF: https://giwmscdnone.gov.np/media/pdf_upload/social%209-10_oe5hq7v.pdf
 
@@ -138,3 +138,10 @@ Sources: https://giwmscdnone.gov.np/media/pdf_upload/social%209-10_oe5hq7v.pdf (
 
 
 The same 2082 curriculum also contains a separate Grade 10 **suggested project and practical-work** table. Its 28 listed tasks across all 10 subject areas have now been imported as `PROJECT_WORK` nodes, retaining their subject-area parent, original Nepali instructions and printed-page provenance (pages 53–54). The curriculum's common project-work assessment guidance is separately stored with its six criteria: participation, activity, creativity, punctuality, presentation and documentation. These are suggestions in the national curriculum, not compulsory textbook chapters or invented lesson topics.
+
+
+### Additional Grade 10 Social Studies rows added (27 December 2026)
+
+The dataset now includes 8 further verified detailed-content sections: **7.1 पर्यटन** (18 working hours), **7.3 बिमा**, **7.4 सहकारी**, **5.2 पञ्चायती शासन व्यवस्था (२०१७–२०४६)**, **5.3 बहुदलीय शासन व्यवस्था (२०४६–२०६३)**, **9.1 संयुक्त राष्ट्रसङ्घ र नेपाल**, **10.1 जनसङ्ख्याको वितरण** (5 working hours), and **10.2 गुणस्तरीय जीवनका लागि पारिवारिक योजना**. Each section has source-page provenance and extracted topic, learning-activity and assessment-method nodes where the official table exposes them. The curriculum's financial-literacy row (Grade 10 outcome 21), some other history rows, and remaining sections are deliberately still outstanding rather than being filled from non-CDC sources.
+
+Official CDC source pages: PDF pages 43, 45–47 and 50–51 (printed pages 41, 43–45 and 48–49): https://giwmscdnone.gov.np/media/pdf_upload/social%209-10_oe5hq7v.pdf
