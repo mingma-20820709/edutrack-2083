@@ -82,7 +82,6 @@ const REQUIRED_REFERENCES: Partial<Record<CdcCollectionName, string[]>> = {
   cdc_curriculum_subjects: ['curriculumVersionCode'],
   cdc_subject_workloads: ['curriculumVersionCode', 'gradeCode'],
   cdc_textbooks: ['gradeCode', 'subjectCode'],
-  cdc_content_nodes: ['textbookCode'],
 };
 
 function parseArgs() {
