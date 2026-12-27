@@ -80,6 +80,7 @@ The theme table is taken from the official CDC Secondary Education Curriculum 20
 To validate the first verified Grade 10 English slice without writing to MongoDB:
 
 ```bash
+npm run seed:cdc:master -- --dry-run --strict --dataset src/database/seeds/data/cdc/grade9-english-2078.dataset.json
 npm run seed:cdc:master -- --dry-run --strict --dataset src/database/seeds/data/cdc/grade10-english-2078.dataset.json
 ```
 
