@@ -8,6 +8,7 @@ export class LearningActivitiesService {
   constructor(
     @InjectModel(CurriculumSource.name) private readonly sources: Model<CurriculumSource>,
     @InjectModel(LearningActivity.name) private readonly activities: Model<LearningActivity>,
+    @InjectModel(LearningOutcome.name) private readonly outcomes: Model<LearningOutcome>,
     @InjectModel(AssessmentScheme.name) private readonly schemes: Model<AssessmentScheme>,
     @InjectModel(AssessmentRubric.name) private readonly rubrics: Model<AssessmentRubric>,
     @InjectModel(AssessmentMethod.name) private readonly methods: Model<AssessmentMethod>,
@@ -31,6 +32,20 @@ export class LearningActivitiesService {
     if (filters.activityType) query.activityType = filters.activityType;
     if (filters.sourceCode) query.sourceCode = filters.sourceCode;
     return this.activities.find(query).sort({ grades: 1, subjectCode: 1, activityCode: 1 }).lean().exec();
+  }
+
+
+  listLearningOutcomes(filters: { grade?: number; subjectCode?: string; themeTitle?: string; skillArea?: string; sourceCode?: string }) {
+    const query: {
+      isActive: boolean; grade?: number; subjectCode?: string; themeTitle?: string;
+      skillArea?: string; sourceCode?: string;
+    } = { isActive: true };
+    if (filters.grade) query.grade = filters.grade;
+    if (filters.subjectCode) query.subjectCode = filters.subjectCode;
+    if (filters.themeTitle) query.themeTitle = filters.themeTitle;
+    if (filters.skillArea) query.skillArea = filters.skillArea;
+    if (filters.sourceCode) query.sourceCode = filters.sourceCode;
+    return this.outcomes.find(query).sort({ grade: 1, subjectCode: 1, themeTitle: 1, skillArea: 1, outcomeCode: 1 }).lean().exec();
   }
 
   listAssessmentSchemes(grade?: number, subjectCode?: string) {
