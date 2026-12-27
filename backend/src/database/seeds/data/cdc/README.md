@@ -181,3 +181,22 @@ The current dataset contains all **27 Grade 10 detailed-content section headings
 ## Current verified import inventory
 
 The six versioned dataset files currently contain **804 records** in total. This is a verified partial inventory, not full national coverage. The HPE Grade 10 dataset contains 196 records: 143 content nodes and 45 learning outcomes, plus eight framework/workload/subject metadata records. Its content nodes include 12 learning-facilitation methods, four facilitation-guidance records, the assessment framework and component/rubric criteria. The 804-record total is a file-level count; the two English grade datasets share a curriculum edition and are not six unique curriculum versions.
+
+
+## Current verified import inventory (updated 2026-12-27)
+
+The checked-in verified datasets currently contain **926 records across seven dataset files**. This is a partial, source-verified tranche, not complete national CDC coverage.
+
+| Dataset | Records | Coverage |
+|---|---:|---|
+| Grade 9 English curriculum 2078 | 100 | Verified Grade 9 English slice |
+| Grade 10 English curriculum 2078 | 100 | Verified Grade 10 English slice |
+| Grade 10 Science and Technology textbook 2080 | 28 | Official textbook unit headings and edition metadata |
+| Grade 10 Mathematics textbook 2080 | 23 | Official textbook lesson headings and edition metadata |
+| Grade 10 Social Studies curriculum 2082 | 357 | Grade 10 areas, outcomes, detailed content, activities and assessment structures |
+| Grade 10 Health and Physical Education curriculum 2082 | 196 | Grade 10 areas, outcomes, detailed content, projects, facilitation and assessment |
+| Grade 10 Optional Computer Science curriculum (Grades 9–10 source, Grade 10 slice) | 122 | Five areas, 42 content topics, practical tasks, project work, learning activities, 35 outcomes, shared facilitation approaches and assessment framework |
+
+The Optional Computer Science dataset is extracted from the official Grades 9–10 curriculum PDF at https://moecdc.gov.np/storage/gallery/1726386456.pdf. It is a **curriculum** edition (2081 source), not the separate Grade 10 Computer Science textbook (First Edition 2082, CDC E-Library resource 11301). The Grade 10 workload is 4 credit hours / 128 annual working hours; internal and external assessment each carry 50%. The Grade 9-specific content and outcomes are not included in this Grade 10 slice.
+
+CI validates the exact Optional Computer Science counts (79 content nodes, 35 learning outcomes, 122 total records) and dry-runs/applies the dataset against an isolated MongoDB instance. The source register records the curriculum PDF separately from the textbook catalogue entry.
