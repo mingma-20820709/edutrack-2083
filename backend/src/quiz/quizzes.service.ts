@@ -2348,6 +2348,7 @@ export class QuizzesService {
       if (topics.length) and.push({ $or: [{ topic: { $in: topics } }, { curriculumTopicTitle: { $in: topics } }] });
       if (units.length) and.push({ curriculumUnitTitle: { $in: units } });
       if (chapters.length) and.push({ curriculumChapterTitle: { $in: chapters } });
+      if (chapters.length) and.push({ curriculumChapterTitle: { $in: chapters } });
       if (lessons.length) and.push({ curriculumLessonTitle: { $in: lessons } });
       if (and.length) filter.$and = and;
       const docs = await this.sharedQuestionModel.find(filter).limit(500).lean();
@@ -3338,6 +3339,10 @@ export class QuizzesService {
           subject: q.subject,
           category: q.category,
           topic: q.topic,
+          curriculumUnitTitle: q.curriculumUnitTitle,
+          curriculumChapterTitle: q.curriculumChapterTitle,
+          curriculumLessonTitle: q.curriculumLessonTitle,
+          curriculumTopicTitle: q.curriculumTopicTitle,
           compatibleRoundFormats: q.compatibleRoundFormats ?? [],
           difficulty: q.difficulty,
         });
@@ -3414,6 +3419,7 @@ export class QuizzesService {
           category: question.category,
           topic: question.topic,
           curriculumUnitTitle: question.curriculumUnitTitle,
+          curriculumChapterTitle: question.curriculumChapterTitle,
           curriculumLessonTitle: question.curriculumLessonTitle,
           curriculumTopicTitle: question.curriculumTopicTitle,
           compatibleRoundFormats: question.compatibleRoundFormats ?? [],
@@ -3439,6 +3445,9 @@ export class QuizzesService {
       ...(autoPick.categories?.length ? { category: { $in: autoPick.categories } } : {}),
       ...(!autoPick.categories?.length && autoPick.category ? { category: autoPick.category } : {}),
       ...(autoPick.topics?.length ? { topic: { $in: autoPick.topics } } : {}),
+      ...(autoPick.curriculumUnits?.length ? { curriculumUnitTitle: { $in: autoPick.curriculumUnits } } : {}),
+      ...(autoPick.curriculumChapters?.length ? { curriculumChapterTitle: { $in: autoPick.curriculumChapters } } : {}),
+      ...(autoPick.curriculumLessons?.length ? { curriculumLessonTitle: { $in: autoPick.curriculumLessons } } : {}),
       ...(allowedCategories.length && !autoPick.categories?.length && !autoPick.category
         ? { category: { $in: allowedCategories } }
         : {}),
