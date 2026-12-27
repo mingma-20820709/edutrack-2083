@@ -67,9 +67,34 @@ export function QuizRoundsPage() {
     setSaving(true);
     try{
       for (const round of rounds) {
-        const { _id,...payload }=round;
-        if (_id) await api.patch(`/quiz/quizzes/${quizId}/rounds/${_id}`,payload);
-        else await api.post(`/quiz/quizzes/${quizId}/rounds`,payload);
+        // Build an explicit DTO payload. The loaded API document also contains
+        // database-managed fields (programmeQuizId, order, reserve snapshots,
+        // schoolId, timestamps and __v), which must never be sent back as input.
+        const payload = {
+          name: round.name,
+          format: round.format,
+          questionFormat: round.questionFormat,
+          answerMode: round.answerMode,
+          questionCategoryMode: round.questionCategoryMode,
+          timeLimitSeconds: round.timeLimitSeconds,
+          correctPoints: round.correctPoints,
+          wrongPenalty: round.wrongPenalty,
+          negativeMarkingEnabled: round.negativeMarkingEnabled,
+          allowPass: round.allowPass,
+          passPoints: round.passPoints,
+          maxPassesPerQuestion: round.maxPassesPerQuestion,
+          rotationType: round.rotationType,
+          allowAudienceFallback: round.allowAudienceFallback,
+          audienceAnswerSeconds: round.audienceAnswerSeconds,
+          audiencePoints: round.audiencePoints,
+          questionCount: round.questionCount,
+          qualificationMarks: round.qualificationMarks,
+        };
+        if (round._id) {
+          await api.patch(`/quiz/quizzes/${quizId}/rounds/${round._id}`, payload);
+        } else {
+          await api.post(`/quiz/quizzes/${quizId}/rounds`, payload);
+        }
       }
       notifications.show({title:'Rounds saved',message:`Saved ${rounds.length} round configuration(s).`,color:'green'});
       await load();
