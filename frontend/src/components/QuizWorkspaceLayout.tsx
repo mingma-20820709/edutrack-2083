@@ -72,7 +72,7 @@ export function QuizWorkspaceLayout() {
         </Stack>
         <Box style={{ flex: 1 }}/>
         <Divider my="sm"/>
-        <Text size="xs" c="dimmed" px="sm">Changes here apply only to this quiz.</Text>
+        <Text size="xs" c="dimmed" px="sm">A green check means this section has saved successfully. Changes here apply only to this quiz.</Text>
       </AppShell.Navbar>
       <AppShell.Main style={{ minHeight: '100vh', background: 'var(--mantine-color-body)' }}>
         <ScrollArea h="calc(100vh - 72px)" type="auto">
