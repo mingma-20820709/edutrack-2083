@@ -202,6 +202,20 @@
       "edition": "2076 BS",
       "verificationStatus": "catalog_verified",
       "notes": "Official CDC library catalogue record for the national curriculum framework referenced by the Secondary Education Curriculum 2078."
+    },
+    {
+      "code": "CDC-G9-10-SOCIAL-CURRICULUM-2082",
+      "title": "सामाजिक अध्ययन पाठ्यक्रम, २०८२ — माध्यमिक तह (कक्षा ९–१०)",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://giwmscdnone.gov.np/media/pdf_upload/social%209-10_oe5hq7v.pdf",
+      "sourceType": "official_curriculum_pdf",
+      "coverage": [
+        "Grades 9-10 Social Studies"
+      ],
+      "edition": "2082 BS",
+      "verificationStatus": "verified",
+      "sourcePages": "Grade 10 subject areas and grade-wise learning outcomes: printed pages 2-4; subject workload 4 credit hours / 128 annual working hours: title page",
+      "notes": "The extracted PDF cover contains a stale 2079 heading, while its internal title page identifies the curriculum as 2082. Dataset imports the Grade 10-specific outcomes and prescribed workload; detailed content tables, activities and assessment criteria remain to be extracted."
     }
   ]
 }
