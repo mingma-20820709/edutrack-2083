@@ -18,13 +18,19 @@ export function CdcMasterPage() {
   const [overview,setOverview]=useState<Overview|null>(null);
   const [collection,setCollection]=useState('cdc_curriculum_frameworks');
   const [search,setSearch]=useState('');
+  const [gradeCode,setGradeCode]=useState<string|null>(null);
+  const [subjectCode,setSubjectCode]=useState<string|null>(null);
+  const [grades,setGrades]=useState<OptionRecord[]>([]);
+  const [subjects,setSubjects]=useState<OptionRecord[]>([]);
   const [page,setPage]=useState(1);
   const [result,setResult]=useState<RecordResponse>({items:[],count:0,total:0,page:1,pages:0});
   const [loading,setLoading]=useState(true);
   const [recordsLoading,setRecordsLoading]=useState(false);
 
-  useEffect(()=>{ api.get<Overview>('/cdc-curriculum/overview').then(r=>setOverview(r.data)).catch(e=>notifications.show({title:'CDC overview unavailable',message:e?.response?.data?.message||e.message,color:'red'})).finally(()=>setLoading(false)); },[]);
-  useEffect(()=>{ let active=true; setRecordsLoading(true); api.get<RecordResponse>(`/cdc-curriculum/records/${collection}`,{params:{search:search||undefined,page,limit:100}}).then(r=>{if(active)setResult(r.data)}).catch(e=>{if(active)notifications.show({title:'Could not load CDC records',message:e?.response?.data?.message||e.message,color:'red'})}).finally(()=>{if(active)setRecordsLoading(false)}); return ()=>{active=false}; },[collection,search,page]);
+  useEffect(()=>{ api.get<Overview>('/cdc-curriculum/overview').then(r=>setOverview(r.data)).catch(e=>notifications.show({title:'CDC overview unavailable',message:e?.response?.data?.message||e.message,color:'red'})).finally(()=>setLoading(false));
+    Promise.all([api.get<{items:OptionRecord[]}>('/cdc-curriculum/records/cdc_grades',{params:{limit:500}}),api.get<{items:OptionRecord[]}>('/cdc-curriculum/records/cdc_subjects',{params:{limit:500}})]).then(([g,s])=>{setGrades(g.data.items);setSubjects(s.data.items)}).catch(e=>notifications.show({title:'Could not load CDC filters',message:e?.response?.data?.message||e.message,color:'red'}));
+  },[]);
+  useEffect(()=>{ let active=true; setRecordsLoading(true); api.get<RecordResponse>(`/cdc-curriculum/records/${collection}`,{params:{search:search||undefined,gradeCode:gradeCode||undefined,subjectCode:subjectCode||undefined,page,limit:100}}).then(r=>{if(active)setResult(r.data)}).catch(e=>{if(active)notifications.show({title:'Could not load CDC records',message:e?.response?.data?.message||e.message,color:'red'})}).finally(()=>{if(active)setRecordsLoading(false)}); return ()=>{active=false}; },[collection,search,gradeCode,subjectCode,page]);
 
   return <Stack className="page" gap="lg">
     <Group justify="space-between" align="end"><div><Text c="dimmed" size="sm">Academic Management / National Master Data</Text><Title order={2}>CDC Curriculum Master</Title><Text c="dimmed" size="sm">Protected national reference data, curriculum versions, workload and textbook structures.</Text></div><Badge color="blue" variant="light">Read-only master browser</Badge></Group>
