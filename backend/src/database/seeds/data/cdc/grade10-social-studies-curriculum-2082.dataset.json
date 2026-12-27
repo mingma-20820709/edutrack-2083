@@ -10,7 +10,7 @@
     "subject": "Social Studies",
     "curriculumEdition": "2082 BS",
     "completeness": "verified-grade-specific-curriculum-with-detailed-content-expansion-in-progress-and-project-work",
-    "notes": "Grade 10-specific Social Studies curriculum slice: 10 official subject areas, 32 grade-wise learning outcomes, 4 credit hours / 128 annual working hours, detailed content rows 1.1–1.2, 2.1–2.3, 3.1–3.4, 4.1–4.2, 5.1 and 6.1, source-prescribed topics, suggested activities and assessment approaches where extracted, plus 28 project/practical tasks and common project assessment guidance. Remaining detailed rows still require extraction. Individual row hour allocations are stored only where explicitly printed."
+    "notes": "Grade 10-specific Social Studies curriculum slice: 10 official subject areas, 32 grade-wise learning outcomes, 4 credit hours / 128 annual working hours, detailed content rows 1.1–1.2, 2.1–2.3, 3.1–3.4, 4.1–4.2, 5.1 and 6.1–6.3, source-prescribed topics, suggested activities and assessment approaches where extracted, plus 28 project/practical tasks and common project assessment guidance. Remaining detailed rows still require extraction. Individual row hour allocations are stored only where explicitly printed."
   },
   "sources": [
     {
@@ -3357,6 +3357,370 @@
         "pdfPage": 41,
         "description": "समूहकार्यमा सक्रियता, लगनशीलता र नेतृत्वका आधारमा मूल्याङ्कन गर्ने।",
         "method": "OBSERVATION",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-6-2-CLIMATE-CHANGE",
+        "title": "जलवायु परिवर्तन",
+        "nodeType": "CONTENT_SECTION",
+        "order": 2,
+        "parentCode": "SEC2082-G10-SOC-AREA-06",
+        "sourcePage": "40",
+        "pdfPage": 42,
+        "description": "Grade 10 detailed content row; no separate working-hour value is printed in the source row.",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-6-2-CLIMATE-CHANGE-TOPIC-01",
+        "title": "परिचय, कारण र प्रभाव",
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-6-2-CLIMATE-CHANGE",
+        "sourcePage": "40",
+        "pdfPage": 42,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-6-2-CLIMATE-CHANGE-TOPIC-02",
+        "title": "जलवायु परिवर्तनको न्यूनीकरण",
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-6-2-CLIMATE-CHANGE",
+        "sourcePage": "40",
+        "pdfPage": 42,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-6-2-CLIMATE-CHANGE-TOPIC-03",
+        "title": "जलवायु परिवर्तनसँग अनुकूलनको अभ्यास",
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-6-2-CLIMATE-CHANGE",
+        "sourcePage": "40",
+        "pdfPage": 42,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-6-2-CLIMATE-CHANGE-ACT-01",
+        "title": "जलवायु परिवर्तनका कारण र प्रभावको दृश्य अध्ययन",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 1,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-6-2-CLIMATE-CHANGE",
+        "description": "चित्र, चार्ट र भिडियोबाट जलवायु परिवर्तनका कारण र प्रभाव पहिचान गरी छलफल गर्ने।",
+        "method": "AUDIO_VISUAL",
+        "sourcePage": "40",
+        "pdfPage": 42,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-6-2-CLIMATE-CHANGE-ACT-02",
+        "title": "न्यूनीकरण र अनुकूलनका उपायमा समूह छलफल",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 2,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-6-2-CLIMATE-CHANGE",
+        "description": "समूहगत छलफल गरी जलवायु परिवर्तन न्यूनीकरण र अनुकूलनका उपाय टिपोट गरेर निष्कर्ष प्रस्तुत गर्ने।",
+        "method": "GROUP_DISCUSSION",
+        "sourcePage": "40",
+        "pdfPage": 42,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-6-2-CLIMATE-CHANGE-ACT-03",
+        "title": "विद्यालय र समुदायमा सरसफाइ तथा वृक्षरोपण",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 3,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-6-2-CLIMATE-CHANGE",
+        "description": "विद्यालय वा समुदायमा सरसफाइ र वृक्षरोपण गतिविधिमा सहभागी भई न्यूनीकरण तथा अनुकूलनका व्यवहार अभ्यास गर्ने।",
+        "method": "COMMUNITY_ACTION",
+        "sourcePage": "40",
+        "pdfPage": 42,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-6-2-CLIMATE-CHANGE-ASSESS-01",
+        "title": "जलवायु परिवर्तनसम्बन्धी नमुना प्रश्न",
+        "nodeType": "ASSESSMENT_METHOD",
+        "order": 1,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-6-2-CLIMATE-CHANGE",
+        "description": "जलवायु परिवर्तनको परिचय दिनुहोस्; यसका कारण र प्रभाव स्पष्ट पार्नुहोस्; असर न्यूनीकरणका उपाय र नेपालका प्रयास उल्लेख गर्नुहोस्।",
+        "method": "QUESTIONING",
+        "sourcePage": "40",
+        "pdfPage": 42,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-6-2-CLIMATE-CHANGE-ASSESS-02",
+        "title": "समूह छलफल र समुदाय गतिविधिको अवलोकन",
+        "nodeType": "ASSESSMENT_METHOD",
+        "order": 2,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-6-2-CLIMATE-CHANGE",
+        "description": "समूह छलफल, प्रस्तुति, सरसफाइ र वृक्षरोपणमा सहभागिता तथा सक्रियताका आधारमा मूल्याङ्कन गर्ने।",
+        "method": "OBSERVATION",
+        "sourcePage": "40",
+        "pdfPage": 42,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-6-3-MAP-WORK",
+        "title": "नक्साकार्य",
+        "nodeType": "CONTENT_SECTION",
+        "order": 3,
+        "parentCode": "SEC2082-G10-SOC-AREA-06",
+        "sourcePage": "40",
+        "pdfPage": 42,
+        "description": "Grade 10 detailed content row; no separate working-hour value is printed in the source row.",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-6-3-MAP-WORK-TOPIC-01",
+        "title": "नेपालको नक्सा कोर्ने अभ्यास",
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-6-3-MAP-WORK",
+        "sourcePage": "40",
+        "pdfPage": 42,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-6-3-MAP-WORK-TOPIC-02",
+        "title": "उपयुक्त सङ्केत प्रयोग गरी नक्सामा तथ्य भर्ने अभ्यास",
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-6-3-MAP-WORK",
+        "sourcePage": "40",
+        "pdfPage": 42,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-6-3-MAP-WORK-TOPIC-03",
+        "title": "जिपिएस प्रविधिको व्यावहारिक प्रयोग",
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-6-3-MAP-WORK",
+        "sourcePage": "40",
+        "pdfPage": 42,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-6-3-MAP-WORK-TOPIC-04",
+        "title": "डिजिटल नक्साको सामान्य परिचय",
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-6-3-MAP-WORK",
+        "sourcePage": "40",
+        "pdfPage": 42,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-6-3-MAP-WORK-ACT-01",
+        "title": "नेपालको राजनीतिक र भौतिक नक्सा अध्ययन",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 1,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-6-3-MAP-WORK",
+        "description": "एटलसमा नेपालको राजनीतिक तथा भौतिक नक्सा अध्ययन गरी विभिन्न तथ्य पहिचान गर्ने।",
+        "method": "ATLAS_STUDY",
+        "sourcePage": "40",
+        "pdfPage": 42,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-6-3-MAP-WORK-ACT-02",
+        "title": "रेखाङ्कित नक्सामा भौगोलिक तथा अन्य तथ्य भर्ने",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 2,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-6-3-MAP-WORK",
+        "description": "नेपालको रेखाङ्कित नक्सामा नदी, ताल, मुख्य हिमाल, विशेष आर्थिक क्षेत्र, संरक्षित क्षेत्र र विश्वसम्पदा स्थल उपयुक्त सङ्केतबाट देखाउने अभ्यास गर्ने।",
+        "method": "MAP_PRACTICE",
+        "sourcePage": "40",
+        "pdfPage": 42,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-6-3-MAP-WORK-ACT-03",
+        "title": "GPS र डिजिटल नक्साबाट स्थान पहिचान",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 3,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-6-3-MAP-WORK",
+        "description": "GPS वा डिजिटल नक्साको प्रयोग गरी निर्दिष्ट स्थान पत्ता लगाउने अभ्यास गर्ने।",
+        "method": "GPS_PRACTICE",
+        "sourcePage": "40",
+        "pdfPage": 42,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-6-3-MAP-WORK-ASSESS-01",
+        "title": "नक्साकार्यसम्बन्धी नमुना प्रश्न",
+        "nodeType": "ASSESSMENT_METHOD",
+        "order": 1,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-6-3-MAP-WORK",
+        "description": "नक्साको प्रयोग किन गरिन्छ; नदी, ताल र पहाड देखाउन कुन सङ्केत प्रयोग हुन्छ; GPS प्रविधि कुन काममा प्रयोग गर्न सकिन्छ भन्ने प्रश्नको उत्तर दिने।",
+        "method": "QUESTIONING",
+        "sourcePage": "40",
+        "pdfPage": 42,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-6-3-MAP-WORK-ASSESS-02",
+        "title": "नक्सा कोर्ने र तथ्य भर्ने सीपको अवलोकन",
+        "nodeType": "ASSESSMENT_METHOD",
+        "order": 2,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-6-3-MAP-WORK",
+        "description": "विद्यार्थीले नक्सा कोर्ने, उपयुक्त सङ्केत प्रयोग गर्ने र तथ्य भर्ने अभ्यासको अवलोकन गर्ने।",
+        "method": "PRACTICAL_OBSERVATION",
+        "sourcePage": "40",
+        "pdfPage": 42,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-6-3-MAP-WORK-ASSESS-03",
+        "title": "GPS तथा डिजिटल नक्सा प्रयोगको मूल्याङ्कन",
+        "nodeType": "ASSESSMENT_METHOD",
+        "order": 3,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-6-3-MAP-WORK",
+        "description": "GPS वा डिजिटल नक्साबाट निर्दिष्ट स्थान पहिचान गर्दा सहभागिता, सक्रियता र गन्तव्य पहिचानका आधारमा मूल्याङ्कन गर्ने।",
+        "method": "PRACTICAL_ASSESSMENT",
+        "sourcePage": "40",
+        "pdfPage": 42,
         "curriculumVersionCode": "SEC-2082-G9-10",
         "gradeCode": "G10",
         "subjectCode": "SOC",
