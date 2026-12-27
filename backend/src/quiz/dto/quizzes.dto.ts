@@ -221,6 +221,15 @@ export class UpdateQuizDto {
   @IsOptional() @IsString() @IsNotEmpty() @MaxLength(140) title?: string;
   @IsOptional() @IsString() @MaxLength(1000) description?: string;
   @IsOptional() @IsEnum(QUIZ_PARTICIPATION_MODES) participationMode?: QuizParticipationMode;
+  @IsOptional() @IsEnum(QUIZ_QUESTION_SOURCES) questionSource?: 'academic_bank' | 'shared_academic' | 'independent_gk';
+  @IsOptional() @IsEnum(QUIZ_PURPOSES) purpose?: QuizPurpose;
+  @IsOptional() @IsInt() @Min(1) @Max(30) noOfRounds?: number;
+  @IsOptional() @IsInt() @Min(0) @Max(10000) participantCount?: number;
+  @IsOptional() @IsInt() @Min(0) @Max(1000) groupCount?: number;
+  @IsOptional() @IsInt() @Min(0) @Max(100) membersPerGroup?: number;
+  @IsOptional() @IsInt() @Min(0) @Max(20) extraQuestionsPerRound?: number;
+  @IsOptional() @IsDateString() selectionDate?: string;
+  @IsOptional() @IsDateString() finalCompetitionDate?: string;
   @IsOptional() @IsEnum(QUIZ_ROTATION_TYPES) rotationType?: QuizRotationType;
   @IsOptional() @IsEnum(QUIZ_ROUND_FORMATS) roundFormat?: QuizRoundFormat;
   @IsOptional() @IsEnum(QUIZ_QUESTION_FORMATS) questionFormat?: QuizQuestionFormat;
