@@ -37,6 +37,13 @@ The JSON dataset must provide arrays for:
 
 Source-document metadata is imported into `cdc_sources`.
 
+
+## Normalized shared CDC catalogue
+
+The dataset importer keeps the original dataset/version-scoped records as immutable historical snapshots and also upserts reusable catalogue entities into `cdc_catalogue_records`. The normalized catalogue currently covers curriculum frameworks, curriculum versions, education levels, grades, programmes and subjects. Each canonical record is keyed by entity type and stable code; dataset/version provenance and source-attributed title variants are retained in arrays. Re-importing the same dataset is idempotent and does not replace the first canonical title with a later dataset's wording.
+
+The read-only API endpoint `GET /api/cdc-curriculum/catalogue` supports `entityType`, `search`, `page` and `limit`. Existing dataset-scoped records and routes remain available. This is an additive normalization layer: it does not migrate, delete or rewrite any existing CDC snapshot or school-owned collection.
+
 ## Content-node contract
 
 Use stable codes and a flexible `nodeType` (for example `THEME`, `UNIT`, `CHAPTER`, `LESSON`, `READING`, `SECTION`, `TOPIC`, `SUBTOPIC`, `CONCEPT`, `SKILL`, `ACTIVITY`, `PRACTICAL`, `PROJECT`, `EXERCISE`, `ASSESSMENT`, `LEARNING_OUTCOME`). A node may have a `parentCode` or be a root node. Do not require every subject to use the same levels.
