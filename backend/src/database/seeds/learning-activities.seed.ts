@@ -246,8 +246,8 @@ const schemes = [
   {
     schemeCode: 'CDC-BASIC48-SCI-2080',
     sourceCode: 'CDC-INTERNAL-ASSESSMENT-BASIC-4-8-2080',
-    title: 'Science and Technology Grades 4-8 internal and external assessment: activity components',
-    grades: [4,5,6,7,8], subjectCode: 'SCIENCE-TECHNOLOGY', applicability: 'subject_specific',
+    title: 'Science and Technology Grades 6-8 internal and external assessment: activity components',
+    grades: [6,7,8], subjectCode: 'SCIENCE-TECHNOLOGY', applicability: 'subject_specific',
     internalTotal: 50, externalTotal: 50,
     components: [
       { code: 'PARTICIPATION', title: 'Participation', marks: 4, category: 'internal' },
@@ -255,7 +255,7 @@ const schemes = [
       { code: 'PROJECT_WORK', title: 'Project work', marks: 16, category: 'project', calculation: 'Assess each project using the 8-point rubric and convert to 16; average activity results by unit/term as specified.' },
       { code: 'TRIMESTER_EXAM', title: 'Trimester examinations', marks: 10, category: 'internal', calculation: 'Two trimester examinations are included in the internal assessment.' },
     ],
-    calculationRule: 'This scheme is limited to the Science and Technology Grades 4-8 assessment table in the 2080 standard. Do not apply it to other subjects or grades without their own source mapping.',
+    calculationRule: 'This scheme is limited to the Science and Technology Grades 6-8 assessment table in the 2080 standard. The later 2083 Grade 4-5 Student Assessment Guide establishes continuous formative assessment for Grades 4-5; do not apply this 50/50 scheme to Grades 4-5. Do not apply it to other subjects without their own source mapping.',
     sourceLocation: { page: 34, section: 'Science and Technology Grades 4-8; Internal Assessment' },
   },
   ...['TVET-COMPUTER-ENGINEERING','TVET-PLANT-SCIENCE'].map((subjectCode) => ({
@@ -456,7 +456,7 @@ const assessmentMethods = [
     implementationSteps: ['Collect representative classwork, projects, creative work and assessment evidence.', 'Organize entries chronologically and by subject area or unit.', 'Include a contents list and dates.', 'Use the portfolio to monitor progress, plan support and communicate with families.', 'Transfer the portfolio when the learner changes teacher and continue it across Grades 4 and 5.'],
     evidenceTypes: ['Dated student work samples', 'Project and practical evidence', 'Assessment records', 'Reflection notes', 'Portfolio contents list'],
     recordTemplate: { fields: ['date', 'subjectAreaOrUnit', 'evidenceType', 'learningOutcome', 'achievementLevel', 'studentReflection', 'teacherFeedback'] },
-    sourceLocation: { page: 3, section: 'Student portfolio purpose and use' },
+    sourceLocation: { page: 13, section: 'Student portfolio purpose and use' },
   },
 ];
 
@@ -467,10 +467,10 @@ const assessmentScales = [
     title: 'Learning outcome achievement level scale (1-4)',
     grades: [4,5], scaleType: 'learning_outcome_level',
     levels: [
-      { level: 4, title: 'Highest achievement', description: 'Highest level on the four-point learning-outcome achievement scale.' },
-      { level: 3, title: 'Advanced achievement', description: 'Third level on the four-point learning-outcome achievement scale.' },
-      { level: 2, title: 'Developing achievement', description: 'Second level; provide additional formative support and reassess.' },
-      { level: 1, title: 'Beginning achievement', description: 'Lowest level; identify learning difficulty, provide corrective or remedial support and reassess.' },
+      { level: 4, title: 'Level 4', description: 'Fourth level on the four-point learning-outcome achievement scale.' },
+      { level: 3, title: 'Level 3', description: 'Third level on the four-point learning-outcome achievement scale.' },
+      { level: 2, title: 'Level 2', description: 'Second level; provide additional formative support and reassess.' },
+      { level: 1, title: 'Level 1', description: 'First level; identify learning difficulty, provide corrective or remedial support and reassess.' },
     ],
     calculationRule: 'Record each assessed learning outcome on a 1-4 scale. Achievement percentage = sum of achievement-level scores / (4 × number of assessed learning outcomes) × 100. Provide additional support and reassessment for outcomes at levels 1 or 2; do not leave learners behind at lower levels.',
     sourceLocation: { page: 14, section: 'Recording and interpreting learning outcome achievement' },
