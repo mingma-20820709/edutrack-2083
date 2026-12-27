@@ -301,7 +301,7 @@ async function main() {
   if (mode === 'dry-run') return;
 
   for (const source of sources) {
-    await sourceCollection.updateOne({ sourceCode: source.sourceCode }, { $setOnInsert: { ...source, isActive: true, createdAt: new Date(), updatedAt: new Date() } }, { upsert: true });
+    await sourceCollection.updateOne({ sourceCode: source.sourceCode }, { $setOnInsert: { _id: sourceIds.get(source.sourceCode), ...source, isActive: true, createdAt: new Date(), updatedAt: new Date() } }, { upsert: true });
   }
   for (const item of activityDocs) {
     await activityCollection.updateOne({ activityCode: item.activityCode }, { $setOnInsert: { ...item, createdAt: new Date(), updatedAt: new Date() } }, { upsert: true });
