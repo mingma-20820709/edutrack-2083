@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { Alert, Badge, Button, Card, Group, Loader, NumberInput, SegmentedControl, SimpleGrid, Stack, Table, Text, TextInput, Title } from '@mantine/core';
 import { notifications } from '@mantine/notifications';
 import api from '../../lib/api';
@@ -25,6 +25,8 @@ type SelectionQuiz = Quiz & {
 export function SelectionManagementPage() {
   const { quizId = '' } = useParams();
   const navigate = useNavigate();
+  const location = useLocation();
+  const backPath = location.pathname.startsWith('/quiz-workspace/') ? `/quiz-workspace/${quizId}/dashboard` : '/quiz/manage';
   const [quiz, setQuiz] = useState<SelectionQuiz | null>(null);
   const [roster, setRoster] = useState<Row[]>([]);
   const [mode, setMode] = useState<'online' | 'paper'>('online');
@@ -185,7 +187,7 @@ export function SelectionManagementPage() {
   return (
     <Stack gap="lg">
       <div>
-        <Button variant="subtle" px={0} onClick={() => navigate('/quiz/manage')}>← Quiz Management</Button>
+        <Button variant="subtle" px={0} onClick={() => navigate(backPath)}>← Quiz Management</Button>
         <Title order={2}>Selection management</Title>
         <Text c="dimmed">{quiz.title}</Text>
       </div>
