@@ -174,6 +174,21 @@
       "edition": "2080 BS",
       "verificationStatus": "catalog_verified",
       "notes": "CDC catalogue record identifies the Grade 10 Social Studies textbook, first edition, 308 pages."
+    },
+    {
+      "code": "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10",
+      "title": "Secondary Education Curriculum 2078 (Grades 9 and 10) — Compulsory English",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/storage/gallery/1672123173.pdf",
+      "sourceType": "official_curriculum_pdf",
+      "coverage": [
+        "Grade 9 English",
+        "Grade 10 English"
+      ],
+      "edition": "2078 BS",
+      "verificationStatus": "verified",
+      "sourcePages": "Grade 10 themes, language functions, grammar and hours: printed pages 45–47; credit hours and annual working hours: printed page 39",
+      "notes": "The official PDF explicitly identifies English Grade 9 and 10, subject codes Eng.002/Eng.003, 5 credit hours and 160 annual working hours. The Grade 10 table lists 18 themes with per-theme hours totalling 160. This source supports the separate historical 2078 Grade 10 English curriculum dataset."
     }
   ]
 }
