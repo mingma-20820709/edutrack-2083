@@ -28,7 +28,7 @@ export const CdcRecordSchema = new Schema({
   subjectCode: nonEmptyString,
   textbookCode: nonEmptyString,
   nodeType: nonEmptyString,
-  order: nonNegativeNumber,
+  order: nonNegativeNumber,\n  allocatedHours: nonNegativeNumber,
   language: nonEmptyString,
   edition: nonEmptyString,
   publicationYear: Schema.Types.Mixed,
