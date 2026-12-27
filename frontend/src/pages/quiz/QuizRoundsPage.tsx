@@ -97,7 +97,8 @@ export function QuizRoundsPage() {
           await api.post(`/quiz/quizzes/${quizId}/rounds`, payload);
         }
       }
-      markQuizWorkspaceSaved(quizId, 'rounds');\n      notifications.show({title:'Rounds saved',message:`Saved ${rounds.length} round configuration(s).`,color:'green'});
+      markQuizWorkspaceSaved(quizId, 'rounds');
+      notifications.show({title:'Rounds saved',message:`Saved ${rounds.length} round configuration(s).`,color:'green'});
       await load();
     }catch(error){
       const message=(error as {response?:{data?:{message?:string|string[]}}}).response?.data?.message;
