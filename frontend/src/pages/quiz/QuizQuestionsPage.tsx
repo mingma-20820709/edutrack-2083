@@ -3,6 +3,7 @@ import { Alert, Badge, Button, Card, Group, Skeleton, Stack, Text, TextInput, Ti
 import { notifications } from '@mantine/notifications';
 import { useParams } from 'react-router-dom';
 import api from '../../lib/api';
+import { markQuizWorkspaceSaved } from '../../lib/quizWorkspace';
 
 type Question = {
   questionId: string; text: string; type?: string; category?: string; topic?: string;
@@ -60,7 +61,7 @@ export function QuizQuestionsPage() {
         questionCategories: splitValues(value.categories),
         questionTopics: splitValues(value.topics),
       });
-      notifications.show({ title: 'Question filters saved', message: `${round.name} filters updated.`, color: 'green' });
+      markQuizWorkspaceSaved(quizId, 'questions');\n      notifications.show({ title: 'Question filters saved', message: `${round.name} filters updated.`, color: 'green' });
       await load();
     } catch (error) {
       const message = (error as { response?: { data?: { message?: string | string[] } } }).response?.data?.message;
