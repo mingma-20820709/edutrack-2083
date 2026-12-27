@@ -128,7 +128,7 @@ A separate `cdc_learning_outcomes` collection and read endpoint have been added.
 Endpoint:
 - `GET /api/learning-activities/learning-outcomes?grade=1&subjectCode=ENG&themeTitle=Alphabet&skillArea=listening`
 
-The current seed imports 257 English learning-outcome indicators from the inspected annex forms: all ten Grade 1 themes (Alphabet, Me and My Family, My Daily Life, Our School, Our Environment, My Belongings, Our Culture, Communication Technology and Market, Fruits and Vegetables, Hobbies and Interests), Grade 2 — Me and My Family, and Grade 3 — Me and My Family. Each row retains its grade, theme, skill area, indicator text and physical PDF page reference. This remains a partial Grades 1-3 annex import: additional English themes for Grades 2-3 and subject-level forms for Nepali, Mathematics and Hamro Serophero still require structured extraction and review. PDF page references point to the physical PDF page number, not the printed footer number.
+The current seed imports 257 English learning-outcome indicators from the inspected annex forms: all ten Grade 1 themes (Alphabet, Me and My Family, My Daily Life, Our School, Our Environment, My Belongings, Our Culture, Communication Technology and Market, Fruits and Vegetables, Hobbies and Interests), Grade 2 — Me and My Family, and Grade 3 — Me and My Family. Each row retains its grade, theme, skill area, indicator text and physical PDF page reference. This remains a partial Grades 1-3 annex import: additional English themes for Grades 2-3, remaining Nepali and Mathematics forms, and Hamro Serophero still require structured extraction and review. PDF page references point to the physical PDF page number, not the printed footer number.
 
 Important distinction: the guide's pages 15-80 include subject-wise outcome assessment forms/rubric criteria for Nepali, Mathematics and Hamro Serophero, while the English annex contains theme-wise outcomes with listening, speaking, reading and writing areas. Preserve those subject-specific structures when importing the remaining annexes; do not flatten every subject into the English skill model.
 
@@ -139,6 +139,12 @@ The seed includes Grade 1 Nepali learning-achievement forms for 11 themes: `म�
 ### First Mathematics extraction: Grade 1
 
 The seed now includes 20 initial Grade 1 Mathematics learning-outcome indicators from the themes `म र मेरो परिवार`, `मेरो दैनिक जीवन`, `हाम्रो समुदाय`, `हाम्रो विद्यालय`, `मेरो सिर्जना` and `सञ्चार प्रविधि र बजार` (physical PDF pages 54-61; printed pages 1-8 of the Mathematics annex). These cover spatial position, number recognition and operations, time, ordinal position, simple geometry, currency and information from picture stories. This is a partial first pass: the remaining Grade 1 Mathematics annex pages and all Grades 2-3 Mathematics forms still require extraction and editorial verification. Some scanned rows are difficult to distinguish from their four-level performance descriptors, so the imported indicator wording should be checked against the page image before production use.
+
+### Initial Mathematics extraction: Grades 2-3
+
+The seed includes 26 initial Grade 2 Mathematics outcomes from physical PDF pages 62-69 (printed pages 9-16 of the Mathematics annex). The records cover time and calendar, number comparison and parity, mass, length and area, multiplication, fractions, geometric forms, currency, tables/graphs, place value, addition, subtraction, multiplication tables and division. These are first-pass normalized transcriptions of the learning-outcome column; performance-level descriptors are not stored as separate outcomes.
+
+A further 19 initial Grade 3 Mathematics outcomes are imported from physical PDF pages 70-75 (printed pages 17-22). These cover time and unit relationships, number comparison, local numeration, fractions, measurement, angles and shapes, money conversion, capacity and metric units. The Grade 3 import is partial: the remaining Grade 3 Mathematics annex pages and additional Grade 2 pages/themes must still be inspected and extracted. Both grade imports require editorial verification against the scanned source before production use.
 
 ### First Nepali extraction: Grade 2
 
