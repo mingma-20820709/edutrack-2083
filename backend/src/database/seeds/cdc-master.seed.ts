@@ -187,6 +187,70 @@ function validateDataset(dataset: Dataset) {
   return errors;
 }
 
+const CATALOGUE_COLLECTIONS: CdcCollectionName[] = [
+  'cdc_curriculum_frameworks',
+  'cdc_curriculum_versions',
+  'cdc_education_levels',
+  'cdc_grades',
+  'cdc_programmes',
+  'cdc_subjects',
+];
+
+async function upsertCatalogue(db: NonNullable<typeof mongoose.connection.db>, dataset: Dataset, now: Date) {
+  const rows = CATALOGUE_COLLECTIONS.flatMap((entityType) =>
+    (dataset.collections[entityType] ?? []).map((row) => ({
+      identityKey: `${entityType}:${row.code}`,
+      entityType,
+      code: row.code,
+      title: row.title ?? row.code,
+      titleNe: row.titleNe,
+      parentCode: row.parentCode ?? null,
+      sourceDataset: { datasetCode: dataset.datasetCode, datasetVersion: dataset.datasetVersion },
+      variant: {
+        datasetCode: dataset.datasetCode,
+        datasetVersion: dataset.datasetVersion,
+        title: row.title ?? row.code,
+        titleNe: row.titleNe,
+        parentCode: row.parentCode ?? null,
+        sourceCodes: row.sourceCodes,
+      },
+    })),
+  );
+
+  if (rows.length) {
+    await db.collection('cdc_catalogue_records').bulkWrite(rows.map((row) => ({
+      updateOne: {
+        filter: { identityKey: row.identityKey },
+        update: {
+          $setOnInsert: {
+            identityKey: row.identityKey,
+            entityType: row.entityType,
+            code: row.code,
+            title: row.title,
+            titleNe: row.titleNe,
+            parentCode: row.parentCode,
+            createdAt: now,
+          },
+          $addToSet: {
+            sourceDatasets: row.sourceDataset,
+            variants: row.variant,
+          },
+          $set: { updatedAt: now },
+        },
+        upsert: true,
+      },
+    })), { ordered: false });
+  }
+  await db.collection('cdc_catalogue_records').createIndex(
+    { identityKey: 1 },
+    { unique: true, name: 'cdc_catalogue_identity_unique' },
+  );
+  await db.collection('cdc_catalogue_records').createIndex(
+    { entityType: 1, code: 1 },
+    { name: 'cdc_catalogue_type_code' },
+  );
+}
+
 async function main() {
   const { mode, strict, datasetPath } = parseArgs();
   const raw = await readFile(datasetPath, 'utf8');
@@ -222,6 +286,7 @@ async function main() {
     const db = mongoose.connection.db;
     if (!db) throw new Error('Database connection was not established.');
     const now = new Date();
+    await upsertCatalogue(db, dataset, now);
 
     const sourceRows = dataset.sources.map((source) => ({
       ...source,
