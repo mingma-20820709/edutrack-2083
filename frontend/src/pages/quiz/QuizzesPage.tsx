@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { Alert, Badge, Button, Card, Group, Modal, Select, SimpleGrid, Skeleton, Stack, Text, TextInput, Textarea, Title } from '@mantine/core';
-import { IconArchive, IconPlus, IconTrophy } from '@tabler/icons-react';
+import { IconArchive, IconPlus, IconTrophy, IconTrash } from '@tabler/icons-react';
 import { notifications } from '@mantine/notifications';
 import axios from 'axios';
 import api from '../../lib/api';
@@ -72,6 +72,18 @@ export function QuizzesPage() {
     } finally { setSaving(false); }
   };
 
+  const deleteQuiz = async (quiz: Quiz) => {
+    const confirmed = window.confirm(`Permanently delete “${quiz.title}”? This is allowed only when no student attempts need to be retained. This action cannot be undone.`);
+    if (!confirmed) return;
+    try {
+      await api.delete(`/quiz/quizzes/${quiz._id}`);
+      notifications.show({ title: 'Quiz deleted', message: 'The quiz and its draft round setup were removed.', color: 'green' });
+      await load();
+    } catch (error) {
+      notifications.show({ title: 'Could not delete quiz', message: errorMessage(error), color: 'red' });
+    }
+  };
+
   const archiveQuiz = async (quiz: Quiz) => {
     try {
       await api.patch(`/quiz/quizzes/${quiz._id}/${archived ? 'restore' : 'archive'}`);
@@ -118,6 +130,7 @@ export function QuizzesPage() {
                   <Text size="xs" c="dimmed">{quiz.attemptCount ?? 0} participants · {quiz.totalMarks ?? 0} marks</Text>
                   <Group gap="xs">
                     <Button size="sm" variant="subtle" color="gray" leftSection={<IconArchive size={15}/>} onClick={() => void archiveQuiz(quiz)}>{archived ? 'Restore' : 'Archive'}</Button>
+                    <Button size="sm" variant="subtle" color="red" leftSection={<IconTrash size={15}/>} onClick={() => void deleteQuiz(quiz)}>Delete</Button>
                     <Button size="sm" onClick={() => navigate(`/quiz-workspace/${quiz._id}/dashboard`)}>Open workspace</Button>
                   </Group>
                 </Group>
