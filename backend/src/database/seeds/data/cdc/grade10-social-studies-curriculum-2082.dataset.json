@@ -9,8 +9,8 @@
     "grade": "10",
     "subject": "Social Studies",
     "curriculumEdition": "2082 BS",
-    "completeness": "verified-grade-specific-curriculum-slice",
-    "notes": "Grade 10-specific social studies curriculum slice from the CDC 2082 Grades 9–10 curriculum. Includes the official 10 subject areas, all 32 Grade 10 learning outcomes from the grade-wise outcomes table, and prescribed 4 credit hours / 128 annual working hours. Detailed learning-content tables, activities and assessment criteria are not yet fully extracted."
+    "completeness": "verified-grade-specific-curriculum-with-first-detailed-content-row",
+    "notes": "Grade 10-specific social studies curriculum slice from the CDC 2082 Grades 9–10 curriculum. Includes the official 10 subject areas, all 32 Grade 10 learning outcomes from the grade-wise outcomes table, and prescribed 4 credit hours / 128 annual working hours. Detailed learning-content tables, activities and assessment criteria are not yet fully extracted. Detailed table extraction has begun: Grade 10 content expansion 1.1 (Socialisation), four topic items, three suggested learning activities, two assessment methods, and the official 8-hour allocation are included. Remaining detailed rows still require extraction."
   },
   "sources": [
     {
@@ -275,6 +275,188 @@
         "subjectCode": "SOC",
         "curriculumSubjectCode": "SEC2082-G10-SOC",
         "sourcePage": "2-4",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-1-1-SOCIALISATION",
+        "title": "सामाजिकीकरण",
+        "nodeType": "CONTENT_SECTION",
+        "order": 1,
+        "parentCode": "SEC2082-G10-SOC-AREA-01",
+        "allocatedHours": 8,
+        "sourcePage": "27",
+        "pdfPage": 29,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ],
+        "description": "Official Grade 10 content expansion 1.1."
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-1-1-SOCIALISATION-TOPIC-01",
+        "title": "परिचय",
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-1-1-SOCIALISATION",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "sourcePage": "27",
+        "pdfPage": 29,
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-1-1-SOCIALISATION-TOPIC-02",
+        "title": "सामाजिकीकरणका सहयोगी निकाय",
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-1-1-SOCIALISATION",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "sourcePage": "27",
+        "pdfPage": 29,
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-1-1-SOCIALISATION-TOPIC-03",
+        "title": "सामाजिकीकरणका सिपको अभ्यास",
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-1-1-SOCIALISATION",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "sourcePage": "27",
+        "pdfPage": 29,
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-1-1-SOCIALISATION-TOPIC-04",
+        "title": "सञ्चार, सहकार्य र अन्तरवैयक्तिक सिप",
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-1-1-SOCIALISATION",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "sourcePage": "27",
+        "pdfPage": 29,
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-1-1-SOCIALISATION-ACT-01",
+        "title": "दृश्य सामग्री र छलफलद्वारा सामाजिकीकरणको अवधारणा स्पष्ट पार्ने",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 1,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-1-1-SOCIALISATION",
+        "description": "भिडियो, चित्र, फोटो, स्लाइड वा चार्ट प्रदर्शन गर्दै प्रश्नोत्तर, छलफल र उदाहरणद्वारा सामाजिकीकरणको अवधारणा स्पष्ट पार्ने।",
+        "method": "DISCUSSION",
+        "sourcePage": "27",
+        "pdfPage": 29,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-1-1-SOCIALISATION-ACT-02",
+        "title": "सामाजिकीकरणका सहयोगी पक्षको भूमिका अभिनय",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 2,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-1-1-SOCIALISATION",
+        "description": "परिवार, साथीभाइ, विद्यालय र सञ्चारमाध्यमको भूमिका अभिनय गराई सामाजिकीकरणमा तिनको योगदान स्पष्ट पार्ने।",
+        "method": "ROLE_PLAY",
+        "sourcePage": "27",
+        "pdfPage": 29,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-1-1-SOCIALISATION-ACT-03",
+        "title": "जोडी संवाद र भरोसा निर्माण खेल",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 3,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-1-1-SOCIALISATION",
+        "description": "जोडीमा कुराकानी र सक्रिय श्रवण अभ्यास; आँखा बाँधेर साथीको सहायतामा हिँड्ने भरोसा निर्माण खेलबाट सञ्चार, सहकार्य र अन्तरवैयक्तिक सिप अभ्यास गराउने।",
+        "method": "PAIR_WORK",
+        "sourcePage": "27",
+        "pdfPage": 29,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-1-1-SOCIALISATION-ASSESS-01",
+        "title": "सामाजिकीकरणसम्बन्धी मौखिक तथा लिखित प्रश्न",
+        "nodeType": "ASSESSMENT_METHOD",
+        "order": 1,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-1-1-SOCIALISATION",
+        "description": "प्रश्नहरू: सामाजिकीकरण भनेको के हो? यसका दुई सहयोगी निकाय लेख्नुहोस्। विद्यालयले सामाजिकीकरणमा कसरी सहयोग गर्छ? परिवारलाई सामाजिकीकरणको पहिलो अभ्यास गर्ने थलो किन भनिन्छ? सञ्चार, सहकार्य र अन्तरवैयक्तिक सिपले कसरी सहयोग पुर्‍याउँछन्?",
+        "method": "QUESTIONING",
+        "sourcePage": "27",
+        "pdfPage": 29,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-1-1-SOCIALISATION-ASSESS-02",
+        "title": "छलफल, भूमिका अभिनय र भरोसा निर्माण खेलको अवलोकन",
+        "nodeType": "ASSESSMENT_METHOD",
+        "order": 2,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-1-1-SOCIALISATION",
+        "description": "विद्यार्थीको सहभागिता, सक्रियता र प्रस्तुतिका आधारमा अवलोकन गरी मूल्याङ्कन गर्ने।",
+        "method": "OBSERVATION",
+        "sourcePage": "27",
+        "pdfPage": 29,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-G9-10-SOCIAL-CURRICULUM-2082"
