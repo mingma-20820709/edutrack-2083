@@ -61,7 +61,8 @@ export function QuizQuestionsPage() {
         questionCategories: splitValues(value.categories),
         questionTopics: splitValues(value.topics),
       });
-      markQuizWorkspaceSaved(quizId, 'questions');\n      notifications.show({ title: 'Question filters saved', message: `${round.name} filters updated.`, color: 'green' });
+      markQuizWorkspaceSaved(quizId, 'questions');
+      notifications.show({ title: 'Question filters saved', message: `${round.name} filters updated.`, color: 'green' });
       await load();
     } catch (error) {
       const message = (error as { response?: { data?: { message?: string | string[] } } }).response?.data?.message;
