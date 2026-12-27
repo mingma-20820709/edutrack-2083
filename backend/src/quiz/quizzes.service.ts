@@ -3259,6 +3259,7 @@ export class QuizzesService {
           category: q.category,
           topic: q.topic,
           curriculumUnitTitle: q.curriculumUnitTitle,
+          curriculumChapterTitle: q.curriculumChapterTitle,
           curriculumLessonTitle: q.curriculumLessonTitle,
           curriculumTopicTitle: q.curriculumTopicTitle,
           compatibleRoundFormats: q.compatibleRoundFormats ?? [],
