@@ -273,6 +273,7 @@ describe('Competition event qualification pipeline (isolated MongoDB e2e)', () =
       await eventModel.deleteOne({ _id: event._id });
       await quizModel.deleteOne({ _id: writtenQuiz._id });
       await groupModel.deleteMany({ _id: { $in: [groupA._id, groupB._id] } });
+      await studentModel.deleteMany({ _id: { $in: studentIds } });
     });
   });
 
