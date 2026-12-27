@@ -128,3 +128,10 @@ Strict dry-run:
 ```bash
 npm run seed:cdc:master -- --dry-run --strict --dataset src/database/seeds/data/cdc/grade10-social-studies-curriculum-2082.dataset.json
 ```
+
+
+### Detailed Grade 10 Social Studies extraction status
+
+The 2082 curriculum PDF's Grade 10 detailed-content table begins on PDF page 29 (printed page 27). The dataset now includes the complete first row, **1.1 सामाजिकीकरण**, with its official 8-hour allocation, four content bullets, three suggested learning activities and two assessment approaches. These are stored as a content-section node, child topic nodes, learning-activity nodes and assessment-method nodes, preserving the source hierarchy rather than flattening the row into a textbook chapter. The remaining Grade 10 detailed-content rows are not yet imported; they must be extracted and checked before describing this dataset as complete.
+
+Source: https://giwmscdnone.gov.np/media/pdf_upload/social%209-10_oe5hq7v.pdf (PDF page 29 / printed page 27).
