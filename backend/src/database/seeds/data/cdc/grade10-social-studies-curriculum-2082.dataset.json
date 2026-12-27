@@ -993,6 +993,31 @@
         "sourceCodes": [
           "CDC-G9-10-SOCIAL-CURRICULUM-2082"
         ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-PROJECT-ASSESSMENT-GUIDANCE",
+        "title": "परियोजना कार्य मूल्याङ्कन मार्गदर्शन",
+        "nodeType": "ASSESSMENT_GUIDANCE",
+        "order": 1,
+        "description": "परियोजना कार्यमा विद्यार्थीको सहभागिता, सक्रियता, सिर्जनशीलता, समयको पालना, प्रस्तुतीकरण र अभिलेखीकरणका आधारमा श्रेणीमापन गरी अभिलेखन गर्ने।",
+        "assessmentCriteria": [
+          "विद्यार्थीको सहभागिता",
+          "सक्रियता",
+          "सिर्जनशीलता",
+          "समयको पालना",
+          "प्रस्तुतीकरण",
+          "अभिलेखीकरण"
+        ],
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "sourcePage": "53-54",
+        "pdfPage": "55-56",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
       }
     ],
     "cdc_learning_outcomes": [
