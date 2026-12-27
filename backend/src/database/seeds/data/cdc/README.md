@@ -122,6 +122,15 @@ npm run seed:cdc:master -- --dry-run --strict --dataset src/database/seeds/data/
 ```
 
 
+
+## Grade 10 Health and Physical Education curriculum (2082 BS)
+
+`grade10-health-physical-education-curriculum-2082.dataset.json` is a verified Grade 10 slice of the official CDC Health and Physical Education curriculum, 2082, for Grades 9–10. It records all **9 Grade 10 subject areas**, all **36 detailed-content section headings**, and **61 explicitly listed subtopic nodes** from the Grade 10 column. It also records the prescribed workload: **4 credit hours / 128 annual working hours**, split into **64 theory hours and 64 practical hours**. Unit-level theory/practical hour allocations are retained on the subject-area nodes (8/4, 8/4, 6/4, 10/4, 10/4, 10/4, 12/0, 0/14 and 0/26).
+
+The dataset intentionally does not include Grade 9 content, the grade-wise learning-outcome table, or the Grade 10 suggested project/practical-work pages in this first import. Those are separate extraction tasks; no content from the Grade 9 column is copied into Grade 10. The source PDF's cover and internal title identify the curriculum as 2082; a few later footer lines contain a stale 2081 label, which is not used as the edition identifier.
+
+Source: https://giwmscdnone.gov.np/media/pdf_upload/HPE%20grade%209-10-G._af0az3b.pdf (Grade 10 learning outcomes: PDF pages 3–6; detailed-content and theory/practical workload tables: PDF pages 7–13; suggested project/practical work: PDF pages 17–18).
+
 ## Grade 10 Social Studies curriculum (2082 BS)
 
 `grade10-social-studies-curriculum-2082.dataset.json` is a verified Grade 10 slice of the CDC Social Studies curriculum, 2082, for Grades 9–10. It records the 10 official subject areas, all 32 Grade 10 learning outcomes, the prescribed workload of 4 credit hours / 128 annual working hours, the detailed-content rows 1.1–1.2, 2.1–2.3, 3.1–3.4, 4.1–4.2, 5.1, 6.1–6.3, 7.1, 7.3–7.4, selected history rows, 9.1 and 10.1–10.2 (with source-prescribed activities and assessment methods), and 28 suggested project/practical tasks. It remains a partial detailed-content extraction. Additional verified rows 7.1, 7.3–7.4, historical rows covering the 2007–2017 democratic decade, Panchayat era, multiparty era, democratic republican era and Renaissance, 9.1, and 10.1–10.2 have since been added; intervening history rows and other remaining rows still require extraction.
