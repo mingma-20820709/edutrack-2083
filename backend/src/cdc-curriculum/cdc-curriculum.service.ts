@@ -32,6 +32,12 @@ export class CdcCurriculumService {
       collection,
       count: await db.collection(collection).countDocuments(datasetCode ? { datasetCode } : {}),
     })));
+    result.push({
+      collection: 'cdc_catalogue_records',
+      count: await db.collection('cdc_catalogue_records').countDocuments(
+        datasetCode ? { 'sourceDatasets.datasetCode': datasetCode } : {},
+      ),
+    });
     const versions = await db.collection('cdc_curriculum_versions')
       .find(datasetCode ? { datasetCode } : {}, { projection: { code: 1, title: 1, datasetVersion: 1, status: 1, effectiveFrom: 1 } })
       .sort({ createdAt: -1 }).limit(100).toArray();
