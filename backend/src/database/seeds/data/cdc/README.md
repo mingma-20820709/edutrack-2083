@@ -117,7 +117,7 @@ npm run seed:cdc:master -- --dry-run --strict --dataset src/database/seeds/data/
 
 ## Grade 10 Social Studies curriculum (2082 BS)
 
-`grade10-social-studies-curriculum-2082.dataset.json` is a verified Grade 10 slice of the CDC Social Studies curriculum, 2082, for Grades 9–10. It records the 10 official subject areas, all 32 Grade 10 learning outcomes, the prescribed workload of 4 credit hours / 128 annual working hours, the detailed-content rows 1.1–1.2, 2.1–2.3, 3.1–3.4, 4.1–4.2, 5.1, 6.1–6.3, 7.1, 7.3–7.4, selected history rows, 9.1 and 10.1–10.2 (with source-prescribed activities and assessment methods), and 28 suggested project/practical tasks. It remains a partial detailed-content extraction. Additional verified rows 7.1, 7.3–7.4, historical rows covering the 2007–2017 democratic decade, Panchayat era, multiparty era, democratic republican era and Renaissance, 9.1, and 10.1–10.2 have since been added; row 7.2 (financial literacy), intervening history rows and other remaining rows still require extraction.
+`grade10-social-studies-curriculum-2082.dataset.json` is a verified Grade 10 slice of the CDC Social Studies curriculum, 2082, for Grades 9–10. It records the 10 official subject areas, all 32 Grade 10 learning outcomes, the prescribed workload of 4 credit hours / 128 annual working hours, the detailed-content rows 1.1–1.2, 2.1–2.3, 3.1–3.4, 4.1–4.2, 5.1, 6.1–6.3, 7.1, 7.3–7.4, selected history rows, 9.1 and 10.1–10.2 (with source-prescribed activities and assessment methods), and 28 suggested project/practical tasks. It remains a partial detailed-content extraction. Additional verified rows 7.1, 7.3–7.4, historical rows covering the 2007–2017 democratic decade, Panchayat era, multiparty era, democratic republican era and Renaissance, 9.1, and 10.1–10.2 have since been added; intervening history rows and other remaining rows still require extraction.
 
 Official CDC curriculum PDF: https://giwmscdnone.gov.np/media/pdf_upload/social%209-10_oe5hq7v.pdf
 
@@ -147,3 +147,10 @@ The dataset now includes 8 further verified detailed-content sections: **7.1 प
 Official CDC source pages: PDF pages 43, 45–47 and 50–51 (printed pages 41, 43–45 and 48–49): https://giwmscdnone.gov.np/media/pdf_upload/social%209-10_oe5hq7v.pdf
 
 The historical-content tranche also includes the 2007–2017 democratic decade, the democratic republican era from 2063 onward, and the Renaissance, based on PDF pages 46–48 (printed pages 44–46). The source's own subsection numbering is retained in the titles/metadata where applicable; stable EduTrack record codes are descriptive identifiers.
+
+
+### Grade 10 Social Studies row 7.2 — Financial Education (27 December 2026)
+
+The dataset now includes **7.2 वित्तीय शिक्षा**, extracted from the Grade 10 detailed-content table on printed page 42 (PDF page 44). It preserves the official themes of financial education and its importance, payment methods and precautions, cash and cheques, and electronic payments. Five suggested learning activities cover family financial transactions, identifying the benefits of financial education, demonstrating banking/payment tools, reviewing payment-method safety information, and explaining how to submit complaints about banks and financial institutions. Five assessment-method records preserve the curriculum's sample question prompts. No row-specific working hours are recorded because the source cell is blank.
+
+Official source: https://giwmscdnone.gov.np/media/pdf_upload/social%209-10_oe5hq7v.pdf#page=44
