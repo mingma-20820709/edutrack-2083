@@ -242,6 +242,32 @@
       "edition": "2082 BS",
       "verificationStatus": "catalog_verified",
       "notes": "The official CDC publication page identifies the Grade 10 English textbook edition 2082. The linked PDF and its complete contents hierarchy must be retrieved and checked before importing content nodes."
+    },
+    {
+      "code": "CDC-GRADE-10-COMPUTER-SCIENCE-TEXTBOOK-2082",
+      "title": "Computer Science, Grade 10 — First Edition",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/content/493/computer-science--class-10-/",
+      "sourceType": "official_textbook_publication_page",
+      "coverage": [
+        "Grade 10 Optional Computer Science"
+      ],
+      "edition": "First Edition, 2082 BS",
+      "verificationStatus": "catalog_verified",
+      "notes": "Official CDC publication page identifies the English-edition Grade 10 optional Computer Science textbook, first edition 2082. CDC E-Library lists the PDF as resource ID 11301. The book preface states alignment to the Secondary Level Optional Computer Science Curriculum 2081. The complete PDF and contents pages must be checked before importing content nodes."
+    },
+    {
+      "code": "CDC-GRADE-9-COMPUTER-SCIENCE-TEXTBOOK-2081",
+      "title": "Computer Science, Grade 9 — English Version",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/content/56/computer-science-class-9--english-version-/",
+      "sourceType": "official_textbook_publication_page",
+      "coverage": [
+        "Grade 9 Optional Computer Science"
+      ],
+      "edition": "2081 BS",
+      "verificationStatus": "catalog_verified",
+      "notes": "Official CDC publication page identifies the Grade 9 optional Computer Science English textbook. The CDC-hosted PDF preface states that it follows the Secondary Level Optional Computer Science Curriculum 2080. Treat it as a separate Grade 9 edition; inspect the full PDF before content import."
     }
   ]
 }
