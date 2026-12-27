@@ -19,7 +19,7 @@ export class LearningActivitiesService {
     return this.sources.find({ isActive: true }).sort({ sourceCode: 1 }).lean().exec();
   }
 
-  listActivities(filters: { grade?: number; subjectCode?: string; activityType?: ActivityType; sourceCode?: string }) {
+  listActivities(filters: { grade?: number; subjectCode?: string; activityType?: string; sourceCode?: string }) {
     const query: {
       isActive: boolean;
       grades?: number;
@@ -29,7 +29,7 @@ export class LearningActivitiesService {
     } = { isActive: true };
     if (filters.grade) query.grades = filters.grade;
     if (filters.subjectCode) query.subjectCode = filters.subjectCode;
-    if (filters.activityType) query.activityType = filters.activityType;
+    if (filters.activityType) query.activityType = filters.activityType as ActivityType;
     if (filters.sourceCode) query.sourceCode = filters.sourceCode;
     return this.activities.find(query).sort({ grades: 1, subjectCode: 1, activityCode: 1 }).lean().exec();
   }
