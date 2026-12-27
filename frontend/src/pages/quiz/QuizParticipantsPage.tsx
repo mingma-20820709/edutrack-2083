@@ -49,9 +49,11 @@ export function QuizParticipantsPage() {
       const currentQuiz = quizResponse.data;
       setQuiz(currentQuiz);
       setSelected((currentQuiz.candidateStudentIds || []).map(String));
+      const resolvedClass = typeof currentQuiz.classId === 'object' ? currentQuiz.classId?.className : currentQuiz.className;
+      const resolvedSection = typeof currentQuiz.classId === 'object' ? currentQuiz.classId?.section : currentQuiz.section;
       const params: Record<string, unknown> = { page: nextPage, limit: 50, status: 'active', search: query || undefined };
-      if (className || targetClass) params.className = className || targetClass;
-      if (section || targetSection) params.section = section || targetSection;
+      if (className || resolvedClass) params.className = className || resolvedClass;
+      if (section || resolvedSection) params.section = section || resolvedSection;
       const { data } = await api.get<PageData>('/students', { params });
       setStudents(data.data || []);
       setPage(data.pagination?.page || nextPage);
