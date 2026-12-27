@@ -5,6 +5,8 @@ import { LearningActivitiesService } from './learning-activities.service.js';
 import {
   AssessmentRubric, AssessmentRubricSchema,
   AssessmentScheme, AssessmentSchemeSchema,
+  AssessmentMethod, AssessmentMethodSchema,
+  AssessmentScale, AssessmentScaleSchema,
   CurriculumSource, CurriculumSourceSchema,
   LearningActivity, LearningActivitySchema,
 } from './schemas/learning-activity.schema.js';
@@ -16,6 +18,8 @@ import {
       { name: LearningActivity.name, schema: LearningActivitySchema },
       { name: AssessmentScheme.name, schema: AssessmentSchemeSchema },
       { name: AssessmentRubric.name, schema: AssessmentRubricSchema },
+      { name: AssessmentMethod.name, schema: AssessmentMethodSchema },
+      { name: AssessmentScale.name, schema: AssessmentScaleSchema },
     ]),
   ],
   controllers: [LearningActivitiesController],
