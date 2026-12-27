@@ -2,18 +2,20 @@
 
 ## Purpose
 
-This module stores nationally shared, source-traceable CDC learning activities and assessment references. It is separate from school-owned assignments, student submissions and marks.
+This module stores nationally shared, source-traceable CDC curriculum activities, assessment methods, achievement scales, schemes and rubrics. It is separate from school-owned assignments, student submissions and marks.
 
-The CDC master collections are intentionally exempt from the school tenant plugin. School activity assignments and student evidence belong in a later school-scoped implementation and must never be written into the global CDC collections.
+The CDC master collections are global reference data and are intentionally exempt from the school tenant plugin. School activity assignments and student evidence must remain school-scoped.
 
 ## Collections
 
-- `cdc_curriculum_sources`: official CDC documents and official publication listings, with verification status.
+- `cdc_curriculum_sources`: official CDC documents and official publication listings, with verification status and source-document reference.
 - `cdc_learning_activities`: grade/subject-mapped practical, project, case, field, survey, research and other learning activities.
 - `cdc_assessment_schemes`: subject/stream-specific internal and external mark structures.
 - `cdc_assessment_rubrics`: criteria, descriptors, raw marks and conversion rules.
+- `cdc_assessment_methods`: official formative/summative assessment methods and evidence templates.
+- `cdc_assessment_scales`: learning-outcome mastery scales and percentage-to-letter-grade conversions.
 
-Every activity, scheme and rubric carries a source code, curriculum version and page/section location. `authority` distinguishes a curriculum-suggested activity from a guidance example; it must not be interpreted as a mandatory national requirement.
+Every record carries a source code and curriculum version or source location. `authority` distinguishes a prescribed activity from a suggested activity or guidance example. Assessment methods are not themselves fixed-weight marks.
 
 ## Seed
 
@@ -34,28 +36,63 @@ All routes are under the global `/api` prefix:
 - `GET /api/learning-activities?grade=9&subjectCode=TVET-PLANT-SCIENCE&activityType=practical`
 - `GET /api/learning-activities/assessment-schemes?grade=9&subjectCode=TVET-PLANT-SCIENCE`
 - `GET /api/learning-activities/rubrics?grade=4&activityType=practical`
+- `GET /api/learning-activities/assessment-methods?grade=4&methodType=project`
+- `GET /api/learning-activities/assessment-scales?grade=4&scaleType=percentage_grade`
 
-## First verified seed batch
+## Official Grade 4-5 Assessment Guide 2083 import
 
-This first import contains:
+The uploaded official CDC document `विद्यार्थी मूल्याङ्कन मार्गदर्शन २०८३` (149 PDF pages) is registered as source `CDC-STUDENT-ASSESSMENT-GUIDE-G4-5-2083`.
+
+The guide's scope is Basic Education Grades 4-5 only. It is not used as a universal ECED-12 standard.
+
+Imported assessment methods (printed pages 4-8):
+- Classroom participation and attendance observation.
+- Short written and oral work.
+- Project work linked to learning outcomes, home/community context, inquiry, research, data collection and analysis.
+- Practical work applying theory, using local resources and observing safety.
+- Behaviour observation.
+- Student work demonstration/exhibition, including creative work.
+- Anecdotal records of significant learner actions.
+- Self-assessment and reflection.
+- Peer assessment.
+- Parent feedback and at least quarterly learning discussions.
+- Individual student portfolios.
+
+The portfolio guidance (printed page 13) recommends a representative selection, approximately 1-3 pieces per subject area/unit, rather than every piece of work, and continuation of the Grade 4 portfolio into Grade 5.
+
+The learning-outcome scale (printed page 14) records each outcome from 1 to 4 and calculates achievement percentage as:
+
+`sum of achievement-level scores / (4 × number of assessed learning outcomes) × 100`
+
+The percentage-to-letter-grade conversion (printed page 15) is:
+- 90-100: A+, GPA 4.0
+- 80-<90: A, GPA 3.6
+- 70-<80: B+, GPA 3.2
+- 60-<70: B, GPA 2.8
+- 50-<60: C+, GPA 2.4
+- 40-<50: C, GPA 2.0
+- 35-<40: D, GPA 1.6
+- 0-<35: NG
+
+This guide uses continuous formative assessment and learning-outcome evidence. Do not turn these methods into arbitrary fixed mark weights. The guide's subject annexes provide grade 4-5 subject learning-outcome indicators and recording formats; those indicators should be mapped separately to the CDC curriculum subject/unit/topic tree.
+
+## Initial seed coverage and limitations
+
+The first import includes:
 - Official source registry entries spanning ECED through Grade 12.
-- 33 activity records extracted from the CDC Grade 4-8 internal assessment standard and the CDC Grade 9-12 Computer Engineering and Plant Science curricula.
+- 33 activity records from the CDC Grade 4-8 internal assessment standard and the CDC Grade 9-12 Computer Engineering and Plant Science curricula.
 - 3 subject/stream-specific assessment schemes.
-- 2 Grade 4-5 Science practical/project rubric templates.
+- 2 Grade 4-5 Science practical/project rubric templates from the 2080 standard.
+- 11 Grade 4-5 assessment methods and 2 achievement scales from the 2083 assessment guide.
 
-Important scope limits:
-- Grade 4-8 Science activity procedure examples are recorded as `guidance_example`, not prescribed textbook tasks.
-- The Grade 4-5 Science rubric is not applied to Grades 6-8.
-- The 50/50 assessment scheme for Grades 9-12 is limited to the named technical/vocational Computer Engineering and Plant Science curricula. It is not a universal Grade 9-12 rule.
-- ECED, Grades 1-3, the Grade 4-8 facilitation manual, general Grade 6-10 subjects, general Grades 11-12 subjects and optional subjects are registered as official sources where available, but their activity details are not seeded until the complete source text and applicable pages are verified.
-- The Grade 4-8 facilitation manual's official CDC listing was verified, but its attachment was not retrievable from the CDC page during this pass. No activity has been attributed to that manual.
+The Grade 4-5 Science rubric from the 2080 standard is not generalized to other subjects or grades. The 50/50 technical/vocational assessment schemes are not generalized to all Grade 9-12 subjects.
 
-Do not describe this initial batch as a complete ECED-12 activity catalogue. It establishes the data model, API, source registry and safe first import. The remaining grade/subject records require source-by-source extraction and review.
+ECED, Grades 1-3, general Grades 4-8 activity catalogues, general Grades 9-10 subjects and general Grades 11-12 subjects still require source-by-source extraction. Official listing-only sources do not produce activity or assessment records until their documents are verified.
 
 ## Assessment integrity
 
 - Do not infer or copy marks from one subject into another.
 - Keep curriculum versions and source locations on every official scheme.
 - Preserve historical schemes once assessments have been recorded against them.
-- Use official source-specific rubrics when available. School-created rubrics must be stored separately from CDC official rubrics.
+- Keep CDC official rubrics separate from school-created rubrics.
 - Group projects must support group evidence and individual student evidence/assessment independently.
