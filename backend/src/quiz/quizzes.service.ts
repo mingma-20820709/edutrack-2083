@@ -2220,6 +2220,39 @@ export class QuizzesService {
     };
   }
 
+  async getCurriculumOptions(id: string, userId: string, role: UserRole, schoolId: string) {
+    const quiz = await this.findDoc(id);
+    this.assertCanManageQuiz(quiz, userId, role);
+    if (role === UserRole.TEACHER && quiz.programmeType === 'subject_classroom') {
+      if (!quiz.timetableSlot || !quiz.classId) throw new ForbiddenException('A subject-period quiz must have a valid timetable assignment');
+      await this.assertTeacherTimetableAccess(userId, role, quiz.timetableSlot, String(quiz.classId), String(quiz.timetableSlot.subjectId));
+    }
+    const unfiltered = {
+      ...(quiz.toObject ? quiz.toObject() : quiz),
+      curriculumDetails: [], curriculumUnits: [], curriculumLessons: [], topics: [],
+    } as unknown as Quiz;
+    const questions = await this.buildSelectionQuestionPool(unfiltered, schoolId, []);
+    const units = new Map<string, { title: string; order?: number; lessons: Map<string, Set<string>> }>();
+    for (const question of questions) {
+      const unitTitle = question.curriculumUnitTitle?.trim();
+      const lessonTitle = question.curriculumLessonTitle?.trim();
+      const topicTitle = (question.curriculumTopicTitle || question.topic || '').trim();
+      if (!unitTitle || !lessonTitle) continue;
+      if (!units.has(unitTitle)) units.set(unitTitle, { title: unitTitle, lessons: new Map() });
+      const unit = units.get(unitTitle)!;
+      if (!unit.lessons.has(lessonTitle)) unit.lessons.set(lessonTitle, new Set());
+      if (topicTitle) unit.lessons.get(lessonTitle)!.add(topicTitle);
+    }
+    return {
+      units: [...units.values()].sort((a, b) => a.title.localeCompare(b.title)).map(unit => ({
+        title: unit.title,
+        lessons: [...unit.lessons.entries()].sort(([a], [b]) => a.localeCompare(b)).map(([title, topics]) => ({ title, topics: [...topics].sort((a, b) => a.localeCompare(b)) })),
+      })),
+      questionCount: questions.length,
+      source: quiz.questionSource,
+    };
+  }
+
   private async buildSelectionQuestionPool(
     quiz: Quiz,
     schoolId: string,
