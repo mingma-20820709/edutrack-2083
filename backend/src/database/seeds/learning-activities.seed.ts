@@ -1196,6 +1196,56 @@ const nepaliLearningOutcomes = gradeOneNepaliRows.map((indicator, index) => ({
   },
 }));
 
+
+const gradeOneNepaliAdditionalThemes = [
+  { themeTitle: 'मेरो समुदाय', pdfPage: 21, printedPage: 7, letterIndicator: 'स्वर वर्ण (उ, ऊ, ऋ, ए) पहिचान गरी उच्चारण गर्ने।' },
+  { themeTitle: 'मेरो विद्यालय', pdfPage: 22, printedPage: 8, letterIndicator: 'स्वर वर्ण (ए, ओ, औ, अं, अः) पहिचान गरी उच्चारण गर्ने।' },
+  { themeTitle: 'मेरो वातावरण', pdfPage: 23, printedPage: 9, letterIndicator: 'व्यञ्जन वर्ण (क वर्ण र मात्रा प्रयोग) पहिचान गरी उच्चारण र वर्ण विभेदीकरण गर्ने।' },
+  { themeTitle: 'मेरो सिर्जना', pdfPage: 24, printedPage: 10, letterIndicator: 'व्यञ्जन वर्ण (ख, ग, घ वर्ण र मात्रा प्रयोग) पहिचान गरी उच्चारण र वर्ण विभेदीकरण गर्ने।' },
+  { themeTitle: 'रुचि र बानी', pdfPage: 25, printedPage: 11, letterIndicator: 'व्यञ्जन वर्ण (ङ, च, छ, ज, झ, ञ वर्ण र मात्रा प्रयोग) पहिचान गरी उच्चारण र वर्ण विभेदीकरण गर्ने।' },
+  { themeTitle: 'मेरो संस्कृति', pdfPage: 26, printedPage: 12, letterIndicator: 'व्यञ्जन वर्ण (ट, ठ, ड, ढ, ण, त, थ वर्ण र मात्रा प्रयोग) पहिचान गरी उच्चारण र वर्ण विभेदीकरण गर्ने।' },
+  { themeTitle: 'सूचना प्रविधि र बजार', pdfPage: 27, printedPage: 13, letterIndicator: 'व्यञ्जन वर्ण (द, ध, न, प, फ, ब, भ, म, य, र वर्ण र मात्रा प्रयोग) पहिचान गरी उच्चारण र वर्ण विभेदीकरण गर्ने।' },
+  { themeTitle: 'हाम्रो क्रियाकलाप', pdfPage: 28, printedPage: 14, letterIndicator: 'व्यञ्जन वर्ण (ल, व, श, ष, स, ह, क्ष, त्र, ज्ञ वर्ण र मात्रा प्रयोग) पहिचान गरी उच्चारण र वर्ण विभेदीकरण गर्ने।' },
+  { themeTitle: 'वरपरको संसार', pdfPage: 29, printedPage: 15, letterIndicator: 'संयुक्त व्यञ्जन वर्ण प्रयोग भएका शब्द पहिचान र उच्चारण गर्ने।' },
+];
+
+const nepaliThemeLearningOutcomes = gradeOneNepaliAdditionalThemes.flatMap((theme) => {
+  const commonIndicators = [
+    'कुराकानी, संवाद, छलफल र प्रश्नोत्तरका क्रममा उपयुक्त भाषाको प्रयोग गर्न।',
+    'पारिवारिक परिवेशमा प्रयोग हुने शब्द पहिचान गरी प्रयोग गर्न।',
+    'सङ्केतक जोडी विभिन्न आकृति र चित्र निर्माण गर्न।',
+    'स्वर वर्ण पहिचान गरी उच्चारण गर्न।',
+    'पाठमा प्रयुक्त दैनिक प्रयोगमा आउने शब्द र शीर्षक शब्द पढ्न (अनुच्चारण वा अनुकरण गर्न)।',
+    'पढेका वर्ण तथा मात्राको सङ्केतन र विसङ्केतन गरी लेख्न।',
+    'शब्दमा अक्षर छुट्याउन र जोड्न, थप्न, हटाउन र परिवर्तन गर्न।',
+    'विसङ्केतक शब्दका सुरु र अन्त्यका ध्वनि पहिचान र उच्चारण गर्न।',
+    'चित्र, शीर्षक, पाठ परिवेश र सन्दर्भका आधारमा छलफल र प्रश्नोत्तर गर्न।',
+    'पाठगत परिवेश, पात्र र सन्दर्भको पहिचान, छलफल, प्रश्नोत्तर एवं तुलना गर्न।',
+    'शब्दअनुसारका चित्र र चित्रअनुसारका शब्द पहिचान गरी प्रश्नोत्तर गर्न।',
+    'क्रियाका काल, पदसङ्गति र चिह्नको सचेततासहित मौखिक तथा लिखित अभिव्यक्ति दिन।',
+    'विषयक्षेत्रगत सिकाइको परीक्षण (विद्यार्थी कार्यपुस्तिकामा समावेश गरिएको क्रियाकलापका आधारमा)।',
+  ];
+  commonIndicators[3] = theme.letterIndicator;
+  return commonIndicators.map((indicator, index) => ({
+    outcomeCode: `CDC-G1-NEP-${theme.pdfPage}-${String(index + 1).padStart(3, '0')}`,
+    sourceCode: 'CDC-STUDENT-ASSESSMENT-GUIDE-G1-3-2076',
+    sourceVersion: '2076',
+    grade: 1,
+    subjectCode: 'NEP',
+    subjectName: 'Nepali',
+    themeTitle: theme.themeTitle,
+    skillArea: 'integrated_language',
+    indicator,
+    suggestedAssessmentTasks: ['मौखिक कार्य', 'लिखित कार्य', 'अवलोकन'],
+    suggestedAssessmentTools: ['रुजुसूची', 'मौखिक प्रश्नोत्तर', 'विद्यार्थी कार्य नमुना'],
+    sourceLocation: {
+      pdfPage: theme.pdfPage,
+      printedPage: theme.printedPage,
+      section: `Grade 1 Nepali learning achievement assessment form: ${theme.themeTitle}`,
+    },
+  }));
+});
+
 const assessmentScales = [
   {
     scaleCode: 'CDC-G45-LEARNING-OUTCOME-LEVEL-2083',
@@ -1297,7 +1347,7 @@ async function main() {
   const methodDocs = assessmentMethods.map((item) => ({
     ...item, sourceId: sourceIds.get(item.sourceCode), isActive: true,
   }));
-  const outcomeDocs = [...learningOutcomes, ...nepaliLearningOutcomes, ...nepaliDailyLifeLearningOutcomes].map((item) => ({ ...item, sourceId: sourceIds.get(item.sourceCode), isActive: true }));
+  const outcomeDocs = [...learningOutcomes, ...nepaliLearningOutcomes, ...nepaliDailyLifeLearningOutcomes, ...nepaliThemeLearningOutcomes].map((item) => ({ ...item, sourceId: sourceIds.get(item.sourceCode), isActive: true }));
   const scaleDocs = assessmentScales.map((item) => ({
     ...item, sourceId: sourceIds.get(item.sourceCode), isActive: true,
   }));
