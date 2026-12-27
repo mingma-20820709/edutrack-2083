@@ -3,6 +3,9 @@ import { useLocation, useNavigate, useOutletContext, useParams } from 'react-rou
 import { Alert, Badge, Button, Card, Group, SimpleGrid, Skeleton, Stack, Text, ThemeIcon, Title } from '@mantine/core';
 import { IconBook, IconClipboardCheck, IconPlayerPlay, IconSettings, IconTrophy, IconUsersGroup } from '@tabler/icons-react';
 import api from '../../lib/api';
+import { SelectionManagementPage } from './SelectionManagementPage';
+import { LiveQuizPage } from './LiveQuizPage';
+import { QuizResultsPage } from './QuizResultsPage';
 
 type QuizData = {
   _id: string; title: string; description?: string; status: string; programmeType?: string;
@@ -48,6 +51,10 @@ export function QuizWorkspacePage() {
 
   if (loading) return <Stack gap="lg"><Skeleton height={38} width="40%"/><Skeleton height={120}/><SimpleGrid cols={{ base: 1, sm: 3 }}><Skeleton height={100}/><Skeleton height={100}/><Skeleton height={100}/></SimpleGrid></Stack>;
   if (!quiz) return <Alert color="red" title="Quiz unavailable">This quiz could not be loaded. Return to the quiz list and check your access.</Alert>;
+
+  if (section === 'selection') return <SelectionManagementPage />;
+  if (section === 'live') return <LiveQuizPage />;
+  if (section === 'results') return <QuizResultsPage />;
 
   const count = (quiz.questions || []).length;
   const rounds = quiz.rounds || [];
