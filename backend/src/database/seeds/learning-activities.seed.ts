@@ -506,6 +506,22 @@ const assessmentMethods = [
   },
 ];
 
+
+const learningOutcomes = [
+  { outcomeCode: 'CDC-G1-ENG-ALPHABET-LISTEN-001', sourceCode: 'CDC-STUDENT-ASSESSMENT-GUIDE-G1-3-2076', sourceVersion: '2076', grade: 1, subjectCode: 'ENG', subjectName: 'English', themeTitle: 'Alphabet', skillArea: 'listening', indicator: 'Imitate, identify and discriminate sounds.', suggestedAssessmentTasks: ['Oral task', 'Listening task'], suggestedAssessmentTools: ['Observation', 'Oral questions'], sourceLocation: { pdfPage: 82, section: 'Grade 1 English assessment form: Alphabet' } },
+  { outcomeCode: 'CDC-G1-ENG-ALPHABET-LISTEN-002', sourceCode: 'CDC-STUDENT-ASSESSMENT-GUIDE-G1-3-2076', sourceVersion: '2076', grade: 1, subjectCode: 'ENG', subjectName: 'English', themeTitle: 'Alphabet', skillArea: 'listening', indicator: 'Identify words that have the same initial, medial or final sound.', suggestedAssessmentTasks: ['Oral task', 'Listening task'], suggestedAssessmentTools: ['Observation', 'Oral questions'], sourceLocation: { pdfPage: 82, section: 'Grade 1 English assessment form: Alphabet' } },
+  { outcomeCode: 'CDC-G1-ENG-ALPHABET-LISTEN-003', sourceCode: 'CDC-STUDENT-ASSESSMENT-GUIDE-G1-3-2076', sourceVersion: '2076', grade: 1, subjectCode: 'ENG', subjectName: 'English', themeTitle: 'Alphabet', skillArea: 'listening', indicator: 'Blend individual sounds in simple one-syllable words (for example, /s/ /i/ /t/ to form sit).', suggestedAssessmentTasks: ['Oral task'], suggestedAssessmentTools: ['Observation', 'Oral questions'], sourceLocation: { pdfPage: 82, section: 'Grade 1 English assessment form: Alphabet' } },
+  { outcomeCode: 'CDC-G1-ENG-ALPHABET-SPEAK-001', sourceCode: 'CDC-STUDENT-ASSESSMENT-GUIDE-G1-3-2076', sourceVersion: '2076', grade: 1, subjectCode: 'ENG', subjectName: 'English', themeTitle: 'Alphabet', skillArea: 'speaking', indicator: 'Imitate and produce sounds and words.', suggestedAssessmentTasks: ['Oral task'], suggestedAssessmentTools: ['Observation', 'Oral questions'], sourceLocation: { pdfPage: 82, section: 'Grade 1 English assessment form: Alphabet' } },
+  { outcomeCode: 'CDC-G1-ENG-ALPHABET-READ-001', sourceCode: 'CDC-STUDENT-ASSESSMENT-GUIDE-G1-3-2076', sourceVersion: '2076', grade: 1, subjectCode: 'ENG', subjectName: 'English', themeTitle: 'Alphabet', skillArea: 'reading', indicator: 'Read small and capital letters.', suggestedAssessmentTasks: ['Reading task'], suggestedAssessmentTools: ['Reading material', 'Observation'], sourceLocation: { pdfPage: 82, section: 'Grade 1 English assessment form: Alphabet' } },
+  { outcomeCode: 'CDC-G1-ENG-ALPHABET-WRITE-001', sourceCode: 'CDC-STUDENT-ASSESSMENT-GUIDE-G1-3-2076', sourceVersion: '2076', grade: 1, subjectCode: 'ENG', subjectName: 'English', themeTitle: 'Alphabet', skillArea: 'writing', indicator: 'Hold pencil correctly to gain control to draw lines, curves and circles.', suggestedAssessmentTasks: ['Written task'], suggestedAssessmentTools: ['Student work sample', 'Observation'], sourceLocation: { pdfPage: 82, section: 'Grade 1 English assessment form: Alphabet' } },
+  { outcomeCode: 'CDC-G2-ENG-FAMILY-LISTEN-001', sourceCode: 'CDC-STUDENT-ASSESSMENT-GUIDE-G1-3-2076', sourceVersion: '2076', grade: 2, subjectCode: 'ENG', subjectName: 'English', themeTitle: 'Me and My Family', skillArea: 'listening', indicator: 'Listen and respond to a range of spoken stimuli, including words, sentences and questions.', suggestedAssessmentTasks: ['Oral task', 'Listening task'], suggestedAssessmentTools: ['Observation', 'Oral questions'], sourceLocation: { pdfPage: 99, section: 'Grade 2 English assessment form: Me and My Family' } },
+  { outcomeCode: 'CDC-G2-ENG-FAMILY-SPEAK-001', sourceCode: 'CDC-STUDENT-ASSESSMENT-GUIDE-G1-3-2076', sourceVersion: '2076', grade: 2, subjectCode: 'ENG', subjectName: 'English', themeTitle: 'Me and My Family', skillArea: 'speaking', indicator: 'Introduce oneself and family members using simple sentences.', suggestedAssessmentTasks: ['Oral task', 'Conversation'], suggestedAssessmentTools: ['Observation', 'Oral questions'], sourceLocation: { pdfPage: 99, section: 'Grade 2 English assessment form: Me and My Family' } },
+  { outcomeCode: 'CDC-G2-ENG-FAMILY-READ-001', sourceCode: 'CDC-STUDENT-ASSESSMENT-GUIDE-G1-3-2076', sourceVersion: '2076', grade: 2, subjectCode: 'ENG', subjectName: 'English', themeTitle: 'Me and My Family', skillArea: 'reading', indicator: 'Read and understand short texts related to familiar personal and family topics.', suggestedAssessmentTasks: ['Reading task'], suggestedAssessmentTools: ['Reading material', 'Questions'], sourceLocation: { pdfPage: 99, section: 'Grade 2 English assessment form: Me and My Family' } },
+  { outcomeCode: 'CDC-G3-ENG-FAMILY-LISTEN-001', sourceCode: 'CDC-STUDENT-ASSESSMENT-GUIDE-G1-3-2076', sourceVersion: '2076', grade: 3, subjectCode: 'ENG', subjectName: 'English', themeTitle: 'Me and My Family', skillArea: 'listening', indicator: 'Listen and respond to a wide variety of spoken stimuli, including words, sentences and questions.', suggestedAssessmentTasks: ['Oral task', 'Listening task'], suggestedAssessmentTools: ['Observation', 'Oral questions'], sourceLocation: { pdfPage: 114, section: 'Grade 3 English assessment form: Me and My Family' } },
+  { outcomeCode: 'CDC-G3-ENG-FAMILY-SPEAK-001', sourceCode: 'CDC-STUDENT-ASSESSMENT-GUIDE-G1-3-2076', sourceVersion: '2076', grade: 3, subjectCode: 'ENG', subjectName: 'English', themeTitle: 'Me and My Family', skillArea: 'speaking', indicator: 'Produce words, phrases and simple sentences with intelligible pronunciation.', suggestedAssessmentTasks: ['Oral task', 'Conversation'], suggestedAssessmentTools: ['Observation', 'Oral questions'], sourceLocation: { pdfPage: 114, section: 'Grade 3 English assessment form: Me and My Family' } },
+  { outcomeCode: 'CDC-G3-ENG-FAMILY-WRITE-001', sourceCode: 'CDC-STUDENT-ASSESSMENT-GUIDE-G1-3-2076', sourceVersion: '2076', grade: 3, subjectCode: 'ENG', subjectName: 'English', themeTitle: 'Me and My Family', skillArea: 'writing', indicator: 'Write a simple paragraph about oneself, people, places and things.', suggestedAssessmentTasks: ['Written task'], suggestedAssessmentTools: ['Student work sample', 'Writing rubric'], sourceLocation: { pdfPage: 114, section: 'Grade 3 English assessment form: Me and My Family' } },
+];
+
 const assessmentScales = [
   {
     scaleCode: 'CDC-G45-LEARNING-OUTCOME-LEVEL-2083',
@@ -588,6 +604,7 @@ async function main() {
   const rubricCollection = db.collection('cdc_assessment_rubrics');
   const methodCollection = db.collection('cdc_assessment_methods');
   const scaleCollection = db.collection('cdc_assessment_scales');
+  const outcomeCollection = db.collection('cdc_learning_outcomes');
 
   const sourceIds = new Map<string, Types.ObjectId>();
   for (const source of sources) {
@@ -606,6 +623,7 @@ async function main() {
   const methodDocs = assessmentMethods.map((item) => ({
     ...item, sourceId: sourceIds.get(item.sourceCode), isActive: true,
   }));
+  const outcomeDocs = learningOutcomes.map((item) => ({ ...item, sourceId: sourceIds.get(item.sourceCode), isActive: true }));
   const scaleDocs = assessmentScales.map((item) => ({
     ...item, sourceId: sourceIds.get(item.sourceCode), isActive: true,
   }));
@@ -614,6 +632,7 @@ async function main() {
     mode, sources: sources.length, activities: activityDocs.length,
     assessmentSchemes: schemeDocs.length, rubrics: rubricDocs.length,
     assessmentMethods: methodDocs.length, assessmentScales: scaleDocs.length,
+    learningOutcomes: outcomeDocs.length,
     byGrade: [4,5,9,11].map((grade) => ({ grade, activities: activityDocs.filter((item) => item.grades.includes(grade)).length })),
     note: 'Listing-only sources are registered but no activity or assessment details are inferred from them.',
   };
@@ -634,6 +653,9 @@ async function main() {
   }
   for (const item of methodDocs) {
     await methodCollection.updateOne({ methodCode: item.methodCode }, { $setOnInsert: { ...item, createdAt: new Date(), updatedAt: new Date() } }, { upsert: true });
+  }
+  for (const item of outcomeDocs) {
+    await outcomeCollection.updateOne({ outcomeCode: item.outcomeCode }, { $setOnInsert: { ...item, createdAt: new Date(), updatedAt: new Date() } }, { upsert: true });
   }
   for (const item of scaleDocs) {
     await scaleCollection.updateOne({ scaleCode: item.scaleCode }, { $setOnInsert: { ...item, createdAt: new Date(), updatedAt: new Date() } }, { upsert: true });
