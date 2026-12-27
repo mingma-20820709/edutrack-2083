@@ -7,6 +7,7 @@ import { SelectionManagementPage } from './SelectionManagementPage';
 import { LiveQuizPage } from './LiveQuizPage';
 import { QuizResultsPage } from './QuizResultsPage';
 import { QuizSettingsPage } from './QuizSettingsPage';
+import { QuizRoundsPage } from './QuizRoundsPage';
 
 type QuizData = {
   _id: string; title: string; description?: string; status: string; programmeType?: string;
@@ -54,6 +55,7 @@ export function QuizWorkspacePage() {
   if (!quiz) return <Alert color="red" title="Quiz unavailable">This quiz could not be loaded. Return to the quiz list and check your access.</Alert>;
 
   if (section === 'settings') return <QuizSettingsPage />;
+  if (section === 'rounds') return <QuizRoundsPage />;
   if (section === 'selection') return <SelectionManagementPage />;
   if (section === 'live') return <LiveQuizPage />;
   if (section === 'results') return <QuizResultsPage />;
