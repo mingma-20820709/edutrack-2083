@@ -138,7 +138,8 @@ export function SelectionManagementPage() {
         const pinResponse = await api.post<{ pin: string }>(`/quiz/quizzes/${quizId}/access-pin`);
         setPin(pinResponse.data.pin);
       }
-      markQuizWorkspaceSaved(quizId, 'selection');\n      notifications.show({ title: 'Four sets generated', message: 'The configured quiz topics are used automatically; question order is shuffled across sets.', color: 'green' });
+      markQuizWorkspaceSaved(quizId, 'selection');
+      notifications.show({ title: 'Four sets generated', message: 'The configured quiz topics are used automatically; question order is shuffled across sets.', color: 'green' });
       await load();
     } catch (error) {
       const message = (error as { response?: { data?: { message?: string | string[] } } }).response?.data?.message;
