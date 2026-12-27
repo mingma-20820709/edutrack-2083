@@ -1030,12 +1030,11 @@ html[data-mantine-color-scheme='dark'] .quiz-workspace-shell .quiz-workspace-lin
 }
 
 .quiz-workspace-shell .quiz-workspace-main .mantine-Title-root,
-.quiz-workspace-shell .quiz-workspace-main .mantine-Text-root {
+.quiz-workspace-shell .quiz-workspace-main .mantine-Text-root:not([data-dimmed]) {
   color: var(--qw-text);
 }
 
-.quiz-workspace-shell .quiz-workspace-main .mantine-Text-root[data-dimmed='true'],
-.quiz-workspace-shell .quiz-workspace-main .mantine-Text-root[ data-variant='dimmed'] {
+.quiz-workspace-shell .quiz-workspace-main .mantine-Text-root[data-dimmed] {
   color: var(--qw-muted);
 }
 
