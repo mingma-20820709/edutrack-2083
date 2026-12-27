@@ -31,12 +31,16 @@ function dateValue(value?: string) {
   return value ? new Date(value).toISOString().slice(0, 10) : '';
 }
 
-type CurriculumOption = { title: string; order?: number; lessons: Array<{ title: string; topics: string[] }> };\n\nexport function QuizSettingsPage() {
+type CurriculumOption = { title: string; order?: number; lessons: Array<{ title: string; topics: string[] }> };
+
+export function QuizSettingsPage() {
   const { quizId = '' } = useParams();
   const [form, setForm] = useState<Settings>(defaults);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
-  const [hasSelection, setHasSelection] = useState(false);\n  const [curriculum, setCurriculum] = useState<CurriculumOption[]>([]);\n  const [curriculumLoading, setCurriculumLoading] = useState(false);
+  const [hasSelection, setHasSelection] = useState(false);
+  const [curriculum, setCurriculum] = useState<CurriculumOption[]>([]);
+  const [curriculumLoading, setCurriculumLoading] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -55,9 +59,15 @@ type CurriculumOption = { title: string; order?: number; lessons: Array<{ title:
           membersPerGroup: Number(data.membersPerGroup ?? 0),
           extraQuestionsPerRound: Number(data.extraQuestionsPerRound ?? 2),
           selectionDate: dateValue(data.selectionDate as string | undefined),
-          finalCompetitionDate: dateValue(data.finalCompetitionDate as string | undefined),\n          curriculumUnits: Array.isArray(data.curriculumUnits) ? data.curriculumUnits as string[] : [],\n          curriculumLessons: Array.isArray(data.curriculumLessons) ? data.curriculumLessons as string[] : [],\n          topics: Array.isArray(data.topics) ? data.topics as string[] : [],\n          curriculumDetails: Array.isArray(data.curriculumDetails) ? data.curriculumDetails as Settings['curriculumDetails'] : [],
+          finalCompetitionDate: dateValue(data.finalCompetitionDate as string | undefined),
+          curriculumUnits: Array.isArray(data.curriculumUnits) ? data.curriculumUnits as string[] : [],
+          curriculumLessons: Array.isArray(data.curriculumLessons) ? data.curriculumLessons as string[] : [],
+          topics: Array.isArray(data.topics) ? data.topics as string[] : [],
+          curriculumDetails: Array.isArray(data.curriculumDetails) ? data.curriculumDetails as Settings['curriculumDetails'] : [],
         });
-        setHasSelection(Boolean(data.selectionDate || data.finalCompetitionDate));\n        setCurriculumLoading(true);\n        api.get<{ units: CurriculumOption[] }>(`/quiz/quizzes/${quizId}/curriculum-options`).then(({ data: options }) => setCurriculum(options.units || [])).catch(() => setCurriculum([])).finally(() => setCurriculumLoading(false));
+        setHasSelection(Boolean(data.selectionDate || data.finalCompetitionDate));
+        setCurriculumLoading(true);
+        api.get<{ units: CurriculumOption[] }>(`/quiz/quizzes/${quizId}/curriculum-options`).then(({ data: options }) => setCurriculum(options.units || [])).catch(() => setCurriculum([])).finally(() => setCurriculumLoading(false));
       })
       .catch(() => notifications.show({ title: 'Could not load settings', message: 'Check your access and try again.', color: 'red' }))
       .finally(() => { if (active) setLoading(false); });
@@ -78,10 +88,15 @@ type CurriculumOption = { title: string; order?: number; lessons: Array<{ title:
         title: form.title.trim(),
         description: form.description?.trim() || '',
         selectionDate: hasSelection && form.selectionDate ? new Date(form.selectionDate).toISOString() : null,
-        finalCompetitionDate: hasSelection && form.finalCompetitionDate ? new Date(form.finalCompetitionDate).toISOString() : null,\n        curriculumUnits: form.curriculumUnits,\n        curriculumLessons: form.curriculumLessons,\n        topics: form.topics,\n        curriculumDetails: form.curriculumDetails,
+        finalCompetitionDate: hasSelection && form.finalCompetitionDate ? new Date(form.finalCompetitionDate).toISOString() : null,
+        curriculumUnits: form.curriculumUnits,
+        curriculumLessons: form.curriculumLessons,
+        topics: form.topics,
+        curriculumDetails: form.curriculumDetails,
       };
       await api.patch(`/quiz/quizzes/${quizId}`, payload);
-      markQuizWorkspaceSaved(quizId, 'settings');\n      notifications.show({ title: 'Settings saved', message: 'Your quiz configuration has been updated.', color: 'green' });
+      markQuizWorkspaceSaved(quizId, 'settings');
+      notifications.show({ title: 'Settings saved', message: 'Your quiz configuration has been updated.', color: 'green' });
     } catch (error) {
       const response = (error as { response?: { data?: { message?: string | string[] } } }).response?.data?.message;
       notifications.show({ title: 'Could not save settings', message: Array.isArray(response) ? response.join(', ') : response || 'Please review the fields and try again.', color: 'red' });
