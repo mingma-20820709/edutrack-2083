@@ -17,6 +17,9 @@ export class CdcCurriculumController {
   @Get('overview')
   overview(@Query('datasetCode') datasetCode?: string) { return this.service.overview(datasetCode); }
 
+  @Get('catalogue')
+  catalogue(@Query() query: Record<string, string>) { return this.service.catalogue(query); }
+
   @Get('tree')
   tree(@Query() query: Record<string, string>) { return this.service.contentTree(query); }
 
