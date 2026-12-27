@@ -28,7 +28,7 @@ export class CdcCurriculumService {
 
   async overview(datasetCode?: string) {
     const db = this.getDb();
-    const result = await Promise.all(CDC_COLLECTIONS.map(async (collection) => ({
+    const result: Array<{ collection: string; count: number }> = await Promise.all(CDC_COLLECTIONS.map(async (collection) => ({
       collection,
       count: await db.collection(collection).countDocuments(datasetCode ? { datasetCode } : {}),
     })));
