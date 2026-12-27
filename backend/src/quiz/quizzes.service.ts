@@ -1097,6 +1097,8 @@ export class QuizzesService {
         'This quiz has participant attempts and cannot be deleted because its scoring history must be preserved. Cancel or archive it instead.',
       );
     }
+    // Draft rounds belong to this quiz and must not remain orphaned after deletion.
+    await this.quizRoundModel.deleteMany({ programmeQuizId: quiz._id });
     return quiz.deleteOne();
   }
 
