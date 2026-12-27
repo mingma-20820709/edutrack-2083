@@ -45,6 +45,7 @@ import { LiveQuizPage } from './pages/quiz/LiveQuizPage';
 import { QuizResultsPage } from './pages/quiz/QuizResultsPage';
 import { HousesGroupsPage } from './pages/quiz/HousesGroupsPage';
 import { CurriculumBrowserPage } from './pages/CurriculumBrowserPage';
+import { CdcMasterPage } from './pages/CdcMasterPage';
 import { QuizRoundLibraryPage } from './pages/quiz/QuizRoundLibraryPage';
 import { getRoleHomePath } from './lib/authRoutes';
 import { useAuth } from './lib/useAuth';
@@ -157,6 +158,7 @@ function AppRoutes() {
           <Route element={<ProtectedRoute roles={['admin', 'academic_coordinator', 'academic_head', 'principal']} />}>
             <Route path="/classes" element={<ClassesPage />} />
             <Route path="/curriculum" element={<CurriculumBrowserPage />} />
+            <Route path="/curriculum/master" element={<CdcMasterPage />} />
           </Route>
           <Route element={<ProtectedRoute roles={['admin']} />}>
             <Route path="/student-roster" element={<StudentRosterReportPage />} />

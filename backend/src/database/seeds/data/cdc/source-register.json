@@ -1,0 +1,207 @@
+{
+  "manifestVersion": 1,
+  "scope": "Initial official-source register for CDC curriculum ingestion. This is source metadata, not a curriculum-content dataset.",
+  "retrievedAt": "2026-12-27",
+  "sources": [
+    {
+      "code": "CDC-CATALOG-CURRICULA",
+      "title": "CDC Library curriculum catalogue",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://lib.moecdc.gov.np/catalog/opac_css/index.php?id_rubrique=177&lvl=cmspage&pageid=6",
+      "sourceType": "official_catalogue",
+      "coverage": [
+        "ECED",
+        "Grades 1-3",
+        "Grades 4-5",
+        "Grades 6-8",
+        "Grades 9-10",
+        "Grades 11-12",
+        "General",
+        "Audio",
+        "Sanskrit",
+        "Technical",
+        "Local curriculum",
+        "Mother tongue",
+        "Gurukul",
+        "Madrasa",
+        "Gonpa",
+        "Mundhum",
+        "Buddhist"
+      ],
+      "verificationStatus": "catalog_verified",
+      "notes": "Catalogue identifies the official curriculum groupings. Each linked curriculum edition must be separately inspected before importing detailed records."
+    },
+    {
+      "code": "CDC-CATALOG-TEXTBOOKS",
+      "title": "CDC Library textbook catalogue",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://lib.moecdc.gov.np/catalog/opac_css/index.php?id_rubrique=180&lvl=cmspage&pageid=6",
+      "sourceType": "official_catalogue",
+      "coverage": [
+        "Textbook editions across school grades and programmes"
+      ],
+      "verificationStatus": "catalog_verified",
+      "notes": "Use individual catalogue records to verify title, grade, language, publisher, edition and publication year."
+    },
+    {
+      "code": "CDC-CURRICULUM-PUBLICATIONS-2082",
+      "title": "CDC curriculum publications listing",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/category/course--g-/?page=7",
+      "sourceType": "official_publication_index",
+      "coverage": [
+        "Grade 9-10 Optional Mathematics",
+        "Grade 11-12 compulsory subjects",
+        "Grade 11-12 optional subject groups"
+      ],
+      "verificationStatus": "catalog_verified",
+      "notes": "The listing includes curriculum publications dated Bhadra 5, 2082. Follow each publication to its individual file and verify the current edition before importing."
+    },
+    {
+      "code": "CDC-INTEGRATED-GRADE-1-3-2076",
+      "title": "कक्षा एक देखि तीन सम्मका अनिवार्य विषयहरुको पाठ्यक्रम २०७६ [Integrated Curriculum]",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://lib.moecdc.gov.np/catalog/opac_css/index.php?id_rubrique=81&lvl=cmspage&pageid=6",
+      "sourceType": "official_catalogue_record",
+      "coverage": [
+        "Grades 1-3"
+      ],
+      "edition": "2076 BS",
+      "verificationStatus": "catalog_verified",
+      "notes": "Catalogue record describes the integrated curriculum and lists 152 pages. Extract exact structures from the curriculum document, not catalogue metadata."
+    },
+    {
+      "code": "CDC-SECONDARY-CURRICULUM-2078",
+      "title": "Secondary Level Curriculum, 2078",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/storage/gallery/1674713655.pdf",
+      "sourceType": "official_curriculum_pdf",
+      "coverage": [
+        "Grades 11-12"
+      ],
+      "edition": "2078 BS",
+      "verificationStatus": "needs_review",
+      "notes": "Historical official curriculum reference. The CDC publications index lists later 2082 updates for Grade 11-12 compulsory subjects; do not treat this PDF alone as the current edition."
+    },
+    {
+      "code": "CDC-GRADE-10-NEPALI-TEXTBOOK-2078",
+      "title": "नेपाली कक्षा -१०",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://lib.moecdc.gov.np/catalog/opac_css/index.php?id=13411&lvl=notice_display",
+      "sourceType": "official_textbook_catalogue_record",
+      "coverage": [
+        "Grade 10 Nepali"
+      ],
+      "edition": "Revised, 2078 BS",
+      "verificationStatus": "catalog_verified",
+      "notes": "Catalogue metadata identifies a revised Grade 10 Nepali textbook, 159 pages. Its content tree still requires page-by-page verification."
+    },
+    {
+      "code": "CDC-GRADE-12-TEXTBOOK-CATALOGUE",
+      "title": "Textbook Grade Twelve catalogue",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://lib.moecdc.gov.np/catalog/opac_css/index.php?id=22&lvl=etagere_see",
+      "sourceType": "official_textbook_catalogue",
+      "coverage": [
+        "Grade 12 English",
+        "Grade 12 Nepali",
+        "Grade 12 Social Studies and Life Skills"
+      ],
+      "verificationStatus": "catalog_verified",
+      "notes": "Catalogue entries show textbook records including 2078 editions. Verify each individual textbook record and any later edition."
+    },
+    {
+      "code": "CDC-CURRICULUM-GRADE-9-10-MANDATORY-2078-INDEX-2082",
+      "title": "माध्यमिक शिक्षा पाठ्यक्रम, २०७८ (कक्षा ९-१०) अनिवार्य विषयहरु",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/content/201/secondary-education-curssions--2078--class-9-10--mandatory/",
+      "sourceType": "official_curriculum_publication",
+      "coverage": [
+        "Grades 9-10 compulsory subjects"
+      ],
+      "edition": "2078 BS; CDC publication listing dated 5 Bhadra 2082",
+      "verificationStatus": "catalog_verified",
+      "notes": "Official CDC page identifies the mandatory Grade 9-10 curriculum publication. Retrieve and inspect the linked curriculum file before importing subject or content details."
+    },
+    {
+      "code": "CDC-CURRICULUM-GRADE-6-8-MANDATORY-2077-INDEX-2082",
+      "title": "आधारभूत शिक्षा पाठ्यक्रम, २०७७ (कक्षा ६-८) अनिवार्य विषयहरु",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/category/course--g-/?page=5",
+      "sourceType": "official_curriculum_publication_index",
+      "coverage": [
+        "Grades 6-8 compulsory subjects"
+      ],
+      "edition": "2077 BS; CDC publication listing dated 5 Bhadra 2082",
+      "verificationStatus": "catalog_verified",
+      "notes": "The official publication index lists this curriculum. Resolve the exact PDF from the CDC entry before content extraction."
+    },
+    {
+      "code": "CDC-GRADE-10-SCIENCE-TEXTBOOK-2082",
+      "title": "विज्ञान तथा प्रविधि कक्षा १०",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://lib.moecdc.gov.np/catalog/opac_css/index.php?id=15790&lvl=notice_display",
+      "sourceType": "official_textbook_catalogue_record",
+      "coverage": [
+        "Grade 10 Science and Technology"
+      ],
+      "edition": "Modified, 2082 BS",
+      "verificationStatus": "catalog_verified",
+      "notes": "CDC catalogue record identifies a modified Grade 10 Science and Technology textbook, 460 pages. Treat this as a distinct edition from the 2080 book."
+    },
+    {
+      "code": "CDC-GRADE-10-ENGLISH-TEXTBOOK-2023",
+      "title": "English Grade - 10",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://lib.moecdc.gov.np/catalog/opac_css/index.php?id=15627&lvl=notice_display",
+      "sourceType": "official_textbook_catalogue_record",
+      "coverage": [
+        "Grade 10 English"
+      ],
+      "edition": "2023 AD",
+      "verificationStatus": "catalog_verified",
+      "notes": "CDC catalogue record identifies the Grade 10 English textbook, first edition, 303 pages."
+    },
+    {
+      "code": "CDC-GRADE-10-SOCIAL-STUDIES-TEXTBOOK-2080",
+      "title": "सामाजिक अध्ययन कक्षा - 10",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://lib.moecdc.gov.np/catalog/opac_css/index.php?id=15630&lvl=notice_display",
+      "sourceType": "official_textbook_catalogue_record",
+      "coverage": [
+        "Grade 10 Social Studies"
+      ],
+      "edition": "2080 BS",
+      "verificationStatus": "catalog_verified",
+      "notes": "CDC catalogue record identifies the Grade 10 Social Studies textbook, first edition, 308 pages."
+    },
+    {
+      "code": "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10",
+      "title": "Secondary Education Curriculum 2078 (Grades 9 and 10) — Compulsory English",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/storage/gallery/1672123173.pdf",
+      "sourceType": "official_curriculum_pdf",
+      "coverage": [
+        "Grade 9 English",
+        "Grade 10 English"
+      ],
+      "edition": "2078 BS",
+      "verificationStatus": "verified",
+      "sourcePages": "Grade 10 themes, language functions, grammar and hours: printed pages 45–47; credit hours and annual working hours: printed page 39",
+      "notes": "The official PDF explicitly identifies English Grade 9 and 10, subject codes Eng.002/Eng.003, 5 credit hours and 160 annual working hours. The Grade 10 table lists 18 themes with per-theme hours totalling 160. This source supports the separate historical 2078 Grade 10 English curriculum dataset."
+    },
+    {
+      "code": "CDC-NCF-2076",
+      "title": "National Curriculum Framework for School Education, 2076",
+      "publisher": "Government of Nepal, Ministry of Education, Science and Technology; Curriculum Development Centre",
+      "url": "https://lib.moecdc.gov.np/catalog/opac_css/index.php?lvl=notice_display&id=12287",
+      "sourceType": "official_framework_catalogue_record",
+      "coverage": [
+        "School education framework"
+      ],
+      "edition": "2076 BS",
+      "verificationStatus": "catalog_verified",
+      "notes": "Official CDC library catalogue record for the national curriculum framework referenced by the Secondary Education Curriculum 2078."
+    }
+  ]
+}
