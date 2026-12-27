@@ -180,7 +180,6 @@ const activities: ActivitySeed[] = [
     activityCode: `CDC-PS-G9-${code}`, sourceCode: 'CDC-TVET-PLANT-SCIENCE-2078',
     sourceVersion: '2078', educationLevel: 'SECONDARY', grades: [9],
     subjectCode: 'TVET-PLANT-SCIENCE', subjectName: 'Plant Science',
-    unitTitle: code.startsWith('AGRONOMY') || code.startsWith('FARM') || code.startsWith('SEED') ? 'Introduction to Agronomy / Seed and Seed Production' : undefined,
     activityType: 'practical', authority: 'suggested', title, suggestedDurationHours: hours,
     description: 'Suggested Grade 9 practical activity stated in the CDC Plant Science curriculum. Conduct under teacher supervision and follow applicable farm/laboratory safety procedures.',
     sourceLocation: { page: 16, section: 'Suggested Practical and Project Works; Grade 9' },
