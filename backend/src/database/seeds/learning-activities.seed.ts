@@ -1323,6 +1323,21 @@ const gradeThreeMathLearningOutcomes = [{"code":"DAILY-001","theme":"मेर�
   sourceLocation: { pdfPage: item.page, printedPage: item.page - 53, section: `Grade 3 Mathematics learning achievement assessment form: ${item.theme}; first-pass transcription` },
 }));
 
+const gradeThreeMathAdditionalLearningOutcomes = [{"code":"MEASURE-001","theme":"सञ्चार प्रविधि र बजार","page":76,"text":"मिटरलाई सेन्टिमिटर र सेन्टिमिटरलाई मिलिमिटरमा रूपान्तरण गर्न।"},{"code":"MEASURE-002","theme":"सञ्चार प्रविधि र बजार","page":76,"text":"वस्तुहरूको तौल अनुमान गर्न, नाप्न र पुष्टि गर्न।"},{"code":"MEASURE-003","theme":"सञ्चार प्रविधि र बजार","page":76,"text":"किलोग्रामलाई ग्राममा रूपान्तरण गर्न।"},{"code":"MEASURE-004","theme":"सञ्चार प्रविधि र बजार","page":76,"text":"सङ्केतको प्रयोग गरी चित्रग्राफ बनाउन।"},{"code":"NUMBER-001","theme":"सङ्ख्याको ज्ञान","page":77,"text":"पाँच अङ्कसम्मका सङ्ख्यालाई देवनागरी र हिन्दु-अरेबिक सङ्ख्याङ्कन पद्धतिमा स्थानमान तालिकामा प्रस्तुत गर्न, स्थानमान भन्न, पढ्न र लेख्न।"},{"code":"NUMBER-002","theme":"सङ्ख्याको ज्ञान","page":77,"text":"१००० सम्मका सङ्ख्यालाई देवनागरी तथा हिन्दु-अरेबिक सङ्ख्याङ्कन पद्धतिअनुसार अक्षरमा पढ्न र लेख्न।"},{"code":"NUMBER-003","theme":"सङ्ख्याको ज्ञान","page":78,"text":"सङ्ख्याको ढाँचा पहिचान गर्न।"},{"code":"NUMBER-004","theme":"सङ्ख्याको ज्ञान","page":78,"text":"चार अङ्कसम्मका सङ्ख्यालाई =, > र < सङ्केत प्रयोग गरी तुलना गर्न।"},{"code":"OPERATIONS-001","theme":"गणितका आधारभूत क्रिया","page":79,"text":"स्थानमान तालिका र सङ्केत प्रयोग गरी योगफल १०,००० सम्म आउने चार अङ्कसम्मका सङ्ख्याहरूको जोड गर्न।"},{"code":"OPERATIONS-002","theme":"गणितका आधारभूत क्रिया","page":79,"text":"जोड र घटाउबीचको सम्बन्ध पहिचान गर्न।"},{"code":"OPERATIONS-003","theme":"गणितका आधारभूत क्रिया","page":79,"text":"स्थानमान तालिका र सङ्केत प्रयोग गरी तीन अङ्कसम्मका सङ्ख्याको सापटी लिनुपर्ने घटाउ गर्न।"},{"code":"OPERATIONS-004","theme":"गणितका आधारभूत क्रिया","page":79,"text":"तीन अङ्कसम्मको सङ्ख्यालाई दुई अङ्कको सङ्ख्याले गुणन गर्न।"},{"code":"OPERATIONS-005","theme":"गणितका आधारभूत क्रिया","page":79,"text":"तीन अङ्कसम्मको सङ्ख्यालाई १० सम्मको सङ्ख्याले भाग गरी शेष नआउने र शेष आउने भाग गर्न।"},{"code":"AREA-001","theme":"नाप","page":80,"text":"वर्ग कोठाहरूको सङ्ख्या गनेर वर्गाकार वा आयताकार समतलीय सतहको क्षेत्रफल पत्ता लगाउन।"}].map((item) => ({
+  outcomeCode: `CDC-G3-MATH-${item.code}`,
+  sourceCode: 'CDC-STUDENT-ASSESSMENT-GUIDE-G1-3-2076',
+  sourceVersion: '2076',
+  grade: 3,
+  subjectCode: 'MATH',
+  subjectName: 'Mathematics',
+  themeTitle: item.theme,
+  skillArea: 'mathematical_reasoning',
+  indicator: item.text,
+  suggestedAssessmentTasks: ['मौखिक कार्य', 'लिखित कार्य', 'प्रयोगात्मक कार्य', 'अवलोकन'],
+  suggestedAssessmentTools: ['रुजुसूची', 'विद्यार्थी कार्य नमुना', 'व्यावहारिक प्रदर्शन'],
+  sourceLocation: { pdfPage: item.page, printedPage: item.page - 53, section: `Grade 3 Mathematics learning achievement assessment form: ${item.theme}; first-pass transcription` },
+}));
+
 const gradeOneMathLearningOutcomes = [
   { code: 'G1-MATH-FAMILY-001', theme: 'म र मेरो परिवार', page: 54, indicator: 'स्थानका आधारमा वस्तुहरूलाई भित्र र बाहिर, अगाडि र पछाडि, तल र माथि, दायाँ र बायाँ तथा बीच, नजिक र टाढा छुट्याउन।' },
   { code: 'G1-MATH-FAMILY-002', theme: 'म र मेरो परिवार', page: 54, indicator: 'देवनागरी सङ्ख्याङ्कन पद्धतिमा १० सम्म गन्ती गर्न, पढ्न, लेख्न र तुलना गर्न।' },
@@ -1463,7 +1478,7 @@ async function main() {
   const methodDocs = assessmentMethods.map((item) => ({
     ...item, sourceId: sourceIds.get(item.sourceCode), isActive: true,
   }));
-  const outcomeDocs = [...learningOutcomes, ...nepaliLearningOutcomes, ...nepaliDailyLifeLearningOutcomes, ...nepaliThemeLearningOutcomes, ...gradeTwoNepaliLearningOutcomes, ...gradeThreeNepaliLearningOutcomes, ...gradeOneMathLearningOutcomes, ...gradeTwoMathLearningOutcomes, ...gradeThreeMathLearningOutcomes].map((item) => ({ ...item, sourceId: sourceIds.get(item.sourceCode), isActive: true }));
+  const outcomeDocs = [...learningOutcomes, ...nepaliLearningOutcomes, ...nepaliDailyLifeLearningOutcomes, ...nepaliThemeLearningOutcomes, ...gradeTwoNepaliLearningOutcomes, ...gradeThreeNepaliLearningOutcomes, ...gradeOneMathLearningOutcomes, ...gradeTwoMathLearningOutcomes, ...gradeThreeMathLearningOutcomes, ...gradeThreeMathAdditionalLearningOutcomes].map((item) => ({ ...item, sourceId: sourceIds.get(item.sourceCode), isActive: true }));
   const scaleDocs = assessmentScales.map((item) => ({
     ...item, sourceId: sourceIds.get(item.sourceCode), isActive: true,
   }));
