@@ -941,7 +941,7 @@ export class QuizzesService {
     const teacherQuestionScope = role === UserRole.TEACHER
       ? await this.academicManagement.findTeacherQuestionScope(userId)
       : undefined;
-    if (quiz.programmeType === 'subject_classroom' && (quiz.timetableSlot || quiz.classId || questionConfigs || candidateStudentIds)) {
+    if (quiz.programmeType === 'subject_classroom' && (questionConfigs || candidateStudentIds)) {
       if (role !== UserRole.TEACHER || !quiz.timetableSlot || !quiz.classId) {
         throw new ForbiddenException('Only the assigned teacher can manage questions for this subject-period quiz');
       }
