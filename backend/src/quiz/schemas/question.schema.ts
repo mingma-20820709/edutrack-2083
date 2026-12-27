@@ -144,6 +144,9 @@ export class Question {
   @Prop({ trim: true, maxlength: 160 })
   curriculumUnitTitle?: string;
 
+  @Prop({ trim: true, maxlength: 160 })
+  curriculumChapterTitle?: string;
+
   @Prop({ trim: true, maxlength: 120 })
   curriculumLessonCode?: string;
 
