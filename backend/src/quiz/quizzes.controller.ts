@@ -356,6 +356,17 @@ export class QuizzesController {
     return this.quizzes.getSelectionQuestionPool(id, userId, role, schoolId);
   }
 
+  @Get('quizzes/:id/curriculum-options')
+  @Roles(...quizStaffRoles)
+  getCurriculumOptions(
+    @Param('id') id: string,
+    @CurrentUser('userId') userId: string,
+    @CurrentUser('role') role: UserRole,
+    @CurrentUser('schoolId') schoolId: string,
+  ) {
+    return this.quizzes.getCurriculumOptions(id, userId, role, schoolId);
+  }
+
   @Put('quizzes/:id/selection-assessment')
   @Roles(...quizStaffRoles)
   configureSelectionAssessment(
