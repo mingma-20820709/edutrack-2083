@@ -185,7 +185,7 @@ The six versioned dataset files currently contain **804 records** in total. This
 
 ## Current verified import inventory (updated 2026-12-27)
 
-The checked-in verified datasets currently contain **926 records across seven dataset files**. This is a partial, source-verified tranche, not complete national CDC coverage.
+The checked-in verified datasets currently contain **922 records across seven dataset files**. This is a partial, source-verified tranche, not complete national CDC coverage.
 
 | Dataset | Records | Coverage |
 |---|---:|---|
