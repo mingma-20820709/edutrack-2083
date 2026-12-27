@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import axios from 'axios';
 import {
   Badge,
@@ -64,6 +64,8 @@ export function QuizResultsPage() {
   const { quizId } = useParams<{ quizId?: string }>();
   const { user } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
+  const inWorkspace = location.pathname.startsWith('/quiz-workspace/');
 
   const isStudentOrParent = user?.role === 'student' || user?.role === 'parent';
   const [results, setResults] = useState<QuizResultsPayload | null>(null);
@@ -173,7 +175,7 @@ export function QuizResultsPage() {
       <Stack gap="xl" className="quiz-page">
         <Group justify="space-between">
           <Group>
-            <Button variant="subtle" leftSection={<IconArrowLeft size={16} />} onClick={() => navigate('/quiz/results')}>
+            <Button variant="subtle" leftSection={<IconArrowLeft size={16} />} onClick={() => navigate(inWorkspace ? `/quiz-workspace/${quizId}/dashboard` : '/quiz/results')}>
               All results
             </Button>
             <div>
