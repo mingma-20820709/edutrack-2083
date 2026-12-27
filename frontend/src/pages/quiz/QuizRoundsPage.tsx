@@ -3,7 +3,6 @@ import { Alert, Badge, Button, Card, Group, NumberInput, Select, SimpleGrid, Ske
 import { notifications } from '@mantine/notifications';
 import { useParams } from 'react-router-dom';
 import api from '../../lib/api';
-import { markQuizWorkspaceSaved } from '../../lib/quizWorkspace';
 
 type Round = {
   _id?: string; name: string; format: string; questionFormat: string; answerMode: string;
@@ -97,7 +96,6 @@ export function QuizRoundsPage() {
           await api.post(`/quiz/quizzes/${quizId}/rounds`, payload);
         }
       }
-      markQuizWorkspaceSaved(quizId, 'rounds');
       notifications.show({title:'Rounds saved',message:`Saved ${rounds.length} round configuration(s).`,color:'green'});
       await load();
     }catch(error){
