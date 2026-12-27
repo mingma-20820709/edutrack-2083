@@ -236,7 +236,7 @@ const schemes = [
   {
     schemeCode: 'CDC-BASIC48-SCI-2080',
     sourceCode: 'CDC-INTERNAL-ASSESSMENT-BASIC-4-8-2080',
-    title: 'Grade 4-5 Science internal and external assessment: activity components',
+    title: 'Science and Technology Grades 4-8 internal and external assessment: activity components',
     grades: [4,5,6,7,8], subjectCode: 'SCIENCE-TECHNOLOGY', applicability: 'subject_specific',
     internalTotal: 50, externalTotal: 50,
     components: [
@@ -245,8 +245,8 @@ const schemes = [
       { code: 'PROJECT_WORK', title: 'Project work', marks: 16, category: 'project', calculation: 'Assess each project using the 8-point rubric and convert to 16; average activity results by unit/term as specified.' },
       { code: 'TRIMESTER_EXAM', title: 'Trimester examinations', marks: 10, category: 'internal', calculation: 'Two trimester examinations are included in the internal assessment.' },
     ],
-    calculationRule: 'This scheme is limited to the Grade 4-5 Science example in the 2080 standard. Do not apply it to other subjects or grades without their own source mapping.',
-    sourceLocation: { page: 34, section: 'Grade 4-5 Science; Internal Assessment' },
+    calculationRule: 'This scheme is limited to the Science and Technology Grades 4-8 assessment table in the 2080 standard. Do not apply it to other subjects or grades without their own source mapping.',
+    sourceLocation: { page: 34, section: 'Science and Technology Grades 4-8; Internal Assessment' },
   },
   ...['TVET-COMPUTER-ENGINEERING','TVET-PLANT-SCIENCE'].map((subjectCode) => ({
     schemeCode: `CDC-${subjectCode}-9-12-2078`,
@@ -273,7 +273,7 @@ const rubrics = [
     rubricCode: 'CDC-BASIC48-SCI-PRACTICAL-2080',
     sourceCode: 'CDC-INTERNAL-ASSESSMENT-BASIC-4-8-2080',
     title: 'Grade 4-5 Science practical work rubric (raw 10, reported 20)',
-    activityType: 'practical', grades: [4,5,6,7,8], subjectCode: 'SCIENCE-TECHNOLOGY',
+    activityType: 'practical', grades: [4,5], subjectCode: 'SCIENCE-TECHNOLOGY',
     rawMaximum: 10, reportedMaximum: 20, conversionMultiplier: 2,
     criteria: [
       { code: 'EXECUTION', title: 'Conducting the practical activity', maximum: 4, descriptors: [
@@ -301,7 +301,7 @@ const rubrics = [
     rubricCode: 'CDC-BASIC48-SCI-PROJECT-2080',
     sourceCode: 'CDC-INTERNAL-ASSESSMENT-BASIC-4-8-2080',
     title: 'Grade 4-5 Science project work rubric (raw 8, reported 16)',
-    activityType: 'project', grades: [4,5,6,7,8], subjectCode: 'SCIENCE-TECHNOLOGY',
+    activityType: 'project', grades: [4,5], subjectCode: 'SCIENCE-TECHNOLOGY',
     rawMaximum: 8, reportedMaximum: 16, conversionMultiplier: 2,
     criteria: [
       { code: 'PROJECT_EXECUTION', title: 'Project execution, objectives and presentation', maximum: 4, descriptors: [
