@@ -252,6 +252,7 @@ export class QuizzesService {
         !excludedIds.includes(String(question.questionId))
         && (!categories.length || categories.includes(question.category as QuestionCategory))
         && (!(programme.curriculumUnits?.length) || programme.curriculumUnits.includes(question.curriculumUnitTitle ?? ''))
+        && (!(programme.curriculumChapters?.length) || programme.curriculumChapters.includes((question as QuizQuestionItem & { curriculumChapterTitle?: string }).curriculumChapterTitle ?? ''))
         && (!(programme.curriculumLessons?.length) || programme.curriculumLessons.includes(question.curriculumLessonTitle ?? ''))
         && (!(round.questionTopics?.length) || round.questionTopics.includes(question.topic ?? '') || round.questionTopics.includes(question.curriculumTopicTitle ?? ''))
         && (!question.compatibleRoundFormats?.length || question.compatibleRoundFormats.includes(round.format)),
@@ -265,6 +266,7 @@ export class QuizzesService {
         categories: categories.length ? categories : undefined,
         curriculumUnits: programme.curriculumUnits ?? [],
         curriculumLessons: programme.curriculumLessons ?? [],
+        curriculumChapters: programme.curriculumChapters ?? [],
         topics: round.questionTopics?.length ? round.questionTopics : programme.topics ?? [],
         types: allowedTypes,
         excludeQuestionIds: excludedIds,
@@ -688,6 +690,7 @@ export class QuizzesService {
       topics: dto.topics ?? [],
       curriculumUnits: dto.curriculumUnits ?? [],
       curriculumLessons: dto.curriculumLessons ?? [],
+      curriculumChapters: dto.curriculumChapters ?? [],
       curriculumDetails: dto.curriculumDetails ?? [],
       difficulty: dto.difficulty ?? 'mixed',
       regularQuestionSeconds: dto.regularQuestionSeconds ?? dto.perQuestionSeconds ?? 30,
@@ -2235,25 +2238,48 @@ export class QuizzesService {
     }
     const unfiltered = {
       ...(quiz.toObject ? quiz.toObject() : quiz),
-      curriculumDetails: [], curriculumUnits: [], curriculumLessons: [], topics: [],
+      curriculumDetails: [], curriculumUnits: [], curriculumLessons: [], curriculumChapters: [], topics: [],
     } as unknown as Quiz;
     const questions = await this.buildSelectionQuestionPool(unfiltered, schoolId, []);
-    const units = new Map<string, { title: string; order?: number; lessons: Map<string, Set<string>> }>();
+    type LessonNode = { title: string; topics: Set<string> };
+    type ChapterNode = { title: string; lessons: Map<string, LessonNode> };
+    type UnitNode = { title: string; chapters: Map<string, ChapterNode>; lessons: Map<string, LessonNode> };
+    const units = new Map<string, UnitNode>();
+    let hasUnits = false, hasChapters = false, hasLessons = false, hasTopics = false;
     for (const question of questions) {
-      const unitTitle = question.curriculumUnitTitle?.trim();
-      const lessonTitle = question.curriculumLessonTitle?.trim();
+      const unitTitle = question.curriculumUnitTitle?.trim() || '';
+      const chapterTitle = (question as QuizQuestionItem & { curriculumChapterTitle?: string }).curriculumChapterTitle?.trim() || '';
+      const lessonTitle = question.curriculumLessonTitle?.trim() || '';
       const topicTitle = (question.curriculumTopicTitle || question.topic || '').trim();
-      if (!unitTitle || !lessonTitle) continue;
-      if (!units.has(unitTitle)) units.set(unitTitle, { title: unitTitle, lessons: new Map() });
-      const unit = units.get(unitTitle)!;
-      if (!unit.lessons.has(lessonTitle)) unit.lessons.set(lessonTitle, new Set());
-      if (topicTitle) unit.lessons.get(lessonTitle)!.add(topicTitle);
+      if (unitTitle) hasUnits = true;
+      if (chapterTitle) hasChapters = true;
+      if (lessonTitle) hasLessons = true;
+      if (topicTitle) hasTopics = true;
+      const unitKey = unitTitle || 'General';
+      if (!units.has(unitKey)) units.set(unitKey, { title: unitKey, chapters: new Map(), lessons: new Map() });
+      const unit = units.get(unitKey)!;
+      const lessonMap = chapterTitle
+        ? (unit.chapters.has(chapterTitle) ? unit.chapters.get(chapterTitle)!.lessons : (() => {
+            unit.chapters.set(chapterTitle, { title: chapterTitle, lessons: new Map() });
+            return unit.chapters.get(chapterTitle)!.lessons;
+          })())
+        : unit.lessons;
+      if (lessonTitle) {
+        if (!lessonMap.has(lessonTitle)) lessonMap.set(lessonTitle, { title: lessonTitle, topics: new Set() });
+        if (topicTitle) lessonMap.get(lessonTitle)!.topics.add(topicTitle);
+      }
     }
+    const toLessons = (items: Map<string, LessonNode>) => [...items.values()]
+      .sort((a, b) => a.title.localeCompare(b.title))
+      .map(lesson => ({ title: lesson.title, topics: [...lesson.topics].sort((a, b) => a.localeCompare(b)) }));
     return {
       units: [...units.values()].sort((a, b) => a.title.localeCompare(b.title)).map(unit => ({
         title: unit.title,
-        lessons: [...unit.lessons.entries()].sort(([a], [b]) => a.localeCompare(b)).map(([title, topics]) => ({ title, topics: [...topics].sort((a, b) => a.localeCompare(b)) })),
+        chapters: [...unit.chapters.values()].sort((a, b) => a.title.localeCompare(b.title))
+          .map(chapter => ({ title: chapter.title, lessons: toLessons(chapter.lessons) })),
+        lessons: toLessons(unit.lessons),
       })),
+      structure: { hasUnits, hasChapters, hasLessons, hasTopics },
       questionCount: questions.length,
       source: quiz.questionSource,
     };
@@ -2266,6 +2292,8 @@ export class QuizzesService {
   ): Promise<QuizQuestionItem[]> {
     const detailUnits = (quiz.curriculumDetails ?? []).map((item) => item.unitTitle).filter(Boolean);
     const detailLessons = (quiz.curriculumDetails ?? []).map((item) => item.lessonTitle).filter(Boolean);
+    const detailChapters = (quiz.curriculumDetails ?? []).map((item) => item.chapterTitle).filter(Boolean);
+    const chapters = [...new Set([...(quiz.curriculumChapters ?? []), ...detailChapters].filter(Boolean))];
     const detailTopics = (quiz.curriculumDetails ?? []).flatMap((item) => item.topics ?? []);
     const topics = [...new Set([...selectedTopics, ...(quiz.topics ?? []), ...detailTopics].map((item) => item.trim()).filter(Boolean))];
     const units = [...new Set([...(quiz.curriculumUnits ?? []), ...detailUnits].filter(Boolean))];
@@ -2319,6 +2347,7 @@ export class QuizzesService {
       const and: Record<string, unknown>[] = [];
       if (topics.length) and.push({ $or: [{ topic: { $in: topics } }, { curriculumTopicTitle: { $in: topics } }] });
       if (units.length) and.push({ curriculumUnitTitle: { $in: units } });
+      if (chapters.length) and.push({ curriculumChapterTitle: { $in: chapters } });
       if (lessons.length) and.push({ curriculumLessonTitle: { $in: lessons } });
       if (and.length) filter.$and = and;
       const docs = await this.sharedQuestionModel.find(filter).limit(500).lean();
@@ -2342,6 +2371,7 @@ export class QuizzesService {
         category: question.category,
         topic: question.topic,
         curriculumUnitTitle: question.curriculumUnitTitle,
+        curriculumChapterTitle: (question as typeof question & { curriculumChapterTitle?: string }).curriculumChapterTitle,
         curriculumLessonTitle: question.curriculumLessonTitle,
         curriculumTopicTitle: question.curriculumTopicTitle,
         compatibleRoundFormats: question.compatibleRoundFormats ?? [],
@@ -3269,6 +3299,7 @@ export class QuizzesService {
       else if (autoPick.category) filter.category = autoPick.category;
       if (autoPick.topics?.length) filter.topic = { $in: autoPick.topics };
       if (autoPick.curriculumUnits?.length) filter.curriculumUnitTitle = { $in: autoPick.curriculumUnits };
+      if (autoPick.curriculumChapters?.length) filter.curriculumChapterTitle = { $in: autoPick.curriculumChapters };
       if (autoPick.curriculumLessons?.length) filter.curriculumLessonTitle = { $in: autoPick.curriculumLessons };
       if (autoPick.roundFormat) {
         const roundCompatibility = { $or: [
