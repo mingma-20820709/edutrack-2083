@@ -268,6 +268,58 @@
       "edition": "2081 BS",
       "verificationStatus": "catalog_verified",
       "notes": "Official CDC publication page identifies the Grade 9 optional Computer Science English textbook. The CDC-hosted PDF preface states that it follows the Secondary Level Optional Computer Science Curriculum 2080. Treat it as a separate Grade 9 edition; inspect the full PDF before content import."
+    },
+    {
+      "code": "CDC-GRADE-10-SOCIAL-STUDIES-TEXTBOOK-2082",
+      "title": "सामाजिक अध्ययन कक्षा १०",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/content/591/social-studies-class---10/",
+      "sourceType": "official_textbook_publication_page",
+      "coverage": [
+        "Grade 10 Social Studies"
+      ],
+      "edition": "2082 BS",
+      "verificationStatus": "catalog_verified",
+      "notes": "Official CDC publication page identifies the Grade 10 Social Studies textbook, 2082. This is distinct from the 2080 textbook catalogue record and the 2082 Grades 9-10 curriculum PDF. Inspect the full textbook and contents before importing nodes."
+    },
+    {
+      "code": "CDC-GRADE-10-MATHEMATICS-TEXTBOOK-2081",
+      "title": "गणित कक्षा १०",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/content/45/mathematics-class-10/",
+      "sourceType": "official_textbook_publication_page",
+      "coverage": [
+        "Grade 10 Mathematics"
+      ],
+      "edition": "2081 BS",
+      "verificationStatus": "catalog_verified",
+      "notes": "Official CDC publication page identifies the Grade 10 Mathematics textbook edition 2081. This is distinct from the 2023 English translation previously imported. Inspect the full Nepali edition before importing its contents."
+    },
+    {
+      "code": "CDC-GRADE-10-OPTIONAL-ECONOMICS-TEXTBOOK-2082",
+      "title": "ऐच्छिक अर्थशास्त्र कक्षा १०",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/content/568/economics-class---10/",
+      "sourceType": "official_textbook_publication_page",
+      "coverage": [
+        "Grade 10 Optional Economics"
+      ],
+      "edition": "2082 BS",
+      "verificationStatus": "catalog_verified",
+      "notes": "Official CDC publication page identifies the Grade 10 Optional Economics textbook edition 2082. Verify the full book and the corresponding optional subject curriculum before importing detailed content."
+    },
+    {
+      "code": "CDC-GRADE-10-OFFICE-OPERATIONS-ACCOUNTING-TEXTBOOK-2082",
+      "title": "ऐच्छिक कार्यालय सञ्चालन तथा लेखा कक्षा १०",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/content/597/office-operations-and-accounting-class-10/",
+      "sourceType": "official_textbook_publication_page",
+      "coverage": [
+        "Grade 10 Optional Office Operations and Accounting"
+      ],
+      "edition": "2082 BS",
+      "verificationStatus": "catalog_verified",
+      "notes": "Official CDC publication page identifies the Grade 10 Optional Office Operations and Accounting textbook edition 2082. Verify the full book and the corresponding curriculum before importing detailed content."
     }
   ]
 }
