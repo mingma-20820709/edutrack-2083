@@ -70,3 +70,9 @@ See `source-register.json` for the first source inventory. It records the CDC's 
 The CDC catalogue separates curriculum by grade bands and programme groups, including general, technical, local curriculum, mother tongue, Sanskrit and traditional education. The publications index also lists Grade 9–10 Optional Mathematics and updated Grade 11–12 compulsory-subject curriculum publications dated 2082. Therefore, older PDFs (including the 2078 secondary curriculum) must be retained as historical editions and must not automatically be treated as the current version.
 
 The source register is not itself a verified curriculum-content import. It is a discovery and provenance aid. Before importing content, inspect the exact linked document and record its edition, effective date, grade, subject, language and page references. Keep the content records in `needs_review` until the extraction is checked against the source.
+
+## First verified content slice
+
+`grade10-english-2078.dataset.json` is the first versioned curriculum-content slice. It covers only the Grade 10 English subject in the 2078 secondary curriculum edition: the prescribed 5 credit hours / 160 annual working hours and all 18 official themes, their language functions, grammar headings and per-theme hour allocations. It contains 62 records across the master collections and is explicitly marked as partial subject coverage, not as the complete Grade 10 or national curriculum.
+
+The theme table is taken from the official CDC Secondary Education Curriculum 2078, printed pages 45–47; the subject workload is specified on printed page 39. The dataset keeps curriculum themes distinct from textbook chapter structures. Do not substitute this 2078 edition for later revisions without checking the applicable CDC publication.
