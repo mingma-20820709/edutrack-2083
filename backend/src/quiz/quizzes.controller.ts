@@ -345,6 +345,17 @@ export class QuizzesController {
     return this.quizzes.revokeAccessPin(id, userId, role);
   }
 
+  @Get('quizzes/:id/selection-question-pool')
+  @Roles(...quizStaffRoles)
+  getSelectionQuestionPool(
+    @Param('id') id: string,
+    @CurrentUser('userId') userId: string,
+    @CurrentUser('role') role: UserRole,
+    @CurrentUser('schoolId') schoolId: string,
+  ) {
+    return this.quizzes.getSelectionQuestionPool(id, userId, role, schoolId);
+  }
+
   @Put('quizzes/:id/selection-assessment')
   @Roles(...quizStaffRoles)
   configureSelectionAssessment(
@@ -352,8 +363,9 @@ export class QuizzesController {
     @Body() body: { mode: 'online' | 'paper'; topics?: string[]; studentIds?: string[]; questionCount?: number; questionIds?: string[] },
     @CurrentUser('userId') userId: string,
     @CurrentUser('role') role: UserRole,
+    @CurrentUser('schoolId') schoolId: string,
   ) {
-    return this.quizzes.configureSelectionAssessment(id, body, userId, role);
+    return this.quizzes.configureSelectionAssessment(id, body, userId, role, schoolId);
   }
 
   @Post('quizzes/:id/selection-assessment/paper-marks')
