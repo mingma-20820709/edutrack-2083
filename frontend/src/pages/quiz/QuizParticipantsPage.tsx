@@ -3,7 +3,6 @@ import { Alert, Badge, Button, Card, Checkbox, Group, Loader, Pagination, Simple
 import { notifications } from '@mantine/notifications';
 import { useNavigate, useParams } from 'react-router-dom';
 import api from '../../lib/api';
-import { markQuizWorkspaceSaved } from '../../lib/quizWorkspace';
 
 type Student = {
   _id: string; firstName: string; middleName?: string; lastName: string;
@@ -82,7 +81,6 @@ export function QuizParticipantsPage() {
     setSaving(true);
     try {
       await api.patch(`/quiz/quizzes/${quizId}`, { candidateStudentIds: selected });
-      markQuizWorkspaceSaved(quizId, 'participants');
       notifications.show({ title: 'Participant roster saved', message: `${selected.length} student(s) shortlisted for this quiz.`, color: 'green' });
       await load(page);
     } catch (error) {
