@@ -1308,6 +1308,21 @@ const gradeTwoMathLearningOutcomes = [{"code":"DAILY-001","theme":"मेरो 
   sourceLocation: { pdfPage: item.page, printedPage: item.page - 53, section: `Grade 2 Mathematics learning achievement assessment form: ${item.theme}; first-pass transcription` },
 }));
 
+const gradeThreeMathLearningOutcomes = [{"code":"DAILY-001","theme":"मेरो दैनिक जीवन","page":70,"text":"घडी हेरी घण्टा, मिनेट र सेकेन्डमा समय भन्न र लेख्न।"},{"code":"DAILY-002","theme":"मेरो दैनिक जीवन","page":70,"text":"वर्ष र महिना, महिना र हप्ता, हप्ता र दिन, दिन र घण्टा, घण्टा र मिनेट तथा मिनेट र सेकेन्डबीचको सम्बन्ध भन्न र लेख्न।"},{"code":"DAILY-003","theme":"मेरो दैनिक जीवन","page":70,"text":"कुनै काममा लागेको समय पत्ता लगाउन।"},{"code":"COMMUNITY-001","theme":"हाम्रो समुदाय","page":71,"text":"चार अङ्कसम्मका सङ्ख्याहरू तुलना गरी बढ्दो वा घट्दो क्रममा पढ्न र लेख्न।"},{"code":"COMMUNITY-002","theme":"हाम्रो समुदाय","page":71,"text":"स्थानीय सङ्ख्याङ्कन पद्धतिमा २० सम्म पढ्न र लेख्न।"},{"code":"COMMUNITY-003","theme":"हाम्रो समुदाय","page":71,"text":"आधा, एक चौथाइ, तीन चौथाइ, एक तिहाइ र दुई तिहाइलाई भिन्नको रूपमा लेख्न।"},{"code":"COMMUNITY-004","theme":"हाम्रो समुदाय","page":71,"text":"भिन्नहरूलाई सामग्री प्रयोग गरी देखाउन र चित्रबाट देखाइएका भिन्नहरू तुलना गर्न।"},{"code":"COMMUNITY-005","theme":"हाम्रो समुदाय","page":72,"text":"विभिन्न वस्तुको लम्बाइ मिटर वा सेन्टिमिटर स्केलमा अनुमान गर्न, नाप्न र पुष्टि गर्न।"},{"code":"CREATION-001","theme":"मेरो सिर्जना","page":73,"text":"दिइएको वस्तुको किनारा वा रेखाखण्डको नाप लिन र दिइएको नापको रेखाखण्ड कोर्न।"},{"code":"CREATION-002","theme":"मेरो सिर्जना","page":73,"text":"वरपर पाइने ठोस वस्तुमा बनेका कोणहरू देखाउन।"},{"code":"CREATION-003","theme":"मेरो सिर्जना","page":73,"text":"रुलरको प्रयोग गरी कोणहरू खिच्न, नाम लेख्न र सानो/ठूलो छुट्याउन।"},{"code":"CREATION-004","theme":"मेरो सिर्जना","page":73,"text":"समकोण पहिचान गर्न।"},{"code":"CREATION-005","theme":"मेरो सिर्जना","page":74,"text":"आयताकार र वर्गाकार सतह पहिचान गर्न।"},{"code":"COMMUNICATION-001","theme":"सञ्चार प्रविधि र बजार","page":75,"text":"रुपियाँलाई पैसामा र पैसालाई रुपियाँमा रूपान्तरण गर्न।"},{"code":"COMMUNICATION-002","theme":"सञ्चार प्रविधि र बजार","page":75,"text":"रुपियाँ र पैसासम्बन्धी रूपान्तरण गर्नुपर्ने र नपर्ने जोड तथा घटाउ गर्न।"},{"code":"COMMUNICATION-003","theme":"सञ्चार प्रविधि र बजार","page":75,"text":"लिटर र मिलिलिटरको सम्बन्ध बताउन।"},{"code":"COMMUNICATION-004","theme":"सञ्चार प्रविधि र बजार","page":75,"text":"विभिन्न क्षमताका भाँडाहरूको क्षमता लिटर र मिलिलिटर एकाइमा नाप्न।"},{"code":"COMMUNICATION-005","theme":"सञ्चार प्रविधि र बजार","page":75,"text":"लिटर र मिलिलिटरसँग सम्बन्धित जोड र घटाउ गर्न।"},{"code":"COMMUNICATION-006","theme":"सञ्चार प्रविधि र बजार","page":75,"text":"मिटर, सेन्टिमिटर र मिलिमिटरको सम्बन्ध बताउन।"}].map((item) => ({
+  outcomeCode: `CDC-G3-MATH-${item.code}`,
+  sourceCode: 'CDC-STUDENT-ASSESSMENT-GUIDE-G1-3-2076',
+  sourceVersion: '2076',
+  grade: 3,
+  subjectCode: 'MATH',
+  subjectName: 'Mathematics',
+  themeTitle: item.theme,
+  skillArea: 'mathematical_reasoning',
+  indicator: item.text,
+  suggestedAssessmentTasks: ['मौखिक कार्य', 'लिखित कार्य', 'प्रयोगात्मक कार्य', 'अवलोकन'],
+  suggestedAssessmentTools: ['रुजुसूची', 'विद्यार्थी कार्य नमुना', 'व्यावहारिक प्रदर्शन'],
+  sourceLocation: { pdfPage: item.page, printedPage: item.page - 53, section: `Grade 3 Mathematics learning achievement assessment form: ${item.theme}; first-pass transcription` },
+}));
+
 const gradeOneMathLearningOutcomes = [
   { code: 'G1-MATH-FAMILY-001', theme: 'म र मेरो परिवार', page: 54, indicator: 'स्थानका आधारमा वस्तुहरूलाई भित्र र बाहिर, अगाडि र पछाडि, तल र माथि, दायाँ र बायाँ तथा बीच, नजिक र टाढा छुट्याउन।' },
   { code: 'G1-MATH-FAMILY-002', theme: 'म र मेरो परिवार', page: 54, indicator: 'देवनागरी सङ्ख्याङ्कन पद्धतिमा १० सम्म गन्ती गर्न, पढ्न, लेख्न र तुलना गर्न।' },
@@ -1448,7 +1463,7 @@ async function main() {
   const methodDocs = assessmentMethods.map((item) => ({
     ...item, sourceId: sourceIds.get(item.sourceCode), isActive: true,
   }));
-  const outcomeDocs = [...learningOutcomes, ...nepaliLearningOutcomes, ...nepaliDailyLifeLearningOutcomes, ...nepaliThemeLearningOutcomes, ...gradeTwoNepaliLearningOutcomes, ...gradeThreeNepaliLearningOutcomes, ...gradeOneMathLearningOutcomes, ...gradeTwoMathLearningOutcomes].map((item) => ({ ...item, sourceId: sourceIds.get(item.sourceCode), isActive: true }));
+  const outcomeDocs = [...learningOutcomes, ...nepaliLearningOutcomes, ...nepaliDailyLifeLearningOutcomes, ...nepaliThemeLearningOutcomes, ...gradeTwoNepaliLearningOutcomes, ...gradeThreeNepaliLearningOutcomes, ...gradeOneMathLearningOutcomes, ...gradeTwoMathLearningOutcomes, ...gradeThreeMathLearningOutcomes].map((item) => ({ ...item, sourceId: sourceIds.get(item.sourceCode), isActive: true }));
   const scaleDocs = assessmentScales.map((item) => ({
     ...item, sourceId: sourceIds.get(item.sourceCode), isActive: true,
   }));
