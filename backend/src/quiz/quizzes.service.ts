@@ -456,7 +456,11 @@ export class QuizzesService {
       if (dto.adminException) {
         throw new ForbiddenException('Subject-period quizzes must use the teacher’s assigned timetable period');
       }
-      await this.assertTeacherTimetableAccess(userId, role, dto.timetableSlot, dto.classId, dto.subjectId);
+      // Allow creating an empty draft shell first. The timetable scope is selected later
+      // in the dedicated Settings page; validate it as soon as the creator supplies one.
+      if (dto.timetableSlot || dto.classId || dto.subjectId) {
+        await this.assertTeacherTimetableAccess(userId, role, dto.timetableSlot, dto.classId, dto.subjectId);
+      }
     } else if (role === UserRole.TEACHER) {
       throw new ForbiddenException('Teachers can create quizzes only from their assigned subject periods');
     }
