@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
 import { useNavigate, useParams, useLocation, Outlet } from 'react-router-dom';
 import { AppShell, Badge, Box, Button, Divider, Group, ScrollArea, Stack, Text, ThemeIcon, Title } from '@mantine/core';
-import { IconArrowLeft, IconBook, IconChartBar, IconClipboardCheck, IconHome2, IconSettings, IconShieldCheck, IconUsersGroup, IconTrophy, IconPlayerPlay } from '@tabler/icons-react';
+import { IconArrowLeft, IconBook, IconChartBar, IconClipboardCheck, IconHome2, IconSettings, IconShieldCheck, IconUsersGroup, IconTrophy, IconPlayerPlay, IconCheck } from '@tabler/icons-react';
 import api from '../lib/api';
+import { getQuizWorkspaceSaved } from '../lib/quizWorkspace';
 
 const links = [
   { label: 'Dashboard', path: 'dashboard', icon: IconHome2 },
@@ -23,6 +24,7 @@ export function QuizWorkspaceLayout() {
   const location = useLocation();
   const navigate = useNavigate();
   const [quiz, setQuiz] = useState<WorkspaceQuiz | null>(null);
+  const [savedSections, setSavedSections] = useState<string[]>([]);
 
   useEffect(() => {
     let active = true;
@@ -55,7 +57,7 @@ export function QuizWorkspaceLayout() {
           {links.map((item) => {
             const active = location.pathname.endsWith('/' + item.path);
             const Icon = item.icon;
-            return <Button key={item.path} variant={active ? 'light' : 'subtle'} color={active ? 'indigo' : 'gray'} justify="flex-start" fullWidth leftSection={<Icon size={18}/>} onClick={() => navigate(`/quiz-workspace/${quizId}/${item.path}`)}>{item.label}</Button>;
+            return <Button key={item.path} variant={active ? 'light' : 'subtle'} color={active ? 'indigo' : 'gray'} justify="flex-start" fullWidth leftSection={<Icon size={18}/>} onClick={() => navigate(`/quiz-workspace/${quizId}/${item.path}`)}><Group gap="xs" justify="space-between" wrap="nowrap" w="100%"><Text>{item.label}</Text>{savedSections.includes(item.path) && <ThemeIcon size={20} radius="xl" color="green" variant="light"><IconCheck size={13}/></ThemeIcon>}</Group></Button>;
           })}
         </Stack>
         <Box style={{ flex: 1 }}/>
