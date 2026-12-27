@@ -82,7 +82,8 @@ export function QuizParticipantsPage() {
     setSaving(true);
     try {
       await api.patch(`/quiz/quizzes/${quizId}`, { candidateStudentIds: selected });
-      markQuizWorkspaceSaved(quizId, 'participants');\n      notifications.show({ title: 'Participant roster saved', message: `${selected.length} student(s) shortlisted for this quiz.`, color: 'green' });
+      markQuizWorkspaceSaved(quizId, 'participants');
+      notifications.show({ title: 'Participant roster saved', message: `${selected.length} student(s) shortlisted for this quiz.`, color: 'green' });
       await load(page);
     } catch (error) {
       const message = (error as { response?: { data?: { message?: string | string[] } } }).response?.data?.message;
