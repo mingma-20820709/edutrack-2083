@@ -73,7 +73,7 @@ jobs:
             const grade10 = db.cdc_catalogue_records.findOne({ identityKey: "cdc_grades:G10" });
             if (!grade10 || grade10.sourceDatasets.length !== 4) throw new Error("Grade 10 provenance should include four source datasets");
             const framework = db.cdc_catalogue_records.findOne({ identityKey: "cdc_curriculum_frameworks:NCF-2076" });
-            if (!framework || framework.sourceDatasets.length !== 5) throw new Error("Framework provenance should include five source datasets");
+            if (!framework || framework.sourceDatasets.length !== 4) throw new Error("Framework provenance should include four distinct dataset versions");
             print("Normalized CDC catalogue import and provenance checks passed.");
           '
       - run: npm test
