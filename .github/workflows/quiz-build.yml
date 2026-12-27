@@ -1,12 +1,15 @@
-name: Quiz backend and frontend verification
+name: Backend and frontend verification
 
 on:
   push:
     branches:
       - feat/period-wise-gk-growth-quizzes
+      - feat/cdc-master-curriculum
   pull_request:
     branches:
       - main
+      - feat/period-wise-gk-growth-quizzes
+  workflow_dispatch:
 
 permissions:
   contents: read
