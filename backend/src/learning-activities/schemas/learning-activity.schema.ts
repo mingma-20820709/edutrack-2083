@@ -56,6 +56,9 @@ export class CurriculumSource {
   @Prop({ trim: true })
   verificationNote?: string;
 
+  @Prop({ trim: true })
+  sourceDocumentReference?: string;
+
   @Prop({ default: true })
   isActive: boolean;
 }
