@@ -189,6 +189,19 @@
       "verificationStatus": "verified",
       "sourcePages": "Grade 10 themes, language functions, grammar and hours: printed pages 45–47; credit hours and annual working hours: printed page 39",
       "notes": "The official PDF explicitly identifies English Grade 9 and 10, subject codes Eng.002/Eng.003, 5 credit hours and 160 annual working hours. The Grade 10 table lists 18 themes with per-theme hours totalling 160. This source supports the separate historical 2078 Grade 10 English curriculum dataset."
+    },
+    {
+      "code": "CDC-NCF-2076",
+      "title": "National Curriculum Framework for School Education, 2076",
+      "publisher": "Government of Nepal, Ministry of Education, Science and Technology; Curriculum Development Centre",
+      "url": "https://lib.moecdc.gov.np/catalog/opac_css/index.php?lvl=notice_display&id=12287",
+      "sourceType": "official_framework_catalogue_record",
+      "coverage": [
+        "School education framework"
+      ],
+      "edition": "2076 BS",
+      "verificationStatus": "catalog_verified",
+      "notes": "Official CDC library catalogue record for the national curriculum framework referenced by the Secondary Education Curriculum 2078."
     }
   ]
 }
