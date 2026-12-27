@@ -507,20 +507,190 @@ const assessmentMethods = [
 ];
 
 
-const learningOutcomes = [
-  { outcomeCode: 'CDC-G1-ENG-ALPHABET-LISTEN-001', sourceCode: 'CDC-STUDENT-ASSESSMENT-GUIDE-G1-3-2076', sourceVersion: '2076', grade: 1, subjectCode: 'ENG', subjectName: 'English', themeTitle: 'Alphabet', skillArea: 'listening', indicator: 'Imitate, identify and discriminate sounds.', suggestedAssessmentTasks: ['Oral task', 'Listening task'], suggestedAssessmentTools: ['Observation', 'Oral questions'], sourceLocation: { pdfPage: 82, section: 'Grade 1 English assessment form: Alphabet' } },
-  { outcomeCode: 'CDC-G1-ENG-ALPHABET-LISTEN-002', sourceCode: 'CDC-STUDENT-ASSESSMENT-GUIDE-G1-3-2076', sourceVersion: '2076', grade: 1, subjectCode: 'ENG', subjectName: 'English', themeTitle: 'Alphabet', skillArea: 'listening', indicator: 'Identify words that have the same initial, medial or final sound.', suggestedAssessmentTasks: ['Oral task', 'Listening task'], suggestedAssessmentTools: ['Observation', 'Oral questions'], sourceLocation: { pdfPage: 82, section: 'Grade 1 English assessment form: Alphabet' } },
-  { outcomeCode: 'CDC-G1-ENG-ALPHABET-LISTEN-003', sourceCode: 'CDC-STUDENT-ASSESSMENT-GUIDE-G1-3-2076', sourceVersion: '2076', grade: 1, subjectCode: 'ENG', subjectName: 'English', themeTitle: 'Alphabet', skillArea: 'listening', indicator: 'Blend individual sounds in simple one-syllable words (for example, /s/ /i/ /t/ to form sit).', suggestedAssessmentTasks: ['Oral task'], suggestedAssessmentTools: ['Observation', 'Oral questions'], sourceLocation: { pdfPage: 82, section: 'Grade 1 English assessment form: Alphabet' } },
-  { outcomeCode: 'CDC-G1-ENG-ALPHABET-SPEAK-001', sourceCode: 'CDC-STUDENT-ASSESSMENT-GUIDE-G1-3-2076', sourceVersion: '2076', grade: 1, subjectCode: 'ENG', subjectName: 'English', themeTitle: 'Alphabet', skillArea: 'speaking', indicator: 'Imitate and produce sounds and words.', suggestedAssessmentTasks: ['Oral task'], suggestedAssessmentTools: ['Observation', 'Oral questions'], sourceLocation: { pdfPage: 82, section: 'Grade 1 English assessment form: Alphabet' } },
-  { outcomeCode: 'CDC-G1-ENG-ALPHABET-READ-001', sourceCode: 'CDC-STUDENT-ASSESSMENT-GUIDE-G1-3-2076', sourceVersion: '2076', grade: 1, subjectCode: 'ENG', subjectName: 'English', themeTitle: 'Alphabet', skillArea: 'reading', indicator: 'Read small and capital letters.', suggestedAssessmentTasks: ['Reading task'], suggestedAssessmentTools: ['Reading material', 'Observation'], sourceLocation: { pdfPage: 82, section: 'Grade 1 English assessment form: Alphabet' } },
-  { outcomeCode: 'CDC-G1-ENG-ALPHABET-WRITE-001', sourceCode: 'CDC-STUDENT-ASSESSMENT-GUIDE-G1-3-2076', sourceVersion: '2076', grade: 1, subjectCode: 'ENG', subjectName: 'English', themeTitle: 'Alphabet', skillArea: 'writing', indicator: 'Hold pencil correctly to gain control to draw lines, curves and circles.', suggestedAssessmentTasks: ['Written task'], suggestedAssessmentTools: ['Student work sample', 'Observation'], sourceLocation: { pdfPage: 82, section: 'Grade 1 English assessment form: Alphabet' } },
-  { outcomeCode: 'CDC-G2-ENG-FAMILY-LISTEN-001', sourceCode: 'CDC-STUDENT-ASSESSMENT-GUIDE-G1-3-2076', sourceVersion: '2076', grade: 2, subjectCode: 'ENG', subjectName: 'English', themeTitle: 'Me and My Family', skillArea: 'listening', indicator: 'Identify and discriminate sounds.', suggestedAssessmentTasks: ['Oral task', 'Listening task'], suggestedAssessmentTools: ['Observation', 'Oral questions'], sourceLocation: { pdfPage: 99, section: 'Grade 2 English assessment form: Me and My Family' } },
-  { outcomeCode: 'CDC-G2-ENG-FAMILY-SPEAK-001', sourceCode: 'CDC-STUDENT-ASSESSMENT-GUIDE-G1-3-2076', sourceVersion: '2076', grade: 2, subjectCode: 'ENG', subjectName: 'English', themeTitle: 'Me and My Family', skillArea: 'speaking', indicator: 'Produce words, phrases and simple sentences with intelligible pronunciation.', suggestedAssessmentTasks: ['Oral task', 'Conversation'], suggestedAssessmentTools: ['Observation', 'Oral questions'], sourceLocation: { pdfPage: 99, section: 'Grade 2 English assessment form: Me and My Family' } },
-  { outcomeCode: 'CDC-G2-ENG-FAMILY-READ-001', sourceCode: 'CDC-STUDENT-ASSESSMENT-GUIDE-G1-3-2076', sourceVersion: '2076', grade: 2, subjectCode: 'ENG', subjectName: 'English', themeTitle: 'Me and My Family', skillArea: 'reading', indicator: 'Put sounds together to read words and sentences.', suggestedAssessmentTasks: ['Reading task'], suggestedAssessmentTools: ['Reading material', 'Questions'], sourceLocation: { pdfPage: 99, section: 'Grade 2 English assessment form: Me and My Family' } },
-  { outcomeCode: 'CDC-G3-ENG-FAMILY-LISTEN-001', sourceCode: 'CDC-STUDENT-ASSESSMENT-GUIDE-G1-3-2076', sourceVersion: '2076', grade: 3, subjectCode: 'ENG', subjectName: 'English', themeTitle: 'Me and My Family', skillArea: 'listening', indicator: 'Recognize, identify and produce rhyming words (for example, near to here).', suggestedAssessmentTasks: ['Oral task', 'Listening task'], suggestedAssessmentTools: ['Observation', 'Oral questions'], sourceLocation: { pdfPage: 114, section: 'Grade 3 English assessment form: Me and My Family' } },
-  { outcomeCode: 'CDC-G3-ENG-FAMILY-SPEAK-001', sourceCode: 'CDC-STUDENT-ASSESSMENT-GUIDE-G1-3-2076', sourceVersion: '2076', grade: 3, subjectCode: 'ENG', subjectName: 'English', themeTitle: 'Me and My Family', skillArea: 'speaking', indicator: 'Produce words, phrases and simple sentences with intelligible pronunciation.', suggestedAssessmentTasks: ['Oral task', 'Conversation'], suggestedAssessmentTools: ['Observation', 'Oral questions'], sourceLocation: { pdfPage: 114, section: 'Grade 3 English assessment form: Me and My Family' } },
-  { outcomeCode: 'CDC-G3-ENG-FAMILY-WRITE-001', sourceCode: 'CDC-STUDENT-ASSESSMENT-GUIDE-G1-3-2076', sourceVersion: '2076', grade: 3, subjectCode: 'ENG', subjectName: 'English', themeTitle: 'Me and My Family', skillArea: 'writing', indicator: 'Write words in correct order to form simple sentences.', suggestedAssessmentTasks: ['Written task'], suggestedAssessmentTools: ['Student work sample', 'Writing rubric'], sourceLocation: { pdfPage: 114, section: 'Grade 3 English assessment form: Me and My Family' } },
+const learningOutcomeRows: Array<[number, string, string, string[]]> = [
+  [
+    1,
+    "Alphabet",
+    "listening",
+    [
+      "Imitate, identify and discriminate sounds.",
+      "Identify words that have the same initial, medial or final sound.",
+      "Blend individual sounds in simple one-syllable words. (e.g. /s/ /i/ /t/ sit)",
+      "Recognize, identify and produce rhyming words. (e.g. cat bat, sat)",
+      "Link an initial sound to a picture of an object that begins with that sound (e.g. Show a picture of a book and identify the initial sound /b/).",
+      "Name a printed letter that matches with a sound (e.g. the teacher says /t/ and the student points to the /t/ letter).",
+      "Match spoken words to printed words (e.g. the teacher pronounces /pin/, and the student selects pin from a set of three-word cards).",
+      "Recognize and comprehend words and simple expressions.",
+      "Respond to the audio or the teacher non-verbally and verbally."
+    ]
+  ],
+  [
+    1,
+    "Alphabet",
+    "speaking",
+    [
+      "Imitate and produce sounds and words.",
+      "Blend the initial sounds with other sounds, i.e. onset with rime. (e.g. c+at).",
+      "Pronounce grade appropriate words correctly.",
+      "Ask and answer short, simple questions.",
+      "Sing or recite a song/chant by listening to the teacher or an audio."
+    ]
+  ],
+  [
+    1,
+    "Alphabet",
+    "reading",
+    [
+      "Read small and capital letters.",
+      "Put sounds together to read words and sentences.",
+      "Recognize and read familiar words accompanied by visuals.",
+      "Perform rhymes and chants with appropriate rhyme and rhythm.",
+      "Understand the meaning of grade appropriate words."
+    ]
+  ],
+  [
+    1,
+    "Alphabet",
+    "writing",
+    [
+      "Hold pencil correctly to gain control to draw lines, curves, circles, etc.",
+      "Develop hand-eye coordination through drawing lines and patterns.",
+      "Trace the letters and write them.",
+      "Form lower- and upper-case letters of regular size and shape.",
+      "Demonstrate good handwriting skills."
+    ]
+  ],
+  [
+    2,
+    "Me and My Family",
+    "listening",
+    [
+      "Identify and discriminate sounds.",
+      "Identify words that have the same initial, medial or final sound.",
+      "Recognize, identify and produce rhyming words. (e.g. cow now)",
+      "Identify individual sounds in words.",
+      "Comprehend words and simple expressions.",
+      "Respond to the audio or the teacher verbally and non-verbally.",
+      "Identify key information from a short speech or conversation.",
+      "Follow the message in short simple conversations.",
+      "Perform a variety of listening comprehension tasks."
+    ]
+  ],
+  [
+    2,
+    "Me and My Family",
+    "speaking",
+    [
+      "Decode phonetically regular and irregular words using letter sound knowledge, e.g. rat, too, blank, house, have, said, where, etc.",
+      "Produce words, phrases, simple sentences with intelligible pronunciation.",
+      "Participate in short conversation with teachers and friends using simple English.",
+      "Ask and answer short, simple questions.",
+      "Sing or recite a song/chant by listening to the teacher or an audio."
+    ]
+  ],
+  [
+    2,
+    "Me and My Family",
+    "reading",
+    [
+      "Put sounds together to read words and sentences.",
+      "Recognize and read words with the help of the visuals.",
+      "Understand the meaning of grade appropriate words.",
+      "Perform rhymes and chants with appropriate rhyme and rhythm.",
+      "Read sentences and short paragraphs correctly.",
+      "Retrieve specific information (names, number, etc) from reading texts.",
+      "Decode words correctly which have consonant digraphs in initial positions (th, sh, ch, wh), vowel digraphs (oo, ee, ea, oa, aw, ai, ay), initial consonant blends (sw, sn, sk, bl, br, ch, cl, cr, dr, fl, gl, ph, pl, pr, sh, sl, sm, sp, st, th, tr, tw, wh, qu), and final consonant blends (nd, nk, nt, mp)."
+    ]
+  ],
+  [
+    2,
+    "Me and My Family",
+    "writing",
+    [
+      "Write words in correct order to form simple sentences.",
+      "Write dictated words, phrases and sentences.",
+      "Use capital letters, full stops and question marks correctly.",
+      "Give basic personal information in writing (e.g. name, address, age, nationality, family information, etc.).",
+      "Use correct spelling of words.",
+      "Connect sentences using simple coordinators (e.g. 'and' and 'but').",
+      "Demonstrate good handwriting skills."
+    ]
+  ],
+  [
+    3,
+    "Me and My Family",
+    "listening",
+    [
+      "Recognize, identify and produce rhyming words. e.g. near here.",
+      "Listen and respond to a wide variety of spoken stimuli (words, sentences, questions, instructions, etc.) both verbally and non-verbally.",
+      "Follow the message in short simple conversations.",
+      "Identify key information from a short speech or conversation.",
+      "Find out specific information (names, dates, time, etc) from different kinds of simple spoken language.",
+      "Perform a variety of listening comprehension tasks.",
+      "Listen and comprehend a range of songs and stories with a variety of visual clues."
+    ]
+  ],
+  [
+    3,
+    "Me and My Family",
+    "speaking",
+    [
+      "Produce words, phrases, simple sentences with intelligible pronunciation.",
+      "Participate in short conversations.",
+      "Sing or recite a song/chant by listening to the teacher or an audio."
+    ]
+  ],
+  [
+    3,
+    "Me and My Family",
+    "reading",
+    [
+      "Recognise silent letters, e.g. e (home), b (comb), k (knee), gh (right), w (write), t (often), l (walk), etc.",
+      "Read multi-syllabic words composed of roots, prefixes, and suffixes.",
+      "Read common abbreviations (e.g., Dr., Mr., AM, and PM).",
+      "Perform rhymes and chants with appropriate rhyme and rhythm.",
+      "Read short texts silently and retrieve specific information (name, number, etc.).",
+      "Guess the meaning of unfamiliar words from contexts.",
+      "Consult dictionary to find out the meaning of words.",
+      "Retrieve required information from para-orthographic texts such as charts, tables, graphs and maps.",
+      "Read poems and short stories for pleasure."
+    ]
+  ],
+  [
+    3,
+    "Me and My Family",
+    "writing",
+    [
+      "Use capital letters, full stops and question marks correctly.",
+      "Connect sentences using simple coordinators (e.g. and, but, because).",
+      "Write in a simple paragraph about oneself, people, places and things.",
+      "Use correct spelling of words.",
+      "Use present (with/without -s/es) and regular past (-ed) forms of verbs.",
+      "Use words in meaningful sentences.",
+      "Demonstrate good handwriting skills."
+    ]
+  ]
 ];
+
+const learningOutcomes = learningOutcomeRows.flatMap(([grade, themeTitle, skillArea, indicators]) =>
+  indicators.map((indicator, index) => ({
+    outcomeCode: `CDC-G${grade}-ENG-${themeTitle === 'Alphabet' ? 'ALPHABET' : 'FAMILY'}-${skillArea.toUpperCase()}-${String(index + 1).padStart(3, '0')}`,
+    sourceCode: 'CDC-STUDENT-ASSESSMENT-GUIDE-G1-3-2076',
+    sourceVersion: '2076',
+    grade,
+    subjectCode: 'ENG',
+    subjectName: 'English',
+    themeTitle,
+    skillArea,
+    indicator,
+    suggestedAssessmentTasks: skillArea === 'listening' ? ['Listening task', 'Oral task'] : skillArea === 'speaking' ? ['Oral task', 'Conversation'] : skillArea === 'reading' ? ['Reading task'] : ['Written task'],
+    suggestedAssessmentTools: skillArea === 'listening' || skillArea === 'speaking' ? ['Observation', 'Oral questions'] : skillArea === 'reading' ? ['Reading material', 'Questions'] : ['Student work sample', 'Writing rubric'],
+    sourceLocation: {
+      pdfPage: grade === 1 ? 82 : grade === 2 ? 99 : 114,
+      section: `Grade ${grade} English assessment form: ${themeTitle}`,
+    },
+  })),
+);
 
 const assessmentScales = [
   {
