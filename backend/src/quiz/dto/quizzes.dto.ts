@@ -83,6 +83,7 @@ export class AutoPickQuestionsDto {
   @IsOptional() @IsArray() @IsString({ each: true }) topics?: string[];
   @IsOptional() @IsArray() @IsString({ each: true }) curriculumUnits?: string[];
   @IsOptional() @IsArray() @IsString({ each: true }) curriculumLessons?: string[];
+  @IsOptional() @IsArray() @IsString({ each: true }) curriculumChapters?: string[];
   @IsOptional() @IsEnum(QUIZ_ROUND_FORMATS) roundFormat?: QuizRoundFormat;
   @IsOptional() @IsArray() @IsEnum(QUESTION_TYPES, { each: true }) types?: QuestionType[];
   @IsInt() @Min(1) @Max(100) count: number;
@@ -145,6 +146,7 @@ export class CreateQuizDto {
   @IsOptional() @IsArray() @IsString({ each: true }) topics?: string[];
   @IsOptional() @IsArray() @IsString({ each: true }) curriculumUnits?: string[];
   @IsOptional() @IsArray() @IsString({ each: true }) curriculumLessons?: string[];
+  @IsOptional() @IsArray() @IsString({ each: true }) curriculumChapters?: string[];
   @IsOptional() @IsArray() @IsObject({ each: true }) curriculumDetails?: Array<{ unitTitle: string; unitOrder?: number; lessonTitle: string; topics: string[] }>;
   @IsOptional() @IsIn(['easy', 'medium', 'hard', 'mixed']) difficulty?: 'easy' | 'medium' | 'hard' | 'mixed';
   @IsOptional() @IsInt() @Min(5) @Max(3600) regularQuestionSeconds?: number;
@@ -233,6 +235,7 @@ export class UpdateQuizDto {
   @IsOptional() @IsArray() @IsString({ each: true }) topics?: string[];
   @IsOptional() @IsArray() @IsString({ each: true }) curriculumUnits?: string[];
   @IsOptional() @IsArray() @IsString({ each: true }) curriculumLessons?: string[];
+  @IsOptional() @IsArray() @IsString({ each: true }) curriculumChapters?: string[];
   @IsOptional() @IsArray() @IsObject({ each: true }) curriculumDetails?: Array<{ unitTitle: string; unitOrder?: number; lessonTitle: string; topics: string[] }>;
   @IsOptional() @IsEnum(QUIZ_ROTATION_TYPES) rotationType?: QuizRotationType;
   @IsOptional() @IsEnum(QUIZ_ROUND_FORMATS) roundFormat?: QuizRoundFormat;
