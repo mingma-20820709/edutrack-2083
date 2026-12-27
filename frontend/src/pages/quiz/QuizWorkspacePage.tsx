@@ -31,7 +31,8 @@ export function QuizWorkspacePage() {
   const { quiz: layoutQuiz } = useOutletContext<Context>();
   const [quiz, setQuiz] = useState<QuizData | null>(layoutQuiz);
   const [loading, setLoading] = useState(true);
-  const section = location.pathname.split('/').filter(Boolean).at(-1) || 'dashboard';
+  const pathParts = location.pathname.split('/').filter(Boolean);
+  const section = pathParts.at(-1) === quizId ? 'dashboard' : (pathParts.at(-1) || 'dashboard');
   const config = pages[section] || pages.dashboard;
   const Icon = config.icon;
 
