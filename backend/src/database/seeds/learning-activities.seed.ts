@@ -672,9 +672,444 @@ const learningOutcomeRows: Array<[number, string, string, string[]]> = [
   ]
 ];
 
+const additionalGradeOneEnglishRows: Array<[number, string, string, string[]]> = [
+  [
+    1,
+    "Me and my family",
+    "listening",
+    [
+      "Imitate, identify and discriminate sounds.",
+      "Blend individual sounds in simple one-syllable words. (e.g. /s/ /i/ /t/ →sit)",
+      "Respond to the audio or the teacher non-verbally and verbally.",
+      "Perform different kinds of listening tasks (e.g. drawing, matching, etc.)."
+    ]
+  ],
+  [
+    1,
+    "Me and my family",
+    "speaking",
+    [
+      "Imitate and produce sounds and words.",
+      "Pronounce grade appropriate words correctly.",
+      "Give basic personal information about themselves (e.g. name, address, family, nationality) using short words and phrases.",
+      "Ask and answer short, simple questions.",
+      "Sing or recite a song/chant by listening to the teacher or an audio."
+    ]
+  ],
+  [
+    1,
+    "Me and my family",
+    "reading",
+    [
+      "Put sounds together to read words and sentences.",
+      "Recognize and read familiar words accompanied by visuals.",
+      "Perform rhymes and chants with appropriate rhyme and rhythm.",
+      "Understand the meaning of grade appropriate words.",
+      "Read words, simple sentences and short paragraphs correctly."
+    ]
+  ],
+  [
+    1,
+    "Me and my family",
+    "writing",
+    [
+      "Hold pencil correctly to gain control to draw lines, curves, circles, etc.",
+      "Develop hand-eye coordination through drawing lines and patterns.",
+      "Trace the letters and write them.",
+      "Demonstrate good handwriting skills."
+    ]
+  ],
+  [
+    1,
+    "My Daily Life",
+    "listening",
+    [
+      "Recognize, identify and produce rhyming words. (e.g. cat →bat, sat)",
+      "Match spoken words to printed words (e.g. the teacher pronounces /pin/, and the student selects pin from a set of three-word cards).",
+      "Recognize and comprehend words and simple expressions.",
+      "Respond to the audio or the teacher non-verbally and verbally.",
+      "Perform different kinds of listening tasks (e.g. drawing, matching, etc.)."
+    ]
+  ],
+  [
+    1,
+    "My Daily Life",
+    "speaking",
+    [
+      "Imitate and produce sounds and words.",
+      "Pronounce grade appropriate words correctly.",
+      "Ask and answer short, simple questions.",
+      "Sing or recite a song/chant by listening to the teacher or an audio."
+    ]
+  ],
+  [
+    1,
+    "My Daily Life",
+    "reading",
+    [
+      "Put sounds together to read words and sentences.",
+      "Recognize and read familiar words accompanied by visuals.",
+      "Perform rhymes and chants with appropriate rhyme and rhythm.",
+      "Understand the meaning of grade appropriate words.",
+      "Read words, simple sentences and short paragraphs correctly."
+    ]
+  ],
+  [
+    1,
+    "My Daily Life",
+    "writing",
+    [
+      "Use correct spelling of the words.",
+      "Write simple phrases and sentences independently.",
+      "Demonstrate good handwriting skills."
+    ]
+  ],
+  [
+    1,
+    "Our School",
+    "listening",
+    [
+      "Recognize and comprehend words and simple expressions.",
+      "Respond to the audio or the teacher non-verbally and verbally.",
+      "Respond to simple commands and questions.",
+      "Perform different kinds of listening tasks (e.g. drawing, matching, etc.)."
+    ]
+  ],
+  [
+    1,
+    "Our School",
+    "speaking",
+    [
+      "Imitate and produce sounds and words.",
+      "Pronounce grade appropriate words correctly.",
+      "Ask and answer short, simple questions.",
+      "Sing or recite a song/chant by listening to the teacher or an audio."
+    ]
+  ],
+  [
+    1,
+    "Our School",
+    "reading",
+    [
+      "Put sounds together to read words and sentences.",
+      "Recognize and read familiar words accompanied by visuals.",
+      "Perform rhymes and chants with appropriate rhyme and rhythm.",
+      "Understand the meaning of grade appropriate words.",
+      "Read words, simple sentences and short paragraphs correctly.",
+      "Retrieve specific information from simple sentences."
+    ]
+  ],
+  [
+    1,
+    "Our School",
+    "writing",
+    [
+      "Write letters and words in a straight line from left to right with regular spacing between words.",
+      "Copy letters and highly frequent familiar words and phrases correctly and reproduce them.",
+      "Combine and recombine different letters to form words, and put the words in correct order to form simple sentences.",
+      "Use correct spelling of the words.",
+      "Write simple phrases and sentences independently.",
+      "Give basic personal information in writing (e.g. name, address, age, nationality).",
+      "Demonstrate good handwriting skills."
+    ]
+  ],
+  [
+    1,
+    "Our Environment",
+    "listening",
+    [
+      "Match spoken words to printed words (e.g. the teacher pronounces /pin/, and the student selects pin from a set of three-word cards).",
+      "Recognize and comprehend words and simple expressions.",
+      "Respond to the audio or the teacher non-verbally and verbally.",
+      "Perform different kinds of listening tasks (e.g. drawing, matching, etc.)."
+    ]
+  ],
+  [
+    1,
+    "Our Environment",
+    "speaking",
+    [
+      "Pronounce grade appropriate words correctly.",
+      "Ask and answer short, simple questions.",
+      "Sing or recite a song/chant by listening to the teacher or an audio.",
+      "Name people, objects and places and describe them with adjectives."
+    ]
+  ],
+  [
+    1,
+    "Our Environment",
+    "reading",
+    [
+      "Put sounds together to read words and sentences.",
+      "Recognize and read familiar words accompanied by visuals.",
+      "Perform rhymes and chants with appropriate rhyme and rhythm.",
+      "Understand the meaning of grade appropriate words.",
+      "Read words, simple sentences and short paragraphs correctly.",
+      "Retrieve specific information from simple sentences.",
+      "Do different kinds of comprehension tasks (answering verbally, matching, action, etc.)."
+    ]
+  ],
+  [
+    1,
+    "Our Environment",
+    "writing",
+    [
+      "Write letters and words in a straight line from left to right with regular spacing between words.",
+      "Copy letters and highly frequent familiar words and phrases correctly and reproduce them.",
+      "Combine and recombine different letters to form words, and put the words in correct order to form simple sentences.",
+      "Use correct spelling of the words.",
+      "Write simple phrases and sentences independently.",
+      "Demonstrate good handwriting skills."
+    ]
+  ],
+  [
+    1,
+    "My Belongings",
+    "listening",
+    [
+      "Match spoken words to printed words (e.g. the teacher pronounces /pin/, and the student selects pin from a set of three-word cards).",
+      "Recognize and comprehend words and simple expressions.",
+      "Respond to the audio or the teacher non-verbally and verbally.",
+      "Respond to simple commands and questions.",
+      "Perform different kinds of listening tasks (e.g. drawing, matching, etc.)."
+    ]
+  ],
+  [
+    1,
+    "My Belongings",
+    "speaking",
+    [
+      "Pronounce grade appropriate words correctly.",
+      "Ask and answer short, simple questions.",
+      "Sing or recite a song/chant by listening to the teacher or an audio.",
+      "Name people, objects and places and describe them with adjectives."
+    ]
+  ],
+  [
+    1,
+    "My Belongings",
+    "reading",
+    [
+      "Recognize and read familiar words accompanied by visuals.",
+      "Perform rhymes and chants with appropriate rhyme and rhythm.",
+      "Understand the meaning of grade appropriate words.",
+      "Read words, simple sentences and short paragraphs correctly.",
+      "Retrieve specific information from simple sentences.",
+      "Do different kinds of comprehension tasks (answering verbally, matching, action, etc.)."
+    ]
+  ],
+  [
+    1,
+    "My Belongings",
+    "writing",
+    [
+      "Write letters and words in a straight line from left to right with regular spacing between words.",
+      "Copy letters and highly frequent familiar words and phrases correctly and reproduce them.",
+      "Combine and recombine different letters to form words, and put the words in correct order to form simple sentences.",
+      "Use correct spelling of the words.",
+      "Write simple phrases and sentences independently.",
+      "Demonstrate good handwriting skills."
+    ]
+  ],
+  [
+    1,
+    "Our Culture",
+    "listening",
+    [
+      "Match spoken words to printed words (e.g. the teacher pronounces /pin/, and the student selects pin from a set of three-word cards).",
+      "Recognize and comprehend words and simple expressions.",
+      "Respond to the audio or the teacher non-verbally and verbally.",
+      "Respond to simple commands and questions.",
+      "Perform different kinds of listening tasks (e.g. drawing, matching, etc.)."
+    ]
+  ],
+  [
+    1,
+    "Our Culture",
+    "speaking",
+    [
+      "Pronounce grade appropriate words correctly.",
+      "Give basic personal information about themselves (e.g. name, address, family, nationality) using short words and phrases.",
+      "Ask and answer short, simple questions.",
+      "Sing or recite a song/chant by listening to the teacher or an audio."
+    ]
+  ],
+  [
+    1,
+    "Our Culture",
+    "reading",
+    [
+      "Recognize and read familiar words accompanied by visuals.",
+      "Perform rhymes and chants with appropriate rhyme and rhythm.",
+      "Understand the meaning of grade appropriate words.",
+      "Read words, simple sentences and short paragraphs correctly.",
+      "Retrieve specific information from simple sentences.",
+      "Do different kinds of comprehension tasks (answering verbally, matching, action, etc.)."
+    ]
+  ],
+  [
+    1,
+    "Our Culture",
+    "writing",
+    [
+      "Write letters and words in a straight line from left to right with regular spacing between words.",
+      "Copy letters and highly frequent familiar words and phrases correctly and reproduce them.",
+      "Combine and recombine different letters to form words, and put the words in correct order to form simple sentences.",
+      "Use correct spelling of the words.",
+      "Write simple phrases and sentences independently.",
+      "Give basic personal information in writing (e.g. name, address, age, nationality).",
+      "Demonstrate good handwriting skills."
+    ]
+  ],
+  [
+    1,
+    "Communication Technology and Market",
+    "listening",
+    [
+      "Match spoken words to printed words (e.g. the teacher pronounces /pin/, and the student selects pin from a set of three-word cards).",
+      "Recognize and comprehend words and simple expressions.",
+      "Respond to the audio or the teacher non-verbally and verbally.",
+      "Respond to simple commands and questions.",
+      "Perform different kinds of listening tasks (e.g. drawing, matching, etc.)."
+    ]
+  ],
+  [
+    1,
+    "Communication Technology and Market",
+    "speaking",
+    [
+      "Pronounce grade appropriate words correctly.",
+      "Give basic personal information about themselves (e.g. name, address, family, nationality) using short words and phrases.",
+      "Ask and answer short, simple questions.",
+      "Sing or recite a song/chant by listening to the teacher or an audio."
+    ]
+  ],
+  [
+    1,
+    "Communication Technology and Market",
+    "reading",
+    [
+      "Recognize and read familiar words accompanied by visuals.",
+      "Perform rhymes and chants with appropriate rhyme and rhythm.",
+      "Understand the meaning of grade appropriate words.",
+      "Read words, simple sentences and short paragraphs correctly.",
+      "Retrieve specific information from simple sentences.",
+      "Do different kinds of comprehension tasks (answering verbally, matching, action, etc.)."
+    ]
+  ],
+  [
+    1,
+    "Communication Technology and Market",
+    "writing",
+    [
+      "Write letters and words in a straight line from left to right with regular spacing between words.",
+      "Copy letters and highly frequent familiar words and phrases correctly and reproduce them.",
+      "Combine and recombine different letters to form words, and put the words in correct order to form simple sentences.",
+      "Use correct spelling of the words.",
+      "Write simple phrases and sentences independently.",
+      "Demonstrate good handwriting skills."
+    ]
+  ],
+  [
+    1,
+    "Fruits and Vegetables",
+    "listening",
+    [
+      "Match spoken words to printed words (e.g. the teacher pronounces /pin/, and the student selects pin from a set of three-word cards).",
+      "Recognize and comprehend words and simple expressions.",
+      "Respond to the audio or the teacher non-verbally and verbally.",
+      "Perform different kinds of listening tasks (e.g. drawing, matching, etc.)."
+    ]
+  ],
+  [
+    1,
+    "Fruits and Vegetables",
+    "speaking",
+    [
+      "Pronounce grade appropriate words correctly.",
+      "Ask and answer short, simple questions.",
+      "Sing or recite a song/chant by listening to the teacher or an audio.",
+      "Name people, objects and places and describe them with adjectives."
+    ]
+  ],
+  [
+    1,
+    "Fruits and Vegetables",
+    "reading",
+    [
+      "Recognize and read familiar words accompanied by visuals.",
+      "Perform rhymes and chants with appropriate rhyme and rhythm.",
+      "Understand the meaning of grade appropriate words.",
+      "Read words, simple sentences and short paragraphs correctly.",
+      "Retrieve specific information from simple sentences.",
+      "Do different kinds of comprehension tasks (answering verbally, matching, action, etc.)."
+    ]
+  ],
+  [
+    1,
+    "Fruits and Vegetables",
+    "writing",
+    [
+      "Write letters and words in a straight line from left to right with regular spacing between words.",
+      "Copy letters and highly frequent familiar words and phrases correctly and reproduce them.",
+      "Combine and recombine different letters to form words, and put the words in correct order to form simple sentences.",
+      "Use correct spelling of the words.",
+      "Write simple phrases and sentences independently.",
+      "Demonstrate good handwriting skills."
+    ]
+  ],
+  [
+    1,
+    "Hobbies and Interests",
+    "listening",
+    [
+      "Recognize and comprehend words and simple expressions.",
+      "Respond to the audio or the teacher non-verbally and verbally.",
+      "Perform different kinds of listening tasks (e.g. drawing, matching, etc.)."
+    ]
+  ],
+  [
+    1,
+    "Hobbies and Interests",
+    "speaking",
+    [
+      "Pronounce grade appropriate words correctly.",
+      "Ask and answer short, simple questions.",
+      "Sing or recite a song/chant by listening to the teacher or an audio."
+    ]
+  ],
+  [
+    1,
+    "Hobbies and Interests",
+    "reading",
+    [
+      "Recognize and read familiar words accompanied by visuals.",
+      "Perform rhymes and chants with appropriate rhyme and rhythm.",
+      "Understand the meaning of grade appropriate words.",
+      "Read words, simple sentences and short paragraphs correctly.",
+      "Retrieve specific information from simple sentences.",
+      "Do different kinds of comprehension tasks (answering verbally, matching, action, etc.)."
+    ]
+  ],
+  [
+    1,
+    "Hobbies and Interests",
+    "writing",
+    [
+      "Write letters and words in a straight line from left to right with regular spacing between words.",
+      "Copy letters and highly frequent familiar words and phrases correctly and reproduce them.",
+      "Combine and recombine different letters to form words, and put the words in correct order to form simple sentences.",
+      "Use correct spelling of the words.",
+      "Write simple phrases and sentences independently.",
+      "Demonstrate good handwriting skills."
+    ]
+  ]
+];
+learningOutcomeRows.push(...additionalGradeOneEnglishRows);
+
 const learningOutcomes = learningOutcomeRows.flatMap(([grade, themeTitle, skillArea, indicators]) =>
   indicators.map((indicator, index) => ({
-    outcomeCode: `CDC-G${grade}-ENG-${themeTitle === 'Alphabet' ? 'ALPHABET' : 'FAMILY'}-${skillArea.toUpperCase()}-${String(index + 1).padStart(3, '0')}`,
+    outcomeCode: `CDC-G${grade}-ENG-${themeTitle === 'Alphabet' ? 'ALPHABET' : themeTitle === 'Me and my family' ? 'FAMILY' : themeTitle.toUpperCase().replace(/[^A-Z0-9]+/g, '-')}-${skillArea.toUpperCase()}-${String(index + 1).padStart(3, '0')}`,
     sourceCode: 'CDC-STUDENT-ASSESSMENT-GUIDE-G1-3-2076',
     sourceVersion: '2076',
     grade,
