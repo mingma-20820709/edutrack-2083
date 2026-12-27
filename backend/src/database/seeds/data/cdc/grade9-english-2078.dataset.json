@@ -1,0 +1,1579 @@
+{
+  "formatVersion": 1,
+  "datasetCode": "CDC-SEC-2078-G9-10-ENGLISH",
+  "datasetVersion": "1.0.0",
+  "status": "verified",
+  "generatedAt": "2026-12-27",
+  "coverage": {
+    "level": "secondary",
+    "grade": "9",
+    "subject": "English",
+    "curriculumEdition": "2078 BS",
+    "completeness": "partial-subject-slice",
+    "notes": "Verified Grade 9 English curriculum slice: official workload, 18 themes, language functions, grammar headings, per-theme hours, and 38 Grade 9 learning outcomes. Not a complete Grade 9 curriculum or textbook contents dataset."
+  },
+  "sources": [
+    {
+      "code": "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10",
+      "title": "Secondary Education Curriculum 2078 (Grades 9 and 10) — Compulsory English",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/storage/gallery/1672123173.pdf",
+      "publicationYear": "2078 BS",
+      "retrievedAt": "2026-12-27"
+    },
+    {
+      "code": "CDC-NCF-2076",
+      "title": "National Curriculum Framework for School Education, 2076",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://lib.moecdc.gov.np/catalog/opac_css/index.php?lvl=notice_display&id=12287",
+      "publicationYear": "2076 BS",
+      "retrievedAt": "2026-12-27"
+    }
+  ],
+  "collections": {
+    "cdc_curriculum_frameworks": [
+      {
+        "code": "NCF-2076",
+        "title": "National Curriculum Framework for School Education, 2076",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-NCF-2076"
+        ]
+      }
+    ],
+    "cdc_curriculum_versions": [
+      {
+        "code": "SEC-2078-G9-10",
+        "title": "Secondary Education Curriculum 2078 — Grades 9 and 10",
+        "parentCode": "NCF-2076",
+        "frameworkCode": "NCF-2076",
+        "edition": "2078 BS",
+        "coverage": "Grades 9 and 10",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      }
+    ],
+    "cdc_education_levels": [
+      {
+        "code": "SECONDARY",
+        "title": "Secondary Education",
+        "order": 3,
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      }
+    ],
+    "cdc_grades": [
+      {
+        "code": "G9",
+        "title": "Grade 9",
+        "parentCode": "SECONDARY",
+        "gradeNumber": 9,
+        "order": 9,
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      }
+    ],
+    "cdc_programmes": [
+      {
+        "code": "GENERAL-SECONDARY",
+        "title": "General Secondary Education",
+        "educationLevelCode": "SECONDARY",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      }
+    ],
+    "cdc_subjects": [
+      {
+        "code": "ENG",
+        "title": "English",
+        "subjectArea": "Languages",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      }
+    ],
+    "cdc_curriculum_subjects": [
+      {
+        "code": "SEC2078-G9-ENG",
+        "title": "English — Grade 9",
+        "parentCode": "ENG",
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G9",
+        "subjectCode": "ENG",
+        "programmeCode": "GENERAL-SECONDARY",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      }
+    ],
+    "cdc_workload_rules": [],
+    "cdc_subject_workloads": [
+      {
+        "code": "SEC2078-G9-ENG-WORKLOAD",
+        "title": "Grade 9 English prescribed workload",
+        "parentCode": "ENG",
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G9",
+        "subjectCode": "ENG",
+        "programmeCode": "GENERAL-SECONDARY",
+        "creditHours": 5,
+        "annualWorkingHours": 160,
+        "workloadBasis": "official",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      }
+    ],
+    "cdc_textbooks": [],
+    "cdc_textbook_editions": [],
+    "cdc_content_nodes": [
+      {
+        "code": "SEC2078-G9-ENG-THEME-01",
+        "title": "Travel and holidays",
+        "nodeType": "THEME",
+        "order": 1,
+        "allocatedHours": 10,
+        "sourcePage": "43-45",
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G9",
+        "subjectCode": "ENG",
+        "curriculumSubjectCode": "SEC2078-G9-ENG",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      },
+      {
+        "code": "SEC2078-G9-ENG-THEME-01-FUNCTION",
+        "title": "Making plans and expressing intentions",
+        "nodeType": "LANGUAGE_FUNCTION",
+        "order": 1,
+        "parentCode": "SEC2078-G9-ENG-THEME-01",
+        "sourcePage": "43-45",
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G9",
+        "subjectCode": "ENG",
+        "curriculumSubjectCode": "SEC2078-G9-ENG",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      },
+      {
+        "code": "SEC2078-G9-ENG-THEME-01-GRAMMAR",
+        "title": "Present continuous; going to future; simple future; future continuous",
+        "nodeType": "GRAMMAR",
+        "order": 2,
+        "parentCode": "SEC2078-G9-ENG-THEME-01",
+        "sourcePage": "43-45",
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G9",
+        "subjectCode": "ENG",
+        "curriculumSubjectCode": "SEC2078-G9-ENG",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      },
+      {
+        "code": "SEC2078-G9-ENG-THEME-02",
+        "title": "Health and hygiene",
+        "nodeType": "THEME",
+        "order": 2,
+        "allocatedHours": 10,
+        "sourcePage": "43-45",
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G9",
+        "subjectCode": "ENG",
+        "curriculumSubjectCode": "SEC2078-G9-ENG",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      },
+      {
+        "code": "SEC2078-G9-ENG-THEME-02-FUNCTION",
+        "title": "Suggesting, advising and warning",
+        "nodeType": "LANGUAGE_FUNCTION",
+        "order": 1,
+        "parentCode": "SEC2078-G9-ENG-THEME-02",
+        "sourcePage": "43-45",
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G9",
+        "subjectCode": "ENG",
+        "curriculumSubjectCode": "SEC2078-G9-ENG",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      },
+      {
+        "code": "SEC2078-G9-ENG-THEME-02-GRAMMAR",
+        "title": "Modals: should, ought to, had better; conditional type 2 and 3",
+        "nodeType": "GRAMMAR",
+        "order": 2,
+        "parentCode": "SEC2078-G9-ENG-THEME-02",
+        "sourcePage": "43-45",
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G9",
+        "subjectCode": "ENG",
+        "curriculumSubjectCode": "SEC2078-G9-ENG",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      },
+      {
+        "code": "SEC2078-G9-ENG-THEME-03",
+        "title": "Family, market and public place",
+        "nodeType": "THEME",
+        "order": 3,
+        "allocatedHours": 8,
+        "sourcePage": "43-45",
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G9",
+        "subjectCode": "ENG",
+        "curriculumSubjectCode": "SEC2078-G9-ENG",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      },
+      {
+        "code": "SEC2078-G9-ENG-THEME-03-FUNCTION",
+        "title": "Making requests and responding to requests",
+        "nodeType": "LANGUAGE_FUNCTION",
+        "order": 1,
+        "parentCode": "SEC2078-G9-ENG-THEME-03",
+        "sourcePage": "43-45",
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G9",
+        "subjectCode": "ENG",
+        "curriculumSubjectCode": "SEC2078-G9-ENG",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      },
+      {
+        "code": "SEC2078-G9-ENG-THEME-03-GRAMMAR",
+        "title": "Modals: would, could, can",
+        "nodeType": "GRAMMAR",
+        "order": 2,
+        "parentCode": "SEC2078-G9-ENG-THEME-03",
+        "sourcePage": "43-45",
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G9",
+        "subjectCode": "ENG",
+        "curriculumSubjectCode": "SEC2078-G9-ENG",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      },
+      {
+        "code": "SEC2078-G9-ENG-THEME-04",
+        "title": "Life and death",
+        "nodeType": "THEME",
+        "order": 4,
+        "allocatedHours": 8,
+        "sourcePage": "43-45",
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G9",
+        "subjectCode": "ENG",
+        "curriculumSubjectCode": "SEC2078-G9-ENG",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      },
+      {
+        "code": "SEC2078-G9-ENG-THEME-04-FUNCTION",
+        "title": "Expressing condolence and sympathy",
+        "nodeType": "LANGUAGE_FUNCTION",
+        "order": 1,
+        "parentCode": "SEC2078-G9-ENG-THEME-04",
+        "sourcePage": "43-45",
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G9",
+        "subjectCode": "ENG",
+        "curriculumSubjectCode": "SEC2078-G9-ENG",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      },
+      {
+        "code": "SEC2078-G9-ENG-THEME-04-GRAMMAR",
+        "title": "Present simple; subject-verb agreement",
+        "nodeType": "GRAMMAR",
+        "order": 2,
+        "parentCode": "SEC2078-G9-ENG-THEME-04",
+        "sourcePage": "43-45",
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G9",
+        "subjectCode": "ENG",
+        "curriculumSubjectCode": "SEC2078-G9-ENG",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      },
+      {
+        "code": "SEC2078-G9-ENG-THEME-05",
+        "title": "Ethics, norms and values",
+        "nodeType": "THEME",
+        "order": 5,
+        "allocatedHours": 8,
+        "sourcePage": "43-45",
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G9",
+        "subjectCode": "ENG",
+        "curriculumSubjectCode": "SEC2078-G9-ENG",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      },
+      {
+        "code": "SEC2078-G9-ENG-THEME-05-FUNCTION",
+        "title": "Apologising and responding to an apology",
+        "nodeType": "LANGUAGE_FUNCTION",
+        "order": 1,
+        "parentCode": "SEC2078-G9-ENG-THEME-05",
+        "sourcePage": "43-45",
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G9",
+        "subjectCode": "ENG",
+        "curriculumSubjectCode": "SEC2078-G9-ENG",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      },
+      {
+        "code": "SEC2078-G9-ENG-THEME-05-GRAMMAR",
+        "title": "Present continuous",
+        "nodeType": "GRAMMAR",
+        "order": 2,
+        "parentCode": "SEC2078-G9-ENG-THEME-05",
+        "sourcePage": "43-45",
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G9",
+        "subjectCode": "ENG",
+        "curriculumSubjectCode": "SEC2078-G9-ENG",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      },
+      {
+        "code": "SEC2078-G9-ENG-THEME-06",
+        "title": "Custom and culture",
+        "nodeType": "THEME",
+        "order": 6,
+        "allocatedHours": 8,
+        "sourcePage": "43-45",
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G9",
+        "subjectCode": "ENG",
+        "curriculumSubjectCode": "SEC2078-G9-ENG",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      },
+      {
+        "code": "SEC2078-G9-ENG-THEME-06-FUNCTION",
+        "title": "Asking for permission",
+        "nodeType": "LANGUAGE_FUNCTION",
+        "order": 1,
+        "parentCode": "SEC2078-G9-ENG-THEME-06",
+        "sourcePage": "43-45",
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G9",
+        "subjectCode": "ENG",
+        "curriculumSubjectCode": "SEC2078-G9-ENG",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      },
+      {
+        "code": "SEC2078-G9-ENG-THEME-06-GRAMMAR",
+        "title": "Yes/no questions including reported speech",
+        "nodeType": "GRAMMAR",
+        "order": 2,
+        "parentCode": "SEC2078-G9-ENG-THEME-06",
+        "sourcePage": "43-45",
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G9",
+        "subjectCode": "ENG",
+        "curriculumSubjectCode": "SEC2078-G9-ENG",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      },
+      {
+        "code": "SEC2078-G9-ENG-THEME-07",
+        "title": "Ecology and environment",
+        "nodeType": "THEME",
+        "order": 7,
+        "allocatedHours": 8,
+        "sourcePage": "43-45",
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G9",
+        "subjectCode": "ENG",
+        "curriculumSubjectCode": "SEC2078-G9-ENG",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      },
+      {
+        "code": "SEC2078-G9-ENG-THEME-07-FUNCTION",
+        "title": "Making, accepting and rejecting offers",
+        "nodeType": "LANGUAGE_FUNCTION",
+        "order": 1,
+        "parentCode": "SEC2078-G9-ENG-THEME-07",
+        "sourcePage": "43-45",
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G9",
+        "subjectCode": "ENG",
+        "curriculumSubjectCode": "SEC2078-G9-ENG",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      },
+      {
+        "code": "SEC2078-G9-ENG-THEME-07-GRAMMAR",
+        "title": "Conditional type 1",
+        "nodeType": "GRAMMAR",
+        "order": 2,
+        "parentCode": "SEC2078-G9-ENG-THEME-07",
+        "sourcePage": "43-45",
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G9",
+        "subjectCode": "ENG",
+        "curriculumSubjectCode": "SEC2078-G9-ENG",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      },
+      {
+        "code": "SEC2078-G9-ENG-THEME-08",
+        "title": "Science and technology",
+        "nodeType": "THEME",
+        "order": 8,
+        "allocatedHours": 10,
+        "sourcePage": "43-45",
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G9",
+        "subjectCode": "ENG",
+        "curriculumSubjectCode": "SEC2078-G9-ENG",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      },
+      {
+        "code": "SEC2078-G9-ENG-THEME-08-FUNCTION",
+        "title": "Describing people, places and objects",
+        "nodeType": "LANGUAGE_FUNCTION",
+        "order": 1,
+        "parentCode": "SEC2078-G9-ENG-THEME-08",
+        "sourcePage": "43-45",
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G9",
+        "subjectCode": "ENG",
+        "curriculumSubjectCode": "SEC2078-G9-ENG",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      },
+      {
+        "code": "SEC2078-G9-ENG-THEME-08-GRAMMAR",
+        "title": "Relative clause",
+        "nodeType": "GRAMMAR",
+        "order": 2,
+        "parentCode": "SEC2078-G9-ENG-THEME-08",
+        "sourcePage": "43-45",
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G9",
+        "subjectCode": "ENG",
+        "curriculumSubjectCode": "SEC2078-G9-ENG",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      },
+      {
+        "code": "SEC2078-G9-ENG-THEME-09",
+        "title": "Work and leisure",
+        "nodeType": "THEME",
+        "order": 9,
+        "allocatedHours": 8,
+        "sourcePage": "43-45",
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G9",
+        "subjectCode": "ENG",
+        "curriculumSubjectCode": "SEC2078-G9-ENG",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      },
+      {
+        "code": "SEC2078-G9-ENG-THEME-09-FUNCTION",
+        "title": "Getting things done",
+        "nodeType": "LANGUAGE_FUNCTION",
+        "order": 1,
+        "parentCode": "SEC2078-G9-ENG-THEME-09",
+        "sourcePage": "43-45",
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G9",
+        "subjectCode": "ENG",
+        "curriculumSubjectCode": "SEC2078-G9-ENG",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      },
+      {
+        "code": "SEC2078-G9-ENG-THEME-09-GRAMMAR",
+        "title": "Causative verbs; passive",
+        "nodeType": "GRAMMAR",
+        "order": 2,
+        "parentCode": "SEC2078-G9-ENG-THEME-09",
+        "sourcePage": "43-45",
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G9",
+        "subjectCode": "ENG",
+        "curriculumSubjectCode": "SEC2078-G9-ENG",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      },
+      {
+        "code": "SEC2078-G9-ENG-THEME-10",
+        "title": "The earth and the space",
+        "nodeType": "THEME",
+        "order": 10,
+        "allocatedHours": 9,
+        "sourcePage": "43-45",
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G9",
+        "subjectCode": "ENG",
+        "curriculumSubjectCode": "SEC2078-G9-ENG",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      },
+      {
+        "code": "SEC2078-G9-ENG-THEME-10-FUNCTION",
+        "title": "Locating places",
+        "nodeType": "LANGUAGE_FUNCTION",
+        "order": 1,
+        "parentCode": "SEC2078-G9-ENG-THEME-10",
+        "sourcePage": "43-45",
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G9",
+        "subjectCode": "ENG",
+        "curriculumSubjectCode": "SEC2078-G9-ENG",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      },
+      {
+        "code": "SEC2078-G9-ENG-THEME-10-GRAMMAR",
+        "title": "Prepositions",
+        "nodeType": "GRAMMAR",
+        "order": 2,
+        "parentCode": "SEC2078-G9-ENG-THEME-10",
+        "sourcePage": "43-45",
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G9",
+        "subjectCode": "ENG",
+        "curriculumSubjectCode": "SEC2078-G9-ENG",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      },
+      {
+        "code": "SEC2078-G9-ENG-THEME-11",
+        "title": "Gadgets and instruments",
+        "nodeType": "THEME",
+        "order": 11,
+        "allocatedHours": 9,
+        "sourcePage": "43-45",
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G9",
+        "subjectCode": "ENG",
+        "curriculumSubjectCode": "SEC2078-G9-ENG",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      },
+      {
+        "code": "SEC2078-G9-ENG-THEME-11-FUNCTION",
+        "title": "Giving instructions",
+        "nodeType": "LANGUAGE_FUNCTION",
+        "order": 1,
+        "parentCode": "SEC2078-G9-ENG-THEME-11",
+        "sourcePage": "43-45",
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G9",
+        "subjectCode": "ENG",
+        "curriculumSubjectCode": "SEC2078-G9-ENG",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      },
+      {
+        "code": "SEC2078-G9-ENG-THEME-11-GRAMMAR",
+        "title": "Reported speech: statement and imperative",
+        "nodeType": "GRAMMAR",
+        "order": 2,
+        "parentCode": "SEC2078-G9-ENG-THEME-11",
+        "sourcePage": "43-45",
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G9",
+        "subjectCode": "ENG",
+        "curriculumSubjectCode": "SEC2078-G9-ENG",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      },
+      {
+        "code": "SEC2078-G9-ENG-THEME-12",
+        "title": "People and places",
+        "nodeType": "THEME",
+        "order": 12,
+        "allocatedHours": 8,
+        "sourcePage": "43-45",
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G9",
+        "subjectCode": "ENG",
+        "curriculumSubjectCode": "SEC2078-G9-ENG",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      },
+      {
+        "code": "SEC2078-G9-ENG-THEME-12-FUNCTION",
+        "title": "Giving directions",
+        "nodeType": "LANGUAGE_FUNCTION",
+        "order": 1,
+        "parentCode": "SEC2078-G9-ENG-THEME-12",
+        "sourcePage": "43-45",
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G9",
+        "subjectCode": "ENG",
+        "curriculumSubjectCode": "SEC2078-G9-ENG",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      },
+      {
+        "code": "SEC2078-G9-ENG-THEME-12-GRAMMAR",
+        "title": "Articles",
+        "nodeType": "GRAMMAR",
+        "order": 2,
+        "parentCode": "SEC2078-G9-ENG-THEME-12",
+        "sourcePage": "43-45",
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G9",
+        "subjectCode": "ENG",
+        "curriculumSubjectCode": "SEC2078-G9-ENG",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      },
+      {
+        "code": "SEC2078-G9-ENG-THEME-13",
+        "title": "Organization profile and authority",
+        "nodeType": "THEME",
+        "order": 13,
+        "allocatedHours": 9,
+        "sourcePage": "43-45",
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G9",
+        "subjectCode": "ENG",
+        "curriculumSubjectCode": "SEC2078-G9-ENG",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      },
+      {
+        "code": "SEC2078-G9-ENG-THEME-13-FUNCTION",
+        "title": "Describing purpose and function",
+        "nodeType": "LANGUAGE_FUNCTION",
+        "order": 1,
+        "parentCode": "SEC2078-G9-ENG-THEME-13",
+        "sourcePage": "43-45",
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G9",
+        "subjectCode": "ENG",
+        "curriculumSubjectCode": "SEC2078-G9-ENG",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      },
+      {
+        "code": "SEC2078-G9-ENG-THEME-13-GRAMMAR",
+        "title": "Connectives",
+        "nodeType": "GRAMMAR",
+        "order": 2,
+        "parentCode": "SEC2078-G9-ENG-THEME-13",
+        "sourcePage": "43-45",
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G9",
+        "subjectCode": "ENG",
+        "curriculumSubjectCode": "SEC2078-G9-ENG",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      },
+      {
+        "code": "SEC2078-G9-ENG-THEME-14",
+        "title": "History and civilization",
+        "nodeType": "THEME",
+        "order": 14,
+        "allocatedHours": 10,
+        "sourcePage": "43-45",
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G9",
+        "subjectCode": "ENG",
+        "curriculumSubjectCode": "SEC2078-G9-ENG",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      },
+      {
+        "code": "SEC2078-G9-ENG-THEME-14-FUNCTION",
+        "title": "Narrating past events",
+        "nodeType": "LANGUAGE_FUNCTION",
+        "order": 1,
+        "parentCode": "SEC2078-G9-ENG-THEME-14",
+        "sourcePage": "43-45",
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G9",
+        "subjectCode": "ENG",
+        "curriculumSubjectCode": "SEC2078-G9-ENG",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      },
+      {
+        "code": "SEC2078-G9-ENG-THEME-14-GRAMMAR",
+        "title": "Simple past; used to; past continuous; past perfect/perfect continuous",
+        "nodeType": "GRAMMAR",
+        "order": 2,
+        "parentCode": "SEC2078-G9-ENG-THEME-14",
+        "sourcePage": "43-45",
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G9",
+        "subjectCode": "ENG",
+        "curriculumSubjectCode": "SEC2078-G9-ENG",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      },
+      {
+        "code": "SEC2078-G9-ENG-THEME-15",
+        "title": "People and lifestyle",
+        "nodeType": "THEME",
+        "order": 15,
+        "allocatedHours": 9,
+        "sourcePage": "43-45",
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G9",
+        "subjectCode": "ENG",
+        "curriculumSubjectCode": "SEC2078-G9-ENG",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      },
+      {
+        "code": "SEC2078-G9-ENG-THEME-15-FUNCTION",
+        "title": "Talking about past action with present significance",
+        "nodeType": "LANGUAGE_FUNCTION",
+        "order": 1,
+        "parentCode": "SEC2078-G9-ENG-THEME-15",
+        "sourcePage": "43-45",
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G9",
+        "subjectCode": "ENG",
+        "curriculumSubjectCode": "SEC2078-G9-ENG",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      },
+      {
+        "code": "SEC2078-G9-ENG-THEME-15-GRAMMAR",
+        "title": "Present perfect/perfect continuous",
+        "nodeType": "GRAMMAR",
+        "order": 2,
+        "parentCode": "SEC2078-G9-ENG-THEME-15",
+        "sourcePage": "43-45",
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G9",
+        "subjectCode": "ENG",
+        "curriculumSubjectCode": "SEC2078-G9-ENG",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      },
+      {
+        "code": "SEC2078-G9-ENG-THEME-16",
+        "title": "Games and sports",
+        "nodeType": "THEME",
+        "order": 16,
+        "allocatedHours": 9,
+        "sourcePage": "43-45",
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G9",
+        "subjectCode": "ENG",
+        "curriculumSubjectCode": "SEC2078-G9-ENG",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      },
+      {
+        "code": "SEC2078-G9-ENG-THEME-16-FUNCTION",
+        "title": "Expressing ability",
+        "nodeType": "LANGUAGE_FUNCTION",
+        "order": 1,
+        "parentCode": "SEC2078-G9-ENG-THEME-16",
+        "sourcePage": "43-45",
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G9",
+        "subjectCode": "ENG",
+        "curriculumSubjectCode": "SEC2078-G9-ENG",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      },
+      {
+        "code": "SEC2078-G9-ENG-THEME-16-GRAMMAR",
+        "title": "Question tag; negation",
+        "nodeType": "GRAMMAR",
+        "order": 2,
+        "parentCode": "SEC2078-G9-ENG-THEME-16",
+        "sourcePage": "43-45",
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G9",
+        "subjectCode": "ENG",
+        "curriculumSubjectCode": "SEC2078-G9-ENG",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      },
+      {
+        "code": "SEC2078-G9-ENG-THEME-17",
+        "title": "Global warming and climate change",
+        "nodeType": "THEME",
+        "order": 17,
+        "allocatedHours": 10,
+        "sourcePage": "43-45",
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G9",
+        "subjectCode": "ENG",
+        "curriculumSubjectCode": "SEC2078-G9-ENG",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      },
+      {
+        "code": "SEC2078-G9-ENG-THEME-17-FUNCTION",
+        "title": "Expressing degrees of certainty",
+        "nodeType": "LANGUAGE_FUNCTION",
+        "order": 1,
+        "parentCode": "SEC2078-G9-ENG-THEME-17",
+        "sourcePage": "43-45",
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G9",
+        "subjectCode": "ENG",
+        "curriculumSubjectCode": "SEC2078-G9-ENG",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      },
+      {
+        "code": "SEC2078-G9-ENG-THEME-17-GRAMMAR",
+        "title": "Simple future; future perfect/perfect continuous; wh questions including reported speech",
+        "nodeType": "GRAMMAR",
+        "order": 2,
+        "parentCode": "SEC2078-G9-ENG-THEME-17",
+        "sourcePage": "43-45",
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G9",
+        "subjectCode": "ENG",
+        "curriculumSubjectCode": "SEC2078-G9-ENG",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      },
+      {
+        "code": "SEC2078-G9-ENG-THEME-18",
+        "title": "Transportation and communication",
+        "nodeType": "THEME",
+        "order": 18,
+        "allocatedHours": 9,
+        "sourcePage": "43-45",
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G9",
+        "subjectCode": "ENG",
+        "curriculumSubjectCode": "SEC2078-G9-ENG",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      },
+      {
+        "code": "SEC2078-G9-ENG-THEME-18-FUNCTION",
+        "title": "Making comparison",
+        "nodeType": "LANGUAGE_FUNCTION",
+        "order": 1,
+        "parentCode": "SEC2078-G9-ENG-THEME-18",
+        "sourcePage": "43-45",
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G9",
+        "subjectCode": "ENG",
+        "curriculumSubjectCode": "SEC2078-G9-ENG",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      },
+      {
+        "code": "SEC2078-G9-ENG-THEME-18-GRAMMAR",
+        "title": "Adjectives and adverbs",
+        "nodeType": "GRAMMAR",
+        "order": 2,
+        "parentCode": "SEC2078-G9-ENG-THEME-18",
+        "sourcePage": "43-45",
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G9",
+        "subjectCode": "ENG",
+        "curriculumSubjectCode": "SEC2078-G9-ENG",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      }
+    ],
+    "cdc_learning_outcomes": [
+      {
+        "code": "SEC2078-G9-ENG-LISTENING-01",
+        "title": "Understand the intended meaning of the text and respond accordingly.",
+        "skillArea": "LISTENING",
+        "order": 1,
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G9",
+        "subjectCode": "ENG",
+        "curriculumSubjectCode": "SEC2078-G9-ENG",
+        "sourcePage": "39-41",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      },
+      {
+        "code": "SEC2078-G9-ENG-LISTENING-02",
+        "title": "Follow standard and clearly articulated talks, announcements and speeches.",
+        "skillArea": "LISTENING",
+        "order": 2,
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G9",
+        "subjectCode": "ENG",
+        "curriculumSubjectCode": "SEC2078-G9-ENG",
+        "sourcePage": "39-41",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      },
+      {
+        "code": "SEC2078-G9-ENG-LISTENING-03",
+        "title": "Comprehend and follow the main points of extended discussion in a speech.",
+        "skillArea": "LISTENING",
+        "order": 3,
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G9",
+        "subjectCode": "ENG",
+        "curriculumSubjectCode": "SEC2078-G9-ENG",
+        "sourcePage": "39-41",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      },
+      {
+        "code": "SEC2078-G9-ENG-LISTENING-04",
+        "title": "Understand and extract specific information from short and clearly articulated spoken English.",
+        "skillArea": "LISTENING",
+        "order": 4,
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G9",
+        "subjectCode": "ENG",
+        "curriculumSubjectCode": "SEC2078-G9-ENG",
+        "sourcePage": "39-41",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      },
+      {
+        "code": "SEC2078-G9-ENG-LISTENING-05",
+        "title": "Understand and pick out/identify the main ideas and supporting details from recorded or broadcasted audio materials on familiar subjects delivered in clear standard speech/dialect.",
+        "skillArea": "LISTENING",
+        "order": 5,
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G9",
+        "subjectCode": "ENG",
+        "curriculumSubjectCode": "SEC2078-G9-ENG",
+        "sourcePage": "39-41",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      },
+      {
+        "code": "SEC2078-G9-ENG-LISTENING-06",
+        "title": "Understand and follow multi-step instructions and detailed directions.",
+        "skillArea": "LISTENING",
+        "order": 6,
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G9",
+        "subjectCode": "ENG",
+        "curriculumSubjectCode": "SEC2078-G9-ENG",
+        "sourcePage": "39-41",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      },
+      {
+        "code": "SEC2078-G9-ENG-SPEAKING-01",
+        "title": "Express and respond to feelings such as surprise, happiness, sadness, interest and indifference.",
+        "skillArea": "SPEAKING",
+        "order": 1,
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G9",
+        "subjectCode": "ENG",
+        "curriculumSubjectCode": "SEC2078-G9-ENG",
+        "sourcePage": "39-41",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      },
+      {
+        "code": "SEC2078-G9-ENG-SPEAKING-02",
+        "title": "Express belief, opinion, agreement and disagreement appropriately.",
+        "skillArea": "SPEAKING",
+        "order": 2,
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G9",
+        "subjectCode": "ENG",
+        "curriculumSubjectCode": "SEC2078-G9-ENG",
+        "sourcePage": "39-41",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      },
+      {
+        "code": "SEC2078-G9-ENG-SPEAKING-03",
+        "title": "Give and seek personal views and opinions in discussions.",
+        "skillArea": "SPEAKING",
+        "order": 3,
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G9",
+        "subjectCode": "ENG",
+        "curriculumSubjectCode": "SEC2078-G9-ENG",
+        "sourcePage": "39-41",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      },
+      {
+        "code": "SEC2078-G9-ENG-SPEAKING-04",
+        "title": "Give detailed accounts of experiences, feelings and reactions.",
+        "skillArea": "SPEAKING",
+        "order": 4,
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G9",
+        "subjectCode": "ENG",
+        "curriculumSubjectCode": "SEC2078-G9-ENG",
+        "sourcePage": "39-41",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      },
+      {
+        "code": "SEC2078-G9-ENG-SPEAKING-05",
+        "title": "Present and defend opinions with relevant explanations in discussion.",
+        "skillArea": "SPEAKING",
+        "order": 5,
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G9",
+        "subjectCode": "ENG",
+        "curriculumSubjectCode": "SEC2078-G9-ENG",
+        "sourcePage": "39-41",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      },
+      {
+        "code": "SEC2078-G9-ENG-SPEAKING-06",
+        "title": "Participate actively in routine and non-routine formal and informal discussion.",
+        "skillArea": "SPEAKING",
+        "order": 6,
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G9",
+        "subjectCode": "ENG",
+        "curriculumSubjectCode": "SEC2078-G9-ENG",
+        "sourcePage": "39-41",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      },
+      {
+        "code": "SEC2078-G9-ENG-SPEAKING-07",
+        "title": "Deal with situations likely to arise in public places.",
+        "skillArea": "SPEAKING",
+        "order": 7,
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G9",
+        "subjectCode": "ENG",
+        "curriculumSubjectCode": "SEC2078-G9-ENG",
+        "sourcePage": "39-41",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      },
+      {
+        "code": "SEC2078-G9-ENG-SPEAKING-08",
+        "title": "Explain problems with reasons.",
+        "skillArea": "SPEAKING",
+        "order": 8,
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G9",
+        "subjectCode": "ENG",
+        "curriculumSubjectCode": "SEC2078-G9-ENG",
+        "sourcePage": "39-41",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      },
+      {
+        "code": "SEC2078-G9-ENG-SPEAKING-09",
+        "title": "Give and follow detailed instructions and directions.",
+        "skillArea": "SPEAKING",
+        "order": 9,
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G9",
+        "subjectCode": "ENG",
+        "curriculumSubjectCode": "SEC2078-G9-ENG",
+        "sourcePage": "39-41",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      },
+      {
+        "code": "SEC2078-G9-ENG-SPEAKING-10",
+        "title": "Describe pictures, maps, charts, tables and diagrams.",
+        "skillArea": "SPEAKING",
+        "order": 10,
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G9",
+        "subjectCode": "ENG",
+        "curriculumSubjectCode": "SEC2078-G9-ENG",
+        "sourcePage": "39-41",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      },
+      {
+        "code": "SEC2078-G9-ENG-SPEAKING-11",
+        "title": "Narrate stories, events and experiences.",
+        "skillArea": "SPEAKING",
+        "order": 11,
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G9",
+        "subjectCode": "ENG",
+        "curriculumSubjectCode": "SEC2078-G9-ENG",
+        "sourcePage": "39-41",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      },
+      {
+        "code": "SEC2078-G9-ENG-SPEAKING-12",
+        "title": "Give a presentation on a familiar topic.",
+        "skillArea": "SPEAKING",
+        "order": 12,
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G9",
+        "subjectCode": "ENG",
+        "curriculumSubjectCode": "SEC2078-G9-ENG",
+        "sourcePage": "39-41",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      },
+      {
+        "code": "SEC2078-G9-ENG-READING-01",
+        "title": "Understand texts that consist of high-frequency everyday language.",
+        "skillArea": "READING",
+        "order": 1,
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G9",
+        "subjectCode": "ENG",
+        "curriculumSubjectCode": "SEC2078-G9-ENG",
+        "sourcePage": "39-41",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      },
+      {
+        "code": "SEC2078-G9-ENG-READING-02",
+        "title": "Understand straightforward factual texts.",
+        "skillArea": "READING",
+        "order": 2,
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G9",
+        "subjectCode": "ENG",
+        "curriculumSubjectCode": "SEC2078-G9-ENG",
+        "sourcePage": "39-41",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      },
+      {
+        "code": "SEC2078-G9-ENG-READING-03",
+        "title": "Understand the description of events, feelings and wishes.",
+        "skillArea": "READING",
+        "order": 3,
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G9",
+        "subjectCode": "ENG",
+        "curriculumSubjectCode": "SEC2078-G9-ENG",
+        "sourcePage": "39-41",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      },
+      {
+        "code": "SEC2078-G9-ENG-READING-04",
+        "title": "Extract relevant information from texts.",
+        "skillArea": "READING",
+        "order": 4,
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G9",
+        "subjectCode": "ENG",
+        "curriculumSubjectCode": "SEC2078-G9-ENG",
+        "sourcePage": "39-41",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      },
+      {
+        "code": "SEC2078-G9-ENG-READING-05",
+        "title": "Understand and identify main ideas and supporting details from the texts.",
+        "skillArea": "READING",
+        "order": 5,
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G9",
+        "subjectCode": "ENG",
+        "curriculumSubjectCode": "SEC2078-G9-ENG",
+        "sourcePage": "39-41",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      },
+      {
+        "code": "SEC2078-G9-ENG-READING-06",
+        "title": "Understand and identify the gist from argumentative and persuasive texts.",
+        "skillArea": "READING",
+        "order": 6,
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G9",
+        "subjectCode": "ENG",
+        "curriculumSubjectCode": "SEC2078-G9-ENG",
+        "sourcePage": "39-41",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      },
+      {
+        "code": "SEC2078-G9-ENG-READING-07",
+        "title": "Understand the information from texts on contemporary issues.",
+        "skillArea": "READING",
+        "order": 7,
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G9",
+        "subjectCode": "ENG",
+        "curriculumSubjectCode": "SEC2078-G9-ENG",
+        "sourcePage": "39-41",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      },
+      {
+        "code": "SEC2078-G9-ENG-READING-08",
+        "title": "Scan longer texts in order to locate desired information, and gather information from different parts of a text.",
+        "skillArea": "READING",
+        "order": 8,
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G9",
+        "subjectCode": "ENG",
+        "curriculumSubjectCode": "SEC2078-G9-ENG",
+        "sourcePage": "39-41",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      },
+      {
+        "code": "SEC2078-G9-ENG-READING-09",
+        "title": "Extrapolate the meaning of unfamiliar words and phrases from the contexts and deduce sentence meaning.",
+        "skillArea": "READING",
+        "order": 9,
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G9",
+        "subjectCode": "ENG",
+        "curriculumSubjectCode": "SEC2078-G9-ENG",
+        "sourcePage": "39-41",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      },
+      {
+        "code": "SEC2078-G9-ENG-READING-10",
+        "title": "Read literary texts for pleasure and understanding.",
+        "skillArea": "READING",
+        "order": 10,
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G9",
+        "subjectCode": "ENG",
+        "curriculumSubjectCode": "SEC2078-G9-ENG",
+        "sourcePage": "39-41",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      },
+      {
+        "code": "SEC2078-G9-ENG-WRITING-01",
+        "title": "Describe experiences, feelings and events.",
+        "skillArea": "WRITING",
+        "order": 1,
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G9",
+        "subjectCode": "ENG",
+        "curriculumSubjectCode": "SEC2078-G9-ENG",
+        "sourcePage": "39-41",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      },
+      {
+        "code": "SEC2078-G9-ENG-WRITING-02",
+        "title": "Write stories, letters, emails, notes, notices, advertisements, recipe and instructions.",
+        "skillArea": "WRITING",
+        "order": 2,
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G9",
+        "subjectCode": "ENG",
+        "curriculumSubjectCode": "SEC2078-G9-ENG",
+        "sourcePage": "39-41",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      },
+      {
+        "code": "SEC2078-G9-ENG-WRITING-03",
+        "title": "Write accounts of experiences describing feelings and reactions in simple connected text.",
+        "skillArea": "WRITING",
+        "order": 3,
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G9",
+        "subjectCode": "ENG",
+        "curriculumSubjectCode": "SEC2078-G9-ENG",
+        "sourcePage": "39-41",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      },
+      {
+        "code": "SEC2078-G9-ENG-WRITING-04",
+        "title": "Write short descriptive, narrative, expository and persuasive essays.",
+        "skillArea": "WRITING",
+        "order": 4,
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G9",
+        "subjectCode": "ENG",
+        "curriculumSubjectCode": "SEC2078-G9-ENG",
+        "sourcePage": "39-41",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      },
+      {
+        "code": "SEC2078-G9-ENG-WRITING-05",
+        "title": "Interpret charts, tables and diagrams.",
+        "skillArea": "WRITING",
+        "order": 5,
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G9",
+        "subjectCode": "ENG",
+        "curriculumSubjectCode": "SEC2078-G9-ENG",
+        "sourcePage": "39-41",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      },
+      {
+        "code": "SEC2078-G9-ENG-WRITING-06",
+        "title": "Write short biographies.",
+        "skillArea": "WRITING",
+        "order": 6,
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G9",
+        "subjectCode": "ENG",
+        "curriculumSubjectCode": "SEC2078-G9-ENG",
+        "sourcePage": "39-41",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      },
+      {
+        "code": "SEC2078-G9-ENG-WRITING-07",
+        "title": "Write short news articles and news stories.",
+        "skillArea": "WRITING",
+        "order": 7,
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G9",
+        "subjectCode": "ENG",
+        "curriculumSubjectCode": "SEC2078-G9-ENG",
+        "sourcePage": "39-41",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      },
+      {
+        "code": "SEC2078-G9-ENG-WRITING-08",
+        "title": "Write short reviews of books and films.",
+        "skillArea": "WRITING",
+        "order": 8,
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G9",
+        "subjectCode": "ENG",
+        "curriculumSubjectCode": "SEC2078-G9-ENG",
+        "sourcePage": "39-41",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      },
+      {
+        "code": "SEC2078-G9-ENG-WRITING-09",
+        "title": "Paraphrase short written texts.",
+        "skillArea": "WRITING",
+        "order": 9,
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G9",
+        "subjectCode": "ENG",
+        "curriculumSubjectCode": "SEC2078-G9-ENG",
+        "sourcePage": "39-41",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      },
+      {
+        "code": "SEC2078-G9-ENG-WRITING-10",
+        "title": "Write formal messages of condolence, sympathy and congratulation.",
+        "skillArea": "WRITING",
+        "order": 10,
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G9",
+        "subjectCode": "ENG",
+        "curriculumSubjectCode": "SEC2078-G9-ENG",
+        "sourcePage": "39-41",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      }
+    ]
+  }
+}
