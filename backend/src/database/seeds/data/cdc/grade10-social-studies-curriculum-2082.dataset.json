@@ -10,7 +10,7 @@
     "subject": "Social Studies",
     "curriculumEdition": "2082 BS",
     "completeness": "verified-grade-specific-curriculum-with-detailed-content-expansion-in-progress-and-project-work",
-    "notes": "Grade 10-specific social studies curriculum slice from the CDC 2082 Grades 9–10 curriculum. Includes all 10 official subject areas, all 32 Grade 10 learning outcomes, prescribed 4 credit hours / 128 annual working hours, detailed content expansion 1.1 (Socialisation), 1.2 (Our Social Diversity), 2.1 (Sustainable Development) and 2.2 (Development Infrastructure: Energy), with official topics, suggested learning activities and assessment methods where extracted, plus 28 official project/practical tasks and common project assessment guidance. Remaining detailed content rows still require extraction. Hour allocations are recorded only where explicitly printed for the individual row."
+    "notes": "Grade 10-specific Social Studies curriculum slice: 10 official subject areas, 32 grade-wise learning outcomes, 4 credit hours / 128 annual working hours, detailed content rows 1.1–1.2, 2.1–2.3, 3.1–3.4 and 4.1 with official topic headings, suggested activities and assessment approaches where extracted, plus 28 project/practical tasks and common project assessment guidance. Remaining detailed rows still require extraction. Individual row hour allocations are stored only when explicitly printed."
   },
   "sources": [
     {
@@ -1543,6 +1543,1214 @@
         "method": "OBSERVATION",
         "sourcePage": "29",
         "pdfPage": 31,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-2-3-TRADITIONAL-KNOWLEDGE",
+        "title": "परम्परागत ज्ञान, सिप र प्रविधि",
+        "nodeType": "CONTENT_SECTION",
+        "order": 3,
+        "parentCode": "SEC2082-G10-SOC-AREA-02",
+        "sourcePage": "30",
+        "pdfPage": 32,
+        "description": "Official Grade 10 content expansion 2.3.TRADITIONAL.KNOWLEDGE.",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-2-3-TRADITIONAL-KNOWLEDGE-TOPIC-01",
+        "title": "परिचय",
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-2-3-TRADITIONAL-KNOWLEDGE",
+        "sourcePage": "30",
+        "pdfPage": 32,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-2-3-TRADITIONAL-KNOWLEDGE-TOPIC-02",
+        "title": "महत्त्व",
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-2-3-TRADITIONAL-KNOWLEDGE",
+        "sourcePage": "30",
+        "pdfPage": 32,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-2-3-TRADITIONAL-KNOWLEDGE-TOPIC-03",
+        "title": "सिर्जनशील प्रयोग: ढिकी, जाँतो, पानीघट्ट, हलो, आरन, कोल र चर्खा",
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-2-3-TRADITIONAL-KNOWLEDGE",
+        "sourcePage": "30",
+        "pdfPage": 32,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-2-3-TRADITIONAL-KNOWLEDGE-ACT-01",
+        "title": "स्थानीय परम्परागत ज्ञान, सिप र प्रविधिका उदाहरण पहिचान",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 1,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-2-3-TRADITIONAL-KNOWLEDGE",
+        "description": "विद्यार्थीलाई आफ्नो स्थानीय तहमा विद्यमान परम्परागत ज्ञान, सिप र प्रविधिको प्रयोगसम्बन्धी उदाहरण बताउन लगाई ती उदाहरणबाट परिचय र महत्त्व स्पष्ट पार्ने।",
+        "method": "LOCAL_INQUIRY",
+        "sourcePage": "30",
+        "pdfPage": 32,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-2-3-TRADITIONAL-KNOWLEDGE-ACT-02",
+        "title": "परम्परागत ज्ञानका विज्ञसँग अन्तरक्रिया",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 2,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-2-3-TRADITIONAL-KNOWLEDGE",
+        "description": "परम्परागत ज्ञान, सिप र प्रविधिका विज्ञलाई स्रोतव्यक्तिका रूपमा कक्षामा आमन्त्रण गरी अन्तरक्रिया सञ्चालन गर्ने।",
+        "method": "EXPERT_INTERACTION",
+        "sourcePage": "30",
+        "pdfPage": 32,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-2-3-TRADITIONAL-KNOWLEDGE-ACT-03",
+        "title": "स्थानीय परम्परागत प्रविधिको दृश्य अभिलेख र प्रस्तुति",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 3,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-2-3-TRADITIONAL-KNOWLEDGE",
+        "description": "स्थानीय स्तरमा उपलब्ध परम्परागत ज्ञान, सिप र प्रविधिको फोटो तथा भिडियो सङ्कलन गरी प्रयोगका उदाहरण खोजेर प्रस्तुत गर्न लगाउने र सिर्जनशील प्रयोग गर्न अभिप्रेरित गर्ने।",
+        "method": "FIELD_DOCUMENTATION",
+        "sourcePage": "30",
+        "pdfPage": 32,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-2-3-TRADITIONAL-KNOWLEDGE-ASSESS-01",
+        "title": "परम्परागत ज्ञानसम्बन्धी नमुना प्रश्न",
+        "nodeType": "ASSESSMENT_METHOD",
+        "order": 1,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-2-3-TRADITIONAL-KNOWLEDGE",
+        "description": "परम्परागत ज्ञान, सिप र प्रविधिका चार उदाहरण दिनुहोस्; स्थानीय ज्ञान, सिप र प्रविधि अमूल्य निधि हुन् भन्ने भनाइ उदाहरणसहित स्पष्ट पार्नुहोस्; संरक्षणका उपायसहित स्थानीय सरकार प्रमुखलाई सुझाव दिनुहोस्।",
+        "method": "QUESTIONING",
+        "sourcePage": "30",
+        "pdfPage": 32,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-2-3-TRADITIONAL-KNOWLEDGE-ASSESS-02",
+        "title": "विज्ञ अन्तरक्रिया र स्थानीय अभिलेखको अवलोकन",
+        "nodeType": "ASSESSMENT_METHOD",
+        "order": 2,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-2-3-TRADITIONAL-KNOWLEDGE",
+        "description": "विज्ञसँगको अन्तरक्रियामा सहभागिता, सक्रियता र जिज्ञासा/प्रश्न तथा स्थानीय फोटो, भिडियो र उदाहरण सङ्कलन/खोजी र सिर्जनशील प्रयोगका आधारमा मूल्याङ्कन गर्ने।",
+        "method": "OBSERVATION",
+        "sourcePage": "30",
+        "pdfPage": 32,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-3-1-HERITAGE",
+        "title": "हाम्रा सम्पदा",
+        "nodeType": "CONTENT_SECTION",
+        "order": 1,
+        "parentCode": "SEC2082-G10-SOC-AREA-03",
+        "allocatedHours": 16,
+        "sourcePage": "31",
+        "pdfPage": 33,
+        "description": "Official Grade 10 content expansion 3.1.HERITAGE.",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-3-1-HERITAGE-TOPIC-01",
+        "title": "सम्पदाको परिचय",
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-3-1-HERITAGE",
+        "sourcePage": "31",
+        "pdfPage": 33,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-3-1-HERITAGE-TOPIC-02",
+        "title": "सम्पदाका प्रकार: मूर्त र अमूर्त",
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-3-1-HERITAGE",
+        "sourcePage": "31",
+        "pdfPage": 33,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-3-1-HERITAGE-TOPIC-03",
+        "title": "सम्पदाको संरक्षण र प्रवर्द्धन गर्ने उपाय",
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-3-1-HERITAGE",
+        "sourcePage": "31",
+        "pdfPage": 33,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-3-1-HERITAGE-ACT-01",
+        "title": "सम्पदा भ्रमण वा दृश्य सामग्रीबाट परिचय र प्रकार पहिचान",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 1,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-3-1-HERITAGE",
+        "description": "विद्यालय वरपरका धार्मिक, सांस्कृतिक तथा ऐतिहासिक सम्पदाको Heritage Walk गराउने वा भिडियो, स्लाइड, चित्र र फोटो प्रदर्शन गरी सम्पदाको परिचय र प्रकार छलफलद्वारा स्पष्ट पार्ने।",
+        "method": "HERITAGE_WALK",
+        "sourcePage": "31",
+        "pdfPage": 33,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-3-1-HERITAGE-ACT-02",
+        "title": "मूर्त र अमूर्त सम्पदामा विषयगत समूह छलफल",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 2,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-3-1-HERITAGE",
+        "description": "विद्यार्थीलाई मूर्त र अमूर्त सम्पदाका समूहमा विभाजन गरी आ-आफ्नो विषयमा छलफल र निष्कर्ष प्रस्तुति गराउने।",
+        "method": "GROUP_DISCUSSION",
+        "sourcePage": "31",
+        "pdfPage": 33,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-3-1-HERITAGE-ACT-03",
+        "title": "सम्पदा संरक्षण र प्रवर्द्धनका उपायमा समूह छलफल",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 3,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-3-1-HERITAGE",
+        "description": "सम्पदा संरक्षण र प्रवर्द्धनका उपाय सम्बन्धमा समूहगत छलफल गरी निष्कर्ष प्रस्तुत गर्न लगाउने।",
+        "method": "GROUP_DISCUSSION",
+        "sourcePage": "31",
+        "pdfPage": 33,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-3-1-HERITAGE-ACT-04",
+        "title": "सम्पदा संरक्षण प्रतिज्ञा पोस्टर",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 4,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-3-1-HERITAGE",
+        "description": "‘सम्पदाको संरक्षण गर्न म ... गर्छु’ भन्ने प्रतिज्ञा वाक्य लेखाई सबै प्रतिज्ञा एकीकृत गरी ठूलो पोस्टरमा टाँस्न लगाउने।",
+        "method": "POSTER_CREATION",
+        "sourcePage": "31",
+        "pdfPage": 33,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-3-1-HERITAGE-ASSESS-01",
+        "title": "सम्पदासम्बन्धी नमुना प्रश्न",
+        "nodeType": "ASSESSMENT_METHOD",
+        "order": 1,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-3-1-HERITAGE",
+        "description": "सम्पदाको परिचय र प्रकार उल्लेख गर्नुहोस्; सम्पदा संरक्षण किन आवश्यक छ र संरक्षणका चार उपाय लेख्नुहोस्।",
+        "method": "QUESTIONING",
+        "sourcePage": "31",
+        "pdfPage": 33,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-3-1-HERITAGE-ASSESS-02",
+        "title": "सम्पदा भ्रमण, छलफल र पोस्टरको मूल्याङ्कन",
+        "nodeType": "ASSESSMENT_METHOD",
+        "order": 2,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-3-1-HERITAGE",
+        "description": "सम्पदा भ्रमण, विषयगत तथा समूहगत छलफलमा सहभागिता, सक्रियता र प्रस्तुति तथा पोस्टरको स्पष्टता, सिर्जनात्मकता, सन्देश सम्प्रेषण र प्रतिज्ञा पालनाका आधारमा मूल्याङ्कन गर्ने।",
+        "method": "OBSERVATION",
+        "sourcePage": "31",
+        "pdfPage": 33,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-3-2-SELF-MANAGEMENT",
+        "title": "स्वव्यवस्थापन",
+        "nodeType": "CONTENT_SECTION",
+        "order": 2,
+        "parentCode": "SEC2082-G10-SOC-AREA-03",
+        "sourcePage": "32",
+        "pdfPage": 34,
+        "description": "Official Grade 10 content expansion 3.2.SELF.MANAGEMENT.",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-3-2-SELF-MANAGEMENT-TOPIC-01",
+        "title": "लक्ष्य निर्धारण",
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-3-2-SELF-MANAGEMENT",
+        "sourcePage": "32",
+        "pdfPage": 34,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-3-2-SELF-MANAGEMENT-TOPIC-02",
+        "title": "प्राथमिकता निर्धारण",
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-3-2-SELF-MANAGEMENT",
+        "sourcePage": "32",
+        "pdfPage": 34,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-3-2-SELF-MANAGEMENT-TOPIC-03",
+        "title": "समय व्यवस्थापन",
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-3-2-SELF-MANAGEMENT",
+        "sourcePage": "32",
+        "pdfPage": 34,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-3-2-SELF-MANAGEMENT-TOPIC-04",
+        "title": "स्वास्थ्य सचेतता",
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-3-2-SELF-MANAGEMENT",
+        "sourcePage": "32",
+        "pdfPage": 34,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-3-2-SELF-MANAGEMENT-TOPIC-05",
+        "title": "सकारात्मक सोच",
+        "nodeType": "TOPIC",
+        "order": 5,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-3-2-SELF-MANAGEMENT",
+        "sourcePage": "32",
+        "pdfPage": 34,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-3-2-SELF-MANAGEMENT-TOPIC-06",
+        "title": "लगनशीलता र काममा निरन्तरता",
+        "nodeType": "TOPIC",
+        "order": 6,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-3-2-SELF-MANAGEMENT",
+        "sourcePage": "32",
+        "pdfPage": 34,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-3-2-SELF-MANAGEMENT-TOPIC-07",
+        "title": "आहारविहार",
+        "nodeType": "TOPIC",
+        "order": 7,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-3-2-SELF-MANAGEMENT",
+        "sourcePage": "32",
+        "pdfPage": 34,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-3-2-SELF-MANAGEMENT-ACT-01",
+        "title": "व्यक्तिगत लक्ष्य र कार्ययोजना निर्माण",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 1,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-3-2-SELF-MANAGEMENT",
+        "description": "विद्यार्थीलाई भविष्यको लक्ष्यसहित व्यक्तिगत कार्ययोजना बनाउन लगाउने।",
+        "method": "PLANNING",
+        "sourcePage": "32",
+        "pdfPage": 34,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-3-2-SELF-MANAGEMENT-ACT-02",
+        "title": "कार्य प्राथमिकता निर्धारण खेल",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 2,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-3-2-SELF-MANAGEMENT",
+        "description": "गृहकार्य, सामाजिक सञ्जाल, साथीहरूसँग भेट र खाना पकाउनेजस्ता कार्यको सूचीबाट जरूरी र महत्त्वपूर्ण कार्य प्राथमिकता निर्धारण गराउने।",
+        "method": "PRIORITIZATION",
+        "sourcePage": "32",
+        "pdfPage": 34,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-3-2-SELF-MANAGEMENT-ACT-03",
+        "title": "एक हप्ताको दैनिक कार्यतालिका",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 3,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-3-2-SELF-MANAGEMENT",
+        "description": "अध्ययन, खेल, विश्राम र मोबाइल प्रयोग समेटेर एक हप्ताको दैनिक कार्यतालिका बनाउन लगाउने।",
+        "method": "TIME_PLANNING",
+        "sourcePage": "32",
+        "pdfPage": 34,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-3-2-SELF-MANAGEMENT-ACT-04",
+        "title": "आहारविहार र स्वास्थ्य व्यवहार अभिलेख",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 4,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-3-2-SELF-MANAGEMENT",
+        "description": "एक हप्ताको खाना, पानी, निद्रा र शारीरिक गतिविधि समेटेर आहारविहार, आराम र मनोरञ्जन मूल्याङ्कन तालिका बनाउन, समीक्षा गर्न र सुधार गर्न लगाउने।",
+        "method": "SELF_MONITORING",
+        "sourcePage": "32",
+        "pdfPage": 34,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-3-2-SELF-MANAGEMENT-ACT-05",
+        "title": "स्वमूल्याङ्कन र सुधार योजना",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 5,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-3-2-SELF-MANAGEMENT",
+        "description": "लक्ष्य, प्राथमिकता, समय व्यवस्थापन, स्वास्थ्य सचेतता, सकारात्मक सोच, लगनशीलता, निरन्तरता र आहारविहारको अभ्यासबारे स्वमूल्याङ्कन गरी सुधार योजना बनाउन लगाउने।",
+        "method": "SELF_ASSESSMENT",
+        "sourcePage": "32",
+        "pdfPage": 34,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-3-2-SELF-MANAGEMENT-ASSESS-01",
+        "title": "स्वव्यवस्थापनसम्बन्धी नमुना प्रश्न",
+        "nodeType": "ASSESSMENT_METHOD",
+        "order": 1,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-3-2-SELF-MANAGEMENT",
+        "description": "लक्ष्य निर्धारण किन आवश्यक छ; समय व्यवस्थापन कसरी गर्नुभएको छ; आहारविहारमा ध्यान दिनुपर्ने कुरा लेख्नुहोस्; आगामी छ महिनाका तीन लक्ष्य र कार्ययोजना बनाउनुहोस्; सकारात्मक सोचले जीवनमा ल्याएको परिवर्तनबारे अनुच्छेद लेख्नुहोस्।",
+        "method": "QUESTIONING",
+        "sourcePage": "32",
+        "pdfPage": 34,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-3-2-SELF-MANAGEMENT-ASSESS-02",
+        "title": "स्वमूल्याङ्कन र सुधार योजनाको मूल्याङ्कन",
+        "nodeType": "ASSESSMENT_METHOD",
+        "order": 2,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-3-2-SELF-MANAGEMENT",
+        "description": "विद्यार्थीको स्वमूल्याङ्कन फाराम, तयार पारेको सुधार योजना र अभिभावकबाट प्राप्त सकारात्मक व्यवहार मूल्याङ्कन फारामका आधारमा मूल्याङ्कन गर्ने।",
+        "method": "SELF_AND_PARENT_ASSESSMENT",
+        "sourcePage": "32",
+        "pdfPage": 34,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-3-3-FOLK-CLASSICAL-ARTS",
+        "title": "हाम्रो लोक तथा शास्त्रीय कला",
+        "nodeType": "CONTENT_SECTION",
+        "order": 3,
+        "parentCode": "SEC2082-G10-SOC-AREA-03",
+        "sourcePage": "33",
+        "pdfPage": 35,
+        "description": "Official Grade 10 content expansion 3.3.FOLK.CLASSICAL.ARTS.",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-3-3-FOLK-CLASSICAL-ARTS-TOPIC-01",
+        "title": "लोकगीत, लोकनृत्य र लोकबाजाको परिचय तथा महत्त्व",
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-3-3-FOLK-CLASSICAL-ARTS",
+        "sourcePage": "33",
+        "pdfPage": 35,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-3-3-FOLK-CLASSICAL-ARTS-TOPIC-02",
+        "title": "लोक तथा शास्त्रीय कलाको प्रवर्द्धनका उपाय",
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-3-3-FOLK-CLASSICAL-ARTS",
+        "sourcePage": "33",
+        "pdfPage": 35,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-3-3-FOLK-CLASSICAL-ARTS-ACT-01",
+        "title": "लोकगीत, लोकनृत्य र लोकबाजाको श्रव्यदृश्य परिचय",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 1,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-3-3-FOLK-CLASSICAL-ARTS",
+        "description": "नेपालका मुख्य लोकगीत, लोकनृत्य र लोकबाजाको भिडियो वा अडियो/फोटो प्रदर्शन गर्दै समूह अभ्यासबाट परिचय स्पष्ट पार्ने।",
+        "method": "AUDIO_VISUAL",
+        "sourcePage": "33",
+        "pdfPage": 35,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-3-3-FOLK-CLASSICAL-ARTS-ACT-02",
+        "title": "स्थानीय लोककला प्रदर्शन",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 2,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-3-3-FOLK-CLASSICAL-ARTS",
+        "description": "विद्यार्थीलाई आफ्ना समुदायका लोकगीत गाउन, लोकनृत्य प्रदर्शन गर्न र लोकबाजाको धुन अनुकरण गर्न लगाउने।",
+        "method": "PERFORMANCE",
+        "sourcePage": "33",
+        "pdfPage": 35,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-3-3-FOLK-CLASSICAL-ARTS-ACT-03",
+        "title": "लोक र अन्य कला प्रकारबीच तुलना",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 3,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-3-3-FOLK-CLASSICAL-ARTS",
+        "description": "लोकगीत, नृत्य र बाजा अन्य गीत, नृत्य र बाजाभन्दा कसरी भिन्न छन् भन्ने प्रश्नोत्तर र छलफल गर्ने।",
+        "method": "COMPARATIVE_DISCUSSION",
+        "sourcePage": "33",
+        "pdfPage": 35,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-3-3-FOLK-CLASSICAL-ARTS-ACT-04",
+        "title": "लोक तथा शास्त्रीय कलाको प्रवर्द्धनमा समूह प्रस्तुति",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 4,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-3-3-FOLK-CLASSICAL-ARTS",
+        "description": "सन्दर्भ सामग्री अध्ययन गरी नेपालको लोक तथा शास्त्रीय कलाको महत्त्व र प्रवर्द्धनका उपायमा समूह छलफल र प्रस्तुति गराउने।",
+        "method": "GROUP_PRESENTATION",
+        "sourcePage": "33",
+        "pdfPage": 35,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-3-3-FOLK-CLASSICAL-ARTS-ACT-05",
+        "title": "लोकबाजाको नाम, चित्र र प्रयोग मिलाउने खेल",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 5,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-3-3-FOLK-CLASSICAL-ARTS",
+        "description": "मादल, ढोल, सारङ्गी, सहनाई र अन्य लोकबाजाका नाम, चित्र, प्रयोग हुने प्रसङ्ग वा क्षेत्रसँग सम्बन्धित कार्ड बनाएर जोडी मिलाउने खेल खेलाउने।",
+        "method": "MATCHING_GAME",
+        "sourcePage": "33",
+        "pdfPage": 35,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-3-3-FOLK-CLASSICAL-ARTS-ASSESS-01",
+        "title": "लोक तथा शास्त्रीय कलासम्बन्धी नमुना प्रश्न",
+        "nodeType": "ASSESSMENT_METHOD",
+        "order": 1,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-3-3-FOLK-CLASSICAL-ARTS",
+        "description": "लोकगीत के हो; लोकनृत्यका विशेषता उल्लेख गर्नुहोस्; चार लोकबाजाको परिचय दिनुहोस्; लोक तथा शास्त्रीय कलाको महत्त्व र संरक्षणका उपाय लेख्नुहोस्।",
+        "method": "QUESTIONING",
+        "sourcePage": "33",
+        "pdfPage": 35,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-3-3-FOLK-CLASSICAL-ARTS-ASSESS-02",
+        "title": "समूह छलफल र खेलमा सहभागिताको अवलोकन",
+        "nodeType": "ASSESSMENT_METHOD",
+        "order": 2,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-3-3-FOLK-CLASSICAL-ARTS",
+        "description": "समूह छलफल र खेलमा विद्यार्थीको सहभागिता, सक्रियता र प्रस्तुतिका आधारमा मूल्याङ्कन गर्ने।",
+        "method": "OBSERVATION",
+        "sourcePage": "33",
+        "pdfPage": 35,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-3-4-UNDERPRIVILEGED-DISABILITY",
+        "title": "असहाय र अपाङ्गता भएका व्यक्ति",
+        "nodeType": "CONTENT_SECTION",
+        "order": 4,
+        "parentCode": "SEC2082-G10-SOC-AREA-03",
+        "sourcePage": "34",
+        "pdfPage": 36,
+        "description": "Official Grade 10 content expansion 3.4.UNDERPRIVILEGED.DISABILITY.",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-3-4-UNDERPRIVILEGED-DISABILITY-TOPIC-01",
+        "title": "सहभागिता र सम्मान",
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-3-4-UNDERPRIVILEGED-DISABILITY",
+        "sourcePage": "34",
+        "pdfPage": 36,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-3-4-UNDERPRIVILEGED-DISABILITY-TOPIC-02",
+        "title": "सामाजिक सुरक्षाको व्यवस्था",
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-3-4-UNDERPRIVILEGED-DISABILITY",
+        "sourcePage": "34",
+        "pdfPage": 36,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-3-4-UNDERPRIVILEGED-DISABILITY-TOPIC-03",
+        "title": "व्यक्तिगत तथा सामुदायिक दायित्व",
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-3-4-UNDERPRIVILEGED-DISABILITY",
+        "sourcePage": "34",
+        "pdfPage": 36,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-3-4-UNDERPRIVILEGED-DISABILITY-ACT-01",
+        "title": "योगदान र सम्मानबारे दृश्य सामग्री तथा छलफल",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 1,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-3-4-UNDERPRIVILEGED-DISABILITY",
+        "description": "भिडियो, स्लाइड, चित्र वा फोटो प्रदर्शन गर्दै असहाय र अपाङ्गता भएका व्यक्तिको परिचय र योगदानबारे प्रश्नोत्तर र छलफल गर्ने।",
+        "method": "DISCUSSION",
+        "sourcePage": "34",
+        "pdfPage": 36,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-3-4-UNDERPRIVILEGED-DISABILITY-ACT-02",
+        "title": "सम्मान र सामाजिक दायित्वमा समूह छलफल",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 2,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-3-4-UNDERPRIVILEGED-DISABILITY",
+        "description": "नेपालमा असहाय एवम् अपाङ्गता भएका व्यक्तिको सम्मान र उनीहरूप्रतिको सामाजिक दायित्वबारे समूहगत छलफल गरी बुँदा टिपोट र प्रस्तुति गराउने।",
+        "method": "GROUP_DISCUSSION",
+        "sourcePage": "34",
+        "pdfPage": 36,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-3-4-UNDERPRIVILEGED-DISABILITY-ACT-03",
+        "title": "व्यक्ति र समुदायको भूमिकासम्बन्धी अभिनय",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 3,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-3-4-UNDERPRIVILEGED-DISABILITY",
+        "description": "असहाय एवम् अपाङ्गता भएका व्यक्तिप्रति व्यक्ति र समुदायको भूमिकासम्बन्धी अभिनय गराउने।",
+        "method": "ROLE_PLAY",
+        "sourcePage": "34",
+        "pdfPage": 36,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-3-4-UNDERPRIVILEGED-DISABILITY-ACT-04",
+        "title": "एक दिनको सामाजिक अभियान योजना",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 4,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-3-4-UNDERPRIVILEGED-DISABILITY",
+        "description": "विद्यार्थीको नेतृत्वमा ‘एक दिन असहाय एवम् अपाङ्गता भएका व्यक्तिसँग’ सामाजिक अभियान योजना बनाई सहभागी हुन लगाउने।",
+        "method": "COMMUNITY_CAMPAIGN",
+        "sourcePage": "34",
+        "pdfPage": 36,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-3-4-UNDERPRIVILEGED-DISABILITY-ACT-05",
+        "title": "सामाजिक सुरक्षासम्बन्धी कानुनी व्यवस्था खोजी",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 5,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-3-4-UNDERPRIVILEGED-DISABILITY",
+        "description": "असहाय एवम् अपाङ्गता भएका व्यक्तिका लागि विद्यमान सामाजिक सुरक्षासम्बन्धी कानुनी व्यवस्था खोजी गरी चार्ट वा स्लाइडमा प्रस्तुत गराउने।",
+        "method": "LEGAL_RESEARCH",
+        "sourcePage": "34",
+        "pdfPage": 36,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-3-4-UNDERPRIVILEGED-DISABILITY-ASSESS-01",
+        "title": "सम्मान र सामाजिक दायित्वसम्बन्धी नमुना प्रश्न",
+        "nodeType": "ASSESSMENT_METHOD",
+        "order": 1,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-3-4-UNDERPRIVILEGED-DISABILITY",
+        "description": "असहाय र अपाङ्गता भएका व्यक्ति कसलाई भनिन्छ; उनीहरूको योगदानबाट के प्रेरणा पाउनुभयो; सम्मान किन आवश्यक छ; आफ्नो दायित्व कसरी निर्वाह गर्नुभएको छ; प्राप्त सुविधाको सूची बनाउनुहोस्।",
+        "method": "QUESTIONING",
+        "sourcePage": "34",
+        "pdfPage": 36,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-3-4-UNDERPRIVILEGED-DISABILITY-ASSESS-02",
+        "title": "अन्तरक्रिया, अभिनय र अभियान योजनाको अवलोकन",
+        "nodeType": "ASSESSMENT_METHOD",
+        "order": 2,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-3-4-UNDERPRIVILEGED-DISABILITY",
+        "description": "प्रश्नोत्तर, छलफल, बुँदा टिपोट, भूमिका अभिनय र योजना निर्माणमा सहभागिता, सक्रियता, प्रस्तुति तथा उपयुक्तताका आधारमा मूल्याङ्कन गर्ने।",
+        "method": "OBSERVATION",
+        "sourcePage": "34",
+        "pdfPage": 36,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-4-1-BARRIERS-TO-SOCIAL-REFORM",
+        "title": "सामाजिक सुधारका बाधकत्व",
+        "nodeType": "CONTENT_SECTION",
+        "order": 1,
+        "parentCode": "SEC2082-G10-SOC-AREA-04",
+        "allocatedHours": 10,
+        "sourcePage": "35",
+        "pdfPage": 37,
+        "description": "Official Grade 10 content expansion 4.1.BARRIERS.TO.SOCIAL.REFORM.",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-4-1-BARRIERS-TO-SOCIAL-REFORM-TOPIC-01",
+        "title": "मानव बेचबिखन: स्वरूप, असर र रोकथामका उपाय",
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-4-1-BARRIERS-TO-SOCIAL-REFORM",
+        "sourcePage": "35",
+        "pdfPage": 37,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-4-1-BARRIERS-TO-SOCIAL-REFORM-TOPIC-02",
+        "title": "सामाजिक विभेद र असमानता: असर र रोकथामका उपाय",
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-4-1-BARRIERS-TO-SOCIAL-REFORM",
+        "sourcePage": "35",
+        "pdfPage": 37,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-4-1-BARRIERS-TO-SOCIAL-REFORM-TOPIC-03",
+        "title": "घरेलु हिंसा: असर र रोकथामका उपाय",
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-4-1-BARRIERS-TO-SOCIAL-REFORM",
+        "sourcePage": "35",
+        "pdfPage": 37,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-4-1-BARRIERS-TO-SOCIAL-REFORM-ACT-01",
+        "title": "मानव तथा मानव अङ्ग बेचबिखनसम्बन्धी समाचार छलफल",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 1,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-4-1-BARRIERS-TO-SOCIAL-REFORM",
+        "description": "मानव तथा मानव अङ्ग बेचबिखनसँग सम्बन्धित समाचार प्रस्तुत गर्दै छलफल गर्ने।",
+        "method": "NEWS_ANALYSIS",
+        "sourcePage": "35",
+        "pdfPage": 37,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-4-1-BARRIERS-TO-SOCIAL-REFORM-ACT-02",
+        "title": "मानव बेचबिखनका स्वरूप, असर र रोकथाम अध्ययन",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 2,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-4-1-BARRIERS-TO-SOCIAL-REFORM",
+        "description": "चेलीबेटी बेचबिखन, मानव ओसारपसार र बालबालिकाको बेचबिखनसम्बन्धी चित्र, घटना वा डकुमेन्ट्री प्रदर्शन गरी असर र रोकथामका उपायमा छलफल र प्रस्तुति गराउने।",
+        "method": "CASE_DISCUSSION",
+        "sourcePage": "35",
+        "pdfPage": 37,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-4-1-BARRIERS-TO-SOCIAL-REFORM-ACT-03",
+        "title": "सामाजिक विभेद र असमानतामा Think-Write-Share",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 3,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-4-1-BARRIERS-TO-SOCIAL-REFORM",
+        "description": "समाजमा हुने विभेद र असमानताका घटना प्रस्तुत गरी असर र रोकथामका उपायबारे सोच-लेख-जोडीमा आदानप्रदान विधिबाट छलफल गराउने।",
+        "method": "THINK_WRITE_SHARE",
+        "sourcePage": "35",
+        "pdfPage": 37,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-4-1-BARRIERS-TO-SOCIAL-REFORM-ACT-04",
+        "title": "घरेलु हिंसाको असर र समाधानमा भूमिका अभिनय",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 4,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-4-1-BARRIERS-TO-SOCIAL-REFORM",
+        "description": "घरेलु हिंसाका असर र समाधानका उपाय झल्कने भूमिका अभिनय गराउने।",
+        "method": "ROLE_PLAY",
+        "sourcePage": "35",
+        "pdfPage": 37,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-4-1-BARRIERS-TO-SOCIAL-REFORM-ACT-05",
+        "title": "सामाजिक सुधारका बाधकत्वविरुद्ध जनचेतना कार्यक्रम",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 5,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-4-1-BARRIERS-TO-SOCIAL-REFORM",
+        "description": "मानव बेचबिखन, सामाजिक विभेद, असमानता र घरेलु हिंसाविरुद्ध नारा तथा प्लेकार्ड तयार गरी र्‍याली वा स्क्रिप्ट लेखेर सडक नाटक आयोजना गर्ने।",
+        "method": "AWARENESS_CAMPAIGN",
+        "sourcePage": "35",
+        "pdfPage": 37,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-4-1-BARRIERS-TO-SOCIAL-REFORM-ASSESS-01",
+        "title": "सामाजिक सुधारसम्बन्धी नमुना प्रश्न",
+        "nodeType": "ASSESSMENT_METHOD",
+        "order": 1,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-4-1-BARRIERS-TO-SOCIAL-REFORM",
+        "description": "चेलीबेटी बेचबिखन रोक्न के गर्नुपर्छ; सामाजिक विभेदले समाजमा पार्ने असर के हो; घरेलु हिंसा रोकथामका उपाय लेख्नुहोस्।",
+        "method": "QUESTIONING",
+        "sourcePage": "35",
+        "pdfPage": 37,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-4-1-BARRIERS-TO-SOCIAL-REFORM-ASSESS-02",
+        "title": "छलफल, अभिनय र जनचेतना कार्यक्रमको मूल्याङ्कन",
+        "nodeType": "ASSESSMENT_METHOD",
+        "order": 2,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-4-1-BARRIERS-TO-SOCIAL-REFORM",
+        "description": "छलफल, सोच-लेख-जोडीमा आदानप्रदान र भूमिका अभिनयमा सहभागिता, सक्रियता, विषयगत गहनता र प्रस्तुति; नारा, प्लेकार्ड वा स्क्रिप्टको सिर्जनशीलता र र्‍याली/सडक नाटकमा सहभागिताका आधारमा मूल्याङ्कन गर्ने।",
+        "method": "OBSERVATION",
+        "sourcePage": "35",
+        "pdfPage": 37,
         "curriculumVersionCode": "SEC-2082-G9-10",
         "gradeCode": "G10",
         "subjectCode": "SOC",
