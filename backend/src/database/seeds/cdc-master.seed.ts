@@ -92,7 +92,7 @@ function parseArgs() {
   const datasetPath = datasetIndex >= 0 ? args[datasetIndex + 1] : undefined;
   if (!mode || (datasetIndex >= 0 && (!datasetPath || datasetPath.startsWith('--')))) {
     throw new Error(
-      'Usage: npm run seed:cdc:master -- --dry-run [--dataset <json-path>] | --apply [--dataset <json-path>]',
+      'Usage: npm run seed:cdc:master -- --dry-run [--strict] [--dataset <json-path>] | --apply [--dataset <json-path>]',
     );
   }
   return { mode, strict: args.includes('--strict'), datasetPath: resolve(datasetPath ?? 'src/database/seeds/data/cdc/master.dataset.json') };
