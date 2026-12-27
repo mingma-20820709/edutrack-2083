@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
-import { FilterQuery, Model } from 'mongoose';
+import { Model } from 'mongoose';
 import { AssessmentRubric, AssessmentScheme, CurriculumSource, LearningActivity } from './schemas/learning-activity.schema.js';
 
 @Injectable()
@@ -17,7 +17,13 @@ export class LearningActivitiesService {
   }
 
   listActivities(filters: { grade?: number; subjectCode?: string; activityType?: string; sourceCode?: string }) {
-    const query: FilterQuery<LearningActivity> = { isActive: true };
+    const query: {
+      isActive: boolean;
+      grades?: number;
+      subjectCode?: string;
+      activityType?: string;
+      sourceCode?: string;
+    } = { isActive: true };
     if (filters.grade) query.grades = filters.grade;
     if (filters.subjectCode) query.subjectCode = filters.subjectCode;
     if (filters.activityType) query.activityType = filters.activityType;
@@ -26,14 +32,14 @@ export class LearningActivitiesService {
   }
 
   listAssessmentSchemes(grade?: number, subjectCode?: string) {
-    const query: FilterQuery<AssessmentScheme> = { isActive: true };
+    const query: { isActive: boolean; grades?: number; subjectCode?: string } = { isActive: true };
     if (grade) query.grades = grade;
     if (subjectCode) query.subjectCode = subjectCode;
     return this.schemes.find(query).sort({ schemeCode: 1 }).lean().exec();
   }
 
   listRubrics(grade?: number, activityType?: string) {
-    const query: FilterQuery<AssessmentRubric> = { isActive: true };
+    const query: { isActive: boolean; grades?: number; activityType?: string } = { isActive: true };
     if (grade) query.grades = grade;
     if (activityType) query.activityType = activityType;
     return this.rubrics.find(query).sort({ rubricCode: 1 }).lean().exec();
