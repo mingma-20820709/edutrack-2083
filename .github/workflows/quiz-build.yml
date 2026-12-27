@@ -67,6 +67,7 @@ jobs:
             src/database/seeds/data/cdc/grade10-social-studies-curriculum-2082.dataset.json; do
             npm run seed:cdc:master -- --apply --dataset "$dataset"
           done
+          npm run seed:cdc:master -- --apply --dataset src/database/seeds/data/cdc/grade10-social-studies-curriculum-2082.dataset.json
           node --input-type=module -e '
             import mongoose from "mongoose";
             await mongoose.connect(process.env.MONGODB_URI);
