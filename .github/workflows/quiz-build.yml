@@ -67,14 +67,18 @@ jobs:
             src/database/seeds/data/cdc/grade10-social-studies-curriculum-2082.dataset.json; do
             npm run seed:cdc:master -- --apply --dataset "$dataset"
           done
-          mongosh "$MONGODB_URI" --quiet --eval '
-            const records = db.cdc_catalogue_records.countDocuments({});
+          node --input-type=module -e '
+            import mongoose from "mongoose";
+            await mongoose.connect(process.env.MONGODB_URI);
+            const db = mongoose.connection.db;
+            const records = await db.collection("cdc_catalogue_records").countDocuments({});
             if (records !== 11) throw new Error("Expected 11 normalized catalogue records, got " + records);
-            const grade10 = db.cdc_catalogue_records.findOne({ identityKey: "cdc_grades:G10" });
+            const grade10 = await db.collection("cdc_catalogue_records").findOne({ identityKey: "cdc_grades:G10" });
             if (!grade10 || grade10.sourceDatasets.length !== 4) throw new Error("Grade 10 provenance should include four source datasets");
-            const framework = db.cdc_catalogue_records.findOne({ identityKey: "cdc_curriculum_frameworks:NCF-2076" });
+            const framework = await db.collection("cdc_catalogue_records").findOne({ identityKey: "cdc_curriculum_frameworks:NCF-2076" });
             if (!framework || framework.sourceDatasets.length !== 4) throw new Error("Framework provenance should include four distinct dataset versions");
-            print("Normalized CDC catalogue import and provenance checks passed.");
+            console.log("Normalized CDC catalogue import and provenance checks passed.");
+            await mongoose.disconnect();
           '
       - run: npm test
       - run: npm run test:e2e
