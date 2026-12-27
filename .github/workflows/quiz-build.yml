@@ -48,7 +48,34 @@ jobs:
           cache-dependency-path: backend/package-lock.json
       - run: npm install --package-lock=true --legacy-peer-deps --no-audit --no-fund
       - run: npm run build
-      - run: touch .env && npm run seed:cdc:master -- --dry-run --strict --dataset src/database/seeds/data/cdc/grade9-english-2078.dataset.json && npm run seed:cdc:master -- --dry-run --strict --dataset src/database/seeds/data/cdc/grade10-english-2078.dataset.json && npm run seed:cdc:master -- --dry-run --strict --dataset src/database/seeds/data/cdc/grade10-science-technology-textbook-2080.dataset.json && npm run seed:cdc:master -- --dry-run --strict --dataset src/database/seeds/data/cdc/grade10-mathematics-textbook-2080.dataset.json && npm run seed:cdc:master -- --dry-run --strict --dataset src/database/seeds/data/cdc/grade10-social-studies-curriculum-2082.dataset.json
+      - name: Validate CDC datasets and exercise isolated MongoDB import
+        run: |
+          touch .env
+          for dataset in \
+            src/database/seeds/data/cdc/grade9-english-2078.dataset.json \
+            src/database/seeds/data/cdc/grade10-english-2078.dataset.json \
+            src/database/seeds/data/cdc/grade10-science-technology-textbook-2080.dataset.json \
+            src/database/seeds/data/cdc/grade10-mathematics-textbook-2080.dataset.json \
+            src/database/seeds/data/cdc/grade10-social-studies-curriculum-2082.dataset.json; do
+            npm run seed:cdc:master -- --dry-run --strict --dataset "$dataset"
+          done
+          for dataset in \
+            src/database/seeds/data/cdc/grade9-english-2078.dataset.json \
+            src/database/seeds/data/cdc/grade10-english-2078.dataset.json \
+            src/database/seeds/data/cdc/grade10-science-technology-textbook-2080.dataset.json \
+            src/database/seeds/data/cdc/grade10-mathematics-textbook-2080.dataset.json \
+            src/database/seeds/data/cdc/grade10-social-studies-curriculum-2082.dataset.json; do
+            npm run seed:cdc:master -- --apply --dataset "$dataset"
+          done
+          mongosh "$MONGODB_URI" --quiet --eval '
+            const records = db.cdc_catalogue_records.countDocuments({});
+            if (records !== 11) throw new Error("Expected 11 normalized catalogue records, got " + records);
+            const grade10 = db.cdc_catalogue_records.findOne({ identityKey: "cdc_grades:G10" });
+            if (!grade10 || grade10.sourceDatasets.length !== 4) throw new Error("Grade 10 provenance should include four source datasets");
+            const framework = db.cdc_catalogue_records.findOne({ identityKey: "cdc_curriculum_frameworks:NCF-2076" });
+            if (!framework || framework.sourceDatasets.length !== 5) throw new Error("Framework provenance should include five source datasets");
+            print("Normalized CDC catalogue import and provenance checks passed.");
+          '
       - run: npm test
       - run: npm run test:e2e
 
