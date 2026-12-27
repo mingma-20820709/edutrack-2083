@@ -334,6 +334,23 @@
       "verificationStatus": "verified",
       "sourcePages": "Title/workload: PDF page 1 (4 credit hours, 128 annual working hours); Grade 10 detailed content examples: PDF pages 5, 10-12 and 14.",
       "notes": "Official CDC curriculum PDF identifies Grades 9-10, Grade 10 subject code 3041, 4 credit hours and 128 annual working hours. The curriculum has nine subject areas and theory/practical hour allocations. Import full Grade 10 learning outcomes, detailed content, activities, assessment guidance and practical/project tasks only after extracting all relevant pages and auditing the grade-specific columns."
+    },
+    {
+      "code": "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10",
+      "title": "Computer Science Curriculum, Grades 9–10",
+      "publisher": "Government of Nepal, Ministry of Education, Science and Technology; Curriculum Development Centre",
+      "url": "https://moecdc.gov.np/storage/gallery/1726386456.pdf",
+      "sourceType": "official_curriculum_pdf",
+      "coverage": [
+        "Grades 9–10",
+        "Optional Computer Science",
+        "Grade 10 learning outcomes",
+        "Grade 10 content scope and sequence",
+        "Teaching-learning activities",
+        "Assessment framework"
+      ],
+      "verificationStatus": "verified",
+      "notes": "Imported as a Grade 10-only curriculum slice from the official Grades 9–10 curriculum PDF. Grade 9-specific outcomes and content are excluded. Do not confuse this curriculum with the separate Grade 10 Computer Science textbook, First Edition 2082 (CDC E-Library resource 11301). Grade 10 workload is 4 credit hours and 128 annual working hours."
     }
   ]
 }
