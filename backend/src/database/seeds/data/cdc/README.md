@@ -71,7 +71,7 @@ The CDC catalogue separates curriculum by grade bands and programme groups, incl
 
 The source register is not itself a verified curriculum-content import. It is a discovery and provenance aid. Before importing content, inspect the exact linked document and record its edition, effective date, grade, subject, language and page references. Keep the content records in `needs_review` until the extraction is checked against the source.
 
-## First verified content slice
+## First verified content slices
 
 `grade10-english-2078.dataset.json` is the first versioned curriculum-content slice. It covers only the Grade 10 English subject in the 2078 secondary curriculum edition: the prescribed 5 credit hours / 160 annual working hours all 18 official themes, their language functions, grammar headings, per-theme hour allocations, and 38 learning outcomes across listening, speaking, reading and writing. It contains 100 records across the master collections and is explicitly marked as partial subject coverage, not as the complete Grade 10 or national curriculum.
 
