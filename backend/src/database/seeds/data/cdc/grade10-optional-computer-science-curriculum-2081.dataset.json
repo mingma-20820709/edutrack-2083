@@ -1798,7 +1798,7 @@
       },
       {
         "code": "SEC2081-G10-OCS-LO-26",
-        "title": "Describe the concept of AI and machine learning.",
+        "title": "Describe the concept of AI and its application.",
         "skillArea": "OPTIONAL_COMPUTER_SCIENCE",
         "order": 26,
         "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
@@ -1814,7 +1814,7 @@
       },
       {
         "code": "SEC2081-G10-OCS-LO-27",
-        "title": "Explain supervised and unsupervised machine-learning techniques.",
+        "title": "Demonstrate generative AI tools and AI-integrated tools.",
         "skillArea": "OPTIONAL_COMPUTER_SCIENCE",
         "order": 27,
         "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
@@ -1830,7 +1830,7 @@
       },
       {
         "code": "SEC2081-G10-OCS-LO-28",
-        "title": "Describe AI in robotics and simulate simple robotic tasks.",
+        "title": "Define IoT and its application area.",
         "skillArea": "OPTIONAL_COMPUTER_SCIENCE",
         "order": 28,
         "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
@@ -1846,7 +1846,7 @@
       },
       {
         "code": "SEC2081-G10-OCS-LO-29",
-        "title": "Define generative AI.",
+        "title": "Define XR.",
         "skillArea": "OPTIONAL_COMPUTER_SCIENCE",
         "order": 29,
         "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
@@ -1862,7 +1862,7 @@
       },
       {
         "code": "SEC2081-G10-OCS-LO-30",
-        "title": "Apply AI-integrated tools such as office and email tools.",
+        "title": "Describe cloud computing and its applications.",
         "skillArea": "OPTIONAL_COMPUTER_SCIENCE",
         "order": 30,
         "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
@@ -1878,73 +1878,9 @@
       },
       {
         "code": "SEC2081-G10-OCS-LO-31",
-        "title": "Explain ethics in AI: bias, privacy and security.",
+        "title": "Explain e-commerce, e-government and e-education.",
         "skillArea": "OPTIONAL_COMPUTER_SCIENCE",
         "order": 31,
-        "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
-        "gradeCode": "G10",
-        "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
-        "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
-        "verificationStatus": "verified",
-        "sourceCodes": [
-          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
-        ],
-        "areaTitle": "AI and Contemporary Technologies",
-        "sourcePage": "6-7"
-      },
-      {
-        "code": "SEC2081-G10-OCS-LO-32",
-        "title": "Describe IoT and its applications.",
-        "skillArea": "OPTIONAL_COMPUTER_SCIENCE",
-        "order": 32,
-        "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
-        "gradeCode": "G10",
-        "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
-        "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
-        "verificationStatus": "verified",
-        "sourceCodes": [
-          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
-        ],
-        "areaTitle": "AI and Contemporary Technologies",
-        "sourcePage": "6-7"
-      },
-      {
-        "code": "SEC2081-G10-OCS-LO-33",
-        "title": "Explain virtual and extended reality (XR).",
-        "skillArea": "OPTIONAL_COMPUTER_SCIENCE",
-        "order": 33,
-        "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
-        "gradeCode": "G10",
-        "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
-        "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
-        "verificationStatus": "verified",
-        "sourceCodes": [
-          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
-        ],
-        "areaTitle": "AI and Contemporary Technologies",
-        "sourcePage": "6-7"
-      },
-      {
-        "code": "SEC2081-G10-OCS-LO-34",
-        "title": "Describe cloud computing and its applications.",
-        "skillArea": "OPTIONAL_COMPUTER_SCIENCE",
-        "order": 34,
-        "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
-        "gradeCode": "G10",
-        "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
-        "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
-        "verificationStatus": "verified",
-        "sourceCodes": [
-          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
-        ],
-        "areaTitle": "AI and Contemporary Technologies",
-        "sourcePage": "6-7"
-      },
-      {
-        "code": "SEC2081-G10-OCS-LO-35",
-        "title": "Explain e-commerce, e-governance and e-education.",
-        "skillArea": "OPTIONAL_COMPUTER_SCIENCE",
-        "order": 35,
         "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
         "gradeCode": "G10",
         "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
