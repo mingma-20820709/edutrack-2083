@@ -59,6 +59,25 @@ export class CdcCurriculumService {
     return { items, count: items.length, total, page, limit, pages: Math.ceil(total / limit) };
   }
 
+  async catalogue(query: RecordQuery & { entityType?: string }) {
+    const filter: Record<string, unknown> = {};
+    if (query.entityType?.trim()) filter.entityType = query.entityType.trim();
+    if (query.search?.trim()) {
+      const term = new RegExp(escapeRegex(query.search.trim()), 'i');
+      filter.$or = [{ title: term }, { titleNe: term }, { code: term }];
+    }
+    const page = positiveInt(query.page, 1, 1000000);
+    const limit = positiveInt(query.limit, 200, 500);
+    const db = this.getDb();
+    const [records, total] = await Promise.all([
+      db.collection('cdc_catalogue_records').find(filter)
+        .sort({ entityType: 1, title: 1, code: 1 })
+        .skip((page - 1) * limit).limit(limit).toArray(),
+      db.collection('cdc_catalogue_records').countDocuments(filter),
+    ]);
+    return { records, count: records.length, total, page, limit, pages: Math.ceil(total / limit) };
+  }
+
   async contentTree(query: RecordQuery) {
     const filter: Record<string, unknown> = {};
     for (const key of ['datasetCode', 'datasetVersion', 'gradeCode', 'subjectCode', 'textbookCode', 'parentCode', 'nodeType', 'verificationStatus'] as const) {
