@@ -9,8 +9,8 @@
     "grade": "10",
     "subject": "Social Studies",
     "curriculumEdition": "2082 BS",
-    "completeness": "verified-grade-specific-curriculum-with-first-detailed-content-row-and-project-work",
-    "notes": "Grade 10-specific social studies curriculum slice from the CDC 2082 Grades 9–10 curriculum. Includes the official 10 subject areas, all 32 Grade 10 learning outcomes from the grade-wise outcomes table, and prescribed 4 credit hours / 128 annual working hours. Detailed learning-content tables, activities and assessment criteria are not yet fully extracted. Detailed table extraction has begun: Grade 10 content expansion 1.1 (Socialisation), four topic items, three suggested learning activities, two assessment methods, and the official 8-hour allocation are included. Remaining detailed rows still require extraction. The official Grade 10 suggested project/practical-work table has also been extracted for all 10 subject areas: 28 project/practical tasks across printed pages 53–54. Project tasks are stored as PROJECT_WORK nodes, separate from learning outcomes and detailed content."
+    "completeness": "verified-grade-specific-curriculum-with-detailed-content-expansion-in-progress-and-project-work",
+    "notes": "Grade 10-specific social studies curriculum slice from the CDC 2082 Grades 9–10 curriculum. Includes all 10 official subject areas, all 32 Grade 10 learning outcomes, prescribed 4 credit hours / 128 annual working hours, detailed content expansion 1.1 (Socialisation), 1.2 (Our Social Diversity), 2.1 (Sustainable Development) and 2.2 (Development Infrastructure: Energy), with official topics, suggested learning activities and assessment methods where extracted, plus 28 official project/practical tasks and common project assessment guidance. Remaining detailed content rows still require extraction. Hour allocations are recorded only where explicitly printed for the individual row."
   },
   "sources": [
     {
@@ -1014,6 +1014,539 @@
         "curriculumSubjectCode": "SEC2082-G10-SOC",
         "sourcePage": "53-54",
         "pdfPage": "55-56",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-1-2-SOCIAL-DIVERSITY",
+        "title": "हाम्रो सामाजिक विविधता",
+        "nodeType": "CONTENT_SECTION",
+        "order": 2,
+        "parentCode": "SEC2082-G10-SOC-AREA-01",
+        "sourcePage": "28",
+        "pdfPage": 30,
+        "description": "Official Grade 10 content expansion 1.2; the curriculum table does not state a separate hour allocation for this row.",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-1-2-SOCIAL-DIVERSITY-TOPIC-01",
+        "title": "जातीय, भाषिक, धार्मिक, लैङ्गिक तथा सांस्कृतिक विविधताविच सामाजिक सद्भाव",
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-1-2-SOCIAL-DIVERSITY",
+        "sourcePage": "28",
+        "pdfPage": 30,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-1-2-SOCIAL-DIVERSITY-ACT-01",
+        "title": "दृश्य सामग्री र छलफलबाट सामाजिक विविधताको अवधारणा स्पष्ट पार्ने",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 1,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-1-2-SOCIAL-DIVERSITY",
+        "description": "भिडियो, स्लाइड, चित्र र फोटो प्रदर्शन गरी छलफलमार्फत सामाजिक विविधताको अवधारणा स्पष्ट पार्ने।",
+        "method": "DISCUSSION",
+        "sourcePage": "28",
+        "pdfPage": 30,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-1-2-SOCIAL-DIVERSITY-ACT-02",
+        "title": "आफ्नो परम्परा, पोशाक, लोककला, भाषा वा परिकारबारे प्रस्तुति",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 2,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-1-2-SOCIAL-DIVERSITY",
+        "description": "विद्यार्थीलाई पालैपालो आफ्नो जातीय वा धार्मिक परम्परा, पोशाक, लोककला, भाषा वा परिकारबारे छोटो प्रस्तुति दिन लगाई सामाजिक विविधता स्पष्ट पार्ने।",
+        "method": "PRESENTATION",
+        "sourcePage": "28",
+        "pdfPage": 30,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-1-2-SOCIAL-DIVERSITY-ACT-03",
+        "title": "विविधताबिच सहयोग र सद्भाव झल्किने भूमिका अभिनय",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 3,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-1-2-SOCIAL-DIVERSITY",
+        "description": "जातीय, भाषिक, धार्मिक, लैङ्गिक तथा सांस्कृतिक विविधताबिच सहयोग र सद्भाव झल्किने अभिनय गराउने।",
+        "method": "ROLE_PLAY",
+        "sourcePage": "28",
+        "pdfPage": 30,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-1-2-SOCIAL-DIVERSITY-ACT-04",
+        "title": "सामाजिक सद्भावसम्बन्धी सन्देशमूलक पोस्टर",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 4,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-1-2-SOCIAL-DIVERSITY",
+        "description": "‘सामाजिक सद्भाव कायम राख्न म के गर्छु’ शीर्षकमा सन्देश लेख्न र पोस्टर वा डिजिटल पोस्टर बनाएर कक्षामा प्रस्तुत गर्न लगाउने।",
+        "method": "POSTER_CREATION",
+        "sourcePage": "28",
+        "pdfPage": 30,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-1-2-SOCIAL-DIVERSITY-ASSESS-01",
+        "title": "सामाजिक विविधतासम्बन्धी नमुना प्रश्न",
+        "nodeType": "ASSESSMENT_METHOD",
+        "order": 1,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-1-2-SOCIAL-DIVERSITY",
+        "description": "सामाजिक विविधता के हो र दुई उदाहरण दिनुहोस्; विविधता स्वीकार नगर्दा पर्ने असर लेख्नुहोस्; समाजमा सामाजिक सद्भाव कायम राख्न अपनाएका उपाय उल्लेख गर्नुहोस्।",
+        "method": "QUESTIONING",
+        "sourcePage": "28",
+        "pdfPage": 30,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-1-2-SOCIAL-DIVERSITY-ASSESS-02",
+        "title": "भूमिका अभिनय र पोस्टरको अवलोकन",
+        "nodeType": "ASSESSMENT_METHOD",
+        "order": 2,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-1-2-SOCIAL-DIVERSITY",
+        "description": "भूमिका अभिनयमा सहभागिता, सक्रियता र प्रस्तुति तथा सामाजिक सद्भावसम्बन्धी सन्देशमूलक पोस्टरको अवलोकन गरी मूल्याङ्कन गर्ने।",
+        "method": "OBSERVATION",
+        "sourcePage": "28",
+        "pdfPage": 30,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-1-2-SOCIAL-DIVERSITY-ASSESS-03",
+        "title": "सामाजिक सद्भावसम्बन्धी व्यवहार रुब्रिक",
+        "nodeType": "ASSESSMENT_METHOD",
+        "order": 3,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-1-2-SOCIAL-DIVERSITY",
+        "description": "विद्यार्थीको व्यवहार अवलोकन गरी विविधताको सम्मान, सामाजिक सद्भाव र विविधताबिच सहयोग सूचकमा ४ देखि १ सम्मको स्तरका आधारमा मूल्याङ्कन गर्ने।",
+        "method": "RUBRIC",
+        "sourcePage": "28",
+        "pdfPage": 30,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-2-1-SUSTAINABLE-DEVELOPMENT",
+        "title": "दिगो विकास",
+        "nodeType": "CONTENT_SECTION",
+        "order": 1,
+        "parentCode": "SEC2082-G10-SOC-AREA-02",
+        "allocatedHours": 10,
+        "sourcePage": "29",
+        "pdfPage": 31,
+        "description": "Official Grade 10 content expansion 2.1; allocated 10 working hours.",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-2-1-SUSTAINABLE-DEVELOPMENT-TOPIC-01",
+        "title": "अवधारणा",
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-2-1-SUSTAINABLE-DEVELOPMENT",
+        "sourcePage": "29",
+        "pdfPage": 31,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-2-1-SUSTAINABLE-DEVELOPMENT-TOPIC-02",
+        "title": "आयाम",
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-2-1-SUSTAINABLE-DEVELOPMENT",
+        "sourcePage": "29",
+        "pdfPage": 31,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-2-1-SUSTAINABLE-DEVELOPMENT-TOPIC-03",
+        "title": "औचित्य",
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-2-1-SUSTAINABLE-DEVELOPMENT",
+        "sourcePage": "29",
+        "pdfPage": 31,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-2-1-SUSTAINABLE-DEVELOPMENT-TOPIC-04",
+        "title": "दिगो विकासका लक्ष्य: स्वस्थ्य र समुन्नत जीवन, गुणस्तरीय शिक्षा, लैङ्गिक समानता, स्वच्छ खानेपानी र सरसफाइ",
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-2-1-SUSTAINABLE-DEVELOPMENT",
+        "sourcePage": "29",
+        "pdfPage": 31,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-2-1-SUSTAINABLE-DEVELOPMENT-ACT-01",
+        "title": "दिगो विकासको अवधारणाबारे दृश्य सामग्री र छलफल",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 1,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-2-1-SUSTAINABLE-DEVELOPMENT",
+        "description": "चार्ट, स्लाइड, चित्र र भिडियो प्रदर्शन गरी छलफलमार्फत दिगो विकासको अवधारणा स्पष्ट पार्ने।",
+        "method": "DISCUSSION",
+        "sourcePage": "29",
+        "pdfPage": 31,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-2-1-SUSTAINABLE-DEVELOPMENT-ACT-02",
+        "title": "दिगो विकासका आयाम र औचित्यमा समूहगत छलफल",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 2,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-2-1-SUSTAINABLE-DEVELOPMENT",
+        "description": "दिगो विकासका आयाम र औचित्यसम्बन्धमा समूहगत छलफल गरी निष्कर्ष प्रस्तुत गर्न लगाउने।",
+        "method": "GROUP_DISCUSSION",
+        "sourcePage": "29",
+        "pdfPage": 31,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-2-1-SUSTAINABLE-DEVELOPMENT-ACT-03",
+        "title": "चार दिगो विकास लक्ष्यको समूहगत अध्ययन",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 3,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-2-1-SUSTAINABLE-DEVELOPMENT",
+        "description": "चार समूह बनाएर प्रत्येक समूहलाई स्वस्थ्य र समुन्नत जीवन, गुणस्तरीय शिक्षा, लैङ्गिक समानता वा स्वच्छ खानेपानी र सरसफाइमध्ये एक लक्ष्य अध्ययन तथा छलफल गरी विवरण प्रस्तुत गर्न लगाउने।",
+        "method": "GROUP_PRESENTATION",
+        "sourcePage": "29",
+        "pdfPage": 31,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-2-1-SUSTAINABLE-DEVELOPMENT-ACT-04",
+        "title": "नेपालमा लैङ्गिक समानतासम्बन्धी कानुनी व्यवस्थामा छलफल",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 4,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-2-1-SUSTAINABLE-DEVELOPMENT",
+        "description": "नेपालमा लैङ्गिक समानताका लागि विद्यमान कानुनी व्यवस्थाबारे छलफल गरी स्पष्ट पार्ने।",
+        "method": "DISCUSSION",
+        "sourcePage": "29",
+        "pdfPage": 31,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-2-1-SUSTAINABLE-DEVELOPMENT-ASSESS-01",
+        "title": "दिगो विकाससम्बन्धी नमुना प्रश्न",
+        "nodeType": "ASSESSMENT_METHOD",
+        "order": 1,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-2-1-SUSTAINABLE-DEVELOPMENT",
+        "description": "दिगो विकासको परिचय दिनुहोस्; यसका आयाम लेखी वर्णन गर्नुहोस्; आफ्नो समुदायका विकास कार्य र तिनको दिगोपना तथ्यसहित विश्लेषण गर्नुहोस्।",
+        "method": "QUESTIONING",
+        "sourcePage": "29",
+        "pdfPage": 31,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-2-1-SUSTAINABLE-DEVELOPMENT-ASSESS-02",
+        "title": "समूहगत कार्यको अवलोकन",
+        "nodeType": "ASSESSMENT_METHOD",
+        "order": 2,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-2-1-SUSTAINABLE-DEVELOPMENT",
+        "description": "समूहगत कार्यमा विद्यार्थीको सहभागिता, सक्रियता, विषयगत गहनता र प्रस्तुतिका आधारमा अवलोकन गरी मूल्याङ्कन गर्ने।",
+        "method": "OBSERVATION",
+        "sourcePage": "29",
+        "pdfPage": 31,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-2-2-ENERGY",
+        "title": "विकासको पूर्वाधार : ऊर्जा",
+        "nodeType": "CONTENT_SECTION",
+        "order": 2,
+        "parentCode": "SEC2082-G10-SOC-AREA-02",
+        "sourcePage": "29",
+        "pdfPage": 31,
+        "description": "Official Grade 10 content expansion 2.2; no separate hour value is printed in this row.",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-2-2-ENERGY-TOPIC-01",
+        "title": "परिचय र महत्त्व",
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-2-2-ENERGY",
+        "sourcePage": "29",
+        "pdfPage": 31,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-2-2-ENERGY-TOPIC-02",
+        "title": "नेपालमा ऊर्जाको विकासका सम्भावना",
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-2-2-ENERGY",
+        "sourcePage": "29",
+        "pdfPage": 31,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-2-2-ENERGY-TOPIC-03",
+        "title": "ऊर्जा र आर्थिक विकासबिचको अन्तरसम्बन्ध",
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-2-2-ENERGY",
+        "sourcePage": "29",
+        "pdfPage": 31,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-2-2-ENERGY-ACT-01",
+        "title": "ऊर्जाको परिचय र महत्त्वमा समूह छलफल",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 1,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-2-2-ENERGY",
+        "description": "ऊर्जाको परिचय र महत्त्वका सम्बन्धमा समूहमा छलफल गरी निष्कर्ष प्रस्तुत गर्न लगाउने।",
+        "method": "GROUP_DISCUSSION",
+        "sourcePage": "29",
+        "pdfPage": 31,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-2-2-ENERGY-ACT-02",
+        "title": "नेपालको ऊर्जा सम्भावना र अवस्थाबारे द्रुतलेखन",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 2,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-2-2-ENERGY",
+        "description": "नेपालमा ऊर्जाको महत्त्व, सम्भावना र वर्तमान अवस्थाका बारेमा द्रुतलेखन गराउने।",
+        "method": "QUICK_WRITING",
+        "sourcePage": "29",
+        "pdfPage": 31,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-2-2-ENERGY-ACT-03",
+        "title": "ऊर्जा र आर्थिक विकासको अन्तरसम्बन्धमा सम्पादकीय",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 3,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-2-2-ENERGY",
+        "description": "ऊर्जा र आर्थिक विकासको अन्तरसम्बन्ध झल्किने गरी स्थानीय पत्रिकाका लागि नमुना सम्पादकीय तयार गर्न लगाउने।",
+        "method": "EDITORIAL_WRITING",
+        "sourcePage": "29",
+        "pdfPage": 31,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-2-2-ENERGY-ASSESS-01",
+        "title": "ऊर्जासम्बन्धी नमुना प्रश्न",
+        "nodeType": "ASSESSMENT_METHOD",
+        "order": 1,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-2-2-ENERGY",
+        "description": "ऊर्जा भनेको के हो? ‘ऊर्जा देश विकासको आधार हो’ भन्ने भनाइ पुष्टि गर्नुहोस्। नेपालमा ऊर्जा विकासका सम्भावना लेख्नुहोस्।",
+        "method": "QUESTIONING",
+        "sourcePage": "29",
+        "pdfPage": 31,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-2-2-ENERGY-ASSESS-02",
+        "title": "द्रुतलेखन र सम्पादकीयको अवलोकन",
+        "nodeType": "ASSESSMENT_METHOD",
+        "order": 2,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-2-2-ENERGY",
+        "description": "द्रुतलेखन र सम्पादकीय नमुना लेखनमा विद्यार्थीको सहभागिता, सक्रियता, विषयगत गहनता र प्रस्तुतिका आधारमा मूल्याङ्कन गर्ने।",
+        "method": "OBSERVATION",
+        "sourcePage": "29",
+        "pdfPage": 31,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-G9-10-SOCIAL-CURRICULUM-2082"
