@@ -4,7 +4,7 @@ type SourceSeed = {
   sourceCode: string; title: string; titleNe?: string; documentType: string;
   curriculumVersion?: string; publishedYearBs?: number; officialUrl: string;
   verificationStatus: 'document_verified' | 'official_listing_only' | 'pending_full_text';
-  verificationNote?: string;
+  verificationNote?: string; sourceDocumentReference?: string;
 };
 
 const sources: SourceSeed[] = [
@@ -129,6 +129,7 @@ const sources: SourceSeed[] = [
     titleNe: 'आधारभूत तह कक्षा ४-५ मा विद्यार्थी मूल्याङ्कन मार्गदर्शन २०८३',
     documentType: 'student_assessment_guideline', curriculumVersion: '2083', publishedYearBs: 2083,
     officialUrl: 'https://moecdc.gov.np/',
+    sourceDocumentReference: 'User-supplied official PDF: विद्यार्थी मूल्याङ्कन मार्गदर्शन २०८३_eorih3h.pdf (149 pages).',
     verificationStatus: 'document_verified',
     verificationNote: 'Official Government of Nepal / Curriculum Development Centre PDF supplied and inspected (149 pages). This guide is specifically for Grades 4-5; assessment methods are extracted from printed pages 4-8 and the achievement scale from printed page 15. Subject learning-outcome forms appear in the annexes.',
   },
