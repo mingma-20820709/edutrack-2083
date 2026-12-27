@@ -51,6 +51,18 @@ jobs:
       - name: Validate CDC datasets and exercise isolated MongoDB import
         run: |
           touch .env
+          node --input-type=module -e '
+            import { readFile } from "node:fs/promises";
+            const manifest = JSON.parse(await readFile("src/database/seeds/data/cdc/source-register.json", "utf8"));
+            if (!Array.isArray(manifest.sources) || manifest.sources.length === 0) throw new Error("CDC source register must contain sources");
+            const codes = new Set();
+            for (const source of manifest.sources) {
+              if (!source.code || codes.has(source.code)) throw new Error("Missing or duplicate CDC source code: " + source.code);
+              codes.add(source.code);
+              if (!source.title || !source.publisher || !source.url?.startsWith("https://") || !source.sourceType || !source.verificationStatus) throw new Error("Incomplete CDC source metadata: " + source.code);
+            }
+            console.log("Validated " + codes.size + " unique CDC source-register entries.");
+          '
           for dataset in \
             src/database/seeds/data/cdc/grade9-english-2078.dataset.json \
             src/database/seeds/data/cdc/grade10-english-2078.dataset.json \
