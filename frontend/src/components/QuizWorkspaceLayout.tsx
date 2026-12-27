@@ -79,7 +79,7 @@ export function QuizWorkspaceLayout() {
   const settingsReady = Boolean(quiz?.title?.trim() && quiz?.programmeType && quiz?.participationMode && quiz?.questionSource);
   const questionsReady = Boolean(
     quiz?.questions?.length ||
-    workspaceRounds.some(round => (round.questionIds?.length || 0) > 0 || Boolean(round.questionQuizId)),
+    workspaceRounds.some(round => (round.questionIds?.length || 0) > 0 || Boolean(round.questionQuizId) || (round.questionCategories?.length || 0) > 0 || (round.questionTopics?.length || 0) > 0),
   );
   const participantsReady = Boolean(
     (quiz?.candidateStudentIds?.length || 0) > 0 ||
@@ -166,4 +166,33 @@ export function QuizWorkspaceLayout() {
       </AppShell.Main>
     </AppShell>
   );
-}
+}  useEffect(() => {
+    let active = true;
+    const refresh = () => {
+      Promise.all([
+        api.get<WorkspaceQuiz>(`/quiz/quizzes/${quizId}`),
+        api.get<WorkspaceRound[]>(`/quiz/quizzes/${quizId}/rounds`).catch(() => ({ data: [] as WorkspaceRound[] })),
+      ])
+        .then(([quizResponse, roundsResponse]) => {
+          if (!active) return;
+          setQuiz(quizResponse.data);
+          setWorkspaceRounds(roundsResponse.data || []);
+        })
+        .catch(() => {
+          if (active) {
+            setQuiz(null);
+            setWorkspaceRounds([]);
+          }
+        });
+    };
+    refresh();
+    const onDataChanged = (event: Event) => {
+      const detail = (event as CustomEvent<{ quizId: string }>).detail;
+      if (detail?.quizId === quizId) refresh();
+    };
+    window.addEventListener('quiz-workspace-data-changed', onDataChanged);
+    return () => {
+      active = false;
+      window.removeEventListener('quiz-workspace-data-changed', onDataChanged);
+    };
+  }, [quizId]);
