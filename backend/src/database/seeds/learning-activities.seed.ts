@@ -1270,6 +1270,29 @@ const gradeTwoNepaliLearningOutcomes = gradeTwoNepaliThemeRows.flatMap(([theme, 
   })),
 );
 
+const gradeThreeNepaliThemeRows = [["मेरो परिवार",42],["मेरो दैनिक जीवन",43],["मेरो समुदाय",44],["मेरो विद्यालय",45],["मेरो वातावरण",46],["मेरो सिर्जना",47],["रुचि र बानी",48],["हाम्रो संस्कृति",49],["सञ्चार प्रविधि र बजार",50],["हाम्रो क्रियाकलाप",51],["वरपरको संसार",52]] as const;
+const gradeThreeNepaliIndicators = ["उपयुक्त भाषाको प्रयोग गरी कुराकानी, संवाद, छलफल र प्रश्नोत्तर गर्ने।","विषयवस्तुका आधारमा कुराकानी र छलफल गरी लिखित अभिव्यक्ति दिने।","पारिवारिक, विद्यालयीय तथा सामाजिक परिवेशमा प्रयोग हुने शब्द पहिचान गरी प्रयोग गर्ने।","उस्तै उस्तै ध्वनि तथा समान संरचना भएका शब्दको प्रयोग गरी भाषिक सञ्चार गर्ने।","सन्दर्भ सामग्री पढेर विषयवस्तु बुझी लेख्ने।","शब्द, वाक्य र अनुच्छेदको अनुलेखन, श्रुतिलेखन, निर्देशित लेखन तथा सिर्जनात्मक लेखन गर्ने।","पाठमा प्रयुक्त दैनिक प्रयोगका शब्द, लब्ध शब्द तथा शीर्षक शब्द पढ्ने।","हर्ष, चिन्ता, घृणा, आश्चर्य र उत्सुकताजस्ता संवेगात्मक अभिव्यक्ति बुझेर प्रतिक्रिया व्यक्त गर्ने।","शब्दअनुसारका चित्र र चित्रअनुसारका शब्द पहिचान गरी प्रश्नोत्तर गर्ने।","प्राप्त सूचना तथा पढेका सामग्रीका आधारमा विषयवस्तु, पात्र र घटनाको बोध गरी प्रतिक्रिया व्यक्त गर्ने।","तथ्य, सन्दर्भ, सूचना र पूर्वज्ञानमा आधारित भई मौखिक तथा लिखित उत्तर दिने।","पदसङ्गति मिलाई लेखनचिह्न र क्रियाका कालको उपयुक्त प्रयोग गरी वाक्य तथा अनुच्छेद रचना गर्ने।","लिङ्ग, वचन, पुरुष र आदरका आधारमा सरल वाक्यमा परिवर्तन गर्ने।","शब्दका वर्ण विभाजन गरी वर्ण जोडेर, थपेर, झिकेर वा परिवर्तन गरेर नयाँ शब्द निर्माण गर्ने।","शब्दको सन्दर्भगत अर्थ पहिचान र प्रयोग गर्ने।","हलन्त र संयुक्त व्यञ्जन वर्ण प्रयोग भएका शब्द पहिचान गरी उच्चारण र अर्थबोध गर्ने।","शीर्षक र पूर्वज्ञानका आधारमा पाठ पढी त्यसका आधारमा स्वसिकाइको परीक्षण गर्ने।","पाठका चरित्र, परिवेश र घटनाको वर्णन गर्ने।"];
+const gradeThreeNepaliLearningOutcomes = gradeThreeNepaliThemeRows.flatMap(([theme, pdfPage]) =>
+  gradeThreeNepaliIndicators.map((indicator, index) => ({
+    outcomeCode: `CDC-G3-NEP-${String(pdfPage).padStart(2, '0')}-${String(index + 1).padStart(3, '0')}`,
+    sourceCode: 'CDC-STUDENT-ASSESSMENT-GUIDE-G1-3-2076',
+    sourceVersion: '2076',
+    grade: 3,
+    subjectCode: 'NEP',
+    subjectName: 'Nepali',
+    themeTitle: theme,
+    skillArea: 'integrated_language',
+    indicator,
+    suggestedAssessmentTasks: ['मौखिक कार्य', 'लिखित कार्य', 'अवलोकन'],
+    suggestedAssessmentTools: ['रुजुसूची', 'मौखिक प्रश्नोत्तर', 'विद्यार्थी कार्य नमुना'],
+    sourceLocation: {
+      pdfPage,
+      printedPage: pdfPage - 14,
+      section: `Grade 3 Nepali learning achievement assessment form: ${theme}; normalized first-pass transcription`,
+    },
+  })),
+);
+
 const gradeOneMathLearningOutcomes = [
   { code: 'G1-MATH-FAMILY-001', theme: 'म र मेरो परिवार', page: 54, indicator: 'स्थानका आधारमा वस्तुहरूलाई भित्र र बाहिर, अगाडि र पछाडि, तल र माथि, दायाँ र बायाँ तथा बीच, नजिक र टाढा छुट्याउन।' },
   { code: 'G1-MATH-FAMILY-002', theme: 'म र मेरो परिवार', page: 54, indicator: 'देवनागरी सङ्ख्याङ्कन पद्धतिमा १० सम्म गन्ती गर्न, पढ्न, लेख्न र तुलना गर्न।' },
@@ -1410,7 +1433,7 @@ async function main() {
   const methodDocs = assessmentMethods.map((item) => ({
     ...item, sourceId: sourceIds.get(item.sourceCode), isActive: true,
   }));
-  const outcomeDocs = [...learningOutcomes, ...nepaliLearningOutcomes, ...nepaliDailyLifeLearningOutcomes, ...nepaliThemeLearningOutcomes, ...gradeTwoNepaliLearningOutcomes, ...gradeOneMathLearningOutcomes].map((item) => ({ ...item, sourceId: sourceIds.get(item.sourceCode), isActive: true }));
+  const outcomeDocs = [...learningOutcomes, ...nepaliLearningOutcomes, ...nepaliDailyLifeLearningOutcomes, ...nepaliThemeLearningOutcomes, ...gradeTwoNepaliLearningOutcomes, ...gradeThreeNepaliLearningOutcomes, ...gradeOneMathLearningOutcomes].map((item) => ({ ...item, sourceId: sourceIds.get(item.sourceCode), isActive: true }));
   const scaleDocs = assessmentScales.map((item) => ({
     ...item, sourceId: sourceIds.get(item.sourceCode), isActive: true,
   }));
