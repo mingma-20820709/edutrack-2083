@@ -113,3 +113,18 @@ Strict dry-run:
 ```bash
 npm run seed:cdc:master -- --dry-run --strict --dataset src/database/seeds/data/cdc/grade10-mathematics-textbook-2080.dataset.json
 ```
+
+
+## Grade 10 Social Studies curriculum (2082 BS)
+
+`grade10-social-studies-curriculum-2082.dataset.json` is a verified Grade 10 slice of the CDC Social Studies curriculum, 2082, for Grades 9–10. It records the 10 official subject areas, all 32 Grade 10 learning outcomes from the grade-wise outcomes table, and the prescribed workload of 4 credit hours / 128 annual working hours. It deliberately does not claim that the detailed content-expansion tables, teaching activities, assessment criteria or textbook chapters have been fully imported yet.
+
+Official CDC curriculum PDF: https://giwmscdnone.gov.np/media/pdf_upload/social%209-10_oe5hq7v.pdf
+
+The PDF cover contains an earlier 2079 heading in its extracted text, but its internal title page identifies the document as `सामाजिक अध्ययन पाठ्यक्रम, २०८२`; the dataset follows the internal title page and the Grade 10 grade-wise outcomes table (printed pages 2–4). The document states 4 पाठ्यघण्टा and 128 वार्षिक कार्यघण्टा. This 2082 curriculum edition is separate from the older 2080 Social Studies textbook edition.
+
+Strict dry-run:
+
+```bash
+npm run seed:cdc:master -- --dry-run --strict --dataset src/database/seeds/data/cdc/grade10-social-studies-curriculum-2082.dataset.json
+```
