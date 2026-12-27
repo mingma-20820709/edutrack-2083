@@ -3,6 +3,7 @@ import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { Alert, Badge, Button, Card, Group, Loader, NumberInput, SegmentedControl, SimpleGrid, Stack, Table, Text, TextInput, Title } from '@mantine/core';
 import { notifications } from '@mantine/notifications';
 import api from '../../lib/api';
+import { markQuizWorkspaceSaved } from '../../lib/quizWorkspace';
 import type { Quiz, QuizQuestionSnapshot } from '../../types';
 
 type Row = { studentId: string; name: string; rollNumber: number | null; className: string; section: string; marks: number; hasMarks?: boolean; attemptStatus: string; rank: number | null; questionSet?: string | null; qualified?: boolean; attendanceStatus?: string; admissionNumber?: string };
@@ -137,6 +138,7 @@ export function SelectionManagementPage() {
         const pinResponse = await api.post<{ pin: string }>(`/quiz/quizzes/${quizId}/access-pin`);
         setPin(pinResponse.data.pin);
       }
+      markQuizWorkspaceSaved(quizId);
       notifications.show({ title: 'Four sets generated', message: 'The configured quiz topics are used automatically; question order is shuffled across sets.', color: 'green' });
       await load();
     } catch (error) {
@@ -175,6 +177,7 @@ export function SelectionManagementPage() {
       const { data } = await api.post<{ qualifiedStudentIds: string[]; qualifiedCount: number; targetCount: number }>(
         `/quiz/quizzes/${quizId}/selection-assessment/qualify`,
       );
+      markQuizWorkspaceSaved(quizId);
       notifications.show({
         title: 'Ranking and qualification complete',
         message: `${data.qualifiedCount} student(s) qualified from the top ${data.targetCount} places.`,
