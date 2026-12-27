@@ -10,7 +10,7 @@
     "subject": "Social Studies",
     "curriculumEdition": "2082 BS",
     "completeness": "verified-grade-specific-curriculum-with-detailed-content-expansion-in-progress-and-project-work",
-    "notes": "Grade 10-specific Social Studies curriculum slice: 10 official subject areas, 32 grade-wise learning outcomes, 4 credit hours / 128 annual working hours, detailed content rows 1.1–1.2, 2.1–2.3, 3.1–3.4, 4.1–4.2 and 5.1, source-prescribed topics, suggested activities and assessment approaches where extracted, plus 28 project/practical tasks and common project assessment guidance. Remaining detailed rows still require extraction. Individual row hour allocations are stored only where explicitly printed."
+    "notes": "Grade 10-specific Social Studies curriculum slice: 10 official subject areas, 32 grade-wise learning outcomes, 4 credit hours / 128 annual working hours, detailed content rows 1.1–1.2, 2.1–2.3, 3.1–3.4, 4.1–4.2, 5.1 and 6.1, source-prescribed topics, suggested activities and assessment approaches where extracted, plus 28 project/practical tasks and common project assessment guidance. Remaining detailed rows still require extraction. Individual row hour allocations are stored only where explicitly printed."
   },
   "sources": [
     {
@@ -3120,6 +3120,243 @@
         "method": "OBSERVATION",
         "sourcePage": "36",
         "pdfPage": 38,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-6-1-WORLD-CLIMATE",
+        "title": "विश्वको हावापानी",
+        "nodeType": "CONTENT_SECTION",
+        "order": 1,
+        "parentCode": "SEC2082-G10-SOC-AREA-06",
+        "allocatedHours": 18,
+        "sourcePage": "39",
+        "pdfPage": 41,
+        "description": "Grade 10 content expansion row 6.1; 18 working hours as printed in the official curriculum table.",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-6-1-WORLD-CLIMATE-TOPIC-01",
+        "title": "विश्वको हावापानीमा प्रभाव पार्ने तत्व",
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-6-1-WORLD-CLIMATE",
+        "sourcePage": "39",
+        "pdfPage": 41,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-6-1-WORLD-CLIMATE-TOPIC-02",
+        "title": "विश्वको हावापानीका क्षेत्र",
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-6-1-WORLD-CLIMATE",
+        "sourcePage": "39",
+        "pdfPage": 41,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-6-1-WORLD-CLIMATE-TOPIC-03",
+        "title": "उष्ण प्रदेशीय हावापानीका क्षेत्र: वनस्पति, जीवजन्तु र जनजीवन",
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-6-1-WORLD-CLIMATE",
+        "sourcePage": "39",
+        "pdfPage": 41,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-6-1-WORLD-CLIMATE-TOPIC-04",
+        "title": "समशीतोष्ण प्रदेशीय हावापानीका क्षेत्र: वनस्पति, जीवजन्तु र जनजीवन",
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-6-1-WORLD-CLIMATE",
+        "sourcePage": "39",
+        "pdfPage": 41,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-6-1-WORLD-CLIMATE-TOPIC-05",
+        "title": "शीत प्रदेशीय हावापानीका क्षेत्र: वनस्पति, जीवजन्तु र जनजीवन",
+        "nodeType": "TOPIC",
+        "order": 5,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-6-1-WORLD-CLIMATE",
+        "sourcePage": "39",
+        "pdfPage": 41,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-6-1-WORLD-CLIMATE-ACT-01",
+        "title": "विश्वको नक्साबाट हावापानीको विविधता पहिचान",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 1,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-6-1-WORLD-CLIMATE",
+        "sourcePage": "39",
+        "pdfPage": 41,
+        "description": "विश्वको नक्सा प्रयोग गरी विभिन्न भागमा फरक हावापानी पाइने कारणबारे छलफल गर्ने।",
+        "method": "MAP_DISCUSSION",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-6-1-WORLD-CLIMATE-ACT-02",
+        "title": "हावापानीलाई प्रभाव पार्ने तत्वको दृश्य अध्ययन",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 2,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-6-1-WORLD-CLIMATE",
+        "sourcePage": "39",
+        "pdfPage": 41,
+        "description": "हावापानीलाई प्रभाव पार्ने तत्वका चित्र, एनिमेटेड दृश्य र ग्लोब अध्ययन गरी छलफल गर्ने।",
+        "method": "AUDIO_VISUAL",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-6-1-WORLD-CLIMATE-ACT-03",
+        "title": "तापक्रमका आधारमा हावापानीका क्षेत्र नक्सामा पहिचान",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 3,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-6-1-WORLD-CLIMATE",
+        "sourcePage": "39",
+        "pdfPage": 41,
+        "description": "चार्ट वा स्लाइडको सहायताले उष्ण, समशीतोष्ण र शीत प्रदेशीय हावापानीका क्षेत्र नक्सामा पहिचान गरी छलफल गर्ने।",
+        "method": "MAP_WORK",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-6-1-WORLD-CLIMATE-ACT-04",
+        "title": "उष्ण प्रदेशीय क्षेत्रको समूहगत अध्ययन र प्रस्तुति",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 4,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-6-1-WORLD-CLIMATE",
+        "sourcePage": "39",
+        "pdfPage": 41,
+        "description": "सन्दर्भ सामग्रीको समूहगत अध्ययन गरी उष्ण प्रदेशीय क्षेत्रका विशेषता र जनजीवनबारे बुँदा टिपोट तथा प्रस्तुति गर्ने।",
+        "method": "GROUP_PRESENTATION",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-6-1-WORLD-CLIMATE-ACT-05",
+        "title": "समशीतोष्ण र शीत प्रदेशीय जनजीवनको दृश्य तुलना",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 5,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-6-1-WORLD-CLIMATE",
+        "sourcePage": "39",
+        "pdfPage": 41,
+        "description": "नक्सा, चित्र, फोटो र भिडियोबाट समशीतोष्ण तथा शीत प्रदेशका विशेषता र जनजीवन तुलना गरी छलफल गर्ने।",
+        "method": "COMPARATIVE_DISCUSSION",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-6-1-WORLD-CLIMATE-ASSESS-01",
+        "title": "विश्वको हावापानीसम्बन्धी नमुना प्रश्न",
+        "nodeType": "ASSESSMENT_METHOD",
+        "order": 1,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-6-1-WORLD-CLIMATE",
+        "sourcePage": "39",
+        "pdfPage": 41,
+        "description": "विश्वको हावापानीमा प्रभाव पार्ने तत्व लेख्नुहोस्; उचाइले हावापानीमा पार्ने प्रभाव स्पष्ट पार्नुहोस्; उष्ण प्रदेशीय हावापानीका विशेषता उल्लेख गर्नुहोस्; शीत प्रदेशीय क्षेत्रमा मानव जनजीवनका विशेषता बताउनुहोस्।",
+        "method": "QUESTIONING",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-6-1-WORLD-CLIMATE-ASSESS-02",
+        "title": "समूहकार्य र प्रस्तुतीकरणको मूल्याङ्कन",
+        "nodeType": "ASSESSMENT_METHOD",
+        "order": 2,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-6-1-WORLD-CLIMATE",
+        "sourcePage": "39",
+        "pdfPage": 41,
+        "description": "समूहकार्यमा सक्रियता, लगनशीलता र नेतृत्वका आधारमा मूल्याङ्कन गर्ने।",
+        "method": "OBSERVATION",
         "curriculumVersionCode": "SEC-2082-G9-10",
         "gradeCode": "G10",
         "subjectCode": "SOC",
