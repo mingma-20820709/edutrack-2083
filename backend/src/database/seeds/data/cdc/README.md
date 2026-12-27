@@ -62,3 +62,11 @@ The default dataset is `src/database/seeds/data/cdc/master.dataset.json`. An alt
 - New CDC editions should use a new `datasetVersion`; do not overwrite historical versions.
 
 The checked-in JSON is an empty draft template. It is not a populated CDC seed. Populate it only after extracting and verifying the official source documents. The importer deliberately refuses to apply this template.
+
+## Initial official-source register
+
+See `source-register.json` for the first source inventory. It records the CDC's curriculum group catalogue, textbook catalogue, Grade 1–3 integrated curriculum listing, Grade 10 Nepali textbook record, Grade 12 textbook catalogue, and the current CDC curriculum-publications index.
+
+The CDC catalogue separates curriculum by grade bands and programme groups, including general, technical, local curriculum, mother tongue, Sanskrit and traditional education. The publications index also lists Grade 9–10 Optional Mathematics and updated Grade 11–12 compulsory-subject curriculum publications dated 2082. Therefore, older PDFs (including the 2078 secondary curriculum) must be retained as historical editions and must not automatically be treated as the current version.
+
+The source register is not itself a verified curriculum-content import. It is a discovery and provenance aid. Before importing content, inspect the exact linked document and record its edition, effective date, grade, subject, language and page references. Keep the content records in `needs_review` until the extraction is checked against the source.
