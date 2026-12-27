@@ -1003,6 +1003,577 @@
         ]
       }
     ],
-    "cdc_learning_outcomes": []
+    "cdc_learning_outcomes": [
+      {
+        "code": "SEC2078-G10-ENG-LISTENING-01",
+        "title": "Understand the intended meaning of the text and respond accordingly.",
+        "skillArea": "LISTENING",
+        "order": 1,
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "ENG",
+        "curriculumSubjectCode": "SEC2078-G10-ENG",
+        "sourcePage": "39-41",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      },
+      {
+        "code": "SEC2078-G10-ENG-LISTENING-02",
+        "title": "Follow standard and clearly articulated talks, announcements and speeches.",
+        "skillArea": "LISTENING",
+        "order": 2,
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "ENG",
+        "curriculumSubjectCode": "SEC2078-G10-ENG",
+        "sourcePage": "39-41",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      },
+      {
+        "code": "SEC2078-G10-ENG-LISTENING-03",
+        "title": "Comprehend and follow the main points of extended discussion in a speech.",
+        "skillArea": "LISTENING",
+        "order": 3,
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "ENG",
+        "curriculumSubjectCode": "SEC2078-G10-ENG",
+        "sourcePage": "39-41",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      },
+      {
+        "code": "SEC2078-G10-ENG-LISTENING-04",
+        "title": "Understand and extract specific information from short and clearly articulated spoken English.",
+        "skillArea": "LISTENING",
+        "order": 4,
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "ENG",
+        "curriculumSubjectCode": "SEC2078-G10-ENG",
+        "sourcePage": "39-41",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      },
+      {
+        "code": "SEC2078-G10-ENG-LISTENING-05",
+        "title": "Understand and pick out/identify the main ideas and supporting details from recorded or broadcasted audio materials on familiar subjects delivered in clear standard speech/dialect.",
+        "skillArea": "LISTENING",
+        "order": 5,
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "ENG",
+        "curriculumSubjectCode": "SEC2078-G10-ENG",
+        "sourcePage": "39-41",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      },
+      {
+        "code": "SEC2078-G10-ENG-LISTENING-06",
+        "title": "Understand and follow multi-step instructions and detailed directions.",
+        "skillArea": "LISTENING",
+        "order": 6,
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "ENG",
+        "curriculumSubjectCode": "SEC2078-G10-ENG",
+        "sourcePage": "39-41",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      },
+      {
+        "code": "SEC2078-G10-ENG-SPEAKING-01",
+        "title": "Express and respond to feelings such as surprise, happiness, sadness, interest and indifference.",
+        "skillArea": "SPEAKING",
+        "order": 1,
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "ENG",
+        "curriculumSubjectCode": "SEC2078-G10-ENG",
+        "sourcePage": "39-41",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      },
+      {
+        "code": "SEC2078-G10-ENG-SPEAKING-02",
+        "title": "Express belief, opinion, agreement and disagreement appropriately.",
+        "skillArea": "SPEAKING",
+        "order": 2,
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "ENG",
+        "curriculumSubjectCode": "SEC2078-G10-ENG",
+        "sourcePage": "39-41",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      },
+      {
+        "code": "SEC2078-G10-ENG-SPEAKING-03",
+        "title": "Give and seek personal views and opinions in discussions.",
+        "skillArea": "SPEAKING",
+        "order": 3,
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "ENG",
+        "curriculumSubjectCode": "SEC2078-G10-ENG",
+        "sourcePage": "39-41",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      },
+      {
+        "code": "SEC2078-G10-ENG-SPEAKING-04",
+        "title": "Give detailed accounts of experiences, feelings and reactions.",
+        "skillArea": "SPEAKING",
+        "order": 4,
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "ENG",
+        "curriculumSubjectCode": "SEC2078-G10-ENG",
+        "sourcePage": "39-41",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      },
+      {
+        "code": "SEC2078-G10-ENG-SPEAKING-05",
+        "title": "Present and defend opinions with relevant explanations in discussion.",
+        "skillArea": "SPEAKING",
+        "order": 5,
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "ENG",
+        "curriculumSubjectCode": "SEC2078-G10-ENG",
+        "sourcePage": "39-41",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      },
+      {
+        "code": "SEC2078-G10-ENG-SPEAKING-06",
+        "title": "Participate actively in routine and non-routine formal and informal discussion.",
+        "skillArea": "SPEAKING",
+        "order": 6,
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "ENG",
+        "curriculumSubjectCode": "SEC2078-G10-ENG",
+        "sourcePage": "39-41",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      },
+      {
+        "code": "SEC2078-G10-ENG-SPEAKING-07",
+        "title": "Deal with situations likely to arise in public places.",
+        "skillArea": "SPEAKING",
+        "order": 7,
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "ENG",
+        "curriculumSubjectCode": "SEC2078-G10-ENG",
+        "sourcePage": "39-41",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      },
+      {
+        "code": "SEC2078-G10-ENG-SPEAKING-08",
+        "title": "Explain problems with reasons.",
+        "skillArea": "SPEAKING",
+        "order": 8,
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "ENG",
+        "curriculumSubjectCode": "SEC2078-G10-ENG",
+        "sourcePage": "39-41",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      },
+      {
+        "code": "SEC2078-G10-ENG-SPEAKING-09",
+        "title": "Give and follow detailed instructions and directions.",
+        "skillArea": "SPEAKING",
+        "order": 9,
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "ENG",
+        "curriculumSubjectCode": "SEC2078-G10-ENG",
+        "sourcePage": "39-41",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      },
+      {
+        "code": "SEC2078-G10-ENG-SPEAKING-10",
+        "title": "Describe pictures, maps, charts, tables and diagrams.",
+        "skillArea": "SPEAKING",
+        "order": 10,
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "ENG",
+        "curriculumSubjectCode": "SEC2078-G10-ENG",
+        "sourcePage": "39-41",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      },
+      {
+        "code": "SEC2078-G10-ENG-SPEAKING-11",
+        "title": "Narrate stories, events and experiences.",
+        "skillArea": "SPEAKING",
+        "order": 11,
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "ENG",
+        "curriculumSubjectCode": "SEC2078-G10-ENG",
+        "sourcePage": "39-41",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      },
+      {
+        "code": "SEC2078-G10-ENG-SPEAKING-12",
+        "title": "Give a presentation on a familiar topic.",
+        "skillArea": "SPEAKING",
+        "order": 12,
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "ENG",
+        "curriculumSubjectCode": "SEC2078-G10-ENG",
+        "sourcePage": "39-41",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      },
+      {
+        "code": "SEC2078-G10-ENG-READING-01",
+        "title": "Understand texts that consist of high-frequency everyday language.",
+        "skillArea": "READING",
+        "order": 1,
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "ENG",
+        "curriculumSubjectCode": "SEC2078-G10-ENG",
+        "sourcePage": "39-41",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      },
+      {
+        "code": "SEC2078-G10-ENG-READING-02",
+        "title": "Understand straightforward factual texts.",
+        "skillArea": "READING",
+        "order": 2,
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "ENG",
+        "curriculumSubjectCode": "SEC2078-G10-ENG",
+        "sourcePage": "39-41",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      },
+      {
+        "code": "SEC2078-G10-ENG-READING-03",
+        "title": "Understand the description of events, feelings and wishes.",
+        "skillArea": "READING",
+        "order": 3,
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "ENG",
+        "curriculumSubjectCode": "SEC2078-G10-ENG",
+        "sourcePage": "39-41",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      },
+      {
+        "code": "SEC2078-G10-ENG-READING-04",
+        "title": "Extract relevant information from texts.",
+        "skillArea": "READING",
+        "order": 4,
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "ENG",
+        "curriculumSubjectCode": "SEC2078-G10-ENG",
+        "sourcePage": "39-41",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      },
+      {
+        "code": "SEC2078-G10-ENG-READING-05",
+        "title": "Understand and identify main ideas and supporting details from the texts.",
+        "skillArea": "READING",
+        "order": 5,
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "ENG",
+        "curriculumSubjectCode": "SEC2078-G10-ENG",
+        "sourcePage": "39-41",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      },
+      {
+        "code": "SEC2078-G10-ENG-READING-06",
+        "title": "Understand and identify the gist from argumentative and persuasive texts.",
+        "skillArea": "READING",
+        "order": 6,
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "ENG",
+        "curriculumSubjectCode": "SEC2078-G10-ENG",
+        "sourcePage": "39-41",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      },
+      {
+        "code": "SEC2078-G10-ENG-READING-07",
+        "title": "Understand the information from texts on contemporary issues.",
+        "skillArea": "READING",
+        "order": 7,
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "ENG",
+        "curriculumSubjectCode": "SEC2078-G10-ENG",
+        "sourcePage": "39-41",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      },
+      {
+        "code": "SEC2078-G10-ENG-READING-08",
+        "title": "Scan longer texts in order to locate desired information, and gather information from different parts of a text.",
+        "skillArea": "READING",
+        "order": 8,
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "ENG",
+        "curriculumSubjectCode": "SEC2078-G10-ENG",
+        "sourcePage": "39-41",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      },
+      {
+        "code": "SEC2078-G10-ENG-READING-09",
+        "title": "Extrapolate the meaning of unfamiliar words and phrases from the contexts and deduce sentence meaning.",
+        "skillArea": "READING",
+        "order": 9,
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "ENG",
+        "curriculumSubjectCode": "SEC2078-G10-ENG",
+        "sourcePage": "39-41",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      },
+      {
+        "code": "SEC2078-G10-ENG-READING-10",
+        "title": "Read literary texts for pleasure and understanding.",
+        "skillArea": "READING",
+        "order": 10,
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "ENG",
+        "curriculumSubjectCode": "SEC2078-G10-ENG",
+        "sourcePage": "39-41",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      },
+      {
+        "code": "SEC2078-G10-ENG-WRITING-01",
+        "title": "Describe experiences, feelings and events.",
+        "skillArea": "WRITING",
+        "order": 1,
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "ENG",
+        "curriculumSubjectCode": "SEC2078-G10-ENG",
+        "sourcePage": "39-41",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      },
+      {
+        "code": "SEC2078-G10-ENG-WRITING-02",
+        "title": "Write stories, letters, emails, notes, notices, advertisements, recipe and instructions.",
+        "skillArea": "WRITING",
+        "order": 2,
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "ENG",
+        "curriculumSubjectCode": "SEC2078-G10-ENG",
+        "sourcePage": "39-41",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      },
+      {
+        "code": "SEC2078-G10-ENG-WRITING-03",
+        "title": "Write accounts of experiences describing feelings and reactions in simple connected text.",
+        "skillArea": "WRITING",
+        "order": 3,
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "ENG",
+        "curriculumSubjectCode": "SEC2078-G10-ENG",
+        "sourcePage": "39-41",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      },
+      {
+        "code": "SEC2078-G10-ENG-WRITING-04",
+        "title": "Write short descriptive, narrative, expository and persuasive essays.",
+        "skillArea": "WRITING",
+        "order": 4,
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "ENG",
+        "curriculumSubjectCode": "SEC2078-G10-ENG",
+        "sourcePage": "39-41",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      },
+      {
+        "code": "SEC2078-G10-ENG-WRITING-05",
+        "title": "Interpret charts, tables and diagrams.",
+        "skillArea": "WRITING",
+        "order": 5,
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "ENG",
+        "curriculumSubjectCode": "SEC2078-G10-ENG",
+        "sourcePage": "39-41",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      },
+      {
+        "code": "SEC2078-G10-ENG-WRITING-06",
+        "title": "Write short biographies.",
+        "skillArea": "WRITING",
+        "order": 6,
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "ENG",
+        "curriculumSubjectCode": "SEC2078-G10-ENG",
+        "sourcePage": "39-41",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      },
+      {
+        "code": "SEC2078-G10-ENG-WRITING-07",
+        "title": "Write short news articles and news stories.",
+        "skillArea": "WRITING",
+        "order": 7,
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "ENG",
+        "curriculumSubjectCode": "SEC2078-G10-ENG",
+        "sourcePage": "39-41",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      },
+      {
+        "code": "SEC2078-G10-ENG-WRITING-08",
+        "title": "Write short reviews of books and films.",
+        "skillArea": "WRITING",
+        "order": 8,
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "ENG",
+        "curriculumSubjectCode": "SEC2078-G10-ENG",
+        "sourcePage": "39-41",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      },
+      {
+        "code": "SEC2078-G10-ENG-WRITING-09",
+        "title": "Paraphrase short written texts.",
+        "skillArea": "WRITING",
+        "order": 9,
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "ENG",
+        "curriculumSubjectCode": "SEC2078-G10-ENG",
+        "sourcePage": "39-41",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      },
+      {
+        "code": "SEC2078-G10-ENG-WRITING-10",
+        "title": "Write formal messages of condolence, sympathy and congratulation.",
+        "skillArea": "WRITING",
+        "order": 10,
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "ENG",
+        "curriculumSubjectCode": "SEC2078-G10-ENG",
+        "sourcePage": "39-41",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      }
+    ]
   }
 }
