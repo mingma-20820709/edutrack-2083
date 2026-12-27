@@ -2348,7 +2348,6 @@ export class QuizzesService {
       if (topics.length) and.push({ $or: [{ topic: { $in: topics } }, { curriculumTopicTitle: { $in: topics } }] });
       if (units.length) and.push({ curriculumUnitTitle: { $in: units } });
       if (chapters.length) and.push({ curriculumChapterTitle: { $in: chapters } });
-      if (chapters.length) and.push({ curriculumChapterTitle: { $in: chapters } });
       if (lessons.length) and.push({ curriculumLessonTitle: { $in: lessons } });
       if (and.length) filter.$and = and;
       const docs = await this.sharedQuestionModel.find(filter).limit(500).lean();
@@ -2399,6 +2398,7 @@ export class QuizzesService {
     const and: Record<string, unknown>[] = [];
     if (topics.length) and.push({ $or: [{ topic: { $in: topics } }, { curriculumTopicTitle: { $in: topics } }] });
     if (units.length) and.push({ curriculumUnitTitle: { $in: units } });
+    if (chapters.length) and.push({ curriculumChapterTitle: { $in: chapters } });
     if (lessons.length) and.push({ curriculumLessonTitle: { $in: lessons } });
     if (and.length) filter.$and = and;
     const docs = await this.questionModel.find(filter).limit(500).lean();
