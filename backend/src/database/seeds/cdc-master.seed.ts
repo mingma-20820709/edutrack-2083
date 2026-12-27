@@ -67,6 +67,24 @@ const PARENT_REQUIRED: Partial<Record<CdcCollectionName, CdcCollectionName>> = {
   cdc_textbook_editions: 'cdc_textbooks',
 };
 
+const REFERENCE_FIELDS: Partial<Record<CdcCollectionName, Record<string, CdcCollectionName>>> = {
+  cdc_programmes: { educationLevelCode: 'cdc_education_levels' },
+  cdc_curriculum_subjects: { curriculumVersionCode: 'cdc_curriculum_versions', subjectCode: 'cdc_subjects' },
+  cdc_workload_rules: { curriculumVersionCode: 'cdc_curriculum_versions', gradeCode: 'cdc_grades' },
+  cdc_subject_workloads: { curriculumVersionCode: 'cdc_curriculum_versions', gradeCode: 'cdc_grades', subjectCode: 'cdc_subjects' },
+  cdc_textbooks: { curriculumVersionCode: 'cdc_curriculum_versions', gradeCode: 'cdc_grades', subjectCode: 'cdc_subjects' },
+  cdc_textbook_editions: { textbookCode: 'cdc_textbooks' },
+  cdc_content_nodes: { curriculumVersionCode: 'cdc_curriculum_versions', gradeCode: 'cdc_grades', subjectCode: 'cdc_subjects', textbookCode: 'cdc_textbooks' },
+  cdc_learning_outcomes: { curriculumVersionCode: 'cdc_curriculum_versions' },
+};
+
+const REQUIRED_REFERENCES: Partial<Record<CdcCollectionName, string[]>> = {
+  cdc_curriculum_subjects: ['curriculumVersionCode'],
+  cdc_subject_workloads: ['curriculumVersionCode', 'gradeCode'],
+  cdc_textbooks: ['gradeCode', 'subjectCode'],
+  cdc_content_nodes: ['textbookCode'],
+};
+
 function parseArgs() {
   const args = process.argv.slice(2);
   const mode = args.includes('--apply') ? 'apply' : args.includes('--dry-run') ? 'dry-run' : null;
@@ -128,6 +146,24 @@ function validateDataset(dataset: Dataset) {
     for (const row of dataset.collections?.[childName] ?? []) {
       if (!row.parentCode || !codesByCollection.get(parentName)?.has(row.parentCode)) {
         errors.push(`${childName}/${row.code}: parentCode must reference an existing ${parentName} record.`);
+      }
+    }
+  }
+
+  for (const name of COLLECTIONS) {
+    for (const row of dataset.collections?.[name] ?? []) {
+      for (const field of REQUIRED_REFERENCES[name] ?? []) {
+        const value = row[field];
+        if (typeof value !== 'string' || !value.trim()) {
+          errors.push(`${name}/${row.code}: ${field} is required.`);
+        }
+      }
+      for (const [field, targetCollection] of Object.entries(REFERENCE_FIELDS[name] ?? {})) {
+        const value = row[field];
+        if (value === undefined || value === null || value === '') continue;
+        if (typeof value !== 'string' || !codesByCollection.get(targetCollection)?.has(value)) {
+          errors.push(`${name}/${row.code}: ${field} must reference an existing ${targetCollection} record.`);
+        }
       }
     }
   }
