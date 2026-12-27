@@ -107,23 +107,36 @@ export function QuizRoundsPage() {
   if(loading)return <Stack><Skeleton height={40}/><Skeleton height={220}/><Skeleton height={220}/></Stack>;
   const activeIndex = Math.min(Math.max(0, Number(activeRound) || 0), Math.max(0, rounds.length - 1));
   const active = rounds[activeIndex];
-  const roundOptions = rounds.map((round,index)=>({
-    value:String(index),
-    label:`Round ${index+1} — ${round.name || `Round ${index+1}`}${round._id ? ' · Saved' : ' · Not saved'}`,
-  }));
+  const roundNameOptions = formatOptions;
   return <Stack gap="lg">
     <Group justify="space-between" align="flex-start">
-      <div><Title order={2}>Round setup</Title><Text c="dimmed" mt={4}>Choose a round from the list to configure it. Each round keeps its own settings.</Text></div>
+      <div><Title order={2}>Round setup</Title><Text c="dimmed" mt={4}>Choose a round type for each round below. The number of selection fields follows Quiz Settings. Select any round to edit its detailed settings.</Text></div>
       <Badge variant="light">{rounds.length} rounds configured</Badge>
     </Group>
     <Card withBorder radius="lg" p="md">
-      <Stack gap="sm">
+      <Stack gap="md">
+        <Text fw={600}>Select round types</Text>
+        <Text size="sm" c="dimmed">Each selection field represents one round. Choose its type, then select the round to configure marks, timing and other rules.</Text>
+        <SimpleGrid cols={{base:1,sm:2,lg:3}}>
+          {rounds.map((round,index)=><Select
+            key={round._id || `round-select-${index}`}
+            label={`Round ${index+1}`}
+            description={round._id ? 'Saved configuration' : 'Not saved yet'}
+            searchable
+            data={roundNameOptions}
+            value={round.format}
+            onChange={value=>{
+              if(!value)return;
+              const option=roundNameOptions.find(item=>item.value===value);
+              update(index,'format',value);
+              if(option && (!round.name || round.name===`Round ${index+1}`)) update(index,'name',option.label);
+              setActiveRound(String(index));
+            }}
+          />)}
+        </SimpleGrid>
         <Select
-          label="Select round"
-          description={`The list follows the ${configuredLimit} rounds declared in Quiz Settings.`}
-          placeholder="Choose a round to edit"
-          searchable
-          data={roundOptions}
+          label="Choose round to edit"
+          data={rounds.map((round,index)=>({value:String(index),label:round.name || `Round ${index+1}`}))}
           value={activeRound}
           onChange={value=>value!==null&&setActiveRound(value)}
           allowDeselect={false}
