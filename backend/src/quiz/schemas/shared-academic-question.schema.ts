@@ -78,6 +78,9 @@ export class SharedAcademicQuestion {
   curriculumUnitTitle?: string;
 
   @Prop({ trim: true, maxlength: 500 })
+  curriculumChapterTitle?: string;
+
+  @Prop({ trim: true, maxlength: 500 })
   curriculumLessonTitle?: string;
 
   @Prop({ trim: true, maxlength: 500 })
