@@ -99,3 +99,17 @@ Strict dry-run:
 ```bash
 npm run seed:cdc:master -- --dry-run --strict --dataset src/database/seeds/data/cdc/grade10-science-technology-textbook-2080.dataset.json
 ```
+
+## Grade 10 Mathematics textbook (2080 BS)
+
+`grade10-mathematics-textbook-2080.dataset.json` records the CDC Grade 10 Mathematics first-edition textbook (2080 BS / 2023 English translation). It contains the 14 official lesson headings and their page ranges from the textbook contents page. The textbook preface confirms alignment with the Secondary Level Curriculum, Grades 9–10, 2078.
+
+The dataset deliberately stops at the official contents-page hierarchy. It does not infer lesson subtopics or workload allocations. The book edition is stored separately from the curriculum version.
+
+Official source: https://moecdc.gov.np/storage/gallery/1687066510.pdf
+
+Strict dry-run:
+
+```bash
+npm run seed:cdc:master -- --dry-run --strict --dataset src/database/seeds/data/cdc/grade10-mathematics-textbook-2080.dataset.json
+```
