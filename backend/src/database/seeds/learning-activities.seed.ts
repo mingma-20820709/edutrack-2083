@@ -1246,6 +1246,46 @@ const nepaliThemeLearningOutcomes = gradeOneNepaliAdditionalThemes.flatMap((them
   }));
 });
 
+
+const gradeOneMathLearningOutcomes = [
+  { code: 'G1-MATH-FAMILY-001', theme: 'म र मेरो परिवार', page: 54, indicator: 'स्थानका आधारमा वस्तुहरूलाई भित्र र बाहिर, अगाडि र पछाडि, तल र माथि, दायाँ र बायाँ तथा बीच, नजिक र टाढा छुट्याउन।' },
+  { code: 'G1-MATH-FAMILY-002', theme: 'म र मेरो परिवार', page: 54, indicator: 'देवनागरी सङ्ख्याङ्कन पद्धतिमा १० सम्म गन्ती गर्न, पढ्न, लेख्न र तुलना गर्न।' },
+  { code: 'G1-MATH-FAMILY-003', theme: 'म र मेरो परिवार', page: 54, indicator: 'देवनागरी सङ्ख्याङ्कन पद्धतिमा ११ देखि २० सम्म गन्ती गर्न, पढ्न, लेख्न र तुलना गर्न।' },
+  { code: 'G1-MATH-FAMILY-004', theme: 'म र मेरो परिवार', page: 54, indicator: 'हिन्दु-अरेबिक सङ्ख्याङ्कन पद्धतिमा २० सम्म गन्ती गर्न, पढ्न, लेख्न र तुलना गर्न।' },
+  { code: 'G1-MATH-DAILY-001', theme: 'मेरो दैनिक जीवन', page: 55, indicator: 'दैनिक क्रियाकलापहरूको समय बताउन।' },
+  { code: 'G1-MATH-DAILY-002', theme: 'मेरो दैनिक जीवन', page: 55, indicator: 'हप्ताका दिनहरू क्रमसँग भन्न र लेख्न।' },
+  { code: 'G1-MATH-COMMUNITY-001', theme: 'हाम्रो समुदाय', page: 56, indicator: 'देवनागरी सङ्ख्याङ्कन पद्धतिमा २१ देखि १०० सम्म गन्ती गर्न, पढ्न, लेख्न र तुलना गर्न।' },
+  { code: 'G1-MATH-COMMUNITY-002', theme: 'हाम्रो समुदाय', page: 56, indicator: 'देवनागरी सङ्ख्याङ्कन पद्धतिमा एकदेखि बीससम्मका सङ्ख्या अक्षरमा पढ्न र लेख्न।' },
+  { code: 'G1-MATH-COMMUNITY-003', theme: 'हाम्रो समुदाय', page: 56, indicator: 'ठोस वस्तुको प्रयोग गरी २० सम्मका सङ्ख्याहरूलाई जोर र बिजोर सङ्ख्यामा वर्गीकरण गर्न।' },
+  { code: 'G1-MATH-COMMUNITY-004', theme: 'हाम्रो समुदाय', page: 56, indicator: 'ठोस सामग्री, चित्र र सङ्केत प्रयोग गरी योगफल १० आउने दुईवटा सङ्ख्याहरूको जोड गर्न।' },
+  { code: 'G1-MATH-COMMUNITY-005', theme: 'हाम्रो समुदाय', page: 56, indicator: 'योगफल २० सम्म आउने तीनवटासम्म सङ्ख्याहरूको जोड गर्न।' },
+  { code: 'G1-MATH-COMMUNITY-006', theme: 'हाम्रो समुदाय', page: 57, indicator: 'अप्रामाणिक नापको प्रयोग गरी ठोस वस्तुहरू नापेर अग्लो र होचो, लामो र छोटो छुट्याउन।' },
+  { code: 'G1-MATH-SCHOOL-001', theme: 'हाम्रो विद्यालय', page: 58, indicator: 'पहिलोदेखि दसौँसम्मका स्थान पहिचान गर्न।' },
+  { code: 'G1-MATH-SCHOOL-002', theme: 'हाम्रो विद्यालय', page: 58, indicator: 'ठोस सामग्री, चित्र र सङ्केत प्रयोग गरी हात नलगाई आउने र योगफल १०० सम्म आउने दुईवटा सङ्ख्याहरूको जोड गर्न।' },
+  { code: 'G1-MATH-SCHOOL-003', theme: 'हाम्रो विद्यालय', page: 58, indicator: 'ठोस वस्तुको प्रयोग गरी १० सम्मका सङ्ख्याको घटाउ गर्न।' },
+  { code: 'G1-MATH-SCHOOL-004', theme: 'हाम्रो विद्यालय', page: 58, indicator: 'ठोस वस्तुको प्रयोग गरी २० सम्मका सङ्ख्याको घटाउ गर्न।' },
+  { code: 'G1-MATH-CREATION-001', theme: 'मेरो सिर्जना', page: 60, indicator: 'सिधा र वक्र रेखा पहिचान गर्न तथा सिधा रेखा र वक्र रेखा कोर्न।' },
+  { code: 'G1-MATH-CREATION-002', theme: 'मेरो सिर्जना', page: 60, indicator: 'आफ्नो वरपर पाइने वस्तुमा भएका ज्यामितीय आकारहरू (त्रिभुज, चतुर्भुज र वृत्त) चिनाउन।' },
+  { code: 'G1-MATH-COMMUNICATION-001', theme: 'सञ्चार प्रविधि र बजार', page: 61, indicator: 'चलनचल्ती रहेका नेपाली सिक्का तथा नोट चिन्न र तिनको प्रयोग गर्न।' },
+  { code: 'G1-MATH-COMMUNICATION-002', theme: 'सञ्चार प्रविधि र बजार', page: 61, indicator: 'चित्रकथाबाट जानकारी लिन र दिन।' },
+].map((item) => ({
+  outcomeCode: `CDC-${item.code}`,
+  sourceCode: 'CDC-STUDENT-ASSESSMENT-GUIDE-G1-3-2076',
+  sourceVersion: '2076',
+  grade: 1,
+  subjectCode: 'MATH',
+  subjectName: 'Mathematics',
+  themeTitle: item.theme,
+  skillArea: 'mathematical_reasoning',
+  indicator: item.indicator,
+  suggestedAssessmentTasks: ['अवलोकन', 'मौखिक प्रश्नोत्तर', 'लिखित कार्य', 'परियोजना कार्य'],
+  suggestedAssessmentTools: ['रुजुसूची', 'मौखिक प्रश्नोत्तर', 'विद्यार्थी कार्य नमुना'],
+  sourceLocation: {
+    pdfPage: item.page,
+    printedPage: item.page - 53,
+    section: `Grade 1 Mathematics learning achievement assessment form: ${item.theme}`,
+  },
+}));
 const assessmentScales = [
   {
     scaleCode: 'CDC-G45-LEARNING-OUTCOME-LEVEL-2083',
@@ -1347,7 +1387,7 @@ async function main() {
   const methodDocs = assessmentMethods.map((item) => ({
     ...item, sourceId: sourceIds.get(item.sourceCode), isActive: true,
   }));
-  const outcomeDocs = [...learningOutcomes, ...nepaliLearningOutcomes, ...nepaliDailyLifeLearningOutcomes, ...nepaliThemeLearningOutcomes].map((item) => ({ ...item, sourceId: sourceIds.get(item.sourceCode), isActive: true }));
+  const outcomeDocs = [...learningOutcomes, ...nepaliLearningOutcomes, ...nepaliDailyLifeLearningOutcomes, ...nepaliThemeLearningOutcomes, ...gradeOneMathLearningOutcomes].map((item) => ({ ...item, sourceId: sourceIds.get(item.sourceCode), isActive: true }));
   const scaleDocs = assessmentScales.map((item) => ({
     ...item, sourceId: sourceIds.get(item.sourceCode), isActive: true,
   }));
