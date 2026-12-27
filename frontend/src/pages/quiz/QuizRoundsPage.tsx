@@ -60,19 +60,11 @@ export function QuizRoundsPage() {
   const update=(index:number,key:keyof Round,value:unknown)=>setRounds(current=>current.map((round,i)=>i===index?{...round,[key]:value}:round));
   const toggleRound=(index:number,checked:boolean)=>setSelectedRounds(current=>checked?[...new Set([...current,index])]:current.filter(item=>item!==index));
 
-  const removeRound=async(index:number)=>{
-    const round=rounds[index];
-    if(round._id){
-      try{await api.delete(`/quiz/quizzes/${quizId}/rounds/${round._id}`);}
-      catch(error){const message=(error as {response?:{data?:{message?:string}}}).response?.data?.message;notifications.show({title:'Could not remove round',message:message||'This round may already be active.',color:'red'});return;}
-    }
-    setRounds(current=>current.map((item,i)=>i===index?blankRound(index):item));
-    setEditingRound(index);
-  };
 
-  const save=async()=>{
+  const save=async(indices?:number[])=>{
     if(rounds.some(round=>!round.name.trim())){notifications.show({title:'Round name required',message:'Give every round a name.',color:'yellow'});return;}
-    const roundsToSave=selectedRounds.length?rounds.filter((_,index)=>selectedRounds.includes(index)):rounds;
+    const targetIndices=indices ?? (selectedRounds.length?selectedRounds:rounds.map((_,index)=>index));
+    const roundsToSave=rounds.filter((_,index)=>targetIndices.includes(index));
     if(rounds.length!==configuredLimit){notifications.show({title:'Round count mismatch',message:`Settings allow ${configuredLimit} rounds; configure exactly ${configuredLimit} before saving.`,color:'yellow'});return;}
     setSaving(true);
     try{
@@ -163,9 +155,9 @@ export function QuizRoundsPage() {
           <Switch label="Audience fallback" checked={round.allowAudienceFallback} onChange={event=>update(index,'allowAudienceFallback',event.currentTarget.checked)}/>
           <NumberInput label="Audience answer time (seconds)" min={1} max={3600} disabled={!round.allowAudienceFallback} value={round.audienceAnswerSeconds} onChange={value=>update(index,'audienceAnswerSeconds',Number(value)||1)}/>
           <NumberInput label="Audience marks" min={0} max={1000} disabled={!round.allowAudienceFallback} value={round.audiencePoints} onChange={value=>update(index,'audiencePoints',Number(value)||0)}/>
-          <NumberInput label="Qualification marks" min={0} max={10000} value={round.qualificationMarks} onChange={value=>update(index,'qualificationMarks',Number(value)||0)/>
+          <NumberInput label="Qualification marks" min={0} max={10000} value={round.qualificationMarks} onChange={value=>update(index,'qualificationMarks',Number(value)||0)}/>
         </SimpleGrid>
-        <Group justify="flex-end"><Button loading={saving} onClick={()=>{setSelectedRounds([index]);void save();}}>Save this round</Button></Group>
+        <Group justify="flex-end"><Button loading={saving} onClick={()=>void save([index])}>Save this round</Button></Group>
       </Stack>; })()}
     </Card>}
     <Group justify="flex-end"><Button loading={saving} onClick={()=>void save()} disabled={rounds.length===0}>Save {selectedRounds.length===rounds.length?'all rounds':selectedRounds.length?'selected rounds':'all rounds'}</Button></Group>
