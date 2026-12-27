@@ -2205,6 +2205,10 @@ export class QuizzesService {
   async getSelectionQuestionPool(id: string, userId: string, role: UserRole, schoolId: string) {
     const quiz = await this.findDoc(id);
     this.assertCanManageQuiz(quiz, userId, role);
+    if (role === UserRole.TEACHER && quiz.programmeType === 'subject_classroom') {
+      if (!quiz.timetableSlot || !quiz.classId) throw new ForbiddenException('A subject-period quiz must have a valid timetable assignment');
+      await this.assertTeacherTimetableAccess(userId, role, quiz.timetableSlot, String(quiz.classId));
+    }
     const topics = quiz.selectionAssessment?.topics?.length
       ? quiz.selectionAssessment.topics
       : quiz.topics ?? [];
@@ -2365,6 +2369,10 @@ export class QuizzesService {
   ) {
     const quiz = await this.findDoc(id);
     this.assertCanManageQuiz(quiz, userId, role);
+    if (role === UserRole.TEACHER && quiz.programmeType === 'subject_classroom') {
+      if (!quiz.timetableSlot || !quiz.classId) throw new ForbiddenException('A subject-period quiz must have a valid timetable assignment');
+      await this.assertTeacherTimetableAccess(userId, role, quiz.timetableSlot, String(quiz.classId));
+    }
     if (!quiz.selectionDate) throw new BadRequestException('This quiz is not configured with a selection round');
     if (['live', 'completed', 'cancelled'].includes(quiz.status)) throw new BadRequestException('Selection settings cannot be changed after the session starts');
     const existingAttempts = await this.attemptModel.countDocuments({ quizId: quiz._id });
