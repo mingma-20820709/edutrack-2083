@@ -2269,7 +2269,7 @@ export class QuizzesService {
     }
 
     if (quiz.questionSource === 'shared_academic') {
-      const filter: Record<string, unknown> = { status: 'approved', verificationStatus: 'verified' };
+      const filter: Record<string, unknown> = { status: 'approved' };
       if (subject) filter.subject = subject;
       if (classLevel) filter.classLevel = classLevel;
       if (difficulty) filter.difficulty = difficulty;
