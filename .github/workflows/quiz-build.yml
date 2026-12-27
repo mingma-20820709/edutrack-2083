@@ -48,7 +48,7 @@ jobs:
           cache-dependency-path: backend/package-lock.json
       - run: npm install --package-lock=true --legacy-peer-deps --no-audit --no-fund
       - run: npm run build
-      - run: touch .env && npm run seed:cdc:master -- --dry-run --strict --dataset src/database/seeds/data/cdc/grade9-english-2078.dataset.json && npm run seed:cdc:master -- --dry-run --strict --dataset src/database/seeds/data/cdc/grade10-english-2078.dataset.json && npm run seed:cdc:master -- --dry-run --strict --dataset src/database/seeds/data/cdc/grade10-science-technology-textbook-2080.dataset.json
+      - run: touch .env && npm run seed:cdc:master -- --dry-run --strict --dataset src/database/seeds/data/cdc/grade9-english-2078.dataset.json && npm run seed:cdc:master -- --dry-run --strict --dataset src/database/seeds/data/cdc/grade10-english-2078.dataset.json && npm run seed:cdc:master -- --dry-run --strict --dataset src/database/seeds/data/cdc/grade10-science-technology-textbook-2080.dataset.json && npm run seed:cdc:master -- --dry-run --strict --dataset src/database/seeds/data/cdc/grade10-mathematics-textbook-2080.dataset.json
       - run: npm test
       - run: npm run test:e2e
 
