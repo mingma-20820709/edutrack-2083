@@ -60,11 +60,6 @@ export function QuizzesPage() {
         title: title.trim(),
         description: description.trim() || undefined,
         programmeType,
-        participationMode: 'individual',
-        noOfRounds: 1,
-        participantCount: 0,
-        groupCount: 0,
-        membersPerGroup: 0,
         eventId,
       });
       notifications.show({ title: 'Quiz created', message: 'Your quiz workspace is ready. Configure the competition in its dedicated pages.', color: 'green' });
