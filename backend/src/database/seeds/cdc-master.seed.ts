@@ -206,7 +206,8 @@ async function main() {
     sourceDocuments: dataset.sources?.length ?? 0,
     totals: counts.reduce((sum, row) => sum + row.planned, 0),
     collections: counts,
-    validationErrors: errors,\n    strictValidation: strict,
+    validationErrors: errors,
+    strictValidation: strict,
     safety: 'Upsert only. No collection drops, deletes, truncation, or writes to school-owned collections.',
   }, null, 2));
 
