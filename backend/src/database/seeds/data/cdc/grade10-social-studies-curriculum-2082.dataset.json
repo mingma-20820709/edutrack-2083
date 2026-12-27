@@ -10,7 +10,7 @@
     "subject": "Social Studies",
     "curriculumEdition": "2082 BS",
     "completeness": "verified-grade-specific-curriculum-with-detailed-content-expansion-in-progress-and-project-work",
-    "notes": "Grade 10-specific Social Studies curriculum slice: 10 official subject areas, 32 grade-wise learning outcomes, 4 credit hours / 128 annual working hours, detailed content rows 1.1–1.2, 2.1–2.3, 3.1–3.4, 4.1–4.2, 5.1, 6.1–6.3, 7.1, 7.3–7.4, selected history rows (Panchayat and multiparty eras), 9.1 and 10.1–10.2, with source-prescribed topics, suggested activities and assessment approaches where extracted, plus 28 project/practical tasks and common project assessment guidance. Detailed row 7.2 (financial literacy), some intervening history rows and other rows still require extraction. Individual row hour allocations are stored only where explicitly printed."
+    "notes": "Grade 10-specific Social Studies curriculum slice: 10 official subject areas, 32 grade-wise learning outcomes, 4 credit hours / 128 annual working hours, detailed content rows 1.1–1.2, 2.1–2.3, 3.1–3.4, 4.1–4.2, 5.1, 6.1–6.3, 7.1, 7.3–7.4, historical rows covering the 2007–2017 democratic decade, Panchayat era, multiparty era, democratic republican era and Renaissance, 9.1 and 10.1–10.2, with source-prescribed topics, suggested activities and assessment approaches where extracted, plus 28 project/practical tasks and common project assessment guidance. Detailed row 7.2 (financial literacy), some intervening history rows and other rows still require extraction. Individual row hour allocations are stored only where explicitly printed."
   },
   "sources": [
     {
@@ -5160,6 +5160,429 @@
         "parentCode": "SEC2082-G10-SOC-CONTENT-10-2-FAMILY-PLAN",
         "sourcePage": "49",
         "pdfPage": 51,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-8-1-DEMOCRATIC-DECADE",
+        "title": "प्रजातान्त्रिक व्यवस्थाको एक दशक (२००७–२०१७)",
+        "nodeType": "CONTENT_SECTION",
+        "order": 1,
+        "parentCode": "SEC2082-G10-SOC-AREA-08",
+        "sourcePage": "44",
+        "pdfPage": 46,
+        "description": "Official Grade 10 detailed content row; no separate working-hour value is printed in the source row.",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-8-1-DEMOCRATIC-DECADE-TOPIC-01",
+        "title": "वि.स. २००७ को राजनीतिक घटना",
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-8-1-DEMOCRATIC-DECADE",
+        "sourcePage": "44",
+        "pdfPage": 46,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-8-1-DEMOCRATIC-DECADE-TOPIC-02",
+        "title": "वि.स. २००७–२०१७ सम्मका सामाजिक तथा आर्थिक उपलब्धि र प्रभाव",
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-8-1-DEMOCRATIC-DECADE",
+        "sourcePage": "44",
+        "pdfPage": 46,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-8-1-DEMOCRATIC-DECADE-ACT-01",
+        "title": "वि.स. २००७ को राजनीतिक घटना अध्ययन",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 1,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-8-1-DEMOCRATIC-DECADE",
+        "description": "वि.स. २००७ सालको राजनीतिक अवस्थासम्बन्धी फोटो, चित्र, स्लाइड वा भिडियो प्रदर्शन गरी कथाकथन, प्रश्नोत्तर र छलफल गर्ने।",
+        "method": "STORYTELLING_AND_DISCUSSION",
+        "sourcePage": "44",
+        "pdfPage": 46,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-8-1-DEMOCRATIC-DECADE-ACT-02",
+        "title": "वि.स. २००७–२०१७ का उपलब्धि अध्ययन",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 2,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-8-1-DEMOCRATIC-DECADE",
+        "description": "सामाजिक तथा आर्थिक उपलब्धि र प्रभाव देखाउने चार्ट वा स्लाइड प्रस्तुत गरी प्रश्नोत्तर र छलफल गर्ने।",
+        "method": "CHART_DISCUSSION",
+        "sourcePage": "44",
+        "pdfPage": 46,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-8-1-DEMOCRATIC-DECADE-ASSESS-01",
+        "title": "वि.स. २००७ को राजनीतिक घटनाको विश्लेषण",
+        "nodeType": "ASSESSMENT_METHOD",
+        "order": 1,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-8-1-DEMOCRATIC-DECADE",
+        "sourcePage": "44",
+        "pdfPage": 46,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-8-1-DEMOCRATIC-DECADE-ASSESS-02",
+        "title": "वि.स. २००७–२०१७ का आर्थिक र सामाजिक उपलब्धि उल्लेख",
+        "nodeType": "ASSESSMENT_METHOD",
+        "order": 2,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-8-1-DEMOCRATIC-DECADE",
+        "sourcePage": "44",
+        "pdfPage": 46,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-8-1-DEMOCRATIC-DECADE-ASSESS-03",
+        "title": "नमुना अन्तर्वार्ताको अवलोकन",
+        "nodeType": "ASSESSMENT_METHOD",
+        "order": 3,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-8-1-DEMOCRATIC-DECADE",
+        "sourcePage": "44",
+        "pdfPage": 46,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-8-4-REPUBLICAN-ERA",
+        "title": "लोकतान्त्रिक गणतन्त्रात्मक शासन व्यवस्था (वि.स. २०६३ देखि हालसम्म)",
+        "nodeType": "CONTENT_SECTION",
+        "order": 1,
+        "parentCode": "SEC2082-G10-SOC-AREA-08",
+        "sourcePage": "46",
+        "pdfPage": 48,
+        "description": "Official Grade 10 detailed content row; no separate working-hour value is printed in the source row.",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-8-4-REPUBLICAN-ERA-TOPIC-01",
+        "title": "वि.स. २०६३ सालको राजनीतिक घटना",
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-8-4-REPUBLICAN-ERA",
+        "sourcePage": "46",
+        "pdfPage": 48,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-8-4-REPUBLICAN-ERA-TOPIC-02",
+        "title": "वि.स. २०६३ देखि हालसम्मका सामाजिक तथा आर्थिक उपलब्धि",
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-8-4-REPUBLICAN-ERA",
+        "sourcePage": "46",
+        "pdfPage": 48,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-8-4-REPUBLICAN-ERA-ACT-01",
+        "title": "वि.स. २०६३ को राजनीतिक घटना अध्ययन",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 1,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-8-4-REPUBLICAN-ERA",
+        "description": "वि.स. २०६३ को लोकतान्त्रिक आन्दोलनसम्बन्धी फोटो वा भिडियो प्रदर्शन गरी छलफल गर्ने।",
+        "method": "VISUAL_SOURCE_DISCUSSION",
+        "sourcePage": "46",
+        "pdfPage": 48,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-8-4-REPUBLICAN-ERA-ACT-02",
+        "title": "गणतन्त्रात्मक शासनकालका उपलब्धि विश्लेषण",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 2,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-8-4-REPUBLICAN-ERA",
+        "description": "सन्दर्भ सामग्री अध्ययन गरी वि.स. २०६३ देखि हालसम्मका सामाजिक तथा आर्थिक उपलब्धि र प्रभावको सूची समूहमा तयार गरी प्रस्तुत गर्ने।",
+        "method": "GROUP_RESEARCH",
+        "sourcePage": "46",
+        "pdfPage": 48,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-8-4-REPUBLICAN-ERA-ASSESS-01",
+        "title": "लोकतान्त्रिक शासन व्यवस्थाको अर्थ स्पष्ट गर्ने",
+        "nodeType": "ASSESSMENT_METHOD",
+        "order": 1,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-8-4-REPUBLICAN-ERA",
+        "sourcePage": "46",
+        "pdfPage": 48,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-8-4-REPUBLICAN-ERA-ASSESS-02",
+        "title": "गणतन्त्रात्मक शासन व्यवस्थाका सामाजिक तथा आर्थिक उपलब्धिको विश्लेषण",
+        "nodeType": "ASSESSMENT_METHOD",
+        "order": 2,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-8-4-REPUBLICAN-ERA",
+        "sourcePage": "46",
+        "pdfPage": 48,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-8-4-REPUBLICAN-ERA-ASSESS-03",
+        "title": "छलफल र प्रस्तुतिमा सहभागिताको अवलोकन",
+        "nodeType": "ASSESSMENT_METHOD",
+        "order": 3,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-8-4-REPUBLICAN-ERA",
+        "sourcePage": "46",
+        "pdfPage": 48,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-8-5-RENAISSANCE",
+        "title": "पुनर्जागरण",
+        "nodeType": "CONTENT_SECTION",
+        "order": 1,
+        "parentCode": "SEC2082-G10-SOC-AREA-08",
+        "sourcePage": "46",
+        "pdfPage": 48,
+        "description": "Official Grade 10 detailed content row; no separate working-hour value is printed in the source row.",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-8-5-RENAISSANCE-TOPIC-01",
+        "title": "पुनर्जागरणको परिचय",
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-8-5-RENAISSANCE",
+        "sourcePage": "46",
+        "pdfPage": 48,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-8-5-RENAISSANCE-TOPIC-02",
+        "title": "मानव जीवनमा पुनर्जागरणले पारेको प्रभाव",
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-8-5-RENAISSANCE",
+        "sourcePage": "46",
+        "pdfPage": 48,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-8-5-RENAISSANCE-ACT-01",
+        "title": "पुनर्जागरणको परिचय",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 1,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-8-5-RENAISSANCE",
+        "description": "पुनर्जागरणसम्बन्धी तथ्यको चार्ट वा स्लाइड प्रदर्शन गरी परिचय स्पष्ट पार्ने।",
+        "method": "CHART_PRESENTATION",
+        "sourcePage": "46",
+        "pdfPage": 48,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-8-5-RENAISSANCE-ACT-02",
+        "title": "पुनर्जागरणको प्रभाव अध्ययन",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 2,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-8-5-RENAISSANCE",
+        "description": "सन्दर्भ सामग्री अध्ययन र समूह छलफलबाट मानव जीवनमा पुनर्जागरणले पारेको प्रभाव प्रस्तुत गर्ने।",
+        "method": "GROUP_RESEARCH",
+        "sourcePage": "46",
+        "pdfPage": 48,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-8-5-RENAISSANCE-ASSESS-01",
+        "title": "पुनर्जागरणको परिचय दिने",
+        "nodeType": "ASSESSMENT_METHOD",
+        "order": 1,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-8-5-RENAISSANCE",
+        "sourcePage": "46",
+        "pdfPage": 48,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-8-5-RENAISSANCE-ASSESS-02",
+        "title": "मानव जीवनमा पुनर्जागरणको प्रभाव उल्लेख गर्ने",
+        "nodeType": "ASSESSMENT_METHOD",
+        "order": 2,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-8-5-RENAISSANCE",
+        "sourcePage": "46",
+        "pdfPage": 48,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-8-5-RENAISSANCE-ASSESS-03",
+        "title": "छलफल र प्रस्तुतिमा सहभागिताको अवलोकन",
+        "nodeType": "ASSESSMENT_METHOD",
+        "order": 3,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-8-5-RENAISSANCE",
+        "sourcePage": "46",
+        "pdfPage": 48,
         "curriculumVersionCode": "SEC-2082-G9-10",
         "gradeCode": "G10",
         "subjectCode": "SOC",
