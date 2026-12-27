@@ -98,8 +98,11 @@ export function QuizSettingsPage() {
     }
     setSaving(true);
     try {
+      const editableForm = Object.fromEntries(
+        Object.entries(form).filter(([key]) => !['subject', 'className', 'section', 'durationMinutes', 'timetableSlot'].includes(key)),
+      );
       const payload = {
-        ...form,
+        ...editableForm,
         title: form.title.trim(),
         description: form.description?.trim() || '',
         selectionDate: hasSelection && form.selectionDate ? new Date(form.selectionDate).toISOString() : null,
