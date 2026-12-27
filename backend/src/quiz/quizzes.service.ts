@@ -261,6 +261,8 @@ export class QuizzesService {
         classLevel: programme.className,
         difficulty: programme.difficulty as AutoPickQuestionsDto['difficulty'],
         categories: categories.length ? categories : undefined,
+        curriculumUnits: programme.curriculumUnits ?? [],
+        curriculumLessons: programme.curriculumLessons ?? [],
         topics: round.questionTopics?.length ? round.questionTopics : programme.topics ?? [],
         types: allowedTypes,
         excludeQuestionIds: excludedIds,
