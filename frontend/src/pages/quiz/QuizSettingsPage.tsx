@@ -18,6 +18,10 @@ type Settings = {
   extraQuestionsPerRound: number;
   selectionDate?: string;
   finalCompetitionDate?: string;
+  curriculumUnits: string[];
+  curriculumLessons: string[];
+  topics: string[];
+  curriculumDetails: Array<{ unitTitle: string; unitOrder?: number; lessonTitle: string; topics: string[] }>;
 };
 
 const defaults: Settings = {
@@ -120,6 +124,28 @@ export function QuizSettingsPage() {
             <Select label="Purpose" value={form.purpose} onChange={(value) => value && change('purpose', value as Settings['purpose'])} data={[{ value: 'subject', label: 'Subject / academic quiz' }, { value: 'gk_growth', label: 'GK growth quiz' }]}/>
             <Select label="Question bank" value={form.questionSource} onChange={(value) => value && change('questionSource', value as Settings['questionSource'])} data={[{ value: 'academic_bank', label: 'School academic question bank' }, { value: 'shared_academic', label: 'Shared academic question bank' }, { value: 'independent_gk', label: 'Independent GK question bank' }]}/>
           </SimpleGrid>
+        </Stack>
+      </Card>
+      <Card withBorder radius="lg" p="lg">
+        <Stack gap="md">
+          <Title order={4}>Curriculum scope</Title>
+          <Text size="sm" c="dimmed">Select units or chapters, then choose lessons and their topics. Options are taken from approved questions matching this quiz’s class, subject and question bank.</Text>
+          <MultiSelect searchable clearable label="Units / chapters" placeholder={curriculumLoading ? 'Loading curriculum…' : 'Select units or chapters'} data={curriculum.map(unit => ({ value: unit.title, label: unit.title }))} value={form.curriculumUnits} onChange={(values) => {
+            const selectedUnits = curriculum.filter(unit => values.includes(unit.title));
+            const lessons = selectedUnits.flatMap(unit => unit.lessons.filter(lesson => form.curriculumLessons.includes(`${unit.title}::${lesson.title}`)).map(lesson => `${unit.title}::${lesson.title}`));
+            const details = selectedUnits.flatMap(unit => unit.lessons.filter(lesson => lessons.includes(`${unit.title}::${lesson.title}`)).map(lesson => ({ unitTitle: unit.title, lessonTitle: lesson.title, topics: lesson.topics.filter(topic => form.topics.includes(topic)) })));
+            setForm(current => ({ ...current, curriculumUnits: values, curriculumLessons: lessons, topics: details.flatMap(item => item.topics), curriculumDetails: details }));
+          }} disabled={curriculumLoading || curriculum.length === 0}/>
+          <MultiSelect searchable clearable label="Lessons" placeholder="Select lessons from chosen units" data={curriculum.filter(unit => form.curriculumUnits.includes(unit.title)).flatMap(unit => unit.lessons.map(lesson => ({ value: `${unit.title}::${lesson.title}`, label: `${unit.title} — ${lesson.title}` })))} value={form.curriculumLessons} onChange={(values) => {
+            const details = curriculum.filter(unit => form.curriculumUnits.includes(unit.title)).flatMap(unit => unit.lessons.filter(lesson => values.includes(`${unit.title}::${lesson.title}`)).map(lesson => ({ unitTitle: unit.title, lessonTitle: lesson.title, topics: lesson.topics.filter(topic => form.topics.includes(topic)) })));
+            setForm(current => ({ ...current, curriculumLessons: values, topics: details.flatMap(item => item.topics), curriculumDetails: details }));
+          }} disabled={form.curriculumUnits.length === 0}/>
+          <MultiSelect searchable clearable label="Topics" placeholder="Select topics from chosen lessons" data={curriculum.filter(unit => form.curriculumUnits.includes(unit.title)).flatMap(unit => unit.lessons.filter(lesson => form.curriculumLessons.includes(`${unit.title}::${lesson.title}`)).flatMap(lesson => lesson.topics.map(topic => ({ value: `${unit.title}::${lesson.title}::${topic}`, label: `${unit.title} — ${lesson.title} — ${topic}` }))))} value={form.curriculumDetails.flatMap(item => item.topics.map(topic => `${item.unitTitle}::${item.lessonTitle}::${topic}`))} onChange={(values) => {
+            const selected = new Set(values);
+            const details = curriculum.filter(unit => form.curriculumUnits.includes(unit.title)).flatMap(unit => unit.lessons.filter(lesson => form.curriculumLessons.includes(`${unit.title}::${lesson.title}`)).map(lesson => ({ unitTitle: unit.title, lessonTitle: lesson.title, topics: lesson.topics.filter(topic => selected.has(`${unit.title}::${lesson.title}::${topic}`)) })));
+            setForm(current => ({ ...current, topics: details.flatMap(item => item.topics), curriculumDetails: details }));
+          }} disabled={form.curriculumLessons.length === 0}/>
+          {curriculum.length === 0 && !curriculumLoading && <Alert color="yellow" title="No curriculum options found">No approved questions with unit, lesson and topic metadata were found for this quiz’s current class, subject and question source.</Alert>}
         </Stack>
       </Card>
       <Card withBorder radius="lg" p="lg">
