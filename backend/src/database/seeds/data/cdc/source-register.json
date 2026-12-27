@@ -320,6 +320,20 @@
       "edition": "2082 BS",
       "verificationStatus": "catalog_verified",
       "notes": "Official CDC publication page identifies the Grade 10 Optional Office Operations and Accounting textbook edition 2082. Verify the full book and the corresponding curriculum before importing detailed content."
+    },
+    {
+      "code": "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10",
+      "title": "स्वास्थ्य र शारीरिक शिक्षा पाठ्यक्रम, २०८२ — माध्यमिक तह (कक्षा ९–१०)",
+      "publisher": "Government of Nepal, Ministry of Education, Science and Technology; Curriculum Development Centre",
+      "url": "https://giwmscdnone.gov.np/media/pdf_upload/HPE%20grade%209-10-G._af0az3b.pdf",
+      "sourceType": "official_curriculum_pdf",
+      "coverage": [
+        "Grades 9-10 Health and Physical Education"
+      ],
+      "edition": "2082 BS",
+      "verificationStatus": "verified",
+      "sourcePages": "Title/workload: PDF page 1 (4 credit hours, 128 annual working hours); Grade 10 detailed content examples: PDF pages 5, 10-12 and 14.",
+      "notes": "Official CDC curriculum PDF identifies Grades 9-10, Grade 10 subject code 3041, 4 credit hours and 128 annual working hours. The curriculum has nine subject areas and theory/practical hour allocations. Import full Grade 10 learning outcomes, detailed content, activities, assessment guidance and practical/project tasks only after extracting all relevant pages and auditing the grade-specific columns."
     }
   ]
 }
