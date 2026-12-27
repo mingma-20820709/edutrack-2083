@@ -148,7 +148,7 @@ A further 33 initial Grade 3 Mathematics outcomes are imported from physical PDF
 
 ### Current Grades 1-3 annex import snapshot
 
-The seed currently assembles approximately 802 outcome records from this guide: 257 English, 142 Grade 1 Nepali, 126 Grade 2 Nepali, 198 Grade 3 Nepali, 20 Grade 1 Mathematics, 26 Grade 2 Mathematics and 33 Grade 3 Mathematics. This is a source-specific partial import, not a complete or certified CDC curriculum database. The Nepali and Mathematics rows added in the recent passes are explicitly first-pass transcriptions and need editorial verification. Grade 2-3 English beyond the initial theme samples still needs extraction.
+The seed currently assembles approximately 1,057 outcome records from this guide: 512 English (including 255 first-pass Grade 2 theme rows), 142 Grade 1 Nepali, 126 Grade 2 Nepali, 198 Grade 3 Nepali, 20 Grade 1 Mathematics, 26 Grade 2 Mathematics and 33 Grade 3 Mathematics. This is a source-specific partial import, not a complete or certified CDC curriculum database. The Nepali and Mathematics rows added in the recent passes are explicitly first-pass transcriptions and need editorial verification. Grade 2-3 English beyond the initial theme samples still needs extraction.
 
 ### First Nepali extraction: Grade 2
 
