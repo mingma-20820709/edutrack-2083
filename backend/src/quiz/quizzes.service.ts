@@ -2406,12 +2406,13 @@ export class QuizzesService {
     if (quiz.classId) studentFilter.currentClassId = quiz.classId;
     const students = await this.studentModel.find(studentFilter).select('_id').lean();
     if (students.length !== eligibleIds.length) throw new BadRequestException('One or more selected students are inactive or unavailable');
-    const existingQuestionPool = quiz.selectionAssessment?.questionPool?.length
-      ? quiz.selectionAssessment.questionPool
-      : quiz.questions ?? [];
-    const sourceQuestionPool = existingQuestionPool.length
-      ? existingQuestionPool
+    const savedSelectionPool = quiz.selectionAssessment?.questionPool ?? [];
+    const bankQuestionPool = savedSelectionPool.length
+      ? savedSelectionPool
       : await this.buildSelectionQuestionPool(quiz, schoolId, topics);
+    // Keep manually attached quiz questions as a fallback only when the configured
+    // source bank has no matching questions.
+    const sourceQuestionPool = bankQuestionPool.length ? bankQuestionPool : quiz.questions ?? [];
     let available = sourceQuestionPool;
     if (body.questionIds?.length) {
       const ids = new Set(body.questionIds.map(String));
