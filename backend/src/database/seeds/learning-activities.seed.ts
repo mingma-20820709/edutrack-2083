@@ -1127,6 +1127,40 @@ const learningOutcomes = learningOutcomeRows.flatMap(([grade, themeTitle, skillA
   })),
 );
 
+const gradeOneNepaliRows = [
+  "कुराकानी, संवाद, छलफल र प्रश्नोत्तरका क्रममा उपयुक्त भाषाको प्रयोग गर्ने।",
+  "पारिवारिक परिवेशमा प्रयोग हुने शब्द पहिचान गरी प्रयोग गर्ने।",
+  "सङ्केतक जोडी विभिन्न आकृति र चित्र निर्माण गर्ने।",
+  "पाठमा प्रयुक्त दैनिक प्रयोगमा आउने शब्द र शीर्षक शब्द पढ्ने (अनुच्चारण वा अनुकरण गर्ने)।",
+  "पढेका वर्ण तथा मात्राको सङ्केतन र विसङ्केतन गरी लेख्ने।",
+  "शब्दमा अक्षर छुट्याउन र जोड्न, थप्न, हटाउन र परिवर्तन गर्न (जोड्न र छुट्याउन मात्र)।",
+  "विसङ्केतक शब्दका सुरु र अन्त्यका ध्वनि पहिचान र उच्चारण गर्ने।",
+  "चित्र, शीर्षक, पाठ परिवेश र सन्दर्भका आधारमा छलफल र प्रश्नोत्तर गर्ने।",
+  "पाठगत परिवेश, पात्र र सन्दर्भको पहिचान, छलफल, प्रश्नोत्तर एवं तुलना गर्ने।",
+  "शब्दअनुसारका चित्र र चित्रअनुसारका शब्द पहिचान गरी प्रश्नोत्तर गर्ने।",
+  "क्रियाका काल, पदसङ्गति र चिह्नको सचेततासहित मौखिक तथा लिखित अभिव्यक्ति दिने।",
+  "विषयक्षेत्रगत सिकाइको परीक्षण (विद्यार्थी कार्यपुस्तिकामा समावेश गरिएको क्रियाकलापका आधारमा)।",
+];
+
+const nepaliLearningOutcomes = gradeOneNepaliRows.map((indicator, index) => ({
+  outcomeCode: `CDC-G1-NEP-MY-FAMILY-${String(index + 1).padStart(3, '0')}`,
+  sourceCode: 'CDC-STUDENT-ASSESSMENT-GUIDE-G1-3-2076',
+  sourceVersion: '2076',
+  grade: 1,
+  subjectCode: 'NEP',
+  subjectName: 'Nepali',
+  themeTitle: 'मेरो परिवार',
+  skillArea: 'integrated_language',
+  indicator,
+  suggestedAssessmentTasks: ['मौखिक कार्य', 'लिखित कार्य', 'अवलोकन'],
+  suggestedAssessmentTools: ['रुजुसूची', 'मौखिक प्रश्नोत्तर', 'विद्यार्थी कार्य नमुना'],
+  sourceLocation: {
+    pdfPage: 19,
+    printedPage: 5,
+    section: 'Grade 1 Nepali learning achievement assessment form: मेरो परिवार',
+  },
+}));
+
 const assessmentScales = [
   {
     scaleCode: 'CDC-G45-LEARNING-OUTCOME-LEVEL-2083',
@@ -1228,7 +1262,7 @@ async function main() {
   const methodDocs = assessmentMethods.map((item) => ({
     ...item, sourceId: sourceIds.get(item.sourceCode), isActive: true,
   }));
-  const outcomeDocs = learningOutcomes.map((item) => ({ ...item, sourceId: sourceIds.get(item.sourceCode), isActive: true }));
+  const outcomeDocs = [...learningOutcomes, ...nepaliLearningOutcomes].map((item) => ({ ...item, sourceId: sourceIds.get(item.sourceCode), isActive: true }));
   const scaleDocs = assessmentScales.map((item) => ({
     ...item, sourceId: sourceIds.get(item.sourceCode), isActive: true,
   }));
