@@ -216,6 +216,32 @@
       "verificationStatus": "verified",
       "sourcePages": "Grade 10 subject areas and grade-wise learning outcomes: printed pages 2-4; subject workload 4 credit hours / 128 annual working hours: title page",
       "notes": "The extracted PDF cover contains a stale 2079 heading, while its internal title page identifies the curriculum as 2082. Dataset imports the Grade 10-specific outcomes and prescribed workload; detailed content tables, activities and assessment criteria remain to be extracted."
+    },
+    {
+      "code": "CDC-GRADE-10-NEPALI-TEXTBOOK-2082",
+      "title": "नेपाली कक्षा १० (२०८२)",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/content/596/nepali-class---10/",
+      "sourceType": "official_textbook_publication_page",
+      "coverage": [
+        "Grade 10 Nepali"
+      ],
+      "edition": "2082 BS",
+      "verificationStatus": "catalog_verified",
+      "notes": "The official CDC publication page identifies the Grade 10 Nepali textbook edition 2082. The linked PDF and its complete contents hierarchy must be retrieved and checked before importing content nodes."
+    },
+    {
+      "code": "CDC-GRADE-10-ENGLISH-TEXTBOOK-2082",
+      "title": "अंग्रेजी कक्षा १० (२०८२)",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/content/590/english-class---10/",
+      "sourceType": "official_textbook_publication_page",
+      "coverage": [
+        "Grade 10 English"
+      ],
+      "edition": "2082 BS",
+      "verificationStatus": "catalog_verified",
+      "notes": "The official CDC publication page identifies the Grade 10 English textbook edition 2082. The linked PDF and its complete contents hierarchy must be retrieved and checked before importing content nodes."
     }
   ]
 }
