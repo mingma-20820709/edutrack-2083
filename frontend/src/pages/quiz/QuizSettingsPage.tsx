@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
-import { Alert, Badge, Button, Card, Group, NumberInput, Select, SimpleGrid, Skeleton, Stack, Text, TextInput, Textarea, Title } from '@mantine/core';
+import { Alert, Badge, Button, Card, Group, MultiSelect, NumberInput, Select, SimpleGrid, Skeleton, Stack, Text, TextInput, Textarea, Title } from '@mantine/core';
 import { notifications } from '@mantine/notifications';
 import { useParams } from 'react-router-dom';
 import api from '../../lib/api';
+import { markQuizWorkspaceSaved } from '../../lib/quizWorkspace';
 
 type Settings = {
   title: string;
@@ -23,19 +24,19 @@ const defaults: Settings = {
   title: '', description: '', participationMode: 'individual',
   questionSource: 'academic_bank', purpose: 'subject', noOfRounds: 1,
   participantCount: 0, groupCount: 0, membersPerGroup: 0,
-  extraQuestionsPerRound: 2, selectionDate: '', finalCompetitionDate: '',
+  extraQuestionsPerRound: 2, selectionDate: '', finalCompetitionDate: '', curriculumUnits: [], curriculumLessons: [], topics: [], curriculumDetails: [],
 };
 
 function dateValue(value?: string) {
   return value ? new Date(value).toISOString().slice(0, 10) : '';
 }
 
-export function QuizSettingsPage() {
+type CurriculumOption = { title: string; order?: number; lessons: Array<{ title: string; topics: string[] }> };\n\nexport function QuizSettingsPage() {
   const { quizId = '' } = useParams();
   const [form, setForm] = useState<Settings>(defaults);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
-  const [hasSelection, setHasSelection] = useState(false);
+  const [hasSelection, setHasSelection] = useState(false);\n  const [curriculum, setCurriculum] = useState<CurriculumOption[]>([]);\n  const [curriculumLoading, setCurriculumLoading] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -54,9 +55,9 @@ export function QuizSettingsPage() {
           membersPerGroup: Number(data.membersPerGroup ?? 0),
           extraQuestionsPerRound: Number(data.extraQuestionsPerRound ?? 2),
           selectionDate: dateValue(data.selectionDate as string | undefined),
-          finalCompetitionDate: dateValue(data.finalCompetitionDate as string | undefined),
+          finalCompetitionDate: dateValue(data.finalCompetitionDate as string | undefined),\n          curriculumUnits: Array.isArray(data.curriculumUnits) ? data.curriculumUnits as string[] : [],\n          curriculumLessons: Array.isArray(data.curriculumLessons) ? data.curriculumLessons as string[] : [],\n          topics: Array.isArray(data.topics) ? data.topics as string[] : [],\n          curriculumDetails: Array.isArray(data.curriculumDetails) ? data.curriculumDetails as Settings['curriculumDetails'] : [],
         });
-        setHasSelection(Boolean(data.selectionDate || data.finalCompetitionDate));
+        setHasSelection(Boolean(data.selectionDate || data.finalCompetitionDate));\n        setCurriculumLoading(true);\n        api.get<{ units: CurriculumOption[] }>(`/quiz/quizzes/${quizId}/curriculum-options`).then(({ data: options }) => setCurriculum(options.units || [])).catch(() => setCurriculum([])).finally(() => setCurriculumLoading(false));
       })
       .catch(() => notifications.show({ title: 'Could not load settings', message: 'Check your access and try again.', color: 'red' }))
       .finally(() => { if (active) setLoading(false); });
@@ -77,10 +78,10 @@ export function QuizSettingsPage() {
         title: form.title.trim(),
         description: form.description?.trim() || '',
         selectionDate: hasSelection && form.selectionDate ? new Date(form.selectionDate).toISOString() : null,
-        finalCompetitionDate: hasSelection && form.finalCompetitionDate ? new Date(form.finalCompetitionDate).toISOString() : null,
+        finalCompetitionDate: hasSelection && form.finalCompetitionDate ? new Date(form.finalCompetitionDate).toISOString() : null,\n        curriculumUnits: form.curriculumUnits,\n        curriculumLessons: form.curriculumLessons,\n        topics: form.topics,\n        curriculumDetails: form.curriculumDetails,
       };
       await api.patch(`/quiz/quizzes/${quizId}`, payload);
-      notifications.show({ title: 'Settings saved', message: 'Your quiz configuration has been updated.', color: 'green' });
+      markQuizWorkspaceSaved(quizId, 'settings');\n      notifications.show({ title: 'Settings saved', message: 'Your quiz configuration has been updated.', color: 'green' });
     } catch (error) {
       const response = (error as { response?: { data?: { message?: string | string[] } } }).response?.data?.message;
       notifications.show({ title: 'Could not save settings', message: Array.isArray(response) ? response.join(', ') : response || 'Please review the fields and try again.', color: 'red' });
