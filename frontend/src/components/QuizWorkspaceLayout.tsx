@@ -27,6 +27,16 @@ export function QuizWorkspaceLayout() {
   const [savedSections, setSavedSections] = useState<string[]>([]);
 
   useEffect(() => {
+    setSavedSections(getQuizWorkspaceSaved(quizId));
+    const onSaved = (event: Event) => {
+      const detail = (event as CustomEvent<{ quizId: string; saved: string[] }>).detail;
+      if (detail?.quizId === quizId) setSavedSections(detail.saved || []);
+    };
+    window.addEventListener('quiz-workspace-saved', onSaved);
+    return () => window.removeEventListener('quiz-workspace-saved', onSaved);
+  }, [quizId]);
+
+  useEffect(() => {
     let active = true;
     api.get<WorkspaceQuiz>(`/quiz/quizzes/${quizId}`)
       .then(({ data }) => { if (active) setQuiz(data); })
