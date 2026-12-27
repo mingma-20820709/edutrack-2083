@@ -131,7 +131,7 @@ export function QuizReviewPage() {
       <Card withBorder radius="lg" p="lg">
         <Group justify="space-between" mb="xs">
           <Title order={4}>Readiness checklist</Title>
-          <Text fw={700} size="sm" tabularNums>{complete}/{checks.length}</Text>
+          <Text fw={700} size="sm">{complete}/{checks.length}</Text>
         </Group>
         <Progress value={percent} radius="xl" size="sm" color={percent === 100 ? 'green' : 'indigo'} mb="md"/>
         <Stack gap="md">
