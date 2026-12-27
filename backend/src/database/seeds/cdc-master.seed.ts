@@ -1,0 +1,239 @@
+import mongoose from 'mongoose';
+import { readFile } from 'node:fs/promises';
+import { resolve } from 'node:path';
+
+type CdcCollectionName =
+  | 'cdc_curriculum_frameworks'
+  | 'cdc_curriculum_versions'
+  | 'cdc_education_levels'
+  | 'cdc_grades'
+  | 'cdc_programmes'
+  | 'cdc_subjects'
+  | 'cdc_curriculum_subjects'
+  | 'cdc_workload_rules'
+  | 'cdc_subject_workloads'
+  | 'cdc_textbooks'
+  | 'cdc_textbook_editions'
+  | 'cdc_content_nodes'
+  | 'cdc_learning_outcomes'
+  | 'cdc_sources';
+
+type SeedRecord = {
+  code: string;
+  curriculumVersionCode?: string;
+  parentCode?: string | null;
+  verificationStatus: 'verified' | 'needs_review' | 'draft';
+  sourceCodes: string[];
+  [key: string]: unknown;
+};
+
+type Dataset = {
+  formatVersion: 1;
+  datasetCode: string;
+  datasetVersion: string;
+  status: 'draft' | 'verified';
+  generatedAt?: string;
+  sources: Array<{
+    code: string;
+    title: string;
+    publisher: string;
+    url: string;
+    publicationYear?: string | number;
+    retrievedAt?: string;
+  }>;
+  collections: Record<CdcCollectionName, SeedRecord[]>;
+};
+
+const COLLECTIONS: CdcCollectionName[] = [
+  'cdc_curriculum_frameworks',
+  'cdc_curriculum_versions',
+  'cdc_education_levels',
+  'cdc_grades',
+  'cdc_programmes',
+  'cdc_subjects',
+  'cdc_curriculum_subjects',
+  'cdc_workload_rules',
+  'cdc_subject_workloads',
+  'cdc_textbooks',
+  'cdc_textbook_editions',
+  'cdc_content_nodes',
+  'cdc_learning_outcomes',
+  'cdc_sources',
+];
+
+const PARENT_REQUIRED: Partial<Record<CdcCollectionName, CdcCollectionName>> = {
+  cdc_curriculum_versions: 'cdc_curriculum_frameworks',
+  cdc_grades: 'cdc_education_levels',
+  cdc_curriculum_subjects: 'cdc_subjects',
+  cdc_subject_workloads: 'cdc_subjects',
+  cdc_textbook_editions: 'cdc_textbooks',
+  cdc_content_nodes: 'cdc_textbook_editions',
+};
+
+function parseArgs() {
+  const args = process.argv.slice(2);
+  const mode = args.includes('--apply') ? 'apply' : args.includes('--dry-run') ? 'dry-run' : null;
+  const datasetIndex = args.indexOf('--dataset');
+  const datasetPath = datasetIndex >= 0 ? args[datasetIndex + 1] : undefined;
+  if (!mode || (datasetIndex >= 0 && (!datasetPath || datasetPath.startsWith('--')))) {
+    throw new Error(
+      'Usage: npm run seed:cdc:master -- --dry-run [--dataset <json-path>] | --apply [--dataset <json-path>]',
+    );
+  }
+  return { mode, datasetPath: resolve(datasetPath ?? 'src/database/seeds/data/cdc/master.dataset.json') };
+}
+
+function validateDataset(dataset: Dataset) {
+  const errors: string[] = [];
+  if (dataset.formatVersion !== 1) errors.push('Unsupported dataset formatVersion; expected 1.');
+  if (!dataset.datasetCode?.trim()) errors.push('datasetCode is required.');
+  if (!dataset.datasetVersion?.trim()) errors.push('datasetVersion is required.');
+  if (!Array.isArray(dataset.sources) || dataset.sources.length === 0) errors.push('At least one CDC source record is required.');
+
+  for (const name of COLLECTIONS) {
+    const rows = dataset.collections?.[name];
+    if (!Array.isArray(rows)) {
+      errors.push(`Missing collection array: ${name}`);
+      continue;
+    }
+    const seen = new Set<string>();
+    for (const row of rows) {
+      if (!row.code?.trim()) {
+        errors.push(`${name}: every record needs a stable code.`);
+        continue;
+      }
+      const key = `${row.curriculumVersionCode ?? 'GLOBAL'}::${row.code}`;
+      if (seen.has(key)) errors.push(`${name}: duplicate natural key ${key}.`);
+      seen.add(key);
+      if (!Array.isArray(row.sourceCodes) || row.sourceCodes.length === 0) {
+        errors.push(`${name}/${row.code}: sourceCodes must identify supporting CDC sources.`);
+      }
+      if (!['verified', 'needs_review', 'draft'].includes(row.verificationStatus)) {
+        errors.push(`${name}/${row.code}: invalid verificationStatus.`);
+      }
+    }
+  }
+
+  const sourceCodes = new Set((dataset.sources ?? []).map((source) => source.code));
+  for (const name of COLLECTIONS) {
+    for (const row of dataset.collections?.[name] ?? []) {
+      for (const sourceCode of row.sourceCodes ?? []) {
+        if (!sourceCodes.has(sourceCode)) errors.push(`${name}/${row.code}: unknown sourceCode ${sourceCode}.`);
+      }
+    }
+  }
+
+  const codesByCollection = new Map<CdcCollectionName, Set<string>>();
+  for (const name of COLLECTIONS) {
+    codesByCollection.set(name, new Set((dataset.collections?.[name] ?? []).map((row) => row.code)));
+  }
+  for (const [childName, parentName] of Object.entries(PARENT_REQUIRED) as Array<[CdcCollectionName, CdcCollectionName]>) {
+    for (const row of dataset.collections?.[childName] ?? []) {
+      if (!row.parentCode || !codesByCollection.get(parentName)?.has(row.parentCode)) {
+        errors.push(`${childName}/${row.code}: parentCode must reference an existing ${parentName} record.`);
+      }
+    }
+  }
+
+  if (dataset.status !== 'verified') {
+    errors.push('Dataset status is draft. It may be dry-run inspected but cannot be applied.');
+  }
+  for (const name of COLLECTIONS) {
+    const unverified = (dataset.collections?.[name] ?? []).filter((row) => row.verificationStatus !== 'verified');
+    if (unverified.length) errors.push(`${name}: ${unverified.length} record(s) are not verified.`);
+  }
+  return errors;
+}
+
+async function main() {
+  const { mode, datasetPath } = parseArgs();
+  const raw = await readFile(datasetPath, 'utf8');
+  const dataset = JSON.parse(raw) as Dataset;
+  const errors = validateDataset(dataset);
+
+  const counts = COLLECTIONS.map((name) => ({
+    collection: name,
+    planned: dataset.collections[name]?.length ?? 0,
+  }));
+  console.log(JSON.stringify({
+    mode,
+    dataset: dataset.datasetCode,
+    version: dataset.datasetVersion,
+    status: dataset.status,
+    sourceDocuments: dataset.sources?.length ?? 0,
+    totals: counts.reduce((sum, row) => sum + row.planned, 0),
+    collections: counts,
+    validationErrors: errors,
+    safety: 'Upsert only. No collection drops, deletes, truncation, or writes to school-owned collections.',
+  }, null, 2));
+
+  if (errors.length) {
+    if (mode === 'apply') throw new Error('CDC dataset failed validation; no records were written.');
+    return;
+  }
+  if (mode === 'dry-run') return;
+  if (!process.env.MONGODB_URI) throw new Error('MONGODB_URI is not configured.');
+
+  await mongoose.connect(process.env.MONGODB_URI);
+  try {
+    const db = mongoose.connection.db;
+    if (!db) throw new Error('Database connection was not established.');
+    const now = new Date();
+
+    const sourceRows = dataset.sources.map((source) => ({
+      ...source,
+      datasetCode: dataset.datasetCode,
+      datasetVersion: dataset.datasetVersion,
+      updatedAt: now,
+    }));
+    if (sourceRows.length) {
+      await db.collection('cdc_sources').bulkWrite(sourceRows.map((row) => ({
+        updateOne: {
+          filter: { code: row.code, datasetCode: row.datasetCode, datasetVersion: row.datasetVersion },
+          update: { $set: row, $setOnInsert: { createdAt: now } },
+          upsert: true,
+        },
+      })), { ordered: false });
+    }
+
+    for (const name of COLLECTIONS.filter((item) => item !== 'cdc_sources')) {
+      const rows = dataset.collections[name] ?? [];
+      if (!rows.length) continue;
+      await db.collection(name).bulkWrite(rows.map((row) => {
+        const document = {
+          ...row,
+          datasetCode: dataset.datasetCode,
+          datasetVersion: dataset.datasetVersion,
+          updatedAt: now,
+        };
+        return {
+          updateOne: {
+            filter: {
+              code: row.code,
+              datasetCode: dataset.datasetCode,
+              datasetVersion: dataset.datasetVersion,
+            },
+            update: { $set: document, $setOnInsert: { createdAt: now } },
+            upsert: true,
+          },
+        };
+      }), { ordered: false });
+      await db.collection(name).createIndex(
+        { datasetCode: 1, datasetVersion: 1, code: 1 },
+        { unique: true, name: 'cdc_dataset_version_code_unique' },
+      );
+    }
+    await db.collection('cdc_sources').createIndex(
+      { datasetCode: 1, datasetVersion: 1, code: 1 },
+      { unique: true, name: 'cdc_source_dataset_version_code_unique' },
+    );
+    console.log('CDC master dataset applied successfully. Existing versions and school data were preserved.');
+  } finally {
+    await mongoose.disconnect();
+  }
+}
+
+main().catch((error: unknown) => {
+  console.error('CDC master seed failed:', error instanceof Error ? error.message : error);
+  process.exitCode = 1;
+});
