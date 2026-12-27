@@ -76,3 +76,11 @@ The source register is not itself a verified curriculum-content import. It is a 
 `grade10-english-2078.dataset.json` is the first versioned curriculum-content slice. It covers only the Grade 10 English subject in the 2078 secondary curriculum edition: the prescribed 5 credit hours / 160 annual working hours all 18 official themes, their language functions, grammar headings, per-theme hour allocations, and 38 learning outcomes across listening, speaking, reading and writing. It contains 100 records across the master collections and is explicitly marked as partial subject coverage, not as the complete Grade 10 or national curriculum.
 
 The theme table is taken from the official CDC Secondary Education Curriculum 2078, printed pages 45–47; the subject workload is specified on printed page 39. The dataset keeps curriculum themes distinct from textbook chapter structures. Do not substitute this 2078 edition for later revisions without checking the applicable CDC publication.
+
+To validate the first verified Grade 10 English slice without writing to MongoDB:
+
+```bash
+npm run seed:cdc:master -- --dry-run --strict --dataset src/database/seeds/data/cdc/grade10-english-2078.dataset.json
+```
+
+Use `--strict` in automation so any validation error returns a failing process status. Applying a verified dataset is a separate, explicit database operation.
