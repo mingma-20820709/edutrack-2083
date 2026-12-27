@@ -5,6 +5,7 @@ export const CDC_COLLECTIONS = [
   'cdc_grades','cdc_programmes','cdc_subjects','cdc_curriculum_subjects',
   'cdc_workload_rules','cdc_subject_workloads','cdc_textbooks',
   'cdc_textbook_editions','cdc_content_nodes','cdc_learning_outcomes','cdc_sources',
+  'cdc_catalogue_records',
 ] as const;
 
 const nonNegativeNumber = { type: Number, min: 0 };
