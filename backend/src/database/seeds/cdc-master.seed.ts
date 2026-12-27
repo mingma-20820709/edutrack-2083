@@ -95,7 +95,7 @@ function parseArgs() {
       'Usage: npm run seed:cdc:master -- --dry-run [--dataset <json-path>] | --apply [--dataset <json-path>]',
     );
   }
-  return { mode, datasetPath: resolve(datasetPath ?? 'src/database/seeds/data/cdc/master.dataset.json') };
+  return { mode, strict: args.includes('--strict'), datasetPath: resolve(datasetPath ?? 'src/database/seeds/data/cdc/master.dataset.json') };
 }
 
 function validateDataset(dataset: Dataset) {
@@ -189,7 +189,7 @@ function validateDataset(dataset: Dataset) {
 }
 
 async function main() {
-  const { mode, datasetPath } = parseArgs();
+  const { mode, strict, datasetPath } = parseArgs();
   const raw = await readFile(datasetPath, 'utf8');
   const dataset = JSON.parse(raw) as Dataset;
   const errors = validateDataset(dataset);
@@ -206,12 +206,12 @@ async function main() {
     sourceDocuments: dataset.sources?.length ?? 0,
     totals: counts.reduce((sum, row) => sum + row.planned, 0),
     collections: counts,
-    validationErrors: errors,
+    validationErrors: errors,\n    strictValidation: strict,
     safety: 'Upsert only. No collection drops, deletes, truncation, or writes to school-owned collections.',
   }, null, 2));
 
   if (errors.length) {
-    if (mode === 'apply') throw new Error('CDC dataset failed validation; no records were written.');
+    if (mode === 'apply' || strict) throw new Error('CDC dataset failed validation; no records were written.');
     return;
   }
   if (mode === 'dry-run') return;
