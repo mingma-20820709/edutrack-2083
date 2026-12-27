@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Alert, Badge, Button, Card, Group, NumberInput, Select, SimpleGrid, Skeleton, Stack, Switch, Text, TextInput, Title } from '@mantine/core';
+import { Alert, Badge, Button, Card, Checkbox, Group, NumberInput, Select, SimpleGrid, Skeleton, Stack, Switch, Text, TextInput, Title } from '@mantine/core';
 import { notifications } from '@mantine/notifications';
 import { useParams } from 'react-router-dom';
 import api from '../../lib/api';
@@ -33,6 +33,8 @@ export function QuizRoundsPage() {
   const [configuredLimit,setConfiguredLimit]=useState(1);
   const [loading,setLoading]=useState(true);
   const [saving,setSaving]=useState(false);
+  const [selectedRounds,setSelectedRounds]=useState<number[]>([]);
+  const [editingRound,setEditingRound]=useState<number|null>(null);
 
   const load=async()=>{
     setLoading(true);
@@ -41,8 +43,13 @@ export function QuizRoundsPage() {
         api.get<Round[]>(`/quiz/quizzes/${quizId}/rounds`),
         api.get<{noOfRounds?:number}>(`/quiz/quizzes/${quizId}`),
       ]);
-      setRounds(roundResponse.data.map((round)=>({...blankRound(0),...round})));
-      setConfiguredLimit(Number(quizResponse.data.noOfRounds||1));
+      const limit=Math.max(1,Number(quizResponse.data.noOfRounds||1));
+      const existing=roundResponse.data.slice(0,limit).map((round,index)=>({...blankRound(index),...round}));
+      const complete=Array.from({length:limit},(_,index)=>existing[index]||blankRound(index));
+      setRounds(complete);
+      setConfiguredLimit(limit);
+      setSelectedRounds(complete.map((_,index)=>index));
+      setEditingRound(null);
     }catch(error){
       const message=(error as {response?:{data?:{message?:string}}}).response?.data?.message;
       notifications.show({title:'Could not load rounds',message:message||'Check quiz access and try again.',color:'red'});
@@ -51,7 +58,7 @@ export function QuizRoundsPage() {
   useEffect(()=>{void load();},[quizId]);
 
   const update=(index:number,key:keyof Round,value:unknown)=>setRounds(current=>current.map((round,i)=>i===index?{...round,[key]:value}:round));
-  const addRound=()=>setRounds(current=>current.length<configuredLimit?[...current,blankRound(current.length)]:current);
+  const toggleRound=(index:number,checked:boolean)=>setSelectedRounds(current=>checked?[...new Set([...current,index])]:current.filter(item=>item!==index));
 
   const removeRound=async(index:number)=>{
     const round=rounds[index];
@@ -59,15 +66,17 @@ export function QuizRoundsPage() {
       try{await api.delete(`/quiz/quizzes/${quizId}/rounds/${round._id}`);}
       catch(error){const message=(error as {response?:{data?:{message?:string}}}).response?.data?.message;notifications.show({title:'Could not remove round',message:message||'This round may already be active.',color:'red'});return;}
     }
-    setRounds(current=>current.filter((_,i)=>i!==index));
+    setRounds(current=>current.map((item,i)=>i===index?blankRound(index):item));
+    setEditingRound(index);
   };
 
   const save=async()=>{
     if(rounds.some(round=>!round.name.trim())){notifications.show({title:'Round name required',message:'Give every round a name.',color:'yellow'});return;}
+    const roundsToSave=selectedRounds.length?rounds.filter((_,index)=>selectedRounds.includes(index)):rounds;
     if(rounds.length!==configuredLimit){notifications.show({title:'Round count mismatch',message:`Settings allow ${configuredLimit} rounds; configure exactly ${configuredLimit} before saving.`,color:'yellow'});return;}
     setSaving(true);
     try{
-      for (const round of rounds) {
+      for (const round of roundsToSave) {
         // Build an explicit DTO payload. The loaded API document also contains
         // database-managed fields (programmeQuizId, order, reserve snapshots,
         // schoolId, timestamps and __v), which must never be sent back as input.
@@ -98,7 +107,7 @@ export function QuizRoundsPage() {
         }
       }
       markQuizWorkspaceSaved(quizId);
-      notifications.show({title:'Rounds saved',message:`Saved ${rounds.length} round configuration(s).`,color:'green'});
+      notifications.show({title:'Rounds saved',message:`Saved ${roundsToSave.length} round configuration(s).`,color:'green'});
       await load();
     }catch(error){
       const message=(error as {response?:{data?:{message?:string|string[]}}}).response?.data?.message;
@@ -110,13 +119,32 @@ export function QuizRoundsPage() {
   if(loading)return <Stack><Skeleton height={40}/><Skeleton height={220}/><Skeleton height={220}/></Stack>;
   return <Stack gap="lg">
     <Group justify="space-between" align="flex-start">
-      <div><Title order={2}>Round setup</Title><Text c="dimmed" mt={4}>Configure each round’s format, timing, scoring, pass rules and rotation. Save the complete setup together.</Text></div>
+      <div><Title order={2}>Round setup</Title><Text c="dimmed" mt={4}>All rounds are listed together. Select rounds to save, or edit one round at a time.</Text></div>
       <Badge variant="light">{rounds.length} / {configuredLimit} rounds</Badge>
     </Group>
-    <Alert color="blue" title="Round count is controlled by Quiz Settings">Set the total number of rounds in Settings first. This page configures the rules for each round.</Alert>
-    {rounds.map((round,index)=><Card key={round._id||`new-${index}`} withBorder radius="lg" p="lg">
-      <Stack gap="md">
-        <Group justify="space-between"><Title order={4}>Round {index+1}</Title><Group><Badge color={round._id?'green':'blue'} variant="light">{round._id?'Saved':'New'}</Badge><Button size="xs" color="red" variant="subtle" onClick={()=>void removeRound(index)}>Remove</Button></Group></Group>
+    <Alert color="blue" title="Round count follows Quiz Settings">The round list is generated from the number of rounds configured in Settings. To change the total, return to Quiz Settings.</Alert>
+    <Group justify="space-between">
+      <Checkbox label="Select all rounds" checked={selectedRounds.length===rounds.length} indeterminate={selectedRounds.length>0&&selectedRounds.length<rounds.length} onChange={event=>setSelectedRounds(event.currentTarget.checked?rounds.map((_,index)=>index):[])}/>
+      <Text size="sm" c="dimmed">{selectedRounds.length} selected</Text>
+    </Group>
+    <SimpleGrid cols={{base:1,sm:2,lg:3}}>
+      {rounds.map((round,index)=><Card key={round._id||`round-${index}`} withBorder radius="lg" p="md" style={{borderColor:editingRound===index?'var(--mantine-color-blue-5)':undefined}}>
+        <Stack gap="xs">
+          <Group justify="space-between" align="center">
+            <Checkbox checked={selectedRounds.includes(index)} onChange={event=>toggleRound(index,event.currentTarget.checked)} aria-label={`Select round ${index+1}`}/>
+            <Badge color={round._id?'green':'blue'} variant="light">{round._id?'Saved':'Not saved'}</Badge>
+          </Group>
+          <Title order={4}>Round {index+1}</Title>
+          <Text fw={600}>{round.name || `Round ${index+1}`}</Text>
+          <Text size="sm" c="dimmed">{formatOptions.find(option=>option.value===round.format)?.label || round.format}</Text>
+          <Text size="xs" c="dimmed">{round.questionCount} questions · {round.timeLimitSeconds}s each · {round.correctPoints} marks</Text>
+          <Button variant={editingRound===index?'light':'default'} onClick={()=>setEditingRound(editingRound===index?null:index)}>{editingRound===index?'Close editor':'Edit this round'}</Button>
+        </Stack>
+      </Card>)}
+    </SimpleGrid>
+    {editingRound!==null && rounds[editingRound] && <Card withBorder radius="lg" p="lg">
+      {(() => { const index=editingRound; const round=rounds[index]; return <Stack gap="md">
+        <Group justify="space-between"><div><Title order={3}>Edit Round {index+1}</Title><Text size="sm" c="dimmed">Changes here apply only to this round.</Text></div><Button variant="subtle" onClick={()=>setEditingRound(null)}>Close</Button></Group>
         <TextInput label="Round name" value={round.name} onChange={event=>update(index,'name',event.currentTarget.value)}/>
         <SimpleGrid cols={{base:1,sm:3}}>
           <Select label="Round format" data={formatOptions} value={round.format} onChange={value=>value&&update(index,'format',value)}/>
@@ -126,27 +154,20 @@ export function QuizRoundsPage() {
           <NumberInput label="Questions in round" min={0} max={200} value={round.questionCount} onChange={value=>update(index,'questionCount',Number(value)||0)}/>
           <NumberInput label="Correct answer marks" min={0} max={1000} value={round.correctPoints} onChange={value=>update(index,'correctPoints',Number(value)||0)}/>
         </SimpleGrid>
-        <Group grow>
-          <Switch label="Enable negative marking" checked={round.negativeMarkingEnabled} onChange={event=>update(index,'negativeMarkingEnabled',event.currentTarget.checked)}/>
-          <NumberInput label="Wrong answer penalty" min={0} max={1000} disabled={!round.negativeMarkingEnabled} value={round.wrongPenalty} onChange={value=>update(index,'wrongPenalty',Number(value)||0)}/>
-        </Group>
+        <Group grow><Switch label="Enable negative marking" checked={round.negativeMarkingEnabled} onChange={event=>update(index,'negativeMarkingEnabled',event.currentTarget.checked)}/><NumberInput label="Wrong answer penalty" min={0} max={1000} disabled={!round.negativeMarkingEnabled} value={round.wrongPenalty} onChange={value=>update(index,'wrongPenalty',Number(value)||0)}/></Group>
         <SimpleGrid cols={{base:1,sm:3}}>
           <Switch label="Allow passing" checked={round.allowPass} onChange={event=>update(index,'allowPass',event.currentTarget.checked)}/>
           <NumberInput label="Pass marks" min={0} max={1000} disabled={!round.allowPass} value={round.passPoints} onChange={value=>update(index,'passPoints',Number(value)||0)}/>
           <NumberInput label="Maximum passes per question" min={0} max={50} disabled={!round.allowPass} value={round.maxPassesPerQuestion} onChange={value=>update(index,'maxPassesPerQuestion',Number(value)||0)}/>
-        </SimpleGrid>
-        <SimpleGrid cols={{base:1,sm:3}}>
           <Select label="Participant rotation" value={round.rotationType} onChange={value=>value&&update(index,'rotationType',value)} data={[{value:'unidirectional',label:'Unidirectional'},{value:'bidirectional',label:'Bidirectional'}]}/>
           <Switch label="Audience fallback" checked={round.allowAudienceFallback} onChange={event=>update(index,'allowAudienceFallback',event.currentTarget.checked)}/>
           <NumberInput label="Audience answer time (seconds)" min={1} max={3600} disabled={!round.allowAudienceFallback} value={round.audienceAnswerSeconds} onChange={value=>update(index,'audienceAnswerSeconds',Number(value)||1)}/>
           <NumberInput label="Audience marks" min={0} max={1000} disabled={!round.allowAudienceFallback} value={round.audiencePoints} onChange={value=>update(index,'audiencePoints',Number(value)||0)}/>
-          <NumberInput label="Qualification marks" min={0} max={10000} value={round.qualificationMarks} onChange={value=>update(index,'qualificationMarks',Number(value)||0)}/>
+          <NumberInput label="Qualification marks" min={0} max={10000} value={round.qualificationMarks} onChange={value=>update(index,'qualificationMarks',Number(value)||0)/>
         </SimpleGrid>
-      </Stack>
-    </Card>)}
-    <Group justify="space-between">
-      <Button variant="light" onClick={addRound} disabled={rounds.length>=configuredLimit}>Add round</Button>
-      <Button loading={saving} onClick={()=>void save()} disabled={rounds.length===0}>Save all rounds</Button>
-    </Group>
+        <Group justify="flex-end"><Button loading={saving} onClick={()=>{setSelectedRounds([index]);void save();}}>Save this round</Button></Group>
+      </Stack>; })()}
+    </Card>}
+    <Group justify="flex-end"><Button loading={saving} onClick={()=>void save()} disabled={rounds.length===0}>Save {selectedRounds.length===rounds.length?'all rounds':selectedRounds.length?'selected rounds':'all rounds'}</Button></Group>
   </Stack>;
 }
