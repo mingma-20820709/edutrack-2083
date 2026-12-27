@@ -14,6 +14,7 @@ The CDC master collections are global reference data and are intentionally exemp
 - `cdc_assessment_rubrics`: criteria, descriptors, raw marks and conversion rules.
 - `cdc_assessment_methods`: official formative/summative assessment methods and evidence templates.
 - `cdc_assessment_scales`: learning-outcome mastery scales and percentage-to-letter-grade conversions.
+- `cdc_learning_outcomes`: curriculum/guide learning-outcome indicators, kept separate from activity catalogue entries and student assessment attempts.
 
 Every record carries a source code and curriculum version or source location. `authority` distinguishes a prescribed activity from a suggested activity or guidance example. Assessment methods are not themselves fixed-weight marks.
 
@@ -38,6 +39,7 @@ All routes are under the global `/api` prefix:
 - `GET /api/learning-activities/rubrics?grade=4&activityType=practical`
 - `GET /api/learning-activities/assessment-methods?grade=4&methodType=project`
 - `GET /api/learning-activities/assessment-scales?grade=4&scaleType=percentage_grade`
+- `GET /api/learning-activities/learning-outcomes?grade=1&subjectCode=ENG&themeTitle=Alphabet&skillArea=listening`
 
 ## Official Grade 4-5 Assessment Guide 2083 import
 
@@ -126,6 +128,6 @@ A separate `cdc_learning_outcomes` collection and read endpoint have been added.
 Endpoint:
 - `GET /api/learning-activities/learning-outcomes?grade=1&subjectCode=ENG&themeTitle=Alphabet&skillArea=listening`
 
-The seed currently contains a small, explicitly limited Grade 1-3 English sample (Grade 1 Alphabet, Grade 2 Me and My Family, Grade 3 Me and My Family) to validate the data model and API. It is not a complete annex import. The uploaded guide contains many more English theme indicators and subject-level assessment forms for Nepali, Mathematics and Hamro Serophero; the remaining indicators and subject mappings must be extracted and reviewed before claiming full Grades 1-3 coverage. PDF page references point to the physical PDF page number, not the printed footer number.
+The current seed imports all 78 English learning-outcome indicators shown in three inspected annex forms: Grade 1 English — Alphabet (physical PDF page 82), Grade 2 English — Me and My Family (page 99), and Grade 3 English — Me and My Family (page 114). Each row retains its grade, theme, skill area, indicator text and PDF page reference. This is a verified partial annex import, not complete Grades 1-3 coverage: the remaining English themes and subject-level forms for Nepali, Mathematics and Hamro Serophero still require structured extraction and review. PDF page references point to the physical PDF page number, not the printed footer number.
 
 Important distinction: the guide's pages 15-80 include subject-wise outcome assessment forms/rubric criteria for Nepali, Mathematics and Hamro Serophero, while the English annex contains theme-wise outcomes with listening, speaking, reading and writing areas. Preserve those subject-specific structures when importing the remaining annexes; do not flatten every subject into the English skill model.
