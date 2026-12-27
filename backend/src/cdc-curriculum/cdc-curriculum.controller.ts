@@ -18,12 +18,10 @@ export class CdcCurriculumController {
   overview(@Query('datasetCode') datasetCode?: string) { return this.service.overview(datasetCode); }
 
   @Get('tree')
-  tree(@Query() query: { datasetCode?: string; datasetVersion?: string; gradeCode?: string; subjectCode?: string; textbookCode?: string }) {
-    return this.service.contentTree(query);
-  }
+  tree(@Query() query: Record<string, string>) { return this.service.contentTree(query); }
 
   @Get('records/:collection')
-  records(@Param('collection') collection: string, @Query() query: { datasetCode?: string; datasetVersion?: string; gradeCode?: string; subjectCode?: string; parentCode?: string; search?: string; limit?: number }) {
+  records(@Param('collection') collection: string, @Query() query: Record<string, string>) {
     return this.service.list(collection, query);
   }
 }
