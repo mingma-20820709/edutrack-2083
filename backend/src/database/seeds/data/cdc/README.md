@@ -154,3 +154,9 @@ The historical-content tranche also includes the 2007–2017 democratic decade, 
 The dataset now includes **7.2 वित्तीय शिक्षा**, extracted from the Grade 10 detailed-content table on printed page 42 (PDF page 44). It preserves the official themes of financial education and its importance, payment methods and precautions, cash and cheques, and electronic payments. Five suggested learning activities cover family financial transactions, identifying the benefits of financial education, demonstrating banking/payment tools, reviewing payment-method safety information, and explaining how to submit complaints about banks and financial institutions. Five assessment-method records preserve the curriculum's sample question prompts. No row-specific working hours are recorded because the source cell is blank.
 
 Official source: https://giwmscdnone.gov.np/media/pdf_upload/social%209-10_oe5hq7v.pdf#page=44
+
+
+### Grade 10 Social Studies detailed-section coverage audit
+
+The current dataset contains all **27 Grade 10 detailed-content section headings** visible in the 2082 curriculum tables: 1.1–1.2; 2.1–2.3; 3.1–3.4; 4.1–4.2; 5.1; 6.1–6.3; 7.1–7.4; 8.1–8.5; 9.1; and 10.1–10.2. The latest addition, **7.2 वित्तीय शिक्षा**, is based on printed page 42 (PDF page 44). All 32 Grade 10 learning outcomes and the 28 suggested project/practical tasks are also represented. The extracted activities and assessment methods are included where the detailed table exposes them; a final cell-by-cell completeness audit remains appropriate before declaring this one subject dataset fully exhaustive.
+
