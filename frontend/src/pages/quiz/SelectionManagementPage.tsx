@@ -41,13 +41,17 @@ export function SelectionManagementPage() {
   const [qualifying, setQualifying] = useState(false);
   const [attendanceDate, setAttendanceDate] = useState('');
   const [attendanceMarked, setAttendanceMarked] = useState(false);
+  const [questionPool, setQuestionPool] = useState<QuizQuestionSnapshot[]>([]);
+  const [questionPoolLoading, setQuestionPoolLoading] = useState(false);
 
   const sourcePool = quiz?.selectionAssessment?.questionPool;
-  const questions = (sourcePool?.length ? sourcePool : quiz?.questions ?? []) as Array<QuizQuestionSnapshot & { topic?: string; lessonName?: string; unitName?: string }>;
-  const pool = useMemo(
-    () => topics.length ? questions.filter((question) => [question.topic, question.lessonName, question.unitName].some((value) => value && topics.includes(value))) : questions,
-    [questions, topics],
-  );
+  const questions = (questionPool.length ? questionPool : sourcePool?.length ? sourcePool : quiz?.questions ?? []) as Array<QuizQuestionSnapshot & { topic?: string; lessonName?: string; unitName?: string; curriculumTopicTitle?: string; curriculumLessonTitle?: string; curriculumUnitTitle?: string }>;
+  const pool = useMemo(() => {
+    if (!topics.length) return questions;
+    const selected = new Set(topics.map((value) => value.trim().toLocaleLowerCase()));
+    return questions.filter((question) => [question.topic, question.lessonName, question.unitName, question.curriculumTopicTitle, question.curriculumLessonTitle, question.curriculumUnitTitle]
+      .some((value) => value && selected.has(value.trim().toLocaleLowerCase())));
+  }, [questions, topics]);
   const questionMap = useMemo(() => new Map(questions.map((question) => [question.questionId, question])), [questions]);
   const total = pool.slice(0, count).reduce((sum, question) => sum + question.marks, 0);
   const targetQualified = Math.max(0, Number(quiz?.participantCount ?? 0));
@@ -76,14 +80,17 @@ export function SelectionManagementPage() {
         api.get<SelectionQuiz>(`/quiz/quizzes/${quizId}`),
         api.get<{ rows: Row[] }>(`/quiz/quizzes/${quizId}/selection-roster`),
       ]);
+      setQuestionPoolLoading(true);
+      const questionPoolResponse = await api.get<{ count: number; questions: QuizQuestionSnapshot[] }>(`/quiz/quizzes/${quizId}/selection-question-pool`).catch(() => null);
       const currentQuiz = quizResponse.data;
       setQuiz(currentQuiz);
       setRoster(rosterResponse.data.rows ?? []);
+      setQuestionPool(questionPoolResponse?.data.questions ?? currentQuiz.selectionAssessment?.questionPool ?? currentQuiz.questions ?? []);
       setAttendanceDate((rosterResponse.data as { attendanceDate?: string }).attendanceDate ?? '');
       setAttendanceMarked(Boolean((rosterResponse.data as { attendanceMarked?: boolean }).attendanceMarked));
       const config = currentQuiz.selectionAssessment;
       setTopics(config?.topics?.length ? config.topics : currentQuiz.topics ?? []);
-      if (!config?.questionCount) setCount(Math.max(1, Math.min(20, currentQuiz.questions?.length ?? 1)));
+      if (!config?.questionCount) setCount(Math.max(1, Math.min(20, questionPoolResponse?.data.count ?? currentQuiz.questions?.length ?? 1)));
       if (config?.mode) setMode(config.mode);
       if (config?.questionCount) setCount(config.questionCount);
       if (config?.variantQuestionIds?.length === 4) {
@@ -93,6 +100,7 @@ export function SelectionManagementPage() {
     } catch {
       notifications.show({ title: 'Could not load selection', message: 'Check the quiz and organizer permissions.', color: 'red' });
     } finally {
+      setQuestionPoolLoading(false);
       setLoading(false);
     }
   };
@@ -111,7 +119,7 @@ export function SelectionManagementPage() {
 
   const generate = async () => {
     if (pool.length === 0) {
-      notifications.show({ title: 'No questions available', message: 'Add or select questions in the quiz question pool before generating the selection sets.', color: 'yellow' });
+      notifications.show({ title: 'No matching questions found', message: 'No approved questions were found in the configured question bank for this subject, class and curriculum scope. Check the question source and topic filters.', color: 'yellow' });
       return;
     }
     if (count < 1 || count > pool.length) {
@@ -230,10 +238,11 @@ export function SelectionManagementPage() {
           <Alert color={attendanceMarked ? 'teal' : 'yellow'} title={attendanceMarked ? 'Attendance register loaded' : 'Attendance has not been marked'}>
             {attendanceDate ? `Attendance date: ${attendanceDate}. ` : ''}{roster.length} student(s) marked present are eligible. Absent and leave students are excluded automatically.
           </Alert>
-          <NumberInput label="Question count" min={1} max={Math.max(1, pool.length)} value={count} onChange={(value) => { setCount(typeof value === 'number' ? value : 1); setSets([]); setPin(''); }} />
+          {questionPoolLoading ? <Group gap="xs"><Loader size="sm"/><Text size="sm" c="dimmed">Searching the configured question bank…</Text></Group> : <Alert color={pool.length ? 'teal' : 'yellow'} title={pool.length ? 'Question bank connected' : 'No matching questions found'}>{pool.length ? `${pool.length} approved question(s) are available from the configured ${quiz.questionSource?.replaceAll('_', ' ') || 'question'} source and curriculum scope.` : 'The selection page searched the configured question bank but found no approved questions matching this quiz. Check the subject, class, curriculum topics and question source.'}</Alert>}
+          <NumberInput label="Question count" min={1} max={Math.max(1, pool.length)} value={count} disabled={questionPoolLoading || pool.length === 0} onChange={(value) => { setCount(typeof value === 'number' ? value : 1); setSets([]); setPin(''); }} />
           <Group justify="space-between">
             <Text size="sm" c="dimmed">{pool.length} matching questions · {total} marks</Text>
-            <Button loading={saving} onClick={() => void generate()}>Generate four sets</Button>
+            <Button loading={saving} disabled={questionPoolLoading || pool.length === 0} onClick={() => void generate()}>Generate four sets</Button>
           </Group>
         </Stack>
       </Card>
