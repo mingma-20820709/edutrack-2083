@@ -130,7 +130,7 @@ Endpoint:
 
 The current seed imports 257 English learning-outcome indicators from the inspected annex forms: all ten Grade 1 themes (Alphabet, Me and My Family, My Daily Life, Our School, Our Environment, My Belongings, Our Culture, Communication Technology and Market, Fruits and Vegetables, Hobbies and Interests), Grade 2 — Me and My Family, and Grade 3 — Me and My Family. Each row retains its grade, theme, skill area, indicator text and physical PDF page reference. This remains a partial Grades 1-3 annex import: additional English themes for Grades 2-3, remaining Nepali and Mathematics forms, and Hamro Serophero still require structured extraction and review. PDF page references point to the physical PDF page number, not the printed footer number.
 
-Important distinction: the guide's pages 15-80 include subject-wise outcome assessment forms/rubric criteria for Nepali, Mathematics and Hamro Serophero, while the English annex contains theme-wise outcomes with listening, speaking, reading and writing areas. Preserve those subject-specific structures when importing the remaining annexes; do not flatten every subject into the English skill model.
+Important distinction: the inspected subject annexes in this uploaded guide contain Nepali forms (physical PDF pages 15-53), Mathematics forms (pages 54-80), and English forms (pages 82 onward). The English annex contains theme-wise outcomes with listening, speaking, reading and writing areas. No Hamro Serophero assessment form has been verified in this uploaded document; do not infer one from this source. Preserve each subject's structure when importing the remaining annexes; do not flatten every subject into the English skill model.
 
 ### First non-English subject extraction: Grade 1 Nepali
 
@@ -145,6 +145,10 @@ The seed now includes 20 initial Grade 1 Mathematics learning-outcome indicators
 The seed includes 26 initial Grade 2 Mathematics outcomes from physical PDF pages 62-69 (printed pages 9-16 of the Mathematics annex). The records cover time and calendar, number comparison and parity, mass, length and area, multiplication, fractions, geometric forms, currency, tables/graphs, place value, addition, subtraction, multiplication tables and division. These are first-pass normalized transcriptions of the learning-outcome column; performance-level descriptors are not stored as separate outcomes.
 
 A further 33 initial Grade 3 Mathematics outcomes are imported from physical PDF pages 70-80 (printed pages 17-27). These cover time and unit relationships, number comparison, local numeration, fractions, measurement, angles and shapes, money conversion, capacity, metric conversions, number patterns, arithmetic operations and area. The Grade 3 import is partial: additional Grade 2 pages/themes and any remaining Grade 3 Mathematics forms still require review. Both grade imports require editorial verification against the scanned source before production use.
+
+### Current Grades 1-3 annex import snapshot
+
+The seed currently assembles approximately 802 outcome records from this guide: 257 English, 142 Grade 1 Nepali, 126 Grade 2 Nepali, 198 Grade 3 Nepali, 20 Grade 1 Mathematics, 26 Grade 2 Mathematics and 33 Grade 3 Mathematics. This is a source-specific partial import, not a complete or certified CDC curriculum database. The Nepali and Mathematics rows added in the recent passes are explicitly first-pass transcriptions and need editorial verification. Grade 2-3 English beyond the initial theme samples still needs extraction.
 
 ### First Nepali extraction: Grade 2
 
