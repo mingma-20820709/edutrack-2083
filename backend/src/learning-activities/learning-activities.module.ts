@@ -9,6 +9,7 @@ import {
   AssessmentScale, AssessmentScaleSchema,
   CurriculumSource, CurriculumSourceSchema,
   LearningActivity, LearningActivitySchema,
+  LearningOutcome, LearningOutcomeSchema,
 } from './schemas/learning-activity.schema.js';
 
 @Module({
@@ -16,6 +17,7 @@ import {
     MongooseModule.forFeature([
       { name: CurriculumSource.name, schema: CurriculumSourceSchema },
       { name: LearningActivity.name, schema: LearningActivitySchema },
+      { name: LearningOutcome.name, schema: LearningOutcomeSchema },
       { name: AssessmentScheme.name, schema: AssessmentSchemeSchema },
       { name: AssessmentRubric.name, schema: AssessmentRubricSchema },
       { name: AssessmentMethod.name, schema: AssessmentMethodSchema },
