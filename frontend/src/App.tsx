@@ -1,5 +1,7 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { AppLayout } from './components/AppLayout';
+import { QuizWorkspaceLayout } from './components/QuizWorkspaceLayout';
+import { QuizWorkspacePage } from './pages/quiz/QuizWorkspacePage';
 import { PlatformLayout } from './components/PlatformLayout';
 import { AuthProvider } from './lib/AuthProvider';
 import { AcademicYearsPage } from './pages/AcademicYearsPage';
@@ -97,6 +99,12 @@ function AppRoutes() {
       <Route element={<ProtectedRoute />}>
         <Route path="/change-password" element={<ChangePasswordPage />} />
         <Route path="/my-profile" element={<UserProfilePage />} />
+        <Route element={<ProtectedRoute roles={quizStaffRoles} />}>
+          <Route path="/quiz-workspace/:quizId" element={<QuizWorkspaceLayout />}>
+            <Route index element={<QuizWorkspacePage />} />
+            <Route path=":section" element={<QuizWorkspacePage />} />
+          </Route>
+        </Route>
         <Route element={<AppLayout />}>
           <Route element={<ProtectedRoute roles={['admin']} />}>
             <Route path="/school-admin/credential-requests" element={<SchoolCredentialRequestsPage />} />
