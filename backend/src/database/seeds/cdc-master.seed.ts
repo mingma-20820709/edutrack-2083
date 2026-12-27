@@ -15,8 +15,7 @@ type CdcCollectionName =
   | 'cdc_textbooks'
   | 'cdc_textbook_editions'
   | 'cdc_content_nodes'
-  | 'cdc_learning_outcomes'
-  | 'cdc_sources';
+  | 'cdc_learning_outcomes';
 
 type SeedRecord = {
   code: string;
@@ -58,7 +57,6 @@ const COLLECTIONS: CdcCollectionName[] = [
   'cdc_textbook_editions',
   'cdc_content_nodes',
   'cdc_learning_outcomes',
-  'cdc_sources',
 ];
 
 const PARENT_REQUIRED: Partial<Record<CdcCollectionName, CdcCollectionName>> = {
@@ -67,7 +65,6 @@ const PARENT_REQUIRED: Partial<Record<CdcCollectionName, CdcCollectionName>> = {
   cdc_curriculum_subjects: 'cdc_subjects',
   cdc_subject_workloads: 'cdc_subjects',
   cdc_textbook_editions: 'cdc_textbooks',
-  cdc_content_nodes: 'cdc_textbook_editions',
 };
 
 function parseArgs() {
@@ -196,7 +193,7 @@ async function main() {
       })), { ordered: false });
     }
 
-    for (const name of COLLECTIONS.filter((item) => item !== 'cdc_sources')) {
+    for (const name of COLLECTIONS) {
       const rows = dataset.collections[name] ?? [];
       if (!rows.length) continue;
       await db.collection(name).bulkWrite(rows.map((row) => {
