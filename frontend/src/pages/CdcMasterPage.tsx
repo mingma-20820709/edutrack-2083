@@ -4,7 +4,8 @@ import { notifications } from '@mantine/notifications';
 import api from '../lib/api';
 
 type Overview = { collections: { collection: string; count: number }[]; totalRecords: number; versions: Record<string, unknown>[] };
-type RecordResponse = { items: Record<string, unknown>[]; count: number; total: number; page: number; pages: number };\ntype OptionRecord = { code: string; title?: string; titleNe?: string };
+type RecordResponse = { items: Record<string, unknown>[]; count: number; total: number; page: number; pages: number };
+type OptionRecord = { code: string; title?: string; titleNe?: string };
 const collections = [
   'cdc_curriculum_frameworks','cdc_curriculum_versions','cdc_education_levels','cdc_grades',
   'cdc_programmes','cdc_subjects','cdc_curriculum_subjects','cdc_workload_rules',
