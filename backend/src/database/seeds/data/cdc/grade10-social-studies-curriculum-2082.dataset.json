@@ -9,8 +9,8 @@
     "grade": "10",
     "subject": "Social Studies",
     "curriculumEdition": "2082 BS",
-    "completeness": "verified-grade-specific-curriculum-with-detailed-content-expansion-in-progress-and-project-work",
-    "notes": "Grade 10-specific Social Studies curriculum slice: 10 official subject areas, 32 grade-wise learning outcomes, 4 credit hours / 128 annual working hours, detailed content rows 1.1–1.2, 2.1–2.3, 3.1–3.4, 4.1–4.2, 5.1, 6.1–6.3, 7.1–7.4, historical rows covering the 2007–2017 democratic decade, Panchayat era, multiparty era, democratic republican era and Renaissance, 9.1 and 10.1–10.2, with source-prescribed topics, suggested activities and assessment approaches where extracted, plus 28 project/practical tasks and common project assessment guidance. Some intervening history rows and other detailed rows still require extraction. Individual row hour allocations are stored only where explicitly printed."
+    "completeness": "verified-grade-specific-curriculum-with-all-27-detailed-content-section-headings-and-extracted-activities-assessments-where-present",
+    "notes": "Grade 10-specific Social Studies curriculum slice: 10 official subject areas, all 32 grade-wise learning outcomes, 4 credit hours / 128 annual working hours, all 27 detailed-content section headings across areas 1–10 (including financial education 7.2 and history sections 8.1–8.5), extracted topic/learning-activity/assessment-method nodes where source tables expose them, plus 28 suggested project/practical tasks and common project assessment guidance. Some individual activity and assessment cells may require further source-by-source completeness review; row-specific hours are stored only where explicitly printed."
   },
   "sources": [
     {
