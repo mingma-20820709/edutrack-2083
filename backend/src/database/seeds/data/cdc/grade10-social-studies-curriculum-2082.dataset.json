@@ -10,7 +10,7 @@
     "subject": "Social Studies",
     "curriculumEdition": "2082 BS",
     "completeness": "verified-grade-specific-curriculum-with-detailed-content-expansion-in-progress-and-project-work",
-    "notes": "Grade 10-specific Social Studies curriculum slice: 10 official subject areas, 32 grade-wise learning outcomes, 4 credit hours / 128 annual working hours, detailed content rows 1.1–1.2, 2.1–2.3, 3.1–3.4, 4.1–4.2, 5.1, 6.1–6.3, 7.1, 7.3–7.4, historical rows covering the 2007–2017 democratic decade, Panchayat era, multiparty era, democratic republican era and Renaissance, 9.1 and 10.1–10.2, with source-prescribed topics, suggested activities and assessment approaches where extracted, plus 28 project/practical tasks and common project assessment guidance. Detailed row 7.2 (financial literacy), some intervening history rows and other rows still require extraction. Individual row hour allocations are stored only where explicitly printed."
+    "notes": "Grade 10-specific Social Studies curriculum slice: 10 official subject areas, 32 grade-wise learning outcomes, 4 credit hours / 128 annual working hours, detailed content rows 1.1–1.2, 2.1–2.3, 3.1–3.4, 4.1–4.2, 5.1, 6.1–6.3, 7.1–7.4, historical rows covering the 2007–2017 democratic decade, Panchayat era, multiparty era, democratic republican era and Renaissance, 9.1 and 10.1–10.2, with source-prescribed topics, suggested activities and assessment approaches where extracted, plus 28 project/practical tasks and common project assessment guidance. Some intervening history rows and other detailed rows still require extraction. Individual row hour allocations are stored only where explicitly printed."
   },
   "sources": [
     {
@@ -5587,6 +5587,272 @@
         "gradeCode": "G10",
         "subjectCode": "SOC",
         "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-7-2-FINANCIAL-EDUCATION",
+        "title": "वित्तीय शिक्षा",
+        "nodeType": "CONTENT_SECTION",
+        "order": 1,
+        "parentCode": "SEC2082-G10-SOC-AREA-07",
+        "description": "वित्तीय शिक्षाको परिचय र महत्व; भुक्तानीका माध्यमको प्रयोग र सावधानी। स्रोतमा छुट्टै कार्यघण्टा उल्लेख छैन.",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "sourcePage": "42",
+        "pdfPage": 44,
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-7-2-FINANCIAL-EDUCATION-TOPIC-01",
+        "title": "वित्तीय शिक्षाको परिचय र महत्व",
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-7-2-FINANCIAL-EDUCATION",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "sourcePage": "42",
+        "pdfPage": 44,
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-7-2-FINANCIAL-EDUCATION-TOPIC-02",
+        "title": "भुक्तानीका माध्यमको प्रयोग र सावधानी",
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-7-2-FINANCIAL-EDUCATION",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "sourcePage": "42",
+        "pdfPage": 44,
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-7-2-FINANCIAL-EDUCATION-TOPIC-03",
+        "title": "नगद र चेक",
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-7-2-FINANCIAL-EDUCATION-TOPIC-02",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "sourcePage": "42",
+        "pdfPage": 44,
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-7-2-FINANCIAL-EDUCATION-TOPIC-04",
+        "title": "विद्युतीय भुक्तानी",
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-7-2-FINANCIAL-EDUCATION-TOPIC-02",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "sourcePage": "42",
+        "pdfPage": 44,
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-7-2-FINANCIAL-EDUCATION-ACT-01",
+        "title": "परिवारका वित्तीय कारोबार र तिनका फाइदाबारे अनुभव आदानप्रदान",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 1,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-7-2-FINANCIAL-EDUCATION",
+        "description": "विद्यार्थीका परिवारले गर्ने विभिन्न वित्तीय कारोबार र त्यसबाट परिवारलाई भएको फाइदाबारे कक्षामा अनुभव साटासाट गराई वित्तीय शिक्षाको अवधारणा स्पष्ट पार्ने।",
+        "method": "EXPERIENCE_SHARING_AND_DISCUSSION",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "sourcePage": "42",
+        "pdfPage": 44,
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-7-2-FINANCIAL-EDUCATION-ACT-02",
+        "title": "वित्तीय शिक्षाका फाइदा र महत्व पहिचान",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 2,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-7-2-FINANCIAL-EDUCATION",
+        "description": "शैक्षिक पाटीमा वित्तीय शिक्षाका फाइदासम्बन्धी प्रश्न लेखी विद्यार्थीलाई पालैपालो बुँदा लेख्न लगाएर महत्व स्पष्ट पार्ने।",
+        "method": "BRAINSTORMING",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "sourcePage": "42",
+        "pdfPage": 44,
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-7-2-FINANCIAL-EDUCATION-ACT-03",
+        "title": "बैंकिङ भुक्तानी उपकरणको नमुना प्रदर्शन",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 3,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-7-2-FINANCIAL-EDUCATION",
+        "description": "मोबाइल बैंकिङ एप, एटिएम कार्ड, क्रेडिट कार्ड र बैंक चेक वा तिनका नमुना प्रदर्शन गरी प्रयोग गर्ने तरिका र उपयोगिताबारे छलफल गर्ने।",
+        "method": "DEMONSTRATION_AND_DISCUSSION",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "sourcePage": "42",
+        "pdfPage": 44,
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-7-2-FINANCIAL-EDUCATION-ACT-04",
+        "title": "भुक्तानीका माध्यमसम्बन्धी समाचार तथा लेख अध्ययन",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 4,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-7-2-FINANCIAL-EDUCATION",
+        "description": "भुक्तानीका माध्यमको प्रयोग र सावधानीबारे पत्रपत्रिका वा अन्य स्रोतबाट समाचार वा लेख सङ्कलन र अध्ययन गरी निष्कर्ष प्रस्तुत गर्ने।",
+        "method": "SOURCE_REVIEW_AND_PRESENTATION",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "sourcePage": "42",
+        "pdfPage": 44,
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-7-2-FINANCIAL-EDUCATION-ACT-05",
+        "title": "वित्तीय ग्राहक गुनासो दर्ता प्रक्रिया अध्ययन",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 5,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-7-2-FINANCIAL-EDUCATION",
+        "description": "नेपाल राष्ट्र बैंकको वित्तीय ग्राहक संरक्षण तथा गुनासो सुनुवाइ पोर्टल वा अन्य स्रोतबाट बैंक तथा वित्तीय संस्थासम्बन्धी गुनासो दर्ता गर्ने प्रक्रिया खोजी कक्षामा प्रस्तुत र छलफल गर्ने।",
+        "method": "INQUIRY_AND_PRESENTATION",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "sourcePage": "42",
+        "pdfPage": 44,
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-7-2-FINANCIAL-EDUCATION-ASSESS-01",
+        "title": "वित्तीय शिक्षाको आधारभूत ज्ञानका पक्ष उल्लेख",
+        "nodeType": "ASSESSMENT_METHOD",
+        "order": 1,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-7-2-FINANCIAL-EDUCATION",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "sourcePage": "42",
+        "pdfPage": 44,
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-7-2-FINANCIAL-EDUCATION-ASSESS-02",
+        "title": "वित्तीय शिक्षाको महत्व बुँदागत रूपमा लेख",
+        "nodeType": "ASSESSMENT_METHOD",
+        "order": 2,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-7-2-FINANCIAL-EDUCATION",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "sourcePage": "42",
+        "pdfPage": 44,
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-7-2-FINANCIAL-EDUCATION-ASSESS-03",
+        "title": "हाल प्रचलित भुक्तानीका माध्यमको सूची तयार",
+        "nodeType": "ASSESSMENT_METHOD",
+        "order": 3,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-7-2-FINANCIAL-EDUCATION",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "sourcePage": "42",
+        "pdfPage": 44,
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-7-2-FINANCIAL-EDUCATION-ASSESS-04",
+        "title": "भुक्तानीका माध्यमको प्रयोग र सावधानीबारे सूचनामूलक अनुच्छेद लेख",
+        "nodeType": "ASSESSMENT_METHOD",
+        "order": 4,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-7-2-FINANCIAL-EDUCATION",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "sourcePage": "42",
+        "pdfPage": 44,
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G9-10-SOCIAL-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "SEC2082-G10-SOC-CONTENT-7-2-FINANCIAL-EDUCATION-ASSESS-05",
+        "title": "बैंक तथा वित्तीय संस्थासम्बन्धी गुनासो दर्ता गर्ने स्थान र प्रक्रिया वर्णन",
+        "nodeType": "ASSESSMENT_METHOD",
+        "order": 5,
+        "parentCode": "SEC2082-G10-SOC-CONTENT-7-2-FINANCIAL-EDUCATION",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SOC",
+        "curriculumSubjectCode": "SEC2082-G10-SOC",
+        "sourcePage": "42",
+        "pdfPage": 44,
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-G9-10-SOCIAL-CURRICULUM-2082"
