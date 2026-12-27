@@ -1247,6 +1247,29 @@ const nepaliThemeLearningOutcomes = gradeOneNepaliAdditionalThemes.flatMap((them
 });
 
 
+const gradeTwoNepaliThemeRows = [["मेरो समुदाय",32],["मेरो विद्यालय",33],["मेरो वातावरण",34],["मेरो सिर्जना",35],["रुचि र बानी",36],["हाम्रो संस्कृति",37],["सञ्चार प्रविधि र बजार",38],["हाम्रो क्रियाकलाप",39],["वरपरको संसार",40]];
+const gradeTwoNepaliIndicators = ["कुराकानी, संवाद, छलफल र प्रश्नोत्तरका क्रममा उपयुक्त भाषाको प्रयोग गर्ने।","विषयवस्तुका आधारमा कुराकानी र छलफल गरी लिखित अभिव्यक्ति दिने।","पारिवारिक तथा विद्यालयीय परिवेशमा प्रयोग हुने शब्द पहिचान गरी प्रयोग गर्ने।","उस्तै उस्तै ध्वनि तथा समान संरचना भएका शब्दको प्रयोग गरी भाषिक सञ्चार गर्ने।","पाठ्यसामग्री पढेर नयाँ शब्द पहिचान, अर्थबोध र प्रयोग गरी पढ्न र लेख्न।","शब्द, वाक्य र अनुच्छेदको अनुलेखन, श्रुतिलेखन, निर्देशित लेखन र सिर्जनात्मक लेखन गर्ने।","पाठमा प्रयुक्त दैनिक प्रयोगमा आउने शब्द, लब्ध शब्द तथा शीर्षक शब्द पढ्ने।","हर्ष, चिन्ता, घृणा, आश्चर्य र उत्सुकताजस्ता संवेगात्मक अभिव्यक्ति बुझेर प्रतिक्रिया व्यक्त गर्ने।","हलन्त र संयुक्त व्यञ्जन वर्ण प्रयोग भएका शब्द पहिचान गरी पढ्ने, उच्चारण र अर्थबोध गर्ने।","चित्र, शीर्षक, पाठको परिवेश र सन्दर्भका आधारमा छलफल, पठनबोध, प्रश्नोत्तर र तुलना गर्ने।","शब्दअनुसारका चित्र र चित्रअनुसारका शब्द पहिचान गरी प्रश्नोत्तर गर्ने।","शब्दका वर्ण विभाजन गरी वर्ण जोडेर, थपेर, झिकेर वा परिवर्तन गरेर नयाँ शब्द निर्माण गर्ने।","पदसङ्गति मिलाई लेखनचिह्न र क्रियाका कालको उपयुक्त प्रयोग गरी वाक्य तथा अनुच्छेद रचना गर्ने।","पाठ पढी छलफल तथा प्रश्नोत्तर गर्ने र पाठको संरचना, घटनाक्रम तथा सार बताउने।"];
+const gradeTwoNepaliLearningOutcomes = gradeTwoNepaliThemeRows.flatMap(([theme, pdfPage]) =>
+  gradeTwoNepaliIndicators.map((indicator, index) => ({
+    outcomeCode: `CDC-G2-NEP-${String(pdfPage).padStart(2, '0')}-${String(index + 1).padStart(3, '0')}`,
+    sourceCode: 'CDC-STUDENT-ASSESSMENT-GUIDE-G1-3-2076',
+    sourceVersion: '2076',
+    grade: 2,
+    subjectCode: 'NEP',
+    subjectName: 'Nepali',
+    themeTitle: theme,
+    skillArea: 'integrated_language',
+    indicator,
+    suggestedAssessmentTasks: ['मौखिक कार्य', 'लिखित कार्य', 'अवलोकन'],
+    suggestedAssessmentTools: ['रुजुसूची', 'मौखिक प्रश्नोत्तर', 'विद्यार्थी कार्य नमुना'],
+    sourceLocation: {
+      pdfPage,
+      printedPage: pdfPage - 14,
+      section: `Grade 2 Nepali learning achievement assessment form: ${theme}; normalized first-pass transcription`,
+    },
+  })),
+);
+
 const gradeOneMathLearningOutcomes = [
   { code: 'G1-MATH-FAMILY-001', theme: 'म र मेरो परिवार', page: 54, indicator: 'स्थानका आधारमा वस्तुहरूलाई भित्र र बाहिर, अगाडि र पछाडि, तल र माथि, दायाँ र बायाँ तथा बीच, नजिक र टाढा छुट्याउन।' },
   { code: 'G1-MATH-FAMILY-002', theme: 'म र मेरो परिवार', page: 54, indicator: 'देवनागरी सङ्ख्याङ्कन पद्धतिमा १० सम्म गन्ती गर्न, पढ्न, लेख्न र तुलना गर्न।' },
@@ -1387,7 +1410,7 @@ async function main() {
   const methodDocs = assessmentMethods.map((item) => ({
     ...item, sourceId: sourceIds.get(item.sourceCode), isActive: true,
   }));
-  const outcomeDocs = [...learningOutcomes, ...nepaliLearningOutcomes, ...nepaliDailyLifeLearningOutcomes, ...nepaliThemeLearningOutcomes, ...gradeOneMathLearningOutcomes].map((item) => ({ ...item, sourceId: sourceIds.get(item.sourceCode), isActive: true }));
+  const outcomeDocs = [...learningOutcomes, ...nepaliLearningOutcomes, ...nepaliDailyLifeLearningOutcomes, ...nepaliThemeLearningOutcomes, ...gradeTwoNepaliLearningOutcomes, ...gradeOneMathLearningOutcomes].map((item) => ({ ...item, sourceId: sourceIds.get(item.sourceCode), isActive: true }));
   const scaleDocs = assessmentScales.map((item) => ({
     ...item, sourceId: sourceIds.get(item.sourceCode), isActive: true,
   }));
