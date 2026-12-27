@@ -162,11 +162,11 @@ const activities: ActivitySeed[] = [
     ['MODEL','Construct a subject-related model','model_construction'],
   ] as const
   ].map(([code,title,type]) => ({
-    activityCode: `CDC-BASIC45-SCI-${code}`, sourceCode: 'CDC-INTERNAL-ASSESSMENT-BASIC-4-8-2080',
-    sourceVersion: '2080', educationLevel: 'BASIC', grades: [4,5], subjectCode: 'SCIENCE',
-    subjectName: 'Science', activityType: type, authority: 'guidance_example',
-    title, description: 'An example of a project/practical procedure named in the CDC internal assessment standard. This is not represented as a separately prescribed textbook activity; the teacher must map it to the applicable unit and learning outcome.',
-    sourceLocation: { page: 36, section: 'Grade 4-5 Science practical/project rubric; explanatory note' },
+    activityCode: `CDC-BASIC48-SCI-${code}`, sourceCode: 'CDC-INTERNAL-ASSESSMENT-BASIC-4-8-2080',
+    sourceVersion: '2080', educationLevel: 'BASIC', grades: [4,5,6,7,8], subjectCode: 'SCIENCE-TECHNOLOGY',
+    subjectName: 'Science and Technology', activityType: type, authority: 'guidance_example',
+    title, description: 'An example of a project/practical procedure named in the CDC internal assessment standard for Science and Technology, Grades 4-8. This is not represented as a separately prescribed textbook activity; the teacher must map it to the applicable unit and learning outcome.',
+    sourceLocation: { page: 36, section: 'Science and Technology Grades 4-8; practical/project rubric explanatory note' },
     expectedOutputs: ['Activity evidence and a student record or report'],
     evidenceRequired: ['Student work', 'Teacher rubric/checklist record'],
   })),
@@ -174,10 +174,10 @@ const activities: ActivitySeed[] = [
 
 const schemes = [
   {
-    schemeCode: 'CDC-BASIC45-SCI-2080',
+    schemeCode: 'CDC-BASIC48-SCI-2080',
     sourceCode: 'CDC-INTERNAL-ASSESSMENT-BASIC-4-8-2080',
     title: 'Grade 4-5 Science internal and external assessment: activity components',
-    grades: [4,5], subjectCode: 'SCIENCE', applicability: 'subject_specific',
+    grades: [4,5,6,7,8], subjectCode: 'SCIENCE-TECHNOLOGY', applicability: 'subject_specific',
     internalTotal: 50, externalTotal: 50,
     components: [
       { code: 'PARTICIPATION', title: 'Participation', marks: 4, category: 'internal' },
@@ -210,10 +210,10 @@ const schemes = [
 
 const rubrics = [
   {
-    rubricCode: 'CDC-BASIC45-SCI-PRACTICAL-2080',
+    rubricCode: 'CDC-BASIC48-SCI-PRACTICAL-2080',
     sourceCode: 'CDC-INTERNAL-ASSESSMENT-BASIC-4-8-2080',
     title: 'Grade 4-5 Science practical work rubric (raw 10, reported 20)',
-    activityType: 'practical', grades: [4,5], subjectCode: 'SCIENCE',
+    activityType: 'practical', grades: [4,5,6,7,8], subjectCode: 'SCIENCE-TECHNOLOGY',
     rawMaximum: 10, reportedMaximum: 20, conversionMultiplier: 2,
     criteria: [
       { code: 'EXECUTION', title: 'Conducting the practical activity', maximum: 4, descriptors: [
@@ -238,10 +238,10 @@ const rubrics = [
     sourceLocation: { page: 35, section: 'Grade 4-5 Science; Practical Work Evaluation Rubric' },
   },
   {
-    rubricCode: 'CDC-BASIC45-SCI-PROJECT-2080',
+    rubricCode: 'CDC-BASIC48-SCI-PROJECT-2080',
     sourceCode: 'CDC-INTERNAL-ASSESSMENT-BASIC-4-8-2080',
     title: 'Grade 4-5 Science project work rubric (raw 8, reported 16)',
-    activityType: 'project', grades: [4,5], subjectCode: 'SCIENCE',
+    activityType: 'project', grades: [4,5,6,7,8], subjectCode: 'SCIENCE-TECHNOLOGY',
     rawMaximum: 8, reportedMaximum: 16, conversionMultiplier: 2,
     criteria: [
       { code: 'PROJECT_EXECUTION', title: 'Project execution, objectives and presentation', maximum: 4, descriptors: [
