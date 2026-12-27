@@ -133,6 +133,17 @@ const sources: SourceSeed[] = [
     verificationStatus: 'document_verified',
     verificationNote: 'Official Government of Nepal / Curriculum Development Centre PDF supplied and inspected (149 pages). This guide is specifically for Grades 4-5; assessment methods are extracted from printed pages 4-8 and the achievement scale from printed page 15. Subject learning-outcome forms appear in the annexes.',
   },
+
+  {
+    sourceCode: 'CDC-STUDENT-ASSESSMENT-GUIDE-G1-3-2076',
+    title: 'Student Assessment Guidelines 2076: Basic Education Grades 1-3',
+    titleNe: 'विद्यार्थी मूल्याङ्कन मार्गदर्शन २०७६',
+    documentType: 'student_assessment_guideline', curriculumVersion: '2076', publishedYearBs: 2076,
+    officialUrl: 'https://moecdc.gov.np/',
+    sourceDocumentReference: 'User-supplied official PDF: STUDENTS-EVALUATION-GRADE-1-3.pdf (149 pages).',
+    verificationStatus: 'document_verified',
+    verificationNote: 'Official Government of Nepal / Curriculum Development Centre assessment guide supplied and inspected. It is specifically scoped to Basic Education Grades 1-3. General assessment procedures are extracted from the introductory sections (printed pages 6-10); subject/theme learning-outcome forms are included in the annexes and require separate structured extraction.',
+  },
 ];
 
 type ActivitySeed = {
@@ -458,6 +469,41 @@ const assessmentMethods = [
     recordTemplate: { fields: ['date', 'subjectAreaOrUnit', 'evidenceType', 'learningOutcome', 'achievementLevel', 'studentReflection', 'teacherFeedback'] },
     sourceLocation: { page: 13, section: 'Student portfolio purpose and use' },
   },
+
+  {
+    methodCode: 'CDC-G13-CONTINUOUS-FORMATIVE-ASSESSMENT-2076',
+    sourceCode: 'CDC-STUDENT-ASSESSMENT-GUIDE-G1-3-2076',
+    title: 'Continuous classroom-based formative assessment',
+    titleNe: 'निरन्तर कक्षाकोठामा आधारित निर्माणात्मक मूल्याङ्कन',
+    assessmentPurpose: 'formative', methodType: 'continuous_formative_assessment', grades: [1,2,3],
+    description: 'Assessment is integrated with teaching and learning and carried out continuously during classroom activities. Use evidence to identify each learner’s current learning status, provide feedback and plan support rather than relying on periodic formal examinations as the main driver of assessment.',
+    implementationSteps: ['Identify the expected learning outcomes and their indicators.', 'Plan suitable assessment methods and tools alongside the teaching-learning activities.', 'Observe and assess learners regularly during classroom activities.', 'Provide corrective/formative learning support for outcomes not yet achieved.', 'Reassess after support and record progress by subject area and learning outcome.'],
+    evidenceTypes: ['Dated classroom observation', 'Oral and written task evidence', 'Learning-outcome assessment record', 'Feedback and remedial-support record'],
+    sourceLocation: { page: 6, section: 'Assessment for learning; introduction and formative assessment' },
+  },
+  {
+    methodCode: 'CDC-G13-THEME-RA-AARC-2076',
+    sourceCode: 'CDC-STUDENT-ASSESSMENT-GUIDE-G1-3-2076',
+    title: 'Theme-wise Regular Assessment and Assessment After Remedial Class',
+    titleNe: 'विषयवस्तु/थिम समाप्तिपछिको नियमित मूल्याङ्कन तथा उपचारात्मक कक्षापछिको मूल्याङ्कन',
+    assessmentPurpose: 'formative', methodType: 'theme_assessment_ra_aarc', grades: [1,2,3],
+    description: 'Assess each learner on completion of a theme using the same learning-outcome record. Record Regular Assessment (RA) immediately after the theme and Assessment After Remedial Class (AARC) after remedial support. Record the date and 1-4 rating for each assessed learning outcome in both stages.',
+    implementationSteps: ['Complete the planned theme and identify the learning outcomes achieved or not yet achieved.', 'Conduct and date the Regular Assessment (RA).', 'Provide remedial learning activities for outcomes rated 1 or 2.', 'Conduct and date the Assessment After Remedial Class (AARC) using the same outcome record.', 'Retain both ratings to show progress and determine whether further support is needed.'],
+    evidenceTypes: ['Theme-wise learning-outcome record', 'RA rating and date', 'Remedial learning record', 'AARC rating and date'],
+    recordTemplate: { fields: ['grade', 'subject', 'theme', 'learningOutcomeIndicator', 'regularAssessmentDate', 'regularAssessmentRating1To4', 'remedialSupportProvided', 'aarcDate', 'aarcRating1To4', 'teacherRemarks'] },
+    sourceLocation: { page: 7, section: 'Student Assessment in English; theme-wise RA and AARC procedure' },
+  },
+  {
+    methodCode: 'CDC-G13-ORAL-WRITTEN-OBSERVATION-2076',
+    sourceCode: 'CDC-STUDENT-ASSESSMENT-GUIDE-G1-3-2076',
+    title: 'Oral task, written task and observation',
+    titleNe: 'मौखिक कार्य, लिखित कार्य तथा अवलोकन',
+    assessmentPurpose: 'formative', methodType: 'oral_written_observation', grades: [1,2,3],
+    description: 'The guide identifies oral tasks, written tasks and observation as the major ways of assessing learners. Select individual, pair or whole-group task arrangements according to the nature of the task and the learning outcome.',
+    implementationSteps: ['Select an assessment task aligned to the learning outcome.', 'Choose oral, written or observation-based evidence appropriate to the task.', 'Decide whether the task is completed individually, in pairs or as a whole group.', 'Record the learner’s outcome rating and assessment date in the designated form.'],
+    evidenceTypes: ['Oral response or performance', 'Written task or work sample', 'Teacher observation record'],
+    sourceLocation: { page: 7, section: 'Major ways of assessment' },
+  },
 ];
 
 const assessmentScales = [
@@ -492,6 +538,37 @@ const assessmentScales = [
     ],
     calculationRule: 'Use lower-inclusive and upper-exclusive percentage intervals except the top band, which includes 100. The guide prints the achievement bands and corresponding grade/GPA values.',
     sourceLocation: { page: 15, section: 'Achievement percentage to letter grade conversion' },
+  },
+
+  {
+    scaleCode: 'CDC-G13-LEARNING-OUTCOME-LEVEL-2076',
+    sourceCode: 'CDC-STUDENT-ASSESSMENT-GUIDE-G1-3-2076',
+    title: 'Learning outcome achievement scale (1-4) with RA and AARC',
+    grades: [1,2,3], scaleType: 'learning_outcome_level',
+    levels: [
+      { level: 1, title: 'Below basic', description: 'Student cannot perform the task and needs remedial class.' },
+      { level: 2, title: 'Basic', description: 'Student can partly perform the task but still needs some remedial class.' },
+      { level: 3, title: 'Proficient', description: 'Student can satisfactorily perform the task.' },
+      { level: 4, title: 'Advanced', description: 'Student can perfectly perform the task.' },
+    ],
+    calculationRule: 'Record a 1-4 rating for each learning outcome at Regular Assessment (RA) and again after remedial support at Assessment After Remedial Class (AARC). The guide states that learners should achieve at least level 3 in each learning outcome to move ahead; outcomes below level 3 require support and reassessment. For an outcome-area percentage: sum of achievement-level scores × 100 / (4 × number of assessed learning outcomes).',
+    sourceLocation: { page: 9, section: 'Achievement level and percentage calculation' },
+  },
+  {
+    scaleCode: 'CDC-G13-PERCENT-LETTER-GRADE-2076',
+    sourceCode: 'CDC-STUDENT-ASSESSMENT-GUIDE-G1-3-2076',
+    title: 'Achievement percentage to letter-grade scale',
+    grades: [1,2,3], scaleType: 'percentage_grade',
+    levels: [
+      { minPercent: 90, maxPercent: 100, grade: 'A*', title: 'Excellent' },
+      { minPercent: 75, maxPercent: 90, grade: 'A', title: 'High' },
+      { minPercent: 60, maxPercent: 75, grade: 'B', title: 'Good' },
+      { minPercent: 45, maxPercent: 60, grade: 'C', title: 'Average' },
+      { minPercent: 30, maxPercent: 45, grade: 'D', title: 'Weak' },
+      { minPercent: 0, maxPercent: 30, grade: 'E', title: 'Very weak' },
+    ],
+    calculationRule: 'Use lower-inclusive and upper-exclusive percentage intervals except the top band, which includes 100. These bands belong to this Grades 1-3 guide and must not be substituted for the separate Grades 4-5 or higher-grade conversion scales.',
+    sourceLocation: { page: 10, section: 'Achievement percentage and letter grade conversion' },
   },
 ];
 
