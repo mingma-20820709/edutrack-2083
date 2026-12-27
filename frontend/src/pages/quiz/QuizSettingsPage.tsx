@@ -4,6 +4,7 @@ import { notifications } from '@mantine/notifications';
 import { useParams } from 'react-router-dom';
 import api from '../../lib/api';
 import { markQuizWorkspaceSaved } from '../../lib/quizWorkspace';
+import { formatNepaliDate, toLocalDateInputValue } from '../../lib/calendarDates';
 
 type Settings = {
   title: string;
@@ -39,7 +40,13 @@ const defaults: Settings = {
 };
 
 function dateValue(value?: string) {
-  return value ? new Date(value).toISOString().slice(0, 10) : '';
+  return value ? toLocalDateInputValue(value) : '';
+}
+
+function periodDuration(slot?: Settings['timetableSlot']) {
+  if (!slot?.startTime || !slot.endTime) return 0;
+  const minutes = (time: string) => { const [hours, mins] = time.split(':').map(Number); return hours * 60 + mins; };
+  return Math.max(0, minutes(slot.endTime) - minutes(slot.startTime));
 }
 
 type CurriculumLesson = { title: string; topics: string[] };
@@ -78,10 +85,10 @@ export function QuizSettingsPage() {
           curriculumChapters: Array.isArray(data.curriculumChapters) ? data.curriculumChapters as string[] : [],
           topics: Array.isArray(data.topics) ? data.topics as string[] : [],
           curriculumDetails: Array.isArray(data.curriculumDetails) ? data.curriculumDetails as Settings['curriculumDetails'] : [],
-          subject: String(data.subject || ''),
+          subject: String(data.subject || (data.timetableSlot as Settings['timetableSlot'] | undefined)?.subjectName || ''),
           className: String(data.className || ''),
           section: String(data.section || ''),
-          durationMinutes: Number(data.durationMinutes || 0),
+          durationMinutes: Number(data.durationMinutes || periodDuration(data.timetableSlot as Settings['timetableSlot'] | undefined)),
           timetableSlot: data.timetableSlot && typeof data.timetableSlot === 'object' ? data.timetableSlot as Settings['timetableSlot'] : undefined,
         });
         setHasSelection(Boolean(data.selectionDate || data.finalCompetitionDate));
@@ -150,10 +157,10 @@ export function QuizSettingsPage() {
           <Title order={4}>Timetable and academic scope</Title>
           <Text size="sm" c="dimmed">This is the master scope inherited by question selection, selection assessment, every round and student eligibility.</Text>
           <SimpleGrid cols={{ base: 1, sm: 2 }}>
-            <Text size="sm"><b>Day:</b> {form.timetableSlot?.dayOfWeek || 'Not assigned'}</Text>
+            <Text size="sm"><b>Day:</b> {form.timetableSlot?.dayOfWeek ? form.timetableSlot.dayOfWeek.charAt(0).toUpperCase() + form.timetableSlot.dayOfWeek.slice(1) : 'Not assigned'}</Text>
             <Text size="sm"><b>Period:</b> {form.timetableSlot?.periodNumber ? 'Period ' + form.timetableSlot.periodNumber : 'Not assigned'}</Text>
             <Text size="sm"><b>Class / section:</b> {form.className || '—'} {form.section || ''}</Text>
-            <Text size="sm"><b>Subject:</b> {form.subject || 'Not assigned'}</Text>
+            <Text size="sm"><b>Subject:</b> {form.subject || form.timetableSlot?.subjectName || 'Not assigned'}</Text>
             <Text size="sm"><b>Period time:</b> {form.timetableSlot ? form.timetableSlot.startTime + '–' + form.timetableSlot.endTime : '—'}</Text>
             <Text size="sm"><b>Period duration:</b> {form.durationMinutes ? form.durationMinutes + ' minutes (from timetable)' : 'Not assigned'}</Text>
           </SimpleGrid>
@@ -225,8 +232,8 @@ export function QuizSettingsPage() {
           <Title order={4}>Competition stages</Title>
           <Select label="Competition flow" value={hasSelection ? 'selection' : 'direct'} onChange={(value) => setHasSelection(value === 'selection')} data={[{ value: 'direct', label: 'Direct final round' }, { value: 'selection', label: 'Selection round followed by final' }]}/>
           {hasSelection && <SimpleGrid cols={{ base: 1, sm: 2 }}>
-            <TextInput type="date" label="Selection date" value={form.selectionDate || ''} onChange={(event) => change('selectionDate', event.currentTarget.value)}/>
-            <TextInput type="date" label="Final competition date" value={form.finalCompetitionDate || ''} onChange={(event) => change('finalCompetitionDate', event.currentTarget.value)}/>
+            <Stack gap={4}><TextInput type="date" label="Selection date" value={form.selectionDate || ''} onChange={(event) => change('selectionDate', event.currentTarget.value)}/><Text size="xs" c="dimmed">नेपाली मिति: {form.selectionDate ? formatNepaliDate(new Date(form.selectionDate + 'T12:00:00')) : 'मिति चयन गर्नुहोस्'}</Text></Stack>
+            <Stack gap={4}><TextInput type="date" label="Final competition date" value={form.finalCompetitionDate || ''} onChange={(event) => change('finalCompetitionDate', event.currentTarget.value)}/><Text size="xs" c="dimmed">नेपाली मिति: {form.finalCompetitionDate ? formatNepaliDate(new Date(form.finalCompetitionDate + 'T12:00:00')) : 'मिति चयन गर्नुहोस्'}</Text></Stack>
           </SimpleGrid>}
           <Text size="xs" c="dimmed">Selection workflow and qualified roster are managed in Selection Management. Choose dates here to define the stages.</Text>
         </Stack>
