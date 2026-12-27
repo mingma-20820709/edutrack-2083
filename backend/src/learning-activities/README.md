@@ -144,7 +144,7 @@ The seed now includes 20 initial Grade 1 Mathematics learning-outcome indicators
 
 The seed includes 26 initial Grade 2 Mathematics outcomes from physical PDF pages 62-69 (printed pages 9-16 of the Mathematics annex). The records cover time and calendar, number comparison and parity, mass, length and area, multiplication, fractions, geometric forms, currency, tables/graphs, place value, addition, subtraction, multiplication tables and division. These are first-pass normalized transcriptions of the learning-outcome column; performance-level descriptors are not stored as separate outcomes.
 
-A further 19 initial Grade 3 Mathematics outcomes are imported from physical PDF pages 70-75 (printed pages 17-22). These cover time and unit relationships, number comparison, local numeration, fractions, measurement, angles and shapes, money conversion, capacity and metric units. The Grade 3 import is partial: the remaining Grade 3 Mathematics annex pages and additional Grade 2 pages/themes must still be inspected and extracted. Both grade imports require editorial verification against the scanned source before production use.
+A further 33 initial Grade 3 Mathematics outcomes are imported from physical PDF pages 70-80 (printed pages 17-27). These cover time and unit relationships, number comparison, local numeration, fractions, measurement, angles and shapes, money conversion, capacity, metric conversions, number patterns, arithmetic operations and area. The Grade 3 import is partial: additional Grade 2 pages/themes and any remaining Grade 3 Mathematics forms still require review. Both grade imports require editorial verification against the scanned source before production use.
 
 ### First Nepali extraction: Grade 2
 
