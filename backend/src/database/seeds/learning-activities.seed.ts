@@ -633,7 +633,7 @@ async function main() {
     assessmentSchemes: schemeDocs.length, rubrics: rubricDocs.length,
     assessmentMethods: methodDocs.length, assessmentScales: scaleDocs.length,
     learningOutcomes: outcomeDocs.length,
-    byGrade: [4,5,9,11].map((grade) => ({ grade, activities: activityDocs.filter((item) => item.grades.includes(grade)).length })),
+    byGrade: [1,2,3,4,5,9,11].map((grade) => ({ grade, activities: activityDocs.filter((item) => item.grades.includes(grade)).length, learningOutcomes: outcomeDocs.filter((item) => item.grade === grade).length })),
     note: 'Listing-only sources are registered but no activity or assessment details are inferred from them.',
   };
   console.log(JSON.stringify(preview, null, 2));
