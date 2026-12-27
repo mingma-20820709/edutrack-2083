@@ -251,7 +251,9 @@ export class QuizzesService {
       eligible = (sourceQuiz.questions ?? []).filter((question) =>
         !excludedIds.includes(String(question.questionId))
         && (!categories.length || categories.includes(question.category as QuestionCategory))
-        && (!(round.questionTopics?.length) || round.questionTopics.includes(question.topic ?? ''))
+        && (!(programme.curriculumUnits?.length) || programme.curriculumUnits.includes(question.curriculumUnitTitle ?? ''))
+        && (!(programme.curriculumLessons?.length) || programme.curriculumLessons.includes(question.curriculumLessonTitle ?? ''))
+        && (!(round.questionTopics?.length) || round.questionTopics.includes(question.topic ?? '') || round.questionTopics.includes(question.curriculumTopicTitle ?? ''))
         && (!question.compatibleRoundFormats?.length || question.compatibleRoundFormats.includes(round.format)),
       );
     } else {
