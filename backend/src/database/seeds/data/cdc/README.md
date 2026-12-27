@@ -117,7 +117,7 @@ npm run seed:cdc:master -- --dry-run --strict --dataset src/database/seeds/data/
 
 ## Grade 10 Social Studies curriculum (2082 BS)
 
-`grade10-social-studies-curriculum-2082.dataset.json` is a verified Grade 10 slice of the CDC Social Studies curriculum, 2082, for Grades 9–10. It records the 10 official subject areas, all 32 Grade 10 learning outcomes from the grade-wise outcomes table, and the prescribed workload of 4 credit hours / 128 annual working hours. It deliberately does not claim that the detailed content-expansion tables, teaching activities, assessment criteria or textbook chapters have been fully imported yet.
+`grade10-social-studies-curriculum-2082.dataset.json` is a verified Grade 10 slice of the CDC Social Studies curriculum, 2082, for Grades 9–10. It records the 10 official subject areas, all 32 Grade 10 learning outcomes, the prescribed workload of 4 credit hours / 128 annual working hours, the detailed-content rows 1.1, 1.2, 2.1 and 2.2 (with source-prescribed activities and assessment methods), and 28 suggested project/practical tasks. It remains a partial detailed-content extraction; the other detailed-content rows are not yet imported.
 
 Official CDC curriculum PDF: https://giwmscdnone.gov.np/media/pdf_upload/social%209-10_oe5hq7v.pdf
 
@@ -132,9 +132,9 @@ npm run seed:cdc:master -- --dry-run --strict --dataset src/database/seeds/data/
 
 ### Detailed Grade 10 Social Studies extraction status
 
-The 2082 curriculum PDF's Grade 10 detailed-content table begins on PDF page 29 (printed page 27). The dataset now includes the complete first row, **1.1 सामाजिकीकरण**, with its official 8-hour allocation, four content bullets, three suggested learning activities and two assessment approaches. These are stored as a content-section node, child topic nodes, learning-activity nodes and assessment-method nodes, preserving the source hierarchy rather than flattening the row into a textbook chapter. The remaining Grade 10 detailed-content rows are not yet imported; they must be extracted and checked before describing this dataset as complete.
+The 2082 curriculum PDF's Grade 10 detailed-content table begins on PDF page 29 (printed page 27). The dataset includes **1.1 सामाजिकीकरण** (8 hours), **1.2 हाम्रो सामाजिक विविधता** (no separate row allocation printed), **2.1 दिगो विकास** (10 hours), and **2.2 विकासको पूर्वाधार : ऊर्जा** (no separate row allocation printed). Each row is represented as a content-section node with child topic nodes, suggested learning-activity nodes and assessment-method nodes. The 1.2 row includes the official social-diversity rubric indicators; the 2.1 row preserves the four stated sustainable-development goals. Hour values are stored only where the individual row explicitly prints one. Remaining Grade 10 detailed-content rows are still not imported.
 
-Source: https://giwmscdnone.gov.np/media/pdf_upload/social%209-10_oe5hq7v.pdf (PDF page 29 / printed page 27).
+Sources: https://giwmscdnone.gov.np/media/pdf_upload/social%209-10_oe5hq7v.pdf (1.1: PDF page 29 / printed page 27; 1.2: PDF page 30 / printed page 28; 2.1–2.2: PDF page 31 / printed page 29).
 
 
 The same 2082 curriculum also contains a separate Grade 10 **suggested project and practical-work** table. Its 28 listed tasks across all 10 subject areas have now been imported as `PROJECT_WORK` nodes, retaining their subject-area parent, original Nepali instructions and printed-page provenance (pages 53–54). The curriculum's common project-work assessment guidance is separately stored with its six criteria: participation, activity, creativity, punctuality, presentation and documentation. These are suggestions in the national curriculum, not compulsory textbook chapters or invented lesson topics.
