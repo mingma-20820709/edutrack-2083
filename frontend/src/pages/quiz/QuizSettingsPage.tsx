@@ -3,6 +3,7 @@ import { Alert, Badge, Button, Card, Group, MultiSelect, NumberInput, Select, Si
 import { notifications } from '@mantine/notifications';
 import { useParams } from 'react-router-dom';
 import api from '../../lib/api';
+import { markQuizWorkspaceSaved } from '../../lib/quizWorkspace';
 
 type Settings = {
   title: string;
@@ -98,6 +99,7 @@ export function QuizSettingsPage() {
         curriculumDetails: form.curriculumDetails,
       };
       await api.patch(`/quiz/quizzes/${quizId}`, payload);
+      markQuizWorkspaceSaved(quizId);
       notifications.show({ title: 'Settings saved', message: 'Your quiz configuration has been updated.', color: 'green' });
     } catch (error) {
       const response = (error as { response?: { data?: { message?: string | string[] } } }).response?.data?.message;
