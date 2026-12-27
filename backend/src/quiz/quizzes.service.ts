@@ -2418,8 +2418,13 @@ export class QuizzesService {
       const ids = new Set(body.questionIds.map(String));
       available = available.filter((question) => ids.has(String(question.questionId)));
     } else if (topics.length) {
-      const normalizedTopics = new Set(topics.map((topic) => topic.toLocaleLowerCase()));
-      available = available.filter((question) => question.topic && normalizedTopics.has(question.topic.toLocaleLowerCase()));
+      const normalizedTopics = new Set(topics.map((topic) => topic.trim().toLocaleLowerCase()));
+      available = available.filter((question) => [
+        question.topic,
+        question.curriculumTopicTitle,
+        question.curriculumLessonTitle,
+        question.curriculumUnitTitle,
+      ].some((value) => value && normalizedTopics.has(value.trim().toLocaleLowerCase())));
     }
     const questionCount = Math.max(1, Math.min(200, Number(body.questionCount ?? available.length)));
     if (available.length < questionCount) {
