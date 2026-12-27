@@ -20,8 +20,9 @@ type Settings = {
   finalCompetitionDate?: string;
   curriculumUnits: string[];
   curriculumLessons: string[];
+  curriculumChapters: string[];
   topics: string[];
-  curriculumDetails: Array<{ unitTitle: string; unitOrder?: number; lessonTitle: string; topics: string[] }>;
+  curriculumDetails: Array<{ unitTitle: string; unitOrder?: number; chapterTitle?: string; lessonTitle: string; topics: string[] }>;
   subject: string;
   className: string;
   section: string;
@@ -33,7 +34,7 @@ const defaults: Settings = {
   title: '', description: '', participationMode: 'individual',
   questionSource: 'academic_bank', purpose: 'subject', noOfRounds: 1,
   participantCount: 0, groupCount: 0, membersPerGroup: 0,
-  extraQuestionsPerRound: 2, selectionDate: '', finalCompetitionDate: '', curriculumUnits: [], curriculumLessons: [], topics: [], curriculumDetails: [],
+  extraQuestionsPerRound: 2, selectionDate: '', finalCompetitionDate: '', curriculumUnits: [], curriculumLessons: [], curriculumChapters: [], topics: [], curriculumDetails: [],
   subject: '', className: '', section: '', durationMinutes: 0, timetableSlot: undefined,
 };
 
@@ -41,7 +42,8 @@ function dateValue(value?: string) {
   return value ? new Date(value).toISOString().slice(0, 10) : '';
 }
 
-type CurriculumOption = { title: string; order?: number; lessons: Array<{ title: string; topics: string[] }> };
+type CurriculumLesson = { title: string; topics: string[] };
+type CurriculumOption = { title: string; order?: number; lessons: CurriculumLesson[]; chapters?: Array<{ title: string; lessons: CurriculumLesson[] }> };
 
 export function QuizSettingsPage() {
   const { quizId = '' } = useParams();
@@ -51,6 +53,7 @@ export function QuizSettingsPage() {
   const [hasSelection, setHasSelection] = useState(false);
   const [curriculum, setCurriculum] = useState<CurriculumOption[]>([]);
   const [curriculumLoading, setCurriculumLoading] = useState(false);
+  const [curriculumStructure, setCurriculumStructure] = useState({ hasUnits: true, hasChapters: false, hasLessons: true, hasTopics: true });
 
   useEffect(() => {
     let active = true;
@@ -72,6 +75,7 @@ export function QuizSettingsPage() {
           finalCompetitionDate: dateValue(data.finalCompetitionDate as string | undefined),
           curriculumUnits: Array.isArray(data.curriculumUnits) ? data.curriculumUnits as string[] : [],
           curriculumLessons: Array.isArray(data.curriculumLessons) ? data.curriculumLessons as string[] : [],
+          curriculumChapters: Array.isArray(data.curriculumChapters) ? data.curriculumChapters as string[] : [],
           topics: Array.isArray(data.topics) ? data.topics as string[] : [],
           curriculumDetails: Array.isArray(data.curriculumDetails) ? data.curriculumDetails as Settings['curriculumDetails'] : [],
           subject: String(data.subject || ''),
@@ -82,7 +86,7 @@ export function QuizSettingsPage() {
         });
         setHasSelection(Boolean(data.selectionDate || data.finalCompetitionDate));
         setCurriculumLoading(true);
-        api.get<{ units: CurriculumOption[] }>(`/quiz/quizzes/${quizId}/curriculum-options`).then(({ data: options }) => setCurriculum(options.units || [])).catch(() => setCurriculum([])).finally(() => setCurriculumLoading(false));
+        api.get<{ units: CurriculumOption[]; structure?: typeof curriculumStructure }>(`/quiz/quizzes/${quizId}/curriculum-options`).then(({ data: options }) => { setCurriculum(options.units || []); if (options.structure) setCurriculumStructure(options.structure); }).catch(() => setCurriculum([])).finally(() => setCurriculumLoading(false));
       })
       .catch(() => notifications.show({ title: 'Could not load settings', message: 'Check your access and try again.', color: 'red' }))
       .finally(() => { if (active) setLoading(false); });
@@ -109,6 +113,7 @@ export function QuizSettingsPage() {
         finalCompetitionDate: hasSelection && form.finalCompetitionDate ? new Date(form.finalCompetitionDate).toISOString() : null,
         curriculumUnits: form.curriculumUnits,
         curriculumLessons: form.curriculumLessons,
+        curriculumChapters: form.curriculumChapters,
         topics: form.topics,
         curriculumDetails: form.curriculumDetails,
       };
@@ -158,21 +163,40 @@ export function QuizSettingsPage() {
         <Stack gap="md">
           <Title order={4}>Curriculum scope</Title>
           <Text size="sm" c="dimmed">Select units or chapters, then choose lessons and their topics. Choose the unit/chapter and lesson that students have studied. The selected curriculum scope is applied to selection-question generation and all quiz rounds; selecting individual topics is optional.</Text>
-          <MultiSelect searchable clearable label="Units / chapters" placeholder={curriculumLoading ? 'Loading curriculum…' : 'Select units or chapters'} data={curriculum.map(unit => ({ value: unit.title, label: unit.title }))} value={form.curriculumUnits} onChange={(values) => {
-            const selectedUnits = curriculum.filter(unit => values.includes(unit.title));
-            const lessons = selectedUnits.flatMap(unit => unit.lessons.filter(lesson => form.curriculumLessons.includes(lesson.title)).map(lesson => `${unit.title}::${lesson.title}`));
-            const details = selectedUnits.flatMap(unit => unit.lessons.filter(lesson => lessons.includes(`${unit.title}::${lesson.title}`)).map(lesson => ({ unitTitle: unit.title, lessonTitle: lesson.title, topics: lesson.topics.filter(topic => form.topics.includes(topic)) })));
-            setForm(current => ({ ...current, curriculumUnits: values, curriculumLessons: lessons.map(value => value.split('::').slice(1).join('::')), topics: details.flatMap(item => item.topics), curriculumDetails: details }));
-          }} disabled={curriculumLoading || curriculum.length === 0}/>
-          <MultiSelect searchable clearable label="Lessons" placeholder="Select lessons from chosen units" data={curriculum.filter(unit => form.curriculumUnits.includes(unit.title)).flatMap(unit => unit.lessons.map(lesson => ({ value: `${unit.title}::${lesson.title}`, label: `${unit.title} — ${lesson.title}` })))} value={curriculum.filter(unit => form.curriculumUnits.includes(unit.title)).flatMap(unit => unit.lessons.filter(lesson => form.curriculumLessons.includes(lesson.title)).map(lesson => `${unit.title}::${lesson.title}`))} onChange={(values) => {
-            const details = curriculum.filter(unit => form.curriculumUnits.includes(unit.title)).flatMap(unit => unit.lessons.filter(lesson => values.includes(`${unit.title}::${lesson.title}`)).map(lesson => ({ unitTitle: unit.title, lessonTitle: lesson.title, topics: lesson.topics.filter(topic => form.topics.includes(topic)) })));
-            setForm(current => ({ ...current, curriculumLessons: values.map(value => value.split('::').slice(1).join('::')), topics: details.flatMap(item => item.topics), curriculumDetails: details }));
-          }} disabled={form.curriculumUnits.length === 0}/>
-          <MultiSelect searchable clearable label="Topics" placeholder="Select topics from chosen lessons" data={curriculum.filter(unit => form.curriculumUnits.includes(unit.title)).flatMap(unit => unit.lessons.filter(lesson => form.curriculumLessons.includes(lesson.title)).flatMap(lesson => lesson.topics.map(topic => ({ value: `${unit.title}::${lesson.title}::${topic}`, label: `${unit.title} — ${lesson.title} — ${topic}` }))))} value={form.curriculumDetails.flatMap(item => item.topics.map(topic => `${item.unitTitle}::${item.lessonTitle}::${topic}`))} onChange={(values) => {
+          <Text size="xs" c="dimmed">The selectors below adapt to the curriculum mapping in this subject’s question bank. Select more than one item at each level; lower levels are filtered by your selections above.</Text>
+          {curriculumStructure.hasUnits && <MultiSelect searchable clearable label="Units" placeholder={curriculumLoading ? 'Loading book structure…' : 'Select one or more units'} data={curriculum.filter(unit => unit.title !== 'General').map(unit => ({ value: unit.title, label: unit.title }))} value={form.curriculumUnits} onChange={(values) => {
+            const validUnits = curriculum.filter(unit => values.includes(unit.title));
+            const validDetails = form.curriculumDetails.filter(item => values.includes(item.unitTitle));
+            setForm(current => ({ ...current, curriculumUnits: values, curriculumChapters: validDetails.map(item => item.chapterTitle || '').filter(Boolean), curriculumLessons: validDetails.map(item => item.lessonTitle), topics: validDetails.flatMap(item => item.topics), curriculumDetails: validDetails }));
+          }} disabled={curriculumLoading || curriculum.length === 0}/>}
+          {curriculumStructure.hasChapters && <MultiSelect searchable clearable label="Chapters" placeholder="Select one or more chapters" data={curriculum.filter(unit => !curriculumStructure.hasUnits || form.curriculumUnits.includes(unit.title)).flatMap(unit => (unit.chapters || []).map(chapter => ({ value: unit.title + '::' + chapter.title, label: (curriculumStructure.hasUnits ? unit.title + ' — ' : '') + chapter.title })))} value={form.curriculumDetails.filter(item => item.chapterTitle).map(item => item.unitTitle + '::' + item.chapterTitle)} onChange={(values) => {
             const selected = new Set(values);
-            const details = curriculum.filter(unit => form.curriculumUnits.includes(unit.title)).flatMap(unit => unit.lessons.filter(lesson => form.curriculumLessons.includes(lesson.title)).map(lesson => ({ unitTitle: unit.title, lessonTitle: lesson.title, topics: lesson.topics.filter(topic => selected.has(`${unit.title}::${lesson.title}::${topic}`)) })));
+            const details = curriculum.filter(unit => !curriculumStructure.hasUnits || form.curriculumUnits.includes(unit.title)).flatMap(unit => (unit.chapters || []).filter(chapter => selected.has(unit.title + '::' + chapter.title)).flatMap(chapter => chapter.lessons.map(lesson => ({ unitTitle: unit.title, chapterTitle: chapter.title, lessonTitle: lesson.title, topics: lesson.topics.filter(topic => form.topics.includes(topic)) }))));
+            setForm(current => ({ ...current, curriculumChapters: [...new Set(details.map(item => item.chapterTitle || ''))], curriculumLessons: details.map(item => item.lessonTitle), topics: details.flatMap(item => item.topics), curriculumDetails: details }));
+          }} disabled={curriculumLoading || (curriculumStructure.hasUnits && form.curriculumUnits.length === 0)}/>}
+          {curriculumStructure.hasLessons && <MultiSelect searchable clearable label="Lessons" placeholder="Select one or more lessons" data={curriculum.filter(unit => !curriculumStructure.hasUnits || form.curriculumUnits.includes(unit.title)).flatMap(unit => {
+            const chapterLessons = (unit.chapters || []).filter(chapter => !curriculumStructure.hasChapters || form.curriculumDetails.some(item => item.unitTitle === unit.title && item.chapterTitle === chapter.title)).flatMap(chapter => chapter.lessons.map(lesson => ({ value: unit.title + '::' + chapter.title + '::' + lesson.title, label: unit.title + ' — ' + chapter.title + ' — ' + lesson.title })));
+            const directLessons = (unit.lessons || []).map(lesson => ({ value: unit.title + '::::' + lesson.title, label: (unit.title !== 'General' ? unit.title + ' — ' : '') + lesson.title }));
+            return [...chapterLessons, ...directLessons];
+          })} value={form.curriculumDetails.map(item => item.unitTitle + '::' + (item.chapterTitle || '') + '::' + item.lessonTitle)} onChange={(values) => {
+            const selected = new Set(values);
+            const details = curriculum.filter(unit => !curriculumStructure.hasUnits || form.curriculumUnits.includes(unit.title)).flatMap(unit => {
+              const chapterDetails = (unit.chapters || []).flatMap(chapter => chapter.lessons.filter(lesson => selected.has(unit.title + '::' + chapter.title + '::' + lesson.title)).map(lesson => ({ unitTitle: unit.title, chapterTitle: chapter.title, lessonTitle: lesson.title, topics: lesson.topics.filter(topic => form.topics.includes(topic)) })));
+              const directDetails = (unit.lessons || []).filter(lesson => selected.has(unit.title + '::::' + lesson.title)).map(lesson => ({ unitTitle: unit.title, lessonTitle: lesson.title, topics: lesson.topics.filter(topic => form.topics.includes(topic)) }));
+              return [...chapterDetails, ...directDetails];
+            });
+            setForm(current => ({ ...current, curriculumLessons: details.map(item => item.lessonTitle), topics: details.flatMap(item => item.topics), curriculumDetails: details }));
+          }} disabled={curriculumLoading || (curriculumStructure.hasUnits && form.curriculumUnits.length === 0) || (curriculumStructure.hasChapters && form.curriculumChapters.length === 0)}/>
+          }
+          {curriculumStructure.hasTopics && <MultiSelect searchable clearable label="Topics" placeholder="Select one or more topics" data={form.curriculumDetails.flatMap(item => {
+            const unit = curriculum.find(entry => entry.title === item.unitTitle);
+            const lesson = item.chapterTitle ? unit?.chapters?.find(chapter => chapter.title === item.chapterTitle)?.lessons.find(entry => entry.title === item.lessonTitle) : unit?.lessons.find(entry => entry.title === item.lessonTitle);
+            return (lesson?.topics || []).map(topic => ({ value: item.unitTitle + '::' + (item.chapterTitle || '') + '::' + item.lessonTitle + '::' + topic, label: [item.unitTitle, item.chapterTitle, item.lessonTitle, topic].filter(Boolean).join(' — ') }));
+          })} value={form.curriculumDetails.flatMap(item => item.topics.map(topic => item.unitTitle + '::' + (item.chapterTitle || '') + '::' + item.lessonTitle + '::' + topic))} onChange={(values) => {
+            const selected = new Set(values);
+            const details = form.curriculumDetails.map(item => ({ ...item, topics: item.topics.filter(topic => selected.has(item.unitTitle + '::' + (item.chapterTitle || '') + '::' + item.lessonTitle + '::' + topic)) }));
             setForm(current => ({ ...current, topics: details.flatMap(item => item.topics), curriculumDetails: details }));
-          }} disabled={form.curriculumLessons.length === 0}/>
+          }} disabled={form.curriculumDetails.length === 0}/>}
           {curriculum.length === 0 && !curriculumLoading && <Alert color="yellow" title="No curriculum options found">No approved questions with unit, lesson and topic metadata were found for this quiz’s current class, subject and question source.</Alert>}
         </Stack>
       </Card>
