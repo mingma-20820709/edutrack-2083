@@ -1,0 +1,4033 @@
+{
+  "formatVersion": 1,
+  "datasetCode": "CDC-TVET-2078-ELECTRICAL-ENGINEERING-G9",
+  "datasetVersion": "1.0.0",
+  "status": "verified",
+  "generatedAt": "2026-12-28",
+  "coverageNote": "Verified Grade 9 slice of the CDC Secondary Level Electrical Engineering curriculum 2078. Includes Computer Applications, Engineering Drawing, Basic Electrical Engineering, and Basic Electrical Installation and Workshop Technology. Each subject is 4 credit hours / 128 annual working hours with 64 theory and 64 practical hours; unit/topic hierarchy, concise outcome summaries, practical activity nodes and assessment metadata are included. Grade 10 and Grade 11–12 content are not included in this dataset.",
+  "sources": [
+    {
+      "code": "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078",
+      "title": "Secondary Level School Curriculum (Grade 9–12) — Electrical Engineering (Technical and Vocational Stream)",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/storage/gallery/1694337405.pdf",
+      "publicationYear": "2078 BS",
+      "retrievedAt": "2026-12-28"
+    }
+  ],
+  "collections": {
+    "cdc_curriculum_frameworks": [
+      {
+        "code": "NCF-2076",
+        "title": "National Curriculum Framework for School Education, 2076",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ]
+      }
+    ],
+    "cdc_curriculum_versions": [
+      {
+        "code": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "title": "Secondary Level Curriculum 2078 — Electrical Engineering, Grade 9 subjects",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "parentCode": "NCF-2076",
+        "frameworkCode": "NCF-2076",
+        "edition": "2078 BS",
+        "coverage": "Grade 9 subjects only; Grade 10 and Grade 11–12 subject content remain separate and unaudited.",
+        "curriculumScope": "national",
+        "jurisdictionLevel": "country",
+        "curriculumTrack": "technical_vocational",
+        "approvalStatus": "unknown",
+        "isNationallyApplicable": true,
+        "sourceEditionLabel": "Secondary Level School Curriculum 2078 (Technical and Vocational Stream), Grade 9–12 — Electrical Engineering"
+      }
+    ],
+    "cdc_education_levels": [
+      {
+        "code": "SECONDARY",
+        "title": "Secondary Education",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "order": 3
+      }
+    ],
+    "cdc_grades": [
+      {
+        "code": "G9",
+        "title": "Grade 9",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "parentCode": "SECONDARY",
+        "gradeNumber": 9,
+        "order": 9
+      }
+    ],
+    "cdc_programmes": [
+      {
+        "code": "TVET-ELECTRICAL-ENGINEERING",
+        "title": "Technical and Vocational Education — Electrical Engineering",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "educationLevelCode": "SECONDARY",
+        "curriculumTrack": "technical_vocational"
+      }
+    ],
+    "cdc_subjects": [
+      {
+        "code": "TVET-EE-G9-COMPUTER-APPLICATIONS",
+        "title": "Computer Applications",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "subjectArea": "Electrical Engineering",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET-EE-G9-ENGINEERING-DRAWING",
+        "title": "Engineering Drawing",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "subjectArea": "Electrical Engineering",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET-EE-G9-BASIC-ELECTRICAL",
+        "title": "Basic Electrical Engineering",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "subjectArea": "Electrical Engineering",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET-EE-G9-INSTALLATION-WORKSHOP",
+        "title": "Basic Electrical Installation and Workshop Technology",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "subjectArea": "Electrical Engineering",
+        "curriculumTrack": "technical_vocational"
+      }
+    ],
+    "cdc_curriculum_subjects": [
+      {
+        "code": "TVET2078-G9-EE-COMPUTER-APPLICATIONS",
+        "title": "Computer Applications — Grade 9, Electrical Engineering",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "parentCode": "TVET-EE-G9-COMPUTER-APPLICATIONS",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-COMPUTER-APPLICATIONS",
+        "programmeCode": "TVET-ELECTRICAL-ENGINEERING",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-ENGINEERING-DRAWING",
+        "title": "Engineering Drawing — Grade 9, Electrical Engineering",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "parentCode": "TVET-EE-G9-ENGINEERING-DRAWING",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-ENGINEERING-DRAWING",
+        "programmeCode": "TVET-ELECTRICAL-ENGINEERING",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-BASIC-ELECTRICAL",
+        "title": "Basic Electrical Engineering — Grade 9, Electrical Engineering",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "parentCode": "TVET-EE-G9-BASIC-ELECTRICAL",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-BASIC-ELECTRICAL",
+        "programmeCode": "TVET-ELECTRICAL-ENGINEERING",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-INSTALLATION-WORKSHOP",
+        "title": "Basic Electrical Installation and Workshop Technology — Grade 9, Electrical Engineering",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "parentCode": "TVET-EE-G9-INSTALLATION-WORKSHOP",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-INSTALLATION-WORKSHOP",
+        "programmeCode": "TVET-ELECTRICAL-ENGINEERING",
+        "curriculumTrack": "technical_vocational"
+      }
+    ],
+    "cdc_workload_rules": [],
+    "cdc_subject_workloads": [
+      {
+        "code": "TVET2078-G9-EE-COMPUTER-APPLICATIONS-WORKLOAD",
+        "title": "Grade 9 Computer Applications prescribed workload",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "parentCode": "TVET-EE-G9-COMPUTER-APPLICATIONS",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-COMPUTER-APPLICATIONS",
+        "programmeCode": "TVET-ELECTRICAL-ENGINEERING",
+        "creditHours": 4,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "theoryHours": 64,
+        "practicalHours": 64,
+        "assessmentInternalPercent": 50,
+        "assessmentExternalPercent": 50,
+        "externalExamDurationMinutes": 120,
+        "externalExamMarks": 50,
+        "internalAssessmentComponents": [
+          {
+            "name": "Classroom participation",
+            "percent": 5
+          },
+          {
+            "name": "Practical performance",
+            "percent": 15
+          },
+          {
+            "name": "Practical records",
+            "percent": 3
+          },
+          {
+            "name": "Project performance",
+            "percent": 10
+          },
+          {
+            "name": "Project records",
+            "percent": 2
+          },
+          {
+            "name": "Viva",
+            "percent": 5
+          },
+          {
+            "name": "Trimester examinations",
+            "percent": 10
+          }
+        ],
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-ENGINEERING-DRAWING-WORKLOAD",
+        "title": "Grade 9 Engineering Drawing prescribed workload",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "parentCode": "TVET-EE-G9-ENGINEERING-DRAWING",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-ENGINEERING-DRAWING",
+        "programmeCode": "TVET-ELECTRICAL-ENGINEERING",
+        "creditHours": 4,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "theoryHours": 64,
+        "practicalHours": 64,
+        "assessmentInternalPercent": 50,
+        "assessmentExternalPercent": 50,
+        "externalExamDurationMinutes": 120,
+        "externalExamMarks": 50,
+        "internalAssessmentComponents": [
+          {
+            "name": "Classroom participation",
+            "percent": 5
+          },
+          {
+            "name": "Practical performance",
+            "percent": 15
+          },
+          {
+            "name": "Practical records",
+            "percent": 3
+          },
+          {
+            "name": "Project performance",
+            "percent": 10
+          },
+          {
+            "name": "Project records",
+            "percent": 2
+          },
+          {
+            "name": "Viva",
+            "percent": 5
+          },
+          {
+            "name": "Trimester examinations",
+            "percent": 10
+          }
+        ],
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-BASIC-ELECTRICAL-WORKLOAD",
+        "title": "Grade 9 Basic Electrical Engineering prescribed workload",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "parentCode": "TVET-EE-G9-BASIC-ELECTRICAL",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-BASIC-ELECTRICAL",
+        "programmeCode": "TVET-ELECTRICAL-ENGINEERING",
+        "creditHours": 4,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "theoryHours": 64,
+        "practicalHours": 64,
+        "assessmentInternalPercent": 50,
+        "assessmentExternalPercent": 50,
+        "externalExamDurationMinutes": 120,
+        "externalExamMarks": 50,
+        "internalAssessmentComponents": [
+          {
+            "name": "Classroom participation",
+            "percent": 5
+          },
+          {
+            "name": "Practical performance",
+            "percent": 15
+          },
+          {
+            "name": "Practical records",
+            "percent": 3
+          },
+          {
+            "name": "Project performance",
+            "percent": 10
+          },
+          {
+            "name": "Project records",
+            "percent": 2
+          },
+          {
+            "name": "Viva",
+            "percent": 5
+          },
+          {
+            "name": "Trimester examinations",
+            "percent": 10
+          }
+        ],
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-INSTALLATION-WORKSHOP-WORKLOAD",
+        "title": "Grade 9 Basic Electrical Installation and Workshop Technology prescribed workload",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "parentCode": "TVET-EE-G9-INSTALLATION-WORKSHOP",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-INSTALLATION-WORKSHOP",
+        "programmeCode": "TVET-ELECTRICAL-ENGINEERING",
+        "creditHours": 4,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "theoryHours": 64,
+        "practicalHours": 64,
+        "assessmentInternalPercent": 50,
+        "assessmentExternalPercent": 50,
+        "externalExamDurationMinutes": 120,
+        "externalExamMarks": 50,
+        "internalAssessmentComponents": [
+          {
+            "name": "Classroom participation",
+            "percent": 5
+          },
+          {
+            "name": "Practical performance",
+            "percent": 15
+          },
+          {
+            "name": "Practical records",
+            "percent": 3
+          },
+          {
+            "name": "Project performance",
+            "percent": 10
+          },
+          {
+            "name": "Project records",
+            "percent": 2
+          },
+          {
+            "name": "Viva",
+            "percent": 5
+          },
+          {
+            "name": "Trimester examinations",
+            "percent": 10
+          }
+        ],
+        "curriculumTrack": "technical_vocational"
+      }
+    ],
+    "cdc_textbooks": [],
+    "cdc_textbook_editions": [],
+    "cdc_content_nodes": [
+      {
+        "code": "TVET2078-G9-EE-COMPUTER-U01",
+        "title": "Introduction to Computer",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 1,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-COMPUTER-APPLICATIONS",
+        "curriculumSubjectCode": "TVET2078-G9-EE-COMPUTER-APPLICATIONS",
+        "sourcePage": "1-13",
+        "unitHours": 7,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-COMPUTER-U01-T01",
+        "title": "Computer concepts and history",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G9-EE-COMPUTER-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-COMPUTER-APPLICATIONS",
+        "curriculumSubjectCode": "TVET2078-G9-EE-COMPUTER-APPLICATIONS",
+        "sourcePage": "1-13",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-COMPUTER-U01-T02",
+        "title": "Computer characteristics, capabilities and limits",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G9-EE-COMPUTER-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-COMPUTER-APPLICATIONS",
+        "curriculumSubjectCode": "TVET2078-G9-EE-COMPUTER-APPLICATIONS",
+        "sourcePage": "1-13",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-COMPUTER-U01-T03",
+        "title": "Computer types and generations",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G9-EE-COMPUTER-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-COMPUTER-APPLICATIONS",
+        "curriculumSubjectCode": "TVET2078-G9-EE-COMPUTER-APPLICATIONS",
+        "sourcePage": "1-13",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-COMPUTER-U01-T04",
+        "title": "Personal-computer categories",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G9-EE-COMPUTER-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-COMPUTER-APPLICATIONS",
+        "curriculumSubjectCode": "TVET2078-G9-EE-COMPUTER-APPLICATIONS",
+        "sourcePage": "1-13",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-COMPUTER-U01-PRACTICAL",
+        "title": "Suggested practical work — Introduction to Computer",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 90,
+        "parentCode": "TVET2078-G9-EE-COMPUTER-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-COMPUTER-APPLICATIONS",
+        "curriculumSubjectCode": "TVET2078-G9-EE-COMPUTER-APPLICATIONS",
+        "sourcePage": "1-13",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-COMPUTER-U02",
+        "title": "Computer System",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 2,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-COMPUTER-APPLICATIONS",
+        "curriculumSubjectCode": "TVET2078-G9-EE-COMPUTER-APPLICATIONS",
+        "sourcePage": "1-13",
+        "unitHours": 14,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-COMPUTER-U02-T01",
+        "title": "Computer organization and hardware",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G9-EE-COMPUTER-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-COMPUTER-APPLICATIONS",
+        "curriculumSubjectCode": "TVET2078-G9-EE-COMPUTER-APPLICATIONS",
+        "sourcePage": "1-13",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-COMPUTER-U02-T02",
+        "title": "Input, output and processing units",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G9-EE-COMPUTER-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-COMPUTER-APPLICATIONS",
+        "curriculumSubjectCode": "TVET2078-G9-EE-COMPUTER-APPLICATIONS",
+        "sourcePage": "1-13",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-COMPUTER-U02-T03",
+        "title": "Memory and storage devices",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G9-EE-COMPUTER-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-COMPUTER-APPLICATIONS",
+        "curriculumSubjectCode": "TVET2078-G9-EE-COMPUTER-APPLICATIONS",
+        "sourcePage": "1-13",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-COMPUTER-U02-T04",
+        "title": "Monitor characteristics and printers",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G9-EE-COMPUTER-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-COMPUTER-APPLICATIONS",
+        "curriculumSubjectCode": "TVET2078-G9-EE-COMPUTER-APPLICATIONS",
+        "sourcePage": "1-13",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-COMPUTER-U02-T05",
+        "title": "Computer software",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 5,
+        "parentCode": "TVET2078-G9-EE-COMPUTER-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-COMPUTER-APPLICATIONS",
+        "curriculumSubjectCode": "TVET2078-G9-EE-COMPUTER-APPLICATIONS",
+        "sourcePage": "1-13",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-COMPUTER-U02-PRACTICAL",
+        "title": "Suggested practical work — Computer System",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 90,
+        "parentCode": "TVET2078-G9-EE-COMPUTER-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-COMPUTER-APPLICATIONS",
+        "curriculumSubjectCode": "TVET2078-G9-EE-COMPUTER-APPLICATIONS",
+        "sourcePage": "1-13",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-COMPUTER-U03",
+        "title": "Operating System",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 3,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-COMPUTER-APPLICATIONS",
+        "curriculumSubjectCode": "TVET2078-G9-EE-COMPUTER-APPLICATIONS",
+        "sourcePage": "1-13",
+        "unitHours": 8,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-COMPUTER-U03-T01",
+        "title": "Operating-system concepts and types",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G9-EE-COMPUTER-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-COMPUTER-APPLICATIONS",
+        "curriculumSubjectCode": "TVET2078-G9-EE-COMPUTER-APPLICATIONS",
+        "sourcePage": "1-13",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-COMPUTER-U03-T02",
+        "title": "DOS and command-line interface",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G9-EE-COMPUTER-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-COMPUTER-APPLICATIONS",
+        "curriculumSubjectCode": "TVET2078-G9-EE-COMPUTER-APPLICATIONS",
+        "sourcePage": "1-13",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-COMPUTER-U03-T03",
+        "title": "Files, directories and system files",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G9-EE-COMPUTER-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-COMPUTER-APPLICATIONS",
+        "curriculumSubjectCode": "TVET2078-G9-EE-COMPUTER-APPLICATIONS",
+        "sourcePage": "1-13",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-COMPUTER-U03-T04",
+        "title": "Windows environment and file management",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G9-EE-COMPUTER-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-COMPUTER-APPLICATIONS",
+        "curriculumSubjectCode": "TVET2078-G9-EE-COMPUTER-APPLICATIONS",
+        "sourcePage": "1-13",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-COMPUTER-U03-T05",
+        "title": "Open-source operating systems: Linux and UNIX",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 5,
+        "parentCode": "TVET2078-G9-EE-COMPUTER-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-COMPUTER-APPLICATIONS",
+        "curriculumSubjectCode": "TVET2078-G9-EE-COMPUTER-APPLICATIONS",
+        "sourcePage": "1-13",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-COMPUTER-U03-PRACTICAL",
+        "title": "Suggested practical work — Operating System",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 90,
+        "parentCode": "TVET2078-G9-EE-COMPUTER-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-COMPUTER-APPLICATIONS",
+        "curriculumSubjectCode": "TVET2078-G9-EE-COMPUTER-APPLICATIONS",
+        "sourcePage": "1-13",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-COMPUTER-U04",
+        "title": "Programming Languages",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 4,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-COMPUTER-APPLICATIONS",
+        "curriculumSubjectCode": "TVET2078-G9-EE-COMPUTER-APPLICATIONS",
+        "sourcePage": "1-13",
+        "unitHours": 6,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-COMPUTER-U04-T01",
+        "title": "Programming-language levels",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G9-EE-COMPUTER-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-COMPUTER-APPLICATIONS",
+        "curriculumSubjectCode": "TVET2078-G9-EE-COMPUTER-APPLICATIONS",
+        "sourcePage": "1-13",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-COMPUTER-U04-T02",
+        "title": "Compiler, interpreter and assembler",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G9-EE-COMPUTER-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-COMPUTER-APPLICATIONS",
+        "curriculumSubjectCode": "TVET2078-G9-EE-COMPUTER-APPLICATIONS",
+        "sourcePage": "1-13",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-COMPUTER-U04-T03",
+        "title": "High-level languages",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G9-EE-COMPUTER-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-COMPUTER-APPLICATIONS",
+        "curriculumSubjectCode": "TVET2078-G9-EE-COMPUTER-APPLICATIONS",
+        "sourcePage": "1-13",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-COMPUTER-U04-T04",
+        "title": "Program versus software",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G9-EE-COMPUTER-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-COMPUTER-APPLICATIONS",
+        "curriculumSubjectCode": "TVET2078-G9-EE-COMPUTER-APPLICATIONS",
+        "sourcePage": "1-13",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-COMPUTER-U04-T05",
+        "title": "Control structures",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 5,
+        "parentCode": "TVET2078-G9-EE-COMPUTER-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-COMPUTER-APPLICATIONS",
+        "curriculumSubjectCode": "TVET2078-G9-EE-COMPUTER-APPLICATIONS",
+        "sourcePage": "1-13",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-COMPUTER-U04-T06",
+        "title": "Algorithms, flowcharts and pseudocode",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 6,
+        "parentCode": "TVET2078-G9-EE-COMPUTER-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-COMPUTER-APPLICATIONS",
+        "curriculumSubjectCode": "TVET2078-G9-EE-COMPUTER-APPLICATIONS",
+        "sourcePage": "1-13",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-COMPUTER-U04-T07",
+        "title": "QBASIC fundamentals",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 7,
+        "parentCode": "TVET2078-G9-EE-COMPUTER-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-COMPUTER-APPLICATIONS",
+        "curriculumSubjectCode": "TVET2078-G9-EE-COMPUTER-APPLICATIONS",
+        "sourcePage": "1-13",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-COMPUTER-U04-PRACTICAL",
+        "title": "Suggested practical work — Programming Languages",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 90,
+        "parentCode": "TVET2078-G9-EE-COMPUTER-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-COMPUTER-APPLICATIONS",
+        "curriculumSubjectCode": "TVET2078-G9-EE-COMPUTER-APPLICATIONS",
+        "sourcePage": "1-13",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-COMPUTER-U05",
+        "title": "Application Software",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 5,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-COMPUTER-APPLICATIONS",
+        "curriculumSubjectCode": "TVET2078-G9-EE-COMPUTER-APPLICATIONS",
+        "sourcePage": "1-13",
+        "unitHours": 16,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-COMPUTER-U05-T01",
+        "title": "Word-processing concepts and editing",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G9-EE-COMPUTER-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-COMPUTER-APPLICATIONS",
+        "curriculumSubjectCode": "TVET2078-G9-EE-COMPUTER-APPLICATIONS",
+        "sourcePage": "1-13",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-COMPUTER-U05-T02",
+        "title": "Text formatting, tables and graphics",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G9-EE-COMPUTER-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-COMPUTER-APPLICATIONS",
+        "curriculumSubjectCode": "TVET2078-G9-EE-COMPUTER-APPLICATIONS",
+        "sourcePage": "1-13",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-COMPUTER-U05-T03",
+        "title": "Spreadsheet data, formulas and references",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G9-EE-COMPUTER-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-COMPUTER-APPLICATIONS",
+        "curriculumSubjectCode": "TVET2078-G9-EE-COMPUTER-APPLICATIONS",
+        "sourcePage": "1-13",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-COMPUTER-U05-T04",
+        "title": "Spreadsheet charts, filters and functions",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G9-EE-COMPUTER-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-COMPUTER-APPLICATIONS",
+        "curriculumSubjectCode": "TVET2078-G9-EE-COMPUTER-APPLICATIONS",
+        "sourcePage": "1-13",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-COMPUTER-U05-T05",
+        "title": "Presentation creation, transitions and animation",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 5,
+        "parentCode": "TVET2078-G9-EE-COMPUTER-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-COMPUTER-APPLICATIONS",
+        "curriculumSubjectCode": "TVET2078-G9-EE-COMPUTER-APPLICATIONS",
+        "sourcePage": "1-13",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-COMPUTER-U05-PRACTICAL",
+        "title": "Suggested practical work — Application Software",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 90,
+        "parentCode": "TVET2078-G9-EE-COMPUTER-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-COMPUTER-APPLICATIONS",
+        "curriculumSubjectCode": "TVET2078-G9-EE-COMPUTER-APPLICATIONS",
+        "sourcePage": "1-13",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-COMPUTER-U06",
+        "title": "Computer Networks and Topologies",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 6,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-COMPUTER-APPLICATIONS",
+        "curriculumSubjectCode": "TVET2078-G9-EE-COMPUTER-APPLICATIONS",
+        "sourcePage": "1-13",
+        "unitHours": 7,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-COMPUTER-U06-T01",
+        "title": "Network concepts and uses",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G9-EE-COMPUTER-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-COMPUTER-APPLICATIONS",
+        "curriculumSubjectCode": "TVET2078-G9-EE-COMPUTER-APPLICATIONS",
+        "sourcePage": "1-13",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-COMPUTER-U06-T02",
+        "title": "Simplex, half-duplex and full-duplex transmission",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G9-EE-COMPUTER-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-COMPUTER-APPLICATIONS",
+        "curriculumSubjectCode": "TVET2078-G9-EE-COMPUTER-APPLICATIONS",
+        "sourcePage": "1-13",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-COMPUTER-U06-T03",
+        "title": "Communication media",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G9-EE-COMPUTER-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-COMPUTER-APPLICATIONS",
+        "curriculumSubjectCode": "TVET2078-G9-EE-COMPUTER-APPLICATIONS",
+        "sourcePage": "1-13",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-COMPUTER-U06-T04",
+        "title": "Modems and network types",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G9-EE-COMPUTER-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-COMPUTER-APPLICATIONS",
+        "curriculumSubjectCode": "TVET2078-G9-EE-COMPUTER-APPLICATIONS",
+        "sourcePage": "1-13",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-COMPUTER-U06-T05",
+        "title": "LAN topologies and components",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 5,
+        "parentCode": "TVET2078-G9-EE-COMPUTER-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-COMPUTER-APPLICATIONS",
+        "curriculumSubjectCode": "TVET2078-G9-EE-COMPUTER-APPLICATIONS",
+        "sourcePage": "1-13",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-COMPUTER-U06-PRACTICAL",
+        "title": "Suggested practical work — Computer Networks and Topologies",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 90,
+        "parentCode": "TVET2078-G9-EE-COMPUTER-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-COMPUTER-APPLICATIONS",
+        "curriculumSubjectCode": "TVET2078-G9-EE-COMPUTER-APPLICATIONS",
+        "sourcePage": "1-13",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-COMPUTER-U07",
+        "title": "Internet and Electronic Mail",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 7,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-COMPUTER-APPLICATIONS",
+        "curriculumSubjectCode": "TVET2078-G9-EE-COMPUTER-APPLICATIONS",
+        "sourcePage": "1-13",
+        "unitHours": 6,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-COMPUTER-U07-T01",
+        "title": "Internet concepts and uses",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G9-EE-COMPUTER-U07",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-COMPUTER-APPLICATIONS",
+        "curriculumSubjectCode": "TVET2078-G9-EE-COMPUTER-APPLICATIONS",
+        "sourcePage": "1-13",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-COMPUTER-U07-T02",
+        "title": "Protocols and web",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G9-EE-COMPUTER-U07",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-COMPUTER-APPLICATIONS",
+        "curriculumSubjectCode": "TVET2078-G9-EE-COMPUTER-APPLICATIONS",
+        "sourcePage": "1-13",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-COMPUTER-U07-T03",
+        "title": "Search engines",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G9-EE-COMPUTER-U07",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-COMPUTER-APPLICATIONS",
+        "curriculumSubjectCode": "TVET2078-G9-EE-COMPUTER-APPLICATIONS",
+        "sourcePage": "1-13",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-COMPUTER-U07-T04",
+        "title": "Email concepts and use",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G9-EE-COMPUTER-U07",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-COMPUTER-APPLICATIONS",
+        "curriculumSubjectCode": "TVET2078-G9-EE-COMPUTER-APPLICATIONS",
+        "sourcePage": "1-13",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-COMPUTER-U07-PRACTICAL",
+        "title": "Suggested practical work — Internet and Electronic Mail",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 90,
+        "parentCode": "TVET2078-G9-EE-COMPUTER-U07",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-COMPUTER-APPLICATIONS",
+        "curriculumSubjectCode": "TVET2078-G9-EE-COMPUTER-APPLICATIONS",
+        "sourcePage": "1-13",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-DRAWING-U01",
+        "title": "Introduction to Drawing",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 1,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-ENGINEERING-DRAWING",
+        "curriculumSubjectCode": "TVET2078-G9-EE-ENGINEERING-DRAWING",
+        "sourcePage": "14-27",
+        "unitHours": 8,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-DRAWING-U01-T01",
+        "title": "Drawing types and applications",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G9-EE-DRAWING-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-ENGINEERING-DRAWING",
+        "curriculumSubjectCode": "TVET2078-G9-EE-ENGINEERING-DRAWING",
+        "sourcePage": "14-27",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-DRAWING-U01-T02",
+        "title": "Drawing materials and instruments",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G9-EE-DRAWING-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-ENGINEERING-DRAWING",
+        "curriculumSubjectCode": "TVET2078-G9-EE-ENGINEERING-DRAWING",
+        "sourcePage": "14-27",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-DRAWING-U01-T03",
+        "title": "Tool care and handling",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G9-EE-DRAWING-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-ENGINEERING-DRAWING",
+        "curriculumSubjectCode": "TVET2078-G9-EE-ENGINEERING-DRAWING",
+        "sourcePage": "14-27",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-DRAWING-U01-T04",
+        "title": "Freehand drawing and lettering",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G9-EE-DRAWING-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-ENGINEERING-DRAWING",
+        "curriculumSubjectCode": "TVET2078-G9-EE-ENGINEERING-DRAWING",
+        "sourcePage": "14-27",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-DRAWING-U01-T05",
+        "title": "Dimensioning",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 5,
+        "parentCode": "TVET2078-G9-EE-DRAWING-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-ENGINEERING-DRAWING",
+        "curriculumSubjectCode": "TVET2078-G9-EE-ENGINEERING-DRAWING",
+        "sourcePage": "14-27",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-DRAWING-U01-PRACTICAL",
+        "title": "Suggested practical work — Introduction to Drawing",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 90,
+        "parentCode": "TVET2078-G9-EE-DRAWING-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-ENGINEERING-DRAWING",
+        "curriculumSubjectCode": "TVET2078-G9-EE-ENGINEERING-DRAWING",
+        "sourcePage": "14-27",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-DRAWING-U02",
+        "title": "Introduction to Geometrical Shapes",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 2,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-ENGINEERING-DRAWING",
+        "curriculumSubjectCode": "TVET2078-G9-EE-ENGINEERING-DRAWING",
+        "sourcePage": "14-27",
+        "unitHours": 10,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-DRAWING-U02-T01",
+        "title": "Lines and line types",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G9-EE-DRAWING-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-ENGINEERING-DRAWING",
+        "curriculumSubjectCode": "TVET2078-G9-EE-ENGINEERING-DRAWING",
+        "sourcePage": "14-27",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-DRAWING-U02-T02",
+        "title": "Geometrical shapes",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G9-EE-DRAWING-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-ENGINEERING-DRAWING",
+        "curriculumSubjectCode": "TVET2078-G9-EE-ENGINEERING-DRAWING",
+        "sourcePage": "14-27",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-DRAWING-U02-T03",
+        "title": "Circles and parts",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G9-EE-DRAWING-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-ENGINEERING-DRAWING",
+        "curriculumSubjectCode": "TVET2078-G9-EE-ENGINEERING-DRAWING",
+        "sourcePage": "14-27",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-DRAWING-U02-T04",
+        "title": "Dividing lines and circles",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G9-EE-DRAWING-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-ENGINEERING-DRAWING",
+        "curriculumSubjectCode": "TVET2078-G9-EE-ENGINEERING-DRAWING",
+        "sourcePage": "14-27",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-DRAWING-U02-PRACTICAL",
+        "title": "Suggested practical work — Introduction to Geometrical Shapes",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 90,
+        "parentCode": "TVET2078-G9-EE-DRAWING-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-ENGINEERING-DRAWING",
+        "curriculumSubjectCode": "TVET2078-G9-EE-ENGINEERING-DRAWING",
+        "sourcePage": "14-27",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-DRAWING-U03",
+        "title": "Scale",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 3,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-ENGINEERING-DRAWING",
+        "curriculumSubjectCode": "TVET2078-G9-EE-ENGINEERING-DRAWING",
+        "sourcePage": "14-27",
+        "unitHours": 3,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-DRAWING-U03-T01",
+        "title": "Scale concepts and types",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G9-EE-DRAWING-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-ENGINEERING-DRAWING",
+        "curriculumSubjectCode": "TVET2078-G9-EE-ENGINEERING-DRAWING",
+        "sourcePage": "14-27",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-DRAWING-U03-T02",
+        "title": "Drawing using scales",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G9-EE-DRAWING-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-ENGINEERING-DRAWING",
+        "curriculumSubjectCode": "TVET2078-G9-EE-ENGINEERING-DRAWING",
+        "sourcePage": "14-27",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-DRAWING-U03-PRACTICAL",
+        "title": "Suggested practical work — Scale",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 90,
+        "parentCode": "TVET2078-G9-EE-DRAWING-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-ENGINEERING-DRAWING",
+        "curriculumSubjectCode": "TVET2078-G9-EE-ENGINEERING-DRAWING",
+        "sourcePage": "14-27",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-DRAWING-U04",
+        "title": "Tangent",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 4,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-ENGINEERING-DRAWING",
+        "curriculumSubjectCode": "TVET2078-G9-EE-ENGINEERING-DRAWING",
+        "sourcePage": "14-27",
+        "unitHours": 3,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-DRAWING-U04-T01",
+        "title": "Tangent concepts",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G9-EE-DRAWING-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-ENGINEERING-DRAWING",
+        "curriculumSubjectCode": "TVET2078-G9-EE-ENGINEERING-DRAWING",
+        "sourcePage": "14-27",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-DRAWING-U04-T02",
+        "title": "External, internal and combined arc tangents",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G9-EE-DRAWING-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-ENGINEERING-DRAWING",
+        "curriculumSubjectCode": "TVET2078-G9-EE-ENGINEERING-DRAWING",
+        "sourcePage": "14-27",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-DRAWING-U04-T03",
+        "title": "Tangent construction",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G9-EE-DRAWING-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-ENGINEERING-DRAWING",
+        "curriculumSubjectCode": "TVET2078-G9-EE-ENGINEERING-DRAWING",
+        "sourcePage": "14-27",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-DRAWING-U04-PRACTICAL",
+        "title": "Suggested practical work — Tangent",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 90,
+        "parentCode": "TVET2078-G9-EE-DRAWING-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-ENGINEERING-DRAWING",
+        "curriculumSubjectCode": "TVET2078-G9-EE-ENGINEERING-DRAWING",
+        "sourcePage": "14-27",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-DRAWING-U05",
+        "title": "Engineering Curves and Conic Section",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 5,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-ENGINEERING-DRAWING",
+        "curriculumSubjectCode": "TVET2078-G9-EE-ENGINEERING-DRAWING",
+        "sourcePage": "14-27",
+        "unitHours": 10,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-DRAWING-U05-T01",
+        "title": "Engineering curves and involutes",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G9-EE-DRAWING-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-ENGINEERING-DRAWING",
+        "curriculumSubjectCode": "TVET2078-G9-EE-ENGINEERING-DRAWING",
+        "sourcePage": "14-27",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-DRAWING-U05-T02",
+        "title": "Cycloid and helix",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G9-EE-DRAWING-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-ENGINEERING-DRAWING",
+        "curriculumSubjectCode": "TVET2078-G9-EE-ENGINEERING-DRAWING",
+        "sourcePage": "14-27",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-DRAWING-U05-T03",
+        "title": "Cone and conic sections",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G9-EE-DRAWING-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-ENGINEERING-DRAWING",
+        "curriculumSubjectCode": "TVET2078-G9-EE-ENGINEERING-DRAWING",
+        "sourcePage": "14-27",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-DRAWING-U05-T04",
+        "title": "Ellipse and parabola construction",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G9-EE-DRAWING-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-ENGINEERING-DRAWING",
+        "curriculumSubjectCode": "TVET2078-G9-EE-ENGINEERING-DRAWING",
+        "sourcePage": "14-27",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-DRAWING-U05-PRACTICAL",
+        "title": "Suggested practical work — Engineering Curves and Conic Section",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 90,
+        "parentCode": "TVET2078-G9-EE-DRAWING-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-ENGINEERING-DRAWING",
+        "curriculumSubjectCode": "TVET2078-G9-EE-ENGINEERING-DRAWING",
+        "sourcePage": "14-27",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-DRAWING-U06",
+        "title": "Orthographic Projection",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 6,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-ENGINEERING-DRAWING",
+        "curriculumSubjectCode": "TVET2078-G9-EE-ENGINEERING-DRAWING",
+        "sourcePage": "14-27",
+        "unitHours": 14,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-DRAWING-U06-T01",
+        "title": "Projection principles and rules",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G9-EE-DRAWING-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-ENGINEERING-DRAWING",
+        "curriculumSubjectCode": "TVET2078-G9-EE-ENGINEERING-DRAWING",
+        "sourcePage": "14-27",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-DRAWING-U06-T02",
+        "title": "First-angle and third-angle projection",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G9-EE-DRAWING-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-ENGINEERING-DRAWING",
+        "curriculumSubjectCode": "TVET2078-G9-EE-ENGINEERING-DRAWING",
+        "sourcePage": "14-27",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-DRAWING-U06-T03",
+        "title": "Projection of prisms, cylinders, pyramids and cones",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G9-EE-DRAWING-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-ENGINEERING-DRAWING",
+        "curriculumSubjectCode": "TVET2078-G9-EE-ENGINEERING-DRAWING",
+        "sourcePage": "14-27",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-DRAWING-U06-T04",
+        "title": "Combined models and sectional views",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G9-EE-DRAWING-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-ENGINEERING-DRAWING",
+        "curriculumSubjectCode": "TVET2078-G9-EE-ENGINEERING-DRAWING",
+        "sourcePage": "14-27",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-DRAWING-U06-PRACTICAL",
+        "title": "Suggested practical work — Orthographic Projection",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 90,
+        "parentCode": "TVET2078-G9-EE-DRAWING-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-ENGINEERING-DRAWING",
+        "curriculumSubjectCode": "TVET2078-G9-EE-ENGINEERING-DRAWING",
+        "sourcePage": "14-27",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-DRAWING-U07",
+        "title": "Pictorial Projection",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 7,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-ENGINEERING-DRAWING",
+        "curriculumSubjectCode": "TVET2078-G9-EE-ENGINEERING-DRAWING",
+        "sourcePage": "14-27",
+        "unitHours": 10,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-DRAWING-U07-T01",
+        "title": "Oblique, isometric and perspective projection",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G9-EE-DRAWING-U07",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-ENGINEERING-DRAWING",
+        "curriculumSubjectCode": "TVET2078-G9-EE-ENGINEERING-DRAWING",
+        "sourcePage": "14-27",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-DRAWING-U07-T02",
+        "title": "Pictorial projection rules",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G9-EE-DRAWING-U07",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-ENGINEERING-DRAWING",
+        "curriculumSubjectCode": "TVET2078-G9-EE-ENGINEERING-DRAWING",
+        "sourcePage": "14-27",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-DRAWING-U07-T03",
+        "title": "Box method and projection of points",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G9-EE-DRAWING-U07",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-ENGINEERING-DRAWING",
+        "curriculumSubjectCode": "TVET2078-G9-EE-ENGINEERING-DRAWING",
+        "sourcePage": "14-27",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-DRAWING-U07-PRACTICAL",
+        "title": "Suggested practical work — Pictorial Projection",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 90,
+        "parentCode": "TVET2078-G9-EE-DRAWING-U07",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-ENGINEERING-DRAWING",
+        "curriculumSubjectCode": "TVET2078-G9-EE-ENGINEERING-DRAWING",
+        "sourcePage": "14-27",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-DRAWING-U08",
+        "title": "Surface Development",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 8,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-ENGINEERING-DRAWING",
+        "curriculumSubjectCode": "TVET2078-G9-EE-ENGINEERING-DRAWING",
+        "sourcePage": "14-27",
+        "unitHours": 6,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-DRAWING-U08-T01",
+        "title": "Surface-development principles",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G9-EE-DRAWING-U08",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-ENGINEERING-DRAWING",
+        "curriculumSubjectCode": "TVET2078-G9-EE-ENGINEERING-DRAWING",
+        "sourcePage": "14-27",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-DRAWING-U08-T02",
+        "title": "Parallel-line, radial-line and triangulation methods",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G9-EE-DRAWING-U08",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-ENGINEERING-DRAWING",
+        "curriculumSubjectCode": "TVET2078-G9-EE-ENGINEERING-DRAWING",
+        "sourcePage": "14-27",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-DRAWING-U08-T03",
+        "title": "Development of prisms, cylinders, pyramids and cones",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G9-EE-DRAWING-U08",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-ENGINEERING-DRAWING",
+        "curriculumSubjectCode": "TVET2078-G9-EE-ENGINEERING-DRAWING",
+        "sourcePage": "14-27",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-DRAWING-U08-PRACTICAL",
+        "title": "Suggested practical work — Surface Development",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 90,
+        "parentCode": "TVET2078-G9-EE-DRAWING-U08",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-ENGINEERING-DRAWING",
+        "curriculumSubjectCode": "TVET2078-G9-EE-ENGINEERING-DRAWING",
+        "sourcePage": "14-27",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-BASIC-U01",
+        "title": "Electrostatics",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 1,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-BASIC-ELECTRICAL",
+        "curriculumSubjectCode": "TVET2078-G9-EE-BASIC-ELECTRICAL",
+        "sourcePage": "28-38",
+        "unitHours": 4,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-BASIC-U01-T01",
+        "title": "Electricity and its history",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G9-EE-BASIC-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-BASIC-ELECTRICAL",
+        "curriculumSubjectCode": "TVET2078-G9-EE-BASIC-ELECTRICAL",
+        "sourcePage": "28-38",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-BASIC-U01-T02",
+        "title": "Atomic structure and electric charge",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G9-EE-BASIC-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-BASIC-ELECTRICAL",
+        "curriculumSubjectCode": "TVET2078-G9-EE-BASIC-ELECTRICAL",
+        "sourcePage": "28-38",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-BASIC-U01-T03",
+        "title": "Static and dynamic electricity",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G9-EE-BASIC-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-BASIC-ELECTRICAL",
+        "curriculumSubjectCode": "TVET2078-G9-EE-BASIC-ELECTRICAL",
+        "sourcePage": "28-38",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-BASIC-U01-T04",
+        "title": "Coulomb's law, electric field and potential",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G9-EE-BASIC-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-BASIC-ELECTRICAL",
+        "curriculumSubjectCode": "TVET2078-G9-EE-BASIC-ELECTRICAL",
+        "sourcePage": "28-38",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-BASIC-U01-T05",
+        "title": "Electromotive force and battery",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 5,
+        "parentCode": "TVET2078-G9-EE-BASIC-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-BASIC-ELECTRICAL",
+        "curriculumSubjectCode": "TVET2078-G9-EE-BASIC-ELECTRICAL",
+        "sourcePage": "28-38",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-BASIC-U01-PRACTICAL",
+        "title": "Suggested practical work — Electrostatics",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 90,
+        "parentCode": "TVET2078-G9-EE-BASIC-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-BASIC-ELECTRICAL",
+        "curriculumSubjectCode": "TVET2078-G9-EE-BASIC-ELECTRICAL",
+        "sourcePage": "28-38",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-BASIC-U02",
+        "title": "DC Electric Circuit",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 2,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-BASIC-ELECTRICAL",
+        "curriculumSubjectCode": "TVET2078-G9-EE-BASIC-ELECTRICAL",
+        "sourcePage": "28-38",
+        "unitHours": 16,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-BASIC-U02-T01",
+        "title": "Voltage, current and resistance",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G9-EE-BASIC-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-BASIC-ELECTRICAL",
+        "curriculumSubjectCode": "TVET2078-G9-EE-BASIC-ELECTRICAL",
+        "sourcePage": "28-38",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-BASIC-U02-T02",
+        "title": "Electron movement and conventional current",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G9-EE-BASIC-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-BASIC-ELECTRICAL",
+        "curriculumSubjectCode": "TVET2078-G9-EE-BASIC-ELECTRICAL",
+        "sourcePage": "28-38",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-BASIC-U02-T03",
+        "title": "Open, closed and short circuits",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G9-EE-BASIC-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-BASIC-ELECTRICAL",
+        "curriculumSubjectCode": "TVET2078-G9-EE-BASIC-ELECTRICAL",
+        "sourcePage": "28-38",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-BASIC-U02-T04",
+        "title": "Series and parallel resistance",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G9-EE-BASIC-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-BASIC-ELECTRICAL",
+        "curriculumSubjectCode": "TVET2078-G9-EE-BASIC-ELECTRICAL",
+        "sourcePage": "28-38",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-BASIC-U02-T05",
+        "title": "Ohm's law and Kirchhoff's laws",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 5,
+        "parentCode": "TVET2078-G9-EE-BASIC-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-BASIC-ELECTRICAL",
+        "curriculumSubjectCode": "TVET2078-G9-EE-BASIC-ELECTRICAL",
+        "sourcePage": "28-38",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-BASIC-U02-T06",
+        "title": "Electrical power and energy",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 6,
+        "parentCode": "TVET2078-G9-EE-BASIC-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-BASIC-ELECTRICAL",
+        "curriculumSubjectCode": "TVET2078-G9-EE-BASIC-ELECTRICAL",
+        "sourcePage": "28-38",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-BASIC-U02-PRACTICAL",
+        "title": "Suggested practical work — DC Electric Circuit",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 90,
+        "parentCode": "TVET2078-G9-EE-BASIC-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-BASIC-ELECTRICAL",
+        "curriculumSubjectCode": "TVET2078-G9-EE-BASIC-ELECTRICAL",
+        "sourcePage": "28-38",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-BASIC-U03",
+        "title": "Capacitors",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 3,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-BASIC-ELECTRICAL",
+        "curriculumSubjectCode": "TVET2078-G9-EE-BASIC-ELECTRICAL",
+        "sourcePage": "28-38",
+        "unitHours": 6,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-BASIC-U03-T01",
+        "title": "Capacitance and units",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G9-EE-BASIC-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-BASIC-ELECTRICAL",
+        "curriculumSubjectCode": "TVET2078-G9-EE-BASIC-ELECTRICAL",
+        "sourcePage": "28-38",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-BASIC-U03-T02",
+        "title": "Factors affecting capacitance",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G9-EE-BASIC-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-BASIC-ELECTRICAL",
+        "curriculumSubjectCode": "TVET2078-G9-EE-BASIC-ELECTRICAL",
+        "sourcePage": "28-38",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-BASIC-U03-T03",
+        "title": "Parallel-plate capacitors",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G9-EE-BASIC-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-BASIC-ELECTRICAL",
+        "curriculumSubjectCode": "TVET2078-G9-EE-BASIC-ELECTRICAL",
+        "sourcePage": "28-38",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-BASIC-U03-T04",
+        "title": "Series and parallel connections",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G9-EE-BASIC-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-BASIC-ELECTRICAL",
+        "curriculumSubjectCode": "TVET2078-G9-EE-BASIC-ELECTRICAL",
+        "sourcePage": "28-38",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-BASIC-U03-T05",
+        "title": "Charging and discharging",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 5,
+        "parentCode": "TVET2078-G9-EE-BASIC-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-BASIC-ELECTRICAL",
+        "curriculumSubjectCode": "TVET2078-G9-EE-BASIC-ELECTRICAL",
+        "sourcePage": "28-38",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-BASIC-U03-PRACTICAL",
+        "title": "Suggested practical work — Capacitors",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 90,
+        "parentCode": "TVET2078-G9-EE-BASIC-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-BASIC-ELECTRICAL",
+        "curriculumSubjectCode": "TVET2078-G9-EE-BASIC-ELECTRICAL",
+        "sourcePage": "28-38",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-BASIC-U04",
+        "title": "Magnetism and Electromagnetism",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 4,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-BASIC-ELECTRICAL",
+        "curriculumSubjectCode": "TVET2078-G9-EE-BASIC-ELECTRICAL",
+        "sourcePage": "28-38",
+        "unitHours": 8,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-BASIC-U04-T01",
+        "title": "Magnet types and magnetic materials",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G9-EE-BASIC-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-BASIC-ELECTRICAL",
+        "curriculumSubjectCode": "TVET2078-G9-EE-BASIC-ELECTRICAL",
+        "sourcePage": "28-38",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-BASIC-U04-T02",
+        "title": "Magnetic field and flux",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G9-EE-BASIC-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-BASIC-ELECTRICAL",
+        "curriculumSubjectCode": "TVET2078-G9-EE-BASIC-ELECTRICAL",
+        "sourcePage": "28-38",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-BASIC-U04-T03",
+        "title": "Magnetic effect of current",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G9-EE-BASIC-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-BASIC-ELECTRICAL",
+        "curriculumSubjectCode": "TVET2078-G9-EE-BASIC-ELECTRICAL",
+        "sourcePage": "28-38",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-BASIC-U04-T04",
+        "title": "Electromagnetism and Faraday's law",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G9-EE-BASIC-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-BASIC-ELECTRICAL",
+        "curriculumSubjectCode": "TVET2078-G9-EE-BASIC-ELECTRICAL",
+        "sourcePage": "28-38",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-BASIC-U04-T05",
+        "title": "Induced EMF and inductance",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 5,
+        "parentCode": "TVET2078-G9-EE-BASIC-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-BASIC-ELECTRICAL",
+        "curriculumSubjectCode": "TVET2078-G9-EE-BASIC-ELECTRICAL",
+        "sourcePage": "28-38",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-BASIC-U04-PRACTICAL",
+        "title": "Suggested practical work — Magnetism and Electromagnetism",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 90,
+        "parentCode": "TVET2078-G9-EE-BASIC-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-BASIC-ELECTRICAL",
+        "curriculumSubjectCode": "TVET2078-G9-EE-BASIC-ELECTRICAL",
+        "sourcePage": "28-38",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-BASIC-U05",
+        "title": "Fundamentals of Alternating Current and Single-Phase Circuits",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 5,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-BASIC-ELECTRICAL",
+        "curriculumSubjectCode": "TVET2078-G9-EE-BASIC-ELECTRICAL",
+        "sourcePage": "28-38",
+        "unitHours": 18,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-BASIC-U05-T01",
+        "title": "AC and DC comparison",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G9-EE-BASIC-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-BASIC-ELECTRICAL",
+        "curriculumSubjectCode": "TVET2078-G9-EE-BASIC-ELECTRICAL",
+        "sourcePage": "28-38",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-BASIC-U05-T02",
+        "title": "AC generation and waveform terms",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G9-EE-BASIC-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-BASIC-ELECTRICAL",
+        "curriculumSubjectCode": "TVET2078-G9-EE-BASIC-ELECTRICAL",
+        "sourcePage": "28-38",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-BASIC-U05-T03",
+        "title": "Frequency, amplitude, phase and RMS values",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G9-EE-BASIC-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-BASIC-ELECTRICAL",
+        "curriculumSubjectCode": "TVET2078-G9-EE-BASIC-ELECTRICAL",
+        "sourcePage": "28-38",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-BASIC-U05-T04",
+        "title": "Reactance and impedance",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G9-EE-BASIC-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-BASIC-ELECTRICAL",
+        "curriculumSubjectCode": "TVET2078-G9-EE-BASIC-ELECTRICAL",
+        "sourcePage": "28-38",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-BASIC-U05-T05",
+        "title": "Series and parallel AC circuits",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 5,
+        "parentCode": "TVET2078-G9-EE-BASIC-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-BASIC-ELECTRICAL",
+        "curriculumSubjectCode": "TVET2078-G9-EE-BASIC-ELECTRICAL",
+        "sourcePage": "28-38",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-BASIC-U05-T06",
+        "title": "Power factor and active/reactive power",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 6,
+        "parentCode": "TVET2078-G9-EE-BASIC-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-BASIC-ELECTRICAL",
+        "curriculumSubjectCode": "TVET2078-G9-EE-BASIC-ELECTRICAL",
+        "sourcePage": "28-38",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-BASIC-U05-PRACTICAL",
+        "title": "Suggested practical work — Fundamentals of Alternating Current and Single-Phase Circuits",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 90,
+        "parentCode": "TVET2078-G9-EE-BASIC-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-BASIC-ELECTRICAL",
+        "curriculumSubjectCode": "TVET2078-G9-EE-BASIC-ELECTRICAL",
+        "sourcePage": "28-38",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-BASIC-U06",
+        "title": "Three-Phase Circuit",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 6,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-BASIC-ELECTRICAL",
+        "curriculumSubjectCode": "TVET2078-G9-EE-BASIC-ELECTRICAL",
+        "sourcePage": "28-38",
+        "unitHours": 12,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-BASIC-U06-T01",
+        "title": "Three-phase generation and phase sequence",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G9-EE-BASIC-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-BASIC-ELECTRICAL",
+        "curriculumSubjectCode": "TVET2078-G9-EE-BASIC-ELECTRICAL",
+        "sourcePage": "28-38",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-BASIC-U06-T02",
+        "title": "Balanced and unbalanced systems",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G9-EE-BASIC-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-BASIC-ELECTRICAL",
+        "curriculumSubjectCode": "TVET2078-G9-EE-BASIC-ELECTRICAL",
+        "sourcePage": "28-38",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-BASIC-U06-T03",
+        "title": "Star and delta connections",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G9-EE-BASIC-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-BASIC-ELECTRICAL",
+        "curriculumSubjectCode": "TVET2078-G9-EE-BASIC-ELECTRICAL",
+        "sourcePage": "28-38",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-BASIC-U06-T04",
+        "title": "Line and phase quantities",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G9-EE-BASIC-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-BASIC-ELECTRICAL",
+        "curriculumSubjectCode": "TVET2078-G9-EE-BASIC-ELECTRICAL",
+        "sourcePage": "28-38",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-BASIC-U06-T05",
+        "title": "Three-phase power and advantages",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 5,
+        "parentCode": "TVET2078-G9-EE-BASIC-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-BASIC-ELECTRICAL",
+        "curriculumSubjectCode": "TVET2078-G9-EE-BASIC-ELECTRICAL",
+        "sourcePage": "28-38",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-BASIC-U06-PRACTICAL",
+        "title": "Suggested practical work — Three-Phase Circuit",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 90,
+        "parentCode": "TVET2078-G9-EE-BASIC-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-BASIC-ELECTRICAL",
+        "curriculumSubjectCode": "TVET2078-G9-EE-BASIC-ELECTRICAL",
+        "sourcePage": "28-38",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-INSTALLATION-U01",
+        "title": "Electrical Safety Practices",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 1,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-INSTALLATION-WORKSHOP",
+        "curriculumSubjectCode": "TVET2078-G9-EE-INSTALLATION-WORKSHOP",
+        "sourcePage": "39-51",
+        "unitHours": 5,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-INSTALLATION-U01-T01",
+        "title": "Electrical installation safety rules and hazards",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G9-EE-INSTALLATION-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-INSTALLATION-WORKSHOP",
+        "curriculumSubjectCode": "TVET2078-G9-EE-INSTALLATION-WORKSHOP",
+        "sourcePage": "39-51",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-INSTALLATION-U01-T02",
+        "title": "Protective clothing and safety tools",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G9-EE-INSTALLATION-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-INSTALLATION-WORKSHOP",
+        "curriculumSubjectCode": "TVET2078-G9-EE-INSTALLATION-WORKSHOP",
+        "sourcePage": "39-51",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-INSTALLATION-U01-T03",
+        "title": "Fire safety and extinguishers",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G9-EE-INSTALLATION-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-INSTALLATION-WORKSHOP",
+        "curriculumSubjectCode": "TVET2078-G9-EE-INSTALLATION-WORKSHOP",
+        "sourcePage": "39-51",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-INSTALLATION-U01-T04",
+        "title": "Rescue procedures, first aid and CPR",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G9-EE-INSTALLATION-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-INSTALLATION-WORKSHOP",
+        "curriculumSubjectCode": "TVET2078-G9-EE-INSTALLATION-WORKSHOP",
+        "sourcePage": "39-51",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-INSTALLATION-U01-PRACTICAL",
+        "title": "Suggested practical work — Electrical Safety Practices",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 90,
+        "parentCode": "TVET2078-G9-EE-INSTALLATION-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-INSTALLATION-WORKSHOP",
+        "curriculumSubjectCode": "TVET2078-G9-EE-INSTALLATION-WORKSHOP",
+        "sourcePage": "39-51",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-INSTALLATION-U02",
+        "title": "Wiring Regulation",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 2,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-INSTALLATION-WORKSHOP",
+        "curriculumSubjectCode": "TVET2078-G9-EE-INSTALLATION-WORKSHOP",
+        "sourcePage": "39-51",
+        "unitHours": 3,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-INSTALLATION-U02-T01",
+        "title": "Electrical codes",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G9-EE-INSTALLATION-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-INSTALLATION-WORKSHOP",
+        "curriculumSubjectCode": "TVET2078-G9-EE-INSTALLATION-WORKSHOP",
+        "sourcePage": "39-51",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-INSTALLATION-U02-T02",
+        "title": "Nepal National Building Code electrical provisions",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G9-EE-INSTALLATION-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-INSTALLATION-WORKSHOP",
+        "curriculumSubjectCode": "TVET2078-G9-EE-INSTALLATION-WORKSHOP",
+        "sourcePage": "39-51",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-INSTALLATION-U02-T03",
+        "title": "Nepal Electricity Rules, 2050",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G9-EE-INSTALLATION-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-INSTALLATION-WORKSHOP",
+        "curriculumSubjectCode": "TVET2078-G9-EE-INSTALLATION-WORKSHOP",
+        "sourcePage": "39-51",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-INSTALLATION-U02-PRACTICAL",
+        "title": "Suggested practical work — Wiring Regulation",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 90,
+        "parentCode": "TVET2078-G9-EE-INSTALLATION-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-INSTALLATION-WORKSHOP",
+        "curriculumSubjectCode": "TVET2078-G9-EE-INSTALLATION-WORKSHOP",
+        "sourcePage": "39-51",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-INSTALLATION-U03",
+        "title": "Proper Use of Tools and Accessories",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 3,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-INSTALLATION-WORKSHOP",
+        "curriculumSubjectCode": "TVET2078-G9-EE-INSTALLATION-WORKSHOP",
+        "sourcePage": "39-51",
+        "unitHours": 16,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-INSTALLATION-U03-T01",
+        "title": "Workshop and installation tools",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G9-EE-INSTALLATION-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-INSTALLATION-WORKSHOP",
+        "curriculumSubjectCode": "TVET2078-G9-EE-INSTALLATION-WORKSHOP",
+        "sourcePage": "39-51",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-INSTALLATION-U03-T02",
+        "title": "Tool handling and measurement",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G9-EE-INSTALLATION-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-INSTALLATION-WORKSHOP",
+        "curriculumSubjectCode": "TVET2078-G9-EE-INSTALLATION-WORKSHOP",
+        "sourcePage": "39-51",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-INSTALLATION-U03-T03",
+        "title": "Electrical materials and ratings",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G9-EE-INSTALLATION-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-INSTALLATION-WORKSHOP",
+        "curriculumSubjectCode": "TVET2078-G9-EE-INSTALLATION-WORKSHOP",
+        "sourcePage": "39-51",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-INSTALLATION-U03-T04",
+        "title": "Switches, lamps, sockets and boxes",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G9-EE-INSTALLATION-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-INSTALLATION-WORKSHOP",
+        "curriculumSubjectCode": "TVET2078-G9-EE-INSTALLATION-WORKSHOP",
+        "sourcePage": "39-51",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-INSTALLATION-U03-T05",
+        "title": "Workshop fabrication and accessories",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 5,
+        "parentCode": "TVET2078-G9-EE-INSTALLATION-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-INSTALLATION-WORKSHOP",
+        "curriculumSubjectCode": "TVET2078-G9-EE-INSTALLATION-WORKSHOP",
+        "sourcePage": "39-51",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-INSTALLATION-U03-PRACTICAL",
+        "title": "Suggested practical work — Proper Use of Tools and Accessories",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 90,
+        "parentCode": "TVET2078-G9-EE-INSTALLATION-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-INSTALLATION-WORKSHOP",
+        "curriculumSubjectCode": "TVET2078-G9-EE-INSTALLATION-WORKSHOP",
+        "sourcePage": "39-51",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-INSTALLATION-U04",
+        "title": "Protective Devices, Earthing and Lightning Protection",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 4,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-INSTALLATION-WORKSHOP",
+        "curriculumSubjectCode": "TVET2078-G9-EE-INSTALLATION-WORKSHOP",
+        "sourcePage": "39-51",
+        "unitHours": 12,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-INSTALLATION-U04-T01",
+        "title": "Fuses and MCBs",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G9-EE-INSTALLATION-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-INSTALLATION-WORKSHOP",
+        "curriculumSubjectCode": "TVET2078-G9-EE-INSTALLATION-WORKSHOP",
+        "sourcePage": "39-51",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-INSTALLATION-U04-T02",
+        "title": "MCCB, RCCB, RCBO and surge protection",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G9-EE-INSTALLATION-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-INSTALLATION-WORKSHOP",
+        "curriculumSubjectCode": "TVET2078-G9-EE-INSTALLATION-WORKSHOP",
+        "sourcePage": "39-51",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-INSTALLATION-U04-T03",
+        "title": "Equipment and system earthing",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G9-EE-INSTALLATION-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-INSTALLATION-WORKSHOP",
+        "curriculumSubjectCode": "TVET2078-G9-EE-INSTALLATION-WORKSHOP",
+        "sourcePage": "39-51",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-INSTALLATION-U04-T04",
+        "title": "Earthing methods and materials",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G9-EE-INSTALLATION-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-INSTALLATION-WORKSHOP",
+        "curriculumSubjectCode": "TVET2078-G9-EE-INSTALLATION-WORKSHOP",
+        "sourcePage": "39-51",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-INSTALLATION-U04-T05",
+        "title": "Building lightning protection",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 5,
+        "parentCode": "TVET2078-G9-EE-INSTALLATION-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-INSTALLATION-WORKSHOP",
+        "curriculumSubjectCode": "TVET2078-G9-EE-INSTALLATION-WORKSHOP",
+        "sourcePage": "39-51",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-INSTALLATION-U04-PRACTICAL",
+        "title": "Suggested practical work — Protective Devices, Earthing and Lightning Protection",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 90,
+        "parentCode": "TVET2078-G9-EE-INSTALLATION-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-INSTALLATION-WORKSHOP",
+        "curriculumSubjectCode": "TVET2078-G9-EE-INSTALLATION-WORKSHOP",
+        "sourcePage": "39-51",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-INSTALLATION-U05",
+        "title": "Electrical Wiring System",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 5,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-INSTALLATION-WORKSHOP",
+        "curriculumSubjectCode": "TVET2078-G9-EE-INSTALLATION-WORKSHOP",
+        "sourcePage": "39-51",
+        "unitHours": 12,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-INSTALLATION-U05-T01",
+        "title": "Tree and distribution wiring systems",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G9-EE-INSTALLATION-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-INSTALLATION-WORKSHOP",
+        "curriculumSubjectCode": "TVET2078-G9-EE-INSTALLATION-WORKSHOP",
+        "sourcePage": "39-51",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-INSTALLATION-U05-T02",
+        "title": "PVC casing/capping and conduit wiring",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G9-EE-INSTALLATION-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-INSTALLATION-WORKSHOP",
+        "curriculumSubjectCode": "TVET2078-G9-EE-INSTALLATION-WORKSHOP",
+        "sourcePage": "39-51",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-INSTALLATION-U05-T03",
+        "title": "Surface and concealed wiring",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G9-EE-INSTALLATION-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-INSTALLATION-WORKSHOP",
+        "curriculumSubjectCode": "TVET2078-G9-EE-INSTALLATION-WORKSHOP",
+        "sourcePage": "39-51",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-INSTALLATION-U05-T04",
+        "title": "Trunking systems",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G9-EE-INSTALLATION-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-INSTALLATION-WORKSHOP",
+        "curriculumSubjectCode": "TVET2078-G9-EE-INSTALLATION-WORKSHOP",
+        "sourcePage": "39-51",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-INSTALLATION-U05-T05",
+        "title": "Wire selection, sizing and standards",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 5,
+        "parentCode": "TVET2078-G9-EE-INSTALLATION-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-INSTALLATION-WORKSHOP",
+        "curriculumSubjectCode": "TVET2078-G9-EE-INSTALLATION-WORKSHOP",
+        "sourcePage": "39-51",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-INSTALLATION-U05-PRACTICAL",
+        "title": "Suggested practical work — Electrical Wiring System",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 90,
+        "parentCode": "TVET2078-G9-EE-INSTALLATION-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-INSTALLATION-WORKSHOP",
+        "curriculumSubjectCode": "TVET2078-G9-EE-INSTALLATION-WORKSHOP",
+        "sourcePage": "39-51",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-INSTALLATION-U06",
+        "title": "Installation of Wiring System",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 6,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-INSTALLATION-WORKSHOP",
+        "curriculumSubjectCode": "TVET2078-G9-EE-INSTALLATION-WORKSHOP",
+        "sourcePage": "39-51",
+        "unitHours": 8,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-INSTALLATION-U06-T01",
+        "title": "Domestic wiring diagrams and symbols",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G9-EE-INSTALLATION-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-INSTALLATION-WORKSHOP",
+        "curriculumSubjectCode": "TVET2078-G9-EE-INSTALLATION-WORKSHOP",
+        "sourcePage": "39-51",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-INSTALLATION-U06-T02",
+        "title": "Layouts and wiring routes",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G9-EE-INSTALLATION-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-INSTALLATION-WORKSHOP",
+        "curriculumSubjectCode": "TVET2078-G9-EE-INSTALLATION-WORKSHOP",
+        "sourcePage": "39-51",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-INSTALLATION-U06-T03",
+        "title": "Conduit and cable installation",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G9-EE-INSTALLATION-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-INSTALLATION-WORKSHOP",
+        "curriculumSubjectCode": "TVET2078-G9-EE-INSTALLATION-WORKSHOP",
+        "sourcePage": "39-51",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-INSTALLATION-U06-T04",
+        "title": "Energy-meter installation",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G9-EE-INSTALLATION-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-INSTALLATION-WORKSHOP",
+        "curriculumSubjectCode": "TVET2078-G9-EE-INSTALLATION-WORKSHOP",
+        "sourcePage": "39-51",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-INSTALLATION-U06-T05",
+        "title": "Reading electrical drawings and specifications",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 5,
+        "parentCode": "TVET2078-G9-EE-INSTALLATION-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-INSTALLATION-WORKSHOP",
+        "curriculumSubjectCode": "TVET2078-G9-EE-INSTALLATION-WORKSHOP",
+        "sourcePage": "39-51",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-INSTALLATION-U06-PRACTICAL",
+        "title": "Suggested practical work — Installation of Wiring System",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 90,
+        "parentCode": "TVET2078-G9-EE-INSTALLATION-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-INSTALLATION-WORKSHOP",
+        "curriculumSubjectCode": "TVET2078-G9-EE-INSTALLATION-WORKSHOP",
+        "sourcePage": "39-51",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-INSTALLATION-U07",
+        "title": "Inspection, Testing and Maintenance of Wiring System",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 7,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-INSTALLATION-WORKSHOP",
+        "curriculumSubjectCode": "TVET2078-G9-EE-INSTALLATION-WORKSHOP",
+        "sourcePage": "39-51",
+        "unitHours": 8,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-INSTALLATION-U07-T01",
+        "title": "Test instruments",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G9-EE-INSTALLATION-U07",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-INSTALLATION-WORKSHOP",
+        "curriculumSubjectCode": "TVET2078-G9-EE-INSTALLATION-WORKSHOP",
+        "sourcePage": "39-51",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-INSTALLATION-U07-T02",
+        "title": "Insulation, polarity and continuity tests",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G9-EE-INSTALLATION-U07",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-INSTALLATION-WORKSHOP",
+        "curriculumSubjectCode": "TVET2078-G9-EE-INSTALLATION-WORKSHOP",
+        "sourcePage": "39-51",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-INSTALLATION-U07-T03",
+        "title": "Earth-electrode tests",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G9-EE-INSTALLATION-U07",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-INSTALLATION-WORKSHOP",
+        "curriculumSubjectCode": "TVET2078-G9-EE-INSTALLATION-WORKSHOP",
+        "sourcePage": "39-51",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-INSTALLATION-U07-T04",
+        "title": "Testing fuses, MCBs and conductors",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G9-EE-INSTALLATION-U07",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-INSTALLATION-WORKSHOP",
+        "curriculumSubjectCode": "TVET2078-G9-EE-INSTALLATION-WORKSHOP",
+        "sourcePage": "39-51",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-INSTALLATION-U07-PRACTICAL",
+        "title": "Suggested practical work — Inspection, Testing and Maintenance of Wiring System",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 90,
+        "parentCode": "TVET2078-G9-EE-INSTALLATION-U07",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-INSTALLATION-WORKSHOP",
+        "curriculumSubjectCode": "TVET2078-G9-EE-INSTALLATION-WORKSHOP",
+        "sourcePage": "39-51",
+        "curriculumTrack": "technical_vocational"
+      }
+    ],
+    "cdc_learning_outcomes": [
+      {
+        "code": "TVET2078-G9-EE-COMPUTER-U01-LO01",
+        "title": "Explain computer fundamentals, capabilities, classifications and generations.",
+        "skillArea": "COMPUTER_APPLICATIONS",
+        "order": 1,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-COMPUTER-APPLICATIONS",
+        "curriculumSubjectCode": "TVET2078-G9-EE-COMPUTER-APPLICATIONS",
+        "areaTitle": "Introduction to Computer",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "1-13",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-COMPUTER-U02-LO01",
+        "title": "Identify and describe the components and operation of a computer system.",
+        "skillArea": "COMPUTER_APPLICATIONS",
+        "order": 2,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-COMPUTER-APPLICATIONS",
+        "curriculumSubjectCode": "TVET2078-G9-EE-COMPUTER-APPLICATIONS",
+        "areaTitle": "Computer System",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "1-13",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-COMPUTER-U03-LO01",
+        "title": "Describe operating-system types and use basic DOS, Windows and open-source system concepts.",
+        "skillArea": "COMPUTER_APPLICATIONS",
+        "order": 3,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-COMPUTER-APPLICATIONS",
+        "curriculumSubjectCode": "TVET2078-G9-EE-COMPUTER-APPLICATIONS",
+        "areaTitle": "Operating System",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "1-13",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-COMPUTER-U04-LO01",
+        "title": "Explain programming-language tools and construct basic program logic.",
+        "skillArea": "COMPUTER_APPLICATIONS",
+        "order": 4,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-COMPUTER-APPLICATIONS",
+        "curriculumSubjectCode": "TVET2078-G9-EE-COMPUTER-APPLICATIONS",
+        "areaTitle": "Programming Languages",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "1-13",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-COMPUTER-U05-LO01",
+        "title": "Use office applications to create documents, spreadsheets and presentations.",
+        "skillArea": "COMPUTER_APPLICATIONS",
+        "order": 5,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-COMPUTER-APPLICATIONS",
+        "curriculumSubjectCode": "TVET2078-G9-EE-COMPUTER-APPLICATIONS",
+        "areaTitle": "Application Software",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "1-13",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-COMPUTER-U06-LO01",
+        "title": "Describe network transmission, media, types, topologies and components.",
+        "skillArea": "COMPUTER_APPLICATIONS",
+        "order": 6,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-COMPUTER-APPLICATIONS",
+        "curriculumSubjectCode": "TVET2078-G9-EE-COMPUTER-APPLICATIONS",
+        "areaTitle": "Computer Networks and Topologies",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "1-13",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-COMPUTER-U07-LO01",
+        "title": "Use internet services, web protocols, search engines and electronic mail.",
+        "skillArea": "COMPUTER_APPLICATIONS",
+        "order": 7,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-COMPUTER-APPLICATIONS",
+        "curriculumSubjectCode": "TVET2078-G9-EE-COMPUTER-APPLICATIONS",
+        "areaTitle": "Internet and Electronic Mail",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "1-13",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-DRAWING-U01-LO01",
+        "title": "Select and safely use drawing tools and apply basic drawing, lettering and dimensioning.",
+        "skillArea": "ENGINEERING_DRAWING",
+        "order": 1,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-ENGINEERING-DRAWING",
+        "curriculumSubjectCode": "TVET2078-G9-EE-ENGINEERING-DRAWING",
+        "areaTitle": "Introduction to Drawing",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "14-27",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-DRAWING-U02-LO01",
+        "title": "Construct and divide basic geometrical forms and line types.",
+        "skillArea": "ENGINEERING_DRAWING",
+        "order": 2,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-ENGINEERING-DRAWING",
+        "curriculumSubjectCode": "TVET2078-G9-EE-ENGINEERING-DRAWING",
+        "areaTitle": "Introduction to Geometrical Shapes",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "14-27",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-DRAWING-U03-LO01",
+        "title": "Interpret and use drawing scales.",
+        "skillArea": "ENGINEERING_DRAWING",
+        "order": 3,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-ENGINEERING-DRAWING",
+        "curriculumSubjectCode": "TVET2078-G9-EE-ENGINEERING-DRAWING",
+        "areaTitle": "Scale",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "14-27",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-DRAWING-U04-LO01",
+        "title": "Construct tangent lines and arcs using standard methods.",
+        "skillArea": "ENGINEERING_DRAWING",
+        "order": 4,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-ENGINEERING-DRAWING",
+        "curriculumSubjectCode": "TVET2078-G9-EE-ENGINEERING-DRAWING",
+        "areaTitle": "Tangent",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "14-27",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-DRAWING-U05-LO01",
+        "title": "Construct common engineering curves and introductory conic sections.",
+        "skillArea": "ENGINEERING_DRAWING",
+        "order": 5,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-ENGINEERING-DRAWING",
+        "curriculumSubjectCode": "TVET2078-G9-EE-ENGINEERING-DRAWING",
+        "areaTitle": "Engineering Curves and Conic Section",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "14-27",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-DRAWING-U06-LO01",
+        "title": "Create orthographic and sectional projections using first- and third-angle conventions.",
+        "skillArea": "ENGINEERING_DRAWING",
+        "order": 6,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-ENGINEERING-DRAWING",
+        "curriculumSubjectCode": "TVET2078-G9-EE-ENGINEERING-DRAWING",
+        "areaTitle": "Orthographic Projection",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "14-27",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-DRAWING-U07-LO01",
+        "title": "Construct pictorial views and convert orthographic views into pictorial forms.",
+        "skillArea": "ENGINEERING_DRAWING",
+        "order": 7,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-ENGINEERING-DRAWING",
+        "curriculumSubjectCode": "TVET2078-G9-EE-ENGINEERING-DRAWING",
+        "areaTitle": "Pictorial Projection",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "14-27",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-DRAWING-U08-LO01",
+        "title": "Develop surfaces of common solid forms using standard methods.",
+        "skillArea": "ENGINEERING_DRAWING",
+        "order": 8,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-ENGINEERING-DRAWING",
+        "curriculumSubjectCode": "TVET2078-G9-EE-ENGINEERING-DRAWING",
+        "areaTitle": "Surface Development",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "14-27",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-BASIC-U01-LO01",
+        "title": "Explain electricity, charge, electrostatic force and electric potential.",
+        "skillArea": "BASIC_ELECTRICAL_ENGINEERING",
+        "order": 1,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-BASIC-ELECTRICAL",
+        "curriculumSubjectCode": "TVET2078-G9-EE-BASIC-ELECTRICAL",
+        "areaTitle": "Electrostatics",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "28-38",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-BASIC-U02-LO01",
+        "title": "Analyse DC circuits and apply electrical laws and calculations.",
+        "skillArea": "BASIC_ELECTRICAL_ENGINEERING",
+        "order": 2,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-BASIC-ELECTRICAL",
+        "curriculumSubjectCode": "TVET2078-G9-EE-BASIC-ELECTRICAL",
+        "areaTitle": "DC Electric Circuit",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "28-38",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-BASIC-U03-LO01",
+        "title": "Explain capacitor characteristics and calculate equivalent capacitance.",
+        "skillArea": "BASIC_ELECTRICAL_ENGINEERING",
+        "order": 3,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-BASIC-ELECTRICAL",
+        "curriculumSubjectCode": "TVET2078-G9-EE-BASIC-ELECTRICAL",
+        "areaTitle": "Capacitors",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "28-38",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-BASIC-U04-LO01",
+        "title": "Explain magnetism, electromagnetic induction and inductance.",
+        "skillArea": "BASIC_ELECTRICAL_ENGINEERING",
+        "order": 4,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-BASIC-ELECTRICAL",
+        "curriculumSubjectCode": "TVET2078-G9-EE-BASIC-ELECTRICAL",
+        "areaTitle": "Magnetism and Electromagnetism",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "28-38",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-BASIC-U05-LO01",
+        "title": "Analyse AC waveforms and single-phase circuits.",
+        "skillArea": "BASIC_ELECTRICAL_ENGINEERING",
+        "order": 5,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-BASIC-ELECTRICAL",
+        "curriculumSubjectCode": "TVET2078-G9-EE-BASIC-ELECTRICAL",
+        "areaTitle": "Fundamentals of Alternating Current and Single-Phase Circuits",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "28-38",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-BASIC-U06-LO01",
+        "title": "Explain three-phase systems and analyse star/delta relationships.",
+        "skillArea": "BASIC_ELECTRICAL_ENGINEERING",
+        "order": 6,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-BASIC-ELECTRICAL",
+        "curriculumSubjectCode": "TVET2078-G9-EE-BASIC-ELECTRICAL",
+        "areaTitle": "Three-Phase Circuit",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "28-38",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-INSTALLATION-U01-LO01",
+        "title": "Apply electrical safety procedures and basic rescue/first-aid principles.",
+        "skillArea": "BASIC_ELECTRICAL_INSTALLATION_AND_WORKSHOP_TECHNOLOGY",
+        "order": 1,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-INSTALLATION-WORKSHOP",
+        "curriculumSubjectCode": "TVET2078-G9-EE-INSTALLATION-WORKSHOP",
+        "areaTitle": "Electrical Safety Practices",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "39-51",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-INSTALLATION-U02-LO01",
+        "title": "Identify applicable electrical codes and wiring regulations.",
+        "skillArea": "BASIC_ELECTRICAL_INSTALLATION_AND_WORKSHOP_TECHNOLOGY",
+        "order": 2,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-INSTALLATION-WORKSHOP",
+        "curriculumSubjectCode": "TVET2078-G9-EE-INSTALLATION-WORKSHOP",
+        "areaTitle": "Wiring Regulation",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "39-51",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-INSTALLATION-U03-LO01",
+        "title": "Select and safely use installation tools, materials and accessories.",
+        "skillArea": "BASIC_ELECTRICAL_INSTALLATION_AND_WORKSHOP_TECHNOLOGY",
+        "order": 3,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-INSTALLATION-WORKSHOP",
+        "curriculumSubjectCode": "TVET2078-G9-EE-INSTALLATION-WORKSHOP",
+        "areaTitle": "Proper Use of Tools and Accessories",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "39-51",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-INSTALLATION-U04-LO01",
+        "title": "Select protective devices and explain earthing and lightning-protection systems.",
+        "skillArea": "BASIC_ELECTRICAL_INSTALLATION_AND_WORKSHOP_TECHNOLOGY",
+        "order": 4,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-INSTALLATION-WORKSHOP",
+        "curriculumSubjectCode": "TVET2078-G9-EE-INSTALLATION-WORKSHOP",
+        "areaTitle": "Protective Devices, Earthing and Lightning Protection",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "39-51",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-INSTALLATION-U05-LO01",
+        "title": "Compare wiring systems and select suitable wires and installation methods.",
+        "skillArea": "BASIC_ELECTRICAL_INSTALLATION_AND_WORKSHOP_TECHNOLOGY",
+        "order": 5,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-INSTALLATION-WORKSHOP",
+        "curriculumSubjectCode": "TVET2078-G9-EE-INSTALLATION-WORKSHOP",
+        "areaTitle": "Electrical Wiring System",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "39-51",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-INSTALLATION-U06-LO01",
+        "title": "Interpret wiring drawings and carry out basic domestic wiring installation.",
+        "skillArea": "BASIC_ELECTRICAL_INSTALLATION_AND_WORKSHOP_TECHNOLOGY",
+        "order": 6,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-INSTALLATION-WORKSHOP",
+        "curriculumSubjectCode": "TVET2078-G9-EE-INSTALLATION-WORKSHOP",
+        "areaTitle": "Installation of Wiring System",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "39-51",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-EE-INSTALLATION-U07-LO01",
+        "title": "Perform basic inspection, testing and maintenance of wiring systems.",
+        "skillArea": "BASIC_ELECTRICAL_INSTALLATION_AND_WORKSHOP_TECHNOLOGY",
+        "order": 7,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-EE-G9-INSTALLATION-WORKSHOP",
+        "curriculumSubjectCode": "TVET2078-G9-EE-INSTALLATION-WORKSHOP",
+        "areaTitle": "Inspection, Testing and Maintenance of Wiring System",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "39-51",
+        "curriculumTrack": "technical_vocational"
+      }
+    ]
+  }
+}
