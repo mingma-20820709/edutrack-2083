@@ -4234,6 +4234,31 @@ const gradeFourNepaliTeacherGuideRows: Array<{ day: number; pdfPage: number; pri
       { skillArea: 'reading', indicator: 'Identify the structure of the essay.' },
     ],
   },
+  {
+    day: 4, pdfPage: 211, printedPage: 204, unitCode: 'MUSEUM', themeTitle: 'नारायणहिटी दरबार सङ्ग्रहालय',
+    outcomes: [
+      { skillArea: 'vocabulary', indicator: 'Understand the meanings of words used in the essay and use them appropriately.' },
+      { skillArea: 'vocabulary', indicator: 'Identify technical and terminological words, understand their meanings and use them.' },
+      { skillArea: 'speaking', indicator: 'Describe a topic imaginatively using relevant details.' },
+    ],
+  },
+  {
+    day: 5, pdfPage: 213, printedPage: 206, unitCode: 'MUSEUM', themeTitle: 'नारायणहिटी दरबार सङ्ग्रहालय',
+    outcomes: [
+      { skillArea: 'reading', indicator: 'Read the specified essay paragraph aloud within the allotted time.' },
+      { skillArea: 'speaking', indicator: 'Give oral answers to comprehension questions based on the essay.' },
+      { skillArea: 'writing', indicator: 'Write answers to comprehension questions based on the essay.' },
+    ],
+  },
+  {
+    day: 6, pdfPage: 215, printedPage: 208, unitCode: 'MUSEUM', themeTitle: 'नारायणहिटी दरबार सङ्ग्रहालय',
+    outcomes: [
+      { skillArea: 'reading', indicator: 'Demonstrate understanding of the main subject of the essay.' },
+      { skillArea: 'speaking', indicator: 'Summarize the essay and present its main ideas to the class.' },
+      { skillArea: 'writing', indicator: 'Construct questions based on a specified essay paragraph.' },
+      { skillArea: 'information_literacy', indicator: 'Understand information presented in a wall calendar and present relevant information.' },
+    ],
+  },
 ];
 const gradeFourNepaliTeacherGuideLearningOutcomes = gradeFourNepaliTeacherGuideRows.flatMap((group) =>
   group.outcomes.map((outcome, index) => ({
