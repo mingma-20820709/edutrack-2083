@@ -1433,8 +1433,9 @@
       "pagination": "273 pages",
       "approval": "Approved by Government of Nepal decision dated 2078/07/11",
       "language": "Nepali",
-      "verificationStatus": "catalog_verified",
-      "notes": "Official CDC library catalogue record. The publication has not yet been downloaded and inspected page-by-page; do not import detailed curriculum content from catalogue metadata alone."
+      "verificationStatus": "verified",
+      "notes": "Official CDC Library catalogue record independently confirms title, first edition 2079, 273 pages and approval date. The complete PDF copy has been inspected; its cover, publisher, approval and edition details match the catalogue. The accessible copy is hosted by a school website rather than a CDC domain, so the catalogue remains the bibliographic authority. Subject table, contents, competencies, assessment structure and page ranges were checked in the document.",
+      "documentUrl": "https://tejbinayak.edu.np/wp-content/uploads/2025/06/class-4-5-com.-sub.pdf"
     },
     {
       "code": "CDC-BASIC-G4-5-2078",

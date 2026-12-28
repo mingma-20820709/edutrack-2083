@@ -12,8 +12,8 @@
     ],
     "subject": "All compulsory curriculum subjects",
     "curriculumEdition": "2078 BS; First Edition 2079",
-    "completeness": "grade-subject-framework-and-aggregate-workload-structure-only",
-    "notes": "Draft structural tranche based on two distinct CDC catalogue records: the 273-page first edition (2079) compulsory-subject curriculum, approved by Government decision dated 2078/07/11, and the separate 183-page Basic Education Curriculum 2078 record. These are not assumed to be equivalent or superseding. NCF 2076 specifies 32 annual credit hours for each grade from 4 to 10 and 32 working hours per credit, yielding an aggregate 1,024 annual working hours per grade; this does NOT specify 32 weekly periods or subject-level allocations. The seven subject labels and 14 grade-subject links in this structural tranche are provisional pending direct inspection of the full 273-page compulsory curriculum PDF, so they are marked needs_review. Subject-wise outcomes, content sequence, learning activities, assessment methods, textbooks and exact grade-specific differences have not been transcribed. Keep status draft; do not apply."
+    "completeness": "grade-subject-workload-and-grade-band-competency-structure; subject-specific content/outcomes/assessment still in progress",
+    "notes": "The complete 273-page First Edition 2079 compulsory-subject curriculum has now been inspected as a PDF copy whose cover and approval details match the official CDC catalogue record. The copy is hosted by a school website; the CDC catalogue record remains the official bibliographic source. The document contents identify six CDC-authored subject sections (Nepali, English, Mathematics, Science and Technology, Social Studies and Human Value Education, and Health/Physical/Creative Arts); the mother-tongue/local subject curriculum is developed by the local level. Table 4 prescribes 32 credit hours / 1,024 annual working hours across the grade band: Nepali 5/160, English 5/160, Mathematics 5/160, Science and Technology 5/160, Social Studies and Human Value Education 5/160, Health/Physical/Creative Arts 3/96, and Mother Tongue or Local Subject 4/128. These are credit-hour and annual-working-hour values; the source does not label the first column as weekly periods. The subject-level outcomes, detailed content sequence, activities, assessment and grade-specific differences are not yet fully transcribed. Keep dataset draft and do not apply."
   },
   "sources": [
     {
@@ -23,7 +23,13 @@
       "url": "http://lib.moecdc.gov.np/elibrary/?r=10491",
       "publicationYear": "2078 BS",
       "edition": "First Edition 2079",
-      "retrievedAt": "2026-12-28"
+      "retrievedAt": "2026-12-28",
+      "documentUrl": "https://tejbinayak.edu.np/wp-content/uploads/2025/06/class-4-5-com.-sub.pdf",
+      "catalogueUrl": "http://lib.moecdc.gov.np/elibrary/?r=10491",
+      "sourceType": "curriculum_pdf_copy",
+      "pagination": "273 pages",
+      "approval": "Approved by Government of Nepal decision dated 2078/07/11",
+      "notes": "Complete 273-page document inspected. Cover and publication details match the CDC Library catalogue record: First Edition 2079, approved 2078/07/11. The accessible PDF copy is hosted by a school website, not on a CDC domain; the official CDC catalogue remains the bibliographic authority. Subject structure and Grade 4–5 workload table were transcribed from the document. The six subject curriculum sections begin at printed pages 13, 45, 61, 91, 155 and 209. Local/mother-tongue curriculum is developed by the local level."
     },
     {
       "code": "CDC-NCF-2076",
@@ -54,7 +60,7 @@
         "frameworkCode": "NCF-2076",
         "edition": "First Edition 2079; curriculum 2078 BS",
         "coverage": "Grades 4 and 5; compulsory subjects",
-        "verificationStatus": "catalog_verified",
+        "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
         ]
@@ -112,7 +118,7 @@
         "title": "नेपाली",
         "titleEn": "Nepali",
         "subjectArea": "Basic Education",
-        "verificationStatus": "needs_review",
+        "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
         ]
@@ -122,7 +128,7 @@
         "title": "अङ्ग्रेजी",
         "titleEn": "English",
         "subjectArea": "Basic Education",
-        "verificationStatus": "needs_review",
+        "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
         ]
@@ -132,7 +138,7 @@
         "title": "गणित",
         "titleEn": "Mathematics",
         "subjectArea": "Basic Education",
-        "verificationStatus": "needs_review",
+        "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
         ]
@@ -142,7 +148,7 @@
         "title": "विज्ञान तथा प्रविधि",
         "titleEn": "Science and Technology",
         "subjectArea": "Basic Education",
-        "verificationStatus": "needs_review",
+        "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
         ]
@@ -152,7 +158,7 @@
         "title": "सामाजिक अध्ययन तथा मानव मूल्य शिक्षा",
         "titleEn": "Social Studies and Human Value Education",
         "subjectArea": "Basic Education",
-        "verificationStatus": "needs_review",
+        "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
         ]
@@ -162,7 +168,7 @@
         "title": "स्वास्थ्य, शारीरिक तथा सिर्जनात्मक कला",
         "titleEn": "Health, Physical Education and Creative Arts",
         "subjectArea": "Basic Education",
-        "verificationStatus": "needs_review",
+        "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
         ]
@@ -172,7 +178,7 @@
         "title": "मातृभाषा वा स्थानीय विषय",
         "titleEn": "Mother Tongue or Local Subject",
         "subjectArea": "Basic Education",
-        "verificationStatus": "needs_review",
+        "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
         ]
@@ -187,7 +193,7 @@
         "gradeCode": "G4",
         "subjectCode": "NEPALI",
         "programmeCode": "GENERAL-BASIC",
-        "verificationStatus": "needs_review",
+        "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
         ]
@@ -200,7 +206,7 @@
         "gradeCode": "G4",
         "subjectCode": "ENGLISH",
         "programmeCode": "GENERAL-BASIC",
-        "verificationStatus": "needs_review",
+        "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
         ]
@@ -213,7 +219,7 @@
         "gradeCode": "G4",
         "subjectCode": "MATHEMATICS",
         "programmeCode": "GENERAL-BASIC",
-        "verificationStatus": "needs_review",
+        "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
         ]
@@ -226,7 +232,7 @@
         "gradeCode": "G4",
         "subjectCode": "SCIENCE-TECHNOLOGY",
         "programmeCode": "GENERAL-BASIC",
-        "verificationStatus": "needs_review",
+        "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
         ]
@@ -239,7 +245,7 @@
         "gradeCode": "G4",
         "subjectCode": "SOCIAL-STUDIES-HUMAN-VALUES",
         "programmeCode": "GENERAL-BASIC",
-        "verificationStatus": "needs_review",
+        "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
         ]
@@ -252,7 +258,7 @@
         "gradeCode": "G4",
         "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
         "programmeCode": "GENERAL-BASIC",
-        "verificationStatus": "needs_review",
+        "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
         ]
@@ -265,7 +271,7 @@
         "gradeCode": "G4",
         "subjectCode": "MOTHER-TONGUE-OR-LOCAL",
         "programmeCode": "GENERAL-BASIC",
-        "verificationStatus": "needs_review",
+        "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
         ]
@@ -278,7 +284,7 @@
         "gradeCode": "G5",
         "subjectCode": "NEPALI",
         "programmeCode": "GENERAL-BASIC",
-        "verificationStatus": "needs_review",
+        "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
         ]
@@ -291,7 +297,7 @@
         "gradeCode": "G5",
         "subjectCode": "ENGLISH",
         "programmeCode": "GENERAL-BASIC",
-        "verificationStatus": "needs_review",
+        "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
         ]
@@ -304,7 +310,7 @@
         "gradeCode": "G5",
         "subjectCode": "MATHEMATICS",
         "programmeCode": "GENERAL-BASIC",
-        "verificationStatus": "needs_review",
+        "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
         ]
@@ -317,7 +323,7 @@
         "gradeCode": "G5",
         "subjectCode": "SCIENCE-TECHNOLOGY",
         "programmeCode": "GENERAL-BASIC",
-        "verificationStatus": "needs_review",
+        "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
         ]
@@ -330,7 +336,7 @@
         "gradeCode": "G5",
         "subjectCode": "SOCIAL-STUDIES-HUMAN-VALUES",
         "programmeCode": "GENERAL-BASIC",
-        "verificationStatus": "needs_review",
+        "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
         ]
@@ -343,7 +349,7 @@
         "gradeCode": "G5",
         "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
         "programmeCode": "GENERAL-BASIC",
-        "verificationStatus": "needs_review",
+        "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
         ]
@@ -356,7 +362,7 @@
         "gradeCode": "G5",
         "subjectCode": "MOTHER-TONGUE-OR-LOCAL",
         "programmeCode": "GENERAL-BASIC",
-        "verificationStatus": "needs_review",
+        "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
         ]
@@ -371,12 +377,12 @@
         "creditHours": 32,
         "annualWorkingHours": 1024,
         "workloadBasis": "official",
-        "verificationStatus": "needs_review",
+        "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-NCF-2076",
           "CDC-BASIC-G4-5-COMPULSORY-2078"
         ],
-        "description": "The National Curriculum Framework 2076 states that each grade from 4 through 10 has 32 annual credit hours and one credit hour equals 32 working hours (printed section 3.2.1, PDF text lines 655–656). This establishes the aggregate annual workload of 1,024 working hours; it does not establish weekly periods or per-subject allocations. The 2078 Grade 4–5 compulsory curriculum PDF must be inspected to verify the grade-specific implementation and subject-level distribution."
+        "description": "The Grade 4–5 compulsory curriculum Table 4 (printed p. 7) specifies 32 credit hours and 1,024 annual working hours in total. This matches the NCF 2076 conversion of 32 working hours per credit. The curriculum table does not identify these credit hours as weekly periods."
       },
       {
         "code": "BAS2078-G5-TOTAL-WORKLOAD",
@@ -386,18 +392,330 @@
         "creditHours": 32,
         "annualWorkingHours": 1024,
         "workloadBasis": "official",
-        "verificationStatus": "needs_review",
+        "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-NCF-2076",
           "CDC-BASIC-G4-5-COMPULSORY-2078"
         ],
-        "description": "The National Curriculum Framework 2076 states that each grade from 4 through 10 has 32 annual credit hours and one credit hour equals 32 working hours (printed section 3.2.1, PDF text lines 655–656). This establishes the aggregate annual workload of 1,024 working hours; it does not establish weekly periods or per-subject allocations. The 2078 Grade 4–5 compulsory curriculum PDF must be inspected to verify the grade-specific implementation and subject-level distribution."
+        "description": "The Grade 4–5 compulsory curriculum Table 4 (printed p. 7) specifies 32 credit hours and 1,024 annual working hours in total. This matches the NCF 2076 conversion of 32 working hours per credit. The curriculum table does not identify these credit hours as weekly periods."
       }
     ],
-    "cdc_subject_workloads": [],
+    "cdc_subject_workloads": [
+      {
+        "code": "BAS2078-G4-NEPALI-WORKLOAD",
+        "title": "नेपाली — Grade 4 prescribed workload",
+        "parentCode": "NEPALI",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "NEPALI",
+        "programmeCode": "GENERAL-BASIC",
+        "creditHours": 5,
+        "annualWorkingHours": 160,
+        "workloadBasis": "official",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Table 4, printed page 7, gives 5 पाठ्यघण्टा and 160 annual working hours for the shared Grade 4–5 curriculum structure. The table does not label पाठ्यघण्टा as weekly periods. The mother-tongue/local subject curriculum and materials are developed locally."
+      },
+      {
+        "code": "BAS2078-G4-ENGLISH-WORKLOAD",
+        "title": "अङ्ग्रेजी — Grade 4 prescribed workload",
+        "parentCode": "ENGLISH",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "ENGLISH",
+        "programmeCode": "GENERAL-BASIC",
+        "creditHours": 5,
+        "annualWorkingHours": 160,
+        "workloadBasis": "official",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Table 4, printed page 7, gives 5 पाठ्यघण्टा and 160 annual working hours for the shared Grade 4–5 curriculum structure. The table does not label पाठ्यघण्टा as weekly periods. The mother-tongue/local subject curriculum and materials are developed locally."
+      },
+      {
+        "code": "BAS2078-G4-MATHEMATICS-WORKLOAD",
+        "title": "गणित — Grade 4 prescribed workload",
+        "parentCode": "MATHEMATICS",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "MATHEMATICS",
+        "programmeCode": "GENERAL-BASIC",
+        "creditHours": 5,
+        "annualWorkingHours": 160,
+        "workloadBasis": "official",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Table 4, printed page 7, gives 5 पाठ्यघण्टा and 160 annual working hours for the shared Grade 4–5 curriculum structure. The table does not label पाठ्यघण्टा as weekly periods. The mother-tongue/local subject curriculum and materials are developed locally."
+      },
+      {
+        "code": "BAS2078-G4-SCIENCE-TECHNOLOGY-WORKLOAD",
+        "title": "विज्ञान तथा प्रविधि — Grade 4 prescribed workload",
+        "parentCode": "SCIENCE-TECHNOLOGY",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "programmeCode": "GENERAL-BASIC",
+        "creditHours": 5,
+        "annualWorkingHours": 160,
+        "workloadBasis": "official",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Table 4, printed page 7, gives 5 पाठ्यघण्टा and 160 annual working hours for the shared Grade 4–5 curriculum structure. The table does not label पाठ्यघण्टा as weekly periods. The mother-tongue/local subject curriculum and materials are developed locally."
+      },
+      {
+        "code": "BAS2078-G4-SOCIAL-STUDIES-HUMAN-VALUES-WORKLOAD",
+        "title": "सामाजिक अध्ययन तथा मानव मूल्य शिक्षा — Grade 4 prescribed workload",
+        "parentCode": "SOCIAL-STUDIES-HUMAN-VALUES",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES-HUMAN-VALUES",
+        "programmeCode": "GENERAL-BASIC",
+        "creditHours": 5,
+        "annualWorkingHours": 160,
+        "workloadBasis": "official",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Table 4, printed page 7, gives 5 पाठ्यघण्टा and 160 annual working hours for the shared Grade 4–5 curriculum structure. The table does not label पाठ्यघण्टा as weekly periods. The mother-tongue/local subject curriculum and materials are developed locally."
+      },
+      {
+        "code": "BAS2078-G4-HEALTH-PHYSICAL-CREATIVE-ARTS-WORKLOAD",
+        "title": "स्वास्थ्य, शारीरिक तथा सिर्जनात्मक कला — Grade 4 prescribed workload",
+        "parentCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "programmeCode": "GENERAL-BASIC",
+        "creditHours": 3,
+        "annualWorkingHours": 96,
+        "workloadBasis": "official",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Table 4, printed page 7, gives 3 पाठ्यघण्टा and 96 annual working hours for the shared Grade 4–5 curriculum structure. The table does not label पाठ्यघण्टा as weekly periods. The mother-tongue/local subject curriculum and materials are developed locally."
+      },
+      {
+        "code": "BAS2078-G4-MOTHER-TONGUE-OR-LOCAL-WORKLOAD",
+        "title": "मातृभाषा वा स्थानीय विषय — Grade 4 prescribed workload",
+        "parentCode": "MOTHER-TONGUE-OR-LOCAL",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "MOTHER-TONGUE-OR-LOCAL",
+        "programmeCode": "GENERAL-BASIC",
+        "creditHours": 4,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Table 4, printed page 7, gives 4 पाठ्यघण्टा and 128 annual working hours for the shared Grade 4–5 curriculum structure. The table does not label पाठ्यघण्टा as weekly periods. The mother-tongue/local subject curriculum and materials are developed locally."
+      },
+      {
+        "code": "BAS2078-G5-NEPALI-WORKLOAD",
+        "title": "नेपाली — Grade 5 prescribed workload",
+        "parentCode": "NEPALI",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "NEPALI",
+        "programmeCode": "GENERAL-BASIC",
+        "creditHours": 5,
+        "annualWorkingHours": 160,
+        "workloadBasis": "official",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Table 4, printed page 7, gives 5 पाठ्यघण्टा and 160 annual working hours for the shared Grade 4–5 curriculum structure. The table does not label पाठ्यघण्टा as weekly periods. The mother-tongue/local subject curriculum and materials are developed locally."
+      },
+      {
+        "code": "BAS2078-G5-ENGLISH-WORKLOAD",
+        "title": "अङ्ग्रेजी — Grade 5 prescribed workload",
+        "parentCode": "ENGLISH",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "ENGLISH",
+        "programmeCode": "GENERAL-BASIC",
+        "creditHours": 5,
+        "annualWorkingHours": 160,
+        "workloadBasis": "official",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Table 4, printed page 7, gives 5 पाठ्यघण्टा and 160 annual working hours for the shared Grade 4–5 curriculum structure. The table does not label पाठ्यघण्टा as weekly periods. The mother-tongue/local subject curriculum and materials are developed locally."
+      },
+      {
+        "code": "BAS2078-G5-MATHEMATICS-WORKLOAD",
+        "title": "गणित — Grade 5 prescribed workload",
+        "parentCode": "MATHEMATICS",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "MATHEMATICS",
+        "programmeCode": "GENERAL-BASIC",
+        "creditHours": 5,
+        "annualWorkingHours": 160,
+        "workloadBasis": "official",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Table 4, printed page 7, gives 5 पाठ्यघण्टा and 160 annual working hours for the shared Grade 4–5 curriculum structure. The table does not label पाठ्यघण्टा as weekly periods. The mother-tongue/local subject curriculum and materials are developed locally."
+      },
+      {
+        "code": "BAS2078-G5-SCIENCE-TECHNOLOGY-WORKLOAD",
+        "title": "विज्ञान तथा प्रविधि — Grade 5 prescribed workload",
+        "parentCode": "SCIENCE-TECHNOLOGY",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "programmeCode": "GENERAL-BASIC",
+        "creditHours": 5,
+        "annualWorkingHours": 160,
+        "workloadBasis": "official",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Table 4, printed page 7, gives 5 पाठ्यघण्टा and 160 annual working hours for the shared Grade 4–5 curriculum structure. The table does not label पाठ्यघण्टा as weekly periods. The mother-tongue/local subject curriculum and materials are developed locally."
+      },
+      {
+        "code": "BAS2078-G5-SOCIAL-STUDIES-HUMAN-VALUES-WORKLOAD",
+        "title": "सामाजिक अध्ययन तथा मानव मूल्य शिक्षा — Grade 5 prescribed workload",
+        "parentCode": "SOCIAL-STUDIES-HUMAN-VALUES",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES-HUMAN-VALUES",
+        "programmeCode": "GENERAL-BASIC",
+        "creditHours": 5,
+        "annualWorkingHours": 160,
+        "workloadBasis": "official",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Table 4, printed page 7, gives 5 पाठ्यघण्टा and 160 annual working hours for the shared Grade 4–5 curriculum structure. The table does not label पाठ्यघण्टा as weekly periods. The mother-tongue/local subject curriculum and materials are developed locally."
+      },
+      {
+        "code": "BAS2078-G5-HEALTH-PHYSICAL-CREATIVE-ARTS-WORKLOAD",
+        "title": "स्वास्थ्य, शारीरिक तथा सिर्जनात्मक कला — Grade 5 prescribed workload",
+        "parentCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "programmeCode": "GENERAL-BASIC",
+        "creditHours": 3,
+        "annualWorkingHours": 96,
+        "workloadBasis": "official",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Table 4, printed page 7, gives 3 पाठ्यघण्टा and 96 annual working hours for the shared Grade 4–5 curriculum structure. The table does not label पाठ्यघण्टा as weekly periods. The mother-tongue/local subject curriculum and materials are developed locally."
+      },
+      {
+        "code": "BAS2078-G5-MOTHER-TONGUE-OR-LOCAL-WORKLOAD",
+        "title": "मातृभाषा वा स्थानीय विषय — Grade 5 prescribed workload",
+        "parentCode": "MOTHER-TONGUE-OR-LOCAL",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "MOTHER-TONGUE-OR-LOCAL",
+        "programmeCode": "GENERAL-BASIC",
+        "creditHours": 4,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Table 4, printed page 7, gives 4 पाठ्यघण्टा and 128 annual working hours for the shared Grade 4–5 curriculum structure. The table does not label पाठ्यघण्टा as weekly periods. The mother-tongue/local subject curriculum and materials are developed locally."
+      }
+    ],
     "cdc_textbooks": [],
     "cdc_textbook_editions": [],
-    "cdc_content_nodes": [],
+    "cdc_content_nodes": [
+      {
+        "code": "BAS2078-G4-5-COMPETENCY-01",
+        "title": "देशप्रेमको भावना एवम् लोकतान्त्रिक मूल्य मान्यता र संस्कारको विकास आधारभूत भाषिक तथा सञ्चार सिपको विकास र व्यावहारिक प्रयोग",
+        "nodeType": "COMPETENCY",
+        "order": 1,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "sourcePage": "2",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-5-COMPETENCY-02",
+        "title": "आधारभूत गणितीय अवधारणा र सिपको विकास र प्रयोग",
+        "nodeType": "COMPETENCY",
+        "order": 2,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "sourcePage": "2",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-5-COMPETENCY-03",
+        "title": "नैतिकता, अनुशासन, सदाचार र स्वावलम्बन जस्ता सामाजिक मूल्य मान्यता एवम् चारित्रिक गुणको विकास",
+        "nodeType": "COMPETENCY",
+        "order": 3,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "sourcePage": "2",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-5-COMPETENCY-04",
+        "title": "विज्ञान, वातावरण, सूचना प्रविधिसम्बन्धी आधारभूत ज्ञान र सिपको विकास",
+        "nodeType": "COMPETENCY",
+        "order": 4,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "sourcePage": "2",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-5-COMPETENCY-05",
+        "title": "शारीरिक तन्दुरुस्ती, स्वस्थकर बानी, सरसफाइ र जीवनोपयोगी सिप (Life skills) विकास",
+        "nodeType": "COMPETENCY",
+        "order": 5,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "sourcePage": "2",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-5-COMPETENCY-06",
+        "title": "कला तथा सौन्दर्यप्रति अभिरुचि, सिर्जनात्मक र समालोचनात्मक सिपको विकास",
+        "nodeType": "COMPETENCY",
+        "order": 6,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "sourcePage": "2",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      }
+    ],
     "cdc_learning_outcomes": []
   }
 }
