@@ -3888,6 +3888,64 @@ const gradeFourNepaliTeacherGuideRows: Array<{ day: number; pdfPage: number; pri
       { skillArea: 'reading', indicator: 'Recognize the beginning, middle and ending sections of a biography.' },
     ],
   },
+  {
+    day: 5, pdfPage: 130, printedPage: 123, unitCode: 'MAHAVIR', themeTitle: 'समाजसेवी महावीर पुन',
+    outcomes: [
+      { skillArea: 'reading', indicator: 'Answer oral and written questions based on the biography.' },
+      { skillArea: 'reading', indicator: 'Identify the main events in the biography and arrange them in chronological order.' },
+    ],
+  },
+  {
+    day: 6, pdfPage: 132, printedPage: 125, unitCode: 'MAHAVIR', themeTitle: 'समाजसेवी महावीर पुन',
+    outcomes: [
+      { skillArea: 'reading', indicator: 'Identify and note the main ideas and important information in the biography.' },
+      { skillArea: 'reading', indicator: 'Identify and explain the message conveyed by the biography.' },
+      { skillArea: 'writing', indicator: 'Construct questions based on the specified paragraph of the biography.' },
+    ],
+  },
+  {
+    day: 7, pdfPage: 133, printedPage: 126, unitCode: 'MAHAVIR', themeTitle: 'समाजसेवी महावीर पुन',
+    outcomes: [
+      { skillArea: 'speaking', indicator: 'Understand and describe a specified picture.' },
+      { skillArea: 'reading', indicator: 'Read the specified paragraph silently and note its main points.' },
+      { skillArea: 'reading', indicator: 'Read the specified paragraph rapidly within a given time.' },
+    ],
+  },
+  {
+    day: 8, pdfPage: 134, printedPage: 127, unitCode: 'MAHAVIR', themeTitle: 'समाजसेवी महावीर पुन',
+    outcomes: [
+      { skillArea: 'speaking', indicator: 'Describe the personality and contributions of a national figure.' },
+      { skillArea: 'writing', indicator: 'Compose a guided biography using the points provided.' },
+    ],
+  },
+  {
+    day: 9, pdfPage: 136, printedPage: 129, unitCode: 'MAHAVIR', themeTitle: 'समाजसेवी महावीर पुन',
+    outcomes: [
+      { skillArea: 'writing', indicator: 'Write the specified paragraph from dictation.' },
+      { skillArea: 'speaking', indicator: 'Use appropriate language to seek permission in a given situation.' },
+    ],
+  },
+  {
+    day: 10, pdfPage: 138, printedPage: 131, unitCode: 'MAHAVIR', themeTitle: 'समाजसेवी महावीर पुन',
+    outcomes: [
+      { skillArea: 'language_structure', indicator: 'Identify and correctly use past-tense verb forms in context.' },
+    ],
+  },
+  {
+    day: 11, pdfPage: 139, printedPage: 132, unitCode: 'MAHAVIR', themeTitle: 'समाजसेवी महावीर पुन',
+    outcomes: [
+      { skillArea: 'language_structure', indicator: 'Identify and correctly use words containing श, ष and स.' },
+      { skillArea: 'listening', indicator: 'Listen to the specified audio passage and respond to related oral questions.' },
+      { skillArea: 'speaking', indicator: 'Prepare the information needed to write and present a personal profile.' },
+    ],
+  },
+  {
+    day: 12, pdfPage: 141, printedPage: 134, unitCode: 'MAHAVIR', themeTitle: 'समाजसेवी महावीर पुन',
+    outcomes: [
+      { skillArea: 'writing', indicator: 'Read and write a guided personal profile using a model.' },
+      { skillArea: 'speaking', indicator: 'Prepare and present one’s own personal profile.' },
+    ],
+  },
 ];
 const gradeFourNepaliTeacherGuideLearningOutcomes = gradeFourNepaliTeacherGuideRows.flatMap((group) =>
   group.outcomes.map((outcome, index) => ({
