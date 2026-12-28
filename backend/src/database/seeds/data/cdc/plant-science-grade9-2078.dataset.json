@@ -1,0 +1,4701 @@
+{
+  "formatVersion": 1,
+  "datasetCode": "CDC-TVET-2078-PLANT-SCIENCE-G9",
+  "datasetVersion": "1.0.0",
+  "status": "verified",
+  "generatedAt": "2026-12-28",
+  "coverageNote": "Verified Grade 9 slice of the CDC Secondary Level Plant Science curriculum 2078. Includes Agriculture Extension and Computer Science, Principle of Agronomy, Basic Horticulture, and Plant Protection. Each subject is 4 credit hours / 128 annual working hours with 64 theory and 64 practical hours. Official unit headings, scope/sequence topic summaries, unit-hour allocations, concise unit-level learning-outcome summaries and assessment metadata are included. Outcome records are concise summaries, not verbatim copies of every numbered outcome. Grade 10 and Grade 11–12 Plant Science content remain separate work.",
+  "sources": [
+    {
+      "code": "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078",
+      "title": "Secondary Level School Curriculum (Technical and Vocational Stream), Grade 9–12 — Plant Science",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/storage/gallery/1694340251.pdf",
+      "publicationYear": "2078 BS",
+      "retrievedAt": "2026-12-28"
+    }
+  ],
+  "collections": {
+    "cdc_curriculum_frameworks": [
+      {
+        "code": "NCF-2076",
+        "title": "National Curriculum Framework for School Education, 2076",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ]
+      }
+    ],
+    "cdc_curriculum_versions": [
+      {
+        "code": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "title": "Secondary Level Curriculum 2078 — Plant Science, Grade 9",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "parentCode": "NCF-2076",
+        "frameworkCode": "NCF-2076",
+        "edition": "2078 BS",
+        "coverage": "Grade 9 Plant Science subjects only. Grade 10 and Grade 11–12 Plant Science sections require separate extraction and datasets.",
+        "curriculumScope": "national",
+        "jurisdictionLevel": "country",
+        "curriculumTrack": "technical_vocational",
+        "approvalStatus": "unknown",
+        "isNationallyApplicable": true,
+        "sourceEditionLabel": "Secondary Level School Curriculum (Technical and Vocational Stream), Grade 9–12 — Plant Science, 2078"
+      }
+    ],
+    "cdc_education_levels": [
+      {
+        "code": "SECONDARY",
+        "title": "Secondary Education",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "order": 3
+      }
+    ],
+    "cdc_grades": [
+      {
+        "code": "G9",
+        "title": "Grade 9",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "parentCode": "SECONDARY",
+        "gradeNumber": 9,
+        "order": 9
+      }
+    ],
+    "cdc_programmes": [
+      {
+        "code": "TVET-PLANT-SCIENCE",
+        "title": "Technical and Vocational Education — Plant Science",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "educationLevelCode": "SECONDARY",
+        "curriculumTrack": "technical_vocational"
+      }
+    ],
+    "cdc_subjects": [
+      {
+        "code": "TVET-PLANT-G9-AGRICULTURE-EXTENSION-COMPUTER",
+        "title": "Agriculture Extension and Computer Science",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "subjectArea": "Plant Science",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET-PLANT-G9-PRINCIPLES-AGRONOMY",
+        "title": "Principle of Agronomy",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "subjectArea": "Plant Science",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET-PLANT-G9-BASIC-HORTICULTURE",
+        "title": "Basic Horticulture",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "subjectArea": "Plant Science",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET-PLANT-G9-PLANT-PROTECTION",
+        "title": "Plant Protection",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "subjectArea": "Plant Science",
+        "curriculumTrack": "technical_vocational"
+      }
+    ],
+    "cdc_curriculum_subjects": [
+      {
+        "code": "TVET2078-G9-PLANT-AGRI-EXT-COMP",
+        "title": "Agriculture Extension and Computer Science — Grade 9, Plant Science",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "parentCode": "TVET-PLANT-G9-AGRICULTURE-EXTENSION-COMPUTER",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-AGRICULTURE-EXTENSION-COMPUTER",
+        "programmeCode": "TVET-PLANT-SCIENCE",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-AGRONOMY",
+        "title": "Principle of Agronomy — Grade 9, Plant Science",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "parentCode": "TVET-PLANT-G9-PRINCIPLES-AGRONOMY",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-PRINCIPLES-AGRONOMY",
+        "programmeCode": "TVET-PLANT-SCIENCE",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-BASIC-HORTICULTURE",
+        "title": "Basic Horticulture — Grade 9, Plant Science",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "parentCode": "TVET-PLANT-G9-BASIC-HORTICULTURE",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-BASIC-HORTICULTURE",
+        "programmeCode": "TVET-PLANT-SCIENCE",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-PROTECTION",
+        "title": "Plant Protection — Grade 9, Plant Science",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "parentCode": "TVET-PLANT-G9-PLANT-PROTECTION",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-PLANT-PROTECTION",
+        "programmeCode": "TVET-PLANT-SCIENCE",
+        "curriculumTrack": "technical_vocational"
+      }
+    ],
+    "cdc_workload_rules": [],
+    "cdc_subject_workloads": [
+      {
+        "code": "TVET2078-G9-PLANT-AGRI-EXT-COMP-WORKLOAD",
+        "title": "Grade 9 Agriculture Extension and Computer Science prescribed workload",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "parentCode": "TVET-PLANT-G9-AGRICULTURE-EXTENSION-COMPUTER",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-AGRICULTURE-EXTENSION-COMPUTER",
+        "programmeCode": "TVET-PLANT-SCIENCE",
+        "creditHours": 4,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "theoryHours": 64,
+        "practicalHours": 64,
+        "assessmentInternalPercent": 50,
+        "assessmentExternalPercent": 50,
+        "externalExamDurationMinutes": 120,
+        "externalExamMarks": 50,
+        "internalAssessmentComponents": [
+          {
+            "name": "Classroom participation",
+            "percent": 5
+          },
+          {
+            "name": "Practical performance",
+            "percent": 15
+          },
+          {
+            "name": "Practical records",
+            "percent": 3
+          },
+          {
+            "name": "Project performance",
+            "percent": 10
+          },
+          {
+            "name": "Project records",
+            "percent": 2
+          },
+          {
+            "name": "Viva",
+            "percent": 5
+          },
+          {
+            "name": "Trimester examinations",
+            "percent": 10
+          }
+        ],
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-AGRONOMY-WORKLOAD",
+        "title": "Grade 9 Principle of Agronomy prescribed workload",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "parentCode": "TVET-PLANT-G9-PRINCIPLES-AGRONOMY",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-PRINCIPLES-AGRONOMY",
+        "programmeCode": "TVET-PLANT-SCIENCE",
+        "creditHours": 4,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "theoryHours": 64,
+        "practicalHours": 64,
+        "assessmentInternalPercent": 50,
+        "assessmentExternalPercent": 50,
+        "externalExamDurationMinutes": 120,
+        "externalExamMarks": 50,
+        "internalAssessmentComponents": [
+          {
+            "name": "Classroom participation",
+            "percent": 5
+          },
+          {
+            "name": "Practical performance",
+            "percent": 15
+          },
+          {
+            "name": "Practical records",
+            "percent": 3
+          },
+          {
+            "name": "Project performance",
+            "percent": 10
+          },
+          {
+            "name": "Project records",
+            "percent": 2
+          },
+          {
+            "name": "Viva",
+            "percent": 5
+          },
+          {
+            "name": "Trimester examinations",
+            "percent": 10
+          }
+        ],
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-BASIC-HORTICULTURE-WORKLOAD",
+        "title": "Grade 9 Basic Horticulture prescribed workload",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "parentCode": "TVET-PLANT-G9-BASIC-HORTICULTURE",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-BASIC-HORTICULTURE",
+        "programmeCode": "TVET-PLANT-SCIENCE",
+        "creditHours": 4,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "theoryHours": 64,
+        "practicalHours": 64,
+        "assessmentInternalPercent": 50,
+        "assessmentExternalPercent": 50,
+        "externalExamDurationMinutes": 120,
+        "externalExamMarks": 50,
+        "internalAssessmentComponents": [
+          {
+            "name": "Classroom participation",
+            "percent": 5
+          },
+          {
+            "name": "Practical performance",
+            "percent": 15
+          },
+          {
+            "name": "Practical records",
+            "percent": 3
+          },
+          {
+            "name": "Project performance",
+            "percent": 10
+          },
+          {
+            "name": "Project records",
+            "percent": 2
+          },
+          {
+            "name": "Viva",
+            "percent": 5
+          },
+          {
+            "name": "Trimester examinations",
+            "percent": 10
+          }
+        ],
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-PROTECTION-WORKLOAD",
+        "title": "Grade 9 Plant Protection prescribed workload",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "parentCode": "TVET-PLANT-G9-PLANT-PROTECTION",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-PLANT-PROTECTION",
+        "programmeCode": "TVET-PLANT-SCIENCE",
+        "creditHours": 4,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "theoryHours": 64,
+        "practicalHours": 64,
+        "assessmentInternalPercent": 50,
+        "assessmentExternalPercent": 50,
+        "externalExamDurationMinutes": 120,
+        "externalExamMarks": 50,
+        "internalAssessmentComponents": [
+          {
+            "name": "Classroom participation",
+            "percent": 5
+          },
+          {
+            "name": "Practical performance",
+            "percent": 15
+          },
+          {
+            "name": "Practical records",
+            "percent": 3
+          },
+          {
+            "name": "Project performance",
+            "percent": 10
+          },
+          {
+            "name": "Project records",
+            "percent": 2
+          },
+          {
+            "name": "Viva",
+            "percent": 5
+          },
+          {
+            "name": "Trimester examinations",
+            "percent": 10
+          }
+        ],
+        "curriculumTrack": "technical_vocational"
+      }
+    ],
+    "cdc_textbooks": [],
+    "cdc_textbook_editions": [],
+    "cdc_content_nodes": [
+      {
+        "code": "TVET2078-G9-PLANT-EXTENSION-U01",
+        "title": "Introduction",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 1,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-AGRICULTURE-EXTENSION-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-AGRI-EXT-COMP",
+        "sourcePage": "1-10",
+        "unitHours": 4,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-EXTENSION-U01-T01",
+        "title": "Education: formal and non-formal education",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G9-PLANT-EXTENSION-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-AGRICULTURE-EXTENSION-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-AGRI-EXT-COMP",
+        "sourcePage": "1-10",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-EXTENSION-U01-T02",
+        "title": "Definition, objectives and importance of extension education",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G9-PLANT-EXTENSION-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-AGRICULTURE-EXTENSION-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-AGRI-EXT-COMP",
+        "sourcePage": "1-10",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-EXTENSION-U01-T03",
+        "title": "Role of agricultural extension in agricultural development in Nepal",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G9-PLANT-EXTENSION-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-AGRICULTURE-EXTENSION-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-AGRI-EXT-COMP",
+        "sourcePage": "1-10",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-EXTENSION-U01-T04",
+        "title": "History of agricultural extension in Nepal",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G9-PLANT-EXTENSION-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-AGRICULTURE-EXTENSION-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-AGRI-EXT-COMP",
+        "sourcePage": "1-10",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-EXTENSION-U02",
+        "title": "Communication",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 2,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-AGRICULTURE-EXTENSION-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-AGRI-EXT-COMP",
+        "sourcePage": "1-10",
+        "unitHours": 4,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-EXTENSION-U02-T01",
+        "title": "Extension teaching-learning process",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G9-PLANT-EXTENSION-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-AGRICULTURE-EXTENSION-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-AGRI-EXT-COMP",
+        "sourcePage": "1-10",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-EXTENSION-U02-T02",
+        "title": "Individual, group and mass communication methods",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G9-PLANT-EXTENSION-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-AGRICULTURE-EXTENSION-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-AGRI-EXT-COMP",
+        "sourcePage": "1-10",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-EXTENSION-U02-T03",
+        "title": "Role of extension education in technology transfer",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G9-PLANT-EXTENSION-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-AGRICULTURE-EXTENSION-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-AGRI-EXT-COMP",
+        "sourcePage": "1-10",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-EXTENSION-U03",
+        "title": "Basic sociological concept",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 3,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-AGRICULTURE-EXTENSION-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-AGRI-EXT-COMP",
+        "sourcePage": "1-10",
+        "unitHours": 5,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-EXTENSION-U03-T01",
+        "title": "Sociology and rural sociology",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G9-PLANT-EXTENSION-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-AGRICULTURE-EXTENSION-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-AGRI-EXT-COMP",
+        "sourcePage": "1-10",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-EXTENSION-U03-T02",
+        "title": "Family, group, community, social structure, customs, norms and values",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G9-PLANT-EXTENSION-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-AGRICULTURE-EXTENSION-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-AGRI-EXT-COMP",
+        "sourcePage": "1-10",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-EXTENSION-U03-T03",
+        "title": "Social processes, culture, beliefs and institutions",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G9-PLANT-EXTENSION-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-AGRICULTURE-EXTENSION-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-AGRI-EXT-COMP",
+        "sourcePage": "1-10",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-EXTENSION-U03-T04",
+        "title": "Social stratification: caste, class, gender and age",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G9-PLANT-EXTENSION-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-AGRICULTURE-EXTENSION-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-AGRI-EXT-COMP",
+        "sourcePage": "1-10",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-EXTENSION-U03-T05",
+        "title": "Social mobilization in Nepal and its objectives",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 5,
+        "parentCode": "TVET2078-G9-PLANT-EXTENSION-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-AGRICULTURE-EXTENSION-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-AGRI-EXT-COMP",
+        "sourcePage": "1-10",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-EXTENSION-U04",
+        "title": "Extension program planning, monitoring and evaluation",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 4,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-AGRICULTURE-EXTENSION-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-AGRI-EXT-COMP",
+        "sourcePage": "1-10",
+        "unitHours": 3,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-EXTENSION-U04-T01",
+        "title": "Principles and importance of programme planning",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G9-PLANT-EXTENSION-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-AGRICULTURE-EXTENSION-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-AGRI-EXT-COMP",
+        "sourcePage": "1-10",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-EXTENSION-U04-T02",
+        "title": "Programme monitoring and evaluation",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G9-PLANT-EXTENSION-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-AGRICULTURE-EXTENSION-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-AGRI-EXT-COMP",
+        "sourcePage": "1-10",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-EXTENSION-U04-T03",
+        "title": "Diffusion and adoption of innovations",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G9-PLANT-EXTENSION-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-AGRICULTURE-EXTENSION-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-AGRI-EXT-COMP",
+        "sourcePage": "1-10",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-EXTENSION-U05",
+        "title": "Group and rural leadership",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 5,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-AGRICULTURE-EXTENSION-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-AGRI-EXT-COMP",
+        "sourcePage": "1-10",
+        "unitHours": 5,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-EXTENSION-U05-T01",
+        "title": "Concept, principles and types of groups",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G9-PLANT-EXTENSION-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-AGRICULTURE-EXTENSION-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-AGRI-EXT-COMP",
+        "sourcePage": "1-10",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-EXTENSION-U05-T02",
+        "title": "Group formation and role in extension",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G9-PLANT-EXTENSION-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-AGRICULTURE-EXTENSION-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-AGRI-EXT-COMP",
+        "sourcePage": "1-10",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-EXTENSION-U05-T03",
+        "title": "Cooperatives",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G9-PLANT-EXTENSION-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-AGRICULTURE-EXTENSION-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-AGRI-EXT-COMP",
+        "sourcePage": "1-10",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-EXTENSION-U05-T04",
+        "title": "Types and characteristics of leaders",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G9-PLANT-EXTENSION-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-AGRICULTURE-EXTENSION-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-AGRI-EXT-COMP",
+        "sourcePage": "1-10",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-EXTENSION-U05-T05",
+        "title": "Motivation and factors affecting motivation",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 5,
+        "parentCode": "TVET2078-G9-PLANT-EXTENSION-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-AGRICULTURE-EXTENSION-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-AGRI-EXT-COMP",
+        "sourcePage": "1-10",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-EXTENSION-U06",
+        "title": "Gender and development",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 6,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-AGRICULTURE-EXTENSION-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-AGRI-EXT-COMP",
+        "sourcePage": "1-10",
+        "unitHours": 6,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-EXTENSION-U06-T01",
+        "title": "Gender concepts, segregation, stratification and discrimination",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G9-PLANT-EXTENSION-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-AGRICULTURE-EXTENSION-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-AGRI-EXT-COMP",
+        "sourcePage": "1-10",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-EXTENSION-U06-T02",
+        "title": "Gender needs and their importance in rural contexts",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G9-PLANT-EXTENSION-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-AGRICULTURE-EXTENSION-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-AGRI-EXT-COMP",
+        "sourcePage": "1-10",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-EXTENSION-U06-T03",
+        "title": "Gender roles in development",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G9-PLANT-EXTENSION-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-AGRICULTURE-EXTENSION-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-AGRI-EXT-COMP",
+        "sourcePage": "1-10",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-EXTENSION-U06-T04",
+        "title": "Women in Development (WID), Women and Development (WAD), Gender and Development (GAD)",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G9-PLANT-EXTENSION-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-AGRICULTURE-EXTENSION-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-AGRI-EXT-COMP",
+        "sourcePage": "1-10",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-EXTENSION-U07",
+        "title": "Introduction to computer",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 7,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-AGRICULTURE-EXTENSION-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-AGRI-EXT-COMP",
+        "sourcePage": "1-10",
+        "unitHours": 4,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-EXTENSION-U07-T01",
+        "title": "Computer concepts and applications",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G9-PLANT-EXTENSION-U07",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-AGRICULTURE-EXTENSION-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-AGRI-EXT-COMP",
+        "sourcePage": "1-10",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-EXTENSION-U07-T02",
+        "title": "History of computers",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G9-PLANT-EXTENSION-U07",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-AGRICULTURE-EXTENSION-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-AGRI-EXT-COMP",
+        "sourcePage": "1-10",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-EXTENSION-U07-T03",
+        "title": "Capabilities and limitations",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G9-PLANT-EXTENSION-U07",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-AGRICULTURE-EXTENSION-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-AGRI-EXT-COMP",
+        "sourcePage": "1-10",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-EXTENSION-U07-T04",
+        "title": "Types by data: analogue, digital and hybrid",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G9-PLANT-EXTENSION-U07",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-AGRICULTURE-EXTENSION-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-AGRI-EXT-COMP",
+        "sourcePage": "1-10",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-EXTENSION-U07-T05",
+        "title": "Types by size: micro, mini, mainframe and supercomputer",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 5,
+        "parentCode": "TVET2078-G9-PLANT-EXTENSION-U07",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-AGRICULTURE-EXTENSION-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-AGRI-EXT-COMP",
+        "sourcePage": "1-10",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-EXTENSION-U07-T06",
+        "title": "Generations of computers and their features",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 6,
+        "parentCode": "TVET2078-G9-PLANT-EXTENSION-U07",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-AGRICULTURE-EXTENSION-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-AGRI-EXT-COMP",
+        "sourcePage": "1-10",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-EXTENSION-U08",
+        "title": "Computer system",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 8,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-AGRICULTURE-EXTENSION-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-AGRI-EXT-COMP",
+        "sourcePage": "1-10",
+        "unitHours": 6,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-EXTENSION-U08-T01",
+        "title": "Computer hardware and CPU components",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G9-PLANT-EXTENSION-U08",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-AGRICULTURE-EXTENSION-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-AGRI-EXT-COMP",
+        "sourcePage": "1-10",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-EXTENSION-U08-T02",
+        "title": "Input, output, processing and storage",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G9-PLANT-EXTENSION-U08",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-AGRICULTURE-EXTENSION-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-AGRI-EXT-COMP",
+        "sourcePage": "1-10",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-EXTENSION-U08-T03",
+        "title": "Primary and secondary memory",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G9-PLANT-EXTENSION-U08",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-AGRICULTURE-EXTENSION-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-AGRI-EXT-COMP",
+        "sourcePage": "1-10",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-EXTENSION-U08-T04",
+        "title": "RAM and ROM",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G9-PLANT-EXTENSION-U08",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-AGRICULTURE-EXTENSION-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-AGRI-EXT-COMP",
+        "sourcePage": "1-10",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-EXTENSION-U08-T05",
+        "title": "Storage devices: magnetic, optical and flash storage",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 5,
+        "parentCode": "TVET2078-G9-PLANT-EXTENSION-U08",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-AGRICULTURE-EXTENSION-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-AGRI-EXT-COMP",
+        "sourcePage": "1-10",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-EXTENSION-U08-T06",
+        "title": "Computer software and its types",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 6,
+        "parentCode": "TVET2078-G9-PLANT-EXTENSION-U08",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-AGRICULTURE-EXTENSION-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-AGRI-EXT-COMP",
+        "sourcePage": "1-10",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-EXTENSION-U09",
+        "title": "Operating system",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 9,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-AGRICULTURE-EXTENSION-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-AGRI-EXT-COMP",
+        "sourcePage": "1-10",
+        "unitHours": 6,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-EXTENSION-U09-T01",
+        "title": "Operating-system concepts",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G9-PLANT-EXTENSION-U09",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-AGRICULTURE-EXTENSION-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-AGRI-EXT-COMP",
+        "sourcePage": "1-10",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-EXTENSION-U09-T02",
+        "title": "Windows operating system and GUI",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G9-PLANT-EXTENSION-U09",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-AGRICULTURE-EXTENSION-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-AGRI-EXT-COMP",
+        "sourcePage": "1-10",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-EXTENSION-U09-T03",
+        "title": "Window environment and application programmes",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G9-PLANT-EXTENSION-U09",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-AGRICULTURE-EXTENSION-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-AGRI-EXT-COMP",
+        "sourcePage": "1-10",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-EXTENSION-U09-T04",
+        "title": "Open-source operating systems",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G9-PLANT-EXTENSION-U09",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-AGRICULTURE-EXTENSION-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-AGRI-EXT-COMP",
+        "sourcePage": "1-10",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-EXTENSION-U10",
+        "title": "Multimedia",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 10,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-AGRICULTURE-EXTENSION-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-AGRI-EXT-COMP",
+        "sourcePage": "1-10",
+        "unitHours": 9,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-EXTENSION-U10-T01",
+        "title": "Introduction to multimedia",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G9-PLANT-EXTENSION-U10",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-AGRICULTURE-EXTENSION-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-AGRI-EXT-COMP",
+        "sourcePage": "1-10",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-EXTENSION-U10-T02",
+        "title": "Text, audio, video, image and animation",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G9-PLANT-EXTENSION-U10",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-AGRICULTURE-EXTENSION-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-AGRI-EXT-COMP",
+        "sourcePage": "1-10",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-EXTENSION-U10-T03",
+        "title": "Multimedia applications",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G9-PLANT-EXTENSION-U10",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-AGRICULTURE-EXTENSION-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-AGRI-EXT-COMP",
+        "sourcePage": "1-10",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-EXTENSION-U11",
+        "title": "Computer networks and topologies",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 11,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-AGRICULTURE-EXTENSION-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-AGRI-EXT-COMP",
+        "sourcePage": "1-10",
+        "unitHours": 6,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-EXTENSION-U11-T01",
+        "title": "Computer networks and topologies",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G9-PLANT-EXTENSION-U11",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-AGRICULTURE-EXTENSION-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-AGRI-EXT-COMP",
+        "sourcePage": "1-10",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-EXTENSION-U11-T02",
+        "title": "LAN, MAN and WAN",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G9-PLANT-EXTENSION-U11",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-AGRICULTURE-EXTENSION-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-AGRI-EXT-COMP",
+        "sourcePage": "1-10",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-EXTENSION-U11-T03",
+        "title": "Ring, bus, star, mesh and hybrid topologies",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G9-PLANT-EXTENSION-U11",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-AGRICULTURE-EXTENSION-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-AGRI-EXT-COMP",
+        "sourcePage": "1-10",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-EXTENSION-U11-T04",
+        "title": "Communication in daily life",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G9-PLANT-EXTENSION-U11",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-AGRICULTURE-EXTENSION-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-AGRI-EXT-COMP",
+        "sourcePage": "1-10",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-EXTENSION-U12",
+        "title": "Internet and its application",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 12,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-AGRICULTURE-EXTENSION-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-AGRI-EXT-COMP",
+        "sourcePage": "1-10",
+        "unitHours": 6,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-EXTENSION-U12-T01",
+        "title": "Introduction to the internet",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G9-PLANT-EXTENSION-U12",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-AGRICULTURE-EXTENSION-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-AGRI-EXT-COMP",
+        "sourcePage": "1-10",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-EXTENSION-U12-T02",
+        "title": "Web browsers, websites, web pages and home pages",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G9-PLANT-EXTENSION-U12",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-AGRICULTURE-EXTENSION-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-AGRI-EXT-COMP",
+        "sourcePage": "1-10",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-EXTENSION-U12-T03",
+        "title": "Search engines and email",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G9-PLANT-EXTENSION-U12",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-AGRICULTURE-EXTENSION-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-AGRI-EXT-COMP",
+        "sourcePage": "1-10",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-EXTENSION-U12-T04",
+        "title": "E-commerce and e-banking",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G9-PLANT-EXTENSION-U12",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-AGRICULTURE-EXTENSION-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-AGRI-EXT-COMP",
+        "sourcePage": "1-10",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-EXTENSION-U12-T05",
+        "title": "E-governance",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 5,
+        "parentCode": "TVET2078-G9-PLANT-EXTENSION-U12",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-AGRICULTURE-EXTENSION-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-AGRI-EXT-COMP",
+        "sourcePage": "1-10",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-AGRONOMY-U01",
+        "title": "Introduction to agronomy",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 1,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-PRINCIPLES-AGRONOMY",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-AGRONOMY",
+        "sourcePage": "11-19",
+        "unitHours": 6,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-AGRONOMY-U01-T01",
+        "title": "Agriculture and agronomy: definitions",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G9-PLANT-AGRONOMY-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-PRINCIPLES-AGRONOMY",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-AGRONOMY",
+        "sourcePage": "11-19",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-AGRONOMY-U01-T02",
+        "title": "Subsistence and commercial agriculture",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G9-PLANT-AGRONOMY-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-PRINCIPLES-AGRONOMY",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-AGRONOMY",
+        "sourcePage": "11-19",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-AGRONOMY-U01-T03",
+        "title": "Importance of agronomy in Nepal",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G9-PLANT-AGRONOMY-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-PRINCIPLES-AGRONOMY",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-AGRONOMY",
+        "sourcePage": "11-19",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-AGRONOMY-U01-T04",
+        "title": "Classification of agronomical field crops",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G9-PLANT-AGRONOMY-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-PRINCIPLES-AGRONOMY",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-AGRONOMY",
+        "sourcePage": "11-19",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-AGRONOMY-U02",
+        "title": "Climate and ecozones",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 2,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-PRINCIPLES-AGRONOMY",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-AGRONOMY",
+        "sourcePage": "11-19",
+        "unitHours": 9,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-AGRONOMY-U02-T01",
+        "title": "Climate, weather and agro-meteorology",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G9-PLANT-AGRONOMY-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-PRINCIPLES-AGRONOMY",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-AGRONOMY",
+        "sourcePage": "11-19",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-AGRONOMY-U02-T02",
+        "title": "Climatic seasons",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G9-PLANT-AGRONOMY-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-PRINCIPLES-AGRONOMY",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-AGRONOMY",
+        "sourcePage": "11-19",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-AGRONOMY-U02-T03",
+        "title": "Climatic zones of Nepal",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G9-PLANT-AGRONOMY-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-PRINCIPLES-AGRONOMY",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-AGRONOMY",
+        "sourcePage": "11-19",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-AGRONOMY-U02-T04",
+        "title": "Effects of climatic factors on crop production",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G9-PLANT-AGRONOMY-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-PRINCIPLES-AGRONOMY",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-AGRONOMY",
+        "sourcePage": "11-19",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-AGRONOMY-U02-T05",
+        "title": "Climate change and global warming",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 5,
+        "parentCode": "TVET2078-G9-PLANT-AGRONOMY-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-PRINCIPLES-AGRONOMY",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-AGRONOMY",
+        "sourcePage": "11-19",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-AGRONOMY-U03",
+        "title": "Fundamental of soil",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 3,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-PRINCIPLES-AGRONOMY",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-AGRONOMY",
+        "sourcePage": "11-19",
+        "unitHours": 8,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-AGRONOMY-U03-T01",
+        "title": "Definition and properties of soil",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G9-PLANT-AGRONOMY-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-PRINCIPLES-AGRONOMY",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-AGRONOMY",
+        "sourcePage": "11-19",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-AGRONOMY-U03-T02",
+        "title": "Essential plant nutrients",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G9-PLANT-AGRONOMY-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-PRINCIPLES-AGRONOMY",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-AGRONOMY",
+        "sourcePage": "11-19",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-AGRONOMY-U03-T03",
+        "title": "Functions and deficiency symptoms of plant nutrients",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G9-PLANT-AGRONOMY-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-PRINCIPLES-AGRONOMY",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-AGRONOMY",
+        "sourcePage": "11-19",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-AGRONOMY-U04",
+        "title": "Tillage",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 4,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-PRINCIPLES-AGRONOMY",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-AGRONOMY",
+        "sourcePage": "11-19",
+        "unitHours": 5,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-AGRONOMY-U04-T01",
+        "title": "Definition and purpose of tillage",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G9-PLANT-AGRONOMY-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-PRINCIPLES-AGRONOMY",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-AGRONOMY",
+        "sourcePage": "11-19",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-AGRONOMY-U04-T02",
+        "title": "Importance of tillage",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G9-PLANT-AGRONOMY-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-PRINCIPLES-AGRONOMY",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-AGRONOMY",
+        "sourcePage": "11-19",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-AGRONOMY-U04-T03",
+        "title": "Types of tillage operations",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G9-PLANT-AGRONOMY-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-PRINCIPLES-AGRONOMY",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-AGRONOMY",
+        "sourcePage": "11-19",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-AGRONOMY-U05",
+        "title": "Manure and fertilizer",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 5,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-PRINCIPLES-AGRONOMY",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-AGRONOMY",
+        "sourcePage": "11-19",
+        "unitHours": 10,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-AGRONOMY-U05-T01",
+        "title": "Importance and nutrient contents of organic manures",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G9-PLANT-AGRONOMY-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-PRINCIPLES-AGRONOMY",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-AGRONOMY",
+        "sourcePage": "11-19",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-AGRONOMY-U05-T02",
+        "title": "Green-manuring crops and their nutrient value",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G9-PLANT-AGRONOMY-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-PRINCIPLES-AGRONOMY",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-AGRONOMY",
+        "sourcePage": "11-19",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-AGRONOMY-U05-T03",
+        "title": "Types of green-manuring crops",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G9-PLANT-AGRONOMY-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-PRINCIPLES-AGRONOMY",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-AGRONOMY",
+        "sourcePage": "11-19",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-AGRONOMY-U05-T04",
+        "title": "Chemical fertilizers: importance and nutrient contents",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G9-PLANT-AGRONOMY-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-PRINCIPLES-AGRONOMY",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-AGRONOMY",
+        "sourcePage": "11-19",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-AGRONOMY-U06",
+        "title": "Cropping system",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 6,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-PRINCIPLES-AGRONOMY",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-AGRONOMY",
+        "sourcePage": "11-19",
+        "unitHours": 5,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-AGRONOMY-U06-T01",
+        "title": "Cropping systems and cropping patterns",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G9-PLANT-AGRONOMY-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-PRINCIPLES-AGRONOMY",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-AGRONOMY",
+        "sourcePage": "11-19",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-AGRONOMY-U06-T02",
+        "title": "Mono-cropping",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G9-PLANT-AGRONOMY-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-PRINCIPLES-AGRONOMY",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-AGRONOMY",
+        "sourcePage": "11-19",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-AGRONOMY-U06-T03",
+        "title": "Mixed and relay cropping",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G9-PLANT-AGRONOMY-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-PRINCIPLES-AGRONOMY",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-AGRONOMY",
+        "sourcePage": "11-19",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-AGRONOMY-U06-T04",
+        "title": "Intercropping and multiple cropping",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G9-PLANT-AGRONOMY-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-PRINCIPLES-AGRONOMY",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-AGRONOMY",
+        "sourcePage": "11-19",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-AGRONOMY-U06-T05",
+        "title": "Cropping schemes and crop rotation",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 5,
+        "parentCode": "TVET2078-G9-PLANT-AGRONOMY-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-PRINCIPLES-AGRONOMY",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-AGRONOMY",
+        "sourcePage": "11-19",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-AGRONOMY-U06-T06",
+        "title": "Cropping intensity and cropping index",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 6,
+        "parentCode": "TVET2078-G9-PLANT-AGRONOMY-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-PRINCIPLES-AGRONOMY",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-AGRONOMY",
+        "sourcePage": "11-19",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-AGRONOMY-U07",
+        "title": "Water and weed management",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 7,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-PRINCIPLES-AGRONOMY",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-AGRONOMY",
+        "sourcePage": "11-19",
+        "unitHours": 12,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-AGRONOMY-U07-T01",
+        "title": "Importance of water in crop life",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G9-PLANT-AGRONOMY-U07",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-PRINCIPLES-AGRONOMY",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-AGRONOMY",
+        "sourcePage": "11-19",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-AGRONOMY-U07-T02",
+        "title": "Irrigation and irrigation systems",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G9-PLANT-AGRONOMY-U07",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-PRINCIPLES-AGRONOMY",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-AGRONOMY",
+        "sourcePage": "11-19",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-AGRONOMY-U07-T03",
+        "title": "Critical moisture stages of major crops",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G9-PLANT-AGRONOMY-U07",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-PRINCIPLES-AGRONOMY",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-AGRONOMY",
+        "sourcePage": "11-19",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-AGRONOMY-U07-T04",
+        "title": "Drainage systems and waterlogging",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G9-PLANT-AGRONOMY-U07",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-PRINCIPLES-AGRONOMY",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-AGRONOMY",
+        "sourcePage": "11-19",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-AGRONOMY-U07-T05",
+        "title": "Rainwater harvesting",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 5,
+        "parentCode": "TVET2078-G9-PLANT-AGRONOMY-U07",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-PRINCIPLES-AGRONOMY",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-AGRONOMY",
+        "sourcePage": "11-19",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-AGRONOMY-U07-T06",
+        "title": "Weeds: definitions, losses and benefits",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 6,
+        "parentCode": "TVET2078-G9-PLANT-AGRONOMY-U07",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-PRINCIPLES-AGRONOMY",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-AGRONOMY",
+        "sourcePage": "11-19",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-AGRONOMY-U07-T07",
+        "title": "Prevention and physical, cultural, biological and chemical weed control",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 7,
+        "parentCode": "TVET2078-G9-PLANT-AGRONOMY-U07",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-PRINCIPLES-AGRONOMY",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-AGRONOMY",
+        "sourcePage": "11-19",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-AGRONOMY-U08",
+        "title": "Farm mechanization",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 8,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-PRINCIPLES-AGRONOMY",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-AGRONOMY",
+        "sourcePage": "11-19",
+        "unitHours": 9,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-AGRONOMY-U08-T01",
+        "title": "Concept and uses of farm mechanization",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G9-PLANT-AGRONOMY-U08",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-PRINCIPLES-AGRONOMY",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-AGRONOMY",
+        "sourcePage": "11-19",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-AGRONOMY-U08-T02",
+        "title": "Tractors and farm machines: advantages and disadvantages",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G9-PLANT-AGRONOMY-U08",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-PRINCIPLES-AGRONOMY",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-AGRONOMY",
+        "sourcePage": "11-19",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-AGRONOMY-U08-T03",
+        "title": "Seed drills and seed-cum-fertilizer drills",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G9-PLANT-AGRONOMY-U08",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-PRINCIPLES-AGRONOMY",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-AGRONOMY",
+        "sourcePage": "11-19",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-AGRONOMY-U08-T04",
+        "title": "Tools and machines used in tillage",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G9-PLANT-AGRONOMY-U08",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-PRINCIPLES-AGRONOMY",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-AGRONOMY",
+        "sourcePage": "11-19",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-AGRONOMY-U08-T05",
+        "title": "Harvesters",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 5,
+        "parentCode": "TVET2078-G9-PLANT-AGRONOMY-U08",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-PRINCIPLES-AGRONOMY",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-AGRONOMY",
+        "sourcePage": "11-19",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-HORTICULTURE-U01",
+        "title": "Introduction",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 1,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-BASIC-HORTICULTURE",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-BASIC-HORTICULTURE",
+        "sourcePage": "20-28",
+        "unitHours": 7,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-HORTICULTURE-U01-T01",
+        "title": "Meaning and branches of horticulture",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G9-PLANT-HORTICULTURE-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-BASIC-HORTICULTURE",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-BASIC-HORTICULTURE",
+        "sourcePage": "20-28",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-HORTICULTURE-U01-T02",
+        "title": "Importance and scope of horticulture",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G9-PLANT-HORTICULTURE-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-BASIC-HORTICULTURE",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-BASIC-HORTICULTURE",
+        "sourcePage": "20-28",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-HORTICULTURE-U01-T03",
+        "title": "Classification of horticultural plants",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G9-PLANT-HORTICULTURE-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-BASIC-HORTICULTURE",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-BASIC-HORTICULTURE",
+        "sourcePage": "20-28",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-HORTICULTURE-U01-T04",
+        "title": "Classification of fruits, vegetables and flowers",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G9-PLANT-HORTICULTURE-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-BASIC-HORTICULTURE",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-BASIC-HORTICULTURE",
+        "sourcePage": "20-28",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-HORTICULTURE-U02",
+        "title": "Climate",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 2,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-BASIC-HORTICULTURE",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-BASIC-HORTICULTURE",
+        "sourcePage": "20-28",
+        "unitHours": 5,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-HORTICULTURE-U02-T01",
+        "title": "Climate and weather",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G9-PLANT-HORTICULTURE-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-BASIC-HORTICULTURE",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-BASIC-HORTICULTURE",
+        "sourcePage": "20-28",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-HORTICULTURE-U02-T02",
+        "title": "Temperature, light, rainfall and humidity",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G9-PLANT-HORTICULTURE-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-BASIC-HORTICULTURE",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-BASIC-HORTICULTURE",
+        "sourcePage": "20-28",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-HORTICULTURE-U02-T03",
+        "title": "Wind, snow and hailstorm",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G9-PLANT-HORTICULTURE-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-BASIC-HORTICULTURE",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-BASIC-HORTICULTURE",
+        "sourcePage": "20-28",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-HORTICULTURE-U02-T04",
+        "title": "Soil moisture and environmental factors affecting horticultural production",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G9-PLANT-HORTICULTURE-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-BASIC-HORTICULTURE",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-BASIC-HORTICULTURE",
+        "sourcePage": "20-28",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-HORTICULTURE-U03",
+        "title": "Home garden and small scale farming",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 3,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-BASIC-HORTICULTURE",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-BASIC-HORTICULTURE",
+        "sourcePage": "20-28",
+        "unitHours": 3,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-HORTICULTURE-U03-T01",
+        "title": "Definition of home garden",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G9-PLANT-HORTICULTURE-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-BASIC-HORTICULTURE",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-BASIC-HORTICULTURE",
+        "sourcePage": "20-28",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-HORTICULTURE-U03-T02",
+        "title": "Differences between home garden and kitchen garden",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G9-PLANT-HORTICULTURE-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-BASIC-HORTICULTURE",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-BASIC-HORTICULTURE",
+        "sourcePage": "20-28",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-HORTICULTURE-U03-T03",
+        "title": "Criteria for selecting crops for home gardens",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G9-PLANT-HORTICULTURE-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-BASIC-HORTICULTURE",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-BASIC-HORTICULTURE",
+        "sourcePage": "20-28",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-HORTICULTURE-U04",
+        "title": "Organic farming",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 4,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-BASIC-HORTICULTURE",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-BASIC-HORTICULTURE",
+        "sourcePage": "20-28",
+        "unitHours": 4,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-HORTICULTURE-U04-T01",
+        "title": "Concept and definition of organic farming",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G9-PLANT-HORTICULTURE-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-BASIC-HORTICULTURE",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-BASIC-HORTICULTURE",
+        "sourcePage": "20-28",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-HORTICULTURE-U04-T02",
+        "title": "Principles and methods of organic farming",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G9-PLANT-HORTICULTURE-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-BASIC-HORTICULTURE",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-BASIC-HORTICULTURE",
+        "sourcePage": "20-28",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-HORTICULTURE-U04-T03",
+        "title": "Advantages and disadvantages of organic farming",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G9-PLANT-HORTICULTURE-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-BASIC-HORTICULTURE",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-BASIC-HORTICULTURE",
+        "sourcePage": "20-28",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-HORTICULTURE-U05",
+        "title": "Orchard management",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 5,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-BASIC-HORTICULTURE",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-BASIC-HORTICULTURE",
+        "sourcePage": "20-28",
+        "unitHours": 12,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-HORTICULTURE-U05-T01",
+        "title": "Introduction to orchards",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G9-PLANT-HORTICULTURE-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-BASIC-HORTICULTURE",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-BASIC-HORTICULTURE",
+        "sourcePage": "20-28",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-HORTICULTURE-U05-T02",
+        "title": "Training and pruning of fruit crops",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G9-PLANT-HORTICULTURE-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-BASIC-HORTICULTURE",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-BASIC-HORTICULTURE",
+        "sourcePage": "20-28",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-HORTICULTURE-U05-T03",
+        "title": "Methods of training and pruning",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G9-PLANT-HORTICULTURE-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-BASIC-HORTICULTURE",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-BASIC-HORTICULTURE",
+        "sourcePage": "20-28",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-HORTICULTURE-U05-T04",
+        "title": "Soil management and soil-fertility maintenance",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G9-PLANT-HORTICULTURE-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-BASIC-HORTICULTURE",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-BASIC-HORTICULTURE",
+        "sourcePage": "20-28",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-HORTICULTURE-U05-T05",
+        "title": "Mulching techniques",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 5,
+        "parentCode": "TVET2078-G9-PLANT-HORTICULTURE-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-BASIC-HORTICULTURE",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-BASIC-HORTICULTURE",
+        "sourcePage": "20-28",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-HORTICULTURE-U05-T06",
+        "title": "Windbreaks",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 6,
+        "parentCode": "TVET2078-G9-PLANT-HORTICULTURE-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-BASIC-HORTICULTURE",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-BASIC-HORTICULTURE",
+        "sourcePage": "20-28",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-HORTICULTURE-U05-T07",
+        "title": "Alley cropping, sod culture and contour cropping",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 7,
+        "parentCode": "TVET2078-G9-PLANT-HORTICULTURE-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-BASIC-HORTICULTURE",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-BASIC-HORTICULTURE",
+        "sourcePage": "20-28",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-HORTICULTURE-U06",
+        "title": "Plant growth and development",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 6,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-BASIC-HORTICULTURE",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-BASIC-HORTICULTURE",
+        "sourcePage": "20-28",
+        "unitHours": 12,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-HORTICULTURE-U06-T01",
+        "title": "Dormancy, causes and methods of breaking dormancy",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G9-PLANT-HORTICULTURE-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-BASIC-HORTICULTURE",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-BASIC-HORTICULTURE",
+        "sourcePage": "20-28",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-HORTICULTURE-U06-T02",
+        "title": "Seed germination and its types",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G9-PLANT-HORTICULTURE-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-BASIC-HORTICULTURE",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-BASIC-HORTICULTURE",
+        "sourcePage": "20-28",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-HORTICULTURE-U06-T03",
+        "title": "Flowering, photoperiodism and vernalization",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G9-PLANT-HORTICULTURE-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-BASIC-HORTICULTURE",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-BASIC-HORTICULTURE",
+        "sourcePage": "20-28",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-HORTICULTURE-U06-T04",
+        "title": "Maturity and juvenility",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G9-PLANT-HORTICULTURE-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-BASIC-HORTICULTURE",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-BASIC-HORTICULTURE",
+        "sourcePage": "20-28",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-HORTICULTURE-U06-T05",
+        "title": "Fruit setting and fruit drop",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 5,
+        "parentCode": "TVET2078-G9-PLANT-HORTICULTURE-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-BASIC-HORTICULTURE",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-BASIC-HORTICULTURE",
+        "sourcePage": "20-28",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-HORTICULTURE-U06-T06",
+        "title": "Fruit ripening and senescence",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 6,
+        "parentCode": "TVET2078-G9-PLANT-HORTICULTURE-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-BASIC-HORTICULTURE",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-BASIC-HORTICULTURE",
+        "sourcePage": "20-28",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-HORTICULTURE-U07",
+        "title": "Plant growth regulators",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 7,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-BASIC-HORTICULTURE",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-BASIC-HORTICULTURE",
+        "sourcePage": "20-28",
+        "unitHours": 6,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-HORTICULTURE-U07-T01",
+        "title": "Meaning and definition of plant growth regulators",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G9-PLANT-HORTICULTURE-U07",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-BASIC-HORTICULTURE",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-BASIC-HORTICULTURE",
+        "sourcePage": "20-28",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-HORTICULTURE-U07-T02",
+        "title": "Types and functions of PGRs",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G9-PLANT-HORTICULTURE-U07",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-BASIC-HORTICULTURE",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-BASIC-HORTICULTURE",
+        "sourcePage": "20-28",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-HORTICULTURE-U07-T03",
+        "title": "Importance and commercial use of PGRs in fruit crops",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G9-PLANT-HORTICULTURE-U07",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-BASIC-HORTICULTURE",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-BASIC-HORTICULTURE",
+        "sourcePage": "20-28",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-HORTICULTURE-U08",
+        "title": "Harvesting and post-harvest handling of fruits",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 8,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-BASIC-HORTICULTURE",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-BASIC-HORTICULTURE",
+        "sourcePage": "20-28",
+        "unitHours": 8,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-HORTICULTURE-U08-T01",
+        "title": "Maturity judgement of fruits",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G9-PLANT-HORTICULTURE-U08",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-BASIC-HORTICULTURE",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-BASIC-HORTICULTURE",
+        "sourcePage": "20-28",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-HORTICULTURE-U08-T02",
+        "title": "Harvesting methods and techniques",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G9-PLANT-HORTICULTURE-U08",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-BASIC-HORTICULTURE",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-BASIC-HORTICULTURE",
+        "sourcePage": "20-28",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-HORTICULTURE-U08-T03",
+        "title": "Post-harvest handling",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G9-PLANT-HORTICULTURE-U08",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-BASIC-HORTICULTURE",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-BASIC-HORTICULTURE",
+        "sourcePage": "20-28",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-HORTICULTURE-U08-T04",
+        "title": "Storage",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G9-PLANT-HORTICULTURE-U08",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-BASIC-HORTICULTURE",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-BASIC-HORTICULTURE",
+        "sourcePage": "20-28",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-HORTICULTURE-U08-T05",
+        "title": "Marketing",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 5,
+        "parentCode": "TVET2078-G9-PLANT-HORTICULTURE-U08",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-BASIC-HORTICULTURE",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-BASIC-HORTICULTURE",
+        "sourcePage": "20-28",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-HORTICULTURE-U09",
+        "title": "Preservation of fruits",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 9,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-BASIC-HORTICULTURE",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-BASIC-HORTICULTURE",
+        "sourcePage": "20-28",
+        "unitHours": 4,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-HORTICULTURE-U09-T01",
+        "title": "Principles of fruit preservation",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G9-PLANT-HORTICULTURE-U09",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-BASIC-HORTICULTURE",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-BASIC-HORTICULTURE",
+        "sourcePage": "20-28",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-HORTICULTURE-U09-T02",
+        "title": "Canning and bottling",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G9-PLANT-HORTICULTURE-U09",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-BASIC-HORTICULTURE",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-BASIC-HORTICULTURE",
+        "sourcePage": "20-28",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-HORTICULTURE-U09-T03",
+        "title": "Drying and dehydration",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G9-PLANT-HORTICULTURE-U09",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-BASIC-HORTICULTURE",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-BASIC-HORTICULTURE",
+        "sourcePage": "20-28",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-HORTICULTURE-U10",
+        "title": "Advanced horticulture",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 10,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-BASIC-HORTICULTURE",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-BASIC-HORTICULTURE",
+        "sourcePage": "20-28",
+        "unitHours": 3,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-HORTICULTURE-U10-T01",
+        "title": "Protected cultivation: importance and problems",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G9-PLANT-HORTICULTURE-U10",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-BASIC-HORTICULTURE",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-BASIC-HORTICULTURE",
+        "sourcePage": "20-28",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-HORTICULTURE-U10-T02",
+        "title": "Hydroponics",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G9-PLANT-HORTICULTURE-U10",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-BASIC-HORTICULTURE",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-BASIC-HORTICULTURE",
+        "sourcePage": "20-28",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-HORTICULTURE-U10-T03",
+        "title": "Aeroponics",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G9-PLANT-HORTICULTURE-U10",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-BASIC-HORTICULTURE",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-BASIC-HORTICULTURE",
+        "sourcePage": "20-28",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-PROTECTION-U01",
+        "title": "Introduction",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 1,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-PLANT-PROTECTION",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-PROTECTION",
+        "sourcePage": "29-38",
+        "unitHours": 6,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-PROTECTION-U01-T01",
+        "title": "Biotic and abiotic factors in plant protection",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G9-PLANT-PROTECTION-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-PLANT-PROTECTION",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-PROTECTION",
+        "sourcePage": "29-38",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-PROTECTION-U01-T02",
+        "title": "Pest, insect, disease and pathogen",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G9-PLANT-PROTECTION-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-PLANT-PROTECTION",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-PROTECTION",
+        "sourcePage": "29-38",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-PROTECTION-U01-T03",
+        "title": "Micro-organisms, rodents and nematodes",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G9-PLANT-PROTECTION-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-PLANT-PROTECTION",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-PROTECTION",
+        "sourcePage": "29-38",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-PROTECTION-U01-T04",
+        "title": "Disorders, pesticides and weeds",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G9-PLANT-PROTECTION-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-PLANT-PROTECTION",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-PROTECTION",
+        "sourcePage": "29-38",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-PROTECTION-U01-T05",
+        "title": "Entomology and plant pathology",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 5,
+        "parentCode": "TVET2078-G9-PLANT-PROTECTION-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-PLANT-PROTECTION",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-PROTECTION",
+        "sourcePage": "29-38",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-PROTECTION-U02",
+        "title": "Insects",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 2,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-PLANT-PROTECTION",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-PROTECTION",
+        "sourcePage": "29-38",
+        "unitHours": 9,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-PROTECTION-U02-T01",
+        "title": "Definition and characteristic features of insects",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G9-PLANT-PROTECTION-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-PLANT-PROTECTION",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-PROTECTION",
+        "sourcePage": "29-38",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-PROTECTION-U02-T02",
+        "title": "Insect life cycles and metamorphosis",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G9-PLANT-PROTECTION-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-PLANT-PROTECTION",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-PROTECTION",
+        "sourcePage": "29-38",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-PROTECTION-U02-T03",
+        "title": "Classification by feeding habit and nature of damage",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G9-PLANT-PROTECTION-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-PLANT-PROTECTION",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-PROTECTION",
+        "sourcePage": "29-38",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-PROTECTION-U02-T04",
+        "title": "Natural enemies of insect pests",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G9-PLANT-PROTECTION-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-PLANT-PROTECTION",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-PROTECTION",
+        "sourcePage": "29-38",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-PROTECTION-U03",
+        "title": "Diseases",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 3,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-PLANT-PROTECTION",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-PROTECTION",
+        "sourcePage": "29-38",
+        "unitHours": 6,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-PROTECTION-U03-T01",
+        "title": "Plant-disease meanings and symptoms",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G9-PLANT-PROTECTION-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-PLANT-PROTECTION",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-PROTECTION",
+        "sourcePage": "29-38",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-PROTECTION-U03-T02",
+        "title": "Disease cycle",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G9-PLANT-PROTECTION-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-PLANT-PROTECTION",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-PROTECTION",
+        "sourcePage": "29-38",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-PROTECTION-U03-T03",
+        "title": "Plant pathogens: fungi, bacteria, nematodes and viruses",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G9-PLANT-PROTECTION-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-PLANT-PROTECTION",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-PROTECTION",
+        "sourcePage": "29-38",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-PROTECTION-U03-T04",
+        "title": "Disease triangle",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G9-PLANT-PROTECTION-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-PLANT-PROTECTION",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-PROTECTION",
+        "sourcePage": "29-38",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-PROTECTION-U04",
+        "title": "Weeds",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 4,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-PLANT-PROTECTION",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-PROTECTION",
+        "sourcePage": "29-38",
+        "unitHours": 5,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-PROTECTION-U04-T01",
+        "title": "Definition and types of weeds",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G9-PLANT-PROTECTION-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-PLANT-PROTECTION",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-PROTECTION",
+        "sourcePage": "29-38",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-PROTECTION-U04-T02",
+        "title": "Effects of weeds on crop production",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G9-PLANT-PROTECTION-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-PLANT-PROTECTION",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-PROTECTION",
+        "sourcePage": "29-38",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-PROTECTION-U04-T03",
+        "title": "Competition for water, nutrients, sunlight and air",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G9-PLANT-PROTECTION-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-PLANT-PROTECTION",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-PROTECTION",
+        "sourcePage": "29-38",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-PROTECTION-U05",
+        "title": "Pesticides",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 5,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-PLANT-PROTECTION",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-PROTECTION",
+        "sourcePage": "29-38",
+        "unitHours": 10,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-PROTECTION-U05-T01",
+        "title": "Definition and types of pesticides",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G9-PLANT-PROTECTION-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-PLANT-PROTECTION",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-PROTECTION",
+        "sourcePage": "29-38",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-PROTECTION-U05-T02",
+        "title": "Insecticides, fungicides, nematicides, antibiotics and rodenticides",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G9-PLANT-PROTECTION-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-PLANT-PROTECTION",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-PROTECTION",
+        "sourcePage": "29-38",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-PROTECTION-U05-T03",
+        "title": "Pesticide formulations",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G9-PLANT-PROTECTION-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-PLANT-PROTECTION",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-PROTECTION",
+        "sourcePage": "29-38",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-PROTECTION-U05-T04",
+        "title": "Calculation of formulated pesticide quantities",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G9-PLANT-PROTECTION-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-PLANT-PROTECTION",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-PROTECTION",
+        "sourcePage": "29-38",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-PROTECTION-U05-T05",
+        "title": "Soil, foliar, fumigation, seed and post-harvest application",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 5,
+        "parentCode": "TVET2078-G9-PLANT-PROTECTION-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-PLANT-PROTECTION",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-PROTECTION",
+        "sourcePage": "29-38",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-PROTECTION-U05-T06",
+        "title": "Poisoning and pollution",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 6,
+        "parentCode": "TVET2078-G9-PLANT-PROTECTION-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-PLANT-PROTECTION",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-PROTECTION",
+        "sourcePage": "29-38",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-PROTECTION-U05-T07",
+        "title": "Safe use and misuse",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 7,
+        "parentCode": "TVET2078-G9-PLANT-PROTECTION-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-PLANT-PROTECTION",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-PROTECTION",
+        "sourcePage": "29-38",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-PROTECTION-U05-T08",
+        "title": "Poisoning symptoms and first aid",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 8,
+        "parentCode": "TVET2078-G9-PLANT-PROTECTION-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-PLANT-PROTECTION",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-PROTECTION",
+        "sourcePage": "29-38",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-PROTECTION-U05-T09",
+        "title": "Pesticide rules and banned pesticides in Nepal",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 9,
+        "parentCode": "TVET2078-G9-PLANT-PROTECTION-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-PLANT-PROTECTION",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-PROTECTION",
+        "sourcePage": "29-38",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-PROTECTION-U06",
+        "title": "Plant protection appliances",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 6,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-PLANT-PROTECTION",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-PROTECTION",
+        "sourcePage": "29-38",
+        "unitHours": 5,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-PROTECTION-U06-T01",
+        "title": "Plant-protection appliances used in Nepal",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G9-PLANT-PROTECTION-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-PLANT-PROTECTION",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-PROTECTION",
+        "sourcePage": "29-38",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-PROTECTION-U06-T02",
+        "title": "Sprayers and dusters",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G9-PLANT-PROTECTION-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-PLANT-PROTECTION",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-PROTECTION",
+        "sourcePage": "29-38",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-PROTECTION-U06-T03",
+        "title": "Handling, care and maintenance of equipment",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G9-PLANT-PROTECTION-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-PLANT-PROTECTION",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-PROTECTION",
+        "sourcePage": "29-38",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-PROTECTION-U07",
+        "title": "Plant pest management",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 7,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-PLANT-PROTECTION",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-PROTECTION",
+        "sourcePage": "29-38",
+        "unitHours": 5,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-PROTECTION-U07-T01",
+        "title": "Principles of plant pest management",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G9-PLANT-PROTECTION-U07",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-PLANT-PROTECTION",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-PROTECTION",
+        "sourcePage": "29-38",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-PROTECTION-U07-T02",
+        "title": "Physical and mechanical methods",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G9-PLANT-PROTECTION-U07",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-PLANT-PROTECTION",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-PROTECTION",
+        "sourcePage": "29-38",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-PROTECTION-U07-T03",
+        "title": "Cultural and biological methods",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G9-PLANT-PROTECTION-U07",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-PLANT-PROTECTION",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-PROTECTION",
+        "sourcePage": "29-38",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-PROTECTION-U07-T04",
+        "title": "Chemical and regulatory methods",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G9-PLANT-PROTECTION-U07",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-PLANT-PROTECTION",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-PROTECTION",
+        "sourcePage": "29-38",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-PROTECTION-U07-T05",
+        "title": "Genetic methods",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 5,
+        "parentCode": "TVET2078-G9-PLANT-PROTECTION-U07",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-PLANT-PROTECTION",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-PROTECTION",
+        "sourcePage": "29-38",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-PROTECTION-U08",
+        "title": "Crop management",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 8,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-PLANT-PROTECTION",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-PROTECTION",
+        "sourcePage": "29-38",
+        "unitHours": 8,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-PROTECTION-U08-T01",
+        "title": "Integrated Crop Management (ICM)",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G9-PLANT-PROTECTION-U08",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-PLANT-PROTECTION",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-PROTECTION",
+        "sourcePage": "29-38",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-PROTECTION-U08-T02",
+        "title": "Integrated Pest Management (IPM): concepts, importance and principles",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G9-PLANT-PROTECTION-U08",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-PLANT-PROTECTION",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-PROTECTION",
+        "sourcePage": "29-38",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-PROTECTION-U08-T03",
+        "title": "Integrated Weed Management (IWM): concepts, importance and principles",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G9-PLANT-PROTECTION-U08",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-PLANT-PROTECTION",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-PROTECTION",
+        "sourcePage": "29-38",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-PROTECTION-U09",
+        "title": "Mushroom cultivation",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 9,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-PLANT-PROTECTION",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-PROTECTION",
+        "sourcePage": "29-38",
+        "unitHours": 10,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-PROTECTION-U09-T01",
+        "title": "Importance and scope of mushroom cultivation",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G9-PLANT-PROTECTION-U09",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-PLANT-PROTECTION",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-PROTECTION",
+        "sourcePage": "29-38",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-PROTECTION-U09-T02",
+        "title": "Poisonous and non-poisonous mushrooms",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G9-PLANT-PROTECTION-U09",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-PLANT-PROTECTION",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-PROTECTION",
+        "sourcePage": "29-38",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-PROTECTION-U09-T03",
+        "title": "Mushroom types found in Nepal",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G9-PLANT-PROTECTION-U09",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-PLANT-PROTECTION",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-PROTECTION",
+        "sourcePage": "29-38",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-PROTECTION-U09-T04",
+        "title": "Cultivation of oyster, button and shiitake mushrooms",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G9-PLANT-PROTECTION-U09",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-PLANT-PROTECTION",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-PROTECTION",
+        "sourcePage": "29-38",
+        "curriculumTrack": "technical_vocational"
+      }
+    ],
+    "cdc_learning_outcomes": [
+      {
+        "code": "TVET2078-G9-PLANT-EXTENSION-U01-LO01",
+        "title": "Explain extension education and its role in agricultural development.",
+        "skillArea": "AGRICULTURE_EXTENSION_AND_COMPUTER_SCIENCE",
+        "order": 1,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-AGRICULTURE-EXTENSION-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-AGRI-EXT-COMP",
+        "areaTitle": "Introduction",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "1-10",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-EXTENSION-U02-LO01",
+        "title": "Describe extension communication methods and technology-transfer processes.",
+        "skillArea": "AGRICULTURE_EXTENSION_AND_COMPUTER_SCIENCE",
+        "order": 2,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-AGRICULTURE-EXTENSION-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-AGRI-EXT-COMP",
+        "areaTitle": "Communication",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "1-10",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-EXTENSION-U03-LO01",
+        "title": "Explain basic rural-sociology concepts and social mobilization.",
+        "skillArea": "AGRICULTURE_EXTENSION_AND_COMPUTER_SCIENCE",
+        "order": 3,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-AGRICULTURE-EXTENSION-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-AGRI-EXT-COMP",
+        "areaTitle": "Basic sociological concept",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "1-10",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-EXTENSION-U04-LO01",
+        "title": "Explain extension programme planning, monitoring, evaluation and adoption.",
+        "skillArea": "AGRICULTURE_EXTENSION_AND_COMPUTER_SCIENCE",
+        "order": 4,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-AGRICULTURE-EXTENSION-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-AGRI-EXT-COMP",
+        "areaTitle": "Extension program planning, monitoring and evaluation",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "1-10",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-EXTENSION-U05-LO01",
+        "title": "Explain group formation, rural leadership and motivation.",
+        "skillArea": "AGRICULTURE_EXTENSION_AND_COMPUTER_SCIENCE",
+        "order": 5,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-AGRICULTURE-EXTENSION-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-AGRI-EXT-COMP",
+        "areaTitle": "Group and rural leadership",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "1-10",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-EXTENSION-U06-LO01",
+        "title": "Explain gender equality/equity concepts and gender-responsive development.",
+        "skillArea": "AGRICULTURE_EXTENSION_AND_COMPUTER_SCIENCE",
+        "order": 6,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-AGRICULTURE-EXTENSION-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-AGRI-EXT-COMP",
+        "areaTitle": "Gender and development",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "1-10",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-EXTENSION-U07-LO01",
+        "title": "Describe computer concepts, types, generations and applications.",
+        "skillArea": "AGRICULTURE_EXTENSION_AND_COMPUTER_SCIENCE",
+        "order": 7,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-AGRICULTURE-EXTENSION-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-AGRI-EXT-COMP",
+        "areaTitle": "Introduction to computer",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "1-10",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-EXTENSION-U08-LO01",
+        "title": "Identify computer hardware, memory, storage and software.",
+        "skillArea": "AGRICULTURE_EXTENSION_AND_COMPUTER_SCIENCE",
+        "order": 8,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-AGRICULTURE-EXTENSION-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-AGRI-EXT-COMP",
+        "areaTitle": "Computer system",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "1-10",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-EXTENSION-U09-LO01",
+        "title": "Explain operating systems and use basic graphical environments.",
+        "skillArea": "AGRICULTURE_EXTENSION_AND_COMPUTER_SCIENCE",
+        "order": 9,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-AGRICULTURE-EXTENSION-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-AGRI-EXT-COMP",
+        "areaTitle": "Operating system",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "1-10",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-EXTENSION-U10-LO01",
+        "title": "Explain multimedia components and demonstrate common applications.",
+        "skillArea": "AGRICULTURE_EXTENSION_AND_COMPUTER_SCIENCE",
+        "order": 10,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-AGRICULTURE-EXTENSION-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-AGRI-EXT-COMP",
+        "areaTitle": "Multimedia",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "1-10",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-EXTENSION-U11-LO01",
+        "title": "Describe network types, topologies and everyday communication uses.",
+        "skillArea": "AGRICULTURE_EXTENSION_AND_COMPUTER_SCIENCE",
+        "order": 11,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-AGRICULTURE-EXTENSION-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-AGRI-EXT-COMP",
+        "areaTitle": "Computer networks and topologies",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "1-10",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-EXTENSION-U12-LO01",
+        "title": "Use internet services and explain common online applications.",
+        "skillArea": "AGRICULTURE_EXTENSION_AND_COMPUTER_SCIENCE",
+        "order": 12,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-AGRICULTURE-EXTENSION-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-AGRI-EXT-COMP",
+        "areaTitle": "Internet and its application",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "1-10",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-AGRONOMY-U01-LO01",
+        "title": "Define agronomy and explain its importance and field-crop classifications.",
+        "skillArea": "PRINCIPLE_OF_AGRONOMY",
+        "order": 1,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-PRINCIPLES-AGRONOMY",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-AGRONOMY",
+        "areaTitle": "Introduction to agronomy",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "11-19",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-AGRONOMY-U02-LO01",
+        "title": "Explain Nepal's agro-climatic zones and climate effects on crops.",
+        "skillArea": "PRINCIPLE_OF_AGRONOMY",
+        "order": 2,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-PRINCIPLES-AGRONOMY",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-AGRONOMY",
+        "areaTitle": "Climate and ecozones",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "11-19",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-AGRONOMY-U03-LO01",
+        "title": "Describe soil properties and essential plant nutrients.",
+        "skillArea": "PRINCIPLE_OF_AGRONOMY",
+        "order": 3,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-PRINCIPLES-AGRONOMY",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-AGRONOMY",
+        "areaTitle": "Fundamental of soil",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "11-19",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-AGRONOMY-U04-LO01",
+        "title": "Explain tillage and demonstrate common tillage operations.",
+        "skillArea": "PRINCIPLE_OF_AGRONOMY",
+        "order": 4,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-PRINCIPLES-AGRONOMY",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-AGRONOMY",
+        "areaTitle": "Tillage",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "11-19",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-AGRONOMY-U05-LO01",
+        "title": "Explain manure and fertilizer types, nutrients and uses.",
+        "skillArea": "PRINCIPLE_OF_AGRONOMY",
+        "order": 5,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-PRINCIPLES-AGRONOMY",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-AGRONOMY",
+        "areaTitle": "Manure and fertilizer",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "11-19",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-AGRONOMY-U06-LO01",
+        "title": "Compare cropping systems and plan suitable crop rotations.",
+        "skillArea": "PRINCIPLE_OF_AGRONOMY",
+        "order": 6,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-PRINCIPLES-AGRONOMY",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-AGRONOMY",
+        "areaTitle": "Cropping system",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "11-19",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-AGRONOMY-U07-LO01",
+        "title": "Explain irrigation, drainage, rainwater harvesting and weed-management methods.",
+        "skillArea": "PRINCIPLE_OF_AGRONOMY",
+        "order": 7,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-PRINCIPLES-AGRONOMY",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-AGRONOMY",
+        "areaTitle": "Water and weed management",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "11-19",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-AGRONOMY-U08-LO01",
+        "title": "Identify farm machinery and explain its operation and uses.",
+        "skillArea": "PRINCIPLE_OF_AGRONOMY",
+        "order": 8,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-PRINCIPLES-AGRONOMY",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-AGRONOMY",
+        "areaTitle": "Farm mechanization",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "11-19",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-HORTICULTURE-U01-LO01",
+        "title": "Define horticulture and classify horticultural crops.",
+        "skillArea": "BASIC_HORTICULTURE",
+        "order": 1,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-BASIC-HORTICULTURE",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-BASIC-HORTICULTURE",
+        "areaTitle": "Introduction",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "20-28",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-HORTICULTURE-U02-LO01",
+        "title": "Explain climatic and environmental factors affecting horticultural crops.",
+        "skillArea": "BASIC_HORTICULTURE",
+        "order": 2,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-BASIC-HORTICULTURE",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-BASIC-HORTICULTURE",
+        "areaTitle": "Climate",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "20-28",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-HORTICULTURE-U03-LO01",
+        "title": "Design a home garden using suitable crop-selection criteria.",
+        "skillArea": "BASIC_HORTICULTURE",
+        "order": 3,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-BASIC-HORTICULTURE",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-BASIC-HORTICULTURE",
+        "areaTitle": "Home garden and small scale farming",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "20-28",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-HORTICULTURE-U04-LO01",
+        "title": "Explain organic-farming principles, methods and benefits.",
+        "skillArea": "BASIC_HORTICULTURE",
+        "order": 4,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-BASIC-HORTICULTURE",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-BASIC-HORTICULTURE",
+        "areaTitle": "Organic farming",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "20-28",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-HORTICULTURE-U05-LO01",
+        "title": "Plan orchard establishment and explain orchard-management practices.",
+        "skillArea": "BASIC_HORTICULTURE",
+        "order": 5,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-BASIC-HORTICULTURE",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-BASIC-HORTICULTURE",
+        "areaTitle": "Orchard management",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "20-28",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-HORTICULTURE-U06-LO01",
+        "title": "Explain plant growth stages, dormancy, flowering, fruiting and senescence.",
+        "skillArea": "BASIC_HORTICULTURE",
+        "order": 6,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-BASIC-HORTICULTURE",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-BASIC-HORTICULTURE",
+        "areaTitle": "Plant growth and development",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "20-28",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-HORTICULTURE-U07-LO01",
+        "title": "Describe plant growth regulators and their horticultural uses.",
+        "skillArea": "BASIC_HORTICULTURE",
+        "order": 7,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-BASIC-HORTICULTURE",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-BASIC-HORTICULTURE",
+        "areaTitle": "Plant growth regulators",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "20-28",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-HORTICULTURE-U08-LO01",
+        "title": "Determine fruit maturity and explain harvesting, storage and marketing.",
+        "skillArea": "BASIC_HORTICULTURE",
+        "order": 8,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-BASIC-HORTICULTURE",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-BASIC-HORTICULTURE",
+        "areaTitle": "Harvesting and post-harvest handling of fruits",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "20-28",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-HORTICULTURE-U09-LO01",
+        "title": "Explain and demonstrate basic fruit-preservation methods.",
+        "skillArea": "BASIC_HORTICULTURE",
+        "order": 9,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-BASIC-HORTICULTURE",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-BASIC-HORTICULTURE",
+        "areaTitle": "Preservation of fruits",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "20-28",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-HORTICULTURE-U10-LO01",
+        "title": "Describe protected cultivation and soilless production systems.",
+        "skillArea": "BASIC_HORTICULTURE",
+        "order": 10,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-BASIC-HORTICULTURE",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-BASIC-HORTICULTURE",
+        "areaTitle": "Advanced horticulture",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "20-28",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-PROTECTION-U01-LO01",
+        "title": "Define core plant-protection terminology and identify biotic and abiotic factors.",
+        "skillArea": "PLANT_PROTECTION",
+        "order": 1,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-PLANT-PROTECTION",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-PROTECTION",
+        "areaTitle": "Introduction",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "29-38",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-PROTECTION-U02-LO01",
+        "title": "Describe insect characteristics, life cycles, classification and natural enemies.",
+        "skillArea": "PLANT_PROTECTION",
+        "order": 2,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-PLANT-PROTECTION",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-PROTECTION",
+        "areaTitle": "Insects",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "29-38",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-PROTECTION-U03-LO01",
+        "title": "Identify plant diseases and explain pathogens and disease development.",
+        "skillArea": "PLANT_PROTECTION",
+        "order": 3,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-PLANT-PROTECTION",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-PROTECTION",
+        "areaTitle": "Diseases",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "29-38",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-PROTECTION-U04-LO01",
+        "title": "Identify weeds and explain their effects on crop production.",
+        "skillArea": "PLANT_PROTECTION",
+        "order": 4,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-PLANT-PROTECTION",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-PROTECTION",
+        "areaTitle": "Weeds",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "29-38",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-PROTECTION-U05-LO01",
+        "title": "Classify pesticides, calculate application quantities and explain safe handling and first aid.",
+        "skillArea": "PLANT_PROTECTION",
+        "order": 5,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-PLANT-PROTECTION",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-PROTECTION",
+        "areaTitle": "Pesticides",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "29-38",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-PROTECTION-U06-LO01",
+        "title": "Identify and safely maintain common plant-protection equipment.",
+        "skillArea": "PLANT_PROTECTION",
+        "order": 6,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-PLANT-PROTECTION",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-PROTECTION",
+        "areaTitle": "Plant protection appliances",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "29-38",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-PROTECTION-U07-LO01",
+        "title": "Compare pest-management methods and explain integrated pest management.",
+        "skillArea": "PLANT_PROTECTION",
+        "order": 7,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-PLANT-PROTECTION",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-PROTECTION",
+        "areaTitle": "Plant pest management",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "29-38",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-PROTECTION-U08-LO01",
+        "title": "Explain integrated crop, pest and weed management.",
+        "skillArea": "PLANT_PROTECTION",
+        "order": 8,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-PLANT-PROTECTION",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-PROTECTION",
+        "areaTitle": "Crop management",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "29-38",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-PLANT-PROTECTION-U09-LO01",
+        "title": "Identify common mushrooms and describe basic cultivation practices.",
+        "skillArea": "PLANT_PROTECTION",
+        "order": 9,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-PLANT-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-PLANT-G9-PLANT-PROTECTION",
+        "curriculumSubjectCode": "TVET2078-G9-PLANT-PROTECTION",
+        "areaTitle": "Mushroom cultivation",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "29-38",
+        "curriculumTrack": "technical_vocational"
+      }
+    ]
+  }
+}
