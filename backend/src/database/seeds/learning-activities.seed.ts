@@ -4326,6 +4326,16 @@ const gradeFourNepaliTeacherGuideRows: Array<{ day: number; pdfPage: number; pri
       { skillArea: 'speaking', indicator: 'Present inferences, imagination and opinions based on the lesson content.' },
     ],
   },
+  {
+    day: 5, pdfPage: 225, printedPage: 224, unitCode: 'NISAFF', themeTitle: 'निसाफ',
+    outcomes: [
+      { skillArea: 'reading', indicator: 'Read the specified paragraph silently and demonstrate comprehension.' },
+      { skillArea: 'reading', indicator: 'Demonstrate comprehension of lesson-based questions through oral and written responses.' },
+      { skillArea: 'reading', indicator: 'Read the specified paragraph aloud within the allotted time.' },
+      { skillArea: 'speaking', indicator: 'Give oral answers to questions based on the lesson.' },
+      { skillArea: 'writing', indicator: 'Write answers to questions based on the lesson.' },
+    ],
+  },
 ];
 const gradeFourNepaliTeacherGuideLearningOutcomes = gradeFourNepaliTeacherGuideRows.flatMap((group) =>
   group.outcomes.map((outcome, index) => ({
