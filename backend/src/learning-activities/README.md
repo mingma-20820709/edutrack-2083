@@ -435,3 +435,32 @@ The current extraction uses the learning-outcome column only; facilitation steps
 The Grade 4 Nepali seed now contains **287 outcomes**: Unit 1 = 24, Unit 2 = 22, Unit 3 = 21, Unit 4 = 18, Unit 5 = 19, Unit 6 = 36, Unit 7 = 34, Unit 8 = 35, Unit 9 = 34, Unit 10 = 30 and Unit 11 = 14. Unit 11 is in progress; Units 12-15 remain. Units 1-2 still require final completeness audits.
 
 Source: CDC, *Nepali Teacher Guide, Grade 4*, first edition 2080, Unit 11, **नारायणहिटी दरबार सङ्ग्रहालय**, Days 1-3, learning-outcome tables. Cross-check copy: https://tejbinayak.edu.np/wp-content/uploads/2025/06/TG-Nepali-Grade-4.pdf
+
+
+### Current verified snapshot — Grade 4 Nepali Teacher Guide (Unit 12 in progress)
+
+This snapshot supersedes earlier historical progress paragraphs above where their counts or unit status differ.
+
+The seed now contains **317 Grade 4 Nepali learning outcomes in 119 lesson-day records**:
+- Unit 1 गुरु: 24 outcomes (recorded; final completeness audit pending)
+- Unit 2 मूर्ति: 22 (recorded; final completeness audit pending)
+- Unit 3 पुस्तक: 21
+- Unit 4 साथीलाई चिठी: 18
+- Unit 5 खेलकुद: 19
+- Unit 6 झुटको परिणाम: 36
+- Unit 7 समाजसेवी महावीर पुन: 34
+- Unit 8 कुरिलो खेती: 35
+- Unit 9 घमण्डको फल: 34
+- Unit 10 सानी नदी: 30
+- Unit 11 नारायणहिटी दरबार सङ्ग्रहालय: 37
+- Unit 12 निसाफ: 7 (Days 1-2 only; incomplete)
+
+Units 3-11 have been extracted across their identified lesson-day sequences. Units 1-2 need a final completeness audit. Unit 12 is in progress; Units 13-15 have not yet been extracted. The 317 indicators are normalized English renderings of the Nepali learning-outcome column, not verbatim CDC English; they exclude facilitation steps and assessment prompts unless the source itself states them as learning outcomes.
+
+Unit 12, **निसाफ**, is an 11-work-hour story unit. The first two lesson-day records add seven outcomes:
+- Day 1: identify and discuss the story context; perform measured expressive reading with appropriate pace, pauses and punctuation; pronounce story vocabulary, understand meanings and use words in sentences.
+- Day 2: read paragraphs 7-13 aloud with appropriate pace, pauses and expression; pronounce and use story vocabulary; answer listening-comprehension questions; describe an event.
+
+The matching 2080 guide copy exposes Unit 12 from printed page 194. The CDC-hosted edition's contents page lists Unit 12 from printed page 219; therefore the seed maps these two days provisionally to physical PDF pages 226 and 228 / printed pages 219 and 221. This edition-to-edition page mapping must be checked against rendered CDC PDF pages before publication. Only Days 1-2 are included; no outcomes for the remaining nine work-hours have been inferred.
+
+Cross-check source: https://tejbinayak.edu.np/wp-content/uploads/2025/06/TG-Nepali-Grade-4.pdf (Unit 12, Day 1-2). Official CDC edition and contents listing: https://giwmscdnone.gov.np/media/pdf_upload/%E0%A4%A8%E0%A5%87%E0%A4%AA%E0%A4%BE%E0%A4%B2%E0%A5%80%20%E0%A4%95%E0%A4%95%E0%A5%8D%E0%A4%B7%E0%A4%BE%20%E0%A5%AA%20%E0%A5%A8%E0%A5%A0%E0%A5%AE%E0%A5%A0_vyjkxhb.pdf
