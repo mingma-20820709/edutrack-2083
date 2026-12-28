@@ -3821,6 +3821,37 @@ const gradeFourNepaliTeacherGuideRows: Array<{ day: number; pdfPage: number; pri
       { skillArea: 'writing', indicator: 'Write a guided story based on the points provided.' },
     ],
   },
+  {
+    day: 9, pdfPage: 98, printedPage: 91, unitCode: 'LIE', themeTitle: 'भुटको परिणाम',
+    outcomes: [
+      { skillArea: 'speaking', indicator: 'Interpret a given picture and describe it orally and in writing.' },
+      { skillArea: 'speaking', indicator: 'Describe one’s own culture and way of life.' },
+      { skillArea: 'speaking', indicator: 'Hold a conversation based on different topics and situations.' },
+    ],
+  },
+  {
+    day: 10, pdfPage: 100, printedPage: 93, unitCode: 'LIE', themeTitle: 'भुटको परिणाम',
+    outcomes: [
+      { skillArea: 'language_structure', indicator: 'Identify and correctly use full stops, commas, question marks and exclamation marks.' },
+      { skillArea: 'language_structure', indicator: 'Form new words by adding prefixes and suffixes.' },
+    ],
+  },
+  {
+    day: 11, pdfPage: 103, printedPage: 96, unitCode: 'LIE', themeTitle: 'भुटको परिणाम',
+    outcomes: [
+      { skillArea: 'language_structure', indicator: 'Identify and use the letters य and ए correctly in words.' },
+      { skillArea: 'listening', indicator: 'Listen to the specified passage and answer comprehension questions.' },
+      { skillArea: 'speaking', indicator: 'Give an oral presentation based on a specified topic.' },
+      { skillArea: 'information_literacy', indicator: 'Collect notices published by the school.' },
+    ],
+  },
+  {
+    day: 12, pdfPage: 104, printedPage: 97, unitCode: 'LIE', themeTitle: 'भुटको परिणाम',
+    outcomes: [
+      { skillArea: 'information_literacy', indicator: 'Collect different types of notices and information.' },
+      { skillArea: 'writing', indicator: 'Present collected information and write a notice based on it.' },
+    ],
+  },
 ];
 const gradeFourNepaliTeacherGuideLearningOutcomes = gradeFourNepaliTeacherGuideRows.flatMap((group) =>
   group.outcomes.map((outcome, index) => ({
