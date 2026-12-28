@@ -5331,6 +5331,1626 @@
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
         ]
+      },
+      {
+        "code": "BAS2078-G4-HPE-LO-033",
+        "title": "कवाज र शारीरिक कसरतको परिचय दिन।",
+        "skillArea": "",
+        "order": 33,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G4-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "160-162",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-HPE-LO-034",
+        "title": "गोडा फाट, गोडाचाल र अड तथा सतर्कको अभ्यास गर्न र आदेशअनुसार ठीक किसिमले सो कार्य प्रदर्शन गर्न।",
+        "skillArea": "",
+        "order": 34,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G4-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "160-162",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-HPE-LO-035",
+        "title": "दायाँ फर्क, बायाँ फर्क र पूरा फर्क ठीक किसिमले प्रदर्शन गर्न।",
+        "skillArea": "",
+        "order": 35,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G4-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "160-162",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-HPE-LO-036",
+        "title": "तोकिएका नियमअनुसार शारीरिक कसरत गर्न।",
+        "skillArea": "",
+        "order": 36,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G4-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "160-162",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-HPE-LO-037",
+        "title": "५० मि. र ७५ मि. को दौड ठीक किसिमले प्रदर्शन गर्न।",
+        "skillArea": "",
+        "order": 37,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G4-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "160-162",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-HPE-LO-038",
+        "title": "उफ्रने क्षमता बढाउन होपिङ, दिशा बदली गर्ने हप दौड र जोडीमा खेल्ने स्किपिङको प्रदर्शन गर्न।",
+        "skillArea": "",
+        "order": 38,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G4-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "160-162",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-HPE-LO-039",
+        "title": "दुई हातले बल फ्याँक्ने सिपको प्रदर्शन गर्न।",
+        "skillArea": "",
+        "order": 39,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G4-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "160-162",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-HPE-LO-040",
+        "title": "तोकिएका ठाउँमा बलले निशाना लगाउने सिपको प्रदर्शन गर्न।",
+        "skillArea": "",
+        "order": 40,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G4-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "160-162",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-HPE-LO-041",
+        "title": "ठीक तरिकाले भुइँमा र तानिने कसरत गर्न।",
+        "skillArea": "",
+        "order": 41,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G4-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "160-162",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-HPE-LO-042",
+        "title": "ठीक तरिकाले तान्ने र लच्किने कसरत गर्न।",
+        "skillArea": "",
+        "order": 42,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G4-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "160-162",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-HPE-LO-043",
+        "title": "ठीक तरिकाले भुइँने, चढ्ने र झर्ने कसरत गर्न।",
+        "skillArea": "",
+        "order": 43,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G4-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "160-162",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-HPE-LO-044",
+        "title": "अगाडिबाट बिस्तारै पल्टने सिपको प्रदर्शन गर्न।",
+        "skillArea": "",
+        "order": 44,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G4-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "160-162",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-HPE-LO-045",
+        "title": "दुवै हातले र टाउकोले भुइँ टेकी गोडामाथि राखी शरीर सन्तुलनमा राख्न।",
+        "skillArea": "",
+        "order": 45,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G4-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "160-162",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-HPE-LO-046",
+        "title": "पेटले मात्र भुइँ छोई दुवै हात र गोडा सिधा तन्काई शरीर सन्तुलनमा राख्न।",
+        "skillArea": "",
+        "order": 46,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G4-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "160-162",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-HPE-LO-047",
+        "title": "साधारण खेलको परिचय दिन।",
+        "skillArea": "",
+        "order": 47,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G4-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "160-162",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-HPE-LO-048",
+        "title": "स्थानीय खेलको परिचय दिन।",
+        "skillArea": "",
+        "order": 48,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G4-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "160-162",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-HPE-LO-049",
+        "title": "ठाउँ विशेषमा खेलिने साधारण खेलहरू नियमअनुसार प्रदर्शन गर्न।",
+        "skillArea": "",
+        "order": 49,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G4-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "160-162",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-HPE-LO-050",
+        "title": "स्थानीय खेलहरूको खोजी गर्न र स्थानीय खेलहरूको सिप प्रदर्शन गर्न।",
+        "skillArea": "",
+        "order": 50,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G4-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "160-162",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-HPE-LO-051",
+        "title": "फुटबलमा ड्रिब्लिङ सिपको अभ्यास गर्न र ठीक किसिमले सो सिप प्रदर्शन गर्न।",
+        "skillArea": "",
+        "order": 51,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G4-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "160-162",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-HPE-LO-052",
+        "title": "फुटबलमा पासिङ सिपको अभ्यास गर्न र ठीक किसिमले सो सिप प्रदर्शन गर्न।",
+        "skillArea": "",
+        "order": 52,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G4-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "160-162",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-HPE-LO-053",
+        "title": "बास्केटबलमा पासिङ सिपको अभ्यास गर्न र ठीक किसिमले सो सिप प्रदर्शन गर्न।",
+        "skillArea": "",
+        "order": 53,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G4-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "160-162",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-HPE-LO-054",
+        "title": "बास्केटबलमा क्याचिङ सिपको विकास गर्न।",
+        "skillArea": "",
+        "order": 54,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G4-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "160-162",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-HPE-LO-055",
+        "title": "रिले खेलको अभ्यास गर्न र प्रदर्शन गर्न।",
+        "skillArea": "",
+        "order": 55,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G4-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "160-162",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-HPE-LO-056",
+        "title": "डजबेलमा पासिङ सिपको प्रदर्शन गर्न।",
+        "skillArea": "",
+        "order": 56,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G4-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "160-162",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-HPE-LO-057",
+        "title": "योगको सङ्क्षिप्त परिचय दिन।",
+        "skillArea": "",
+        "order": 57,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G4-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "160-162",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-HPE-LO-058",
+        "title": "प्राणायाम र ध्यानको सङ्क्षिप्त परिचय दिन।",
+        "skillArea": "",
+        "order": 58,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G4-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "160-162",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-HPE-LO-059",
+        "title": "योगासन गर्दा ध्यान दिनुपर्ने पक्ष बताउन।",
+        "skillArea": "",
+        "order": 59,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G4-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "160-162",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-HPE-LO-060",
+        "title": "सुखासनको परिचय दिन र ठीक तरिकाबाट सिप प्रदर्शन गर्न।",
+        "skillArea": "",
+        "order": 60,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G4-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "160-162",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-HPE-LO-061",
+        "title": "वज्रासनको परिचय दिन र ठीक तरिकाबाट सिप प्रदर्शन गर्न।",
+        "skillArea": "",
+        "order": 61,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G4-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "160-162",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-HPE-LO-062",
+        "title": "अर्धहलासनको परिचय दिन र ठीक तरिकाबाट सिप प्रदर्शन गर्न।",
+        "skillArea": "",
+        "order": 62,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G4-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "160-162",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-HPE-LO-063",
+        "title": "रङको परिचय दिन।",
+        "skillArea": "",
+        "order": 63,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G4-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "160-162",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-HPE-LO-064",
+        "title": "प्राथमिक रङबाट द्वितीय रङको निर्माण गर्न।",
+        "skillArea": "",
+        "order": 64,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G4-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "160-162",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-HPE-LO-065",
+        "title": "विभिन्न प्रकारका रङहरूको प्रयोगबाट चित्र निर्माण गर्न।",
+        "skillArea": "",
+        "order": 65,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G4-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "160-162",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-HPE-LO-066",
+        "title": "विभिन्न ज्यामितीय आकारका वस्तुको चित्र कोर्न र त्यसमा छाया दिन।",
+        "skillArea": "",
+        "order": 66,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G4-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "160-162",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-HPE-LO-067",
+        "title": "अवलोकन गरेका वस्तुको चित्र कोर्न र रङ भर्न।",
+        "skillArea": "",
+        "order": 67,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G4-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "160-162",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-HPE-LO-068",
+        "title": "कल्पनामा आधारित र छायामा आधारित चित्र कोर्न र रङ भर्न।",
+        "skillArea": "",
+        "order": 68,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G4-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "160-162",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-HPE-LO-069",
+        "title": "मुहार चित्रको अभ्यास गर्न र रङ भर्न।",
+        "skillArea": "",
+        "order": 69,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G4-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "160-162",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-HPE-LO-070",
+        "title": "छपाइको परिचय दिन र विभिन्न किसिमका आकृतिलाई छपाइ गर्न।",
+        "skillArea": "",
+        "order": 70,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G4-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "160-162",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-HPE-LO-071",
+        "title": "आकृतिमूलक र आकृतिविहीन प्रिन्टहरू निकाल्न र त्यसको प्रयोग गर्न।",
+        "skillArea": "",
+        "order": 71,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G4-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "160-162",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-HPE-LO-072",
+        "title": "स्टेन्सिल छपाइ गर्न।",
+        "skillArea": "",
+        "order": 72,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G4-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "160-162",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-HPE-LO-073",
+        "title": "कावायल/स्ल्याब विधिबाट विभिन्न आकारमा माटाका नमुना तयार गर्न र यसको प्रयोग गर्न।",
+        "skillArea": "",
+        "order": 73,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G4-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "160-162",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-HPE-LO-074",
+        "title": "तारका टुक्राहरूबाट बट्याएर विभिन्न साधारण आकृतिहरू निर्माण गर्न।",
+        "skillArea": "",
+        "order": 74,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G4-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "160-162",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-HPE-LO-075",
+        "title": "कागजलाई काटेर वा च्यातेर कुनै वस्तुको नमुना निर्माण गर्न।",
+        "skillArea": "",
+        "order": 75,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G4-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "160-162",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-HPE-LO-076",
+        "title": "खेर जाने वस्तुहरू सङ्कलन गरी तार, सिन्का, कागज, माटो, गोंद, टेप आदिको प्रयोग गरी जोडेर निर्माण गर्न।",
+        "skillArea": "",
+        "order": 76,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G4-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "160-162",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-HPE-LO-077",
+        "title": "राष्ट्रिय गान र कक्षागत गीत लय र ताल मिलाई समूहमा गाउन।",
+        "skillArea": "",
+        "order": 77,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G4-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "160-162",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-HPE-LO-078",
+        "title": "पाठ्यपुस्तकमा समावेश भएका बालगीतमध्ये कुनै एक गीत समूहमा लय मिलाई गाउन।",
+        "skillArea": "",
+        "order": 78,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G4-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "160-162",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-HPE-LO-079",
+        "title": "हार्मोनियम/किबोर्डबाट निस्कने स्वरहरूको स्वर अभ्यास गर्न।",
+        "skillArea": "",
+        "order": 79,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G4-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "160-162",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-HPE-LO-080",
+        "title": "स्थानीय बाजाहरूको पहिचान गर्न।",
+        "skillArea": "",
+        "order": 80,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G4-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "160-162",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-HPE-LO-081",
+        "title": "आफूले कक्षामा गाउन सिकेका गीतमा बज्ने कुनै एउटा ताललाई तालबाजामा बजाउन वा हातमा ताली दिएर सामान्य अभ्यास गर्न।",
+        "skillArea": "",
+        "order": 81,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G4-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "160-162",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-HPE-LO-082",
+        "title": "कक्षागत गीतमा हाउभाउ सहित ताल मिलाई नृत्य गर्न।",
+        "skillArea": "",
+        "order": 82,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G4-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "160-162",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-HPE-LO-083",
+        "title": "आफ्नो कक्षामा गाउन सिकेका बालगीतमध्ये कुनै एक गीतमा लय र तालमा हाउभाउ सहित नृत्य गर्न।",
+        "skillArea": "",
+        "order": 83,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G4-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "160-162",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-HPE-LO-084",
+        "title": "आफ्नो कक्षाका कुनै पनि पाठ्यपुस्तकका कथावस्तुमध्ये कुनै एकलाई एकल रूपमा अभिनय गर्न.",
+        "skillArea": "",
+        "order": 84,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G4-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "160-162",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-HPE-LO-033",
+        "title": "कवाज र शारीरिक कसरतको महत्त्व बताउन।",
+        "skillArea": "",
+        "order": 33,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G5-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "160-162",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-HPE-LO-034",
+        "title": "छिटो हिँड, गोडाचाल र अड आदेशअनुसार प्रदर्शन गर्न।",
+        "skillArea": "",
+        "order": 34,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G5-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "160-162",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-HPE-LO-035",
+        "title": "दायाँ नजर र सिधा नजर आदेशअनुसार प्रदर्शन गर्न।",
+        "skillArea": "",
+        "order": 35,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G5-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "160-162",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-HPE-LO-036",
+        "title": "तोकिएको नियमअनुसार शारीरिक कसरतहरू आदेशअनुसार प्रदर्शन गर्न.",
+        "skillArea": "",
+        "order": 36,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G5-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "160-162",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-HPE-LO-037",
+        "title": "उभिएर सुरु गर्ने दौड र समूहमा विभिन्न साधारण दौडको अभ्यास गर्न।",
+        "skillArea": "",
+        "order": 37,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G5-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "160-162",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-HPE-LO-038",
+        "title": "ताल दौडमा क्राउच स्टार्ट गर्ने तरिका प्रदर्शन गर्न।",
+        "skillArea": "",
+        "order": 38,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G5-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "160-162",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-HPE-LO-039",
+        "title": "७५ मि. र १०० मि. दौडको सिप प्रदर्शन गर्न।",
+        "skillArea": "",
+        "order": 39,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G5-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "160-162",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-HPE-LO-040",
+        "title": "कैंची तरिकाको हाइजम्पका सिप प्रदर्शन गर्न।",
+        "skillArea": "",
+        "order": 40,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G5-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "160-162",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-HPE-LO-041",
+        "title": "ठीक तरिकाले लामो उफाइका सिप प्रदर्शन गर्न।",
+        "skillArea": "",
+        "order": 41,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G5-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "160-162",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-HPE-LO-042",
+        "title": "क्रस स्किपिङ र घुमाएको लामो डोरीमा समूह स्किपिङ गर्न।",
+        "skillArea": "",
+        "order": 42,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G5-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "160-162",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-HPE-LO-043",
+        "title": "पछाडिबाट बिस्तारै पल्टने सिपको प्रदर्शन गर्न।",
+        "skillArea": "",
+        "order": 43,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G5-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "160-162",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-HPE-LO-044",
+        "title": "बार र पोलमा डोरीमा भुइँने र झर्ने सिपको प्रदर्शन गर्न।",
+        "skillArea": "",
+        "order": 44,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G5-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "160-162",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-HPE-LO-045",
+        "title": "छेउबाट मुढा भई पल्टने र काँधले टेकेर पल्टने सिपको प्रदर्शन गर्न।",
+        "skillArea": "",
+        "order": 45,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G5-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "160-162",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-HPE-LO-046",
+        "title": "शरीरलाई विभिन्न आकारमा सन्तुलन गराउने सिपको प्रदर्शन गर्न.",
+        "skillArea": "",
+        "order": 46,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G5-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "160-162",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-HPE-LO-047",
+        "title": "साधारण खेलको महत्त्व चर्चा गर्न।",
+        "skillArea": "",
+        "order": 47,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G5-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "160-162",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-HPE-LO-048",
+        "title": "स्थानीय खेलको महत्त्व बताउन।",
+        "skillArea": "",
+        "order": 48,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G5-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "160-162",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-HPE-LO-049",
+        "title": "साधारण खेलहरूको अभ्यासमार्फत मनोरञ्जन गर्न।",
+        "skillArea": "",
+        "order": 49,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G5-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "160-162",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-HPE-LO-050",
+        "title": "स्थानीय परिवेशमा खेलिने खेलहरू नियमानुसार अभ्यास गर्न।",
+        "skillArea": "",
+        "order": 50,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G5-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "160-162",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-HPE-LO-051",
+        "title": "फुटबलमा ड्रिब्लिङ सिपको विकास गर्न।",
+        "skillArea": "",
+        "order": 51,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G5-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "160-162",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-HPE-LO-052",
+        "title": "फुटबलमा गोलपोस्टको भित्री भागबाट हानेको सिप प्रदर्शन गर्न।",
+        "skillArea": "",
+        "order": 52,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G5-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "160-162",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-HPE-LO-053",
+        "title": "फुटबलमा गोलाको बाहिरी भागबाट हानेको सिप प्रदर्शन गर्न।",
+        "skillArea": "",
+        "order": 53,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G5-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "160-162",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-HPE-LO-054",
+        "title": "बास्केटबलमा ड्रिब्लिङको सिपको विकास गर्न।",
+        "skillArea": "",
+        "order": 54,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G5-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "160-162",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-HPE-LO-055",
+        "title": "बास्केटबलमा पासिङ सिपको विकास गर्न।",
+        "skillArea": "",
+        "order": 55,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G5-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "160-162",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-HPE-LO-056",
+        "title": "डजबेलमा पासिङ र क्याचिङ सिपको प्रदर्शन गर्न।",
+        "skillArea": "",
+        "order": 56,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G5-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "160-162",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-HPE-LO-057",
+        "title": "डजबेलमा डजिङ सिपको प्रदर्शन गर्न।",
+        "skillArea": "",
+        "order": 57,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G5-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "160-162",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-HPE-LO-058",
+        "title": "समूहमा फुटबल, बास्केटबल र डजबेल खेलको प्रदर्शन गर्न.",
+        "skillArea": "",
+        "order": 58,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G5-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "160-162",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-HPE-LO-059",
+        "title": "प्राणायामको महत्त्व बताउन।",
+        "skillArea": "",
+        "order": 59,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G5-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "160-162",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-HPE-LO-060",
+        "title": "ध्यानको महत्त्व बताउन।",
+        "skillArea": "",
+        "order": 60,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G5-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "160-162",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-HPE-LO-061",
+        "title": "साधारण प्राणायाम र ध्यानको अभ्यास गर्न।",
+        "skillArea": "",
+        "order": 61,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G5-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "160-162",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-HPE-LO-062",
+        "title": "ताडासनको परिचय दिन र ठीक तरिकाबाट सिप प्रदर्शन गर्न।",
+        "skillArea": "",
+        "order": 62,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G5-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "160-162",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-HPE-LO-063",
+        "title": "पर्वतासनको परिचय दिन र ठीक तरिकाबाट सिप प्रदर्शन गर्न।",
+        "skillArea": "",
+        "order": 63,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G5-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "160-162",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-HPE-LO-064",
+        "title": "त्रिकोणासनको परिचय दिन र ठीक तरिकाबाट सिप प्रदर्शन गर्न.",
+        "skillArea": "",
+        "order": 64,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G5-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "160-162",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-HPE-LO-065",
+        "title": "रेखाचित्र बनाउन आवश्यक आधारभूत कुरा बताउन।",
+        "skillArea": "",
+        "order": 65,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G5-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "160-162",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-HPE-LO-066",
+        "title": "विभिन्न किसिमका आकृतिहरूको रेखाङ्कन गर्न।",
+        "skillArea": "",
+        "order": 66,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G5-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "160-162",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-HPE-LO-067",
+        "title": "व्यक्तिगत रूपमा आफूले अनुभव गरेका र कल्पनामा आधारित चित्रको अभ्यास गर्न।",
+        "skillArea": "",
+        "order": 67,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G5-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "160-162",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-HPE-LO-068",
+        "title": "विभिन्न किसिमका पुनरावृत्ति भएका र नभएका बुट्टाको अभ्यास गर्न।",
+        "skillArea": "",
+        "order": 68,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G5-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "160-162",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-HPE-LO-069",
+        "title": "रेखाङ्कन गरिएका स्केचमा रङको प्रयोग गर्न।",
+        "skillArea": "",
+        "order": 69,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G5-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "160-162",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-HPE-LO-070",
+        "title": "विभिन्न प्रकारका वस्तुको अवलोकन गरी चित्र बनाउने र उपयुक्त रङ भर्न।",
+        "skillArea": "",
+        "order": 70,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G5-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "160-162",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-HPE-LO-071",
+        "title": "कुनै विषयवस्तुमाथि सामूहिक रूपमा म्युरल चित्र बनाउन.",
+        "skillArea": "",
+        "order": 71,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G5-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "160-162",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-HPE-LO-072",
+        "title": "काठमा भएका विभिन्न रेसाको पहिचान गर्न।",
+        "skillArea": "",
+        "order": 72,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G5-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "160-162",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-HPE-LO-073",
+        "title": "काठमा भएका विभिन्न रेसाहरूको छपाइ गर्न।",
+        "skillArea": "",
+        "order": 73,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G5-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "160-162",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-HPE-LO-074",
+        "title": "एउटा आकृति छपाइबाट छाप्दा त्यसमा उचित तरिकाले खप्टिने छपाइ गर्न।",
+        "skillArea": "",
+        "order": 74,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G5-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "160-162",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-HPE-LO-075",
+        "title": "थप्ने र हटाउने विधिबाट माटाका विभिन्न नमुना बनाउनु।",
+        "skillArea": "",
+        "order": 75,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G5-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "160-162",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-HPE-LO-076",
+        "title": "उपलब्ध वस्तु तथा खेर गएका वस्तुहरूको प्रयोगबाट कोलाज तयार गर्न।",
+        "skillArea": "",
+        "order": 76,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G5-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "160-162",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-HPE-LO-077",
+        "title": "विभिन्न किसिमका कागज वा चोया वा उपलब्ध स्थानीय वस्तुलाई काटेर/च्यातेर वा पट्टी बनाएर आफूलाई मनपर्ने वस्तु निर्माण गर्न।",
+        "skillArea": "",
+        "order": 77,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G5-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "160-162",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-HPE-LO-078",
+        "title": "दुई फरक रङका कागज वा चोयाका पट्टीबाट बनाइ कार्य गर्न।",
+        "skillArea": "",
+        "order": 78,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G5-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "160-162",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-HPE-LO-079",
+        "title": "लचकदार वस्तुबाट बुनाइ कार्य गर्न.",
+        "skillArea": "",
+        "order": 79,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G5-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "160-162",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-HPE-LO-080",
+        "title": "राष्ट्रिय गान र कक्षागत गीत समूह र एकल रूपमा लय मिलाई गाउन र लयमा गीत गाई ताली बजाउन।",
+        "skillArea": "",
+        "order": 80,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G5-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "160-162",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-HPE-LO-081",
+        "title": "पाठ्यपुस्तकमा समावेश भएका बालगीत मध्ये कुनै दुई गीतलाई भाका मिलाई गाउन।",
+        "skillArea": "",
+        "order": 81,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G5-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "160-162",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-HPE-LO-082",
+        "title": "हार्मोनियम/किबोर्डबाट निस्कने स्वरहरूको केही अलङ्कार सहित स्वर अभ्यास गर्न।",
+        "skillArea": "",
+        "order": 82,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G5-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "160-162",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-HPE-LO-083",
+        "title": "स्थानीय बाजाहरूको सामान्य परिचय दिन।",
+        "skillArea": "",
+        "order": 83,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G5-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "160-162",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-HPE-LO-084",
+        "title": "अभ्यास गरेका स्वरहरूलाई लयमा गाई तालबाजा वा ताली बजाउन।",
+        "skillArea": "",
+        "order": 84,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G5-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "160-162",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-HPE-LO-085",
+        "title": "कक्षामा अभ्यास गरेका ताललाई तालबाजामा बजाउन वा सिकेका कुनै दुई गीतमा बज्ने ताललाई तालबाजा वा तालीमा अभ्यास गर्न.",
+        "skillArea": "",
+        "order": 85,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G5-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "160-162",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-HPE-LO-086",
+        "title": "कक्षागत गीतमा हाउभाउ सहित ताल मिलाई नृत्य गर्न।",
+        "skillArea": "",
+        "order": 86,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G5-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "160-162",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-HPE-LO-087",
+        "title": "आफ्नो कक्षामा गाउन सिकेका कुनै दुई गीतमा लय र तालमा हाउभाउ सहित नृत्य गर्न।",
+        "skillArea": "",
+        "order": 87,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G5-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "160-162",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-HPE-LO-088",
+        "title": "आफ्नो कक्षाका कुनै पनि पाठ्यपुस्तकका कथावस्तुमध्ये कुनै एकलाई एकल तथा समूहमा अभिनय गर्न.",
+        "skillArea": "",
+        "order": 88,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G5-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "160-162",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
       }
     ]
   }
