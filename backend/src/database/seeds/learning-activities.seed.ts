@@ -4065,6 +4065,61 @@ const gradeFourNepaliTeacherGuideRows: Array<{ day: number; pdfPage: number; pri
       { skillArea: 'reading', indicator: 'Identify the structure and sequence of events in the story.' },
     ],
   },
+  {
+    day: 4, pdfPage: 169, printedPage: 162, unitCode: 'PRIDE', themeTitle: 'घमण्डको फल',
+    outcomes: [
+      { skillArea: 'vocabulary', indicator: 'Understand and use vocabulary from the story.' },
+      { skillArea: 'vocabulary', indicator: 'Distinguish inclusive (category) words from the words included within that category, and use them appropriately.' },
+    ],
+  },
+  {
+    day: 5, pdfPage: 171, printedPage: 164, unitCode: 'PRIDE', themeTitle: 'घमण्डको फल',
+    outcomes: [
+      { skillArea: 'writing', indicator: 'Write the specified story paragraphs from dictation.' },
+      { skillArea: 'reading', indicator: 'Identify paragraphs and the sentences within each paragraph.' },
+      { skillArea: 'writing', indicator: 'Describe a story character based on the text.' },
+      { skillArea: 'reading', indicator: 'Read the specified paragraph silently and answer oral comprehension questions.' },
+    ],
+  },
+  {
+    day: 6, pdfPage: 173, printedPage: 166, unitCode: 'PRIDE', themeTitle: 'घमण्डको फल',
+    outcomes: [
+      { skillArea: 'reading', indicator: 'Arrange the events of the story in the correct sequence.' },
+      { skillArea: 'writing', indicator: 'Construct questions based on the specified story paragraphs.' },
+      { skillArea: 'writing', indicator: 'Compare the characters in the story and express a supported preference.' },
+      { skillArea: 'writing', indicator: 'Write answers to questions based on the story.' },
+    ],
+  },
+  {
+    day: 7, pdfPage: 175, printedPage: 168, unitCode: 'PRIDE', themeTitle: 'घमण्डको फल',
+    outcomes: [
+      { skillArea: 'writing', indicator: 'Write a paragraph based on a specified topic.' },
+      { skillArea: 'information_literacy', indicator: 'Find and identify facts or reasons related to a topic.' },
+      { skillArea: 'speaking', indicator: 'Understand and describe a specified picture.' },
+      { skillArea: 'speaking', indicator: 'Make inferences based on different topics and facts.' },
+    ],
+  },
+  {
+    day: 8, pdfPage: 177, printedPage: 170, unitCode: 'PRIDE', themeTitle: 'घमण्डको फल',
+    outcomes: [
+      { skillArea: 'language_structure', indicator: 'Identify and use future-tense verb forms in context.' },
+    ],
+  },
+  {
+    day: 9, pdfPage: 179, printedPage: 172, unitCode: 'PRIDE', themeTitle: 'घमण्डको फल',
+    outcomes: [
+      { skillArea: 'language_structure', indicator: 'Distinguish and correctly use chandrabindu and shirbindu in words.' },
+      { skillArea: 'listening', indicator: 'Answer listening-comprehension questions based on Listening Text 1.' },
+      { skillArea: 'speaking', indicator: 'Give an oral presentation based on a specified topic.' },
+      { skillArea: 'project', indicator: 'Complete the specified project task and prepare a story for presentation.' },
+    ],
+  },
+  {
+    day: 10, pdfPage: 181, printedPage: 174, unitCode: 'PRIDE', themeTitle: 'घमण्डको फल',
+    outcomes: [
+      { skillArea: 'project', indicator: 'Compose and present a guided story based on the given points, with a coherent beginning, middle and ending.' },
+    ],
+  },
 ];
 const gradeFourNepaliTeacherGuideLearningOutcomes = gradeFourNepaliTeacherGuideRows.flatMap((group) =>
   group.outcomes.map((outcome, index) => ({
