@@ -12,8 +12,8 @@
     ],
     "subject": "Social Studies",
     "curriculumEdition": "2082 BS",
-    "completeness": "partial-grade4-5-content-projects-with-draft-rubrics-facilitation-assessment-framework-2083-guidance-annex-3-gh-registers-and-2082-specification-grid",
-    "notes": "Draft partial extraction from the official 40-page CDC Social Studies curriculum 2082 PDF. It contains all 20 Grade 4 and 22 Grade 5 grade-wise learning outcomes, seven subject-area themes for each grade, and the official workload of five weekly periods / 160 annual working hours. Detailed content sections, topic headings and selected learning activities are represented across all seven areas for both grades (printed pages 4–30). The dedicated project/practical tables are represented by 15 Grade 4 PROJECT records (printed pages 31–32) and 18 Grade 5 PROJECT records (printed page 33). The assessment framework records the 50% internal / 50% external split and the internal components (4% participation, 36% project/practical work, 10% trimester examination) separately for each grade (printed pages 34–35). The shared facilitation guidance is now normalized into 15 learner-centred method records for each grade, with source-page provenance. The general formative-assessment evidence and instrument guidance is also represented for each grade. The detailed per-section sample assessment prompts and every project/practical rubric have not yet been exhaustively normalized and independently cross-checked. This dataset remains draft and is not ready for database apply. The supplementary 2083 Grade 4–5 student-assessment guidance has now been inspected for its general framework and the Social Studies Annex 3(घ) grade-wise achievement-record tables. Six guidance records per grade capture 100% formative continuous classroom assessment, the four-level scale, portfolio evidence, corrective/remedial feedback, possible assessment instruments and the policy transition concerning internal examinations up to Grade 5. These are explicitly separate from the 2082 curriculum's 50% internal / 50% external assessment framework; the applicable implementation session must be confirmed. The Grade 4/5 Social Studies Annex 3(घ) row extraction is complete; other subject annexes and detailed instrument/rubric criteria remain outstanding. The supplementary CDC Grade 4–5 Social Studies and Human Value Education specification-grid PDF has now been retrieved from its government-hosted media URL and inspected. A shared grid record captures 50 marks, 120 minutes, 20-question pattern and 48/34/18 cognitive weighting; the complete Grade 5 sample paper is transcribed as 20 assessment-sample-question nodes. The printed unit-wise allocation appears internally inconsistent (47 marks across rows versus 50 declared); it is explicitly flagged and not silently corrected. This supplementary grid is kept separate from the curriculum's internal/external assessment weighting and the 2083 formative-assessment guidance. Annex 3(घ) of the official 2083 assessment guide has now been structurally extracted for both grades: seven Social Studies content-area registers per grade and 64 achievement rows (32 per grade). Each row stores its content indicator and learning-achievement statement, with fields for regular assessment date/rating, additional-support follow-up date/rating and remarks. Area-level formula and page provenance are preserved. All 64 achievement rows have now been visually proofread against the official page images and marked verified. EduTrack has drafted a project-specific 4-level rubric for each of the 33 curriculum projects (15 Grade 4, 18 Grade 5), with three criteria per project (99 criteria total). The 2083 guide officially provides the project record fields (learning achievement, project title/description, performance level 4–1, teacher suggestion) and a four-level achievement scale; it does not prescribe project-specific criteria or weights. Therefore all 132 rubric and criterion records are explicitly marked draft, authored by EduTrack, with no invented official weightings. Subject-teacher review is required before adoption."
+    "completeness": "partial-grade4-5-content-projects-with-draft-project-rubrics-and-outcome-assessment-prompts-facilitation-assessment-framework-2083-guidance-annex-3-gh-registers-and-2082-specification-grid",
+    "notes": "Draft partial extraction from the official 40-page CDC Social Studies curriculum 2082 PDF. It contains all 20 Grade 4 and 22 Grade 5 grade-wise learning outcomes, seven subject-area themes for each grade, and the official workload of five weekly periods / 160 annual working hours. Detailed content sections, topic headings and selected learning activities are represented across all seven areas for both grades (printed pages 4–30). The dedicated project/practical tables are represented by 15 Grade 4 PROJECT records (printed pages 31–32) and 18 Grade 5 PROJECT records (printed page 33). The assessment framework records the 50% internal / 50% external split and the internal components (4% participation, 36% project/practical work, 10% trimester examination) separately for each grade (printed pages 34–35). The shared facilitation guidance is now normalized into 15 learner-centred method records for each grade, with source-page provenance. The general formative-assessment evidence and instrument guidance is also represented for each grade. The detailed per-section sample assessment prompts and every project/practical rubric have not yet been exhaustively normalized and independently cross-checked. This dataset remains draft and is not ready for database apply. The supplementary 2083 Grade 4–5 student-assessment guidance has now been inspected for its general framework and the Social Studies Annex 3(घ) grade-wise achievement-record tables. Six guidance records per grade capture 100% formative continuous classroom assessment, the four-level scale, portfolio evidence, corrective/remedial feedback, possible assessment instruments and the policy transition concerning internal examinations up to Grade 5. These are explicitly separate from the 2082 curriculum's 50% internal / 50% external assessment framework; the applicable implementation session must be confirmed. The Grade 4/5 Social Studies Annex 3(घ) row extraction is complete; other subject annexes and detailed instrument/rubric criteria remain outstanding. The supplementary CDC Grade 4–5 Social Studies and Human Value Education specification-grid PDF has now been retrieved from its government-hosted media URL and inspected. A shared grid record captures 50 marks, 120 minutes, 20-question pattern and 48/34/18 cognitive weighting; the complete Grade 5 sample paper is transcribed as 20 assessment-sample-question nodes. The printed unit-wise allocation appears internally inconsistent (47 marks across rows versus 50 declared); it is explicitly flagged and not silently corrected. This supplementary grid is kept separate from the curriculum's internal/external assessment weighting and the 2083 formative-assessment guidance. Annex 3(घ) of the official 2083 assessment guide has now been structurally extracted for both grades: seven Social Studies content-area registers per grade and 64 achievement rows (32 per grade). Each row stores its content indicator and learning-achievement statement, with fields for regular assessment date/rating, additional-support follow-up date/rating and remarks. Area-level formula and page provenance are preserved. All 64 achievement rows have now been visually proofread against the official page images and marked verified. EduTrack has drafted a project-specific 4-level rubric for each of the 33 curriculum projects (15 Grade 4, 18 Grade 5), with three criteria per project (99 criteria total). The 2083 guide officially provides the project record fields (learning achievement, project title/description, performance level 4–1, teacher suggestion) and a four-level achievement scale; it does not prescribe project-specific criteria or weights. Therefore all 132 rubric and criterion records are explicitly marked draft, authored by EduTrack, with no invented official weightings. Subject-teacher review is required before adoption. In addition to the 33 project rubrics, EduTrack has drafted two formative assessment prompts for each of the 42 verified learning outcomes (84 prompt records): one oral/reflection prompt and one authentic local-evidence task. Each prompt is linked to its learningOutcomeCode and the grade's 2083 guidance framework, includes teacher look-fors and recording fields, and is marked draft. These are adaptable teacher-authored suggestions, not verbatim CDC questions; subject-teacher review is required."
   },
   "sources": [
     {
@@ -13256,6 +13256,3198 @@
         "weight": null,
         "weightingPolicy": "No official criterion weights were published in the source; criteria are equally considered only when computing the draft mean rating.",
         "description": "EduTrack-authored draft criterion aligned to the stated project task and the official four-level formative assessment scale. Subject-teacher review required."
+      },
+      {
+        "code": "BAS2082-G4-SOC-PROMPT-01-ORAL",
+        "title": "मौखिक/छलफल जाँच: छिमेकीसँगको सम्बन्ध पहिचान गरी सहयोग आदानप्रदान गर्न",
+        "nodeType": "ASSESSMENT_PROMPT",
+        "order": 1,
+        "parentCode": "BAS2082-G4-SOC-2083-GUIDE-FRAMEWORK",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083",
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ],
+        "verificationStatus": "draft",
+        "learningOutcomeCode": "BAS2082-G4-SOC-LO-01",
+        "targetLearningAchievement": "छिमेकीसँगको सम्बन्ध पहिचान गरी सहयोग आदानप्रदान गर्न",
+        "authoringStatus": "EduTrack draft formative prompt; subject-teacher review required",
+        "ratingScaleReference": "BAS2082-G4-SOC-2083-GUIDE-SCALE",
+        "recordingFields": [
+          "assessmentDate",
+          "evidenceSummary",
+          "ratingLevel1to4",
+          "feedback",
+          "correctiveSupportPlan",
+          "followUpDate",
+          "followUpRating"
+        ],
+        "promptType": "ORAL_REFLECTION",
+        "promptText": "“छिमेकीसँगको सम्बन्ध पहिचान गरी सहयोग आदानप्रदान गर्न” सम्बन्धी आफ्नो अनुभव वा स्थानीय परिवेशको एउटा उदाहरण आफ्नै शब्दमा स्पष्ट पार्नुहोस्। तपाईंले के बुझ्नुभयो वा के गर्नुभयो?",
+        "teacherLookFors": [
+          "उत्तर सिकाइ उपलब्धिसँग प्रत्यक्ष सम्बन्धित छ",
+          "विद्यार्थीले आफ्नै शब्दमा अर्थ/अनुभव व्यक्त गर्छ",
+          "उपयुक्त स्थानीय उदाहरण वा कारण दिन्छ"
+        ],
+        "administration": "व्यक्तिगत मौखिक प्रतिक्रिया वा जोडी/सानो समूह छलफल; आवश्यकतानुसार चित्र वा स्थानीय सामग्रीको सहारा दिन सकिन्छ।",
+        "description": "A draft low-stakes oral prompt aligned to this verified curriculum outcome. Adapt wording to the lesson and learner context."
+      },
+      {
+        "code": "BAS2082-G4-SOC-PROMPT-01-AUTHENTIC",
+        "title": "वास्तविक कार्य/प्रमाण: छिमेकीसँगको सम्बन्ध पहिचान गरी सहयोग आदानप्रदान गर्न",
+        "nodeType": "ASSESSMENT_PROMPT",
+        "order": 2,
+        "parentCode": "BAS2082-G4-SOC-2083-GUIDE-FRAMEWORK",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083",
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ],
+        "verificationStatus": "draft",
+        "learningOutcomeCode": "BAS2082-G4-SOC-LO-01",
+        "targetLearningAchievement": "छिमेकीसँगको सम्बन्ध पहिचान गरी सहयोग आदानप्रदान गर्न",
+        "authoringStatus": "EduTrack draft formative prompt; subject-teacher review required",
+        "ratingScaleReference": "BAS2082-G4-SOC-2083-GUIDE-SCALE",
+        "recordingFields": [
+          "assessmentDate",
+          "evidenceSummary",
+          "ratingLevel1to4",
+          "feedback",
+          "correctiveSupportPlan",
+          "followUpDate",
+          "followUpRating"
+        ],
+        "promptType": "AUTHENTIC_EVIDENCE_TASK",
+        "promptText": "“छिमेकीसँगको सम्बन्ध पहिचान गरी सहयोग आदानप्रदान गर्न” हासिल गरेको देखाउने आफ्नो परिवार, विद्यालय वा समुदायसँग सम्बन्धित एउटा उपयुक्त प्रमाण/कार्य तयार गर्नुहोस् वा गरेर देखाउनुहोस्। आवश्यक भए चित्र, तालिका, नक्सा, अवलोकन टिपोट वा छोटो प्रस्तुति प्रयोग गरी त्यसको अर्थ बताउनुहोस्।",
+        "teacherLookFors": [
+          "प्रमाण वा कार्य सिकाइ उपलब्धिसँग मिल्दो छ",
+          "विद्यार्थीको आफ्नै सहभागिता/समझ देखिन्छ",
+          "विद्यार्थीले प्रक्रिया वा नतिजा व्याख्या गर्न सक्छ"
+        ],
+        "administration": "कक्षा वा स्थानीय परिवेशमा सानो वास्तविक कार्य; विद्यार्थीको उमेर, पहुँच, सुरक्षा र उपलब्ध स्रोतअनुसार माध्यम छनोट गर्नुहोस्।",
+        "description": "A draft authentic-task prompt aligned to this verified curriculum outcome. This is an EduTrack suggestion, not a verbatim CDC task."
+      },
+      {
+        "code": "BAS2082-G4-SOC-PROMPT-02-ORAL",
+        "title": "मौखिक/छलफल जाँच: समुदायमा प्रचलित सामाजिक तथा सांस्कृतिक कार्यहरूमा सहभागी हुन",
+        "nodeType": "ASSESSMENT_PROMPT",
+        "order": 1,
+        "parentCode": "BAS2082-G4-SOC-2083-GUIDE-FRAMEWORK",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083",
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ],
+        "verificationStatus": "draft",
+        "learningOutcomeCode": "BAS2082-G4-SOC-LO-02",
+        "targetLearningAchievement": "समुदायमा प्रचलित सामाजिक तथा सांस्कृतिक कार्यहरूमा सहभागी हुन",
+        "authoringStatus": "EduTrack draft formative prompt; subject-teacher review required",
+        "ratingScaleReference": "BAS2082-G4-SOC-2083-GUIDE-SCALE",
+        "recordingFields": [
+          "assessmentDate",
+          "evidenceSummary",
+          "ratingLevel1to4",
+          "feedback",
+          "correctiveSupportPlan",
+          "followUpDate",
+          "followUpRating"
+        ],
+        "promptType": "ORAL_REFLECTION",
+        "promptText": "“समुदायमा प्रचलित सामाजिक तथा सांस्कृतिक कार्यहरूमा सहभागी हुन” सम्बन्धी आफ्नो अनुभव वा स्थानीय परिवेशको एउटा उदाहरण आफ्नै शब्दमा स्पष्ट पार्नुहोस्। तपाईंले के बुझ्नुभयो वा के गर्नुभयो?",
+        "teacherLookFors": [
+          "उत्तर सिकाइ उपलब्धिसँग प्रत्यक्ष सम्बन्धित छ",
+          "विद्यार्थीले आफ्नै शब्दमा अर्थ/अनुभव व्यक्त गर्छ",
+          "उपयुक्त स्थानीय उदाहरण वा कारण दिन्छ"
+        ],
+        "administration": "व्यक्तिगत मौखिक प्रतिक्रिया वा जोडी/सानो समूह छलफल; आवश्यकतानुसार चित्र वा स्थानीय सामग्रीको सहारा दिन सकिन्छ।",
+        "description": "A draft low-stakes oral prompt aligned to this verified curriculum outcome. Adapt wording to the lesson and learner context."
+      },
+      {
+        "code": "BAS2082-G4-SOC-PROMPT-02-AUTHENTIC",
+        "title": "वास्तविक कार्य/प्रमाण: समुदायमा प्रचलित सामाजिक तथा सांस्कृतिक कार्यहरूमा सहभागी हुन",
+        "nodeType": "ASSESSMENT_PROMPT",
+        "order": 2,
+        "parentCode": "BAS2082-G4-SOC-2083-GUIDE-FRAMEWORK",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083",
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ],
+        "verificationStatus": "draft",
+        "learningOutcomeCode": "BAS2082-G4-SOC-LO-02",
+        "targetLearningAchievement": "समुदायमा प्रचलित सामाजिक तथा सांस्कृतिक कार्यहरूमा सहभागी हुन",
+        "authoringStatus": "EduTrack draft formative prompt; subject-teacher review required",
+        "ratingScaleReference": "BAS2082-G4-SOC-2083-GUIDE-SCALE",
+        "recordingFields": [
+          "assessmentDate",
+          "evidenceSummary",
+          "ratingLevel1to4",
+          "feedback",
+          "correctiveSupportPlan",
+          "followUpDate",
+          "followUpRating"
+        ],
+        "promptType": "AUTHENTIC_EVIDENCE_TASK",
+        "promptText": "“समुदायमा प्रचलित सामाजिक तथा सांस्कृतिक कार्यहरूमा सहभागी हुन” हासिल गरेको देखाउने आफ्नो परिवार, विद्यालय वा समुदायसँग सम्बन्धित एउटा उपयुक्त प्रमाण/कार्य तयार गर्नुहोस् वा गरेर देखाउनुहोस्। आवश्यक भए चित्र, तालिका, नक्सा, अवलोकन टिपोट वा छोटो प्रस्तुति प्रयोग गरी त्यसको अर्थ बताउनुहोस्।",
+        "teacherLookFors": [
+          "प्रमाण वा कार्य सिकाइ उपलब्धिसँग मिल्दो छ",
+          "विद्यार्थीको आफ्नै सहभागिता/समझ देखिन्छ",
+          "विद्यार्थीले प्रक्रिया वा नतिजा व्याख्या गर्न सक्छ"
+        ],
+        "administration": "कक्षा वा स्थानीय परिवेशमा सानो वास्तविक कार्य; विद्यार्थीको उमेर, पहुँच, सुरक्षा र उपलब्ध स्रोतअनुसार माध्यम छनोट गर्नुहोस्।",
+        "description": "A draft authentic-task prompt aligned to this verified curriculum outcome. This is an EduTrack suggestion, not a verbatim CDC task."
+      },
+      {
+        "code": "BAS2082-G4-SOC-PROMPT-03-ORAL",
+        "title": "मौखिक/छलफल जाँच: असल बानी व्यवहार अवलम्बन गर्न",
+        "nodeType": "ASSESSMENT_PROMPT",
+        "order": 1,
+        "parentCode": "BAS2082-G4-SOC-2083-GUIDE-FRAMEWORK",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083",
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ],
+        "verificationStatus": "draft",
+        "learningOutcomeCode": "BAS2082-G4-SOC-LO-03",
+        "targetLearningAchievement": "असल बानी व्यवहार अवलम्बन गर्न",
+        "authoringStatus": "EduTrack draft formative prompt; subject-teacher review required",
+        "ratingScaleReference": "BAS2082-G4-SOC-2083-GUIDE-SCALE",
+        "recordingFields": [
+          "assessmentDate",
+          "evidenceSummary",
+          "ratingLevel1to4",
+          "feedback",
+          "correctiveSupportPlan",
+          "followUpDate",
+          "followUpRating"
+        ],
+        "promptType": "ORAL_REFLECTION",
+        "promptText": "“असल बानी व्यवहार अवलम्बन गर्न” सम्बन्धी आफ्नो अनुभव वा स्थानीय परिवेशको एउटा उदाहरण आफ्नै शब्दमा स्पष्ट पार्नुहोस्। तपाईंले के बुझ्नुभयो वा के गर्नुभयो?",
+        "teacherLookFors": [
+          "उत्तर सिकाइ उपलब्धिसँग प्रत्यक्ष सम्बन्धित छ",
+          "विद्यार्थीले आफ्नै शब्दमा अर्थ/अनुभव व्यक्त गर्छ",
+          "उपयुक्त स्थानीय उदाहरण वा कारण दिन्छ"
+        ],
+        "administration": "व्यक्तिगत मौखिक प्रतिक्रिया वा जोडी/सानो समूह छलफल; आवश्यकतानुसार चित्र वा स्थानीय सामग्रीको सहारा दिन सकिन्छ।",
+        "description": "A draft low-stakes oral prompt aligned to this verified curriculum outcome. Adapt wording to the lesson and learner context."
+      },
+      {
+        "code": "BAS2082-G4-SOC-PROMPT-03-AUTHENTIC",
+        "title": "वास्तविक कार्य/प्रमाण: असल बानी व्यवहार अवलम्बन गर्न",
+        "nodeType": "ASSESSMENT_PROMPT",
+        "order": 2,
+        "parentCode": "BAS2082-G4-SOC-2083-GUIDE-FRAMEWORK",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083",
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ],
+        "verificationStatus": "draft",
+        "learningOutcomeCode": "BAS2082-G4-SOC-LO-03",
+        "targetLearningAchievement": "असल बानी व्यवहार अवलम्बन गर्न",
+        "authoringStatus": "EduTrack draft formative prompt; subject-teacher review required",
+        "ratingScaleReference": "BAS2082-G4-SOC-2083-GUIDE-SCALE",
+        "recordingFields": [
+          "assessmentDate",
+          "evidenceSummary",
+          "ratingLevel1to4",
+          "feedback",
+          "correctiveSupportPlan",
+          "followUpDate",
+          "followUpRating"
+        ],
+        "promptType": "AUTHENTIC_EVIDENCE_TASK",
+        "promptText": "“असल बानी व्यवहार अवलम्बन गर्न” हासिल गरेको देखाउने आफ्नो परिवार, विद्यालय वा समुदायसँग सम्बन्धित एउटा उपयुक्त प्रमाण/कार्य तयार गर्नुहोस् वा गरेर देखाउनुहोस्। आवश्यक भए चित्र, तालिका, नक्सा, अवलोकन टिपोट वा छोटो प्रस्तुति प्रयोग गरी त्यसको अर्थ बताउनुहोस्।",
+        "teacherLookFors": [
+          "प्रमाण वा कार्य सिकाइ उपलब्धिसँग मिल्दो छ",
+          "विद्यार्थीको आफ्नै सहभागिता/समझ देखिन्छ",
+          "विद्यार्थीले प्रक्रिया वा नतिजा व्याख्या गर्न सक्छ"
+        ],
+        "administration": "कक्षा वा स्थानीय परिवेशमा सानो वास्तविक कार्य; विद्यार्थीको उमेर, पहुँच, सुरक्षा र उपलब्ध स्रोतअनुसार माध्यम छनोट गर्नुहोस्।",
+        "description": "A draft authentic-task prompt aligned to this verified curriculum outcome. This is an EduTrack suggestion, not a verbatim CDC task."
+      },
+      {
+        "code": "BAS2082-G4-SOC-PROMPT-04-ORAL",
+        "title": "मौखिक/छलफल जाँच: आफ्नो समुदायका विभिन्न भाषा, वेशभूषा, रहनसहन र चाडपर्वको पहिचान र सम्मान गर्न",
+        "nodeType": "ASSESSMENT_PROMPT",
+        "order": 1,
+        "parentCode": "BAS2082-G4-SOC-2083-GUIDE-FRAMEWORK",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083",
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ],
+        "verificationStatus": "draft",
+        "learningOutcomeCode": "BAS2082-G4-SOC-LO-04",
+        "targetLearningAchievement": "आफ्नो समुदायका विभिन्न भाषा, वेशभूषा, रहनसहन र चाडपर्वको पहिचान र सम्मान गर्न",
+        "authoringStatus": "EduTrack draft formative prompt; subject-teacher review required",
+        "ratingScaleReference": "BAS2082-G4-SOC-2083-GUIDE-SCALE",
+        "recordingFields": [
+          "assessmentDate",
+          "evidenceSummary",
+          "ratingLevel1to4",
+          "feedback",
+          "correctiveSupportPlan",
+          "followUpDate",
+          "followUpRating"
+        ],
+        "promptType": "ORAL_REFLECTION",
+        "promptText": "“आफ्नो समुदायका विभिन्न भाषा, वेशभूषा, रहनसहन र चाडपर्वको पहिचान र सम्मान गर्न” सम्बन्धी आफ्नो अनुभव वा स्थानीय परिवेशको एउटा उदाहरण आफ्नै शब्दमा स्पष्ट पार्नुहोस्। तपाईंले के बुझ्नुभयो वा के गर्नुभयो?",
+        "teacherLookFors": [
+          "उत्तर सिकाइ उपलब्धिसँग प्रत्यक्ष सम्बन्धित छ",
+          "विद्यार्थीले आफ्नै शब्दमा अर्थ/अनुभव व्यक्त गर्छ",
+          "उपयुक्त स्थानीय उदाहरण वा कारण दिन्छ"
+        ],
+        "administration": "व्यक्तिगत मौखिक प्रतिक्रिया वा जोडी/सानो समूह छलफल; आवश्यकतानुसार चित्र वा स्थानीय सामग्रीको सहारा दिन सकिन्छ।",
+        "description": "A draft low-stakes oral prompt aligned to this verified curriculum outcome. Adapt wording to the lesson and learner context."
+      },
+      {
+        "code": "BAS2082-G4-SOC-PROMPT-04-AUTHENTIC",
+        "title": "वास्तविक कार्य/प्रमाण: आफ्नो समुदायका विभिन्न भाषा, वेशभूषा, रहनसहन र चाडपर्वको पहिचान र सम्मान गर्न",
+        "nodeType": "ASSESSMENT_PROMPT",
+        "order": 2,
+        "parentCode": "BAS2082-G4-SOC-2083-GUIDE-FRAMEWORK",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083",
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ],
+        "verificationStatus": "draft",
+        "learningOutcomeCode": "BAS2082-G4-SOC-LO-04",
+        "targetLearningAchievement": "आफ्नो समुदायका विभिन्न भाषा, वेशभूषा, रहनसहन र चाडपर्वको पहिचान र सम्मान गर्न",
+        "authoringStatus": "EduTrack draft formative prompt; subject-teacher review required",
+        "ratingScaleReference": "BAS2082-G4-SOC-2083-GUIDE-SCALE",
+        "recordingFields": [
+          "assessmentDate",
+          "evidenceSummary",
+          "ratingLevel1to4",
+          "feedback",
+          "correctiveSupportPlan",
+          "followUpDate",
+          "followUpRating"
+        ],
+        "promptType": "AUTHENTIC_EVIDENCE_TASK",
+        "promptText": "“आफ्नो समुदायका विभिन्न भाषा, वेशभूषा, रहनसहन र चाडपर्वको पहिचान र सम्मान गर्न” हासिल गरेको देखाउने आफ्नो परिवार, विद्यालय वा समुदायसँग सम्बन्धित एउटा उपयुक्त प्रमाण/कार्य तयार गर्नुहोस् वा गरेर देखाउनुहोस्। आवश्यक भए चित्र, तालिका, नक्सा, अवलोकन टिपोट वा छोटो प्रस्तुति प्रयोग गरी त्यसको अर्थ बताउनुहोस्।",
+        "teacherLookFors": [
+          "प्रमाण वा कार्य सिकाइ उपलब्धिसँग मिल्दो छ",
+          "विद्यार्थीको आफ्नै सहभागिता/समझ देखिन्छ",
+          "विद्यार्थीले प्रक्रिया वा नतिजा व्याख्या गर्न सक्छ"
+        ],
+        "administration": "कक्षा वा स्थानीय परिवेशमा सानो वास्तविक कार्य; विद्यार्थीको उमेर, पहुँच, सुरक्षा र उपलब्ध स्रोतअनुसार माध्यम छनोट गर्नुहोस्।",
+        "description": "A draft authentic-task prompt aligned to this verified curriculum outcome. This is an EduTrack suggestion, not a verbatim CDC task."
+      },
+      {
+        "code": "BAS2082-G4-SOC-PROMPT-05-ORAL",
+        "title": "मौखिक/छलफल जाँच: समुदायका ज्येष्ठ नागरिकको सम्मान गर्न र प्रेरणा प्राप्त गर्न",
+        "nodeType": "ASSESSMENT_PROMPT",
+        "order": 1,
+        "parentCode": "BAS2082-G4-SOC-2083-GUIDE-FRAMEWORK",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083",
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ],
+        "verificationStatus": "draft",
+        "learningOutcomeCode": "BAS2082-G4-SOC-LO-05",
+        "targetLearningAchievement": "समुदायका ज्येष्ठ नागरिकको सम्मान गर्न र प्रेरणा प्राप्त गर्न",
+        "authoringStatus": "EduTrack draft formative prompt; subject-teacher review required",
+        "ratingScaleReference": "BAS2082-G4-SOC-2083-GUIDE-SCALE",
+        "recordingFields": [
+          "assessmentDate",
+          "evidenceSummary",
+          "ratingLevel1to4",
+          "feedback",
+          "correctiveSupportPlan",
+          "followUpDate",
+          "followUpRating"
+        ],
+        "promptType": "ORAL_REFLECTION",
+        "promptText": "“समुदायका ज्येष्ठ नागरिकको सम्मान गर्न र प्रेरणा प्राप्त गर्न” सम्बन्धी आफ्नो अनुभव वा स्थानीय परिवेशको एउटा उदाहरण आफ्नै शब्दमा स्पष्ट पार्नुहोस्। तपाईंले के बुझ्नुभयो वा के गर्नुभयो?",
+        "teacherLookFors": [
+          "उत्तर सिकाइ उपलब्धिसँग प्रत्यक्ष सम्बन्धित छ",
+          "विद्यार्थीले आफ्नै शब्दमा अर्थ/अनुभव व्यक्त गर्छ",
+          "उपयुक्त स्थानीय उदाहरण वा कारण दिन्छ"
+        ],
+        "administration": "व्यक्तिगत मौखिक प्रतिक्रिया वा जोडी/सानो समूह छलफल; आवश्यकतानुसार चित्र वा स्थानीय सामग्रीको सहारा दिन सकिन्छ।",
+        "description": "A draft low-stakes oral prompt aligned to this verified curriculum outcome. Adapt wording to the lesson and learner context."
+      },
+      {
+        "code": "BAS2082-G4-SOC-PROMPT-05-AUTHENTIC",
+        "title": "वास्तविक कार्य/प्रमाण: समुदायका ज्येष्ठ नागरिकको सम्मान गर्न र प्रेरणा प्राप्त गर्न",
+        "nodeType": "ASSESSMENT_PROMPT",
+        "order": 2,
+        "parentCode": "BAS2082-G4-SOC-2083-GUIDE-FRAMEWORK",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083",
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ],
+        "verificationStatus": "draft",
+        "learningOutcomeCode": "BAS2082-G4-SOC-LO-05",
+        "targetLearningAchievement": "समुदायका ज्येष्ठ नागरिकको सम्मान गर्न र प्रेरणा प्राप्त गर्न",
+        "authoringStatus": "EduTrack draft formative prompt; subject-teacher review required",
+        "ratingScaleReference": "BAS2082-G4-SOC-2083-GUIDE-SCALE",
+        "recordingFields": [
+          "assessmentDate",
+          "evidenceSummary",
+          "ratingLevel1to4",
+          "feedback",
+          "correctiveSupportPlan",
+          "followUpDate",
+          "followUpRating"
+        ],
+        "promptType": "AUTHENTIC_EVIDENCE_TASK",
+        "promptText": "“समुदायका ज्येष्ठ नागरिकको सम्मान गर्न र प्रेरणा प्राप्त गर्न” हासिल गरेको देखाउने आफ्नो परिवार, विद्यालय वा समुदायसँग सम्बन्धित एउटा उपयुक्त प्रमाण/कार्य तयार गर्नुहोस् वा गरेर देखाउनुहोस्। आवश्यक भए चित्र, तालिका, नक्सा, अवलोकन टिपोट वा छोटो प्रस्तुति प्रयोग गरी त्यसको अर्थ बताउनुहोस्।",
+        "teacherLookFors": [
+          "प्रमाण वा कार्य सिकाइ उपलब्धिसँग मिल्दो छ",
+          "विद्यार्थीको आफ्नै सहभागिता/समझ देखिन्छ",
+          "विद्यार्थीले प्रक्रिया वा नतिजा व्याख्या गर्न सक्छ"
+        ],
+        "administration": "कक्षा वा स्थानीय परिवेशमा सानो वास्तविक कार्य; विद्यार्थीको उमेर, पहुँच, सुरक्षा र उपलब्ध स्रोतअनुसार माध्यम छनोट गर्नुहोस्।",
+        "description": "A draft authentic-task prompt aligned to this verified curriculum outcome. This is an EduTrack suggestion, not a verbatim CDC task."
+      },
+      {
+        "code": "BAS2082-G4-SOC-PROMPT-06-ORAL",
+        "title": "मौखिक/छलफल जाँच: असल समाजको परिचय दिन र विशेषता पहिचान गर्न",
+        "nodeType": "ASSESSMENT_PROMPT",
+        "order": 1,
+        "parentCode": "BAS2082-G4-SOC-2083-GUIDE-FRAMEWORK",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083",
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ],
+        "verificationStatus": "draft",
+        "learningOutcomeCode": "BAS2082-G4-SOC-LO-06",
+        "targetLearningAchievement": "असल समाजको परिचय दिन र विशेषता पहिचान गर्न",
+        "authoringStatus": "EduTrack draft formative prompt; subject-teacher review required",
+        "ratingScaleReference": "BAS2082-G4-SOC-2083-GUIDE-SCALE",
+        "recordingFields": [
+          "assessmentDate",
+          "evidenceSummary",
+          "ratingLevel1to4",
+          "feedback",
+          "correctiveSupportPlan",
+          "followUpDate",
+          "followUpRating"
+        ],
+        "promptType": "ORAL_REFLECTION",
+        "promptText": "“असल समाजको परिचय दिन र विशेषता पहिचान गर्न” सम्बन्धी आफ्नो अनुभव वा स्थानीय परिवेशको एउटा उदाहरण आफ्नै शब्दमा स्पष्ट पार्नुहोस्। तपाईंले के बुझ्नुभयो वा के गर्नुभयो?",
+        "teacherLookFors": [
+          "उत्तर सिकाइ उपलब्धिसँग प्रत्यक्ष सम्बन्धित छ",
+          "विद्यार्थीले आफ्नै शब्दमा अर्थ/अनुभव व्यक्त गर्छ",
+          "उपयुक्त स्थानीय उदाहरण वा कारण दिन्छ"
+        ],
+        "administration": "व्यक्तिगत मौखिक प्रतिक्रिया वा जोडी/सानो समूह छलफल; आवश्यकतानुसार चित्र वा स्थानीय सामग्रीको सहारा दिन सकिन्छ।",
+        "description": "A draft low-stakes oral prompt aligned to this verified curriculum outcome. Adapt wording to the lesson and learner context."
+      },
+      {
+        "code": "BAS2082-G4-SOC-PROMPT-06-AUTHENTIC",
+        "title": "वास्तविक कार्य/प्रमाण: असल समाजको परिचय दिन र विशेषता पहिचान गर्न",
+        "nodeType": "ASSESSMENT_PROMPT",
+        "order": 2,
+        "parentCode": "BAS2082-G4-SOC-2083-GUIDE-FRAMEWORK",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083",
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ],
+        "verificationStatus": "draft",
+        "learningOutcomeCode": "BAS2082-G4-SOC-LO-06",
+        "targetLearningAchievement": "असल समाजको परिचय दिन र विशेषता पहिचान गर्न",
+        "authoringStatus": "EduTrack draft formative prompt; subject-teacher review required",
+        "ratingScaleReference": "BAS2082-G4-SOC-2083-GUIDE-SCALE",
+        "recordingFields": [
+          "assessmentDate",
+          "evidenceSummary",
+          "ratingLevel1to4",
+          "feedback",
+          "correctiveSupportPlan",
+          "followUpDate",
+          "followUpRating"
+        ],
+        "promptType": "AUTHENTIC_EVIDENCE_TASK",
+        "promptText": "“असल समाजको परिचय दिन र विशेषता पहिचान गर्न” हासिल गरेको देखाउने आफ्नो परिवार, विद्यालय वा समुदायसँग सम्बन्धित एउटा उपयुक्त प्रमाण/कार्य तयार गर्नुहोस् वा गरेर देखाउनुहोस्। आवश्यक भए चित्र, तालिका, नक्सा, अवलोकन टिपोट वा छोटो प्रस्तुति प्रयोग गरी त्यसको अर्थ बताउनुहोस्।",
+        "teacherLookFors": [
+          "प्रमाण वा कार्य सिकाइ उपलब्धिसँग मिल्दो छ",
+          "विद्यार्थीको आफ्नै सहभागिता/समझ देखिन्छ",
+          "विद्यार्थीले प्रक्रिया वा नतिजा व्याख्या गर्न सक्छ"
+        ],
+        "administration": "कक्षा वा स्थानीय परिवेशमा सानो वास्तविक कार्य; विद्यार्थीको उमेर, पहुँच, सुरक्षा र उपलब्ध स्रोतअनुसार माध्यम छनोट गर्नुहोस्।",
+        "description": "A draft authentic-task prompt aligned to this verified curriculum outcome. This is an EduTrack suggestion, not a verbatim CDC task."
+      },
+      {
+        "code": "BAS2082-G4-SOC-PROMPT-07-ORAL",
+        "title": "मौखिक/छलफल जाँच: असल समाजका बाधकत्वहरू पहिचान गर्न र सचेत रहन",
+        "nodeType": "ASSESSMENT_PROMPT",
+        "order": 1,
+        "parentCode": "BAS2082-G4-SOC-2083-GUIDE-FRAMEWORK",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083",
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ],
+        "verificationStatus": "draft",
+        "learningOutcomeCode": "BAS2082-G4-SOC-LO-07",
+        "targetLearningAchievement": "असल समाजका बाधकत्वहरू पहिचान गर्न र सचेत रहन",
+        "authoringStatus": "EduTrack draft formative prompt; subject-teacher review required",
+        "ratingScaleReference": "BAS2082-G4-SOC-2083-GUIDE-SCALE",
+        "recordingFields": [
+          "assessmentDate",
+          "evidenceSummary",
+          "ratingLevel1to4",
+          "feedback",
+          "correctiveSupportPlan",
+          "followUpDate",
+          "followUpRating"
+        ],
+        "promptType": "ORAL_REFLECTION",
+        "promptText": "“असल समाजका बाधकत्वहरू पहिचान गर्न र सचेत रहन” सम्बन्धी आफ्नो अनुभव वा स्थानीय परिवेशको एउटा उदाहरण आफ्नै शब्दमा स्पष्ट पार्नुहोस्। तपाईंले के बुझ्नुभयो वा के गर्नुभयो?",
+        "teacherLookFors": [
+          "उत्तर सिकाइ उपलब्धिसँग प्रत्यक्ष सम्बन्धित छ",
+          "विद्यार्थीले आफ्नै शब्दमा अर्थ/अनुभव व्यक्त गर्छ",
+          "उपयुक्त स्थानीय उदाहरण वा कारण दिन्छ"
+        ],
+        "administration": "व्यक्तिगत मौखिक प्रतिक्रिया वा जोडी/सानो समूह छलफल; आवश्यकतानुसार चित्र वा स्थानीय सामग्रीको सहारा दिन सकिन्छ।",
+        "description": "A draft low-stakes oral prompt aligned to this verified curriculum outcome. Adapt wording to the lesson and learner context."
+      },
+      {
+        "code": "BAS2082-G4-SOC-PROMPT-07-AUTHENTIC",
+        "title": "वास्तविक कार्य/प्रमाण: असल समाजका बाधकत्वहरू पहिचान गर्न र सचेत रहन",
+        "nodeType": "ASSESSMENT_PROMPT",
+        "order": 2,
+        "parentCode": "BAS2082-G4-SOC-2083-GUIDE-FRAMEWORK",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083",
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ],
+        "verificationStatus": "draft",
+        "learningOutcomeCode": "BAS2082-G4-SOC-LO-07",
+        "targetLearningAchievement": "असल समाजका बाधकत्वहरू पहिचान गर्न र सचेत रहन",
+        "authoringStatus": "EduTrack draft formative prompt; subject-teacher review required",
+        "ratingScaleReference": "BAS2082-G4-SOC-2083-GUIDE-SCALE",
+        "recordingFields": [
+          "assessmentDate",
+          "evidenceSummary",
+          "ratingLevel1to4",
+          "feedback",
+          "correctiveSupportPlan",
+          "followUpDate",
+          "followUpRating"
+        ],
+        "promptType": "AUTHENTIC_EVIDENCE_TASK",
+        "promptText": "“असल समाजका बाधकत्वहरू पहिचान गर्न र सचेत रहन” हासिल गरेको देखाउने आफ्नो परिवार, विद्यालय वा समुदायसँग सम्बन्धित एउटा उपयुक्त प्रमाण/कार्य तयार गर्नुहोस् वा गरेर देखाउनुहोस्। आवश्यक भए चित्र, तालिका, नक्सा, अवलोकन टिपोट वा छोटो प्रस्तुति प्रयोग गरी त्यसको अर्थ बताउनुहोस्।",
+        "teacherLookFors": [
+          "प्रमाण वा कार्य सिकाइ उपलब्धिसँग मिल्दो छ",
+          "विद्यार्थीको आफ्नै सहभागिता/समझ देखिन्छ",
+          "विद्यार्थीले प्रक्रिया वा नतिजा व्याख्या गर्न सक्छ"
+        ],
+        "administration": "कक्षा वा स्थानीय परिवेशमा सानो वास्तविक कार्य; विद्यार्थीको उमेर, पहुँच, सुरक्षा र उपलब्ध स्रोतअनुसार माध्यम छनोट गर्नुहोस्।",
+        "description": "A draft authentic-task prompt aligned to this verified curriculum outcome. This is an EduTrack suggestion, not a verbatim CDC task."
+      },
+      {
+        "code": "BAS2082-G4-SOC-PROMPT-08-ORAL",
+        "title": "मौखिक/छलफल जाँच: असल समाज निर्माणमा स्थानीय सङ्घसंस्थाको भूमिका बताउन",
+        "nodeType": "ASSESSMENT_PROMPT",
+        "order": 1,
+        "parentCode": "BAS2082-G4-SOC-2083-GUIDE-FRAMEWORK",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083",
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ],
+        "verificationStatus": "draft",
+        "learningOutcomeCode": "BAS2082-G4-SOC-LO-08",
+        "targetLearningAchievement": "असल समाज निर्माणमा स्थानीय सङ्घसंस्थाको भूमिका बताउन",
+        "authoringStatus": "EduTrack draft formative prompt; subject-teacher review required",
+        "ratingScaleReference": "BAS2082-G4-SOC-2083-GUIDE-SCALE",
+        "recordingFields": [
+          "assessmentDate",
+          "evidenceSummary",
+          "ratingLevel1to4",
+          "feedback",
+          "correctiveSupportPlan",
+          "followUpDate",
+          "followUpRating"
+        ],
+        "promptType": "ORAL_REFLECTION",
+        "promptText": "“असल समाज निर्माणमा स्थानीय सङ्घसंस्थाको भूमिका बताउन” सम्बन्धी आफ्नो अनुभव वा स्थानीय परिवेशको एउटा उदाहरण आफ्नै शब्दमा स्पष्ट पार्नुहोस्। तपाईंले के बुझ्नुभयो वा के गर्नुभयो?",
+        "teacherLookFors": [
+          "उत्तर सिकाइ उपलब्धिसँग प्रत्यक्ष सम्बन्धित छ",
+          "विद्यार्थीले आफ्नै शब्दमा अर्थ/अनुभव व्यक्त गर्छ",
+          "उपयुक्त स्थानीय उदाहरण वा कारण दिन्छ"
+        ],
+        "administration": "व्यक्तिगत मौखिक प्रतिक्रिया वा जोडी/सानो समूह छलफल; आवश्यकतानुसार चित्र वा स्थानीय सामग्रीको सहारा दिन सकिन्छ।",
+        "description": "A draft low-stakes oral prompt aligned to this verified curriculum outcome. Adapt wording to the lesson and learner context."
+      },
+      {
+        "code": "BAS2082-G4-SOC-PROMPT-08-AUTHENTIC",
+        "title": "वास्तविक कार्य/प्रमाण: असल समाज निर्माणमा स्थानीय सङ्घसंस्थाको भूमिका बताउन",
+        "nodeType": "ASSESSMENT_PROMPT",
+        "order": 2,
+        "parentCode": "BAS2082-G4-SOC-2083-GUIDE-FRAMEWORK",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083",
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ],
+        "verificationStatus": "draft",
+        "learningOutcomeCode": "BAS2082-G4-SOC-LO-08",
+        "targetLearningAchievement": "असल समाज निर्माणमा स्थानीय सङ्घसंस्थाको भूमिका बताउन",
+        "authoringStatus": "EduTrack draft formative prompt; subject-teacher review required",
+        "ratingScaleReference": "BAS2082-G4-SOC-2083-GUIDE-SCALE",
+        "recordingFields": [
+          "assessmentDate",
+          "evidenceSummary",
+          "ratingLevel1to4",
+          "feedback",
+          "correctiveSupportPlan",
+          "followUpDate",
+          "followUpRating"
+        ],
+        "promptType": "AUTHENTIC_EVIDENCE_TASK",
+        "promptText": "“असल समाज निर्माणमा स्थानीय सङ्घसंस्थाको भूमिका बताउन” हासिल गरेको देखाउने आफ्नो परिवार, विद्यालय वा समुदायसँग सम्बन्धित एउटा उपयुक्त प्रमाण/कार्य तयार गर्नुहोस् वा गरेर देखाउनुहोस्। आवश्यक भए चित्र, तालिका, नक्सा, अवलोकन टिपोट वा छोटो प्रस्तुति प्रयोग गरी त्यसको अर्थ बताउनुहोस्।",
+        "teacherLookFors": [
+          "प्रमाण वा कार्य सिकाइ उपलब्धिसँग मिल्दो छ",
+          "विद्यार्थीको आफ्नै सहभागिता/समझ देखिन्छ",
+          "विद्यार्थीले प्रक्रिया वा नतिजा व्याख्या गर्न सक्छ"
+        ],
+        "administration": "कक्षा वा स्थानीय परिवेशमा सानो वास्तविक कार्य; विद्यार्थीको उमेर, पहुँच, सुरक्षा र उपलब्ध स्रोतअनुसार माध्यम छनोट गर्नुहोस्।",
+        "description": "A draft authentic-task prompt aligned to this verified curriculum outcome. This is an EduTrack suggestion, not a verbatim CDC task."
+      },
+      {
+        "code": "BAS2082-G4-SOC-PROMPT-09-ORAL",
+        "title": "मौखिक/छलफल जाँच: आफ्नो व्यक्तिगत सुरक्षामा ध्यान दिन, सुरक्षासम्बन्धी विभिन्न सेवाहरूको जानकारी लिन र उपयोग गर्न",
+        "nodeType": "ASSESSMENT_PROMPT",
+        "order": 1,
+        "parentCode": "BAS2082-G4-SOC-2083-GUIDE-FRAMEWORK",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083",
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ],
+        "verificationStatus": "draft",
+        "learningOutcomeCode": "BAS2082-G4-SOC-LO-09",
+        "targetLearningAchievement": "आफ्नो व्यक्तिगत सुरक्षामा ध्यान दिन, सुरक्षासम्बन्धी विभिन्न सेवाहरूको जानकारी लिन र उपयोग गर्न",
+        "authoringStatus": "EduTrack draft formative prompt; subject-teacher review required",
+        "ratingScaleReference": "BAS2082-G4-SOC-2083-GUIDE-SCALE",
+        "recordingFields": [
+          "assessmentDate",
+          "evidenceSummary",
+          "ratingLevel1to4",
+          "feedback",
+          "correctiveSupportPlan",
+          "followUpDate",
+          "followUpRating"
+        ],
+        "promptType": "ORAL_REFLECTION",
+        "promptText": "“आफ्नो व्यक्तिगत सुरक्षामा ध्यान दिन, सुरक्षासम्बन्धी विभिन्न सेवाहरूको जानकारी लिन र उपयोग गर्न” सम्बन्धी आफ्नो अनुभव वा स्थानीय परिवेशको एउटा उदाहरण आफ्नै शब्दमा स्पष्ट पार्नुहोस्। तपाईंले के बुझ्नुभयो वा के गर्नुभयो?",
+        "teacherLookFors": [
+          "उत्तर सिकाइ उपलब्धिसँग प्रत्यक्ष सम्बन्धित छ",
+          "विद्यार्थीले आफ्नै शब्दमा अर्थ/अनुभव व्यक्त गर्छ",
+          "उपयुक्त स्थानीय उदाहरण वा कारण दिन्छ"
+        ],
+        "administration": "व्यक्तिगत मौखिक प्रतिक्रिया वा जोडी/सानो समूह छलफल; आवश्यकतानुसार चित्र वा स्थानीय सामग्रीको सहारा दिन सकिन्छ।",
+        "description": "A draft low-stakes oral prompt aligned to this verified curriculum outcome. Adapt wording to the lesson and learner context."
+      },
+      {
+        "code": "BAS2082-G4-SOC-PROMPT-09-AUTHENTIC",
+        "title": "वास्तविक कार्य/प्रमाण: आफ्नो व्यक्तिगत सुरक्षामा ध्यान दिन, सुरक्षासम्बन्धी विभिन्न सेवाहरूको जानकारी लिन र उपयोग गर्न",
+        "nodeType": "ASSESSMENT_PROMPT",
+        "order": 2,
+        "parentCode": "BAS2082-G4-SOC-2083-GUIDE-FRAMEWORK",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083",
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ],
+        "verificationStatus": "draft",
+        "learningOutcomeCode": "BAS2082-G4-SOC-LO-09",
+        "targetLearningAchievement": "आफ्नो व्यक्तिगत सुरक्षामा ध्यान दिन, सुरक्षासम्बन्धी विभिन्न सेवाहरूको जानकारी लिन र उपयोग गर्न",
+        "authoringStatus": "EduTrack draft formative prompt; subject-teacher review required",
+        "ratingScaleReference": "BAS2082-G4-SOC-2083-GUIDE-SCALE",
+        "recordingFields": [
+          "assessmentDate",
+          "evidenceSummary",
+          "ratingLevel1to4",
+          "feedback",
+          "correctiveSupportPlan",
+          "followUpDate",
+          "followUpRating"
+        ],
+        "promptType": "AUTHENTIC_EVIDENCE_TASK",
+        "promptText": "“आफ्नो व्यक्तिगत सुरक्षामा ध्यान दिन, सुरक्षासम्बन्धी विभिन्न सेवाहरूको जानकारी लिन र उपयोग गर्न” हासिल गरेको देखाउने आफ्नो परिवार, विद्यालय वा समुदायसँग सम्बन्धित एउटा उपयुक्त प्रमाण/कार्य तयार गर्नुहोस् वा गरेर देखाउनुहोस्। आवश्यक भए चित्र, तालिका, नक्सा, अवलोकन टिपोट वा छोटो प्रस्तुति प्रयोग गरी त्यसको अर्थ बताउनुहोस्।",
+        "teacherLookFors": [
+          "प्रमाण वा कार्य सिकाइ उपलब्धिसँग मिल्दो छ",
+          "विद्यार्थीको आफ्नै सहभागिता/समझ देखिन्छ",
+          "विद्यार्थीले प्रक्रिया वा नतिजा व्याख्या गर्न सक्छ"
+        ],
+        "administration": "कक्षा वा स्थानीय परिवेशमा सानो वास्तविक कार्य; विद्यार्थीको उमेर, पहुँच, सुरक्षा र उपलब्ध स्रोतअनुसार माध्यम छनोट गर्नुहोस्।",
+        "description": "A draft authentic-task prompt aligned to this verified curriculum outcome. This is an EduTrack suggestion, not a verbatim CDC task."
+      },
+      {
+        "code": "BAS2082-G4-SOC-PROMPT-10-ORAL",
+        "title": "मौखिक/छलफल जाँच: परिवारप्रति आफ्नो कर्तव्य र जिम्मेवारी पूरा गर्न",
+        "nodeType": "ASSESSMENT_PROMPT",
+        "order": 1,
+        "parentCode": "BAS2082-G4-SOC-2083-GUIDE-FRAMEWORK",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083",
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ],
+        "verificationStatus": "draft",
+        "learningOutcomeCode": "BAS2082-G4-SOC-LO-10",
+        "targetLearningAchievement": "परिवारप्रति आफ्नो कर्तव्य र जिम्मेवारी पूरा गर्न",
+        "authoringStatus": "EduTrack draft formative prompt; subject-teacher review required",
+        "ratingScaleReference": "BAS2082-G4-SOC-2083-GUIDE-SCALE",
+        "recordingFields": [
+          "assessmentDate",
+          "evidenceSummary",
+          "ratingLevel1to4",
+          "feedback",
+          "correctiveSupportPlan",
+          "followUpDate",
+          "followUpRating"
+        ],
+        "promptType": "ORAL_REFLECTION",
+        "promptText": "“परिवारप्रति आफ्नो कर्तव्य र जिम्मेवारी पूरा गर्न” सम्बन्धी आफ्नो अनुभव वा स्थानीय परिवेशको एउटा उदाहरण आफ्नै शब्दमा स्पष्ट पार्नुहोस्। तपाईंले के बुझ्नुभयो वा के गर्नुभयो?",
+        "teacherLookFors": [
+          "उत्तर सिकाइ उपलब्धिसँग प्रत्यक्ष सम्बन्धित छ",
+          "विद्यार्थीले आफ्नै शब्दमा अर्थ/अनुभव व्यक्त गर्छ",
+          "उपयुक्त स्थानीय उदाहरण वा कारण दिन्छ"
+        ],
+        "administration": "व्यक्तिगत मौखिक प्रतिक्रिया वा जोडी/सानो समूह छलफल; आवश्यकतानुसार चित्र वा स्थानीय सामग्रीको सहारा दिन सकिन्छ।",
+        "description": "A draft low-stakes oral prompt aligned to this verified curriculum outcome. Adapt wording to the lesson and learner context."
+      },
+      {
+        "code": "BAS2082-G4-SOC-PROMPT-10-AUTHENTIC",
+        "title": "वास्तविक कार्य/प्रमाण: परिवारप्रति आफ्नो कर्तव्य र जिम्मेवारी पूरा गर्न",
+        "nodeType": "ASSESSMENT_PROMPT",
+        "order": 2,
+        "parentCode": "BAS2082-G4-SOC-2083-GUIDE-FRAMEWORK",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083",
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ],
+        "verificationStatus": "draft",
+        "learningOutcomeCode": "BAS2082-G4-SOC-LO-10",
+        "targetLearningAchievement": "परिवारप्रति आफ्नो कर्तव्य र जिम्मेवारी पूरा गर्न",
+        "authoringStatus": "EduTrack draft formative prompt; subject-teacher review required",
+        "ratingScaleReference": "BAS2082-G4-SOC-2083-GUIDE-SCALE",
+        "recordingFields": [
+          "assessmentDate",
+          "evidenceSummary",
+          "ratingLevel1to4",
+          "feedback",
+          "correctiveSupportPlan",
+          "followUpDate",
+          "followUpRating"
+        ],
+        "promptType": "AUTHENTIC_EVIDENCE_TASK",
+        "promptText": "“परिवारप्रति आफ्नो कर्तव्य र जिम्मेवारी पूरा गर्न” हासिल गरेको देखाउने आफ्नो परिवार, विद्यालय वा समुदायसँग सम्बन्धित एउटा उपयुक्त प्रमाण/कार्य तयार गर्नुहोस् वा गरेर देखाउनुहोस्। आवश्यक भए चित्र, तालिका, नक्सा, अवलोकन टिपोट वा छोटो प्रस्तुति प्रयोग गरी त्यसको अर्थ बताउनुहोस्।",
+        "teacherLookFors": [
+          "प्रमाण वा कार्य सिकाइ उपलब्धिसँग मिल्दो छ",
+          "विद्यार्थीको आफ्नै सहभागिता/समझ देखिन्छ",
+          "विद्यार्थीले प्रक्रिया वा नतिजा व्याख्या गर्न सक्छ"
+        ],
+        "administration": "कक्षा वा स्थानीय परिवेशमा सानो वास्तविक कार्य; विद्यार्थीको उमेर, पहुँच, सुरक्षा र उपलब्ध स्रोतअनुसार माध्यम छनोट गर्नुहोस्।",
+        "description": "A draft authentic-task prompt aligned to this verified curriculum outcome. This is an EduTrack suggestion, not a verbatim CDC task."
+      },
+      {
+        "code": "BAS2082-G4-SOC-PROMPT-11-ORAL",
+        "title": "मौखिक/छलफल जाँच: स्थानीय स्तरका सेवा प्रदायक निकायले प्रदान गर्ने सेवाहरूको पहिचान र उपयोग गर्न",
+        "nodeType": "ASSESSMENT_PROMPT",
+        "order": 1,
+        "parentCode": "BAS2082-G4-SOC-2083-GUIDE-FRAMEWORK",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083",
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ],
+        "verificationStatus": "draft",
+        "learningOutcomeCode": "BAS2082-G4-SOC-LO-11",
+        "targetLearningAchievement": "स्थानीय स्तरका सेवा प्रदायक निकायले प्रदान गर्ने सेवाहरूको पहिचान र उपयोग गर्न",
+        "authoringStatus": "EduTrack draft formative prompt; subject-teacher review required",
+        "ratingScaleReference": "BAS2082-G4-SOC-2083-GUIDE-SCALE",
+        "recordingFields": [
+          "assessmentDate",
+          "evidenceSummary",
+          "ratingLevel1to4",
+          "feedback",
+          "correctiveSupportPlan",
+          "followUpDate",
+          "followUpRating"
+        ],
+        "promptType": "ORAL_REFLECTION",
+        "promptText": "“स्थानीय स्तरका सेवा प्रदायक निकायले प्रदान गर्ने सेवाहरूको पहिचान र उपयोग गर्न” सम्बन्धी आफ्नो अनुभव वा स्थानीय परिवेशको एउटा उदाहरण आफ्नै शब्दमा स्पष्ट पार्नुहोस्। तपाईंले के बुझ्नुभयो वा के गर्नुभयो?",
+        "teacherLookFors": [
+          "उत्तर सिकाइ उपलब्धिसँग प्रत्यक्ष सम्बन्धित छ",
+          "विद्यार्थीले आफ्नै शब्दमा अर्थ/अनुभव व्यक्त गर्छ",
+          "उपयुक्त स्थानीय उदाहरण वा कारण दिन्छ"
+        ],
+        "administration": "व्यक्तिगत मौखिक प्रतिक्रिया वा जोडी/सानो समूह छलफल; आवश्यकतानुसार चित्र वा स्थानीय सामग्रीको सहारा दिन सकिन्छ।",
+        "description": "A draft low-stakes oral prompt aligned to this verified curriculum outcome. Adapt wording to the lesson and learner context."
+      },
+      {
+        "code": "BAS2082-G4-SOC-PROMPT-11-AUTHENTIC",
+        "title": "वास्तविक कार्य/प्रमाण: स्थानीय स्तरका सेवा प्रदायक निकायले प्रदान गर्ने सेवाहरूको पहिचान र उपयोग गर्न",
+        "nodeType": "ASSESSMENT_PROMPT",
+        "order": 2,
+        "parentCode": "BAS2082-G4-SOC-2083-GUIDE-FRAMEWORK",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083",
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ],
+        "verificationStatus": "draft",
+        "learningOutcomeCode": "BAS2082-G4-SOC-LO-11",
+        "targetLearningAchievement": "स्थानीय स्तरका सेवा प्रदायक निकायले प्रदान गर्ने सेवाहरूको पहिचान र उपयोग गर्न",
+        "authoringStatus": "EduTrack draft formative prompt; subject-teacher review required",
+        "ratingScaleReference": "BAS2082-G4-SOC-2083-GUIDE-SCALE",
+        "recordingFields": [
+          "assessmentDate",
+          "evidenceSummary",
+          "ratingLevel1to4",
+          "feedback",
+          "correctiveSupportPlan",
+          "followUpDate",
+          "followUpRating"
+        ],
+        "promptType": "AUTHENTIC_EVIDENCE_TASK",
+        "promptText": "“स्थानीय स्तरका सेवा प्रदायक निकायले प्रदान गर्ने सेवाहरूको पहिचान र उपयोग गर्न” हासिल गरेको देखाउने आफ्नो परिवार, विद्यालय वा समुदायसँग सम्बन्धित एउटा उपयुक्त प्रमाण/कार्य तयार गर्नुहोस् वा गरेर देखाउनुहोस्। आवश्यक भए चित्र, तालिका, नक्सा, अवलोकन टिपोट वा छोटो प्रस्तुति प्रयोग गरी त्यसको अर्थ बताउनुहोस्।",
+        "teacherLookFors": [
+          "प्रमाण वा कार्य सिकाइ उपलब्धिसँग मिल्दो छ",
+          "विद्यार्थीको आफ्नै सहभागिता/समझ देखिन्छ",
+          "विद्यार्थीले प्रक्रिया वा नतिजा व्याख्या गर्न सक्छ"
+        ],
+        "administration": "कक्षा वा स्थानीय परिवेशमा सानो वास्तविक कार्य; विद्यार्थीको उमेर, पहुँच, सुरक्षा र उपलब्ध स्रोतअनुसार माध्यम छनोट गर्नुहोस्।",
+        "description": "A draft authentic-task prompt aligned to this verified curriculum outcome. This is an EduTrack suggestion, not a verbatim CDC task."
+      },
+      {
+        "code": "BAS2082-G4-SOC-PROMPT-12-ORAL",
+        "title": "मौखिक/छलफल जाँच: आफू बसेको समुदायको भौगोलिक स्वरूप, बस्ती र सामाजिक रहनसहनको परिचय दिन",
+        "nodeType": "ASSESSMENT_PROMPT",
+        "order": 1,
+        "parentCode": "BAS2082-G4-SOC-2083-GUIDE-FRAMEWORK",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083",
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ],
+        "verificationStatus": "draft",
+        "learningOutcomeCode": "BAS2082-G4-SOC-LO-12",
+        "targetLearningAchievement": "आफू बसेको समुदायको भौगोलिक स्वरूप, बस्ती र सामाजिक रहनसहनको परिचय दिन",
+        "authoringStatus": "EduTrack draft formative prompt; subject-teacher review required",
+        "ratingScaleReference": "BAS2082-G4-SOC-2083-GUIDE-SCALE",
+        "recordingFields": [
+          "assessmentDate",
+          "evidenceSummary",
+          "ratingLevel1to4",
+          "feedback",
+          "correctiveSupportPlan",
+          "followUpDate",
+          "followUpRating"
+        ],
+        "promptType": "ORAL_REFLECTION",
+        "promptText": "“आफू बसेको समुदायको भौगोलिक स्वरूप, बस्ती र सामाजिक रहनसहनको परिचय दिन” सम्बन्धी आफ्नो अनुभव वा स्थानीय परिवेशको एउटा उदाहरण आफ्नै शब्दमा स्पष्ट पार्नुहोस्। तपाईंले के बुझ्नुभयो वा के गर्नुभयो?",
+        "teacherLookFors": [
+          "उत्तर सिकाइ उपलब्धिसँग प्रत्यक्ष सम्बन्धित छ",
+          "विद्यार्थीले आफ्नै शब्दमा अर्थ/अनुभव व्यक्त गर्छ",
+          "उपयुक्त स्थानीय उदाहरण वा कारण दिन्छ"
+        ],
+        "administration": "व्यक्तिगत मौखिक प्रतिक्रिया वा जोडी/सानो समूह छलफल; आवश्यकतानुसार चित्र वा स्थानीय सामग्रीको सहारा दिन सकिन्छ।",
+        "description": "A draft low-stakes oral prompt aligned to this verified curriculum outcome. Adapt wording to the lesson and learner context."
+      },
+      {
+        "code": "BAS2082-G4-SOC-PROMPT-12-AUTHENTIC",
+        "title": "वास्तविक कार्य/प्रमाण: आफू बसेको समुदायको भौगोलिक स्वरूप, बस्ती र सामाजिक रहनसहनको परिचय दिन",
+        "nodeType": "ASSESSMENT_PROMPT",
+        "order": 2,
+        "parentCode": "BAS2082-G4-SOC-2083-GUIDE-FRAMEWORK",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083",
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ],
+        "verificationStatus": "draft",
+        "learningOutcomeCode": "BAS2082-G4-SOC-LO-12",
+        "targetLearningAchievement": "आफू बसेको समुदायको भौगोलिक स्वरूप, बस्ती र सामाजिक रहनसहनको परिचय दिन",
+        "authoringStatus": "EduTrack draft formative prompt; subject-teacher review required",
+        "ratingScaleReference": "BAS2082-G4-SOC-2083-GUIDE-SCALE",
+        "recordingFields": [
+          "assessmentDate",
+          "evidenceSummary",
+          "ratingLevel1to4",
+          "feedback",
+          "correctiveSupportPlan",
+          "followUpDate",
+          "followUpRating"
+        ],
+        "promptType": "AUTHENTIC_EVIDENCE_TASK",
+        "promptText": "“आफू बसेको समुदायको भौगोलिक स्वरूप, बस्ती र सामाजिक रहनसहनको परिचय दिन” हासिल गरेको देखाउने आफ्नो परिवार, विद्यालय वा समुदायसँग सम्बन्धित एउटा उपयुक्त प्रमाण/कार्य तयार गर्नुहोस् वा गरेर देखाउनुहोस्। आवश्यक भए चित्र, तालिका, नक्सा, अवलोकन टिपोट वा छोटो प्रस्तुति प्रयोग गरी त्यसको अर्थ बताउनुहोस्।",
+        "teacherLookFors": [
+          "प्रमाण वा कार्य सिकाइ उपलब्धिसँग मिल्दो छ",
+          "विद्यार्थीको आफ्नै सहभागिता/समझ देखिन्छ",
+          "विद्यार्थीले प्रक्रिया वा नतिजा व्याख्या गर्न सक्छ"
+        ],
+        "administration": "कक्षा वा स्थानीय परिवेशमा सानो वास्तविक कार्य; विद्यार्थीको उमेर, पहुँच, सुरक्षा र उपलब्ध स्रोतअनुसार माध्यम छनोट गर्नुहोस्।",
+        "description": "A draft authentic-task prompt aligned to this verified curriculum outcome. This is an EduTrack suggestion, not a verbatim CDC task."
+      },
+      {
+        "code": "BAS2082-G4-SOC-PROMPT-13-ORAL",
+        "title": "मौखिक/छलफल जाँच: पृथ्वीको परिचय दिई यसको महत्त्व बताउन",
+        "nodeType": "ASSESSMENT_PROMPT",
+        "order": 1,
+        "parentCode": "BAS2082-G4-SOC-2083-GUIDE-FRAMEWORK",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083",
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ],
+        "verificationStatus": "draft",
+        "learningOutcomeCode": "BAS2082-G4-SOC-LO-13",
+        "targetLearningAchievement": "पृथ्वीको परिचय दिई यसको महत्त्व बताउन",
+        "authoringStatus": "EduTrack draft formative prompt; subject-teacher review required",
+        "ratingScaleReference": "BAS2082-G4-SOC-2083-GUIDE-SCALE",
+        "recordingFields": [
+          "assessmentDate",
+          "evidenceSummary",
+          "ratingLevel1to4",
+          "feedback",
+          "correctiveSupportPlan",
+          "followUpDate",
+          "followUpRating"
+        ],
+        "promptType": "ORAL_REFLECTION",
+        "promptText": "“पृथ्वीको परिचय दिई यसको महत्त्व बताउन” सम्बन्धी आफ्नो अनुभव वा स्थानीय परिवेशको एउटा उदाहरण आफ्नै शब्दमा स्पष्ट पार्नुहोस्। तपाईंले के बुझ्नुभयो वा के गर्नुभयो?",
+        "teacherLookFors": [
+          "उत्तर सिकाइ उपलब्धिसँग प्रत्यक्ष सम्बन्धित छ",
+          "विद्यार्थीले आफ्नै शब्दमा अर्थ/अनुभव व्यक्त गर्छ",
+          "उपयुक्त स्थानीय उदाहरण वा कारण दिन्छ"
+        ],
+        "administration": "व्यक्तिगत मौखिक प्रतिक्रिया वा जोडी/सानो समूह छलफल; आवश्यकतानुसार चित्र वा स्थानीय सामग्रीको सहारा दिन सकिन्छ।",
+        "description": "A draft low-stakes oral prompt aligned to this verified curriculum outcome. Adapt wording to the lesson and learner context."
+      },
+      {
+        "code": "BAS2082-G4-SOC-PROMPT-13-AUTHENTIC",
+        "title": "वास्तविक कार्य/प्रमाण: पृथ्वीको परिचय दिई यसको महत्त्व बताउन",
+        "nodeType": "ASSESSMENT_PROMPT",
+        "order": 2,
+        "parentCode": "BAS2082-G4-SOC-2083-GUIDE-FRAMEWORK",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083",
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ],
+        "verificationStatus": "draft",
+        "learningOutcomeCode": "BAS2082-G4-SOC-LO-13",
+        "targetLearningAchievement": "पृथ्वीको परिचय दिई यसको महत्त्व बताउन",
+        "authoringStatus": "EduTrack draft formative prompt; subject-teacher review required",
+        "ratingScaleReference": "BAS2082-G4-SOC-2083-GUIDE-SCALE",
+        "recordingFields": [
+          "assessmentDate",
+          "evidenceSummary",
+          "ratingLevel1to4",
+          "feedback",
+          "correctiveSupportPlan",
+          "followUpDate",
+          "followUpRating"
+        ],
+        "promptType": "AUTHENTIC_EVIDENCE_TASK",
+        "promptText": "“पृथ्वीको परिचय दिई यसको महत्त्व बताउन” हासिल गरेको देखाउने आफ्नो परिवार, विद्यालय वा समुदायसँग सम्बन्धित एउटा उपयुक्त प्रमाण/कार्य तयार गर्नुहोस् वा गरेर देखाउनुहोस्। आवश्यक भए चित्र, तालिका, नक्सा, अवलोकन टिपोट वा छोटो प्रस्तुति प्रयोग गरी त्यसको अर्थ बताउनुहोस्।",
+        "teacherLookFors": [
+          "प्रमाण वा कार्य सिकाइ उपलब्धिसँग मिल्दो छ",
+          "विद्यार्थीको आफ्नै सहभागिता/समझ देखिन्छ",
+          "विद्यार्थीले प्रक्रिया वा नतिजा व्याख्या गर्न सक्छ"
+        ],
+        "administration": "कक्षा वा स्थानीय परिवेशमा सानो वास्तविक कार्य; विद्यार्थीको उमेर, पहुँच, सुरक्षा र उपलब्ध स्रोतअनुसार माध्यम छनोट गर्नुहोस्।",
+        "description": "A draft authentic-task prompt aligned to this verified curriculum outcome. This is an EduTrack suggestion, not a verbatim CDC task."
+      },
+      {
+        "code": "BAS2082-G4-SOC-PROMPT-14-ORAL",
+        "title": "मौखिक/छलफल जाँच: नक्सामा दिशा, सिमाना र सङ्केतको पहिचान गर्न",
+        "nodeType": "ASSESSMENT_PROMPT",
+        "order": 1,
+        "parentCode": "BAS2082-G4-SOC-2083-GUIDE-FRAMEWORK",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083",
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ],
+        "verificationStatus": "draft",
+        "learningOutcomeCode": "BAS2082-G4-SOC-LO-14",
+        "targetLearningAchievement": "नक्सामा दिशा, सिमाना र सङ्केतको पहिचान गर्न",
+        "authoringStatus": "EduTrack draft formative prompt; subject-teacher review required",
+        "ratingScaleReference": "BAS2082-G4-SOC-2083-GUIDE-SCALE",
+        "recordingFields": [
+          "assessmentDate",
+          "evidenceSummary",
+          "ratingLevel1to4",
+          "feedback",
+          "correctiveSupportPlan",
+          "followUpDate",
+          "followUpRating"
+        ],
+        "promptType": "ORAL_REFLECTION",
+        "promptText": "“नक्सामा दिशा, सिमाना र सङ्केतको पहिचान गर्न” सम्बन्धी आफ्नो अनुभव वा स्थानीय परिवेशको एउटा उदाहरण आफ्नै शब्दमा स्पष्ट पार्नुहोस्। तपाईंले के बुझ्नुभयो वा के गर्नुभयो?",
+        "teacherLookFors": [
+          "उत्तर सिकाइ उपलब्धिसँग प्रत्यक्ष सम्बन्धित छ",
+          "विद्यार्थीले आफ्नै शब्दमा अर्थ/अनुभव व्यक्त गर्छ",
+          "उपयुक्त स्थानीय उदाहरण वा कारण दिन्छ"
+        ],
+        "administration": "व्यक्तिगत मौखिक प्रतिक्रिया वा जोडी/सानो समूह छलफल; आवश्यकतानुसार चित्र वा स्थानीय सामग्रीको सहारा दिन सकिन्छ।",
+        "description": "A draft low-stakes oral prompt aligned to this verified curriculum outcome. Adapt wording to the lesson and learner context."
+      },
+      {
+        "code": "BAS2082-G4-SOC-PROMPT-14-AUTHENTIC",
+        "title": "वास्तविक कार्य/प्रमाण: नक्सामा दिशा, सिमाना र सङ्केतको पहिचान गर्न",
+        "nodeType": "ASSESSMENT_PROMPT",
+        "order": 2,
+        "parentCode": "BAS2082-G4-SOC-2083-GUIDE-FRAMEWORK",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083",
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ],
+        "verificationStatus": "draft",
+        "learningOutcomeCode": "BAS2082-G4-SOC-LO-14",
+        "targetLearningAchievement": "नक्सामा दिशा, सिमाना र सङ्केतको पहिचान गर्न",
+        "authoringStatus": "EduTrack draft formative prompt; subject-teacher review required",
+        "ratingScaleReference": "BAS2082-G4-SOC-2083-GUIDE-SCALE",
+        "recordingFields": [
+          "assessmentDate",
+          "evidenceSummary",
+          "ratingLevel1to4",
+          "feedback",
+          "correctiveSupportPlan",
+          "followUpDate",
+          "followUpRating"
+        ],
+        "promptType": "AUTHENTIC_EVIDENCE_TASK",
+        "promptText": "“नक्सामा दिशा, सिमाना र सङ्केतको पहिचान गर्न” हासिल गरेको देखाउने आफ्नो परिवार, विद्यालय वा समुदायसँग सम्बन्धित एउटा उपयुक्त प्रमाण/कार्य तयार गर्नुहोस् वा गरेर देखाउनुहोस्। आवश्यक भए चित्र, तालिका, नक्सा, अवलोकन टिपोट वा छोटो प्रस्तुति प्रयोग गरी त्यसको अर्थ बताउनुहोस्।",
+        "teacherLookFors": [
+          "प्रमाण वा कार्य सिकाइ उपलब्धिसँग मिल्दो छ",
+          "विद्यार्थीको आफ्नै सहभागिता/समझ देखिन्छ",
+          "विद्यार्थीले प्रक्रिया वा नतिजा व्याख्या गर्न सक्छ"
+        ],
+        "administration": "कक्षा वा स्थानीय परिवेशमा सानो वास्तविक कार्य; विद्यार्थीको उमेर, पहुँच, सुरक्षा र उपलब्ध स्रोतअनुसार माध्यम छनोट गर्नुहोस्।",
+        "description": "A draft authentic-task prompt aligned to this verified curriculum outcome. This is an EduTrack suggestion, not a verbatim CDC task."
+      },
+      {
+        "code": "BAS2082-G4-SOC-PROMPT-15-ORAL",
+        "title": "मौखिक/छलफल जाँच: हावाहुरीको असर पहिचान गरी सुरक्षाका उपाय अपनाउन",
+        "nodeType": "ASSESSMENT_PROMPT",
+        "order": 1,
+        "parentCode": "BAS2082-G4-SOC-2083-GUIDE-FRAMEWORK",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083",
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ],
+        "verificationStatus": "draft",
+        "learningOutcomeCode": "BAS2082-G4-SOC-LO-15",
+        "targetLearningAchievement": "हावाहुरीको असर पहिचान गरी सुरक्षाका उपाय अपनाउन",
+        "authoringStatus": "EduTrack draft formative prompt; subject-teacher review required",
+        "ratingScaleReference": "BAS2082-G4-SOC-2083-GUIDE-SCALE",
+        "recordingFields": [
+          "assessmentDate",
+          "evidenceSummary",
+          "ratingLevel1to4",
+          "feedback",
+          "correctiveSupportPlan",
+          "followUpDate",
+          "followUpRating"
+        ],
+        "promptType": "ORAL_REFLECTION",
+        "promptText": "“हावाहुरीको असर पहिचान गरी सुरक्षाका उपाय अपनाउन” सम्बन्धी आफ्नो अनुभव वा स्थानीय परिवेशको एउटा उदाहरण आफ्नै शब्दमा स्पष्ट पार्नुहोस्। तपाईंले के बुझ्नुभयो वा के गर्नुभयो?",
+        "teacherLookFors": [
+          "उत्तर सिकाइ उपलब्धिसँग प्रत्यक्ष सम्बन्धित छ",
+          "विद्यार्थीले आफ्नै शब्दमा अर्थ/अनुभव व्यक्त गर्छ",
+          "उपयुक्त स्थानीय उदाहरण वा कारण दिन्छ"
+        ],
+        "administration": "व्यक्तिगत मौखिक प्रतिक्रिया वा जोडी/सानो समूह छलफल; आवश्यकतानुसार चित्र वा स्थानीय सामग्रीको सहारा दिन सकिन्छ।",
+        "description": "A draft low-stakes oral prompt aligned to this verified curriculum outcome. Adapt wording to the lesson and learner context."
+      },
+      {
+        "code": "BAS2082-G4-SOC-PROMPT-15-AUTHENTIC",
+        "title": "वास्तविक कार्य/प्रमाण: हावाहुरीको असर पहिचान गरी सुरक्षाका उपाय अपनाउन",
+        "nodeType": "ASSESSMENT_PROMPT",
+        "order": 2,
+        "parentCode": "BAS2082-G4-SOC-2083-GUIDE-FRAMEWORK",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083",
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ],
+        "verificationStatus": "draft",
+        "learningOutcomeCode": "BAS2082-G4-SOC-LO-15",
+        "targetLearningAchievement": "हावाहुरीको असर पहिचान गरी सुरक्षाका उपाय अपनाउन",
+        "authoringStatus": "EduTrack draft formative prompt; subject-teacher review required",
+        "ratingScaleReference": "BAS2082-G4-SOC-2083-GUIDE-SCALE",
+        "recordingFields": [
+          "assessmentDate",
+          "evidenceSummary",
+          "ratingLevel1to4",
+          "feedback",
+          "correctiveSupportPlan",
+          "followUpDate",
+          "followUpRating"
+        ],
+        "promptType": "AUTHENTIC_EVIDENCE_TASK",
+        "promptText": "“हावाहुरीको असर पहिचान गरी सुरक्षाका उपाय अपनाउन” हासिल गरेको देखाउने आफ्नो परिवार, विद्यालय वा समुदायसँग सम्बन्धित एउटा उपयुक्त प्रमाण/कार्य तयार गर्नुहोस् वा गरेर देखाउनुहोस्। आवश्यक भए चित्र, तालिका, नक्सा, अवलोकन टिपोट वा छोटो प्रस्तुति प्रयोग गरी त्यसको अर्थ बताउनुहोस्।",
+        "teacherLookFors": [
+          "प्रमाण वा कार्य सिकाइ उपलब्धिसँग मिल्दो छ",
+          "विद्यार्थीको आफ्नै सहभागिता/समझ देखिन्छ",
+          "विद्यार्थीले प्रक्रिया वा नतिजा व्याख्या गर्न सक्छ"
+        ],
+        "administration": "कक्षा वा स्थानीय परिवेशमा सानो वास्तविक कार्य; विद्यार्थीको उमेर, पहुँच, सुरक्षा र उपलब्ध स्रोतअनुसार माध्यम छनोट गर्नुहोस्।",
+        "description": "A draft authentic-task prompt aligned to this verified curriculum outcome. This is an EduTrack suggestion, not a verbatim CDC task."
+      },
+      {
+        "code": "BAS2082-G4-SOC-PROMPT-16-ORAL",
+        "title": "मौखिक/छलफल जाँच: आफ्नो परिवारको पेशाको पहिचान गरी सम्मान र सहयोग गर्न",
+        "nodeType": "ASSESSMENT_PROMPT",
+        "order": 1,
+        "parentCode": "BAS2082-G4-SOC-2083-GUIDE-FRAMEWORK",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083",
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ],
+        "verificationStatus": "draft",
+        "learningOutcomeCode": "BAS2082-G4-SOC-LO-16",
+        "targetLearningAchievement": "आफ्नो परिवारको पेशाको पहिचान गरी सम्मान र सहयोग गर्न",
+        "authoringStatus": "EduTrack draft formative prompt; subject-teacher review required",
+        "ratingScaleReference": "BAS2082-G4-SOC-2083-GUIDE-SCALE",
+        "recordingFields": [
+          "assessmentDate",
+          "evidenceSummary",
+          "ratingLevel1to4",
+          "feedback",
+          "correctiveSupportPlan",
+          "followUpDate",
+          "followUpRating"
+        ],
+        "promptType": "ORAL_REFLECTION",
+        "promptText": "“आफ्नो परिवारको पेशाको पहिचान गरी सम्मान र सहयोग गर्न” सम्बन्धी आफ्नो अनुभव वा स्थानीय परिवेशको एउटा उदाहरण आफ्नै शब्दमा स्पष्ट पार्नुहोस्। तपाईंले के बुझ्नुभयो वा के गर्नुभयो?",
+        "teacherLookFors": [
+          "उत्तर सिकाइ उपलब्धिसँग प्रत्यक्ष सम्बन्धित छ",
+          "विद्यार्थीले आफ्नै शब्दमा अर्थ/अनुभव व्यक्त गर्छ",
+          "उपयुक्त स्थानीय उदाहरण वा कारण दिन्छ"
+        ],
+        "administration": "व्यक्तिगत मौखिक प्रतिक्रिया वा जोडी/सानो समूह छलफल; आवश्यकतानुसार चित्र वा स्थानीय सामग्रीको सहारा दिन सकिन्छ।",
+        "description": "A draft low-stakes oral prompt aligned to this verified curriculum outcome. Adapt wording to the lesson and learner context."
+      },
+      {
+        "code": "BAS2082-G4-SOC-PROMPT-16-AUTHENTIC",
+        "title": "वास्तविक कार्य/प्रमाण: आफ्नो परिवारको पेशाको पहिचान गरी सम्मान र सहयोग गर्न",
+        "nodeType": "ASSESSMENT_PROMPT",
+        "order": 2,
+        "parentCode": "BAS2082-G4-SOC-2083-GUIDE-FRAMEWORK",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083",
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ],
+        "verificationStatus": "draft",
+        "learningOutcomeCode": "BAS2082-G4-SOC-LO-16",
+        "targetLearningAchievement": "आफ्नो परिवारको पेशाको पहिचान गरी सम्मान र सहयोग गर्न",
+        "authoringStatus": "EduTrack draft formative prompt; subject-teacher review required",
+        "ratingScaleReference": "BAS2082-G4-SOC-2083-GUIDE-SCALE",
+        "recordingFields": [
+          "assessmentDate",
+          "evidenceSummary",
+          "ratingLevel1to4",
+          "feedback",
+          "correctiveSupportPlan",
+          "followUpDate",
+          "followUpRating"
+        ],
+        "promptType": "AUTHENTIC_EVIDENCE_TASK",
+        "promptText": "“आफ्नो परिवारको पेशाको पहिचान गरी सम्मान र सहयोग गर्न” हासिल गरेको देखाउने आफ्नो परिवार, विद्यालय वा समुदायसँग सम्बन्धित एउटा उपयुक्त प्रमाण/कार्य तयार गर्नुहोस् वा गरेर देखाउनुहोस्। आवश्यक भए चित्र, तालिका, नक्सा, अवलोकन टिपोट वा छोटो प्रस्तुति प्रयोग गरी त्यसको अर्थ बताउनुहोस्।",
+        "teacherLookFors": [
+          "प्रमाण वा कार्य सिकाइ उपलब्धिसँग मिल्दो छ",
+          "विद्यार्थीको आफ्नै सहभागिता/समझ देखिन्छ",
+          "विद्यार्थीले प्रक्रिया वा नतिजा व्याख्या गर्न सक्छ"
+        ],
+        "administration": "कक्षा वा स्थानीय परिवेशमा सानो वास्तविक कार्य; विद्यार्थीको उमेर, पहुँच, सुरक्षा र उपलब्ध स्रोतअनुसार माध्यम छनोट गर्नुहोस्।",
+        "description": "A draft authentic-task prompt aligned to this verified curriculum outcome. This is an EduTrack suggestion, not a verbatim CDC task."
+      },
+      {
+        "code": "BAS2082-G4-SOC-PROMPT-17-ORAL",
+        "title": "मौखिक/छलफल जाँच: आफ्नो स्थानीय क्षेत्रमा उत्पादित तथा निर्मित वस्तुहरूको पहिचान र उपयोग गर्न",
+        "nodeType": "ASSESSMENT_PROMPT",
+        "order": 1,
+        "parentCode": "BAS2082-G4-SOC-2083-GUIDE-FRAMEWORK",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083",
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ],
+        "verificationStatus": "draft",
+        "learningOutcomeCode": "BAS2082-G4-SOC-LO-17",
+        "targetLearningAchievement": "आफ्नो स्थानीय क्षेत्रमा उत्पादित तथा निर्मित वस्तुहरूको पहिचान र उपयोग गर्न",
+        "authoringStatus": "EduTrack draft formative prompt; subject-teacher review required",
+        "ratingScaleReference": "BAS2082-G4-SOC-2083-GUIDE-SCALE",
+        "recordingFields": [
+          "assessmentDate",
+          "evidenceSummary",
+          "ratingLevel1to4",
+          "feedback",
+          "correctiveSupportPlan",
+          "followUpDate",
+          "followUpRating"
+        ],
+        "promptType": "ORAL_REFLECTION",
+        "promptText": "“आफ्नो स्थानीय क्षेत्रमा उत्पादित तथा निर्मित वस्तुहरूको पहिचान र उपयोग गर्न” सम्बन्धी आफ्नो अनुभव वा स्थानीय परिवेशको एउटा उदाहरण आफ्नै शब्दमा स्पष्ट पार्नुहोस्। तपाईंले के बुझ्नुभयो वा के गर्नुभयो?",
+        "teacherLookFors": [
+          "उत्तर सिकाइ उपलब्धिसँग प्रत्यक्ष सम्बन्धित छ",
+          "विद्यार्थीले आफ्नै शब्दमा अर्थ/अनुभव व्यक्त गर्छ",
+          "उपयुक्त स्थानीय उदाहरण वा कारण दिन्छ"
+        ],
+        "administration": "व्यक्तिगत मौखिक प्रतिक्रिया वा जोडी/सानो समूह छलफल; आवश्यकतानुसार चित्र वा स्थानीय सामग्रीको सहारा दिन सकिन्छ।",
+        "description": "A draft low-stakes oral prompt aligned to this verified curriculum outcome. Adapt wording to the lesson and learner context."
+      },
+      {
+        "code": "BAS2082-G4-SOC-PROMPT-17-AUTHENTIC",
+        "title": "वास्तविक कार्य/प्रमाण: आफ्नो स्थानीय क्षेत्रमा उत्पादित तथा निर्मित वस्तुहरूको पहिचान र उपयोग गर्न",
+        "nodeType": "ASSESSMENT_PROMPT",
+        "order": 2,
+        "parentCode": "BAS2082-G4-SOC-2083-GUIDE-FRAMEWORK",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083",
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ],
+        "verificationStatus": "draft",
+        "learningOutcomeCode": "BAS2082-G4-SOC-LO-17",
+        "targetLearningAchievement": "आफ्नो स्थानीय क्षेत्रमा उत्पादित तथा निर्मित वस्तुहरूको पहिचान र उपयोग गर्न",
+        "authoringStatus": "EduTrack draft formative prompt; subject-teacher review required",
+        "ratingScaleReference": "BAS2082-G4-SOC-2083-GUIDE-SCALE",
+        "recordingFields": [
+          "assessmentDate",
+          "evidenceSummary",
+          "ratingLevel1to4",
+          "feedback",
+          "correctiveSupportPlan",
+          "followUpDate",
+          "followUpRating"
+        ],
+        "promptType": "AUTHENTIC_EVIDENCE_TASK",
+        "promptText": "“आफ्नो स्थानीय क्षेत्रमा उत्पादित तथा निर्मित वस्तुहरूको पहिचान र उपयोग गर्न” हासिल गरेको देखाउने आफ्नो परिवार, विद्यालय वा समुदायसँग सम्बन्धित एउटा उपयुक्त प्रमाण/कार्य तयार गर्नुहोस् वा गरेर देखाउनुहोस्। आवश्यक भए चित्र, तालिका, नक्सा, अवलोकन टिपोट वा छोटो प्रस्तुति प्रयोग गरी त्यसको अर्थ बताउनुहोस्।",
+        "teacherLookFors": [
+          "प्रमाण वा कार्य सिकाइ उपलब्धिसँग मिल्दो छ",
+          "विद्यार्थीको आफ्नै सहभागिता/समझ देखिन्छ",
+          "विद्यार्थीले प्रक्रिया वा नतिजा व्याख्या गर्न सक्छ"
+        ],
+        "administration": "कक्षा वा स्थानीय परिवेशमा सानो वास्तविक कार्य; विद्यार्थीको उमेर, पहुँच, सुरक्षा र उपलब्ध स्रोतअनुसार माध्यम छनोट गर्नुहोस्।",
+        "description": "A draft authentic-task prompt aligned to this verified curriculum outcome. This is an EduTrack suggestion, not a verbatim CDC task."
+      },
+      {
+        "code": "BAS2082-G4-SOC-PROMPT-18-ORAL",
+        "title": "मौखिक/छलफल जाँच: आफ्नो दैनिक जीवनमा मितव्ययिता अपनाउन र बचत गर्न",
+        "nodeType": "ASSESSMENT_PROMPT",
+        "order": 1,
+        "parentCode": "BAS2082-G4-SOC-2083-GUIDE-FRAMEWORK",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083",
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ],
+        "verificationStatus": "draft",
+        "learningOutcomeCode": "BAS2082-G4-SOC-LO-18",
+        "targetLearningAchievement": "आफ्नो दैनिक जीवनमा मितव्ययिता अपनाउन र बचत गर्न",
+        "authoringStatus": "EduTrack draft formative prompt; subject-teacher review required",
+        "ratingScaleReference": "BAS2082-G4-SOC-2083-GUIDE-SCALE",
+        "recordingFields": [
+          "assessmentDate",
+          "evidenceSummary",
+          "ratingLevel1to4",
+          "feedback",
+          "correctiveSupportPlan",
+          "followUpDate",
+          "followUpRating"
+        ],
+        "promptType": "ORAL_REFLECTION",
+        "promptText": "“आफ्नो दैनिक जीवनमा मितव्ययिता अपनाउन र बचत गर्न” सम्बन्धी आफ्नो अनुभव वा स्थानीय परिवेशको एउटा उदाहरण आफ्नै शब्दमा स्पष्ट पार्नुहोस्। तपाईंले के बुझ्नुभयो वा के गर्नुभयो?",
+        "teacherLookFors": [
+          "उत्तर सिकाइ उपलब्धिसँग प्रत्यक्ष सम्बन्धित छ",
+          "विद्यार्थीले आफ्नै शब्दमा अर्थ/अनुभव व्यक्त गर्छ",
+          "उपयुक्त स्थानीय उदाहरण वा कारण दिन्छ"
+        ],
+        "administration": "व्यक्तिगत मौखिक प्रतिक्रिया वा जोडी/सानो समूह छलफल; आवश्यकतानुसार चित्र वा स्थानीय सामग्रीको सहारा दिन सकिन्छ।",
+        "description": "A draft low-stakes oral prompt aligned to this verified curriculum outcome. Adapt wording to the lesson and learner context."
+      },
+      {
+        "code": "BAS2082-G4-SOC-PROMPT-18-AUTHENTIC",
+        "title": "वास्तविक कार्य/प्रमाण: आफ्नो दैनिक जीवनमा मितव्ययिता अपनाउन र बचत गर्न",
+        "nodeType": "ASSESSMENT_PROMPT",
+        "order": 2,
+        "parentCode": "BAS2082-G4-SOC-2083-GUIDE-FRAMEWORK",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083",
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ],
+        "verificationStatus": "draft",
+        "learningOutcomeCode": "BAS2082-G4-SOC-LO-18",
+        "targetLearningAchievement": "आफ्नो दैनिक जीवनमा मितव्ययिता अपनाउन र बचत गर्न",
+        "authoringStatus": "EduTrack draft formative prompt; subject-teacher review required",
+        "ratingScaleReference": "BAS2082-G4-SOC-2083-GUIDE-SCALE",
+        "recordingFields": [
+          "assessmentDate",
+          "evidenceSummary",
+          "ratingLevel1to4",
+          "feedback",
+          "correctiveSupportPlan",
+          "followUpDate",
+          "followUpRating"
+        ],
+        "promptType": "AUTHENTIC_EVIDENCE_TASK",
+        "promptText": "“आफ्नो दैनिक जीवनमा मितव्ययिता अपनाउन र बचत गर्न” हासिल गरेको देखाउने आफ्नो परिवार, विद्यालय वा समुदायसँग सम्बन्धित एउटा उपयुक्त प्रमाण/कार्य तयार गर्नुहोस् वा गरेर देखाउनुहोस्। आवश्यक भए चित्र, तालिका, नक्सा, अवलोकन टिपोट वा छोटो प्रस्तुति प्रयोग गरी त्यसको अर्थ बताउनुहोस्।",
+        "teacherLookFors": [
+          "प्रमाण वा कार्य सिकाइ उपलब्धिसँग मिल्दो छ",
+          "विद्यार्थीको आफ्नै सहभागिता/समझ देखिन्छ",
+          "विद्यार्थीले प्रक्रिया वा नतिजा व्याख्या गर्न सक्छ"
+        ],
+        "administration": "कक्षा वा स्थानीय परिवेशमा सानो वास्तविक कार्य; विद्यार्थीको उमेर, पहुँच, सुरक्षा र उपलब्ध स्रोतअनुसार माध्यम छनोट गर्नुहोस्।",
+        "description": "A draft authentic-task prompt aligned to this verified curriculum outcome. This is an EduTrack suggestion, not a verbatim CDC task."
+      },
+      {
+        "code": "BAS2082-G4-SOC-PROMPT-19-ORAL",
+        "title": "मौखिक/छलफल जाँच: आफ्नो परिवारको विगत र वर्तमानको तुलना गर्न",
+        "nodeType": "ASSESSMENT_PROMPT",
+        "order": 1,
+        "parentCode": "BAS2082-G4-SOC-2083-GUIDE-FRAMEWORK",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083",
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ],
+        "verificationStatus": "draft",
+        "learningOutcomeCode": "BAS2082-G4-SOC-LO-19",
+        "targetLearningAchievement": "आफ्नो परिवारको विगत र वर्तमानको तुलना गर्न",
+        "authoringStatus": "EduTrack draft formative prompt; subject-teacher review required",
+        "ratingScaleReference": "BAS2082-G4-SOC-2083-GUIDE-SCALE",
+        "recordingFields": [
+          "assessmentDate",
+          "evidenceSummary",
+          "ratingLevel1to4",
+          "feedback",
+          "correctiveSupportPlan",
+          "followUpDate",
+          "followUpRating"
+        ],
+        "promptType": "ORAL_REFLECTION",
+        "promptText": "“आफ्नो परिवारको विगत र वर्तमानको तुलना गर्न” सम्बन्धी आफ्नो अनुभव वा स्थानीय परिवेशको एउटा उदाहरण आफ्नै शब्दमा स्पष्ट पार्नुहोस्। तपाईंले के बुझ्नुभयो वा के गर्नुभयो?",
+        "teacherLookFors": [
+          "उत्तर सिकाइ उपलब्धिसँग प्रत्यक्ष सम्बन्धित छ",
+          "विद्यार्थीले आफ्नै शब्दमा अर्थ/अनुभव व्यक्त गर्छ",
+          "उपयुक्त स्थानीय उदाहरण वा कारण दिन्छ"
+        ],
+        "administration": "व्यक्तिगत मौखिक प्रतिक्रिया वा जोडी/सानो समूह छलफल; आवश्यकतानुसार चित्र वा स्थानीय सामग्रीको सहारा दिन सकिन्छ।",
+        "description": "A draft low-stakes oral prompt aligned to this verified curriculum outcome. Adapt wording to the lesson and learner context."
+      },
+      {
+        "code": "BAS2082-G4-SOC-PROMPT-19-AUTHENTIC",
+        "title": "वास्तविक कार्य/प्रमाण: आफ्नो परिवारको विगत र वर्तमानको तुलना गर्न",
+        "nodeType": "ASSESSMENT_PROMPT",
+        "order": 2,
+        "parentCode": "BAS2082-G4-SOC-2083-GUIDE-FRAMEWORK",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083",
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ],
+        "verificationStatus": "draft",
+        "learningOutcomeCode": "BAS2082-G4-SOC-LO-19",
+        "targetLearningAchievement": "आफ्नो परिवारको विगत र वर्तमानको तुलना गर्न",
+        "authoringStatus": "EduTrack draft formative prompt; subject-teacher review required",
+        "ratingScaleReference": "BAS2082-G4-SOC-2083-GUIDE-SCALE",
+        "recordingFields": [
+          "assessmentDate",
+          "evidenceSummary",
+          "ratingLevel1to4",
+          "feedback",
+          "correctiveSupportPlan",
+          "followUpDate",
+          "followUpRating"
+        ],
+        "promptType": "AUTHENTIC_EVIDENCE_TASK",
+        "promptText": "“आफ्नो परिवारको विगत र वर्तमानको तुलना गर्न” हासिल गरेको देखाउने आफ्नो परिवार, विद्यालय वा समुदायसँग सम्बन्धित एउटा उपयुक्त प्रमाण/कार्य तयार गर्नुहोस् वा गरेर देखाउनुहोस्। आवश्यक भए चित्र, तालिका, नक्सा, अवलोकन टिपोट वा छोटो प्रस्तुति प्रयोग गरी त्यसको अर्थ बताउनुहोस्।",
+        "teacherLookFors": [
+          "प्रमाण वा कार्य सिकाइ उपलब्धिसँग मिल्दो छ",
+          "विद्यार्थीको आफ्नै सहभागिता/समझ देखिन्छ",
+          "विद्यार्थीले प्रक्रिया वा नतिजा व्याख्या गर्न सक्छ"
+        ],
+        "administration": "कक्षा वा स्थानीय परिवेशमा सानो वास्तविक कार्य; विद्यार्थीको उमेर, पहुँच, सुरक्षा र उपलब्ध स्रोतअनुसार माध्यम छनोट गर्नुहोस्।",
+        "description": "A draft authentic-task prompt aligned to this verified curriculum outcome. This is an EduTrack suggestion, not a verbatim CDC task."
+      },
+      {
+        "code": "BAS2082-G4-SOC-PROMPT-20-ORAL",
+        "title": "मौखिक/छलफल जाँच: आफ्नो गाउँठाउँको परिचय र पहिचान बताउन",
+        "nodeType": "ASSESSMENT_PROMPT",
+        "order": 1,
+        "parentCode": "BAS2082-G4-SOC-2083-GUIDE-FRAMEWORK",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083",
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ],
+        "verificationStatus": "draft",
+        "learningOutcomeCode": "BAS2082-G4-SOC-LO-20",
+        "targetLearningAchievement": "आफ्नो गाउँठाउँको परिचय र पहिचान बताउन",
+        "authoringStatus": "EduTrack draft formative prompt; subject-teacher review required",
+        "ratingScaleReference": "BAS2082-G4-SOC-2083-GUIDE-SCALE",
+        "recordingFields": [
+          "assessmentDate",
+          "evidenceSummary",
+          "ratingLevel1to4",
+          "feedback",
+          "correctiveSupportPlan",
+          "followUpDate",
+          "followUpRating"
+        ],
+        "promptType": "ORAL_REFLECTION",
+        "promptText": "“आफ्नो गाउँठाउँको परिचय र पहिचान बताउन” सम्बन्धी आफ्नो अनुभव वा स्थानीय परिवेशको एउटा उदाहरण आफ्नै शब्दमा स्पष्ट पार्नुहोस्। तपाईंले के बुझ्नुभयो वा के गर्नुभयो?",
+        "teacherLookFors": [
+          "उत्तर सिकाइ उपलब्धिसँग प्रत्यक्ष सम्बन्धित छ",
+          "विद्यार्थीले आफ्नै शब्दमा अर्थ/अनुभव व्यक्त गर्छ",
+          "उपयुक्त स्थानीय उदाहरण वा कारण दिन्छ"
+        ],
+        "administration": "व्यक्तिगत मौखिक प्रतिक्रिया वा जोडी/सानो समूह छलफल; आवश्यकतानुसार चित्र वा स्थानीय सामग्रीको सहारा दिन सकिन्छ।",
+        "description": "A draft low-stakes oral prompt aligned to this verified curriculum outcome. Adapt wording to the lesson and learner context."
+      },
+      {
+        "code": "BAS2082-G4-SOC-PROMPT-20-AUTHENTIC",
+        "title": "वास्तविक कार्य/प्रमाण: आफ्नो गाउँठाउँको परिचय र पहिचान बताउन",
+        "nodeType": "ASSESSMENT_PROMPT",
+        "order": 2,
+        "parentCode": "BAS2082-G4-SOC-2083-GUIDE-FRAMEWORK",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083",
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ],
+        "verificationStatus": "draft",
+        "learningOutcomeCode": "BAS2082-G4-SOC-LO-20",
+        "targetLearningAchievement": "आफ्नो गाउँठाउँको परिचय र पहिचान बताउन",
+        "authoringStatus": "EduTrack draft formative prompt; subject-teacher review required",
+        "ratingScaleReference": "BAS2082-G4-SOC-2083-GUIDE-SCALE",
+        "recordingFields": [
+          "assessmentDate",
+          "evidenceSummary",
+          "ratingLevel1to4",
+          "feedback",
+          "correctiveSupportPlan",
+          "followUpDate",
+          "followUpRating"
+        ],
+        "promptType": "AUTHENTIC_EVIDENCE_TASK",
+        "promptText": "“आफ्नो गाउँठाउँको परिचय र पहिचान बताउन” हासिल गरेको देखाउने आफ्नो परिवार, विद्यालय वा समुदायसँग सम्बन्धित एउटा उपयुक्त प्रमाण/कार्य तयार गर्नुहोस् वा गरेर देखाउनुहोस्। आवश्यक भए चित्र, तालिका, नक्सा, अवलोकन टिपोट वा छोटो प्रस्तुति प्रयोग गरी त्यसको अर्थ बताउनुहोस्।",
+        "teacherLookFors": [
+          "प्रमाण वा कार्य सिकाइ उपलब्धिसँग मिल्दो छ",
+          "विद्यार्थीको आफ्नै सहभागिता/समझ देखिन्छ",
+          "विद्यार्थीले प्रक्रिया वा नतिजा व्याख्या गर्न सक्छ"
+        ],
+        "administration": "कक्षा वा स्थानीय परिवेशमा सानो वास्तविक कार्य; विद्यार्थीको उमेर, पहुँच, सुरक्षा र उपलब्ध स्रोतअनुसार माध्यम छनोट गर्नुहोस्।",
+        "description": "A draft authentic-task prompt aligned to this verified curriculum outcome. This is an EduTrack suggestion, not a verbatim CDC task."
+      },
+      {
+        "code": "BAS2082-G5-SOC-PROMPT-01-ORAL",
+        "title": "मौखिक/छलफल जाँच: सामुदायिक सहभागितामा हुने विकासात्मक कार्य र तिनको आवश्यकता बताउन",
+        "nodeType": "ASSESSMENT_PROMPT",
+        "order": 1,
+        "parentCode": "BAS2082-G5-SOC-2083-GUIDE-FRAMEWORK",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083",
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ],
+        "verificationStatus": "draft",
+        "learningOutcomeCode": "BAS2082-G5-SOC-LO-01",
+        "targetLearningAchievement": "सामुदायिक सहभागितामा हुने विकासात्मक कार्य र तिनको आवश्यकता बताउन",
+        "authoringStatus": "EduTrack draft formative prompt; subject-teacher review required",
+        "ratingScaleReference": "BAS2082-G5-SOC-2083-GUIDE-SCALE",
+        "recordingFields": [
+          "assessmentDate",
+          "evidenceSummary",
+          "ratingLevel1to4",
+          "feedback",
+          "correctiveSupportPlan",
+          "followUpDate",
+          "followUpRating"
+        ],
+        "promptType": "ORAL_REFLECTION",
+        "promptText": "“सामुदायिक सहभागितामा हुने विकासात्मक कार्य र तिनको आवश्यकता बताउन” सम्बन्धी आफ्नो अनुभव वा स्थानीय परिवेशको एउटा उदाहरण आफ्नै शब्दमा स्पष्ट पार्नुहोस्। तपाईंले के बुझ्नुभयो वा के गर्नुभयो?",
+        "teacherLookFors": [
+          "उत्तर सिकाइ उपलब्धिसँग प्रत्यक्ष सम्बन्धित छ",
+          "विद्यार्थीले आफ्नै शब्दमा अर्थ/अनुभव व्यक्त गर्छ",
+          "उपयुक्त स्थानीय उदाहरण वा कारण दिन्छ"
+        ],
+        "administration": "व्यक्तिगत मौखिक प्रतिक्रिया वा जोडी/सानो समूह छलफल; आवश्यकतानुसार चित्र वा स्थानीय सामग्रीको सहारा दिन सकिन्छ।",
+        "description": "A draft low-stakes oral prompt aligned to this verified curriculum outcome. Adapt wording to the lesson and learner context."
+      },
+      {
+        "code": "BAS2082-G5-SOC-PROMPT-01-AUTHENTIC",
+        "title": "वास्तविक कार्य/प्रमाण: सामुदायिक सहभागितामा हुने विकासात्मक कार्य र तिनको आवश्यकता बताउन",
+        "nodeType": "ASSESSMENT_PROMPT",
+        "order": 2,
+        "parentCode": "BAS2082-G5-SOC-2083-GUIDE-FRAMEWORK",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083",
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ],
+        "verificationStatus": "draft",
+        "learningOutcomeCode": "BAS2082-G5-SOC-LO-01",
+        "targetLearningAchievement": "सामुदायिक सहभागितामा हुने विकासात्मक कार्य र तिनको आवश्यकता बताउन",
+        "authoringStatus": "EduTrack draft formative prompt; subject-teacher review required",
+        "ratingScaleReference": "BAS2082-G5-SOC-2083-GUIDE-SCALE",
+        "recordingFields": [
+          "assessmentDate",
+          "evidenceSummary",
+          "ratingLevel1to4",
+          "feedback",
+          "correctiveSupportPlan",
+          "followUpDate",
+          "followUpRating"
+        ],
+        "promptType": "AUTHENTIC_EVIDENCE_TASK",
+        "promptText": "“सामुदायिक सहभागितामा हुने विकासात्मक कार्य र तिनको आवश्यकता बताउन” हासिल गरेको देखाउने आफ्नो परिवार, विद्यालय वा समुदायसँग सम्बन्धित एउटा उपयुक्त प्रमाण/कार्य तयार गर्नुहोस् वा गरेर देखाउनुहोस्। आवश्यक भए चित्र, तालिका, नक्सा, अवलोकन टिपोट वा छोटो प्रस्तुति प्रयोग गरी त्यसको अर्थ बताउनुहोस्।",
+        "teacherLookFors": [
+          "प्रमाण वा कार्य सिकाइ उपलब्धिसँग मिल्दो छ",
+          "विद्यार्थीको आफ्नै सहभागिता/समझ देखिन्छ",
+          "विद्यार्थीले प्रक्रिया वा नतिजा व्याख्या गर्न सक्छ"
+        ],
+        "administration": "कक्षा वा स्थानीय परिवेशमा सानो वास्तविक कार्य; विद्यार्थीको उमेर, पहुँच, सुरक्षा र उपलब्ध स्रोतअनुसार माध्यम छनोट गर्नुहोस्।",
+        "description": "A draft authentic-task prompt aligned to this verified curriculum outcome. This is an EduTrack suggestion, not a verbatim CDC task."
+      },
+      {
+        "code": "BAS2082-G5-SOC-PROMPT-02-ORAL",
+        "title": "मौखिक/छलफल जाँच: आफ्नो समुदायमा सञ्चालित विभिन्न किसिमका सामुदायिक कार्यहरूप्रति अपनत्वको भावना विकास गरी सहयोग गर्न",
+        "nodeType": "ASSESSMENT_PROMPT",
+        "order": 1,
+        "parentCode": "BAS2082-G5-SOC-2083-GUIDE-FRAMEWORK",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083",
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ],
+        "verificationStatus": "draft",
+        "learningOutcomeCode": "BAS2082-G5-SOC-LO-02",
+        "targetLearningAchievement": "आफ्नो समुदायमा सञ्चालित विभिन्न किसिमका सामुदायिक कार्यहरूप्रति अपनत्वको भावना विकास गरी सहयोग गर्न",
+        "authoringStatus": "EduTrack draft formative prompt; subject-teacher review required",
+        "ratingScaleReference": "BAS2082-G5-SOC-2083-GUIDE-SCALE",
+        "recordingFields": [
+          "assessmentDate",
+          "evidenceSummary",
+          "ratingLevel1to4",
+          "feedback",
+          "correctiveSupportPlan",
+          "followUpDate",
+          "followUpRating"
+        ],
+        "promptType": "ORAL_REFLECTION",
+        "promptText": "“आफ्नो समुदायमा सञ्चालित विभिन्न किसिमका सामुदायिक कार्यहरूप्रति अपनत्वको भावना विकास गरी सहयोग गर्न” सम्बन्धी आफ्नो अनुभव वा स्थानीय परिवेशको एउटा उदाहरण आफ्नै शब्दमा स्पष्ट पार्नुहोस्। तपाईंले के बुझ्नुभयो वा के गर्नुभयो?",
+        "teacherLookFors": [
+          "उत्तर सिकाइ उपलब्धिसँग प्रत्यक्ष सम्बन्धित छ",
+          "विद्यार्थीले आफ्नै शब्दमा अर्थ/अनुभव व्यक्त गर्छ",
+          "उपयुक्त स्थानीय उदाहरण वा कारण दिन्छ"
+        ],
+        "administration": "व्यक्तिगत मौखिक प्रतिक्रिया वा जोडी/सानो समूह छलफल; आवश्यकतानुसार चित्र वा स्थानीय सामग्रीको सहारा दिन सकिन्छ।",
+        "description": "A draft low-stakes oral prompt aligned to this verified curriculum outcome. Adapt wording to the lesson and learner context."
+      },
+      {
+        "code": "BAS2082-G5-SOC-PROMPT-02-AUTHENTIC",
+        "title": "वास्तविक कार्य/प्रमाण: आफ्नो समुदायमा सञ्चालित विभिन्न किसिमका सामुदायिक कार्यहरूप्रति अपनत्वको भावना विकास गरी सहयोग गर्न",
+        "nodeType": "ASSESSMENT_PROMPT",
+        "order": 2,
+        "parentCode": "BAS2082-G5-SOC-2083-GUIDE-FRAMEWORK",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083",
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ],
+        "verificationStatus": "draft",
+        "learningOutcomeCode": "BAS2082-G5-SOC-LO-02",
+        "targetLearningAchievement": "आफ्नो समुदायमा सञ्चालित विभिन्न किसिमका सामुदायिक कार्यहरूप्रति अपनत्वको भावना विकास गरी सहयोग गर्न",
+        "authoringStatus": "EduTrack draft formative prompt; subject-teacher review required",
+        "ratingScaleReference": "BAS2082-G5-SOC-2083-GUIDE-SCALE",
+        "recordingFields": [
+          "assessmentDate",
+          "evidenceSummary",
+          "ratingLevel1to4",
+          "feedback",
+          "correctiveSupportPlan",
+          "followUpDate",
+          "followUpRating"
+        ],
+        "promptType": "AUTHENTIC_EVIDENCE_TASK",
+        "promptText": "“आफ्नो समुदायमा सञ्चालित विभिन्न किसिमका सामुदायिक कार्यहरूप्रति अपनत्वको भावना विकास गरी सहयोग गर्न” हासिल गरेको देखाउने आफ्नो परिवार, विद्यालय वा समुदायसँग सम्बन्धित एउटा उपयुक्त प्रमाण/कार्य तयार गर्नुहोस् वा गरेर देखाउनुहोस्। आवश्यक भए चित्र, तालिका, नक्सा, अवलोकन टिपोट वा छोटो प्रस्तुति प्रयोग गरी त्यसको अर्थ बताउनुहोस्।",
+        "teacherLookFors": [
+          "प्रमाण वा कार्य सिकाइ उपलब्धिसँग मिल्दो छ",
+          "विद्यार्थीको आफ्नै सहभागिता/समझ देखिन्छ",
+          "विद्यार्थीले प्रक्रिया वा नतिजा व्याख्या गर्न सक्छ"
+        ],
+        "administration": "कक्षा वा स्थानीय परिवेशमा सानो वास्तविक कार्य; विद्यार्थीको उमेर, पहुँच, सुरक्षा र उपलब्ध स्रोतअनुसार माध्यम छनोट गर्नुहोस्।",
+        "description": "A draft authentic-task prompt aligned to this verified curriculum outcome. This is an EduTrack suggestion, not a verbatim CDC task."
+      },
+      {
+        "code": "BAS2082-G5-SOC-PROMPT-03-ORAL",
+        "title": "मौखिक/छलफल जाँच: असल आचरण विकास र अभ्यास गर्न",
+        "nodeType": "ASSESSMENT_PROMPT",
+        "order": 1,
+        "parentCode": "BAS2082-G5-SOC-2083-GUIDE-FRAMEWORK",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083",
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ],
+        "verificationStatus": "draft",
+        "learningOutcomeCode": "BAS2082-G5-SOC-LO-03",
+        "targetLearningAchievement": "असल आचरण विकास र अभ्यास गर्न",
+        "authoringStatus": "EduTrack draft formative prompt; subject-teacher review required",
+        "ratingScaleReference": "BAS2082-G5-SOC-2083-GUIDE-SCALE",
+        "recordingFields": [
+          "assessmentDate",
+          "evidenceSummary",
+          "ratingLevel1to4",
+          "feedback",
+          "correctiveSupportPlan",
+          "followUpDate",
+          "followUpRating"
+        ],
+        "promptType": "ORAL_REFLECTION",
+        "promptText": "“असल आचरण विकास र अभ्यास गर्न” सम्बन्धी आफ्नो अनुभव वा स्थानीय परिवेशको एउटा उदाहरण आफ्नै शब्दमा स्पष्ट पार्नुहोस्। तपाईंले के बुझ्नुभयो वा के गर्नुभयो?",
+        "teacherLookFors": [
+          "उत्तर सिकाइ उपलब्धिसँग प्रत्यक्ष सम्बन्धित छ",
+          "विद्यार्थीले आफ्नै शब्दमा अर्थ/अनुभव व्यक्त गर्छ",
+          "उपयुक्त स्थानीय उदाहरण वा कारण दिन्छ"
+        ],
+        "administration": "व्यक्तिगत मौखिक प्रतिक्रिया वा जोडी/सानो समूह छलफल; आवश्यकतानुसार चित्र वा स्थानीय सामग्रीको सहारा दिन सकिन्छ।",
+        "description": "A draft low-stakes oral prompt aligned to this verified curriculum outcome. Adapt wording to the lesson and learner context."
+      },
+      {
+        "code": "BAS2082-G5-SOC-PROMPT-03-AUTHENTIC",
+        "title": "वास्तविक कार्य/प्रमाण: असल आचरण विकास र अभ्यास गर्न",
+        "nodeType": "ASSESSMENT_PROMPT",
+        "order": 2,
+        "parentCode": "BAS2082-G5-SOC-2083-GUIDE-FRAMEWORK",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083",
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ],
+        "verificationStatus": "draft",
+        "learningOutcomeCode": "BAS2082-G5-SOC-LO-03",
+        "targetLearningAchievement": "असल आचरण विकास र अभ्यास गर्न",
+        "authoringStatus": "EduTrack draft formative prompt; subject-teacher review required",
+        "ratingScaleReference": "BAS2082-G5-SOC-2083-GUIDE-SCALE",
+        "recordingFields": [
+          "assessmentDate",
+          "evidenceSummary",
+          "ratingLevel1to4",
+          "feedback",
+          "correctiveSupportPlan",
+          "followUpDate",
+          "followUpRating"
+        ],
+        "promptType": "AUTHENTIC_EVIDENCE_TASK",
+        "promptText": "“असल आचरण विकास र अभ्यास गर्न” हासिल गरेको देखाउने आफ्नो परिवार, विद्यालय वा समुदायसँग सम्बन्धित एउटा उपयुक्त प्रमाण/कार्य तयार गर्नुहोस् वा गरेर देखाउनुहोस्। आवश्यक भए चित्र, तालिका, नक्सा, अवलोकन टिपोट वा छोटो प्रस्तुति प्रयोग गरी त्यसको अर्थ बताउनुहोस्।",
+        "teacherLookFors": [
+          "प्रमाण वा कार्य सिकाइ उपलब्धिसँग मिल्दो छ",
+          "विद्यार्थीको आफ्नै सहभागिता/समझ देखिन्छ",
+          "विद्यार्थीले प्रक्रिया वा नतिजा व्याख्या गर्न सक्छ"
+        ],
+        "administration": "कक्षा वा स्थानीय परिवेशमा सानो वास्तविक कार्य; विद्यार्थीको उमेर, पहुँच, सुरक्षा र उपलब्ध स्रोतअनुसार माध्यम छनोट गर्नुहोस्।",
+        "description": "A draft authentic-task prompt aligned to this verified curriculum outcome. This is an EduTrack suggestion, not a verbatim CDC task."
+      },
+      {
+        "code": "BAS2082-G5-SOC-PROMPT-04-ORAL",
+        "title": "मौखिक/छलफल जाँच: स्थानीय परम्परागत सामाजिक मान्यता तथा प्रचलनहरूको पहिचान गर्न",
+        "nodeType": "ASSESSMENT_PROMPT",
+        "order": 1,
+        "parentCode": "BAS2082-G5-SOC-2083-GUIDE-FRAMEWORK",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083",
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ],
+        "verificationStatus": "draft",
+        "learningOutcomeCode": "BAS2082-G5-SOC-LO-04",
+        "targetLearningAchievement": "स्थानीय परम्परागत सामाजिक मान्यता तथा प्रचलनहरूको पहिचान गर्न",
+        "authoringStatus": "EduTrack draft formative prompt; subject-teacher review required",
+        "ratingScaleReference": "BAS2082-G5-SOC-2083-GUIDE-SCALE",
+        "recordingFields": [
+          "assessmentDate",
+          "evidenceSummary",
+          "ratingLevel1to4",
+          "feedback",
+          "correctiveSupportPlan",
+          "followUpDate",
+          "followUpRating"
+        ],
+        "promptType": "ORAL_REFLECTION",
+        "promptText": "“स्थानीय परम्परागत सामाजिक मान्यता तथा प्रचलनहरूको पहिचान गर्न” सम्बन्धी आफ्नो अनुभव वा स्थानीय परिवेशको एउटा उदाहरण आफ्नै शब्दमा स्पष्ट पार्नुहोस्। तपाईंले के बुझ्नुभयो वा के गर्नुभयो?",
+        "teacherLookFors": [
+          "उत्तर सिकाइ उपलब्धिसँग प्रत्यक्ष सम्बन्धित छ",
+          "विद्यार्थीले आफ्नै शब्दमा अर्थ/अनुभव व्यक्त गर्छ",
+          "उपयुक्त स्थानीय उदाहरण वा कारण दिन्छ"
+        ],
+        "administration": "व्यक्तिगत मौखिक प्रतिक्रिया वा जोडी/सानो समूह छलफल; आवश्यकतानुसार चित्र वा स्थानीय सामग्रीको सहारा दिन सकिन्छ।",
+        "description": "A draft low-stakes oral prompt aligned to this verified curriculum outcome. Adapt wording to the lesson and learner context."
+      },
+      {
+        "code": "BAS2082-G5-SOC-PROMPT-04-AUTHENTIC",
+        "title": "वास्तविक कार्य/प्रमाण: स्थानीय परम्परागत सामाजिक मान्यता तथा प्रचलनहरूको पहिचान गर्न",
+        "nodeType": "ASSESSMENT_PROMPT",
+        "order": 2,
+        "parentCode": "BAS2082-G5-SOC-2083-GUIDE-FRAMEWORK",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083",
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ],
+        "verificationStatus": "draft",
+        "learningOutcomeCode": "BAS2082-G5-SOC-LO-04",
+        "targetLearningAchievement": "स्थानीय परम्परागत सामाजिक मान्यता तथा प्रचलनहरूको पहिचान गर्न",
+        "authoringStatus": "EduTrack draft formative prompt; subject-teacher review required",
+        "ratingScaleReference": "BAS2082-G5-SOC-2083-GUIDE-SCALE",
+        "recordingFields": [
+          "assessmentDate",
+          "evidenceSummary",
+          "ratingLevel1to4",
+          "feedback",
+          "correctiveSupportPlan",
+          "followUpDate",
+          "followUpRating"
+        ],
+        "promptType": "AUTHENTIC_EVIDENCE_TASK",
+        "promptText": "“स्थानीय परम्परागत सामाजिक मान्यता तथा प्रचलनहरूको पहिचान गर्न” हासिल गरेको देखाउने आफ्नो परिवार, विद्यालय वा समुदायसँग सम्बन्धित एउटा उपयुक्त प्रमाण/कार्य तयार गर्नुहोस् वा गरेर देखाउनुहोस्। आवश्यक भए चित्र, तालिका, नक्सा, अवलोकन टिपोट वा छोटो प्रस्तुति प्रयोग गरी त्यसको अर्थ बताउनुहोस्।",
+        "teacherLookFors": [
+          "प्रमाण वा कार्य सिकाइ उपलब्धिसँग मिल्दो छ",
+          "विद्यार्थीको आफ्नै सहभागिता/समझ देखिन्छ",
+          "विद्यार्थीले प्रक्रिया वा नतिजा व्याख्या गर्न सक्छ"
+        ],
+        "administration": "कक्षा वा स्थानीय परिवेशमा सानो वास्तविक कार्य; विद्यार्थीको उमेर, पहुँच, सुरक्षा र उपलब्ध स्रोतअनुसार माध्यम छनोट गर्नुहोस्।",
+        "description": "A draft authentic-task prompt aligned to this verified curriculum outcome. This is an EduTrack suggestion, not a verbatim CDC task."
+      },
+      {
+        "code": "BAS2082-G5-SOC-PROMPT-05-ORAL",
+        "title": "मौखिक/छलफल जाँच: समुदायका प्रेरणादायी व्यक्तित्वको पहिचान गरी योगदानको सम्मान गर्न",
+        "nodeType": "ASSESSMENT_PROMPT",
+        "order": 1,
+        "parentCode": "BAS2082-G5-SOC-2083-GUIDE-FRAMEWORK",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083",
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ],
+        "verificationStatus": "draft",
+        "learningOutcomeCode": "BAS2082-G5-SOC-LO-05",
+        "targetLearningAchievement": "समुदायका प्रेरणादायी व्यक्तित्वको पहिचान गरी योगदानको सम्मान गर्न",
+        "authoringStatus": "EduTrack draft formative prompt; subject-teacher review required",
+        "ratingScaleReference": "BAS2082-G5-SOC-2083-GUIDE-SCALE",
+        "recordingFields": [
+          "assessmentDate",
+          "evidenceSummary",
+          "ratingLevel1to4",
+          "feedback",
+          "correctiveSupportPlan",
+          "followUpDate",
+          "followUpRating"
+        ],
+        "promptType": "ORAL_REFLECTION",
+        "promptText": "“समुदायका प्रेरणादायी व्यक्तित्वको पहिचान गरी योगदानको सम्मान गर्न” सम्बन्धी आफ्नो अनुभव वा स्थानीय परिवेशको एउटा उदाहरण आफ्नै शब्दमा स्पष्ट पार्नुहोस्। तपाईंले के बुझ्नुभयो वा के गर्नुभयो?",
+        "teacherLookFors": [
+          "उत्तर सिकाइ उपलब्धिसँग प्रत्यक्ष सम्बन्धित छ",
+          "विद्यार्थीले आफ्नै शब्दमा अर्थ/अनुभव व्यक्त गर्छ",
+          "उपयुक्त स्थानीय उदाहरण वा कारण दिन्छ"
+        ],
+        "administration": "व्यक्तिगत मौखिक प्रतिक्रिया वा जोडी/सानो समूह छलफल; आवश्यकतानुसार चित्र वा स्थानीय सामग्रीको सहारा दिन सकिन्छ।",
+        "description": "A draft low-stakes oral prompt aligned to this verified curriculum outcome. Adapt wording to the lesson and learner context."
+      },
+      {
+        "code": "BAS2082-G5-SOC-PROMPT-05-AUTHENTIC",
+        "title": "वास्तविक कार्य/प्रमाण: समुदायका प्रेरणादायी व्यक्तित्वको पहिचान गरी योगदानको सम्मान गर्न",
+        "nodeType": "ASSESSMENT_PROMPT",
+        "order": 2,
+        "parentCode": "BAS2082-G5-SOC-2083-GUIDE-FRAMEWORK",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083",
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ],
+        "verificationStatus": "draft",
+        "learningOutcomeCode": "BAS2082-G5-SOC-LO-05",
+        "targetLearningAchievement": "समुदायका प्रेरणादायी व्यक्तित्वको पहिचान गरी योगदानको सम्मान गर्न",
+        "authoringStatus": "EduTrack draft formative prompt; subject-teacher review required",
+        "ratingScaleReference": "BAS2082-G5-SOC-2083-GUIDE-SCALE",
+        "recordingFields": [
+          "assessmentDate",
+          "evidenceSummary",
+          "ratingLevel1to4",
+          "feedback",
+          "correctiveSupportPlan",
+          "followUpDate",
+          "followUpRating"
+        ],
+        "promptType": "AUTHENTIC_EVIDENCE_TASK",
+        "promptText": "“समुदायका प्रेरणादायी व्यक्तित्वको पहिचान गरी योगदानको सम्मान गर्न” हासिल गरेको देखाउने आफ्नो परिवार, विद्यालय वा समुदायसँग सम्बन्धित एउटा उपयुक्त प्रमाण/कार्य तयार गर्नुहोस् वा गरेर देखाउनुहोस्। आवश्यक भए चित्र, तालिका, नक्सा, अवलोकन टिपोट वा छोटो प्रस्तुति प्रयोग गरी त्यसको अर्थ बताउनुहोस्।",
+        "teacherLookFors": [
+          "प्रमाण वा कार्य सिकाइ उपलब्धिसँग मिल्दो छ",
+          "विद्यार्थीको आफ्नै सहभागिता/समझ देखिन्छ",
+          "विद्यार्थीले प्रक्रिया वा नतिजा व्याख्या गर्न सक्छ"
+        ],
+        "administration": "कक्षा वा स्थानीय परिवेशमा सानो वास्तविक कार्य; विद्यार्थीको उमेर, पहुँच, सुरक्षा र उपलब्ध स्रोतअनुसार माध्यम छनोट गर्नुहोस्।",
+        "description": "A draft authentic-task prompt aligned to this verified curriculum outcome. This is an EduTrack suggestion, not a verbatim CDC task."
+      },
+      {
+        "code": "BAS2082-G5-SOC-PROMPT-06-ORAL",
+        "title": "मौखिक/छलफल जाँच: असल समाजका बाधकत्वहरूको पहिचान गरी तिनीहरूका विरुद्ध परिवार र समुदायमा सचेतना विस्तार गर्न",
+        "nodeType": "ASSESSMENT_PROMPT",
+        "order": 1,
+        "parentCode": "BAS2082-G5-SOC-2083-GUIDE-FRAMEWORK",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083",
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ],
+        "verificationStatus": "draft",
+        "learningOutcomeCode": "BAS2082-G5-SOC-LO-06",
+        "targetLearningAchievement": "असल समाजका बाधकत्वहरूको पहिचान गरी तिनीहरूका विरुद्ध परिवार र समुदायमा सचेतना विस्तार गर्न",
+        "authoringStatus": "EduTrack draft formative prompt; subject-teacher review required",
+        "ratingScaleReference": "BAS2082-G5-SOC-2083-GUIDE-SCALE",
+        "recordingFields": [
+          "assessmentDate",
+          "evidenceSummary",
+          "ratingLevel1to4",
+          "feedback",
+          "correctiveSupportPlan",
+          "followUpDate",
+          "followUpRating"
+        ],
+        "promptType": "ORAL_REFLECTION",
+        "promptText": "“असल समाजका बाधकत्वहरूको पहिचान गरी तिनीहरूका विरुद्ध परिवार र समुदायमा सचेतना विस्तार गर्न” सम्बन्धी आफ्नो अनुभव वा स्थानीय परिवेशको एउटा उदाहरण आफ्नै शब्दमा स्पष्ट पार्नुहोस्। तपाईंले के बुझ्नुभयो वा के गर्नुभयो?",
+        "teacherLookFors": [
+          "उत्तर सिकाइ उपलब्धिसँग प्रत्यक्ष सम्बन्धित छ",
+          "विद्यार्थीले आफ्नै शब्दमा अर्थ/अनुभव व्यक्त गर्छ",
+          "उपयुक्त स्थानीय उदाहरण वा कारण दिन्छ"
+        ],
+        "administration": "व्यक्तिगत मौखिक प्रतिक्रिया वा जोडी/सानो समूह छलफल; आवश्यकतानुसार चित्र वा स्थानीय सामग्रीको सहारा दिन सकिन्छ।",
+        "description": "A draft low-stakes oral prompt aligned to this verified curriculum outcome. Adapt wording to the lesson and learner context."
+      },
+      {
+        "code": "BAS2082-G5-SOC-PROMPT-06-AUTHENTIC",
+        "title": "वास्तविक कार्य/प्रमाण: असल समाजका बाधकत्वहरूको पहिचान गरी तिनीहरूका विरुद्ध परिवार र समुदायमा सचेतना विस्तार गर्न",
+        "nodeType": "ASSESSMENT_PROMPT",
+        "order": 2,
+        "parentCode": "BAS2082-G5-SOC-2083-GUIDE-FRAMEWORK",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083",
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ],
+        "verificationStatus": "draft",
+        "learningOutcomeCode": "BAS2082-G5-SOC-LO-06",
+        "targetLearningAchievement": "असल समाजका बाधकत्वहरूको पहिचान गरी तिनीहरूका विरुद्ध परिवार र समुदायमा सचेतना विस्तार गर्न",
+        "authoringStatus": "EduTrack draft formative prompt; subject-teacher review required",
+        "ratingScaleReference": "BAS2082-G5-SOC-2083-GUIDE-SCALE",
+        "recordingFields": [
+          "assessmentDate",
+          "evidenceSummary",
+          "ratingLevel1to4",
+          "feedback",
+          "correctiveSupportPlan",
+          "followUpDate",
+          "followUpRating"
+        ],
+        "promptType": "AUTHENTIC_EVIDENCE_TASK",
+        "promptText": "“असल समाजका बाधकत्वहरूको पहिचान गरी तिनीहरूका विरुद्ध परिवार र समुदायमा सचेतना विस्तार गर्न” हासिल गरेको देखाउने आफ्नो परिवार, विद्यालय वा समुदायसँग सम्बन्धित एउटा उपयुक्त प्रमाण/कार्य तयार गर्नुहोस् वा गरेर देखाउनुहोस्। आवश्यक भए चित्र, तालिका, नक्सा, अवलोकन टिपोट वा छोटो प्रस्तुति प्रयोग गरी त्यसको अर्थ बताउनुहोस्।",
+        "teacherLookFors": [
+          "प्रमाण वा कार्य सिकाइ उपलब्धिसँग मिल्दो छ",
+          "विद्यार्थीको आफ्नै सहभागिता/समझ देखिन्छ",
+          "विद्यार्थीले प्रक्रिया वा नतिजा व्याख्या गर्न सक्छ"
+        ],
+        "administration": "कक्षा वा स्थानीय परिवेशमा सानो वास्तविक कार्य; विद्यार्थीको उमेर, पहुँच, सुरक्षा र उपलब्ध स्रोतअनुसार माध्यम छनोट गर्नुहोस्।",
+        "description": "A draft authentic-task prompt aligned to this verified curriculum outcome. This is an EduTrack suggestion, not a verbatim CDC task."
+      },
+      {
+        "code": "BAS2082-G5-SOC-PROMPT-07-ORAL",
+        "title": "मौखिक/छलफल जाँच: असल समाज निर्माणमा उचित भूमिका निर्वाह गर्न",
+        "nodeType": "ASSESSMENT_PROMPT",
+        "order": 1,
+        "parentCode": "BAS2082-G5-SOC-2083-GUIDE-FRAMEWORK",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083",
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ],
+        "verificationStatus": "draft",
+        "learningOutcomeCode": "BAS2082-G5-SOC-LO-07",
+        "targetLearningAchievement": "असल समाज निर्माणमा उचित भूमिका निर्वाह गर्न",
+        "authoringStatus": "EduTrack draft formative prompt; subject-teacher review required",
+        "ratingScaleReference": "BAS2082-G5-SOC-2083-GUIDE-SCALE",
+        "recordingFields": [
+          "assessmentDate",
+          "evidenceSummary",
+          "ratingLevel1to4",
+          "feedback",
+          "correctiveSupportPlan",
+          "followUpDate",
+          "followUpRating"
+        ],
+        "promptType": "ORAL_REFLECTION",
+        "promptText": "“असल समाज निर्माणमा उचित भूमिका निर्वाह गर्न” सम्बन्धी आफ्नो अनुभव वा स्थानीय परिवेशको एउटा उदाहरण आफ्नै शब्दमा स्पष्ट पार्नुहोस्। तपाईंले के बुझ्नुभयो वा के गर्नुभयो?",
+        "teacherLookFors": [
+          "उत्तर सिकाइ उपलब्धिसँग प्रत्यक्ष सम्बन्धित छ",
+          "विद्यार्थीले आफ्नै शब्दमा अर्थ/अनुभव व्यक्त गर्छ",
+          "उपयुक्त स्थानीय उदाहरण वा कारण दिन्छ"
+        ],
+        "administration": "व्यक्तिगत मौखिक प्रतिक्रिया वा जोडी/सानो समूह छलफल; आवश्यकतानुसार चित्र वा स्थानीय सामग्रीको सहारा दिन सकिन्छ।",
+        "description": "A draft low-stakes oral prompt aligned to this verified curriculum outcome. Adapt wording to the lesson and learner context."
+      },
+      {
+        "code": "BAS2082-G5-SOC-PROMPT-07-AUTHENTIC",
+        "title": "वास्तविक कार्य/प्रमाण: असल समाज निर्माणमा उचित भूमिका निर्वाह गर्न",
+        "nodeType": "ASSESSMENT_PROMPT",
+        "order": 2,
+        "parentCode": "BAS2082-G5-SOC-2083-GUIDE-FRAMEWORK",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083",
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ],
+        "verificationStatus": "draft",
+        "learningOutcomeCode": "BAS2082-G5-SOC-LO-07",
+        "targetLearningAchievement": "असल समाज निर्माणमा उचित भूमिका निर्वाह गर्न",
+        "authoringStatus": "EduTrack draft formative prompt; subject-teacher review required",
+        "ratingScaleReference": "BAS2082-G5-SOC-2083-GUIDE-SCALE",
+        "recordingFields": [
+          "assessmentDate",
+          "evidenceSummary",
+          "ratingLevel1to4",
+          "feedback",
+          "correctiveSupportPlan",
+          "followUpDate",
+          "followUpRating"
+        ],
+        "promptType": "AUTHENTIC_EVIDENCE_TASK",
+        "promptText": "“असल समाज निर्माणमा उचित भूमिका निर्वाह गर्न” हासिल गरेको देखाउने आफ्नो परिवार, विद्यालय वा समुदायसँग सम्बन्धित एउटा उपयुक्त प्रमाण/कार्य तयार गर्नुहोस् वा गरेर देखाउनुहोस्। आवश्यक भए चित्र, तालिका, नक्सा, अवलोकन टिपोट वा छोटो प्रस्तुति प्रयोग गरी त्यसको अर्थ बताउनुहोस्।",
+        "teacherLookFors": [
+          "प्रमाण वा कार्य सिकाइ उपलब्धिसँग मिल्दो छ",
+          "विद्यार्थीको आफ्नै सहभागिता/समझ देखिन्छ",
+          "विद्यार्थीले प्रक्रिया वा नतिजा व्याख्या गर्न सक्छ"
+        ],
+        "administration": "कक्षा वा स्थानीय परिवेशमा सानो वास्तविक कार्य; विद्यार्थीको उमेर, पहुँच, सुरक्षा र उपलब्ध स्रोतअनुसार माध्यम छनोट गर्नुहोस्।",
+        "description": "A draft authentic-task prompt aligned to this verified curriculum outcome. This is an EduTrack suggestion, not a verbatim CDC task."
+      },
+      {
+        "code": "BAS2082-G5-SOC-PROMPT-08-ORAL",
+        "title": "मौखिक/छलफल जाँच: असल समाज निर्माणमा बालक्लबको भूमिका खोजी गर्न र सहभागी हुन",
+        "nodeType": "ASSESSMENT_PROMPT",
+        "order": 1,
+        "parentCode": "BAS2082-G5-SOC-2083-GUIDE-FRAMEWORK",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083",
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ],
+        "verificationStatus": "draft",
+        "learningOutcomeCode": "BAS2082-G5-SOC-LO-08",
+        "targetLearningAchievement": "असल समाज निर्माणमा बालक्लबको भूमिका खोजी गर्न र सहभागी हुन",
+        "authoringStatus": "EduTrack draft formative prompt; subject-teacher review required",
+        "ratingScaleReference": "BAS2082-G5-SOC-2083-GUIDE-SCALE",
+        "recordingFields": [
+          "assessmentDate",
+          "evidenceSummary",
+          "ratingLevel1to4",
+          "feedback",
+          "correctiveSupportPlan",
+          "followUpDate",
+          "followUpRating"
+        ],
+        "promptType": "ORAL_REFLECTION",
+        "promptText": "“असल समाज निर्माणमा बालक्लबको भूमिका खोजी गर्न र सहभागी हुन” सम्बन्धी आफ्नो अनुभव वा स्थानीय परिवेशको एउटा उदाहरण आफ्नै शब्दमा स्पष्ट पार्नुहोस्। तपाईंले के बुझ्नुभयो वा के गर्नुभयो?",
+        "teacherLookFors": [
+          "उत्तर सिकाइ उपलब्धिसँग प्रत्यक्ष सम्बन्धित छ",
+          "विद्यार्थीले आफ्नै शब्दमा अर्थ/अनुभव व्यक्त गर्छ",
+          "उपयुक्त स्थानीय उदाहरण वा कारण दिन्छ"
+        ],
+        "administration": "व्यक्तिगत मौखिक प्रतिक्रिया वा जोडी/सानो समूह छलफल; आवश्यकतानुसार चित्र वा स्थानीय सामग्रीको सहारा दिन सकिन्छ।",
+        "description": "A draft low-stakes oral prompt aligned to this verified curriculum outcome. Adapt wording to the lesson and learner context."
+      },
+      {
+        "code": "BAS2082-G5-SOC-PROMPT-08-AUTHENTIC",
+        "title": "वास्तविक कार्य/प्रमाण: असल समाज निर्माणमा बालक्लबको भूमिका खोजी गर्न र सहभागी हुन",
+        "nodeType": "ASSESSMENT_PROMPT",
+        "order": 2,
+        "parentCode": "BAS2082-G5-SOC-2083-GUIDE-FRAMEWORK",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083",
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ],
+        "verificationStatus": "draft",
+        "learningOutcomeCode": "BAS2082-G5-SOC-LO-08",
+        "targetLearningAchievement": "असल समाज निर्माणमा बालक्लबको भूमिका खोजी गर्न र सहभागी हुन",
+        "authoringStatus": "EduTrack draft formative prompt; subject-teacher review required",
+        "ratingScaleReference": "BAS2082-G5-SOC-2083-GUIDE-SCALE",
+        "recordingFields": [
+          "assessmentDate",
+          "evidenceSummary",
+          "ratingLevel1to4",
+          "feedback",
+          "correctiveSupportPlan",
+          "followUpDate",
+          "followUpRating"
+        ],
+        "promptType": "AUTHENTIC_EVIDENCE_TASK",
+        "promptText": "“असल समाज निर्माणमा बालक्लबको भूमिका खोजी गर्न र सहभागी हुन” हासिल गरेको देखाउने आफ्नो परिवार, विद्यालय वा समुदायसँग सम्बन्धित एउटा उपयुक्त प्रमाण/कार्य तयार गर्नुहोस् वा गरेर देखाउनुहोस्। आवश्यक भए चित्र, तालिका, नक्सा, अवलोकन टिपोट वा छोटो प्रस्तुति प्रयोग गरी त्यसको अर्थ बताउनुहोस्।",
+        "teacherLookFors": [
+          "प्रमाण वा कार्य सिकाइ उपलब्धिसँग मिल्दो छ",
+          "विद्यार्थीको आफ्नै सहभागिता/समझ देखिन्छ",
+          "विद्यार्थीले प्रक्रिया वा नतिजा व्याख्या गर्न सक्छ"
+        ],
+        "administration": "कक्षा वा स्थानीय परिवेशमा सानो वास्तविक कार्य; विद्यार्थीको उमेर, पहुँच, सुरक्षा र उपलब्ध स्रोतअनुसार माध्यम छनोट गर्नुहोस्।",
+        "description": "A draft authentic-task prompt aligned to this verified curriculum outcome. This is an EduTrack suggestion, not a verbatim CDC task."
+      },
+      {
+        "code": "BAS2082-G5-SOC-PROMPT-09-ORAL",
+        "title": "मौखिक/छलफल जाँच: समुदायप्रति आफ्नो जिम्मेवारी पूरा गर्न र अधिकारको उपयोग गर्न",
+        "nodeType": "ASSESSMENT_PROMPT",
+        "order": 1,
+        "parentCode": "BAS2082-G5-SOC-2083-GUIDE-FRAMEWORK",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083",
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ],
+        "verificationStatus": "draft",
+        "learningOutcomeCode": "BAS2082-G5-SOC-LO-09",
+        "targetLearningAchievement": "समुदायप्रति आफ्नो जिम्मेवारी पूरा गर्न र अधिकारको उपयोग गर्न",
+        "authoringStatus": "EduTrack draft formative prompt; subject-teacher review required",
+        "ratingScaleReference": "BAS2082-G5-SOC-2083-GUIDE-SCALE",
+        "recordingFields": [
+          "assessmentDate",
+          "evidenceSummary",
+          "ratingLevel1to4",
+          "feedback",
+          "correctiveSupportPlan",
+          "followUpDate",
+          "followUpRating"
+        ],
+        "promptType": "ORAL_REFLECTION",
+        "promptText": "“समुदायप्रति आफ्नो जिम्मेवारी पूरा गर्न र अधिकारको उपयोग गर्न” सम्बन्धी आफ्नो अनुभव वा स्थानीय परिवेशको एउटा उदाहरण आफ्नै शब्दमा स्पष्ट पार्नुहोस्। तपाईंले के बुझ्नुभयो वा के गर्नुभयो?",
+        "teacherLookFors": [
+          "उत्तर सिकाइ उपलब्धिसँग प्रत्यक्ष सम्बन्धित छ",
+          "विद्यार्थीले आफ्नै शब्दमा अर्थ/अनुभव व्यक्त गर्छ",
+          "उपयुक्त स्थानीय उदाहरण वा कारण दिन्छ"
+        ],
+        "administration": "व्यक्तिगत मौखिक प्रतिक्रिया वा जोडी/सानो समूह छलफल; आवश्यकतानुसार चित्र वा स्थानीय सामग्रीको सहारा दिन सकिन्छ।",
+        "description": "A draft low-stakes oral prompt aligned to this verified curriculum outcome. Adapt wording to the lesson and learner context."
+      },
+      {
+        "code": "BAS2082-G5-SOC-PROMPT-09-AUTHENTIC",
+        "title": "वास्तविक कार्य/प्रमाण: समुदायप्रति आफ्नो जिम्मेवारी पूरा गर्न र अधिकारको उपयोग गर्न",
+        "nodeType": "ASSESSMENT_PROMPT",
+        "order": 2,
+        "parentCode": "BAS2082-G5-SOC-2083-GUIDE-FRAMEWORK",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083",
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ],
+        "verificationStatus": "draft",
+        "learningOutcomeCode": "BAS2082-G5-SOC-LO-09",
+        "targetLearningAchievement": "समुदायप्रति आफ्नो जिम्मेवारी पूरा गर्न र अधिकारको उपयोग गर्न",
+        "authoringStatus": "EduTrack draft formative prompt; subject-teacher review required",
+        "ratingScaleReference": "BAS2082-G5-SOC-2083-GUIDE-SCALE",
+        "recordingFields": [
+          "assessmentDate",
+          "evidenceSummary",
+          "ratingLevel1to4",
+          "feedback",
+          "correctiveSupportPlan",
+          "followUpDate",
+          "followUpRating"
+        ],
+        "promptType": "AUTHENTIC_EVIDENCE_TASK",
+        "promptText": "“समुदायप्रति आफ्नो जिम्मेवारी पूरा गर्न र अधिकारको उपयोग गर्न” हासिल गरेको देखाउने आफ्नो परिवार, विद्यालय वा समुदायसँग सम्बन्धित एउटा उपयुक्त प्रमाण/कार्य तयार गर्नुहोस् वा गरेर देखाउनुहोस्। आवश्यक भए चित्र, तालिका, नक्सा, अवलोकन टिपोट वा छोटो प्रस्तुति प्रयोग गरी त्यसको अर्थ बताउनुहोस्।",
+        "teacherLookFors": [
+          "प्रमाण वा कार्य सिकाइ उपलब्धिसँग मिल्दो छ",
+          "विद्यार्थीको आफ्नै सहभागिता/समझ देखिन्छ",
+          "विद्यार्थीले प्रक्रिया वा नतिजा व्याख्या गर्न सक्छ"
+        ],
+        "administration": "कक्षा वा स्थानीय परिवेशमा सानो वास्तविक कार्य; विद्यार्थीको उमेर, पहुँच, सुरक्षा र उपलब्ध स्रोतअनुसार माध्यम छनोट गर्नुहोस्।",
+        "description": "A draft authentic-task prompt aligned to this verified curriculum outcome. This is an EduTrack suggestion, not a verbatim CDC task."
+      },
+      {
+        "code": "BAS2082-G5-SOC-PROMPT-10-ORAL",
+        "title": "मौखिक/छलफल जाँच: आधारभूत सामाजिक नियमहरूको पालना गर्न",
+        "nodeType": "ASSESSMENT_PROMPT",
+        "order": 1,
+        "parentCode": "BAS2082-G5-SOC-2083-GUIDE-FRAMEWORK",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083",
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ],
+        "verificationStatus": "draft",
+        "learningOutcomeCode": "BAS2082-G5-SOC-LO-10",
+        "targetLearningAchievement": "आधारभूत सामाजिक नियमहरूको पालना गर्न",
+        "authoringStatus": "EduTrack draft formative prompt; subject-teacher review required",
+        "ratingScaleReference": "BAS2082-G5-SOC-2083-GUIDE-SCALE",
+        "recordingFields": [
+          "assessmentDate",
+          "evidenceSummary",
+          "ratingLevel1to4",
+          "feedback",
+          "correctiveSupportPlan",
+          "followUpDate",
+          "followUpRating"
+        ],
+        "promptType": "ORAL_REFLECTION",
+        "promptText": "“आधारभूत सामाजिक नियमहरूको पालना गर्न” सम्बन्धी आफ्नो अनुभव वा स्थानीय परिवेशको एउटा उदाहरण आफ्नै शब्दमा स्पष्ट पार्नुहोस्। तपाईंले के बुझ्नुभयो वा के गर्नुभयो?",
+        "teacherLookFors": [
+          "उत्तर सिकाइ उपलब्धिसँग प्रत्यक्ष सम्बन्धित छ",
+          "विद्यार्थीले आफ्नै शब्दमा अर्थ/अनुभव व्यक्त गर्छ",
+          "उपयुक्त स्थानीय उदाहरण वा कारण दिन्छ"
+        ],
+        "administration": "व्यक्तिगत मौखिक प्रतिक्रिया वा जोडी/सानो समूह छलफल; आवश्यकतानुसार चित्र वा स्थानीय सामग्रीको सहारा दिन सकिन्छ।",
+        "description": "A draft low-stakes oral prompt aligned to this verified curriculum outcome. Adapt wording to the lesson and learner context."
+      },
+      {
+        "code": "BAS2082-G5-SOC-PROMPT-10-AUTHENTIC",
+        "title": "वास्तविक कार्य/प्रमाण: आधारभूत सामाजिक नियमहरूको पालना गर्न",
+        "nodeType": "ASSESSMENT_PROMPT",
+        "order": 2,
+        "parentCode": "BAS2082-G5-SOC-2083-GUIDE-FRAMEWORK",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083",
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ],
+        "verificationStatus": "draft",
+        "learningOutcomeCode": "BAS2082-G5-SOC-LO-10",
+        "targetLearningAchievement": "आधारभूत सामाजिक नियमहरूको पालना गर्न",
+        "authoringStatus": "EduTrack draft formative prompt; subject-teacher review required",
+        "ratingScaleReference": "BAS2082-G5-SOC-2083-GUIDE-SCALE",
+        "recordingFields": [
+          "assessmentDate",
+          "evidenceSummary",
+          "ratingLevel1to4",
+          "feedback",
+          "correctiveSupportPlan",
+          "followUpDate",
+          "followUpRating"
+        ],
+        "promptType": "AUTHENTIC_EVIDENCE_TASK",
+        "promptText": "“आधारभूत सामाजिक नियमहरूको पालना गर्न” हासिल गरेको देखाउने आफ्नो परिवार, विद्यालय वा समुदायसँग सम्बन्धित एउटा उपयुक्त प्रमाण/कार्य तयार गर्नुहोस् वा गरेर देखाउनुहोस्। आवश्यक भए चित्र, तालिका, नक्सा, अवलोकन टिपोट वा छोटो प्रस्तुति प्रयोग गरी त्यसको अर्थ बताउनुहोस्।",
+        "teacherLookFors": [
+          "प्रमाण वा कार्य सिकाइ उपलब्धिसँग मिल्दो छ",
+          "विद्यार्थीको आफ्नै सहभागिता/समझ देखिन्छ",
+          "विद्यार्थीले प्रक्रिया वा नतिजा व्याख्या गर्न सक्छ"
+        ],
+        "administration": "कक्षा वा स्थानीय परिवेशमा सानो वास्तविक कार्य; विद्यार्थीको उमेर, पहुँच, सुरक्षा र उपलब्ध स्रोतअनुसार माध्यम छनोट गर्नुहोस्।",
+        "description": "A draft authentic-task prompt aligned to this verified curriculum outcome. This is an EduTrack suggestion, not a verbatim CDC task."
+      },
+      {
+        "code": "BAS2082-G5-SOC-PROMPT-11-ORAL",
+        "title": "मौखिक/छलफल जाँच: वडा कार्यालयबाट प्राप्त सेवाहरूसँग परिचित हुन",
+        "nodeType": "ASSESSMENT_PROMPT",
+        "order": 1,
+        "parentCode": "BAS2082-G5-SOC-2083-GUIDE-FRAMEWORK",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083",
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ],
+        "verificationStatus": "draft",
+        "learningOutcomeCode": "BAS2082-G5-SOC-LO-11",
+        "targetLearningAchievement": "वडा कार्यालयबाट प्राप्त सेवाहरूसँग परिचित हुन",
+        "authoringStatus": "EduTrack draft formative prompt; subject-teacher review required",
+        "ratingScaleReference": "BAS2082-G5-SOC-2083-GUIDE-SCALE",
+        "recordingFields": [
+          "assessmentDate",
+          "evidenceSummary",
+          "ratingLevel1to4",
+          "feedback",
+          "correctiveSupportPlan",
+          "followUpDate",
+          "followUpRating"
+        ],
+        "promptType": "ORAL_REFLECTION",
+        "promptText": "“वडा कार्यालयबाट प्राप्त सेवाहरूसँग परिचित हुन” सम्बन्धी आफ्नो अनुभव वा स्थानीय परिवेशको एउटा उदाहरण आफ्नै शब्दमा स्पष्ट पार्नुहोस्। तपाईंले के बुझ्नुभयो वा के गर्नुभयो?",
+        "teacherLookFors": [
+          "उत्तर सिकाइ उपलब्धिसँग प्रत्यक्ष सम्बन्धित छ",
+          "विद्यार्थीले आफ्नै शब्दमा अर्थ/अनुभव व्यक्त गर्छ",
+          "उपयुक्त स्थानीय उदाहरण वा कारण दिन्छ"
+        ],
+        "administration": "व्यक्तिगत मौखिक प्रतिक्रिया वा जोडी/सानो समूह छलफल; आवश्यकतानुसार चित्र वा स्थानीय सामग्रीको सहारा दिन सकिन्छ।",
+        "description": "A draft low-stakes oral prompt aligned to this verified curriculum outcome. Adapt wording to the lesson and learner context."
+      },
+      {
+        "code": "BAS2082-G5-SOC-PROMPT-11-AUTHENTIC",
+        "title": "वास्तविक कार्य/प्रमाण: वडा कार्यालयबाट प्राप्त सेवाहरूसँग परिचित हुन",
+        "nodeType": "ASSESSMENT_PROMPT",
+        "order": 2,
+        "parentCode": "BAS2082-G5-SOC-2083-GUIDE-FRAMEWORK",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083",
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ],
+        "verificationStatus": "draft",
+        "learningOutcomeCode": "BAS2082-G5-SOC-LO-11",
+        "targetLearningAchievement": "वडा कार्यालयबाट प्राप्त सेवाहरूसँग परिचित हुन",
+        "authoringStatus": "EduTrack draft formative prompt; subject-teacher review required",
+        "ratingScaleReference": "BAS2082-G5-SOC-2083-GUIDE-SCALE",
+        "recordingFields": [
+          "assessmentDate",
+          "evidenceSummary",
+          "ratingLevel1to4",
+          "feedback",
+          "correctiveSupportPlan",
+          "followUpDate",
+          "followUpRating"
+        ],
+        "promptType": "AUTHENTIC_EVIDENCE_TASK",
+        "promptText": "“वडा कार्यालयबाट प्राप्त सेवाहरूसँग परिचित हुन” हासिल गरेको देखाउने आफ्नो परिवार, विद्यालय वा समुदायसँग सम्बन्धित एउटा उपयुक्त प्रमाण/कार्य तयार गर्नुहोस् वा गरेर देखाउनुहोस्। आवश्यक भए चित्र, तालिका, नक्सा, अवलोकन टिपोट वा छोटो प्रस्तुति प्रयोग गरी त्यसको अर्थ बताउनुहोस्।",
+        "teacherLookFors": [
+          "प्रमाण वा कार्य सिकाइ उपलब्धिसँग मिल्दो छ",
+          "विद्यार्थीको आफ्नै सहभागिता/समझ देखिन्छ",
+          "विद्यार्थीले प्रक्रिया वा नतिजा व्याख्या गर्न सक्छ"
+        ],
+        "administration": "कक्षा वा स्थानीय परिवेशमा सानो वास्तविक कार्य; विद्यार्थीको उमेर, पहुँच, सुरक्षा र उपलब्ध स्रोतअनुसार माध्यम छनोट गर्नुहोस्।",
+        "description": "A draft authentic-task prompt aligned to this verified curriculum outcome. This is an EduTrack suggestion, not a verbatim CDC task."
+      },
+      {
+        "code": "BAS2082-G5-SOC-PROMPT-12-ORAL",
+        "title": "मौखिक/छलफल जाँच: सडक सुरक्षा तथा ट्राफिक नियमको पालना गर्न र अरूलाई पनि सचेत गराउन",
+        "nodeType": "ASSESSMENT_PROMPT",
+        "order": 1,
+        "parentCode": "BAS2082-G5-SOC-2083-GUIDE-FRAMEWORK",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083",
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ],
+        "verificationStatus": "draft",
+        "learningOutcomeCode": "BAS2082-G5-SOC-LO-12",
+        "targetLearningAchievement": "सडक सुरक्षा तथा ट्राफिक नियमको पालना गर्न र अरूलाई पनि सचेत गराउन",
+        "authoringStatus": "EduTrack draft formative prompt; subject-teacher review required",
+        "ratingScaleReference": "BAS2082-G5-SOC-2083-GUIDE-SCALE",
+        "recordingFields": [
+          "assessmentDate",
+          "evidenceSummary",
+          "ratingLevel1to4",
+          "feedback",
+          "correctiveSupportPlan",
+          "followUpDate",
+          "followUpRating"
+        ],
+        "promptType": "ORAL_REFLECTION",
+        "promptText": "“सडक सुरक्षा तथा ट्राफिक नियमको पालना गर्न र अरूलाई पनि सचेत गराउन” सम्बन्धी आफ्नो अनुभव वा स्थानीय परिवेशको एउटा उदाहरण आफ्नै शब्दमा स्पष्ट पार्नुहोस्। तपाईंले के बुझ्नुभयो वा के गर्नुभयो?",
+        "teacherLookFors": [
+          "उत्तर सिकाइ उपलब्धिसँग प्रत्यक्ष सम्बन्धित छ",
+          "विद्यार्थीले आफ्नै शब्दमा अर्थ/अनुभव व्यक्त गर्छ",
+          "उपयुक्त स्थानीय उदाहरण वा कारण दिन्छ"
+        ],
+        "administration": "व्यक्तिगत मौखिक प्रतिक्रिया वा जोडी/सानो समूह छलफल; आवश्यकतानुसार चित्र वा स्थानीय सामग्रीको सहारा दिन सकिन्छ।",
+        "description": "A draft low-stakes oral prompt aligned to this verified curriculum outcome. Adapt wording to the lesson and learner context."
+      },
+      {
+        "code": "BAS2082-G5-SOC-PROMPT-12-AUTHENTIC",
+        "title": "वास्तविक कार्य/प्रमाण: सडक सुरक्षा तथा ट्राफिक नियमको पालना गर्न र अरूलाई पनि सचेत गराउन",
+        "nodeType": "ASSESSMENT_PROMPT",
+        "order": 2,
+        "parentCode": "BAS2082-G5-SOC-2083-GUIDE-FRAMEWORK",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083",
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ],
+        "verificationStatus": "draft",
+        "learningOutcomeCode": "BAS2082-G5-SOC-LO-12",
+        "targetLearningAchievement": "सडक सुरक्षा तथा ट्राफिक नियमको पालना गर्न र अरूलाई पनि सचेत गराउन",
+        "authoringStatus": "EduTrack draft formative prompt; subject-teacher review required",
+        "ratingScaleReference": "BAS2082-G5-SOC-2083-GUIDE-SCALE",
+        "recordingFields": [
+          "assessmentDate",
+          "evidenceSummary",
+          "ratingLevel1to4",
+          "feedback",
+          "correctiveSupportPlan",
+          "followUpDate",
+          "followUpRating"
+        ],
+        "promptType": "AUTHENTIC_EVIDENCE_TASK",
+        "promptText": "“सडक सुरक्षा तथा ट्राफिक नियमको पालना गर्न र अरूलाई पनि सचेत गराउन” हासिल गरेको देखाउने आफ्नो परिवार, विद्यालय वा समुदायसँग सम्बन्धित एउटा उपयुक्त प्रमाण/कार्य तयार गर्नुहोस् वा गरेर देखाउनुहोस्। आवश्यक भए चित्र, तालिका, नक्सा, अवलोकन टिपोट वा छोटो प्रस्तुति प्रयोग गरी त्यसको अर्थ बताउनुहोस्।",
+        "teacherLookFors": [
+          "प्रमाण वा कार्य सिकाइ उपलब्धिसँग मिल्दो छ",
+          "विद्यार्थीको आफ्नै सहभागिता/समझ देखिन्छ",
+          "विद्यार्थीले प्रक्रिया वा नतिजा व्याख्या गर्न सक्छ"
+        ],
+        "administration": "कक्षा वा स्थानीय परिवेशमा सानो वास्तविक कार्य; विद्यार्थीको उमेर, पहुँच, सुरक्षा र उपलब्ध स्रोतअनुसार माध्यम छनोट गर्नुहोस्।",
+        "description": "A draft authentic-task prompt aligned to this verified curriculum outcome. This is an EduTrack suggestion, not a verbatim CDC task."
+      },
+      {
+        "code": "BAS2082-G5-SOC-PROMPT-13-ORAL",
+        "title": "मौखिक/छलफल जाँच: आफू बसेको स्थानीय तहको भौगोलिक विशेषता र सामाजिक रहनसहन उल्लेख गर्न",
+        "nodeType": "ASSESSMENT_PROMPT",
+        "order": 1,
+        "parentCode": "BAS2082-G5-SOC-2083-GUIDE-FRAMEWORK",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083",
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ],
+        "verificationStatus": "draft",
+        "learningOutcomeCode": "BAS2082-G5-SOC-LO-13",
+        "targetLearningAchievement": "आफू बसेको स्थानीय तहको भौगोलिक विशेषता र सामाजिक रहनसहन उल्लेख गर्न",
+        "authoringStatus": "EduTrack draft formative prompt; subject-teacher review required",
+        "ratingScaleReference": "BAS2082-G5-SOC-2083-GUIDE-SCALE",
+        "recordingFields": [
+          "assessmentDate",
+          "evidenceSummary",
+          "ratingLevel1to4",
+          "feedback",
+          "correctiveSupportPlan",
+          "followUpDate",
+          "followUpRating"
+        ],
+        "promptType": "ORAL_REFLECTION",
+        "promptText": "“आफू बसेको स्थानीय तहको भौगोलिक विशेषता र सामाजिक रहनसहन उल्लेख गर्न” सम्बन्धी आफ्नो अनुभव वा स्थानीय परिवेशको एउटा उदाहरण आफ्नै शब्दमा स्पष्ट पार्नुहोस्। तपाईंले के बुझ्नुभयो वा के गर्नुभयो?",
+        "teacherLookFors": [
+          "उत्तर सिकाइ उपलब्धिसँग प्रत्यक्ष सम्बन्धित छ",
+          "विद्यार्थीले आफ्नै शब्दमा अर्थ/अनुभव व्यक्त गर्छ",
+          "उपयुक्त स्थानीय उदाहरण वा कारण दिन्छ"
+        ],
+        "administration": "व्यक्तिगत मौखिक प्रतिक्रिया वा जोडी/सानो समूह छलफल; आवश्यकतानुसार चित्र वा स्थानीय सामग्रीको सहारा दिन सकिन्छ।",
+        "description": "A draft low-stakes oral prompt aligned to this verified curriculum outcome. Adapt wording to the lesson and learner context."
+      },
+      {
+        "code": "BAS2082-G5-SOC-PROMPT-13-AUTHENTIC",
+        "title": "वास्तविक कार्य/प्रमाण: आफू बसेको स्थानीय तहको भौगोलिक विशेषता र सामाजिक रहनसहन उल्लेख गर्न",
+        "nodeType": "ASSESSMENT_PROMPT",
+        "order": 2,
+        "parentCode": "BAS2082-G5-SOC-2083-GUIDE-FRAMEWORK",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083",
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ],
+        "verificationStatus": "draft",
+        "learningOutcomeCode": "BAS2082-G5-SOC-LO-13",
+        "targetLearningAchievement": "आफू बसेको स्थानीय तहको भौगोलिक विशेषता र सामाजिक रहनसहन उल्लेख गर्न",
+        "authoringStatus": "EduTrack draft formative prompt; subject-teacher review required",
+        "ratingScaleReference": "BAS2082-G5-SOC-2083-GUIDE-SCALE",
+        "recordingFields": [
+          "assessmentDate",
+          "evidenceSummary",
+          "ratingLevel1to4",
+          "feedback",
+          "correctiveSupportPlan",
+          "followUpDate",
+          "followUpRating"
+        ],
+        "promptType": "AUTHENTIC_EVIDENCE_TASK",
+        "promptText": "“आफू बसेको स्थानीय तहको भौगोलिक विशेषता र सामाजिक रहनसहन उल्लेख गर्न” हासिल गरेको देखाउने आफ्नो परिवार, विद्यालय वा समुदायसँग सम्बन्धित एउटा उपयुक्त प्रमाण/कार्य तयार गर्नुहोस् वा गरेर देखाउनुहोस्। आवश्यक भए चित्र, तालिका, नक्सा, अवलोकन टिपोट वा छोटो प्रस्तुति प्रयोग गरी त्यसको अर्थ बताउनुहोस्।",
+        "teacherLookFors": [
+          "प्रमाण वा कार्य सिकाइ उपलब्धिसँग मिल्दो छ",
+          "विद्यार्थीको आफ्नै सहभागिता/समझ देखिन्छ",
+          "विद्यार्थीले प्रक्रिया वा नतिजा व्याख्या गर्न सक्छ"
+        ],
+        "administration": "कक्षा वा स्थानीय परिवेशमा सानो वास्तविक कार्य; विद्यार्थीको उमेर, पहुँच, सुरक्षा र उपलब्ध स्रोतअनुसार माध्यम छनोट गर्नुहोस्।",
+        "description": "A draft authentic-task prompt aligned to this verified curriculum outcome. This is an EduTrack suggestion, not a verbatim CDC task."
+      },
+      {
+        "code": "BAS2082-G5-SOC-PROMPT-14-ORAL",
+        "title": "मौखिक/छलफल जाँच: ग्लोब तथा नक्सामा महादेश र महासागरको पहिचान गर्न",
+        "nodeType": "ASSESSMENT_PROMPT",
+        "order": 1,
+        "parentCode": "BAS2082-G5-SOC-2083-GUIDE-FRAMEWORK",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083",
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ],
+        "verificationStatus": "draft",
+        "learningOutcomeCode": "BAS2082-G5-SOC-LO-14",
+        "targetLearningAchievement": "ग्लोब तथा नक्सामा महादेश र महासागरको पहिचान गर्न",
+        "authoringStatus": "EduTrack draft formative prompt; subject-teacher review required",
+        "ratingScaleReference": "BAS2082-G5-SOC-2083-GUIDE-SCALE",
+        "recordingFields": [
+          "assessmentDate",
+          "evidenceSummary",
+          "ratingLevel1to4",
+          "feedback",
+          "correctiveSupportPlan",
+          "followUpDate",
+          "followUpRating"
+        ],
+        "promptType": "ORAL_REFLECTION",
+        "promptText": "“ग्लोब तथा नक्सामा महादेश र महासागरको पहिचान गर्न” सम्बन्धी आफ्नो अनुभव वा स्थानीय परिवेशको एउटा उदाहरण आफ्नै शब्दमा स्पष्ट पार्नुहोस्। तपाईंले के बुझ्नुभयो वा के गर्नुभयो?",
+        "teacherLookFors": [
+          "उत्तर सिकाइ उपलब्धिसँग प्रत्यक्ष सम्बन्धित छ",
+          "विद्यार्थीले आफ्नै शब्दमा अर्थ/अनुभव व्यक्त गर्छ",
+          "उपयुक्त स्थानीय उदाहरण वा कारण दिन्छ"
+        ],
+        "administration": "व्यक्तिगत मौखिक प्रतिक्रिया वा जोडी/सानो समूह छलफल; आवश्यकतानुसार चित्र वा स्थानीय सामग्रीको सहारा दिन सकिन्छ।",
+        "description": "A draft low-stakes oral prompt aligned to this verified curriculum outcome. Adapt wording to the lesson and learner context."
+      },
+      {
+        "code": "BAS2082-G5-SOC-PROMPT-14-AUTHENTIC",
+        "title": "वास्तविक कार्य/प्रमाण: ग्लोब तथा नक्सामा महादेश र महासागरको पहिचान गर्न",
+        "nodeType": "ASSESSMENT_PROMPT",
+        "order": 2,
+        "parentCode": "BAS2082-G5-SOC-2083-GUIDE-FRAMEWORK",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083",
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ],
+        "verificationStatus": "draft",
+        "learningOutcomeCode": "BAS2082-G5-SOC-LO-14",
+        "targetLearningAchievement": "ग्लोब तथा नक्सामा महादेश र महासागरको पहिचान गर्न",
+        "authoringStatus": "EduTrack draft formative prompt; subject-teacher review required",
+        "ratingScaleReference": "BAS2082-G5-SOC-2083-GUIDE-SCALE",
+        "recordingFields": [
+          "assessmentDate",
+          "evidenceSummary",
+          "ratingLevel1to4",
+          "feedback",
+          "correctiveSupportPlan",
+          "followUpDate",
+          "followUpRating"
+        ],
+        "promptType": "AUTHENTIC_EVIDENCE_TASK",
+        "promptText": "“ग्लोब तथा नक्सामा महादेश र महासागरको पहिचान गर्न” हासिल गरेको देखाउने आफ्नो परिवार, विद्यालय वा समुदायसँग सम्बन्धित एउटा उपयुक्त प्रमाण/कार्य तयार गर्नुहोस् वा गरेर देखाउनुहोस्। आवश्यक भए चित्र, तालिका, नक्सा, अवलोकन टिपोट वा छोटो प्रस्तुति प्रयोग गरी त्यसको अर्थ बताउनुहोस्।",
+        "teacherLookFors": [
+          "प्रमाण वा कार्य सिकाइ उपलब्धिसँग मिल्दो छ",
+          "विद्यार्थीको आफ्नै सहभागिता/समझ देखिन्छ",
+          "विद्यार्थीले प्रक्रिया वा नतिजा व्याख्या गर्न सक्छ"
+        ],
+        "administration": "कक्षा वा स्थानीय परिवेशमा सानो वास्तविक कार्य; विद्यार्थीको उमेर, पहुँच, सुरक्षा र उपलब्ध स्रोतअनुसार माध्यम छनोट गर्नुहोस्।",
+        "description": "A draft authentic-task prompt aligned to this verified curriculum outcome. This is an EduTrack suggestion, not a verbatim CDC task."
+      },
+      {
+        "code": "BAS2082-G5-SOC-PROMPT-15-ORAL",
+        "title": "मौखिक/छलफल जाँच: नक्साको प्रयोगसम्बन्धी सिप विकास गर्न",
+        "nodeType": "ASSESSMENT_PROMPT",
+        "order": 1,
+        "parentCode": "BAS2082-G5-SOC-2083-GUIDE-FRAMEWORK",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083",
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ],
+        "verificationStatus": "draft",
+        "learningOutcomeCode": "BAS2082-G5-SOC-LO-15",
+        "targetLearningAchievement": "नक्साको प्रयोगसम्बन्धी सिप विकास गर्न",
+        "authoringStatus": "EduTrack draft formative prompt; subject-teacher review required",
+        "ratingScaleReference": "BAS2082-G5-SOC-2083-GUIDE-SCALE",
+        "recordingFields": [
+          "assessmentDate",
+          "evidenceSummary",
+          "ratingLevel1to4",
+          "feedback",
+          "correctiveSupportPlan",
+          "followUpDate",
+          "followUpRating"
+        ],
+        "promptType": "ORAL_REFLECTION",
+        "promptText": "“नक्साको प्रयोगसम्बन्धी सिप विकास गर्न” सम्बन्धी आफ्नो अनुभव वा स्थानीय परिवेशको एउटा उदाहरण आफ्नै शब्दमा स्पष्ट पार्नुहोस्। तपाईंले के बुझ्नुभयो वा के गर्नुभयो?",
+        "teacherLookFors": [
+          "उत्तर सिकाइ उपलब्धिसँग प्रत्यक्ष सम्बन्धित छ",
+          "विद्यार्थीले आफ्नै शब्दमा अर्थ/अनुभव व्यक्त गर्छ",
+          "उपयुक्त स्थानीय उदाहरण वा कारण दिन्छ"
+        ],
+        "administration": "व्यक्तिगत मौखिक प्रतिक्रिया वा जोडी/सानो समूह छलफल; आवश्यकतानुसार चित्र वा स्थानीय सामग्रीको सहारा दिन सकिन्छ।",
+        "description": "A draft low-stakes oral prompt aligned to this verified curriculum outcome. Adapt wording to the lesson and learner context."
+      },
+      {
+        "code": "BAS2082-G5-SOC-PROMPT-15-AUTHENTIC",
+        "title": "वास्तविक कार्य/प्रमाण: नक्साको प्रयोगसम्बन्धी सिप विकास गर्न",
+        "nodeType": "ASSESSMENT_PROMPT",
+        "order": 2,
+        "parentCode": "BAS2082-G5-SOC-2083-GUIDE-FRAMEWORK",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083",
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ],
+        "verificationStatus": "draft",
+        "learningOutcomeCode": "BAS2082-G5-SOC-LO-15",
+        "targetLearningAchievement": "नक्साको प्रयोगसम्बन्धी सिप विकास गर्न",
+        "authoringStatus": "EduTrack draft formative prompt; subject-teacher review required",
+        "ratingScaleReference": "BAS2082-G5-SOC-2083-GUIDE-SCALE",
+        "recordingFields": [
+          "assessmentDate",
+          "evidenceSummary",
+          "ratingLevel1to4",
+          "feedback",
+          "correctiveSupportPlan",
+          "followUpDate",
+          "followUpRating"
+        ],
+        "promptType": "AUTHENTIC_EVIDENCE_TASK",
+        "promptText": "“नक्साको प्रयोगसम्बन्धी सिप विकास गर्न” हासिल गरेको देखाउने आफ्नो परिवार, विद्यालय वा समुदायसँग सम्बन्धित एउटा उपयुक्त प्रमाण/कार्य तयार गर्नुहोस् वा गरेर देखाउनुहोस्। आवश्यक भए चित्र, तालिका, नक्सा, अवलोकन टिपोट वा छोटो प्रस्तुति प्रयोग गरी त्यसको अर्थ बताउनुहोस्।",
+        "teacherLookFors": [
+          "प्रमाण वा कार्य सिकाइ उपलब्धिसँग मिल्दो छ",
+          "विद्यार्थीको आफ्नै सहभागिता/समझ देखिन्छ",
+          "विद्यार्थीले प्रक्रिया वा नतिजा व्याख्या गर्न सक्छ"
+        ],
+        "administration": "कक्षा वा स्थानीय परिवेशमा सानो वास्तविक कार्य; विद्यार्थीको उमेर, पहुँच, सुरक्षा र उपलब्ध स्रोतअनुसार माध्यम छनोट गर्नुहोस्।",
+        "description": "A draft authentic-task prompt aligned to this verified curriculum outcome. This is an EduTrack suggestion, not a verbatim CDC task."
+      },
+      {
+        "code": "BAS2082-G5-SOC-PROMPT-16-ORAL",
+        "title": "मौखिक/छलफल जाँच: आगलागी र डढेलोको कारण तथा असर पहिचान गरी सुरक्षित रहन",
+        "nodeType": "ASSESSMENT_PROMPT",
+        "order": 1,
+        "parentCode": "BAS2082-G5-SOC-2083-GUIDE-FRAMEWORK",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083",
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ],
+        "verificationStatus": "draft",
+        "learningOutcomeCode": "BAS2082-G5-SOC-LO-16",
+        "targetLearningAchievement": "आगलागी र डढेलोको कारण तथा असर पहिचान गरी सुरक्षित रहन",
+        "authoringStatus": "EduTrack draft formative prompt; subject-teacher review required",
+        "ratingScaleReference": "BAS2082-G5-SOC-2083-GUIDE-SCALE",
+        "recordingFields": [
+          "assessmentDate",
+          "evidenceSummary",
+          "ratingLevel1to4",
+          "feedback",
+          "correctiveSupportPlan",
+          "followUpDate",
+          "followUpRating"
+        ],
+        "promptType": "ORAL_REFLECTION",
+        "promptText": "“आगलागी र डढेलोको कारण तथा असर पहिचान गरी सुरक्षित रहन” सम्बन्धी आफ्नो अनुभव वा स्थानीय परिवेशको एउटा उदाहरण आफ्नै शब्दमा स्पष्ट पार्नुहोस्। तपाईंले के बुझ्नुभयो वा के गर्नुभयो?",
+        "teacherLookFors": [
+          "उत्तर सिकाइ उपलब्धिसँग प्रत्यक्ष सम्बन्धित छ",
+          "विद्यार्थीले आफ्नै शब्दमा अर्थ/अनुभव व्यक्त गर्छ",
+          "उपयुक्त स्थानीय उदाहरण वा कारण दिन्छ"
+        ],
+        "administration": "व्यक्तिगत मौखिक प्रतिक्रिया वा जोडी/सानो समूह छलफल; आवश्यकतानुसार चित्र वा स्थानीय सामग्रीको सहारा दिन सकिन्छ।",
+        "description": "A draft low-stakes oral prompt aligned to this verified curriculum outcome. Adapt wording to the lesson and learner context."
+      },
+      {
+        "code": "BAS2082-G5-SOC-PROMPT-16-AUTHENTIC",
+        "title": "वास्तविक कार्य/प्रमाण: आगलागी र डढेलोको कारण तथा असर पहिचान गरी सुरक्षित रहन",
+        "nodeType": "ASSESSMENT_PROMPT",
+        "order": 2,
+        "parentCode": "BAS2082-G5-SOC-2083-GUIDE-FRAMEWORK",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083",
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ],
+        "verificationStatus": "draft",
+        "learningOutcomeCode": "BAS2082-G5-SOC-LO-16",
+        "targetLearningAchievement": "आगलागी र डढेलोको कारण तथा असर पहिचान गरी सुरक्षित रहन",
+        "authoringStatus": "EduTrack draft formative prompt; subject-teacher review required",
+        "ratingScaleReference": "BAS2082-G5-SOC-2083-GUIDE-SCALE",
+        "recordingFields": [
+          "assessmentDate",
+          "evidenceSummary",
+          "ratingLevel1to4",
+          "feedback",
+          "correctiveSupportPlan",
+          "followUpDate",
+          "followUpRating"
+        ],
+        "promptType": "AUTHENTIC_EVIDENCE_TASK",
+        "promptText": "“आगलागी र डढेलोको कारण तथा असर पहिचान गरी सुरक्षित रहन” हासिल गरेको देखाउने आफ्नो परिवार, विद्यालय वा समुदायसँग सम्बन्धित एउटा उपयुक्त प्रमाण/कार्य तयार गर्नुहोस् वा गरेर देखाउनुहोस्। आवश्यक भए चित्र, तालिका, नक्सा, अवलोकन टिपोट वा छोटो प्रस्तुति प्रयोग गरी त्यसको अर्थ बताउनुहोस्।",
+        "teacherLookFors": [
+          "प्रमाण वा कार्य सिकाइ उपलब्धिसँग मिल्दो छ",
+          "विद्यार्थीको आफ्नै सहभागिता/समझ देखिन्छ",
+          "विद्यार्थीले प्रक्रिया वा नतिजा व्याख्या गर्न सक्छ"
+        ],
+        "administration": "कक्षा वा स्थानीय परिवेशमा सानो वास्तविक कार्य; विद्यार्थीको उमेर, पहुँच, सुरक्षा र उपलब्ध स्रोतअनुसार माध्यम छनोट गर्नुहोस्।",
+        "description": "A draft authentic-task prompt aligned to this verified curriculum outcome. This is an EduTrack suggestion, not a verbatim CDC task."
+      },
+      {
+        "code": "BAS2082-G5-SOC-PROMPT-17-ORAL",
+        "title": "मौखिक/छलफल जाँच: आफ्नो समुदायका मानिसले गर्ने काम/श्रम (पेशा) को पहिचान र सम्मान गर्न",
+        "nodeType": "ASSESSMENT_PROMPT",
+        "order": 1,
+        "parentCode": "BAS2082-G5-SOC-2083-GUIDE-FRAMEWORK",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083",
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ],
+        "verificationStatus": "draft",
+        "learningOutcomeCode": "BAS2082-G5-SOC-LO-17",
+        "targetLearningAchievement": "आफ्नो समुदायका मानिसले गर्ने काम/श्रम (पेशा) को पहिचान र सम्मान गर्न",
+        "authoringStatus": "EduTrack draft formative prompt; subject-teacher review required",
+        "ratingScaleReference": "BAS2082-G5-SOC-2083-GUIDE-SCALE",
+        "recordingFields": [
+          "assessmentDate",
+          "evidenceSummary",
+          "ratingLevel1to4",
+          "feedback",
+          "correctiveSupportPlan",
+          "followUpDate",
+          "followUpRating"
+        ],
+        "promptType": "ORAL_REFLECTION",
+        "promptText": "“आफ्नो समुदायका मानिसले गर्ने काम/श्रम (पेशा) को पहिचान र सम्मान गर्न” सम्बन्धी आफ्नो अनुभव वा स्थानीय परिवेशको एउटा उदाहरण आफ्नै शब्दमा स्पष्ट पार्नुहोस्। तपाईंले के बुझ्नुभयो वा के गर्नुभयो?",
+        "teacherLookFors": [
+          "उत्तर सिकाइ उपलब्धिसँग प्रत्यक्ष सम्बन्धित छ",
+          "विद्यार्थीले आफ्नै शब्दमा अर्थ/अनुभव व्यक्त गर्छ",
+          "उपयुक्त स्थानीय उदाहरण वा कारण दिन्छ"
+        ],
+        "administration": "व्यक्तिगत मौखिक प्रतिक्रिया वा जोडी/सानो समूह छलफल; आवश्यकतानुसार चित्र वा स्थानीय सामग्रीको सहारा दिन सकिन्छ।",
+        "description": "A draft low-stakes oral prompt aligned to this verified curriculum outcome. Adapt wording to the lesson and learner context."
+      },
+      {
+        "code": "BAS2082-G5-SOC-PROMPT-17-AUTHENTIC",
+        "title": "वास्तविक कार्य/प्रमाण: आफ्नो समुदायका मानिसले गर्ने काम/श्रम (पेशा) को पहिचान र सम्मान गर्न",
+        "nodeType": "ASSESSMENT_PROMPT",
+        "order": 2,
+        "parentCode": "BAS2082-G5-SOC-2083-GUIDE-FRAMEWORK",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083",
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ],
+        "verificationStatus": "draft",
+        "learningOutcomeCode": "BAS2082-G5-SOC-LO-17",
+        "targetLearningAchievement": "आफ्नो समुदायका मानिसले गर्ने काम/श्रम (पेशा) को पहिचान र सम्मान गर्न",
+        "authoringStatus": "EduTrack draft formative prompt; subject-teacher review required",
+        "ratingScaleReference": "BAS2082-G5-SOC-2083-GUIDE-SCALE",
+        "recordingFields": [
+          "assessmentDate",
+          "evidenceSummary",
+          "ratingLevel1to4",
+          "feedback",
+          "correctiveSupportPlan",
+          "followUpDate",
+          "followUpRating"
+        ],
+        "promptType": "AUTHENTIC_EVIDENCE_TASK",
+        "promptText": "“आफ्नो समुदायका मानिसले गर्ने काम/श्रम (पेशा) को पहिचान र सम्मान गर्न” हासिल गरेको देखाउने आफ्नो परिवार, विद्यालय वा समुदायसँग सम्बन्धित एउटा उपयुक्त प्रमाण/कार्य तयार गर्नुहोस् वा गरेर देखाउनुहोस्। आवश्यक भए चित्र, तालिका, नक्सा, अवलोकन टिपोट वा छोटो प्रस्तुति प्रयोग गरी त्यसको अर्थ बताउनुहोस्।",
+        "teacherLookFors": [
+          "प्रमाण वा कार्य सिकाइ उपलब्धिसँग मिल्दो छ",
+          "विद्यार्थीको आफ्नै सहभागिता/समझ देखिन्छ",
+          "विद्यार्थीले प्रक्रिया वा नतिजा व्याख्या गर्न सक्छ"
+        ],
+        "administration": "कक्षा वा स्थानीय परिवेशमा सानो वास्तविक कार्य; विद्यार्थीको उमेर, पहुँच, सुरक्षा र उपलब्ध स्रोतअनुसार माध्यम छनोट गर्नुहोस्।",
+        "description": "A draft authentic-task prompt aligned to this verified curriculum outcome. This is an EduTrack suggestion, not a verbatim CDC task."
+      },
+      {
+        "code": "BAS2082-G5-SOC-PROMPT-18-ORAL",
+        "title": "मौखिक/छलफल जाँच: पेशागत सामग्रीको पहिचान, हिफाजत एवम् सुरक्षित प्रयोग गर्न",
+        "nodeType": "ASSESSMENT_PROMPT",
+        "order": 1,
+        "parentCode": "BAS2082-G5-SOC-2083-GUIDE-FRAMEWORK",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083",
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ],
+        "verificationStatus": "draft",
+        "learningOutcomeCode": "BAS2082-G5-SOC-LO-18",
+        "targetLearningAchievement": "पेशागत सामग्रीको पहिचान, हिफाजत एवम् सुरक्षित प्रयोग गर्न",
+        "authoringStatus": "EduTrack draft formative prompt; subject-teacher review required",
+        "ratingScaleReference": "BAS2082-G5-SOC-2083-GUIDE-SCALE",
+        "recordingFields": [
+          "assessmentDate",
+          "evidenceSummary",
+          "ratingLevel1to4",
+          "feedback",
+          "correctiveSupportPlan",
+          "followUpDate",
+          "followUpRating"
+        ],
+        "promptType": "ORAL_REFLECTION",
+        "promptText": "“पेशागत सामग्रीको पहिचान, हिफाजत एवम् सुरक्षित प्रयोग गर्न” सम्बन्धी आफ्नो अनुभव वा स्थानीय परिवेशको एउटा उदाहरण आफ्नै शब्दमा स्पष्ट पार्नुहोस्। तपाईंले के बुझ्नुभयो वा के गर्नुभयो?",
+        "teacherLookFors": [
+          "उत्तर सिकाइ उपलब्धिसँग प्रत्यक्ष सम्बन्धित छ",
+          "विद्यार्थीले आफ्नै शब्दमा अर्थ/अनुभव व्यक्त गर्छ",
+          "उपयुक्त स्थानीय उदाहरण वा कारण दिन्छ"
+        ],
+        "administration": "व्यक्तिगत मौखिक प्रतिक्रिया वा जोडी/सानो समूह छलफल; आवश्यकतानुसार चित्र वा स्थानीय सामग्रीको सहारा दिन सकिन्छ।",
+        "description": "A draft low-stakes oral prompt aligned to this verified curriculum outcome. Adapt wording to the lesson and learner context."
+      },
+      {
+        "code": "BAS2082-G5-SOC-PROMPT-18-AUTHENTIC",
+        "title": "वास्तविक कार्य/प्रमाण: पेशागत सामग्रीको पहिचान, हिफाजत एवम् सुरक्षित प्रयोग गर्न",
+        "nodeType": "ASSESSMENT_PROMPT",
+        "order": 2,
+        "parentCode": "BAS2082-G5-SOC-2083-GUIDE-FRAMEWORK",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083",
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ],
+        "verificationStatus": "draft",
+        "learningOutcomeCode": "BAS2082-G5-SOC-LO-18",
+        "targetLearningAchievement": "पेशागत सामग्रीको पहिचान, हिफाजत एवम् सुरक्षित प्रयोग गर्न",
+        "authoringStatus": "EduTrack draft formative prompt; subject-teacher review required",
+        "ratingScaleReference": "BAS2082-G5-SOC-2083-GUIDE-SCALE",
+        "recordingFields": [
+          "assessmentDate",
+          "evidenceSummary",
+          "ratingLevel1to4",
+          "feedback",
+          "correctiveSupportPlan",
+          "followUpDate",
+          "followUpRating"
+        ],
+        "promptType": "AUTHENTIC_EVIDENCE_TASK",
+        "promptText": "“पेशागत सामग्रीको पहिचान, हिफाजत एवम् सुरक्षित प्रयोग गर्न” हासिल गरेको देखाउने आफ्नो परिवार, विद्यालय वा समुदायसँग सम्बन्धित एउटा उपयुक्त प्रमाण/कार्य तयार गर्नुहोस् वा गरेर देखाउनुहोस्। आवश्यक भए चित्र, तालिका, नक्सा, अवलोकन टिपोट वा छोटो प्रस्तुति प्रयोग गरी त्यसको अर्थ बताउनुहोस्।",
+        "teacherLookFors": [
+          "प्रमाण वा कार्य सिकाइ उपलब्धिसँग मिल्दो छ",
+          "विद्यार्थीको आफ्नै सहभागिता/समझ देखिन्छ",
+          "विद्यार्थीले प्रक्रिया वा नतिजा व्याख्या गर्न सक्छ"
+        ],
+        "administration": "कक्षा वा स्थानीय परिवेशमा सानो वास्तविक कार्य; विद्यार्थीको उमेर, पहुँच, सुरक्षा र उपलब्ध स्रोतअनुसार माध्यम छनोट गर्नुहोस्।",
+        "description": "A draft authentic-task prompt aligned to this verified curriculum outcome. This is an EduTrack suggestion, not a verbatim CDC task."
+      },
+      {
+        "code": "BAS2082-G5-SOC-PROMPT-19-ORAL",
+        "title": "मौखिक/छलफल जाँच: स्थानीय स्तरमा हुने आर्थिक क्रियाकलापमा सहभागिता जनाउन",
+        "nodeType": "ASSESSMENT_PROMPT",
+        "order": 1,
+        "parentCode": "BAS2082-G5-SOC-2083-GUIDE-FRAMEWORK",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083",
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ],
+        "verificationStatus": "draft",
+        "learningOutcomeCode": "BAS2082-G5-SOC-LO-19",
+        "targetLearningAchievement": "स्थानीय स्तरमा हुने आर्थिक क्रियाकलापमा सहभागिता जनाउन",
+        "authoringStatus": "EduTrack draft formative prompt; subject-teacher review required",
+        "ratingScaleReference": "BAS2082-G5-SOC-2083-GUIDE-SCALE",
+        "recordingFields": [
+          "assessmentDate",
+          "evidenceSummary",
+          "ratingLevel1to4",
+          "feedback",
+          "correctiveSupportPlan",
+          "followUpDate",
+          "followUpRating"
+        ],
+        "promptType": "ORAL_REFLECTION",
+        "promptText": "“स्थानीय स्तरमा हुने आर्थिक क्रियाकलापमा सहभागिता जनाउन” सम्बन्धी आफ्नो अनुभव वा स्थानीय परिवेशको एउटा उदाहरण आफ्नै शब्दमा स्पष्ट पार्नुहोस्। तपाईंले के बुझ्नुभयो वा के गर्नुभयो?",
+        "teacherLookFors": [
+          "उत्तर सिकाइ उपलब्धिसँग प्रत्यक्ष सम्बन्धित छ",
+          "विद्यार्थीले आफ्नै शब्दमा अर्थ/अनुभव व्यक्त गर्छ",
+          "उपयुक्त स्थानीय उदाहरण वा कारण दिन्छ"
+        ],
+        "administration": "व्यक्तिगत मौखिक प्रतिक्रिया वा जोडी/सानो समूह छलफल; आवश्यकतानुसार चित्र वा स्थानीय सामग्रीको सहारा दिन सकिन्छ।",
+        "description": "A draft low-stakes oral prompt aligned to this verified curriculum outcome. Adapt wording to the lesson and learner context."
+      },
+      {
+        "code": "BAS2082-G5-SOC-PROMPT-19-AUTHENTIC",
+        "title": "वास्तविक कार्य/प्रमाण: स्थानीय स्तरमा हुने आर्थिक क्रियाकलापमा सहभागिता जनाउन",
+        "nodeType": "ASSESSMENT_PROMPT",
+        "order": 2,
+        "parentCode": "BAS2082-G5-SOC-2083-GUIDE-FRAMEWORK",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083",
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ],
+        "verificationStatus": "draft",
+        "learningOutcomeCode": "BAS2082-G5-SOC-LO-19",
+        "targetLearningAchievement": "स्थानीय स्तरमा हुने आर्थिक क्रियाकलापमा सहभागिता जनाउन",
+        "authoringStatus": "EduTrack draft formative prompt; subject-teacher review required",
+        "ratingScaleReference": "BAS2082-G5-SOC-2083-GUIDE-SCALE",
+        "recordingFields": [
+          "assessmentDate",
+          "evidenceSummary",
+          "ratingLevel1to4",
+          "feedback",
+          "correctiveSupportPlan",
+          "followUpDate",
+          "followUpRating"
+        ],
+        "promptType": "AUTHENTIC_EVIDENCE_TASK",
+        "promptText": "“स्थानीय स्तरमा हुने आर्थिक क्रियाकलापमा सहभागिता जनाउन” हासिल गरेको देखाउने आफ्नो परिवार, विद्यालय वा समुदायसँग सम्बन्धित एउटा उपयुक्त प्रमाण/कार्य तयार गर्नुहोस् वा गरेर देखाउनुहोस्। आवश्यक भए चित्र, तालिका, नक्सा, अवलोकन टिपोट वा छोटो प्रस्तुति प्रयोग गरी त्यसको अर्थ बताउनुहोस्।",
+        "teacherLookFors": [
+          "प्रमाण वा कार्य सिकाइ उपलब्धिसँग मिल्दो छ",
+          "विद्यार्थीको आफ्नै सहभागिता/समझ देखिन्छ",
+          "विद्यार्थीले प्रक्रिया वा नतिजा व्याख्या गर्न सक्छ"
+        ],
+        "administration": "कक्षा वा स्थानीय परिवेशमा सानो वास्तविक कार्य; विद्यार्थीको उमेर, पहुँच, सुरक्षा र उपलब्ध स्रोतअनुसार माध्यम छनोट गर्नुहोस्।",
+        "description": "A draft authentic-task prompt aligned to this verified curriculum outcome. This is an EduTrack suggestion, not a verbatim CDC task."
+      },
+      {
+        "code": "BAS2082-G5-SOC-PROMPT-20-ORAL",
+        "title": "मौखिक/छलफल जाँच: बचतको महत्त्व बताउन र बचत सङ्कलनको अभ्यास तथा संस्था पहिचान गर्न",
+        "nodeType": "ASSESSMENT_PROMPT",
+        "order": 1,
+        "parentCode": "BAS2082-G5-SOC-2083-GUIDE-FRAMEWORK",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083",
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ],
+        "verificationStatus": "draft",
+        "learningOutcomeCode": "BAS2082-G5-SOC-LO-20",
+        "targetLearningAchievement": "बचतको महत्त्व बताउन र बचत सङ्कलनको अभ्यास तथा संस्था पहिचान गर्न",
+        "authoringStatus": "EduTrack draft formative prompt; subject-teacher review required",
+        "ratingScaleReference": "BAS2082-G5-SOC-2083-GUIDE-SCALE",
+        "recordingFields": [
+          "assessmentDate",
+          "evidenceSummary",
+          "ratingLevel1to4",
+          "feedback",
+          "correctiveSupportPlan",
+          "followUpDate",
+          "followUpRating"
+        ],
+        "promptType": "ORAL_REFLECTION",
+        "promptText": "“बचतको महत्त्व बताउन र बचत सङ्कलनको अभ्यास तथा संस्था पहिचान गर्न” सम्बन्धी आफ्नो अनुभव वा स्थानीय परिवेशको एउटा उदाहरण आफ्नै शब्दमा स्पष्ट पार्नुहोस्। तपाईंले के बुझ्नुभयो वा के गर्नुभयो?",
+        "teacherLookFors": [
+          "उत्तर सिकाइ उपलब्धिसँग प्रत्यक्ष सम्बन्धित छ",
+          "विद्यार्थीले आफ्नै शब्दमा अर्थ/अनुभव व्यक्त गर्छ",
+          "उपयुक्त स्थानीय उदाहरण वा कारण दिन्छ"
+        ],
+        "administration": "व्यक्तिगत मौखिक प्रतिक्रिया वा जोडी/सानो समूह छलफल; आवश्यकतानुसार चित्र वा स्थानीय सामग्रीको सहारा दिन सकिन्छ।",
+        "description": "A draft low-stakes oral prompt aligned to this verified curriculum outcome. Adapt wording to the lesson and learner context."
+      },
+      {
+        "code": "BAS2082-G5-SOC-PROMPT-20-AUTHENTIC",
+        "title": "वास्तविक कार्य/प्रमाण: बचतको महत्त्व बताउन र बचत सङ्कलनको अभ्यास तथा संस्था पहिचान गर्न",
+        "nodeType": "ASSESSMENT_PROMPT",
+        "order": 2,
+        "parentCode": "BAS2082-G5-SOC-2083-GUIDE-FRAMEWORK",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083",
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ],
+        "verificationStatus": "draft",
+        "learningOutcomeCode": "BAS2082-G5-SOC-LO-20",
+        "targetLearningAchievement": "बचतको महत्त्व बताउन र बचत सङ्कलनको अभ्यास तथा संस्था पहिचान गर्न",
+        "authoringStatus": "EduTrack draft formative prompt; subject-teacher review required",
+        "ratingScaleReference": "BAS2082-G5-SOC-2083-GUIDE-SCALE",
+        "recordingFields": [
+          "assessmentDate",
+          "evidenceSummary",
+          "ratingLevel1to4",
+          "feedback",
+          "correctiveSupportPlan",
+          "followUpDate",
+          "followUpRating"
+        ],
+        "promptType": "AUTHENTIC_EVIDENCE_TASK",
+        "promptText": "“बचतको महत्त्व बताउन र बचत सङ्कलनको अभ्यास तथा संस्था पहिचान गर्न” हासिल गरेको देखाउने आफ्नो परिवार, विद्यालय वा समुदायसँग सम्बन्धित एउटा उपयुक्त प्रमाण/कार्य तयार गर्नुहोस् वा गरेर देखाउनुहोस्। आवश्यक भए चित्र, तालिका, नक्सा, अवलोकन टिपोट वा छोटो प्रस्तुति प्रयोग गरी त्यसको अर्थ बताउनुहोस्।",
+        "teacherLookFors": [
+          "प्रमाण वा कार्य सिकाइ उपलब्धिसँग मिल्दो छ",
+          "विद्यार्थीको आफ्नै सहभागिता/समझ देखिन्छ",
+          "विद्यार्थीले प्रक्रिया वा नतिजा व्याख्या गर्न सक्छ"
+        ],
+        "administration": "कक्षा वा स्थानीय परिवेशमा सानो वास्तविक कार्य; विद्यार्थीको उमेर, पहुँच, सुरक्षा र उपलब्ध स्रोतअनुसार माध्यम छनोट गर्नुहोस्।",
+        "description": "A draft authentic-task prompt aligned to this verified curriculum outcome. This is an EduTrack suggestion, not a verbatim CDC task."
+      },
+      {
+        "code": "BAS2082-G5-SOC-PROMPT-21-ORAL",
+        "title": "मौखिक/छलफल जाँच: आफू बसेको समुदायको विगत र वर्तमानको तुलना गर्न",
+        "nodeType": "ASSESSMENT_PROMPT",
+        "order": 1,
+        "parentCode": "BAS2082-G5-SOC-2083-GUIDE-FRAMEWORK",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083",
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ],
+        "verificationStatus": "draft",
+        "learningOutcomeCode": "BAS2082-G5-SOC-LO-21",
+        "targetLearningAchievement": "आफू बसेको समुदायको विगत र वर्तमानको तुलना गर्न",
+        "authoringStatus": "EduTrack draft formative prompt; subject-teacher review required",
+        "ratingScaleReference": "BAS2082-G5-SOC-2083-GUIDE-SCALE",
+        "recordingFields": [
+          "assessmentDate",
+          "evidenceSummary",
+          "ratingLevel1to4",
+          "feedback",
+          "correctiveSupportPlan",
+          "followUpDate",
+          "followUpRating"
+        ],
+        "promptType": "ORAL_REFLECTION",
+        "promptText": "“आफू बसेको समुदायको विगत र वर्तमानको तुलना गर्न” सम्बन्धी आफ्नो अनुभव वा स्थानीय परिवेशको एउटा उदाहरण आफ्नै शब्दमा स्पष्ट पार्नुहोस्। तपाईंले के बुझ्नुभयो वा के गर्नुभयो?",
+        "teacherLookFors": [
+          "उत्तर सिकाइ उपलब्धिसँग प्रत्यक्ष सम्बन्धित छ",
+          "विद्यार्थीले आफ्नै शब्दमा अर्थ/अनुभव व्यक्त गर्छ",
+          "उपयुक्त स्थानीय उदाहरण वा कारण दिन्छ"
+        ],
+        "administration": "व्यक्तिगत मौखिक प्रतिक्रिया वा जोडी/सानो समूह छलफल; आवश्यकतानुसार चित्र वा स्थानीय सामग्रीको सहारा दिन सकिन्छ।",
+        "description": "A draft low-stakes oral prompt aligned to this verified curriculum outcome. Adapt wording to the lesson and learner context."
+      },
+      {
+        "code": "BAS2082-G5-SOC-PROMPT-21-AUTHENTIC",
+        "title": "वास्तविक कार्य/प्रमाण: आफू बसेको समुदायको विगत र वर्तमानको तुलना गर्न",
+        "nodeType": "ASSESSMENT_PROMPT",
+        "order": 2,
+        "parentCode": "BAS2082-G5-SOC-2083-GUIDE-FRAMEWORK",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083",
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ],
+        "verificationStatus": "draft",
+        "learningOutcomeCode": "BAS2082-G5-SOC-LO-21",
+        "targetLearningAchievement": "आफू बसेको समुदायको विगत र वर्तमानको तुलना गर्न",
+        "authoringStatus": "EduTrack draft formative prompt; subject-teacher review required",
+        "ratingScaleReference": "BAS2082-G5-SOC-2083-GUIDE-SCALE",
+        "recordingFields": [
+          "assessmentDate",
+          "evidenceSummary",
+          "ratingLevel1to4",
+          "feedback",
+          "correctiveSupportPlan",
+          "followUpDate",
+          "followUpRating"
+        ],
+        "promptType": "AUTHENTIC_EVIDENCE_TASK",
+        "promptText": "“आफू बसेको समुदायको विगत र वर्तमानको तुलना गर्न” हासिल गरेको देखाउने आफ्नो परिवार, विद्यालय वा समुदायसँग सम्बन्धित एउटा उपयुक्त प्रमाण/कार्य तयार गर्नुहोस् वा गरेर देखाउनुहोस्। आवश्यक भए चित्र, तालिका, नक्सा, अवलोकन टिपोट वा छोटो प्रस्तुति प्रयोग गरी त्यसको अर्थ बताउनुहोस्।",
+        "teacherLookFors": [
+          "प्रमाण वा कार्य सिकाइ उपलब्धिसँग मिल्दो छ",
+          "विद्यार्थीको आफ्नै सहभागिता/समझ देखिन्छ",
+          "विद्यार्थीले प्रक्रिया वा नतिजा व्याख्या गर्न सक्छ"
+        ],
+        "administration": "कक्षा वा स्थानीय परिवेशमा सानो वास्तविक कार्य; विद्यार्थीको उमेर, पहुँच, सुरक्षा र उपलब्ध स्रोतअनुसार माध्यम छनोट गर्नुहोस्।",
+        "description": "A draft authentic-task prompt aligned to this verified curriculum outcome. This is an EduTrack suggestion, not a verbatim CDC task."
+      },
+      {
+        "code": "BAS2082-G5-SOC-PROMPT-22-ORAL",
+        "title": "मौखिक/छलफल जाँच: आफ्नो समुदायका ऐतिहासिक सम्पदाको खोजी तथा संरक्षण कार्यमा सहभागी हुन",
+        "nodeType": "ASSESSMENT_PROMPT",
+        "order": 1,
+        "parentCode": "BAS2082-G5-SOC-2083-GUIDE-FRAMEWORK",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083",
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ],
+        "verificationStatus": "draft",
+        "learningOutcomeCode": "BAS2082-G5-SOC-LO-22",
+        "targetLearningAchievement": "आफ्नो समुदायका ऐतिहासिक सम्पदाको खोजी तथा संरक्षण कार्यमा सहभागी हुन",
+        "authoringStatus": "EduTrack draft formative prompt; subject-teacher review required",
+        "ratingScaleReference": "BAS2082-G5-SOC-2083-GUIDE-SCALE",
+        "recordingFields": [
+          "assessmentDate",
+          "evidenceSummary",
+          "ratingLevel1to4",
+          "feedback",
+          "correctiveSupportPlan",
+          "followUpDate",
+          "followUpRating"
+        ],
+        "promptType": "ORAL_REFLECTION",
+        "promptText": "“आफ्नो समुदायका ऐतिहासिक सम्पदाको खोजी तथा संरक्षण कार्यमा सहभागी हुन” सम्बन्धी आफ्नो अनुभव वा स्थानीय परिवेशको एउटा उदाहरण आफ्नै शब्दमा स्पष्ट पार्नुहोस्। तपाईंले के बुझ्नुभयो वा के गर्नुभयो?",
+        "teacherLookFors": [
+          "उत्तर सिकाइ उपलब्धिसँग प्रत्यक्ष सम्बन्धित छ",
+          "विद्यार्थीले आफ्नै शब्दमा अर्थ/अनुभव व्यक्त गर्छ",
+          "उपयुक्त स्थानीय उदाहरण वा कारण दिन्छ"
+        ],
+        "administration": "व्यक्तिगत मौखिक प्रतिक्रिया वा जोडी/सानो समूह छलफल; आवश्यकतानुसार चित्र वा स्थानीय सामग्रीको सहारा दिन सकिन्छ।",
+        "description": "A draft low-stakes oral prompt aligned to this verified curriculum outcome. Adapt wording to the lesson and learner context."
+      },
+      {
+        "code": "BAS2082-G5-SOC-PROMPT-22-AUTHENTIC",
+        "title": "वास्तविक कार्य/प्रमाण: आफ्नो समुदायका ऐतिहासिक सम्पदाको खोजी तथा संरक्षण कार्यमा सहभागी हुन",
+        "nodeType": "ASSESSMENT_PROMPT",
+        "order": 2,
+        "parentCode": "BAS2082-G5-SOC-2083-GUIDE-FRAMEWORK",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083",
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ],
+        "verificationStatus": "draft",
+        "learningOutcomeCode": "BAS2082-G5-SOC-LO-22",
+        "targetLearningAchievement": "आफ्नो समुदायका ऐतिहासिक सम्पदाको खोजी तथा संरक्षण कार्यमा सहभागी हुन",
+        "authoringStatus": "EduTrack draft formative prompt; subject-teacher review required",
+        "ratingScaleReference": "BAS2082-G5-SOC-2083-GUIDE-SCALE",
+        "recordingFields": [
+          "assessmentDate",
+          "evidenceSummary",
+          "ratingLevel1to4",
+          "feedback",
+          "correctiveSupportPlan",
+          "followUpDate",
+          "followUpRating"
+        ],
+        "promptType": "AUTHENTIC_EVIDENCE_TASK",
+        "promptText": "“आफ्नो समुदायका ऐतिहासिक सम्पदाको खोजी तथा संरक्षण कार्यमा सहभागी हुन” हासिल गरेको देखाउने आफ्नो परिवार, विद्यालय वा समुदायसँग सम्बन्धित एउटा उपयुक्त प्रमाण/कार्य तयार गर्नुहोस् वा गरेर देखाउनुहोस्। आवश्यक भए चित्र, तालिका, नक्सा, अवलोकन टिपोट वा छोटो प्रस्तुति प्रयोग गरी त्यसको अर्थ बताउनुहोस्।",
+        "teacherLookFors": [
+          "प्रमाण वा कार्य सिकाइ उपलब्धिसँग मिल्दो छ",
+          "विद्यार्थीको आफ्नै सहभागिता/समझ देखिन्छ",
+          "विद्यार्थीले प्रक्रिया वा नतिजा व्याख्या गर्न सक्छ"
+        ],
+        "administration": "कक्षा वा स्थानीय परिवेशमा सानो वास्तविक कार्य; विद्यार्थीको उमेर, पहुँच, सुरक्षा र उपलब्ध स्रोतअनुसार माध्यम छनोट गर्नुहोस्।",
+        "description": "A draft authentic-task prompt aligned to this verified curriculum outcome. This is an EduTrack suggestion, not a verbatim CDC task."
       }
     ],
     "cdc_learning_outcomes": [
