@@ -2014,6 +2014,2233 @@
         "sourceCodes": [
           "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
         ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-4-1-COMMUNITY-DUTIES-RIGHTS",
+        "title": "समुदायप्रतिको कर्तव्य र अधिकार",
+        "nodeType": "CONTENT_SECTION",
+        "order": 1,
+        "parentCode": "BAS2082-G5-SOC-AREA-04",
+        "sourcePage": "24",
+        "pdfPage": "26",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-4-1-COMMUNITY-DUTIES-RIGHTS-TOPIC-01",
+        "title": "समुदायप्रतिको अपनत्व",
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "BAS2082-G5-SOC-4-1-COMMUNITY-DUTIES-RIGHTS",
+        "sourcePage": "24",
+        "pdfPage": "26",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-4-1-COMMUNITY-DUTIES-RIGHTS-TOPIC-02",
+        "title": "समुदायका अशक्त तथा अपाङ्गता भएका व्यक्तिलाई सहयोग",
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "BAS2082-G5-SOC-4-1-COMMUNITY-DUTIES-RIGHTS",
+        "sourcePage": "24",
+        "pdfPage": "26",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-4-1-COMMUNITY-DUTIES-RIGHTS-TOPIC-03",
+        "title": "सार्वजनिक सम्पदाको संरक्षणमा सहभागिता",
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "BAS2082-G5-SOC-4-1-COMMUNITY-DUTIES-RIGHTS",
+        "sourcePage": "24",
+        "pdfPage": "26",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-4-1-COMMUNITY-DUTIES-RIGHTS-TOPIC-04",
+        "title": "खेलकुद, मनोरञ्जन, सुरक्षा तथा शिक्षाजस्ता अधिकार",
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "BAS2082-G5-SOC-4-1-COMMUNITY-DUTIES-RIGHTS",
+        "sourcePage": "24",
+        "pdfPage": "26",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-4-1-COMMUNITY-DUTIES-RIGHTS-ACT-01",
+        "title": "समुदायका अशक्त तथा अपाङ्गता भएका व्यक्तिलाई सहयोग गरेको अनुभवबारे छलफल",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 1,
+        "parentCode": "BAS2082-G5-SOC-4-1-COMMUNITY-DUTIES-RIGHTS",
+        "sourcePage": "24",
+        "pdfPage": "26",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-4-1-COMMUNITY-DUTIES-RIGHTS-ACT-02",
+        "title": "सार्वजनिक सम्पदाको संरक्षणका लागि जोडीमा काम गरी कक्षामा प्रस्तुत",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 2,
+        "parentCode": "BAS2082-G5-SOC-4-1-COMMUNITY-DUTIES-RIGHTS",
+        "sourcePage": "24",
+        "pdfPage": "26",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-4-1-COMMUNITY-DUTIES-RIGHTS-ACT-03",
+        "title": "अधिकार र कर्तव्य मिलान गर्ने गतिविधि",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 3,
+        "parentCode": "BAS2082-G5-SOC-4-1-COMMUNITY-DUTIES-RIGHTS",
+        "sourcePage": "24",
+        "pdfPage": "26",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-4-2-SOCIAL-RULES",
+        "title": "सामाजिक नियमको पालना",
+        "nodeType": "CONTENT_SECTION",
+        "order": 2,
+        "parentCode": "BAS2082-G5-SOC-AREA-04",
+        "sourcePage": "24",
+        "pdfPage": "26",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-4-2-SOCIAL-RULES-TOPIC-01",
+        "title": "सार्वजनिक सेवा उपभोग गर्दा पालो पर्खने",
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "BAS2082-G5-SOC-4-2-SOCIAL-RULES",
+        "sourcePage": "24",
+        "pdfPage": "26",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-4-2-SOCIAL-RULES-TOPIC-02",
+        "title": "सार्वजनिक स्थलमा फोहोर नगर्ने",
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "BAS2082-G5-SOC-4-2-SOCIAL-RULES",
+        "sourcePage": "24",
+        "pdfPage": "26",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-4-2-SOCIAL-RULES-TOPIC-03",
+        "title": "एकआपसमा झैझगडा नगर्ने",
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "BAS2082-G5-SOC-4-2-SOCIAL-RULES",
+        "sourcePage": "24",
+        "pdfPage": "26",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-4-2-SOCIAL-RULES-TOPIC-04",
+        "title": "विवादलाई छलफलबाट समाधान गर्ने",
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "BAS2082-G5-SOC-4-2-SOCIAL-RULES",
+        "sourcePage": "24",
+        "pdfPage": "26",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-4-2-SOCIAL-RULES-TOPIC-05",
+        "title": "अरूको अधिकारको सम्मान गर्ने",
+        "nodeType": "TOPIC",
+        "order": 5,
+        "parentCode": "BAS2082-G5-SOC-4-2-SOCIAL-RULES",
+        "sourcePage": "24",
+        "pdfPage": "26",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-4-2-SOCIAL-RULES-TOPIC-06",
+        "title": "गलत कार्य र प्रवृत्तिबारे सूचना दिने",
+        "nodeType": "TOPIC",
+        "order": 6,
+        "parentCode": "BAS2082-G5-SOC-4-2-SOCIAL-RULES",
+        "sourcePage": "24",
+        "pdfPage": "26",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-4-2-SOCIAL-RULES-TOPIC-07",
+        "title": "समयको पालना",
+        "nodeType": "TOPIC",
+        "order": 7,
+        "parentCode": "BAS2082-G5-SOC-4-2-SOCIAL-RULES",
+        "sourcePage": "24",
+        "pdfPage": "26",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-4-2-SOCIAL-RULES-ACT-01",
+        "title": "विद्यालयमा पालना गरिने नियमहरूको सूची तयार गर्ने",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 1,
+        "parentCode": "BAS2082-G5-SOC-4-2-SOCIAL-RULES",
+        "sourcePage": "24",
+        "pdfPage": "26",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-4-2-SOCIAL-RULES-ACT-02",
+        "title": "समुदायमा पालना गर्नुपर्ने सामाजिक नियमबारे छलफल",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 2,
+        "parentCode": "BAS2082-G5-SOC-4-2-SOCIAL-RULES",
+        "sourcePage": "24",
+        "pdfPage": "26",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-4-2-SOCIAL-RULES-ACT-03",
+        "title": "नियम पालना गर्दा हुने फाइदा र नपालनाका कठिनाइबारे छलफल",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 3,
+        "parentCode": "BAS2082-G5-SOC-4-2-SOCIAL-RULES",
+        "sourcePage": "24",
+        "pdfPage": "26",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-4-3-WARD-SERVICES",
+        "title": "वडा कार्यालयबाट लिने सेवाहरू",
+        "nodeType": "CONTENT_SECTION",
+        "order": 3,
+        "parentCode": "BAS2082-G5-SOC-AREA-04",
+        "sourcePage": "25",
+        "pdfPage": "27",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-4-3-WARD-SERVICES-TOPIC-01",
+        "title": "जन्मदर्ता र मृत्युदर्ता",
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "BAS2082-G5-SOC-4-3-WARD-SERVICES",
+        "sourcePage": "25",
+        "pdfPage": "27",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-4-3-WARD-SERVICES-TOPIC-02",
+        "title": "विवाहदर्ता तथा बसाइँसराइ दर्ता",
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "BAS2082-G5-SOC-4-3-WARD-SERVICES",
+        "sourcePage": "25",
+        "pdfPage": "27",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-4-3-WARD-SERVICES-TOPIC-03",
+        "title": "व्यवसाय दर्ता",
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "BAS2082-G5-SOC-4-3-WARD-SERVICES",
+        "sourcePage": "25",
+        "pdfPage": "27",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-4-3-WARD-SERVICES-TOPIC-04",
+        "title": "नाता प्रमाणितलगायत स्थानीय सेवा",
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "BAS2082-G5-SOC-4-3-WARD-SERVICES",
+        "sourcePage": "25",
+        "pdfPage": "27",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-4-3-WARD-SERVICES-ACT-01",
+        "title": "जन्मदर्ता गर्न कहाँ जानुपर्छ भन्ने प्रश्नोत्तर",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 1,
+        "parentCode": "BAS2082-G5-SOC-4-3-WARD-SERVICES",
+        "sourcePage": "25",
+        "pdfPage": "27",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-4-3-WARD-SERVICES-ACT-02",
+        "title": "वडा कार्यालयका कर्मचारी वा सेवाग्राहीको अनुभव/चित्र प्रदर्शन",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 2,
+        "parentCode": "BAS2082-G5-SOC-4-3-WARD-SERVICES",
+        "sourcePage": "25",
+        "pdfPage": "27",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-4-3-WARD-SERVICES-ACT-03",
+        "title": "नजिकको वडा कार्यालय भ्रमण गरी उपलब्ध सेवाबारे जानकारी सङ्कलन",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 3,
+        "parentCode": "BAS2082-G5-SOC-4-3-WARD-SERVICES",
+        "sourcePage": "25",
+        "pdfPage": "27",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-4-4-ROAD-TRAFFIC-SAFETY",
+        "title": "सडक सुरक्षा र ट्राफिक नियम",
+        "nodeType": "CONTENT_SECTION",
+        "order": 4,
+        "parentCode": "BAS2082-G5-SOC-AREA-04",
+        "sourcePage": "25",
+        "pdfPage": "27",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-4-4-ROAD-TRAFFIC-SAFETY-TOPIC-01",
+        "title": "स्थान विशेष सडक सुरक्षा र सावधानी",
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "BAS2082-G5-SOC-4-4-ROAD-TRAFFIC-SAFETY",
+        "sourcePage": "25",
+        "pdfPage": "27",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-4-4-ROAD-TRAFFIC-SAFETY-TOPIC-02",
+        "title": "ट्राफिक सङ्केतअनुसार सडक पार गर्ने",
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "BAS2082-G5-SOC-4-4-ROAD-TRAFFIC-SAFETY",
+        "sourcePage": "25",
+        "pdfPage": "27",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-4-4-ROAD-TRAFFIC-SAFETY-TOPIC-03",
+        "title": "जेब्राक्रसिङ, फुटपाथ र सडक सुरक्षाका नियम",
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "BAS2082-G5-SOC-4-4-ROAD-TRAFFIC-SAFETY",
+        "sourcePage": "25",
+        "pdfPage": "27",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-4-4-ROAD-TRAFFIC-SAFETY-TOPIC-04",
+        "title": "ट्राफिक नियम पालना गर्दा हुने फाइदा",
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "BAS2082-G5-SOC-4-4-ROAD-TRAFFIC-SAFETY",
+        "sourcePage": "25",
+        "pdfPage": "27",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-4-4-ROAD-TRAFFIC-SAFETY-ACT-01",
+        "title": "सडक सुरक्षासम्बन्धी चित्र तथा पोस्टर प्रदर्शन गरी छलफल",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 1,
+        "parentCode": "BAS2082-G5-SOC-4-4-ROAD-TRAFFIC-SAFETY",
+        "sourcePage": "25",
+        "pdfPage": "27",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-4-4-ROAD-TRAFFIC-SAFETY-ACT-02",
+        "title": "ट्राफिक प्रहरीको भूमिका अभिनय",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 2,
+        "parentCode": "BAS2082-G5-SOC-4-4-ROAD-TRAFFIC-SAFETY",
+        "sourcePage": "25",
+        "pdfPage": "27",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-4-4-ROAD-TRAFFIC-SAFETY-ACT-03",
+        "title": "जेब्राक्रसिङ र ट्राफिक सङ्केतको नमुना प्रयोग गरी अभ्यास",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 3,
+        "parentCode": "BAS2082-G5-SOC-4-4-ROAD-TRAFFIC-SAFETY",
+        "sourcePage": "25",
+        "pdfPage": "27",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-5-1-LOCAL-LEVEL-GEOGRAPHY",
+        "title": "आफू बसेको स्थानीय तहको परिचय",
+        "nodeType": "CONTENT_SECTION",
+        "order": 1,
+        "parentCode": "BAS2082-G5-SOC-AREA-05",
+        "sourcePage": "26",
+        "pdfPage": "28",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-5-1-LOCAL-LEVEL-GEOGRAPHY-TOPIC-01",
+        "title": "भौगोलिक विशेषता: धरातलीय स्वरूप, नदी-नाला, तालपोखरी, हावापानी र वनस्पति",
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "BAS2082-G5-SOC-5-1-LOCAL-LEVEL-GEOGRAPHY",
+        "sourcePage": "26",
+        "pdfPage": "28",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-5-1-LOCAL-LEVEL-GEOGRAPHY-TOPIC-02",
+        "title": "बस्तीको अवस्था",
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "BAS2082-G5-SOC-5-1-LOCAL-LEVEL-GEOGRAPHY",
+        "sourcePage": "26",
+        "pdfPage": "28",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-5-1-LOCAL-LEVEL-GEOGRAPHY-TOPIC-03",
+        "title": "सामाजिक रहनसहन",
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "BAS2082-G5-SOC-5-1-LOCAL-LEVEL-GEOGRAPHY",
+        "sourcePage": "26",
+        "pdfPage": "28",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-5-1-LOCAL-LEVEL-GEOGRAPHY-ACT-01",
+        "title": "स्थानीय तहको भौगोलिक विशेषताबारे नक्सा, फोटो वा भिडियोमार्फत छलफल",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 1,
+        "parentCode": "BAS2082-G5-SOC-5-1-LOCAL-LEVEL-GEOGRAPHY",
+        "sourcePage": "26",
+        "pdfPage": "28",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-5-1-LOCAL-LEVEL-GEOGRAPHY-ACT-02",
+        "title": "विद्यालय नजिकको बस्तीको भ्रमण गरी अवलोकन फाराम भर्ने",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 2,
+        "parentCode": "BAS2082-G5-SOC-5-1-LOCAL-LEVEL-GEOGRAPHY",
+        "sourcePage": "26",
+        "pdfPage": "28",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-5-1-LOCAL-LEVEL-GEOGRAPHY-ACT-03",
+        "title": "स्थानीय बासिन्दासँग जातजाति, भाषा, धर्म, परम्परा र रहनसहनबारे अन्तरक्रिया",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 3,
+        "parentCode": "BAS2082-G5-SOC-5-1-LOCAL-LEVEL-GEOGRAPHY",
+        "sourcePage": "26",
+        "pdfPage": "28",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-5-2-CONTINENTS-OCEANS",
+        "title": "महादेश र महासागर",
+        "nodeType": "CONTENT_SECTION",
+        "order": 2,
+        "parentCode": "BAS2082-G5-SOC-AREA-05",
+        "sourcePage": "26",
+        "pdfPage": "28",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-5-2-CONTINENTS-OCEANS-TOPIC-01",
+        "title": "ग्लोब तथा नक्सामा महादेशको पहिचान",
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "BAS2082-G5-SOC-5-2-CONTINENTS-OCEANS",
+        "sourcePage": "26",
+        "pdfPage": "28",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-5-2-CONTINENTS-OCEANS-TOPIC-02",
+        "title": "महासागरको पहिचान",
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "BAS2082-G5-SOC-5-2-CONTINENTS-OCEANS",
+        "sourcePage": "26",
+        "pdfPage": "28",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-5-2-CONTINENTS-OCEANS-ACT-01",
+        "title": "विश्वको भौतिक नक्सा वा ग्लोबमा महादेश र महासागर पहिचान गर्ने",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 1,
+        "parentCode": "BAS2082-G5-SOC-5-2-CONTINENTS-OCEANS",
+        "sourcePage": "26",
+        "pdfPage": "28",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-5-2-CONTINENTS-OCEANS-ACT-02",
+        "title": "महादेश तथा महासागरको नाम नक्सामा देखाउने",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 2,
+        "parentCode": "BAS2082-G5-SOC-5-2-CONTINENTS-OCEANS",
+        "sourcePage": "26",
+        "pdfPage": "28",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-5-3-MAP-SKILLS",
+        "title": "नक्सा सिप",
+        "nodeType": "CONTENT_SECTION",
+        "order": 3,
+        "parentCode": "BAS2082-G5-SOC-AREA-05",
+        "sourcePage": "27",
+        "pdfPage": "29",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-5-3-MAP-SKILLS-TOPIC-01",
+        "title": "आफू रहेको स्थानीय तहको नक्सामा दिशा, सिमाना र सङ्केतका आधारमा मुख्य स्थान पहिचान",
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "BAS2082-G5-SOC-5-3-MAP-SKILLS",
+        "sourcePage": "27",
+        "pdfPage": "29",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-5-3-MAP-SKILLS-TOPIC-02",
+        "title": "नक्सामा प्रयोग भएका सङ्केतको अर्थ",
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "BAS2082-G5-SOC-5-3-MAP-SKILLS",
+        "sourcePage": "27",
+        "pdfPage": "29",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-5-3-MAP-SKILLS-ACT-01",
+        "title": "स्थानीय तहको नक्सा समूहमा तयार गरी मुख्य स्थान र सङ्केत देखाउने",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 1,
+        "parentCode": "BAS2082-G5-SOC-5-3-MAP-SKILLS",
+        "sourcePage": "27",
+        "pdfPage": "29",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-5-3-MAP-SKILLS-ACT-02",
+        "title": "नक्सामा प्रयोग भएका सङ्केत र तथ्य तालिकामा लेख्ने",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 2,
+        "parentCode": "BAS2082-G5-SOC-5-3-MAP-SKILLS",
+        "sourcePage": "27",
+        "pdfPage": "29",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-5-4-DISASTER",
+        "title": "विपद्",
+        "nodeType": "CONTENT_SECTION",
+        "order": 4,
+        "parentCode": "BAS2082-G5-SOC-AREA-05",
+        "sourcePage": "27",
+        "pdfPage": "29",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-5-4-DISASTER-TOPIC-01",
+        "title": "आगलागी र डढेलो: परिचय",
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "BAS2082-G5-SOC-5-4-DISASTER",
+        "sourcePage": "27",
+        "pdfPage": "29",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-5-4-DISASTER-TOPIC-02",
+        "title": "आगलागी र डढेलोका कारण",
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "BAS2082-G5-SOC-5-4-DISASTER",
+        "sourcePage": "27",
+        "pdfPage": "29",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-5-4-DISASTER-TOPIC-03",
+        "title": "आगलागी र डढेलोका असर",
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "BAS2082-G5-SOC-5-4-DISASTER",
+        "sourcePage": "27",
+        "pdfPage": "29",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-5-4-DISASTER-TOPIC-04",
+        "title": "सुरक्षाका उपाय",
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "BAS2082-G5-SOC-5-4-DISASTER",
+        "sourcePage": "27",
+        "pdfPage": "29",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-5-4-DISASTER-ACT-01",
+        "title": "आगलागी तथा डढेलोसम्बन्धी अनुभव वा घटना सुनाउने",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 1,
+        "parentCode": "BAS2082-G5-SOC-5-4-DISASTER",
+        "sourcePage": "27",
+        "pdfPage": "29",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-5-4-DISASTER-ACT-02",
+        "title": "कारण, असर र सुरक्षित रहने उपायबारे चित्र तथा भिडियोसहित छलफल",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 2,
+        "parentCode": "BAS2082-G5-SOC-5-4-DISASTER",
+        "sourcePage": "27",
+        "pdfPage": "29",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-5-4-DISASTER-ACT-03",
+        "title": "विपद्का बेला सहयोग लिने र दिने उपायबारे छलफल",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 3,
+        "parentCode": "BAS2082-G5-SOC-5-4-DISASTER",
+        "sourcePage": "27",
+        "pdfPage": "29",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-6-1-COMMUNITY-OCCUPATIONS",
+        "title": "समुदायका मानिसले गर्ने पेसा",
+        "nodeType": "CONTENT_SECTION",
+        "order": 1,
+        "parentCode": "BAS2082-G5-SOC-AREA-06",
+        "sourcePage": "28",
+        "pdfPage": "30",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-6-1-COMMUNITY-OCCUPATIONS-TOPIC-01",
+        "title": "कृषि पेसा: खेतीपाती, पशुपालन तथा कुखुरापालन",
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "BAS2082-G5-SOC-6-1-COMMUNITY-OCCUPATIONS",
+        "sourcePage": "28",
+        "pdfPage": "30",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-6-1-COMMUNITY-OCCUPATIONS-TOPIC-02",
+        "title": "उद्योग तथा घरेलु उत्पादन",
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "BAS2082-G5-SOC-6-1-COMMUNITY-OCCUPATIONS",
+        "sourcePage": "28",
+        "pdfPage": "30",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-6-1-COMMUNITY-OCCUPATIONS-TOPIC-03",
+        "title": "व्यापार व्यवसाय",
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "BAS2082-G5-SOC-6-1-COMMUNITY-OCCUPATIONS",
+        "sourcePage": "28",
+        "pdfPage": "30",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-6-1-COMMUNITY-OCCUPATIONS-TOPIC-04",
+        "title": "नोकरी तथा सेवा",
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "BAS2082-G5-SOC-6-1-COMMUNITY-OCCUPATIONS",
+        "sourcePage": "28",
+        "pdfPage": "30",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-6-1-COMMUNITY-OCCUPATIONS-ACT-01",
+        "title": "समुदायका मानिसले अपनाएका पेसासम्बन्धी चित्र वा चार्ट प्रदर्शन",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 1,
+        "parentCode": "BAS2082-G5-SOC-6-1-COMMUNITY-OCCUPATIONS",
+        "sourcePage": "28",
+        "pdfPage": "30",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-6-1-COMMUNITY-OCCUPATIONS-ACT-02",
+        "title": "समूहमा समुदायका पेसाको सूची तयार गरी प्रस्तुत",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 2,
+        "parentCode": "BAS2082-G5-SOC-6-1-COMMUNITY-OCCUPATIONS",
+        "sourcePage": "28",
+        "pdfPage": "30",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-6-1-COMMUNITY-OCCUPATIONS-ACT-03",
+        "title": "गीत, चित्र वा चार्टमार्फत सबै पेसाको महत्त्व र सम्मानबारे छलफल",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 3,
+        "parentCode": "BAS2082-G5-SOC-6-1-COMMUNITY-OCCUPATIONS",
+        "sourcePage": "28",
+        "pdfPage": "30",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-6-2-OCCUPATIONAL-MATERIALS",
+        "title": "पेसागत सामग्री",
+        "nodeType": "CONTENT_SECTION",
+        "order": 2,
+        "parentCode": "BAS2082-G5-SOC-AREA-06",
+        "sourcePage": "28",
+        "pdfPage": "30",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-6-2-OCCUPATIONAL-MATERIALS-TOPIC-01",
+        "title": "पेसागत सामग्रीका प्रकार र पहिचान",
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "BAS2082-G5-SOC-6-2-OCCUPATIONAL-MATERIALS",
+        "sourcePage": "28",
+        "pdfPage": "30",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-6-2-OCCUPATIONAL-MATERIALS-TOPIC-02",
+        "title": "सामग्रीको हिफाजत",
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "BAS2082-G5-SOC-6-2-OCCUPATIONAL-MATERIALS",
+        "sourcePage": "28",
+        "pdfPage": "30",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-6-2-OCCUPATIONAL-MATERIALS-TOPIC-03",
+        "title": "सुरक्षित प्रयोग",
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "BAS2082-G5-SOC-6-2-OCCUPATIONAL-MATERIALS",
+        "sourcePage": "28",
+        "pdfPage": "30",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-6-2-OCCUPATIONAL-MATERIALS-ACT-01",
+        "title": "पेसागत सामग्रीको चित्र तथा नाम लेखिएको चार्ट प्रस्तुत",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 1,
+        "parentCode": "BAS2082-G5-SOC-6-2-OCCUPATIONAL-MATERIALS",
+        "sourcePage": "28",
+        "pdfPage": "30",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-6-2-OCCUPATIONAL-MATERIALS-ACT-02",
+        "title": "सुरक्षित र असुरक्षित प्रयोगका उदाहरण छुट्याउने",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 2,
+        "parentCode": "BAS2082-G5-SOC-6-2-OCCUPATIONAL-MATERIALS",
+        "sourcePage": "28",
+        "pdfPage": "30",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-6-2-OCCUPATIONAL-MATERIALS-ACT-03",
+        "title": "सामग्रीको सुरक्षित प्रयोगसम्बन्धी भूमिका अभिनय",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 3,
+        "parentCode": "BAS2082-G5-SOC-6-2-OCCUPATIONAL-MATERIALS",
+        "sourcePage": "28",
+        "pdfPage": "30",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-6-3-LOCAL-ECONOMIC-ACTIVITY",
+        "title": "स्थानीय स्तरमा हुने आर्थिक क्रियाकलाप",
+        "nodeType": "CONTENT_SECTION",
+        "order": 3,
+        "parentCode": "BAS2082-G5-SOC-AREA-06",
+        "sourcePage": "29",
+        "pdfPage": "31",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-6-3-LOCAL-ECONOMIC-ACTIVITY-TOPIC-01",
+        "title": "हाटबजार, बजार, मेलापर्व तथा महोत्सव: परिचय",
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "BAS2082-G5-SOC-6-3-LOCAL-ECONOMIC-ACTIVITY",
+        "sourcePage": "29",
+        "pdfPage": "31",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-6-3-LOCAL-ECONOMIC-ACTIVITY-TOPIC-02",
+        "title": "स्थानीय आर्थिक क्रियाकलापमा सहभागिता",
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "BAS2082-G5-SOC-6-3-LOCAL-ECONOMIC-ACTIVITY",
+        "sourcePage": "29",
+        "pdfPage": "31",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-6-3-LOCAL-ECONOMIC-ACTIVITY-ACT-01",
+        "title": "स्थानीय हाटबजार वा बजारको अवलोकन भ्रमण",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 1,
+        "parentCode": "BAS2082-G5-SOC-6-3-LOCAL-ECONOMIC-ACTIVITY",
+        "sourcePage": "29",
+        "pdfPage": "31",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-6-3-LOCAL-ECONOMIC-ACTIVITY-ACT-02",
+        "title": "आर्थिक गतिविधिको सूची र अनुभवसम्बन्धी अनुच्छेद तयार गर्ने",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 2,
+        "parentCode": "BAS2082-G5-SOC-6-3-LOCAL-ECONOMIC-ACTIVITY",
+        "sourcePage": "29",
+        "pdfPage": "31",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-6-4-SAVING",
+        "title": "बचत",
+        "nodeType": "CONTENT_SECTION",
+        "order": 4,
+        "parentCode": "BAS2082-G5-SOC-AREA-06",
+        "sourcePage": "29",
+        "pdfPage": "31",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-6-4-SAVING-TOPIC-01",
+        "title": "बचतको परिचय र महत्त्व",
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "BAS2082-G5-SOC-6-4-SAVING",
+        "sourcePage": "29",
+        "pdfPage": "31",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-6-4-SAVING-TOPIC-02",
+        "title": "अनौपचारिक बचत अभ्यास",
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "BAS2082-G5-SOC-6-4-SAVING",
+        "sourcePage": "29",
+        "pdfPage": "31",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-6-4-SAVING-TOPIC-03",
+        "title": "औपचारिक बचत संस्था",
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "BAS2082-G5-SOC-6-4-SAVING",
+        "sourcePage": "29",
+        "pdfPage": "31",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-6-4-SAVING-ACT-01",
+        "title": "बचतसम्बन्धी कथा तथा उदाहरण प्रस्तुत",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 1,
+        "parentCode": "BAS2082-G5-SOC-6-4-SAVING",
+        "sourcePage": "29",
+        "pdfPage": "31",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-6-4-SAVING-ACT-02",
+        "title": "स्थानीय अनौपचारिक तथा औपचारिक बचत संस्थाबारे जानकारी सङ्कलन",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 2,
+        "parentCode": "BAS2082-G5-SOC-6-4-SAVING",
+        "sourcePage": "29",
+        "pdfPage": "31",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-6-4-SAVING-ACT-03",
+        "title": "बचत गर्ने उपायबारे छलफल",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 3,
+        "parentCode": "BAS2082-G5-SOC-6-4-SAVING",
+        "sourcePage": "29",
+        "pdfPage": "31",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-7-1-COMMUNITY-PAST-PRESENT",
+        "title": "आफू बसेको समुदायको विगत र वर्तमान",
+        "nodeType": "CONTENT_SECTION",
+        "order": 1,
+        "parentCode": "BAS2082-G5-SOC-AREA-07",
+        "sourcePage": "30",
+        "pdfPage": "32",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-7-1-COMMUNITY-PAST-PRESENT-TOPIC-01",
+        "title": "सामाजिक संरचना, चालचलन र रहनसहनका गतिविधि",
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "BAS2082-G5-SOC-7-1-COMMUNITY-PAST-PRESENT",
+        "sourcePage": "30",
+        "pdfPage": "32",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-7-1-COMMUNITY-PAST-PRESENT-TOPIC-02",
+        "title": "शिक्षा, स्वास्थ्य, यातायात र सञ्चारको विगत र वर्तमान अवस्था",
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "BAS2082-G5-SOC-7-1-COMMUNITY-PAST-PRESENT",
+        "sourcePage": "30",
+        "pdfPage": "32",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-7-1-COMMUNITY-PAST-PRESENT-TOPIC-03",
+        "title": "पेसागत अवस्था",
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "BAS2082-G5-SOC-7-1-COMMUNITY-PAST-PRESENT",
+        "sourcePage": "30",
+        "pdfPage": "32",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-7-1-COMMUNITY-PAST-PRESENT-ACT-01",
+        "title": "समुदायको विगत र वर्तमान अवस्थाको तुलना गरी छलफल",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 1,
+        "parentCode": "BAS2082-G5-SOC-7-1-COMMUNITY-PAST-PRESENT",
+        "sourcePage": "30",
+        "pdfPage": "32",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-7-1-COMMUNITY-PAST-PRESENT-ACT-02",
+        "title": "अभिभावकसँग विगत र वर्तमान अवस्थाबारे सोधपुछ गरी फोटो वा विवरण सङ्कलन",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 2,
+        "parentCode": "BAS2082-G5-SOC-7-1-COMMUNITY-PAST-PRESENT",
+        "sourcePage": "30",
+        "pdfPage": "32",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-7-2-HISTORICAL-HERITAGE",
+        "title": "आफ्नो समुदायका ऐतिहासिक सम्पदाहरू",
+        "nodeType": "CONTENT_SECTION",
+        "order": 2,
+        "parentCode": "BAS2082-G5-SOC-AREA-07",
+        "sourcePage": "30",
+        "pdfPage": "32",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-7-2-HISTORICAL-HERITAGE-TOPIC-01",
+        "title": "ऐतिहासिक सम्पदा: दरबार, मठमन्दिर, गढी, पाटीपौवा, धारा/हिटी र पोखरी",
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "BAS2082-G5-SOC-7-2-HISTORICAL-HERITAGE",
+        "sourcePage": "30",
+        "pdfPage": "32",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-7-2-HISTORICAL-HERITAGE-TOPIC-02",
+        "title": "सम्पदाको पहिचान",
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "BAS2082-G5-SOC-7-2-HISTORICAL-HERITAGE",
+        "sourcePage": "30",
+        "pdfPage": "32",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-7-2-HISTORICAL-HERITAGE-TOPIC-03",
+        "title": "खोजी तथा संरक्षण",
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "BAS2082-G5-SOC-7-2-HISTORICAL-HERITAGE",
+        "sourcePage": "30",
+        "pdfPage": "32",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-7-2-HISTORICAL-HERITAGE-ACT-01",
+        "title": "समुदायका ऐतिहासिक सम्पदाको फोटो सङ्कलन गरी प्रदर्शन",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 1,
+        "parentCode": "BAS2082-G5-SOC-7-2-HISTORICAL-HERITAGE",
+        "sourcePage": "30",
+        "pdfPage": "32",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-7-2-HISTORICAL-HERITAGE-ACT-02",
+        "title": "सम्पदासँग सम्बन्धित कथा वा किंवदन्ती सुनाउने",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 2,
+        "parentCode": "BAS2082-G5-SOC-7-2-HISTORICAL-HERITAGE",
+        "sourcePage": "30",
+        "pdfPage": "32",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-7-2-HISTORICAL-HERITAGE-ACT-03",
+        "title": "ऐतिहासिक सम्पदाको भ्रमण गरी संरक्षणको महत्त्वबारे छलफल",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 3,
+        "parentCode": "BAS2082-G5-SOC-7-2-HISTORICAL-HERITAGE",
+        "sourcePage": "30",
+        "pdfPage": "32",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-6-1-FAMILY-OCCUPATIONS",
+        "title": "आफ्नो परिवारको पेसा",
+        "nodeType": "CONTENT_SECTION",
+        "order": 1,
+        "parentCode": "BAS2082-G4-SOC-AREA-06",
+        "sourcePage": "15",
+        "pdfPage": "17",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-6-1-FAMILY-OCCUPATIONS-TOPIC-01",
+        "title": "खेतीपाती, मजदुरी, डोको/डालो तथा राडीपाखी बुन्ने",
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "BAS2082-G4-SOC-6-1-FAMILY-OCCUPATIONS",
+        "sourcePage": "15",
+        "pdfPage": "17",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-6-1-FAMILY-OCCUPATIONS-TOPIC-02",
+        "title": "जडीबुटी सङ्कलन, लुगा सिलाउने र फलफूलको काम",
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "BAS2082-G4-SOC-6-1-FAMILY-OCCUPATIONS",
+        "sourcePage": "15",
+        "pdfPage": "17",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-6-1-FAMILY-OCCUPATIONS-TOPIC-03",
+        "title": "घर बनाउने, व्यापार, नोकरी र सेवा",
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "BAS2082-G4-SOC-6-1-FAMILY-OCCUPATIONS",
+        "sourcePage": "15",
+        "pdfPage": "17",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-6-1-FAMILY-OCCUPATIONS-ACT-01",
+        "title": "परिवारका सदस्यले अपनाएका पेसाबारे अनुभव सुनाउने",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 1,
+        "parentCode": "BAS2082-G4-SOC-6-1-FAMILY-OCCUPATIONS",
+        "sourcePage": "15",
+        "pdfPage": "17",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-6-1-FAMILY-OCCUPATIONS-ACT-02",
+        "title": "विभिन्न पेसासम्बन्धी चित्र वा भिडियो प्रदर्शन गरी छलफल",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 2,
+        "parentCode": "BAS2082-G4-SOC-6-1-FAMILY-OCCUPATIONS",
+        "sourcePage": "15",
+        "pdfPage": "17",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-6-1-FAMILY-OCCUPATIONS-ACT-03",
+        "title": "आफ्नो परिवारको पेसाको महत्त्व र सम्मानबारे छलफल",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 3,
+        "parentCode": "BAS2082-G4-SOC-6-1-FAMILY-OCCUPATIONS",
+        "sourcePage": "15",
+        "pdfPage": "17",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-6-2-LOCAL-PRODUCTS",
+        "title": "आफ्नो क्षेत्रमा उत्पादित तथा निर्मित वस्तुहरू",
+        "nodeType": "CONTENT_SECTION",
+        "order": 2,
+        "parentCode": "BAS2082-G4-SOC-AREA-06",
+        "sourcePage": "15",
+        "pdfPage": "17",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-6-2-LOCAL-PRODUCTS-TOPIC-01",
+        "title": "स्थानीय क्षेत्रमा उत्पादित, निर्मित तथा रैथाने वस्तुहरू",
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "BAS2082-G4-SOC-6-2-LOCAL-PRODUCTS",
+        "sourcePage": "15",
+        "pdfPage": "17",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-6-2-LOCAL-PRODUCTS-TOPIC-02",
+        "title": "वस्तुको महत्त्व र उपयोग",
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "BAS2082-G4-SOC-6-2-LOCAL-PRODUCTS",
+        "sourcePage": "15",
+        "pdfPage": "17",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-6-2-LOCAL-PRODUCTS-ACT-01",
+        "title": "स्थानीय वस्तुको सूची तयार गर्ने",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 1,
+        "parentCode": "BAS2082-G4-SOC-6-2-LOCAL-PRODUCTS",
+        "sourcePage": "15",
+        "pdfPage": "17",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-6-2-LOCAL-PRODUCTS-ACT-02",
+        "title": "वस्तु सङ्कलन गरी तिनको महत्त्व र उपयोगबारे छलफल",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 2,
+        "parentCode": "BAS2082-G4-SOC-6-2-LOCAL-PRODUCTS",
+        "sourcePage": "15",
+        "pdfPage": "17",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-6-2-LOCAL-PRODUCTS-ACT-03",
+        "title": "स्थानीय वस्तुको नमुना प्रदर्शन",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 3,
+        "parentCode": "BAS2082-G4-SOC-6-2-LOCAL-PRODUCTS",
+        "sourcePage": "15",
+        "pdfPage": "17",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-6-3-THRIFT",
+        "title": "दैनिक जीवनमा मितव्ययिता",
+        "nodeType": "CONTENT_SECTION",
+        "order": 3,
+        "parentCode": "BAS2082-G4-SOC-AREA-06",
+        "sourcePage": "16",
+        "pdfPage": "18",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-6-3-THRIFT-TOPIC-01",
+        "title": "वस्तुको मितव्ययी प्रयोग",
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "BAS2082-G4-SOC-6-3-THRIFT",
+        "sourcePage": "16",
+        "pdfPage": "18",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-6-3-THRIFT-TOPIC-02",
+        "title": "आवश्यकताअनुसार स्रोतको प्रयोग",
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "BAS2082-G4-SOC-6-3-THRIFT",
+        "sourcePage": "16",
+        "pdfPage": "18",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-6-3-THRIFT-TOPIC-03",
+        "title": "वस्तु फाल्ने बानी त्याग",
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "BAS2082-G4-SOC-6-3-THRIFT",
+        "sourcePage": "16",
+        "pdfPage": "18",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-6-3-THRIFT-TOPIC-04",
+        "title": "पैसाको बचत र खुत्रुकेको प्रयोग",
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "BAS2082-G4-SOC-6-3-THRIFT",
+        "sourcePage": "16",
+        "pdfPage": "18",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-6-3-THRIFT-ACT-01",
+        "title": "दैनिक प्रयोगका वस्तुको सूची तयार गरी मितव्ययी प्रयोगबारे छलफल",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 1,
+        "parentCode": "BAS2082-G4-SOC-6-3-THRIFT",
+        "sourcePage": "16",
+        "pdfPage": "18",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-6-3-THRIFT-ACT-02",
+        "title": "खुत्रुके तयार गरी बचत गर्ने अभ्यास",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 2,
+        "parentCode": "BAS2082-G4-SOC-6-3-THRIFT",
+        "sourcePage": "16",
+        "pdfPage": "18",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-6-3-THRIFT-ACT-03",
+        "title": "बचतको महत्त्वबारे समूह छलफल",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 3,
+        "parentCode": "BAS2082-G4-SOC-6-3-THRIFT",
+        "sourcePage": "16",
+        "pdfPage": "18",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-7-1-FAMILY-PAST-PRESENT",
+        "title": "आफ्नो परिवारको विगत",
+        "nodeType": "CONTENT_SECTION",
+        "order": 1,
+        "parentCode": "BAS2082-G4-SOC-AREA-07",
+        "sourcePage": "16",
+        "pdfPage": "18",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-7-1-FAMILY-PAST-PRESENT-TOPIC-01",
+        "title": "परिवारका सदस्यको नाता तथा कम्तीमा तीन पुस्ताको नाम",
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "BAS2082-G4-SOC-7-1-FAMILY-PAST-PRESENT",
+        "sourcePage": "16",
+        "pdfPage": "18",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-7-1-FAMILY-PAST-PRESENT-TOPIC-02",
+        "title": "परिवारको विगत र वर्तमानको तुलना: शिक्षा, पेसा, बसोबास र सेवा सुविधा",
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "BAS2082-G4-SOC-7-1-FAMILY-PAST-PRESENT",
+        "sourcePage": "16",
+        "pdfPage": "18",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-7-1-FAMILY-PAST-PRESENT-ACT-01",
+        "title": "परिवारका सदस्यको नाम र फोटोसहित पारिवारिक वृक्ष बनाउने",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 1,
+        "parentCode": "BAS2082-G4-SOC-7-1-FAMILY-PAST-PRESENT",
+        "sourcePage": "16",
+        "pdfPage": "18",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-7-1-FAMILY-PAST-PRESENT-ACT-02",
+        "title": "अभिभावकसँग परिवारको विगत र वर्तमानबारे सोधपुछ गरी प्रस्तुति",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 2,
+        "parentCode": "BAS2082-G4-SOC-7-1-FAMILY-PAST-PRESENT",
+        "sourcePage": "16",
+        "pdfPage": "18",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-7-2-VILLAGE-IDENTITY",
+        "title": "आफ्नो गाउँठाउँको परिचय र पहिचान",
+        "nodeType": "CONTENT_SECTION",
+        "order": 2,
+        "parentCode": "BAS2082-G4-SOC-AREA-07",
+        "sourcePage": "17",
+        "pdfPage": "19",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-7-2-VILLAGE-IDENTITY-TOPIC-01",
+        "title": "गाउँठाउँको परिचय र नामकरण",
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "BAS2082-G4-SOC-7-2-VILLAGE-IDENTITY",
+        "sourcePage": "17",
+        "pdfPage": "19",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-7-2-VILLAGE-IDENTITY-TOPIC-02",
+        "title": "गाउँठाउँको पहिचान",
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "BAS2082-G4-SOC-7-2-VILLAGE-IDENTITY",
+        "sourcePage": "17",
+        "pdfPage": "19",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-7-2-VILLAGE-IDENTITY-ACT-01",
+        "title": "आफ्नो गाउँठाउँको नाम र परिचयबारे छलफल",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 1,
+        "parentCode": "BAS2082-G4-SOC-7-2-VILLAGE-IDENTITY",
+        "sourcePage": "17",
+        "pdfPage": "19",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-7-2-VILLAGE-IDENTITY-ACT-02",
+        "title": "नामकरणसम्बन्धी प्रचलित कथा वा किंवदन्ती सङ्कलन",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 2,
+        "parentCode": "BAS2082-G4-SOC-7-2-VILLAGE-IDENTITY",
+        "sourcePage": "17",
+        "pdfPage": "19",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
       }
     ],
     "cdc_learning_outcomes": [
