@@ -301,3 +301,15 @@ The English participation rubric is transcribed from the CDC *Internal Evaluatio
 ### Nepali Grades 4-8 participation rubric
 
 A Nepali participation rubric has been added from the CDC *Internal Evaluation Standards for Student Learning 2080*: the Grades 4-5 Nepali section (printed page 4) and the Grades 6-8 Nepali section (printed page 13) both allocate 4 marks to participation, split equally between attendance (2) and classroom learning participation/activeness (2). The rubric is therefore scoped to Nepali Grades 4-8. Attendance bands are 90% or above = 2, 85% to below 90% = 1.5, 80% to below 85% = 1, and 75% to below 80% = 0.5. The participation criterion uses four qualitative performance levels scored 2, 1.5, 1 and 0.5. The standard does not assign a score for attendance below 75%; no score has been inferred. Descriptor wording is normalized from the Nepali source tables and should be reviewed by a Nepali subject editor before high-stakes automated marking.
+
+### Nepali Grades 4-5 language-skill rubrics
+
+Two subject-specific rubric records have been added from the Nepali (Grades 4-5) section of the CDC *Internal Evaluation Standards for Student Learning 2080*:
+
+- Listening and speaking: 20 marks, with six task dimensions—word-based listening dictation (2), content-based listening dictation (4), listening comprehension (4), oral response/description (2), storytelling (4), and language-function presentation (4).
+- Reading and writing: 16 marks, with six task dimensions—reading aloud (2), reading comprehension (4), annotation (2), directed writing (2), response writing (3), and independent writing (3).
+
+The rubrics are limited to Nepali Grades 4-5. They are separate from the 4-mark participation rubric and together correspond to the 36-mark language-skills component in the Grades 4-5 Nepali internal assessment scheme. The source describes terminal-period task evidence and performance scales; the English descriptions in the seed are normalized implementation descriptors, not verbatim translations. For the two 3-mark writing criteria, the four-level marks are proportionally scaled to the criterion maximum for consistent digital scoring. Subject-editor review against the Nepali source tables is required before high-stakes automated marking.
+
+Source: CDC, *Internal Evaluation Standards for Student Learning 2080: Basic Level Grades 4-8, Compulsory Subjects*, Nepali Grades 4-5 section, printed pages 4-9 (physical PDF pages 8-14). The guide's Grades 6-8 Nepali scheme is a separate section and is not used to extend these Grades 4-5 rubrics.
+
