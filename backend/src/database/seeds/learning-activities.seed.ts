@@ -591,7 +591,7 @@ const assessmentMethods = [
     implementationSteps: ['Select an assessment task aligned to the learning outcome.', 'Choose oral, written or observation-based evidence appropriate to the task.', 'Decide whether the task is completed individually, in pairs or as a whole group.', 'Record the learner’s outcome rating and assessment date in the designated form.'],
     evidenceTypes: ['Oral response or performance', 'Written task or work sample', 'Teacher observation record'],
     sourceLocation: { page: 7, section: 'Major ways of assessment' },
-  },,
+  },
   {
     methodCode: 'CDC-G48-PARTICIPATION-2080',
     sourceCode: 'CDC-INTERNAL-ASSESSMENT-BASIC-4-8-2080',
