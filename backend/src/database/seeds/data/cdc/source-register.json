@@ -1241,6 +1241,22 @@
       "edition": "2077 BS",
       "verificationStatus": "catalog_verified",
       "notes": "CDC Library catalogue identifies the Grades 11–12 compulsory curriculum collection (94 pages) and subject-level records for Nepali, English, Social Studies and Life Skills Education, and Mathematics. Treat as a historical/versioned curriculum edition; inspect updated subject documents and subsequent 2082 publications before deciding current applicability."
+    },
+    {
+      "code": "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078",
+      "title": "Secondary Level Curriculum, 2078 (Grade 11–12), Technical and Vocational Stream — Computer Engineering",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/storage/gallery/1674713349.pdf",
+      "sourceType": "official_curriculum_pdf",
+      "coverage": [
+        "Computer Engineering",
+        "Grade 11 disciplinary subjects",
+        "Grade 12 disciplinary subjects",
+        "Technical and vocational stream"
+      ],
+      "edition": "2078 BS",
+      "verificationStatus": "verified",
+      "notes": "Official CDC PDF inspected. This file includes the Grade 11 curriculum sections (Programming in Java, Computer Organization and Architecture, Operating System, Web & Mobile Application Development) with outcomes, scope/sequence, practical activities, facilitation, evaluation and specification grids. The file's table of contents lists Grade 12 subjects, but the accessible PDF body ends partway through Visual Programming; Grade 12 content is incomplete in this file and is not included in the verified Grade 11 dataset."
     }
   ]
 }
