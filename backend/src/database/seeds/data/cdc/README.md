@@ -4,7 +4,7 @@ This directory contains versioned, source-attributed CDC master data. It is inte
 
 ## Scope
 
-The intended national dataset covers ECED through Grade 12 and the CDC catalogue's curriculum groups: general, technical, local curriculum, mother tongue, Sanskrit and traditional education programmes. Each curriculum edition is stored independently.
+The active implementation priority is ECED through Grade 10: ECED, Grades 1–8 (basic education), and Grades 9–10 (secondary education). Coverage includes applicable general and approved alternative/programme curricula listed by CDC, including technical/vocational, local curriculum, mother-tongue, Sanskrit and traditional education pathways. Each curriculum edition is stored independently. Grade 11–12 source records and already-imported datasets are retained for provenance and compatibility, but new Grade 11–12 extraction is out of the current implementation scope until ECED–10 coverage is substantially complete.
 
 ## Source of truth
 
