@@ -2978,12 +2978,23 @@ async function main() {
     ...item, sourceId: sourceIds.get(item.sourceCode), isActive: true,
   }));
 
+  // Fail closed before either preview or writes if a source reference or natural key is invalid.
+  const outcomeCodes = outcomeDocs.map((item) => item.outcomeCode);
+  if (outcomeCodes.some((code) => !code) || new Set(outcomeCodes).size !== outcomeCodes.length) {
+    throw new Error('Duplicate or missing learning outcomeCode detected in seed data.');
+  }
+  const requiredSourceDocs = [...activityDocs, ...schemeDocs, ...rubricDocs, ...methodDocs, ...outcomeDocs, ...scaleDocs];
+  if (requiredSourceDocs.some((item) => !item.sourceId)) {
+    throw new Error('A seeded record references a sourceCode that is not registered in the source manifest.');
+  }
+
   const preview = {
     mode, sources: sources.length, activities: activityDocs.length,
     assessmentSchemes: schemeDocs.length, rubrics: rubricDocs.length,
     assessmentMethods: methodDocs.length, assessmentScales: scaleDocs.length,
     learningOutcomes: outcomeDocs.length,
     byGrade: [1,2,3,4,5,9,11].map((grade) => ({ grade, activities: activityDocs.filter((item) => item.grades.includes(grade)).length, learningOutcomes: outcomeDocs.filter((item) => item.grade === grade).length })),
+    learningOutcomesBySubject: [...new Set(outcomeDocs.map((item) => item.subjectCode))].sort().map((subjectCode) => ({ subjectCode, count: outcomeDocs.filter((item) => item.subjectCode === subjectCode).length })),
     note: 'Listing-only sources are registered but no activity or assessment details are inferred from them.',
   };
   console.log(JSON.stringify(preview, null, 2));
