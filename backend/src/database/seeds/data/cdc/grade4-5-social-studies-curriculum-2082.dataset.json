@@ -12,8 +12,8 @@
     ],
     "subject": "Social Studies",
     "curriculumEdition": "2082 BS",
-    "completeness": "partial-grade4-5-content-project-facilitation-and-assessment-framework",
-    "notes": "Draft partial extraction from the official 40-page CDC Social Studies curriculum 2082 PDF. It contains all 20 Grade 4 and 22 Grade 5 grade-wise learning outcomes, seven subject-area themes for each grade, and the official workload of five weekly periods / 160 annual working hours. Detailed content sections, topic headings and selected learning activities are represented across all seven areas for both grades (printed pages 4–30). The dedicated project/practical tables are represented by 15 Grade 4 PROJECT records (printed pages 31–32) and 18 Grade 5 PROJECT records (printed page 33). The assessment framework records the 50% internal / 50% external split and the internal components (4% participation, 36% project/practical work, 10% trimester examination) separately for each grade (printed pages 34–35). The shared facilitation guidance is now normalized into 15 learner-centred method records for each grade, with source-page provenance. The general formative-assessment evidence and instrument guidance is also represented for each grade. The detailed per-section sample assessment prompts and every project/practical rubric have not yet been exhaustively normalized and independently cross-checked. This dataset remains draft and is not ready for database apply."
+    "completeness": "partial-grade4-5-content-project-facilitation-and-assessment-framework-with-2083-formative-guidance",
+    "notes": "Draft partial extraction from the official 40-page CDC Social Studies curriculum 2082 PDF. It contains all 20 Grade 4 and 22 Grade 5 grade-wise learning outcomes, seven subject-area themes for each grade, and the official workload of five weekly periods / 160 annual working hours. Detailed content sections, topic headings and selected learning activities are represented across all seven areas for both grades (printed pages 4–30). The dedicated project/practical tables are represented by 15 Grade 4 PROJECT records (printed pages 31–32) and 18 Grade 5 PROJECT records (printed page 33). The assessment framework records the 50% internal / 50% external split and the internal components (4% participation, 36% project/practical work, 10% trimester examination) separately for each grade (printed pages 34–35). The shared facilitation guidance is now normalized into 15 learner-centred method records for each grade, with source-page provenance. The general formative-assessment evidence and instrument guidance is also represented for each grade. The detailed per-section sample assessment prompts and every project/practical rubric have not yet been exhaustively normalized and independently cross-checked. This dataset remains draft and is not ready for database apply. The supplementary 2083 Grade 4–5 student-assessment guidance has now been inspected for its general framework and the Social Studies Annex 3(घ) grade-wise achievement-record tables. Six guidance records per grade capture 100% formative continuous classroom assessment, the four-level scale, portfolio evidence, corrective/remedial feedback, possible assessment instruments and the policy transition concerning internal examinations up to Grade 5. These are explicitly separate from the 2082 curriculum's 50% internal / 50% external assessment framework; the applicable implementation session must be confirmed. Full extraction of every Grade 4/5 Social Studies annex row, other subject annexes and detailed instrument/rubric criteria remains outstanding."
   },
   "sources": [
     {
@@ -23,6 +23,15 @@
       "url": "https://giwmscdnone.gov.np/media/pdf_upload/social%204-5_p1dnqmg.pdf",
       "publicationYear": "2082 BS",
       "retrievedAt": "2026-12-28"
+    },
+    {
+      "code": "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083",
+      "title": "आधारभूत तह कक्षा ४-५ मा विद्यार्थी मूल्याङ्कन मार्गदर्शन २०८३",
+      "publisher": "Government of Nepal, Ministry of Education, Science and Technology; Curriculum Development Centre",
+      "url": "https://learning.cehrd.gov.np/pluginfile.php/106343/mod_resource/content/1/%E0%A4%86%E0%A4%A7%E0%A4%BE%E0%A4%B0%E0%A4%AD%E0%A5%82%E0%A4%A4%20%E0%A4%A4%E0%A4%B9%20%E0%A4%95%E0%A4%95%E0%A5%8D%E0%A4%B7%E0%A4%BE%20%E0%A5%AA-%E0%A5%AB%20%20%E0%A4%AE%E0%A4%BE%20%E0%A4%B5%E0%A4%BF%E0%A4%A6%E0%A5%8D%E0%A4%AF%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%A5%E0%A5%80%20%E0%A4%AE%E0%A5%82%E0%A4%B2%E0%A5%8D%E0%A4%AF%E0%A4%BE%E0%A4%99%E0%A5%8D%E0%A4%95%E0%A4%A8%20%E0%A4%AE%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%97%E0%A4%A6%E0%A4%B0%E0%A5%8D%E0%A4%B6%E0%A4%A8%20%E0%A5%A8%E0%A0८३.pdf",
+      "publicationYear": "2083 BS",
+      "verificationStatus": "verified",
+      "notes": "Supplementary official assessment guidance, distinct from the Grade 4–5 Social Studies curriculum 2082. General assessment framework and Grade 4–5 Social Studies Annex 3(घ) were inspected. It directs fully formative, continuous classroom assessment, a four-level achievement scale, portfolios, corrective/remedial feedback and subject-area achievement records. Full extraction of all subject annexes and detailed instruments/rubrics remains pending."
     }
   ],
   "collections": {
@@ -6260,6 +6269,208 @@
         ],
         "sourcePage": "33",
         "pdfPage": "35"
+      },
+      {
+        "code": "BAS2082-G4-SOC-2083-GUIDE-FRAMEWORK",
+        "title": "कक्षा 4: शतप्रतिशत निर्माणात्मक तथा निरन्तर कक्षाकोठामा आधारित मूल्याङ्कन (२०८३ मार्गदर्शन)",
+        "nodeType": "ASSESSMENT_GUIDANCE",
+        "order": 1,
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
+        ],
+        "sourcePage": "1-3",
+        "description": "The 2083 guidance directs Grades 4–5 to use 100% formative assessment integrated continuously with classroom teaching and learning. This is a supplementary assessment-policy source; it does not rewrite the assessment weighting printed in the separate 2082 curriculum edition."
+      },
+      {
+        "code": "BAS2082-G4-SOC-2083-GUIDE-SCALE",
+        "title": "विद्यार्थी उपलब्धिस्तरको चार तहको श्रेणीमापन",
+        "nodeType": "ASSESSMENT_RATING_SCALE",
+        "order": 2,
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
+        ],
+        "sourcePage": "2-9",
+        "description": "1 Below basic: learning achievement not attained; corrective learning is required. 2 Basic: partially attained; corrective learning is required. 3 Proficient: mostly attained. 4 Advanced: fully attained. Record the level against each learning achievement.",
+        "parentCode": "BAS2082-G4-SOC-2083-GUIDE-FRAMEWORK"
+      },
+      {
+        "code": "BAS2082-G4-SOC-2083-GUIDE-PORTFOLIO",
+        "title": "व्यक्तिगत कार्यसञ्चयिका तथा सिकाइ प्रमाण",
+        "nodeType": "ASSESSMENT_EVIDENCE",
+        "order": 3,
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
+        ],
+        "sourcePage": "2-9",
+        "description": "Maintain an individual portfolio using classwork, participation, written and oral work, performance and presentations, projects, practical and creative work, achievement checks, attendance and observed behaviour change. Use the evidence to identify strengths, learning gaps and next steps with the learner and family.",
+        "parentCode": "BAS2082-G4-SOC-2083-GUIDE-FRAMEWORK"
+      },
+      {
+        "code": "BAS2082-G4-SOC-2083-GUIDE-FEEDBACK",
+        "title": "निरन्तर पृष्ठपोषण, सुधारात्मक तथा उपचारात्मक सिकाइ",
+        "nodeType": "ASSESSMENT_PROCESS",
+        "order": 4,
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
+        ],
+        "sourcePage": "2-9",
+        "description": "Assess during daily classroom activity; identify unmet learning achievements; provide corrective learning opportunities; if repeated corrective support does not work, prepare and implement a remedial plan; reassess and update the learner record. Create opportunities to progress from level 3 to level 4 as well.",
+        "parentCode": "BAS2082-G4-SOC-2083-GUIDE-FRAMEWORK"
+      },
+      {
+        "code": "BAS2082-G4-SOC-2083-GUIDE-TOOLS",
+        "title": "निर्माणात्मक मूल्याङ्कनका सम्भाव्य विधि तथा साधन",
+        "nodeType": "ASSESSMENT_INSTRUMENTS",
+        "order": 5,
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
+        ],
+        "sourcePage": "2-9",
+        "description": "The guide lists observation (checklists, rubrics, rating scales, oral questions, forms and anecdotal records), oral work, written work, conversation/discussion, project work, practical work, performance/presentation, peer assessment, self-assessment and parent feedback.",
+        "parentCode": "BAS2082-G4-SOC-2083-GUIDE-FRAMEWORK"
+      },
+      {
+        "code": "BAS2082-G4-SOC-2083-GUIDE-TRANSITION",
+        "title": "कक्षा ५ सम्म आन्तरिक परीक्षा बन्द गर्ने नीतिगत सङ्क्रमण",
+        "nodeType": "ASSESSMENT_POLICY",
+        "order": 6,
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
+        ],
+        "sourcePage": "1",
+        "description": "The guide cites Cabinet decision 2082-12-13, action-list point 89, to discontinue internal examinations for learners up to Grade 5 from the upcoming academic session and prepare a psychologically safer assessment alternative. This policy statement is recorded separately from the 2082 curriculum's historical 50% internal / 50% external framework; confirm applicable academic-session implementation before operational use.",
+        "parentCode": "BAS2082-G4-SOC-2083-GUIDE-FRAMEWORK"
+      },
+      {
+        "code": "BAS2082-G5-SOC-2083-GUIDE-FRAMEWORK",
+        "title": "कक्षा 5: शतप्रतिशत निर्माणात्मक तथा निरन्तर कक्षाकोठामा आधारित मूल्याङ्कन (२०८३ मार्गदर्शन)",
+        "nodeType": "ASSESSMENT_GUIDANCE",
+        "order": 1,
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
+        ],
+        "sourcePage": "1-3",
+        "description": "The 2083 guidance directs Grades 4–5 to use 100% formative assessment integrated continuously with classroom teaching and learning. This is a supplementary assessment-policy source; it does not rewrite the assessment weighting printed in the separate 2082 curriculum edition."
+      },
+      {
+        "code": "BAS2082-G5-SOC-2083-GUIDE-SCALE",
+        "title": "विद्यार्थी उपलब्धिस्तरको चार तहको श्रेणीमापन",
+        "nodeType": "ASSESSMENT_RATING_SCALE",
+        "order": 2,
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
+        ],
+        "sourcePage": "2-9",
+        "description": "1 Below basic: learning achievement not attained; corrective learning is required. 2 Basic: partially attained; corrective learning is required. 3 Proficient: mostly attained. 4 Advanced: fully attained. Record the level against each learning achievement.",
+        "parentCode": "BAS2082-G5-SOC-2083-GUIDE-FRAMEWORK"
+      },
+      {
+        "code": "BAS2082-G5-SOC-2083-GUIDE-PORTFOLIO",
+        "title": "व्यक्तिगत कार्यसञ्चयिका तथा सिकाइ प्रमाण",
+        "nodeType": "ASSESSMENT_EVIDENCE",
+        "order": 3,
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
+        ],
+        "sourcePage": "2-9",
+        "description": "Maintain an individual portfolio using classwork, participation, written and oral work, performance and presentations, projects, practical and creative work, achievement checks, attendance and observed behaviour change. Use the evidence to identify strengths, learning gaps and next steps with the learner and family.",
+        "parentCode": "BAS2082-G5-SOC-2083-GUIDE-FRAMEWORK"
+      },
+      {
+        "code": "BAS2082-G5-SOC-2083-GUIDE-FEEDBACK",
+        "title": "निरन्तर पृष्ठपोषण, सुधारात्मक तथा उपचारात्मक सिकाइ",
+        "nodeType": "ASSESSMENT_PROCESS",
+        "order": 4,
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
+        ],
+        "sourcePage": "2-9",
+        "description": "Assess during daily classroom activity; identify unmet learning achievements; provide corrective learning opportunities; if repeated corrective support does not work, prepare and implement a remedial plan; reassess and update the learner record. Create opportunities to progress from level 3 to level 4 as well.",
+        "parentCode": "BAS2082-G5-SOC-2083-GUIDE-FRAMEWORK"
+      },
+      {
+        "code": "BAS2082-G5-SOC-2083-GUIDE-TOOLS",
+        "title": "निर्माणात्मक मूल्याङ्कनका सम्भाव्य विधि तथा साधन",
+        "nodeType": "ASSESSMENT_INSTRUMENTS",
+        "order": 5,
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
+        ],
+        "sourcePage": "2-9",
+        "description": "The guide lists observation (checklists, rubrics, rating scales, oral questions, forms and anecdotal records), oral work, written work, conversation/discussion, project work, practical work, performance/presentation, peer assessment, self-assessment and parent feedback.",
+        "parentCode": "BAS2082-G5-SOC-2083-GUIDE-FRAMEWORK"
+      },
+      {
+        "code": "BAS2082-G5-SOC-2083-GUIDE-TRANSITION",
+        "title": "कक्षा ५ सम्म आन्तरिक परीक्षा बन्द गर्ने नीतिगत सङ्क्रमण",
+        "nodeType": "ASSESSMENT_POLICY",
+        "order": 6,
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
+        ],
+        "sourcePage": "1",
+        "description": "The guide cites Cabinet decision 2082-12-13, action-list point 89, to discontinue internal examinations for learners up to Grade 5 from the upcoming academic session and prepare a psychologically safer assessment alternative. This policy statement is recorded separately from the 2082 curriculum's historical 50% internal / 50% external framework; confirm applicable academic-session implementation before operational use.",
+        "parentCode": "BAS2082-G5-SOC-2083-GUIDE-FRAMEWORK"
       }
     ],
     "cdc_learning_outcomes": [
