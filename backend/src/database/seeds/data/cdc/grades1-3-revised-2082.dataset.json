@@ -1,7 +1,7 @@
 {
   "formatVersion": 1,
   "datasetCode": "CDC-BASIC-G1-3-REVISED-2082",
-  "datasetVersion": "0.4.1-draft",
+  "datasetVersion": "0.5.0-draft",
   "status": "draft",
   "generatedAt": "2026-12-28",
   "coverage": {
@@ -13,7 +13,7 @@
     ],
     "curriculumEdition": "2076 BS revised 2082 BS",
     "completeness": "partial-structure-workload-grade1-nepali-outcomes-and-theme-map",
-    "notes": "The official 259-page revised 2082 curriculum has been inspected. This draft now includes the integrated learning-area structure, Grades 1–3 learning-area links, the official shared workload table (weekly periods and annual hours), the 32-hour credit-hour conversion, and seven translated Grades 1–3 curriculum competencies. The seven English competency titles are editorial translations and remain needs_review. The curriculum-level national framework record is also needs_review because only its CDC catalogue record, not the full framework document, is included. Detailed grade-wise subject outcomes, full content/theme sequence, detailed teaching methods and assessment mapping remain outstanding. This dataset remains draft and is not eligible for database apply. Grade 1 Nepali subject learning-outcome table (printed p. 99; PDF p. 16) has also been transcribed: 16 verified rows and one needs_review row. This is only the Grade 1 Nepali outcome slice; Grade 2–3 Nepali and all other learning-area outcomes are not yet extracted. Grade 1 Nepali content-area table (printed pp. 92–93; PDF pp. 17–18) has been mapped as four official themes—म र मेरो परिवार, मेरो दैनिक जीवन, हाम्रो समुदाय and मेरो विद्यालय—with the eight language-skill/content sections used in the table. These are a theme/section map only; individual bullet-level content points are not yet fully transcribed. A further scan of printed p. 94 (PDF p. 19) identified a fifth Grade 1 Nepali theme, हाम्रो वातावरण; the theme map has been extended to include it."
+    "notes": "The official 259-page revised 2082 curriculum has been inspected. This draft now includes the integrated learning-area structure, Grades 1–3 learning-area links, the official shared workload table (weekly periods and annual hours), the 32-hour credit-hour conversion, and seven translated Grades 1–3 curriculum competencies. The seven English competency titles are editorial translations and remain needs_review. The curriculum-level national framework record is also needs_review because only its CDC catalogue record, not the full framework document, is included. Detailed grade-wise subject outcomes, full content/theme sequence, detailed teaching methods and assessment mapping remain outstanding. This dataset remains draft and is not eligible for database apply. Grade 1 Nepali subject learning-outcome table (printed p. 99; PDF p. 16) has also been transcribed: 16 verified rows and one needs_review row. This is only the Grade 1 Nepali outcome slice; Grade 2–3 Nepali and all other learning-area outcomes are not yet extracted. Grade 1 Nepali content-area table (printed pp. 92–93; PDF pp. 17–18) has been mapped as four official themes—म र मेरो परिवार, मेरो दैनिक जीवन, हाम्रो समुदाय and मेरो विद्यालय—with the eight language-skill/content sections used in the table. These are a theme/section map only; individual bullet-level content points are not yet fully transcribed. A further scan of printed p. 94 (PDF p. 19) identified a fifth Grade 1 Nepali theme, हाम्रो वातावरण; the theme map has been extended to include it. Continued inspection of the Grade 1 Nepali content-sequence table (printed pp. 95–98; PDF pp. 20–23) added themes 6–10: मेरो सिर्जना, रुचि र बानी, हाम्रो संस्कृति, सञ्चार प्रविधि र बजार, and हाम्रा क्रियाकलाप. Together with the earlier five, the Grade 1 Nepali theme map now records ten official themes and eight language-skill sections per theme. Individual bullet-level content points remain to be transcribed."
   },
   "sources": [
     {
@@ -1432,6 +1432,761 @@
         "subjectCode": "NEP",
         "curriculumSubjectCode": "BASIC2082-G1-NEP",
         "sourcePage": "94 (PDF page 19)",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-CURRICULUM-G1-3-2076-REVISED-2082"
+        ],
+        "contentRole": "language-skill-area"
+      },
+      {
+        "code": "BASIC2082-G1-NEP-THEME-06",
+        "title": "मेरो सिर्जना",
+        "nodeType": "THEME",
+        "order": 6,
+        "curriculumVersionCode": "BASIC-G1-3-2076-REVISED-2082",
+        "gradeCode": "G1",
+        "subjectCode": "NEP",
+        "curriculumSubjectCode": "BASIC2082-G1-NEP",
+        "sourcePage": "95–98 (PDF pages 20–23)",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-CURRICULUM-G1-3-2076-REVISED-2082"
+        ]
+      },
+      {
+        "code": "BASIC2082-G1-NEP-THEME-06-SECTION-01",
+        "title": "ध्वनि सचेतिकरण",
+        "nodeType": "SECTION",
+        "order": 1,
+        "parentCode": "BASIC2082-G1-NEP-THEME-06",
+        "curriculumVersionCode": "BASIC-G1-3-2076-REVISED-2082",
+        "gradeCode": "G1",
+        "subjectCode": "NEP",
+        "curriculumSubjectCode": "BASIC2082-G1-NEP",
+        "sourcePage": "95–98 (PDF pages 20–23)",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-CURRICULUM-G1-3-2076-REVISED-2082"
+        ],
+        "contentRole": "language-skill-area"
+      },
+      {
+        "code": "BASIC2082-G1-NEP-THEME-06-SECTION-02",
+        "title": "श्रव्य/दृश्यबोध",
+        "nodeType": "SECTION",
+        "order": 2,
+        "parentCode": "BASIC2082-G1-NEP-THEME-06",
+        "curriculumVersionCode": "BASIC-G1-3-2076-REVISED-2082",
+        "gradeCode": "G1",
+        "subjectCode": "NEP",
+        "curriculumSubjectCode": "BASIC2082-G1-NEP",
+        "sourcePage": "95–98 (PDF pages 20–23)",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-CURRICULUM-G1-3-2076-REVISED-2082"
+        ],
+        "contentRole": "language-skill-area"
+      },
+      {
+        "code": "BASIC2082-G1-NEP-THEME-06-SECTION-03",
+        "title": "लेख्यवर्ण सचेतिकरण",
+        "nodeType": "SECTION",
+        "order": 3,
+        "parentCode": "BASIC2082-G1-NEP-THEME-06",
+        "curriculumVersionCode": "BASIC-G1-3-2076-REVISED-2082",
+        "gradeCode": "G1",
+        "subjectCode": "NEP",
+        "curriculumSubjectCode": "BASIC2082-G1-NEP",
+        "sourcePage": "95–98 (PDF pages 20–23)",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-CURRICULUM-G1-3-2076-REVISED-2082"
+        ],
+        "contentRole": "language-skill-area"
+      },
+      {
+        "code": "BASIC2082-G1-NEP-THEME-06-SECTION-04",
+        "title": "शब्दभण्डार",
+        "nodeType": "SECTION",
+        "order": 4,
+        "parentCode": "BASIC2082-G1-NEP-THEME-06",
+        "curriculumVersionCode": "BASIC-G1-3-2076-REVISED-2082",
+        "gradeCode": "G1",
+        "subjectCode": "NEP",
+        "curriculumSubjectCode": "BASIC2082-G1-NEP",
+        "sourcePage": "95–98 (PDF pages 20–23)",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-CURRICULUM-G1-3-2076-REVISED-2082"
+        ],
+        "contentRole": "language-skill-area"
+      },
+      {
+        "code": "BASIC2082-G1-NEP-THEME-06-SECTION-05",
+        "title": "पठन प्रवाह",
+        "nodeType": "SECTION",
+        "order": 5,
+        "parentCode": "BASIC2082-G1-NEP-THEME-06",
+        "curriculumVersionCode": "BASIC-G1-3-2076-REVISED-2082",
+        "gradeCode": "G1",
+        "subjectCode": "NEP",
+        "curriculumSubjectCode": "BASIC2082-G1-NEP",
+        "sourcePage": "95–98 (PDF pages 20–23)",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-CURRICULUM-G1-3-2076-REVISED-2082"
+        ],
+        "contentRole": "language-skill-area"
+      },
+      {
+        "code": "BASIC2082-G1-NEP-THEME-06-SECTION-06",
+        "title": "पठनबोध",
+        "nodeType": "SECTION",
+        "order": 6,
+        "parentCode": "BASIC2082-G1-NEP-THEME-06",
+        "curriculumVersionCode": "BASIC-G1-3-2076-REVISED-2082",
+        "gradeCode": "G1",
+        "subjectCode": "NEP",
+        "curriculumSubjectCode": "BASIC2082-G1-NEP",
+        "sourcePage": "95–98 (PDF pages 20–23)",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-CURRICULUM-G1-3-2076-REVISED-2082"
+        ],
+        "contentRole": "language-skill-area"
+      },
+      {
+        "code": "BASIC2082-G1-NEP-THEME-06-SECTION-07",
+        "title": "लेखाइ",
+        "nodeType": "SECTION",
+        "order": 7,
+        "parentCode": "BASIC2082-G1-NEP-THEME-06",
+        "curriculumVersionCode": "BASIC-G1-3-2076-REVISED-2082",
+        "gradeCode": "G1",
+        "subjectCode": "NEP",
+        "curriculumSubjectCode": "BASIC2082-G1-NEP",
+        "sourcePage": "95–98 (PDF pages 20–23)",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-CURRICULUM-G1-3-2076-REVISED-2082"
+        ],
+        "contentRole": "language-skill-area"
+      },
+      {
+        "code": "BASIC2082-G1-NEP-THEME-06-SECTION-08",
+        "title": "कार्यमूलक व्याकरण",
+        "nodeType": "SECTION",
+        "order": 8,
+        "parentCode": "BASIC2082-G1-NEP-THEME-06",
+        "curriculumVersionCode": "BASIC-G1-3-2076-REVISED-2082",
+        "gradeCode": "G1",
+        "subjectCode": "NEP",
+        "curriculumSubjectCode": "BASIC2082-G1-NEP",
+        "sourcePage": "95–98 (PDF pages 20–23)",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-CURRICULUM-G1-3-2076-REVISED-2082"
+        ],
+        "contentRole": "language-skill-area"
+      },
+      {
+        "code": "BASIC2082-G1-NEP-THEME-07",
+        "title": "रुचि र बानी",
+        "nodeType": "THEME",
+        "order": 7,
+        "curriculumVersionCode": "BASIC-G1-3-2076-REVISED-2082",
+        "gradeCode": "G1",
+        "subjectCode": "NEP",
+        "curriculumSubjectCode": "BASIC2082-G1-NEP",
+        "sourcePage": "95–98 (PDF pages 20–23)",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-CURRICULUM-G1-3-2076-REVISED-2082"
+        ]
+      },
+      {
+        "code": "BASIC2082-G1-NEP-THEME-07-SECTION-01",
+        "title": "ध्वनि सचेतिकरण",
+        "nodeType": "SECTION",
+        "order": 1,
+        "parentCode": "BASIC2082-G1-NEP-THEME-07",
+        "curriculumVersionCode": "BASIC-G1-3-2076-REVISED-2082",
+        "gradeCode": "G1",
+        "subjectCode": "NEP",
+        "curriculumSubjectCode": "BASIC2082-G1-NEP",
+        "sourcePage": "95–98 (PDF pages 20–23)",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-CURRICULUM-G1-3-2076-REVISED-2082"
+        ],
+        "contentRole": "language-skill-area"
+      },
+      {
+        "code": "BASIC2082-G1-NEP-THEME-07-SECTION-02",
+        "title": "श्रव्य/दृश्यबोध",
+        "nodeType": "SECTION",
+        "order": 2,
+        "parentCode": "BASIC2082-G1-NEP-THEME-07",
+        "curriculumVersionCode": "BASIC-G1-3-2076-REVISED-2082",
+        "gradeCode": "G1",
+        "subjectCode": "NEP",
+        "curriculumSubjectCode": "BASIC2082-G1-NEP",
+        "sourcePage": "95–98 (PDF pages 20–23)",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-CURRICULUM-G1-3-2076-REVISED-2082"
+        ],
+        "contentRole": "language-skill-area"
+      },
+      {
+        "code": "BASIC2082-G1-NEP-THEME-07-SECTION-03",
+        "title": "लेख्यवर्ण सचेतिकरण",
+        "nodeType": "SECTION",
+        "order": 3,
+        "parentCode": "BASIC2082-G1-NEP-THEME-07",
+        "curriculumVersionCode": "BASIC-G1-3-2076-REVISED-2082",
+        "gradeCode": "G1",
+        "subjectCode": "NEP",
+        "curriculumSubjectCode": "BASIC2082-G1-NEP",
+        "sourcePage": "95–98 (PDF pages 20–23)",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-CURRICULUM-G1-3-2076-REVISED-2082"
+        ],
+        "contentRole": "language-skill-area"
+      },
+      {
+        "code": "BASIC2082-G1-NEP-THEME-07-SECTION-04",
+        "title": "शब्दभण्डार",
+        "nodeType": "SECTION",
+        "order": 4,
+        "parentCode": "BASIC2082-G1-NEP-THEME-07",
+        "curriculumVersionCode": "BASIC-G1-3-2076-REVISED-2082",
+        "gradeCode": "G1",
+        "subjectCode": "NEP",
+        "curriculumSubjectCode": "BASIC2082-G1-NEP",
+        "sourcePage": "95–98 (PDF pages 20–23)",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-CURRICULUM-G1-3-2076-REVISED-2082"
+        ],
+        "contentRole": "language-skill-area"
+      },
+      {
+        "code": "BASIC2082-G1-NEP-THEME-07-SECTION-05",
+        "title": "पठन प्रवाह",
+        "nodeType": "SECTION",
+        "order": 5,
+        "parentCode": "BASIC2082-G1-NEP-THEME-07",
+        "curriculumVersionCode": "BASIC-G1-3-2076-REVISED-2082",
+        "gradeCode": "G1",
+        "subjectCode": "NEP",
+        "curriculumSubjectCode": "BASIC2082-G1-NEP",
+        "sourcePage": "95–98 (PDF pages 20–23)",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-CURRICULUM-G1-3-2076-REVISED-2082"
+        ],
+        "contentRole": "language-skill-area"
+      },
+      {
+        "code": "BASIC2082-G1-NEP-THEME-07-SECTION-06",
+        "title": "पठनबोध",
+        "nodeType": "SECTION",
+        "order": 6,
+        "parentCode": "BASIC2082-G1-NEP-THEME-07",
+        "curriculumVersionCode": "BASIC-G1-3-2076-REVISED-2082",
+        "gradeCode": "G1",
+        "subjectCode": "NEP",
+        "curriculumSubjectCode": "BASIC2082-G1-NEP",
+        "sourcePage": "95–98 (PDF pages 20–23)",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-CURRICULUM-G1-3-2076-REVISED-2082"
+        ],
+        "contentRole": "language-skill-area"
+      },
+      {
+        "code": "BASIC2082-G1-NEP-THEME-07-SECTION-07",
+        "title": "लेखाइ",
+        "nodeType": "SECTION",
+        "order": 7,
+        "parentCode": "BASIC2082-G1-NEP-THEME-07",
+        "curriculumVersionCode": "BASIC-G1-3-2076-REVISED-2082",
+        "gradeCode": "G1",
+        "subjectCode": "NEP",
+        "curriculumSubjectCode": "BASIC2082-G1-NEP",
+        "sourcePage": "95–98 (PDF pages 20–23)",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-CURRICULUM-G1-3-2076-REVISED-2082"
+        ],
+        "contentRole": "language-skill-area"
+      },
+      {
+        "code": "BASIC2082-G1-NEP-THEME-07-SECTION-08",
+        "title": "कार्यमूलक व्याकरण",
+        "nodeType": "SECTION",
+        "order": 8,
+        "parentCode": "BASIC2082-G1-NEP-THEME-07",
+        "curriculumVersionCode": "BASIC-G1-3-2076-REVISED-2082",
+        "gradeCode": "G1",
+        "subjectCode": "NEP",
+        "curriculumSubjectCode": "BASIC2082-G1-NEP",
+        "sourcePage": "95–98 (PDF pages 20–23)",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-CURRICULUM-G1-3-2076-REVISED-2082"
+        ],
+        "contentRole": "language-skill-area"
+      },
+      {
+        "code": "BASIC2082-G1-NEP-THEME-08",
+        "title": "हाम्रो संस्कृति",
+        "nodeType": "THEME",
+        "order": 8,
+        "curriculumVersionCode": "BASIC-G1-3-2076-REVISED-2082",
+        "gradeCode": "G1",
+        "subjectCode": "NEP",
+        "curriculumSubjectCode": "BASIC2082-G1-NEP",
+        "sourcePage": "95–98 (PDF pages 20–23)",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-CURRICULUM-G1-3-2076-REVISED-2082"
+        ]
+      },
+      {
+        "code": "BASIC2082-G1-NEP-THEME-08-SECTION-01",
+        "title": "ध्वनि सचेतिकरण",
+        "nodeType": "SECTION",
+        "order": 1,
+        "parentCode": "BASIC2082-G1-NEP-THEME-08",
+        "curriculumVersionCode": "BASIC-G1-3-2076-REVISED-2082",
+        "gradeCode": "G1",
+        "subjectCode": "NEP",
+        "curriculumSubjectCode": "BASIC2082-G1-NEP",
+        "sourcePage": "95–98 (PDF pages 20–23)",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-CURRICULUM-G1-3-2076-REVISED-2082"
+        ],
+        "contentRole": "language-skill-area"
+      },
+      {
+        "code": "BASIC2082-G1-NEP-THEME-08-SECTION-02",
+        "title": "श्रव्य/दृश्यबोध",
+        "nodeType": "SECTION",
+        "order": 2,
+        "parentCode": "BASIC2082-G1-NEP-THEME-08",
+        "curriculumVersionCode": "BASIC-G1-3-2076-REVISED-2082",
+        "gradeCode": "G1",
+        "subjectCode": "NEP",
+        "curriculumSubjectCode": "BASIC2082-G1-NEP",
+        "sourcePage": "95–98 (PDF pages 20–23)",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-CURRICULUM-G1-3-2076-REVISED-2082"
+        ],
+        "contentRole": "language-skill-area"
+      },
+      {
+        "code": "BASIC2082-G1-NEP-THEME-08-SECTION-03",
+        "title": "लेख्यवर्ण सचेतिकरण",
+        "nodeType": "SECTION",
+        "order": 3,
+        "parentCode": "BASIC2082-G1-NEP-THEME-08",
+        "curriculumVersionCode": "BASIC-G1-3-2076-REVISED-2082",
+        "gradeCode": "G1",
+        "subjectCode": "NEP",
+        "curriculumSubjectCode": "BASIC2082-G1-NEP",
+        "sourcePage": "95–98 (PDF pages 20–23)",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-CURRICULUM-G1-3-2076-REVISED-2082"
+        ],
+        "contentRole": "language-skill-area"
+      },
+      {
+        "code": "BASIC2082-G1-NEP-THEME-08-SECTION-04",
+        "title": "शब्दभण्डार",
+        "nodeType": "SECTION",
+        "order": 4,
+        "parentCode": "BASIC2082-G1-NEP-THEME-08",
+        "curriculumVersionCode": "BASIC-G1-3-2076-REVISED-2082",
+        "gradeCode": "G1",
+        "subjectCode": "NEP",
+        "curriculumSubjectCode": "BASIC2082-G1-NEP",
+        "sourcePage": "95–98 (PDF pages 20–23)",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-CURRICULUM-G1-3-2076-REVISED-2082"
+        ],
+        "contentRole": "language-skill-area"
+      },
+      {
+        "code": "BASIC2082-G1-NEP-THEME-08-SECTION-05",
+        "title": "पठन प्रवाह",
+        "nodeType": "SECTION",
+        "order": 5,
+        "parentCode": "BASIC2082-G1-NEP-THEME-08",
+        "curriculumVersionCode": "BASIC-G1-3-2076-REVISED-2082",
+        "gradeCode": "G1",
+        "subjectCode": "NEP",
+        "curriculumSubjectCode": "BASIC2082-G1-NEP",
+        "sourcePage": "95–98 (PDF pages 20–23)",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-CURRICULUM-G1-3-2076-REVISED-2082"
+        ],
+        "contentRole": "language-skill-area"
+      },
+      {
+        "code": "BASIC2082-G1-NEP-THEME-08-SECTION-06",
+        "title": "पठनबोध",
+        "nodeType": "SECTION",
+        "order": 6,
+        "parentCode": "BASIC2082-G1-NEP-THEME-08",
+        "curriculumVersionCode": "BASIC-G1-3-2076-REVISED-2082",
+        "gradeCode": "G1",
+        "subjectCode": "NEP",
+        "curriculumSubjectCode": "BASIC2082-G1-NEP",
+        "sourcePage": "95–98 (PDF pages 20–23)",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-CURRICULUM-G1-3-2076-REVISED-2082"
+        ],
+        "contentRole": "language-skill-area"
+      },
+      {
+        "code": "BASIC2082-G1-NEP-THEME-08-SECTION-07",
+        "title": "लेखाइ",
+        "nodeType": "SECTION",
+        "order": 7,
+        "parentCode": "BASIC2082-G1-NEP-THEME-08",
+        "curriculumVersionCode": "BASIC-G1-3-2076-REVISED-2082",
+        "gradeCode": "G1",
+        "subjectCode": "NEP",
+        "curriculumSubjectCode": "BASIC2082-G1-NEP",
+        "sourcePage": "95–98 (PDF pages 20–23)",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-CURRICULUM-G1-3-2076-REVISED-2082"
+        ],
+        "contentRole": "language-skill-area"
+      },
+      {
+        "code": "BASIC2082-G1-NEP-THEME-08-SECTION-08",
+        "title": "कार्यमूलक व्याकरण",
+        "nodeType": "SECTION",
+        "order": 8,
+        "parentCode": "BASIC2082-G1-NEP-THEME-08",
+        "curriculumVersionCode": "BASIC-G1-3-2076-REVISED-2082",
+        "gradeCode": "G1",
+        "subjectCode": "NEP",
+        "curriculumSubjectCode": "BASIC2082-G1-NEP",
+        "sourcePage": "95–98 (PDF pages 20–23)",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-CURRICULUM-G1-3-2076-REVISED-2082"
+        ],
+        "contentRole": "language-skill-area"
+      },
+      {
+        "code": "BASIC2082-G1-NEP-THEME-09",
+        "title": "सञ्चार प्रविधि र बजार",
+        "nodeType": "THEME",
+        "order": 9,
+        "curriculumVersionCode": "BASIC-G1-3-2076-REVISED-2082",
+        "gradeCode": "G1",
+        "subjectCode": "NEP",
+        "curriculumSubjectCode": "BASIC2082-G1-NEP",
+        "sourcePage": "95–98 (PDF pages 20–23)",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-CURRICULUM-G1-3-2076-REVISED-2082"
+        ]
+      },
+      {
+        "code": "BASIC2082-G1-NEP-THEME-09-SECTION-01",
+        "title": "ध्वनि सचेतिकरण",
+        "nodeType": "SECTION",
+        "order": 1,
+        "parentCode": "BASIC2082-G1-NEP-THEME-09",
+        "curriculumVersionCode": "BASIC-G1-3-2076-REVISED-2082",
+        "gradeCode": "G1",
+        "subjectCode": "NEP",
+        "curriculumSubjectCode": "BASIC2082-G1-NEP",
+        "sourcePage": "95–98 (PDF pages 20–23)",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-CURRICULUM-G1-3-2076-REVISED-2082"
+        ],
+        "contentRole": "language-skill-area"
+      },
+      {
+        "code": "BASIC2082-G1-NEP-THEME-09-SECTION-02",
+        "title": "श्रव्य/दृश्यबोध",
+        "nodeType": "SECTION",
+        "order": 2,
+        "parentCode": "BASIC2082-G1-NEP-THEME-09",
+        "curriculumVersionCode": "BASIC-G1-3-2076-REVISED-2082",
+        "gradeCode": "G1",
+        "subjectCode": "NEP",
+        "curriculumSubjectCode": "BASIC2082-G1-NEP",
+        "sourcePage": "95–98 (PDF pages 20–23)",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-CURRICULUM-G1-3-2076-REVISED-2082"
+        ],
+        "contentRole": "language-skill-area"
+      },
+      {
+        "code": "BASIC2082-G1-NEP-THEME-09-SECTION-03",
+        "title": "लेख्यवर्ण सचेतिकरण",
+        "nodeType": "SECTION",
+        "order": 3,
+        "parentCode": "BASIC2082-G1-NEP-THEME-09",
+        "curriculumVersionCode": "BASIC-G1-3-2076-REVISED-2082",
+        "gradeCode": "G1",
+        "subjectCode": "NEP",
+        "curriculumSubjectCode": "BASIC2082-G1-NEP",
+        "sourcePage": "95–98 (PDF pages 20–23)",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-CURRICULUM-G1-3-2076-REVISED-2082"
+        ],
+        "contentRole": "language-skill-area"
+      },
+      {
+        "code": "BASIC2082-G1-NEP-THEME-09-SECTION-04",
+        "title": "शब्दभण्डार",
+        "nodeType": "SECTION",
+        "order": 4,
+        "parentCode": "BASIC2082-G1-NEP-THEME-09",
+        "curriculumVersionCode": "BASIC-G1-3-2076-REVISED-2082",
+        "gradeCode": "G1",
+        "subjectCode": "NEP",
+        "curriculumSubjectCode": "BASIC2082-G1-NEP",
+        "sourcePage": "95–98 (PDF pages 20–23)",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-CURRICULUM-G1-3-2076-REVISED-2082"
+        ],
+        "contentRole": "language-skill-area"
+      },
+      {
+        "code": "BASIC2082-G1-NEP-THEME-09-SECTION-05",
+        "title": "पठन प्रवाह",
+        "nodeType": "SECTION",
+        "order": 5,
+        "parentCode": "BASIC2082-G1-NEP-THEME-09",
+        "curriculumVersionCode": "BASIC-G1-3-2076-REVISED-2082",
+        "gradeCode": "G1",
+        "subjectCode": "NEP",
+        "curriculumSubjectCode": "BASIC2082-G1-NEP",
+        "sourcePage": "95–98 (PDF pages 20–23)",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-CURRICULUM-G1-3-2076-REVISED-2082"
+        ],
+        "contentRole": "language-skill-area"
+      },
+      {
+        "code": "BASIC2082-G1-NEP-THEME-09-SECTION-06",
+        "title": "पठनबोध",
+        "nodeType": "SECTION",
+        "order": 6,
+        "parentCode": "BASIC2082-G1-NEP-THEME-09",
+        "curriculumVersionCode": "BASIC-G1-3-2076-REVISED-2082",
+        "gradeCode": "G1",
+        "subjectCode": "NEP",
+        "curriculumSubjectCode": "BASIC2082-G1-NEP",
+        "sourcePage": "95–98 (PDF pages 20–23)",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-CURRICULUM-G1-3-2076-REVISED-2082"
+        ],
+        "contentRole": "language-skill-area"
+      },
+      {
+        "code": "BASIC2082-G1-NEP-THEME-09-SECTION-07",
+        "title": "लेखाइ",
+        "nodeType": "SECTION",
+        "order": 7,
+        "parentCode": "BASIC2082-G1-NEP-THEME-09",
+        "curriculumVersionCode": "BASIC-G1-3-2076-REVISED-2082",
+        "gradeCode": "G1",
+        "subjectCode": "NEP",
+        "curriculumSubjectCode": "BASIC2082-G1-NEP",
+        "sourcePage": "95–98 (PDF pages 20–23)",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-CURRICULUM-G1-3-2076-REVISED-2082"
+        ],
+        "contentRole": "language-skill-area"
+      },
+      {
+        "code": "BASIC2082-G1-NEP-THEME-09-SECTION-08",
+        "title": "कार्यमूलक व्याकरण",
+        "nodeType": "SECTION",
+        "order": 8,
+        "parentCode": "BASIC2082-G1-NEP-THEME-09",
+        "curriculumVersionCode": "BASIC-G1-3-2076-REVISED-2082",
+        "gradeCode": "G1",
+        "subjectCode": "NEP",
+        "curriculumSubjectCode": "BASIC2082-G1-NEP",
+        "sourcePage": "95–98 (PDF pages 20–23)",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-CURRICULUM-G1-3-2076-REVISED-2082"
+        ],
+        "contentRole": "language-skill-area"
+      },
+      {
+        "code": "BASIC2082-G1-NEP-THEME-10",
+        "title": "हाम्रा क्रियाकलाप",
+        "nodeType": "THEME",
+        "order": 10,
+        "curriculumVersionCode": "BASIC-G1-3-2076-REVISED-2082",
+        "gradeCode": "G1",
+        "subjectCode": "NEP",
+        "curriculumSubjectCode": "BASIC2082-G1-NEP",
+        "sourcePage": "95–98 (PDF pages 20–23)",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-CURRICULUM-G1-3-2076-REVISED-2082"
+        ]
+      },
+      {
+        "code": "BASIC2082-G1-NEP-THEME-10-SECTION-01",
+        "title": "ध्वनि सचेतिकरण",
+        "nodeType": "SECTION",
+        "order": 1,
+        "parentCode": "BASIC2082-G1-NEP-THEME-10",
+        "curriculumVersionCode": "BASIC-G1-3-2076-REVISED-2082",
+        "gradeCode": "G1",
+        "subjectCode": "NEP",
+        "curriculumSubjectCode": "BASIC2082-G1-NEP",
+        "sourcePage": "95–98 (PDF pages 20–23)",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-CURRICULUM-G1-3-2076-REVISED-2082"
+        ],
+        "contentRole": "language-skill-area"
+      },
+      {
+        "code": "BASIC2082-G1-NEP-THEME-10-SECTION-02",
+        "title": "श्रव्य/दृश्यबोध",
+        "nodeType": "SECTION",
+        "order": 2,
+        "parentCode": "BASIC2082-G1-NEP-THEME-10",
+        "curriculumVersionCode": "BASIC-G1-3-2076-REVISED-2082",
+        "gradeCode": "G1",
+        "subjectCode": "NEP",
+        "curriculumSubjectCode": "BASIC2082-G1-NEP",
+        "sourcePage": "95–98 (PDF pages 20–23)",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-CURRICULUM-G1-3-2076-REVISED-2082"
+        ],
+        "contentRole": "language-skill-area"
+      },
+      {
+        "code": "BASIC2082-G1-NEP-THEME-10-SECTION-03",
+        "title": "लेख्यवर्ण सचेतिकरण",
+        "nodeType": "SECTION",
+        "order": 3,
+        "parentCode": "BASIC2082-G1-NEP-THEME-10",
+        "curriculumVersionCode": "BASIC-G1-3-2076-REVISED-2082",
+        "gradeCode": "G1",
+        "subjectCode": "NEP",
+        "curriculumSubjectCode": "BASIC2082-G1-NEP",
+        "sourcePage": "95–98 (PDF pages 20–23)",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-CURRICULUM-G1-3-2076-REVISED-2082"
+        ],
+        "contentRole": "language-skill-area"
+      },
+      {
+        "code": "BASIC2082-G1-NEP-THEME-10-SECTION-04",
+        "title": "शब्दभण्डार",
+        "nodeType": "SECTION",
+        "order": 4,
+        "parentCode": "BASIC2082-G1-NEP-THEME-10",
+        "curriculumVersionCode": "BASIC-G1-3-2076-REVISED-2082",
+        "gradeCode": "G1",
+        "subjectCode": "NEP",
+        "curriculumSubjectCode": "BASIC2082-G1-NEP",
+        "sourcePage": "95–98 (PDF pages 20–23)",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-CURRICULUM-G1-3-2076-REVISED-2082"
+        ],
+        "contentRole": "language-skill-area"
+      },
+      {
+        "code": "BASIC2082-G1-NEP-THEME-10-SECTION-05",
+        "title": "पठन प्रवाह",
+        "nodeType": "SECTION",
+        "order": 5,
+        "parentCode": "BASIC2082-G1-NEP-THEME-10",
+        "curriculumVersionCode": "BASIC-G1-3-2076-REVISED-2082",
+        "gradeCode": "G1",
+        "subjectCode": "NEP",
+        "curriculumSubjectCode": "BASIC2082-G1-NEP",
+        "sourcePage": "95–98 (PDF pages 20–23)",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-CURRICULUM-G1-3-2076-REVISED-2082"
+        ],
+        "contentRole": "language-skill-area"
+      },
+      {
+        "code": "BASIC2082-G1-NEP-THEME-10-SECTION-06",
+        "title": "पठनबोध",
+        "nodeType": "SECTION",
+        "order": 6,
+        "parentCode": "BASIC2082-G1-NEP-THEME-10",
+        "curriculumVersionCode": "BASIC-G1-3-2076-REVISED-2082",
+        "gradeCode": "G1",
+        "subjectCode": "NEP",
+        "curriculumSubjectCode": "BASIC2082-G1-NEP",
+        "sourcePage": "95–98 (PDF pages 20–23)",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-CURRICULUM-G1-3-2076-REVISED-2082"
+        ],
+        "contentRole": "language-skill-area"
+      },
+      {
+        "code": "BASIC2082-G1-NEP-THEME-10-SECTION-07",
+        "title": "लेखाइ",
+        "nodeType": "SECTION",
+        "order": 7,
+        "parentCode": "BASIC2082-G1-NEP-THEME-10",
+        "curriculumVersionCode": "BASIC-G1-3-2076-REVISED-2082",
+        "gradeCode": "G1",
+        "subjectCode": "NEP",
+        "curriculumSubjectCode": "BASIC2082-G1-NEP",
+        "sourcePage": "95–98 (PDF pages 20–23)",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-CURRICULUM-G1-3-2076-REVISED-2082"
+        ],
+        "contentRole": "language-skill-area"
+      },
+      {
+        "code": "BASIC2082-G1-NEP-THEME-10-SECTION-08",
+        "title": "कार्यमूलक व्याकरण",
+        "nodeType": "SECTION",
+        "order": 8,
+        "parentCode": "BASIC2082-G1-NEP-THEME-10",
+        "curriculumVersionCode": "BASIC-G1-3-2076-REVISED-2082",
+        "gradeCode": "G1",
+        "subjectCode": "NEP",
+        "curriculumSubjectCode": "BASIC2082-G1-NEP",
+        "sourcePage": "95–98 (PDF pages 20–23)",
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-CURRICULUM-G1-3-2076-REVISED-2082"
