@@ -676,6 +676,98 @@ const rubrics: RubricSeed[] = [
       ]},
     ],
     sourceLocation: { page: 21, section: 'English Grades 4-8; participation (PAR) rubric, attendance and student performance in teaching-learning activities' },
+  },,
+  {
+    rubricCode: 'CDC-BASIC45-NEPALI-LISTENING-SPEAKING-2080',
+    sourceCode: 'CDC-INTERNAL-ASSESSMENT-BASIC-4-8-2080',
+    title: 'Nepali Grades 4-5 listening and speaking skills rubric (20 marks)',
+    activityType: 'language_skill', grades: [4,5], subjectCode: 'NEP',
+    rawMaximum: 20, reportedMaximum: 20, conversionMultiplier: 1,
+    criteria: [
+      { code: 'WORD_BASED_LISTENING_DICTATION', title: 'Listening and dictation based on specified words', maximum: 2, descriptors: [
+        { level: 4, description: 'Accurately writes the specified words, including the taught spelling and orthographic forms.', marks: 2 },
+        { level: 3, description: 'Writes most specified words accurately with minor spelling or orthographic errors.', marks: 1.5 },
+        { level: 2, description: 'Writes some specified words accurately; several spelling or orthographic errors remain.', marks: 1 },
+        { level: 1, description: 'Writes few specified words accurately and needs substantial support.', marks: 0.5 },
+      ]},
+      { code: 'CONTENT_BASED_LISTENING_DICTATION', title: 'Listening and dictation based on specified subject content', maximum: 4, descriptors: [
+        { level: 4, description: 'Accurately records the dictated subject content with correct spelling and legible writing.', marks: 4 },
+        { level: 3, description: 'Records most of the dictated content accurately with limited errors.', marks: 3 },
+        { level: 2, description: 'Records part of the dictated content; errors affect completeness or accuracy.', marks: 2 },
+        { level: 1, description: 'Records only a small part of the dictated content and needs substantial support.', marks: 1 },
+      ]},
+      { code: 'LISTENING_COMPREHENSION', title: 'Responses to questions based on a textbook listening passage', maximum: 4, descriptors: [
+        { level: 4, description: 'Understands the passage and answers all questions independently, accurately and originally.', marks: 4 },
+        { level: 3, description: 'Understands most of the passage and answers most questions accurately.', marks: 3 },
+        { level: 2, description: 'Understands part of the passage and answers some questions correctly.', marks: 2 },
+        { level: 1, description: 'Understands little of the passage and answers only a few parts with support.', marks: 1 },
+      ]},
+      { code: 'ORAL_RESPONSE_AND_DESCRIPTION', title: 'Oral response and description of a relevant topic or picture', maximum: 2, descriptors: [
+        { level: 4, description: 'Gives a clear, original and appropriately organized oral response or description.', marks: 2 },
+        { level: 3, description: 'Gives a mostly clear and relevant oral response with minor gaps.', marks: 1.5 },
+        { level: 2, description: 'Gives a partly relevant response with limited clarity or organization.', marks: 1 },
+        { level: 1, description: 'Has difficulty giving a relevant oral response without substantial support.', marks: 0.5 },
+      ]},
+      { code: 'STORYTELLING', title: 'Storytelling: events, characters, setting and message', maximum: 4, descriptors: [
+        { level: 4, description: 'Retells a heard or read story with clear sequence, appropriate style and expression.', marks: 4 },
+        { level: 3, description: 'Retells the story with mostly clear sequence, style and expression.', marks: 3 },
+        { level: 2, description: 'Retells parts of the story; sequence or expression is only partly clear.', marks: 2 },
+        { level: 1, description: 'Has difficulty retelling the story in a clear sequence, even with prompts.', marks: 1 },
+      ]},
+      { code: 'LANGUAGE_FUNCTION_PRESENTATION', title: 'Presentation based on a specified language function', maximum: 4, descriptors: [
+        { level: 4, description: 'Presents the language function clearly, correctly, sequentially and independently.', marks: 4 },
+        { level: 3, description: 'Presents the language function mostly clearly and correctly with minor errors.', marks: 3 },
+        { level: 2, description: 'Presents the language function partially; clarity or correctness is inconsistent.', marks: 2 },
+        { level: 1, description: 'Has difficulty presenting the language function clearly or correctly.', marks: 1 },
+      ]},
+    ],
+    sourceLocation: { page: 6, section: 'Nepali Grades 4-5; listening and speaking skill assessment, task allocation and marking scales (printed pages 5-7)' },
+  },
+  {
+    rubricCode: 'CDC-BASIC45-NEPALI-READING-WRITING-2080',
+    sourceCode: 'CDC-INTERNAL-ASSESSMENT-BASIC-4-8-2080',
+    title: 'Nepali Grades 4-5 reading and writing skills rubric (16 marks)',
+    activityType: 'language_skill', grades: [4,5], subjectCode: 'NEP',
+    rawMaximum: 16, reportedMaximum: 16, conversionMultiplier: 1,
+    criteria: [
+      { code: 'READING_ALOUD', title: 'Reading aloud', maximum: 2, descriptors: [
+        { level: 4, description: 'Reads the passage accurately with appropriate pace, fluency, rhythm and expression.', marks: 2 },
+        { level: 3, description: 'Reads mostly accurately with minor interruptions in pace or expression.', marks: 1.5 },
+        { level: 2, description: 'Reads with noticeable errors or interruptions in fluency and expression.', marks: 1 },
+        { level: 1, description: 'Has substantial difficulty reading the passage accurately and fluently.', marks: 0.5 },
+      ]},
+      { code: 'READING_COMPREHENSION', title: 'Reading comprehension', maximum: 4, descriptors: [
+        { level: 4, description: 'Understands the passage and answers all questions accurately and independently.', marks: 4 },
+        { level: 3, description: 'Understands most of the passage and answers most questions accurately.', marks: 3 },
+        { level: 2, description: 'Understands part of the passage and answers some questions correctly.', marks: 2 },
+        { level: 1, description: 'Shows limited understanding and has difficulty answering the questions.', marks: 1 },
+      ]},
+      { code: 'ANNOTATION', title: 'Annotation of a passage', maximum: 2, descriptors: [
+        { level: 4, description: 'Identifies and records the relevant information accurately and appropriately.', marks: 2 },
+        { level: 3, description: 'Identifies most relevant information with minor omissions.', marks: 1.5 },
+        { level: 2, description: 'Identifies some relevant information but misses important points.', marks: 1 },
+        { level: 1, description: 'Has difficulty identifying or recording relevant information.', marks: 0.5 },
+      ]},
+      { code: 'DIRECTED_WRITING', title: 'Directed writing', maximum: 2, descriptors: [
+        { level: 4, description: 'Follows the instructions and writes a coherent, accurate and well-organized response.', marks: 2 },
+        { level: 3, description: 'Follows most instructions and writes a mostly coherent response.', marks: 1.5 },
+        { level: 2, description: 'Follows some instructions; organization or language accuracy is inconsistent.', marks: 1 },
+        { level: 1, description: 'Has difficulty following the instructions and completing the writing task.', marks: 0.5 },
+      ]},
+      { code: 'RESPONSE_WRITING', title: 'Written response to a given passage', maximum: 3, descriptors: [
+        { level: 4, description: 'Writes an accurate, logical and independent response to the given passage.', marks: 3 },
+        { level: 3, description: 'Writes a mostly accurate and logical response with minor omissions.', marks: 2.25 },
+        { level: 2, description: 'Writes a partly relevant response with gaps in accuracy or logical sequence.', marks: 1.5 },
+        { level: 1, description: 'Writes a limited response and needs substantial support.', marks: 0.75 },
+      ]},
+      { code: 'INDEPENDENT_WRITING', title: 'Independent writing', maximum: 3, descriptors: [
+        { level: 4, description: 'Creates an original, coherent and well-sequenced text with appropriate language and expression.', marks: 3 },
+        { level: 3, description: 'Creates a mostly coherent original text with minor language or sequencing errors.', marks: 2.25 },
+        { level: 2, description: 'Creates a partly coherent text with limited originality or language accuracy.', marks: 1.5 },
+        { level: 1, description: 'Has difficulty creating an organized text independently.', marks: 0.75 },
+      ]},
+    ],
+    sourceLocation: { page: 8, section: 'Nepali Grades 4-5; reading and writing skill assessment, task allocation and marking scales (printed pages 8-9)' },
   },
 ];
 
