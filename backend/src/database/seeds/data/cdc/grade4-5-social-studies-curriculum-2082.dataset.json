@@ -1,0 +1,1079 @@
+{
+  "formatVersion": 1,
+  "datasetCode": "CDC-BASIC-2082-G4-5-SOCIAL-STUDIES",
+  "datasetVersion": "0.1.0-draft",
+  "status": "draft",
+  "generatedAt": "2026-12-28",
+  "coverage": {
+    "level": "basic",
+    "grades": [
+      4,
+      5
+    ],
+    "subject": "Social Studies",
+    "curriculumEdition": "2082 BS",
+    "completeness": "partial-grade-specific-outcomes-and-area-framework",
+    "notes": "Draft partial extraction. The 40-page official curriculum PDF has been resolved. This tranche transcribes the 20 Grade 4 and 22 Grade 5 grade-wise learning outcomes, seven subject areas for each grade, and the official five weekly periods / 160 annual working hours. Detailed content expansions, suggested learning activities, assessment prompts/rubrics and project/practical tasks remain to be transcribed from the remaining pages. Not ready for apply."
+  },
+  "sources": [
+    {
+      "code": "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082",
+      "title": "सामाजिक अध्ययन पाठ्यक्रम, २०८२ — आधारभूत तह (कक्षा ४–५)",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://giwmscdnone.gov.np/media/pdf_upload/social%204-5_p1dnqmg.pdf",
+      "publicationYear": "2082 BS",
+      "retrievedAt": "2026-12-28"
+    }
+  ],
+  "collections": {
+    "cdc_curriculum_frameworks": [
+      {
+        "code": "NCF-2076",
+        "title": "राष्ट्रिय पाठ्यक्रम प्रारूप २०७६",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      }
+    ],
+    "cdc_curriculum_versions": [
+      {
+        "code": "BASIC-2082-G4-5-SOC",
+        "title": "सामाजिक अध्ययन पाठ्यक्रम, २०८२ — आधारभूत तह (कक्षा ४–५)",
+        "parentCode": "NCF-2076",
+        "frameworkCode": "NCF-2076",
+        "edition": "2082 BS",
+        "coverage": "Grades 4 and 5",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      }
+    ],
+    "cdc_education_levels": [
+      {
+        "code": "BASIC",
+        "title": "Basic Education",
+        "order": 2,
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      }
+    ],
+    "cdc_grades": [
+      {
+        "code": "G4",
+        "title": "Grade 4",
+        "parentCode": "BASIC",
+        "gradeNumber": 4,
+        "order": 4,
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "G5",
+        "title": "Grade 5",
+        "parentCode": "BASIC",
+        "gradeNumber": 5,
+        "order": 5,
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      }
+    ],
+    "cdc_programmes": [
+      {
+        "code": "GENERAL-BASIC",
+        "title": "General Basic Education",
+        "educationLevelCode": "BASIC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      }
+    ],
+    "cdc_subjects": [
+      {
+        "code": "SOCIAL-STUDIES",
+        "title": "सामाजिक अध्ययन",
+        "titleEn": "Social Studies",
+        "subjectArea": "Social Sciences",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      }
+    ],
+    "cdc_curriculum_subjects": [
+      {
+        "code": "BAS2082-G4-SOC",
+        "title": "Social Studies — Grade 4",
+        "parentCode": "SOCIAL-STUDIES",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "programmeCode": "GENERAL-BASIC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC",
+        "title": "Social Studies — Grade 5",
+        "parentCode": "SOCIAL-STUDIES",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "programmeCode": "GENERAL-BASIC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      }
+    ],
+    "cdc_workload_rules": [],
+    "cdc_subject_workloads": [
+      {
+        "code": "BAS2082-G4-SOC-WORKLOAD",
+        "title": "Grade 4 Social Studies prescribed workload",
+        "parentCode": "SOCIAL-STUDIES",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "programmeCode": "GENERAL-BASIC",
+        "weeklyPeriods": 5,
+        "annualWorkingHours": 160,
+        "workloadBasis": "official",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ],
+        "description": "The curriculum title page specifies five weekly periods and 160 annual working hours."
+      },
+      {
+        "code": "BAS2082-G5-SOC-WORKLOAD",
+        "title": "Grade 5 Social Studies prescribed workload",
+        "parentCode": "SOCIAL-STUDIES",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "programmeCode": "GENERAL-BASIC",
+        "weeklyPeriods": 5,
+        "annualWorkingHours": 160,
+        "workloadBasis": "official",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ],
+        "description": "The curriculum title page specifies five weekly periods and 160 annual working hours."
+      }
+    ],
+    "cdc_textbooks": [],
+    "cdc_textbook_editions": [],
+    "cdc_content_nodes": [
+      {
+        "code": "BAS2082-G4-SOC-AREA-01",
+        "title": "हामी र हाम्रो समाज",
+        "nodeType": "THEME",
+        "order": 1,
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "sourcePage": "2-4",
+        "pdfPage": "3-5",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-AREA-02",
+        "title": "हाम्रा मूल्यमान्यता",
+        "nodeType": "THEME",
+        "order": 2,
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "sourcePage": "2-4",
+        "pdfPage": "3-5",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-AREA-03",
+        "title": "सामाजिक सुधार",
+        "nodeType": "THEME",
+        "order": 3,
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "sourcePage": "2-4",
+        "pdfPage": "3-5",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-AREA-04",
+        "title": "नागरिक चेतना",
+        "nodeType": "THEME",
+        "order": 4,
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "sourcePage": "2-4",
+        "pdfPage": "3-5",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-AREA-05",
+        "title": "हाम्रो पृथ्वी",
+        "nodeType": "THEME",
+        "order": 5,
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "sourcePage": "2-4",
+        "pdfPage": "3-5",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-AREA-06",
+        "title": "आर्थिक क्रियाकलाप",
+        "nodeType": "THEME",
+        "order": 6,
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "sourcePage": "2-4",
+        "pdfPage": "3-5",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-AREA-07",
+        "title": "हाम्रो विगत",
+        "nodeType": "THEME",
+        "order": 7,
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "sourcePage": "2-4",
+        "pdfPage": "3-5",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-AREA-01",
+        "title": "हामी र हाम्रो समाज",
+        "nodeType": "THEME",
+        "order": 1,
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "sourcePage": "2-4",
+        "pdfPage": "3-5",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-AREA-02",
+        "title": "हाम्रा मूल्यमान्यता",
+        "nodeType": "THEME",
+        "order": 2,
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "sourcePage": "2-4",
+        "pdfPage": "3-5",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-AREA-03",
+        "title": "सामाजिक सुधार",
+        "nodeType": "THEME",
+        "order": 3,
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "sourcePage": "2-4",
+        "pdfPage": "3-5",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-AREA-04",
+        "title": "नागरिक चेतना",
+        "nodeType": "THEME",
+        "order": 4,
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "sourcePage": "2-4",
+        "pdfPage": "3-5",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-AREA-05",
+        "title": "हाम्रो पृथ्वी",
+        "nodeType": "THEME",
+        "order": 5,
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "sourcePage": "2-4",
+        "pdfPage": "3-5",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-AREA-06",
+        "title": "आर्थिक क्रियाकलाप",
+        "nodeType": "THEME",
+        "order": 6,
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "sourcePage": "2-4",
+        "pdfPage": "3-5",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-AREA-07",
+        "title": "हाम्रो विगत",
+        "nodeType": "THEME",
+        "order": 7,
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "sourcePage": "2-4",
+        "pdfPage": "3-5",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      }
+    ],
+    "cdc_learning_outcomes": [
+      {
+        "code": "BAS2082-G4-SOC-LO-01",
+        "title": "Grade 4 Social Studies learning outcome 1",
+        "outcome": "छिमेकीसँगको सम्बन्ध पहिचान गरी सहयोग आदानप्रदान गर्न",
+        "gradeCode": "G4",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "order": 1,
+        "sourcePage": "3-4",
+        "pdfPage": "4-5",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-LO-02",
+        "title": "Grade 4 Social Studies learning outcome 2",
+        "outcome": "समुदायमा प्रचलित सामाजिक तथा सांस्कृतिक कार्यहरूमा सहभागी हुन",
+        "gradeCode": "G4",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "order": 2,
+        "sourcePage": "3-4",
+        "pdfPage": "4-5",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-LO-03",
+        "title": "Grade 4 Social Studies learning outcome 3",
+        "outcome": "असल बानी व्यवहार अवलम्बन गर्न",
+        "gradeCode": "G4",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "order": 3,
+        "sourcePage": "3-4",
+        "pdfPage": "4-5",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-LO-04",
+        "title": "Grade 4 Social Studies learning outcome 4",
+        "outcome": "आफ्नो समुदायका विभिन्न भाषा, वेशभूषा, रहनसहन र चाडपर्वको पहिचान र सम्मान गर्न",
+        "gradeCode": "G4",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "order": 4,
+        "sourcePage": "3-4",
+        "pdfPage": "4-5",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-LO-05",
+        "title": "Grade 4 Social Studies learning outcome 5",
+        "outcome": "समुदायका ज्येष्ठ नागरिकको सम्मान गर्न र प्रेरणा प्राप्त गर्न",
+        "gradeCode": "G4",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "order": 5,
+        "sourcePage": "3-4",
+        "pdfPage": "4-5",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-LO-06",
+        "title": "Grade 4 Social Studies learning outcome 6",
+        "outcome": "असल समाजको परिचय दिन र विशेषता पहिचान गर्न",
+        "gradeCode": "G4",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "order": 6,
+        "sourcePage": "3-4",
+        "pdfPage": "4-5",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-LO-07",
+        "title": "Grade 4 Social Studies learning outcome 7",
+        "outcome": "असल समाजका बाधकत्वहरू पहिचान गर्न र सचेत रहन",
+        "gradeCode": "G4",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "order": 7,
+        "sourcePage": "3-4",
+        "pdfPage": "4-5",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-LO-08",
+        "title": "Grade 4 Social Studies learning outcome 8",
+        "outcome": "असल समाज निर्माणमा स्थानीय सङ्घसंस्थाको भूमिका बताउन",
+        "gradeCode": "G4",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "order": 8,
+        "sourcePage": "3-4",
+        "pdfPage": "4-5",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-LO-09",
+        "title": "Grade 4 Social Studies learning outcome 9",
+        "outcome": "आफ्नो व्यक्तिगत सुरक्षामा ध्यान दिन, सुरक्षासम्बन्धी विभिन्न सेवाहरूको जानकारी लिन र उपयोग गर्न",
+        "gradeCode": "G4",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "order": 9,
+        "sourcePage": "3-4",
+        "pdfPage": "4-5",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-LO-10",
+        "title": "Grade 4 Social Studies learning outcome 10",
+        "outcome": "परिवारप्रति आफ्नो कर्तव्य र जिम्मेवारी पूरा गर्न",
+        "gradeCode": "G4",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "order": 10,
+        "sourcePage": "3-4",
+        "pdfPage": "4-5",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-LO-11",
+        "title": "Grade 4 Social Studies learning outcome 11",
+        "outcome": "स्थानीय स्तरका सेवा प्रदायक निकायले प्रदान गर्ने सेवाहरूको पहिचान र उपयोग गर्न",
+        "gradeCode": "G4",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "order": 11,
+        "sourcePage": "3-4",
+        "pdfPage": "4-5",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-LO-12",
+        "title": "Grade 4 Social Studies learning outcome 12",
+        "outcome": "आफू बसेको समुदायको भौगोलिक स्वरूप, बस्ती र सामाजिक रहनसहनको परिचय दिन",
+        "gradeCode": "G4",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "order": 12,
+        "sourcePage": "3-4",
+        "pdfPage": "4-5",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-LO-13",
+        "title": "Grade 4 Social Studies learning outcome 13",
+        "outcome": "पृथ्वीको परिचय दिई यसको महत्त्व बताउन",
+        "gradeCode": "G4",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "order": 13,
+        "sourcePage": "3-4",
+        "pdfPage": "4-5",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-LO-14",
+        "title": "Grade 4 Social Studies learning outcome 14",
+        "outcome": "नक्सामा दिशा, सिमाना र सङ्केतको पहिचान गर्न",
+        "gradeCode": "G4",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "order": 14,
+        "sourcePage": "3-4",
+        "pdfPage": "4-5",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-LO-15",
+        "title": "Grade 4 Social Studies learning outcome 15",
+        "outcome": "हावाहुरीको असर पहिचान गरी सुरक्षाका उपाय अपनाउन",
+        "gradeCode": "G4",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "order": 15,
+        "sourcePage": "3-4",
+        "pdfPage": "4-5",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-LO-16",
+        "title": "Grade 4 Social Studies learning outcome 16",
+        "outcome": "आफ्नो परिवारको पेशाको पहिचान गरी सम्मान र सहयोग गर्न",
+        "gradeCode": "G4",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "order": 16,
+        "sourcePage": "3-4",
+        "pdfPage": "4-5",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-LO-17",
+        "title": "Grade 4 Social Studies learning outcome 17",
+        "outcome": "आफ्नो स्थानीय क्षेत्रमा उत्पादित तथा निर्मित वस्तुहरूको पहिचान र उपयोग गर्न",
+        "gradeCode": "G4",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "order": 17,
+        "sourcePage": "3-4",
+        "pdfPage": "4-5",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-LO-18",
+        "title": "Grade 4 Social Studies learning outcome 18",
+        "outcome": "आफ्नो दैनिक जीवनमा मितव्ययिता अपनाउन र बचत गर्न",
+        "gradeCode": "G4",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "order": 18,
+        "sourcePage": "3-4",
+        "pdfPage": "4-5",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-LO-19",
+        "title": "Grade 4 Social Studies learning outcome 19",
+        "outcome": "आफ्नो परिवारको विगत र वर्तमानको तुलना गर्न",
+        "gradeCode": "G4",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "order": 19,
+        "sourcePage": "3-4",
+        "pdfPage": "4-5",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-LO-20",
+        "title": "Grade 4 Social Studies learning outcome 20",
+        "outcome": "आफ्नो गाउँठाउँको परिचय र पहिचान बताउन",
+        "gradeCode": "G4",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "order": 20,
+        "sourcePage": "3-4",
+        "pdfPage": "4-5",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-LO-01",
+        "title": "Grade 5 Social Studies learning outcome 1",
+        "outcome": "सामुदायिक सहभागितामा हुने विकासात्मक कार्य र तिनको आवश्यकता बताउन",
+        "gradeCode": "G5",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "order": 1,
+        "sourcePage": "3-4",
+        "pdfPage": "4-5",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-LO-02",
+        "title": "Grade 5 Social Studies learning outcome 2",
+        "outcome": "आफ्नो समुदायमा सञ्चालित विभिन्न किसिमका सामुदायिक कार्यहरूप्रति अपनत्वको भावना विकास गरी सहयोग गर्न",
+        "gradeCode": "G5",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "order": 2,
+        "sourcePage": "3-4",
+        "pdfPage": "4-5",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-LO-03",
+        "title": "Grade 5 Social Studies learning outcome 3",
+        "outcome": "असल आचरण विकास र अभ्यास गर्न",
+        "gradeCode": "G5",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "order": 3,
+        "sourcePage": "3-4",
+        "pdfPage": "4-5",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-LO-04",
+        "title": "Grade 5 Social Studies learning outcome 4",
+        "outcome": "स्थानीय परम्परागत सामाजिक मान्यता तथा प्रचलनहरूको पहिचान गर्न",
+        "gradeCode": "G5",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "order": 4,
+        "sourcePage": "3-4",
+        "pdfPage": "4-5",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-LO-05",
+        "title": "Grade 5 Social Studies learning outcome 5",
+        "outcome": "समुदायका प्रेरणादायी व्यक्तित्वको पहिचान गरी योगदानको सम्मान गर्न",
+        "gradeCode": "G5",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "order": 5,
+        "sourcePage": "3-4",
+        "pdfPage": "4-5",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-LO-06",
+        "title": "Grade 5 Social Studies learning outcome 6",
+        "outcome": "असल समाजका बाधकत्वहरूको पहिचान गरी तिनीहरूका विरुद्ध परिवार र समुदायमा सचेतना विस्तार गर्न",
+        "gradeCode": "G5",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "order": 6,
+        "sourcePage": "3-4",
+        "pdfPage": "4-5",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-LO-07",
+        "title": "Grade 5 Social Studies learning outcome 7",
+        "outcome": "असल समाज निर्माणमा उचित भूमिका निर्वाह गर्न",
+        "gradeCode": "G5",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "order": 7,
+        "sourcePage": "3-4",
+        "pdfPage": "4-5",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-LO-08",
+        "title": "Grade 5 Social Studies learning outcome 8",
+        "outcome": "असल समाज निर्माणमा बालक्लबको भूमिका खोजी गर्न र सहभागी हुन",
+        "gradeCode": "G5",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "order": 8,
+        "sourcePage": "3-4",
+        "pdfPage": "4-5",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-LO-09",
+        "title": "Grade 5 Social Studies learning outcome 9",
+        "outcome": "समुदायप्रति आफ्नो जिम्मेवारी पूरा गर्न र अधिकारको उपयोग गर्न",
+        "gradeCode": "G5",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "order": 9,
+        "sourcePage": "3-4",
+        "pdfPage": "4-5",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-LO-10",
+        "title": "Grade 5 Social Studies learning outcome 10",
+        "outcome": "आधारभूत सामाजिक नियमहरूको पालना गर्न",
+        "gradeCode": "G5",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "order": 10,
+        "sourcePage": "3-4",
+        "pdfPage": "4-5",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-LO-11",
+        "title": "Grade 5 Social Studies learning outcome 11",
+        "outcome": "वडा कार्यालयबाट प्राप्त सेवाहरूसँग परिचित हुन",
+        "gradeCode": "G5",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "order": 11,
+        "sourcePage": "3-4",
+        "pdfPage": "4-5",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-LO-12",
+        "title": "Grade 5 Social Studies learning outcome 12",
+        "outcome": "सडक सुरक्षा तथा ट्राफिक नियमको पालना गर्न र अरूलाई पनि सचेत गराउन",
+        "gradeCode": "G5",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "order": 12,
+        "sourcePage": "3-4",
+        "pdfPage": "4-5",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-LO-13",
+        "title": "Grade 5 Social Studies learning outcome 13",
+        "outcome": "आफू बसेको स्थानीय तहको भौगोलिक विशेषता र सामाजिक रहनसहन उल्लेख गर्न",
+        "gradeCode": "G5",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "order": 13,
+        "sourcePage": "3-4",
+        "pdfPage": "4-5",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-LO-14",
+        "title": "Grade 5 Social Studies learning outcome 14",
+        "outcome": "ग्लोब तथा नक्सामा महादेश र महासागरको पहिचान गर्न",
+        "gradeCode": "G5",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "order": 14,
+        "sourcePage": "3-4",
+        "pdfPage": "4-5",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-LO-15",
+        "title": "Grade 5 Social Studies learning outcome 15",
+        "outcome": "नक्साको प्रयोगसम्बन्धी सिप विकास गर्न",
+        "gradeCode": "G5",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "order": 15,
+        "sourcePage": "3-4",
+        "pdfPage": "4-5",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-LO-16",
+        "title": "Grade 5 Social Studies learning outcome 16",
+        "outcome": "आगलागी र डढेलोको कारण तथा असर पहिचान गरी सुरक्षित रहन",
+        "gradeCode": "G5",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "order": 16,
+        "sourcePage": "3-4",
+        "pdfPage": "4-5",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-LO-17",
+        "title": "Grade 5 Social Studies learning outcome 17",
+        "outcome": "आफ्नो समुदायका मानिसले गर्ने काम/श्रम (पेशा) को पहिचान र सम्मान गर्न",
+        "gradeCode": "G5",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "order": 17,
+        "sourcePage": "3-4",
+        "pdfPage": "4-5",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-LO-18",
+        "title": "Grade 5 Social Studies learning outcome 18",
+        "outcome": "पेशागत सामग्रीको पहिचान, हिफाजत एवम् सुरक्षित प्रयोग गर्न",
+        "gradeCode": "G5",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "order": 18,
+        "sourcePage": "3-4",
+        "pdfPage": "4-5",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-LO-19",
+        "title": "Grade 5 Social Studies learning outcome 19",
+        "outcome": "स्थानीय स्तरमा हुने आर्थिक क्रियाकलापमा सहभागिता जनाउन",
+        "gradeCode": "G5",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "order": 19,
+        "sourcePage": "3-4",
+        "pdfPage": "4-5",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-LO-20",
+        "title": "Grade 5 Social Studies learning outcome 20",
+        "outcome": "बचतको महत्त्व बताउन र बचत सङ्कलनको अभ्यास तथा संस्था पहिचान गर्न",
+        "gradeCode": "G5",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "order": 20,
+        "sourcePage": "3-4",
+        "pdfPage": "4-5",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-LO-21",
+        "title": "Grade 5 Social Studies learning outcome 21",
+        "outcome": "आफू बसेको समुदायको विगत र वर्तमानको तुलना गर्न",
+        "gradeCode": "G5",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "order": 21,
+        "sourcePage": "3-4",
+        "pdfPage": "4-5",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-LO-22",
+        "title": "Grade 5 Social Studies learning outcome 22",
+        "outcome": "आफ्नो समुदायका ऐतिहासिक सम्पदाको खोजी तथा संरक्षण कार्यमा सहभागी हुन",
+        "gradeCode": "G5",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "order": 22,
+        "sourcePage": "3-4",
+        "pdfPage": "4-5",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      }
+    ]
+  }
+}
