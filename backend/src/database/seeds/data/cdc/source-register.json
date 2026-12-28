@@ -394,6 +394,52 @@
       "edition": "2082 BS",
       "verificationStatus": "catalog_verified",
       "notes": "Official CDC publication page identifies the Grade 10 Science and Technology specification grid, listed on 8 Bhadra 2082. Retrieve and inspect its PDF before importing question-weighting, cognitive-level, marks or assessment data."
+    },
+    {
+      "code": "CDC-GRADE-9-ELECTIVE-MATHEMATICS-TEXTBOOK-2082",
+      "title": "ऐच्छिक गणित कक्षा ९ (अनुवादित संस्करण २०८२)",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://www.moecdc.gov.np/content/688/elective-mathematics-class-9--translated-version-2082-/",
+      "sourceType": "official_textbook_publication_page",
+      "coverage": [
+        "Grade 9",
+        "Elective Mathematics",
+        "Textbook edition 2082"
+      ],
+      "edition": "2082 BS",
+      "verificationStatus": "catalog_verified",
+      "notes": "Official CDC publication page identifies the translated Grade 9 Elective Mathematics textbook. The linked book must be retrieved and inspected before importing its content tree; do not infer chapters or workload from the publication title."
+    },
+    {
+      "code": "CDC-GRADE-9-10-ELECTIVE-MATHEMATICS-SPECIFICATION-GRID-2082",
+      "title": "विशिष्टीकरण तालिका र नमुना प्रश्नपत्र: कक्षा ९ र १० ऐच्छिक गणित",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/?page=1",
+      "sourceType": "official_assessment_publication_index",
+      "coverage": [
+        "Grades 9–10",
+        "Elective Mathematics",
+        "Specification grid",
+        "Sample question papers"
+      ],
+      "edition": "2082 BS",
+      "verificationStatus": "catalog_verified",
+      "notes": "CDC home-page publication index lists the specification grid and sample question papers for Grades 9 and 10 Elective Mathematics, citing the decision dated 2082/04/16. This is an index lead only; obtain and inspect the actual grid and sample papers before importing marks, cognitive levels or question structures."
+    },
+    {
+      "code": "CDC-GRADE-9-10-YOGA-EDUCATION-TEXTBOOKS-2082",
+      "title": "योग शिक्षा कक्षा ९ र १० (२०८२)",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://lib.moecdc.gov.np/catalog/opac_css/index.php?id=3291&l_typdoc=&lvl=publisher_see&nbr_lignes=177&page=1",
+      "sourceType": "official_library_catalogue_listing",
+      "coverage": [
+        "Grade 9 Yoga Education",
+        "Grade 10 Yoga Education",
+        "Textbook editions 2082"
+      ],
+      "edition": "2082 BS",
+      "verificationStatus": "catalog_verified",
+      "notes": "CDC Library publisher catalogue lists separate Grade 9 and Grade 10 Yoga Education textbooks, both published in 2082. The listing is a discovery source, not the full item records; retrieve each exact catalogue record and inspect its textbook before importing content."
     }
   ]
 }
