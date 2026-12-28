@@ -262,3 +262,14 @@ The Science and Technology section of the CDC *Internal Evaluation Standards for
 The practical and project components have separate rubrics and conversion rules. Practical work is evaluated against a 10-point rubric and converted to 20; project work is evaluated against an 8-point rubric and converted to 16. The source also requires unit-wise activity coverage and averaging according to its stated term/year process. This scheme is specific to Science and Technology and is not a generic 50/50 scheme for every subject.
 
 Source: CDC, *Internal Evaluation Standards for Student Learning 2080: Basic Level Grades 4–8, Compulsory Subjects*, physical PDF pages 38–41 (printed pages 34–37).
+
+### Grades 4-8 common assessment methods
+
+The 2080 CDC Internal Assessment Standards also define a common internal-assessment structure for Grades 4-8: participation (4 marks), practical/project work (36 marks), and quarterly examinations (10 marks), making 50 internal marks alongside 50 external marks. Four reusable method records have now been added from the introductory allocation and portfolio guidance (printed page 3):
+
+- Attendance and learning participation, with separate evidence for attendance and active engagement.
+- Curriculum-unit project and practical work, with an explicit warning to apply each subject's own split and rubric rather than a universal rubric.
+- Quarterly cognitive achievement assessment, using the applicable subject specification table and only content taught in the period.
+- Portfolio of formative assessment evidence, organized by subject and curriculum unit.
+
+These are common process records for Grades 4-8; they do not replace subject-specific schemes already seeded for Nepali, English, Mathematics, Science and Technology, Social Studies and Human Value Education, or Health, Physical Education and Creative Arts. The new method records preserve their source code and page provenance. Detailed subject-specific rubric extraction remains a separate task.
