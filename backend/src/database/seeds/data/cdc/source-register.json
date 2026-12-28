@@ -440,6 +440,36 @@
       "edition": "2082 BS",
       "verificationStatus": "catalog_verified",
       "notes": "CDC Library publisher catalogue lists separate Grade 9 and Grade 10 Yoga Education textbooks, both published in 2082. The listing is a discovery source, not the full item records; retrieve each exact catalogue record and inspect its textbook before importing content."
+    },
+    {
+      "code": "CDC-GRADE-9-SCIENCE-SPECIFICATION-GRID-2082",
+      "title": "विशिष्टीकरण तालिका कक्षा ९ विज्ञान तथा प्रविधि",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/content/278/specialization-schedule-class-class-9-science-and/",
+      "sourceType": "official_assessment_specification_publication_page",
+      "coverage": [
+        "Grade 9 Science and Technology",
+        "Assessment specification",
+        "Examination blueprint"
+      ],
+      "edition": "2082 BS",
+      "verificationStatus": "catalog_verified",
+      "notes": "Official CDC publication page identifies the Grade 9 Science and Technology specification grid, listed on 8 Bhadra 2082. Retrieve and inspect the attached PDF before importing question weighting, cognitive levels, marks or assessment data."
+    },
+    {
+      "code": "CDC-GRADE-10-SCIENCE-TEACHER-GUIDE-PUBLICATION-2081",
+      "title": "शिक्षक निर्देशिका विज्ञान तथा प्रविधि कक्षा १० (२०८१)",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/content/207/teacher-directory-science-and-technology-classes-10/",
+      "sourceType": "official_teacher_guide_publication_page",
+      "coverage": [
+        "Grade 10 Science and Technology",
+        "Teacher guidance",
+        "Teaching-learning activities"
+      ],
+      "edition": "2081 BS",
+      "verificationStatus": "catalog_verified",
+      "notes": "Official CDC publication page for the Grade 10 Science and Technology teacher guide. The CDC Library catalogue independently identifies the 481-page guide and its e-copy resource 10858. Inspect the complete guide before extracting structured pedagogical content."
     }
   ]
 }
