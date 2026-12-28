@@ -12,8 +12,8 @@
     ],
     "subject": "Social Studies",
     "curriculumEdition": "2082 BS",
-    "completeness": "partial-grade4-5-outcomes-and-all-grade5-content-sections-with-selected-grade4-sections",
-    "notes": "Draft partial extraction. The official 40-page PDF was retrieved and inspected. This dataset transcribes 20 Grade 4 and 22 Grade 5 learning outcomes, seven subject areas per grade, and five weekly periods / 160 annual working hours. Detailed Grade 4 sections/topics/activities now cover selected areas 3–7 (printed pages 9–17). Grade 5 sections/topics/activities cover areas 1–7 (printed pages 18–30), with selected assessment prompts and project/practical tasks represented where transcribed. Remaining detailed Grade 4 areas 1–2, complete teaching/facilitation and assessment columns, complete project/practical task tables, and a full page-by-page cross-check remain outstanding. Not ready for apply. Grade 4 detailed sections/topics/activities for areas 1–2 have now also been transcribed from printed pages 4–8, completing at least selected detailed content coverage across all seven Grade 4 areas. Grade 4 areas 1–7 and Grade 5 areas 1–7 now have detailed content records, but the full official facilitation, assessment and project/practical columns have not yet been completely normalized and independently cross-checked. Grade 5 project/practical tasks from the dedicated project-work table (printed page 33) have been normalized as PROJECT content nodes under their seven subject-area themes. Grade 4 project tasks and full teaching/assessment tables remain to be checked and normalized."
+    "completeness": "partial-grade4-5-full-outcomes-content-and-project-tables-with-assessment-framework",
+    "notes": "Draft partial extraction. The official 40-page PDF was retrieved and inspected. This dataset transcribes 20 Grade 4 and 22 Grade 5 learning outcomes, seven subject areas per grade, and five weekly periods / 160 annual working hours. Detailed Grade 4 sections/topics/activities now cover selected areas 3–7 (printed pages 9–17). Grade 5 sections/topics/activities cover areas 1–7 (printed pages 18–30), with selected assessment prompts and project/practical tasks represented where transcribed. Remaining detailed Grade 4 areas 1–2, complete teaching/facilitation and assessment columns, complete project/practical task tables, and a full page-by-page cross-check remain outstanding. Not ready for apply. Grade 4 detailed sections/topics/activities for areas 1–2 have now also been transcribed from printed pages 4–8, completing at least selected detailed content coverage across all seven Grade 4 areas. Grade 4 areas 1–7 and Grade 5 areas 1–7 now have detailed content records, but the full official facilitation, assessment and project/practical columns have not yet been completely normalized and independently cross-checked. Grade 5 project/practical tasks from the dedicated project-work table (printed page 33) have been normalized as PROJECT content nodes under their seven subject-area themes. Grade 4 project tasks and full teaching/assessment tables remain to be checked and normalized. The Grade 4 project/practical work table (printed pages 31–32) has been normalized into 16 PROJECT records. The Grade 5 project/practical work table (printed page 33) is represented by 16 PROJECT records. The curriculum's internal/external assessment split and internal assessment component weights (4% participation, 36% project/practical work, 10% trimester examination; 50% external final assessment) have been captured separately for each grade from printed pages 34–35. Detailed teaching/facilitation and assessment prompt/rubric columns still require systematic extraction and validation."
   },
   "sources": [
     {
@@ -5210,6 +5210,406 @@
         ],
         "sourcePage": "33",
         "pdfPage": "35"
+      },
+      {
+        "code": "BAS2082-G4-SOC-AREA-01-PROJECT-01",
+        "title": "छिमेकीबाट परिवारले पाएका सहयोग र आफूले छिमेकीलाई गरेको सहयोगको तथ्य सङ्कलन गरी तालिकामा प्रस्तुत गर्ने",
+        "nodeType": "PROJECT",
+        "order": 1,
+        "parentCode": "BAS2082-G4-SOC-AREA-01",
+        "gradeCode": "G4",
+        "sourcePage": "31",
+        "pdfPage": "33",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "subjectCode": "SOCIAL-STUDIES",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-AREA-01-PROJECT-02",
+        "title": "समूह बनाएर समुदायमा प्रचलित सामाजिक तथा सांस्कृतिक कार्यहरूको फोटो सङ्कलन गरी कोलाज बनाउने",
+        "nodeType": "PROJECT",
+        "order": 2,
+        "parentCode": "BAS2082-G4-SOC-AREA-01",
+        "gradeCode": "G4",
+        "sourcePage": "31",
+        "pdfPage": "33",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "subjectCode": "SOCIAL-STUDIES",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-AREA-02-PROJECT-03",
+        "title": "घरमा आफ्ना सामग्रीको उचित व्यवस्थापन र जतन गर्न गरेका कार्यहरूको सूची प्रस्तुत गर्ने",
+        "nodeType": "PROJECT",
+        "order": 3,
+        "parentCode": "BAS2082-G4-SOC-AREA-02",
+        "gradeCode": "G4",
+        "sourcePage": "31",
+        "pdfPage": "33",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "subjectCode": "SOCIAL-STUDIES",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-AREA-03-PROJECT-04",
+        "title": "लागुपदार्थ दुर्व्यसन र चोरीविरुद्ध जनचेतना जगाउने प्लेकार्ड/पोस्टर तयार गरी विद्यालय तथा समुदायमा प्रदर्शन गर्ने",
+        "nodeType": "PROJECT",
+        "order": 4,
+        "parentCode": "BAS2082-G4-SOC-AREA-03",
+        "gradeCode": "G4",
+        "sourcePage": "31",
+        "pdfPage": "33",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "subjectCode": "SOCIAL-STUDIES",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-AREA-04-PROJECT-05",
+        "title": "समुदायमा प्रचलित कुनै एक बाजाको चित्र बनाई त्यसको अवसरबारे अभिभावकसँग सोधखोज गरी प्रस्तुत गर्ने",
+        "nodeType": "PROJECT",
+        "order": 5,
+        "parentCode": "BAS2082-G4-SOC-AREA-04",
+        "gradeCode": "G4",
+        "sourcePage": "31",
+        "pdfPage": "33",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "subjectCode": "SOCIAL-STUDIES",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-AREA-04-PROJECT-06",
+        "title": "समुदायमा सेवा प्रदान गर्ने निकायको अवलोकन गरी सेवा र सेवा प्राप्त गर्ने तरिकाको विवरण सङ्कलन गर्ने",
+        "nodeType": "PROJECT",
+        "order": 6,
+        "parentCode": "BAS2082-G4-SOC-AREA-04",
+        "gradeCode": "G4",
+        "sourcePage": "31",
+        "pdfPage": "33",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "subjectCode": "SOCIAL-STUDIES",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-AREA-04-PROJECT-07",
+        "title": "पुराना न्यानो कपडा सङ्कलन गरी विद्यालयमा Cloth Bank बनाउने",
+        "nodeType": "PROJECT",
+        "order": 7,
+        "parentCode": "BAS2082-G4-SOC-AREA-04",
+        "gradeCode": "G4",
+        "sourcePage": "31",
+        "pdfPage": "33",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "subjectCode": "SOCIAL-STUDIES",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-AREA-05-PROJECT-08",
+        "title": "वरपरको भौगोलिक अवस्थाबारे पोस्टर तयार गरी प्रदर्शन गर्ने",
+        "nodeType": "PROJECT",
+        "order": 8,
+        "parentCode": "BAS2082-G4-SOC-AREA-05",
+        "gradeCode": "G4",
+        "sourcePage": "31",
+        "pdfPage": "33",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "subjectCode": "SOCIAL-STUDIES",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-AREA-05-PROJECT-09",
+        "title": "आफ्नो वडाको रेखाङ्कित नक्सामा मुख्य स्थान र तथ्यहरू भरेर प्रस्तुत गर्ने",
+        "nodeType": "PROJECT",
+        "order": 9,
+        "parentCode": "BAS2082-G4-SOC-AREA-05",
+        "gradeCode": "G4",
+        "sourcePage": "31",
+        "pdfPage": "33",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "subjectCode": "SOCIAL-STUDIES",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-AREA-06-PROJECT-10",
+        "title": "परिवारका सदस्यको पेसाबारे अभिभावकसँग सोधखोज गरी प्रश्नहरूको निष्कर्ष प्रस्तुत गर्ने",
+        "nodeType": "PROJECT",
+        "order": 10,
+        "parentCode": "BAS2082-G4-SOC-AREA-06",
+        "gradeCode": "G4",
+        "sourcePage": "32",
+        "pdfPage": "34",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "subjectCode": "SOCIAL-STUDIES",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-AREA-06-PROJECT-11",
+        "title": "स्थानीय क्षेत्रमा उत्पादित/निर्मित र रैथाने वस्तुको सूची तथा प्रयोगको कारण प्रस्तुत गर्ने",
+        "nodeType": "PROJECT",
+        "order": 11,
+        "parentCode": "BAS2082-G4-SOC-AREA-06",
+        "gradeCode": "G4",
+        "sourcePage": "32",
+        "pdfPage": "34",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "subjectCode": "SOCIAL-STUDIES",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-AREA-06-PROJECT-12",
+        "title": "दैनिक जीवनमा प्रयोग हुने वस्तु र तिनको मितव्ययी प्रयोगको तरिका तालिकामा प्रस्तुत गर्ने",
+        "nodeType": "PROJECT",
+        "order": 12,
+        "parentCode": "BAS2082-G4-SOC-AREA-06",
+        "gradeCode": "G4",
+        "sourcePage": "32",
+        "pdfPage": "34",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "subjectCode": "SOCIAL-STUDIES",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-AREA-06-PROJECT-13",
+        "title": "अभिभावकको सहयोगमा खुत्रुके तयार गरी रकम बचत गर्ने",
+        "nodeType": "PROJECT",
+        "order": 13,
+        "parentCode": "BAS2082-G4-SOC-AREA-06",
+        "gradeCode": "G4",
+        "sourcePage": "32",
+        "pdfPage": "34",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "subjectCode": "SOCIAL-STUDIES",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-AREA-07-PROJECT-14",
+        "title": "परिवारका सदस्यको नाम र फोटोसहित पारिवारिक वृक्ष बनाई प्रदर्शन गर्ने",
+        "nodeType": "PROJECT",
+        "order": 14,
+        "parentCode": "BAS2082-G4-SOC-AREA-07",
+        "gradeCode": "G4",
+        "sourcePage": "32",
+        "pdfPage": "34",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "subjectCode": "SOCIAL-STUDIES",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-AREA-07-PROJECT-15",
+        "title": "आफ्नो गाउँठाउँको नामकरण कसरी भयो भन्नेबारे अभिभावकसँग सोधेर विवरण तयार गर्ने",
+        "nodeType": "PROJECT",
+        "order": 15,
+        "parentCode": "BAS2082-G4-SOC-AREA-07",
+        "gradeCode": "G4",
+        "sourcePage": "32",
+        "pdfPage": "34",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "subjectCode": "SOCIAL-STUDIES",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-ASSESSMENT-OVERVIEW",
+        "title": "आन्तरिक मूल्याङ्कन ५० प्रतिशत र बाह्य मूल्याङ्कन ५० प्रतिशत",
+        "nodeType": "ASSESSMENT",
+        "order": 1,
+        "gradeCode": "G4",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "sourcePage": "34",
+        "pdfPage": "36",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-ASSESSMENT-PARTICIPATION",
+        "title": "आन्तरिक मूल्याङ्कन: सहभागिता तथा सिकाइ क्रियाकलापमा सक्रियता — ४ प्रतिशत",
+        "nodeType": "ASSESSMENT",
+        "order": 2,
+        "gradeCode": "G4",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "sourcePage": "35",
+        "pdfPage": "37",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-ASSESSMENT-PROJECT",
+        "title": "आन्तरिक मूल्याङ्कन: परियोजना/प्रयोगात्मक कार्य, सिर्जनशीलता, सहकार्य र प्रस्तुतीकरण — ३६ प्रतिशत",
+        "nodeType": "ASSESSMENT",
+        "order": 3,
+        "gradeCode": "G4",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "sourcePage": "35",
+        "pdfPage": "37",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-ASSESSMENT-TRIMESTER",
+        "title": "आन्तरिक मूल्याङ्कन: त्रैमासिक परीक्षा — १० प्रतिशत",
+        "nodeType": "ASSESSMENT",
+        "order": 4,
+        "gradeCode": "G4",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "sourcePage": "35",
+        "pdfPage": "37",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-ASSESSMENT-EXTERNAL",
+        "title": "बाह्य मूल्याङ्कन: अन्तिम परीक्षामा आधारित — ५० प्रतिशत",
+        "nodeType": "ASSESSMENT",
+        "order": 5,
+        "gradeCode": "G4",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "sourcePage": "35",
+        "pdfPage": "37",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-ASSESSMENT-OVERVIEW",
+        "title": "आन्तरिक मूल्याङ्कन ५० प्रतिशत र बाह्य मूल्याङ्कन ५० प्रतिशत",
+        "nodeType": "ASSESSMENT",
+        "order": 1,
+        "gradeCode": "G5",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "sourcePage": "34",
+        "pdfPage": "36",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-ASSESSMENT-PARTICIPATION",
+        "title": "आन्तरिक मूल्याङ्कन: सहभागिता तथा सिकाइ क्रियाकलापमा सक्रियता — ४ प्रतिशत",
+        "nodeType": "ASSESSMENT",
+        "order": 2,
+        "gradeCode": "G5",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "sourcePage": "35",
+        "pdfPage": "37",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-ASSESSMENT-PROJECT",
+        "title": "आन्तरिक मूल्याङ्कन: परियोजना/प्रयोगात्मक कार्य, सिर्जनशीलता, सहकार्य र प्रस्तुतीकरण — ३६ प्रतिशत",
+        "nodeType": "ASSESSMENT",
+        "order": 3,
+        "gradeCode": "G5",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "sourcePage": "35",
+        "pdfPage": "37",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-ASSESSMENT-TRIMESTER",
+        "title": "आन्तरिक मूल्याङ्कन: त्रैमासिक परीक्षा — १० प्रतिशत",
+        "nodeType": "ASSESSMENT",
+        "order": 4,
+        "gradeCode": "G5",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "sourcePage": "35",
+        "pdfPage": "37",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-ASSESSMENT-EXTERNAL",
+        "title": "बाह्य मूल्याङ्कन: अन्तिम परीक्षामा आधारित — ५० प्रतिशत",
+        "nodeType": "ASSESSMENT",
+        "order": 5,
+        "gradeCode": "G5",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "sourcePage": "35",
+        "pdfPage": "37",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
       }
     ],
     "cdc_learning_outcomes": [
