@@ -4448,6 +4448,15 @@ const gradeFourNepaliTeacherGuideRows: Array<{ day: number; pdfPage: number; pri
     ],
   },
   {
+    day: 10, pdfPage: 234, printedPage: 233, unitCode: 'GHALEGAUN', themeTitle: 'घले गाउँ',
+    outcomes: [
+      { skillArea: 'listening', indicator: 'Listen to and understand Listening Text 13.' },
+      { skillArea: 'listening', indicator: 'Answer comprehension questions based on Listening Text 13.' },
+      { skillArea: 'speaking', indicator: 'Discuss and present information based on the listening material.' },
+      { skillArea: 'creative_expression', indicator: 'Express personal ideas through a creative writing task.' },
+    ],
+  },
+  {
     day: 11, pdfPage: 216, printedPage: 213, unitCode: 'NISAFF', themeTitle: 'निसाफ',
     outcomes: [
       { skillArea: 'writing', indicator: 'Write a guided story using an appropriate title, relevant context and a meaningful conclusion.' },
