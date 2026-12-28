@@ -1527,16 +1527,18 @@
       "code": "CDC-G4-5-SOCIAL-STUDIES-SPECIFICATION-GRID-2082",
       "title": "विशिष्टीकरण तालिका (कक्षा ४-५) सामाजिक अध्ययन तथा मानव मूल्य शिक्षा",
       "publisher": "Curriculum Development Centre, Nepal",
-      "url": "https://moecdc.gov.np/content/295/about-us-2/",
-      "sourceType": "official_assessment_specification_grid_publication_page",
+      "url": "https://giwmscdnone.gov.np/media/pdf_upload/%E0%A4%B5%E0%A4%BF%E0%A4%B6%E0%A4%BF%E0%A4%B7%E0%A5%8D%E0%A4%9F%E0%A5%80%E0%A4%95%E0%A4%B0%E0%A4%A3%20%E0%A4%A4%E0%A4%BE%E0%A4%B2%E0%A4%BF%E0%A4%95%E0%A4%BE%20%28%E0%A4%95%E0%A4%95%E0%A5%8D%E0%A4%B7%E0%A4%BE%20%E0%A5%AA-%E0%A5%AB%29%20%E0%A4%B8%E0%A4%BE%E0%A4%AE%E0%A4%BE%E0%A4%9C%E0%A4%BF%E0%A4%95%20%E0%A4%85%E0%A4%A7%E0%A5%8D%E0%A4%AF%E0%A4%AF%E0%A4%A8%20%E0%A4%A4%E0%A4%A5%E0%A4%BE%20%E0%A4%AE%E0%A4%BE%E0%A4%A8%E0%A4%B5%20%E0%A4%AE%E0%A5%82%E0%A4%B2%E0%A5%8D%E0%A4%AF%20%E0%A4%B6%E0%A4%BF%E0%A4%95%E0%A5%8D%E0%A4%B7%E0%A4%BE_fkre5qk.pdf",
+      "sourceType": "official_assessment_specification_grid_pdf",
       "coverage": [
         "Grades 4-5 Social Studies and Human Value Education",
         "Assessment specification grid",
         "Sample question paper"
       ],
       "publicationDate": "2082-05-09 BS",
-      "verificationStatus": "catalog_verified",
-      "notes": "Official CDC publication page dated 9 Bhadra 2082. It identifies a separate Grade 4–5 Social Studies and Human Value Education specification-grid publication. The attachment PDF has not yet been retrieved and inspected; do not infer question counts, cognitive-level weights, marks distribution or sample-question content from the publication title alone. Treat this as supplementary assessment evidence, not as a replacement for the 2082 curriculum or the 2083 student-assessment guidance."
+      "verificationStatus": "verified",
+      "notes": "The exact PDF linked from the official CDC publication listing was resolved through the government-hosted media domain and its complete searchable contents were inspected. The shared Grade 4–5 grid specifies 50 full marks, 2 hours, 160 working hours, 20 questions (8 very-short × 1, 9 short × 3, 3 long × 5) and cognitive weighting of 48% knowledge/understanding, 34% application/creative skills and 18% higher competency. The PDF also includes a Grade 5 sample paper with all 20 questions, now transcribed as assessment-sample records. The extracted unit-wise mark column displays a 47-mark sum (including 5 for Economic Activities) while the table total and question-type totals are 50; retain this discrepancy for visual/manual confirmation and do not silently adjust the printed unit allocation. Supplementary assessment evidence only; not a replacement for the 2082 curriculum or 2083 formative-assessment guidance.",
+      "pagination": "2 pages",
+      "sourcePages": "Page 1: Grade 4–5 shared specification grid; page 2: Grade 5 sample question paper."
     },
     {
       "code": "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082",

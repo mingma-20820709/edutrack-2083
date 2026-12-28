@@ -12,8 +12,8 @@
     ],
     "subject": "Social Studies",
     "curriculumEdition": "2082 BS",
-    "completeness": "partial-grade4-5-content-project-facilitation-and-assessment-framework-with-2083-formative-guidance",
-    "notes": "Draft partial extraction from the official 40-page CDC Social Studies curriculum 2082 PDF. It contains all 20 Grade 4 and 22 Grade 5 grade-wise learning outcomes, seven subject-area themes for each grade, and the official workload of five weekly periods / 160 annual working hours. Detailed content sections, topic headings and selected learning activities are represented across all seven areas for both grades (printed pages 4–30). The dedicated project/practical tables are represented by 15 Grade 4 PROJECT records (printed pages 31–32) and 18 Grade 5 PROJECT records (printed page 33). The assessment framework records the 50% internal / 50% external split and the internal components (4% participation, 36% project/practical work, 10% trimester examination) separately for each grade (printed pages 34–35). The shared facilitation guidance is now normalized into 15 learner-centred method records for each grade, with source-page provenance. The general formative-assessment evidence and instrument guidance is also represented for each grade. The detailed per-section sample assessment prompts and every project/practical rubric have not yet been exhaustively normalized and independently cross-checked. This dataset remains draft and is not ready for database apply. The supplementary 2083 Grade 4–5 student-assessment guidance has now been inspected for its general framework and the Social Studies Annex 3(घ) grade-wise achievement-record tables. Six guidance records per grade capture 100% formative continuous classroom assessment, the four-level scale, portfolio evidence, corrective/remedial feedback, possible assessment instruments and the policy transition concerning internal examinations up to Grade 5. These are explicitly separate from the 2082 curriculum's 50% internal / 50% external assessment framework; the applicable implementation session must be confirmed. Full extraction of every Grade 4/5 Social Studies annex row, other subject annexes and detailed instrument/rubric criteria remains outstanding."
+    "completeness": "partial-grade4-5-content-project-facilitation-assessment-framework-2083-guidance-and-2082-specification-grid",
+    "notes": "Draft partial extraction from the official 40-page CDC Social Studies curriculum 2082 PDF. It contains all 20 Grade 4 and 22 Grade 5 grade-wise learning outcomes, seven subject-area themes for each grade, and the official workload of five weekly periods / 160 annual working hours. Detailed content sections, topic headings and selected learning activities are represented across all seven areas for both grades (printed pages 4–30). The dedicated project/practical tables are represented by 15 Grade 4 PROJECT records (printed pages 31–32) and 18 Grade 5 PROJECT records (printed page 33). The assessment framework records the 50% internal / 50% external split and the internal components (4% participation, 36% project/practical work, 10% trimester examination) separately for each grade (printed pages 34–35). The shared facilitation guidance is now normalized into 15 learner-centred method records for each grade, with source-page provenance. The general formative-assessment evidence and instrument guidance is also represented for each grade. The detailed per-section sample assessment prompts and every project/practical rubric have not yet been exhaustively normalized and independently cross-checked. This dataset remains draft and is not ready for database apply. The supplementary 2083 Grade 4–5 student-assessment guidance has now been inspected for its general framework and the Social Studies Annex 3(घ) grade-wise achievement-record tables. Six guidance records per grade capture 100% formative continuous classroom assessment, the four-level scale, portfolio evidence, corrective/remedial feedback, possible assessment instruments and the policy transition concerning internal examinations up to Grade 5. These are explicitly separate from the 2082 curriculum's 50% internal / 50% external assessment framework; the applicable implementation session must be confirmed. Full extraction of every Grade 4/5 Social Studies annex row, other subject annexes and detailed instrument/rubric criteria remains outstanding. The supplementary CDC Grade 4–5 Social Studies and Human Value Education specification-grid PDF has now been retrieved from its government-hosted media URL and inspected. A shared grid record captures 50 marks, 120 minutes, 20-question pattern and 48/34/18 cognitive weighting; the complete Grade 5 sample paper is transcribed as 20 assessment-sample-question nodes. The printed unit-wise allocation appears internally inconsistent (47 marks across rows versus 50 declared); it is explicitly flagged and not silently corrected. This supplementary grid is kept separate from the curriculum's internal/external assessment weighting and the 2083 formative-assessment guidance."
   },
   "sources": [
     {
@@ -32,6 +32,14 @@
       "publicationYear": "2083 BS",
       "verificationStatus": "verified",
       "notes": "Supplementary official assessment guidance, distinct from the Grade 4–5 Social Studies curriculum 2082. General assessment framework and Grade 4–5 Social Studies Annex 3(घ) were inspected. It directs fully formative, continuous classroom assessment, a four-level achievement scale, portfolios, corrective/remedial feedback and subject-area achievement records. Full extraction of all subject annexes and detailed instruments/rubrics remains pending."
+    },
+    {
+      "code": "CDC-G4-5-SOCIAL-STUDIES-SPECIFICATION-GRID-2082",
+      "title": "विशिष्टीकरण तालिका (कक्षा ४-५) सामाजिक अध्ययन तथा मानव मूल्य शिक्षा",
+      "url": "https://giwmscdnone.gov.np/media/pdf_upload/%E0%A4%B5%E0%A4%BF%E0%A4%B6%E0%A4%BF%E0%A4%B7%E0%A5%8D%E0%A4%9F%E0%A5%80%E0%A4%95%E0%A4%B0%E0%A4%A3%20%E0%A4%A4%E0%A4%BE%E0%A4%B2%E0%A4%BF%E0%A4%95%E0%A4%BE%20%28%E0%A4%95%E0%A4%95%E0%A5%8D%E0%A4%B7%E0%A4%BE%20%E0%A5%AA-%E0%A5%AB%29%20%E0%A4%B8%E0%A4%BE%E0%A4%AE%E0%A4%BE%E0%A4%9C%E0%A4%BF%E0%A4%95%20%E0%A4%85%E0%A4%A7%E0%A5%8D%E0%A4%AF%E0%A4%AF%E0%A4%A8%20%E0%A4%A4%E0%A4%A5%E0%A4%BE%20%E0%A4%AE%E0%A4%BE%E0%A4%A8%E0%A4%B5%20%E0%A4%AE%E0%A5%82%E0%A4%B2%E0%A5%8D%E0%A4%AF%20%E0%A4%B6%E0%A4%BF%E0%A4%95%E0%A5%8D%E0%A4%B7%E0%A4%BE_fkre5qk.pdf",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "edition": "2082 BS",
+      "sourcePages": "1-2"
     }
   ],
   "collections": {
@@ -6471,6 +6479,485 @@
         "sourcePage": "1",
         "description": "The guide cites Cabinet decision 2082-12-13, action-list point 89, to discontinue internal examinations for learners up to Grade 5 from the upcoming academic session and prepare a psychologically safer assessment alternative. This policy statement is recorded separately from the 2082 curriculum's historical 50% internal / 50% external framework; confirm applicable academic-session implementation before operational use.",
         "parentCode": "BAS2082-G5-SOC-2083-GUIDE-FRAMEWORK"
+      },
+      {
+        "code": "BAS2082-G45-SOC-SPEC-GRID",
+        "title": "कक्षा ४–५ सामाजिक अध्ययन तथा मानव मूल्य शिक्षा: विशिष्टीकरण तालिका",
+        "nodeType": "ASSESSMENT_SPECIFICATION_GRID",
+        "order": 1,
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "subjectCode": "SOCIAL-STUDIES",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-SPECIFICATION-GRID-2082"
+        ],
+        "verificationStatus": "verified",
+        "sourcePage": "1",
+        "pdfPage": "1",
+        "description": "Shared Grade 4–5 examination specification grid. Full marks 50; duration 120 minutes; curriculum workload basis 160 working hours. Question pattern: 8 very-short questions × 1 mark = 8; 9 short-answer questions × 3 marks = 27; 3 long-answer questions × 5 marks = 15; total 20 questions / 50 marks. Cognitive distribution: knowledge and understanding 48%; application and creative skills 34%; higher competency 18%. Higher competency may assess analysis, critical thinking, values and attitudes.",
+        "examFullMarks": 50,
+        "examDurationMinutes": 120,
+        "curriculumWorkingHours": 160,
+        "totalQuestions": 20,
+        "questionDistribution": {
+          "veryShort": {
+            "count": 8,
+            "marksPerQuestion": 1,
+            "totalMarks": 8
+          },
+          "short": {
+            "count": 9,
+            "marksPerQuestion": 3,
+            "totalMarks": 27
+          },
+          "long": {
+            "count": 3,
+            "marksPerQuestion": 5,
+            "totalMarks": 15
+          }
+        },
+        "cognitiveDistributionPercent": {
+          "knowledgeAndUnderstanding": 48,
+          "applicationAndCreativeSkills": 34,
+          "higherCompetency": 18
+        },
+        "unitMarksAsExtracted": [
+          {
+            "unit": "हामी र हाम्रो समाज",
+            "workingHours": 20,
+            "marks": 6
+          },
+          {
+            "unit": "हाम्रो मानव मूल्य मान्यता",
+            "workingHours": 26,
+            "marks": 9
+          },
+          {
+            "unit": "नागरिक चेतना",
+            "workingHours": 24,
+            "marks": 7
+          },
+          {
+            "unit": "सामाजिक समस्या, विकृति र समाधान",
+            "workingHours": 20,
+            "marks": 6
+          },
+          {
+            "unit": "हाम्रो विगत",
+            "workingHours": 15,
+            "marks": 5
+          },
+          {
+            "unit": "हाम्रो आर्थिक क्रियाकलाप",
+            "workingHours": 26,
+            "marks": 5
+          },
+          {
+            "unit": "हाम्रो पृथ्वी",
+            "workingHours": 26,
+            "marks": 9
+          }
+        ],
+        "dataQualityNote": "The extracted unit-wise mark column sums to 47 although the document declares 50 marks and the question-type totals also sum to 50. The Economic Activities row is printed/extracted as 5; do not infer a corrected 8 without visual confirmation."
+      },
+      {
+        "code": "BAS2082-G5-SOC-SPEC-Q01",
+        "title": "सार्वजनिक स्थलको संरक्षण गर्न के गर्नुपर्छ ? संरक्षणको कुनै एक उपाय लेख्नुहोस् ।",
+        "nodeType": "ASSESSMENT_SAMPLE_QUESTION",
+        "order": 1,
+        "parentCode": "BAS2082-G45-SOC-SPEC-GRID",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "subjectCode": "SOCIAL-STUDIES",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-SPECIFICATION-GRID-2082"
+        ],
+        "verificationStatus": "verified",
+        "gradeCode": "G5",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "sourcePage": "2",
+        "pdfPage": "2",
+        "questionGroup": "A",
+        "questionType": "VERY_SHORT",
+        "marks": 1
+      },
+      {
+        "code": "BAS2082-G5-SOC-SPEC-Q02",
+        "title": "सडक सुरक्षा किन आवश्यक छ ? एक बुँदामा लेख्नुहोस् ।",
+        "nodeType": "ASSESSMENT_SAMPLE_QUESTION",
+        "order": 2,
+        "parentCode": "BAS2082-G45-SOC-SPEC-GRID",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "subjectCode": "SOCIAL-STUDIES",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-SPECIFICATION-GRID-2082"
+        ],
+        "verificationStatus": "verified",
+        "gradeCode": "G5",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "sourcePage": "2",
+        "pdfPage": "2",
+        "questionGroup": "A",
+        "questionType": "VERY_SHORT",
+        "marks": 1
+      },
+      {
+        "code": "BAS2082-G5-SOC-SPEC-Q03",
+        "title": "सम्पदा संरक्षणमा समुदायस्तरमा गर्न सकिने कुनै एक उपाय उल्लेख गर्नुहोस् ।",
+        "nodeType": "ASSESSMENT_SAMPLE_QUESTION",
+        "order": 3,
+        "parentCode": "BAS2082-G45-SOC-SPEC-GRID",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "subjectCode": "SOCIAL-STUDIES",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-SPECIFICATION-GRID-2082"
+        ],
+        "verificationStatus": "verified",
+        "gradeCode": "G5",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "sourcePage": "2",
+        "pdfPage": "2",
+        "questionGroup": "A",
+        "questionType": "VERY_SHORT",
+        "marks": 1
+      },
+      {
+        "code": "BAS2082-G5-SOC-SPEC-Q04",
+        "title": "चिनियाँ भाषामा नेपाल शब्दको अर्थ के हुन्छ ?",
+        "nodeType": "ASSESSMENT_SAMPLE_QUESTION",
+        "order": 4,
+        "parentCode": "BAS2082-G45-SOC-SPEC-GRID",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "subjectCode": "SOCIAL-STUDIES",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-SPECIFICATION-GRID-2082"
+        ],
+        "verificationStatus": "verified",
+        "gradeCode": "G5",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "sourcePage": "2",
+        "pdfPage": "2",
+        "questionGroup": "A",
+        "questionType": "VERY_SHORT",
+        "marks": 1
+      },
+      {
+        "code": "BAS2082-G5-SOC-SPEC-Q05",
+        "title": "तपाईं घरमा भएको पुरानो वस्तुको कसरी प्रयोग गर्ने गर्नुभएको छ ? कुनै एकको प्रयोग सम्बन्धमा एक वाक्यमा लेख्नुहोस् ।",
+        "nodeType": "ASSESSMENT_SAMPLE_QUESTION",
+        "order": 5,
+        "parentCode": "BAS2082-G45-SOC-SPEC-GRID",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "subjectCode": "SOCIAL-STUDIES",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-SPECIFICATION-GRID-2082"
+        ],
+        "verificationStatus": "verified",
+        "gradeCode": "G5",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "sourcePage": "2",
+        "pdfPage": "2",
+        "questionGroup": "A",
+        "questionType": "VERY_SHORT",
+        "marks": 1
+      },
+      {
+        "code": "BAS2082-G5-SOC-SPEC-Q06",
+        "title": "समुदायमा भएका विभिन्न पेशाको महत्व कुनै एक बुँदामा लेख्नुहोस् ।",
+        "nodeType": "ASSESSMENT_SAMPLE_QUESTION",
+        "order": 6,
+        "parentCode": "BAS2082-G45-SOC-SPEC-GRID",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "subjectCode": "SOCIAL-STUDIES",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-SPECIFICATION-GRID-2082"
+        ],
+        "verificationStatus": "verified",
+        "gradeCode": "G5",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "sourcePage": "2",
+        "pdfPage": "2",
+        "questionGroup": "A",
+        "questionType": "VERY_SHORT",
+        "marks": 1
+      },
+      {
+        "code": "BAS2082-G5-SOC-SPEC-Q07",
+        "title": "तपाईंले श्रमको सम्मान कसरी गर्ने गर्नुभएको छ ?",
+        "nodeType": "ASSESSMENT_SAMPLE_QUESTION",
+        "order": 7,
+        "parentCode": "BAS2082-G45-SOC-SPEC-GRID",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "subjectCode": "SOCIAL-STUDIES",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-SPECIFICATION-GRID-2082"
+        ],
+        "verificationStatus": "verified",
+        "gradeCode": "G5",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "sourcePage": "2",
+        "pdfPage": "2",
+        "questionGroup": "A",
+        "questionType": "VERY_SHORT",
+        "marks": 1
+      },
+      {
+        "code": "BAS2082-G5-SOC-SPEC-Q08",
+        "title": "अरुण ग्रहका कतिओटा उपग्रहहरू रहेका छन् ?",
+        "nodeType": "ASSESSMENT_SAMPLE_QUESTION",
+        "order": 8,
+        "parentCode": "BAS2082-G45-SOC-SPEC-GRID",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "subjectCode": "SOCIAL-STUDIES",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-SPECIFICATION-GRID-2082"
+        ],
+        "verificationStatus": "verified",
+        "gradeCode": "G5",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "sourcePage": "2",
+        "pdfPage": "2",
+        "questionGroup": "A",
+        "questionType": "VERY_SHORT",
+        "marks": 1
+      },
+      {
+        "code": "BAS2082-G5-SOC-SPEC-Q09",
+        "title": "तपाईंको समुदायमा गरिने कुनै तीनओटा पेशा वा व्यवसायको नाम लेखी ती पेशा वा व्यवसाय अन्तर्गत पर्ने मुख्य मुख्य कार्य उल्लेख गर्नुहोस् ।",
+        "nodeType": "ASSESSMENT_SAMPLE_QUESTION",
+        "order": 9,
+        "parentCode": "BAS2082-G45-SOC-SPEC-GRID",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "subjectCode": "SOCIAL-STUDIES",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-SPECIFICATION-GRID-2082"
+        ],
+        "verificationStatus": "verified",
+        "gradeCode": "G5",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "sourcePage": "2",
+        "pdfPage": "2",
+        "questionGroup": "B",
+        "questionType": "SHORT",
+        "marks": 3
+      },
+      {
+        "code": "BAS2082-G5-SOC-SPEC-Q10",
+        "title": "सामुदायिक कार्यमा संलग्न हुँदाका तपाईंका कुनै दुई अनुभव उल्लेख गर्नुहोस् ।",
+        "nodeType": "ASSESSMENT_SAMPLE_QUESTION",
+        "order": 10,
+        "parentCode": "BAS2082-G45-SOC-SPEC-GRID",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "subjectCode": "SOCIAL-STUDIES",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-SPECIFICATION-GRID-2082"
+        ],
+        "verificationStatus": "verified",
+        "gradeCode": "G5",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "sourcePage": "2",
+        "pdfPage": "2",
+        "questionGroup": "B",
+        "questionType": "SHORT",
+        "marks": 3
+      },
+      {
+        "code": "BAS2082-G5-SOC-SPEC-Q11",
+        "title": "तपाईंले व्यवहारमा अवलम्बन गर्नुभएका कुनै तीनओटा असल आचरण उल्लेख गर्नुहोस् ।",
+        "nodeType": "ASSESSMENT_SAMPLE_QUESTION",
+        "order": 11,
+        "parentCode": "BAS2082-G45-SOC-SPEC-GRID",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "subjectCode": "SOCIAL-STUDIES",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-SPECIFICATION-GRID-2082"
+        ],
+        "verificationStatus": "verified",
+        "gradeCode": "G5",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "sourcePage": "2",
+        "pdfPage": "2",
+        "questionGroup": "B",
+        "questionType": "SHORT",
+        "marks": 3
+      },
+      {
+        "code": "BAS2082-G5-SOC-SPEC-Q12",
+        "title": "समाजमा हुने चोरी डकैतीको घटनाबाट सुरक्षित रहने कुनै तीन उपाय लेख्नुहोस् ।",
+        "nodeType": "ASSESSMENT_SAMPLE_QUESTION",
+        "order": 12,
+        "parentCode": "BAS2082-G45-SOC-SPEC-GRID",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "subjectCode": "SOCIAL-STUDIES",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-SPECIFICATION-GRID-2082"
+        ],
+        "verificationStatus": "verified",
+        "gradeCode": "G5",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "sourcePage": "2",
+        "pdfPage": "2",
+        "questionGroup": "B",
+        "questionType": "SHORT",
+        "marks": 3
+      },
+      {
+        "code": "BAS2082-G5-SOC-SPEC-Q13",
+        "title": "सामाजिक समस्या न्यूनीकरणमा विद्यालयको भूमिका महत्वपूर्ण हुन्छ, यस भनाइलाई आफ्ना तर्कसहित पुष्टि गर्नुहोस् ।",
+        "nodeType": "ASSESSMENT_SAMPLE_QUESTION",
+        "order": 13,
+        "parentCode": "BAS2082-G45-SOC-SPEC-GRID",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "subjectCode": "SOCIAL-STUDIES",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-SPECIFICATION-GRID-2082"
+        ],
+        "verificationStatus": "verified",
+        "gradeCode": "G5",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "sourcePage": "2",
+        "pdfPage": "2",
+        "questionGroup": "B",
+        "questionType": "SHORT",
+        "marks": 3
+      },
+      {
+        "code": "BAS2082-G5-SOC-SPEC-Q14",
+        "title": "ऐतिहासिक वस्तुको संरक्षण गर्ने कुनै तीन उपाय लेख्नुहोस् ।",
+        "nodeType": "ASSESSMENT_SAMPLE_QUESTION",
+        "order": 14,
+        "parentCode": "BAS2082-G45-SOC-SPEC-GRID",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "subjectCode": "SOCIAL-STUDIES",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-SPECIFICATION-GRID-2082"
+        ],
+        "verificationStatus": "verified",
+        "gradeCode": "G5",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "sourcePage": "2",
+        "pdfPage": "2",
+        "questionGroup": "B",
+        "questionType": "SHORT",
+        "marks": 3
+      },
+      {
+        "code": "BAS2082-G5-SOC-SPEC-Q15",
+        "title": "आफ्नो गाउँमा हाट बजार लाग्दा के के फाइदा हुन्छ ?",
+        "nodeType": "ASSESSMENT_SAMPLE_QUESTION",
+        "order": 15,
+        "parentCode": "BAS2082-G45-SOC-SPEC-GRID",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "subjectCode": "SOCIAL-STUDIES",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-SPECIFICATION-GRID-2082"
+        ],
+        "verificationStatus": "verified",
+        "gradeCode": "G5",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "sourcePage": "2",
+        "pdfPage": "2",
+        "questionGroup": "B",
+        "questionType": "SHORT",
+        "marks": 3
+      },
+      {
+        "code": "BAS2082-G5-SOC-SPEC-Q16",
+        "title": "स्थानीय समुदायमा उत्पादित वस्तुको उपयोग गर्दाका फाइदा लेख्नुहोस् ।",
+        "nodeType": "ASSESSMENT_SAMPLE_QUESTION",
+        "order": 16,
+        "parentCode": "BAS2082-G45-SOC-SPEC-GRID",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "subjectCode": "SOCIAL-STUDIES",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-SPECIFICATION-GRID-2082"
+        ],
+        "verificationStatus": "verified",
+        "gradeCode": "G5",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "sourcePage": "2",
+        "pdfPage": "2",
+        "questionGroup": "B",
+        "questionType": "SHORT",
+        "marks": 3
+      },
+      {
+        "code": "BAS2082-G5-SOC-SPEC-Q17",
+        "title": "ग्रह र उपग्रहमा के के फरक छ ? कुनै तीनओटा फरक उल्लेख गर्नुहोस् ।",
+        "nodeType": "ASSESSMENT_SAMPLE_QUESTION",
+        "order": 17,
+        "parentCode": "BAS2082-G45-SOC-SPEC-GRID",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "subjectCode": "SOCIAL-STUDIES",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-SPECIFICATION-GRID-2082"
+        ],
+        "verificationStatus": "verified",
+        "gradeCode": "G5",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "sourcePage": "2",
+        "pdfPage": "2",
+        "questionGroup": "B",
+        "questionType": "SHORT",
+        "marks": 3
+      },
+      {
+        "code": "BAS2082-G5-SOC-SPEC-Q18",
+        "title": "तपाईं फुर्सदको समयको सदुपयोग कसरी गर्नुहुन्छ ? फुर्सदको समयको सदुपयोग गर्दा तपाईंले महसुस गर्नुभएका कुनै चारओटा फाइदा उल्लेख गर्नुहोस् ।",
+        "nodeType": "ASSESSMENT_SAMPLE_QUESTION",
+        "order": 18,
+        "parentCode": "BAS2082-G45-SOC-SPEC-GRID",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "subjectCode": "SOCIAL-STUDIES",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-SPECIFICATION-GRID-2082"
+        ],
+        "verificationStatus": "verified",
+        "gradeCode": "G5",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "sourcePage": "2",
+        "pdfPage": "2",
+        "questionGroup": "C",
+        "questionType": "LONG",
+        "marks": 5
+      },
+      {
+        "code": "BAS2082-G5-SOC-SPEC-Q19",
+        "title": "पर्म र ऐँचोपैँचो परम्पराको महत्व उल्लेख गर्नुहोस् ।",
+        "nodeType": "ASSESSMENT_SAMPLE_QUESTION",
+        "order": 19,
+        "parentCode": "BAS2082-G45-SOC-SPEC-GRID",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "subjectCode": "SOCIAL-STUDIES",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-SPECIFICATION-GRID-2082"
+        ],
+        "verificationStatus": "verified",
+        "gradeCode": "G5",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "sourcePage": "2",
+        "pdfPage": "2",
+        "questionGroup": "C",
+        "questionType": "LONG",
+        "marks": 5
+      },
+      {
+        "code": "BAS2082-G5-SOC-SPEC-Q20",
+        "title": "आफू बसोबास गरेको जिल्लाको नक्सा कोरी आफू रहेको स्थानीय तह, मुख्य नदी र धार्मिक स्थलसमेत सङ्केतमा प्रस्तुत गर्नुहोस् ।",
+        "nodeType": "ASSESSMENT_SAMPLE_QUESTION",
+        "order": 20,
+        "parentCode": "BAS2082-G45-SOC-SPEC-GRID",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "subjectCode": "SOCIAL-STUDIES",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-SPECIFICATION-GRID-2082"
+        ],
+        "verificationStatus": "verified",
+        "gradeCode": "G5",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "sourcePage": "2",
+        "pdfPage": "2",
+        "questionGroup": "C",
+        "questionType": "LONG",
+        "marks": 5
       }
     ],
     "cdc_learning_outcomes": [
