@@ -523,3 +523,19 @@ Day 6's explicit learning-outcome column adds three outcomes: identify and use l
 The seed now contains **332 Grade 4 Nepali outcomes across 123 lesson-day records**. Unit 12 has **22 outcomes across Days 1-6**. Remaining extraction: Days 7-11 and Units 13-15; the Units 1-2 row-by-row audit is still outstanding.
 
 Source: *Nepali Teacher Guide, Grade 4*, first edition 2080, Unit 12 Days 1-6, https://tejbinayak.edu.np/wp-content/uploads/2025/06/TG-Nepali-Grade-4.pdf.
+
+
+### Unit 12 continuation — Days 7-11
+
+The readable 2080 guide's Unit 12 learning-outcome tables were continued through the later lesson days. The seed now includes these additional rows:
+- Day 7 (printed page 205): answer lesson-based comprehension questions orally; write concise answers; present personal opinions based on the lesson.
+- Day 8 (printed page 206): describe a picture with attention to context, subject, characters, setting and imagination; use polite apology expressions in context.
+- Day 9 (printed page 208): identify and use grammatical gender agreement.
+- Day 10 (printed page 209): complete dictation accurately; identify and use words containing long इकार and long उकार vowel marks.
+- Day 11 (printed page 213): write a guided story with a suitable title, relevant context and meaningful conclusion; review and improve story content using feedback.
+
+The Day 11 wording is normalized from the lesson's guided-story-writing and content-review outcomes. It is not a transcription of the teacher's facilitation instructions. The source labels and pagination around the later daily headings are not perfectly consistent in the extracted text; the printed-page references above are provisional pending visual-page review. The day-number sequence is retained as recorded in the source tables.
+
+The seed currently contains **342 Grade 4 Nepali outcomes across 128 lesson-day records**; Unit 12 now has Days 1-11 represented. This completes the recorded day sequence for Unit 12, but it does not yet constitute a row-by-row audit of every outcome or a visual confirmation of all page labels. Units 13-15 remain to be extracted, and Units 1-2 still need detailed content audits.
+
+Source pages: Unit 12, printed pages 205-213, readable guide copy https://tejbinayak.edu.np/wp-content/uploads/2025/06/TG-Nepali-Grade-4.pdf.
