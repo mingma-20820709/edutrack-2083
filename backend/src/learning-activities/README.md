@@ -492,3 +492,12 @@ Two more Unit 12 learning-day records have been added from the guide's explicit 
 The Grade 4 Nepali seed now contains **324 normalized English outcomes in 121 lesson-day records**. Unit 12 निसाफ now has 14 outcomes across Days 1-4. Units 1-2 still need their detailed row-by-row audit; Units 12 Days 5-11 and Units 13-15 remain to be extracted. The extraction uses learning-outcome table entries only and does not promote facilitation steps or assessment prompts into outcomes.
 
 Readable 2080 guide copy: https://tejbinayak.edu.np/wp-content/uploads/2025/06/TG-Nepali-Grade-4.pdf
+
+
+### Unit 12 continuation — Day 5
+
+Unit 12, **निसाफ**, Day 5 has now been added from the learning-outcome table on printed page 224 / physical PDF page 225. The five normalized outcomes cover silent reading and comprehension, oral and written comprehension responses, timed aloud reading of the specified paragraph, and answering lesson-based questions orally and in writing.
+
+The seed now contains **329 Grade 4 Nepali outcomes across 122 lesson-day records**. Unit 12 has 19 outcomes across Days 1-5. Remaining work: Unit 12 Days 6-11, Units 13-15, and the detailed row-by-row audit of Units 1-2. No facilitation-only instructions or assessment prompts were added as outcomes.
+
+Readable guide source, Day 5 outcome table: https://tejbinayak.edu.np/wp-content/uploads/2025/06/TG-Nepali-Grade-4.pdf
