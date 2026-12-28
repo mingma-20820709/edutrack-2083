@@ -3561,6 +3561,21 @@ const gradeFourNepaliTeacherGuideRows: Array<{ day: number; pdfPage: number; pri
       { skillArea: 'vocabulary', indicator: 'Pronounce lesson words, explain their meanings and use them in sentences.' },
     ],
   },
+  {
+    day: 2, pdfPage: 49, printedPage: 42, unitCode: 'BOOK', themeTitle: 'मलाई पुस्तक मन पर्छ',
+    outcomes: [
+      { skillArea: 'reading', indicator: 'Read the specified essay aloud within the given time.' },
+      { skillArea: 'reading', indicator: 'Read the essay in pairs.' },
+      { skillArea: 'vocabulary', indicator: 'Pronounce lesson words, explain their meanings and use them in sentences.' },
+    ],
+  },
+  {
+    day: 3, pdfPage: 51, printedPage: 44, unitCode: 'BOOK', themeTitle: 'मलाई पुस्तक मन पर्छ',
+    outcomes: [
+      { skillArea: 'reading', indicator: 'Read the essay silently and answer comprehension questions.' },
+      { skillArea: 'writing', indicator: 'Note the main points of the essay.' },
+    ],
+  },
 ];
 const gradeFourNepaliTeacherGuideLearningOutcomes = gradeFourNepaliTeacherGuideRows.flatMap((group) =>
   group.outcomes.map((outcome, index) => ({
