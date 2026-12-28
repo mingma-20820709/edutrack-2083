@@ -763,7 +763,7 @@
       ],
       "edition": "2078 BS",
       "verificationStatus": "catalog_verified",
-      "notes": "Official PDF search indexing exposes a course-structure table with Grade 9, Grade 10 and Grade 11–12 subjects and page references. Full PDF extraction, subject-wise learning outcomes, practical hours, credit/workload and assessment audit remain required before content import."
+      "notes": "Official CDC PDF inspected. It contains the Grade 9 and Grade 10 disciplinary subject sections and a Grade 11–12 table of contents/course-structure references, but it does not provide the complete Grade 11 disciplinary subject detail used in the verified Grade 11 dataset. The separate CDC Grade 11–12 Computer Engineering volume (1674713349.pdf) is the source for Grade 11 subject sections. Do not treat a table-of-contents entry as extracted curriculum content."
     },
     {
       "code": "CDC-TECHNICAL-VOCATIONAL-SYLLABUS-INDEX",
