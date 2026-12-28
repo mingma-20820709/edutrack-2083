@@ -3073,6 +3073,24 @@ const assessmentScales = [
   },
 ];
 
+
+const curriculumSubjectSeeds = [
+  {
+    educationLevel: 'BASIC', grade: 4, subjectCode: 'ENG', subjectName: 'English',
+    subjectType: 'compulsory', creditHours: 5, annualWorkingHours: 160,
+    sourceCode: 'CDC-BASIC-CURRICULUM-G4-5-2078', sourceVersion: '2078',
+    sourceLocation: { page: 45, section: 'English curriculum header: Grades 4-5, credit hours and annual working hours' },
+    notes: 'The official curriculum states 5 credit hours and 160 annual working hours for the combined Grades 4-5 English curriculum; this grade-specific row supports filtering by grade and does not imply different grade-wise hour allocations.',
+  },
+  {
+    educationLevel: 'BASIC', grade: 5, subjectCode: 'ENG', subjectName: 'English',
+    subjectType: 'compulsory', creditHours: 5, annualWorkingHours: 160,
+    sourceCode: 'CDC-BASIC-CURRICULUM-G4-5-2078', sourceVersion: '2078',
+    sourceLocation: { page: 45, section: 'English curriculum header: Grades 4-5, credit hours and annual working hours' },
+    notes: 'The official curriculum states 5 credit hours and 160 annual working hours for the combined Grades 4-5 English curriculum; this grade-specific row supports filtering by grade and does not imply different grade-wise hour allocations.',
+  },
+];
+
 async function main() {
   const mode = process.argv.includes('--apply') ? 'apply' : process.argv.includes('--dry-run') ? 'dry-run' : undefined;
   if (!mode || process.argv.filter((arg) => arg === '--apply' || arg === '--dry-run').length !== 1) {
@@ -3090,6 +3108,7 @@ async function main() {
   const methodCollection = db.collection('cdc_assessment_methods');
   const scaleCollection = db.collection('cdc_assessment_scales');
   const outcomeCollection = db.collection('cdc_learning_outcomes');
+  const curriculumSubjectCollection = db.collection('cdc_curriculum_subjects');
 
   const sourceIds = new Map<string, Types.ObjectId>();
   for (const source of sources) {
@@ -3112,13 +3131,16 @@ async function main() {
   const scaleDocs = assessmentScales.map((item) => ({
     ...item, sourceId: sourceIds.get(item.sourceCode), isActive: true,
   }));
+  const curriculumSubjectDocs = curriculumSubjectSeeds.map((item) => ({
+    ...item, sourceId: sourceIds.get(item.sourceCode), isActive: true,
+  }));
 
   // Fail closed before either preview or writes if a source reference or natural key is invalid.
   const outcomeCodes = outcomeDocs.map((item) => item.outcomeCode);
   if (outcomeCodes.some((code) => !code) || new Set(outcomeCodes).size !== outcomeCodes.length) {
     throw new Error('Duplicate or missing learning outcomeCode detected in seed data.');
   }
-  const requiredSourceDocs = [...activityDocs, ...schemeDocs, ...rubricDocs, ...methodDocs, ...outcomeDocs, ...scaleDocs];
+  const requiredSourceDocs = [...activityDocs, ...schemeDocs, ...rubricDocs, ...methodDocs, ...outcomeDocs, ...scaleDocs, ...curriculumSubjectDocs];
   if (requiredSourceDocs.some((item) => !item.sourceId)) {
     throw new Error('A seeded record references a sourceCode that is not registered in the source manifest.');
   }
@@ -3128,6 +3150,7 @@ async function main() {
     assessmentSchemes: schemeDocs.length, rubrics: rubricDocs.length,
     assessmentMethods: methodDocs.length, assessmentScales: scaleDocs.length,
     learningOutcomes: outcomeDocs.length,
+    curriculumSubjects: curriculumSubjectDocs.length,
     byGrade: [1,2,3,4,5,9,11].map((grade) => ({ grade, activities: activityDocs.filter((item) => item.grades.includes(grade)).length, learningOutcomes: outcomeDocs.filter((item) => item.grade === grade).length })),
     learningOutcomesBySubject: [...new Set(outcomeDocs.map((item) => item.subjectCode))].sort().map((subjectCode) => ({ subjectCode, count: outcomeDocs.filter((item) => item.subjectCode === subjectCode).length })),
     note: 'Listing-only sources are registered but no activity or assessment details are inferred from them.',
@@ -3155,6 +3178,13 @@ async function main() {
   }
   for (const item of scaleDocs) {
     await scaleCollection.updateOne({ scaleCode: item.scaleCode }, { $setOnInsert: { ...item, createdAt: new Date(), updatedAt: new Date() } }, { upsert: true });
+  }
+  for (const item of curriculumSubjectDocs) {
+    await curriculumSubjectCollection.updateOne(
+      { grade: item.grade, subjectCode: item.subjectCode, sourceVersion: item.sourceVersion },
+      { $setOnInsert: { ...item, createdAt: new Date(), updatedAt: new Date() } },
+      { upsert: true },
+    );
   }
   console.log('CDC learning activity master seed completed. Existing records were preserved.');
 }
