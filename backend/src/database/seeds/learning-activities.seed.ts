@@ -255,6 +255,22 @@ const activities: ActivitySeed[] = [
 
 const schemes = [
   {
+    schemeCode: 'CDC-BASIC48-HPE-CREATIVE-ARTS-2080',
+    sourceCode: 'CDC-INTERNAL-ASSESSMENT-BASIC-4-8-2080',
+    title: 'Health, Physical Education and Creative Arts Grades 4-8 internal and external assessment',
+    grades: [4,5,6,7,8], subjectCode: 'HPE', applicability: 'subject_specific',
+    internalTotal: 50, externalTotal: 50,
+    components: [
+      { code: 'PARTICIPATION', title: 'Attendance and learning participation', marks: 4, category: 'internal', calculation: 'Attendance 2 marks and participation in learning activities 2 marks.' },
+      { code: 'HEALTH_PROJECT', title: 'Health education project work', marks: 8, category: 'project_practical', calculation: 'Assess preparation, completion, presentation and record keeping of health-related projects using the 8-mark project rubric.' },
+      { code: 'PHYSICAL_EDUCATION_PRACTICAL', title: 'Physical education practical work', marks: 14, category: 'project_practical', calculation: 'Assess skill demonstration, time/rule compliance, creativity and records using the 14-mark practical rubric.' },
+      { code: 'CREATIVE_ARTS_PRACTICAL', title: 'Creative arts practical and project work', marks: 14, category: 'project_practical', calculation: 'Assess skill demonstration, artwork/model production, rule compliance, creativity and records using the 14-mark rubric.' },
+      { code: 'QUARTERLY_EXAM', title: 'Quarterly examinations', marks: 10, category: 'internal', calculation: 'Conduct quarterly assessment of cognitive learning outcomes and convert the specified result to 10 marks.' },
+    ],
+    calculationRule: 'The Grades 4-8 Health, Physical Education and Creative Arts internal allocation is 4 + 8 + 14 + 14 + 10 = 50; the remaining 50 marks are external. Keep health, physical education and creative arts practical components distinct because their rubrics and unit-wise records differ.',
+    sourceLocation: { page: 54, section: 'Health, Physical Education and Creative Arts Grades 4-8; internal assessment allocation' },
+  },
+  {
     schemeCode: 'CDC-BASIC48-NEPALI-G4-5-2080',
     sourceCode: 'CDC-INTERNAL-ASSESSMENT-BASIC-4-8-2080',
     title: 'Nepali Grades 4-5 internal and external assessment',
