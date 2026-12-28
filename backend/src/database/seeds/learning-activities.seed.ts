@@ -3719,6 +3719,36 @@ const gradeFourNepaliTeacherGuideRows: Array<{ day: number; pdfPage: number; pri
       { skillArea: 'reading', indicator: 'Demonstrate comprehension of the specified dialogue and answer questions about its content.' },
     ],
   },
+  {
+    day: 5, pdfPage: 77, printedPage: 70, unitCode: 'SPORTS', themeTitle: 'खेलकुदको महत्व',
+    outcomes: [
+      { skillArea: 'vocabulary', indicator: 'Identify and use homophones with different meanings in context.' },
+      { skillArea: 'listening', indicator: 'Listen to a specified paragraph and identify homophones heard in it.' },
+    ],
+  },
+  {
+    day: 6, pdfPage: 79, printedPage: 72, unitCode: 'SPORTS', themeTitle: 'खेलकुदको महत्व',
+    outcomes: [
+      { skillArea: 'writing', indicator: 'Complete a paragraph using prediction and relevant details.' },
+      { skillArea: 'writing', indicator: 'Construct questions based on the specified dialogue.' },
+      { skillArea: 'creative_expression', indicator: 'Represent a specified topic from the dialogue through a drawing.' },
+    ],
+  },
+  {
+    day: 7, pdfPage: 80, printedPage: 73, unitCode: 'SPORTS', themeTitle: 'खेलकुदको महत्व',
+    outcomes: [
+      { skillArea: 'writing', indicator: 'Write a dialogue on a specified topic.' },
+      { skillArea: 'speaking', indicator: 'Perform a role-play based on a specified situation and respond to others’ performances.' },
+    ],
+  },
+  {
+    day: 8, pdfPage: 82, printedPage: 75, unitCode: 'SPORTS', themeTitle: 'खेलकुदको महत्व',
+    outcomes: [
+      { skillArea: 'language_structure', indicator: 'Identify and classify nouns, pronouns, adjectives and verbs.' },
+      { skillArea: 'language_structure', indicator: 'Identify and correctly use words containing ब and व.' },
+      { skillArea: 'writing', indicator: 'Compose a paragraph on the specified topic.' },
+    ],
+  },
 ];
 const gradeFourNepaliTeacherGuideLearningOutcomes = gradeFourNepaliTeacherGuideRows.flatMap((group) =>
   group.outcomes.map((outcome, index) => ({
