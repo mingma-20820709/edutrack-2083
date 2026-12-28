@@ -235,3 +235,11 @@ The seed includes the subject-specific Grades 6-8 Nepali scheme from the 2080 In
 ### Grades 4-8 English assessment scheme
 
 The seed includes the Grades 4-8 English scheme from the 2080 Internal Assessment Standards (printed page 21): 50 internal marks and 50 external marks. Internal marks are participation 4, reading/writing 16, listening/speaking 20, and terminal tests 10. The standard specifies five listening/speaking tasks per terminal (two listening, two speaking and one integrated task), each carrying 4 marks, and requires portfolio evidence. This subject-specific allocation must not be generalized to other subjects.
+
+### Grades 4-5 Nepali assessment scheme
+
+The seed includes the Grades 4-5 Nepali scheme from the 2080 Internal Assessment Standards (printed page 8): 50 internal marks and 50 external marks. Internal marks are participation 4, language skills 36 (listening/speaking 20 and reading/writing 16), and trimester examinations 10. The skill rubrics and terminal conversion are subject-specific.
+
+### Grades 4-8 Mathematics assessment scheme
+
+The seed includes the Grades 4-8 Mathematics scheme from the 2080 Internal Assessment Standards (printed page 28): 50 internal marks and 50 external marks. Internal marks are classroom participation 4, quarterly examinations 10, and practical/project work 36 (practical 20 and project 16). Unit-wise records and the mathematics-specific practical/project rubrics are retained; this scheme is not generalized to other subjects.
