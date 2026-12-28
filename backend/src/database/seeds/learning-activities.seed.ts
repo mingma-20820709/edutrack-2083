@@ -381,8 +381,8 @@ const rubrics = [
   {
     rubricCode: 'CDC-BASIC48-SCI-PRACTICAL-2080',
     sourceCode: 'CDC-INTERNAL-ASSESSMENT-BASIC-4-8-2080',
-    title: 'Grade 4-5 Science practical work rubric (raw 10, reported 20)',
-    activityType: 'practical', grades: [4,5], subjectCode: 'SCIENCE-TECHNOLOGY',
+    title: 'Science and Technology Grades 4-8 practical work rubric (raw 10, reported 20)',
+    activityType: 'practical', grades: [4,5,6,7,8], subjectCode: 'SCIENCE-TECHNOLOGY',
     rawMaximum: 10, reportedMaximum: 20, conversionMultiplier: 2,
     criteria: [
       { code: 'EXECUTION', title: 'Conducting the practical activity', maximum: 4, descriptors: [
@@ -404,13 +404,13 @@ const rubrics = [
         { level: 1, description: 'Only attempts to record some activities.', marks: 1 },
       ]},
     ],
-    sourceLocation: { page: 35, section: 'Grade 4-5 Science; Practical Work Evaluation Rubric' },
+    sourceLocation: { page: 36, section: 'Science and Technology Grades 4-8; Practical Work Evaluation Rubric' },
   },
   {
     rubricCode: 'CDC-BASIC48-SCI-PROJECT-2080',
     sourceCode: 'CDC-INTERNAL-ASSESSMENT-BASIC-4-8-2080',
-    title: 'Grade 4-5 Science project work rubric (raw 8, reported 16)',
-    activityType: 'project', grades: [4,5], subjectCode: 'SCIENCE-TECHNOLOGY',
+    title: 'Science and Technology Grades 4-8 project work rubric (raw 8, reported 16)',
+    activityType: 'project', grades: [4,5,6,7,8], subjectCode: 'SCIENCE-TECHNOLOGY',
     rawMaximum: 8, reportedMaximum: 16, conversionMultiplier: 2,
     criteria: [
       { code: 'PROJECT_EXECUTION', title: 'Project execution, objectives and presentation', maximum: 4, descriptors: [
@@ -426,7 +426,7 @@ const rubrics = [
         { level: 1, description: 'Completes more than two days late and meets one of the stated record-quality conditions.', marks: 1 },
       ]},
     ],
-    sourceLocation: { page: 36, section: 'Grade 4-5 Science; Project Work Evaluation Rubric' },
+    sourceLocation: { page: 37, section: 'Science and Technology Grades 4-8; Project Work Evaluation Rubric' },
   },
 ];
 
