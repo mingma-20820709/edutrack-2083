@@ -12,8 +12,8 @@
     ],
     "subject": "Social Studies",
     "curriculumEdition": "2082 BS",
-    "completeness": "partial-outcomes-area-framework-and-detailed-content-activities-for-grade4-areas3-7-and-grade5-areas1-7",
-    "notes": "Draft partial extraction. The official 40-page PDF was retrieved and inspected. This dataset transcribes 20 Grade 4 and 22 Grade 5 learning outcomes, seven subject areas per grade, and five weekly periods / 160 annual working hours. Detailed Grade 4 sections/topics/activities now cover selected areas 3–7 (printed pages 9–17). Grade 5 sections/topics/activities cover areas 1–7 (printed pages 18–30), with selected assessment prompts and project/practical tasks represented where transcribed. Remaining detailed Grade 4 areas 1–2, complete teaching/facilitation and assessment columns, complete project/practical task tables, and a full page-by-page cross-check remain outstanding. Not ready for apply."
+    "completeness": "partial-grade4-5-outcomes-and-all-grade5-content-sections-with-selected-grade4-sections",
+    "notes": "Draft partial extraction. The official 40-page PDF was retrieved and inspected. This dataset transcribes 20 Grade 4 and 22 Grade 5 learning outcomes, seven subject areas per grade, and five weekly periods / 160 annual working hours. Detailed Grade 4 sections/topics/activities now cover selected areas 3–7 (printed pages 9–17). Grade 5 sections/topics/activities cover areas 1–7 (printed pages 18–30), with selected assessment prompts and project/practical tasks represented where transcribed. Remaining detailed Grade 4 areas 1–2, complete teaching/facilitation and assessment columns, complete project/practical task tables, and a full page-by-page cross-check remain outstanding. Not ready for apply. Grade 4 detailed sections/topics/activities for areas 1–2 have now also been transcribed from printed pages 4–8, completing at least selected detailed content coverage across all seven Grade 4 areas. Grade 4 areas 1–7 and Grade 5 areas 1–7 now have detailed content records, but the full official facilitation, assessment and project/practical columns have not yet been completely normalized and independently cross-checked."
   },
   "sources": [
     {
@@ -4233,6 +4233,703 @@
         "parentCode": "BAS2082-G4-SOC-7-2-VILLAGE-IDENTITY",
         "sourcePage": "17",
         "pdfPage": "19",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-1-1-NEIGHBOUR-RELATIONSHIP",
+        "title": "छिमेकीसँगको सम्बन्ध र सहयोग",
+        "nodeType": "CONTENT_SECTION",
+        "order": 1,
+        "parentCode": "BAS2082-G4-SOC-AREA-01",
+        "sourcePage": "4",
+        "pdfPage": "6",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-1-1-NEIGHBOUR-RELATIONSHIP-TOPIC-01",
+        "title": "टोलछिमेकका व्यक्तिहरूको नाम र नातासम्बन्ध",
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "BAS2082-G4-SOC-1-1-NEIGHBOUR-RELATIONSHIP",
+        "sourcePage": "4",
+        "pdfPage": "6",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-1-1-NEIGHBOUR-RELATIONSHIP-TOPIC-02",
+        "title": "छिमेकीलाई गरिने सम्बोधन",
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "BAS2082-G4-SOC-1-1-NEIGHBOUR-RELATIONSHIP",
+        "sourcePage": "4",
+        "pdfPage": "6",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-1-1-NEIGHBOUR-RELATIONSHIP-TOPIC-03",
+        "title": "छिमेकीसँग सहयोगको आदानप्रदान: सरसामान, बिरामी पर्दा सहयोग, चाडपर्व र मेलापर्वमा सहभागिता",
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "BAS2082-G4-SOC-1-1-NEIGHBOUR-RELATIONSHIP",
+        "sourcePage": "4",
+        "pdfPage": "6",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-1-1-NEIGHBOUR-RELATIONSHIP-ACT-01",
+        "title": "टोलछिमेकका व्यक्तिलाई नाता सम्बन्धअनुसार सम्बोधन गर्ने अभ्यास",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 1,
+        "parentCode": "BAS2082-G4-SOC-1-1-NEIGHBOUR-RELATIONSHIP",
+        "sourcePage": "4",
+        "pdfPage": "6",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-1-1-NEIGHBOUR-RELATIONSHIP-ACT-02",
+        "title": "छिमेकीबाट पाएको र छिमेकीलाई गरेको सहयोगको सूची तयार गर्ने",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 2,
+        "parentCode": "BAS2082-G4-SOC-1-1-NEIGHBOUR-RELATIONSHIP",
+        "sourcePage": "4",
+        "pdfPage": "6",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-1-1-NEIGHBOUR-RELATIONSHIP-ACT-03",
+        "title": "छिमेकीलाई गर्नुपर्ने सहयोगका विषयमा भूमिका अभिनय",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 3,
+        "parentCode": "BAS2082-G4-SOC-1-1-NEIGHBOUR-RELATIONSHIP",
+        "sourcePage": "4",
+        "pdfPage": "6",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-1-2-COMMUNITY-CULTURAL-ACTIVITIES",
+        "title": "समुदायमा प्रचलित सामाजिक तथा सांस्कृतिक कार्यहरू",
+        "nodeType": "CONTENT_SECTION",
+        "order": 2,
+        "parentCode": "BAS2082-G4-SOC-AREA-01",
+        "sourcePage": "5",
+        "pdfPage": "7",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-1-2-COMMUNITY-CULTURAL-ACTIVITIES-TOPIC-01",
+        "title": "जन्मोत्सव, न्वारान/नामकरण, व्रतबन्ध, छेवर, विवाह, पूजा, जात्रा र मेला",
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "BAS2082-G4-SOC-1-2-COMMUNITY-CULTURAL-ACTIVITIES",
+        "sourcePage": "5",
+        "pdfPage": "7",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-1-2-COMMUNITY-CULTURAL-ACTIVITIES-TOPIC-02",
+        "title": "सामाजिक तथा सांस्कृतिक कार्यको महत्त्व",
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "BAS2082-G4-SOC-1-2-COMMUNITY-CULTURAL-ACTIVITIES",
+        "sourcePage": "5",
+        "pdfPage": "7",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-1-2-COMMUNITY-CULTURAL-ACTIVITIES-ACT-01",
+        "title": "आफू सहभागी भएको सामाजिक वा सांस्कृतिक कार्यको अनुभव सुनाउने",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 1,
+        "parentCode": "BAS2082-G4-SOC-1-2-COMMUNITY-CULTURAL-ACTIVITIES",
+        "sourcePage": "5",
+        "pdfPage": "7",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-1-2-COMMUNITY-CULTURAL-ACTIVITIES-ACT-02",
+        "title": "समुदायमा प्रचलित चाडपर्व र संस्कारबारे छलफल",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 2,
+        "parentCode": "BAS2082-G4-SOC-1-2-COMMUNITY-CULTURAL-ACTIVITIES",
+        "sourcePage": "5",
+        "pdfPage": "7",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-1-2-COMMUNITY-CULTURAL-ACTIVITIES-ACT-03",
+        "title": "सामाजिक तथा सांस्कृतिक कार्यको महत्त्व झल्कने पोस्टर वा चित्र प्रदर्शन",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 3,
+        "parentCode": "BAS2082-G4-SOC-1-2-COMMUNITY-CULTURAL-ACTIVITIES",
+        "sourcePage": "5",
+        "pdfPage": "7",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-2-1-GOOD-MANNERS",
+        "title": "असल बानी व्यवहार",
+        "nodeType": "CONTENT_SECTION",
+        "order": 1,
+        "parentCode": "BAS2082-G4-SOC-AREA-02",
+        "sourcePage": "6",
+        "pdfPage": "8",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-2-1-GOOD-MANNERS-TOPIC-01",
+        "title": "राम्रो बोलीवचन र व्यवहार",
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "BAS2082-G4-SOC-2-1-GOOD-MANNERS",
+        "sourcePage": "6",
+        "pdfPage": "8",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-2-1-GOOD-MANNERS-TOPIC-02",
+        "title": "सानालाई माया र ठूलालाई सम्मान",
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "BAS2082-G4-SOC-2-1-GOOD-MANNERS",
+        "sourcePage": "6",
+        "pdfPage": "8",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-2-1-GOOD-MANNERS-TOPIC-03",
+        "title": "मेलमिलाप",
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "BAS2082-G4-SOC-2-1-GOOD-MANNERS",
+        "sourcePage": "6",
+        "pdfPage": "8",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-2-1-GOOD-MANNERS-TOPIC-04",
+        "title": "संयम र धैर्य",
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "BAS2082-G4-SOC-2-1-GOOD-MANNERS",
+        "sourcePage": "6",
+        "pdfPage": "8",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-2-1-GOOD-MANNERS-TOPIC-05",
+        "title": "समान व्यवहार र सहयोग",
+        "nodeType": "TOPIC",
+        "order": 5,
+        "parentCode": "BAS2082-G4-SOC-2-1-GOOD-MANNERS",
+        "sourcePage": "6",
+        "pdfPage": "8",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-2-1-GOOD-MANNERS-TOPIC-06",
+        "title": "काममा ध्यानपूर्वक संलग्नता",
+        "nodeType": "TOPIC",
+        "order": 6,
+        "parentCode": "BAS2082-G4-SOC-2-1-GOOD-MANNERS",
+        "sourcePage": "6",
+        "pdfPage": "8",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-2-1-GOOD-MANNERS-TOPIC-07",
+        "title": "व्यक्तिगत तथा घरायसी सामग्रीको उचित प्रयोग र व्यवस्थापन",
+        "nodeType": "TOPIC",
+        "order": 7,
+        "parentCode": "BAS2082-G4-SOC-2-1-GOOD-MANNERS",
+        "sourcePage": "6",
+        "pdfPage": "8",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-2-1-GOOD-MANNERS-TOPIC-08",
+        "title": "समयको पालना",
+        "nodeType": "TOPIC",
+        "order": 8,
+        "parentCode": "BAS2082-G4-SOC-2-1-GOOD-MANNERS",
+        "sourcePage": "6",
+        "pdfPage": "8",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-2-1-GOOD-MANNERS-TOPIC-09",
+        "title": "मोबाइल तथा टेलिभिजनको उचित उपयोग",
+        "nodeType": "TOPIC",
+        "order": 9,
+        "parentCode": "BAS2082-G4-SOC-2-1-GOOD-MANNERS",
+        "sourcePage": "6",
+        "pdfPage": "8",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-2-1-GOOD-MANNERS-ACT-01",
+        "title": "राम्रो बोलीवचन र व्यवहारका उदाहरण कक्षामा छलफल",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 1,
+        "parentCode": "BAS2082-G4-SOC-2-1-GOOD-MANNERS",
+        "sourcePage": "6",
+        "pdfPage": "8",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-2-1-GOOD-MANNERS-ACT-02",
+        "title": "सानालाई माया र ठूलालाई सम्मानसम्बन्धी भूमिका अभिनय",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 2,
+        "parentCode": "BAS2082-G4-SOC-2-1-GOOD-MANNERS",
+        "sourcePage": "6",
+        "pdfPage": "8",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-2-1-GOOD-MANNERS-ACT-03",
+        "title": "दैनिक कार्यतालिका तयार गरी समय पालना गर्ने अभ्यास",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 3,
+        "parentCode": "BAS2082-G4-SOC-2-1-GOOD-MANNERS",
+        "sourcePage": "6",
+        "pdfPage": "8",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-2-1-GOOD-MANNERS-ACT-04",
+        "title": "घरायसी सामग्रीको उचित व्यवस्थापनबारे छलफल",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 4,
+        "parentCode": "BAS2082-G4-SOC-2-1-GOOD-MANNERS",
+        "sourcePage": "6",
+        "pdfPage": "8",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-2-2-LANGUAGE-COSTUME-LIFESTYLE",
+        "title": "समुदायका भाषा, वेशभूषा, रहनसहन र चाडपर्व",
+        "nodeType": "CONTENT_SECTION",
+        "order": 2,
+        "parentCode": "BAS2082-G4-SOC-AREA-02",
+        "sourcePage": "7",
+        "pdfPage": "9",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-2-2-LANGUAGE-COSTUME-LIFESTYLE-TOPIC-01",
+        "title": "समुदायमा प्रचलित भाषाहरूको पहिचान र सम्मान",
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "BAS2082-G4-SOC-2-2-LANGUAGE-COSTUME-LIFESTYLE",
+        "sourcePage": "7",
+        "pdfPage": "9",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-2-2-LANGUAGE-COSTUME-LIFESTYLE-TOPIC-02",
+        "title": "स्थानीय वेशभूषा र रहनसहन",
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "BAS2082-G4-SOC-2-2-LANGUAGE-COSTUME-LIFESTYLE",
+        "sourcePage": "7",
+        "pdfPage": "9",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-2-2-LANGUAGE-COSTUME-LIFESTYLE-TOPIC-03",
+        "title": "स्थानीय चाडपर्वमा सहभागिता र सहयोग",
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "BAS2082-G4-SOC-2-2-LANGUAGE-COSTUME-LIFESTYLE",
+        "sourcePage": "7",
+        "pdfPage": "9",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-2-2-LANGUAGE-COSTUME-LIFESTYLE-ACT-01",
+        "title": "समुदायमा बोलिने मातृभाषाका शब्द सङ्कलन गर्ने",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 1,
+        "parentCode": "BAS2082-G4-SOC-2-2-LANGUAGE-COSTUME-LIFESTYLE",
+        "sourcePage": "7",
+        "pdfPage": "9",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-2-2-LANGUAGE-COSTUME-LIFESTYLE-ACT-02",
+        "title": "स्थानीय वेशभूषा प्रदर्शन गरी नाम बताउने",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 2,
+        "parentCode": "BAS2082-G4-SOC-2-2-LANGUAGE-COSTUME-LIFESTYLE",
+        "sourcePage": "7",
+        "pdfPage": "9",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-2-2-LANGUAGE-COSTUME-LIFESTYLE-ACT-03",
+        "title": "आफू सहभागी भएको चाडपर्वको अनुभव सुनाउने",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 3,
+        "parentCode": "BAS2082-G4-SOC-2-2-LANGUAGE-COSTUME-LIFESTYLE",
+        "sourcePage": "7",
+        "pdfPage": "9",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-2-2-LANGUAGE-COSTUME-LIFESTYLE-ACT-04",
+        "title": "चाडपर्वका गतिविधि र महत्त्व समेटेर एल्बम तयार गर्ने",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 4,
+        "parentCode": "BAS2082-G4-SOC-2-2-LANGUAGE-COSTUME-LIFESTYLE",
+        "sourcePage": "7",
+        "pdfPage": "9",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-2-3-SENIOR-CITIZENS",
+        "title": "समुदायका ज्येष्ठ नागरिक",
+        "nodeType": "CONTENT_SECTION",
+        "order": 3,
+        "parentCode": "BAS2082-G4-SOC-AREA-02",
+        "sourcePage": "8",
+        "pdfPage": "10",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-2-3-SENIOR-CITIZENS-TOPIC-01",
+        "title": "ज्येष्ठ नागरिकको सम्मान र प्रेरणा",
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "BAS2082-G4-SOC-2-3-SENIOR-CITIZENS",
+        "sourcePage": "8",
+        "pdfPage": "10",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-2-3-SENIOR-CITIZENS-TOPIC-02",
+        "title": "ज्येष्ठ नागरिकबाट व्यवहारिक जीवनका पाठ र सिप",
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "BAS2082-G4-SOC-2-3-SENIOR-CITIZENS",
+        "sourcePage": "8",
+        "pdfPage": "10",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-2-3-SENIOR-CITIZENS-ACT-01",
+        "title": "परिवार वा समुदायका ज्येष्ठ नागरिकसँग अन्तरक्रिया",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 1,
+        "parentCode": "BAS2082-G4-SOC-2-3-SENIOR-CITIZENS",
+        "sourcePage": "8",
+        "pdfPage": "10",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-2-3-SENIOR-CITIZENS-ACT-02",
+        "title": "ज्येष्ठ नागरिकको अनुभव सुनी प्रतिवेदन तयार गर्ने",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 2,
+        "parentCode": "BAS2082-G4-SOC-2-3-SENIOR-CITIZENS",
+        "sourcePage": "8",
+        "pdfPage": "10",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-2-3-SENIOR-CITIZENS-ACT-03",
+        "title": "ज्येष्ठ नागरिकको सम्मानसम्बन्धी कविता, गीत, नाटक वा चित्र सिर्जना",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 3,
+        "parentCode": "BAS2082-G4-SOC-2-3-SENIOR-CITIZENS",
+        "sourcePage": "8",
+        "pdfPage": "10",
         "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
         "gradeCode": "G4",
         "subjectCode": "SOCIAL-STUDIES",
