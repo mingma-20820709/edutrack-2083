@@ -142,7 +142,7 @@ const sources: SourceSeed[] = [
     documentType: 'teacher_guide', curriculumVersion: '2080', publishedYearBs: 2080,
     officialUrl: 'https://giwmscdnone.gov.np/media/pdf_upload/%E0%A4%A8%E0%A5%87%E0%A4%AA%E0%A4%BE%E0%A4%B2%E0%A5%80%20%E0%A4%95%E0%A4%95%E0%A5%8D%E0%A4%B7%E0%A4%BE%20%E0%A5%AA%20%E0%A5%A8%E0%A5%A6%E0%A5%AE%E0%A5%A6_vyjkxhb.pdf',
     verificationStatus: 'document_verified',
-    verificationNote: 'Official CDC-published Grade 4 Nepali teacher guide, first edition 2080, inspected. It contains lesson-wise learning outcomes, facilitation activities and assessment prompts across 15 units. Use it to source Grade 4 Nepali lesson/theme outcomes; do not treat suggested lesson activities as curriculum-mandated outcomes. A partial extraction of 30 outcomes is now seeded: 24 from Unit 1, Days 1-11, and six from Unit 2, Days 1-2, as normalized English renderings with physical PDF and printed-page provenance. The remaining lesson/day outcomes and editorial review still require completion.',
+    verificationNote: 'Official CDC-published Grade 4 Nepali teacher guide, first edition 2080, inspected. It contains lesson-wise learning outcomes, facilitation activities and assessment prompts across 15 units. Use it to source Grade 4 Nepali lesson/theme outcomes; do not treat suggested lesson activities as curriculum-mandated outcomes. A growing extraction of 317 normalized English learning outcomes is now seeded across Units 1-12 (Unit 12 currently includes Days 1-2 only), with lesson-day and physical PDF/printed-page provenance. Units 1-2 still require completeness audit; Units 12-15 remain in progress.',
   },
   {
     sourceCode: 'CDC-STUDENT-ASSESSMENT-GUIDE-G1-3-2076',
@@ -4292,6 +4292,23 @@ const gradeFourNepaliTeacherGuideRows: Array<{ day: number; pdfPage: number; pri
       { skillArea: 'project', indicator: 'Collect information about a museum and present the main findings to the class.' },
     ],
   },
+  {
+    day: 1, pdfPage: 226, printedPage: 219, unitCode: 'NISAFF', themeTitle: 'निसाफ',
+    outcomes: [
+      { skillArea: 'speaking', indicator: 'Identify the context of the story and discuss it.' },
+      { skillArea: 'reading', indicator: 'Read the story aloud within a measured time, observing appropriate pace, pauses and punctuation.' },
+      { skillArea: 'vocabulary', indicator: 'Pronounce story vocabulary, understand its meanings and use the words in sentences.' },
+    ],
+  },
+  {
+    day: 2, pdfPage: 228, printedPage: 221, unitCode: 'NISAFF', themeTitle: 'निसाफ',
+    outcomes: [
+      { skillArea: 'reading', indicator: 'Read paragraphs seven through thirteen aloud with appropriate pace, pauses and expression.' },
+      { skillArea: 'vocabulary', indicator: 'Pronounce story vocabulary, understand its meanings and use the words in sentences.' },
+      { skillArea: 'listening', indicator: 'Understand the passage through listening and answer comprehension questions.' },
+      { skillArea: 'speaking', indicator: 'Describe an event.' },
+    ],
+  },
 ];
 const gradeFourNepaliTeacherGuideLearningOutcomes = gradeFourNepaliTeacherGuideRows.flatMap((group) =>
   group.outcomes.map((outcome, index) => ({
@@ -4302,7 +4319,7 @@ const gradeFourNepaliTeacherGuideLearningOutcomes = gradeFourNepaliTeacherGuideR
     indicator: outcome.indicator,
     suggestedAssessmentTasks: ['Teacher-guided oral or written task based on the lesson outcome'],
     suggestedAssessmentTools: ['Teacher observation', 'Learner oral or written response'],
-    sourceLocation: { pdfPage: group.pdfPage, printedPage: group.printedPage, section: ({ GURU: 'Unit 1: सबै मेरा गुरु', MURTI: 'Unit 2: सुनको मूर्ति', BOOK: 'Unit 3: मलाई पुस्तक मन पर्छ', LETTER: 'Unit 4: साथीलाई चिठी', SPORTS: 'Unit 5: खेलकुदको महत्व', LIE: 'Unit 6: भुटको परिणाम', MAHAVIR: 'Unit 7: समाजसेवी महावीर पुन', ASPARAGUS: 'Unit 8: कुरिलो खेती', PRIDE: 'Unit 9: घमण्डको फल', RIVER: 'Unit 10: सानी नदी', MUSEUM: 'Unit 11: नारायणहिटी दरबार सङ्ग्रहालय' }[group.unitCode ?? 'GURU']) + '; Day ' + group.day + '; learning-outcome column; normalized English rendering' },
+    sourceLocation: { pdfPage: group.pdfPage, printedPage: group.printedPage, section: ({ GURU: 'Unit 1: सबै मेरा गुरु', MURTI: 'Unit 2: सुनको मूर्ति', BOOK: 'Unit 3: मलाई पुस्तक मन पर्छ', LETTER: 'Unit 4: साथीलाई चिठी', SPORTS: 'Unit 5: खेलकुदको महत्व', LIE: 'Unit 6: भुटको परिणाम', MAHAVIR: 'Unit 7: समाजसेवी महावीर पुन', ASPARAGUS: 'Unit 8: कुरिलो खेती', PRIDE: 'Unit 9: घमण्डको फल', RIVER: 'Unit 10: सानी नदी', MUSEUM: 'Unit 11: नारायणहिटी दरबार सङ्ग्रहालय', NISAFF: 'Unit 12: निसाफ' }[group.unitCode ?? 'GURU']) + '; Day ' + group.day + '; learning-outcome column; normalized English rendering' },
   })),
 );
 
