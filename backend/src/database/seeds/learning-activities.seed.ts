@@ -3608,6 +3608,32 @@ const gradeFourNepaliTeacherGuideRows: Array<{ day: number; pdfPage: number; pri
       { skillArea: 'writing', indicator: 'Compose a paragraph on a given topic.' },
     ],
   },
+  {
+    day: 9, pdfPage: 60, printedPage: 53, unitCode: 'BOOK', themeTitle: 'मलाई पुस्तक मन पर्छ',
+    outcomes: [
+      { skillArea: 'speaking', indicator: 'Deliver a welcome address with role-play.' },
+      { skillArea: 'language_structure', indicator: 'Identify and use words containing the long-i vowel sign at the beginning, middle or end.' },
+    ],
+  },
+  {
+    day: 10, pdfPage: 62, printedPage: 55, unitCode: 'BOOK', themeTitle: 'मलाई पुस्तक मन पर्छ',
+    outcomes: [
+      { skillArea: 'language_structure', indicator: 'Identify and use verbs based on the specified questions.' },
+    ],
+  },
+  {
+    day: 11, pdfPage: 64, printedPage: 57, unitCode: 'BOOK', themeTitle: 'मलाई पुस्तक मन पर्छ',
+    outcomes: [
+      { skillArea: 'listening', indicator: 'Listen to the listening passage and answer oral questions.' },
+      { skillArea: 'listening', indicator: 'Listen to a children’s programme and discuss its content.' },
+    ],
+  },
+  {
+    day: 12, pdfPage: 66, printedPage: 59, unitCode: 'BOOK', themeTitle: 'मलाई पुस्तक मन पर्छ',
+    outcomes: [
+      { skillArea: 'writing', indicator: 'Compose a paragraph on the specified topic.' },
+    ],
+  },
 ];
 const gradeFourNepaliTeacherGuideLearningOutcomes = gradeFourNepaliTeacherGuideRows.flatMap((group) =>
   group.outcomes.map((outcome, index) => ({
