@@ -664,6 +664,71 @@
       "edition": "2081 BS",
       "verificationStatus": "catalog_verified",
       "notes": "CDC catalogue record identifies a 467-page teacher guide. Inspect the full guide and keep instructional suggestions distinct from mandated curriculum content."
+    },
+    {
+      "code": "CDC-BASIC-CURRICULUM-G6-8-MANDATORY-2079",
+      "title": "आधारभूत शिक्षा पाठ्यक्रम, २०७९ (कक्षा ६-८) अनिवार्य विषयहरु",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/content/472/basic-teaching-courses--2079--class-6-8--mandatory/",
+      "sourceType": "official_curriculum_publication_page",
+      "coverage": [
+        "Grades 6-8 compulsory subjects"
+      ],
+      "edition": "2079 BS; CDC publication listing dated 23 Ashoj 2082",
+      "verificationStatus": "catalog_verified",
+      "notes": "Distinct from the 2077 Grade 6-8 curriculum. The CDC publication page identifies a 2079 compulsory-subject curriculum; confirm its approval/effective status and retrieve the complete attachment before importing or superseding any version."
+    },
+    {
+      "code": "CDC-SOCIAL-STUDIES-CURRICULUM-G4-5-2082",
+      "title": "सामाजिक अध्ययन पाठ्यक्रम, २०८२ आधारभूत तह (कक्षा ४–५)",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/category/course--g-/?page=3",
+      "sourceType": "official_curriculum_publication_index",
+      "coverage": [
+        "Grades 4-5 Social Studies"
+      ],
+      "edition": "2082 BS; CDC publication index",
+      "verificationStatus": "catalog_verified",
+      "notes": "Separate Grade 4–5 publication entry in the official CDC index. Retrieve the exact attachment and verify approval and full grade-wise content before import."
+    },
+    {
+      "code": "CDC-SOCIAL-STUDIES-CURRICULUM-G6-8-2082",
+      "title": "सामाजिक अध्ययन पाठ्यक्रम, २०८२ आधारभूत तह (कक्षा ६–८)",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/category/course--g-/?page=3",
+      "sourceType": "official_curriculum_publication_index",
+      "coverage": [
+        "Grades 6-8 Social Studies"
+      ],
+      "edition": "2082 BS; CDC publication index",
+      "verificationStatus": "catalog_verified",
+      "notes": "Separate Grade 6–8 publication entry in the official CDC index; one CDC highlights listing describes it as a curriculum test copy. Verify status (draft/test/approved) before treating it as an effective curriculum."
+    },
+    {
+      "code": "CDC-SOCIAL-STUDIES-CURRICULUM-G9-10-2082",
+      "title": "सामाजिक अध्ययन पाठ्यक्रम, २०८२ माध्यमिक तह (कक्षा ९–१०)",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/category/course--g-/?page=3",
+      "sourceType": "official_curriculum_publication_index",
+      "coverage": [
+        "Grades 9-10 Social Studies"
+      ],
+      "edition": "2082 BS; CDC publication index",
+      "verificationStatus": "catalog_verified",
+      "notes": "Separate Grade 9–10 Social Studies 2082 curriculum publication entry. The existing imported Grade 10 Social Studies dataset must remain linked to its exact source/edition; do not overwrite it until the new PDF is compared."
+    },
+    {
+      "code": "CDC-SOCIAL-STUDIES-CURRICULUM-G11-12-2082",
+      "title": "सामाजिक अध्ययन पाठ्यक्रम, २०८२ माध्यमिक तह (कक्षा ११–१२)",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/category/course--g-/?page=3",
+      "sourceType": "official_curriculum_publication_index",
+      "coverage": [
+        "Grades 11-12 Social Studies"
+      ],
+      "edition": "2082 BS; CDC publication index",
+      "verificationStatus": "catalog_verified",
+      "notes": "Separate Grade 11–12 Social Studies 2082 curriculum publication entry. Retrieve the complete PDF and verify subject status, grade-level structure, workload and assessment before import."
     }
   ]
 }
