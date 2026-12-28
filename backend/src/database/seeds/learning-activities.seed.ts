@@ -31,9 +31,9 @@ const sources: SourceSeed[] = [
     title: 'Basic Education Curriculum 2078: Grades 4-5 Compulsory Subjects',
     titleNe: 'आधारभूत शिक्षा पाठ्यक्रम, २०७८ (कक्षा ४-५) अनिवार्य विषयहरु',
     documentType: 'curriculum', curriculumVersion: '2078', publishedYearBs: 2078,
-    officialUrl: 'https://moecdc.gov.np/content/203/basic-education-curriculum-2078-grade-4-5-compulsory/',
-    verificationStatus: 'official_listing_only',
-    verificationNote: 'Official CDC curriculum listing located; activity details are not seeded until the subject documents are extracted.',
+    officialUrl: 'https://moecdc.gov.np/storage/gallery/1674024521.pdf',
+    verificationStatus: 'document_verified',
+    verificationNote: 'Official CDC Basic Level Curriculum 2078 Grades 4-5 PDF inspected. The document includes the compulsory subject curriculum, grade-level competencies, learning outcomes, scope and sequence, facilitation guidance and assessment. Subject hierarchy records are being imported separately; no subject/unit/topic data is inferred from the listing alone.',
   },
   {
     sourceCode: 'CDC-BASIC-CURRICULUM-G6-8-2079',
