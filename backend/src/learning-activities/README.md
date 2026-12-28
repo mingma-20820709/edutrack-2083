@@ -568,3 +568,12 @@ Five further lesson-day records have been added for **घले गाउँ** f
 The Unit 13 seed sequence now covers Days 1-9, with **30 normalized outcomes** in nine lesson-day records. The overall Grade 4 Nepali Teacher Guide seed now contains **372 outcomes across 137 lesson-day records**. Day 10 onward in Unit 13, Units 14-15, and the detailed row-by-row audits of Units 1-2 remain outstanding. Counts refer to seed records only; no database import has been performed.
 
 Source: *Nepali Teacher Guide, Grade 4*, first edition 2080, Unit 13, printed pages 224-230, readable copy https://tejbinayak.edu.np/wp-content/uploads/2025/06/TG-Nepali-Grade-4.pdf.
+
+
+### Unit 13 — Day 10
+
+Day 10 of **घले गाउँ** has been added from the explicit learning-outcome column on printed page 233 (physical PDF page 234). Four outcomes cover listening to and understanding Listening Text 13, answering listening-comprehension questions, discussing and presenting information from the audio, and expressing ideas through a creative-writing task.
+
+Unit 13 now has Days 1-10 recorded, with **34 normalized outcomes** across ten lesson-day records. The full Grade 4 Nepali seed now contains **376 outcomes across 138 lesson-day records**. Unit 13's remaining lesson-day sequence, Units 14-15, and the detailed row-by-row audit of Units 1-2 are still outstanding. These are seed-only counts; no database import has occurred.
+
+Source: *Nepali Teacher Guide, Grade 4*, first edition 2080, Unit 13 Day 10, printed page 233, readable copy https://tejbinayak.edu.np/wp-content/uploads/2025/06/TG-Nepali-Grade-4.pdf.
