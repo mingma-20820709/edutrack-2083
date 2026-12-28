@@ -633,6 +633,28 @@ const rubrics: RubricSeed[] = [
     ],
     sourceLocation: { page: 29, section: 'Mathematics Grades 4-8; practical/project work evaluation criteria and sample rubric (printed pages 29-31)' },
   },
+  {
+    rubricCode: 'CDC-BASIC48-ENGLISH-PARTICIPATION-2080',
+    sourceCode: 'CDC-INTERNAL-ASSESSMENT-BASIC-4-8-2080',
+    title: 'English Grades 4-8 participation rubric (4 marks)',
+    activityType: 'participation', grades: [4,5,6,7,8], subjectCode: 'ENG',
+    rawMaximum: 4, reportedMaximum: 4, conversionMultiplier: 1,
+    criteria: [
+      { code: 'ATTENDANCE', title: 'Attendance percentage', maximum: 2, descriptors: [
+        { level: 4, description: 'Attendance is 90% or above.', marks: 2 },
+        { level: 3, description: 'Attendance is 85% or above but below 90%.', marks: 1.5 },
+        { level: 2, description: 'Attendance is 80% or above but below 85%.', marks: 1 },
+        { level: 1, description: 'Attendance is 75% or above but below 80%.', marks: 0.5 },
+      ]},
+      { code: 'LEARNING_ACTIVITY_PERFORMANCE', title: 'Performance in teaching-learning activities', maximum: 2, descriptors: [
+        { level: 4, description: 'Shows strong curiosity, frequent interaction, presents creative ideas in all activities and completes the entire task independently.', marks: 2 },
+        { level: 3, description: 'Shows curiosity, frequent interaction, presents creative ideas in most activities and completes most tasks independently.', marks: 1.5 },
+        { level: 2, description: 'Shows some curiosity and interaction, presents ideas in some activities and completes part of the task independently or with help.', marks: 1 },
+        { level: 1, description: 'Shows limited curiosity and interaction, contributes partial ideas and cannot complete even part of the task independently or with help.', marks: 0.5 },
+      ]},
+    ],
+    sourceLocation: { page: 21, section: 'English Grades 4-8; participation (PAR) rubric, attendance and student performance in teaching-learning activities' },
+  },
 ];
 
 const assessmentMethods = [
