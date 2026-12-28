@@ -12,8 +12,8 @@
     ],
     "subject": "All compulsory curriculum subjects",
     "curriculumEdition": "2078 BS; First Edition 2079",
-    "completeness": "grade-subject-workload-structure-only",
-    "notes": "Draft structural tranche based on CDC's official publication page and CDC Library catalogue record for the 273-page first edition, approved by Government decision dated 2078/07/11. The curriculum structure table specifies Nepali 5 weekly periods/160 annual hours; English 5/160; Mathematics 5/160; Science and Technology 5/160; Social Studies and Human Value Education 5/160; Health, Physical Education and Creative Arts 3/96; and Mother Tongue or Local Subject 4/128, totaling 32 weekly periods and 1,024 annual working hours. The structure and workload are mirrored for Grades 4 and 5 because the source table gives a shared grade-band structure. Subject-wise outcomes, content sequence, learning activities, assessment methods, textbooks and exact grade-specific differences have not yet been transcribed from the full PDF. The catalogue confirms the source identity and pagination but is not evidence for detailed subject content. Keep status draft; do not apply."
+    "completeness": "grade-subject-framework-and-aggregate-workload-structure-only",
+    "notes": "Draft structural tranche based on CDC's official catalogue record for the 273-page first edition (2079), approved by Government decision dated 2078/07/11. It defines seven curriculum subject areas and 14 grade-subject links across Grades 4 and 5. The National Curriculum Framework 2076 specifies 32 annual credit hours for each grade from 4 to 10 and 32 working hours per credit, yielding an aggregate 1,024 annual working hours per grade. This does NOT specify 32 weekly periods or the allocation of hours to individual subjects. The two grade-level aggregate workload records are therefore marked needs_review pending direct reconciliation with the full Grade 4–5 curriculum PDF. Subject-wise outcomes, content sequence, learning activities, assessment methods, textbooks and exact grade-specific differences have not yet been transcribed from the full PDF. Keep status draft; do not apply."
   },
   "sources": [
     {
@@ -353,247 +353,39 @@
         ]
       }
     ],
-    "cdc_workload_rules": [],
-    "cdc_subject_workloads": [
+    "cdc_workload_rules": [
       {
-        "code": "BAS2078-G4-NEPALI-WORKLOAD",
-        "title": "Grade 4 Nepali prescribed workload",
-        "parentCode": "NEPALI",
+        "code": "BAS2078-G4-TOTAL-WORKLOAD",
+        "title": "Grade 4 annual curriculum workload",
         "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
         "gradeCode": "G4",
-        "subjectCode": "NEPALI",
-        "programmeCode": "GENERAL-BASIC",
-        "weeklyPeriods": 5,
-        "annualWorkingHours": 160,
+        "creditHours": 32,
+        "annualWorkingHours": 1024,
         "workloadBasis": "official",
-        "verificationStatus": "catalog_verified",
+        "verificationStatus": "needs_review",
         "sourceCodes": [
+          "CDC-NCF-2076",
           "CDC-BASIC-G4-5-COMPULSORY-2078"
         ],
-        "description": "Grade-band workload table in the Grade 4–5 Basic Education Curriculum 2078; grade-level rows are mirrored for Grades 4 and 5 pending subject-section inspection."
+        "description": "The National Curriculum Framework 2076 states that each grade from 4 through 10 has 32 annual credit hours and one credit hour equals 32 working hours (printed section 3.2.1, PDF text lines 655–656). This establishes the aggregate annual workload of 1,024 working hours; it does not establish weekly periods or per-subject allocations. The 2078 Grade 4–5 compulsory curriculum PDF must be inspected to verify the grade-specific implementation and subject-level distribution."
       },
       {
-        "code": "BAS2078-G4-ENGLISH-WORKLOAD",
-        "title": "Grade 4 English prescribed workload",
-        "parentCode": "ENGLISH",
-        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
-        "gradeCode": "G4",
-        "subjectCode": "ENGLISH",
-        "programmeCode": "GENERAL-BASIC",
-        "weeklyPeriods": 5,
-        "annualWorkingHours": 160,
-        "workloadBasis": "official",
-        "verificationStatus": "catalog_verified",
-        "sourceCodes": [
-          "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ],
-        "description": "Grade-band workload table in the Grade 4–5 Basic Education Curriculum 2078; grade-level rows are mirrored for Grades 4 and 5 pending subject-section inspection."
-      },
-      {
-        "code": "BAS2078-G4-MATHEMATICS-WORKLOAD",
-        "title": "Grade 4 Mathematics prescribed workload",
-        "parentCode": "MATHEMATICS",
-        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
-        "gradeCode": "G4",
-        "subjectCode": "MATHEMATICS",
-        "programmeCode": "GENERAL-BASIC",
-        "weeklyPeriods": 5,
-        "annualWorkingHours": 160,
-        "workloadBasis": "official",
-        "verificationStatus": "catalog_verified",
-        "sourceCodes": [
-          "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ],
-        "description": "Grade-band workload table in the Grade 4–5 Basic Education Curriculum 2078; grade-level rows are mirrored for Grades 4 and 5 pending subject-section inspection."
-      },
-      {
-        "code": "BAS2078-G4-SCIENCE-TECHNOLOGY-WORKLOAD",
-        "title": "Grade 4 Science and Technology prescribed workload",
-        "parentCode": "SCIENCE-TECHNOLOGY",
-        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
-        "gradeCode": "G4",
-        "subjectCode": "SCIENCE-TECHNOLOGY",
-        "programmeCode": "GENERAL-BASIC",
-        "weeklyPeriods": 5,
-        "annualWorkingHours": 160,
-        "workloadBasis": "official",
-        "verificationStatus": "catalog_verified",
-        "sourceCodes": [
-          "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ],
-        "description": "Grade-band workload table in the Grade 4–5 Basic Education Curriculum 2078; grade-level rows are mirrored for Grades 4 and 5 pending subject-section inspection."
-      },
-      {
-        "code": "BAS2078-G4-SOCIAL-STUDIES-HUMAN-VALUES-WORKLOAD",
-        "title": "Grade 4 Social Studies and Human Value Education prescribed workload",
-        "parentCode": "SOCIAL-STUDIES-HUMAN-VALUES",
-        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
-        "gradeCode": "G4",
-        "subjectCode": "SOCIAL-STUDIES-HUMAN-VALUES",
-        "programmeCode": "GENERAL-BASIC",
-        "weeklyPeriods": 5,
-        "annualWorkingHours": 160,
-        "workloadBasis": "official",
-        "verificationStatus": "catalog_verified",
-        "sourceCodes": [
-          "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ],
-        "description": "Grade-band workload table in the Grade 4–5 Basic Education Curriculum 2078; grade-level rows are mirrored for Grades 4 and 5 pending subject-section inspection."
-      },
-      {
-        "code": "BAS2078-G4-HEALTH-PHYSICAL-CREATIVE-ARTS-WORKLOAD",
-        "title": "Grade 4 Health, Physical Education and Creative Arts prescribed workload",
-        "parentCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
-        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
-        "gradeCode": "G4",
-        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
-        "programmeCode": "GENERAL-BASIC",
-        "weeklyPeriods": 3,
-        "annualWorkingHours": 96,
-        "workloadBasis": "official",
-        "verificationStatus": "catalog_verified",
-        "sourceCodes": [
-          "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ],
-        "description": "Grade-band workload table in the Grade 4–5 Basic Education Curriculum 2078; grade-level rows are mirrored for Grades 4 and 5 pending subject-section inspection."
-      },
-      {
-        "code": "BAS2078-G4-MOTHER-TONGUE-OR-LOCAL-WORKLOAD",
-        "title": "Grade 4 Mother Tongue or Local Subject prescribed workload",
-        "parentCode": "MOTHER-TONGUE-OR-LOCAL",
-        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
-        "gradeCode": "G4",
-        "subjectCode": "MOTHER-TONGUE-OR-LOCAL",
-        "programmeCode": "GENERAL-BASIC",
-        "weeklyPeriods": 4,
-        "annualWorkingHours": 128,
-        "workloadBasis": "official",
-        "verificationStatus": "catalog_verified",
-        "sourceCodes": [
-          "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ],
-        "description": "Grade-band workload table in the Grade 4–5 Basic Education Curriculum 2078; grade-level rows are mirrored for Grades 4 and 5 pending subject-section inspection."
-      },
-      {
-        "code": "BAS2078-G5-NEPALI-WORKLOAD",
-        "title": "Grade 5 Nepali prescribed workload",
-        "parentCode": "NEPALI",
+        "code": "BAS2078-G5-TOTAL-WORKLOAD",
+        "title": "Grade 5 annual curriculum workload",
         "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
         "gradeCode": "G5",
-        "subjectCode": "NEPALI",
-        "programmeCode": "GENERAL-BASIC",
-        "weeklyPeriods": 5,
-        "annualWorkingHours": 160,
+        "creditHours": 32,
+        "annualWorkingHours": 1024,
         "workloadBasis": "official",
-        "verificationStatus": "catalog_verified",
+        "verificationStatus": "needs_review",
         "sourceCodes": [
+          "CDC-NCF-2076",
           "CDC-BASIC-G4-5-COMPULSORY-2078"
         ],
-        "description": "Grade-band workload table in the Grade 4–5 Basic Education Curriculum 2078; grade-level rows are mirrored for Grades 4 and 5 pending subject-section inspection."
-      },
-      {
-        "code": "BAS2078-G5-ENGLISH-WORKLOAD",
-        "title": "Grade 5 English prescribed workload",
-        "parentCode": "ENGLISH",
-        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
-        "gradeCode": "G5",
-        "subjectCode": "ENGLISH",
-        "programmeCode": "GENERAL-BASIC",
-        "weeklyPeriods": 5,
-        "annualWorkingHours": 160,
-        "workloadBasis": "official",
-        "verificationStatus": "catalog_verified",
-        "sourceCodes": [
-          "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ],
-        "description": "Grade-band workload table in the Grade 4–5 Basic Education Curriculum 2078; grade-level rows are mirrored for Grades 4 and 5 pending subject-section inspection."
-      },
-      {
-        "code": "BAS2078-G5-MATHEMATICS-WORKLOAD",
-        "title": "Grade 5 Mathematics prescribed workload",
-        "parentCode": "MATHEMATICS",
-        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
-        "gradeCode": "G5",
-        "subjectCode": "MATHEMATICS",
-        "programmeCode": "GENERAL-BASIC",
-        "weeklyPeriods": 5,
-        "annualWorkingHours": 160,
-        "workloadBasis": "official",
-        "verificationStatus": "catalog_verified",
-        "sourceCodes": [
-          "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ],
-        "description": "Grade-band workload table in the Grade 4–5 Basic Education Curriculum 2078; grade-level rows are mirrored for Grades 4 and 5 pending subject-section inspection."
-      },
-      {
-        "code": "BAS2078-G5-SCIENCE-TECHNOLOGY-WORKLOAD",
-        "title": "Grade 5 Science and Technology prescribed workload",
-        "parentCode": "SCIENCE-TECHNOLOGY",
-        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
-        "gradeCode": "G5",
-        "subjectCode": "SCIENCE-TECHNOLOGY",
-        "programmeCode": "GENERAL-BASIC",
-        "weeklyPeriods": 5,
-        "annualWorkingHours": 160,
-        "workloadBasis": "official",
-        "verificationStatus": "catalog_verified",
-        "sourceCodes": [
-          "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ],
-        "description": "Grade-band workload table in the Grade 4–5 Basic Education Curriculum 2078; grade-level rows are mirrored for Grades 4 and 5 pending subject-section inspection."
-      },
-      {
-        "code": "BAS2078-G5-SOCIAL-STUDIES-HUMAN-VALUES-WORKLOAD",
-        "title": "Grade 5 Social Studies and Human Value Education prescribed workload",
-        "parentCode": "SOCIAL-STUDIES-HUMAN-VALUES",
-        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
-        "gradeCode": "G5",
-        "subjectCode": "SOCIAL-STUDIES-HUMAN-VALUES",
-        "programmeCode": "GENERAL-BASIC",
-        "weeklyPeriods": 5,
-        "annualWorkingHours": 160,
-        "workloadBasis": "official",
-        "verificationStatus": "catalog_verified",
-        "sourceCodes": [
-          "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ],
-        "description": "Grade-band workload table in the Grade 4–5 Basic Education Curriculum 2078; grade-level rows are mirrored for Grades 4 and 5 pending subject-section inspection."
-      },
-      {
-        "code": "BAS2078-G5-HEALTH-PHYSICAL-CREATIVE-ARTS-WORKLOAD",
-        "title": "Grade 5 Health, Physical Education and Creative Arts prescribed workload",
-        "parentCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
-        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
-        "gradeCode": "G5",
-        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
-        "programmeCode": "GENERAL-BASIC",
-        "weeklyPeriods": 3,
-        "annualWorkingHours": 96,
-        "workloadBasis": "official",
-        "verificationStatus": "catalog_verified",
-        "sourceCodes": [
-          "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ],
-        "description": "Grade-band workload table in the Grade 4–5 Basic Education Curriculum 2078; grade-level rows are mirrored for Grades 4 and 5 pending subject-section inspection."
-      },
-      {
-        "code": "BAS2078-G5-MOTHER-TONGUE-OR-LOCAL-WORKLOAD",
-        "title": "Grade 5 Mother Tongue or Local Subject prescribed workload",
-        "parentCode": "MOTHER-TONGUE-OR-LOCAL",
-        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
-        "gradeCode": "G5",
-        "subjectCode": "MOTHER-TONGUE-OR-LOCAL",
-        "programmeCode": "GENERAL-BASIC",
-        "weeklyPeriods": 4,
-        "annualWorkingHours": 128,
-        "workloadBasis": "official",
-        "verificationStatus": "catalog_verified",
-        "sourceCodes": [
-          "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ],
-        "description": "Grade-band workload table in the Grade 4–5 Basic Education Curriculum 2078; grade-level rows are mirrored for Grades 4 and 5 pending subject-section inspection."
+        "description": "The National Curriculum Framework 2076 states that each grade from 4 through 10 has 32 annual credit hours and one credit hour equals 32 working hours (printed section 3.2.1, PDF text lines 655–656). This establishes the aggregate annual workload of 1,024 working hours; it does not establish weekly periods or per-subject allocations. The 2078 Grade 4–5 compulsory curriculum PDF must be inspected to verify the grade-specific implementation and subject-level distribution."
       }
     ],
+    "cdc_subject_workloads": [],
     "cdc_textbooks": [],
     "cdc_textbook_editions": [],
     "cdc_content_nodes": [],
