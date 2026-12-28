@@ -3459,9 +3459,23 @@ async function main() {
   }
   for (const rubric of rubricDocs) {
     const criteriaTotal = rubric.criteria.reduce((sum, criterion) => sum + criterion.maximum, 0);
-    if (criteriaTotal !== rubric.rawMaximum || rubric.reportedMaximum <= 0 || rubric.conversionMultiplier <= 0) {
-      throw new Error(`Invalid assessment rubric maximum or conversion: ${rubric.rubricCode}`);
+    if (
+      !Array.isArray(rubric.grades) || rubric.grades.length === 0 ||
+      rubric.grades.some((grade) => !Number.isInteger(grade) || grade < 1 || grade > 12) ||
+      criteriaTotal !== rubric.rawMaximum || rubric.reportedMaximum <= 0 || rubric.conversionMultiplier <= 0
+    ) {
+      throw new Error(`Invalid assessment rubric scope, maximum or conversion: ${rubric.rubricCode}`);
     }
+  }
+  const methodCodes = methodDocs.map((item) => item.methodCode);
+  if (methodCodes.some((code) => !code) || new Set(methodCodes).size !== methodCodes.length) {
+    throw new Error('Duplicate or missing assessment methodCode detected in seed data.');
+  }
+  if (methodDocs.some((item) =>
+    !Array.isArray(item.grades) || item.grades.length === 0 ||
+    item.grades.some((grade) => !Number.isInteger(grade) || grade < 1 || grade > 12),
+  )) {
+    throw new Error('Invalid grade scope detected in CDC assessment method seed.');
   }
   const requiredSourceDocs = [...activityDocs, ...schemeDocs, ...rubricDocs, ...methodDocs, ...outcomeDocs, ...scaleDocs, ...curriculumSubjectDocs];
   if (requiredSourceDocs.some((item) => !item.sourceId)) {
