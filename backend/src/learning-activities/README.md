@@ -93,6 +93,30 @@ The Grade 4-5 Science rubric from the 2080 standard is not generalized to other 
 
 ECED, Grades 1-3, general Grades 4-8 activity catalogues, general Grades 9-10 subjects and general Grades 11-12 subjects still require source-by-source extraction. Official listing-only sources do not produce activity or assessment records until their documents are verified.
 
+## CDC curriculum hierarchy API and storage
+
+A separate, source-versioned curriculum hierarchy is now defined in four global collections:
+
+- `cdc_curriculum_subjects`: subject identity, grade, compulsory/optional/local/technical classification, credit hours, annual working hours, and theory/practical hour splits where the source specifies them.
+- `cdc_curriculum_units`: ordered subject units with source provenance and optional learning-hour/competency references.
+- `cdc_curriculum_lessons`: ordered lessons nested under a unit.
+- `cdc_curriculum_topics`: topic-level content, optionally linked to a lesson, with source provenance and optional learning hours.
+
+The hierarchy stores `sourceId`, `sourceCode`, `sourceVersion`, `educationLevel`, grade, and a page/section source location on every record. ECED uses grade 0 and `educationLevel=ECED`; school grades use 1-12. These CDC master collections are global reference data, not school-owned records.
+
+Read endpoints (under the global `/api` prefix):
+
+- `GET /api/cdc-curriculum/subjects?educationLevel=BASIC&grade=4`
+- `GET /api/cdc-curriculum/units?grade=4&subjectCode=ENG&sourceVersion=2078`
+- `GET /api/cdc-curriculum/lessons?grade=4&subjectCode=ENG&unitCode=...`
+- `GET /api/cdc-curriculum/topics?grade=4&subjectCode=ENG&unitCode=...`
+
+All endpoints accept source filters and a bounded `limit` (maximum 5,000). The schema/API foundation is in place; curriculum subject/unit/lesson/topic records have not yet been imported into these new collections. Do not treat the hierarchy as populated until the source-specific curriculum seed batches are added and their dry-run output is reviewed.
+
+## Current learning-outcome import snapshot
+
+The current learning-outcome seed contains 1,911 records across the inspected guides: 1,269 from the Grades 1-3 guide (English 722, Nepali 466, Mathematics 81) and 642 from the Grades 4-5 guide (English 156, Nepali 90, Mathematics 60, Social Studies 64, Science 98, HPE/Creative Arts 174). These are first-pass transcriptions where noted in the subject sections above, not a certified exhaustive curriculum tree. Every source-derived outcome retains its guide version and physical PDF page provenance.
+
 ## Assessment integrity
 
 - Do not infer or copy marks from one subject into another.
