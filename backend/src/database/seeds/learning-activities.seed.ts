@@ -377,7 +377,18 @@ const schemes = [
   })),
 ];
 
-const rubrics = [
+type RubricSeed = {
+  rubricCode: string; sourceCode: string; title: string; activityType: string;
+  grades: number[]; subjectCode: string; rawMaximum: number; reportedMaximum: number;
+  conversionMultiplier: number;
+  criteria: Array<{
+    code: string; title: string; maximum: number; reportedMaximum?: number;
+    descriptors: Array<{ level: number; description: string; marks: number }>;
+  }>;
+  sourceLocation: { page: number; section: string };
+};
+
+const rubrics: RubricSeed[] = [
   {
     rubricCode: 'CDC-BASIC48-SCI-PRACTICAL-2080',
     sourceCode: 'CDC-INTERNAL-ASSESSMENT-BASIC-4-8-2080',
