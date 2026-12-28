@@ -4244,7 +4244,7 @@ const gradeFourNepaliTeacherGuideLearningOutcomes = gradeFourNepaliTeacherGuideR
     indicator: outcome.indicator,
     suggestedAssessmentTasks: ['Teacher-guided oral or written task based on the lesson outcome'],
     suggestedAssessmentTools: ['Teacher observation', 'Learner oral or written response'],
-    sourceLocation: { pdfPage: group.pdfPage, printedPage: group.printedPage, section: ({ GURU: 'Unit 1: सबै मेरा गुरु', MURTI: 'Unit 2: सुनको मूर्ति', BOOK: 'Unit 3: मलाई पुस्तक मन पर्छ', LETTER: 'Unit 4: साथीलाई चिठी', SPORTS: 'Unit 5: खेलकुदको महत्व', LIE: 'Unit 6: भुटको परिणाम', MAHAVIR: 'Unit 7: समाजसेवी महावीर पुन', ASPARAGUS: 'Unit 8: कुरिलो खेती', PRIDE: 'Unit 9: घमण्डको फल', RIVER: 'Unit 10: सानी नदी' }[group.unitCode ?? 'GURU']) + '; Day ' + group.day + '; learning-outcome column; normalized English rendering' },
+    sourceLocation: { pdfPage: group.pdfPage, printedPage: group.printedPage, section: ({ GURU: 'Unit 1: सबै मेरा गुरु', MURTI: 'Unit 2: सुनको मूर्ति', BOOK: 'Unit 3: मलाई पुस्तक मन पर्छ', LETTER: 'Unit 4: साथीलाई चिठी', SPORTS: 'Unit 5: खेलकुदको महत्व', LIE: 'Unit 6: भुटको परिणाम', MAHAVIR: 'Unit 7: समाजसेवी महावीर पुन', ASPARAGUS: 'Unit 8: कुरिलो खेती', PRIDE: 'Unit 9: घमण्डको फल', RIVER: 'Unit 10: सानी नदी', MUSEUM: 'Unit 11: नारायणहिटी दरबार सङ्ग्रहालय' }[group.unitCode ?? 'GURU']) + '; Day ' + group.day + '; learning-outcome column; normalized English rendering' },
   })),
 );
 
