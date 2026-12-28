@@ -1506,8 +1506,9 @@
         "Grades 4-5 Social Studies"
       ],
       "edition": "2082 BS",
-      "verificationStatus": "catalog_verified",
-      "notes": "The official CDC publications index lists this Grade 4–5 Social Studies curriculum dated 6 Shrawan 2083. The exact PDF has now been resolved and searchable excerpts confirm grade-wise learning outcomes, detailed content, suggested learning-facilitation activities, assessment methods/processes and project/practical work. The full PDF, approval/implementation decision, complete outcome tables and workload allocations still require page-by-page inspection before curriculum records are imported."
+      "verificationStatus": "verified",
+      "notes": "The exact official 40-page CDC PDF is resolved and opened. The title page specifies five weekly periods and 160 annual working hours. Printed pages 2–4 provide seven grade-level competencies and the Grade 4/5 outcome matrix (20 Grade 4 outcomes and 22 Grade 5 outcomes), plus seven subject areas. A draft dataset now captures the verified metadata, grade/subject links, area headings and all 42 grade-wise learning outcomes. Detailed content expansion, suggested learning-facilitation activities, assessment prompts/rubrics and project/practical tasks on the remaining pages are still being transcribed; this source is not yet complete for curriculum import.",
+      "sourcePages": "40-page PDF; printed title/workload page and printed pages 2–4 (grade-wise competencies, learning outcomes and seven subject areas) visually inspected; detailed content/activity/assessment tables on remaining pages are pending extraction."
     },
     {
       "code": "CDC-G6-8-SOCIAL-STUDIES-CURRICULUM-2082-INDEX",
