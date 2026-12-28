@@ -3852,6 +3852,42 @@ const gradeFourNepaliTeacherGuideRows: Array<{ day: number; pdfPage: number; pri
       { skillArea: 'writing', indicator: 'Present collected information and write a notice based on it.' },
     ],
   },
+  {
+    day: 1, pdfPage: 107, printedPage: 100, unitCode: 'MAHAVIR', themeTitle: 'समाजसेवी महावीर पुन',
+    outcomes: [
+      { skillArea: 'speaking', indicator: 'Describe and discuss pictures related to the lesson topic.' },
+      { skillArea: 'reading', indicator: 'Read the specified biography paragraphs aloud with appropriate pace and pauses.' },
+      { skillArea: 'vocabulary', indicator: 'Pronounce new words from the biography accurately.' },
+      { skillArea: 'vocabulary', indicator: 'Understand the meanings of new words in the biography and use them in sentences.' },
+      { skillArea: 'reading', indicator: 'Answer comprehension questions based on the specified biography paragraph.' },
+    ],
+  },
+  {
+    day: 2, pdfPage: 109, printedPage: 102, unitCode: 'MAHAVIR', themeTitle: 'समाजसेवी महावीर पुन',
+    outcomes: [
+      { skillArea: 'reading', indicator: 'Read the specified biography paragraphs aloud.' },
+      { skillArea: 'vocabulary', indicator: 'Pronounce new words used in the biography accurately.' },
+      { skillArea: 'vocabulary', indicator: 'Identify the meanings of new words in the biography and use them in sentences.' },
+      { skillArea: 'reading', indicator: 'Answer comprehension questions based on the biography.' },
+    ],
+  },
+  {
+    day: 3, pdfPage: 110, printedPage: 103, unitCode: 'MAHAVIR', themeTitle: 'समाजसेवी महावीर पुन',
+    outcomes: [
+      { skillArea: 'reading', indicator: 'Read the specified biography paragraphs aloud with appropriate pace and pauses.' },
+      { skillArea: 'vocabulary', indicator: 'Pronounce new words used in the biography accurately.' },
+      { skillArea: 'vocabulary', indicator: 'Understand the meanings of new words in the biography and use them in sentences.' },
+      { skillArea: 'reading', indicator: 'Answer comprehension questions based on the biography.' },
+    ],
+  },
+  {
+    day: 4, pdfPage: 111, printedPage: 104, unitCode: 'MAHAVIR', themeTitle: 'समाजसेवी महावीर पुन',
+    outcomes: [
+      { skillArea: 'vocabulary', indicator: 'Identify and use lesson vocabulary and abbreviated forms.' },
+      { skillArea: 'reading', indicator: 'Identify the structure of the textbook biography.' },
+      { skillArea: 'reading', indicator: 'Recognize the beginning, middle and ending sections of a biography.' },
+    ],
+  },
 ];
 const gradeFourNepaliTeacherGuideLearningOutcomes = gradeFourNepaliTeacherGuideRows.flatMap((group) =>
   group.outcomes.map((outcome, index) => ({
@@ -3862,7 +3898,7 @@ const gradeFourNepaliTeacherGuideLearningOutcomes = gradeFourNepaliTeacherGuideR
     indicator: outcome.indicator,
     suggestedAssessmentTasks: ['Teacher-guided oral or written task based on the lesson outcome'],
     suggestedAssessmentTools: ['Teacher observation', 'Learner oral or written response'],
-    sourceLocation: { pdfPage: group.pdfPage, printedPage: group.printedPage, section: ({ GURU: 'Unit 1: सबै मेरा गुरु', MURTI: 'Unit 2: सुनको मूर्ति', BOOK: 'Unit 3: मलाई पुस्तक मन पर्छ', LETTER: 'Unit 4: साथीलाई चिठी', SPORTS: 'Unit 5: खेलकुदको महत्व', LIE: 'Unit 6: भुटको परिणाम' }[group.unitCode ?? 'GURU']) + '; Day ' + group.day + '; learning-outcome column; normalized English rendering' },
+    sourceLocation: { pdfPage: group.pdfPage, printedPage: group.printedPage, section: ({ GURU: 'Unit 1: सबै मेरा गुरु', MURTI: 'Unit 2: सुनको मूर्ति', BOOK: 'Unit 3: मलाई पुस्तक मन पर्छ', LETTER: 'Unit 4: साथीलाई चिठी', SPORTS: 'Unit 5: खेलकुदको महत्व', LIE: 'Unit 6: भुटको परिणाम', MAHAVIR: 'Unit 7: समाजसेवी महावीर पुन' }[group.unitCode ?? 'GURU']) + '; Day ' + group.day + '; learning-outcome column; normalized English rendering' },
   })),
 );
 
