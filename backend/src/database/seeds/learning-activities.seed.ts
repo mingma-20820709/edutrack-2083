@@ -3539,6 +3539,28 @@ const gradeFourNepaliTeacherGuideRows: Array<{ day: number; pdfPage: number; pri
       { skillArea: 'language_structure', indicator: 'Identify and use words containing the short-u vowel sign.' },
     ],
   },
+  {
+    day: 10, pdfPage: 44, printedPage: 37, unitCode: 'MURTI', themeTitle: 'सुनको मूर्ति',
+    outcomes: [
+      { skillArea: 'listening', indicator: 'Answer comprehension questions based on the listening passage.' },
+      { skillArea: 'writing', indicator: 'Write a guided story using the specified prompts.' },
+    ],
+  },
+  {
+    day: 11, pdfPage: 45, printedPage: 38, unitCode: 'MURTI', themeTitle: 'सुनको मूर्ति',
+    outcomes: [
+      { skillArea: 'writing', indicator: 'Write a story based on guided points.' },
+      { skillArea: 'speaking', indicator: 'Tell a picture story and express ideas about the sequence of pictures.' },
+    ],
+  },
+  {
+    day: 1, pdfPage: 48, printedPage: 41, unitCode: 'BOOK', themeTitle: 'मलाई पुस्तक मन पर्छ',
+    outcomes: [
+      { skillArea: 'speaking', indicator: 'Observe the pre-reading pictures and discuss them.' },
+      { skillArea: 'reading', indicator: 'Read the specified essay paragraphs aloud.' },
+      { skillArea: 'vocabulary', indicator: 'Pronounce lesson words, explain their meanings and use them in sentences.' },
+    ],
+  },
 ];
 const gradeFourNepaliTeacherGuideLearningOutcomes = gradeFourNepaliTeacherGuideRows.flatMap((group) =>
   group.outcomes.map((outcome, index) => ({
