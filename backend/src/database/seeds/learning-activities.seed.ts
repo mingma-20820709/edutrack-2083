@@ -255,6 +255,34 @@ const activities: ActivitySeed[] = [
 
 const schemes = [
   {
+    schemeCode: 'CDC-BASIC48-NEPALI-G4-5-2080',
+    sourceCode: 'CDC-INTERNAL-ASSESSMENT-BASIC-4-8-2080',
+    title: 'Nepali Grades 4-5 internal and external assessment',
+    grades: [4,5], subjectCode: 'NEP', applicability: 'subject_specific',
+    internalTotal: 50, externalTotal: 50,
+    components: [
+      { code: 'PARTICIPATION', title: 'Attendance and classroom participation', marks: 4, category: 'internal', calculation: 'Attendance and classroom participation are each assessed for 2 marks using the participation rubric.' },
+      { code: 'LANGUAGE_SKILLS', title: 'Listening, speaking, reading and writing skills', marks: 36, category: 'internal', calculation: 'Assess listening/speaking for 20 marks and reading/writing for 16 marks using the specified skill tasks and rubrics.' },
+      { code: 'TRIMESTER_EXAM', title: 'Trimester examinations', marks: 10, category: 'internal', calculation: 'Each trimester examination is converted to 10 marks; use the prescribed specification table.' },
+    ],
+    calculationRule: 'The Grades 4-5 Nepali internal allocation is 4 + 36 + 10 = 50, with the remaining 50 marks assigned to external assessment. Preserve the language-skill rubric and trimester conversion; this scheme is specific to Nepali Grades 4-5.',
+    sourceLocation: { page: 8, section: 'Nepali Grades 4-5; internal assessment allocation' },
+  },
+  {
+    schemeCode: 'CDC-BASIC48-MATHEMATICS-2080',
+    sourceCode: 'CDC-INTERNAL-ASSESSMENT-BASIC-4-8-2080',
+    title: 'Mathematics Grades 4-8 internal and external assessment',
+    grades: [4,5,6,7,8], subjectCode: 'MATH', applicability: 'subject_specific',
+    internalTotal: 50, externalTotal: 50,
+    components: [
+      { code: 'PARTICIPATION', title: 'Attendance and classroom participation', marks: 4, category: 'internal', calculation: 'Assess attendance for 2 marks and learning participation for 2 marks.' },
+      { code: 'QUARTERLY_EXAM', title: 'Quarterly examinations', marks: 10, category: 'internal', calculation: 'Conduct at least two quarterly examinations and convert the result to 10 marks.' },
+      { code: 'PRACTICAL_PROJECT', title: 'Practical and project work', marks: 36, category: 'project_practical', calculation: 'Assess practical work for 20 marks and project work for 16 marks using the mathematics-specific rubrics. Record work by curriculum unit and average the assessed tasks as specified.' },
+    ],
+    calculationRule: 'The Grades 4-8 Mathematics internal allocation is 4 + 10 + 36 = 50, with the remaining 50 marks assigned to external assessment. The 36-mark practical/project component is split 20/16; do not substitute the general scheme for another subject.',
+    sourceLocation: { page: 32, section: 'Mathematics Grades 4-8; internal assessment allocation' },
+  },
+  {
     schemeCode: 'CDC-BASIC48-NEPALI-2080',
     sourceCode: 'CDC-INTERNAL-ASSESSMENT-BASIC-4-8-2080',
     title: 'Nepali Grades 6-8 internal and external assessment',
