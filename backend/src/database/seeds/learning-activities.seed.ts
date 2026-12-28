@@ -517,6 +517,52 @@ const rubrics = [
       ]},
     ],
     sourceLocation: { page: 53, section: 'Health, Physical Education and Creative Arts; creative arts practical rubric' },
+  },,
+  {
+    rubricCode: 'CDC-BASIC48-SOCIAL-PROJECT-PRACTICAL-2080',
+    sourceCode: 'CDC-INTERNAL-ASSESSMENT-BASIC-4-8-2080',
+    title: 'Social Studies and Human Value Education project/practical work rubric (raw 18, reported 36)',
+    activityType: 'project', grades: [4,5,6,7,8], subjectCode: 'SOCIAL-STUDIES-HUMAN-VALUE-EDUCATION',
+    rawMaximum: 18, reportedMaximum: 36, conversionMultiplier: 2,
+    criteria: [
+      { code: 'PREPARATION', title: 'Project/practical preparation', maximum: 4, descriptors: [
+        { level: 4, description: 'Preparation is complete, clear, organized and follows the required format and process.', marks: 4 },
+        { level: 3, description: 'Most preparation requirements are complete and organized.', marks: 3 },
+        { level: 2, description: 'Some preparation is complete but important parts are unclear or missing.', marks: 2 },
+        { level: 1, description: 'Preparation is limited and most required steps or materials are missing.', marks: 1 },
+      ]},
+      { code: 'CREATIVITY', title: 'Creativity and initiative', maximum: 4, descriptors: [
+        { level: 4, description: 'Shows strong creativity, initiative and thoughtful independent work.', marks: 4 },
+        { level: 3, description: 'Shows good creativity and initiative in most parts.', marks: 3 },
+        { level: 2, description: 'Shows some creativity but relies on substantial guidance.', marks: 2 },
+        { level: 1, description: 'Shows little initiative or creative contribution.', marks: 1 },
+      ]},
+      { code: 'CONTENT_PRESENTATION', title: 'Accuracy and presentation of subject content', maximum: 4, descriptors: [
+        { level: 4, description: 'Presents accurate, relevant and clear subject content and demonstrates strong learning.', marks: 4 },
+        { level: 3, description: 'Presents mostly accurate and relevant content.', marks: 3 },
+        { level: 2, description: 'Presents some relevant content but includes gaps or inaccuracies.', marks: 2 },
+        { level: 1, description: 'Presents limited or mostly inaccurate content.', marks: 1 },
+      ]},
+      { code: 'COLLABORATION_RESPONSIBILITY_TIME', title: 'Collaboration, responsibility and time management', maximum: 2, descriptors: [
+        { level: 4, description: 'Collaborates actively, fulfils responsibilities and completes the work on time.', marks: 2 },
+        { level: 3, description: 'Meets most collaboration and responsibility expectations with a minor delay or lapse.', marks: 1.5 },
+        { level: 2, description: 'Participates inconsistently and needs reminders to fulfil responsibilities.', marks: 1 },
+        { level: 1, description: 'Shows limited collaboration or responsibility and does not manage time effectively.', marks: 0.5 },
+      ]},
+      { code: 'CLASS_PRESENTATION', title: 'Classroom presentation and explanation', maximum: 2, descriptors: [
+        { level: 4, description: 'Presents clearly and logically and responds appropriately to questions.', marks: 2 },
+        { level: 3, description: 'Presents most key points clearly and responds to most questions.', marks: 1.5 },
+        { level: 2, description: 'Presents some points but explanation or responses need support.', marks: 1 },
+        { level: 1, description: 'Has difficulty presenting or explaining the work.', marks: 0.5 },
+      ]},
+      { code: 'RECORD_KEEPING', title: 'Record keeping', maximum: 2, descriptors: [
+        { level: 4, description: 'Maintains complete, accurate and well-organized records.', marks: 2 },
+        { level: 3, description: 'Maintains most required records with minor omissions.', marks: 1.5 },
+        { level: 2, description: 'Maintains partial records with notable omissions.', marks: 1 },
+        { level: 1, description: 'Maintains very limited or disorganized records.', marks: 0.5 },
+      ]},
+    ],
+    sourceLocation: { page: 44, section: 'Social Studies and Human Value Education Grades 4-8; project/practical work rubric' },
   },
 ];
 
