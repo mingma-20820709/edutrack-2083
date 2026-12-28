@@ -539,3 +539,18 @@ The Day 11 wording is normalized from the lesson's guided-story-writing and cont
 The seed currently contains **342 Grade 4 Nepali outcomes across 128 lesson-day records**; Unit 12 now has Days 1-11 represented. This completes the recorded day sequence for Unit 12, but it does not yet constitute a row-by-row audit of every outcome or a visual confirmation of all page labels. Units 13-15 remain to be extracted, and Units 1-2 still need detailed content audits.
 
 Source pages: Unit 12, printed pages 205-213, readable guide copy https://tejbinayak.edu.np/wp-content/uploads/2025/06/TG-Nepali-Grade-4.pdf.
+
+
+### Unit 13 — घले गाउँ, Days 1-4
+
+The Grade 4 Nepali Teacher Guide's Unit 13 learning-outcome tables have been transcribed for the first four lesson days. The seed adds 15 normalized outcomes across four records:
+- Day 1 — printed page 216 (physical PDF page 218): discuss lesson content; understand and describe travel-related pictures; read specified paragraphs aloud with accurate pronunciation and expression; understand and use new vocabulary; answer lesson comprehension questions.
+- Day 2 — printed page 218 (physical PDF page 220): expressive reading of specified paragraphs; understand and use new vocabulary in sentences; answer lesson-based comprehension questions. A duplicated reading line in the extracted column was normalized to one outcome.
+- Day 3 — printed page 220 (physical PDF page 222): expressive reading; correct pronunciation; vocabulary meaning and sentence use; silent reading and comprehension.
+- Day 4 — printed page 222 (physical PDF page 224): understand and use lesson vocabulary; identify and use traditional measurement/currency vocabulary; present inferences, imagination and opinions based on the lesson.
+
+The Unit 13 provenance section mapping has also been added to the seed. These records are derived from the guide's explicit learning-outcome column, not its teaching procedures or assessment prompts.
+
+The seed now contains **357 Grade 4 Nepali outcomes across 132 lesson-day records**. Unit 13 has Days 1-4 recorded; Days 5 onward remain to be extracted. Units 14-15 remain unseeded, and Units 1-2 still require the detailed row-by-row content audit. These are extraction counts, not a claim that the full Grade 4 guide is complete or that database records have been imported.
+
+Readable first-edition 2080 guide: https://tejbinayak.edu.np/wp-content/uploads/2025/06/TG-Nepali-Grade-4.pdf (Unit 13, printed pages 216-222).
