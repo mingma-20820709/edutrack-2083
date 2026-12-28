@@ -3074,7 +3074,21 @@ const assessmentScales = [
 ];
 
 
+const curriculumSubjectDefinitions = [
+  { subjectCode: 'NEP', subjectName: 'Nepali', subjectNameNe: 'नेपाली', subjectType: 'compulsory' },
+  { subjectCode: 'MATH', subjectName: 'Mathematics', subjectNameNe: 'गणित', subjectType: 'compulsory' },
+  { subjectCode: 'SCI', subjectName: 'Science and Technology', subjectNameNe: 'विज्ञान तथा प्रविधि', subjectType: 'compulsory' },
+  { subjectCode: 'SOC', subjectName: 'Social Studies and Human Value Education', subjectNameNe: 'सामाजिक अध्ययन तथा मानव मूल्य शिक्षा', subjectType: 'compulsory' },
+  { subjectCode: 'HPE', subjectName: 'Health, Physical Education and Creative Arts', subjectNameNe: 'स्वास्थ्य, शारीरिक तथा सिर्जनात्मक कला', subjectType: 'compulsory' },
+  { subjectCode: 'LOCAL', subjectName: 'Mother Tongue / Local Subject', subjectNameNe: 'मातृभाषा वा स्थानीय विषय', subjectType: 'local' },
+];
 const curriculumSubjectSeeds = [
+  ...[4, 5].flatMap((grade) => curriculumSubjectDefinitions.map((subject) => ({
+    educationLevel: 'BASIC', grade, ...subject,
+    sourceCode: 'CDC-STUDENT-ASSESSMENT-GUIDE-G4-5-2083', sourceVersion: '2083',
+    sourceLocation: { page: 4, section: 'Introduction: seven subject areas for Basic Level Grades 4-5' },
+    notes: 'This source verifies the subject identity/list only. Credit hours, annual working hours, unit sequence and topic content are intentionally left blank until cross-checked against the corresponding approved curriculum subject section.',
+  }))),
   {
     educationLevel: 'BASIC', grade: 4, subjectCode: 'ENG', subjectName: 'English',
     subjectType: 'compulsory', creditHours: 5, annualWorkingHours: 160,
