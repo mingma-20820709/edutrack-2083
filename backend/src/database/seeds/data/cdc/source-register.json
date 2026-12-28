@@ -1507,8 +1507,8 @@
       ],
       "edition": "2082 BS",
       "verificationStatus": "verified",
-      "notes": "The exact official 40-page CDC PDF is resolved and opened. The title page specifies five weekly periods and 160 annual working hours. Printed pages 2–4 provide seven grade-level competencies and the Grade 4/5 outcome matrix (20 Grade 4 outcomes and 22 Grade 5 outcomes), plus seven subject areas. A draft dataset now captures the verified metadata, grade/subject links, area headings and all 42 grade-wise learning outcomes. Detailed content expansion, suggested learning-facilitation activities, assessment prompts/rubrics and project/practical tasks on the remaining pages are still being transcribed; this source is not yet complete for curriculum import.",
-      "sourcePages": "40-page PDF; printed title/workload page and printed pages 2–4 (grade-wise competencies, learning outcomes and seven subject areas) visually inspected; detailed content/activity/assessment tables on remaining pages are pending extraction."
+      "notes": "The exact official 40-page CDC PDF is resolved and opened. The title page specifies five weekly periods and 160 annual working hours. Printed pages 2–4 provide seven grade-level competencies and the Grade 4/5 outcome matrix (20 Grade 4 outcomes and 22 Grade 5 outcomes), plus seven subject areas. A draft dataset captures metadata, grade/subject links, area headings, all 42 grade-wise outcomes, and selected Grade 4 content sections/activities for subject areas 3–5 from printed pages 9–13. The rest of the detailed content expansion, suggested learning-facilitation activities, assessment prompts/rubrics and project/practical tasks remain to be transcribed; dataset remains draft and cannot be applied.",
+      "sourcePages": "40-page PDF; title/workload page and printed pages 2–4 (competencies, outcomes and subject areas), plus printed pages 9–13 (selected Grade 4 detailed content and learning activities) visually inspected. Remaining content/activity/assessment tables await extraction."
     },
     {
       "code": "CDC-G6-8-SOCIAL-STUDIES-CURRICULUM-2082-INDEX",
