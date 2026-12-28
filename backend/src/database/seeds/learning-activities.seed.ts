@@ -4344,6 +4344,34 @@ const gradeFourNepaliTeacherGuideRows: Array<{ day: number; pdfPage: number; pri
       { skillArea: 'vocabulary', indicator: 'Identify and use onomatopoeic words.' },
     ],
   },
+  {
+    day: 7, pdfPage: 207, printedPage: 205, unitCode: 'NISAFF', themeTitle: 'निसाफ',
+    outcomes: [
+      { skillArea: 'speaking', indicator: 'Answer comprehension questions based on the lesson orally.' },
+      { skillArea: 'writing', indicator: 'Write concise answers to questions based on the lesson.' },
+      { skillArea: 'speaking', indicator: 'Present personal opinions based on the lesson content.' },
+    ],
+  },
+  {
+    day: 8, pdfPage: 208, printedPage: 206, unitCode: 'NISAFF', themeTitle: 'निसाफ',
+    outcomes: [
+      { skillArea: 'speaking', indicator: 'Describe a picture with attention to its context, subject matter, characters, setting and imagination.' },
+      { skillArea: 'speaking', indicator: 'Use polite expressions of apology in an appropriate context.' },
+    ],
+  },
+  {
+    day: 9, pdfPage: 210, printedPage: 208, unitCode: 'NISAFF', themeTitle: 'निसाफ',
+    outcomes: [
+      { skillArea: 'language_structure', indicator: 'Identify and use grammatical gender agreement in sentences.' },
+    ],
+  },
+  {
+    day: 10, pdfPage: 211, printedPage: 209, unitCode: 'NISAFF', themeTitle: 'निसाफ',
+    outcomes: [
+      { skillArea: 'writing', indicator: 'Complete dictation accurately.' },
+      { skillArea: 'language_structure', indicator: 'Identify and use words containing long इकार and long उकार vowel marks.' },
+    ],
+  },
 ];
 const gradeFourNepaliTeacherGuideLearningOutcomes = gradeFourNepaliTeacherGuideRows.flatMap((group) =>
   group.outcomes.map((outcome, index) => ({
