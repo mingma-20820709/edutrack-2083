@@ -78,6 +78,8 @@ The percentage-to-letter-grade conversion (printed page 15) is:
 
 This guide uses continuous formative assessment and learning-outcome evidence. Do not turn these methods into arbitrary fixed mark weights. The guide's subject annexes provide grade 4-5 subject learning-outcome indicators and recording formats; those indicators should be mapped separately to the CDC curriculum subject/unit/topic tree.
 
+The English annex forms have now been transcribed into the seed for all 16 Grade 4 units and all 17 Grade 5 units (physical PDF pages 48-80). This adds 156 unit-wise English learning-outcome indicator records. Each record stores the grade, unit title, listening/speaking/reading/writing skill area, source version 2083 and physical PDF page. The source wording has been normalized for punctuation and minor OCR/typographic noise; verify each row against the scanned page before treating it as certified verbatim text. Other Grade 4-5 subject annexes remain to be extracted.
+
 ## Initial seed coverage and limitations
 
 The first import includes:
