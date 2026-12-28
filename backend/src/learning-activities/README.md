@@ -174,3 +174,9 @@ The Social Studies and Human Values Education forms on physical PDF pages 92-105
 
 Both imports are normalized transcriptions of the scanned Nepali learning-outcome columns. They need a line-by-line editorial review against the page images before production use. Their suggested assessment tasks/tools are implementation aids, not additional CDC-prescribed outcomes. The records do not constitute the full subject curriculum tree, textbook lesson plan, or a complete CDC database.
 
+### Grades 4-5 Science and Technology assessment annex
+
+The Science and Technology forms on physical PDF pages 106-122 add 98 first-pass learning-outcome indicators: 49 for Grade 4 and 49 for Grade 5. The records preserve the guide's area groupings, including scientific learning, information and communication technology, living things/environment, classification, life processes, matter, energy in daily life, and Earth/space. Each record stores the grade, subject code `SCI`, source version 2083, physical PDF page and domain.
+
+These rows are normalized transcriptions from the scanned Nepali learning-outcome columns and must be checked against the source page images by a subject editor before production use. Suggested assessment tasks/tools are implementation suggestions, not separate CDC prescriptions. This annex import does not replace the full Science curriculum or its unit/lesson/topic structure.
+
