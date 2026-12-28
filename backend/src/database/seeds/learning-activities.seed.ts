@@ -3651,6 +3651,47 @@ const gradeFourNepaliTeacherGuideRows: Array<{ day: number; pdfPage: number; pri
       { skillArea: 'writing', indicator: 'Identify the letter format and write a letter by imitating its style.' },
     ],
   },
+  {
+    day: 3, pdfPage: 72, printedPage: 65, unitCode: 'LETTER', themeTitle: 'साथीलाई चिठी',
+    outcomes: [
+      { skillArea: 'writing', indicator: 'Transcribe the specified paragraphs of the textbook letter accurately and legibly.' },
+      { skillArea: 'writing', indicator: 'Write a reply to the letter in the textbook, following the letter structure.' },
+    ],
+  },
+  {
+    day: 4, pdfPage: 73, printedPage: 66, unitCode: 'LETTER', themeTitle: 'साथीलाई चिठी',
+    outcomes: [
+      { skillArea: 'vocabulary', indicator: 'Identify and use words of courtesy and forms of address appropriately in letters.' },
+      { skillArea: 'writing', indicator: 'Write concise answers to the specified comprehension questions.' },
+    ],
+  },
+  {
+    day: 5, pdfPage: 76, printedPage: 69, unitCode: 'LETTER', themeTitle: 'साथीलाई चिठी',
+    outcomes: [
+      { skillArea: 'writing', indicator: 'Construct questions based on the specified letter and its content.' },
+      { skillArea: 'writing', indicator: 'Write a letter on a specified topic using an appropriate structure and style.' },
+    ],
+  },
+  {
+    day: 6, pdfPage: 77, printedPage: 70, unitCode: 'LETTER', themeTitle: 'साथीलाई चिठी',
+    outcomes: [
+      { skillArea: 'writing', indicator: 'Compose and present a congratulatory or good-wishes message on a specified topic.' },
+      { skillArea: 'language_structure', indicator: 'Identify and use words containing the short-u vowel sign.' },
+    ],
+  },
+  {
+    day: 7, pdfPage: 78, printedPage: 71, unitCode: 'LETTER', themeTitle: 'साथीलाई चिठी',
+    outcomes: [
+      { skillArea: 'language_structure', indicator: 'Identify and use postpositions, conjunctions and particles in context.' },
+    ],
+  },
+  {
+    day: 8, pdfPage: 79, printedPage: 72, unitCode: 'LETTER', themeTitle: 'साथीलाई चिठी',
+    outcomes: [
+      { skillArea: 'listening', indicator: 'Listen to the specified passage, answer oral questions and give a response.' },
+      { skillArea: 'listening', indicator: 'Listen to a news item from an electronic source and present its key information.' },
+    ],
+  },
 ];
 const gradeFourNepaliTeacherGuideLearningOutcomes = gradeFourNepaliTeacherGuideRows.flatMap((group) =>
   group.outcomes.map((outcome, index) => ({
@@ -3661,7 +3702,7 @@ const gradeFourNepaliTeacherGuideLearningOutcomes = gradeFourNepaliTeacherGuideR
     indicator: outcome.indicator,
     suggestedAssessmentTasks: ['Teacher-guided oral or written task based on the lesson outcome'],
     suggestedAssessmentTools: ['Teacher observation', 'Learner oral or written response'],
-    sourceLocation: { pdfPage: group.pdfPage, printedPage: group.printedPage, section: (group.unitCode === 'MURTI' ? 'Unit 2: सुनको मूर्ति' : 'Unit 1: सबै मेरा गुरु') + '; Day ' + group.day + '; learning-outcome column; normalized English rendering' },
+    sourceLocation: { pdfPage: group.pdfPage, printedPage: group.printedPage, section: ({ GURU: 'Unit 1: सबै मेरा गुरु', MURTI: 'Unit 2: सुनको मूर्ति', BOOK: 'Unit 3: मलाई पुस्तक मन पर्छ', LETTER: 'Unit 4: साथीलाई चिठी' }[group.unitCode ?? 'GURU']) + '; Day ' + group.day + '; learning-outcome column; normalized English rendering' },
   })),
 );
 
