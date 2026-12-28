@@ -227,3 +227,11 @@ The inspected annex pages identify Grade 5; they are not Grade 4 Nepali forms. T
 ### Grades 4-8 Social Studies and Human Value Education assessment scheme
 
 The seed now includes the subject-specific 2080 internal/external assessment scheme for Social Studies and Human Value Education (Grades 4-8), transcribed from the official Internal Assessment Standards, physical PDF page 42. It records 50 internal and 50 external marks; the internal allocation is 4 marks for attendance/learning participation, 36 for project/practical work, and 10 for trimester examinations. The project/practical component follows the document's stated dimensions: completion, creativity, presentation, collaboration/responsibility/time management, and record keeping. The scheme is deliberately restricted to this subject and grade band; it must not be generalized to other subjects. The source's detailed rubric pages and assessment tools still require structured extraction and editorial review.
+
+### Grades 6-8 Nepali assessment scheme
+
+The seed includes the subject-specific Grades 6-8 Nepali scheme from the 2080 Internal Assessment Standards (printed page 13): 50 internal marks and 50 external marks. Internal marks are allocated as participation 4, listening/speaking 20, reading/writing 16, and trimester examination 10. The two language-skill components retain the source's named assessment domains; the scheme is not applied to Grades 4-5 or to other subjects.
+
+### Grades 4-8 English assessment scheme
+
+The seed includes the Grades 4-8 English scheme from the 2080 Internal Assessment Standards (printed page 21): 50 internal marks and 50 external marks. Internal marks are participation 4, reading/writing 16, listening/speaking 20, and terminal tests 10. The standard specifies five listening/speaking tasks per terminal (two listening, two speaking and one integrated task), each carrying 4 marks, and requires portfolio evidence. This subject-specific allocation must not be generalized to other subjects.
