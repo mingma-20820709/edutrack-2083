@@ -1092,6 +1092,119 @@
       "edition": "2083 BS",
       "verificationStatus": "catalog_verified",
       "notes": "CDC Rai mother-tongue index lists a Grade 1–3 Bayung Rai curriculum dated 31 Bhadra 2083. Verify the language orthography, script, complete PDF and grade-level outcomes before import."
+    },
+    {
+      "code": "CDC-LIMBU-CURRICULUM-G9-10-2077",
+      "title": "माध्यमिक शिक्षा पाठ्यक्रम (कक्षा ९-१०) लिम्बु भाषा",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/category/limbu-motherless-language/",
+      "sourceType": "official_mother_tongue_curriculum_index",
+      "coverage": [
+        "Limbu language",
+        "Grades 9-10"
+      ],
+      "edition": "2077 BS",
+      "verificationStatus": "catalog_verified",
+      "notes": "CDC Limbu mother-tongue index lists a separate secondary curriculum for Grades 9–10. Inspect the complete source and preserve its language/script metadata."
+    },
+    {
+      "code": "CDC-AWADHI-CURRICULUM-G1-3-2083",
+      "title": "अवधी भाषा पाठ्यक्रम (कक्षा १-३)",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/category/awadhi-mother-language/",
+      "sourceType": "official_mother_tongue_curriculum_index",
+      "coverage": [
+        "Awadhi language",
+        "Grades 1-3"
+      ],
+      "edition": "2083 BS",
+      "verificationStatus": "catalog_verified",
+      "notes": "CDC Awadhi mother-tongue index lists a Grades 1–3 curriculum. Retrieve the full curriculum document before import."
+    },
+    {
+      "code": "CDC-DOTELI-CURRICULUM-G1-3-2082",
+      "title": "आधारभूत तह (कक्षा १-३) डोटेली भाषा पाठ्यक्रम",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/content/378/basic-level--class-1-3--dotted-language-course/",
+      "sourceType": "official_mother_tongue_curriculum_publication_page",
+      "coverage": [
+        "Doteli language",
+        "Grades 1-3"
+      ],
+      "edition": "2082 BS",
+      "verificationStatus": "catalog_verified",
+      "notes": "CDC publication page identifies a Doteli language curriculum for Grades 1–3. Verify the full PDF and orthography before importing."
+    },
+    {
+      "code": "CDC-CHAMLING-RAI-CURRICULUM-G6-8-2082",
+      "title": "चाम्लिङ राई भाषा पाठ्यक्रम आधारभूत शिक्षा तह (कक्षा ६-८)",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/content/382/champding-rai-course-basic-education-level--class/",
+      "sourceType": "official_mother_tongue_curriculum_publication_page",
+      "coverage": [
+        "Chamling Rai language",
+        "Grades 6-8"
+      ],
+      "edition": "2082 BS",
+      "verificationStatus": "catalog_verified",
+      "notes": "CDC publication page identifies a separate Chamling Rai curriculum for Grades 6–8. Keep distinct from the Bayung Rai and Banthawa Rai curricula."
+    },
+    {
+      "code": "CDC-YAKKHA-CURRICULUM-G1-3-2083",
+      "title": "याक्खा भाषाको पाठ्यक्रम (कक्षा १-३)",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/category/highlights-content/?page=3",
+      "sourceType": "official_mother_tongue_curriculum_index",
+      "coverage": [
+        "Yakkha language",
+        "Grades 1-3"
+      ],
+      "edition": "2083 BS",
+      "verificationStatus": "catalog_verified",
+      "notes": "CDC highlights index lists a Yakkha language curriculum for Grades 1–3. Locate and inspect the full linked document before import."
+    },
+    {
+      "code": "CDC-BHOJPURI-CURRICULUM-G1-3-2083",
+      "title": "भोजपुरी भाषा पाठ्यक्रम (कक्षा १-३)",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/category/highlights-content/?page=3",
+      "sourceType": "official_mother_tongue_curriculum_index",
+      "coverage": [
+        "Bhojpuri language",
+        "Grades 1-3"
+      ],
+      "edition": "2083 BS",
+      "verificationStatus": "catalog_verified",
+      "notes": "CDC highlights index lists a Bhojpuri language curriculum for Grades 1–3. Locate and inspect the full linked document before import."
+    },
+    {
+      "code": "CDC-KULUNG-CURRICULUM-G1-3-2083",
+      "title": "कुलुङ भाषा पाठ्यक्रम (कक्षा १-३)",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/category/highlights-content/?page=3",
+      "sourceType": "official_mother_tongue_curriculum_index",
+      "coverage": [
+        "Kulung language",
+        "Grades 1-3"
+      ],
+      "edition": "2083 BS",
+      "verificationStatus": "catalog_verified",
+      "notes": "CDC highlights index lists a Kulung language curriculum for Grades 1–3. Locate and inspect the full linked document before import."
+    },
+    {
+      "code": "CDC-LOCAL-CURRICULUM-DEVELOPMENT-GUIDELINE-2082",
+      "title": "स्थानीय पाठ्यक्रम विकास तथा कार्यान्वयन मार्गदर्शन (मातृभाषा सहित)",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/content/468/local-course-development-and-workout-guidance--with/",
+      "sourceType": "official_local_curriculum_guideline_publication_page",
+      "coverage": [
+        "Local curriculum development",
+        "Mother-tongue curricula",
+        "Local governments"
+      ],
+      "edition": "2082 BS",
+      "verificationStatus": "catalog_verified",
+      "notes": "CDC publication page identifies guidance for local curriculum development and implementation, including mother-tongue curricula. Use as process guidance, not as a curriculum dataset."
     }
   ]
 }
