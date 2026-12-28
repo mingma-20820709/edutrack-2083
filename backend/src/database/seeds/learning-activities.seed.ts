@@ -1127,6 +1127,873 @@ const learningOutcomes = learningOutcomeRows.flatMap(([grade, themeTitle, skillA
   })),
 );
 
+
+const gradeFourFiveEnglishUnits = [
+  {
+    "grade": 4,
+    "page": 48,
+    "unit": "Greeting, Introducing and Leave Taking",
+    "indicators": [
+      [
+        "L",
+        "Recognise familiar words and basic phrases and expressions related to themselves."
+      ],
+      [
+        "S",
+        "Use appropriate phrases and sentences to introduce themselves."
+      ],
+      [
+        "R",
+        "Read exponents and sentences used for greeting, introducing and leave taking."
+      ],
+      [
+        "R",
+        "Read and extract specific information from a personal profile."
+      ],
+      [
+        "W",
+        "Write date, name, nationality, address, age and date of birth in a registration form."
+      ],
+      [
+        "W",
+        "Copy out short texts presented in standard printed format considering punctuation and capitalisation."
+      ],
+      [
+        "W",
+        "Write simple sentences describing a friend."
+      ]
+    ]
+  },
+  {
+    "grade": 4,
+    "page": 49,
+    "unit": "Expression Possession",
+    "indicators": [
+      [
+        "L",
+        "Respond to rhymes and songs having simple structures and rhyming patterns."
+      ],
+      [
+        "S",
+        "Participate in a short and simple conversation for expressing possession."
+      ],
+      [
+        "R",
+        "Extract specific information about names and possession from short and simple texts."
+      ],
+      [
+        "R",
+        "Recite a short and simple poem and guess unfamiliar words."
+      ],
+      [
+        "W",
+        "Write a short simple thank you note or message to a friend."
+      ]
+    ]
+  },
+  {
+    "grade": 4,
+    "page": 50,
+    "unit": "Asking for Information",
+    "indicators": [
+      [
+        "L",
+        "Listen and extract specific information from a short and simple conversation."
+      ],
+      [
+        "S",
+        "Ask and answer simple questions in areas of immediate needs."
+      ],
+      [
+        "R",
+        "Extract ideas from reading texts with visual support."
+      ],
+      [
+        "W",
+        "Write simple classroom rules and regulations."
+      ]
+    ]
+  },
+  {
+    "grade": 4,
+    "page": 51,
+    "unit": "Requesting and Responding",
+    "indicators": [
+      [
+        "L",
+        "Recognise familiar expressions related to requesting and responding."
+      ],
+      [
+        "S",
+        "Participate in a conversation to request and respond."
+      ],
+      [
+        "R",
+        "Extract date, person, time and place from a personal letter."
+      ],
+      [
+        "R",
+        "Read and understand a short and simple story."
+      ],
+      [
+        "W",
+        "Write a short and simple letter to a friend."
+      ]
+    ]
+  },
+  {
+    "grade": 4,
+    "page": 52,
+    "unit": "Expressing Quantity",
+    "indicators": [
+      [
+        "L",
+        "Extract specific information from a slow and carefully spoken conversation."
+      ],
+      [
+        "S",
+        "Use numbers, quantities, cost and time while speaking."
+      ],
+      [
+        "R",
+        "Extract specific information about number, quantity, cost and time from reading text."
+      ],
+      [
+        "R",
+        "Read and understand a short and simple story."
+      ],
+      [
+        "W",
+        "Prepare a shopping list."
+      ]
+    ]
+  },
+  {
+    "grade": 4,
+    "page": 53,
+    "unit": "Making Comparison",
+    "indicators": [
+      [
+        "L",
+        "Understand and respond to a slow and carefully spoken audio related to comparison."
+      ],
+      [
+        "S",
+        "Use numbers, quantities, cost and time to make comparison."
+      ],
+      [
+        "R",
+        "Read, locate and pick up specific information from a short factual text."
+      ],
+      [
+        "W",
+        "Write a short and simple paragraph comparing people, places and things."
+      ]
+    ]
+  },
+  {
+    "grade": 4,
+    "page": 54,
+    "unit": "Describing Location",
+    "indicators": [
+      [
+        "L",
+        "Get information about location of places and objects from a simple spoken description or conversation."
+      ],
+      [
+        "S",
+        "Give a simple description of location with the help of pictures."
+      ],
+      [
+        "R",
+        "Read a story and guess meanings of unfamiliar words from contexts."
+      ],
+      [
+        "R",
+        "Find specific information about location from a short and simple text."
+      ],
+      [
+        "W",
+        "Write a short and simple paragraph describing location of a person, place or thing."
+      ]
+    ]
+  },
+  {
+    "grade": 4,
+    "page": 55,
+    "unit": "Stating Truth and Facts",
+    "indicators": [
+      [
+        "L",
+        "Identify specific information such as time, place, person and date from texts on familiar everyday topics."
+      ],
+      [
+        "S",
+        "Initiate and respond to simple statements to state truths and facts."
+      ],
+      [
+        "R",
+        "Read and find information from a short factual text."
+      ],
+      [
+        "W",
+        "Write a simple factual paragraph on a familiar topic."
+      ]
+    ]
+  },
+  {
+    "grade": 4,
+    "page": 56,
+    "unit": "Giving Direction",
+    "indicators": [
+      [
+        "L",
+        "Follow short and simple directions."
+      ],
+      [
+        "S",
+        "Ask and answer simple questions in areas of immediate needs."
+      ],
+      [
+        "R",
+        "Read and follow short and simple written directions to get from one place to another."
+      ],
+      [
+        "W",
+        "Write a short letter or email giving directions."
+      ]
+    ]
+  },
+  {
+    "grade": 4,
+    "page": 57,
+    "unit": "Narrating Past Events",
+    "indicators": [
+      [
+        "L",
+        "Listen to a description and respond appropriately."
+      ],
+      [
+        "S",
+        "Narrate or tell a short and simple story."
+      ],
+      [
+        "R",
+        "Use dictionary to look for meanings."
+      ],
+      [
+        "R",
+        "Read and understand a short simple story and biography."
+      ],
+      [
+        "W",
+        "Write a short and simple story using basic punctuation marks correctly."
+      ]
+    ]
+  },
+  {
+    "grade": 4,
+    "page": 58,
+    "unit": "Giving Reasons",
+    "indicators": [
+      [
+        "L",
+        "Identify specific information such as time, place, person and date from a familiar everyday topic."
+      ],
+      [
+        "S",
+        "Communicate in a simple way that involves repetition and rephrasing."
+      ],
+      [
+        "R",
+        "Make simple inferences from reading materials."
+      ],
+      [
+        "W",
+        "Write a paragraph on a familiar topic linking words or sentences with basic connectors and, but, because."
+      ]
+    ]
+  },
+  {
+    "grade": 4,
+    "page": 59,
+    "unit": "Describing People and Places",
+    "indicators": [
+      [
+        "L",
+        "Retrieve required information from a simple description about a person, place or object."
+      ],
+      [
+        "S",
+        "Give simple description of a person, place, object or picture."
+      ],
+      [
+        "R",
+        "Read and retrieve information from a short factual text."
+      ],
+      [
+        "W",
+        "Describe a person, place or thing in simple sentences using adjectives."
+      ]
+    ]
+  },
+  {
+    "grade": 4,
+    "page": 60,
+    "unit": "Expressing Likes and Dislikes",
+    "indicators": [
+      [
+        "L",
+        "Recognise basic expressions that express likes and dislikes."
+      ],
+      [
+        "S",
+        "Participate in a short and simple conversation to express likes and dislikes."
+      ],
+      [
+        "R",
+        "Read and retrieve information from short factual text related to hobbies and interests."
+      ],
+      [
+        "W",
+        "Write a short and simple paragraph expressing likes and dislikes."
+      ]
+    ]
+  },
+  {
+    "grade": 4,
+    "page": 61,
+    "unit": "Expressing Ability",
+    "indicators": [
+      [
+        "L",
+        "Extract specific information from audio text related to expressing ability."
+      ],
+      [
+        "S",
+        "Ask and answer simple questions about ability."
+      ],
+      [
+        "R",
+        "Retrieve required information from a short and simple text."
+      ],
+      [
+        "W",
+        "Write a short paragraph expressing ability using modal verbs."
+      ]
+    ]
+  },
+  {
+    "grade": 4,
+    "page": 62,
+    "unit": "Agreeing and Disagreeing",
+    "indicators": [
+      [
+        "L",
+        "Recognise expressions related to agreeing and disagreeing."
+      ],
+      [
+        "S",
+        "Express agreement and disagreement using short and simple phrases."
+      ],
+      [
+        "R",
+        "Read and understand a short and simple poem."
+      ],
+      [
+        "R",
+        "Read and make simple inferences from a simple story."
+      ],
+      [
+        "W",
+        "Write a short paragraph expressing agreement and disagreement."
+      ]
+    ]
+  },
+  {
+    "grade": 4,
+    "page": 63,
+    "unit": "Talking about Future Plan",
+    "indicators": [
+      [
+        "L",
+        "Respond to a slow and carefully articulated text."
+      ],
+      [
+        "S",
+        "Participate in a short and simple conversation about future plan."
+      ],
+      [
+        "R",
+        "Get ideas of the content of simple informational text."
+      ],
+      [
+        "W",
+        "Write a letter to a friend sharing planned activities for upcoming vacation."
+      ]
+    ]
+  },
+  {
+    "grade": 5,
+    "page": 64,
+    "unit": "Introducing and Leave Taking",
+    "indicators": [
+      [
+        "L",
+        "Respond to simple questions in areas of immediate needs or on familiar topics."
+      ],
+      [
+        "S",
+        "Ask and answer questions to introduce oneself and other people."
+      ],
+      [
+        "R",
+        "Get ideas of simple informational text with visual support."
+      ],
+      [
+        "R",
+        "Recite a short and simple poem."
+      ],
+      [
+        "W",
+        "Copy out a short text considering capital letters and punctuation marks."
+      ],
+      [
+        "W",
+        "Write a simple paragraph about themselves."
+      ],
+      [
+        "W",
+        "Write a short and simple email giving introduction."
+      ]
+    ]
+  },
+  {
+    "grade": 5,
+    "page": 65,
+    "unit": "Expressing Possession",
+    "indicators": [
+      [
+        "L",
+        "Listen and retrieve specific information from a short and simple conversation."
+      ],
+      [
+        "S",
+        "Ask and answer questions about each other's possessions."
+      ],
+      [
+        "R",
+        "Extract specific information about possession from a short simple text."
+      ],
+      [
+        "R",
+        "Recite a short and simple poem."
+      ],
+      [
+        "R",
+        "Guess the meaning of unfamiliar words from contexts."
+      ],
+      [
+        "W",
+        "Write a short and simple message expressing possession."
+      ]
+    ]
+  },
+  {
+    "grade": 5,
+    "page": 66,
+    "unit": "Asking for Information",
+    "indicators": [
+      [
+        "L",
+        "Extract specific information from slow and carefully spoken English."
+      ],
+      [
+        "S",
+        "Use numbers, quantities, cost and time for asking information."
+      ],
+      [
+        "R",
+        "Read and extract information from short texts with pictures."
+      ],
+      [
+        "R",
+        "Get ideas of simple informational texts."
+      ],
+      [
+        "W",
+        "Write a simple letter."
+      ]
+    ]
+  },
+  {
+    "grade": 5,
+    "page": 67,
+    "unit": "Requesting and Apologizing",
+    "indicators": [
+      [
+        "L",
+        "Extract specific information from slow and carefully spoken English."
+      ],
+      [
+        "S",
+        "Communicate simply using repetition, rephrasing and repair."
+      ],
+      [
+        "R",
+        "Read aloud with appropriate pauses, tempo, intonation, pronunciation and expression."
+      ],
+      [
+        "R",
+        "Read and extract information from a simple story and letter."
+      ],
+      [
+        "W",
+        "Write a request and apology letter to a friend."
+      ],
+      [
+        "W",
+        "Change declarative or assertive sentences into negative."
+      ]
+    ]
+  },
+  {
+    "grade": 5,
+    "page": 68,
+    "unit": "Thanking and Congratulating",
+    "indicators": [
+      [
+        "L",
+        "Respond to simple questions on a familiar topic."
+      ],
+      [
+        "S",
+        "Participate in a simple conversation for congratulating and thanking."
+      ],
+      [
+        "R",
+        "Extract specific information from short and simple texts."
+      ],
+      [
+        "W",
+        "Write a message of congratulations using full stops, question marks or exclamation marks correctly."
+      ]
+    ]
+  },
+  {
+    "grade": 5,
+    "page": 69,
+    "unit": "Expressing Quantity",
+    "indicators": [
+      [
+        "L",
+        "Extract specific information like numbers, quantities, cost and time."
+      ],
+      [
+        "S",
+        "Ask and respond to questions using quantifiers."
+      ],
+      [
+        "R",
+        "Extract required information like numbers, cost and quantities from a short and simple text."
+      ],
+      [
+        "R",
+        "Read and understand a simple poem."
+      ],
+      [
+        "W",
+        "Write a simple paragraph describing quantity of objects."
+      ]
+    ]
+  },
+  {
+    "grade": 5,
+    "page": 70,
+    "unit": "Making Comparisons",
+    "indicators": [
+      [
+        "L",
+        "Extract specific information from a simple audio file related to comparison."
+      ],
+      [
+        "S",
+        "Ask and respond to questions using expressions of comparison."
+      ],
+      [
+        "R",
+        "Read and extract information from a short factual text."
+      ],
+      [
+        "W",
+        "Write a paragraph using comparative adjectives."
+      ]
+    ]
+  },
+  {
+    "grade": 5,
+    "page": 71,
+    "unit": "Describing Location",
+    "indicators": [
+      [
+        "L",
+        "Understand and respond to simple spoken descriptions about people, places and objects."
+      ],
+      [
+        "S",
+        "Give simple description of people, places, objects, pictures and actions."
+      ],
+      [
+        "R",
+        "Extract specific information like location, size and status from a short and simple text."
+      ],
+      [
+        "W",
+        "Write simple paragraph describing people, places and things using prepositions of location."
+      ]
+    ]
+  },
+  {
+    "grade": 5,
+    "page": 72,
+    "unit": "Stating Facts and Truths",
+    "indicators": [
+      [
+        "L",
+        "Extract factual information from an audio file."
+      ],
+      [
+        "S",
+        "Express simple facts using present simple tense."
+      ],
+      [
+        "R",
+        "Retrieve specific information from a short and simple factual text."
+      ],
+      [
+        "R",
+        "Read and understand a simple poem."
+      ],
+      [
+        "W",
+        "Write a fact-based paragraph describing people, places and animals using appropriate punctuation marks."
+      ]
+    ]
+  },
+  {
+    "grade": 5,
+    "page": 73,
+    "unit": "Giving Instructions and Directions",
+    "indicators": [
+      [
+        "L",
+        "Follow short and simple instructions and directions."
+      ],
+      [
+        "S",
+        "Give simple instructions and directions and follow them."
+      ],
+      [
+        "R",
+        "Get ideas of text content with visual support."
+      ],
+      [
+        "W",
+        "Write a set of instructions and directions."
+      ]
+    ]
+  },
+  {
+    "grade": 5,
+    "page": 74,
+    "unit": "Narrating Past Events",
+    "indicators": [
+      [
+        "L",
+        "Respond to a narrative containing an event."
+      ],
+      [
+        "S",
+        "Narrate a short and simple story and an event."
+      ],
+      [
+        "R",
+        "Read and understand a short and simple story."
+      ],
+      [
+        "R",
+        "Make simple inferences from stories and poems."
+      ],
+      [
+        "W",
+        "Write a short and creative story by ordering and completing information."
+      ]
+    ]
+  },
+  {
+    "grade": 5,
+    "page": 75,
+    "unit": "Asking for and Giving Reasons",
+    "indicators": [
+      [
+        "L",
+        "Respond to a simple spoken description that gives reasons for something."
+      ],
+      [
+        "S",
+        "Give reasons in the given conditions."
+      ],
+      [
+        "R",
+        "Extract specific information from a short and simple text like a story and an email."
+      ],
+      [
+        "W",
+        "Write a short and simple email using connectives and, but, because and so."
+      ]
+    ]
+  },
+  {
+    "grade": 5,
+    "page": 76,
+    "unit": "Describing People, Places and Things",
+    "indicators": [
+      [
+        "L",
+        "Get specific information from simple spoken descriptions about people, places and objects."
+      ],
+      [
+        "S",
+        "Describe people, places, objects, pictures and actions."
+      ],
+      [
+        "R",
+        "Read and extract specific information from a short descriptive text."
+      ],
+      [
+        "R",
+        "Make simple inferences from reading materials."
+      ],
+      [
+        "W",
+        "Write a short description on a person, place or thing."
+      ]
+    ]
+  },
+  {
+    "grade": 5,
+    "page": 77,
+    "unit": "Expressing Likes and Dislikes",
+    "indicators": [
+      [
+        "L",
+        "Recognise expressions expressing likes and dislikes."
+      ],
+      [
+        "S",
+        "Participate in a short and simple conversation to express likes and dislikes."
+      ],
+      [
+        "R",
+        "Read a text to find specific information and make inferences."
+      ],
+      [
+        "W",
+        "Write short and simple sentences expressing likes and dislikes."
+      ],
+      [
+        "W",
+        "Compose a simple poem."
+      ]
+    ]
+  },
+  {
+    "grade": 5,
+    "page": 78,
+    "unit": "Expressing Ability",
+    "indicators": [
+      [
+        "L",
+        "Extract specific information from audio text related to expressing ability."
+      ],
+      [
+        "S",
+        "Ask and answer simple questions about ability."
+      ],
+      [
+        "R",
+        "Extract required information from factual text."
+      ],
+      [
+        "R",
+        "Recite, read and understand a short and simple poem."
+      ],
+      [
+        "W",
+        "Write a short paragraph expressing ability."
+      ]
+    ]
+  },
+  {
+    "grade": 5,
+    "page": 79,
+    "unit": "Agreeing and Disagreeing",
+    "indicators": [
+      [
+        "L",
+        "Understand and respond to a slow and carefully spoken audio text."
+      ],
+      [
+        "S",
+        "Ask and answer questions expressing agreement and disagreement."
+      ],
+      [
+        "R",
+        "Read, understand and respond to a simple reading text."
+      ],
+      [
+        "W",
+        "Write a paragraph expressing argument."
+      ]
+    ]
+  },
+  {
+    "grade": 5,
+    "page": 80,
+    "unit": "Talking about Future Plans",
+    "indicators": [
+      [
+        "L",
+        "Respond to rhymes and songs having simple structures and rhyming patterns."
+      ],
+      [
+        "S",
+        "Ask and answer simple questions to talk about future plans."
+      ],
+      [
+        "R",
+        "Read the text with acceptable pronunciation at an appropriate speed."
+      ],
+      [
+        "R",
+        "Read the text and do comprehension tasks."
+      ],
+      [
+        "W",
+        "Write a letter or message to a friend expressing future plans."
+      ]
+    ]
+  }
+];
+const gradeFourFiveEnglishLearningOutcomes = gradeFourFiveEnglishUnits.flatMap((unit) => unit.indicators.map(([skillArea, indicator], index) => ({
+  outcomeCode: 'CDC-G' + unit.grade + '-ENG-' + String(unit.page).padStart(3, '0') + '-' + String(index + 1).padStart(2, '0'),
+  sourceCode: 'CDC-STUDENT-ASSESSMENT-GUIDE-G4-5-2083', sourceVersion: '2083', grade: unit.grade,
+  subjectCode: 'ENG', subjectName: 'English', themeTitle: unit.unit, skillArea, indicator,
+  suggestedAssessmentTasks: skillArea === 'listening' ? ['Listening task', 'Oral response'] : skillArea === 'speaking' ? ['Conversation', 'Oral presentation'] : skillArea === 'reading' ? ['Reading task', 'Comprehension'] : ['Written task', 'Writing sample'],
+  suggestedAssessmentTools: skillArea === 'listening' || skillArea === 'speaking' ? ['Observation checklist', 'Oral questions'] : skillArea === 'reading' ? ['Reading record', 'Comprehension questions'] : ['Student work sample', 'Writing rubric'],
+  sourceLocation: { pdfPage: unit.page, section: 'Grade ' + unit.grade + ' English assessment form: ' + unit.unit },
+})));
+
 const gradeTwoEnglishThemeRows = [{"theme":"My Daily Life","page":100,"skills":{"listening":["Identify and discriminate sounds.","Identify words that have the same initial, medial or final sound.","Recognize, identify and produce rhyming words.","Identify individual sounds in words.","Respond to the audio or the teacher verbally and non-verbally.","Identify key information from a short speech or conversation.","Follow the message in short simple conversations.","Perform a variety of listening comprehension tasks."],"speaking":["Produce words, phrases and simple sentences with intelligible pronunciation.","Participate in short conversations with teachers and friends using simple English.","Describe familiar objects, persons and events using simple adjectives and adverbs.","Ask and answer short, simple questions.","Sing or recite a song/chant by listening to the teacher or an audio.","Talk about present and past."],"reading":["Recognize and read words with the help of visuals.","Recognize and read high-frequency words including compound words.","Understand the meaning of grade-appropriate words.","Perform rhymes and chants with appropriate rhyme and rhythm.","Read sentences and short paragraphs correctly.","Understand plurals (-s), verb tense, contractions and simple comparatives.","Show an understanding of different kinds of reading texts (stories, letters, etc.).","Retrieve specific information (names, numbers, etc.) from reading texts.","Decode words with consonant digraphs, vowel digraphs, and initial/final consonant blends."],"writing":["Write words in correct order to form simple sentences.","Write dictated words, phrases and sentences.","Use capital letters, full stops and question marks correctly.","Express ideas in simple sentences.","Demonstrate good handwriting skills.","Use correct spelling of words.","Use present (with/without -s/-es) and regular past (-ed) forms of verbs.","Connect sentences using simple coordinators (e.g. 'and' and 'but')."]}},{"theme":"Our School","page":101,"skills":{"listening":["Identify individual sounds in words.","Comprehend words and simple expressions.","Respond to audio or the teacher verbally and non-verbally.","Identify key information from a short speech or conversation.","Follow the message in short simple conversations.","Perform a variety of listening comprehension tasks.","Show an understanding of simple stories with visual clues."],"speaking":["Produce words, phrases and simple sentences with intelligible pronunciation.","Participate in short conversations with teachers and friends using simple English.","Ask and answer short, simple questions.","Sing or recite a song/chant by listening to the teacher or an audio.","Talk about present and past."],"reading":["Recognize and read high-frequency words including compound words.","Understand the meaning of grade-appropriate words.","Perform rhymes and chants with appropriate rhyme and rhythm.","Read sentences and short paragraphs correctly.","Understand plurals (-s), verb tense, contractions and simple comparatives.","Show an understanding of different kinds of reading texts (stories, letters, etc.).","Retrieve specific information (names, numbers, etc.) from reading texts.","Decode words with consonant digraphs, vowel digraphs, and initial/final consonant blends."],"writing":["Write words in correct order to form simple sentences.","Write dictated words, phrases and sentences.","Use capital letters, full stops and question marks correctly.","Give basic personal information in writing.","Express ideas in simple sentences.","Use correct spelling of words.","Connect sentences using simple coordinators (e.g. 'and' and 'but').","Demonstrate good handwriting skills."]}},{"theme":"Our Environment","page":102,"skills":{"listening":["Identify individual sounds in words.","Comprehend words and simple expressions.","Respond to audio or the teacher verbally and non-verbally.","Identify key information from a short speech or conversation.","Follow the message in short simple conversations.","Perform a variety of listening comprehension tasks.","Show an understanding of simple stories with visual clues."],"speaking":["Produce words, phrases and simple sentences with intelligible pronunciation.","Participate in short conversations with teachers and friends using simple English.","Describe familiar objects, persons and events using simple adjectives and adverbs.","Ask and answer short, simple questions.","Sing or recite a song/chant by listening to the teacher or an audio.","Talk about present and past."],"reading":["Recognize and read high-frequency words including compound words.","Understand the meaning of grade-appropriate words.","Perform rhymes and chants with appropriate rhyme and rhythm.","Read sentences and short paragraphs correctly.","Understand plurals (-s), verb tense, contractions and simple comparatives.","Show an understanding of different kinds of reading texts (stories, letters, etc.).","Retrieve specific information (names, numbers, etc.) from reading texts.","Decode words with consonant digraphs, vowel digraphs, and initial/final consonant blends."],"writing":["Write words in correct order to form simple sentences.","Write dictated words, phrases and sentences.","Use capital letters, full stops and question marks correctly.","Give basic personal information in writing.","Express ideas in simple sentences.","Use correct spelling of words.","Connect sentences using simple coordinators (e.g. 'and' and 'but').","Demonstrate good handwriting skills."]}},{"theme":"My Belongings","page":103,"skills":{"listening":["Comprehend words and simple expressions.","Respond to audio or the teacher verbally and non-verbally.","Identify key information from a short speech or conversation.","Follow the message in short simple conversations.","Perform a variety of listening comprehension tasks.","Show an understanding of simple stories with visual clues."],"speaking":["Produce words, phrases and simple sentences with intelligible pronunciation.","Participate in short conversations with teachers and friends using simple English.","Describe familiar objects, persons and events using simple adjectives and adverbs.","Ask and answer short, simple questions.","Sing or recite a song/chant by listening to the teacher or an audio.","Talk about present and past."],"reading":["Recognize and read high-frequency words including compound words.","Understand the meaning of grade-appropriate words.","Perform rhymes and chants with appropriate rhyme and rhythm.","Read sentences and short paragraphs correctly.","Understand plurals (-s), verb tense, contractions and simple comparatives.","Show an understanding of different kinds of reading texts (stories, letters, etc.).","Retrieve specific information (names, numbers, etc.) from reading texts.","Decode words with consonant digraphs, vowel digraphs, and initial/final consonant blends."],"writing":["Write words in correct order to form simple sentences.","Write dictated words, phrases and sentences.","Use capital letters, full stops and question marks correctly.","Express ideas in simple sentences.","Use correct spelling of words.","Use suffix -s/-es to form plural nouns.","Connect sentences using simple coordinators (e.g. 'and' and 'but').","Demonstrate good handwriting skills."]}},{"theme":"Our Culture","page":104,"skills":{"listening":["Comprehend words and simple expressions.","Respond to audio or the teacher verbally and non-verbally.","Identify key information from a short speech or conversation.","Follow the message in short simple conversations.","Perform a variety of listening comprehension tasks.","Show an understanding of simple stories with visual clues."],"speaking":["Produce words, phrases and simple sentences with intelligible pronunciation.","Participate in short conversations with teachers and friends using simple English.","Describe familiar objects, persons and events using simple adjectives and adverbs.","Ask and answer short, simple questions.","Sing or recite a song/chant by listening to the teacher or an audio.","Talk about present and past."],"reading":["Recognize and read high-frequency words including compound words.","Understand the meaning of grade-appropriate words.","Perform rhymes and chants with appropriate rhyme and rhythm.","Read sentences and short paragraphs correctly.","Understand plurals (-s), verb tense, contractions and simple comparatives.","Show an understanding of different kinds of reading texts (stories, letters, etc.).","Retrieve specific information (names, numbers, etc.) from reading texts.","Decode words with consonant digraphs, vowel digraphs, and initial/final consonant blends."],"writing":["Write words in correct order to form simple sentences.","Write dictated words, phrases and sentences.","Use capital letters, full stops and question marks correctly.","Express ideas in simple sentences.","Use correct spelling of words.","Use suffix -s/-es to form plural nouns.","Use present (with/without -s/-es) and regular past (-ed) forms of verbs.","Connect sentences using simple coordinators (e.g. 'and' and 'but').","Demonstrate good handwriting skills."]}},{"theme":"Communication Technology and Market","page":105,"skills":{"listening":["Comprehend words and simple expressions.","Respond to audio or the teacher verbally and non-verbally.","Identify key information from a short speech or conversation.","Follow the message in short simple conversations.","Perform a variety of listening comprehension tasks.","Show an understanding of simple stories with visual clues."],"speaking":["Decode phonetically regular and irregular words using letter-sound knowledge.","Produce words, phrases and simple sentences with intelligible pronunciation.","Participate in short conversations with teachers and friends using simple English.","Describe familiar objects, persons and events using simple adjectives and adverbs.","Ask and answer short, simple questions.","Sing or recite a song/chant by listening to the teacher or an audio.","Talk about present and past."],"reading":["Recognize and read high-frequency words including compound words.","Understand the meaning of grade-appropriate words.","Perform rhymes and chants with appropriate rhyme and rhythm.","Read sentences and short paragraphs correctly.","Understand plurals (-s), verb tense, contractions and simple comparatives.","Show an understanding of different kinds of reading texts (stories, letters, etc.).","Retrieve specific information (names, numbers, etc.) from reading texts.","Decode words with consonant digraphs, vowel digraphs, and initial/final consonant blends."],"writing":["Write words in correct order to form simple sentences.","Write dictated words, phrases and sentences.","Use capital letters, full stops and question marks correctly.","Express ideas in simple sentences.","Use correct spelling of words.","Use suffix -s/-es to form plural nouns.","Connect sentences using simple coordinators (e.g. 'and' and 'but').","Demonstrate good handwriting skills."]}},{"theme":"Fruits and Vegetables","page":106,"skills":{"listening":["Comprehend words and simple expressions.","Respond to audio or the teacher verbally and non-verbally.","Identify key information from a short speech or conversation.","Follow the message in short simple conversations.","Perform a variety of listening comprehension tasks.","Show an understanding of simple stories with visual clues."],"speaking":["Produce words, phrases and simple sentences with intelligible pronunciation.","Participate in short conversations with teachers and friends using simple English.","Describe familiar objects, persons and events using simple adjectives and adverbs.","Ask and answer short, simple questions.","Sing or recite a song/chant by listening to the teacher or an audio.","Talk about present and past."],"reading":["Recognize and read high-frequency words including compound words.","Understand the meaning of grade-appropriate words.","Perform rhymes and chants with appropriate rhyme and rhythm.","Read sentences and short paragraphs correctly.","Understand plurals (-s), verb tense, contractions and simple comparatives.","Show an understanding of different kinds of reading texts (stories, letters, etc.).","Retrieve specific information (names, numbers, etc.) from reading texts.","Decode words with consonant digraphs, vowel digraphs, and initial/final consonant blends."],"writing":["Write words in correct order to form simple sentences.","Write dictated words, phrases and sentences.","Use capital letters, full stops and question marks correctly.","Use correct spelling of words.","Use suffix -s/-es to form plural nouns.","Connect sentences using simple coordinators (e.g. 'and' and 'but').","Demonstrate good handwriting skills."]}},{"theme":"Hobbies and Interests","page":107,"skills":{"listening":["Comprehend words and simple expressions.","Respond to audio or the teacher verbally and non-verbally.","Identify key information from a short speech or conversation.","Follow the message in short simple conversations.","Perform a variety of listening comprehension tasks.","Show an understanding of simple stories with visual clues."],"speaking":["Produce words, phrases and simple sentences with intelligible pronunciation.","Participate in short conversations with teachers and friends using simple English.","Ask and answer short, simple questions.","Sing or recite a song/chant by listening to the teacher or an audio.","Talk about present and past."],"reading":["Recognize and read high-frequency words including compound words.","Understand the meaning of grade-appropriate words.","Perform rhymes and chants with appropriate rhyme and rhythm.","Read sentences and short paragraphs correctly.","Understand plurals (-s), verb tense, contractions and simple comparatives.","Show an understanding of different kinds of reading texts (stories, letters, etc.).","Retrieve specific information (names, numbers, etc.) from reading texts.","Decode words with consonant digraphs, vowel digraphs, and initial/final consonant blends."],"writing":["Write words in correct order to form simple sentences.","Write dictated words, phrases and sentences.","Use capital letters, full stops and question marks correctly.","Express ideas in simple sentences.","Use correct spelling of words.","Connect sentences using simple coordinators (e.g. 'and' and 'but').","Demonstrate good handwriting skills."]}},{"theme":"Birds and Animals","page":108,"skills":{"listening":["Comprehend words and simple expressions.","Respond to audio or the teacher verbally and non-verbally.","Identify key information from a short speech or conversation.","Follow the message in short simple conversations.","Perform a variety of listening comprehension tasks.","Show an understanding of simple stories with visual clues."],"speaking":["Produce words, phrases and simple sentences with intelligible pronunciation.","Participate in short conversations with teachers and friends using simple English.","Describe familiar objects, persons and events using simple adjectives and adverbs.","Ask and answer short, simple questions.","Sing or recite a song/chant by listening to the teacher or an audio.","Talk about present and past."],"reading":["Recognize and read high-frequency words including compound words.","Understand the meaning of grade-appropriate words.","Perform rhymes and chants with appropriate rhyme and rhythm.","Read sentences and short paragraphs correctly.","Understand plurals (-s), verb tense, contractions and simple comparatives.","Show an understanding of different kinds of reading texts (stories, letters, etc.).","Retrieve specific information (names, numbers, etc.) from reading texts.","Decode words with consonant digraphs, vowel digraphs, and initial/final consonant blends."],"writing":["Write words in correct order to form simple sentences.","Write dictated words, phrases and sentences.","Use capital letters, full stops and question marks correctly.","Express ideas in simple sentences.","Use correct spelling of words.","Use suffix -s/-es to form plural nouns.","Connect sentences using simple coordinators (e.g. 'and' and 'but').","Demonstrate good handwriting skills."]}}];
 const gradeTwoEnglishLearningOutcomes = gradeTwoEnglishThemeRows.flatMap(({ theme, page, skills }) =>
   Object.entries(skills).flatMap(([skillArea, indicators]) =>
@@ -1518,7 +2385,7 @@ async function main() {
   const methodDocs = assessmentMethods.map((item) => ({
     ...item, sourceId: sourceIds.get(item.sourceCode), isActive: true,
   }));
-  const outcomeDocs = [...learningOutcomes, ...gradeTwoEnglishLearningOutcomes, ...gradeThreeEnglishLearningOutcomes, ...nepaliLearningOutcomes, ...nepaliDailyLifeLearningOutcomes, ...nepaliThemeLearningOutcomes, ...gradeTwoNepaliLearningOutcomes, ...gradeThreeNepaliLearningOutcomes, ...gradeOneMathLearningOutcomes, ...gradeTwoMathLearningOutcomes, ...gradeThreeMathLearningOutcomes, ...gradeThreeMathAdditionalLearningOutcomes].map((item) => ({ ...item, sourceId: sourceIds.get(item.sourceCode), isActive: true }));
+  const outcomeDocs = [...learningOutcomes, ...gradeTwoEnglishLearningOutcomes, ...gradeThreeEnglishLearningOutcomes, ...gradeFourFiveEnglishLearningOutcomes, ...nepaliLearningOutcomes, ...nepaliDailyLifeLearningOutcomes, ...nepaliThemeLearningOutcomes, ...gradeTwoNepaliLearningOutcomes, ...gradeThreeNepaliLearningOutcomes, ...gradeOneMathLearningOutcomes, ...gradeTwoMathLearningOutcomes, ...gradeThreeMathLearningOutcomes, ...gradeThreeMathAdditionalLearningOutcomes].map((item) => ({ ...item, sourceId: sourceIds.get(item.sourceCode), isActive: true }));
   const scaleDocs = assessmentScales.map((item) => ({
     ...item, sourceId: sourceIds.get(item.sourceCode), isActive: true,
   }));
