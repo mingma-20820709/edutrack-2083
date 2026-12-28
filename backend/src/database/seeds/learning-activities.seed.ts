@@ -3783,6 +3783,44 @@ const gradeFourNepaliTeacherGuideRows: Array<{ day: number; pdfPage: number; pri
       { skillArea: 'vocabulary', indicator: 'Understand the meanings of specified story words and use them in sentences.' },
     ],
   },
+  {
+    day: 4, pdfPage: 90, printedPage: 83, unitCode: 'LIE', themeTitle: 'भुटको परिणाम',
+    outcomes: [
+      { skillArea: 'vocabulary', indicator: 'Understand the meanings of lesson words and use them appropriately.' },
+      { skillArea: 'vocabulary', indicator: 'Identify, understand and use words associated with social and community contexts.' },
+      { skillArea: 'reading', indicator: 'Identify paragraphs and the sentences within each paragraph.' },
+      { skillArea: 'reading', indicator: 'Identify the structure of the textbook story.' },
+      { skillArea: 'speaking', indicator: 'Describe a story character based on the content of the text.' },
+    ],
+  },
+  {
+    day: 5, pdfPage: 92, printedPage: 85, unitCode: 'LIE', themeTitle: 'भुटको परिणाम',
+    outcomes: [
+      { skillArea: 'speaking', indicator: 'Answer oral questions based on the textbook story.' },
+      { skillArea: 'writing', indicator: 'Write answers to questions based on the textbook story.' },
+    ],
+  },
+  {
+    day: 6, pdfPage: 93, printedPage: 86, unitCode: 'LIE', themeTitle: 'भुटको परिणाम',
+    outcomes: [
+      { skillArea: 'reading', indicator: 'Read the specified story paragraph silently.' },
+      { skillArea: 'reading', indicator: 'Read the specified story paragraph rapidly and accurately.' },
+      { skillArea: 'writing', indicator: 'Write the specified story paragraph from dictation.' },
+    ],
+  },
+  {
+    day: 7, pdfPage: 94, printedPage: 87, unitCode: 'LIE', themeTitle: 'भुटको परिणाम',
+    outcomes: [
+      { skillArea: 'writing', indicator: 'Write a summary of the textbook story.' },
+      { skillArea: 'writing', indicator: 'Arrange the events of the story in the correct sequence.' },
+    ],
+  },
+  {
+    day: 8, pdfPage: 97, printedPage: 90, unitCode: 'LIE', themeTitle: 'भुटको परिणाम',
+    outcomes: [
+      { skillArea: 'writing', indicator: 'Write a guided story based on the points provided.' },
+    ],
+  },
 ];
 const gradeFourNepaliTeacherGuideLearningOutcomes = gradeFourNepaliTeacherGuideRows.flatMap((group) =>
   group.outcomes.map((outcome, index) => ({
