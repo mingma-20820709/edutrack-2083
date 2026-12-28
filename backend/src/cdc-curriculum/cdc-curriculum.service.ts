@@ -7,7 +7,7 @@ import {
 
 type CurriculumFilters = {
   grade?: number; subjectCode?: string; unitCode?: string; lessonCode?: string;
-  sourceCode?: string; sourceVersion?: string; limit?: number;
+  sourceCode?: string; sourceVersion?: string; educationLevel?: string; limit?: number;
 };
 
 @Injectable()
@@ -21,12 +21,13 @@ export class CdcCurriculumService {
 
   private buildQuery(filters: CurriculumFilters) {
     const query: Record<string, unknown> = { isActive: true };
-    if (filters.grade) query.grade = filters.grade;
+    if (filters.grade !== undefined) query.grade = filters.grade;
     if (filters.subjectCode) query.subjectCode = filters.subjectCode.toUpperCase();
     if (filters.unitCode) query.unitCode = filters.unitCode.toUpperCase();
     if (filters.lessonCode) query.lessonCode = filters.lessonCode.toUpperCase();
     if (filters.sourceCode) query.sourceCode = filters.sourceCode.toUpperCase();
     if (filters.sourceVersion) query.sourceVersion = filters.sourceVersion;
+    if (filters.educationLevel) query.educationLevel = filters.educationLevel.toUpperCase();
     return query;
   }
 
