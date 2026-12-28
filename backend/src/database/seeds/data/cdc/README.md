@@ -185,7 +185,7 @@ The earlier six-file inventory contained **804 records** before the Optional Com
 
 ## Current verified import inventory (updated 2026-12-28)
 
-The checked-in verified datasets currently contain **930 records across seven dataset files**. The separate official-source register contains **33 source records**; catalogue-verified sources are not counted as imported curriculum content. This is a partial, source-verified tranche, not complete national CDC coverage.
+The checked-in verified datasets currently contain **930 records across seven dataset files**. The separate official-source register contains **34 source records**; catalogue-verified sources are not counted as imported curriculum content. This is a partial, source-verified tranche, not complete national CDC coverage.
 
 | Dataset | Records | Coverage |
 |---|---:|---|
