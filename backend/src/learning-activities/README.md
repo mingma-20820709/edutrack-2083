@@ -159,3 +159,10 @@ The seed adds 126 Grade 2 Nepali outcome rows across nine theme forms: `मे�
 The seed also adds 198 Grade 3 Nepali outcome rows across 11 theme forms: `मेरो परिवार`, `मेरो दैनिक जीवन`, `मेरो समुदाय`, `मेरो विद्यालय`, `मेरो वातावरण`, `मेरो सिर्जना`, `रुचि र बानी`, `हाम्रो संस्कृति`, `सञ्चार प्रविधि र बजार`, `हाम्रो क्रियाकलाप` and `वरपरको संसार` (physical PDF pages 42-52; printed pages 28-38). The same normalized 18-indicator language-learning set is mapped to each theme.
 
 Both Grades 2-3 imports are structured first-pass transcriptions, not verified verbatim transcriptions. The source scans repeat a common outcome framework but also contain page-specific additions and wording differences; editorial comparison against every page image is required before treating the wording as final. These imports do not represent certified complete Nepali curriculum coverage. Grades 1-3 Mathematics beyond the Grade 1 first pass, and Hamro Serophero remain pending.
+
+### Grades 4-5 Mathematics assessment annex: first-pass import
+
+The Grade 4-5 assessment guide now contributes 56 Mathematics learning-outcome indicators from the subject-area annex forms on physical PDF pages 81-90 (printed pages 50-59): 30 Grade 4 indicators across Geometry, Arithmetic, Measurement, Statistics and Algebra, and 26 Grade 5 indicators across Geometry, Arithmetic, Measurement and Statistics. Each row stores grade, subject code `MATH`, the assessment domain, source version 2083, physical PDF page, and suggested task/tool types appropriate to the domain.
+
+These are normalized first-pass transcriptions of the learning-outcome column. The scanned Nepali source was visually inspected, but wording and mathematical terminology must still be checked line-by-line by a Nepali Mathematics curriculum editor before production use. In particular, the source's number-system terms and the geometry solids terminology should be reconciled against the official curriculum glossary. This import records assessment indicators from the guide; it does not replace the complete Mathematics curriculum unit/lesson/topic tree.
+
