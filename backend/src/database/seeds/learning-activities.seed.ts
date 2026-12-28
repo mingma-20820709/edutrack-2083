@@ -517,7 +517,7 @@ const rubrics = [
       ]},
     ],
     sourceLocation: { page: 53, section: 'Health, Physical Education and Creative Arts; creative arts practical rubric' },
-  },,
+  },
   {
     rubricCode: 'CDC-BASIC48-SOCIAL-PROJECT-PRACTICAL-2080',
     sourceCode: 'CDC-INTERNAL-ASSESSMENT-BASIC-4-8-2080',
