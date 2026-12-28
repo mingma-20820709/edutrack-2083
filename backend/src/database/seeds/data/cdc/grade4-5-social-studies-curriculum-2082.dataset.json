@@ -12,8 +12,8 @@
     ],
     "subject": "Social Studies",
     "curriculumEdition": "2082 BS",
-    "completeness": "partial-grade-specific-outcomes-and-area-framework",
-    "notes": "Draft partial extraction. The 40-page official curriculum PDF has been resolved. This tranche transcribes the 20 Grade 4 and 22 Grade 5 grade-wise learning outcomes, seven subject areas for each grade, and the official five weekly periods / 160 annual working hours. Detailed content expansions, suggested learning activities, assessment prompts/rubrics and project/practical tasks remain to be transcribed from the remaining pages. Not ready for apply."
+    "completeness": "partial-grade-specific-outcomes-area-framework-and-selected-grade-4-content-sections",
+    "notes": "Draft partial extraction. The 40-page official curriculum PDF has been resolved. This tranche transcribes the 20 Grade 4 and 22 Grade 5 grade-wise learning outcomes, seven subject areas for each grade, and the official five weekly periods / 160 annual working hours. Detailed content expansions, suggested learning activities, assessment prompts/rubrics and project/practical tasks remain to be transcribed from the remaining pages. Not ready for apply. Additional Grade 4 detailed content sections and selected suggested learning activities for areas 3–5 have been transcribed from printed pages 9–13; the remaining Grade 4/5 content tables and all assessment/project details still require extraction."
   },
   "sources": [
     {
@@ -395,6 +395,703 @@
         "curriculumSubjectCode": "BAS2082-G5-SOC",
         "sourcePage": "2-4",
         "pdfPage": "3-5",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-3-1-GOOD-SOCIETY",
+        "title": "असल समाज",
+        "nodeType": "CONTENT_SECTION",
+        "order": 1,
+        "parentCode": "BAS2082-G4-SOC-AREA-03",
+        "sourcePage": "9",
+        "pdfPage": "10",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-3-1-GOOD-SOCIETY-TOPIC-01",
+        "title": "परिचय",
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "BAS2082-G4-SOC-3-1-GOOD-SOCIETY",
+        "sourcePage": "9",
+        "pdfPage": "10",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-3-1-GOOD-SOCIETY-TOPIC-02",
+        "title": "विशेषता",
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "BAS2082-G4-SOC-3-1-GOOD-SOCIETY",
+        "sourcePage": "9",
+        "pdfPage": "10",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-3-1-GOOD-SOCIETY-ACT-01",
+        "title": "समाजका विभिन्न अवस्था झल्कने भिडियो वा चित्र अवलोकन गरी असल समाजको परिचय र विशेषताबारे छलफल",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 1,
+        "parentCode": "BAS2082-G4-SOC-3-1-GOOD-SOCIETY",
+        "sourcePage": "9",
+        "pdfPage": "10",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-3-1-GOOD-SOCIETY-ACT-02",
+        "title": "असल समाजका विशेषता झल्कने चित्रकथा प्रस्तुत गरी छलफल",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 2,
+        "parentCode": "BAS2082-G4-SOC-3-1-GOOD-SOCIETY",
+        "sourcePage": "9",
+        "pdfPage": "10",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-3-2-SOCIAL-BARRIERS",
+        "title": "असल समाजका बाधकत्वहरू",
+        "nodeType": "CONTENT_SECTION",
+        "order": 2,
+        "parentCode": "BAS2082-G4-SOC-AREA-03",
+        "sourcePage": "9",
+        "pdfPage": "10",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-3-2-SOCIAL-BARRIERS-TOPIC-01",
+        "title": "अन्धविश्वास (भूतप्रेत, धामीझाँक्री आदि)",
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "BAS2082-G4-SOC-3-2-SOCIAL-BARRIERS",
+        "sourcePage": "9",
+        "pdfPage": "10",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-3-2-SOCIAL-BARRIERS-TOPIC-02",
+        "title": "अन्धविश्वासको असर",
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "BAS2082-G4-SOC-3-2-SOCIAL-BARRIERS",
+        "sourcePage": "9",
+        "pdfPage": "10",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-3-2-SOCIAL-BARRIERS-TOPIC-03",
+        "title": "अन्धविश्वासविरुद्ध सजगता र सचेतना",
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "BAS2082-G4-SOC-3-2-SOCIAL-BARRIERS",
+        "sourcePage": "9",
+        "pdfPage": "10",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-3-2-SOCIAL-BARRIERS-TOPIC-04",
+        "title": "मनमुटाव र भेदभाव (घरपरिवार, विद्यालय)",
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "BAS2082-G4-SOC-3-2-SOCIAL-BARRIERS",
+        "sourcePage": "9",
+        "pdfPage": "10",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-3-2-SOCIAL-BARRIERS-TOPIC-05",
+        "title": "मनमुटाव र भेदभावका असर तथा समाधानका उपाय",
+        "nodeType": "TOPIC",
+        "order": 5,
+        "parentCode": "BAS2082-G4-SOC-3-2-SOCIAL-BARRIERS",
+        "sourcePage": "9",
+        "pdfPage": "10",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-3-2-SOCIAL-BARRIERS-ACT-01",
+        "title": "अन्धविश्वाससम्बन्धी घटना प्रस्तुत गरी त्यसको असरबारे छलफल",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 1,
+        "parentCode": "BAS2082-G4-SOC-3-2-SOCIAL-BARRIERS",
+        "sourcePage": "9",
+        "pdfPage": "10",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-3-2-SOCIAL-BARRIERS-ACT-02",
+        "title": "मनमुटाव र भेदभावका कारण, असर र समाधानका उपायबारे भूमिका अभिनय",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 2,
+        "parentCode": "BAS2082-G4-SOC-3-2-SOCIAL-BARRIERS",
+        "sourcePage": "9",
+        "pdfPage": "10",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-3-3-LOCAL-ORGANISATIONS",
+        "title": "असल समाज निर्माणमा सक्रिय स्थानीय सङ्घसंस्थाको भूमिका",
+        "nodeType": "CONTENT_SECTION",
+        "order": 3,
+        "parentCode": "BAS2082-G4-SOC-AREA-03",
+        "sourcePage": "10",
+        "pdfPage": "11",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-3-3-LOCAL-ORGANISATIONS-TOPIC-01",
+        "title": "आमा समूह र टोल सुधार संस्थाहरू",
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "BAS2082-G4-SOC-3-3-LOCAL-ORGANISATIONS",
+        "sourcePage": "10",
+        "pdfPage": "11",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-3-3-LOCAL-ORGANISATIONS-ACT-01",
+        "title": "आमा समूह वा टोल सुधार संस्थाको भूमिका कथा वा भिडियोमार्फत प्रस्तुत गरी छलफल",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 1,
+        "parentCode": "BAS2082-G4-SOC-3-3-LOCAL-ORGANISATIONS",
+        "sourcePage": "10",
+        "pdfPage": "11",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-4-1-PERSONAL-SAFETY",
+        "title": "व्यक्तिगत सुरक्षा",
+        "nodeType": "CONTENT_SECTION",
+        "order": 1,
+        "parentCode": "BAS2082-G4-SOC-AREA-04",
+        "sourcePage": "10",
+        "pdfPage": "11",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-4-1-PERSONAL-SAFETY-TOPIC-01",
+        "title": "विद्युतीय उपकरण, आगो, हातहतियार र विष्फोटक पदार्थबाट हुन सक्ने दुर्घटना तथा सावधानी",
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "BAS2082-G4-SOC-4-1-PERSONAL-SAFETY",
+        "sourcePage": "10",
+        "pdfPage": "11",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-4-1-PERSONAL-SAFETY-TOPIC-02",
+        "title": "घरपरिवारको सुरक्षाप्रतिको सतर्कता",
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "BAS2082-G4-SOC-4-1-PERSONAL-SAFETY",
+        "sourcePage": "10",
+        "pdfPage": "11",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-4-1-PERSONAL-SAFETY-TOPIC-03",
+        "title": "वारुणयन्त्र र एम्बुलेन्स सेवा",
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "BAS2082-G4-SOC-4-1-PERSONAL-SAFETY",
+        "sourcePage": "10",
+        "pdfPage": "11",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-4-1-PERSONAL-SAFETY-TOPIC-04",
+        "title": "सुरक्षा एप्स, साइरन र सिसी क्यामरा",
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "BAS2082-G4-SOC-4-1-PERSONAL-SAFETY",
+        "sourcePage": "10",
+        "pdfPage": "11",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-4-1-PERSONAL-SAFETY-ACT-01",
+        "title": "दुर्घटना सुरक्षामा सहयोगी सेवा र उपकरणको भूमिका अभिनय",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 1,
+        "parentCode": "BAS2082-G4-SOC-4-1-PERSONAL-SAFETY",
+        "sourcePage": "10",
+        "pdfPage": "11",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-4-1-PERSONAL-SAFETY-ACT-02",
+        "title": "सुरक्षा सेवा तथा उपकरणको उपयोगिताबारे समूह छलफल",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 2,
+        "parentCode": "BAS2082-G4-SOC-4-1-PERSONAL-SAFETY",
+        "sourcePage": "10",
+        "pdfPage": "11",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-4-2-FAMILY-RESPONSIBILITY",
+        "title": "पारिवारिक जिम्मेवारी र कर्तव्य",
+        "nodeType": "CONTENT_SECTION",
+        "order": 2,
+        "parentCode": "BAS2082-G4-SOC-AREA-04",
+        "sourcePage": "11",
+        "pdfPage": "12",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-4-2-FAMILY-RESPONSIBILITY-TOPIC-01",
+        "title": "घरायसी काममा सहयोग",
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "BAS2082-G4-SOC-4-2-FAMILY-RESPONSIBILITY",
+        "sourcePage": "11",
+        "pdfPage": "12",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-4-2-FAMILY-RESPONSIBILITY-TOPIC-02",
+        "title": "परिवारका बिरामी, अशक्त तथा वृद्ध सदस्यलाई हेरचाह र सहयोग",
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "BAS2082-G4-SOC-4-2-FAMILY-RESPONSIBILITY",
+        "sourcePage": "11",
+        "pdfPage": "12",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-4-2-FAMILY-RESPONSIBILITY-TOPIC-03",
+        "title": "पारिवारिक नियमको पालना",
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "BAS2082-G4-SOC-4-2-FAMILY-RESPONSIBILITY",
+        "sourcePage": "11",
+        "pdfPage": "12",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-4-2-FAMILY-RESPONSIBILITY-ACT-01",
+        "title": "घरायसी कामको विवरण तयार गरी छलफल",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 1,
+        "parentCode": "BAS2082-G4-SOC-4-2-FAMILY-RESPONSIBILITY",
+        "sourcePage": "11",
+        "pdfPage": "12",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-4-2-FAMILY-RESPONSIBILITY-ACT-02",
+        "title": "परिवारका सदस्यलाई सहयोग गर्ने उपायबारे भूमिका अभिनय",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 2,
+        "parentCode": "BAS2082-G4-SOC-4-2-FAMILY-RESPONSIBILITY",
+        "sourcePage": "11",
+        "pdfPage": "12",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-5-1-LOCAL-COMMUNITY",
+        "title": "आफू बसेको समुदाय",
+        "nodeType": "CONTENT_SECTION",
+        "order": 1,
+        "parentCode": "BAS2082-G4-SOC-AREA-05",
+        "sourcePage": "13",
+        "pdfPage": "14",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-5-1-LOCAL-COMMUNITY-TOPIC-01",
+        "title": "भौगोलिक विशेषता (धरातलीय स्वरूप, हावापानी, नदी-नाला, ताल पोखरी)",
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "BAS2082-G4-SOC-5-1-LOCAL-COMMUNITY",
+        "sourcePage": "13",
+        "pdfPage": "14",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-5-1-LOCAL-COMMUNITY-TOPIC-02",
+        "title": "वनस्पति",
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "BAS2082-G4-SOC-5-1-LOCAL-COMMUNITY",
+        "sourcePage": "13",
+        "pdfPage": "14",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-5-1-LOCAL-COMMUNITY-TOPIC-03",
+        "title": "बस्तीको अवस्था",
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "BAS2082-G4-SOC-5-1-LOCAL-COMMUNITY",
+        "sourcePage": "13",
+        "pdfPage": "14",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-5-1-LOCAL-COMMUNITY-TOPIC-04",
+        "title": "सामाजिक रहनसहन",
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "BAS2082-G4-SOC-5-1-LOCAL-COMMUNITY",
+        "sourcePage": "13",
+        "pdfPage": "14",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-5-1-LOCAL-COMMUNITY-ACT-01",
+        "title": "आफ्नो समुदायको चित्र, फोटो वा भिडियो प्रदर्शन गरी भौगोलिक र सामाजिक विशेषताबारे छलफल",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 1,
+        "parentCode": "BAS2082-G4-SOC-5-1-LOCAL-COMMUNITY",
+        "sourcePage": "13",
+        "pdfPage": "14",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-5-1-LOCAL-COMMUNITY-ACT-02",
+        "title": "स्थानीय हावापानी र वनस्पतिका उदाहरण प्रस्तुत गर्ने",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 2,
+        "parentCode": "BAS2082-G4-SOC-5-1-LOCAL-COMMUNITY",
+        "sourcePage": "13",
+        "pdfPage": "14",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-5-2-PLANET-EARTH",
+        "title": "पृथ्वी",
+        "nodeType": "CONTENT_SECTION",
+        "order": 2,
+        "parentCode": "BAS2082-G4-SOC-AREA-05",
+        "sourcePage": "13",
+        "pdfPage": "14",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-5-2-PLANET-EARTH-TOPIC-01",
+        "title": "परिचय",
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "BAS2082-G4-SOC-5-2-PLANET-EARTH",
+        "sourcePage": "13",
+        "pdfPage": "14",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-5-2-PLANET-EARTH-TOPIC-02",
+        "title": "पृथ्वीबाट पूरा हुने हाम्रा आवश्यकता (गाँस, बास, कपास)",
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "BAS2082-G4-SOC-5-2-PLANET-EARTH",
+        "sourcePage": "13",
+        "pdfPage": "14",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-5-2-PLANET-EARTH-ACT-01",
+        "title": "पृथ्वीको आकार बुझाउन माटोको डल्लो र ग्लोब प्रयोग गरी प्रदर्शन",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 1,
+        "parentCode": "BAS2082-G4-SOC-5-2-PLANET-EARTH",
+        "sourcePage": "13",
+        "pdfPage": "14",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-5-2-PLANET-EARTH-ACT-02",
+        "title": "पृथ्वीबाट प्राप्त हुने वस्तुहरूको सूची तयार गर्ने",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 2,
+        "parentCode": "BAS2082-G4-SOC-5-2-PLANET-EARTH",
+        "sourcePage": "13",
+        "pdfPage": "14",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
