@@ -3576,6 +3576,38 @@ const gradeFourNepaliTeacherGuideRows: Array<{ day: number; pdfPage: number; pri
       { skillArea: 'writing', indicator: 'Note the main points of the essay.' },
     ],
   },
+  {
+    day: 4, pdfPage: 52, printedPage: 45, unitCode: 'BOOK', themeTitle: 'मलाई पुस्तक मन पर्छ',
+    outcomes: [
+      { skillArea: 'reading', indicator: 'Identify the structure of the essay and answer questions about its structure.' },
+    ],
+  },
+  {
+    day: 5, pdfPage: 54, printedPage: 47, unitCode: 'BOOK', themeTitle: 'मलाई पुस्तक मन पर्छ',
+    outcomes: [
+      { skillArea: 'vocabulary', indicator: 'Identify and use multiple-meaning words in context.' },
+    ],
+  },
+  {
+    day: 6, pdfPage: 55, printedPage: 48, unitCode: 'BOOK', themeTitle: 'मलाई पुस्तक मन पर्छ',
+    outcomes: [
+      { skillArea: 'writing', indicator: 'Form new words by adding or removing letters or syllables.' },
+      { skillArea: 'writing', indicator: 'Write concise answers to questions based on the essay.' },
+    ],
+  },
+  {
+    day: 7, pdfPage: 57, printedPage: 50, unitCode: 'BOOK', themeTitle: 'मलाई पुस्तक मन पर्छ',
+    outcomes: [
+      { skillArea: 'writing', indicator: 'Construct questions based on the specified content.' },
+      { skillArea: 'writing', indicator: 'Write a summary of the specified essay.' },
+    ],
+  },
+  {
+    day: 8, pdfPage: 59, printedPage: 52, unitCode: 'BOOK', themeTitle: 'मलाई पुस्तक मन पर्छ',
+    outcomes: [
+      { skillArea: 'writing', indicator: 'Compose a paragraph on a given topic.' },
+    ],
+  },
 ];
 const gradeFourNepaliTeacherGuideLearningOutcomes = gradeFourNepaliTeacherGuideRows.flatMap((group) =>
   group.outcomes.map((outcome, index) => ({
