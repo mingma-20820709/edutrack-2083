@@ -676,7 +676,7 @@ const rubrics: RubricSeed[] = [
       ]},
     ],
     sourceLocation: { page: 21, section: 'English Grades 4-8; participation (PAR) rubric, attendance and student performance in teaching-learning activities' },
-  },,
+  },
   {
     rubricCode: 'CDC-BASIC45-NEPALI-LISTENING-SPEAKING-2080',
     sourceCode: 'CDC-INTERNAL-ASSESSMENT-BASIC-4-8-2080',
