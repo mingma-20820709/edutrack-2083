@@ -331,8 +331,8 @@ Source: CDC, *Nepali Teacher Guide, Grade 4*, first edition 2080, contents page 
 
 ### Grade 4 Nepali: first partial learning-outcome import
 
-Eleven outcome records have been added for Unit 1, **सबै मेरा गुरु**, covering the learning-outcome column for Days 1-4 only. The records are stored under source code `CDC-NEPALI-TEACHER-GUIDE-G4-2080`, Grade 4, subject `NEP`, with stable codes `CDC-G4-NEP-GURU-D01-01` through `CDC-G4-NEP-GURU-D04-02`. Each row stores the physical PDF page and printed page (physical pages 10, 12, 14 and 16; printed pages 2, 4, 6 and 8).
+Sixteen outcome records have been added for Unit 1, **सबै मेरा गुरु**, covering the learning-outcome column for Days 1-6. The records are stored under source code `CDC-NEPALI-TEACHER-GUIDE-G4-2080`, Grade 4, subject `NEP`, with stable codes `CDC-G4-NEP-GURU-D01-01` through `CDC-G4-NEP-GURU-D06-02`. Each row stores the physical PDF page and printed page (physical pages 10, 12, 14, 16, 18 and 20; printed pages 2, 4, 6, 8, 10 and 12).
 
 The indicators are normalized English renderings of the source's learning-outcome column, not verbatim English text from CDC. They deliberately exclude the adjacent content, teaching-material and facilitation-activity columns. A Nepali-language editor should verify the English renderings against the original Nepali text before high-stakes use. Remaining days in Unit 1 and Units 2-15 are still pending; do not describe Grade 4 Nepali coverage as complete.
 
-Source: CDC, *Nepali Teacher Guide, Grade 4*, Unit 1, Days 1-4, physical PDF pages 10, 12, 14 and 16 (printed pages 2, 4, 6 and 8).
+Source: CDC, *Nepali Teacher Guide, Grade 4*, Unit 1, Days 1-6, physical PDF pages 10, 12, 14, 16, 18 and 20 (printed pages 2, 4, 6, 8, 10 and 12).
