@@ -134,6 +134,16 @@ const sources: SourceSeed[] = [
     verificationNote: 'Official Government of Nepal / Curriculum Development Centre PDF supplied and inspected (149 pages). This guide is specifically for Grades 4-5; assessment methods are extracted from printed pages 4-8 and the achievement scale from printed page 15. Subject learning-outcome forms appear in the annexes.',
   },
 
+
+  {
+    sourceCode: 'CDC-NEPALI-TEACHER-GUIDE-G4-2080',
+    title: 'Nepali Teacher Guide Grade 4, 2080',
+    titleNe: 'शिक्षक निर्देशिका नेपाली कक्षा ४, २०८०',
+    documentType: 'teacher_guide', curriculumVersion: '2080', publishedYearBs: 2080,
+    officialUrl: 'https://giwmscdnone.gov.np/media/pdf_upload/%E0%A4%A8%E0%A5%87%E0%A4%AA%E0%A4%BE%E0%A4%B2%E0%A5%80%20%E0%A4%95%E0%A4%95%E0%A5%8D%E0%A4%B7%E0%A4%BE%20%E0%A5%AA%20%E0%A5%A8%E0%A5%A6%E0%A5%A6_vyjkxhb.pdf',
+    verificationStatus: 'document_verified',
+    verificationNote: 'Official CDC-published Grade 4 Nepali teacher guide, first edition 2080, inspected. It contains lesson-wise learning outcomes, facilitation activities and assessment prompts across 15 units. Use it to source Grade 4 Nepali lesson/theme outcomes; do not treat suggested lesson activities as curriculum-mandated outcomes. Structured outcome extraction and page-level review are pending.',
+  },
   {
     sourceCode: 'CDC-STUDENT-ASSESSMENT-GUIDE-G1-3-2076',
     title: 'Student Assessment Guidelines 2076: Basic Education Grades 1-3',
