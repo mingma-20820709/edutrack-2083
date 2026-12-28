@@ -185,10 +185,3 @@ These rows are normalized transcriptions from the scanned Nepali learning-outcom
 The Grade 4 and Grade 5 assessment forms on physical PDF pages 123-148 add 174 first-pass learning-outcome indicators: 86 for Grade 4 (pages 123-135) and 88 for Grade 5 (pages 136-148). The subject is stored as `HPE`, with the guide's areas preserved, including personal/environmental hygiene, nutrition, disease prevention and safety, drill and exercise, athletics/gymnastics, local and ball games, yoga, drawing/colour, printing/clay/collage/construction, singing/music, and dance/acting.
 
 The records retain grade, source version 2083, page provenance, and assessment-task/tool suggestions. The latter are implementation aids and not additional CDC-prescribed outcomes. These are normalized first-pass transcriptions from the scanned Nepali columns; subject editors must verify terminology and each indicator against the source page images before production use. This import does not provide the complete HPE curriculum unit/lesson/topic hierarchy.
-
-### Grades 4-5 Health, Physical Education and Creative Arts assessment annex
-
-The Grade 4 and Grade 5 forms on physical PDF pages 123-148 add 174 first-pass learning-outcome indicators: 86 for Grade 4 (pages 123-135) and 88 for Grade 5 (pages 136-148). The subject is stored under `HPE`; the guide's subject areas include personal/environmental hygiene, nutrition, disease prevention and safety, drill and exercise, athletics/gymnastics, local and ball games, yoga, drawing/colour, printing/clay/collage/construction, singing/music, and dance/acting.
-
-Each row retains grade, source version 2083, physical page provenance, and suggested assessment tasks/tools. These suggestions are implementation aids, not additional CDC-prescribed outcomes. The rows are normalized first-pass transcriptions from scanned Nepali pages. Subject editors must verify terminology and each indicator against the source images before production use. This import does not provide the complete HPE curriculum unit/lesson/topic hierarchy.
-
