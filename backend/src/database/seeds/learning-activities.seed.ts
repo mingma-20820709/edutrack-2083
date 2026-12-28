@@ -427,7 +427,7 @@ const rubrics = [
       ]},
     ],
     sourceLocation: { page: 37, section: 'Science and Technology Grades 4-8; Project Work Evaluation Rubric' },
-  },,
+  },
   {
     rubricCode: 'CDC-BASIC48-HPE-HEALTH-PROJECT-2080',
     sourceCode: 'CDC-INTERNAL-ASSESSMENT-BASIC-4-8-2080',
