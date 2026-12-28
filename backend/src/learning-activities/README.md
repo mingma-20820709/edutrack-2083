@@ -166,3 +166,11 @@ The Grade 4-5 assessment guide now contributes 56 Mathematics learning-outcome i
 
 These are normalized first-pass transcriptions of the learning-outcome column. The scanned Nepali source was visually inspected, but wording and mathematical terminology must still be checked line-by-line by a Nepali Mathematics curriculum editor before production use. In particular, the source's number-system terms and the geometry solids terminology should be reconciled against the official curriculum glossary. This import records assessment indicators from the guide; it does not replace the complete Mathematics curriculum unit/lesson/topic tree.
 
+### Grades 4-5 Mathematics and Social Studies annexes
+
+The Grades 4-5 Mathematics forms on physical PDF pages 81-91 have been transcribed into 56 first-pass learning-outcome records: Grade 4 (30 across Geometry, Arithmetic, Measurement, Statistics and Algebra) and Grade 5 (26 across Geometry, Arithmetic, Measurement, Statistics and Algebra). Each record retains grade, subject, assessment domain, source version 2083 and page provenance.
+
+The Social Studies and Human Values Education forms on physical PDF pages 92-105 add 64 first-pass learning-outcome records: 32 for Grade 4 and 32 for Grade 5. They retain the source's topic-area grouping: community, human values, citizenship/rights/duties, social problems and solutions, our past, economic activities, and our Earth. The stored subject code is `SOC` and the subject name follows the guide's combined subject title.
+
+Both imports are normalized transcriptions of the scanned Nepali learning-outcome columns. They need a line-by-line editorial review against the page images before production use. Their suggested assessment tasks/tools are implementation aids, not additional CDC-prescribed outcomes. The records do not constitute the full subject curriculum tree, textbook lesson plan, or a complete CDC database.
+
