@@ -277,3 +277,13 @@ These are common process records for Grades 4-8; they do not replace subject-spe
 ### Science and Technology rubric scope and page correction
 
 A source-page review of the Science and Technology section confirms that the practical-work rubric (raw 10, converted to 20) and project-work rubric (raw 8, converted to 16) belong to the Grades 4-8 section, not only Grades 4-5. The two existing rubric records have therefore been corrected to cover Grades 4, 5, 6, 7 and 8. Their printed-page provenance is corrected to pages 36 (practical) and 37 (project). The subject scheme remains 4 participation + 20 practical + 16 project + 10 trimester assessment = 50 internal marks, with 50 external marks. The rubric criteria and conversion multipliers are unchanged.
+
+### Grades 4-8 Health, Physical Education and Creative Arts rubrics
+
+Three subject-specific rubric records have been added from the Health, Physical Education and Creative Arts section of the 2080 Internal Assessment Standards (printed pages 51-53):
+
+- Health education project work: 8 marks.
+- Physical education practical work: 14 marks.
+- Creative arts practical/project work: 14 marks.
+
+Each rubric retains separate criteria and performance descriptors. These are distinct from one another and from the Science and Technology rubrics. They support the existing HPE internal allocation of participation 4, health project 8, physical education practical 14, creative arts practical/project 14 and quarterly assessment 10 (50 internal marks total). Descriptor wording has been normalized from the Nepali source tables; subject-editor review is recommended before using these as high-stakes automated marking rules.
