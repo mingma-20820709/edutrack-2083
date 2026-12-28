@@ -255,6 +255,36 @@ const activities: ActivitySeed[] = [
 
 const schemes = [
   {
+    schemeCode: 'CDC-BASIC48-NEPALI-2080',
+    sourceCode: 'CDC-INTERNAL-ASSESSMENT-BASIC-4-8-2080',
+    title: 'Nepali Grades 6-8 internal and external assessment',
+    grades: [6,7,8], subjectCode: 'NEP', applicability: 'subject_specific',
+    internalTotal: 50, externalTotal: 50,
+    components: [
+      { code: 'PARTICIPATION', title: 'Attendance and classroom participation', marks: 4, category: 'internal', calculation: 'Attendance and participation in classroom learning activities are assessed using the stated rubric.' },
+      { code: 'LISTENING_SPEAKING', title: 'Listening and speaking skills', marks: 20, category: 'internal', calculation: 'Assess specified-word dictation, dictation based on specified content, oral response/description, storytelling and language-function presentation using the subject rubric.' },
+      { code: 'READING_WRITING', title: 'Reading and writing skills', marks: 16, category: 'internal', calculation: 'Assess recitation, reading comprehension, dictation, guided writing, response writing and independent writing using the stated indicators.' },
+      { code: 'TRIMESTER_EXAM', title: 'Trimester examination', marks: 10, category: 'internal', calculation: 'Convert the specified trimester examination result to the 10-mark internal component.' },
+    ],
+    calculationRule: 'The Grades 6-8 Nepali internal assessment allocation is 4 + 20 + 16 + 10 = 50; external assessment contributes the remaining 50. This scheme is subject- and grade-band-specific.',
+    sourceLocation: { page: 13, section: 'Nepali Grades 6-8; Internal Assessment allocation and skill rubrics' },
+  },
+  {
+    schemeCode: 'CDC-BASIC48-ENGLISH-2080',
+    sourceCode: 'CDC-INTERNAL-ASSESSMENT-BASIC-4-8-2080',
+    title: 'English Grades 4-8 internal and external assessment',
+    grades: [4,5,6,7,8], subjectCode: 'ENG', applicability: 'subject_specific',
+    internalTotal: 50, externalTotal: 50,
+    components: [
+      { code: 'PARTICIPATION', title: 'Attendance and learning participation', marks: 4, category: 'internal', calculation: 'Attendance (2) and performance in teaching-learning activities (2) are assessed using the participation indicators.' },
+      { code: 'READING_WRITING', title: 'Reading and writing skills', marks: 16, category: 'internal', calculation: 'Assess reading and writing with equal skill weighting; use the prescribed task types and rubrics.' },
+      { code: 'LISTENING_SPEAKING', title: 'Listening and speaking skills', marks: 20, category: 'internal', calculation: 'Record five tasks per terminal: two listening, two speaking and one integrated task; each task carries 4 marks.' },
+      { code: 'TERMINAL_TEST', title: 'Terminal test', marks: 10, category: 'internal', calculation: 'At least two terminal tests are administered; convert the specified terminal-test result to 10 marks and retain evidence in the learner portfolio.' },
+    ],
+    calculationRule: 'The Grades 4-8 English internal assessment allocation is 4 + 16 + 20 + 10 = 50; external assessment contributes the remaining 50. Maintain a student portfolio with task evidence. Do not generalize this allocation to other subjects.',
+    sourceLocation: { page: 21, section: 'English Grades 4-8; Internal Assessment allocation and skill rubrics' },
+  },
+  {
     schemeCode: 'CDC-BASIC48-SOCIAL-STUDIES-2080',
     sourceCode: 'CDC-INTERNAL-ASSESSMENT-BASIC-4-8-2080',
     title: 'Social Studies and Human Value Education Grades 4-8 internal and external assessment',
