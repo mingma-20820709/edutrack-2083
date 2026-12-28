@@ -3163,8 +3163,8 @@ async function main() {
   if (curriculumSubjectDocs.some((item) =>
     item.grade < 0 || item.grade > 12 ||
     (item.grade === 0 && item.educationLevel !== 'ECED') ||
-    (item.creditHours !== undefined && item.creditHours < 0) ||
-    (item.annualWorkingHours !== undefined && item.annualWorkingHours < 0),
+    ('creditHours' in item && typeof item.creditHours === 'number' && item.creditHours < 0) ||
+    ('annualWorkingHours' in item && typeof item.annualWorkingHours === 'number' && item.annualWorkingHours < 0),
   )) {
     throw new Error('Invalid grade or negative credit/working hours detected in CDC curriculum subject seed.');
   }
