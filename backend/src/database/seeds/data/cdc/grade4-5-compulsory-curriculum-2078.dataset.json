@@ -1,0 +1,602 @@
+{
+  "formatVersion": 1,
+  "datasetCode": "CDC-BASIC-2078-G4-5-COMPULSORY",
+  "datasetVersion": "0.1.0-draft",
+  "status": "draft",
+  "generatedAt": "2026-12-28",
+  "coverage": {
+    "level": "basic",
+    "grades": [
+      4,
+      5
+    ],
+    "subject": "All compulsory curriculum subjects",
+    "curriculumEdition": "2078 BS; First Edition 2079",
+    "completeness": "grade-subject-workload-structure-only",
+    "notes": "Draft structural tranche based on CDC's official publication page and CDC Library catalogue record for the 273-page first edition, approved by Government decision dated 2078/07/11. The curriculum structure table specifies Nepali 5 weekly periods/160 annual hours; English 5/160; Mathematics 5/160; Science and Technology 5/160; Social Studies and Human Value Education 5/160; Health, Physical Education and Creative Arts 3/96; and Mother Tongue or Local Subject 4/128, totaling 32 weekly periods and 1,024 annual working hours. The structure and workload are mirrored for Grades 4 and 5 because the source table gives a shared grade-band structure. Subject-wise outcomes, content sequence, learning activities, assessment methods, textbooks and exact grade-specific differences have not yet been transcribed from the full PDF. The catalogue confirms the source identity and pagination but is not evidence for detailed subject content. Keep status draft; do not apply."
+  },
+  "sources": [
+    {
+      "code": "CDC-BASIC-G4-5-COMPULSORY-2078",
+      "title": "आधारभूत शिक्षा पाठ्यक्रम, २०७८ (कक्षा ४-५) अनिवार्य विषयहरु",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "http://lib.moecdc.gov.np/elibrary/?r=10491",
+      "publicationYear": "2078 BS",
+      "edition": "First Edition 2079",
+      "retrievedAt": "2026-12-28"
+    }
+  ],
+  "collections": {
+    "cdc_curriculum_frameworks": [
+      {
+        "code": "NCF-2076",
+        "title": "राष्ट्रिय पाठ्यक्रम प्रारूप २०७६",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      }
+    ],
+    "cdc_curriculum_versions": [
+      {
+        "code": "BASIC-2078-G4-5-COMPULSORY",
+        "title": "आधारभूत शिक्षा पाठ्यक्रम, २०७८ (कक्षा ४–५) — अनिवार्य विषयहरू",
+        "parentCode": "NCF-2076",
+        "frameworkCode": "NCF-2076",
+        "edition": "First Edition 2079; curriculum 2078 BS",
+        "coverage": "Grades 4 and 5; compulsory subjects",
+        "verificationStatus": "catalog_verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      }
+    ],
+    "cdc_education_levels": [
+      {
+        "code": "BASIC",
+        "title": "Basic Education",
+        "order": 2,
+        "verificationStatus": "catalog_verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      }
+    ],
+    "cdc_grades": [
+      {
+        "code": "G4",
+        "title": "Grade 4",
+        "parentCode": "BASIC",
+        "gradeNumber": 4,
+        "order": 4,
+        "verificationStatus": "catalog_verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "G5",
+        "title": "Grade 5",
+        "parentCode": "BASIC",
+        "gradeNumber": 5,
+        "order": 5,
+        "verificationStatus": "catalog_verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      }
+    ],
+    "cdc_programmes": [
+      {
+        "code": "GENERAL-BASIC",
+        "title": "General Basic Education",
+        "educationLevelCode": "BASIC",
+        "verificationStatus": "catalog_verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      }
+    ],
+    "cdc_subjects": [
+      {
+        "code": "NEPALI",
+        "title": "नेपाली",
+        "titleEn": "Nepali",
+        "subjectArea": "Basic Education",
+        "verificationStatus": "catalog_verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "ENGLISH",
+        "title": "अङ्ग्रेजी",
+        "titleEn": "English",
+        "subjectArea": "Basic Education",
+        "verificationStatus": "catalog_verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "MATHEMATICS",
+        "title": "गणित",
+        "titleEn": "Mathematics",
+        "subjectArea": "Basic Education",
+        "verificationStatus": "catalog_verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "SCIENCE-TECHNOLOGY",
+        "title": "विज्ञान तथा प्रविधि",
+        "titleEn": "Science and Technology",
+        "subjectArea": "Basic Education",
+        "verificationStatus": "catalog_verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "SOCIAL-STUDIES-HUMAN-VALUES",
+        "title": "सामाजिक अध्ययन तथा मानव मूल्य शिक्षा",
+        "titleEn": "Social Studies and Human Value Education",
+        "subjectArea": "Basic Education",
+        "verificationStatus": "catalog_verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "title": "स्वास्थ्य, शारीरिक तथा सिर्जनात्मक कला",
+        "titleEn": "Health, Physical Education and Creative Arts",
+        "subjectArea": "Basic Education",
+        "verificationStatus": "catalog_verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "MOTHER-TONGUE-OR-LOCAL",
+        "title": "मातृभाषा वा स्थानीय विषय",
+        "titleEn": "Mother Tongue or Local Subject",
+        "subjectArea": "Basic Education",
+        "verificationStatus": "catalog_verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      }
+    ],
+    "cdc_curriculum_subjects": [
+      {
+        "code": "BAS2078-G4-NEPALI",
+        "title": "Nepali — Grade 4",
+        "parentCode": "NEPALI",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "NEPALI",
+        "programmeCode": "GENERAL-BASIC",
+        "verificationStatus": "catalog_verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-ENGLISH",
+        "title": "English — Grade 4",
+        "parentCode": "ENGLISH",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "ENGLISH",
+        "programmeCode": "GENERAL-BASIC",
+        "verificationStatus": "catalog_verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-MATHEMATICS",
+        "title": "Mathematics — Grade 4",
+        "parentCode": "MATHEMATICS",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "MATHEMATICS",
+        "programmeCode": "GENERAL-BASIC",
+        "verificationStatus": "catalog_verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-SCIENCE-TECHNOLOGY",
+        "title": "Science and Technology — Grade 4",
+        "parentCode": "SCIENCE-TECHNOLOGY",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "programmeCode": "GENERAL-BASIC",
+        "verificationStatus": "catalog_verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-SOCIAL-STUDIES-HUMAN-VALUES",
+        "title": "Social Studies and Human Value Education — Grade 4",
+        "parentCode": "SOCIAL-STUDIES-HUMAN-VALUES",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES-HUMAN-VALUES",
+        "programmeCode": "GENERAL-BASIC",
+        "verificationStatus": "catalog_verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "title": "Health, Physical Education and Creative Arts — Grade 4",
+        "parentCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "programmeCode": "GENERAL-BASIC",
+        "verificationStatus": "catalog_verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-MOTHER-TONGUE-OR-LOCAL",
+        "title": "Mother Tongue or Local Subject — Grade 4",
+        "parentCode": "MOTHER-TONGUE-OR-LOCAL",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "MOTHER-TONGUE-OR-LOCAL",
+        "programmeCode": "GENERAL-BASIC",
+        "verificationStatus": "catalog_verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-NEPALI",
+        "title": "Nepali — Grade 5",
+        "parentCode": "NEPALI",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "NEPALI",
+        "programmeCode": "GENERAL-BASIC",
+        "verificationStatus": "catalog_verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-ENGLISH",
+        "title": "English — Grade 5",
+        "parentCode": "ENGLISH",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "ENGLISH",
+        "programmeCode": "GENERAL-BASIC",
+        "verificationStatus": "catalog_verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-MATHEMATICS",
+        "title": "Mathematics — Grade 5",
+        "parentCode": "MATHEMATICS",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "MATHEMATICS",
+        "programmeCode": "GENERAL-BASIC",
+        "verificationStatus": "catalog_verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-SCIENCE-TECHNOLOGY",
+        "title": "Science and Technology — Grade 5",
+        "parentCode": "SCIENCE-TECHNOLOGY",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "programmeCode": "GENERAL-BASIC",
+        "verificationStatus": "catalog_verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-SOCIAL-STUDIES-HUMAN-VALUES",
+        "title": "Social Studies and Human Value Education — Grade 5",
+        "parentCode": "SOCIAL-STUDIES-HUMAN-VALUES",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES-HUMAN-VALUES",
+        "programmeCode": "GENERAL-BASIC",
+        "verificationStatus": "catalog_verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "title": "Health, Physical Education and Creative Arts — Grade 5",
+        "parentCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "programmeCode": "GENERAL-BASIC",
+        "verificationStatus": "catalog_verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-MOTHER-TONGUE-OR-LOCAL",
+        "title": "Mother Tongue or Local Subject — Grade 5",
+        "parentCode": "MOTHER-TONGUE-OR-LOCAL",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "MOTHER-TONGUE-OR-LOCAL",
+        "programmeCode": "GENERAL-BASIC",
+        "verificationStatus": "catalog_verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      }
+    ],
+    "cdc_workload_rules": [],
+    "cdc_subject_workloads": [
+      {
+        "code": "BAS2078-G4-NEPALI-WORKLOAD",
+        "title": "Grade 4 Nepali prescribed workload",
+        "parentCode": "NEPALI",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "NEPALI",
+        "programmeCode": "GENERAL-BASIC",
+        "weeklyPeriods": 5,
+        "annualWorkingHours": 160,
+        "workloadBasis": "official",
+        "verificationStatus": "catalog_verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Grade-band workload table in the Grade 4–5 Basic Education Curriculum 2078; grade-level rows are mirrored for Grades 4 and 5 pending subject-section inspection."
+      },
+      {
+        "code": "BAS2078-G4-ENGLISH-WORKLOAD",
+        "title": "Grade 4 English prescribed workload",
+        "parentCode": "ENGLISH",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "ENGLISH",
+        "programmeCode": "GENERAL-BASIC",
+        "weeklyPeriods": 5,
+        "annualWorkingHours": 160,
+        "workloadBasis": "official",
+        "verificationStatus": "catalog_verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Grade-band workload table in the Grade 4–5 Basic Education Curriculum 2078; grade-level rows are mirrored for Grades 4 and 5 pending subject-section inspection."
+      },
+      {
+        "code": "BAS2078-G4-MATHEMATICS-WORKLOAD",
+        "title": "Grade 4 Mathematics prescribed workload",
+        "parentCode": "MATHEMATICS",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "MATHEMATICS",
+        "programmeCode": "GENERAL-BASIC",
+        "weeklyPeriods": 5,
+        "annualWorkingHours": 160,
+        "workloadBasis": "official",
+        "verificationStatus": "catalog_verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Grade-band workload table in the Grade 4–5 Basic Education Curriculum 2078; grade-level rows are mirrored for Grades 4 and 5 pending subject-section inspection."
+      },
+      {
+        "code": "BAS2078-G4-SCIENCE-TECHNOLOGY-WORKLOAD",
+        "title": "Grade 4 Science and Technology prescribed workload",
+        "parentCode": "SCIENCE-TECHNOLOGY",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "programmeCode": "GENERAL-BASIC",
+        "weeklyPeriods": 5,
+        "annualWorkingHours": 160,
+        "workloadBasis": "official",
+        "verificationStatus": "catalog_verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Grade-band workload table in the Grade 4–5 Basic Education Curriculum 2078; grade-level rows are mirrored for Grades 4 and 5 pending subject-section inspection."
+      },
+      {
+        "code": "BAS2078-G4-SOCIAL-STUDIES-HUMAN-VALUES-WORKLOAD",
+        "title": "Grade 4 Social Studies and Human Value Education prescribed workload",
+        "parentCode": "SOCIAL-STUDIES-HUMAN-VALUES",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES-HUMAN-VALUES",
+        "programmeCode": "GENERAL-BASIC",
+        "weeklyPeriods": 5,
+        "annualWorkingHours": 160,
+        "workloadBasis": "official",
+        "verificationStatus": "catalog_verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Grade-band workload table in the Grade 4–5 Basic Education Curriculum 2078; grade-level rows are mirrored for Grades 4 and 5 pending subject-section inspection."
+      },
+      {
+        "code": "BAS2078-G4-HEALTH-PHYSICAL-CREATIVE-ARTS-WORKLOAD",
+        "title": "Grade 4 Health, Physical Education and Creative Arts prescribed workload",
+        "parentCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "programmeCode": "GENERAL-BASIC",
+        "weeklyPeriods": 3,
+        "annualWorkingHours": 96,
+        "workloadBasis": "official",
+        "verificationStatus": "catalog_verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Grade-band workload table in the Grade 4–5 Basic Education Curriculum 2078; grade-level rows are mirrored for Grades 4 and 5 pending subject-section inspection."
+      },
+      {
+        "code": "BAS2078-G4-MOTHER-TONGUE-OR-LOCAL-WORKLOAD",
+        "title": "Grade 4 Mother Tongue or Local Subject prescribed workload",
+        "parentCode": "MOTHER-TONGUE-OR-LOCAL",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "MOTHER-TONGUE-OR-LOCAL",
+        "programmeCode": "GENERAL-BASIC",
+        "weeklyPeriods": 4,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "verificationStatus": "catalog_verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Grade-band workload table in the Grade 4–5 Basic Education Curriculum 2078; grade-level rows are mirrored for Grades 4 and 5 pending subject-section inspection."
+      },
+      {
+        "code": "BAS2078-G5-NEPALI-WORKLOAD",
+        "title": "Grade 5 Nepali prescribed workload",
+        "parentCode": "NEPALI",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "NEPALI",
+        "programmeCode": "GENERAL-BASIC",
+        "weeklyPeriods": 5,
+        "annualWorkingHours": 160,
+        "workloadBasis": "official",
+        "verificationStatus": "catalog_verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Grade-band workload table in the Grade 4–5 Basic Education Curriculum 2078; grade-level rows are mirrored for Grades 4 and 5 pending subject-section inspection."
+      },
+      {
+        "code": "BAS2078-G5-ENGLISH-WORKLOAD",
+        "title": "Grade 5 English prescribed workload",
+        "parentCode": "ENGLISH",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "ENGLISH",
+        "programmeCode": "GENERAL-BASIC",
+        "weeklyPeriods": 5,
+        "annualWorkingHours": 160,
+        "workloadBasis": "official",
+        "verificationStatus": "catalog_verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Grade-band workload table in the Grade 4–5 Basic Education Curriculum 2078; grade-level rows are mirrored for Grades 4 and 5 pending subject-section inspection."
+      },
+      {
+        "code": "BAS2078-G5-MATHEMATICS-WORKLOAD",
+        "title": "Grade 5 Mathematics prescribed workload",
+        "parentCode": "MATHEMATICS",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "MATHEMATICS",
+        "programmeCode": "GENERAL-BASIC",
+        "weeklyPeriods": 5,
+        "annualWorkingHours": 160,
+        "workloadBasis": "official",
+        "verificationStatus": "catalog_verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Grade-band workload table in the Grade 4–5 Basic Education Curriculum 2078; grade-level rows are mirrored for Grades 4 and 5 pending subject-section inspection."
+      },
+      {
+        "code": "BAS2078-G5-SCIENCE-TECHNOLOGY-WORKLOAD",
+        "title": "Grade 5 Science and Technology prescribed workload",
+        "parentCode": "SCIENCE-TECHNOLOGY",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "programmeCode": "GENERAL-BASIC",
+        "weeklyPeriods": 5,
+        "annualWorkingHours": 160,
+        "workloadBasis": "official",
+        "verificationStatus": "catalog_verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Grade-band workload table in the Grade 4–5 Basic Education Curriculum 2078; grade-level rows are mirrored for Grades 4 and 5 pending subject-section inspection."
+      },
+      {
+        "code": "BAS2078-G5-SOCIAL-STUDIES-HUMAN-VALUES-WORKLOAD",
+        "title": "Grade 5 Social Studies and Human Value Education prescribed workload",
+        "parentCode": "SOCIAL-STUDIES-HUMAN-VALUES",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES-HUMAN-VALUES",
+        "programmeCode": "GENERAL-BASIC",
+        "weeklyPeriods": 5,
+        "annualWorkingHours": 160,
+        "workloadBasis": "official",
+        "verificationStatus": "catalog_verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Grade-band workload table in the Grade 4–5 Basic Education Curriculum 2078; grade-level rows are mirrored for Grades 4 and 5 pending subject-section inspection."
+      },
+      {
+        "code": "BAS2078-G5-HEALTH-PHYSICAL-CREATIVE-ARTS-WORKLOAD",
+        "title": "Grade 5 Health, Physical Education and Creative Arts prescribed workload",
+        "parentCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "programmeCode": "GENERAL-BASIC",
+        "weeklyPeriods": 3,
+        "annualWorkingHours": 96,
+        "workloadBasis": "official",
+        "verificationStatus": "catalog_verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Grade-band workload table in the Grade 4–5 Basic Education Curriculum 2078; grade-level rows are mirrored for Grades 4 and 5 pending subject-section inspection."
+      },
+      {
+        "code": "BAS2078-G5-MOTHER-TONGUE-OR-LOCAL-WORKLOAD",
+        "title": "Grade 5 Mother Tongue or Local Subject prescribed workload",
+        "parentCode": "MOTHER-TONGUE-OR-LOCAL",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "MOTHER-TONGUE-OR-LOCAL",
+        "programmeCode": "GENERAL-BASIC",
+        "weeklyPeriods": 4,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "verificationStatus": "catalog_verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Grade-band workload table in the Grade 4–5 Basic Education Curriculum 2078; grade-level rows are mirrored for Grades 4 and 5 pending subject-section inspection."
+      }
+    ],
+    "cdc_textbooks": [],
+    "cdc_textbook_editions": [],
+    "cdc_content_nodes": [],
+    "cdc_learning_outcomes": []
+  }
+}
