@@ -12,8 +12,8 @@
     ],
     "subject": "All compulsory curriculum subjects",
     "curriculumEdition": "2078 BS; First Edition 2079",
-    "completeness": "grade-subject-workload-and-grade-band-competency-structure; subject-specific content/outcomes/assessment still in progress",
-    "notes": "The complete 273-page First Edition 2079 compulsory-subject curriculum has now been inspected as a PDF copy whose cover and approval details match the official CDC catalogue record. The copy is hosted by a school website; the CDC catalogue record remains the official bibliographic source. The document contents identify six CDC-authored subject sections (Nepali, English, Mathematics, Science and Technology, Social Studies and Human Value Education, and Health/Physical/Creative Arts); the mother-tongue/local subject curriculum is developed by the local level. Table 4 prescribes 32 credit hours / 1,024 annual working hours across the grade band: Nepali 5/160, English 5/160, Mathematics 5/160, Science and Technology 5/160, Social Studies and Human Value Education 5/160, Health/Physical/Creative Arts 3/96, and Mother Tongue or Local Subject 4/128. These are credit-hour and annual-working-hour values; the source does not label the first column as weekly periods. The subject-level outcomes, detailed content sequence, activities, assessment and grade-specific differences are not yet fully transcribed. Keep dataset draft and do not apply."
+    "completeness": "curriculum metadata, grade-subject workload, grade-band competencies, and subject-level competency statements for Nepali, English, Mathematics and Science & Technology; grade-wise learning outcomes, unit/content sequences, activities and assessment for all subjects remain in progress",
+    "notes": "The complete 273-page First Edition 2079 compulsory-subject curriculum has now been inspected as a PDF copy whose cover and approval details match the official CDC catalogue record. The copy is hosted by a school website; the CDC catalogue record remains the official bibliographic source. The document contents identify six CDC-authored subject sections (Nepali, English, Mathematics, Science and Technology, Social Studies and Human Value Education, and Health/Physical/Creative Arts); the mother-tongue/local subject curriculum is developed by the local level. Table 4 prescribes 32 credit hours / 1,024 annual working hours across the grade band: Nepali 5/160, English 5/160, Mathematics 5/160, Science and Technology 5/160, Social Studies and Human Value Education 5/160, Health/Physical/Creative Arts 3/96, and Mother Tongue or Local Subject 4/128. These are credit-hour and annual-working-hour values; the source does not label the first column as weekly periods. The subject-level outcomes, detailed content sequence, activities, assessment and grade-specific differences are not yet fully transcribed. Keep dataset draft and do not apply. Subject-level competencies have now been transcribed from the Nepali (printed pp. 14–15), English (p. 45), Mathematics (p. 61), and Science and Technology (p. 22) sections: 9 Nepali, 9 English, 7 Mathematics and 7 Science and Technology statements. They are stage-level Grade 4–5 competencies, shared across both grade links, not duplicated as grade-specific outcomes. The remaining Social Studies/Human Value Education and Health/Physical/Creative Arts competency sections, all grade-wise learning outcomes, detailed content sequences, learning activities and assessment tables remain to be extracted."
   },
   "sources": [
     {
@@ -710,6 +710,550 @@
         "order": 6,
         "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
         "sourcePage": "2",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-5-NEPALI-COMPETENCY-01",
+        "title": "शब्दको अक्षर संरचनागत ध्वनि सचेततासहितको उच्चारण",
+        "nodeType": "COMPETENCY",
+        "order": 1,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "subjectCode": "NEPALI",
+        "curriculumSubjectCodes": [
+          "BAS2078-G4-NEPALI",
+          "BAS2078-G5-NEPALI"
+        ],
+        "sourcePage": "14-15",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-5-NEPALI-COMPETENCY-02",
+        "title": "विविध विषयवस्तुमा आधारित मौखिक तथा लिखित सञ्चार",
+        "nodeType": "COMPETENCY",
+        "order": 2,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "subjectCode": "NEPALI",
+        "curriculumSubjectCodes": [
+          "BAS2078-G4-NEPALI",
+          "BAS2078-G5-NEPALI"
+        ],
+        "sourcePage": "14-15",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-5-NEPALI-COMPETENCY-03",
+        "title": "पाठको प्रवाहपूर्ण पठन गरी विषयवस्तुको बोध र सन्दर्भपरक अभिव्यक्ति",
+        "nodeType": "COMPETENCY",
+        "order": 3,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "subjectCode": "NEPALI",
+        "curriculumSubjectCodes": [
+          "BAS2078-G4-NEPALI",
+          "BAS2078-G5-NEPALI"
+        ],
+        "sourcePage": "14-15",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-5-NEPALI-COMPETENCY-04",
+        "title": "विभिन्न पाठ्यसामग्रीबाट तथ्य, मूल्य एवम् विचार ग्रहण गरी भाषिक कार्य सम्पादन",
+        "nodeType": "COMPETENCY",
+        "order": 4,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "subjectCode": "NEPALI",
+        "curriculumSubjectCodes": [
+          "BAS2078-G4-NEPALI",
+          "BAS2078-G5-NEPALI"
+        ],
+        "sourcePage": "14-15",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-5-NEPALI-COMPETENCY-05",
+        "title": "चित्र, वस्तु, घटना, परिवेश र पाठगत सन्दर्भका आधारमा विषयवस्तुको बोध र तार्किक अभिव्यक्ति",
+        "nodeType": "COMPETENCY",
+        "order": 5,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "subjectCode": "NEPALI",
+        "curriculumSubjectCodes": [
+          "BAS2078-G4-NEPALI",
+          "BAS2078-G5-NEPALI"
+        ],
+        "sourcePage": "14-15",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-5-NEPALI-COMPETENCY-06",
+        "title": "सामाजिक र सांस्कृतिक मूल्यप्रति सचेतनासहित भाषाको शिष्ट प्रयोग",
+        "nodeType": "COMPETENCY",
+        "order": 6,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "subjectCode": "NEPALI",
+        "curriculumSubjectCodes": [
+          "BAS2078-G4-NEPALI",
+          "BAS2078-G5-NEPALI"
+        ],
+        "sourcePage": "14-15",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-5-NEPALI-COMPETENCY-07",
+        "title": "भाषिक प्रकार्यका आधारमा सन्दर्भगत भाषाको प्रयोग",
+        "nodeType": "COMPETENCY",
+        "order": 7,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "subjectCode": "NEPALI",
+        "curriculumSubjectCodes": [
+          "BAS2078-G4-NEPALI",
+          "BAS2078-G5-NEPALI"
+        ],
+        "sourcePage": "14-15",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-5-NEPALI-COMPETENCY-08",
+        "title": "दैनिक व्यवहारका लागि आवश्यक मानक भाषाको प्रयोग",
+        "nodeType": "COMPETENCY",
+        "order": 8,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "subjectCode": "NEPALI",
+        "curriculumSubjectCodes": [
+          "BAS2078-G4-NEPALI",
+          "BAS2078-G5-NEPALI"
+        ],
+        "sourcePage": "14-15",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-5-NEPALI-COMPETENCY-09",
+        "title": "सिर्जनात्मक तथा समालोचनात्मक सिपको उपयोग गरी भाषिक सञ्चार र समस्या समाधान",
+        "nodeType": "COMPETENCY",
+        "order": 9,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "subjectCode": "NEPALI",
+        "curriculumSubjectCodes": [
+          "BAS2078-G4-NEPALI",
+          "BAS2078-G5-NEPALI"
+        ],
+        "sourcePage": "14-15",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-5-ENGLISH-COMPETENCY-01",
+        "title": "Listen and respond to familiar everyday expressions in English.",
+        "nodeType": "COMPETENCY",
+        "order": 1,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCodes": [
+          "BAS2078-G4-ENGLISH",
+          "BAS2078-G5-ENGLISH"
+        ],
+        "sourcePage": "45",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-5-ENGLISH-COMPETENCY-02",
+        "title": "Comprehend and follow slowly and carefully articulated simple speeches on familiar topics.",
+        "nodeType": "COMPETENCY",
+        "order": 2,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCodes": [
+          "BAS2078-G4-ENGLISH",
+          "BAS2078-G5-ENGLISH"
+        ],
+        "sourcePage": "45",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-5-ENGLISH-COMPETENCY-03",
+        "title": "Communicate ideas, opinions and emotions orally in various personal and local situations.",
+        "nodeType": "COMPETENCY",
+        "order": 3,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCodes": [
+          "BAS2078-G4-ENGLISH",
+          "BAS2078-G5-ENGLISH"
+        ],
+        "sourcePage": "45",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-5-ENGLISH-COMPETENCY-04",
+        "title": "Respond to basic language functions.",
+        "nodeType": "COMPETENCY",
+        "order": 4,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCodes": [
+          "BAS2078-G4-ENGLISH",
+          "BAS2078-G5-ENGLISH"
+        ],
+        "sourcePage": "45",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-5-ENGLISH-COMPETENCY-05",
+        "title": "Read varieties of simple texts on familiar topics for understanding and pleasure.",
+        "nodeType": "COMPETENCY",
+        "order": 5,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCodes": [
+          "BAS2078-G4-ENGLISH",
+          "BAS2078-G5-ENGLISH"
+        ],
+        "sourcePage": "45",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-5-ENGLISH-COMPETENCY-06",
+        "title": "Show good control over basic vocabularies.",
+        "nodeType": "COMPETENCY",
+        "order": 6,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCodes": [
+          "BAS2078-G4-ENGLISH",
+          "BAS2078-G5-ENGLISH"
+        ],
+        "sourcePage": "45",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-5-ENGLISH-COMPETENCY-07",
+        "title": "Write short and simple sentences to create a text.",
+        "nodeType": "COMPETENCY",
+        "order": 7,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCodes": [
+          "BAS2078-G4-ENGLISH",
+          "BAS2078-G5-ENGLISH"
+        ],
+        "sourcePage": "45",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-5-ENGLISH-COMPETENCY-08",
+        "title": "Be familiar with English sounds and their structures.",
+        "nodeType": "COMPETENCY",
+        "order": 8,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCodes": [
+          "BAS2078-G4-ENGLISH",
+          "BAS2078-G5-ENGLISH"
+        ],
+        "sourcePage": "45",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-5-ENGLISH-COMPETENCY-09",
+        "title": "Show an understanding of basic English grammar.",
+        "nodeType": "COMPETENCY",
+        "order": 9,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCodes": [
+          "BAS2078-G4-ENGLISH",
+          "BAS2078-G5-ENGLISH"
+        ],
+        "sourcePage": "45",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-5-MATHEMATICS-COMPETENCY-01",
+        "title": "रेखा तथा कोणहरूको नाप र रचना एवम् ठोस वस्तुहरूको विभिन्न भागहरूको पहिचान",
+        "nodeType": "COMPETENCY",
+        "order": 1,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCodes": [
+          "BAS2078-G4-MATHEMATICS",
+          "BAS2078-G5-MATHEMATICS"
+        ],
+        "sourcePage": "61",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-5-MATHEMATICS-COMPETENCY-02",
+        "title": "देवनागरी र हिन्दु अरबीक अङ्कमा करोडसम्मका सङ्ख्याहरूको गणना र प्रयोग",
+        "nodeType": "COMPETENCY",
+        "order": 2,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCodes": [
+          "BAS2078-G4-MATHEMATICS",
+          "BAS2078-G5-MATHEMATICS"
+        ],
+        "sourcePage": "61",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-5-MATHEMATICS-COMPETENCY-03",
+        "title": "जोड, घटाउ, गुणन र भाग समावेश भएका दैनिक जीवनका गणितीय समस्या समाधान",
+        "nodeType": "COMPETENCY",
+        "order": 3,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCodes": [
+          "BAS2078-G4-MATHEMATICS",
+          "BAS2078-G5-MATHEMATICS"
+        ],
+        "sourcePage": "61",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-5-MATHEMATICS-COMPETENCY-04",
+        "title": "भिन्न, दशमलव र प्रतिशतसम्बन्धी सरल व्यावहारिक समस्याहरूको समाधान",
+        "nodeType": "COMPETENCY",
+        "order": 4,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCodes": [
+          "BAS2078-G4-MATHEMATICS",
+          "BAS2078-G5-MATHEMATICS"
+        ],
+        "sourcePage": "61",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-5-MATHEMATICS-COMPETENCY-05",
+        "title": "तापसम्बन्धी दैनिक जीवनसँग सम्बन्धित व्यावहारिक समस्याहरुको समाधान",
+        "nodeType": "COMPETENCY",
+        "order": 5,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCodes": [
+          "BAS2078-G4-MATHEMATICS",
+          "BAS2078-G5-MATHEMATICS"
+        ],
+        "sourcePage": "61",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-5-MATHEMATICS-COMPETENCY-06",
+        "title": "तालिका र चित्रको आधारमा जानकारी आदानप्रदान एवम् निर्माण",
+        "nodeType": "COMPETENCY",
+        "order": 6,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCodes": [
+          "BAS2078-G4-MATHEMATICS",
+          "BAS2078-G5-MATHEMATICS"
+        ],
+        "sourcePage": "61",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-5-MATHEMATICS-COMPETENCY-07",
+        "title": "बीजीय अभिव्यञ्जक र समीकरणसम्बन्धी साधारण समस्या समाधान",
+        "nodeType": "COMPETENCY",
+        "order": 7,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCodes": [
+          "BAS2078-G4-MATHEMATICS",
+          "BAS2078-G5-MATHEMATICS"
+        ],
+        "sourcePage": "61",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-5-SCIENCE-TECHNOLOGY-COMPETENCY-01",
+        "title": "वैज्ञानिक सिकाइ प्रक्रियाको बोध तथा विज्ञान प्रक्रियागत सिपको प्रयोग",
+        "nodeType": "COMPETENCY",
+        "order": 1,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCodes": [
+          "BAS2078-G4-SCIENCE-TECHNOLOGY",
+          "BAS2078-G5-SCIENCE-TECHNOLOGY"
+        ],
+        "sourcePage": "22",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-5-SCIENCE-TECHNOLOGY-COMPETENCY-02",
+        "title": "दैनिक जीवनमा सूचना तथा सञ्चार प्रविधिको प्रयोग र सावधानीका उपायहरू अवलम्बन",
+        "nodeType": "COMPETENCY",
+        "order": 2,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCodes": [
+          "BAS2078-G4-SCIENCE-TECHNOLOGY",
+          "BAS2078-G5-SCIENCE-TECHNOLOGY"
+        ],
+        "sourcePage": "22",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-5-SCIENCE-TECHNOLOGY-COMPETENCY-03",
+        "title": "जीवको वर्गीकरण तथा जीवनप्रक्रियासम्बन्धी आधारभूत जानकारी",
+        "nodeType": "COMPETENCY",
+        "order": 3,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCodes": [
+          "BAS2078-G4-SCIENCE-TECHNOLOGY",
+          "BAS2078-G5-SCIENCE-TECHNOLOGY"
+        ],
+        "sourcePage": "22",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-5-SCIENCE-TECHNOLOGY-COMPETENCY-04",
+        "title": "जीव र वातावरणबीचको अन्तरसम्बन्ध र सन्तुलनको महत्व बोध",
+        "nodeType": "COMPETENCY",
+        "order": 4,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCodes": [
+          "BAS2078-G4-SCIENCE-TECHNOLOGY",
+          "BAS2078-G5-SCIENCE-TECHNOLOGY"
+        ],
+        "sourcePage": "22",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-5-SCIENCE-TECHNOLOGY-COMPETENCY-05",
+        "title": "मौसम र प्राकृतिक विपद्को आधारभूत जानकारी तथा सो अनुसारका अनुकूलनका उपायहरू अवलम्बन",
+        "nodeType": "COMPETENCY",
+        "order": 5,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCodes": [
+          "BAS2078-G4-SCIENCE-TECHNOLOGY",
+          "BAS2078-G5-SCIENCE-TECHNOLOGY"
+        ],
+        "sourcePage": "22",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-5-SCIENCE-TECHNOLOGY-COMPETENCY-06",
+        "title": "पदार्थ र शक्तिका आधारभूत विशेषताहरूको जानकारी लिई दैनिक जीवनमा प्रयोग",
+        "nodeType": "COMPETENCY",
+        "order": 6,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCodes": [
+          "BAS2078-G4-SCIENCE-TECHNOLOGY",
+          "BAS2078-G5-SCIENCE-TECHNOLOGY"
+        ],
+        "sourcePage": "22",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-5-SCIENCE-TECHNOLOGY-COMPETENCY-07",
+        "title": "पृथ्वीको बनोट तथा आकाशीय पिण्डहरूको सामान्य जानकारी",
+        "nodeType": "COMPETENCY",
+        "order": 7,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCodes": [
+          "BAS2078-G4-SCIENCE-TECHNOLOGY",
+          "BAS2078-G5-SCIENCE-TECHNOLOGY"
+        ],
+        "sourcePage": "22",
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
