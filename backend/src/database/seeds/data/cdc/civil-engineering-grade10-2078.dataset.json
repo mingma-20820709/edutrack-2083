@@ -4,7 +4,7 @@
   "datasetVersion": "1.0.0",
   "status": "verified",
   "generatedAt": "2026-12-28",
-  "coverageNote": "Verified Grade 10 slice of the CDC Secondary Level Civil Engineering curriculum 2078. Includes Building Construction and Drawing, Highway Engineering, Engineering Surveying–I, and Estimating, Costing and Supervision–I. Each subject is 4 credit hours / 128 annual working hours with 64 theory and 64 practical hours. Official unit headings, scope/sequence topic summaries, unit workload, practical/project activities and assessment metadata are included. Outcome records are concise unit-level summaries, not verbatim copies of every numbered outcome. Grade 11–12 remains separate work.",
+  "coverageNote": "Verified Grade 10 slice of the CDC Secondary Level Civil Engineering curriculum 2078. Includes Building Construction and Drawing, Highway Engineering, Engineering Surveying–I, and Estimating, Costing and Supervision–I. Each subject is 4 credit hours / 128 annual working hours with 64 theory and 64 practical hours. Official unit headings, scope/sequence topic summaries, unit workload, official practical/project activities, with activity-hour allocations reconciled to the source's 64-hour practical total and assessment metadata are included. Outcome records are concise unit-level summaries, not verbatim copies of every numbered outcome. Grade 11–12 remains separate work.",
   "sources": [
     {
       "code": "CDC-CIVIL-ENGINEERING-CURRICULUM-G9-12-2078",
@@ -3102,7 +3102,7 @@
         "subjectCode": "TVET-CIVIL-G10-HIGHWAY-ENGINEERING",
         "curriculumSubjectCode": "TVET2078-G10-CIVIL-HIGHWAY",
         "sourcePage": "73-85",
-        "activityHours": 11,
+        "activityHours": 8,
         "curriculumTrack": "technical_vocational"
       },
       {
@@ -5407,7 +5407,7 @@
         "subjectCode": "TVET-CIVIL-G10-ESTIMATING-COSTING-SUPERVISION",
         "curriculumSubjectCode": "TVET2078-G10-CIVIL-ESTIMATING",
         "sourcePage": "101-108",
-        "activityHours": 20,
+        "activityHours": 24,
         "curriculumTrack": "technical_vocational"
       },
       {
@@ -5444,24 +5444,6 @@
         "curriculumSubjectCode": "TVET2078-G10-CIVIL-ESTIMATING",
         "sourcePage": "101-108",
         "activityHours": 4,
-        "curriculumTrack": "technical_vocational"
-      },
-      {
-        "code": "TVET2078-G10-CIVIL-ESTIMATING-P06",
-        "title": "Prepare a construction-site layout showing its major components.",
-        "verificationStatus": "verified",
-        "sourceCodes": [
-          "CDC-CIVIL-ENGINEERING-CURRICULUM-G9-12-2078"
-        ],
-        "nodeType": "ACTIVITY",
-        "order": 90,
-        "parentCode": "TVET2078-G10-CIVIL-ESTIMATING-U06",
-        "curriculumVersionCode": "TVET-SEC-2078-G10-CIVIL-ENGINEERING",
-        "gradeCode": "G10",
-        "subjectCode": "TVET-CIVIL-G10-ESTIMATING-COSTING-SUPERVISION",
-        "curriculumSubjectCode": "TVET2078-G10-CIVIL-ESTIMATING",
-        "sourcePage": "101-108",
-        "activityHours": 5,
         "curriculumTrack": "technical_vocational"
       },
       {
