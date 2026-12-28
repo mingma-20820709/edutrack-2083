@@ -4205,6 +4205,35 @@ const gradeFourNepaliTeacherGuideRows: Array<{ day: number; pdfPage: number; pri
       { skillArea: 'writing', indicator: 'Write a collected local folk song clearly and legibly.' },
     ],
   },
+  {
+    day: 1, pdfPage: 203, printedPage: 196, unitCode: 'MUSEUM', themeTitle: 'नारायणहिटी दरबार सङ्ग्रहालय',
+    outcomes: [
+      { skillArea: 'speaking', indicator: 'Discuss the lesson topic after understanding the introductory text.' },
+      { skillArea: 'speaking', indicator: 'Understand and describe the lesson-related picture.' },
+      { skillArea: 'reading', indicator: 'Read the specified essay paragraphs aloud accurately with appropriate pace and pauses.' },
+      { skillArea: 'vocabulary', indicator: 'Understand the meanings of new words and use them in sentences.' },
+      { skillArea: 'reading', indicator: 'Answer comprehension questions based on the essay.' },
+    ],
+  },
+  {
+    day: 2, pdfPage: 205, printedPage: 198, unitCode: 'MUSEUM', themeTitle: 'नारायणहिटी दरबार सङ्ग्रहालय',
+    outcomes: [
+      { skillArea: 'reading', indicator: 'Read specified essay paragraphs aloud within a measured time, using appropriate pace and pauses.' },
+      { skillArea: 'vocabulary', indicator: 'Pronounce specified words accurately, understand their meanings and use them in sentences.' },
+      { skillArea: 'reading', indicator: 'Answer comprehension questions based on the specified essay paragraphs.' },
+      { skillArea: 'speaking', indicator: 'Describe a specified cultural topic using relevant details.' },
+    ],
+  },
+  {
+    day: 3, pdfPage: 207, printedPage: 200, unitCode: 'MUSEUM', themeTitle: 'नारायणहिटी दरबार सङ्ग्रहालय',
+    outcomes: [
+      { skillArea: 'reading', indicator: 'Read the specified essay paragraphs aloud accurately with appropriate pace and pauses.' },
+      { skillArea: 'vocabulary', indicator: 'Pronounce specified words accurately.' },
+      { skillArea: 'vocabulary', indicator: 'Understand the meanings of new words and use them in sentences.' },
+      { skillArea: 'reading', indicator: 'Read the specified paragraphs silently and answer comprehension questions.' },
+      { skillArea: 'reading', indicator: 'Identify the structure of the essay.' },
+    ],
+  },
 ];
 const gradeFourNepaliTeacherGuideLearningOutcomes = gradeFourNepaliTeacherGuideRows.flatMap((group) =>
   group.outcomes.map((outcome, index) => ({
