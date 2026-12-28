@@ -3140,6 +3140,20 @@ async function main() {
   if (outcomeCodes.some((code) => !code) || new Set(outcomeCodes).size !== outcomeCodes.length) {
     throw new Error('Duplicate or missing learning outcomeCode detected in seed data.');
   }
+  const curriculumSubjectKeys = curriculumSubjectDocs.map((item) =>
+    [item.educationLevel, item.grade, item.subjectCode, item.sourceVersion].join(':'),
+  );
+  if (curriculumSubjectKeys.some((key) => !key) || new Set(curriculumSubjectKeys).size !== curriculumSubjectKeys.length) {
+    throw new Error('Duplicate or missing CDC curriculum subject natural key detected in seed data.');
+  }
+  if (curriculumSubjectDocs.some((item) =>
+    item.grade < 0 || item.grade > 12 ||
+    (item.grade === 0 && item.educationLevel !== 'ECED') ||
+    (item.creditHours !== undefined && item.creditHours < 0) ||
+    (item.annualWorkingHours !== undefined && item.annualWorkingHours < 0),
+  )) {
+    throw new Error('Invalid grade or negative credit/working hours detected in CDC curriculum subject seed.');
+  }
   const requiredSourceDocs = [...activityDocs, ...schemeDocs, ...rubricDocs, ...methodDocs, ...outcomeDocs, ...scaleDocs, ...curriculumSubjectDocs];
   if (requiredSourceDocs.some((item) => !item.sourceId)) {
     throw new Error('A seeded record references a sourceCode that is not registered in the source manifest.');
