@@ -243,3 +243,7 @@ The seed includes the Grades 4-5 Nepali scheme from the 2080 Internal Assessment
 ### Grades 4-8 Mathematics assessment scheme
 
 The seed includes the Grades 4-8 Mathematics scheme from the 2080 Internal Assessment Standards (printed page 28): 50 internal marks and 50 external marks. Internal marks are classroom participation 4, quarterly examinations 10, and practical/project work 36 (practical 20 and project 16). Unit-wise records and the mathematics-specific practical/project rubrics are retained; this scheme is not generalized to other subjects.
+
+### Grades 4-8 Health, Physical Education and Creative Arts assessment scheme
+
+The seed includes the subject-specific Grades 4-8 scheme from the 2080 Internal Assessment Standards (printed page 50): 50 internal marks and 50 external marks. Internal marks are participation 4, health project work 8, physical education practical work 14, creative arts practical/project work 14, and quarterly examinations 10. The three practical/project areas remain separate because the source prescribes distinct rubrics and records.
