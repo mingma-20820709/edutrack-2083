@@ -18,6 +18,10 @@ The active delivery scope is ECED through Grade 10. The queue is ordered by educ
 
 For every level, import only after inspecting the complete applicable official document. Record approval/effective status, edition, language, subject or integrated theme structure, workload, learning outcomes, content sequence and assessment separately. A catalogue entry, publication-page title, teacher guide or specification grid alone is not proof that the full curriculum content has been imported. Grade 11–12 extraction is paused while this queue is active.
 
+### First verified ECED source (original 2077 edition)
+
+The original CDC-published ECED curriculum PDF is now registered separately from the 2082 revision: [प्रारम्भिक बालविकास र शिक्षा पाठ्यक्रम, २०७७](https://giwmscdntwo.gov.np/media/pdf_upload/%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A4%BE%E0%A4%B0%E0%A4%AE%E0%A5%8D%E0%A4%AD%E0%A4%BF%E0%A4%95%20%E0%A4%AC%E0%A4%BE%E0%A4%B2%E0%A4%B5%E0%A4%BF%E0%A4%95%E0%A4%BE%E0%A4%B8%20%E0%A4%B0%20%E0%A4%B6%E0%A4%BF%E0%A4%95%E0%A5%8D%E0%A4%B7%E0%A4%BE%E0%A4%95%E0%A5%8B%20%E0%A4%AA%E0%A4%BE%E0%A4%A0%E0%A5%8D%E0%A4%AF%E0%A4%95%E0%A5%8D%E0%A4%B0%E0%A4%AE%2C%20%E0%A5%A8%E0%A5%A6%E0%A5%AD%E0%A7%AD_7g5pzro%20%281%29_flnyl7l.pdf). Its contents identify competencies (printed pp. 3–4), learning outcomes, skill-learning areas and annual hours (p. 25), integrated/subject-skill outcome distribution (p. 29), implementation guidance (pp. 29–35), assessment (p. 36), and a daily schedule (p. 37). The original edition allocates 384 hours to foundational skill-learning areas and 192 hours to subject-skill areas (576 prescribed hours), with up to 256 additional hours for local content and activities (832 annual working hours total). The 2082 revised publication remains a distinct edition and is not represented by this original-edition metadata or any future original-edition dataset.
+
 ## Source of truth
 
 Start from the official CDC library catalogue and the CDC's published curriculum listings. Do not infer missing textbook contents from third-party summaries.

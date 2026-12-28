@@ -1349,6 +1349,23 @@
       "edition": "2078 BS",
       "verificationStatus": "verified",
       "notes": "Separate official CDC Grade 11–12 Animal Science PDF inspected. Its contents list identifies four Grade 11 disciplinary subjects (Ruminants Production and Management, Animal Nutrition, Veterinary Pharmacology, Commercial Poultry Farming) and four Grade 12 disciplinary subjects (Non-Ruminants Production and Management, Meat Science and Technology, Genetics and Animal Breeding, General Surgery and Radiology). Curriculum structure assigns 4 credits and 128 annual hours to each disciplinary subject. Source registration verifies the document and scope only; normalized grade-specific content datasets must be extracted and validated separately. Do not treat the table of contents or this source record as imported subject content."
+    },
+    {
+      "code": "CDC-ECED-CURRICULUM-2077-ORIGINAL",
+      "title": "प्रारम्भिक बालविकास र शिक्षा पाठ्यक्रम, २०७७",
+      "publisher": "Government of Nepal, Ministry of Education, Science and Technology; Curriculum Development Centre",
+      "url": "https://giwmscdntwo.gov.np/media/pdf_upload/प्रारम्भिक%20बालविकास%20र%20शिक्षाको%20पाठ्यक्रम%2C%20२०७७_7g5pzro%20%281%29_flnyl7l.pdf",
+      "sourceType": "official_curriculum_pdf",
+      "coverage": [
+        "Early Childhood Development and Education",
+        "ECED",
+        "One-year programme for children aged four"
+      ],
+      "edition": "2077 BS",
+      "language": "Nepali",
+      "verificationStatus": "verified",
+      "sourcePages": "Contents: printed pages 1–37; competencies pp. 3–4; skill-learning areas and annual hours p. 25; integrated/subject-skill outcome distribution p. 29; implementation pp. 29–35; assessment p. 36; daily schedule p. 37.",
+      "notes": "Original 2077 CDC curriculum PDF verified against its publisher imprint and contents. It defines six foundational skill-learning areas and five subject-skill areas; the prescribed learning-area workload is 384 foundational-skill hours plus 192 subject-skill hours (576 total), with up to 256 additional annual hours for local content/activities, giving 832 annual working hours. This is the original 2077 edition only. Do not treat it as the separately published 2077 curriculum revised in 2082; that revised edition requires its own PDF extraction and dataset."
     }
   ]
 }
