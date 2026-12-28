@@ -278,7 +278,7 @@ export class AssessmentRubric {
   conversionMultiplier: number;
 
   @Prop({ type: [Object], default: [] })
-  criteria: Array<{ code: string; title: string; maximum: number; descriptors: Array<{ level: number; description: string; marks: number }> }>;
+  criteria: Array<{ code: string; title: string; maximum: number; reportedMaximum?: number; descriptors: Array<{ level: number; description: string; marks: number }> }>;
 
   @Prop({ type: Object, required: true })
   sourceLocation: { page?: number; section?: string };
