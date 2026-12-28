@@ -1500,27 +1500,27 @@
       "code": "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082-INDEX",
       "title": "सामाजिक अध्ययन पाठ्यक्रम, २०८२ — आधारभूत तह (कक्षा ४–५)",
       "publisher": "Curriculum Development Centre, Nepal",
-      "url": "https://moecdc.gov.np/category/course--g-/?page=3",
-      "sourceType": "official_curriculum_publication_index",
+      "url": "https://giwmscdnone.gov.np/media/pdf_upload/social%204-5_p1dnqmg.pdf",
+      "sourceType": "official_curriculum_pdf",
       "coverage": [
         "Grades 4-5 Social Studies"
       ],
       "edition": "2082 BS",
       "verificationStatus": "catalog_verified",
-      "notes": "The official CDC curriculum publications index lists a separate Grade 4–5 Social Studies curriculum dated 6 Shrawan 2083. This is a subject-specific publication lead, not yet an inspected curriculum PDF. Resolve the exact file, confirm approval/implementation status and inspect the full document before importing outcomes, workload or content."
+      "notes": "The official CDC publications index lists this Grade 4–5 Social Studies curriculum dated 6 Shrawan 2083. The exact PDF has now been resolved and searchable excerpts confirm grade-wise learning outcomes, detailed content, suggested learning-facilitation activities, assessment methods/processes and project/practical work. The full PDF, approval/implementation decision, complete outcome tables and workload allocations still require page-by-page inspection before curriculum records are imported."
     },
     {
       "code": "CDC-G6-8-SOCIAL-STUDIES-CURRICULUM-2082-INDEX",
       "title": "सामाजिक अध्ययन पाठ्यक्रम, २०८२ — आधारभूत तह (कक्षा ६–८)",
       "publisher": "Curriculum Development Centre, Nepal",
-      "url": "https://moecdc.gov.np/category/course--g-/?page=3",
-      "sourceType": "official_curriculum_publication_index",
+      "url": "https://lib.moecdc.gov.np/elibrary/?r=11601",
+      "sourceType": "official_library_resource",
       "coverage": [
         "Grades 6-8 Social Studies"
       ],
       "edition": "2082 BS",
       "verificationStatus": "catalog_verified",
-      "notes": "The official CDC curriculum publications index lists a separate Grade 6–8 Social Studies curriculum dated 6 Shrawan 2083. This is a subject-specific publication lead, not yet an inspected curriculum PDF. Resolve the exact file, confirm approval/implementation status and inspect the full document before importing outcomes, workload or content."
+      "notes": "The official CDC library resource ID 11601 is identified for the separate Grade 6–8 Social Studies curriculum 2082; the CDC publications index lists it dated 6 Shrawan 2083. The linked resource/PDF is not yet accessible for full inspection. Confirm the exact PDF, approval/implementation status, workload and full contents before importing curriculum records."
     }
   ]
 }
