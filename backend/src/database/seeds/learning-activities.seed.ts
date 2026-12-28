@@ -2276,6 +2276,12 @@ const gradeFourFiveMathRows: Array<{ grade: number; page: number; domain: string
     'दिइएको वा सङ्कलन गरिएको तथ्याङ्कलाई तालिकामा प्रस्तुत गर्न।',
     'वर्गाङ्कित कागज (Square Grid) को प्रयोग गरी स्तम्भचित्र बनाउन।',
   ] },
+  { grade: 5, page: 91, domain: 'Algebra', outcomes: [
+    'बीजीय पद र अभिव्यञ्जकको परिचय दिन।',
+    'सजातीय तथा विजातीय पदहरू छुट्याउन।',
+    'सजातीय पदहरूको जोड र घटाउ गर्न।',
+    'बराबरी तथ्य प्रयोग गरी एक चलयुक्त समीकरण हल गर्न।',
+  ] },
 ];
 const gradeFourFiveMathLearningOutcomes = gradeFourFiveMathRows.flatMap((group) =>
   group.outcomes.map((indicator, index) => ({
