@@ -111,7 +111,11 @@ Read endpoints (under the global `/api` prefix):
 - `GET /api/cdc-curriculum/lessons?grade=4&subjectCode=ENG&unitCode=...`
 - `GET /api/cdc-curriculum/topics?grade=4&subjectCode=ENG&unitCode=...`
 
-All endpoints accept source filters and a bounded `limit` (maximum 5,000). The schema/API foundation is in place; curriculum subject/unit/lesson/topic records have not yet been imported into these new collections. Do not treat the hierarchy as populated until the source-specific curriculum seed batches are added and their dry-run output is reviewed.
+All endpoints accept source filters and a bounded `limit` (maximum 5,000). The schema/API foundation is in place. The first curriculum seed batch now adds the verified Grades 4-5 English subject entry for each grade (two subject records). The official curriculum labels the combined Grades 4-5 English course as 5 credit hours and 160 annual working hours; these same published course totals are stored on both grade-filterable rows and must not be interpreted as separately allocated hours for each grade. Unit, lesson and topic records, and the remaining compulsory subjects, still require source extraction. Do not treat the hierarchy as complete until those source-specific batches are added and their dry-run output is reviewed.
+
+### First curriculum hierarchy seed: Grades 4-5 English
+
+The official CDC Basic Level Curriculum 2078 PDF is now registered as a document-verified source. Its English curriculum header (physical PDF page 45; printed page 42) states Grades 4-5, 5 credit hours and 160 annual working hours. The seed adds two grade-filterable subject records (Grade 4 and Grade 5) with those source-published course totals and exact page provenance. The curriculum document presents these hours for the combined Grades 4-5 English curriculum; storing a row per grade is a query convenience, not a claim that each grade independently receives 5 credits/160 hours. Other subject hours and all unit/lesson/topic hierarchies remain pending source-by-source extraction.
 
 ## Current learning-outcome import snapshot
 
