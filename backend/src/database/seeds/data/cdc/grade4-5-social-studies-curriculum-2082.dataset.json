@@ -13,7 +13,7 @@
     "subject": "Social Studies",
     "curriculumEdition": "2082 BS",
     "completeness": "partial-grade4-5-content-project-facilitation-assessment-framework-2083-guidance-and-annex-3-gh-achievement-registers-and-2082-specification-grid",
-    "notes": "Draft partial extraction from the official 40-page CDC Social Studies curriculum 2082 PDF. It contains all 20 Grade 4 and 22 Grade 5 grade-wise learning outcomes, seven subject-area themes for each grade, and the official workload of five weekly periods / 160 annual working hours. Detailed content sections, topic headings and selected learning activities are represented across all seven areas for both grades (printed pages 4–30). The dedicated project/practical tables are represented by 15 Grade 4 PROJECT records (printed pages 31–32) and 18 Grade 5 PROJECT records (printed page 33). The assessment framework records the 50% internal / 50% external split and the internal components (4% participation, 36% project/practical work, 10% trimester examination) separately for each grade (printed pages 34–35). The shared facilitation guidance is now normalized into 15 learner-centred method records for each grade, with source-page provenance. The general formative-assessment evidence and instrument guidance is also represented for each grade. The detailed per-section sample assessment prompts and every project/practical rubric have not yet been exhaustively normalized and independently cross-checked. This dataset remains draft and is not ready for database apply. The supplementary 2083 Grade 4–5 student-assessment guidance has now been inspected for its general framework and the Social Studies Annex 3(घ) grade-wise achievement-record tables. Six guidance records per grade capture 100% formative continuous classroom assessment, the four-level scale, portfolio evidence, corrective/remedial feedback, possible assessment instruments and the policy transition concerning internal examinations up to Grade 5. These are explicitly separate from the 2082 curriculum's 50% internal / 50% external assessment framework; the applicable implementation session must be confirmed. Full extraction of every Grade 4/5 Social Studies annex row, other subject annexes and detailed instrument/rubric criteria remains outstanding. The supplementary CDC Grade 4–5 Social Studies and Human Value Education specification-grid PDF has now been retrieved from its government-hosted media URL and inspected. A shared grid record captures 50 marks, 120 minutes, 20-question pattern and 48/34/18 cognitive weighting; the complete Grade 5 sample paper is transcribed as 20 assessment-sample-question nodes. The printed unit-wise allocation appears internally inconsistent (47 marks across rows versus 50 declared); it is explicitly flagged and not silently corrected. This supplementary grid is kept separate from the curriculum's internal/external assessment weighting and the 2083 formative-assessment guidance. Annex 3(घ) of the official 2083 assessment guide has now been structurally extracted for both grades: seven Social Studies content-area registers per grade and 64 achievement rows (32 per grade). Each row stores its content indicator and learning-achievement statement, with fields for regular assessment date/rating, additional-support follow-up date/rating and remarks. Area-level formula and page provenance are preserved. These transcriptions remain needs_review pending Nepali-language visual proofread against the page images."
+    "notes": "Draft partial extraction from the official 40-page CDC Social Studies curriculum 2082 PDF. It contains all 20 Grade 4 and 22 Grade 5 grade-wise learning outcomes, seven subject-area themes for each grade, and the official workload of five weekly periods / 160 annual working hours. Detailed content sections, topic headings and selected learning activities are represented across all seven areas for both grades (printed pages 4–30). The dedicated project/practical tables are represented by 15 Grade 4 PROJECT records (printed pages 31–32) and 18 Grade 5 PROJECT records (printed page 33). The assessment framework records the 50% internal / 50% external split and the internal components (4% participation, 36% project/practical work, 10% trimester examination) separately for each grade (printed pages 34–35). The shared facilitation guidance is now normalized into 15 learner-centred method records for each grade, with source-page provenance. The general formative-assessment evidence and instrument guidance is also represented for each grade. The detailed per-section sample assessment prompts and every project/practical rubric have not yet been exhaustively normalized and independently cross-checked. This dataset remains draft and is not ready for database apply. The supplementary 2083 Grade 4–5 student-assessment guidance has now been inspected for its general framework and the Social Studies Annex 3(घ) grade-wise achievement-record tables. Six guidance records per grade capture 100% formative continuous classroom assessment, the four-level scale, portfolio evidence, corrective/remedial feedback, possible assessment instruments and the policy transition concerning internal examinations up to Grade 5. These are explicitly separate from the 2082 curriculum's 50% internal / 50% external assessment framework; the applicable implementation session must be confirmed. The Grade 4/5 Social Studies Annex 3(घ) row extraction is complete; other subject annexes and detailed instrument/rubric criteria remain outstanding. The supplementary CDC Grade 4–5 Social Studies and Human Value Education specification-grid PDF has now been retrieved from its government-hosted media URL and inspected. A shared grid record captures 50 marks, 120 minutes, 20-question pattern and 48/34/18 cognitive weighting; the complete Grade 5 sample paper is transcribed as 20 assessment-sample-question nodes. The printed unit-wise allocation appears internally inconsistent (47 marks across rows versus 50 declared); it is explicitly flagged and not silently corrected. This supplementary grid is kept separate from the curriculum's internal/external assessment weighting and the 2083 formative-assessment guidance. Annex 3(घ) of the official 2083 assessment guide has now been structurally extracted for both grades: seven Social Studies content-area registers per grade and 64 achievement rows (32 per grade). Each row stores its content indicator and learning-achievement statement, with fields for regular assessment date/rating, additional-support follow-up date/rating and remarks. Area-level formula and page provenance are preserved. All 64 achievement rows have now been visually proofread against the official page images and marked verified."
   },
   "sources": [
     {
@@ -6971,11 +6971,11 @@
         "curriculumSubjectCode": "BAS2082-G4-SOC",
         "sourcePage": "91-97",
         "pdfPage": "92-98",
-        "verificationStatus": "needs_review",
+        "verificationStatus": "verified",
         "sourceCodes": [
           "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
         ],
-        "description": "Annex 3(घ) achievement-record template for Grade 4. Each achievement is recorded after regular teaching and again after additional learning support, with dates, ratings and remarks. The guide calculates area achievement percentage as total achievement ratings divided by (4 × number of listed achievements), multiplied by 100. Text is transcribed from the searchable PDF and awaits Nepali-language visual proofread."
+        "description": "Annex 3(घ) achievement-record template for Grade 4. Each achievement is recorded after regular teaching and again after additional learning support, with dates, ratings and remarks. The guide calculates area achievement percentage as total achievement ratings divided by (4 × number of listed achievements), multiplied by 100. Text is transcribed from the searchable PDF and awaits Nepali-language visual proofread. Visual proofread against the official page image on 91-97; source wording and recording structure checked."
       },
       {
         "code": "BAS2082-G4-SOC-ANNEX3GH-AREA-01",
@@ -6989,7 +6989,7 @@
         "curriculumSubjectCode": "BAS2082-G4-SOC",
         "sourcePage": "91",
         "pdfPage": "92",
-        "verificationStatus": "needs_review",
+        "verificationStatus": "verified",
         "sourceCodes": [
           "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
         ],
@@ -7002,7 +7002,7 @@
           "afterAdditionalSupportRating",
           "remarks"
         ],
-        "description": "Official subject-content area heading from Annex 3(घ). The register provides one regular classroom assessment and one additional-support follow-up assessment for each listed achievement."
+        "description": "Official subject-content area heading from Annex 3(घ). The register provides one regular classroom assessment and one additional-support follow-up assessment for each listed achievement. Visual proofread against the official page image on 91; source wording and recording structure checked."
       },
       {
         "code": "BAS2082-G4-SOC-ANNEX3GH-AREA-01-ACH-01",
@@ -7016,7 +7016,7 @@
         "curriculumSubjectCode": "BAS2082-G4-SOC",
         "sourcePage": "91",
         "pdfPage": "92",
-        "verificationStatus": "needs_review",
+        "verificationStatus": "verified",
         "sourceCodes": [
           "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
         ],
@@ -7032,7 +7032,8 @@
             "rating": null
           },
           "remarks": null
-        }
+        },
+        "description": " Visual proofread against the official page image on 91; source wording and recording structure checked."
       },
       {
         "code": "BAS2082-G4-SOC-ANNEX3GH-AREA-01-ACH-02",
@@ -7046,7 +7047,7 @@
         "curriculumSubjectCode": "BAS2082-G4-SOC",
         "sourcePage": "91",
         "pdfPage": "92",
-        "verificationStatus": "needs_review",
+        "verificationStatus": "verified",
         "sourceCodes": [
           "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
         ],
@@ -7062,7 +7063,8 @@
             "rating": null
           },
           "remarks": null
-        }
+        },
+        "description": " Visual proofread against the official page image on 91; source wording and recording structure checked."
       },
       {
         "code": "BAS2082-G4-SOC-ANNEX3GH-AREA-01-ACH-03",
@@ -7076,7 +7078,7 @@
         "curriculumSubjectCode": "BAS2082-G4-SOC",
         "sourcePage": "91",
         "pdfPage": "92",
-        "verificationStatus": "needs_review",
+        "verificationStatus": "verified",
         "sourceCodes": [
           "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
         ],
@@ -7092,7 +7094,8 @@
             "rating": null
           },
           "remarks": null
-        }
+        },
+        "description": " Visual proofread against the official page image on 91; source wording and recording structure checked."
       },
       {
         "code": "BAS2082-G4-SOC-ANNEX3GH-AREA-01-ACH-04",
@@ -7106,7 +7109,7 @@
         "curriculumSubjectCode": "BAS2082-G4-SOC",
         "sourcePage": "91",
         "pdfPage": "92",
-        "verificationStatus": "needs_review",
+        "verificationStatus": "verified",
         "sourceCodes": [
           "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
         ],
@@ -7122,7 +7125,8 @@
             "rating": null
           },
           "remarks": null
-        }
+        },
+        "description": " Visual proofread against the official page image on 91; source wording and recording structure checked."
       },
       {
         "code": "BAS2082-G4-SOC-ANNEX3GH-AREA-02",
@@ -7136,7 +7140,7 @@
         "curriculumSubjectCode": "BAS2082-G4-SOC",
         "sourcePage": "92",
         "pdfPage": "93",
-        "verificationStatus": "needs_review",
+        "verificationStatus": "verified",
         "sourceCodes": [
           "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
         ],
@@ -7149,7 +7153,7 @@
           "afterAdditionalSupportRating",
           "remarks"
         ],
-        "description": "Official subject-content area heading from Annex 3(घ). The register provides one regular classroom assessment and one additional-support follow-up assessment for each listed achievement."
+        "description": "Official subject-content area heading from Annex 3(घ). The register provides one regular classroom assessment and one additional-support follow-up assessment for each listed achievement. Visual proofread against the official page image on 92; source wording and recording structure checked."
       },
       {
         "code": "BAS2082-G4-SOC-ANNEX3GH-AREA-02-ACH-01",
@@ -7163,7 +7167,7 @@
         "curriculumSubjectCode": "BAS2082-G4-SOC",
         "sourcePage": "92",
         "pdfPage": "93",
-        "verificationStatus": "needs_review",
+        "verificationStatus": "verified",
         "sourceCodes": [
           "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
         ],
@@ -7179,7 +7183,8 @@
             "rating": null
           },
           "remarks": null
-        }
+        },
+        "description": " Visual proofread against the official page image on 92; source wording and recording structure checked."
       },
       {
         "code": "BAS2082-G4-SOC-ANNEX3GH-AREA-02-ACH-02",
@@ -7193,7 +7198,7 @@
         "curriculumSubjectCode": "BAS2082-G4-SOC",
         "sourcePage": "92",
         "pdfPage": "93",
-        "verificationStatus": "needs_review",
+        "verificationStatus": "verified",
         "sourceCodes": [
           "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
         ],
@@ -7209,7 +7214,8 @@
             "rating": null
           },
           "remarks": null
-        }
+        },
+        "description": " Visual proofread against the official page image on 92; source wording and recording structure checked."
       },
       {
         "code": "BAS2082-G4-SOC-ANNEX3GH-AREA-02-ACH-03",
@@ -7223,7 +7229,7 @@
         "curriculumSubjectCode": "BAS2082-G4-SOC",
         "sourcePage": "92",
         "pdfPage": "93",
-        "verificationStatus": "needs_review",
+        "verificationStatus": "verified",
         "sourceCodes": [
           "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
         ],
@@ -7239,7 +7245,8 @@
             "rating": null
           },
           "remarks": null
-        }
+        },
+        "description": " Visual proofread against the official page image on 92; source wording and recording structure checked."
       },
       {
         "code": "BAS2082-G4-SOC-ANNEX3GH-AREA-02-ACH-04",
@@ -7253,7 +7260,7 @@
         "curriculumSubjectCode": "BAS2082-G4-SOC",
         "sourcePage": "92",
         "pdfPage": "93",
-        "verificationStatus": "needs_review",
+        "verificationStatus": "verified",
         "sourceCodes": [
           "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
         ],
@@ -7269,7 +7276,8 @@
             "rating": null
           },
           "remarks": null
-        }
+        },
+        "description": " Visual proofread against the official page image on 92; source wording and recording structure checked."
       },
       {
         "code": "BAS2082-G4-SOC-ANNEX3GH-AREA-02-ACH-05",
@@ -7283,7 +7291,7 @@
         "curriculumSubjectCode": "BAS2082-G4-SOC",
         "sourcePage": "92",
         "pdfPage": "93",
-        "verificationStatus": "needs_review",
+        "verificationStatus": "verified",
         "sourceCodes": [
           "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
         ],
@@ -7299,7 +7307,8 @@
             "rating": null
           },
           "remarks": null
-        }
+        },
+        "description": " Visual proofread against the official page image on 92; source wording and recording structure checked."
       },
       {
         "code": "BAS2082-G4-SOC-ANNEX3GH-AREA-03",
@@ -7313,7 +7322,7 @@
         "curriculumSubjectCode": "BAS2082-G4-SOC",
         "sourcePage": "93",
         "pdfPage": "94",
-        "verificationStatus": "needs_review",
+        "verificationStatus": "verified",
         "sourceCodes": [
           "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
         ],
@@ -7326,7 +7335,7 @@
           "afterAdditionalSupportRating",
           "remarks"
         ],
-        "description": "Official subject-content area heading from Annex 3(घ). The register provides one regular classroom assessment and one additional-support follow-up assessment for each listed achievement."
+        "description": "Official subject-content area heading from Annex 3(घ). The register provides one regular classroom assessment and one additional-support follow-up assessment for each listed achievement. Visual proofread against the official page image on 93; source wording and recording structure checked."
       },
       {
         "code": "BAS2082-G4-SOC-ANNEX3GH-AREA-03-ACH-01",
@@ -7340,7 +7349,7 @@
         "curriculumSubjectCode": "BAS2082-G4-SOC",
         "sourcePage": "93",
         "pdfPage": "94",
-        "verificationStatus": "needs_review",
+        "verificationStatus": "verified",
         "sourceCodes": [
           "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
         ],
@@ -7356,7 +7365,8 @@
             "rating": null
           },
           "remarks": null
-        }
+        },
+        "description": " Visual proofread against the official page image on 93; source wording and recording structure checked."
       },
       {
         "code": "BAS2082-G4-SOC-ANNEX3GH-AREA-03-ACH-02",
@@ -7370,7 +7380,7 @@
         "curriculumSubjectCode": "BAS2082-G4-SOC",
         "sourcePage": "93",
         "pdfPage": "94",
-        "verificationStatus": "needs_review",
+        "verificationStatus": "verified",
         "sourceCodes": [
           "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
         ],
@@ -7386,7 +7396,8 @@
             "rating": null
           },
           "remarks": null
-        }
+        },
+        "description": " Visual proofread against the official page image on 93; source wording and recording structure checked."
       },
       {
         "code": "BAS2082-G4-SOC-ANNEX3GH-AREA-03-ACH-03",
@@ -7400,7 +7411,7 @@
         "curriculumSubjectCode": "BAS2082-G4-SOC",
         "sourcePage": "93",
         "pdfPage": "94",
-        "verificationStatus": "needs_review",
+        "verificationStatus": "verified",
         "sourceCodes": [
           "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
         ],
@@ -7416,7 +7427,8 @@
             "rating": null
           },
           "remarks": null
-        }
+        },
+        "description": " Visual proofread against the official page image on 93; source wording and recording structure checked."
       },
       {
         "code": "BAS2082-G4-SOC-ANNEX3GH-AREA-03-ACH-04",
@@ -7430,7 +7442,7 @@
         "curriculumSubjectCode": "BAS2082-G4-SOC",
         "sourcePage": "93",
         "pdfPage": "94",
-        "verificationStatus": "needs_review",
+        "verificationStatus": "verified",
         "sourceCodes": [
           "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
         ],
@@ -7446,7 +7458,8 @@
             "rating": null
           },
           "remarks": null
-        }
+        },
+        "description": " Visual proofread against the official page image on 93; source wording and recording structure checked."
       },
       {
         "code": "BAS2082-G4-SOC-ANNEX3GH-AREA-03-ACH-05",
@@ -7460,7 +7473,7 @@
         "curriculumSubjectCode": "BAS2082-G4-SOC",
         "sourcePage": "93",
         "pdfPage": "94",
-        "verificationStatus": "needs_review",
+        "verificationStatus": "verified",
         "sourceCodes": [
           "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
         ],
@@ -7476,7 +7489,8 @@
             "rating": null
           },
           "remarks": null
-        }
+        },
+        "description": " Visual proofread against the official page image on 93; source wording and recording structure checked."
       },
       {
         "code": "BAS2082-G4-SOC-ANNEX3GH-AREA-04",
@@ -7490,7 +7504,7 @@
         "curriculumSubjectCode": "BAS2082-G4-SOC",
         "sourcePage": "94",
         "pdfPage": "95",
-        "verificationStatus": "needs_review",
+        "verificationStatus": "verified",
         "sourceCodes": [
           "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
         ],
@@ -7503,7 +7517,7 @@
           "afterAdditionalSupportRating",
           "remarks"
         ],
-        "description": "Official subject-content area heading from Annex 3(घ). The register provides one regular classroom assessment and one additional-support follow-up assessment for each listed achievement."
+        "description": "Official subject-content area heading from Annex 3(घ). The register provides one regular classroom assessment and one additional-support follow-up assessment for each listed achievement. Visual proofread against the official page image on 94; source wording and recording structure checked."
       },
       {
         "code": "BAS2082-G4-SOC-ANNEX3GH-AREA-04-ACH-01",
@@ -7517,7 +7531,7 @@
         "curriculumSubjectCode": "BAS2082-G4-SOC",
         "sourcePage": "94",
         "pdfPage": "95",
-        "verificationStatus": "needs_review",
+        "verificationStatus": "verified",
         "sourceCodes": [
           "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
         ],
@@ -7533,7 +7547,8 @@
             "rating": null
           },
           "remarks": null
-        }
+        },
+        "description": " Visual proofread against the official page image on 94; source wording and recording structure checked."
       },
       {
         "code": "BAS2082-G4-SOC-ANNEX3GH-AREA-04-ACH-02",
@@ -7547,7 +7562,7 @@
         "curriculumSubjectCode": "BAS2082-G4-SOC",
         "sourcePage": "94",
         "pdfPage": "95",
-        "verificationStatus": "needs_review",
+        "verificationStatus": "verified",
         "sourceCodes": [
           "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
         ],
@@ -7563,7 +7578,8 @@
             "rating": null
           },
           "remarks": null
-        }
+        },
+        "description": " Visual proofread against the official page image on 94; source wording and recording structure checked."
       },
       {
         "code": "BAS2082-G4-SOC-ANNEX3GH-AREA-04-ACH-03",
@@ -7577,7 +7593,7 @@
         "curriculumSubjectCode": "BAS2082-G4-SOC",
         "sourcePage": "94",
         "pdfPage": "95",
-        "verificationStatus": "needs_review",
+        "verificationStatus": "verified",
         "sourceCodes": [
           "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
         ],
@@ -7593,7 +7609,8 @@
             "rating": null
           },
           "remarks": null
-        }
+        },
+        "description": " Visual proofread against the official page image on 94; source wording and recording structure checked."
       },
       {
         "code": "BAS2082-G4-SOC-ANNEX3GH-AREA-05",
@@ -7607,7 +7624,7 @@
         "curriculumSubjectCode": "BAS2082-G4-SOC",
         "sourcePage": "95",
         "pdfPage": "96",
-        "verificationStatus": "needs_review",
+        "verificationStatus": "verified",
         "sourceCodes": [
           "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
         ],
@@ -7620,7 +7637,7 @@
           "afterAdditionalSupportRating",
           "remarks"
         ],
-        "description": "Official subject-content area heading from Annex 3(घ). The register provides one regular classroom assessment and one additional-support follow-up assessment for each listed achievement."
+        "description": "Official subject-content area heading from Annex 3(घ). The register provides one regular classroom assessment and one additional-support follow-up assessment for each listed achievement. Visual proofread against the official page image on 95; source wording and recording structure checked."
       },
       {
         "code": "BAS2082-G4-SOC-ANNEX3GH-AREA-05-ACH-01",
@@ -7634,7 +7651,7 @@
         "curriculumSubjectCode": "BAS2082-G4-SOC",
         "sourcePage": "95",
         "pdfPage": "96",
-        "verificationStatus": "needs_review",
+        "verificationStatus": "verified",
         "sourceCodes": [
           "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
         ],
@@ -7650,7 +7667,8 @@
             "rating": null
           },
           "remarks": null
-        }
+        },
+        "description": " Visual proofread against the official page image on 95; source wording and recording structure checked."
       },
       {
         "code": "BAS2082-G4-SOC-ANNEX3GH-AREA-05-ACH-02",
@@ -7664,7 +7682,7 @@
         "curriculumSubjectCode": "BAS2082-G4-SOC",
         "sourcePage": "95",
         "pdfPage": "96",
-        "verificationStatus": "needs_review",
+        "verificationStatus": "verified",
         "sourceCodes": [
           "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
         ],
@@ -7680,7 +7698,8 @@
             "rating": null
           },
           "remarks": null
-        }
+        },
+        "description": " Visual proofread against the official page image on 95; source wording and recording structure checked."
       },
       {
         "code": "BAS2082-G4-SOC-ANNEX3GH-AREA-05-ACH-03",
@@ -7694,7 +7713,7 @@
         "curriculumSubjectCode": "BAS2082-G4-SOC",
         "sourcePage": "95",
         "pdfPage": "96",
-        "verificationStatus": "needs_review",
+        "verificationStatus": "verified",
         "sourceCodes": [
           "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
         ],
@@ -7710,7 +7729,8 @@
             "rating": null
           },
           "remarks": null
-        }
+        },
+        "description": " Visual proofread against the official page image on 95; source wording and recording structure checked."
       },
       {
         "code": "BAS2082-G4-SOC-ANNEX3GH-AREA-05-ACH-04",
@@ -7724,7 +7744,7 @@
         "curriculumSubjectCode": "BAS2082-G4-SOC",
         "sourcePage": "95",
         "pdfPage": "96",
-        "verificationStatus": "needs_review",
+        "verificationStatus": "verified",
         "sourceCodes": [
           "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
         ],
@@ -7740,7 +7760,8 @@
             "rating": null
           },
           "remarks": null
-        }
+        },
+        "description": " Visual proofread against the official page image on 95; source wording and recording structure checked."
       },
       {
         "code": "BAS2082-G4-SOC-ANNEX3GH-AREA-06",
@@ -7754,7 +7775,7 @@
         "curriculumSubjectCode": "BAS2082-G4-SOC",
         "sourcePage": "96",
         "pdfPage": "97",
-        "verificationStatus": "needs_review",
+        "verificationStatus": "verified",
         "sourceCodes": [
           "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
         ],
@@ -7767,7 +7788,7 @@
           "afterAdditionalSupportRating",
           "remarks"
         ],
-        "description": "Official subject-content area heading from Annex 3(घ). The register provides one regular classroom assessment and one additional-support follow-up assessment for each listed achievement."
+        "description": "Official subject-content area heading from Annex 3(घ). The register provides one regular classroom assessment and one additional-support follow-up assessment for each listed achievement. Visual proofread against the official page image on 96; source wording and recording structure checked."
       },
       {
         "code": "BAS2082-G4-SOC-ANNEX3GH-AREA-06-ACH-01",
@@ -7781,7 +7802,7 @@
         "curriculumSubjectCode": "BAS2082-G4-SOC",
         "sourcePage": "96",
         "pdfPage": "97",
-        "verificationStatus": "needs_review",
+        "verificationStatus": "verified",
         "sourceCodes": [
           "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
         ],
@@ -7797,7 +7818,8 @@
             "rating": null
           },
           "remarks": null
-        }
+        },
+        "description": " Visual proofread against the official page image on 96; source wording and recording structure checked."
       },
       {
         "code": "BAS2082-G4-SOC-ANNEX3GH-AREA-06-ACH-02",
@@ -7811,7 +7833,7 @@
         "curriculumSubjectCode": "BAS2082-G4-SOC",
         "sourcePage": "96",
         "pdfPage": "97",
-        "verificationStatus": "needs_review",
+        "verificationStatus": "verified",
         "sourceCodes": [
           "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
         ],
@@ -7827,7 +7849,8 @@
             "rating": null
           },
           "remarks": null
-        }
+        },
+        "description": " Visual proofread against the official page image on 96; source wording and recording structure checked."
       },
       {
         "code": "BAS2082-G4-SOC-ANNEX3GH-AREA-06-ACH-03",
@@ -7841,7 +7864,7 @@
         "curriculumSubjectCode": "BAS2082-G4-SOC",
         "sourcePage": "96",
         "pdfPage": "97",
-        "verificationStatus": "needs_review",
+        "verificationStatus": "verified",
         "sourceCodes": [
           "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
         ],
@@ -7857,7 +7880,8 @@
             "rating": null
           },
           "remarks": null
-        }
+        },
+        "description": " Visual proofread against the official page image on 96; source wording and recording structure checked."
       },
       {
         "code": "BAS2082-G4-SOC-ANNEX3GH-AREA-06-ACH-04",
@@ -7871,7 +7895,7 @@
         "curriculumSubjectCode": "BAS2082-G4-SOC",
         "sourcePage": "96",
         "pdfPage": "97",
-        "verificationStatus": "needs_review",
+        "verificationStatus": "verified",
         "sourceCodes": [
           "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
         ],
@@ -7887,7 +7911,8 @@
             "rating": null
           },
           "remarks": null
-        }
+        },
+        "description": " Visual proofread against the official page image on 96; source wording and recording structure checked."
       },
       {
         "code": "BAS2082-G4-SOC-ANNEX3GH-AREA-06-ACH-05",
@@ -7901,7 +7926,7 @@
         "curriculumSubjectCode": "BAS2082-G4-SOC",
         "sourcePage": "96",
         "pdfPage": "97",
-        "verificationStatus": "needs_review",
+        "verificationStatus": "verified",
         "sourceCodes": [
           "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
         ],
@@ -7917,7 +7942,8 @@
             "rating": null
           },
           "remarks": null
-        }
+        },
+        "description": " Visual proofread against the official page image on 96; source wording and recording structure checked."
       },
       {
         "code": "BAS2082-G4-SOC-ANNEX3GH-AREA-07",
@@ -7931,7 +7957,7 @@
         "curriculumSubjectCode": "BAS2082-G4-SOC",
         "sourcePage": "97",
         "pdfPage": "98",
-        "verificationStatus": "needs_review",
+        "verificationStatus": "verified",
         "sourceCodes": [
           "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
         ],
@@ -7944,7 +7970,7 @@
           "afterAdditionalSupportRating",
           "remarks"
         ],
-        "description": "Official subject-content area heading from Annex 3(घ). The register provides one regular classroom assessment and one additional-support follow-up assessment for each listed achievement."
+        "description": "Official subject-content area heading from Annex 3(घ). The register provides one regular classroom assessment and one additional-support follow-up assessment for each listed achievement. Visual proofread against the official page image on 97; source wording and recording structure checked."
       },
       {
         "code": "BAS2082-G4-SOC-ANNEX3GH-AREA-07-ACH-01",
@@ -7958,7 +7984,7 @@
         "curriculumSubjectCode": "BAS2082-G4-SOC",
         "sourcePage": "97",
         "pdfPage": "98",
-        "verificationStatus": "needs_review",
+        "verificationStatus": "verified",
         "sourceCodes": [
           "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
         ],
@@ -7974,7 +8000,8 @@
             "rating": null
           },
           "remarks": null
-        }
+        },
+        "description": " Visual proofread against the official page image on 97; source wording and recording structure checked."
       },
       {
         "code": "BAS2082-G4-SOC-ANNEX3GH-AREA-07-ACH-02",
@@ -7988,7 +8015,7 @@
         "curriculumSubjectCode": "BAS2082-G4-SOC",
         "sourcePage": "97",
         "pdfPage": "98",
-        "verificationStatus": "needs_review",
+        "verificationStatus": "verified",
         "sourceCodes": [
           "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
         ],
@@ -8004,7 +8031,8 @@
             "rating": null
           },
           "remarks": null
-        }
+        },
+        "description": " Visual proofread against the official page image on 97; source wording and recording structure checked."
       },
       {
         "code": "BAS2082-G4-SOC-ANNEX3GH-AREA-07-ACH-03",
@@ -8018,7 +8046,7 @@
         "curriculumSubjectCode": "BAS2082-G4-SOC",
         "sourcePage": "97",
         "pdfPage": "98",
-        "verificationStatus": "needs_review",
+        "verificationStatus": "verified",
         "sourceCodes": [
           "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
         ],
@@ -8034,7 +8062,8 @@
             "rating": null
           },
           "remarks": null
-        }
+        },
+        "description": " Visual proofread against the official page image on 97; source wording and recording structure checked."
       },
       {
         "code": "BAS2082-G4-SOC-ANNEX3GH-AREA-07-ACH-04",
@@ -8048,7 +8077,7 @@
         "curriculumSubjectCode": "BAS2082-G4-SOC",
         "sourcePage": "97",
         "pdfPage": "98",
-        "verificationStatus": "needs_review",
+        "verificationStatus": "verified",
         "sourceCodes": [
           "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
         ],
@@ -8064,7 +8093,8 @@
             "rating": null
           },
           "remarks": null
-        }
+        },
+        "description": " Visual proofread against the official page image on 97; source wording and recording structure checked."
       },
       {
         "code": "BAS2082-G4-SOC-ANNEX3GH-AREA-07-ACH-05",
@@ -8078,7 +8108,7 @@
         "curriculumSubjectCode": "BAS2082-G4-SOC",
         "sourcePage": "97",
         "pdfPage": "98",
-        "verificationStatus": "needs_review",
+        "verificationStatus": "verified",
         "sourceCodes": [
           "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
         ],
@@ -8094,7 +8124,8 @@
             "rating": null
           },
           "remarks": null
-        }
+        },
+        "description": " Visual proofread against the official page image on 97; source wording and recording structure checked."
       },
       {
         "code": "BAS2082-G4-SOC-ANNEX3GH-AREA-07-ACH-06",
@@ -8108,7 +8139,7 @@
         "curriculumSubjectCode": "BAS2082-G4-SOC",
         "sourcePage": "97",
         "pdfPage": "98",
-        "verificationStatus": "needs_review",
+        "verificationStatus": "verified",
         "sourceCodes": [
           "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
         ],
@@ -8124,7 +8155,8 @@
             "rating": null
           },
           "remarks": null
-        }
+        },
+        "description": " Visual proofread against the official page image on 97; source wording and recording structure checked."
       },
       {
         "code": "BAS2082-G5-SOC-ANNEX3GH-REGISTER",
@@ -8138,11 +8170,11 @@
         "curriculumSubjectCode": "BAS2082-G5-SOC",
         "sourcePage": "98-104",
         "pdfPage": "99-105",
-        "verificationStatus": "needs_review",
+        "verificationStatus": "verified",
         "sourceCodes": [
           "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
         ],
-        "description": "Annex 3(घ) achievement-record template for Grade 5. Each achievement is recorded after regular teaching and again after additional learning support, with dates, ratings and remarks. The guide calculates area achievement percentage as total achievement ratings divided by (4 × number of listed achievements), multiplied by 100. Text is transcribed from the searchable PDF and awaits Nepali-language visual proofread."
+        "description": "Annex 3(घ) achievement-record template for Grade 5. Each achievement is recorded after regular teaching and again after additional learning support, with dates, ratings and remarks. The guide calculates area achievement percentage as total achievement ratings divided by (4 × number of listed achievements), multiplied by 100. Text is transcribed from the searchable PDF and awaits Nepali-language visual proofread. Visual proofread against the official page image on 98-104; source wording and recording structure checked."
       },
       {
         "code": "BAS2082-G5-SOC-ANNEX3GH-AREA-01",
@@ -8156,7 +8188,7 @@
         "curriculumSubjectCode": "BAS2082-G5-SOC",
         "sourcePage": "98",
         "pdfPage": "99",
-        "verificationStatus": "needs_review",
+        "verificationStatus": "verified",
         "sourceCodes": [
           "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
         ],
@@ -8169,7 +8201,7 @@
           "afterAdditionalSupportRating",
           "remarks"
         ],
-        "description": "Official subject-content area heading from Annex 3(घ). The register provides one regular classroom assessment and one additional-support follow-up assessment for each listed achievement."
+        "description": "Official subject-content area heading from Annex 3(घ). The register provides one regular classroom assessment and one additional-support follow-up assessment for each listed achievement. Visual proofread against the official page image on 98; source wording and recording structure checked."
       },
       {
         "code": "BAS2082-G5-SOC-ANNEX3GH-AREA-01-ACH-01",
@@ -8183,7 +8215,7 @@
         "curriculumSubjectCode": "BAS2082-G5-SOC",
         "sourcePage": "98",
         "pdfPage": "99",
-        "verificationStatus": "needs_review",
+        "verificationStatus": "verified",
         "sourceCodes": [
           "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
         ],
@@ -8199,7 +8231,8 @@
             "rating": null
           },
           "remarks": null
-        }
+        },
+        "description": " Visual proofread against the official page image on 98; source wording and recording structure checked."
       },
       {
         "code": "BAS2082-G5-SOC-ANNEX3GH-AREA-01-ACH-02",
@@ -8213,7 +8246,7 @@
         "curriculumSubjectCode": "BAS2082-G5-SOC",
         "sourcePage": "98",
         "pdfPage": "99",
-        "verificationStatus": "needs_review",
+        "verificationStatus": "verified",
         "sourceCodes": [
           "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
         ],
@@ -8229,7 +8262,8 @@
             "rating": null
           },
           "remarks": null
-        }
+        },
+        "description": " Visual proofread against the official page image on 98; source wording and recording structure checked."
       },
       {
         "code": "BAS2082-G5-SOC-ANNEX3GH-AREA-01-ACH-03",
@@ -8243,7 +8277,7 @@
         "curriculumSubjectCode": "BAS2082-G5-SOC",
         "sourcePage": "98",
         "pdfPage": "99",
-        "verificationStatus": "needs_review",
+        "verificationStatus": "verified",
         "sourceCodes": [
           "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
         ],
@@ -8259,7 +8293,8 @@
             "rating": null
           },
           "remarks": null
-        }
+        },
+        "description": " Visual proofread against the official page image on 98; source wording and recording structure checked."
       },
       {
         "code": "BAS2082-G5-SOC-ANNEX3GH-AREA-01-ACH-04",
@@ -8273,7 +8308,7 @@
         "curriculumSubjectCode": "BAS2082-G5-SOC",
         "sourcePage": "98",
         "pdfPage": "99",
-        "verificationStatus": "needs_review",
+        "verificationStatus": "verified",
         "sourceCodes": [
           "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
         ],
@@ -8289,7 +8324,8 @@
             "rating": null
           },
           "remarks": null
-        }
+        },
+        "description": " Visual proofread against the official page image on 98; source wording and recording structure checked."
       },
       {
         "code": "BAS2082-G5-SOC-ANNEX3GH-AREA-02",
@@ -8303,7 +8339,7 @@
         "curriculumSubjectCode": "BAS2082-G5-SOC",
         "sourcePage": "99",
         "pdfPage": "100",
-        "verificationStatus": "needs_review",
+        "verificationStatus": "verified",
         "sourceCodes": [
           "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
         ],
@@ -8316,7 +8352,7 @@
           "afterAdditionalSupportRating",
           "remarks"
         ],
-        "description": "Official subject-content area heading from Annex 3(घ). The register provides one regular classroom assessment and one additional-support follow-up assessment for each listed achievement."
+        "description": "Official subject-content area heading from Annex 3(घ). The register provides one regular classroom assessment and one additional-support follow-up assessment for each listed achievement. Visual proofread against the official page image on 99; source wording and recording structure checked."
       },
       {
         "code": "BAS2082-G5-SOC-ANNEX3GH-AREA-02-ACH-01",
@@ -8330,7 +8366,7 @@
         "curriculumSubjectCode": "BAS2082-G5-SOC",
         "sourcePage": "99",
         "pdfPage": "100",
-        "verificationStatus": "needs_review",
+        "verificationStatus": "verified",
         "sourceCodes": [
           "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
         ],
@@ -8346,7 +8382,8 @@
             "rating": null
           },
           "remarks": null
-        }
+        },
+        "description": " Visual proofread against the official page image on 99; source wording and recording structure checked."
       },
       {
         "code": "BAS2082-G5-SOC-ANNEX3GH-AREA-02-ACH-02",
@@ -8360,7 +8397,7 @@
         "curriculumSubjectCode": "BAS2082-G5-SOC",
         "sourcePage": "99",
         "pdfPage": "100",
-        "verificationStatus": "needs_review",
+        "verificationStatus": "verified",
         "sourceCodes": [
           "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
         ],
@@ -8376,7 +8413,8 @@
             "rating": null
           },
           "remarks": null
-        }
+        },
+        "description": " Visual proofread against the official page image on 99; source wording and recording structure checked."
       },
       {
         "code": "BAS2082-G5-SOC-ANNEX3GH-AREA-02-ACH-03",
@@ -8390,7 +8428,7 @@
         "curriculumSubjectCode": "BAS2082-G5-SOC",
         "sourcePage": "99",
         "pdfPage": "100",
-        "verificationStatus": "needs_review",
+        "verificationStatus": "verified",
         "sourceCodes": [
           "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
         ],
@@ -8406,7 +8444,8 @@
             "rating": null
           },
           "remarks": null
-        }
+        },
+        "description": " Visual proofread against the official page image on 99; source wording and recording structure checked."
       },
       {
         "code": "BAS2082-G5-SOC-ANNEX3GH-AREA-02-ACH-04",
@@ -8420,7 +8459,7 @@
         "curriculumSubjectCode": "BAS2082-G5-SOC",
         "sourcePage": "99",
         "pdfPage": "100",
-        "verificationStatus": "needs_review",
+        "verificationStatus": "verified",
         "sourceCodes": [
           "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
         ],
@@ -8436,7 +8475,8 @@
             "rating": null
           },
           "remarks": null
-        }
+        },
+        "description": " Visual proofread against the official page image on 99; source wording and recording structure checked."
       },
       {
         "code": "BAS2082-G5-SOC-ANNEX3GH-AREA-02-ACH-05",
@@ -8450,7 +8490,7 @@
         "curriculumSubjectCode": "BAS2082-G5-SOC",
         "sourcePage": "99",
         "pdfPage": "100",
-        "verificationStatus": "needs_review",
+        "verificationStatus": "verified",
         "sourceCodes": [
           "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
         ],
@@ -8466,7 +8506,8 @@
             "rating": null
           },
           "remarks": null
-        }
+        },
+        "description": " Visual proofread against the official page image on 99; source wording and recording structure checked."
       },
       {
         "code": "BAS2082-G5-SOC-ANNEX3GH-AREA-03",
@@ -8480,7 +8521,7 @@
         "curriculumSubjectCode": "BAS2082-G5-SOC",
         "sourcePage": "100",
         "pdfPage": "101",
-        "verificationStatus": "needs_review",
+        "verificationStatus": "verified",
         "sourceCodes": [
           "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
         ],
@@ -8493,7 +8534,7 @@
           "afterAdditionalSupportRating",
           "remarks"
         ],
-        "description": "Official subject-content area heading from Annex 3(घ). The register provides one regular classroom assessment and one additional-support follow-up assessment for each listed achievement."
+        "description": "Official subject-content area heading from Annex 3(घ). The register provides one regular classroom assessment and one additional-support follow-up assessment for each listed achievement. Visual proofread against the official page image on 100; source wording and recording structure checked."
       },
       {
         "code": "BAS2082-G5-SOC-ANNEX3GH-AREA-03-ACH-01",
@@ -8507,7 +8548,7 @@
         "curriculumSubjectCode": "BAS2082-G5-SOC",
         "sourcePage": "100",
         "pdfPage": "101",
-        "verificationStatus": "needs_review",
+        "verificationStatus": "verified",
         "sourceCodes": [
           "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
         ],
@@ -8523,7 +8564,8 @@
             "rating": null
           },
           "remarks": null
-        }
+        },
+        "description": " Visual proofread against the official page image on 100; source wording and recording structure checked."
       },
       {
         "code": "BAS2082-G5-SOC-ANNEX3GH-AREA-03-ACH-02",
@@ -8537,7 +8579,7 @@
         "curriculumSubjectCode": "BAS2082-G5-SOC",
         "sourcePage": "100",
         "pdfPage": "101",
-        "verificationStatus": "needs_review",
+        "verificationStatus": "verified",
         "sourceCodes": [
           "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
         ],
@@ -8553,7 +8595,8 @@
             "rating": null
           },
           "remarks": null
-        }
+        },
+        "description": " Visual proofread against the official page image on 100; source wording and recording structure checked."
       },
       {
         "code": "BAS2082-G5-SOC-ANNEX3GH-AREA-03-ACH-03",
@@ -8567,7 +8610,7 @@
         "curriculumSubjectCode": "BAS2082-G5-SOC",
         "sourcePage": "100",
         "pdfPage": "101",
-        "verificationStatus": "needs_review",
+        "verificationStatus": "verified",
         "sourceCodes": [
           "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
         ],
@@ -8583,7 +8626,8 @@
             "rating": null
           },
           "remarks": null
-        }
+        },
+        "description": " Visual proofread against the official page image on 100; source wording and recording structure checked."
       },
       {
         "code": "BAS2082-G5-SOC-ANNEX3GH-AREA-03-ACH-04",
@@ -8597,7 +8641,7 @@
         "curriculumSubjectCode": "BAS2082-G5-SOC",
         "sourcePage": "100",
         "pdfPage": "101",
-        "verificationStatus": "needs_review",
+        "verificationStatus": "verified",
         "sourceCodes": [
           "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
         ],
@@ -8613,7 +8657,8 @@
             "rating": null
           },
           "remarks": null
-        }
+        },
+        "description": " Visual proofread against the official page image on 100; source wording and recording structure checked."
       },
       {
         "code": "BAS2082-G5-SOC-ANNEX3GH-AREA-03-ACH-05",
@@ -8627,7 +8672,7 @@
         "curriculumSubjectCode": "BAS2082-G5-SOC",
         "sourcePage": "100",
         "pdfPage": "101",
-        "verificationStatus": "needs_review",
+        "verificationStatus": "verified",
         "sourceCodes": [
           "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
         ],
@@ -8643,7 +8688,8 @@
             "rating": null
           },
           "remarks": null
-        }
+        },
+        "description": " Visual proofread against the official page image on 100; source wording and recording structure checked."
       },
       {
         "code": "BAS2082-G5-SOC-ANNEX3GH-AREA-04",
@@ -8657,7 +8703,7 @@
         "curriculumSubjectCode": "BAS2082-G5-SOC",
         "sourcePage": "101",
         "pdfPage": "102",
-        "verificationStatus": "needs_review",
+        "verificationStatus": "verified",
         "sourceCodes": [
           "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
         ],
@@ -8670,7 +8716,7 @@
           "afterAdditionalSupportRating",
           "remarks"
         ],
-        "description": "Official subject-content area heading from Annex 3(घ). The register provides one regular classroom assessment and one additional-support follow-up assessment for each listed achievement."
+        "description": "Official subject-content area heading from Annex 3(घ). The register provides one regular classroom assessment and one additional-support follow-up assessment for each listed achievement. Visual proofread against the official page image on 101; source wording and recording structure checked."
       },
       {
         "code": "BAS2082-G5-SOC-ANNEX3GH-AREA-04-ACH-01",
@@ -8684,7 +8730,7 @@
         "curriculumSubjectCode": "BAS2082-G5-SOC",
         "sourcePage": "101",
         "pdfPage": "102",
-        "verificationStatus": "needs_review",
+        "verificationStatus": "verified",
         "sourceCodes": [
           "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
         ],
@@ -8700,7 +8746,8 @@
             "rating": null
           },
           "remarks": null
-        }
+        },
+        "description": " Visual proofread against the official page image on 101; source wording and recording structure checked."
       },
       {
         "code": "BAS2082-G5-SOC-ANNEX3GH-AREA-04-ACH-02",
@@ -8714,7 +8761,7 @@
         "curriculumSubjectCode": "BAS2082-G5-SOC",
         "sourcePage": "101",
         "pdfPage": "102",
-        "verificationStatus": "needs_review",
+        "verificationStatus": "verified",
         "sourceCodes": [
           "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
         ],
@@ -8730,7 +8777,8 @@
             "rating": null
           },
           "remarks": null
-        }
+        },
+        "description": " Visual proofread against the official page image on 101; source wording and recording structure checked."
       },
       {
         "code": "BAS2082-G5-SOC-ANNEX3GH-AREA-04-ACH-03",
@@ -8744,7 +8792,7 @@
         "curriculumSubjectCode": "BAS2082-G5-SOC",
         "sourcePage": "101",
         "pdfPage": "102",
-        "verificationStatus": "needs_review",
+        "verificationStatus": "verified",
         "sourceCodes": [
           "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
         ],
@@ -8760,7 +8808,8 @@
             "rating": null
           },
           "remarks": null
-        }
+        },
+        "description": " Visual proofread against the official page image on 101; source wording and recording structure checked."
       },
       {
         "code": "BAS2082-G5-SOC-ANNEX3GH-AREA-04-ACH-04",
@@ -8774,7 +8823,7 @@
         "curriculumSubjectCode": "BAS2082-G5-SOC",
         "sourcePage": "101",
         "pdfPage": "102",
-        "verificationStatus": "needs_review",
+        "verificationStatus": "verified",
         "sourceCodes": [
           "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
         ],
@@ -8790,7 +8839,8 @@
             "rating": null
           },
           "remarks": null
-        }
+        },
+        "description": " Visual proofread against the official page image on 101; source wording and recording structure checked."
       },
       {
         "code": "BAS2082-G5-SOC-ANNEX3GH-AREA-05",
@@ -8804,7 +8854,7 @@
         "curriculumSubjectCode": "BAS2082-G5-SOC",
         "sourcePage": "102",
         "pdfPage": "103",
-        "verificationStatus": "needs_review",
+        "verificationStatus": "verified",
         "sourceCodes": [
           "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
         ],
@@ -8817,7 +8867,7 @@
           "afterAdditionalSupportRating",
           "remarks"
         ],
-        "description": "Official subject-content area heading from Annex 3(घ). The register provides one regular classroom assessment and one additional-support follow-up assessment for each listed achievement."
+        "description": "Official subject-content area heading from Annex 3(घ). The register provides one regular classroom assessment and one additional-support follow-up assessment for each listed achievement. Visual proofread against the official page image on 102; source wording and recording structure checked."
       },
       {
         "code": "BAS2082-G5-SOC-ANNEX3GH-AREA-05-ACH-01",
@@ -8831,7 +8881,7 @@
         "curriculumSubjectCode": "BAS2082-G5-SOC",
         "sourcePage": "102",
         "pdfPage": "103",
-        "verificationStatus": "needs_review",
+        "verificationStatus": "verified",
         "sourceCodes": [
           "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
         ],
@@ -8847,7 +8897,8 @@
             "rating": null
           },
           "remarks": null
-        }
+        },
+        "description": " Visual proofread against the official page image on 102; source wording and recording structure checked."
       },
       {
         "code": "BAS2082-G5-SOC-ANNEX3GH-AREA-05-ACH-02",
@@ -8861,7 +8912,7 @@
         "curriculumSubjectCode": "BAS2082-G5-SOC",
         "sourcePage": "102",
         "pdfPage": "103",
-        "verificationStatus": "needs_review",
+        "verificationStatus": "verified",
         "sourceCodes": [
           "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
         ],
@@ -8877,7 +8928,8 @@
             "rating": null
           },
           "remarks": null
-        }
+        },
+        "description": " Visual proofread against the official page image on 102; source wording and recording structure checked."
       },
       {
         "code": "BAS2082-G5-SOC-ANNEX3GH-AREA-05-ACH-03",
@@ -8891,7 +8943,7 @@
         "curriculumSubjectCode": "BAS2082-G5-SOC",
         "sourcePage": "102",
         "pdfPage": "103",
-        "verificationStatus": "needs_review",
+        "verificationStatus": "verified",
         "sourceCodes": [
           "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
         ],
@@ -8907,7 +8959,8 @@
             "rating": null
           },
           "remarks": null
-        }
+        },
+        "description": " Visual proofread against the official page image on 102; source wording and recording structure checked."
       },
       {
         "code": "BAS2082-G5-SOC-ANNEX3GH-AREA-06",
@@ -8921,7 +8974,7 @@
         "curriculumSubjectCode": "BAS2082-G5-SOC",
         "sourcePage": "103",
         "pdfPage": "104",
-        "verificationStatus": "needs_review",
+        "verificationStatus": "verified",
         "sourceCodes": [
           "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
         ],
@@ -8934,7 +8987,7 @@
           "afterAdditionalSupportRating",
           "remarks"
         ],
-        "description": "Official subject-content area heading from Annex 3(घ). The register provides one regular classroom assessment and one additional-support follow-up assessment for each listed achievement."
+        "description": "Official subject-content area heading from Annex 3(घ). The register provides one regular classroom assessment and one additional-support follow-up assessment for each listed achievement. Visual proofread against the official page image on 103; source wording and recording structure checked."
       },
       {
         "code": "BAS2082-G5-SOC-ANNEX3GH-AREA-06-ACH-01",
@@ -8948,7 +9001,7 @@
         "curriculumSubjectCode": "BAS2082-G5-SOC",
         "sourcePage": "103",
         "pdfPage": "104",
-        "verificationStatus": "needs_review",
+        "verificationStatus": "verified",
         "sourceCodes": [
           "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
         ],
@@ -8964,7 +9017,8 @@
             "rating": null
           },
           "remarks": null
-        }
+        },
+        "description": " Visual proofread against the official page image on 103; source wording and recording structure checked."
       },
       {
         "code": "BAS2082-G5-SOC-ANNEX3GH-AREA-06-ACH-02",
@@ -8978,7 +9032,7 @@
         "curriculumSubjectCode": "BAS2082-G5-SOC",
         "sourcePage": "103",
         "pdfPage": "104",
-        "verificationStatus": "needs_review",
+        "verificationStatus": "verified",
         "sourceCodes": [
           "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
         ],
@@ -8994,7 +9048,8 @@
             "rating": null
           },
           "remarks": null
-        }
+        },
+        "description": " Visual proofread against the official page image on 103; source wording and recording structure checked."
       },
       {
         "code": "BAS2082-G5-SOC-ANNEX3GH-AREA-06-ACH-03",
@@ -9008,7 +9063,7 @@
         "curriculumSubjectCode": "BAS2082-G5-SOC",
         "sourcePage": "103",
         "pdfPage": "104",
-        "verificationStatus": "needs_review",
+        "verificationStatus": "verified",
         "sourceCodes": [
           "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
         ],
@@ -9024,7 +9079,8 @@
             "rating": null
           },
           "remarks": null
-        }
+        },
+        "description": " Visual proofread against the official page image on 103; source wording and recording structure checked."
       },
       {
         "code": "BAS2082-G5-SOC-ANNEX3GH-AREA-06-ACH-04",
@@ -9038,7 +9094,7 @@
         "curriculumSubjectCode": "BAS2082-G5-SOC",
         "sourcePage": "103",
         "pdfPage": "104",
-        "verificationStatus": "needs_review",
+        "verificationStatus": "verified",
         "sourceCodes": [
           "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
         ],
@@ -9054,7 +9110,8 @@
             "rating": null
           },
           "remarks": null
-        }
+        },
+        "description": " Visual proofread against the official page image on 103; source wording and recording structure checked."
       },
       {
         "code": "BAS2082-G5-SOC-ANNEX3GH-AREA-06-ACH-05",
@@ -9068,7 +9125,7 @@
         "curriculumSubjectCode": "BAS2082-G5-SOC",
         "sourcePage": "103",
         "pdfPage": "104",
-        "verificationStatus": "needs_review",
+        "verificationStatus": "verified",
         "sourceCodes": [
           "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
         ],
@@ -9084,7 +9141,8 @@
             "rating": null
           },
           "remarks": null
-        }
+        },
+        "description": " Visual proofread against the official page image on 103; source wording and recording structure checked."
       },
       {
         "code": "BAS2082-G5-SOC-ANNEX3GH-AREA-07",
@@ -9098,7 +9156,7 @@
         "curriculumSubjectCode": "BAS2082-G5-SOC",
         "sourcePage": "104",
         "pdfPage": "105",
-        "verificationStatus": "needs_review",
+        "verificationStatus": "verified",
         "sourceCodes": [
           "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
         ],
@@ -9111,7 +9169,7 @@
           "afterAdditionalSupportRating",
           "remarks"
         ],
-        "description": "Official subject-content area heading from Annex 3(घ). The register provides one regular classroom assessment and one additional-support follow-up assessment for each listed achievement."
+        "description": "Official subject-content area heading from Annex 3(घ). The register provides one regular classroom assessment and one additional-support follow-up assessment for each listed achievement. Visual proofread against the official page image on 104; source wording and recording structure checked."
       },
       {
         "code": "BAS2082-G5-SOC-ANNEX3GH-AREA-07-ACH-01",
@@ -9125,7 +9183,7 @@
         "curriculumSubjectCode": "BAS2082-G5-SOC",
         "sourcePage": "104",
         "pdfPage": "105",
-        "verificationStatus": "needs_review",
+        "verificationStatus": "verified",
         "sourceCodes": [
           "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
         ],
@@ -9141,7 +9199,8 @@
             "rating": null
           },
           "remarks": null
-        }
+        },
+        "description": " Visual proofread against the official page image on 104; source wording and recording structure checked."
       },
       {
         "code": "BAS2082-G5-SOC-ANNEX3GH-AREA-07-ACH-02",
@@ -9155,7 +9214,7 @@
         "curriculumSubjectCode": "BAS2082-G5-SOC",
         "sourcePage": "104",
         "pdfPage": "105",
-        "verificationStatus": "needs_review",
+        "verificationStatus": "verified",
         "sourceCodes": [
           "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
         ],
@@ -9171,7 +9230,8 @@
             "rating": null
           },
           "remarks": null
-        }
+        },
+        "description": " Visual proofread against the official page image on 104; source wording and recording structure checked."
       },
       {
         "code": "BAS2082-G5-SOC-ANNEX3GH-AREA-07-ACH-03",
@@ -9185,7 +9245,7 @@
         "curriculumSubjectCode": "BAS2082-G5-SOC",
         "sourcePage": "104",
         "pdfPage": "105",
-        "verificationStatus": "needs_review",
+        "verificationStatus": "verified",
         "sourceCodes": [
           "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
         ],
@@ -9201,7 +9261,8 @@
             "rating": null
           },
           "remarks": null
-        }
+        },
+        "description": " Visual proofread against the official page image on 104; source wording and recording structure checked."
       },
       {
         "code": "BAS2082-G5-SOC-ANNEX3GH-AREA-07-ACH-04",
@@ -9215,11 +9276,11 @@
         "curriculumSubjectCode": "BAS2082-G5-SOC",
         "sourcePage": "104",
         "pdfPage": "105",
-        "verificationStatus": "needs_review",
+        "verificationStatus": "verified",
         "sourceCodes": [
           "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
         ],
-        "contentIndicator": "स्थानीय विपद् पहिचान",
+        "contentIndicator": "स्थानीय विपद् पहिचान सावधानीका उपायहरू",
         "learningAchievement": "स्थानीय विपद्को पहिचान गर्न र सावधानीका उपाय अपनाउन",
         "recordingFields": {
           "regularAssessment": {
@@ -9231,7 +9292,8 @@
             "rating": null
           },
           "remarks": null
-        }
+        },
+        "description": " Visual proofread against the official page image on 104; source wording and recording structure checked."
       },
       {
         "code": "BAS2082-G5-SOC-ANNEX3GH-AREA-07-ACH-05",
@@ -9245,11 +9307,11 @@
         "curriculumSubjectCode": "BAS2082-G5-SOC",
         "sourcePage": "104",
         "pdfPage": "105",
-        "verificationStatus": "needs_review",
+        "verificationStatus": "verified",
         "sourceCodes": [
           "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
         ],
-        "contentIndicator": "नक्सा अध्ययन र प्रयोग (प्रदेश)",
+        "contentIndicator": "नक्सा अध्ययन र प्रयोग",
         "learningAchievement": "आफू रहेको प्रदेशको नक्सा उतार गरी आफ्नो जिल्ला र स्थानीय तह देखाउन",
         "recordingFields": {
           "regularAssessment": {
@@ -9261,7 +9323,8 @@
             "rating": null
           },
           "remarks": null
-        }
+        },
+        "description": " Visual proofread against the official page image on 104; source wording and recording structure checked."
       },
       {
         "code": "BAS2082-G5-SOC-ANNEX3GH-AREA-07-ACH-06",
@@ -9275,11 +9338,11 @@
         "curriculumSubjectCode": "BAS2082-G5-SOC",
         "sourcePage": "104",
         "pdfPage": "105",
-        "verificationStatus": "needs_review",
+        "verificationStatus": "verified",
         "sourceCodes": [
           "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
         ],
-        "contentIndicator": "नक्सा अध्ययन र प्रयोग (नेपाल)",
+        "contentIndicator": "नक्सा अध्ययन र प्रयोग",
         "learningAchievement": "नेपालको नक्सा अध्ययन र प्रयोग गर्न",
         "recordingFields": {
           "regularAssessment": {
@@ -9291,7 +9354,8 @@
             "rating": null
           },
           "remarks": null
-        }
+        },
+        "description": " Visual proofread against the official page image on 104; source wording and recording structure checked."
       }
     ],
     "cdc_learning_outcomes": [
