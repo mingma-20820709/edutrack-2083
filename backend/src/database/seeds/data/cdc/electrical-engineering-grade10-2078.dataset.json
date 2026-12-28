@@ -1,0 +1,3925 @@
+{
+  "formatVersion": 1,
+  "datasetCode": "CDC-TVET-2078-ELECTRICAL-ENGINEERING-G10",
+  "datasetVersion": "1.0.0",
+  "status": "verified",
+  "generatedAt": "2026-12-28",
+  "coverageNote": "Verified Grade 10 slice of the CDC Secondary Level Electrical Engineering curriculum 2078. Includes Electrical Machine, Basic Electronics, Industrial Installation and Maintenance, and Utilization of Electrical Energy. Each subject is 4 credit hours / 128 annual working hours with 64 theory and 64 practical hours; unit/topic hierarchy, concise outcome summaries, practical activity nodes and assessment metadata are included. Grade 9 content is in a separate dataset; Grade 11–12 disciplinary content remains to be extracted.",
+  "sources": [
+    {
+      "code": "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078",
+      "title": "Secondary Level School Curriculum (Grade 9–12) — Electrical Engineering (Technical and Vocational Stream)",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/storage/gallery/1694337405.pdf",
+      "publicationYear": "2078 BS",
+      "retrievedAt": "2026-12-28"
+    }
+  ],
+  "collections": {
+    "cdc_curriculum_frameworks": [
+      {
+        "code": "NCF-2076",
+        "title": "National Curriculum Framework for School Education, 2076",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ]
+      }
+    ],
+    "cdc_curriculum_versions": [
+      {
+        "code": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "title": "Secondary Level Curriculum 2078 — Electrical Engineering, Grade 10 subjects",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "parentCode": "NCF-2076",
+        "frameworkCode": "NCF-2076",
+        "edition": "2078 BS",
+        "coverage": "Grade 10 subjects only; Grade 9 subjects are in a separate dataset, and Grade 11–12 disciplinary content remains unaudited.",
+        "curriculumScope": "national",
+        "jurisdictionLevel": "country",
+        "curriculumTrack": "technical_vocational",
+        "approvalStatus": "unknown",
+        "isNationallyApplicable": true,
+        "sourceEditionLabel": "Secondary Level School Curriculum 2078 (Technical and Vocational Stream), Grade 9–12 — Electrical Engineering"
+      }
+    ],
+    "cdc_education_levels": [
+      {
+        "code": "SECONDARY",
+        "title": "Secondary Education",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "order": 3
+      }
+    ],
+    "cdc_grades": [
+      {
+        "code": "G10",
+        "title": "Grade 10",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "parentCode": "SECONDARY",
+        "gradeNumber": 10,
+        "order": 10
+      }
+    ],
+    "cdc_programmes": [
+      {
+        "code": "TVET-ELECTRICAL-ENGINEERING",
+        "title": "Technical and Vocational Education — Electrical Engineering",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "educationLevelCode": "SECONDARY",
+        "curriculumTrack": "technical_vocational"
+      }
+    ],
+    "cdc_subjects": [
+      {
+        "code": "TVET-EE-G10-ELECTRICAL-MACHINE",
+        "title": "Electrical Machine",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "subjectArea": "Electrical Engineering",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET-EE-G10-BASIC-ELECTRONICS",
+        "title": "Basic Electronics",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "subjectArea": "Electrical Engineering",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET-EE-G10-INDUSTRIAL-INSTALLATION",
+        "title": "Industrial Installation and Maintenance",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "subjectArea": "Electrical Engineering",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET-EE-G10-UTILIZATION-ENERGY",
+        "title": "Utilization of Electrical Energy",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "subjectArea": "Electrical Engineering",
+        "curriculumTrack": "technical_vocational"
+      }
+    ],
+    "cdc_curriculum_subjects": [
+      {
+        "code": "TVET2078-G10-EE-ELECTRICAL-MACHINE",
+        "title": "Electrical Machine — Grade 10, Electrical Engineering",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "parentCode": "TVET-EE-G10-ELECTRICAL-MACHINE",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-ELECTRICAL-MACHINE",
+        "programmeCode": "TVET-ELECTRICAL-ENGINEERING",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-BASIC-ELECTRONICS",
+        "title": "Basic Electronics — Grade 10, Electrical Engineering",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "parentCode": "TVET-EE-G10-BASIC-ELECTRONICS",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-BASIC-ELECTRONICS",
+        "programmeCode": "TVET-ELECTRICAL-ENGINEERING",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-INDUSTRIAL-INSTALLATION",
+        "title": "Industrial Installation and Maintenance — Grade 10, Electrical Engineering",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "parentCode": "TVET-EE-G10-INDUSTRIAL-INSTALLATION",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-INDUSTRIAL-INSTALLATION",
+        "programmeCode": "TVET-ELECTRICAL-ENGINEERING",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-UTILIZATION-ENERGY",
+        "title": "Utilization of Electrical Energy — Grade 10, Electrical Engineering",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "parentCode": "TVET-EE-G10-UTILIZATION-ENERGY",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-UTILIZATION-ENERGY",
+        "programmeCode": "TVET-ELECTRICAL-ENGINEERING",
+        "curriculumTrack": "technical_vocational"
+      }
+    ],
+    "cdc_workload_rules": [],
+    "cdc_subject_workloads": [
+      {
+        "code": "TVET2078-G10-EE-ELECTRICAL-MACHINE-WORKLOAD",
+        "title": "Grade 10 Electrical Machine prescribed workload",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "parentCode": "TVET-EE-G10-ELECTRICAL-MACHINE",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-ELECTRICAL-MACHINE",
+        "programmeCode": "TVET-ELECTRICAL-ENGINEERING",
+        "creditHours": 4,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "theoryHours": 64,
+        "practicalHours": 64,
+        "assessmentInternalPercent": 50,
+        "assessmentExternalPercent": 50,
+        "externalExamDurationMinutes": 120,
+        "externalExamMarks": 50,
+        "internalAssessmentComponents": [
+          {
+            "name": "Classroom participation",
+            "percent": 5
+          },
+          {
+            "name": "Practical performance",
+            "percent": 15
+          },
+          {
+            "name": "Practical records",
+            "percent": 3
+          },
+          {
+            "name": "Project performance",
+            "percent": 10
+          },
+          {
+            "name": "Project records",
+            "percent": 2
+          },
+          {
+            "name": "Viva",
+            "percent": 5
+          },
+          {
+            "name": "Trimester examinations",
+            "percent": 10
+          }
+        ],
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-BASIC-ELECTRONICS-WORKLOAD",
+        "title": "Grade 10 Basic Electronics prescribed workload",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "parentCode": "TVET-EE-G10-BASIC-ELECTRONICS",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-BASIC-ELECTRONICS",
+        "programmeCode": "TVET-ELECTRICAL-ENGINEERING",
+        "creditHours": 4,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "theoryHours": 64,
+        "practicalHours": 64,
+        "assessmentInternalPercent": 50,
+        "assessmentExternalPercent": 50,
+        "externalExamDurationMinutes": 120,
+        "externalExamMarks": 50,
+        "internalAssessmentComponents": [
+          {
+            "name": "Classroom participation",
+            "percent": 5
+          },
+          {
+            "name": "Practical performance",
+            "percent": 15
+          },
+          {
+            "name": "Practical records",
+            "percent": 3
+          },
+          {
+            "name": "Project performance",
+            "percent": 10
+          },
+          {
+            "name": "Project records",
+            "percent": 2
+          },
+          {
+            "name": "Viva",
+            "percent": 5
+          },
+          {
+            "name": "Trimester examinations",
+            "percent": 10
+          }
+        ],
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-INDUSTRIAL-INSTALLATION-WORKLOAD",
+        "title": "Grade 10 Industrial Installation and Maintenance prescribed workload",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "parentCode": "TVET-EE-G10-INDUSTRIAL-INSTALLATION",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-INDUSTRIAL-INSTALLATION",
+        "programmeCode": "TVET-ELECTRICAL-ENGINEERING",
+        "creditHours": 4,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "theoryHours": 64,
+        "practicalHours": 64,
+        "assessmentInternalPercent": 50,
+        "assessmentExternalPercent": 50,
+        "externalExamDurationMinutes": 120,
+        "externalExamMarks": 50,
+        "internalAssessmentComponents": [
+          {
+            "name": "Classroom participation",
+            "percent": 5
+          },
+          {
+            "name": "Practical performance",
+            "percent": 15
+          },
+          {
+            "name": "Practical records",
+            "percent": 3
+          },
+          {
+            "name": "Project performance",
+            "percent": 10
+          },
+          {
+            "name": "Project records",
+            "percent": 2
+          },
+          {
+            "name": "Viva",
+            "percent": 5
+          },
+          {
+            "name": "Trimester examinations",
+            "percent": 10
+          }
+        ],
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-UTILIZATION-ENERGY-WORKLOAD",
+        "title": "Grade 10 Utilization of Electrical Energy prescribed workload",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "parentCode": "TVET-EE-G10-UTILIZATION-ENERGY",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-UTILIZATION-ENERGY",
+        "programmeCode": "TVET-ELECTRICAL-ENGINEERING",
+        "creditHours": 4,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "theoryHours": 64,
+        "practicalHours": 64,
+        "assessmentInternalPercent": 50,
+        "assessmentExternalPercent": 50,
+        "externalExamDurationMinutes": 120,
+        "externalExamMarks": 50,
+        "internalAssessmentComponents": [
+          {
+            "name": "Classroom participation",
+            "percent": 5
+          },
+          {
+            "name": "Practical performance",
+            "percent": 15
+          },
+          {
+            "name": "Practical records",
+            "percent": 3
+          },
+          {
+            "name": "Project performance",
+            "percent": 10
+          },
+          {
+            "name": "Project records",
+            "percent": 2
+          },
+          {
+            "name": "Viva",
+            "percent": 5
+          },
+          {
+            "name": "Trimester examinations",
+            "percent": 10
+          }
+        ],
+        "curriculumTrack": "technical_vocational"
+      }
+    ],
+    "cdc_textbooks": [],
+    "cdc_textbook_editions": [],
+    "cdc_content_nodes": [
+      {
+        "code": "TVET2078-G10-EE-MACHINE-U01",
+        "title": "Electromagnetism",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 1,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-ELECTRICAL-MACHINE",
+        "curriculumSubjectCode": "TVET2078-G10-EE-ELECTRICAL-MACHINE",
+        "sourcePage": "53-66",
+        "unitHours": 6,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-MACHINE-U01-T01",
+        "title": "Magnetic fields around conductors and solenoids",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G10-EE-MACHINE-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-ELECTRICAL-MACHINE",
+        "curriculumSubjectCode": "TVET2078-G10-EE-ELECTRICAL-MACHINE",
+        "sourcePage": "53-66",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-MACHINE-U01-T02",
+        "title": "Force on current-carrying conductors",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G10-EE-MACHINE-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-ELECTRICAL-MACHINE",
+        "curriculumSubjectCode": "TVET2078-G10-EE-ELECTRICAL-MACHINE",
+        "sourcePage": "53-66",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-MACHINE-U01-T03",
+        "title": "Series and parallel magnetic circuits",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G10-EE-MACHINE-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-ELECTRICAL-MACHINE",
+        "curriculumSubjectCode": "TVET2078-G10-EE-ELECTRICAL-MACHINE",
+        "sourcePage": "53-66",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-MACHINE-U01-T04",
+        "title": "Hysteresis and magnetic losses",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G10-EE-MACHINE-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-ELECTRICAL-MACHINE",
+        "curriculumSubjectCode": "TVET2078-G10-EE-ELECTRICAL-MACHINE",
+        "sourcePage": "53-66",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-MACHINE-U01-T05",
+        "title": "Electromagnetic induction and induction laws",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 5,
+        "parentCode": "TVET2078-G10-EE-MACHINE-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-ELECTRICAL-MACHINE",
+        "curriculumSubjectCode": "TVET2078-G10-EE-ELECTRICAL-MACHINE",
+        "sourcePage": "53-66",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-MACHINE-U01-PRACTICAL",
+        "title": "Suggested practical work — Electromagnetism",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 90,
+        "parentCode": "TVET2078-G10-EE-MACHINE-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-ELECTRICAL-MACHINE",
+        "curriculumSubjectCode": "TVET2078-G10-EE-ELECTRICAL-MACHINE",
+        "sourcePage": "53-66",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-MACHINE-U02",
+        "title": "Transformer",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 2,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-ELECTRICAL-MACHINE",
+        "curriculumSubjectCode": "TVET2078-G10-EE-ELECTRICAL-MACHINE",
+        "sourcePage": "53-66",
+        "unitHours": 14,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-MACHINE-U02-T01",
+        "title": "Transformer functions and construction",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G10-EE-MACHINE-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-ELECTRICAL-MACHINE",
+        "curriculumSubjectCode": "TVET2078-G10-EE-ELECTRICAL-MACHINE",
+        "sourcePage": "53-66",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-MACHINE-U02-T02",
+        "title": "Single-phase cores and windings",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G10-EE-MACHINE-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-ELECTRICAL-MACHINE",
+        "curriculumSubjectCode": "TVET2078-G10-EE-ELECTRICAL-MACHINE",
+        "sourcePage": "53-66",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-MACHINE-U02-T03",
+        "title": "Operating principle and EMF equation",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G10-EE-MACHINE-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-ELECTRICAL-MACHINE",
+        "curriculumSubjectCode": "TVET2078-G10-EE-ELECTRICAL-MACHINE",
+        "sourcePage": "53-66",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-MACHINE-U02-T04",
+        "title": "Transformation ratio and equivalent circuit",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G10-EE-MACHINE-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-ELECTRICAL-MACHINE",
+        "curriculumSubjectCode": "TVET2078-G10-EE-ELECTRICAL-MACHINE",
+        "sourcePage": "53-66",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-MACHINE-U02-T05",
+        "title": "Losses, efficiency and testing",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 5,
+        "parentCode": "TVET2078-G10-EE-MACHINE-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-ELECTRICAL-MACHINE",
+        "curriculumSubjectCode": "TVET2078-G10-EE-ELECTRICAL-MACHINE",
+        "sourcePage": "53-66",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-MACHINE-U02-T06",
+        "title": "Three-phase transformers and connections",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 6,
+        "parentCode": "TVET2078-G10-EE-MACHINE-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-ELECTRICAL-MACHINE",
+        "curriculumSubjectCode": "TVET2078-G10-EE-ELECTRICAL-MACHINE",
+        "sourcePage": "53-66",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-MACHINE-U02-T07",
+        "title": "Parallel operation and auto-transformers",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 7,
+        "parentCode": "TVET2078-G10-EE-MACHINE-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-ELECTRICAL-MACHINE",
+        "curriculumSubjectCode": "TVET2078-G10-EE-ELECTRICAL-MACHINE",
+        "sourcePage": "53-66",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-MACHINE-U02-T08",
+        "title": "Cooling methods and applications",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 8,
+        "parentCode": "TVET2078-G10-EE-MACHINE-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-ELECTRICAL-MACHINE",
+        "curriculumSubjectCode": "TVET2078-G10-EE-ELECTRICAL-MACHINE",
+        "sourcePage": "53-66",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-MACHINE-U02-PRACTICAL",
+        "title": "Suggested practical work — Transformer",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 90,
+        "parentCode": "TVET2078-G10-EE-MACHINE-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-ELECTRICAL-MACHINE",
+        "curriculumSubjectCode": "TVET2078-G10-EE-ELECTRICAL-MACHINE",
+        "sourcePage": "53-66",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-MACHINE-U03",
+        "title": "DC Machines",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 3,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-ELECTRICAL-MACHINE",
+        "curriculumSubjectCode": "TVET2078-G10-EE-ELECTRICAL-MACHINE",
+        "sourcePage": "53-66",
+        "unitHours": 8,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-MACHINE-U03-T01",
+        "title": "DC-machine types and construction",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G10-EE-MACHINE-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-ELECTRICAL-MACHINE",
+        "curriculumSubjectCode": "TVET2078-G10-EE-ELECTRICAL-MACHINE",
+        "sourcePage": "53-66",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-MACHINE-U03-T02",
+        "title": "Generator principles and excitation",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G10-EE-MACHINE-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-ELECTRICAL-MACHINE",
+        "curriculumSubjectCode": "TVET2078-G10-EE-ELECTRICAL-MACHINE",
+        "sourcePage": "53-66",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-MACHINE-U03-T03",
+        "title": "DC motor operation and torque",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G10-EE-MACHINE-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-ELECTRICAL-MACHINE",
+        "curriculumSubjectCode": "TVET2078-G10-EE-ELECTRICAL-MACHINE",
+        "sourcePage": "53-66",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-MACHINE-U03-T04",
+        "title": "Starters and speed control",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G10-EE-MACHINE-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-ELECTRICAL-MACHINE",
+        "curriculumSubjectCode": "TVET2078-G10-EE-ELECTRICAL-MACHINE",
+        "sourcePage": "53-66",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-MACHINE-U03-T05",
+        "title": "Applications of DC machines",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 5,
+        "parentCode": "TVET2078-G10-EE-MACHINE-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-ELECTRICAL-MACHINE",
+        "curriculumSubjectCode": "TVET2078-G10-EE-ELECTRICAL-MACHINE",
+        "sourcePage": "53-66",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-MACHINE-U03-PRACTICAL",
+        "title": "Suggested practical work — DC Machines",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 90,
+        "parentCode": "TVET2078-G10-EE-MACHINE-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-ELECTRICAL-MACHINE",
+        "curriculumSubjectCode": "TVET2078-G10-EE-ELECTRICAL-MACHINE",
+        "sourcePage": "53-66",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-MACHINE-U04",
+        "title": "Three-Phase Induction Machines",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 4,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-ELECTRICAL-MACHINE",
+        "curriculumSubjectCode": "TVET2078-G10-EE-ELECTRICAL-MACHINE",
+        "sourcePage": "53-66",
+        "unitHours": 14,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-MACHINE-U04-T01",
+        "title": "Induction-motor construction",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G10-EE-MACHINE-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-ELECTRICAL-MACHINE",
+        "curriculumSubjectCode": "TVET2078-G10-EE-ELECTRICAL-MACHINE",
+        "sourcePage": "53-66",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-MACHINE-U04-T02",
+        "title": "Synchronous speed and rotating magnetic field",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G10-EE-MACHINE-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-ELECTRICAL-MACHINE",
+        "curriculumSubjectCode": "TVET2078-G10-EE-ELECTRICAL-MACHINE",
+        "sourcePage": "53-66",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-MACHINE-U04-T03",
+        "title": "Operating principle and equivalent circuit",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G10-EE-MACHINE-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-ELECTRICAL-MACHINE",
+        "curriculumSubjectCode": "TVET2078-G10-EE-ELECTRICAL-MACHINE",
+        "sourcePage": "53-66",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-MACHINE-U04-T04",
+        "title": "Slip and torque-slip characteristics",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G10-EE-MACHINE-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-ELECTRICAL-MACHINE",
+        "curriculumSubjectCode": "TVET2078-G10-EE-ELECTRICAL-MACHINE",
+        "sourcePage": "53-66",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-MACHINE-U04-T05",
+        "title": "Starting methods",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 5,
+        "parentCode": "TVET2078-G10-EE-MACHINE-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-ELECTRICAL-MACHINE",
+        "curriculumSubjectCode": "TVET2078-G10-EE-ELECTRICAL-MACHINE",
+        "sourcePage": "53-66",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-MACHINE-U04-T06",
+        "title": "Speed-control methods and applications",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 6,
+        "parentCode": "TVET2078-G10-EE-MACHINE-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-ELECTRICAL-MACHINE",
+        "curriculumSubjectCode": "TVET2078-G10-EE-ELECTRICAL-MACHINE",
+        "sourcePage": "53-66",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-MACHINE-U04-PRACTICAL",
+        "title": "Suggested practical work — Three-Phase Induction Machines",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 90,
+        "parentCode": "TVET2078-G10-EE-MACHINE-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-ELECTRICAL-MACHINE",
+        "curriculumSubjectCode": "TVET2078-G10-EE-ELECTRICAL-MACHINE",
+        "sourcePage": "53-66",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-MACHINE-U05",
+        "title": "Synchronous Machines",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 5,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-ELECTRICAL-MACHINE",
+        "curriculumSubjectCode": "TVET2078-G10-EE-ELECTRICAL-MACHINE",
+        "sourcePage": "53-66",
+        "unitHours": 12,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-MACHINE-U05-T01",
+        "title": "Synchronous-machine construction",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G10-EE-MACHINE-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-ELECTRICAL-MACHINE",
+        "curriculumSubjectCode": "TVET2078-G10-EE-ELECTRICAL-MACHINE",
+        "sourcePage": "53-66",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-MACHINE-U05-T02",
+        "title": "Generator operating principle and EMF",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G10-EE-MACHINE-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-ELECTRICAL-MACHINE",
+        "curriculumSubjectCode": "TVET2078-G10-EE-ELECTRICAL-MACHINE",
+        "sourcePage": "53-66",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-MACHINE-U05-T03",
+        "title": "Internal EMF and terminal voltage",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G10-EE-MACHINE-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-ELECTRICAL-MACHINE",
+        "curriculumSubjectCode": "TVET2078-G10-EE-ELECTRICAL-MACHINE",
+        "sourcePage": "53-66",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-MACHINE-U05-T04",
+        "title": "Parallel operation and synchronization",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G10-EE-MACHINE-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-ELECTRICAL-MACHINE",
+        "curriculumSubjectCode": "TVET2078-G10-EE-ELECTRICAL-MACHINE",
+        "sourcePage": "53-66",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-MACHINE-U05-T05",
+        "title": "Synchronous motors and applications",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 5,
+        "parentCode": "TVET2078-G10-EE-MACHINE-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-ELECTRICAL-MACHINE",
+        "curriculumSubjectCode": "TVET2078-G10-EE-ELECTRICAL-MACHINE",
+        "sourcePage": "53-66",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-MACHINE-U05-PRACTICAL",
+        "title": "Suggested practical work — Synchronous Machines",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 90,
+        "parentCode": "TVET2078-G10-EE-MACHINE-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-ELECTRICAL-MACHINE",
+        "curriculumSubjectCode": "TVET2078-G10-EE-ELECTRICAL-MACHINE",
+        "sourcePage": "53-66",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-MACHINE-U06",
+        "title": "Single-Phase Fractional Horsepower Motors",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 6,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-ELECTRICAL-MACHINE",
+        "curriculumSubjectCode": "TVET2078-G10-EE-ELECTRICAL-MACHINE",
+        "sourcePage": "53-66",
+        "unitHours": 10,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-MACHINE-U06-T01",
+        "title": "Single-phase induction-motor construction and operation",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G10-EE-MACHINE-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-ELECTRICAL-MACHINE",
+        "curriculumSubjectCode": "TVET2078-G10-EE-ELECTRICAL-MACHINE",
+        "sourcePage": "53-66",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-MACHINE-U06-T02",
+        "title": "Zero starting torque",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G10-EE-MACHINE-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-ELECTRICAL-MACHINE",
+        "curriculumSubjectCode": "TVET2078-G10-EE-ELECTRICAL-MACHINE",
+        "sourcePage": "53-66",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-MACHINE-U06-T03",
+        "title": "Split-phase and capacitor-start/run methods",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G10-EE-MACHINE-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-ELECTRICAL-MACHINE",
+        "curriculumSubjectCode": "TVET2078-G10-EE-ELECTRICAL-MACHINE",
+        "sourcePage": "53-66",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-MACHINE-U06-T04",
+        "title": "Shaded-pole motors",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G10-EE-MACHINE-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-ELECTRICAL-MACHINE",
+        "curriculumSubjectCode": "TVET2078-G10-EE-ELECTRICAL-MACHINE",
+        "sourcePage": "53-66",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-MACHINE-U06-T05",
+        "title": "Universal motors and applications",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 5,
+        "parentCode": "TVET2078-G10-EE-MACHINE-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-ELECTRICAL-MACHINE",
+        "curriculumSubjectCode": "TVET2078-G10-EE-ELECTRICAL-MACHINE",
+        "sourcePage": "53-66",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-MACHINE-U06-PRACTICAL",
+        "title": "Suggested practical work — Single-Phase Fractional Horsepower Motors",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 90,
+        "parentCode": "TVET2078-G10-EE-MACHINE-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-ELECTRICAL-MACHINE",
+        "curriculumSubjectCode": "TVET2078-G10-EE-ELECTRICAL-MACHINE",
+        "sourcePage": "53-66",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-ELECTRONICS-U01",
+        "title": "Passive Components",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 1,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-BASIC-ELECTRONICS",
+        "curriculumSubjectCode": "TVET2078-G10-EE-BASIC-ELECTRONICS",
+        "sourcePage": "67-76",
+        "unitHours": 8,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-ELECTRONICS-U01-T01",
+        "title": "Resistors: types, characteristics and colour codes",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G10-EE-ELECTRONICS-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-BASIC-ELECTRONICS",
+        "curriculumSubjectCode": "TVET2078-G10-EE-BASIC-ELECTRONICS",
+        "sourcePage": "67-76",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-ELECTRONICS-U01-T02",
+        "title": "Capacitors: types, characteristics and numeric codes",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G10-EE-ELECTRONICS-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-BASIC-ELECTRONICS",
+        "curriculumSubjectCode": "TVET2078-G10-EE-BASIC-ELECTRONICS",
+        "sourcePage": "67-76",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-ELECTRONICS-U01-T03",
+        "title": "Inductors: types and characteristics",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G10-EE-ELECTRONICS-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-BASIC-ELECTRONICS",
+        "curriculumSubjectCode": "TVET2078-G10-EE-BASIC-ELECTRONICS",
+        "sourcePage": "67-76",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-ELECTRONICS-U01-T04",
+        "title": "Series/parallel component calculations",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G10-EE-ELECTRONICS-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-BASIC-ELECTRONICS",
+        "curriculumSubjectCode": "TVET2078-G10-EE-BASIC-ELECTRONICS",
+        "sourcePage": "67-76",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-ELECTRONICS-U01-PRACTICAL",
+        "title": "Suggested practical work — Passive Components",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 90,
+        "parentCode": "TVET2078-G10-EE-ELECTRONICS-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-BASIC-ELECTRONICS",
+        "curriculumSubjectCode": "TVET2078-G10-EE-BASIC-ELECTRONICS",
+        "sourcePage": "67-76",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-ELECTRONICS-U02",
+        "title": "Basics of Semiconductor",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 2,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-BASIC-ELECTRONICS",
+        "curriculumSubjectCode": "TVET2078-G10-EE-BASIC-ELECTRONICS",
+        "sourcePage": "67-76",
+        "unitHours": 8,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-ELECTRONICS-U02-T01",
+        "title": "Semiconductor properties and crystal structure",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G10-EE-ELECTRONICS-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-BASIC-ELECTRONICS",
+        "curriculumSubjectCode": "TVET2078-G10-EE-BASIC-ELECTRONICS",
+        "sourcePage": "67-76",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-ELECTRONICS-U02-T02",
+        "title": "Silicon and germanium",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G10-EE-ELECTRONICS-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-BASIC-ELECTRONICS",
+        "curriculumSubjectCode": "TVET2078-G10-EE-BASIC-ELECTRONICS",
+        "sourcePage": "67-76",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-ELECTRONICS-U02-T03",
+        "title": "Energy levels, bands and band gap",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G10-EE-ELECTRONICS-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-BASIC-ELECTRONICS",
+        "curriculumSubjectCode": "TVET2078-G10-EE-BASIC-ELECTRONICS",
+        "sourcePage": "67-76",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-ELECTRONICS-U02-T04",
+        "title": "Electron and hole current",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G10-EE-ELECTRONICS-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-BASIC-ELECTRONICS",
+        "curriculumSubjectCode": "TVET2078-G10-EE-BASIC-ELECTRONICS",
+        "sourcePage": "67-76",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-ELECTRONICS-U02-T05",
+        "title": "Intrinsic, N-type and P-type materials",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 5,
+        "parentCode": "TVET2078-G10-EE-ELECTRONICS-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-BASIC-ELECTRONICS",
+        "curriculumSubjectCode": "TVET2078-G10-EE-BASIC-ELECTRONICS",
+        "sourcePage": "67-76",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-ELECTRONICS-U02-T06",
+        "title": "Majority/minority carriers and temperature effects",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 6,
+        "parentCode": "TVET2078-G10-EE-ELECTRONICS-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-BASIC-ELECTRONICS",
+        "curriculumSubjectCode": "TVET2078-G10-EE-BASIC-ELECTRONICS",
+        "sourcePage": "67-76",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-ELECTRONICS-U02-PRACTICAL",
+        "title": "Suggested practical work — Basics of Semiconductor",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 90,
+        "parentCode": "TVET2078-G10-EE-ELECTRONICS-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-BASIC-ELECTRONICS",
+        "curriculumSubjectCode": "TVET2078-G10-EE-BASIC-ELECTRONICS",
+        "sourcePage": "67-76",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-ELECTRONICS-U03",
+        "title": "Semiconductor Diode",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 3,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-BASIC-ELECTRONICS",
+        "curriculumSubjectCode": "TVET2078-G10-EE-BASIC-ELECTRONICS",
+        "sourcePage": "67-76",
+        "unitHours": 10,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-ELECTRONICS-U03-T01",
+        "title": "PN junction and depletion region",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G10-EE-ELECTRONICS-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-BASIC-ELECTRONICS",
+        "curriculumSubjectCode": "TVET2078-G10-EE-BASIC-ELECTRONICS",
+        "sourcePage": "67-76",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-ELECTRONICS-U03-T02",
+        "title": "Forward and reverse bias",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G10-EE-ELECTRONICS-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-BASIC-ELECTRONICS",
+        "curriculumSubjectCode": "TVET2078-G10-EE-BASIC-ELECTRONICS",
+        "sourcePage": "67-76",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-ELECTRONICS-U03-T03",
+        "title": "PN diode characteristics",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G10-EE-ELECTRONICS-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-BASIC-ELECTRONICS",
+        "curriculumSubjectCode": "TVET2078-G10-EE-BASIC-ELECTRONICS",
+        "sourcePage": "67-76",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-ELECTRONICS-U03-T04",
+        "title": "Avalanche, Zener and thermal breakdown",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G10-EE-ELECTRONICS-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-BASIC-ELECTRONICS",
+        "curriculumSubjectCode": "TVET2078-G10-EE-BASIC-ELECTRONICS",
+        "sourcePage": "67-76",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-ELECTRONICS-U03-T05",
+        "title": "Zener, LED, power, varactor and photodiodes",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 5,
+        "parentCode": "TVET2078-G10-EE-ELECTRONICS-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-BASIC-ELECTRONICS",
+        "curriculumSubjectCode": "TVET2078-G10-EE-BASIC-ELECTRONICS",
+        "sourcePage": "67-76",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-ELECTRONICS-U03-PRACTICAL",
+        "title": "Suggested practical work — Semiconductor Diode",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 90,
+        "parentCode": "TVET2078-G10-EE-ELECTRONICS-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-BASIC-ELECTRONICS",
+        "curriculumSubjectCode": "TVET2078-G10-EE-BASIC-ELECTRONICS",
+        "sourcePage": "67-76",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-ELECTRONICS-U04",
+        "title": "Power Supplies",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 4,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-BASIC-ELECTRONICS",
+        "curriculumSubjectCode": "TVET2078-G10-EE-BASIC-ELECTRONICS",
+        "sourcePage": "67-76",
+        "unitHours": 12,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-ELECTRONICS-U04-T01",
+        "title": "Rectifiers and components",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G10-EE-ELECTRONICS-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-BASIC-ELECTRONICS",
+        "curriculumSubjectCode": "TVET2078-G10-EE-BASIC-ELECTRONICS",
+        "sourcePage": "67-76",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-ELECTRONICS-U04-T02",
+        "title": "Half-wave and full-wave rectifiers",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G10-EE-ELECTRONICS-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-BASIC-ELECTRONICS",
+        "curriculumSubjectCode": "TVET2078-G10-EE-BASIC-ELECTRONICS",
+        "sourcePage": "67-76",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-ELECTRONICS-U04-T03",
+        "title": "Center-tapped and bridge circuits",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G10-EE-ELECTRONICS-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-BASIC-ELECTRONICS",
+        "curriculumSubjectCode": "TVET2078-G10-EE-BASIC-ELECTRONICS",
+        "sourcePage": "67-76",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-ELECTRONICS-U04-T04",
+        "title": "Rectifier filters",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G10-EE-ELECTRONICS-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-BASIC-ELECTRONICS",
+        "curriculumSubjectCode": "TVET2078-G10-EE-BASIC-ELECTRONICS",
+        "sourcePage": "67-76",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-ELECTRONICS-U04-T05",
+        "title": "Power-supply block diagrams",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 5,
+        "parentCode": "TVET2078-G10-EE-ELECTRONICS-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-BASIC-ELECTRONICS",
+        "curriculumSubjectCode": "TVET2078-G10-EE-BASIC-ELECTRONICS",
+        "sourcePage": "67-76",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-ELECTRONICS-U04-PRACTICAL",
+        "title": "Suggested practical work — Power Supplies",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 90,
+        "parentCode": "TVET2078-G10-EE-ELECTRONICS-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-BASIC-ELECTRONICS",
+        "curriculumSubjectCode": "TVET2078-G10-EE-BASIC-ELECTRONICS",
+        "sourcePage": "67-76",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-ELECTRONICS-U05",
+        "title": "Transistors",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 5,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-BASIC-ELECTRONICS",
+        "curriculumSubjectCode": "TVET2078-G10-EE-BASIC-ELECTRONICS",
+        "sourcePage": "67-76",
+        "unitHours": 8,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-ELECTRONICS-U05-T01",
+        "title": "Transistor types and BJT structure",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G10-EE-ELECTRONICS-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-BASIC-ELECTRONICS",
+        "curriculumSubjectCode": "TVET2078-G10-EE-BASIC-ELECTRONICS",
+        "sourcePage": "67-76",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-ELECTRONICS-U05-T02",
+        "title": "NPN and PNP operation",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G10-EE-ELECTRONICS-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-BASIC-ELECTRONICS",
+        "curriculumSubjectCode": "TVET2078-G10-EE-BASIC-ELECTRONICS",
+        "sourcePage": "67-76",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-ELECTRONICS-U05-T03",
+        "title": "BJT configurations",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G10-EE-ELECTRONICS-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-BASIC-ELECTRONICS",
+        "curriculumSubjectCode": "TVET2078-G10-EE-BASIC-ELECTRONICS",
+        "sourcePage": "67-76",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-ELECTRONICS-U05-T04",
+        "title": "Input/output characteristics",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G10-EE-ELECTRONICS-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-BASIC-ELECTRONICS",
+        "curriculumSubjectCode": "TVET2078-G10-EE-BASIC-ELECTRONICS",
+        "sourcePage": "67-76",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-ELECTRONICS-U05-T05",
+        "title": "Switching and application circuits",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 5,
+        "parentCode": "TVET2078-G10-EE-ELECTRONICS-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-BASIC-ELECTRONICS",
+        "curriculumSubjectCode": "TVET2078-G10-EE-BASIC-ELECTRONICS",
+        "sourcePage": "67-76",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-ELECTRONICS-U05-T06",
+        "title": "Phototransistors",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 6,
+        "parentCode": "TVET2078-G10-EE-ELECTRONICS-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-BASIC-ELECTRONICS",
+        "curriculumSubjectCode": "TVET2078-G10-EE-BASIC-ELECTRONICS",
+        "sourcePage": "67-76",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-ELECTRONICS-U05-PRACTICAL",
+        "title": "Suggested practical work — Transistors",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 90,
+        "parentCode": "TVET2078-G10-EE-ELECTRONICS-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-BASIC-ELECTRONICS",
+        "curriculumSubjectCode": "TVET2078-G10-EE-BASIC-ELECTRONICS",
+        "sourcePage": "67-76",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-ELECTRONICS-U06",
+        "title": "Field Effect Transistors",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 6,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-BASIC-ELECTRONICS",
+        "curriculumSubjectCode": "TVET2078-G10-EE-BASIC-ELECTRONICS",
+        "sourcePage": "67-76",
+        "unitHours": 8,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-ELECTRONICS-U06-T01",
+        "title": "FET classification",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G10-EE-ELECTRONICS-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-BASIC-ELECTRONICS",
+        "curriculumSubjectCode": "TVET2078-G10-EE-BASIC-ELECTRONICS",
+        "sourcePage": "67-76",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-ELECTRONICS-U06-T02",
+        "title": "JFET structure and operation",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G10-EE-ELECTRONICS-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-BASIC-ELECTRONICS",
+        "curriculumSubjectCode": "TVET2078-G10-EE-BASIC-ELECTRONICS",
+        "sourcePage": "67-76",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-ELECTRONICS-U06-T03",
+        "title": "N-channel and P-channel devices",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G10-EE-ELECTRONICS-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-BASIC-ELECTRONICS",
+        "curriculumSubjectCode": "TVET2078-G10-EE-BASIC-ELECTRONICS",
+        "sourcePage": "67-76",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-ELECTRONICS-U06-T04",
+        "title": "MOSFET structure and operation",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G10-EE-ELECTRONICS-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-BASIC-ELECTRONICS",
+        "curriculumSubjectCode": "TVET2078-G10-EE-BASIC-ELECTRONICS",
+        "sourcePage": "67-76",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-ELECTRONICS-U06-T05",
+        "title": "FET applications",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 5,
+        "parentCode": "TVET2078-G10-EE-ELECTRONICS-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-BASIC-ELECTRONICS",
+        "curriculumSubjectCode": "TVET2078-G10-EE-BASIC-ELECTRONICS",
+        "sourcePage": "67-76",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-ELECTRONICS-U06-PRACTICAL",
+        "title": "Suggested practical work — Field Effect Transistors",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 90,
+        "parentCode": "TVET2078-G10-EE-ELECTRONICS-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-BASIC-ELECTRONICS",
+        "curriculumSubjectCode": "TVET2078-G10-EE-BASIC-ELECTRONICS",
+        "sourcePage": "67-76",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-ELECTRONICS-U07",
+        "title": "Logic Gates",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 7,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-BASIC-ELECTRONICS",
+        "curriculumSubjectCode": "TVET2078-G10-EE-BASIC-ELECTRONICS",
+        "sourcePage": "67-76",
+        "unitHours": 10,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-ELECTRONICS-U07-T01",
+        "title": "Digital-system and binary concepts",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G10-EE-ELECTRONICS-U07",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-BASIC-ELECTRONICS",
+        "curriculumSubjectCode": "TVET2078-G10-EE-BASIC-ELECTRONICS",
+        "sourcePage": "67-76",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-ELECTRONICS-U07-T02",
+        "title": "OR, NOR, AND, NAND, NOT and XOR gates",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G10-EE-ELECTRONICS-U07",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-BASIC-ELECTRONICS",
+        "curriculumSubjectCode": "TVET2078-G10-EE-BASIC-ELECTRONICS",
+        "sourcePage": "67-76",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-ELECTRONICS-U07-T03",
+        "title": "Truth tables",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G10-EE-ELECTRONICS-U07",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-BASIC-ELECTRONICS",
+        "curriculumSubjectCode": "TVET2078-G10-EE-BASIC-ELECTRONICS",
+        "sourcePage": "67-76",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-ELECTRONICS-U07-T04",
+        "title": "Boolean algebra and applications",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G10-EE-ELECTRONICS-U07",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-BASIC-ELECTRONICS",
+        "curriculumSubjectCode": "TVET2078-G10-EE-BASIC-ELECTRONICS",
+        "sourcePage": "67-76",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-ELECTRONICS-U07-PRACTICAL",
+        "title": "Suggested practical work — Logic Gates",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 90,
+        "parentCode": "TVET2078-G10-EE-ELECTRONICS-U07",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-BASIC-ELECTRONICS",
+        "curriculumSubjectCode": "TVET2078-G10-EE-BASIC-ELECTRONICS",
+        "sourcePage": "67-76",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-INDUSTRIAL-U01",
+        "title": "Fire and Safety Standards",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 1,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-INDUSTRIAL-INSTALLATION",
+        "curriculumSubjectCode": "TVET2078-G10-EE-INDUSTRIAL-INSTALLATION",
+        "sourcePage": "77-88",
+        "unitHours": 6,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-INDUSTRIAL-U01-T01",
+        "title": "Electrical wiring codes and protection requirements",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G10-EE-INDUSTRIAL-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-INDUSTRIAL-INSTALLATION",
+        "curriculumSubjectCode": "TVET2078-G10-EE-INDUSTRIAL-INSTALLATION",
+        "sourcePage": "77-88",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-INDUSTRIAL-U01-T02",
+        "title": "Electrical safety signs and colours",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G10-EE-INDUSTRIAL-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-INDUSTRIAL-INSTALLATION",
+        "curriculumSubjectCode": "TVET2078-G10-EE-INDUSTRIAL-INSTALLATION",
+        "sourcePage": "77-88",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-INDUSTRIAL-U01-T03",
+        "title": "Personal protective equipment",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G10-EE-INDUSTRIAL-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-INDUSTRIAL-INSTALLATION",
+        "curriculumSubjectCode": "TVET2078-G10-EE-INDUSTRIAL-INSTALLATION",
+        "sourcePage": "77-88",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-INDUSTRIAL-U01-T04",
+        "title": "Fire classes and suppression equipment",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G10-EE-INDUSTRIAL-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-INDUSTRIAL-INSTALLATION",
+        "curriculumSubjectCode": "TVET2078-G10-EE-INDUSTRIAL-INSTALLATION",
+        "sourcePage": "77-88",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-INDUSTRIAL-U01-T05",
+        "title": "Lock-out/tag-out and permit-to-work",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 5,
+        "parentCode": "TVET2078-G10-EE-INDUSTRIAL-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-INDUSTRIAL-INSTALLATION",
+        "curriculumSubjectCode": "TVET2078-G10-EE-INDUSTRIAL-INSTALLATION",
+        "sourcePage": "77-88",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-INDUSTRIAL-U01-PRACTICAL",
+        "title": "Suggested practical work — Fire and Safety Standards",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 90,
+        "parentCode": "TVET2078-G10-EE-INDUSTRIAL-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-INDUSTRIAL-INSTALLATION",
+        "curriculumSubjectCode": "TVET2078-G10-EE-INDUSTRIAL-INSTALLATION",
+        "sourcePage": "77-88",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-INDUSTRIAL-U02",
+        "title": "Distribution System",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 2,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-INDUSTRIAL-INSTALLATION",
+        "curriculumSubjectCode": "TVET2078-G10-EE-INDUSTRIAL-INSTALLATION",
+        "sourcePage": "77-88",
+        "unitHours": 14,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-INDUSTRIAL-U02-T01",
+        "title": "Primary and secondary distribution",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G10-EE-INDUSTRIAL-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-INDUSTRIAL-INSTALLATION",
+        "curriculumSubjectCode": "TVET2078-G10-EE-INDUSTRIAL-INSTALLATION",
+        "sourcePage": "77-88",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-INDUSTRIAL-U02-T02",
+        "title": "Single- and three-phase supply systems",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G10-EE-INDUSTRIAL-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-INDUSTRIAL-INSTALLATION",
+        "curriculumSubjectCode": "TVET2078-G10-EE-INDUSTRIAL-INSTALLATION",
+        "sourcePage": "77-88",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-INDUSTRIAL-U02-T03",
+        "title": "Electrical symbols and drawings",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G10-EE-INDUSTRIAL-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-INDUSTRIAL-INSTALLATION",
+        "curriculumSubjectCode": "TVET2078-G10-EE-INDUSTRIAL-INSTALLATION",
+        "sourcePage": "77-88",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-INDUSTRIAL-U02-T04",
+        "title": "Overhead lines and ACSR/ABC conductors",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G10-EE-INDUSTRIAL-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-INDUSTRIAL-INSTALLATION",
+        "curriculumSubjectCode": "TVET2078-G10-EE-INDUSTRIAL-INSTALLATION",
+        "sourcePage": "77-88",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-INDUSTRIAL-U02-T05",
+        "title": "Distribution switchgear",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 5,
+        "parentCode": "TVET2078-G10-EE-INDUSTRIAL-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-INDUSTRIAL-INSTALLATION",
+        "curriculumSubjectCode": "TVET2078-G10-EE-INDUSTRIAL-INSTALLATION",
+        "sourcePage": "77-88",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-INDUSTRIAL-U02-T06",
+        "title": "Pole-mounted substations",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 6,
+        "parentCode": "TVET2078-G10-EE-INDUSTRIAL-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-INDUSTRIAL-INSTALLATION",
+        "curriculumSubjectCode": "TVET2078-G10-EE-INDUSTRIAL-INSTALLATION",
+        "sourcePage": "77-88",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-INDUSTRIAL-U02-T07",
+        "title": "Cable joints and terminations",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 7,
+        "parentCode": "TVET2078-G10-EE-INDUSTRIAL-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-INDUSTRIAL-INSTALLATION",
+        "curriculumSubjectCode": "TVET2078-G10-EE-INDUSTRIAL-INSTALLATION",
+        "sourcePage": "77-88",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-INDUSTRIAL-U02-PRACTICAL",
+        "title": "Suggested practical work — Distribution System",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 90,
+        "parentCode": "TVET2078-G10-EE-INDUSTRIAL-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-INDUSTRIAL-INSTALLATION",
+        "curriculumSubjectCode": "TVET2078-G10-EE-INDUSTRIAL-INSTALLATION",
+        "sourcePage": "77-88",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-INDUSTRIAL-U03",
+        "title": "Industrial Wiring",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 3,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-INDUSTRIAL-INSTALLATION",
+        "curriculumSubjectCode": "TVET2078-G10-EE-INDUSTRIAL-INSTALLATION",
+        "sourcePage": "77-88",
+        "unitHours": 12,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-INDUSTRIAL-U03-T01",
+        "title": "Industrial wiring standards",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G10-EE-INDUSTRIAL-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-INDUSTRIAL-INSTALLATION",
+        "curriculumSubjectCode": "TVET2078-G10-EE-INDUSTRIAL-INSTALLATION",
+        "sourcePage": "77-88",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-INDUSTRIAL-U03-T02",
+        "title": "Panel boards and distribution boards",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G10-EE-INDUSTRIAL-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-INDUSTRIAL-INSTALLATION",
+        "curriculumSubjectCode": "TVET2078-G10-EE-INDUSTRIAL-INSTALLATION",
+        "sourcePage": "77-88",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-INDUSTRIAL-U03-T03",
+        "title": "Cable-management systems",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G10-EE-INDUSTRIAL-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-INDUSTRIAL-INSTALLATION",
+        "curriculumSubjectCode": "TVET2078-G10-EE-INDUSTRIAL-INSTALLATION",
+        "sourcePage": "77-88",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-INDUSTRIAL-U03-T04",
+        "title": "Cable-joint types",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G10-EE-INDUSTRIAL-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-INDUSTRIAL-INSTALLATION",
+        "curriculumSubjectCode": "TVET2078-G10-EE-INDUSTRIAL-INSTALLATION",
+        "sourcePage": "77-88",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-INDUSTRIAL-U03-T05",
+        "title": "Motor installation",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 5,
+        "parentCode": "TVET2078-G10-EE-INDUSTRIAL-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-INDUSTRIAL-INSTALLATION",
+        "curriculumSubjectCode": "TVET2078-G10-EE-INDUSTRIAL-INSTALLATION",
+        "sourcePage": "77-88",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-INDUSTRIAL-U03-T06",
+        "title": "Power-factor improvement",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 6,
+        "parentCode": "TVET2078-G10-EE-INDUSTRIAL-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-INDUSTRIAL-INSTALLATION",
+        "curriculumSubjectCode": "TVET2078-G10-EE-INDUSTRIAL-INSTALLATION",
+        "sourcePage": "77-88",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-INDUSTRIAL-U03-PRACTICAL",
+        "title": "Suggested practical work — Industrial Wiring",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 90,
+        "parentCode": "TVET2078-G10-EE-INDUSTRIAL-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-INDUSTRIAL-INSTALLATION",
+        "curriculumSubjectCode": "TVET2078-G10-EE-INDUSTRIAL-INSTALLATION",
+        "sourcePage": "77-88",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-INDUSTRIAL-U04",
+        "title": "Earthing Arrangements of Distribution System",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 4,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-INDUSTRIAL-INSTALLATION",
+        "curriculumSubjectCode": "TVET2078-G10-EE-INDUSTRIAL-INSTALLATION",
+        "sourcePage": "77-88",
+        "unitHours": 10,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-INDUSTRIAL-U04-T01",
+        "title": "Equipment and neutral earthing",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G10-EE-INDUSTRIAL-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-INDUSTRIAL-INSTALLATION",
+        "curriculumSubjectCode": "TVET2078-G10-EE-INDUSTRIAL-INSTALLATION",
+        "sourcePage": "77-88",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-INDUSTRIAL-U04-T02",
+        "title": "Substation earthing",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G10-EE-INDUSTRIAL-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-INDUSTRIAL-INSTALLATION",
+        "curriculumSubjectCode": "TVET2078-G10-EE-INDUSTRIAL-INSTALLATION",
+        "sourcePage": "77-88",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-INDUSTRIAL-U04-T03",
+        "title": "Step and touch voltage",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G10-EE-INDUSTRIAL-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-INDUSTRIAL-INSTALLATION",
+        "curriculumSubjectCode": "TVET2078-G10-EE-INDUSTRIAL-INSTALLATION",
+        "sourcePage": "77-88",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-INDUSTRIAL-U04-T04",
+        "title": "Earthing mats",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G10-EE-INDUSTRIAL-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-INDUSTRIAL-INSTALLATION",
+        "curriculumSubjectCode": "TVET2078-G10-EE-INDUSTRIAL-INSTALLATION",
+        "sourcePage": "77-88",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-INDUSTRIAL-U04-T05",
+        "title": "Medium-voltage neutral arrangements",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 5,
+        "parentCode": "TVET2078-G10-EE-INDUSTRIAL-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-INDUSTRIAL-INSTALLATION",
+        "curriculumSubjectCode": "TVET2078-G10-EE-INDUSTRIAL-INSTALLATION",
+        "sourcePage": "77-88",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-INDUSTRIAL-U04-PRACTICAL",
+        "title": "Suggested practical work — Earthing Arrangements of Distribution System",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 90,
+        "parentCode": "TVET2078-G10-EE-INDUSTRIAL-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-INDUSTRIAL-INSTALLATION",
+        "curriculumSubjectCode": "TVET2078-G10-EE-INDUSTRIAL-INSTALLATION",
+        "sourcePage": "77-88",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-INDUSTRIAL-U05",
+        "title": "Inspection, Testing and Maintenance of Industrial Installations",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 5,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-INDUSTRIAL-INSTALLATION",
+        "curriculumSubjectCode": "TVET2078-G10-EE-INDUSTRIAL-INSTALLATION",
+        "sourcePage": "77-88",
+        "unitHours": 8,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-INDUSTRIAL-U05-T01",
+        "title": "Industrial wiring and equipment inspection",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G10-EE-INDUSTRIAL-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-INDUSTRIAL-INSTALLATION",
+        "curriculumSubjectCode": "TVET2078-G10-EE-INDUSTRIAL-INSTALLATION",
+        "sourcePage": "77-88",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-INDUSTRIAL-U05-T02",
+        "title": "Insulation and continuity testing",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G10-EE-INDUSTRIAL-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-INDUSTRIAL-INSTALLATION",
+        "curriculumSubjectCode": "TVET2078-G10-EE-INDUSTRIAL-INSTALLATION",
+        "sourcePage": "77-88",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-INDUSTRIAL-U05-T03",
+        "title": "Phase-sequence testing",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G10-EE-INDUSTRIAL-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-INDUSTRIAL-INSTALLATION",
+        "curriculumSubjectCode": "TVET2078-G10-EE-INDUSTRIAL-INSTALLATION",
+        "sourcePage": "77-88",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-INDUSTRIAL-U05-T04",
+        "title": "Earth-resistance and earth-continuity testing",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G10-EE-INDUSTRIAL-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-INDUSTRIAL-INSTALLATION",
+        "curriculumSubjectCode": "TVET2078-G10-EE-INDUSTRIAL-INSTALLATION",
+        "sourcePage": "77-88",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-INDUSTRIAL-U05-PRACTICAL",
+        "title": "Suggested practical work — Inspection, Testing and Maintenance of Industrial Installations",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 90,
+        "parentCode": "TVET2078-G10-EE-INDUSTRIAL-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-INDUSTRIAL-INSTALLATION",
+        "curriculumSubjectCode": "TVET2078-G10-EE-INDUSTRIAL-INSTALLATION",
+        "sourcePage": "77-88",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-INDUSTRIAL-U06",
+        "title": "Three-Phase Induction Motor Controls",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 6,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-INDUSTRIAL-INSTALLATION",
+        "curriculumSubjectCode": "TVET2078-G10-EE-INDUSTRIAL-INSTALLATION",
+        "sourcePage": "77-88",
+        "unitHours": 14,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-INDUSTRIAL-U06-T01",
+        "title": "Drum-switch ON/OFF control",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G10-EE-INDUSTRIAL-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-INDUSTRIAL-INSTALLATION",
+        "curriculumSubjectCode": "TVET2078-G10-EE-INDUSTRIAL-INSTALLATION",
+        "sourcePage": "77-88",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-INDUSTRIAL-U06-T02",
+        "title": "Forward/reverse control",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G10-EE-INDUSTRIAL-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-INDUSTRIAL-INSTALLATION",
+        "curriculumSubjectCode": "TVET2078-G10-EE-INDUSTRIAL-INSTALLATION",
+        "sourcePage": "77-88",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-INDUSTRIAL-U06-T03",
+        "title": "Star/delta control",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G10-EE-INDUSTRIAL-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-INDUSTRIAL-INSTALLATION",
+        "curriculumSubjectCode": "TVET2078-G10-EE-INDUSTRIAL-INSTALLATION",
+        "sourcePage": "77-88",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-INDUSTRIAL-U06-T04",
+        "title": "Motor-control accessories",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G10-EE-INDUSTRIAL-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-INDUSTRIAL-INSTALLATION",
+        "curriculumSubjectCode": "TVET2078-G10-EE-INDUSTRIAL-INSTALLATION",
+        "sourcePage": "77-88",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-INDUSTRIAL-U06-T05",
+        "title": "Power and control circuit diagrams",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 5,
+        "parentCode": "TVET2078-G10-EE-INDUSTRIAL-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-INDUSTRIAL-INSTALLATION",
+        "curriculumSubjectCode": "TVET2078-G10-EE-INDUSTRIAL-INSTALLATION",
+        "sourcePage": "77-88",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-INDUSTRIAL-U06-T06",
+        "title": "Inching and holding circuits",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 6,
+        "parentCode": "TVET2078-G10-EE-INDUSTRIAL-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-INDUSTRIAL-INSTALLATION",
+        "curriculumSubjectCode": "TVET2078-G10-EE-INDUSTRIAL-INSTALLATION",
+        "sourcePage": "77-88",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-INDUSTRIAL-U06-PRACTICAL",
+        "title": "Suggested practical work — Three-Phase Induction Motor Controls",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 90,
+        "parentCode": "TVET2078-G10-EE-INDUSTRIAL-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-INDUSTRIAL-INSTALLATION",
+        "curriculumSubjectCode": "TVET2078-G10-EE-INDUSTRIAL-INSTALLATION",
+        "sourcePage": "77-88",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-UTILIZATION-U01",
+        "title": "Introduction to Electrical Energy",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 1,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-UTILIZATION-ENERGY",
+        "curriculumSubjectCode": "TVET2078-G10-EE-UTILIZATION-ENERGY",
+        "sourcePage": "89-97",
+        "unitHours": 4,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-UTILIZATION-U01-T01",
+        "title": "Electrical-energy uses in domestic, commercial, industrial, agricultural, irrigation and traction settings",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G10-EE-UTILIZATION-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-UTILIZATION-ENERGY",
+        "curriculumSubjectCode": "TVET2078-G10-EE-UTILIZATION-ENERGY",
+        "sourcePage": "89-97",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-UTILIZATION-U01-T02",
+        "title": "Advantages of electrical energy",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G10-EE-UTILIZATION-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-UTILIZATION-ENERGY",
+        "curriculumSubjectCode": "TVET2078-G10-EE-UTILIZATION-ENERGY",
+        "sourcePage": "89-97",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-UTILIZATION-U01-PRACTICAL",
+        "title": "Suggested practical work — Introduction to Electrical Energy",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 90,
+        "parentCode": "TVET2078-G10-EE-UTILIZATION-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-UTILIZATION-ENERGY",
+        "curriculumSubjectCode": "TVET2078-G10-EE-UTILIZATION-ENERGY",
+        "sourcePage": "89-97",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-UTILIZATION-U02",
+        "title": "Illumination",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 2,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-UTILIZATION-ENERGY",
+        "curriculumSubjectCode": "TVET2078-G10-EE-UTILIZATION-ENERGY",
+        "sourcePage": "89-97",
+        "unitHours": 28,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-UTILIZATION-U02-T01",
+        "title": "Electromagnetic waves and visible spectrum",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G10-EE-UTILIZATION-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-UTILIZATION-ENERGY",
+        "curriculumSubjectCode": "TVET2078-G10-EE-UTILIZATION-ENERGY",
+        "sourcePage": "89-97",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-UTILIZATION-U02-T02",
+        "title": "Illumination terms and laws",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G10-EE-UTILIZATION-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-UTILIZATION-ENERGY",
+        "curriculumSubjectCode": "TVET2078-G10-EE-UTILIZATION-ENERGY",
+        "sourcePage": "89-97",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-UTILIZATION-U02-T03",
+        "title": "Incandescent, discharge and LED lamps",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G10-EE-UTILIZATION-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-UTILIZATION-ENERGY",
+        "curriculumSubjectCode": "TVET2078-G10-EE-UTILIZATION-ENERGY",
+        "sourcePage": "89-97",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-UTILIZATION-U02-T04",
+        "title": "Glare and reduction",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G10-EE-UTILIZATION-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-UTILIZATION-ENERGY",
+        "curriculumSubjectCode": "TVET2078-G10-EE-UTILIZATION-ENERGY",
+        "sourcePage": "89-97",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-UTILIZATION-U02-T05",
+        "title": "Lighting schemes and design requirements",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 5,
+        "parentCode": "TVET2078-G10-EE-UTILIZATION-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-UTILIZATION-ENERGY",
+        "curriculumSubjectCode": "TVET2078-G10-EE-UTILIZATION-ENERGY",
+        "sourcePage": "89-97",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-UTILIZATION-U02-T06",
+        "title": "Lumen, watts-per-area and inverse-square calculations",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 6,
+        "parentCode": "TVET2078-G10-EE-UTILIZATION-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-UTILIZATION-ENERGY",
+        "curriculumSubjectCode": "TVET2078-G10-EE-UTILIZATION-ENERGY",
+        "sourcePage": "89-97",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-UTILIZATION-U02-T07",
+        "title": "Lighting layout, wiring and fixture selection",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 7,
+        "parentCode": "TVET2078-G10-EE-UTILIZATION-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-UTILIZATION-ENERGY",
+        "curriculumSubjectCode": "TVET2078-G10-EE-UTILIZATION-ENERGY",
+        "sourcePage": "89-97",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-UTILIZATION-U02-PRACTICAL",
+        "title": "Suggested practical work — Illumination",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 90,
+        "parentCode": "TVET2078-G10-EE-UTILIZATION-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-UTILIZATION-ENERGY",
+        "curriculumSubjectCode": "TVET2078-G10-EE-UTILIZATION-ENERGY",
+        "sourcePage": "89-97",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-UTILIZATION-U03",
+        "title": "Industrial Utilization of Electrical Energy",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 3,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-UTILIZATION-ENERGY",
+        "curriculumSubjectCode": "TVET2078-G10-EE-UTILIZATION-ENERGY",
+        "sourcePage": "89-97",
+        "unitHours": 9,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-UTILIZATION-U03-T01",
+        "title": "Role of electrical energy in industry",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G10-EE-UTILIZATION-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-UTILIZATION-ENERGY",
+        "curriculumSubjectCode": "TVET2078-G10-EE-UTILIZATION-ENERGY",
+        "sourcePage": "89-97",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-UTILIZATION-U03-T02",
+        "title": "Individual, group and combination drives",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G10-EE-UTILIZATION-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-UTILIZATION-ENERGY",
+        "curriculumSubjectCode": "TVET2078-G10-EE-UTILIZATION-ENERGY",
+        "sourcePage": "89-97",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-UTILIZATION-U03-T03",
+        "title": "Drive selection",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G10-EE-UTILIZATION-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-UTILIZATION-ENERGY",
+        "curriculumSubjectCode": "TVET2078-G10-EE-UTILIZATION-ENERGY",
+        "sourcePage": "89-97",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-UTILIZATION-U03-T04",
+        "title": "Motor selection by load, speed and torque",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G10-EE-UTILIZATION-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-UTILIZATION-ENERGY",
+        "curriculumSubjectCode": "TVET2078-G10-EE-UTILIZATION-ENERGY",
+        "sourcePage": "89-97",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-UTILIZATION-U03-T05",
+        "title": "Motors for particular applications",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 5,
+        "parentCode": "TVET2078-G10-EE-UTILIZATION-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-UTILIZATION-ENERGY",
+        "curriculumSubjectCode": "TVET2078-G10-EE-UTILIZATION-ENERGY",
+        "sourcePage": "89-97",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-UTILIZATION-U03-PRACTICAL",
+        "title": "Suggested practical work — Industrial Utilization of Electrical Energy",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 90,
+        "parentCode": "TVET2078-G10-EE-UTILIZATION-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-UTILIZATION-ENERGY",
+        "curriculumSubjectCode": "TVET2078-G10-EE-UTILIZATION-ENERGY",
+        "sourcePage": "89-97",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-UTILIZATION-U04",
+        "title": "Traction System",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 4,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-UTILIZATION-ENERGY",
+        "curriculumSubjectCode": "TVET2078-G10-EE-UTILIZATION-ENERGY",
+        "sourcePage": "89-97",
+        "unitHours": 9,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-UTILIZATION-U04-T01",
+        "title": "Traction concepts and systems",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G10-EE-UTILIZATION-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-UTILIZATION-ENERGY",
+        "curriculumSubjectCode": "TVET2078-G10-EE-UTILIZATION-ENERGY",
+        "sourcePage": "89-97",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-UTILIZATION-U04-T02",
+        "title": "Advantages and limitations",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G10-EE-UTILIZATION-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-UTILIZATION-ENERGY",
+        "curriculumSubjectCode": "TVET2078-G10-EE-UTILIZATION-ENERGY",
+        "sourcePage": "89-97",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-UTILIZATION-U04-T03",
+        "title": "AC and DC electric vehicles",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G10-EE-UTILIZATION-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-UTILIZATION-ENERGY",
+        "curriculumSubjectCode": "TVET2078-G10-EE-UTILIZATION-ENERGY",
+        "sourcePage": "89-97",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-UTILIZATION-U04-T04",
+        "title": "Tramways, trolley buses and electric trains",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G10-EE-UTILIZATION-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-UTILIZATION-ENERGY",
+        "curriculumSubjectCode": "TVET2078-G10-EE-UTILIZATION-ENERGY",
+        "sourcePage": "89-97",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-UTILIZATION-U04-T05",
+        "title": "Rheostatic and regenerative braking",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 5,
+        "parentCode": "TVET2078-G10-EE-UTILIZATION-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-UTILIZATION-ENERGY",
+        "curriculumSubjectCode": "TVET2078-G10-EE-UTILIZATION-ENERGY",
+        "sourcePage": "89-97",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-UTILIZATION-U04-PRACTICAL",
+        "title": "Suggested practical work — Traction System",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 90,
+        "parentCode": "TVET2078-G10-EE-UTILIZATION-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-UTILIZATION-ENERGY",
+        "curriculumSubjectCode": "TVET2078-G10-EE-UTILIZATION-ENERGY",
+        "sourcePage": "89-97",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-UTILIZATION-U05",
+        "title": "Power Factor",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 5,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-UTILIZATION-ENERGY",
+        "curriculumSubjectCode": "TVET2078-G10-EE-UTILIZATION-ENERGY",
+        "sourcePage": "89-97",
+        "unitHours": 8,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-UTILIZATION-U05-T01",
+        "title": "Power-factor concept",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G10-EE-UTILIZATION-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-UTILIZATION-ENERGY",
+        "curriculumSubjectCode": "TVET2078-G10-EE-UTILIZATION-ENERGY",
+        "sourcePage": "89-97",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-UTILIZATION-U05-T02",
+        "title": "Causes and effects of low power factor",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G10-EE-UTILIZATION-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-UTILIZATION-ENERGY",
+        "curriculumSubjectCode": "TVET2078-G10-EE-UTILIZATION-ENERGY",
+        "sourcePage": "89-97",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-UTILIZATION-U05-T03",
+        "title": "Benefits of correction",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G10-EE-UTILIZATION-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-UTILIZATION-ENERGY",
+        "curriculumSubjectCode": "TVET2078-G10-EE-UTILIZATION-ENERGY",
+        "sourcePage": "89-97",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-UTILIZATION-U05-T04",
+        "title": "Power-factor improvement methods",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G10-EE-UTILIZATION-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-UTILIZATION-ENERGY",
+        "curriculumSubjectCode": "TVET2078-G10-EE-UTILIZATION-ENERGY",
+        "sourcePage": "89-97",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-UTILIZATION-U05-PRACTICAL",
+        "title": "Suggested practical work — Power Factor",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 90,
+        "parentCode": "TVET2078-G10-EE-UTILIZATION-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-UTILIZATION-ENERGY",
+        "curriculumSubjectCode": "TVET2078-G10-EE-UTILIZATION-ENERGY",
+        "sourcePage": "89-97",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-UTILIZATION-U06",
+        "title": "Tariff",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 6,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-UTILIZATION-ENERGY",
+        "curriculumSubjectCode": "TVET2078-G10-EE-UTILIZATION-ENERGY",
+        "sourcePage": "89-97",
+        "unitHours": 6,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-UTILIZATION-U06-T01",
+        "title": "Tariff objectives and concepts",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G10-EE-UTILIZATION-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-UTILIZATION-ENERGY",
+        "curriculumSubjectCode": "TVET2078-G10-EE-UTILIZATION-ENERGY",
+        "sourcePage": "89-97",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-UTILIZATION-U06-T02",
+        "title": "Tariff calculation methods",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G10-EE-UTILIZATION-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-UTILIZATION-ENERGY",
+        "curriculumSubjectCode": "TVET2078-G10-EE-UTILIZATION-ENERGY",
+        "sourcePage": "89-97",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-UTILIZATION-U06-T03",
+        "title": "Tariff types and applications",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G10-EE-UTILIZATION-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-UTILIZATION-ENERGY",
+        "curriculumSubjectCode": "TVET2078-G10-EE-UTILIZATION-ENERGY",
+        "sourcePage": "89-97",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-UTILIZATION-U06-T04",
+        "title": "Electricity tariff system in Nepal",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G10-EE-UTILIZATION-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-UTILIZATION-ENERGY",
+        "curriculumSubjectCode": "TVET2078-G10-EE-UTILIZATION-ENERGY",
+        "sourcePage": "89-97",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-UTILIZATION-U06-PRACTICAL",
+        "title": "Suggested practical work — Tariff",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 90,
+        "parentCode": "TVET2078-G10-EE-UTILIZATION-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-UTILIZATION-ENERGY",
+        "curriculumSubjectCode": "TVET2078-G10-EE-UTILIZATION-ENERGY",
+        "sourcePage": "89-97",
+        "curriculumTrack": "technical_vocational"
+      }
+    ],
+    "cdc_learning_outcomes": [
+      {
+        "code": "TVET2078-G10-EE-MACHINE-U01-LO01",
+        "title": "Explain electromagnetism and electromagnetic induction.",
+        "skillArea": "ELECTRICAL_MACHINE",
+        "order": 1,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-ELECTRICAL-MACHINE",
+        "curriculumSubjectCode": "TVET2078-G10-EE-ELECTRICAL-MACHINE",
+        "areaTitle": "Electromagnetism",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "53-66",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-MACHINE-U02-LO01",
+        "title": "Explain transformer construction, operation, efficiency, connections and applications.",
+        "skillArea": "ELECTRICAL_MACHINE",
+        "order": 2,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-ELECTRICAL-MACHINE",
+        "curriculumSubjectCode": "TVET2078-G10-EE-ELECTRICAL-MACHINE",
+        "areaTitle": "Transformer",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "53-66",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-MACHINE-U03-LO01",
+        "title": "Describe DC machine construction, operation, types and control.",
+        "skillArea": "ELECTRICAL_MACHINE",
+        "order": 3,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-ELECTRICAL-MACHINE",
+        "curriculumSubjectCode": "TVET2078-G10-EE-ELECTRICAL-MACHINE",
+        "areaTitle": "DC Machines",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "53-66",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-MACHINE-U04-LO01",
+        "title": "Explain three-phase induction-motor construction, operation, starting and speed control.",
+        "skillArea": "ELECTRICAL_MACHINE",
+        "order": 4,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-ELECTRICAL-MACHINE",
+        "curriculumSubjectCode": "TVET2078-G10-EE-ELECTRICAL-MACHINE",
+        "areaTitle": "Three-Phase Induction Machines",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "53-66",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-MACHINE-U05-LO01",
+        "title": "Describe synchronous machines and explain alternator synchronization.",
+        "skillArea": "ELECTRICAL_MACHINE",
+        "order": 5,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-ELECTRICAL-MACHINE",
+        "curriculumSubjectCode": "TVET2078-G10-EE-ELECTRICAL-MACHINE",
+        "areaTitle": "Synchronous Machines",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "53-66",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-MACHINE-U06-LO01",
+        "title": "Explain single-phase motor types, starting methods and applications.",
+        "skillArea": "ELECTRICAL_MACHINE",
+        "order": 6,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-ELECTRICAL-MACHINE",
+        "curriculumSubjectCode": "TVET2078-G10-EE-ELECTRICAL-MACHINE",
+        "areaTitle": "Single-Phase Fractional Horsepower Motors",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "53-66",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-ELECTRONICS-U01-LO01",
+        "title": "Identify passive components and interpret their basic ratings.",
+        "skillArea": "BASIC_ELECTRONICS",
+        "order": 1,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-BASIC-ELECTRONICS",
+        "curriculumSubjectCode": "TVET2078-G10-EE-BASIC-ELECTRONICS",
+        "areaTitle": "Passive Components",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "67-76",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-ELECTRONICS-U02-LO01",
+        "title": "Explain semiconductor materials, charge carriers and conductivity.",
+        "skillArea": "BASIC_ELECTRONICS",
+        "order": 2,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-BASIC-ELECTRONICS",
+        "curriculumSubjectCode": "TVET2078-G10-EE-BASIC-ELECTRONICS",
+        "areaTitle": "Basics of Semiconductor",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "67-76",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-ELECTRONICS-U03-LO01",
+        "title": "Explain PN-junction operation, biasing and common diode types.",
+        "skillArea": "BASIC_ELECTRONICS",
+        "order": 3,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-BASIC-ELECTRONICS",
+        "curriculumSubjectCode": "TVET2078-G10-EE-BASIC-ELECTRONICS",
+        "areaTitle": "Semiconductor Diode",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "67-76",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-ELECTRONICS-U04-LO01",
+        "title": "Explain rectifier circuits and basic DC power-supply design.",
+        "skillArea": "BASIC_ELECTRONICS",
+        "order": 4,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-BASIC-ELECTRONICS",
+        "curriculumSubjectCode": "TVET2078-G10-EE-BASIC-ELECTRONICS",
+        "areaTitle": "Power Supplies",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "67-76",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-ELECTRONICS-U05-LO01",
+        "title": "Explain BJT operation, configurations and simple transistor applications.",
+        "skillArea": "BASIC_ELECTRONICS",
+        "order": 5,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-BASIC-ELECTRONICS",
+        "curriculumSubjectCode": "TVET2078-G10-EE-BASIC-ELECTRONICS",
+        "areaTitle": "Transistors",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "67-76",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-ELECTRONICS-U06-LO01",
+        "title": "Explain JFET and MOSFET structure, operation and uses.",
+        "skillArea": "BASIC_ELECTRONICS",
+        "order": 6,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-BASIC-ELECTRONICS",
+        "curriculumSubjectCode": "TVET2078-G10-EE-BASIC-ELECTRONICS",
+        "areaTitle": "Field Effect Transistors",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "67-76",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-ELECTRONICS-U07-LO01",
+        "title": "Interpret logic gates and truth tables and apply Boolean algebra.",
+        "skillArea": "BASIC_ELECTRONICS",
+        "order": 7,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-BASIC-ELECTRONICS",
+        "curriculumSubjectCode": "TVET2078-G10-EE-BASIC-ELECTRONICS",
+        "areaTitle": "Logic Gates",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "67-76",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-INDUSTRIAL-U01-LO01",
+        "title": "Apply industrial electrical safety standards and safe-work procedures.",
+        "skillArea": "INDUSTRIAL_INSTALLATION_AND_MAINTENANCE",
+        "order": 1,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-INDUSTRIAL-INSTALLATION",
+        "curriculumSubjectCode": "TVET2078-G10-EE-INDUSTRIAL-INSTALLATION",
+        "areaTitle": "Fire and Safety Standards",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "77-88",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-INDUSTRIAL-U02-LO01",
+        "title": "Explain and interpret industrial distribution systems and components.",
+        "skillArea": "INDUSTRIAL_INSTALLATION_AND_MAINTENANCE",
+        "order": 2,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-INDUSTRIAL-INSTALLATION",
+        "curriculumSubjectCode": "TVET2078-G10-EE-INDUSTRIAL-INSTALLATION",
+        "areaTitle": "Distribution System",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "77-88",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-INDUSTRIAL-U03-LO01",
+        "title": "Plan and describe industrial wiring and panel installations.",
+        "skillArea": "INDUSTRIAL_INSTALLATION_AND_MAINTENANCE",
+        "order": 3,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-INDUSTRIAL-INSTALLATION",
+        "curriculumSubjectCode": "TVET2078-G10-EE-INDUSTRIAL-INSTALLATION",
+        "areaTitle": "Industrial Wiring",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "77-88",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-INDUSTRIAL-U04-LO01",
+        "title": "Explain equipment, substation and system-earthing arrangements.",
+        "skillArea": "INDUSTRIAL_INSTALLATION_AND_MAINTENANCE",
+        "order": 4,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-INDUSTRIAL-INSTALLATION",
+        "curriculumSubjectCode": "TVET2078-G10-EE-INDUSTRIAL-INSTALLATION",
+        "areaTitle": "Earthing Arrangements of Distribution System",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "77-88",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-INDUSTRIAL-U05-LO01",
+        "title": "Carry out standard inspection and testing of industrial installations.",
+        "skillArea": "INDUSTRIAL_INSTALLATION_AND_MAINTENANCE",
+        "order": 5,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-INDUSTRIAL-INSTALLATION",
+        "curriculumSubjectCode": "TVET2078-G10-EE-INDUSTRIAL-INSTALLATION",
+        "areaTitle": "Inspection, Testing and Maintenance of Industrial Installations",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "77-88",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-INDUSTRIAL-U06-LO01",
+        "title": "Design and operate basic three-phase motor-control circuits.",
+        "skillArea": "INDUSTRIAL_INSTALLATION_AND_MAINTENANCE",
+        "order": 6,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-INDUSTRIAL-INSTALLATION",
+        "curriculumSubjectCode": "TVET2078-G10-EE-INDUSTRIAL-INSTALLATION",
+        "areaTitle": "Three-Phase Induction Motor Controls",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "77-88",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-UTILIZATION-U01-LO01",
+        "title": "Explain electrical-energy uses and advantages.",
+        "skillArea": "UTILIZATION_OF_ELECTRICAL_ENERGY",
+        "order": 1,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-UTILIZATION-ENERGY",
+        "curriculumSubjectCode": "TVET2078-G10-EE-UTILIZATION-ENERGY",
+        "areaTitle": "Introduction to Electrical Energy",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "89-97",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-UTILIZATION-U02-LO01",
+        "title": "Explain illumination systems and perform basic lighting-design calculations.",
+        "skillArea": "UTILIZATION_OF_ELECTRICAL_ENERGY",
+        "order": 2,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-UTILIZATION-ENERGY",
+        "curriculumSubjectCode": "TVET2078-G10-EE-UTILIZATION-ENERGY",
+        "areaTitle": "Illumination",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "89-97",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-UTILIZATION-U03-LO01",
+        "title": "Select electrical drives and motors for industrial applications.",
+        "skillArea": "UTILIZATION_OF_ELECTRICAL_ENERGY",
+        "order": 3,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-UTILIZATION-ENERGY",
+        "curriculumSubjectCode": "TVET2078-G10-EE-UTILIZATION-ENERGY",
+        "areaTitle": "Industrial Utilization of Electrical Energy",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "89-97",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-UTILIZATION-U04-LO01",
+        "title": "Describe electric traction systems, vehicles and braking methods.",
+        "skillArea": "UTILIZATION_OF_ELECTRICAL_ENERGY",
+        "order": 4,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-UTILIZATION-ENERGY",
+        "curriculumSubjectCode": "TVET2078-G10-EE-UTILIZATION-ENERGY",
+        "areaTitle": "Traction System",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "89-97",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-UTILIZATION-U05-LO01",
+        "title": "Explain power factor and methods of correction.",
+        "skillArea": "UTILIZATION_OF_ELECTRICAL_ENERGY",
+        "order": 5,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-UTILIZATION-ENERGY",
+        "curriculumSubjectCode": "TVET2078-G10-EE-UTILIZATION-ENERGY",
+        "areaTitle": "Power Factor",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "89-97",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-EE-UTILIZATION-U06-LO01",
+        "title": "Explain electricity tariff structures and basic calculations.",
+        "skillArea": "UTILIZATION_OF_ELECTRICAL_ENERGY",
+        "order": 6,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ELECTRICAL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-EE-G10-UTILIZATION-ENERGY",
+        "curriculumSubjectCode": "TVET2078-G10-EE-UTILIZATION-ENERGY",
+        "areaTitle": "Tariff",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "89-97",
+        "curriculumTrack": "technical_vocational"
+      }
+    ]
+  }
+}
