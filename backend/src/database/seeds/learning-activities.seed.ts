@@ -255,6 +255,20 @@ const activities: ActivitySeed[] = [
 
 const schemes = [
   {
+    schemeCode: 'CDC-BASIC48-SOCIAL-STUDIES-2080',
+    sourceCode: 'CDC-INTERNAL-ASSESSMENT-BASIC-4-8-2080',
+    title: 'Social Studies and Human Value Education Grades 4-8 internal and external assessment',
+    grades: [4,5,6,7,8], subjectCode: 'SOCIAL-STUDIES-HUMAN-VALUE-EDUCATION', applicability: 'subject_specific',
+    internalTotal: 50, externalTotal: 50,
+    components: [
+      { code: 'PARTICIPATION', title: 'Attendance and learning participation', marks: 4, category: 'internal', calculation: 'Attendance and active participation in learning activities are assessed using the stated indicators.' },
+      { code: 'PROJECT_PRACTICAL_WORK', title: 'Project and practical work', marks: 36, category: 'project_practical', calculation: 'Assess completion, creativity, presentation, collaboration/responsibility/time management and record keeping using the subject-specific rubric.' },
+      { code: 'TRIMESTER_EXAM', title: 'Trimester examinations', marks: 10, category: 'internal', calculation: 'Use the specified table of specifications; each 50-mark trimester paper is converted to 10 marks.' },
+    ],
+    calculationRule: 'This 50 internal / 50 external scheme is specifically grounded in the Social Studies and Human Value Education section of the 2080 Grades 4-8 internal assessment standard. Keep the subject-specific rubric and trimester conversion rules; do not generalize this scheme to unrelated subjects.',
+    sourceLocation: { page: 42, section: 'Social Studies and Human Value Education Grades 4-8; Internal Assessment' },
+  },
+  {
     schemeCode: 'CDC-BASIC48-SCI-2080',
     sourceCode: 'CDC-INTERNAL-ASSESSMENT-BASIC-4-8-2080',
     title: 'Science and Technology Grades 6-8 internal and external assessment: activity components',
