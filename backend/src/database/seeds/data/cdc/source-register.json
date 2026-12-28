@@ -1205,6 +1205,42 @@
       "edition": "2082 BS",
       "verificationStatus": "catalog_verified",
       "notes": "CDC publication page identifies guidance for local curriculum development and implementation, including mother-tongue curricula. Use as process guidance, not as a curriculum dataset."
+    },
+    {
+      "code": "CDC-BASIC-CURRICULUM-G4-5-MANDATORY-2078",
+      "title": "आधारभूत शिक्षा पाठ्यक्रम, २०७८ (कक्षा ४-५) अनिवार्य विषयहरु",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://www.moecdc.gov.np/content/203/basic-education-courses--2078--class-4-5--mandatory/",
+      "sourceType": "official_curriculum_publication_page",
+      "coverage": [
+        "Grades 4-5 compulsory subjects",
+        "Nepali",
+        "English",
+        "Mathematics",
+        "Science and Technology",
+        "Social Studies and Human Value Education",
+        "Health, Physical Education and Creative Arts"
+      ],
+      "edition": "2078 BS; first edition 2079; CDC publication listing dated 5 Bhadra 2082",
+      "verificationStatus": "catalog_verified",
+      "notes": "CDC publication page and library catalogue identify the Grade 4–5 compulsory curriculum 2078; catalogue record describes the 273-page first edition (2079) and government approval decision dated 2078/07/11. Retrieve the exact PDF and inspect subject-wise outcomes, workload and assessment before import."
+    },
+    {
+      "code": "CDC-SECONDARY-CURRICULUM-G11-12-COMPULSORY-2077",
+      "title": "माध्यमिक शिक्षा पाठ्यक्रम २०७७ कक्षा ११ र १२ अनिवार्य विषय",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://lib.moecdc.gov.np/catalog/opac_css/index.php?id_rubrique=81&lvl=cmspage&pageid=6",
+      "sourceType": "official_library_curriculum_catalogue_record",
+      "coverage": [
+        "Grades 11-12 compulsory subjects",
+        "Nepali",
+        "English",
+        "Social Studies and Life Skills Education",
+        "Mathematics"
+      ],
+      "edition": "2077 BS",
+      "verificationStatus": "catalog_verified",
+      "notes": "CDC Library catalogue identifies the Grades 11–12 compulsory curriculum collection (94 pages) and subject-level records for Nepali, English, Social Studies and Life Skills Education, and Mathematics. Treat as a historical/versioned curriculum edition; inspect updated subject documents and subsequent 2082 publications before deciding current applicability."
     }
   ]
 }
