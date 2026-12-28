@@ -1096,6 +1096,924 @@
         "sourceCodes": [
           "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
         ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-1-1-COMMUNITY-DEVELOPMENT",
+        "title": "समुदायमा हुने विकास कार्य",
+        "nodeType": "CONTENT_SECTION",
+        "order": 1,
+        "parentCode": "BAS2082-G5-SOC-AREA-01",
+        "sourcePage": "18",
+        "pdfPage": "20",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-1-1-COMMUNITY-DEVELOPMENT-TOPIC-01",
+        "title": "समुदायमा सञ्चालित विकास कार्यहरू: बाटोघाटो, स्वास्थ्यचौकी, सामुदायिक भवन, विद्यालय भवन तथा धार्मिक स्थल निर्माण",
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "BAS2082-G5-SOC-1-1-COMMUNITY-DEVELOPMENT",
+        "sourcePage": "18",
+        "pdfPage": "20",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-1-1-COMMUNITY-DEVELOPMENT-TOPIC-02",
+        "title": "खानेपानीसम्बन्धी काम",
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "BAS2082-G5-SOC-1-1-COMMUNITY-DEVELOPMENT",
+        "sourcePage": "18",
+        "pdfPage": "20",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-1-1-COMMUNITY-DEVELOPMENT-TOPIC-03",
+        "title": "वृक्षारोपण तथा वातावरणीय सरसफाइ कार्यक्रम",
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "BAS2082-G5-SOC-1-1-COMMUNITY-DEVELOPMENT",
+        "sourcePage": "18",
+        "pdfPage": "20",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-1-1-COMMUNITY-DEVELOPMENT-ACT-01",
+        "title": "समुदायमा भएका विकासका कार्यहरूको सूची तयार गरी छलफल",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 1,
+        "parentCode": "BAS2082-G5-SOC-1-1-COMMUNITY-DEVELOPMENT",
+        "sourcePage": "18",
+        "pdfPage": "20",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-1-1-COMMUNITY-DEVELOPMENT-ACT-02",
+        "title": "समुदायका विकास कार्य झल्कने चित्र वा भिडियो प्रदर्शन गरी आवश्यकता पहिचान",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 2,
+        "parentCode": "BAS2082-G5-SOC-1-1-COMMUNITY-DEVELOPMENT",
+        "sourcePage": "18",
+        "pdfPage": "20",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-1-1-COMMUNITY-DEVELOPMENT-ACT-03",
+        "title": "बालक्लब, जुनियर रेडक्रस वा स्काउटमार्फत सामुदायिक काममा सहभागिता",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 3,
+        "parentCode": "BAS2082-G5-SOC-1-1-COMMUNITY-DEVELOPMENT",
+        "sourcePage": "18",
+        "pdfPage": "20",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-1-2-COMMUNITY-SUPPORT",
+        "title": "सामुदायिक कार्यमा सहयोग",
+        "nodeType": "CONTENT_SECTION",
+        "order": 2,
+        "parentCode": "BAS2082-G5-SOC-AREA-01",
+        "sourcePage": "18",
+        "pdfPage": "20",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-1-2-COMMUNITY-SUPPORT-TOPIC-01",
+        "title": "सार्वजनिक स्थलहरूको सरसफाइ: विद्यालय, बाटोघाटो, चौतारो, पाटीपौवा, धारा, कुवा तथा पोखरी",
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "BAS2082-G5-SOC-1-2-COMMUNITY-SUPPORT",
+        "sourcePage": "18",
+        "pdfPage": "20",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-1-2-COMMUNITY-SUPPORT-TOPIC-02",
+        "title": "वृक्षारोपण तथा वातावरणीय संरक्षण",
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "BAS2082-G5-SOC-1-2-COMMUNITY-SUPPORT",
+        "sourcePage": "18",
+        "pdfPage": "20",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-1-2-COMMUNITY-SUPPORT-TOPIC-03",
+        "title": "सामुदायिक सम्पत्तिको मर्मत र संरक्षणमा सहयोग",
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "BAS2082-G5-SOC-1-2-COMMUNITY-SUPPORT",
+        "sourcePage": "18",
+        "pdfPage": "20",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-1-2-COMMUNITY-SUPPORT-ACT-01",
+        "title": "सार्वजनिक स्थल सरसफाइ तथा सामुदायिक कार्यमा सहभागी भएको अनुभव सुनाउने",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 1,
+        "parentCode": "BAS2082-G5-SOC-1-2-COMMUNITY-SUPPORT",
+        "sourcePage": "18",
+        "pdfPage": "20",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-1-2-COMMUNITY-SUPPORT-ACT-02",
+        "title": "विद्यालय वरपर वृक्षारोपण वा फूलका बिरुवा रोप्ने",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 2,
+        "parentCode": "BAS2082-G5-SOC-1-2-COMMUNITY-SUPPORT",
+        "sourcePage": "18",
+        "pdfPage": "20",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-1-2-COMMUNITY-SUPPORT-ACT-03",
+        "title": "समुदायमा यस्ता काममा सहभागी हुन प्रेरित गर्ने",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 3,
+        "parentCode": "BAS2082-G5-SOC-1-2-COMMUNITY-SUPPORT",
+        "sourcePage": "18",
+        "pdfPage": "20",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-2-1-GOOD-CONDUCT",
+        "title": "असल आचरण",
+        "nodeType": "CONTENT_SECTION",
+        "order": 1,
+        "parentCode": "BAS2082-G5-SOC-AREA-02",
+        "sourcePage": "19",
+        "pdfPage": "21",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-2-1-GOOD-CONDUCT-TOPIC-01",
+        "title": "अनुशासन",
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "BAS2082-G5-SOC-2-1-GOOD-CONDUCT",
+        "sourcePage": "19",
+        "pdfPage": "21",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-2-1-GOOD-CONDUCT-TOPIC-02",
+        "title": "कामको तयारी र नियमितता",
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "BAS2082-G5-SOC-2-1-GOOD-CONDUCT",
+        "sourcePage": "19",
+        "pdfPage": "21",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-2-1-GOOD-CONDUCT-TOPIC-03",
+        "title": "गल्ती महसुस",
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "BAS2082-G5-SOC-2-1-GOOD-CONDUCT",
+        "sourcePage": "19",
+        "pdfPage": "21",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-2-1-GOOD-CONDUCT-TOPIC-04",
+        "title": "फुर्सदको समयको सदुपयोग",
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "BAS2082-G5-SOC-2-1-GOOD-CONDUCT",
+        "sourcePage": "19",
+        "pdfPage": "21",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-2-1-GOOD-CONDUCT-TOPIC-05",
+        "title": "घरपरिवारको काममा सहभागिता र सहयोग",
+        "nodeType": "TOPIC",
+        "order": 5,
+        "parentCode": "BAS2082-G5-SOC-2-1-GOOD-CONDUCT",
+        "sourcePage": "19",
+        "pdfPage": "21",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-2-1-GOOD-CONDUCT-TOPIC-06",
+        "title": "पाहुनालाई आदर सत्कार",
+        "nodeType": "TOPIC",
+        "order": 6,
+        "parentCode": "BAS2082-G5-SOC-2-1-GOOD-CONDUCT",
+        "sourcePage": "19",
+        "pdfPage": "21",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-2-1-GOOD-CONDUCT-TOPIC-07",
+        "title": "अशक्त व्यक्ति, वृद्धवृद्धा, रोगी, अनाथ तथा अपाङ्गता भएका व्यक्तिलाई सहयोग",
+        "nodeType": "TOPIC",
+        "order": 7,
+        "parentCode": "BAS2082-G5-SOC-2-1-GOOD-CONDUCT",
+        "sourcePage": "19",
+        "pdfPage": "21",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-2-1-GOOD-CONDUCT-ACT-01",
+        "title": "असल बानीहरू बताउन लगाई शैक्षिक पाटीमा लेख्ने",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 1,
+        "parentCode": "BAS2082-G5-SOC-2-1-GOOD-CONDUCT",
+        "sourcePage": "19",
+        "pdfPage": "21",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-2-1-GOOD-CONDUCT-ACT-02",
+        "title": "अनुशासन, नियमितता र समयको सदुपयोगसम्बन्धी कथा वा घटना सुनाएर छलफल",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 2,
+        "parentCode": "BAS2082-G5-SOC-2-1-GOOD-CONDUCT",
+        "sourcePage": "19",
+        "pdfPage": "21",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-2-1-GOOD-CONDUCT-ACT-03",
+        "title": "परिवारका सदस्यले गर्ने काममा सहयोग गरेको अनुभव प्रस्तुत गर्ने",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 3,
+        "parentCode": "BAS2082-G5-SOC-2-1-GOOD-CONDUCT",
+        "sourcePage": "19",
+        "pdfPage": "21",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-2-1-GOOD-CONDUCT-ACT-04",
+        "title": "सहयोग आवश्यक पर्ने व्यक्तिलाई सहयोग गर्ने उपायबारे छलफल",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 4,
+        "parentCode": "BAS2082-G5-SOC-2-1-GOOD-CONDUCT",
+        "sourcePage": "19",
+        "pdfPage": "21",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-2-2-INSPIRING-PERSONALITIES",
+        "title": "समुदायका प्रेरणादायी व्यक्तित्व",
+        "nodeType": "CONTENT_SECTION",
+        "order": 2,
+        "parentCode": "BAS2082-G5-SOC-AREA-02",
+        "sourcePage": "20",
+        "pdfPage": "22",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-2-2-INSPIRING-PERSONALITIES-TOPIC-01",
+        "title": "प्रेरणादायी व्यक्तित्वको पहिचान",
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "BAS2082-G5-SOC-2-2-INSPIRING-PERSONALITIES",
+        "sourcePage": "20",
+        "pdfPage": "22",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-2-2-INSPIRING-PERSONALITIES-TOPIC-02",
+        "title": "समुदायमा पुर्‍याएको योगदान",
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "BAS2082-G5-SOC-2-2-INSPIRING-PERSONALITIES",
+        "sourcePage": "20",
+        "pdfPage": "22",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-2-2-INSPIRING-PERSONALITIES-TOPIC-03",
+        "title": "प्रेरणा",
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "BAS2082-G5-SOC-2-2-INSPIRING-PERSONALITIES",
+        "sourcePage": "20",
+        "pdfPage": "22",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-2-2-INSPIRING-PERSONALITIES-ACT-01",
+        "title": "भविष्यमा कस्तो व्यक्ति बन्न चाहन्छु र किन भन्ने विषयमा छलफल",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 1,
+        "parentCode": "BAS2082-G5-SOC-2-2-INSPIRING-PERSONALITIES",
+        "sourcePage": "20",
+        "pdfPage": "22",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-2-2-INSPIRING-PERSONALITIES-ACT-02",
+        "title": "समुदायका प्रेरणादायी व्यक्तिको फोटो तथा योगदानबारे छलफल",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 2,
+        "parentCode": "BAS2082-G5-SOC-2-2-INSPIRING-PERSONALITIES",
+        "sourcePage": "20",
+        "pdfPage": "22",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-2-2-INSPIRING-PERSONALITIES-ACT-03",
+        "title": "प्रेरणादायी व्यक्तित्वको फोटो र जीवनी सङ्कलन गरी जीवनी (Biography) तयार गर्ने",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 3,
+        "parentCode": "BAS2082-G5-SOC-2-2-INSPIRING-PERSONALITIES",
+        "sourcePage": "20",
+        "pdfPage": "22",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-3-1-SOCIAL-BARRIERS",
+        "title": "असल समाजका बाधक तत्वहरू",
+        "nodeType": "CONTENT_SECTION",
+        "order": 1,
+        "parentCode": "BAS2082-G5-SOC-AREA-03",
+        "sourcePage": "22",
+        "pdfPage": "24",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-3-1-SOCIAL-BARRIERS-TOPIC-01",
+        "title": "असल समाजका बाधक तत्वको परिचय",
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "BAS2082-G5-SOC-3-1-SOCIAL-BARRIERS",
+        "sourcePage": "22",
+        "pdfPage": "24",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-3-1-SOCIAL-BARRIERS-TOPIC-02",
+        "title": "मादक पदार्थ सेवन: व्यक्ति, परिवार र समुदायमा पर्ने असर तथा सेवनविरुद्ध सचेतना",
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "BAS2082-G5-SOC-3-1-SOCIAL-BARRIERS",
+        "sourcePage": "22",
+        "pdfPage": "24",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-3-1-SOCIAL-BARRIERS-TOPIC-03",
+        "title": "चोरी: असर, चोरीविरुद्ध सजगता र सचेतना",
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "BAS2082-G5-SOC-3-1-SOCIAL-BARRIERS",
+        "sourcePage": "22",
+        "pdfPage": "24",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-3-1-SOCIAL-BARRIERS-ACT-01",
+        "title": "मादक पदार्थ सेवन, चोरी र लुटपाटसम्बन्धी घटना वा कथाबारे छलफल",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 1,
+        "parentCode": "BAS2082-G5-SOC-3-1-SOCIAL-BARRIERS",
+        "sourcePage": "22",
+        "pdfPage": "24",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-3-1-SOCIAL-BARRIERS-ACT-02",
+        "title": "मादक पदार्थ सेवनका नकारात्मक असर र चोरीविरुद्ध सचेतना पोस्टर तयार गर्ने",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 2,
+        "parentCode": "BAS2082-G5-SOC-3-1-SOCIAL-BARRIERS",
+        "sourcePage": "22",
+        "pdfPage": "24",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-3-1-SOCIAL-BARRIERS-ACT-03",
+        "title": "मादक पदार्थ सेवन र चोरीविरुद्ध गीत, कविता, कथा, नाटक वा पोस्टर तयार गरी प्रस्तुत गर्ने",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 3,
+        "parentCode": "BAS2082-G5-SOC-3-1-SOCIAL-BARRIERS",
+        "sourcePage": "22",
+        "pdfPage": "24",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-3-2-GOOD-SOCIETY",
+        "title": "असल समाज निर्माणमा सहयोग",
+        "nodeType": "CONTENT_SECTION",
+        "order": 2,
+        "parentCode": "BAS2082-G5-SOC-AREA-03",
+        "sourcePage": "23",
+        "pdfPage": "25",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-3-2-GOOD-SOCIETY-TOPIC-01",
+        "title": "असल समाज निर्माणका लागि चेतना",
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "BAS2082-G5-SOC-3-2-GOOD-SOCIETY",
+        "sourcePage": "23",
+        "pdfPage": "25",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-3-2-GOOD-SOCIETY-TOPIC-02",
+        "title": "सामाजिक सुधारका कार्यमा सहभागिता",
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "BAS2082-G5-SOC-3-2-GOOD-SOCIETY",
+        "sourcePage": "23",
+        "pdfPage": "25",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-3-2-GOOD-SOCIETY-TOPIC-03",
+        "title": "सद्भावपूर्ण व्यवहार",
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "BAS2082-G5-SOC-3-2-GOOD-SOCIETY",
+        "sourcePage": "23",
+        "pdfPage": "25",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-3-2-GOOD-SOCIETY-ACT-01",
+        "title": "समुदायका सामाजिक सुधारका कार्यका उदाहरणबाट सहभागिताबारे छलफल",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 1,
+        "parentCode": "BAS2082-G5-SOC-3-2-GOOD-SOCIETY",
+        "sourcePage": "23",
+        "pdfPage": "25",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-3-2-GOOD-SOCIETY-ACT-02",
+        "title": "कक्षामा समूह बनाई सद्भावपूर्ण व्यवहारसम्बन्धी भूमिका अभिनय",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 2,
+        "parentCode": "BAS2082-G5-SOC-3-2-GOOD-SOCIETY",
+        "sourcePage": "23",
+        "pdfPage": "25",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-3-2-GOOD-SOCIETY-ACT-03",
+        "title": "सद्भावपूर्ण व्यवहारका फाइदाबारे छलफल",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 3,
+        "parentCode": "BAS2082-G5-SOC-3-2-GOOD-SOCIETY",
+        "sourcePage": "23",
+        "pdfPage": "25",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-3-3-CHILD-CLUB",
+        "title": "असल समाज निर्माणमा बालक्लबको भूमिका",
+        "nodeType": "CONTENT_SECTION",
+        "order": 3,
+        "parentCode": "BAS2082-G5-SOC-AREA-03",
+        "sourcePage": "23",
+        "pdfPage": "25",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-3-3-CHILD-CLUB-TOPIC-01",
+        "title": "बालक्लबको परिचय",
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "BAS2082-G5-SOC-3-3-CHILD-CLUB",
+        "sourcePage": "23",
+        "pdfPage": "25",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-3-3-CHILD-CLUB-TOPIC-02",
+        "title": "बालक्लबको भूमिका",
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "BAS2082-G5-SOC-3-3-CHILD-CLUB",
+        "sourcePage": "23",
+        "pdfPage": "25",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-3-3-CHILD-CLUB-TOPIC-03",
+        "title": "बालक्लबका गतिविधिमा सहभागिता",
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "BAS2082-G5-SOC-3-3-CHILD-CLUB",
+        "sourcePage": "23",
+        "pdfPage": "25",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-3-3-CHILD-CLUB-ACT-01",
+        "title": "विद्यालयमा भएका बालक्लबका गतिविधिबारे छलफल",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 1,
+        "parentCode": "BAS2082-G5-SOC-3-3-CHILD-CLUB",
+        "sourcePage": "23",
+        "pdfPage": "25",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-3-3-CHILD-CLUB-ACT-02",
+        "title": "बालक्लबका पदाधिकारीसँग अन्तरक्रिया",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 2,
+        "parentCode": "BAS2082-G5-SOC-3-3-CHILD-CLUB",
+        "sourcePage": "23",
+        "pdfPage": "25",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-3-3-CHILD-CLUB-ACT-03",
+        "title": "बालअधिकार, बालश्रम, बालविवाह तथा बालशिक्षासम्बन्धी सचेतना कार्यक्रमको उदाहरण अध्ययन",
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 3,
+        "parentCode": "BAS2082-G5-SOC-3-3-CHILD-CLUB",
+        "sourcePage": "23",
+        "pdfPage": "25",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
       }
     ],
     "cdc_learning_outcomes": [
