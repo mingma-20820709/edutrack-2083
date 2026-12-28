@@ -4283,6 +4283,15 @@ const gradeFourNepaliTeacherGuideRows: Array<{ day: number; pdfPage: number; pri
       { skillArea: 'language_structure', indicator: 'Identify and correctly use short-i and short-u vowel forms in words.' },
     ],
   },
+  {
+    day: 10, pdfPage: 223, printedPage: 216, unitCode: 'MUSEUM', themeTitle: 'नारायणहिटी दरबार सङ्ग्रहालय',
+    outcomes: [
+      { skillArea: 'listening', indicator: 'Listen to and understand the content of Listening Text 11.' },
+      { skillArea: 'listening', indicator: 'Answer comprehension questions based on Listening Text 11.' },
+      { skillArea: 'speaking', indicator: 'Discuss and present information based on the listening material.' },
+      { skillArea: 'project', indicator: 'Collect information about a museum and present the main findings to the class.' },
+    ],
+  },
 ];
 const gradeFourNepaliTeacherGuideLearningOutcomes = gradeFourNepaliTeacherGuideRows.flatMap((group) =>
   group.outcomes.map((outcome, index) => ({
