@@ -273,3 +273,7 @@ The 2080 CDC Internal Assessment Standards also define a common internal-assessm
 - Portfolio of formative assessment evidence, organized by subject and curriculum unit.
 
 These are common process records for Grades 4-8; they do not replace subject-specific schemes already seeded for Nepali, English, Mathematics, Science and Technology, Social Studies and Human Value Education, or Health, Physical Education and Creative Arts. The new method records preserve their source code and page provenance. Detailed subject-specific rubric extraction remains a separate task.
+
+### Science and Technology rubric scope and page correction
+
+A source-page review of the Science and Technology section confirms that the practical-work rubric (raw 10, converted to 20) and project-work rubric (raw 8, converted to 16) belong to the Grades 4-8 section, not only Grades 4-5. The two existing rubric records have therefore been corrected to cover Grades 4, 5, 6, 7 and 8. Their printed-page provenance is corrected to pages 36 (practical) and 37 (project). The subject scheme remains 4 participation + 20 practical + 16 project + 10 trimester assessment = 50 internal marks, with 50 external marks. The rubric criteria and conversion multipliers are unchanged.
