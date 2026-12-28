@@ -42,7 +42,7 @@ Source-document metadata is imported into `cdc_sources`.
 
 The dataset importer keeps the original dataset/version-scoped records as immutable historical snapshots and also upserts reusable catalogue entities into `cdc_catalogue_records`. The normalized catalogue currently covers curriculum frameworks, curriculum versions, education levels, grades, programmes and subjects. Each canonical record is keyed by entity type and stable code; dataset/version provenance and source-attributed title variants are retained in arrays. Re-importing the same dataset is idempotent and does not replace the first canonical title with a later dataset's wording.
 
-The read-only API endpoint `GET /api/cdc-curriculum/catalogue` supports `entityType`, `search`, `page` and `limit`. Existing dataset-scoped records and routes remain available. This is an additive normalization layer: it does not migrate, delete or rewrite any existing CDC snapshot or school-owned collection.
+The read-only API endpoint `GET /api/cdc-curriculum/catalogue` supports `entityType`, `search`, `page` and `limit`. The dataset record/tree endpoints also filter by `curriculumScope`, `jurisdictionLevel`, `jurisdictionCode`, `curriculumTrack`, `approvalStatus` and `languageCode`, in addition to grade, subject, dataset and content-node filters. Existing dataset-scoped records and routes remain available. This is an additive normalization layer: it does not migrate, delete or rewrite any existing CDC snapshot or school-owned collection.
 
 ## Content-node contract
 
