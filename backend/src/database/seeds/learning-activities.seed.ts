@@ -282,7 +282,7 @@ const schemes = [
       { code: 'TRIMESTER_EXAM', title: 'Trimester examinations', marks: 10, category: 'internal', calculation: 'Each trimester examination is converted to 10 marks; use the prescribed specification table.' },
     ],
     calculationRule: 'The Grades 4-5 Nepali internal allocation is 4 + 36 + 10 = 50, with the remaining 50 marks assigned to external assessment. Preserve the language-skill rubric and trimester conversion; this scheme is specific to Nepali Grades 4-5.',
-    sourceLocation: { page: 8, section: 'Nepali Grades 4-5; internal assessment allocation' },
+    sourceLocation: { page: 4, section: 'Nepali Grades 4-5; internal assessment allocation' },
   },
   {
     schemeCode: 'CDC-BASIC48-MATHEMATICS-2080',
