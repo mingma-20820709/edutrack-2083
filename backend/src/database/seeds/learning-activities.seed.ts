@@ -4189,6 +4189,22 @@ const gradeFourNepaliTeacherGuideRows: Array<{ day: number; pdfPage: number; pri
       { skillArea: 'language_structure', indicator: 'Identify and correctly use the fifth nasal consonants in words.' },
     ],
   },
+  {
+    day: 10, pdfPage: 201, printedPage: 194, unitCode: 'RIVER', themeTitle: 'सानी नदी',
+    outcomes: [
+      { skillArea: 'listening', indicator: 'Sing Listening Text 10 with appropriate rhythm.' },
+      { skillArea: 'listening', indicator: 'Complete the specified listening-comprehension activities based on Listening Text 10.' },
+      { skillArea: 'project', indicator: 'Collect a local folk song from the learner’s community.' },
+    ],
+  },
+  {
+    day: 11, pdfPage: 202, printedPage: 195, unitCode: 'RIVER', themeTitle: 'सानी नदी',
+    outcomes: [
+      { skillArea: 'listening', indicator: 'Listen to and identify a local folk song collected from the community.' },
+      { skillArea: 'speaking', indicator: 'Sing a collected local folk song.' },
+      { skillArea: 'writing', indicator: 'Write a collected local folk song clearly and legibly.' },
+    ],
+  },
 ];
 const gradeFourNepaliTeacherGuideLearningOutcomes = gradeFourNepaliTeacherGuideRows.flatMap((group) =>
   group.outcomes.map((outcome, index) => ({
