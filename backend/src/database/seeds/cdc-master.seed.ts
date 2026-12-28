@@ -157,8 +157,16 @@ function validateDataset(dataset: Dataset) {
           errors.push(`${name}/${row.code}: ${field} is required.`);
         }
       }
-      if (name === 'cdc_content_nodes' && !row.textbookCode && !row.curriculumSubjectCode) {
-        errors.push(`cdc_content_nodes/${row.code}: either textbookCode or curriculumSubjectCode is required.`);
+      if (name === 'cdc_content_nodes') {
+        const linkedSubjects = Array.isArray(row.curriculumSubjectCodes) ? row.curriculumSubjectCodes : [];
+        if (!row.textbookCode && !row.curriculumSubjectCode && linkedSubjects.length === 0) {
+          errors.push(`cdc_content_nodes/${row.code}: textbookCode, curriculumSubjectCode or curriculumSubjectCodes is required.`);
+        }
+        for (const subjectLinkCode of linkedSubjects) {
+          if (typeof subjectLinkCode !== 'string' || !codesByCollection.get('cdc_curriculum_subjects')?.has(subjectLinkCode)) {
+            errors.push(`cdc_content_nodes/${row.code}: curriculumSubjectCodes must reference existing cdc_curriculum_subjects records.`);
+          }
+        }
       }
       for (const [field, targetCollection] of Object.entries(REFERENCE_FIELDS[name] ?? {})) {
         const value = row[field];

@@ -43,7 +43,7 @@ Every imported record must carry `sourceCodes` and a `verificationStatus`. Use `
 
 ## Collections
 
-The JSON dataset must provide arrays for:
+Content nodes may link to a single `curriculumSubjectCode` or to multiple grade-specific curriculum-subject links through `curriculumSubjectCodes` when the source defines a shared grade-band competency. Each array entry is validated against `cdc_curriculum_subjects`; this avoids falsely assigning a shared competency to only one grade.\n\nThe JSON dataset must provide arrays for:
 
 - `cdc_curriculum_frameworks`
 - `cdc_curriculum_versions`
@@ -217,7 +217,7 @@ The checked-in CDC data directory currently contains **4,629 records across 21 p
 | Grade 10 English curriculum 2078 | 100 | Verified Grade 10 English slice |
 | Grade 10 Science and Technology textbook 2080 | 28 | Official textbook unit headings and edition metadata |
 | Grade 10 Mathematics textbook 2080 | 23 | Official textbook lesson headings and edition metadata |
-| Grade 4–5 compulsory curriculum 2078 (draft) | 49 | Two grades; seven verified subject labels and 14 verified grade-subject links; 14 verified grade-subject workload rows (32 credit hours / 1,024 annual working hours per grade; source does not call these weekly periods); six verified grade-band competencies; 32 verified subject-level competencies across Nepali (9), English (9), Mathematics (7), and Science and Technology (7); grade-wise learning outcomes, detailed content, activities, assessment and textbook mapping remain unextracted |
+| Grade 4–5 compulsory curriculum 2078 (draft) | 49 | Two grades; seven verified subject labels and 14 verified grade-subject links; 14 verified grade-subject workload rows (32 credit hours / 1,024 annual working hours per grade; source does not call these weekly periods); six verified grade-band competencies; 32 verified subject-level competencies across Nepali (9), English (9), Mathematics (7), and Science and Technology (7), each explicitly linked to both Grade 4 and Grade 5 subject records; six shared stage competencies linked to all 14 subject-grade links; grade-wise learning outcomes, detailed content, activities, assessment and textbook mapping remain unextracted |
 | Grade 4–5 Social Studies curriculum 2082 with 2083 guidance, Annex 3(घ) registers and 2082 specification grid (draft) | 526 | Two grades, seven subject areas per grade, 42 grade-wise outcomes, official workload (5 weekly periods / 160 annual hours), detailed Grade 4 and Grade 5 content sections/topics/activities for areas 1–7, 15 Grade 4 and 18 Grade 5 project/practical tasks, and the 50/50 internal/external assessment framework with internal component weights, plus six separate 2083 formative-assessment guidance records per grade; complete Social Studies Annex 3(घ) row extraction (now complete and visually proofread), remaining subject annexes, detailed facilitation/assessment prompt and rubric normalization plus full page-by-page cross-check remain pending |
 | Grade 10 Social Studies curriculum 2082 | 357 | Grade 10 areas, outcomes, detailed content, activities and assessment structures |
 | Grade 10 Health and Physical Education curriculum 2082 | 196 | Grade 10 areas, outcomes, detailed content, projects, facilitation and assessment |
