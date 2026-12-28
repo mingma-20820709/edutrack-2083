@@ -568,7 +568,7 @@ const rubrics = [
     rubricCode: 'CDC-BASIC48-MATH-PRACTICAL-PROJECT-2080',
     sourceCode: 'CDC-INTERNAL-ASSESSMENT-BASIC-4-8-2080',
     title: 'Mathematics Grades 4-8 practical/project work rubric (32 raw, 36 reported marks)',
-    activityType: 'project', grades: [4,5,6,7,8], subjectCode: 'MATHEMATICS',
+    activityType: 'project', grades: [4,5,6,7,8], subjectCode: 'MATH',
     rawMaximum: 32, reportedMaximum: 36, conversionMultiplier: 1,
     criteria: [
       { code: 'MATHEMATICAL_ACCURACY', title: 'Accuracy of mathematical knowledge and working', maximum: 4, reportedMaximum: 4, descriptors: [
