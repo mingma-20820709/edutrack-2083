@@ -466,7 +466,13 @@ The matching 2080 guide copy exposes Unit 12 from printed page 194. The CDC-host
 Cross-check source: https://tejbinayak.edu.np/wp-content/uploads/2025/06/TG-Nepali-Grade-4.pdf (Unit 12, Day 1-2). Official CDC edition and contents listing: https://giwmscdnone.gov.np/media/pdf_upload/%E0%A4%A8%E0%A5%87%E0%A4%AA%E0%A4%BE%E0%A4%B2%E0%A5%80%20%E0%A4%95%E0%A4%95%E0%A5%8D%E0%A4%B7%E0%A4%BE%20%E0%A5%AA%20%E0%A5%A8%E0%A5%A0%E0%A5%AE%E0%A5%A0_vyjkxhb.pdf
 
 
-### Source-access update — full CDC guide text recovered
+### Source-access update — continuation remains partially blocked
+
+The earlier note claiming that a complete 271-page text extraction had become accessible was incorrect and is superseded here. The readable matching 2080 guide copy hosted by Tejbinayak exposes 7,580 extracted lines, but its text terminates during Unit 12, Day 2. The CDC-hosted PDF search index confirms the contents-page entries for Units 12-15, but the PDF itself is not currently accessible through the document reader for lesson-day extraction. The TOC identifies Unit 12 निसाफ at printed page 194, Unit 13 घले गाउँ at page 214, Unit 14 जुनतारा हुन at page 234 and Unit 15 साथी at page 255.
+
+The seed remains at 317 normalized English outcomes in 119 lesson-day records. Units 1 and 2 each contain eleven day-number records (24 and 22 outcomes respectively). This confirms that their lesson-day sequences are represented, but it is not a full row-by-row comparison of every seeded outcome with the source tables. Unit 12 still has only Days 1-2 (7 outcomes); Units 13-15 remain unseeded. Do not infer outcomes from teaching procedures, textbook-only content or the unit introduction.
+
+Accessible cross-check copy: https://tejbinayak.edu.np/wp-content/uploads/2025/06/TG-Nepali-Grade-4.pdf. CDC-hosted contents index: https://giwmscdnone.gov.np/media/pdf_upload/%E0%A4%A8%E0%A5%87%E0%A4%AA%E0%A4%BE%E0%A4%B2%E0%A5%80_d7bxiq3.pdf.
 
 The earlier continuation hold is superseded. A complete CDC-hosted copy of the Grade 4 Nepali Teacher Guide (first edition 2080) is now accessible with a full 8,930-line text extraction and 271 PDF pages. Its contents page confirms Unit 12 निसाफ begins at printed page 194, Unit 13 घले गाउँ at page 214, Unit 14 जुनतारा छुन at page 234 and Unit 15 साथी at page 255. The full source makes it possible to continue the remaining lesson-day extraction; it does not itself mean those records have been seeded.
 
