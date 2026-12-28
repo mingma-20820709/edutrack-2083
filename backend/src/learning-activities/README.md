@@ -313,3 +313,10 @@ The rubrics are limited to Nepali Grades 4-5. They are separate from the 4-mark 
 
 Source: CDC, *Internal Evaluation Standards for Student Learning 2080: Basic Level Grades 4-8, Compulsory Subjects*, Nepali Grades 4-5 section, printed pages 4-9 (physical PDF pages 8-14). The guide's Grades 6-8 Nepali scheme is a separate section and is not used to extend these Grades 4-5 rubrics.
 
+### Grade 4 Nepali source recovery
+
+The Grade 4 Nepali learning-outcome gap is now linked to an official CDC-published source: *Nepali Teacher Guide, Grade 4* (first edition 2080). The guide contains 15 lesson units and lesson-wise learning outcomes, facilitation guidance and assessment prompts. It is registered as `CDC-NEPALI-TEACHER-GUIDE-G4-2080`.
+
+This source is distinct from the Grades 4-5 Student Assessment Guidelines 2083. It is suitable for extracting Grade 4 lesson/theme outcomes, but suggested classroom activities must not be mislabeled as prescribed curriculum outcomes. Structured extraction is still pending; no Grade 4 Nepali outcome records have been fabricated or copied from Grade 5. The official PDF is available at:
+https://giwmscdnone.gov.np/media/pdf_upload/%E0%A4%A8%E0%A5%87%E0%A4%AA%E0%A4%BE%E0%A4%B2%E0%A5%80%20%E0%A4%95%E0%A4%95%E0%A5%8D%E0%A4%B7%E0%A4%BE%20%E0%A5%AA%20%E0%A5%A8%E0%A5%A6%E0%A5%A8%E0%A5%A6_vyjkxhb.pdf
+
