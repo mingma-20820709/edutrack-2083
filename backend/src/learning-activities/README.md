@@ -479,3 +479,16 @@ The earlier continuation hold is superseded. A complete CDC-hosted copy of the G
 The seed remains at 317 normalized English outcomes in 119 lesson-day records at this checkpoint. Units 1 and 2 each have all eleven day-number records present (24 and 22 outcomes respectively); this is a structural day-sequence check only, not yet a row-by-row content audit against every source table. Unit 12 still has only Days 1-2 (7 outcomes); Units 13-15 remain unseeded. The next pass is to verify Unit 1-2 outcome wording and extract Unit 12 Days 3-11, then Units 13-15. Do not infer outcomes from teaching procedures or textbook-only descriptions.
 
 Current CDC-hosted source: https://giwmscdnone.gov.np/media/pdf_upload/%E0%A4%A8%E0%A5%87%E0%A4%AA%E0%A4%BE%E0%A4%B2%E0%A5%80_d7bxiq3.pdf.
+
+
+### Latest extraction checkpoint — Grade 4 Nepali Unit 12 Days 3-4
+
+The matching first-edition 2080 Nepali Grade 4 teacher-guide mirror is now readable in full through the PDF reader: 271 PDF pages and 8,930 extracted text lines. This corrects the earlier access limitation recorded above: the 7,580-line truncation was an earlier reader result, not the full document. The complete mirror text exposes the remaining Unit 12 lesson-day tables and Units 13-15. The CDC-hosted URL remains separately listed as the official source; do not confuse its indexed contents listing with the full readable mirror copy.
+
+Two more Unit 12 learning-day records have been added from the guide's explicit learning-outcome columns:
+- Day 3, printed page 220 / physical PDF page 227: timed expressive reading of paragraphs 8-14; correct pronunciation of specified words; understanding and sentence use of new vocabulary; silent reading with comprehension.
+- Day 4, printed page 222 / physical PDF page 229: lesson vocabulary meaning and sentence use; identification, understanding and use of traditional measurement and currency vocabulary; presentation of inferences, imagination and opinions based on lesson content.
+
+The Grade 4 Nepali seed now contains **324 normalized English outcomes in 121 lesson-day records**. Unit 12 निसाफ now has 14 outcomes across Days 1-4. Units 1-2 still need their detailed row-by-row audit; Units 12 Days 5-11 and Units 13-15 remain to be extracted. The extraction uses learning-outcome table entries only and does not promote facilitation steps or assessment prompts into outcomes.
+
+Readable 2080 guide copy: https://tejbinayak.edu.np/wp-content/uploads/2025/06/TG-Nepali-Grade-4.pdf
