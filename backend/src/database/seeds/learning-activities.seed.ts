@@ -427,6 +427,96 @@ const rubrics = [
       ]},
     ],
     sourceLocation: { page: 37, section: 'Science and Technology Grades 4-8; Project Work Evaluation Rubric' },
+  },,
+  {
+    rubricCode: 'CDC-BASIC48-HPE-HEALTH-PROJECT-2080',
+    sourceCode: 'CDC-INTERNAL-ASSESSMENT-BASIC-4-8-2080',
+    title: 'Health education project work rubric (8 marks)',
+    activityType: 'project', grades: [4,5,6,7,8], subjectCode: 'HPE',
+    rawMaximum: 8, reportedMaximum: 8, conversionMultiplier: 1,
+    criteria: [
+      { code: 'PROJECT_COMPLETION_PRESENTATION', title: 'Project completion and presentation', maximum: 4, descriptors: [
+        { level: 4, description: 'Completes the project using the prescribed process, achieves the expected objective and presents the work in sequence with reasoned answers.', marks: 4 },
+        { level: 3, description: 'Completes most of the project process, achieves most objectives and presents most steps with relevant reasoning.', marks: 3 },
+        { level: 2, description: 'Completes part of the project and gives a partial presentation with some reasoning.', marks: 2 },
+        { level: 1, description: 'Only attempts the project or its presentation; the expected process or reasoning is largely missing.', marks: 1 },
+      ]},
+      { code: 'RECORDS_AND_DEADLINE', title: 'Project records and time management', maximum: 4, descriptors: [
+        { level: 4, description: 'Completes on time and keeps accurate, clean, correctly formatted and sequential records.', marks: 4 },
+        { level: 3, description: 'Completes one day late and meets most of the stated record-quality requirements.', marks: 3 },
+        { level: 2, description: 'Completes two days late and meets some of the stated record-quality requirements.', marks: 2 },
+        { level: 1, description: 'Completes more than two days late and meets only a limited record-quality requirement.', marks: 1 },
+      ]},
+    ],
+    sourceLocation: { page: 51, section: 'Health, Physical Education and Creative Arts; health project rubric' },
+  },
+  {
+    rubricCode: 'CDC-BASIC48-HPE-PHYSICAL-PRACTICAL-2080',
+    sourceCode: 'CDC-INTERNAL-ASSESSMENT-BASIC-4-8-2080',
+    title: 'Physical education practical work rubric (14 marks)',
+    activityType: 'practical', grades: [4,5,6,7,8], subjectCode: 'HPE',
+    rawMaximum: 14, reportedMaximum: 14, conversionMultiplier: 1,
+    criteria: [
+      { code: 'SKILL_DEMONSTRATION', title: 'Physical skill demonstration', maximum: 4, descriptors: [
+        { level: 4, description: 'Demonstrates the specified physical skill confidently and accurately, individually or as part of a group.', marks: 4 },
+        { level: 3, description: 'Demonstrates the specified skill well with minor errors.', marks: 3 },
+        { level: 2, description: 'Demonstrates the skill at a basic level with noticeable errors.', marks: 2 },
+        { level: 1, description: 'Makes an attempt but cannot yet demonstrate the specified skill adequately.', marks: 1 },
+      ]},
+      { code: 'RULES_AND_TIME', title: 'Compliance with rules, procedure and time', maximum: 2, descriptors: [
+        { level: 4, description: 'Follows the specified rules, procedures and time requirements accurately.', marks: 2 },
+        { level: 3, description: 'Follows most rules and procedures with a minor lapse.', marks: 1.5 },
+        { level: 2, description: 'Follows some rules or procedures but needs reminders.', marks: 1 },
+        { level: 1, description: 'Has substantial difficulty following the rules or procedure.', marks: 0.5 },
+      ]},
+      { code: 'SUBJECT_KNOWLEDGE', title: 'Knowledge and explanation of the activity', maximum: 4, descriptors: [
+        { level: 4, description: 'Explains the activity and responds correctly and confidently to questions.', marks: 4 },
+        { level: 3, description: 'Explains the main points and answers most questions correctly.', marks: 3 },
+        { level: 2, description: 'Shows partial understanding and answers some questions correctly.', marks: 2 },
+        { level: 1, description: 'Shows limited understanding and needs substantial support to respond.', marks: 1 },
+      ]},
+      { code: 'RECORD_KEEPING', title: 'Practical record keeping', maximum: 4, descriptors: [
+        { level: 4, description: 'Keeps all required activity records accurately and in the prescribed format.', marks: 4 },
+        { level: 3, description: 'Keeps most required records with minor omissions.', marks: 3 },
+        { level: 2, description: 'Keeps some records but important information is missing.', marks: 2 },
+        { level: 1, description: 'Keeps only limited records or records are not organized.', marks: 1 },
+      ]},
+    ],
+    sourceLocation: { page: 52, section: 'Health, Physical Education and Creative Arts; physical education practical rubric' },
+  },
+  {
+    rubricCode: 'CDC-BASIC48-HPE-CREATIVE-ARTS-PRACTICAL-2080',
+    sourceCode: 'CDC-INTERNAL-ASSESSMENT-BASIC-4-8-2080',
+    title: 'Creative arts practical and project work rubric (14 marks)',
+    activityType: 'practical', grades: [4,5,6,7,8], subjectCode: 'HPE',
+    rawMaximum: 14, reportedMaximum: 14, conversionMultiplier: 1,
+    criteria: [
+      { code: 'ARTISTIC_SKILL_DEMONSTRATION', title: 'Creative skill and product demonstration', maximum: 4, descriptors: [
+        { level: 4, description: 'Demonstrates the specified creative skill confidently and produces the work to a high standard.', marks: 4 },
+        { level: 3, description: 'Demonstrates the skill well and completes most of the expected work.', marks: 3 },
+        { level: 2, description: 'Demonstrates basic skill and completes part of the expected work.', marks: 2 },
+        { level: 1, description: 'Makes an attempt but needs substantial support to demonstrate the skill.', marks: 1 },
+      ]},
+      { code: 'RULES_AND_PROCESS', title: 'Compliance with process, rules and time', maximum: 2, descriptors: [
+        { level: 4, description: 'Follows the specified process, rules and time requirements accurately.', marks: 2 },
+        { level: 3, description: 'Follows most requirements with a minor lapse.', marks: 1.5 },
+        { level: 2, description: 'Follows some requirements but needs reminders.', marks: 1 },
+        { level: 1, description: 'Has substantial difficulty following the process or rules.', marks: 0.5 },
+      ]},
+      { code: 'ARTS_KNOWLEDGE', title: 'Knowledge and explanation of the creative work', maximum: 4, descriptors: [
+        { level: 4, description: 'Explains the work and responds correctly and confidently to questions.', marks: 4 },
+        { level: 3, description: 'Explains the main features and answers most questions correctly.', marks: 3 },
+        { level: 2, description: 'Shows partial understanding and answers some questions correctly.', marks: 2 },
+        { level: 1, description: 'Shows limited understanding and needs substantial support to respond.', marks: 1 },
+      ]},
+      { code: 'ARTWORK_RECORDS', title: 'Creative work records', maximum: 4, descriptors: [
+        { level: 4, description: 'Keeps all required records or work evidence accurately and in the prescribed format.', marks: 4 },
+        { level: 3, description: 'Keeps most required evidence with minor omissions.', marks: 3 },
+        { level: 2, description: 'Keeps some evidence but important information is missing.', marks: 2 },
+        { level: 1, description: 'Keeps only limited evidence or records are not organized.', marks: 1 },
+      ]},
+    ],
+    sourceLocation: { page: 53, section: 'Health, Physical Education and Creative Arts; creative arts practical rubric' },
   },
 ];
 
