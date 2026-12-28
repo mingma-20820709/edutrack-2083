@@ -1257,6 +1257,22 @@
       "edition": "2078 BS",
       "verificationStatus": "verified",
       "notes": "Official CDC PDF inspected. This file includes the Grade 11 curriculum sections (Programming in Java, Computer Organization and Architecture, Operating System, Web & Mobile Application Development) with outcomes, scope/sequence, practical activities, facilitation, evaluation and specification grids. The file's table of contents lists Grade 12 subjects, but the accessible PDF body ends partway through Visual Programming; Grade 12 content is incomplete in this file and is not included in the verified Grade 11 dataset."
+    },
+    {
+      "code": "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078",
+      "title": "Secondary Level School Curriculum 2078 (Technical and Vocational Stream), Grade 9–10 — Computer Engineering",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/storage/gallery/1674640066.pdf",
+      "sourceType": "official_curriculum_pdf",
+      "coverage": [
+        "Computer Engineering",
+        "Grade 9",
+        "Grade 10",
+        "Technical and vocational stream"
+      ],
+      "edition": "2078 BS",
+      "verificationStatus": "verified",
+      "notes": "Official CDC PDF inspected. The complete Grade 9 sections for Programming Principles and Concept in C Language, Fundamentals of Computer and Application, Fundamentals of Electro-System, and Website Design are present with outcomes, scope/sequence, practical work, facilitation, evaluation and specification grids. Grade 10 subjects are also present in this same PDF but are not part of the Grade 9 dataset."
     }
   ]
 }
