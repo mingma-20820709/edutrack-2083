@@ -6951,6 +6951,666 @@
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
         ]
+      },
+      {
+        "code": "BAS2078-G4-SCI-LO-001",
+        "title": "वैज्ञानिक अध्ययनमा अवलोकन, वर्गीकरण र परीक्षणसम्बन्धी सामान्य क्रियाकलापहरू गर्ने र तिनको महत्त्व पत्ता लगाउन।",
+        "skillArea": "",
+        "order": 1,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G4-SCIENCE-TECHNOLOGY",
+        "sourcePage": "78-80",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-SCI-LO-002",
+        "title": "वैज्ञानिक उपकरणहरू चिन्ने र तिनीहरूको योजनाबद्ध चित्र बनाउन।",
+        "skillArea": "",
+        "order": 2,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G4-SCIENCE-TECHNOLOGY",
+        "sourcePage": "78-80",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-SCI-LO-003",
+        "title": "वैज्ञानिक प्रयोग गर्दा अपनाउनुपर्ने सावधानी बताउन र पालना गर्न।",
+        "skillArea": "",
+        "order": 3,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G4-SCIENCE-TECHNOLOGY",
+        "sourcePage": "78-80",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-SCI-LO-004",
+        "title": "नापको परिचय दिन र दैनिक जीवनमा नापका उदाहरणहरू खोजी गर्न।",
+        "skillArea": "",
+        "order": 4,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G4-SCIENCE-TECHNOLOGY",
+        "sourcePage": "78-80",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-SCI-LO-005",
+        "title": "वैज्ञानिक प्रयोगमा नापको महत्त्व बताउन.",
+        "skillArea": "",
+        "order": 5,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G4-SCIENCE-TECHNOLOGY",
+        "sourcePage": "78-80",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-SCI-LO-006",
+        "title": "पत्रपत्रिका, चिठी, सूचनापाटी, टिभी, रेडियो, टेलिफोन र मोबाइल फोनलाई सूचना तथा सञ्चारका स्रोतका रूपमा पहिचान गर्न।",
+        "skillArea": "",
+        "order": 6,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G4-SCIENCE-TECHNOLOGY",
+        "sourcePage": "78-80",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-SCI-LO-007",
+        "title": "कम्प्युटरको सामान्य परिचयसहित यसको प्रयोगका उदाहरणहरू खोजी गर्न।",
+        "skillArea": "",
+        "order": 7,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G4-SCIENCE-TECHNOLOGY",
+        "sourcePage": "78-80",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-SCI-LO-008",
+        "title": "Paint software र typing software चलाउन।",
+        "skillArea": "",
+        "order": 8,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G4-SCIENCE-TECHNOLOGY",
+        "sourcePage": "78-80",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-SCI-LO-009",
+        "title": "कम्प्युटर तथा मोबाइल फोन प्रयोग गर्दा व्यक्तिगत सुरक्षाका उपायहरू अपनाउन तथा कम्प्युटर सुरक्षाका उपायहरू अवलम्बन गर्न।",
+        "skillArea": "",
+        "order": 9,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G4-SCIENCE-TECHNOLOGY",
+        "sourcePage": "78-80",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-SCI-LO-010",
+        "title": "इन्टरनेटबाट सूचना तथा जानकारीहरू खोज्न.",
+        "skillArea": "",
+        "order": 10,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G4-SCIENCE-TECHNOLOGY",
+        "sourcePage": "78-80",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-SCI-LO-011",
+        "title": "जीवहरूलाई असर पार्ने वातावरणीय तत्त्वहरू (प्रकाश, ताप, हावा, पानी, माटो र अन्य जीवहरू) पहिचान गर्न।",
+        "skillArea": "",
+        "order": 11,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G4-SCIENCE-TECHNOLOGY",
+        "sourcePage": "78-80",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-SCI-LO-012",
+        "title": "जीव र वातावरणीय तत्त्वहरूबीचको अन्तरसम्बन्ध वर्णन गर्न।",
+        "skillArea": "",
+        "order": 12,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G4-SCIENCE-TECHNOLOGY",
+        "sourcePage": "78-80",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-SCI-LO-013",
+        "title": "मानिस र अन्य जीवहरूको सङ्ख्या वृद्धिले वातावरणमा पार्ने असर बताउन.",
+        "skillArea": "",
+        "order": 13,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G4-SCIENCE-TECHNOLOGY",
+        "sourcePage": "78-80",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-SCI-LO-014",
+        "title": "मेरुदण्ड भएका र नभएका जनावरहरूको पहिचान गर्न।",
+        "skillArea": "",
+        "order": 14,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G4-SCIENCE-TECHNOLOGY",
+        "sourcePage": "78-80",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-SCI-LO-015",
+        "title": "फूल फुल्ने र फूल नफुल्ने बिरुवाहरू पहिचान गर्न र विशेषताका आधारमा तिनीहरूबीच भिन्नता छुट्याउन।",
+        "skillArea": "",
+        "order": 15,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G4-SCIENCE-TECHNOLOGY",
+        "sourcePage": "78-80",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-SCI-LO-016",
+        "title": "जमिनमा बस्ने र पानीमा बस्ने जनावरहरू चिनेर तिनीहरूका विशेषताहरू पहिचान गरी तुलना गर्न।",
+        "skillArea": "",
+        "order": 16,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G4-SCIENCE-TECHNOLOGY",
+        "sourcePage": "78-80",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-SCI-LO-017",
+        "title": "विभिन्न किसिमका बिरुवाका भागहरू चिनेर तिनीहरूको चित्र कोरी विभिन्न भागको नामाङ्कन गर्न।",
+        "skillArea": "",
+        "order": 17,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G4-SCIENCE-TECHNOLOGY",
+        "sourcePage": "78-80",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-SCI-LO-018",
+        "title": "बिरुवाहरूलाई झारपात, बुट्यान र रुखमा वर्गीकरण गर्न र तिनीहरूबीच भिन्नता छुट्याउन।",
+        "skillArea": "",
+        "order": 18,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G4-SCIENCE-TECHNOLOGY",
+        "sourcePage": "78-80",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-SCI-LO-019",
+        "title": "जमिनमा पाइने र पानीमा पाइने बिरुवाहरू चिनेर तिनीहरूका विशेषताहरू पहिचान गरी तुलना गर्न.",
+        "skillArea": "",
+        "order": 19,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G4-SCIENCE-TECHNOLOGY",
+        "sourcePage": "78-80",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-SCI-LO-020",
+        "title": "जनावरका विकासका चरणहरू वर्णन गर्न।",
+        "skillArea": "",
+        "order": 20,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G4-SCIENCE-TECHNOLOGY",
+        "sourcePage": "78-80",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-SCI-LO-021",
+        "title": "पुतलीको जीवनचक्रका विभिन्न अवस्था अवलोकन गरी पहिचान गर्न र ती अवस्थाहरूको वर्णन गर्न।",
+        "skillArea": "",
+        "order": 21,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G4-SCIENCE-TECHNOLOGY",
+        "sourcePage": "78-80",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-SCI-LO-022",
+        "title": "बिउबाट बिरुवा हुर्काउन र विभिन्न चरणहरू अवलोकन गरी वर्णन गर्न.",
+        "skillArea": "",
+        "order": 22,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G4-SCIENCE-TECHNOLOGY",
+        "sourcePage": "78-80",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-SCI-LO-001",
+        "title": "वैज्ञानिक सिकाइ प्रक्रियाको परिचय दिन।",
+        "skillArea": "",
+        "order": 1,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G5-SCIENCE-TECHNOLOGY",
+        "sourcePage": "78-80",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-SCI-LO-002",
+        "title": "अवलोकन, प्रयोग र सोधखोजसम्बन्धी सामान्य क्रियाकलापहरू गर्न।",
+        "skillArea": "",
+        "order": 2,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G5-SCIENCE-TECHNOLOGY",
+        "sourcePage": "78-80",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-SCI-LO-003",
+        "title": "वैज्ञानिक अध्ययनमा अवलोकन, प्रयोग र सोधखोजको महत्त्व पत्ता लगाउन।",
+        "skillArea": "",
+        "order": 3,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G5-SCIENCE-TECHNOLOGY",
+        "sourcePage": "78-80",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-SCI-LO-004",
+        "title": "वैज्ञानिक उपकरणहरूको योजनाबद्ध चित्र बनाउन र प्रयोग उल्लेख गर्न।",
+        "skillArea": "",
+        "order": 4,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G5-SCIENCE-TECHNOLOGY",
+        "sourcePage": "78-80",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-SCI-LO-005",
+        "title": "लम्बाइ, पिण्ड र समयलाई क्रमशः मिटर स्केल, तराजु र स्टपवाचले मापन गर्न।",
+        "skillArea": "",
+        "order": 5,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G5-SCIENCE-TECHNOLOGY",
+        "sourcePage": "78-80",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-SCI-LO-006",
+        "title": "मेजरिङ सिलिन्डरको सहयोगले तरल र ठोस वस्तुको आयतन नाप्न.",
+        "skillArea": "",
+        "order": 6,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G5-SCIENCE-TECHNOLOGY",
+        "sourcePage": "78-80",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-SCI-LO-007",
+        "title": "सञ्चारका विभिन्न स्रोतहरूका उदाहरण दिन र ती स्रोतहरूबाट आवश्यक सूचनाहरू खोजी गर्न।",
+        "skillArea": "",
+        "order": 7,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G5-SCIENCE-TECHNOLOGY",
+        "sourcePage": "78-80",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-SCI-LO-008",
+        "title": "सञ्चारका प्रकारहरू (व्यक्तिगत सञ्चार, अन्तरवैयक्तिक सञ्चार, आम सञ्चार) को परिचय दिन र प्रयोग गर्न।",
+        "skillArea": "",
+        "order": 8,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G5-SCIENCE-TECHNOLOGY",
+        "sourcePage": "78-80",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-SCI-LO-009",
+        "title": "सिकाइका लागि मोबाइल फोनको प्रयोग गर्न।",
+        "skillArea": "",
+        "order": 9,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G5-SCIENCE-TECHNOLOGY",
+        "sourcePage": "78-80",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-SCI-LO-010",
+        "title": "कम्प्युटर र मानवबीच समानता र भिन्नता छुट्याउन।",
+        "skillArea": "",
+        "order": 10,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G5-SCIENCE-TECHNOLOGY",
+        "sourcePage": "78-80",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-SCI-LO-011",
+        "title": "वर्ड प्रोसेसरको प्रयोग गरी सरल डकुमेन्ट तयार गर्न।",
+        "skillArea": "",
+        "order": 11,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G5-SCIENCE-TECHNOLOGY",
+        "sourcePage": "78-80",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-SCI-LO-012",
+        "title": "Paint software अभ्यास गर्न र typing software चलाउन.",
+        "skillArea": "",
+        "order": 12,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G5-SCIENCE-TECHNOLOGY",
+        "sourcePage": "78-80",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-SCI-LO-013",
+        "title": "जीवहरूलाई ताप र प्रकाश शक्ति आवश्यक पर्छ भन्ने तथ्यलाई तर्कसहित प्रस्तुत गर्न।",
+        "skillArea": "",
+        "order": 13,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G5-SCIENCE-TECHNOLOGY",
+        "sourcePage": "78-80",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-SCI-LO-014",
+        "title": "वातावरणमा उपलब्ध ऊर्जाका स्रोतहरू पहिचान गर्न।",
+        "skillArea": "",
+        "order": 14,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G5-SCIENCE-TECHNOLOGY",
+        "sourcePage": "78-80",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-SCI-LO-015",
+        "title": "ऊर्जाको अत्यधिक र अनावश्यक प्रयोगले वातावरणमा पार्ने असरहरू बताउन।",
+        "skillArea": "",
+        "order": 15,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G5-SCIENCE-TECHNOLOGY",
+        "sourcePage": "78-80",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-SCI-LO-016",
+        "title": "ऊर्जाको अधिक प्रयोगले वातावरणमा पार्ने असर घटाउने उपायहरू बताउन र व्यवहारमा उतार्न.",
+        "skillArea": "",
+        "order": 16,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G5-SCIENCE-TECHNOLOGY",
+        "sourcePage": "78-80",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-SCI-LO-017",
+        "title": "मेरुदण्ड भएका जनावरहरूका सामान्य विशेषताहरू वर्णन गर्न।",
+        "skillArea": "",
+        "order": 17,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G5-SCIENCE-TECHNOLOGY",
+        "sourcePage": "78-80",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-SCI-LO-018",
+        "title": "बिरुवाका झार, जरा, डाँठ र पातका लक्षणहरू तुलना गरी तिनीहरूलाई एकदलीय र द्विदलीय समूहमा वर्गीकरण गर्न।",
+        "skillArea": "",
+        "order": 18,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G5-SCIENCE-TECHNOLOGY",
+        "sourcePage": "78-80",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-SCI-LO-019",
+        "title": "बिरुवाका विभिन्न भाग (जरा, डाँठ, पात, फूल, फल) का कार्यहरू वर्णन गर्न.",
+        "skillArea": "",
+        "order": 19,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G5-SCIENCE-TECHNOLOGY",
+        "sourcePage": "78-80",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-SCI-LO-020",
+        "title": "जीवन प्रक्रियाको सामान्य परिचय दिन।",
+        "skillArea": "",
+        "order": 20,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G5-SCIENCE-TECHNOLOGY",
+        "sourcePage": "78-80",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-SCI-LO-021",
+        "title": "पोषण, निष्कासन, श्वासप्रश्वास, परिवहन र प्रजनन क्रियालाई जीवन प्रक्रियाका रूपमा व्याख्या गर्न।",
+        "skillArea": "",
+        "order": 21,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G5-SCIENCE-TECHNOLOGY",
+        "sourcePage": "78-80",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-SCI-LO-022",
+        "title": "जीवन प्रक्रियाको आधारमा जनावर र बिरुवाहरूबीच भिन्नता छुट्याउन.",
+        "skillArea": "",
+        "order": 22,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G5-SCIENCE-TECHNOLOGY",
+        "sourcePage": "78-80",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
       }
     ]
   }
