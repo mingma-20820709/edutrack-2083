@@ -4,7 +4,7 @@
   "datasetVersion": "1.0.0",
   "status": "verified",
   "generatedAt": "2026-12-27",
-  "coverageNote": "Verified Grade 10 slice of the official CDC Optional Computer Science Curriculum for Grades 9-10. Includes five Grade 10 areas, 45 detailed content topics, practical tasks, one official project-work description, five Grade 10 area teaching-activity summaries, 32 Grade 10 learning outcomes, five shared Grades 9-10 facilitation approaches, and the 4-credit/128-hour workload and 50:50 internal/external assessment framework. Grade 9-specific outcomes and content are excluded. This is curriculum data, not the separate Grade 10 textbook edition published in 2082.",
+  "coverageNote": "Verified Grade 10 slice of the official CDC Optional Computer Science Curriculum for Grades 9-10. Includes five Grade 10 areas, 45 detailed content topics, practical tasks, one official project-work description, five Grade 10 area teaching-activity summaries, 32 Grade 10 learning outcomes, five shared Grades 9-10 facilitation approaches, and the 4-credit/128-hour workload and 50:50 internal/external assessment framework, including the 50:50 internal/external split, internal evaluation components, and external cognitive-level weighting. Grade 9-specific outcomes and content are excluded. This is curriculum data, not the separate Grade 10 textbook edition published in 2082.",
   "sources": [
     {
       "code": "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10",
@@ -119,7 +119,9 @@
         "annualWorkingHours": 128,
         "workloadBasis": "official",
         "assessmentInternalPercent": 50,
-        "assessmentExternalPercent": 50
+        "assessmentExternalPercent": 50,
+        "theoryHours": 64,
+        "practicalHours": 64
       }
     ],
     "cdc_textbooks": [],
@@ -140,7 +142,12 @@
         "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
         "sourcePage": "13-20",
         "annualWorkingHours": 20,
-        "workloadBasis": "official"
+        "workloadBasis": "official",
+        "evaluationTechniques": [
+          "Quizzes and tests",
+          "Peer evaluation",
+          "Presentation"
+        ]
       },
       {
         "code": "CDC-SEC2081-G10-OCS-U01-TOPIC-01",
@@ -381,7 +388,12 @@
         "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
         "sourcePage": "13-20",
         "annualWorkingHours": 26,
-        "workloadBasis": "official"
+        "workloadBasis": "official",
+        "evaluationTechniques": [
+          "Quizzes and tests",
+          "Peer evaluation",
+          "Presentation"
+        ]
       },
       {
         "code": "CDC-SEC2081-G10-OCS-U02-TOPIC-01",
@@ -606,7 +618,12 @@
         "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
         "sourcePage": "13-20",
         "annualWorkingHours": 22,
-        "workloadBasis": "official"
+        "workloadBasis": "official",
+        "evaluationTechniques": [
+          "Quizzes and tests",
+          "Peer evaluation",
+          "Presentation"
+        ]
       },
       {
         "code": "CDC-SEC2081-G10-OCS-U03-TOPIC-01",
@@ -799,7 +816,12 @@
         "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
         "sourcePage": "13-20",
         "annualWorkingHours": 34,
-        "workloadBasis": "official"
+        "workloadBasis": "official",
+        "evaluationTechniques": [
+          "Quizzes and tests",
+          "Peer evaluation",
+          "Presentation"
+        ]
       },
       {
         "code": "CDC-SEC2081-G10-OCS-U04-PRACTICAL-01",
@@ -928,7 +950,12 @@
         "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
         "sourcePage": "13-20",
         "annualWorkingHours": 26,
-        "workloadBasis": "official"
+        "workloadBasis": "official",
+        "evaluationTechniques": [
+          "Quizzes and tests",
+          "Peer evaluation",
+          "Presentation"
+        ]
       },
       {
         "code": "CDC-SEC2081-G10-OCS-U05-TOPIC-01",
@@ -1441,6 +1468,86 @@
         "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
         "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
         "sourcePage": "15-16"
+      },
+      {
+        "code": "CDC-SEC2081-G10-OCS-ASSESSMENT-FORMATIVE",
+        "title": "Formative evaluation: class tests, unit tests, oral question-answer, reflective writing, project work, practical work and home assignments.",
+        "order": 1,
+        "parentCode": null,
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
+        ],
+        "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
+        "gradeCode": "G10",
+        "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
+        "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
+        "sourcePage": "21-23",
+        "nodeType": "ASSESSMENT"
+      },
+      {
+        "code": "CDC-SEC2081-G10-OCS-ASSESSMENT-INTERNAL",
+        "title": "Internal evaluation: 50% of total marks; practical and project work 35%, trimester examinations 10%, classroom participation 5%.",
+        "order": 2,
+        "parentCode": null,
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
+        ],
+        "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
+        "gradeCode": "G10",
+        "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
+        "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
+        "sourcePage": "21-23",
+        "nodeType": "ASSESSMENT"
+      },
+      {
+        "code": "CDC-SEC2081-G10-OCS-ASSESSMENT-INTERNAL-RUBRIC",
+        "title": "Internal practical/project and participation rubric: classroom attendance 2%; homework, classwork, project/practical participation and learning engagement 3%; practical performance 20%; practical records 5%; project performance 5%; project records 5%; trimester test 10%.",
+        "order": 3,
+        "parentCode": null,
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
+        ],
+        "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
+        "gradeCode": "G10",
+        "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
+        "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
+        "sourcePage": "21-23",
+        "nodeType": "ASSESSMENT"
+      },
+      {
+        "code": "CDC-SEC2081-G10-OCS-ASSESSMENT-EXTERNAL",
+        "title": "External/final evaluation: written examination, 50% of total marks, based on the CDC specification grid.",
+        "order": 4,
+        "parentCode": null,
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
+        ],
+        "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
+        "gradeCode": "G10",
+        "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
+        "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
+        "sourcePage": "21-23",
+        "nodeType": "ASSESSMENT"
+      },
+      {
+        "code": "CDC-SEC2081-G10-OCS-ASSESSMENT-BLOOM-GRID",
+        "title": "External examination cognitive-level weighting: remembering 15%, understanding 30%, applying 30%, and higher ability (analysing, evaluating and creating) 25%.",
+        "order": 5,
+        "parentCode": null,
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
+        ],
+        "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
+        "gradeCode": "G10",
+        "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
+        "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
+        "sourcePage": "21-23",
+        "nodeType": "ASSESSMENT"
       }
     ],
     "cdc_learning_outcomes": [
