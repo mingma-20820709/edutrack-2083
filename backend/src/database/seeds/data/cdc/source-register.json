@@ -1522,6 +1522,21 @@
       "edition": "2082 BS",
       "verificationStatus": "catalog_verified",
       "notes": "The official CDC library resource ID 11601 is identified for the separate Grade 6–8 Social Studies curriculum 2082; the CDC publications index lists it dated 6 Shrawan 2083. The linked resource/PDF is not yet accessible for full inspection. Confirm the exact PDF, approval/implementation status, workload and full contents before importing curriculum records."
+    },
+    {
+      "code": "CDC-G4-5-SOCIAL-STUDIES-SPECIFICATION-GRID-2082",
+      "title": "विशिष्टीकरण तालिका (कक्षा ४-५) सामाजिक अध्ययन तथा मानव मूल्य शिक्षा",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/content/295/about-us-2/",
+      "sourceType": "official_assessment_specification_grid_publication_page",
+      "coverage": [
+        "Grades 4-5 Social Studies and Human Value Education",
+        "Assessment specification grid",
+        "Sample question paper"
+      ],
+      "publicationDate": "2082-05-09 BS",
+      "verificationStatus": "catalog_verified",
+      "notes": "Official CDC publication page dated 9 Bhadra 2082. It identifies a separate Grade 4–5 Social Studies and Human Value Education specification-grid publication. The attachment PDF has not yet been retrieved and inspected; do not infer question counts, cognitive-level weights, marks distribution or sample-question content from the publication title alone. Treat this as supplementary assessment evidence, not as a replacement for the 2082 curriculum or the 2083 student-assessment guidance."
     }
   ]
 }
