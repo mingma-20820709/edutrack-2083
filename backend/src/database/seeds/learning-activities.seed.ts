@@ -634,6 +634,28 @@ const rubrics: RubricSeed[] = [
     sourceLocation: { page: 29, section: 'Mathematics Grades 4-8; practical/project work evaluation criteria and sample rubric (printed pages 29-31)' },
   },
   {
+    rubricCode: 'CDC-BASIC48-NEPALI-PARTICIPATION-2080',
+    sourceCode: 'CDC-INTERNAL-ASSESSMENT-BASIC-4-8-2080',
+    title: 'Nepali Grades 4-8 participation rubric (4 marks)',
+    activityType: 'participation', grades: [4,5,6,7,8], subjectCode: 'NEP',
+    rawMaximum: 4, reportedMaximum: 4, conversionMultiplier: 1,
+    criteria: [
+      { code: 'ATTENDANCE', title: 'Attendance percentage', maximum: 2, descriptors: [
+        { level: 4, description: 'Attendance is 90% or above.', marks: 2 },
+        { level: 3, description: 'Attendance is 85% or above but below 90%.', marks: 1.5 },
+        { level: 2, description: 'Attendance is 80% or above but below 85%.', marks: 1 },
+        { level: 1, description: 'Attendance is 75% or above but below 80%.', marks: 0.5 },
+      ]},
+      { code: 'LEARNING_ACTIVITY_PERFORMANCE', title: 'Participation and activeness in learning activities', maximum: 2, descriptors: [
+        { level: 4, description: 'Shows curiosity, actively participates in group discussion and interaction, presents own ideas freely and independently completes all assigned work.', marks: 2 },
+        { level: 3, description: 'Shows curiosity, participates in discussion and interaction, presents own ideas and independently completes most assigned work.', marks: 1.5 },
+        { level: 2, description: 'Shows some curiosity, participates partly in discussion and interaction, presents ideas partially and completes only part of assigned work.', marks: 1 },
+        { level: 1, description: 'Shows little interest, does not participate actively, needs help to present ideas and complete assigned work.', marks: 0.5 },
+      ]},
+    ],
+    sourceLocation: { page: 4, section: 'Nepali Grades 4-5 participation rubric; corroborated by the same participation allocation and descriptors in Nepali Grades 6-8, printed page 13' },
+  },
+  {
     rubricCode: 'CDC-BASIC48-ENGLISH-PARTICIPATION-2080',
     sourceCode: 'CDC-INTERNAL-ASSESSMENT-BASIC-4-8-2080',
     title: 'English Grades 4-8 participation rubric (4 marks)',
