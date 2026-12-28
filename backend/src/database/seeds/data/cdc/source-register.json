@@ -547,6 +547,123 @@
       "edition": "2076 BS, revised 2082 BS",
       "verificationStatus": "catalog_verified",
       "notes": "The official CDC curriculum index lists the Grades 1–3 Basic Level Curriculum 2076 revised in 2082. The revised PDF, subject integration model, learning outcomes and grade-wise details must be retrieved and checked before import."
+    },
+    {
+      "code": "CDC-GRADE-6-SCIENCE-TEXTBOOK-2021",
+      "title": "Science and Technology Grade - 6",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://lib.moecdc.gov.np/catalog/opac_css/index.php?id=15018&lvl=notice_display",
+      "sourceType": "official_textbook_catalogue_record",
+      "coverage": [
+        "Grade 6 Science and Technology textbook"
+      ],
+      "edition": "2021 AD",
+      "verificationStatus": "catalog_verified",
+      "notes": "CDC catalogue record identifies a 240-page English textbook published in 2021. Edition contents and alignment to the applicable curriculum version require inspection."
+    },
+    {
+      "code": "CDC-GRADE-7-SCIENCE-TEXTBOOK-2079",
+      "title": "विज्ञान तथा प्रविधि कक्षा - ७",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://lib.moecdc.gov.np/catalog/opac_css/index.php?id=15021&lvl=notice_display",
+      "sourceType": "official_textbook_catalogue_record",
+      "coverage": [
+        "Grade 7 Science and Technology textbook"
+      ],
+      "edition": "2079 BS",
+      "verificationStatus": "catalog_verified",
+      "notes": "CDC catalogue record identifies a 264-page Nepali textbook. Inspect the full textbook and edition before importing content nodes."
+    },
+    {
+      "code": "CDC-GRADE-8-SCIENCE-TEXTBOOK-2079",
+      "title": "विज्ञान तथा प्रविधि कक्षा - ८",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://lib.moecdc.gov.np/catalog/opac_css/index.php?id=15031&lvl=notice_display",
+      "sourceType": "official_textbook_catalogue_record",
+      "coverage": [
+        "Grade 8 Science and Technology textbook"
+      ],
+      "edition": "2079 BS",
+      "verificationStatus": "catalog_verified",
+      "notes": "CDC catalogue record identifies a 340-page Nepali textbook. Inspect the full textbook and edition before importing content nodes."
+    },
+    {
+      "code": "CDC-GRADE-8-ENGLISH-TEXTBOOK-2023",
+      "title": "English Grade 8",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://lib.moecdc.gov.np/catalog/opac_css/index.php?id=13722&lvl=notice_display",
+      "sourceType": "official_textbook_catalogue_record",
+      "coverage": [
+        "Grade 8 English textbook"
+      ],
+      "edition": "2023 AD",
+      "verificationStatus": "catalog_verified",
+      "notes": "CDC catalogue record identifies a 260-page electronic textbook. Verify the exact edition and inspect the full book before importing its contents."
+    },
+    {
+      "code": "CDC-GRADE-8-NEPALI-TEXTBOOK-2080",
+      "title": "नेपाली कक्षा ८ (२०८०)",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://lib.moecdc.gov.np/catalog/opac_css/index.php?id=13723&lvl=notice_display",
+      "sourceType": "official_textbook_catalogue_record",
+      "coverage": [
+        "Grade 8 Nepali textbook"
+      ],
+      "edition": "2080 BS",
+      "verificationStatus": "catalog_verified",
+      "notes": "CDC catalogue record identifies a first-edition, 217-page Nepali textbook. Inspect the complete book before importing content nodes."
+    },
+    {
+      "code": "CDC-GRADE-8-SOCIAL-STUDIES-TEXTBOOK-2080",
+      "title": "सामाजिक अध्ययन तथा मानव मूल्य शिक्षा कक्षा ८",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://lib.moecdc.gov.np/catalog/opac_css/index.php?id=13926&lvl=notice_display",
+      "sourceType": "official_textbook_catalogue_record",
+      "coverage": [
+        "Grade 8 Social Studies and Human Value Education textbook"
+      ],
+      "edition": "2080 BS",
+      "verificationStatus": "catalog_verified",
+      "notes": "CDC catalogue record identifies a first-edition, 208-page Nepali electronic textbook. Verify the complete document and its relationship to the 2082 curriculum before import."
+    },
+    {
+      "code": "CDC-GRADE-8-SCIENCE-TEACHER-GUIDE-2081",
+      "title": "शिक्षक निर्देशिका विज्ञान तथा प्रविधि कक्षा ८ (२०८१)",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://lib.moecdc.gov.np/catalog/opac_css/index.php?id=14030&lvl=notice_display",
+      "sourceType": "official_textbook_catalogue_record",
+      "coverage": [
+        "Grade 8 Science and Technology teacher guide"
+      ],
+      "edition": "2081 BS",
+      "verificationStatus": "catalog_verified",
+      "notes": "CDC catalogue record identifies a 344-page teacher guide. Use as a teaching-resource source, not as a replacement for the official curriculum or textbook."
+    },
+    {
+      "code": "CDC-GRADE-8-ENGLISH-TEACHER-GUIDE-2024",
+      "title": "Teacher's Guide English 8 (2024)",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://lib.moecdc.gov.np/catalog/opac_css/index.php?id=14010&lvl=notice_display",
+      "sourceType": "official_textbook_catalogue_record",
+      "coverage": [
+        "Grade 8 English teacher guide"
+      ],
+      "edition": "2024 AD",
+      "verificationStatus": "catalog_verified",
+      "notes": "CDC catalogue record identifies a 283-page teacher guide. Inspect the full guide and keep its instructional suggestions separate from mandated curriculum content."
+    },
+    {
+      "code": "CDC-GRADE-8-NEPALI-TEACHER-GUIDE-2081",
+      "title": "शिक्षक निर्देशिका आधारभूत तह, कक्षा ८ नेपाली (२०८१)",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://lib.moecdc.gov.np/catalog/opac_css/index.php?id=14005&lvl=notice_display",
+      "sourceType": "official_textbook_catalogue_record",
+      "coverage": [
+        "Grade 8 Nepali teacher guide"
+      ],
+      "edition": "2081 BS",
+      "verificationStatus": "catalog_verified",
+      "notes": "CDC catalogue record identifies a 467-page teacher guide. Inspect the full guide and keep instructional suggestions distinct from mandated curriculum content."
     }
   ]
 }
