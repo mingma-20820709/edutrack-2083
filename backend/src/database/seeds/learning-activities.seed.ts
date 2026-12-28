@@ -3483,6 +3483,14 @@ const gradeFourNepaliTeacherGuideRows: Array<{ day: number; pdfPage: number; pri
       { skillArea: 'reading', indicator: 'Read paragraphs 1–5 aloud at an appropriate pace, observing pauses and punctuation.' },
       { skillArea: 'vocabulary', indicator: 'Pronounce lesson vocabulary, explain its meaning and use it in sentences.' },
     ],
+  },,
+  {
+    day: 2, pdfPage: 33, printedPage: 25, unitCode: 'MURTI', themeTitle: 'सुनको मूर्ति',
+    outcomes: [
+      { skillArea: 'reading', indicator: 'Read the specified paragraphs silently and demonstrate comprehension.' },
+      { skillArea: 'vocabulary', indicator: 'Pronounce lesson words, explain their meanings and use them in sentences.' },
+      { skillArea: 'reading', indicator: 'Answer comprehension questions based on the specified story passage.' },
+    ],
   },
 ];
 const gradeFourNepaliTeacherGuideLearningOutcomes = gradeFourNepaliTeacherGuideRows.flatMap((group) =>
