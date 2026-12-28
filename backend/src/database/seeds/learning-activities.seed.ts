@@ -4036,6 +4036,35 @@ const gradeFourNepaliTeacherGuideRows: Array<{ day: number; pdfPage: number; pri
       { skillArea: 'project', indicator: 'Gather information about different occupations or businesses and write a paragraph based on the information collected.' },
     ],
   },
+  {
+    day: 1, pdfPage: 163, printedPage: 156, unitCode: 'PRIDE', themeTitle: 'घमण्डको फल',
+    outcomes: [
+      { skillArea: 'creative_expression', indicator: 'Compose a story and identify its message based on the pictures provided.' },
+      { skillArea: 'reading', indicator: 'Read the specified story paragraphs aloud with appropriate pace, pauses and gestures.' },
+      { skillArea: 'vocabulary', indicator: 'Pronounce the specified story words accurately.' },
+      { skillArea: 'vocabulary', indicator: 'Understand the meanings of specified story words and use them in sentences.' },
+      { skillArea: 'reading', indicator: 'Answer comprehension questions based on the first paragraph of the story.' },
+    ],
+  },
+  {
+    day: 2, pdfPage: 165, printedPage: 158, unitCode: 'PRIDE', themeTitle: 'घमण्डको फल',
+    outcomes: [
+      { skillArea: 'reading', indicator: 'Read paragraphs four to seven aloud with appropriate pace, pauses and gestures.' },
+      { skillArea: 'vocabulary', indicator: 'Pronounce the specified story words accurately.' },
+      { skillArea: 'vocabulary', indicator: 'Understand the meanings of specified story words and use them in sentences.' },
+      { skillArea: 'reading', indicator: 'Answer comprehension questions based on the specified story paragraphs.' },
+    ],
+  },
+  {
+    day: 3, pdfPage: 167, printedPage: 160, unitCode: 'PRIDE', themeTitle: 'घमण्डको फल',
+    outcomes: [
+      { skillArea: 'reading', indicator: 'Read the specified story paragraphs aloud with appropriate pace and expression.' },
+      { skillArea: 'vocabulary', indicator: 'Pronounce the specified story words accurately.' },
+      { skillArea: 'vocabulary', indicator: 'Understand the meanings of specified story words and use them in sentences.' },
+      { skillArea: 'reading', indicator: 'Answer comprehension questions based on the story.' },
+      { skillArea: 'reading', indicator: 'Identify the structure and sequence of events in the story.' },
+    ],
+  },
 ];
 const gradeFourNepaliTeacherGuideLearningOutcomes = gradeFourNepaliTeacherGuideRows.flatMap((group) =>
   group.outcomes.map((outcome, index) => ({
@@ -4046,7 +4075,7 @@ const gradeFourNepaliTeacherGuideLearningOutcomes = gradeFourNepaliTeacherGuideR
     indicator: outcome.indicator,
     suggestedAssessmentTasks: ['Teacher-guided oral or written task based on the lesson outcome'],
     suggestedAssessmentTools: ['Teacher observation', 'Learner oral or written response'],
-    sourceLocation: { pdfPage: group.pdfPage, printedPage: group.printedPage, section: ({ GURU: 'Unit 1: सबै मेरा गुरु', MURTI: 'Unit 2: सुनको मूर्ति', BOOK: 'Unit 3: मलाई पुस्तक मन पर्छ', LETTER: 'Unit 4: साथीलाई चिठी', SPORTS: 'Unit 5: खेलकुदको महत्व', LIE: 'Unit 6: भुटको परिणाम', MAHAVIR: 'Unit 7: समाजसेवी महावीर पुन', ASPARAGUS: 'Unit 8: कुरिलो खेती' }[group.unitCode ?? 'GURU']) + '; Day ' + group.day + '; learning-outcome column; normalized English rendering' },
+    sourceLocation: { pdfPage: group.pdfPage, printedPage: group.printedPage, section: ({ GURU: 'Unit 1: सबै मेरा गुरु', MURTI: 'Unit 2: सुनको मूर्ति', BOOK: 'Unit 3: मलाई पुस्तक मन पर्छ', LETTER: 'Unit 4: साथीलाई चिठी', SPORTS: 'Unit 5: खेलकुदको महत्व', LIE: 'Unit 6: भुटको परिणाम', MAHAVIR: 'Unit 7: समाजसेवी महावीर पुन', ASPARAGUS: 'Unit 8: कुरिलो खेती', PRIDE: 'Unit 9: घमण्डको फल' }[group.unitCode ?? 'GURU']) + '; Day ' + group.day + '; learning-outcome column; normalized English rendering' },
   })),
 );
 
