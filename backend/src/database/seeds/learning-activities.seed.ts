@@ -4120,6 +4120,75 @@ const gradeFourNepaliTeacherGuideRows: Array<{ day: number; pdfPage: number; pri
       { skillArea: 'project', indicator: 'Compose and present a guided story based on the given points, with a coherent beginning, middle and ending.' },
     ],
   },
+  {
+    day: 1, pdfPage: 184, printedPage: 177, unitCode: 'RIVER', themeTitle: 'सानी नदी',
+    outcomes: [
+      { skillArea: 'speaking', indicator: 'Discuss pictures and the lesson topic, sharing relevant ideas.' },
+      { skillArea: 'reading', indicator: 'Recite the specified stanzas of the poem with appropriate rhythm and pauses.' },
+      { skillArea: 'reading', indicator: 'Identify the structure of the poem.' },
+    ],
+  },
+  {
+    day: 2, pdfPage: 186, printedPage: 179, unitCode: 'RIVER', themeTitle: 'सानी नदी',
+    outcomes: [
+      { skillArea: 'vocabulary', indicator: 'Pronounce the specified words from the poem accurately.' },
+      { skillArea: 'vocabulary', indicator: 'Understand the meanings of new words and use them in sentences.' },
+      { skillArea: 'reading', indicator: 'Answer comprehension questions based on the poem.' },
+    ],
+  },
+  {
+    day: 3, pdfPage: 188, printedPage: 181, unitCode: 'RIVER', themeTitle: 'सानी नदी',
+    outcomes: [
+      { skillArea: 'vocabulary', indicator: 'Understand and use vocabulary from the poem.' },
+      { skillArea: 'vocabulary', indicator: 'Create new rhyming or structurally similar words by changing sounds.' },
+      { skillArea: 'reading', indicator: 'Recite the poem with appropriate rhythm, pauses and expression.' },
+      { skillArea: 'speaking', indicator: 'Pronounce the specified words accurately.' },
+    ],
+  },
+  {
+    day: 4, pdfPage: 190, printedPage: 183, unitCode: 'RIVER', themeTitle: 'सानी नदी',
+    outcomes: [
+      { skillArea: 'vocabulary', indicator: 'Identify the correct forms of words used in the poem.' },
+      { skillArea: 'writing', indicator: 'Transcribe the specified stanza of the poem accurately and legibly.' },
+      { skillArea: 'reading', indicator: 'Answer oral and written questions based on the poem.' },
+    ],
+  },
+  {
+    day: 5, pdfPage: 192, printedPage: 185, unitCode: 'RIVER', themeTitle: 'सानी नदी',
+    outcomes: [
+      { skillArea: 'writing', indicator: 'Reconstruct the poem by filling in omitted words.' },
+      { skillArea: 'writing', indicator: 'Convert the stanzas of the poem into prose.' },
+      { skillArea: 'writing', indicator: 'Explain and write the meaning of each stanza of the poem.' },
+    ],
+  },
+  {
+    day: 6, pdfPage: 194, printedPage: 187, unitCode: 'RIVER', themeTitle: 'सानी नदी',
+    outcomes: [
+      { skillArea: 'writing', indicator: 'Explain the meaning of a specified stanza of the poem.' },
+      { skillArea: 'reading', indicator: 'Demonstrate understanding of the main subject of the poem.' },
+      { skillArea: 'creative_expression', indicator: 'Present the poem’s subject through a drawing or other visual representation.' },
+    ],
+  },
+  {
+    day: 7, pdfPage: 196, printedPage: 189, unitCode: 'RIVER', themeTitle: 'सानी नदी',
+    outcomes: [
+      { skillArea: 'writing', indicator: 'Write the specified stanza of the poem from dictation.' },
+      { skillArea: 'speaking', indicator: 'Make a polite request to an appropriate person about a topic or problem.' },
+    ],
+  },
+  {
+    day: 8, pdfPage: 198, printedPage: 191, unitCode: 'RIVER', themeTitle: 'सानी नदी',
+    outcomes: [
+      { skillArea: 'language_structure', indicator: 'Identify and use the imperfect and perfect aspects of verbs in context.' },
+    ],
+  },
+  {
+    day: 9, pdfPage: 200, printedPage: 193, unitCode: 'RIVER', themeTitle: 'सानी नदी',
+    outcomes: [
+      { skillArea: 'language_structure', indicator: 'Arrange words in the correct order to form meaningful sentences.' },
+      { skillArea: 'language_structure', indicator: 'Identify and correctly use the fifth nasal consonants in words.' },
+    ],
+  },
 ];
 const gradeFourNepaliTeacherGuideLearningOutcomes = gradeFourNepaliTeacherGuideRows.flatMap((group) =>
   group.outcomes.map((outcome, index) => ({
