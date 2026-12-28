@@ -1331,8 +1331,8 @@
         "Technical and vocational stream"
       ],
       "edition": "2078 BS",
-      "verificationStatus": "catalog_verified",
-      "notes": "Official CDC PDF search result confirms the Grade 9–12 Plant Science technical/vocational curriculum, edition 2078. Full grade/subject extraction and workload audit remain outstanding."
+      "verificationStatus": "verified",
+      "notes": "Official CDC PDF opened and inspected. Grade 9 sections are present for Agriculture Extension and Computer Science, Principle of Agronomy, Basic Horticulture and Plant Protection. The Grade 9 subjects include scope/sequence, grade-wise learning outcomes, practical/project activities, learning facilitation, evaluation and specification grids. This verification supports the Grade 9 dataset only; Grade 10 and Grade 11–12 Plant Science sections remain separate extraction work."
     }
   ]
 }
