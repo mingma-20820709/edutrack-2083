@@ -180,8 +180,6 @@
         "curriculumTrack": "early_childhood",
         "titleNe": "शारीरिक सिप",
         "skillDomain": "FOUNDATIONAL_SKILLS",
-        "annualHours": null,
-        "groupHours": 384,
         "description": "One of the six foundational skill-learning areas in the official curriculum. The 384 hours are prescribed collectively for all six areas; the source does not allocate a separate hour value to this individual area."
       },
       {
@@ -201,8 +199,6 @@
         "curriculumTrack": "early_childhood",
         "titleNe": "संवेगात्मक सिप",
         "skillDomain": "FOUNDATIONAL_SKILLS",
-        "annualHours": null,
-        "groupHours": 384,
         "description": "One of the six foundational skill-learning areas in the official curriculum. The 384 hours are prescribed collectively for all six areas; the source does not allocate a separate hour value to this individual area."
       },
       {
@@ -222,8 +218,6 @@
         "curriculumTrack": "early_childhood",
         "titleNe": "सामाजिक, सांस्कृतिक र नैतिक सिप",
         "skillDomain": "FOUNDATIONAL_SKILLS",
-        "annualHours": null,
-        "groupHours": 384,
         "description": "One of the six foundational skill-learning areas in the official curriculum. The 384 hours are prescribed collectively for all six areas; the source does not allocate a separate hour value to this individual area."
       },
       {
@@ -243,8 +237,6 @@
         "curriculumTrack": "early_childhood",
         "titleNe": "बौद्धिक तथा मानसिक सिप",
         "skillDomain": "FOUNDATIONAL_SKILLS",
-        "annualHours": null,
-        "groupHours": 384,
         "description": "One of the six foundational skill-learning areas in the official curriculum. The 384 hours are prescribed collectively for all six areas; the source does not allocate a separate hour value to this individual area."
       },
       {
@@ -264,8 +256,6 @@
         "curriculumTrack": "early_childhood",
         "titleNe": "स्वास्थ्य, पोषण, सुरक्षा र वातावरण सिप",
         "skillDomain": "FOUNDATIONAL_SKILLS",
-        "annualHours": null,
-        "groupHours": 384,
         "description": "One of the six foundational skill-learning areas in the official curriculum. The 384 hours are prescribed collectively for all six areas; the source does not allocate a separate hour value to this individual area."
       },
       {
@@ -285,8 +275,6 @@
         "curriculumTrack": "early_childhood",
         "titleNe": "सिर्जनात्मक सिप",
         "skillDomain": "FOUNDATIONAL_SKILLS",
-        "annualHours": null,
-        "groupHours": 384,
         "description": "One of the six foundational skill-learning areas in the official curriculum. The 384 hours are prescribed collectively for all six areas; the source does not allocate a separate hour value to this individual area."
       },
       {
@@ -306,8 +294,6 @@
         "curriculumTrack": "early_childhood",
         "titleNe": "भाषिक सिप",
         "skillDomain": "SUBJECT_SKILLS",
-        "annualHours": null,
-        "groupHours": 192,
         "description": "One of the five subject-skill learning areas in the official curriculum. The 192 hours are prescribed collectively for all five areas; the source does not allocate a separate hour value to this individual area."
       },
       {
@@ -327,8 +313,6 @@
         "curriculumTrack": "early_childhood",
         "titleNe": "पूर्वगणितीय सिप",
         "skillDomain": "SUBJECT_SKILLS",
-        "annualHours": null,
-        "groupHours": 192,
         "description": "One of the five subject-skill learning areas in the official curriculum. The 192 hours are prescribed collectively for all five areas; the source does not allocate a separate hour value to this individual area."
       },
       {
@@ -348,8 +332,6 @@
         "curriculumTrack": "early_childhood",
         "titleNe": "दृश्यकला, कार्यतारिका र सिर्जनशीलता",
         "skillDomain": "SUBJECT_SKILLS",
-        "annualHours": null,
-        "groupHours": 192,
         "description": "One of the five subject-skill learning areas in the official curriculum. The 192 hours are prescribed collectively for all five areas; the source does not allocate a separate hour value to this individual area."
       },
       {
@@ -369,8 +351,6 @@
         "curriculumTrack": "early_childhood",
         "titleNe": "वातावरण विज्ञान",
         "skillDomain": "SUBJECT_SKILLS",
-        "annualHours": null,
-        "groupHours": 192,
         "description": "One of the five subject-skill learning areas in the official curriculum. The 192 hours are prescribed collectively for all five areas; the source does not allocate a separate hour value to this individual area."
       },
       {
@@ -390,8 +370,6 @@
         "curriculumTrack": "early_childhood",
         "titleNe": "सामाजिक अध्ययन",
         "skillDomain": "SUBJECT_SKILLS",
-        "annualHours": null,
-        "groupHours": 192,
         "description": "One of the five subject-skill learning areas in the official curriculum. The 192 hours are prescribed collectively for all five areas; the source does not allocate a separate hour value to this individual area."
       },
       {
