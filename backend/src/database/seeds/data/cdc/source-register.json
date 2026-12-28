@@ -470,6 +470,20 @@
       "edition": "2081 BS",
       "verificationStatus": "catalog_verified",
       "notes": "Official CDC publication page for the Grade 10 Science and Technology teacher guide. The CDC Library catalogue independently identifies the 481-page guide and its e-copy resource 10858. Inspect the complete guide before extracting structured pedagogical content."
+    },
+    {
+      "code": "CDC-OPTIONAL-ECONOMICS-CURRICULUM-G9-10",
+      "title": "अर्थशास्र पाठ्यक्रम माध्यमिक तह कक्षा ९ र १०",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://lib.moecdc.gov.np/elibrary/?r=10873",
+      "sourceType": "official_curriculum_e_library_record",
+      "coverage": [
+        "Grades 9–10",
+        "Optional Economics",
+        "Economics curriculum"
+      ],
+      "verificationStatus": "catalog_verified",
+      "notes": "CDC E-Library resource ID 10873 identifies an open-access PDF titled Economics Curriculum, Secondary Level, Grades 9 and 10 (195 KB; resource record dated 16 September 2024). The PDF download endpoint could not be retrieved for inspection in this pass; do not import curriculum topics, outcomes, workload or assessment until the complete document is reviewed."
     }
   ]
 }
