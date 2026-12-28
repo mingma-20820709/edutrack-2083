@@ -729,6 +729,120 @@
       "edition": "2082 BS; CDC publication index",
       "verificationStatus": "catalog_verified",
       "notes": "Separate Grade 11–12 Social Studies 2082 curriculum publication entry. Retrieve the complete PDF and verify subject status, grade-level structure, workload and assessment before import."
+    },
+    {
+      "code": "CDC-TECHNICAL-VOCATIONAL-CURRICULUM-INDEX",
+      "title": "प्राविधिक तथा व्यावसायिक शिक्षा — CDC curriculum index",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/category/technical-and-vocational-education/",
+      "sourceType": "official_curriculum_publication_index",
+      "coverage": [
+        "Technical and vocational education",
+        "Grades 9-12",
+        "Computer Engineering",
+        "Electrical Engineering",
+        "Civil Engineering",
+        "Animal Science",
+        "Plant Science",
+        "Music Education"
+      ],
+      "edition": "CDC catalogue index; entries include 2078 and later publications",
+      "verificationStatus": "catalog_verified",
+      "notes": "Official CDC index lists separate technical/vocational programme curricula. Each programme, subject, grade and edition must be imported as a separate curriculum version after inspecting its full official PDF; do not flatten all TVET streams into general secondary subjects."
+    },
+    {
+      "code": "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-12-2078",
+      "title": "Secondary Level School Curriculum (Technical and Vocational Stream): Computer Engineering, Grade 9–12",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/storage/gallery/1694337718.pdf",
+      "sourceType": "official_curriculum_pdf",
+      "coverage": [
+        "Computer Engineering",
+        "Grades 9-12",
+        "Technical and vocational stream"
+      ],
+      "edition": "2078 BS",
+      "verificationStatus": "catalog_verified",
+      "notes": "Official PDF search indexing exposes a course-structure table with Grade 9, Grade 10 and Grade 11–12 subjects and page references. Full PDF extraction, subject-wise learning outcomes, practical hours, credit/workload and assessment audit remain required before content import."
+    },
+    {
+      "code": "CDC-TECHNICAL-VOCATIONAL-SYLLABUS-INDEX",
+      "title": "पाठ्यक्रम (T) — प्राविधिक तथा व्यावसायिक संकाय",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/category/syllabus--t-/?page=1",
+      "sourceType": "official_curriculum_publication_index",
+      "coverage": [
+        "Computer Engineering",
+        "Electrical Engineering",
+        "Civil Engineering",
+        "Animal Science",
+        "Plant Science",
+        "Music Education",
+        "Grades 9-12"
+      ],
+      "edition": "CDC catalogue index; publication listings include 2082",
+      "verificationStatus": "catalog_verified",
+      "notes": "Index identifies separately published technical/vocational curricula including Computer Engineering, Electrical Engineering, Civil Engineering, Animal Science, Plant Science and Music Education. Resolve each individual publication and inspect its attachment before creating programme/subject records."
+    },
+    {
+      "code": "CDC-SANSKRIT-CURRICULUM-INDEX",
+      "title": "संस्कृत पाठ्यक्रम — CDC library collection",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://lib.moecdc.gov.np/catalog/opac_css/index.php?id_rubrique=177&lvl=cmspage&pageid=6",
+      "sourceType": "official_library_curriculum_collection",
+      "coverage": [
+        "Sanskrit curricula",
+        "Traditional education pathways",
+        "Grades 9-12"
+      ],
+      "edition": "Multiple editions; exact edition varies by document",
+      "verificationStatus": "catalog_verified",
+      "notes": "CDC library explicitly maintains a separate Sanskrit curriculum collection. Catalogue entries and e-library documents must be enumerated and versioned individually; do not treat this collection landing page as a single curriculum."
+    },
+    {
+      "code": "CDC-LOCAL-CURRICULUM-DUDHAULI-G1-5-2080",
+      "title": "दुधौली: हाम्रो पहिचान स्थानीय पाठ्यक्रम (कक्षा १-५)",
+      "publisher": "Dudhauli Municipality; catalogued by Curriculum Development Centre Library",
+      "url": "https://lib.moecdc.gov.np/catalog/opac_css/index.php?id=13881&lvl=notice_display",
+      "sourceType": "official_library_local_curriculum_catalogue_record",
+      "coverage": [
+        "Local curriculum",
+        "Dudhauli Municipality",
+        "Grades 1-5"
+      ],
+      "edition": "2080 BS",
+      "verificationStatus": "catalog_verified",
+      "notes": "CDC Library catalogue identifies a 91-page municipal local curriculum published by Dudhauli Municipality, Sindhuli, with e-library resource 10551. This is municipality-owned local curriculum content, not a national compulsory curriculum; retain municipality ownership and applicability metadata."
+    },
+    {
+      "code": "CDC-LOCAL-CURRICULUM-MARIN-G1-8-2079",
+      "title": "स्थानीय पाठ्यक्रम मरीण गाउँपालिका सिन्धुली कक्षा १-८",
+      "publisher": "Marin Rural Municipality; catalogued by Curriculum Development Centre Library",
+      "url": "https://lib.moecdc.gov.np/catalog/opac_css/index.php?id=12175&lvl=notice_display",
+      "sourceType": "official_library_local_curriculum_catalogue_record",
+      "coverage": [
+        "Local curriculum",
+        "Marin Rural Municipality",
+        "Grades 1-8"
+      ],
+      "edition": "2079 BS, revised edition",
+      "verificationStatus": "catalog_verified",
+      "notes": "CDC Library catalogue identifies a revised 107-page municipal curriculum published by Marin Rural Municipality, Sindhuli, with e-library resource 9797. Keep it as a locality-scoped curriculum version; do not apply it nationally."
+    },
+    {
+      "code": "CDC-BANTHAWA-RAI-CURRICULUM-G6-8",
+      "title": "बान्तवा राई भाषा पाठ्यक्रम आधारभूत शिक्षा तह (कक्षा ६-८)",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/content/383/convertful-rye-language-curriculum-basic-education-level/",
+      "sourceType": "official_mother_tongue_curriculum_publication_page",
+      "coverage": [
+        "Mother-tongue curriculum",
+        "Banthawa Rai language",
+        "Grades 6-8"
+      ],
+      "edition": "CDC publication page dated 12 Bhadra 2082",
+      "verificationStatus": "catalog_verified",
+      "notes": "Official CDC publication page identifies a Banthawa Rai language curriculum for Basic Education Grades 6–8. Retrieve the complete attachment and inspect language script, grade-wise learning outcomes, workload and assessment before import."
     }
   ]
 }
