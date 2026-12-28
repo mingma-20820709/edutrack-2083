@@ -1417,6 +1417,40 @@
       "verificationStatus": "verified",
       "sourcePages": "259-page PDF; title/edition on printed page 1; preface and revision rationale pp. 3–4; curriculum structure and grade-wise curriculum begins in contents at p. 10; integrated curriculum implementation and assessment sections are included.",
       "notes": "Full 259-page PDF retrieved through the Government of Nepal CEHRD Learning Portal, which lists the file under Teacher Materials. The document imprint identifies CDC as publisher and explicitly labels the 2076 Grades 1–3 curriculum as revised in 2082. The preface states it updates the curriculum after five years of implementation and retains the integrated, interdisciplinary design. This source is distinct from the original 2076 edition. Content extraction, exact subject/grade outcome counts, workload, and assessment mapping are still required before creating a verified dataset."
+    },
+    {
+      "code": "CDC-BASIC-G4-5-COMPULSORY-2078",
+      "title": "आधारभूत शिक्षा पाठ्यक्रम, २०७८ (कक्षा ४-५) अनिवार्य विषयहरु",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "http://lib.moecdc.gov.np/elibrary/?r=10491",
+      "sourceType": "official_curriculum_catalogue_record",
+      "coverage": [
+        "Grades 4-5",
+        "Compulsory subjects"
+      ],
+      "edition": "First Edition 2079",
+      "publicationYear": "2022 (2079 BS)",
+      "pagination": "273 pages",
+      "approval": "Approved by Government of Nepal decision dated 2078/07/11",
+      "language": "Nepali",
+      "verificationStatus": "catalog_verified",
+      "notes": "Official CDC library catalogue record. The publication has not yet been downloaded and inspected page-by-page; do not import detailed curriculum content from catalogue metadata alone."
+    },
+    {
+      "code": "CDC-BASIC-G4-5-2078",
+      "title": "आधारभुत शिक्षा पाठ्यक्रम २०७८ कक्षा ४-५",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "http://lib.moecdc.gov.np/elibrary/?r=9936",
+      "sourceType": "official_curriculum_catalogue_record",
+      "coverage": [
+        "Grades 4-5",
+        "Basic curriculum"
+      ],
+      "publicationYear": "2078 BS",
+      "pagination": "183 pages",
+      "language": "Nepali",
+      "verificationStatus": "catalog_verified",
+      "notes": "Separate official CDC catalogue record from the 273-page compulsory-subject first edition. Edition relationship and contents must be inspected before treating these as equivalent or superseded."
     }
   ]
 }
