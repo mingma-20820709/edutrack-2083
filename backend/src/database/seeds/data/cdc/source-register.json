@@ -1399,6 +1399,24 @@
       "language": "Nepali",
       "verificationStatus": "catalog_verified",
       "notes": "CDC's official publication page and curriculum listing identify this as the 2077 ECED curriculum revised in 2082. This is a distinct revised edition, not the original 2077 PDF. The linked full PDF must be retrieved and inspected before creating a content dataset or marking the source verified."
+    },
+    {
+      "code": "CDC-BASIC-CURRICULUM-G1-3-2076-REVISED-2082",
+      "title": "आधारभूत तह (कक्षा १–३) को पाठ्यक्रम, २०७६ (परिमार्जन, २०८२)",
+      "publisher": "Government of Nepal, Ministry of Education and Sports; Curriculum Development Centre (document imprint); CEHRD Learning Portal (host)",
+      "url": "https://learning.cehrd.gov.np/pluginfile.php/115794/mod_resource/content/1/%E0%A4%86%E0%A4%A7%E0%A4%BE%E0%A4%B0%E0%A4%AD%E0%A5%82%E0%A4%A4%20%E0%A4%A4%E0%A4%B9%20(%E0%A4%95%E0%A4%95%E0%A5%8D%E0%A4%B7%E0%A4%BE%20%E0%A5%A7-%E0%A5%A9)%20%E0%A4%95%E0%A5%8B%20%E0%A4%AA%E0%A4%BE%E0%A4%A0%E0%A5%8D%E0%A4%AF%E0%A4%95%E0%A5%8D%E0%A4%B0%E0%A4%AE%2C%20%E0%A5%A8%E0%A०७६%20(%E0%A4%AA%E0%A4%B0%E0%A4%BF%E0%A4%AE%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%9C%E0%A4%A8,%20%E0%A5%A2%E0%A5%A0%E0%A5%AE%E0%A5%A2).pdf",
+      "sourceType": "official_government_hosted_curriculum_pdf",
+      "coverage": [
+        "Basic Education",
+        "Grades 1-3",
+        "Integrated curriculum",
+        "Revised 2082 edition"
+      ],
+      "edition": "2076 BS; revised 2082 BS",
+      "language": "Nepali",
+      "verificationStatus": "verified",
+      "sourcePages": "259-page PDF; title/edition on printed page 1; preface and revision rationale pp. 3–4; curriculum structure and grade-wise curriculum begins in contents at p. 10; integrated curriculum implementation and assessment sections are included.",
+      "notes": "Full 259-page PDF retrieved through the Government of Nepal CEHRD Learning Portal, which lists the file under Teacher Materials. The document imprint identifies CDC as publisher and explicitly labels the 2076 Grades 1–3 curriculum as revised in 2082. The preface states it updates the curriculum after five years of implementation and retains the integrated, interdisciplinary design. This source is distinct from the original 2076 edition. Content extraction, exact subject/grade outcome counts, workload, and assessment mapping are still required before creating a verified dataset."
     }
   ]
 }
