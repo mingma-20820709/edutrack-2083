@@ -3946,6 +3946,59 @@ const gradeFourNepaliTeacherGuideRows: Array<{ day: number; pdfPage: number; pri
       { skillArea: 'speaking', indicator: 'Prepare and present one’s own personal profile.' },
     ],
   },
+  {
+    day: 1, pdfPage: 143, printedPage: 136, unitCode: 'ASPARAGUS', themeTitle: 'कुरिलो खेती',
+    outcomes: [
+      { skillArea: 'speaking', indicator: 'Understand and describe the pictures provided in the lesson.' },
+      { skillArea: 'speaking', indicator: 'Discuss the lesson topic and respond to related questions.' },
+      { skillArea: 'reading', indicator: 'Read the specified paragraphs aloud with appropriate pace and pauses.' },
+      { skillArea: 'vocabulary', indicator: 'Understand the meanings of new lesson words and use them in sentences.' },
+      { skillArea: 'reading', indicator: 'Answer comprehension questions based on the lesson.' },
+    ],
+  },
+  {
+    day: 2, pdfPage: 145, printedPage: 138, unitCode: 'ASPARAGUS', themeTitle: 'कुरिलो खेती',
+    outcomes: [
+      { skillArea: 'reading', indicator: 'Read paragraphs three to six aloud with appropriate pace and pauses.' },
+      { skillArea: 'vocabulary', indicator: 'Pronounce the specified lesson words accurately.' },
+      { skillArea: 'vocabulary', indicator: 'Understand the meanings of new words and use them in sentences.' },
+      { skillArea: 'reading', indicator: 'Answer comprehension questions based on the lesson.' },
+    ],
+  },
+  {
+    day: 3, pdfPage: 147, printedPage: 140, unitCode: 'ASPARAGUS', themeTitle: 'कुरिलो खेती',
+    outcomes: [
+      { skillArea: 'reading', indicator: 'Read paragraphs seven to ten aloud with appropriate pace and pauses.' },
+      { skillArea: 'vocabulary', indicator: 'Pronounce the specified lesson words accurately.' },
+      { skillArea: 'vocabulary', indicator: 'Understand the meanings of new words and use them in sentences.' },
+      { skillArea: 'reading', indicator: 'Answer comprehension questions based on the lesson.' },
+      { skillArea: 'reading', indicator: 'Identify the structure of the textbook essay.' },
+    ],
+  },
+  {
+    day: 4, pdfPage: 149, printedPage: 142, unitCode: 'ASPARAGUS', themeTitle: 'कुरिलो खेती',
+    outcomes: [
+      { skillArea: 'vocabulary', indicator: 'Understand and use vocabulary from the lesson.' },
+      { skillArea: 'vocabulary', indicator: 'Identify, understand and use words related to local technologies and tools.' },
+    ],
+  },
+  {
+    day: 5, pdfPage: 151, printedPage: 144, unitCode: 'ASPARAGUS', themeTitle: 'कुरिलो खेती',
+    outcomes: [
+      { skillArea: 'reading', indicator: 'Read the specified paragraphs rapidly.' },
+      { skillArea: 'reading', indicator: 'Identify the paragraph in which a specified sentence occurs.' },
+      { skillArea: 'reading', indicator: 'Answer oral and written questions based on the essay.' },
+    ],
+  },
+  {
+    day: 6, pdfPage: 152, printedPage: 145, unitCode: 'ASPARAGUS', themeTitle: 'कुरिलो खेती',
+    outcomes: [
+      { skillArea: 'reading', indicator: 'Demonstrate comprehension of the essay and identify its main subject.' },
+      { skillArea: 'reading', indicator: 'Understand and explain the message conveyed by the essay.' },
+      { skillArea: 'writing', indicator: 'Construct questions based on the specified paragraphs.' },
+      { skillArea: 'reading', indicator: 'Read the specified paragraphs silently.' },
+    ],
+  },
 ];
 const gradeFourNepaliTeacherGuideLearningOutcomes = gradeFourNepaliTeacherGuideRows.flatMap((group) =>
   group.outcomes.map((outcome, index) => ({
@@ -3956,7 +4009,7 @@ const gradeFourNepaliTeacherGuideLearningOutcomes = gradeFourNepaliTeacherGuideR
     indicator: outcome.indicator,
     suggestedAssessmentTasks: ['Teacher-guided oral or written task based on the lesson outcome'],
     suggestedAssessmentTools: ['Teacher observation', 'Learner oral or written response'],
-    sourceLocation: { pdfPage: group.pdfPage, printedPage: group.printedPage, section: ({ GURU: 'Unit 1: सबै मेरा गुरु', MURTI: 'Unit 2: सुनको मूर्ति', BOOK: 'Unit 3: मलाई पुस्तक मन पर्छ', LETTER: 'Unit 4: साथीलाई चिठी', SPORTS: 'Unit 5: खेलकुदको महत्व', LIE: 'Unit 6: भुटको परिणाम', MAHAVIR: 'Unit 7: समाजसेवी महावीर पुन' }[group.unitCode ?? 'GURU']) + '; Day ' + group.day + '; learning-outcome column; normalized English rendering' },
+    sourceLocation: { pdfPage: group.pdfPage, printedPage: group.printedPage, section: ({ GURU: 'Unit 1: सबै मेरा गुरु', MURTI: 'Unit 2: सुनको मूर्ति', BOOK: 'Unit 3: मलाई पुस्तक मन पर्छ', LETTER: 'Unit 4: साथीलाई चिठी', SPORTS: 'Unit 5: खेलकुदको महत्व', LIE: 'Unit 6: भुटको परिणाम', MAHAVIR: 'Unit 7: समाजसेवी महावीर पुन', ASPARAGUS: 'Unit 8: कुरिलो खेती' }[group.unitCode ?? 'GURU']) + '; Day ' + group.day + '; learning-outcome column; normalized English rendering' },
   })),
 );
 
