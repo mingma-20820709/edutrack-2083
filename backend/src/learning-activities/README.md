@@ -247,3 +247,18 @@ The seed includes the Grades 4-8 Mathematics scheme from the 2080 Internal Asses
 ### Grades 4-8 Health, Physical Education and Creative Arts assessment scheme
 
 The seed includes the subject-specific Grades 4-8 scheme from the 2080 Internal Assessment Standards (printed page 50): 50 internal marks and 50 external marks. Internal marks are participation 4, health project work 8, physical education practical work 14, creative arts practical/project work 14, and quarterly examinations 10. The three practical/project areas remain separate because the source prescribes distinct rubrics and records.
+
+### Science and Technology internal assessment scope correction (Grades 4–8)
+
+The Science and Technology section of the CDC *Internal Evaluation Standards for Student Learning 2080, Basic Level Grades 4–8, Compulsory Subjects* explicitly covers both Grades 4–5 and Grades 6–8. The scheme is therefore registered for Grades 4, 5, 6, 7 and 8, rather than only Grades 6–8.
+
+- Internal assessment: 50 marks; external assessment: 50 marks.
+- Participation: 4 marks.
+- Practical work: 20 marks.
+- Project work: 16 marks.
+- Trimester examinations: 10 marks.
+- Source location: printed page 34 (physical PDF page 38), Science and Technology section; practical/project rubrics continue on printed pages 35–37.
+
+The practical and project components have separate rubrics and conversion rules. Practical work is evaluated against a 10-point rubric and converted to 20; project work is evaluated against an 8-point rubric and converted to 16. The source also requires unit-wise activity coverage and averaging according to its stated term/year process. This scheme is specific to Science and Technology and is not a generic 50/50 scheme for every subject.
+
+Source: CDC, *Internal Evaluation Standards for Student Learning 2080: Basic Level Grades 4–8, Compulsory Subjects*, physical PDF pages 38–41 (printed pages 34–37).
