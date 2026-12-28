@@ -1537,6 +1537,20 @@
       "publicationDate": "2082-05-09 BS",
       "verificationStatus": "catalog_verified",
       "notes": "Official CDC publication page dated 9 Bhadra 2082. It identifies a separate Grade 4–5 Social Studies and Human Value Education specification-grid publication. The attachment PDF has not yet been retrieved and inspected; do not infer question counts, cognitive-level weights, marks distribution or sample-question content from the publication title alone. Treat this as supplementary assessment evidence, not as a replacement for the 2082 curriculum or the 2083 student-assessment guidance."
+    },
+    {
+      "code": "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082",
+      "title": "सामाजिक अध्ययन पाठ्यक्रम, २०८२ — आधारभूत तह (कक्षा ४–५)",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://giwmscdnone.gov.np/media/pdf_upload/social%204-5_p1dnqmg.pdf",
+      "sourceType": "official_curriculum_pdf",
+      "coverage": [
+        "Grades 4-5 Social Studies"
+      ],
+      "edition": "2082 BS",
+      "pagination": "40 pages",
+      "verificationStatus": "verified",
+      "notes": "Exact official 40-page CDC curriculum PDF opened and inspected. The title/workload page specifies five weekly periods and 160 annual working hours. Printed pages 2–4 provide seven grade-level competencies, the Grade 4/5 outcome matrix (20 Grade 4 and 22 Grade 5 outcomes) and seven subject areas. Printed pages 4–30 contain grade-wise detailed content, topics and suggested learning activities; printed pages 31–33 contain grade-specific project/practical tables; printed pages 34–35 define the 50% internal / 50% external framework and internal component weights. The current dataset is still a partial extraction; detailed per-section assessment prompts, every project/practical rubric and complete page-by-page cross-check remain outstanding."
     }
   ]
 }
