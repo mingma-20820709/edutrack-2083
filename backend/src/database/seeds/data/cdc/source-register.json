@@ -843,6 +843,255 @@
       "edition": "CDC publication page dated 12 Bhadra 2082",
       "verificationStatus": "catalog_verified",
       "notes": "Official CDC publication page identifies a Banthawa Rai language curriculum for Basic Education Grades 6–8. Retrieve the complete attachment and inspect language script, grade-wise learning outcomes, workload and assessment before import."
+    },
+    {
+      "code": "CDC-AYURVEDA-CURRICULUM-G9-10-2083",
+      "title": "पाठ्यक्रम कक्षा ९ र १० आयुर्वेद",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/category/syllabus--s-/",
+      "sourceType": "official_sanskrit_traditional_curriculum_index",
+      "coverage": [
+        "Ayurveda education",
+        "Grades 9-10"
+      ],
+      "edition": "2083 BS",
+      "verificationStatus": "catalog_verified",
+      "notes": "CDC syllabus index lists a Grade 9–10 Ayurveda curriculum dated 26 Mangsir 2083. Verify the exact programme approval, full attachment and effective date before import."
+    },
+    {
+      "code": "CDC-SANSKRIT-COMPOSITION-CURRICULUM-G9-10-2082",
+      "title": "संस्कृतरचनापाठ्यक्रम: २०८२ (कक्षा : नवमी दशमी च)",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/category/syllabus--s-/",
+      "sourceType": "official_sanskrit_curriculum_publication_index",
+      "coverage": [
+        "Sanskrit composition",
+        "Grades 9-10"
+      ],
+      "edition": "2082 BS",
+      "verificationStatus": "catalog_verified",
+      "notes": "Separate Sanskrit composition curriculum publication listed by CDC. Retrieve the complete attachment and keep it distinct from Sanskrit language textbooks and other Sanskrit subjects."
+    },
+    {
+      "code": "CDC-KARMAKANDA-CURRICULUM-G9-10-2082",
+      "title": "माध्यमिकशिक्षापाठ्यक्रम: कर्मकाण्ड: कक्षा ९ र १०",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/content/436/",
+      "sourceType": "official_sanskrit_traditional_curriculum_publication_page",
+      "coverage": [
+        "Karmakanda",
+        "Grades 9-10",
+        "Sanskrit/Gurukul pathway"
+      ],
+      "edition": "2082 BS",
+      "verificationStatus": "catalog_verified",
+      "notes": "CDC publication page lists a separate Karmakanda curriculum. Inspect its complete structure and identify its intended institutional pathway."
+    },
+    {
+      "code": "CDC-NITISHASTRA-CURRICULUM-G9-10-2082",
+      "title": "माध्यमिकशिक्षापाठ्यक्रम: नीतिशास्रम् कक्षा ९ र १०",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/category/syllabus--s-/",
+      "sourceType": "official_sanskrit_traditional_curriculum_index",
+      "coverage": [
+        "Niti Shastra",
+        "Grades 9-10",
+        "Sanskrit/Gurukul pathway"
+      ],
+      "edition": "2082 BS",
+      "verificationStatus": "catalog_verified",
+      "notes": "CDC index lists a distinct Niti Shastra curriculum for Grades 9–10. Full PDF and approval status remain to be verified."
+    },
+    {
+      "code": "CDC-NYAYADARSHANA-CURRICULUM-G9-10-2082",
+      "title": "माध्यमिकशिक्षापाठ्यक्रम: न्यायदर्शनम् कक्षा ९-१०",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/category/syllabus--s-/",
+      "sourceType": "official_sanskrit_traditional_curriculum_index",
+      "coverage": [
+        "Nyaya Darshana",
+        "Grades 9-10",
+        "Sanskrit/Gurukul pathway"
+      ],
+      "edition": "2082 BS",
+      "verificationStatus": "catalog_verified",
+      "notes": "CDC index lists a distinct Nyaya Darshana curriculum. Full PDF and approval status remain to be verified."
+    },
+    {
+      "code": "CDC-PHALITA-JYOTISHA-CURRICULUM-G9-10-2082",
+      "title": "माध्यमिकशिक्षापाठ्यक्रम: फलितज्योतिषम् कक्षा ९-१०",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/category/syllabus--s-/",
+      "sourceType": "official_sanskrit_traditional_curriculum_index",
+      "coverage": [
+        "Phalita Jyotisha",
+        "Grades 9-10",
+        "Sanskrit/Gurukul pathway"
+      ],
+      "edition": "2082 BS",
+      "verificationStatus": "catalog_verified",
+      "notes": "CDC index lists a distinct Phalita Jyotisha curriculum. Full PDF and approval status remain to be verified."
+    },
+    {
+      "code": "CDC-SHUKLA-YAJURVEDA-CURRICULUM-G9-10-2082",
+      "title": "माध्यमिकशिक्षापाठ्यक्रम: शुक्लयजुर्वेद: कक्षा ९-१०",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/category/sanskrit--gurukul--vedavidyashram-education/?page=3",
+      "sourceType": "official_sanskrit_traditional_curriculum_index",
+      "coverage": [
+        "Shukla Yajurveda",
+        "Grades 9-10",
+        "Vedic education"
+      ],
+      "edition": "2082 BS",
+      "verificationStatus": "catalog_verified",
+      "notes": "CDC Sanskrit/Gurukul/Vedavidyashram index lists this as a distinct Grade 9–10 curriculum. Retrieve and inspect the full official document."
+    },
+    {
+      "code": "CDC-OPTIONAL-SANSKRIT-CURRICULUM-G9-10-2077",
+      "title": "माध्यमिकशिक्षापाठ्यक्रम: संस्कृतम् (ऐच्छिकम्) कक्षा ९-१०",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/category/sanskrit--gurukul--vedavidyashram-education/?page=3",
+      "sourceType": "official_sanskrit_curriculum_index",
+      "coverage": [
+        "Optional Sanskrit",
+        "Grades 9-10"
+      ],
+      "edition": "2077 BS",
+      "verificationStatus": "catalog_verified",
+      "notes": "CDC Sanskrit/Gurukul index lists optional Sanskrit as a separate curriculum. Verify its exact version and effective status."
+    },
+    {
+      "code": "CDC-URDU-CURRICULUM-G9-10-2077",
+      "title": "माध्यमिक शिक्षा पाठ्यक्रम २०७७, कक्षा ९-१०, उर्दु भाषा",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/category/course--m-/?page=1",
+      "sourceType": "official_madrasa_language_curriculum_index",
+      "coverage": [
+        "Urdu language",
+        "Grades 9-10"
+      ],
+      "edition": "2077 BS",
+      "verificationStatus": "catalog_verified",
+      "notes": "CDC publication index lists a separate Urdu curriculum for Grades 9–10. Keep as a language-specific curriculum version."
+    },
+    {
+      "code": "CDC-DINIYAT-CURRICULUM-G9-10-2077",
+      "title": "माध्यमिक शिक्षा पाठ्यक्रम २०७७, कक्षा ९-१०, दीनीयात",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/category/course--m-/?page=1",
+      "sourceType": "official_madrasa_curriculum_index",
+      "coverage": [
+        "Diniyat",
+        "Grades 9-10",
+        "Madarsa pathway"
+      ],
+      "edition": "2077 BS",
+      "verificationStatus": "catalog_verified",
+      "notes": "CDC publication index lists a separate Diniyat curriculum for Grades 9–10. Do not conflate this with the 2082 notice allowing Diniyat as an alternative to Science and Technology in Madarsa Grades 6–8."
+    },
+    {
+      "code": "CDC-ARABIC-CURRICULUM-G9-10-2077",
+      "title": "माध्यमिक शिक्षा पाठ्यक्रम २०७७, कक्षा ९-१०, अरेबिक भाषा",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/category/course--m-/?page=1",
+      "sourceType": "official_madrasa_language_curriculum_index",
+      "coverage": [
+        "Arabic language",
+        "Grades 9-10"
+      ],
+      "edition": "2077 BS",
+      "verificationStatus": "catalog_verified",
+      "notes": "CDC publication index lists a separate Arabic language curriculum for Grades 9–10. Full document extraction remains outstanding."
+    },
+    {
+      "code": "CDC-FIQH-CURRICULUM-G11-12-2078",
+      "title": "माध्यमिक शिक्षा पाठ्यक्रम, २०७८ कक्षा ११ र १२ फिक्ह शिक्षा",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/category/course--m-/?page=1",
+      "sourceType": "official_madrasa_curriculum_index",
+      "coverage": [
+        "Fiqh education",
+        "Grades 11-12",
+        "Madarsa pathway"
+      ],
+      "edition": "2078 BS",
+      "verificationStatus": "catalog_verified",
+      "notes": "CDC index lists Fiqh education as a separate Grade 11–12 curriculum. Retrieve and inspect its complete document."
+    },
+    {
+      "code": "CDC-URDU-CURRICULUM-G11-12-2078",
+      "title": "माध्यमिक शिक्षा पाठ्यक्रम, २०७८ कक्षा ११ र १२ उर्दु भाषा",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/category/course--m-/?page=1",
+      "sourceType": "official_madrasa_language_curriculum_index",
+      "coverage": [
+        "Urdu language",
+        "Grades 11-12"
+      ],
+      "edition": "2078 BS",
+      "verificationStatus": "catalog_verified",
+      "notes": "CDC index lists a separate Urdu curriculum for Grades 11–12. Keep it distinct from Grades 9–10 Urdu."
+    },
+    {
+      "code": "CDC-QURAN-CURRICULUM-G11-12-2078",
+      "title": "माध्यमिक शिक्षा पाठ्यक्रम २०७८ कक्षा ११ र १२ कुरआन शिक्षा",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/category/course--m-/?page=1",
+      "sourceType": "official_madrasa_curriculum_index",
+      "coverage": [
+        "Quran education",
+        "Grades 11-12",
+        "Madarsa pathway"
+      ],
+      "edition": "2078 BS",
+      "verificationStatus": "catalog_verified",
+      "notes": "CDC index lists Quran education as a separate Grade 11–12 curriculum. Full PDF, programme context and workload require inspection."
+    },
+    {
+      "code": "CDC-MAITHILI-CURRICULUM-G1-3-2083",
+      "title": "मैथिली भाषाक पाठ्यक्रम (कक्षा १-३)",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/category/maithili-mother-tongue/",
+      "sourceType": "official_mother_tongue_curriculum_index",
+      "coverage": [
+        "Maithili language",
+        "Grades 1-3",
+        "Mother-tongue curriculum"
+      ],
+      "edition": "2083 BS",
+      "verificationStatus": "catalog_verified",
+      "notes": "CDC Maithili mother-tongue index lists a Grade 1–3 curriculum dated 19 Shrawan 2083. Retrieve and inspect the full document; keep language and script metadata."
+    },
+    {
+      "code": "CDC-MAITHILI-CURRICULUM-G11-12-2078",
+      "title": "माध्यमिक शिक्षा (कक्षा ११ र १२) पाठ्यक्रम, २०७८ - मैथिली",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/category/maithili-mother-tongue/",
+      "sourceType": "official_mother_tongue_curriculum_index",
+      "coverage": [
+        "Maithili language",
+        "Grades 11-12",
+        "Mother-tongue curriculum"
+      ],
+      "edition": "2078 BS",
+      "verificationStatus": "catalog_verified",
+      "notes": "CDC Maithili mother-tongue index lists a separate Grade 11–12 curriculum. Retrieve the official document and preserve its edition."
+    },
+    {
+      "code": "CDC-BAYUNG-RAI-CURRICULUM-G1-3-2083",
+      "title": "बायुङ राई भाषा पाठ्यक्रम आधारभूत शिक्षा तह (कक्षा १-३)",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/category/130/",
+      "sourceType": "official_mother_tongue_curriculum_index",
+      "coverage": [
+        "Bayung Rai language",
+        "Grades 1-3",
+        "Mother-tongue curriculum"
+      ],
+      "edition": "2083 BS",
+      "verificationStatus": "catalog_verified",
+      "notes": "CDC Rai mother-tongue index lists a Grade 1–3 Bayung Rai curriculum dated 31 Bhadra 2083. Verify the language orthography, script, complete PDF and grade-level outcomes before import."
     }
   ]
 }
