@@ -3256,6 +3256,31 @@ async function main() {
   )) {
     throw new Error('Invalid grade or negative credit/working hours detected in CDC curriculum subject seed.');
   }
+  const schemeCodes = schemeDocs.map((item) => item.schemeCode);
+  if (schemeCodes.some((code) => !code) || new Set(schemeCodes).size !== schemeCodes.length) {
+    throw new Error('Duplicate or missing assessment schemeCode detected in seed data.');
+  }
+  for (const scheme of schemeDocs) {
+    const componentTotal = scheme.components.reduce((sum, component) => sum + component.marks, 0);
+    if (
+      !Array.isArray(scheme.grades) || scheme.grades.length === 0 ||
+      scheme.grades.some((grade) => !Number.isInteger(grade) || grade < 1 || grade > 12) ||
+      componentTotal !== scheme.internalTotal ||
+      scheme.internalTotal + scheme.externalTotal !== 100
+    ) {
+      throw new Error(`Invalid assessment scheme allocation or grade scope: ${scheme.schemeCode}`);
+    }
+  }
+  const rubricCodes = rubricDocs.map((item) => item.rubricCode);
+  if (rubricCodes.some((code) => !code) || new Set(rubricCodes).size !== rubricCodes.length) {
+    throw new Error('Duplicate or missing assessment rubricCode detected in seed data.');
+  }
+  for (const rubric of rubricDocs) {
+    const criteriaTotal = rubric.criteria.reduce((sum, criterion) => sum + criterion.maximum, 0);
+    if (criteriaTotal !== rubric.rawMaximum || rubric.reportedMaximum <= 0 || rubric.conversionMultiplier <= 0) {
+      throw new Error(`Invalid assessment rubric maximum or conversion: ${rubric.rubricCode}`);
+    }
+  }
   const requiredSourceDocs = [...activityDocs, ...schemeDocs, ...rubricDocs, ...methodDocs, ...outcomeDocs, ...scaleDocs, ...curriculumSubjectDocs];
   if (requiredSourceDocs.some((item) => !item.sourceId)) {
     throw new Error('A seeded record references a sourceCode that is not registered in the source manifest.');
