@@ -3999,6 +3999,43 @@ const gradeFourNepaliTeacherGuideRows: Array<{ day: number; pdfPage: number; pri
       { skillArea: 'reading', indicator: 'Read the specified paragraphs silently.' },
     ],
   },
+  {
+    day: 7, pdfPage: 154, printedPage: 147, unitCode: 'ASPARAGUS', themeTitle: 'कुरिलो खेती',
+    outcomes: [
+      { skillArea: 'reading', indicator: 'Read the specified paragraphs silently and identify their main ideas.' },
+      { skillArea: 'writing', indicator: 'Note the main points from the specified paragraphs.' },
+      { skillArea: 'writing', indicator: 'Write a summary of the textbook essay using the main points.' },
+    ],
+  },
+  {
+    day: 8, pdfPage: 155, printedPage: 148, unitCode: 'ASPARAGUS', themeTitle: 'कुरिलो खेती',
+    outcomes: [
+      { skillArea: 'writing', indicator: 'Write a paragraph on the specified topic.' },
+      { skillArea: 'speaking', indicator: 'Hold a conversation focused on a specified topic or problem.' },
+    ],
+  },
+  {
+    day: 9, pdfPage: 157, printedPage: 150, unitCode: 'ASPARAGUS', themeTitle: 'कुरिलो खेती',
+    outcomes: [
+      { skillArea: 'language_structure', indicator: 'Identify and correctly use present-tense verb forms in context.' },
+    ],
+  },
+  {
+    day: 10, pdfPage: 158, printedPage: 151, unitCode: 'ASPARAGUS', themeTitle: 'कुरिलो खेती',
+    outcomes: [
+      { skillArea: 'language_structure', indicator: 'Identify and correctly use the specified छ्य/क्ष letter patterns in words.' },
+      { skillArea: 'listening', indicator: 'Listen to the specified passage and demonstrate comprehension of its content.' },
+      { skillArea: 'speaking', indicator: 'Discuss the listening passage and answer questions based on its content.' },
+      { skillArea: 'speaking', indicator: 'Describe orally the information heard in the passage.' },
+      { skillArea: 'project', indicator: 'Complete the specified project task based on the lesson.' },
+    ],
+  },
+  {
+    day: 11, pdfPage: 160, printedPage: 153, unitCode: 'ASPARAGUS', themeTitle: 'कुरिलो खेती',
+    outcomes: [
+      { skillArea: 'project', indicator: 'Gather information about different occupations or businesses and write a paragraph based on the information collected.' },
+    ],
+  },
 ];
 const gradeFourNepaliTeacherGuideLearningOutcomes = gradeFourNepaliTeacherGuideRows.flatMap((group) =>
   group.outcomes.map((outcome, index) => ({
