@@ -3396,7 +3396,7 @@ const gradeFiveNepaliRows: Array<{ page: number; theme: string; indicators: stri
     'पुरुष र आदर सङ्गतियुक्त वाक्य पहिचान र प्रयोग गर्न।',
   ] },
 ];
-const gradeFourNepaliTeacherGuideRows: Array<{ day: number; pdfPage: number; printedPage: number; outcomes: Array<{ skillArea: string; indicator: string }> }> = [
+const gradeFourNepaliTeacherGuideRows: Array<{ day: number; pdfPage: number; printedPage: number; unitCode?: string; themeTitle?: string; outcomes: Array<{ skillArea: string; indicator: string }> }> = [
   {
     day: 1, pdfPage: 10, printedPage: 2,
     outcomes: [
@@ -3476,17 +3476,25 @@ const gradeFourNepaliTeacherGuideRows: Array<{ day: number; pdfPage: number; pri
       { skillArea: 'speaking', indicator: 'Explain lessons learned from the crow, dog, ant and moon.' },
     ],
   },
+  {
+    day: 1, pdfPage: 31, printedPage: 23, unitCode: 'MURTI', themeTitle: 'सुनको मूर्ति',
+    outcomes: [
+      { skillArea: 'reading', indicator: 'Identify the context of the story and discuss it.' },
+      { skillArea: 'reading', indicator: 'Read paragraphs 1–5 aloud at an appropriate pace, observing pauses and punctuation.' },
+      { skillArea: 'vocabulary', indicator: 'Pronounce lesson vocabulary, explain its meaning and use it in sentences.' },
+    ],
+  },
 ];
 const gradeFourNepaliTeacherGuideLearningOutcomes = gradeFourNepaliTeacherGuideRows.flatMap((group) =>
   group.outcomes.map((outcome, index) => ({
-    outcomeCode: 'CDC-G4-NEP-GURU-D' + String(group.day).padStart(2, '0') + '-' + String(index + 1).padStart(2, '0'),
+    outcomeCode: 'CDC-G4-NEP-' + (group.unitCode ?? 'GURU') + '-D' + String(group.day).padStart(2, '0') + '-' + String(index + 1).padStart(2, '0'),
     sourceCode: 'CDC-NEPALI-TEACHER-GUIDE-G4-2080', sourceVersion: '2080',
     grade: 4, subjectCode: 'NEP', subjectName: 'Nepali',
-    themeTitle: 'सबै मेरा गुरु', skillArea: outcome.skillArea,
+    themeTitle: group.themeTitle ?? 'सबै मेरा गुरु', skillArea: outcome.skillArea,
     indicator: outcome.indicator,
     suggestedAssessmentTasks: ['Teacher-guided oral or written task based on the lesson outcome'],
     suggestedAssessmentTools: ['Teacher observation', 'Learner oral or written response'],
-    sourceLocation: { pdfPage: group.pdfPage, printedPage: group.printedPage, section: 'Unit 1: सबै मेरा गुरु; Day ' + group.day + '; learning-outcome column; normalized English rendering' },
+    sourceLocation: { pdfPage: group.pdfPage, printedPage: group.printedPage, section: (group.unitCode === 'MURTI' ? 'Unit 2: सुनको मूर्ति' : 'Unit 1: सबै मेरा गुरु') + '; Day ' + group.day + '; learning-outcome column; normalized English rendering' },
   })),
 );
 
