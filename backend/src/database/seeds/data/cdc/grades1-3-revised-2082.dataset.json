@@ -1,7 +1,7 @@
 {
   "formatVersion": 1,
   "datasetCode": "CDC-BASIC-G1-3-REVISED-2082",
-  "datasetVersion": "0.2.0-draft",
+  "datasetVersion": "0.3.0-draft",
   "status": "draft",
   "generatedAt": "2026-12-28",
   "coverage": {
@@ -12,8 +12,8 @@
       3
     ],
     "curriculumEdition": "2076 BS revised 2082 BS",
-    "completeness": "partial-structure-and-workload",
-    "notes": "The official 259-page revised 2082 curriculum has been inspected. This draft now includes the integrated learning-area structure, Grades 1–3 learning-area links, the official shared workload table (weekly periods and annual hours), the 32-hour credit-hour conversion, and seven translated Grades 1–3 curriculum competencies. The seven English competency titles are editorial translations and remain needs_review. The curriculum-level national framework record is also needs_review because only its CDC catalogue record, not the full framework document, is included. Detailed grade-wise subject outcomes, full content/theme sequence, detailed teaching methods and assessment mapping remain outstanding. This dataset remains draft and is not eligible for database apply."
+    "completeness": "partial-structure-workload-and-grade1-nepali-outcomes",
+    "notes": "The official 259-page revised 2082 curriculum has been inspected. This draft now includes the integrated learning-area structure, Grades 1–3 learning-area links, the official shared workload table (weekly periods and annual hours), the 32-hour credit-hour conversion, and seven translated Grades 1–3 curriculum competencies. The seven English competency titles are editorial translations and remain needs_review. The curriculum-level national framework record is also needs_review because only its CDC catalogue record, not the full framework document, is included. Detailed grade-wise subject outcomes, full content/theme sequence, detailed teaching methods and assessment mapping remain outstanding. This dataset remains draft and is not eligible for database apply. Grade 1 Nepali subject learning-outcome table (printed p. 99; PDF p. 16) has also been transcribed: 16 verified rows and one needs_review row. This is only the Grade 1 Nepali outcome slice; Grade 2–3 Nepali and all other learning-area outcomes are not yet extracted."
   },
   "sources": [
     {
@@ -799,6 +799,279 @@
         "sourcePage": "10 (PDF page 13)",
         "verificationStatus": "needs_review",
         "translationStatus": "editorial English translation; requires bilingual subject-matter review",
+        "sourceCodes": [
+          "CDC-BASIC-CURRICULUM-G1-3-2076-REVISED-2082"
+        ]
+      },
+      {
+        "code": "BASIC2082-G1-NEP-LO-01",
+        "title": "कुराकानी, संवाद, छलफल र प्रश्नोत्तरका क्रममा उपयुक्त भाषाको प्रयोग गर्ने",
+        "outcomeType": "subject_learning_outcome",
+        "skillArea": "NEPALI_LANGUAGE",
+        "order": 1,
+        "curriculumVersionCode": "BASIC-G1-3-2076-REVISED-2082",
+        "gradeCode": "G1",
+        "subjectCode": "NEP",
+        "curriculumSubjectCode": "BASIC2082-G1-NEP",
+        "sourcePage": "99 (PDF page 16)",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-CURRICULUM-G1-3-2076-REVISED-2082"
+        ]
+      },
+      {
+        "code": "BASIC2082-G1-NEP-LO-02",
+        "title": "पारिवारिक परिवेशमा प्रयोग हुने शब्द पहिचान गरी प्रयोग गर्ने",
+        "outcomeType": "subject_learning_outcome",
+        "skillArea": "NEPALI_LANGUAGE",
+        "order": 2,
+        "curriculumVersionCode": "BASIC-G1-3-2076-REVISED-2082",
+        "gradeCode": "G1",
+        "subjectCode": "NEP",
+        "curriculumSubjectCode": "BASIC2082-G1-NEP",
+        "sourcePage": "99 (PDF page 16)",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-CURRICULUM-G1-3-2076-REVISED-2082"
+        ]
+      },
+      {
+        "code": "BASIC2082-G1-NEP-LO-03",
+        "title": "सङ्केतक जोडी विभिन्न आकृति र चित्र निर्माण गर्ने",
+        "outcomeType": "subject_learning_outcome",
+        "skillArea": "NEPALI_LANGUAGE",
+        "order": 3,
+        "curriculumVersionCode": "BASIC-G1-3-2076-REVISED-2082",
+        "gradeCode": "G1",
+        "subjectCode": "NEP",
+        "curriculumSubjectCode": "BASIC2082-G1-NEP",
+        "sourcePage": "99 (PDF page 16)",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-CURRICULUM-G1-3-2076-REVISED-2082"
+        ]
+      },
+      {
+        "code": "BASIC2082-G1-NEP-LO-04",
+        "title": "स्वर वर्ण पहिचान गरी उच्चारण गर्ने",
+        "outcomeType": "subject_learning_outcome",
+        "skillArea": "NEPALI_LANGUAGE",
+        "order": 4,
+        "curriculumVersionCode": "BASIC-G1-3-2076-REVISED-2082",
+        "gradeCode": "G1",
+        "subjectCode": "NEP",
+        "curriculumSubjectCode": "BASIC2082-G1-NEP",
+        "sourcePage": "99 (PDF page 16)",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-CURRICULUM-G1-3-2076-REVISED-2082"
+        ]
+      },
+      {
+        "code": "BASIC2082-G1-NEP-LO-05",
+        "title": "व्यञ्जन वर्ण पहिचान गरी उच्चारण र वर्ण विभेदीकरण गर्ने",
+        "outcomeType": "subject_learning_outcome",
+        "skillArea": "NEPALI_LANGUAGE",
+        "order": 5,
+        "curriculumVersionCode": "BASIC-G1-3-2076-REVISED-2082",
+        "gradeCode": "G1",
+        "subjectCode": "NEP",
+        "curriculumSubjectCode": "BASIC2082-G1-NEP",
+        "sourcePage": "99 (PDF page 16)",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-CURRICULUM-G1-3-2076-REVISED-2082"
+        ]
+      },
+      {
+        "code": "BASIC2082-G1-NEP-LO-06",
+        "title": "पाठमा प्रयुक्त दैनिक प्रयोगमा आउने शब्द, लघु शब्द, शीर्ष शब्द तथा विसङ्केतक शब्द पढ्न",
+        "outcomeType": "subject_learning_outcome",
+        "skillArea": "NEPALI_LANGUAGE",
+        "order": 6,
+        "curriculumVersionCode": "BASIC-G1-3-2076-REVISED-2082",
+        "gradeCode": "G1",
+        "subjectCode": "NEP",
+        "curriculumSubjectCode": "BASIC2082-G1-NEP",
+        "sourcePage": "99 (PDF page 16)",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-CURRICULUM-G1-3-2076-REVISED-2082"
+        ],
+        "transcriptionNote": "The source table's printed wording should be rechecked against the PDF image before upgrading this row to verified."
+      },
+      {
+        "code": "BASIC2082-G1-NEP-LO-07",
+        "title": "गति, यति, लय र हाउभाउसहित शुद्धताका साथ पाठ पढ्न",
+        "outcomeType": "subject_learning_outcome",
+        "skillArea": "NEPALI_LANGUAGE",
+        "order": 7,
+        "curriculumVersionCode": "BASIC-G1-3-2076-REVISED-2082",
+        "gradeCode": "G1",
+        "subjectCode": "NEP",
+        "curriculumSubjectCode": "BASIC2082-G1-NEP",
+        "sourcePage": "99 (PDF page 16)",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-CURRICULUM-G1-3-2076-REVISED-2082"
+        ]
+      },
+      {
+        "code": "BASIC2082-G1-NEP-LO-08",
+        "title": "पढेका वर्ण तथा मात्राको सङ्केतन र विसङ्केतन गरी लेखन ढाँचाको अनुकरण गर्ने",
+        "outcomeType": "subject_learning_outcome",
+        "skillArea": "NEPALI_LANGUAGE",
+        "order": 8,
+        "curriculumVersionCode": "BASIC-G1-3-2076-REVISED-2082",
+        "gradeCode": "G1",
+        "subjectCode": "NEP",
+        "curriculumSubjectCode": "BASIC2082-G1-NEP",
+        "sourcePage": "99 (PDF page 16)",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-CURRICULUM-G1-3-2076-REVISED-2082"
+        ]
+      },
+      {
+        "code": "BASIC2082-G1-NEP-LO-09",
+        "title": "हर्ष, चिन्ता, घृणा, आश्चर्य, उत्सुकता जस्ता संवेगात्मक अभिव्यक्ति बुझेर प्रतिक्रिया व्यक्त गर्ने",
+        "outcomeType": "subject_learning_outcome",
+        "skillArea": "NEPALI_LANGUAGE",
+        "order": 9,
+        "curriculumVersionCode": "BASIC-G1-3-2076-REVISED-2082",
+        "gradeCode": "G1",
+        "subjectCode": "NEP",
+        "curriculumSubjectCode": "BASIC2082-G1-NEP",
+        "sourcePage": "99 (PDF page 16)",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-CURRICULUM-G1-3-2076-REVISED-2082"
+        ]
+      },
+      {
+        "code": "BASIC2082-G1-NEP-LO-10",
+        "title": "विभिन्न शीर्षक, चित्र, परिवेश र सन्दर्भका आधारमा छलफल र प्रश्नोत्तर गर्ने",
+        "outcomeType": "subject_learning_outcome",
+        "skillArea": "NEPALI_LANGUAGE",
+        "order": 10,
+        "curriculumVersionCode": "BASIC-G1-3-2076-REVISED-2082",
+        "gradeCode": "G1",
+        "subjectCode": "NEP",
+        "curriculumSubjectCode": "BASIC2082-G1-NEP",
+        "sourcePage": "99 (PDF page 16)",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-CURRICULUM-G1-3-2076-REVISED-2082"
+        ]
+      },
+      {
+        "code": "BASIC2082-G1-NEP-LO-11",
+        "title": "शब्दअनुसारका चित्र र चित्रअनुसारका शब्द पहिचान गरी प्रश्नोत्तर गर्ने",
+        "outcomeType": "subject_learning_outcome",
+        "skillArea": "NEPALI_LANGUAGE",
+        "order": 11,
+        "curriculumVersionCode": "BASIC-G1-3-2076-REVISED-2082",
+        "gradeCode": "G1",
+        "subjectCode": "NEP",
+        "curriculumSubjectCode": "BASIC2082-G1-NEP",
+        "sourcePage": "99 (PDF page 16)",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-CURRICULUM-G1-3-2076-REVISED-2082"
+        ]
+      },
+      {
+        "code": "BASIC2082-G1-NEP-LO-12",
+        "title": "शब्दमा अक्षर छुट्याउन, जोड्न, थप्न, हटाउन र परिवर्तन गर्न",
+        "outcomeType": "subject_learning_outcome",
+        "skillArea": "NEPALI_LANGUAGE",
+        "order": 12,
+        "curriculumVersionCode": "BASIC-G1-3-2076-REVISED-2082",
+        "gradeCode": "G1",
+        "subjectCode": "NEP",
+        "curriculumSubjectCode": "BASIC2082-G1-NEP",
+        "sourcePage": "99 (PDF page 16)",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-CURRICULUM-G1-3-2076-REVISED-2082"
+        ]
+      },
+      {
+        "code": "BASIC2082-G1-NEP-LO-13",
+        "title": "विसङ्केतक शब्दका सुरु र अन्त्यका ध्वनि पहिचान गरी उच्चारण गर्ने",
+        "outcomeType": "subject_learning_outcome",
+        "skillArea": "NEPALI_LANGUAGE",
+        "order": 13,
+        "curriculumVersionCode": "BASIC-G1-3-2076-REVISED-2082",
+        "gradeCode": "G1",
+        "subjectCode": "NEP",
+        "curriculumSubjectCode": "BASIC2082-G1-NEP",
+        "sourcePage": "99 (PDF page 16)",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-CURRICULUM-G1-3-2076-REVISED-2082"
+        ]
+      },
+      {
+        "code": "BASIC2082-G1-NEP-LO-14",
+        "title": "पाठगत परिवेश, पात्र र सन्दर्भको पहिचान, छलफल, प्रश्नोत्तर एवम् तुलना गर्न",
+        "outcomeType": "subject_learning_outcome",
+        "skillArea": "NEPALI_LANGUAGE",
+        "order": 14,
+        "curriculumVersionCode": "BASIC-G1-3-2076-REVISED-2082",
+        "gradeCode": "G1",
+        "subjectCode": "NEP",
+        "curriculumSubjectCode": "BASIC2082-G1-NEP",
+        "sourcePage": "99 (PDF page 16)",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-CURRICULUM-G1-3-2076-REVISED-2082"
+        ]
+      },
+      {
+        "code": "BASIC2082-G1-NEP-LO-15",
+        "title": "पाठ्यसामग्री पढेर नयाँ शब्द पहिचान, अर्थबोध र प्रयोग गर्न",
+        "outcomeType": "subject_learning_outcome",
+        "skillArea": "NEPALI_LANGUAGE",
+        "order": 15,
+        "curriculumVersionCode": "BASIC-G1-3-2076-REVISED-2082",
+        "gradeCode": "G1",
+        "subjectCode": "NEP",
+        "curriculumSubjectCode": "BASIC2082-G1-NEP",
+        "sourcePage": "99 (PDF page 16)",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-CURRICULUM-G1-3-2076-REVISED-2082"
+        ]
+      },
+      {
+        "code": "BASIC2082-G1-NEP-LO-16",
+        "title": "शब्दमा प्रयोग भएका संयुक्त व्यञ्जन वर्ण पहिचान र उच्चारण गर्ने",
+        "outcomeType": "subject_learning_outcome",
+        "skillArea": "NEPALI_LANGUAGE",
+        "order": 16,
+        "curriculumVersionCode": "BASIC-G1-3-2076-REVISED-2082",
+        "gradeCode": "G1",
+        "subjectCode": "NEP",
+        "curriculumSubjectCode": "BASIC2082-G1-NEP",
+        "sourcePage": "99 (PDF page 16)",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-CURRICULUM-G1-3-2076-REVISED-2082"
+        ]
+      },
+      {
+        "code": "BASIC2082-G1-NEP-LO-17",
+        "title": "क्रियाका काल, पदसङ्गति र चिह्नहरूको सचेततासहित मौखिक तथा लिखित अभिव्यक्ति दिन",
+        "outcomeType": "subject_learning_outcome",
+        "skillArea": "NEPALI_LANGUAGE",
+        "order": 17,
+        "curriculumVersionCode": "BASIC-G1-3-2076-REVISED-2082",
+        "gradeCode": "G1",
+        "subjectCode": "NEP",
+        "curriculumSubjectCode": "BASIC2082-G1-NEP",
+        "sourcePage": "99 (PDF page 16)",
+        "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-CURRICULUM-G1-3-2076-REVISED-2082"
         ]
