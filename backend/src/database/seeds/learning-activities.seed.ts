@@ -3756,6 +3756,33 @@ const gradeFourNepaliTeacherGuideRows: Array<{ day: number; pdfPage: number; pri
       { skillArea: 'writing', indicator: 'Present a paragraph composed on the specified topic as a project task.' },
     ],
   },
+  {
+    day: 1, pdfPage: 85, printedPage: 78, unitCode: 'LIE', themeTitle: 'भुटको परिणाम',
+    outcomes: [
+      { skillArea: 'speaking', indicator: 'Discuss the story topic and answer questions based on its content.' },
+      { skillArea: 'reading', indicator: 'Read the specified story paragraphs aloud with appropriate pace, pauses and expression.' },
+      { skillArea: 'vocabulary', indicator: 'Pronounce the specified story words accurately.' },
+      { skillArea: 'vocabulary', indicator: 'Understand the meanings of specified story words and use them in sentences.' },
+      { skillArea: 'reading', indicator: 'Answer comprehension questions based on the first paragraph of the story.' },
+    ],
+  },
+  {
+    day: 2, pdfPage: 87, printedPage: 80, unitCode: 'LIE', themeTitle: 'भुटको परिणाम',
+    outcomes: [
+      { skillArea: 'reading', indicator: 'Read the specified story paragraphs aloud with appropriate pace, pauses and expression.' },
+      { skillArea: 'vocabulary', indicator: 'Pronounce the specified story words accurately.' },
+      { skillArea: 'vocabulary', indicator: 'Understand the meanings of specified story words and use them in sentences.' },
+      { skillArea: 'reading', indicator: 'Answer comprehension questions based on the story.' },
+    ],
+  },
+  {
+    day: 3, pdfPage: 88, printedPage: 81, unitCode: 'LIE', themeTitle: 'भुटको परिणाम',
+    outcomes: [
+      { skillArea: 'reading', indicator: 'Read the specified story paragraphs aloud with appropriate pace, pauses and expression.' },
+      { skillArea: 'vocabulary', indicator: 'Pronounce the specified story words accurately.' },
+      { skillArea: 'vocabulary', indicator: 'Understand the meanings of specified story words and use them in sentences.' },
+    ],
+  },
 ];
 const gradeFourNepaliTeacherGuideLearningOutcomes = gradeFourNepaliTeacherGuideRows.flatMap((group) =>
   group.outcomes.map((outcome, index) => ({
@@ -3766,7 +3793,7 @@ const gradeFourNepaliTeacherGuideLearningOutcomes = gradeFourNepaliTeacherGuideR
     indicator: outcome.indicator,
     suggestedAssessmentTasks: ['Teacher-guided oral or written task based on the lesson outcome'],
     suggestedAssessmentTools: ['Teacher observation', 'Learner oral or written response'],
-    sourceLocation: { pdfPage: group.pdfPage, printedPage: group.printedPage, section: ({ GURU: 'Unit 1: सबै मेरा गुरु', MURTI: 'Unit 2: सुनको मूर्ति', BOOK: 'Unit 3: मलाई पुस्तक मन पर्छ', LETTER: 'Unit 4: साथीलाई चिठी', SPORTS: 'Unit 5: खेलकुदको महत्व' }[group.unitCode ?? 'GURU']) + '; Day ' + group.day + '; learning-outcome column; normalized English rendering' },
+    sourceLocation: { pdfPage: group.pdfPage, printedPage: group.printedPage, section: ({ GURU: 'Unit 1: सबै मेरा गुरु', MURTI: 'Unit 2: सुनको मूर्ति', BOOK: 'Unit 3: मलाई पुस्तक मन पर्छ', LETTER: 'Unit 4: साथीलाई चिठी', SPORTS: 'Unit 5: खेलकुदको महत्व', LIE: 'Unit 6: भुटको परिणाम' }[group.unitCode ?? 'GURU']) + '; Day ' + group.day + '; learning-outcome column; normalized English rendering' },
   })),
 );
 
