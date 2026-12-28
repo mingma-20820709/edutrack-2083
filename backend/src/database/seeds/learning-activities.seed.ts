@@ -69,7 +69,7 @@ const sources: SourceSeed[] = [
     documentType: 'internal_assessment_standard', curriculumVersion: '2080', publishedYearBs: 2080,
     officialUrl: 'https://giwmscdnone.gov.np/media/pdf_upload/Internal%20Evaluation%20Standards%20for%20Student%20Learning%202080%20Basic%20Level%20Grades%20%284-8%29%20Compulsory%20Subjects_pnfx5o7.pdf',
     verificationStatus: 'document_verified',
-    verificationNote: 'Official CDC publication; full PDF text checked. The seeded rubric examples below are specifically limited to the Grade 4-5 Science section.',
+    verificationNote: 'Official CDC publication; full PDF text checked. Seeded assessment schemes and rubrics are subject- and grade-scoped to the specific sections cited in each record; they are not generalized across subjects.',
   },
   {
     sourceCode: 'CDC-PROJECT-PRACTICAL-FACILITATION-4-8-2082',
