@@ -3411,6 +3411,966 @@
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
         ]
+      },
+      {
+        "code": "BAS2078-G4-SOC-LO-001",
+        "title": "निकट छिमेकीहरूको सम्बन्ध पहिचान गरी सहयोग आदानप्रदान गर्ने।",
+        "skillArea": "",
+        "order": 1,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES-HUMAN-VALUES",
+        "curriculumSubjectCode": "BAS2078-G4-SOCIAL-STUDIES-HUMAN-VALUES",
+        "sourcePage": "131-132",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-SOC-LO-002",
+        "title": "आफ्ना छिमेकीहरूसँग उचित व्यवहार गर्ने।",
+        "skillArea": "",
+        "order": 2,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES-HUMAN-VALUES",
+        "curriculumSubjectCode": "BAS2078-G4-SOCIAL-STUDIES-HUMAN-VALUES",
+        "sourcePage": "131-132",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-SOC-LO-003",
+        "title": "आफ्ना छिमेकीहरूको काम एवम् पेसा बताउन र सम्मान गर्ने।",
+        "skillArea": "",
+        "order": 3,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES-HUMAN-VALUES",
+        "curriculumSubjectCode": "BAS2078-G4-SOCIAL-STUDIES-HUMAN-VALUES",
+        "sourcePage": "131-132",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-SOC-LO-004",
+        "title": "विभिन्न पेसा तथा व्यवसायमा प्रयोग हुने सामग्रीहरूको पहिचान र सुरक्षित प्रयोग गरी तिनीहरूको हिफाजत गर्ने।",
+        "skillArea": "",
+        "order": 4,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES-HUMAN-VALUES",
+        "curriculumSubjectCode": "BAS2078-G4-SOCIAL-STUDIES-HUMAN-VALUES",
+        "sourcePage": "131-132",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-SOC-LO-005",
+        "title": "मान्यजनको सम्मान गरी उनीहरूबाट प्रेरणा प्राप्त गर्ने।",
+        "skillArea": "",
+        "order": 5,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES-HUMAN-VALUES",
+        "curriculumSubjectCode": "BAS2078-G4-SOCIAL-STUDIES-HUMAN-VALUES",
+        "sourcePage": "131-132",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-SOC-LO-006",
+        "title": "असल बानी बसाल्न र व्यवहार गर्ने।",
+        "skillArea": "",
+        "order": 6,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES-HUMAN-VALUES",
+        "curriculumSubjectCode": "BAS2078-G4-SOCIAL-STUDIES-HUMAN-VALUES",
+        "sourcePage": "131-132",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-SOC-LO-007",
+        "title": "आफ्नो समुदायका विभिन्न भाषा, वेशभूषा, रहनसहन र चाडपर्वको पहिचान र सम्मान गर्ने।",
+        "skillArea": "",
+        "order": 7,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES-HUMAN-VALUES",
+        "curriculumSubjectCode": "BAS2078-G4-SOCIAL-STUDIES-HUMAN-VALUES",
+        "sourcePage": "131-132",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-SOC-LO-008",
+        "title": "आफ्नो जनसंस्कृतिको महत्त्व बोध गरी अपनत्व प्रदर्शन गर्ने।",
+        "skillArea": "",
+        "order": 8,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES-HUMAN-VALUES",
+        "curriculumSubjectCode": "BAS2078-G4-SOCIAL-STUDIES-HUMAN-VALUES",
+        "sourcePage": "131-132",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-SOC-LO-009",
+        "title": "राष्ट्रिय विभूतिको सामान्य परिचय दिएर प्रेरणा प्राप्त गर्ने।",
+        "skillArea": "",
+        "order": 9,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES-HUMAN-VALUES",
+        "curriculumSubjectCode": "BAS2078-G4-SOCIAL-STUDIES-HUMAN-VALUES",
+        "sourcePage": "131-132",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-SOC-LO-010",
+        "title": "व्यक्तिगत र पारिवारिक सुरक्षाको आवश्यकता बताउन र सुरक्षाका उपायहरू अपनाउन।",
+        "skillArea": "",
+        "order": 10,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES-HUMAN-VALUES",
+        "curriculumSubjectCode": "BAS2078-G4-SOCIAL-STUDIES-HUMAN-VALUES",
+        "sourcePage": "131-132",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-SOC-LO-011",
+        "title": "आफ्नो अधिकारप्रति सजग रही कर्तव्य पूरा गर्ने।",
+        "skillArea": "",
+        "order": 11,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES-HUMAN-VALUES",
+        "curriculumSubjectCode": "BAS2078-G4-SOCIAL-STUDIES-HUMAN-VALUES",
+        "sourcePage": "131-132",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-SOC-LO-012",
+        "title": "स्थानीय क्षेत्रका सार्वजनिक सम्पदाहरूको पहिचान गरी तिनीहरूको उचित उपयोग र संरक्षणमा सहभागी हुन।",
+        "skillArea": "",
+        "order": 12,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES-HUMAN-VALUES",
+        "curriculumSubjectCode": "BAS2078-G4-SOCIAL-STUDIES-HUMAN-VALUES",
+        "sourcePage": "131-132",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-SOC-LO-013",
+        "title": "आफ्नो समुदायमा भएका विभिन्न व्यक्तिहरूसँग समान व्यवहार गर्ने।",
+        "skillArea": "",
+        "order": 13,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES-HUMAN-VALUES",
+        "curriculumSubjectCode": "BAS2078-G4-SOCIAL-STUDIES-HUMAN-VALUES",
+        "sourcePage": "131-132",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-SOC-LO-014",
+        "title": "स्थानीय सरकारका सेवा प्रदायक निकायले प्रदान गर्ने सेवाहरूको पहिचान र उपयोग गर्ने।",
+        "skillArea": "",
+        "order": 14,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES-HUMAN-VALUES",
+        "curriculumSubjectCode": "BAS2078-G4-SOCIAL-STUDIES-HUMAN-VALUES",
+        "sourcePage": "131-132",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-SOC-LO-015",
+        "title": "असल समाजको परिचय दिन र विशेषता बताउन।",
+        "skillArea": "",
+        "order": 15,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES-HUMAN-VALUES",
+        "curriculumSubjectCode": "BAS2078-G4-SOCIAL-STUDIES-HUMAN-VALUES",
+        "sourcePage": "131-132",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-SOC-LO-016",
+        "title": "सामाजिक समस्याहरूको पहिचान गर्न र समाधानका उपायहरू बताउन।",
+        "skillArea": "",
+        "order": 16,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES-HUMAN-VALUES",
+        "curriculumSubjectCode": "BAS2078-G4-SOCIAL-STUDIES-HUMAN-VALUES",
+        "sourcePage": "131-132",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-SOC-LO-017",
+        "title": "सामाजिक समस्या समाधानमा स्थानीय टोल/समुदाय स्तरमा भएका सङ्घसंस्थाहरूको योगदान बताउन।",
+        "skillArea": "",
+        "order": 17,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES-HUMAN-VALUES",
+        "curriculumSubjectCode": "BAS2078-G4-SOCIAL-STUDIES-HUMAN-VALUES",
+        "sourcePage": "131-132",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-SOC-LO-018",
+        "title": "आफ्नो परिवार र छिमेकीको विगत बताउन।",
+        "skillArea": "",
+        "order": 18,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES-HUMAN-VALUES",
+        "curriculumSubjectCode": "BAS2078-G4-SOCIAL-STUDIES-HUMAN-VALUES",
+        "sourcePage": "131-132",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-SOC-LO-019",
+        "title": "आफ्नो गाउँठाउँको नाम र सो नाम रहनुको कारण बताउन।",
+        "skillArea": "",
+        "order": 19,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES-HUMAN-VALUES",
+        "curriculumSubjectCode": "BAS2078-G4-SOCIAL-STUDIES-HUMAN-VALUES",
+        "sourcePage": "131-132",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-SOC-LO-020",
+        "title": "आफ्नो समुदायको विकासमा योगदान पुर्‍याउने व्यक्तिहरूको भूमिका बताउन।",
+        "skillArea": "",
+        "order": 20,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES-HUMAN-VALUES",
+        "curriculumSubjectCode": "BAS2078-G4-SOCIAL-STUDIES-HUMAN-VALUES",
+        "sourcePage": "131-132",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-SOC-LO-021",
+        "title": "आफ्ना पुर्खाको योगदानको पहिचान र सम्मान गर्न।",
+        "skillArea": "",
+        "order": 21,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES-HUMAN-VALUES",
+        "curriculumSubjectCode": "BAS2078-G4-SOCIAL-STUDIES-HUMAN-VALUES",
+        "sourcePage": "131-132",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-SOC-LO-022",
+        "title": "आफ्नो समुदायका मानिसहरूले गर्ने कामको पहिचान गरी सम्मान गर्न।",
+        "skillArea": "",
+        "order": 22,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES-HUMAN-VALUES",
+        "curriculumSubjectCode": "BAS2078-G4-SOCIAL-STUDIES-HUMAN-VALUES",
+        "sourcePage": "131-132",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-SOC-LO-023",
+        "title": "आफ्नो स्थानीय क्षेत्रमा उत्पादित तथा निर्मित वस्तुहरूको पहिचान र उपयोग गर्न।",
+        "skillArea": "",
+        "order": 23,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES-HUMAN-VALUES",
+        "curriculumSubjectCode": "BAS2078-G4-SOCIAL-STUDIES-HUMAN-VALUES",
+        "sourcePage": "131-132",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-SOC-LO-024",
+        "title": "समुदायमा हुने आर्थिक क्रियाकलापको अवलोकन गरी विवरण प्रस्तुत गर्न।",
+        "skillArea": "",
+        "order": 24,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES-HUMAN-VALUES",
+        "curriculumSubjectCode": "BAS2078-G4-SOCIAL-STUDIES-HUMAN-VALUES",
+        "sourcePage": "131-132",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-SOC-LO-025",
+        "title": "दैनिक जीवनमा वस्तुहरूको उपयोगमा मितव्ययिता अपनाउन।",
+        "skillArea": "",
+        "order": 25,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES-HUMAN-VALUES",
+        "curriculumSubjectCode": "BAS2078-G4-SOCIAL-STUDIES-HUMAN-VALUES",
+        "sourcePage": "131-132",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-SOC-LO-026",
+        "title": "स्थानीय हाटबजार/बजारमा हुने आर्थिक क्रियाकलापको अवलोकन गरी महत्त्व बताउन।",
+        "skillArea": "",
+        "order": 26,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES-HUMAN-VALUES",
+        "curriculumSubjectCode": "BAS2078-G4-SOCIAL-STUDIES-HUMAN-VALUES",
+        "sourcePage": "131-132",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-SOC-LO-027",
+        "title": "हाम्रो पृथ्वीको सामान्य परिचय दिन।",
+        "skillArea": "",
+        "order": 27,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES-HUMAN-VALUES",
+        "curriculumSubjectCode": "BAS2078-G4-SOCIAL-STUDIES-HUMAN-VALUES",
+        "sourcePage": "131-132",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-SOC-LO-028",
+        "title": "पृथ्वीबाट हामीले प्राप्त गर्ने विभिन्न साधनस्रोतको पहिचान गर्न।",
+        "skillArea": "",
+        "order": 28,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES-HUMAN-VALUES",
+        "curriculumSubjectCode": "BAS2078-G4-SOCIAL-STUDIES-HUMAN-VALUES",
+        "sourcePage": "131-132",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-SOC-LO-029",
+        "title": "आफू बसेको स्थानीय तहको भौगोलिक स्वरूप, जनसङ्ख्या र सामाजिक रहनसहनको परिचय दिन।",
+        "skillArea": "",
+        "order": 29,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES-HUMAN-VALUES",
+        "curriculumSubjectCode": "BAS2078-G4-SOCIAL-STUDIES-HUMAN-VALUES",
+        "sourcePage": "131-132",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-SOC-LO-030",
+        "title": "विपत्तिको परिचय दिन र सावधानीका उपाय अवलम्बन गर्न।",
+        "skillArea": "",
+        "order": 30,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES-HUMAN-VALUES",
+        "curriculumSubjectCode": "BAS2078-G4-SOCIAL-STUDIES-HUMAN-VALUES",
+        "sourcePage": "131-132",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-SOC-LO-031",
+        "title": "हाम्रो गाउँ/टोल र विद्यालयको भौगोलिक अवस्थिति पहिचान गरी नक्सामा हुने मुख्य तथ्य सम्बन्धमा जानकारी लिन।",
+        "skillArea": "",
+        "order": 31,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES-HUMAN-VALUES",
+        "curriculumSubjectCode": "BAS2078-G4-SOCIAL-STUDIES-HUMAN-VALUES",
+        "sourcePage": "131-132",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-SOC-LO-032",
+        "title": "आफू रहेको स्थानीय तह र जिल्लाको नक्सा उतार गरी सङ्केतमा देखाउन.",
+        "skillArea": "",
+        "order": 32,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES-HUMAN-VALUES",
+        "curriculumSubjectCode": "BAS2078-G4-SOCIAL-STUDIES-HUMAN-VALUES",
+        "sourcePage": "131-132",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-SOC-LO-001",
+        "title": "समुदायको विकासका लागि सञ्चालित सामुदायिक कार्यहरू पहिचान गरी तिनीहरूको महत्त्व बताउन।",
+        "skillArea": "",
+        "order": 1,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES-HUMAN-VALUES",
+        "curriculumSubjectCode": "BAS2078-G5-SOCIAL-STUDIES-HUMAN-VALUES",
+        "sourcePage": "131-132",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-SOC-LO-002",
+        "title": "आफ्नो समुदायमा सञ्चालित विभिन्न किसिमका सामुदायिक कार्यहरूमा सहयोग गर्ने र सहभागी हुने।",
+        "skillArea": "",
+        "order": 2,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES-HUMAN-VALUES",
+        "curriculumSubjectCode": "BAS2078-G5-SOCIAL-STUDIES-HUMAN-VALUES",
+        "sourcePage": "131-132",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-SOC-LO-003",
+        "title": "समुदायमा सामाजिक सम्बन्धको आवश्यकता बताउन र असल सामाजिक सम्बन्ध विकासका लागि आवश्यक उपायहरू अवलम्बन गर्ने।",
+        "skillArea": "",
+        "order": 3,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES-HUMAN-VALUES",
+        "curriculumSubjectCode": "BAS2078-G5-SOCIAL-STUDIES-HUMAN-VALUES",
+        "sourcePage": "131-132",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-SOC-LO-004",
+        "title": "समुदायमा प्रचलित विभिन्न पेसा तथा व्यवसायहरू पहिचान गरी ती पेसाका मुख्य कार्य उल्लेख गर्न र सम्मान गर्न।",
+        "skillArea": "",
+        "order": 4,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES-HUMAN-VALUES",
+        "curriculumSubjectCode": "BAS2078-G5-SOCIAL-STUDIES-HUMAN-VALUES",
+        "sourcePage": "131-132",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-SOC-LO-005",
+        "title": "स्थानीय परम्परागत सामाजिक मान्यता तथा प्रचलनहरूको पहिचान गर्ने।",
+        "skillArea": "",
+        "order": 5,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES-HUMAN-VALUES",
+        "curriculumSubjectCode": "BAS2078-G5-SOCIAL-STUDIES-HUMAN-VALUES",
+        "sourcePage": "131-132",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-SOC-LO-006",
+        "title": "स्थानीय भाषा, वेशभूषा, रहनसहन, मेलापर्व र जात्राहरूको परिचय दिई महत्त्व पहिचान गर्ने।",
+        "skillArea": "",
+        "order": 6,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES-HUMAN-VALUES",
+        "curriculumSubjectCode": "BAS2078-G5-SOCIAL-STUDIES-HUMAN-VALUES",
+        "sourcePage": "131-132",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-SOC-LO-007",
+        "title": "आफ्ना समुदायका प्रेरणादायी व्यक्तित्वको पहिचान र योगदानको खोजी गर्ने।",
+        "skillArea": "",
+        "order": 7,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES-HUMAN-VALUES",
+        "curriculumSubjectCode": "BAS2078-G5-SOCIAL-STUDIES-HUMAN-VALUES",
+        "sourcePage": "131-132",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-SOC-LO-008",
+        "title": "अनुशासन तथा असल आचरण पालना गर्ने।",
+        "skillArea": "",
+        "order": 8,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES-HUMAN-VALUES",
+        "curriculumSubjectCode": "BAS2078-G5-SOCIAL-STUDIES-HUMAN-VALUES",
+        "sourcePage": "131-132",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-SOC-LO-009",
+        "title": "राष्ट्रिय विभूतिको सामान्य परिचय दिन र प्रेरणा प्राप्त गर्न।",
+        "skillArea": "",
+        "order": 9,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES-HUMAN-VALUES",
+        "curriculumSubjectCode": "BAS2078-G5-SOCIAL-STUDIES-HUMAN-VALUES",
+        "sourcePage": "131-132",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-SOC-LO-010",
+        "title": "प्राकृतिक तथा सांस्कृतिक सम्पदाहरूको संरक्षण र संवर्धनका लागि भएका स्थानीय प्रयासहरूको खोजी गर्न।",
+        "skillArea": "",
+        "order": 10,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES-HUMAN-VALUES",
+        "curriculumSubjectCode": "BAS2078-G5-SOCIAL-STUDIES-HUMAN-VALUES",
+        "sourcePage": "131-132",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-SOC-LO-011",
+        "title": "परम्परागत रूपमा चलिआएका राम्रा सामाजिक नियमहरूको पालना गर्ने।",
+        "skillArea": "",
+        "order": 11,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES-HUMAN-VALUES",
+        "curriculumSubjectCode": "BAS2078-G5-SOCIAL-STUDIES-HUMAN-VALUES",
+        "sourcePage": "131-132",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-SOC-LO-012",
+        "title": "साथीहरूबिच हुने सामान्य विवादको समाधान गरी शान्तिपूर्ण वातावरण कायम गर्ने कार्यमा सहयोग गर्ने।",
+        "skillArea": "",
+        "order": 12,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES-HUMAN-VALUES",
+        "curriculumSubjectCode": "BAS2078-G5-SOCIAL-STUDIES-HUMAN-VALUES",
+        "sourcePage": "131-132",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-SOC-LO-013",
+        "title": "सडक सुरक्षा तथा ट्राफिक नियमको पालना गर्न र अरूलाई पनि सचेत गराउन।",
+        "skillArea": "",
+        "order": 13,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES-HUMAN-VALUES",
+        "curriculumSubjectCode": "BAS2078-G5-SOCIAL-STUDIES-HUMAN-VALUES",
+        "sourcePage": "131-132",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-SOC-LO-014",
+        "title": "व्यक्तिगत र पारिवारिक सुरक्षामा सहयोग पुर्‍याउने निकायहरूको पहिचान गर्ने।",
+        "skillArea": "",
+        "order": 14,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES-HUMAN-VALUES",
+        "curriculumSubjectCode": "BAS2078-G5-SOCIAL-STUDIES-HUMAN-VALUES",
+        "sourcePage": "131-132",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-SOC-LO-015",
+        "title": "असल समाजको निर्माणमा सहयोग गर्न।",
+        "skillArea": "",
+        "order": 15,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES-HUMAN-VALUES",
+        "curriculumSubjectCode": "BAS2078-G5-SOCIAL-STUDIES-HUMAN-VALUES",
+        "sourcePage": "131-132",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-SOC-LO-016",
+        "title": "मादक पदार्थ सेवनबाट हुने असर बताउन र सचेत रहन।",
+        "skillArea": "",
+        "order": 16,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES-HUMAN-VALUES",
+        "curriculumSubjectCode": "BAS2078-G5-SOCIAL-STUDIES-HUMAN-VALUES",
+        "sourcePage": "131-132",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-SOC-LO-017",
+        "title": "समाजमा चोरी, डकैती जस्ता घटनाबाट सुरक्षित रहन।",
+        "skillArea": "",
+        "order": 17,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES-HUMAN-VALUES",
+        "curriculumSubjectCode": "BAS2078-G5-SOCIAL-STUDIES-HUMAN-VALUES",
+        "sourcePage": "131-132",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-SOC-LO-018",
+        "title": "सामाजिक समस्या समाधान गर्ने कार्यमा संलग्न सङ्घसंस्थाहरूको योगदान बताउन।",
+        "skillArea": "",
+        "order": 18,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES-HUMAN-VALUES",
+        "curriculumSubjectCode": "BAS2078-G5-SOCIAL-STUDIES-HUMAN-VALUES",
+        "sourcePage": "131-132",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-SOC-LO-019",
+        "title": "आफू रहेको समुदायको विगत र वर्तमान बताउन।",
+        "skillArea": "",
+        "order": 19,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES-HUMAN-VALUES",
+        "curriculumSubjectCode": "BAS2078-G5-SOCIAL-STUDIES-HUMAN-VALUES",
+        "sourcePage": "131-132",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-SOC-LO-020",
+        "title": "आफ्नो समुदायमा भएका ऐतिहासिक वस्तुहरूको खोजी तथा संरक्षण कार्यमा सहभागी हुन।",
+        "skillArea": "",
+        "order": 20,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES-HUMAN-VALUES",
+        "curriculumSubjectCode": "BAS2078-G5-SOCIAL-STUDIES-HUMAN-VALUES",
+        "sourcePage": "131-132",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-SOC-LO-021",
+        "title": "नेपाल शब्दको उत्पत्तिसम्बन्धी विभिन्न किंवदन्तीहरू बताउन।",
+        "skillArea": "",
+        "order": 21,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES-HUMAN-VALUES",
+        "curriculumSubjectCode": "BAS2078-G5-SOCIAL-STUDIES-HUMAN-VALUES",
+        "sourcePage": "131-132",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-SOC-LO-022",
+        "title": "आफ्नो समुदाय र क्षेत्रका मानिसले गर्ने श्रम/कामको सम्मान र सहयोग गर्न।",
+        "skillArea": "",
+        "order": 22,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES-HUMAN-VALUES",
+        "curriculumSubjectCode": "BAS2078-G5-SOCIAL-STUDIES-HUMAN-VALUES",
+        "sourcePage": "131-132",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-SOC-LO-023",
+        "title": "आफ्नो स्थानीय तहभित्रका आर्थिक क्रियाकलापको पहिचान गर्न र महत्त्व बताउन।",
+        "skillArea": "",
+        "order": 23,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES-HUMAN-VALUES",
+        "curriculumSubjectCode": "BAS2078-G5-SOCIAL-STUDIES-HUMAN-VALUES",
+        "sourcePage": "131-132",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-SOC-LO-024",
+        "title": "स्थानीय समुदायमा उत्पादन हुने वस्तुहरूको सूची तयार गर्न र बिक्री गर्ने बजारको नाम उल्लेख गर्न।",
+        "skillArea": "",
+        "order": 24,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES-HUMAN-VALUES",
+        "curriculumSubjectCode": "BAS2078-G5-SOCIAL-STUDIES-HUMAN-VALUES",
+        "sourcePage": "131-132",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-SOC-LO-025",
+        "title": "हाम्रो देशका प्रमुख आर्थिक क्रियाकलाप उल्लेख गर्न।",
+        "skillArea": "",
+        "order": 25,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES-HUMAN-VALUES",
+        "curriculumSubjectCode": "BAS2078-G5-SOCIAL-STUDIES-HUMAN-VALUES",
+        "sourcePage": "131-132",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-SOC-LO-026",
+        "title": "स्वदेशमा उत्पादित तथा निर्मित वस्तुहरूको उपयोगप्रति सचेत रहन।",
+        "skillArea": "",
+        "order": 26,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES-HUMAN-VALUES",
+        "curriculumSubjectCode": "BAS2078-G5-SOCIAL-STUDIES-HUMAN-VALUES",
+        "sourcePage": "131-132",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-SOC-LO-027",
+        "title": "सौर्यमण्डल, ग्रह र उपग्रहको सामान्य परिचय दिन।",
+        "skillArea": "",
+        "order": 27,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES-HUMAN-VALUES",
+        "curriculumSubjectCode": "BAS2078-G5-SOCIAL-STUDIES-HUMAN-VALUES",
+        "sourcePage": "131-132",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-SOC-LO-028",
+        "title": "पृथ्वीको बनोटको परिचय दिन।",
+        "skillArea": "",
+        "order": 28,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES-HUMAN-VALUES",
+        "curriculumSubjectCode": "BAS2078-G5-SOCIAL-STUDIES-HUMAN-VALUES",
+        "sourcePage": "131-132",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-SOC-LO-029",
+        "title": "नेपालको प्राकृतिक स्वरूप, हावापानी, वनस्पति, जनसङ्ख्या र सामाजिक जनजीवन उल्लेख गर्न।",
+        "skillArea": "",
+        "order": 29,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES-HUMAN-VALUES",
+        "curriculumSubjectCode": "BAS2078-G5-SOCIAL-STUDIES-HUMAN-VALUES",
+        "sourcePage": "131-132",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-SOC-LO-030",
+        "title": "स्थानीय विपत्तिको पहिचान गर्न र सावधानीका उपाय अपनाउन।",
+        "skillArea": "",
+        "order": 30,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES-HUMAN-VALUES",
+        "curriculumSubjectCode": "BAS2078-G5-SOCIAL-STUDIES-HUMAN-VALUES",
+        "sourcePage": "131-132",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-SOC-LO-031",
+        "title": "आफू रहेको प्रदेशको नक्सा उतार गरी आफ्नो जिल्ला र स्थानीय तह देखाउन।",
+        "skillArea": "",
+        "order": 31,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES-HUMAN-VALUES",
+        "curriculumSubjectCode": "BAS2078-G5-SOCIAL-STUDIES-HUMAN-VALUES",
+        "sourcePage": "131-132",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-SOC-LO-032",
+        "title": "नेपालको नक्सा अध्ययन र प्रयोग गर्न.",
+        "skillArea": "",
+        "order": 32,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES-HUMAN-VALUES",
+        "curriculumSubjectCode": "BAS2078-G5-SOCIAL-STUDIES-HUMAN-VALUES",
+        "sourcePage": "131-132",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
       }
     ]
   }
