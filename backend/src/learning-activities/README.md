@@ -287,3 +287,7 @@ Three subject-specific rubric records have been added from the Health, Physical 
 - Creative arts practical/project work: 14 marks.
 
 Each rubric retains separate criteria and performance descriptors. These are distinct from one another and from the Science and Technology rubrics. They support the existing HPE internal allocation of participation 4, health project 8, physical education practical 14, creative arts practical/project 14 and quarterly assessment 10 (50 internal marks total). Descriptor wording has been normalized from the Nepali source tables; subject-editor review is recommended before using these as high-stakes automated marking rules.
+
+### Grades 4-8 Social Studies and Human Value Education project/practical rubric
+
+A subject-specific rubric has been added from the 2080 Internal Assessment Standards (printed page 44). It evaluates project/practical work on six dimensions: preparation (4), creativity (4), subject-content presentation (4), collaboration/responsibility/time management (2), classroom presentation (2), and record keeping (2). The raw maximum is 18 and is converted to the scheme's 36-mark project/practical component using a multiplier of 2. The rubric is scoped to Grades 4-8 and to Social Studies and Human Value Education only. Descriptor wording is normalized from the source table and should receive subject-editor review before high-stakes use.
