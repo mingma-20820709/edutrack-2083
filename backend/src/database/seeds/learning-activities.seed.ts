@@ -3427,6 +3427,21 @@ const gradeFourNepaliTeacherGuideRows: Array<{ day: number; pdfPage: number; pri
       { skillArea: 'language_structure', indicator: 'Identify words in the poem that have the same sounds and similar structures.' },
       { skillArea: 'language_structure', indicator: 'Identify the letters occurring in the rhyming lines of the poem.' },
     ],
+  },,
+  {
+    day: 5, pdfPage: 18, printedPage: 10,
+    outcomes: [
+      { skillArea: 'writing', indicator: 'Transcribe the specified stanza of the poem.' },
+      { skillArea: 'writing', indicator: 'Describe the meaning of the poem.' },
+      { skillArea: 'speaking', indicator: 'Express an independent opinion based on the poem.' },
+    ],
+  },
+  {
+    day: 6, pdfPage: 20, printedPage: 12,
+    outcomes: [
+      { skillArea: 'writing', indicator: 'Take notes on the content of the specified poem.' },
+      { skillArea: 'speaking', indicator: 'Present a self-introduction.' },
+    ],
   },
 ];
 const gradeFourNepaliTeacherGuideLearningOutcomes = gradeFourNepaliTeacherGuideRows.flatMap((group) =>
