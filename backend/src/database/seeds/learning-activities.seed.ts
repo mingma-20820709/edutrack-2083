@@ -2200,6 +2200,95 @@ const gradeThreeNepaliLearningOutcomes = gradeThreeNepaliThemeRows.flatMap(([the
   })),
 );
 
+
+const gradeFourFiveMathRows: Array<{ grade: number; page: number; domain: string; outcomes: string[] }> = [
+  { grade: 4, page: 81, domain: 'Geometry', outcomes: [
+    'चाँदको प्रयोग गरी १० ले निःशेष भाग जाने ०° देखि १८०° सम्मका कोण नाप्न र खिच्न।',
+    'त्रिभुज र चतुर्भुजका शीर्षविन्दु, भुजा र कोणहरू पहिचान गर्न।',
+    'त्रिभुज र चतुर्भुजका भुजाहरूको लम्बाइ नाप्न।',
+    'घन र षड्मुखाका शीर्षविन्दु, किनारा र सतह छुट्याउन।',
+  ] },
+  { grade: 4, page: 82, domain: 'Arithmetic', outcomes: [
+    'देवनागरी र हिन्दु-अरेबिक अङ्क प्रयोग गरी राष्ट्रिय पद्धतिअनुसार सात अङ्कसम्मका सङ्ख्यालाई स्थानमान तालिकामा प्रस्तुत गर्न, पढ्न र लेख्न।',
+    'चार अङ्कसम्मले बनेका सङ्ख्यालाई नजिकको दश र सयमा शून्यान्त गर्न।',
+    'पाँच अङ्कसम्मले बनेका सङ्ख्याको जोड गर्न।',
+    'पाँच अङ्कसम्मले बनेका सङ्ख्याको घटाउ गर्न।',
+    'तीन अङ्कसम्मको सङ्ख्यालाई तीन अङ्कसम्मको सङ्ख्याले गुणन गर्न।',
+    'तीन अङ्कसम्मको सङ्ख्यालाई दुई अङ्कसम्मको सङ्ख्याले भाग गर्न।',
+    'जोड र घटाउ क्रिया प्रयोग भएका समस्याहरू हल गर्न।',
+    'समान हर भएका भिन्नहरूको तुलना गर्न।',
+    'उचित भिन्न, अनुचित भिन्न र मिश्रित सङ्ख्या छुट्याउन।',
+    'दशांश र सयांशलाई चित्र, भिन्न र दशमलवमा प्रस्तुत गर्न।',
+    'भिन्न, दशमलव र प्रतिशतको सम्बन्ध चित्रका माध्यमबाट स्थापित गर्न।',
+  ] },
+  { grade: 4, page: 83, domain: 'Measurement', outcomes: [
+    'समयका एकाइहरू एक अर्कामा रूपान्तरण गर्न।',
+    'समयका एकाइको जोड र घटाउ गर्न (वर्ष र महिना, दिन र घण्टा, घण्टा र मिनेट, हप्ता र दिन)।',
+    'रुपियाँ तथा पैसासम्बन्धी गुणन र भाग गर्न।',
+    'दुरीका एकाइहरूलाई एकअर्कामा रूपान्तरण गर्न (सेन्टिमिटर र मिलिमिटर, मिटर र सेन्टिमिटर, किलोमिटर र मिटर)।',
+    'सेन्टिमिटर र मिटर, मिटर र किलोमिटरसम्बन्धी जोड र घटाउ गर्न।',
+    'लिटर र मिलिलिटरलाई एकआपसमा रूपान्तरण गर्न।',
+    'लिटर र मिलिलिटरको जोड र घटाउ गर्न।',
+    'तौलका एकाइहरूलाई एकआपसमा रूपान्तरण गर्न (किलोग्राम र ग्राम, किलोग्राम र क्विन्टल)।',
+    'ग्राम, किलोग्राम र क्विन्टलसम्बन्धी जोड तथा घटाउ गर्न।',
+    'वर्गाकार कोठाहरू प्रयोग गरेर आयताकार र वर्गाकार सतहको क्षेत्रफल र परिमिति पत्ता लगाउन।',
+  ] },
+  { grade: 4, page: 84, domain: 'Statistics', outcomes: [
+    'बिल हेरी सूचना लिन र दिन।',
+    'साधारण बजेट हेरी जानकारी लिन र दिन।',
+    'दिइएको स्तम्भचित्रबाट जानकारी लिन र दिन।',
+  ] },
+  { grade: 4, page: 85, domain: 'Algebra', outcomes: [
+    'कोठा सङ्केत प्रयोग गरी जोड, घटाउ, गुणन र भाग गर्न।',
+    'चल र अचल राशि पहिचान गर्न।',
+  ] },
+  { grade: 5, page: 86, domain: 'Geometry', outcomes: [
+    'चाँदको प्रयोग गरी ०° देखि १८०° सम्मका कोणहरू नाप्न र खिच्न।',
+    'दिइएका त्रिभुज र चतुर्भुजका भित्री कोणहरू नाप्न।',
+    'समकोण, अधिक कोण र न्यूनकोण छुट्याउन।',
+    'वर्गाङ्कित कागज (Square Grid) मा लम्ब र समानान्तर रेखा खिच्न।',
+    'घन तथा षड्मुखाका शीर्षविन्दु, किनारा र सतहको गणना गर्न।',
+  ] },
+  { grade: 5, page: 87, domain: 'Arithmetic', outcomes: [
+    'देवनागरी र हिन्दु-अरेबिक अङ्क प्रयोग गरी राष्ट्रिय पद्धति र अन्तर्राष्ट्रिय पद्धतिअनुसार नौ अङ्कसम्मका सङ्ख्यालाई स्थानमान तालिकामा प्रस्तुत गर्न, पढ्न र लेख्न।',
+    'पाँच अङ्कसम्मले बनेका सङ्ख्यालाई नजिकको सय र हजारमा शून्यान्त गर्न।',
+    '१ देखि १०० सम्मका रूढ (Prime) र संयुक्त (Composite) सङ्ख्या छुट्याउन।',
+    'जोड, घटाउ, गुणन र भाग क्रियामध्ये कुनै तीन क्रिया समावेश भएका व्यावहारिक समस्या हल गर्न।',
+    'अनुचित भिन्न र मिश्रित सङ्ख्या एकआपसमा रूपान्तरण गर्न।',
+    'समान हर भएका तीनओटासम्मका भिन्नको जोड र घटाउ गर्न।',
+    'दशमलव र भिन्नलाई एकआपसमा रूपान्तरण गर्न।',
+    'दशमलव सङ्ख्याको जोड र घटाउ गर्न।',
+    'भिन्न र प्रतिशतलाई एकआपसमा रूपान्तरण गर्न।',
+    'दशमलव र प्रतिशतलाई एकआपसमा रूपान्तरण गर्न।',
+  ] },
+  { grade: 5, page: 89, domain: 'Measurement', outcomes: [
+    '१२ घण्टे र २४ घण्टे पद्धतिमा समयलाई बताउन।',
+    'समयसम्बन्धी गुणन र भाग गर्न।',
+    'मिलिमिटर र सेन्टिमिटर, सेन्टिमिटर र मिटर, मिटर र किलोमिटरसम्बन्धी गुणन र भाग गर्न।',
+    'मिलिलिटर र लिटरको गुणन र भाग गर्न।',
+    'ग्राम, किलोग्राम र क्विन्टलसम्बन्धी गुणन र भाग गर्न।',
+    'लम्बाइ र चौडाइको आधारमा आयताकार र वर्गाकार सतहको क्षेत्रफल र परिमिति पत्ता लगाउन।',
+    'एकाइ घन गनेर घन र षड्मुखाको आयतन पत्ता लगाउन।',
+  ] },
+  { grade: 5, page: 90, domain: 'Statistics', outcomes: [
+    'मूल्यसूचीका आधारमा बिल तयार गर्न।',
+    'पारिवारिक/घरायसी बजेट तयार गर्न।',
+    'दिइएको वा सङ्कलन गरिएको तथ्याङ्कलाई तालिकामा प्रस्तुत गर्न।',
+    'वर्गाङ्कित कागज (Square Grid) को प्रयोग गरी स्तम्भचित्र बनाउन।',
+  ] },
+];
+const gradeFourFiveMathLearningOutcomes = gradeFourFiveMathRows.flatMap((group) =>
+  group.outcomes.map((indicator, index) => ({
+    outcomeCode: 'CDC-G' + group.grade + '-MATH-P' + String(group.page).padStart(3, '0') + '-' + String(index + 1).padStart(2, '0'),
+    sourceCode: 'CDC-STUDENT-ASSESSMENT-GUIDE-G4-5-2083', sourceVersion: '2083',
+    grade: group.grade, subjectCode: 'MATH', subjectName: 'Mathematics',
+    themeTitle: group.domain, indicator,
+    suggestedAssessmentTasks: group.domain === 'Measurement' ? ['Practical measurement task', 'Applied problem solving'] : group.domain === 'Geometry' ? ['Drawing and construction task', 'Practical demonstration'] : group.domain === 'Statistics' ? ['Interpret or prepare a data display', 'Real-life task'] : ['Written problem solving', 'Worked examples'],
+    suggestedAssessmentTools: group.domain === 'Measurement' || group.domain === 'Geometry' ? ['Observation checklist', 'Performance rubric'] : ['Written work sample', 'Problem-solving rubric'],
+    sourceLocation: { pdfPage: group.page, section: 'Grade ' + group.grade + ' Mathematics assessment form: ' + group.domain + '; first-pass transcription' },
+  })),
+);
+
 const gradeTwoMathLearningOutcomes = [{"code":"FAMILY-001","theme":"म र मेरो परिवार","page":61,"text":"समान प्रकृतिका भाँडाहरूको अवलोकन गरी क्षमता तुलना गर्न।"},{"code":"FAMILY-002","theme":"म र मेरो परिवार","page":61,"text":"विभिन्न भाँडाहरूको क्षमताको अनुमान गर्न र अप्रामाणिक नापद्वारा नापेर पुष्टि गर्न।"},{"code":"DAILY-001","theme":"मेरो दैनिक जीवन","page":62,"text":"घडी हेरी घण्टा र मिनेटमा समय भन्न र लेख्न।"},{"code":"DAILY-002","theme":"मेरो दैनिक जीवन","page":62,"text":"क्यालेन्डर हेरी कुनै दिनको मिति (साल, महिना, गते र बार) भन्न र लेख्न।"},{"code":"COMMUNITY-001","theme":"हाम्रो समुदाय","page":63,"text":"तीन अङ्कसम्मका सङ्ख्याहरू तुलना गरी बढ्दो वा घट्दो क्रममा पढ्न र लेख्न।"},{"code":"COMMUNITY-002","theme":"हाम्रो समुदाय","page":63,"text":"तीन अङ्कसम्म बनेका सङ्ख्याहरूमा जोर र बिजोर सङ्ख्या पहिचान गर्न।"},{"code":"COMMUNITY-003","theme":"हाम्रो समुदाय","page":63,"text":"किलोग्राम र ग्रामको सम्बन्ध बताउन।"},{"code":"COMMUNITY-004","theme":"हाम्रो समुदाय","page":63,"text":"१०० ग्रामदेखि १ किलोग्रामसम्मका प्रमाणिक ढक प्रयोग गरी वरपरका वस्तुको तौल लिन।"},{"code":"SCHOOL-001","theme":"हाम्रो विद्यालय","page":64,"text":"लम्बाइको नापको प्रमाणिक एकाइ पहिचान गरी रुलरको प्रयोगबाट वस्तुको नाप सेन्टिमिटर र मिलिमिटर स्केलमा पढ्न।"},{"code":"SCHOOL-002","theme":"हाम्रो विद्यालय","page":64,"text":"विभिन्न वस्तुको लम्बाइ सेन्टिमिटर स्केलमा अनुमान गर्न, नाप्न र पुष्टि गर्न।"},{"code":"SCHOOL-003","theme":"हाम्रो विद्यालय","page":64,"text":"समान प्रकृतिका वर्गाकार वा आयताकार सतहको अवलोकन गरी धेरै र थोरै क्षेत्रफल तुलना गर्न।"},{"code":"SCHOOL-004","theme":"हाम्रो विद्यालय","page":64,"text":"गुणनलाई दोहोरिएको जोडको रूपमा व्यक्त गर्न।"},{"code":"SCHOOL-005","theme":"हाम्रो विद्यालय","page":65,"text":"सिङ्गो, आधा र एक चौथाइको अवधारणाका आधारमा वस्तुहरूको तुलना गर्न।"},{"code":"CREATION-001","theme":"मेरो सिर्जना","page":66,"text":"सिन्का, तार, बाँस, किला, बाँसका चोया र डोरीजस्ता ठोस वस्तु प्रयोग गरी त्रिभुज र चतुर्भुजका आकार बनाउन।"},{"code":"CREATION-002","theme":"मेरो सिर्जना","page":66,"text":"त्रिभुज, चतुर्भुज र वृत्तका आकार ट्रेस गर्न।"},{"code":"CREATION-003","theme":"मेरो सिर्जना","page":66,"text":"भुजा र कुनाका आधारमा त्रिभुज र चतुर्भुज पहिचान गरी तिनका भुजा र कुनाको सङ्ख्या बताउन।"},{"code":"COMMUNICATION-001","theme":"सञ्चार प्रविधि र बजार","page":67,"text":"रु. १००० सम्मका सिक्का तथा नोट चिन्न।"},{"code":"COMMUNICATION-002","theme":"सञ्चार प्रविधि र बजार","page":67,"text":"रुपान्तर गर्न नपर्ने मुद्रा सम्बन्धी जोड र घटाउ गर्न।"},{"code":"COMMUNICATION-003","theme":"सञ्चार प्रविधि र बजार","page":67,"text":"दिइएको तालिकाबाट जानकारी लिन र दिन।"},{"code":"COMMUNICATION-004","theme":"सञ्चार प्रविधि र बजार","page":67,"text":"दिइएको चित्रग्राफबाट सदस्यहरूको सङ्ख्या गनेर तालिकामा प्रस्तुत गर्न।"},{"code":"NUMBER-001","theme":"सङ्ख्याको ज्ञान","page":68,"text":"१००० सम्मका सङ्ख्यालाई देवनागरी सङ्ख्याङ्कन पद्धतिमा स्थानमान तालिकामा प्रस्तुत गर्न, स्थानमान भन्न, पढ्न र लेख्न।"},{"code":"NUMBER-002","theme":"सङ्ख्याको ज्ञान","page":68,"text":"१०० सम्मका सङ्ख्यालाई देवनागरी सङ्ख्याङ्कन पद्धतिअनुसार अक्षरमा पढ्न र लेख्न।"},{"code":"NUMBER-003","theme":"सङ्ख्याको ज्ञान","page":68,"text":"१००० सम्मका सङ्ख्यालाई हिन्दु-अरेबिक सङ्ख्याङ्कन पद्धतिमा स्थानमान तालिकामा प्रस्तुत गर्न, स्थानमान भन्न, पढ्न र लेख्न।"},{"code":"NUMBER-004","theme":"सङ्ख्याको ज्ञान","page":68,"text":"१०० सम्मका सङ्ख्यालाई हिन्दु-अरेबिक सङ्ख्याङ्कन पद्धतिअनुसार अक्षरमा पढ्न र लेख्न।"},{"code":"OPERATIONS-001","theme":"गणितका आधारभूत क्रिया","page":69,"text":"ठोस सामग्री, चित्र, स्थानमान तालिका र सङ्केत प्रयोग गरी हात नलाई वा हात लगाई योगफल १००० आउनेसम्मका सङ्ख्याहरूको जोड गर्न।"},{"code":"OPERATIONS-002","theme":"गणितका आधारभूत क्रिया","page":69,"text":"ठोस सामग्री, चित्र, स्थानमान तालिका र सङ्केत प्रयोग गरी तीन अङ्कसम्मका सङ्ख्याको सापटी लिनुपर्ने वा नपर्ने घटाउ गर्न।"},{"code":"OPERATIONS-003","theme":"गणितका आधारभूत क्रिया","page":69,"text":"१० सम्मको गुणन तालिका निर्माण गर्न।"},{"code":"OPERATIONS-004","theme":"गणितका आधारभूत क्रिया","page":69,"text":"१० सम्मको गुणन तालिकामा आधारित रहेर दुई अङ्कसम्मका सङ्ख्यालाई १० सम्मको सङ्ख्याले निःशेष भाग जाने भाग गर्न।"}].map((item) => ({
   outcomeCode: `CDC-G2-MATH-${item.code}`,
   sourceCode: 'CDC-STUDENT-ASSESSMENT-GUIDE-G1-3-2076',
@@ -2385,7 +2474,7 @@ async function main() {
   const methodDocs = assessmentMethods.map((item) => ({
     ...item, sourceId: sourceIds.get(item.sourceCode), isActive: true,
   }));
-  const outcomeDocs = [...learningOutcomes, ...gradeTwoEnglishLearningOutcomes, ...gradeThreeEnglishLearningOutcomes, ...gradeFourFiveEnglishLearningOutcomes, ...nepaliLearningOutcomes, ...nepaliDailyLifeLearningOutcomes, ...nepaliThemeLearningOutcomes, ...gradeTwoNepaliLearningOutcomes, ...gradeThreeNepaliLearningOutcomes, ...gradeOneMathLearningOutcomes, ...gradeTwoMathLearningOutcomes, ...gradeThreeMathLearningOutcomes, ...gradeThreeMathAdditionalLearningOutcomes].map((item) => ({ ...item, sourceId: sourceIds.get(item.sourceCode), isActive: true }));
+  const outcomeDocs = [...learningOutcomes, ...gradeTwoEnglishLearningOutcomes, ...gradeThreeEnglishLearningOutcomes, ...gradeFourFiveEnglishLearningOutcomes, ...gradeFourFiveMathLearningOutcomes, ...nepaliLearningOutcomes, ...nepaliDailyLifeLearningOutcomes, ...nepaliThemeLearningOutcomes, ...gradeTwoNepaliLearningOutcomes, ...gradeThreeNepaliLearningOutcomes, ...gradeOneMathLearningOutcomes, ...gradeTwoMathLearningOutcomes, ...gradeThreeMathLearningOutcomes, ...gradeThreeMathAdditionalLearningOutcomes].map((item) => ({ ...item, sourceId: sourceIds.get(item.sourceCode), isActive: true }));
   const scaleDocs = assessmentScales.map((item) => ({
     ...item, sourceId: sourceIds.get(item.sourceCode), isActive: true,
   }));
