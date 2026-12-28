@@ -351,6 +351,19 @@
       ],
       "verificationStatus": "verified",
       "notes": "Imported as a Grade 10-only curriculum slice from the official Grades 9–10 curriculum PDF. Grade 9-specific outcomes and content are excluded. Do not confuse this curriculum with the separate Grade 10 Computer Science textbook, First Edition 2082 (CDC E-Library resource 11301). Grade 10 workload is 4 credit hours and 128 annual working hours."
+    },
+    {
+      "code": "CDC-GRADE-10-SCIENCE-TEXTBOOK-PUBLICATION-2082",
+      "title": "विज्ञान तथा प्रविधि कक्षा १० (२०८२)",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/content/592/science-and-technology-class---x/",
+      "sourceType": "official_textbook_publication_page",
+      "coverage": [
+        "Grade 10 Science and Technology",
+        "Modified textbook edition 2082"
+      ],
+      "verificationStatus": "catalog_verified",
+      "notes": "Official CDC publication page identifies the Grade 10 Science and Technology textbook for 2082. CDC Library catalogue independently records a Modified edition, Bhaktapur: CDC, 2082, 460 pages. Inspect the complete textbook and table of contents before importing detailed content; keep it separate from the already imported 2080 textbook edition."
     }
   ]
 }
