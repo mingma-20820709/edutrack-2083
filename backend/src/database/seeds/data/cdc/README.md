@@ -185,7 +185,7 @@ The six versioned dataset files currently contain **804 records** in total. This
 
 ## Current verified import inventory (updated 2026-12-27)
 
-The checked-in verified datasets currently contain **925 records across seven dataset files**. This is a partial, source-verified tranche, not complete national CDC coverage.
+The checked-in verified datasets currently contain **930 records across seven dataset files**. This is a partial, source-verified tranche, not complete national CDC coverage.
 
 | Dataset | Records | Coverage |
 |---|---:|---|
@@ -199,4 +199,4 @@ The checked-in verified datasets currently contain **925 records across seven da
 
 The Optional Computer Science dataset is extracted from the official Grades 9–10 curriculum PDF at https://moecdc.gov.np/storage/gallery/1726386456.pdf. It is a **curriculum** edition (2081 source), not the separate Grade 10 Computer Science textbook (First Edition 2082, CDC E-Library resource 11301). The Grade 10 workload is 4 credit hours / 128 annual working hours; internal and external assessment each carry 50%. The Grade 9-specific content and outcomes are not included in this Grade 10 slice.
 
-CI validates the exact Optional Computer Science counts (82 content nodes, 31 learning outcomes, 121 total records) and dry-runs/applies the dataset against an isolated MongoDB instance. The source register records the curriculum PDF separately from the textbook catalogue entry.
+CI validates the exact Optional Computer Science counts (87 content nodes, 31 learning outcomes, 126 total records) and dry-runs/applies the dataset against an isolated MongoDB instance. The source register records the curriculum PDF separately from the textbook catalogue entry.
