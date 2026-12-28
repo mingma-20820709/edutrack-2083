@@ -1,0 +1,3692 @@
+{
+  "formatVersion": 1,
+  "datasetCode": "CDC-TVET-2078-COMPUTER-ENGINEERING-G10",
+  "datasetVersion": "1.0.0",
+  "status": "verified",
+  "generatedAt": "2026-12-28",
+  "coverageNote": "Verified Grade 10 disciplinary slice of the CDC Secondary Level Computer Engineering curriculum 2078. Includes four Grade 10 technical subjects, official credit and annual workload, unit/topic hierarchy, concise learning-outcome summaries, practical activity nodes and assessment metadata. Grade 9 subject content is maintained in a separate dataset.",
+  "sources": [
+    {
+      "code": "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078",
+      "title": "Secondary Level School Curriculum 2078 (Technical and Vocational Stream), Grade 9–10 — Computer Engineering",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/storage/gallery/1674640066.pdf",
+      "publicationYear": "2078 BS",
+      "retrievedAt": "2026-12-28"
+    }
+  ],
+  "collections": {
+    "cdc_curriculum_frameworks": [
+      {
+        "code": "NCF-2076",
+        "title": "National Curriculum Framework for School Education, 2076",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ]
+      }
+    ],
+    "cdc_curriculum_versions": [
+      {
+        "code": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "title": "Secondary Level Curriculum 2078 — Computer Engineering, Grade 10 disciplinary subjects",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "parentCode": "NCF-2076",
+        "frameworkCode": "NCF-2076",
+        "edition": "2078 BS",
+        "coverage": "Grade 10 disciplinary subjects only; Grade 9 subjects are stored in a separate dataset.",
+        "curriculumScope": "national",
+        "jurisdictionLevel": "country",
+        "curriculumTrack": "technical_vocational",
+        "approvalStatus": "unknown",
+        "isNationallyApplicable": true,
+        "sourceEditionLabel": "Secondary Level School Curriculum 2078 (Technical and Vocational Stream), Grade 9–10 — Computer Engineering"
+      }
+    ],
+    "cdc_education_levels": [
+      {
+        "code": "SECONDARY",
+        "title": "Secondary Education",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "order": 3
+      }
+    ],
+    "cdc_grades": [
+      {
+        "code": "G10",
+        "title": "Grade 10",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "parentCode": "SECONDARY",
+        "gradeNumber": 10,
+        "order": 10
+      }
+    ],
+    "cdc_programmes": [
+      {
+        "code": "TVET-COMPUTER-ENGINEERING",
+        "title": "Technical and Vocational Education — Computer Engineering",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "educationLevelCode": "SECONDARY",
+        "curriculumTrack": "technical_vocational"
+      }
+    ],
+    "cdc_subjects": [
+      {
+        "code": "TVET-CE-G10-DATA-STRUCTURES-OOP",
+        "title": "Data Structure and OOP Concept using C++",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "subjectArea": "Computer Engineering",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET-CE-G10-HARDWARE-REPAIR",
+        "title": "Computer Hardware, Electronics Repair and Maintenance",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "subjectArea": "Computer Engineering",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET-CE-G10-DBMS",
+        "title": "Database Management System",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "subjectArea": "Computer Engineering",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET-CE-G10-DIGITAL-MICROPROCESSOR",
+        "title": "Digital Design and Microprocessor",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "subjectArea": "Computer Engineering",
+        "curriculumTrack": "technical_vocational"
+      }
+    ],
+    "cdc_curriculum_subjects": [
+      {
+        "code": "TVET2078-G10-CE-DATA-STRUCTURES-OOP",
+        "title": "Data Structure and OOP Concept using C++ — Grade 10, Computer Engineering",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "parentCode": "TVET-CE-G10-DATA-STRUCTURES-OOP",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-DATA-STRUCTURES-OOP",
+        "programmeCode": "TVET-COMPUTER-ENGINEERING",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-CE-HARDWARE-REPAIR",
+        "title": "Computer Hardware, Electronics Repair and Maintenance — Grade 10, Computer Engineering",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "parentCode": "TVET-CE-G10-HARDWARE-REPAIR",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-HARDWARE-REPAIR",
+        "programmeCode": "TVET-COMPUTER-ENGINEERING",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-CE-DBMS",
+        "title": "Database Management System — Grade 10, Computer Engineering",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "parentCode": "TVET-CE-G10-DBMS",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-DBMS",
+        "programmeCode": "TVET-COMPUTER-ENGINEERING",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-CE-DIGITAL-MICROPROCESSOR",
+        "title": "Digital Design and Microprocessor — Grade 10, Computer Engineering",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "parentCode": "TVET-CE-G10-DIGITAL-MICROPROCESSOR",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-DIGITAL-MICROPROCESSOR",
+        "programmeCode": "TVET-COMPUTER-ENGINEERING",
+        "curriculumTrack": "technical_vocational"
+      }
+    ],
+    "cdc_workload_rules": [],
+    "cdc_subject_workloads": [
+      {
+        "code": "TVET2078-G10-CE-DATA-STRUCTURES-OOP-WORKLOAD",
+        "title": "Grade 10 Data Structure and OOP Concept using C++ prescribed workload",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "parentCode": "TVET-CE-G10-DATA-STRUCTURES-OOP",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-DATA-STRUCTURES-OOP",
+        "programmeCode": "TVET-COMPUTER-ENGINEERING",
+        "creditHours": 4,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "theoryHours": 64,
+        "practicalHours": 64,
+        "assessmentInternalPercent": 50,
+        "assessmentExternalPercent": 50,
+        "externalExamDurationMinutes": 120,
+        "externalExamMarks": 50,
+        "internalAssessmentComponents": [
+          {
+            "name": "Classroom participation",
+            "percent": 5
+          },
+          {
+            "name": "Practical performance",
+            "percent": 15
+          },
+          {
+            "name": "Practical records",
+            "percent": 3
+          },
+          {
+            "name": "Project performance",
+            "percent": 10
+          },
+          {
+            "name": "Project records",
+            "percent": 2
+          },
+          {
+            "name": "Viva",
+            "percent": 5
+          },
+          {
+            "name": "Trimester examinations",
+            "percent": 10
+          }
+        ],
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-CE-HARDWARE-REPAIR-WORKLOAD",
+        "title": "Grade 10 Computer Hardware, Electronics Repair and Maintenance prescribed workload",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "parentCode": "TVET-CE-G10-HARDWARE-REPAIR",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-HARDWARE-REPAIR",
+        "programmeCode": "TVET-COMPUTER-ENGINEERING",
+        "creditHours": 4,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "theoryHours": 64,
+        "practicalHours": 64,
+        "assessmentInternalPercent": 50,
+        "assessmentExternalPercent": 50,
+        "externalExamDurationMinutes": 120,
+        "externalExamMarks": 50,
+        "internalAssessmentComponents": [
+          {
+            "name": "Classroom participation",
+            "percent": 5
+          },
+          {
+            "name": "Practical performance",
+            "percent": 15
+          },
+          {
+            "name": "Practical records",
+            "percent": 3
+          },
+          {
+            "name": "Project performance",
+            "percent": 10
+          },
+          {
+            "name": "Project records",
+            "percent": 2
+          },
+          {
+            "name": "Viva",
+            "percent": 5
+          },
+          {
+            "name": "Trimester examinations",
+            "percent": 10
+          }
+        ],
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-CE-DBMS-WORKLOAD",
+        "title": "Grade 10 Database Management System prescribed workload",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "parentCode": "TVET-CE-G10-DBMS",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-DBMS",
+        "programmeCode": "TVET-COMPUTER-ENGINEERING",
+        "creditHours": 4,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "theoryHours": 64,
+        "practicalHours": 64,
+        "assessmentInternalPercent": 50,
+        "assessmentExternalPercent": 50,
+        "externalExamDurationMinutes": 120,
+        "externalExamMarks": 50,
+        "internalAssessmentComponents": [
+          {
+            "name": "Classroom participation",
+            "percent": 5
+          },
+          {
+            "name": "Practical performance",
+            "percent": 15
+          },
+          {
+            "name": "Practical records",
+            "percent": 3
+          },
+          {
+            "name": "Project performance",
+            "percent": 10
+          },
+          {
+            "name": "Project records",
+            "percent": 2
+          },
+          {
+            "name": "Viva",
+            "percent": 5
+          },
+          {
+            "name": "Trimester examinations",
+            "percent": 10
+          }
+        ],
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-CE-DIGITAL-MICROPROCESSOR-WORKLOAD",
+        "title": "Grade 10 Digital Design and Microprocessor prescribed workload",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "parentCode": "TVET-CE-G10-DIGITAL-MICROPROCESSOR",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-DIGITAL-MICROPROCESSOR",
+        "programmeCode": "TVET-COMPUTER-ENGINEERING",
+        "creditHours": 4,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "theoryHours": 64,
+        "practicalHours": 64,
+        "assessmentInternalPercent": 50,
+        "assessmentExternalPercent": 50,
+        "externalExamDurationMinutes": 120,
+        "externalExamMarks": 50,
+        "internalAssessmentComponents": [
+          {
+            "name": "Classroom participation",
+            "percent": 5
+          },
+          {
+            "name": "Practical performance",
+            "percent": 15
+          },
+          {
+            "name": "Practical records",
+            "percent": 3
+          },
+          {
+            "name": "Project performance",
+            "percent": 10
+          },
+          {
+            "name": "Project records",
+            "percent": 2
+          },
+          {
+            "name": "Viva",
+            "percent": 5
+          },
+          {
+            "name": "Trimester examinations",
+            "percent": 10
+          }
+        ],
+        "curriculumTrack": "technical_vocational"
+      }
+    ],
+    "cdc_textbooks": [],
+    "cdc_textbook_editions": [],
+    "cdc_content_nodes": [
+      {
+        "code": "TVET2078-G10-DS-U01",
+        "title": "Basic Introduction to Data Structure",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 1,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-DATA-STRUCTURES-OOP",
+        "curriculumSubjectCode": "TVET2078-G10-CE-DATA-STRUCTURES-OOP",
+        "sourcePage": "52-60",
+        "unitHours": 20,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-DS-U01-T01",
+        "title": "Data-structure concepts and advantages",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G10-DS-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-DATA-STRUCTURES-OOP",
+        "curriculumSubjectCode": "TVET2078-G10-CE-DATA-STRUCTURES-OOP",
+        "sourcePage": "52-60",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-DS-U01-T02",
+        "title": "Data, group item, record, entity, attribute, field and file",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G10-DS-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-DATA-STRUCTURES-OOP",
+        "curriculumSubjectCode": "TVET2078-G10-CE-DATA-STRUCTURES-OOP",
+        "sourcePage": "52-60",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-DS-U01-T03",
+        "title": "Need and classification of data structures",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G10-DS-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-DATA-STRUCTURES-OOP",
+        "curriculumSubjectCode": "TVET2078-G10-CE-DATA-STRUCTURES-OOP",
+        "sourcePage": "52-60",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-DS-U01-T04",
+        "title": "Linear structures: arrays, linked lists, stacks and queues",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G10-DS-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-DATA-STRUCTURES-OOP",
+        "curriculumSubjectCode": "TVET2078-G10-CE-DATA-STRUCTURES-OOP",
+        "sourcePage": "52-60",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-DS-U01-T05",
+        "title": "Non-linear structures: trees and graphs",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 5,
+        "parentCode": "TVET2078-G10-DS-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-DATA-STRUCTURES-OOP",
+        "curriculumSubjectCode": "TVET2078-G10-CE-DATA-STRUCTURES-OOP",
+        "sourcePage": "52-60",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-DS-U01-T06",
+        "title": "Searching, sorting, insertion, deletion and traversal",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 6,
+        "parentCode": "TVET2078-G10-DS-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-DATA-STRUCTURES-OOP",
+        "curriculumSubjectCode": "TVET2078-G10-CE-DATA-STRUCTURES-OOP",
+        "sourcePage": "52-60",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-DS-U01-PRACTICAL",
+        "title": "Suggested practical work — Basic Introduction to Data Structure",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 90,
+        "parentCode": "TVET2078-G10-DS-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-DATA-STRUCTURES-OOP",
+        "curriculumSubjectCode": "TVET2078-G10-CE-DATA-STRUCTURES-OOP",
+        "sourcePage": "52-60",
+        "practicalHours": 0,
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-DS-U02",
+        "title": "Object-Oriented Programming using C++",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 2,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-DATA-STRUCTURES-OOP",
+        "curriculumSubjectCode": "TVET2078-G10-CE-DATA-STRUCTURES-OOP",
+        "sourcePage": "52-60",
+        "unitHours": 10,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-DS-U02-T01",
+        "title": "OOP concepts, features and applications",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G10-DS-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-DATA-STRUCTURES-OOP",
+        "curriculumSubjectCode": "TVET2078-G10-CE-DATA-STRUCTURES-OOP",
+        "sourcePage": "52-60",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-DS-U02-T02",
+        "title": "Structured versus object-oriented programming",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G10-DS-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-DATA-STRUCTURES-OOP",
+        "curriculumSubjectCode": "TVET2078-G10-CE-DATA-STRUCTURES-OOP",
+        "sourcePage": "52-60",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-DS-U02-T03",
+        "title": "C++ tokens and character sets",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G10-DS-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-DATA-STRUCTURES-OOP",
+        "curriculumSubjectCode": "TVET2078-G10-CE-DATA-STRUCTURES-OOP",
+        "sourcePage": "52-60",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-DS-U02-T04",
+        "title": "Data types, format specifiers and basic I/O",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G10-DS-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-DATA-STRUCTURES-OOP",
+        "curriculumSubjectCode": "TVET2078-G10-CE-DATA-STRUCTURES-OOP",
+        "sourcePage": "52-60",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-DS-U02-T05",
+        "title": "Program structure and control statements",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 5,
+        "parentCode": "TVET2078-G10-DS-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-DATA-STRUCTURES-OOP",
+        "curriculumSubjectCode": "TVET2078-G10-CE-DATA-STRUCTURES-OOP",
+        "sourcePage": "52-60",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-DS-U02-PRACTICAL",
+        "title": "Suggested practical work — Object-Oriented Programming using C++",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 90,
+        "parentCode": "TVET2078-G10-DS-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-DATA-STRUCTURES-OOP",
+        "curriculumSubjectCode": "TVET2078-G10-CE-DATA-STRUCTURES-OOP",
+        "sourcePage": "52-60",
+        "practicalHours": 20,
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-DS-U03",
+        "title": "Class and Object",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 3,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-DATA-STRUCTURES-OOP",
+        "curriculumSubjectCode": "TVET2078-G10-CE-DATA-STRUCTURES-OOP",
+        "sourcePage": "52-60",
+        "unitHours": 7,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-DS-U03-T01",
+        "title": "Classes and objects",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G10-DS-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-DATA-STRUCTURES-OOP",
+        "curriculumSubjectCode": "TVET2078-G10-CE-DATA-STRUCTURES-OOP",
+        "sourcePage": "52-60",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-DS-U03-T02",
+        "title": "Access specifiers",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G10-DS-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-DATA-STRUCTURES-OOP",
+        "curriculumSubjectCode": "TVET2078-G10-CE-DATA-STRUCTURES-OOP",
+        "sourcePage": "52-60",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-DS-U03-T03",
+        "title": "Class and object declaration",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G10-DS-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-DATA-STRUCTURES-OOP",
+        "curriculumSubjectCode": "TVET2078-G10-CE-DATA-STRUCTURES-OOP",
+        "sourcePage": "52-60",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-DS-U03-T04",
+        "title": "Methods and data members",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G10-DS-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-DATA-STRUCTURES-OOP",
+        "curriculumSubjectCode": "TVET2078-G10-CE-DATA-STRUCTURES-OOP",
+        "sourcePage": "52-60",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-DS-U03-T05",
+        "title": "Constructors and destructors",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 5,
+        "parentCode": "TVET2078-G10-DS-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-DATA-STRUCTURES-OOP",
+        "curriculumSubjectCode": "TVET2078-G10-CE-DATA-STRUCTURES-OOP",
+        "sourcePage": "52-60",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-DS-U03-PRACTICAL",
+        "title": "Suggested practical work — Class and Object",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 90,
+        "parentCode": "TVET2078-G10-DS-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-DATA-STRUCTURES-OOP",
+        "curriculumSubjectCode": "TVET2078-G10-CE-DATA-STRUCTURES-OOP",
+        "sourcePage": "52-60",
+        "practicalHours": 20,
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-DS-U04",
+        "title": "Abstraction and Encapsulation",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 4,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-DATA-STRUCTURES-OOP",
+        "curriculumSubjectCode": "TVET2078-G10-CE-DATA-STRUCTURES-OOP",
+        "sourcePage": "52-60",
+        "unitHours": 7,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-DS-U04-T01",
+        "title": "Abstraction concepts and advantages",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G10-DS-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-DATA-STRUCTURES-OOP",
+        "curriculumSubjectCode": "TVET2078-G10-CE-DATA-STRUCTURES-OOP",
+        "sourcePage": "52-60",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-DS-U04-T02",
+        "title": "Implementing abstraction in C++",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G10-DS-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-DATA-STRUCTURES-OOP",
+        "curriculumSubjectCode": "TVET2078-G10-CE-DATA-STRUCTURES-OOP",
+        "sourcePage": "52-60",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-DS-U04-T03",
+        "title": "Encapsulation concepts and advantages",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G10-DS-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-DATA-STRUCTURES-OOP",
+        "curriculumSubjectCode": "TVET2078-G10-CE-DATA-STRUCTURES-OOP",
+        "sourcePage": "52-60",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-DS-U04-T04",
+        "title": "Implementing encapsulation in C++",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G10-DS-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-DATA-STRUCTURES-OOP",
+        "curriculumSubjectCode": "TVET2078-G10-CE-DATA-STRUCTURES-OOP",
+        "sourcePage": "52-60",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-DS-U04-PRACTICAL",
+        "title": "Suggested practical work — Abstraction and Encapsulation",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 90,
+        "parentCode": "TVET2078-G10-DS-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-DATA-STRUCTURES-OOP",
+        "curriculumSubjectCode": "TVET2078-G10-CE-DATA-STRUCTURES-OOP",
+        "sourcePage": "52-60",
+        "practicalHours": 4,
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-DS-U05",
+        "title": "Inheritance",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 5,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-DATA-STRUCTURES-OOP",
+        "curriculumSubjectCode": "TVET2078-G10-CE-DATA-STRUCTURES-OOP",
+        "sourcePage": "52-60",
+        "unitHours": 10,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-DS-U05-T01",
+        "title": "Base and derived classes",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G10-DS-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-DATA-STRUCTURES-OOP",
+        "curriculumSubjectCode": "TVET2078-G10-CE-DATA-STRUCTURES-OOP",
+        "sourcePage": "52-60",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-DS-U05-T02",
+        "title": "Inheritance syntax and advantages",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G10-DS-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-DATA-STRUCTURES-OOP",
+        "curriculumSubjectCode": "TVET2078-G10-CE-DATA-STRUCTURES-OOP",
+        "sourcePage": "52-60",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-DS-U05-T03",
+        "title": "Single, multilevel and multiple inheritance",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G10-DS-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-DATA-STRUCTURES-OOP",
+        "curriculumSubjectCode": "TVET2078-G10-CE-DATA-STRUCTURES-OOP",
+        "sourcePage": "52-60",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-DS-U05-T04",
+        "title": "Hierarchical and hybrid inheritance",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G10-DS-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-DATA-STRUCTURES-OOP",
+        "curriculumSubjectCode": "TVET2078-G10-CE-DATA-STRUCTURES-OOP",
+        "sourcePage": "52-60",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-DS-U05-PRACTICAL",
+        "title": "Suggested practical work — Inheritance",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 90,
+        "parentCode": "TVET2078-G10-DS-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-DATA-STRUCTURES-OOP",
+        "curriculumSubjectCode": "TVET2078-G10-CE-DATA-STRUCTURES-OOP",
+        "sourcePage": "52-60",
+        "practicalHours": 20,
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-DS-U06",
+        "title": "Polymorphism",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 6,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-DATA-STRUCTURES-OOP",
+        "curriculumSubjectCode": "TVET2078-G10-CE-DATA-STRUCTURES-OOP",
+        "sourcePage": "52-60",
+        "unitHours": 10,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-DS-U06-T01",
+        "title": "Polymorphism concepts and advantages",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G10-DS-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-DATA-STRUCTURES-OOP",
+        "curriculumSubjectCode": "TVET2078-G10-CE-DATA-STRUCTURES-OOP",
+        "sourcePage": "52-60",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-DS-U06-T02",
+        "title": "Polymorphism syntax and types",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G10-DS-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-DATA-STRUCTURES-OOP",
+        "curriculumSubjectCode": "TVET2078-G10-CE-DATA-STRUCTURES-OOP",
+        "sourcePage": "52-60",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-DS-U06-T03",
+        "title": "Function overriding",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G10-DS-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-DATA-STRUCTURES-OOP",
+        "curriculumSubjectCode": "TVET2078-G10-CE-DATA-STRUCTURES-OOP",
+        "sourcePage": "52-60",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-DS-U06-PRACTICAL",
+        "title": "Suggested practical work — Polymorphism",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 90,
+        "parentCode": "TVET2078-G10-DS-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-DATA-STRUCTURES-OOP",
+        "curriculumSubjectCode": "TVET2078-G10-CE-DATA-STRUCTURES-OOP",
+        "sourcePage": "52-60",
+        "practicalHours": 0,
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-HARDWARE-U01",
+        "title": "Introduction to Electronic Devices",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 1,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-HARDWARE-REPAIR",
+        "curriculumSubjectCode": "TVET2078-G10-CE-HARDWARE-REPAIR",
+        "sourcePage": "61-69",
+        "unitHours": 10,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-HARDWARE-U01-T01",
+        "title": "Matter, molecules and atoms",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G10-HARDWARE-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-HARDWARE-REPAIR",
+        "curriculumSubjectCode": "TVET2078-G10-CE-HARDWARE-REPAIR",
+        "sourcePage": "61-69",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-HARDWARE-U01-T02",
+        "title": "Kirchhoff's current and voltage laws",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G10-HARDWARE-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-HARDWARE-REPAIR",
+        "curriculumSubjectCode": "TVET2078-G10-CE-HARDWARE-REPAIR",
+        "sourcePage": "61-69",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-HARDWARE-U01-T03",
+        "title": "Semiconductor materials and doping",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G10-HARDWARE-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-HARDWARE-REPAIR",
+        "curriculumSubjectCode": "TVET2078-G10-CE-HARDWARE-REPAIR",
+        "sourcePage": "61-69",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-HARDWARE-U01-T04",
+        "title": "P-type and N-type materials",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G10-HARDWARE-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-HARDWARE-REPAIR",
+        "curriculumSubjectCode": "TVET2078-G10-CE-HARDWARE-REPAIR",
+        "sourcePage": "61-69",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-HARDWARE-U01-T05",
+        "title": "PN-junction formation and forward/reverse bias",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 5,
+        "parentCode": "TVET2078-G10-HARDWARE-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-HARDWARE-REPAIR",
+        "curriculumSubjectCode": "TVET2078-G10-CE-HARDWARE-REPAIR",
+        "sourcePage": "61-69",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-HARDWARE-U01-PRACTICAL",
+        "title": "Suggested practical work — Introduction to Electronic Devices",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 90,
+        "parentCode": "TVET2078-G10-HARDWARE-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-HARDWARE-REPAIR",
+        "curriculumSubjectCode": "TVET2078-G10-CE-HARDWARE-REPAIR",
+        "sourcePage": "61-69",
+        "practicalHours": 4,
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-HARDWARE-U02",
+        "title": "Introduction to Computer System",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 2,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-HARDWARE-REPAIR",
+        "curriculumSubjectCode": "TVET2078-G10-CE-HARDWARE-REPAIR",
+        "sourcePage": "61-69",
+        "unitHours": 10,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-HARDWARE-U02-T01",
+        "title": "Computer-system components",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G10-HARDWARE-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-HARDWARE-REPAIR",
+        "curriculumSubjectCode": "TVET2078-G10-CE-HARDWARE-REPAIR",
+        "sourcePage": "61-69",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-HARDWARE-U02-T02",
+        "title": "Input devices",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G10-HARDWARE-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-HARDWARE-REPAIR",
+        "curriculumSubjectCode": "TVET2078-G10-CE-HARDWARE-REPAIR",
+        "sourcePage": "61-69",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-HARDWARE-U02-T03",
+        "title": "ALU and control unit",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G10-HARDWARE-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-HARDWARE-REPAIR",
+        "curriculumSubjectCode": "TVET2078-G10-CE-HARDWARE-REPAIR",
+        "sourcePage": "61-69",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-HARDWARE-U02-T04",
+        "title": "Display resolution, colour and refresh rate",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G10-HARDWARE-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-HARDWARE-REPAIR",
+        "curriculumSubjectCode": "TVET2078-G10-CE-HARDWARE-REPAIR",
+        "sourcePage": "61-69",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-HARDWARE-U02-T05",
+        "title": "CRT, LCD and LED displays",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 5,
+        "parentCode": "TVET2078-G10-HARDWARE-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-HARDWARE-REPAIR",
+        "curriculumSubjectCode": "TVET2078-G10-CE-HARDWARE-REPAIR",
+        "sourcePage": "61-69",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-HARDWARE-U02-PRACTICAL",
+        "title": "Suggested practical work — Introduction to Computer System",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 90,
+        "parentCode": "TVET2078-G10-HARDWARE-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-HARDWARE-REPAIR",
+        "curriculumSubjectCode": "TVET2078-G10-CE-HARDWARE-REPAIR",
+        "sourcePage": "61-69",
+        "practicalHours": 6,
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-HARDWARE-U03",
+        "title": "Overview on System's Core",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 3,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-HARDWARE-REPAIR",
+        "curriculumSubjectCode": "TVET2078-G10-CE-HARDWARE-REPAIR",
+        "sourcePage": "61-69",
+        "unitHours": 12,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-HARDWARE-U03-T01",
+        "title": "BIOS functions and operations",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G10-HARDWARE-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-HARDWARE-REPAIR",
+        "curriculumSubjectCode": "TVET2078-G10-CE-HARDWARE-REPAIR",
+        "sourcePage": "61-69",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-HARDWARE-U03-T02",
+        "title": "Motherboards and form factors",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G10-HARDWARE-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-HARDWARE-REPAIR",
+        "curriculumSubjectCode": "TVET2078-G10-CE-HARDWARE-REPAIR",
+        "sourcePage": "61-69",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-HARDWARE-U03-T03",
+        "title": "PCI local bus",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G10-HARDWARE-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-HARDWARE-REPAIR",
+        "curriculumSubjectCode": "TVET2078-G10-CE-HARDWARE-REPAIR",
+        "sourcePage": "61-69",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-HARDWARE-U03-T04",
+        "title": "Internal power supply",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G10-HARDWARE-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-HARDWARE-REPAIR",
+        "curriculumSubjectCode": "TVET2078-G10-CE-HARDWARE-REPAIR",
+        "sourcePage": "61-69",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-HARDWARE-U03-T05",
+        "title": "Hard-drive construction and operation",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 5,
+        "parentCode": "TVET2078-G10-HARDWARE-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-HARDWARE-REPAIR",
+        "curriculumSubjectCode": "TVET2078-G10-CE-HARDWARE-REPAIR",
+        "sourcePage": "61-69",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-HARDWARE-U03-T06",
+        "title": "Partitioning, drive letters and formatting",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 6,
+        "parentCode": "TVET2078-G10-HARDWARE-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-HARDWARE-REPAIR",
+        "curriculumSubjectCode": "TVET2078-G10-CE-HARDWARE-REPAIR",
+        "sourcePage": "61-69",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-HARDWARE-U03-PRACTICAL",
+        "title": "Suggested practical work — Overview on System's Core",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 90,
+        "parentCode": "TVET2078-G10-HARDWARE-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-HARDWARE-REPAIR",
+        "curriculumSubjectCode": "TVET2078-G10-CE-HARDWARE-REPAIR",
+        "sourcePage": "61-69",
+        "practicalHours": 14,
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-HARDWARE-U04",
+        "title": "Troubleshooting Techniques",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 4,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-HARDWARE-REPAIR",
+        "curriculumSubjectCode": "TVET2078-G10-CE-HARDWARE-REPAIR",
+        "sourcePage": "61-69",
+        "unitHours": 12,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-HARDWARE-U04-T01",
+        "title": "General troubleshooting principles",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G10-HARDWARE-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-HARDWARE-REPAIR",
+        "curriculumSubjectCode": "TVET2078-G10-CE-HARDWARE-REPAIR",
+        "sourcePage": "61-69",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-HARDWARE-U04-T02",
+        "title": "Troubleshooting steps",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G10-HARDWARE-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-HARDWARE-REPAIR",
+        "curriculumSubjectCode": "TVET2078-G10-CE-HARDWARE-REPAIR",
+        "sourcePage": "61-69",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-HARDWARE-U04-T03",
+        "title": "Boot problems and boot-time errors",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G10-HARDWARE-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-HARDWARE-REPAIR",
+        "curriculumSubjectCode": "TVET2078-G10-CE-HARDWARE-REPAIR",
+        "sourcePage": "61-69",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-HARDWARE-U04-T04",
+        "title": "System slowdowns",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G10-HARDWARE-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-HARDWARE-REPAIR",
+        "curriculumSubjectCode": "TVET2078-G10-CE-HARDWARE-REPAIR",
+        "sourcePage": "61-69",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-HARDWARE-U04-T05",
+        "title": "Component-specific troubleshooting",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 5,
+        "parentCode": "TVET2078-G10-HARDWARE-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-HARDWARE-REPAIR",
+        "curriculumSubjectCode": "TVET2078-G10-CE-HARDWARE-REPAIR",
+        "sourcePage": "61-69",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-HARDWARE-U04-PRACTICAL",
+        "title": "Suggested practical work — Troubleshooting Techniques",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 90,
+        "parentCode": "TVET2078-G10-HARDWARE-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-HARDWARE-REPAIR",
+        "curriculumSubjectCode": "TVET2078-G10-CE-HARDWARE-REPAIR",
+        "sourcePage": "61-69",
+        "practicalHours": 14,
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-HARDWARE-U05",
+        "title": "Repair and Maintenance",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 5,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-HARDWARE-REPAIR",
+        "curriculumSubjectCode": "TVET2078-G10-CE-HARDWARE-REPAIR",
+        "sourcePage": "61-69",
+        "unitHours": 12,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-HARDWARE-U05-T01",
+        "title": "Preventive maintenance",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G10-HARDWARE-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-HARDWARE-REPAIR",
+        "curriculumSubjectCode": "TVET2078-G10-CE-HARDWARE-REPAIR",
+        "sourcePage": "61-69",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-HARDWARE-U05-T02",
+        "title": "Wireless-network repair",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G10-HARDWARE-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-HARDWARE-REPAIR",
+        "curriculumSubjectCode": "TVET2078-G10-CE-HARDWARE-REPAIR",
+        "sourcePage": "61-69",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-HARDWARE-U05-T03",
+        "title": "Power protection",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G10-HARDWARE-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-HARDWARE-REPAIR",
+        "curriculumSubjectCode": "TVET2078-G10-CE-HARDWARE-REPAIR",
+        "sourcePage": "61-69",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-HARDWARE-U05-T04",
+        "title": "Video-card and monitor issues",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G10-HARDWARE-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-HARDWARE-REPAIR",
+        "curriculumSubjectCode": "TVET2078-G10-CE-HARDWARE-REPAIR",
+        "sourcePage": "61-69",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-HARDWARE-U05-T05",
+        "title": "Input/output connections",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 5,
+        "parentCode": "TVET2078-G10-HARDWARE-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-HARDWARE-REPAIR",
+        "curriculumSubjectCode": "TVET2078-G10-CE-HARDWARE-REPAIR",
+        "sourcePage": "61-69",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-HARDWARE-U05-T06",
+        "title": "Processor voltage and cooling",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 6,
+        "parentCode": "TVET2078-G10-HARDWARE-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-HARDWARE-REPAIR",
+        "curriculumSubjectCode": "TVET2078-G10-CE-HARDWARE-REPAIR",
+        "sourcePage": "61-69",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-HARDWARE-U05-T07",
+        "title": "Ventilation and virus protection",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 7,
+        "parentCode": "TVET2078-G10-HARDWARE-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-HARDWARE-REPAIR",
+        "curriculumSubjectCode": "TVET2078-G10-CE-HARDWARE-REPAIR",
+        "sourcePage": "61-69",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-HARDWARE-U05-PRACTICAL",
+        "title": "Suggested practical work — Repair and Maintenance",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 90,
+        "parentCode": "TVET2078-G10-HARDWARE-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-HARDWARE-REPAIR",
+        "curriculumSubjectCode": "TVET2078-G10-CE-HARDWARE-REPAIR",
+        "sourcePage": "61-69",
+        "practicalHours": 16,
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-HARDWARE-U06",
+        "title": "Backup and Recovery",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 6,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-HARDWARE-REPAIR",
+        "curriculumSubjectCode": "TVET2078-G10-CE-HARDWARE-REPAIR",
+        "sourcePage": "61-69",
+        "unitHours": 8,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-HARDWARE-U06-T01",
+        "title": "Backup concepts and methods",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G10-HARDWARE-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-HARDWARE-REPAIR",
+        "curriculumSubjectCode": "TVET2078-G10-CE-HARDWARE-REPAIR",
+        "sourcePage": "61-69",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-HARDWARE-U06-T02",
+        "title": "Backup devices and media",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G10-HARDWARE-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-HARDWARE-REPAIR",
+        "curriculumSubjectCode": "TVET2078-G10-CE-HARDWARE-REPAIR",
+        "sourcePage": "61-69",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-HARDWARE-U06-T03",
+        "title": "Scheduling and media rotation",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G10-HARDWARE-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-HARDWARE-REPAIR",
+        "curriculumSubjectCode": "TVET2078-G10-CE-HARDWARE-REPAIR",
+        "sourcePage": "61-69",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-HARDWARE-U06-T04",
+        "title": "RAID",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G10-HARDWARE-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-HARDWARE-REPAIR",
+        "curriculumSubjectCode": "TVET2078-G10-CE-HARDWARE-REPAIR",
+        "sourcePage": "61-69",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-HARDWARE-U06-T05",
+        "title": "Recovery techniques",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 5,
+        "parentCode": "TVET2078-G10-HARDWARE-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-HARDWARE-REPAIR",
+        "curriculumSubjectCode": "TVET2078-G10-CE-HARDWARE-REPAIR",
+        "sourcePage": "61-69",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-HARDWARE-U06-PRACTICAL",
+        "title": "Suggested practical work — Backup and Recovery",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 90,
+        "parentCode": "TVET2078-G10-HARDWARE-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-HARDWARE-REPAIR",
+        "curriculumSubjectCode": "TVET2078-G10-CE-HARDWARE-REPAIR",
+        "sourcePage": "61-69",
+        "practicalHours": 10,
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-DBMS-U01",
+        "title": "Introduction to Database System",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 1,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-DBMS",
+        "curriculumSubjectCode": "TVET2078-G10-CE-DBMS",
+        "sourcePage": "70-79",
+        "unitHours": 6,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-DBMS-U01-T01",
+        "title": "Data, information, database and DBMS",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G10-DBMS-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-DBMS",
+        "curriculumSubjectCode": "TVET2078-G10-CE-DBMS",
+        "sourcePage": "70-79",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-DBMS-U01-T02",
+        "title": "File-system limitations",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G10-DBMS-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-DBMS",
+        "curriculumSubjectCode": "TVET2078-G10-CE-DBMS",
+        "sourcePage": "70-79",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-DBMS-U01-T03",
+        "title": "Database benefits and applications",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G10-DBMS-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-DBMS",
+        "curriculumSubjectCode": "TVET2078-G10-CE-DBMS",
+        "sourcePage": "70-79",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-DBMS-U01-T04",
+        "title": "Database users",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G10-DBMS-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-DBMS",
+        "curriculumSubjectCode": "TVET2078-G10-CE-DBMS",
+        "sourcePage": "70-79",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-DBMS-U01-T05",
+        "title": "DBMS architecture, models and schema",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 5,
+        "parentCode": "TVET2078-G10-DBMS-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-DBMS",
+        "curriculumSubjectCode": "TVET2078-G10-CE-DBMS",
+        "sourcePage": "70-79",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-DBMS-U01-PRACTICAL",
+        "title": "Suggested practical work — Introduction to Database System",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 90,
+        "parentCode": "TVET2078-G10-DBMS-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-DBMS",
+        "curriculumSubjectCode": "TVET2078-G10-CE-DBMS",
+        "sourcePage": "70-79",
+        "practicalHours": 4,
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-DBMS-U02",
+        "title": "Entity Relationship Model",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 2,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-DBMS",
+        "curriculumSubjectCode": "TVET2078-G10-CE-DBMS",
+        "sourcePage": "70-79",
+        "unitHours": 10,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-DBMS-U02-T01",
+        "title": "ER-model components",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G10-DBMS-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-DBMS",
+        "curriculumSubjectCode": "TVET2078-G10-CE-DBMS",
+        "sourcePage": "70-79",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-DBMS-U02-T02",
+        "title": "Entities, weak entities and entity sets",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G10-DBMS-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-DBMS",
+        "curriculumSubjectCode": "TVET2078-G10-CE-DBMS",
+        "sourcePage": "70-79",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-DBMS-U02-T03",
+        "title": "Attribute types",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G10-DBMS-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-DBMS",
+        "curriculumSubjectCode": "TVET2078-G10-CE-DBMS",
+        "sourcePage": "70-79",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-DBMS-U02-T04",
+        "title": "Relationship types",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G10-DBMS-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-DBMS",
+        "curriculumSubjectCode": "TVET2078-G10-CE-DBMS",
+        "sourcePage": "70-79",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-DBMS-U02-T05",
+        "title": "Mapping cardinalities and keys",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 5,
+        "parentCode": "TVET2078-G10-DBMS-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-DBMS",
+        "curriculumSubjectCode": "TVET2078-G10-CE-DBMS",
+        "sourcePage": "70-79",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-DBMS-U02-PRACTICAL",
+        "title": "Suggested practical work — Entity Relationship Model",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 90,
+        "parentCode": "TVET2078-G10-DBMS-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-DBMS",
+        "curriculumSubjectCode": "TVET2078-G10-CE-DBMS",
+        "sourcePage": "70-79",
+        "practicalHours": 10,
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-DBMS-U03",
+        "title": "Relational Model",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 3,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-DBMS",
+        "curriculumSubjectCode": "TVET2078-G10-CE-DBMS",
+        "sourcePage": "70-79",
+        "unitHours": 10,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-DBMS-U03-T01",
+        "title": "Tables, tuples, cardinality and columns",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G10-DBMS-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-DBMS",
+        "curriculumSubjectCode": "TVET2078-G10-CE-DBMS",
+        "sourcePage": "70-79",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-DBMS-U03-T02",
+        "title": "Attributes, degree and domain",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G10-DBMS-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-DBMS",
+        "curriculumSubjectCode": "TVET2078-G10-CE-DBMS",
+        "sourcePage": "70-79",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-DBMS-U03-T03",
+        "title": "Relational instances and schemas",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G10-DBMS-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-DBMS",
+        "curriculumSubjectCode": "TVET2078-G10-CE-DBMS",
+        "sourcePage": "70-79",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-DBMS-U03-T04",
+        "title": "Relational keys and properties",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G10-DBMS-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-DBMS",
+        "curriculumSubjectCode": "TVET2078-G10-CE-DBMS",
+        "sourcePage": "70-79",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-DBMS-U03-T05",
+        "title": "Mapping ER models to relations",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 5,
+        "parentCode": "TVET2078-G10-DBMS-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-DBMS",
+        "curriculumSubjectCode": "TVET2078-G10-CE-DBMS",
+        "sourcePage": "70-79",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-DBMS-U03-PRACTICAL",
+        "title": "Suggested practical work — Relational Model",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 90,
+        "parentCode": "TVET2078-G10-DBMS-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-DBMS",
+        "curriculumSubjectCode": "TVET2078-G10-CE-DBMS",
+        "sourcePage": "70-79",
+        "practicalHours": 10,
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-DBMS-U04",
+        "title": "SQL Overview",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 4,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-DBMS",
+        "curriculumSubjectCode": "TVET2078-G10-CE-DBMS",
+        "sourcePage": "70-79",
+        "unitHours": 14,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-DBMS-U04-T01",
+        "title": "SQL concepts and types",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G10-DBMS-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-DBMS",
+        "curriculumSubjectCode": "TVET2078-G10-CE-DBMS",
+        "sourcePage": "70-79",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-DBMS-U04-T02",
+        "title": "DDL: CREATE, ALTER, DROP and RENAME",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G10-DBMS-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-DBMS",
+        "curriculumSubjectCode": "TVET2078-G10-CE-DBMS",
+        "sourcePage": "70-79",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-DBMS-U04-T03",
+        "title": "DML: SELECT, INSERT, UPDATE and DELETE",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G10-DBMS-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-DBMS",
+        "curriculumSubjectCode": "TVET2078-G10-CE-DBMS",
+        "sourcePage": "70-79",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-DBMS-U04-T04",
+        "title": "DCL: GRANT and REVOKE",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G10-DBMS-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-DBMS",
+        "curriculumSubjectCode": "TVET2078-G10-CE-DBMS",
+        "sourcePage": "70-79",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-DBMS-U04-T05",
+        "title": "SQL clauses and joins",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 5,
+        "parentCode": "TVET2078-G10-DBMS-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-DBMS",
+        "curriculumSubjectCode": "TVET2078-G10-CE-DBMS",
+        "sourcePage": "70-79",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-DBMS-U04-T06",
+        "title": "Views",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 6,
+        "parentCode": "TVET2078-G10-DBMS-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-DBMS",
+        "curriculumSubjectCode": "TVET2078-G10-CE-DBMS",
+        "sourcePage": "70-79",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-DBMS-U04-PRACTICAL",
+        "title": "Suggested practical work — SQL Overview",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 90,
+        "parentCode": "TVET2078-G10-DBMS-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-DBMS",
+        "curriculumSubjectCode": "TVET2078-G10-CE-DBMS",
+        "sourcePage": "70-79",
+        "practicalHours": 25,
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-DBMS-U05",
+        "title": "Relational Database Design",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 5,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-DBMS",
+        "curriculumSubjectCode": "TVET2078-G10-CE-DBMS",
+        "sourcePage": "70-79",
+        "unitHours": 8,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-DBMS-U05-T01",
+        "title": "Functional dependency",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G10-DBMS-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-DBMS",
+        "curriculumSubjectCode": "TVET2078-G10-CE-DBMS",
+        "sourcePage": "70-79",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-DBMS-U05-T02",
+        "title": "Normalization concepts",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G10-DBMS-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-DBMS",
+        "curriculumSubjectCode": "TVET2078-G10-CE-DBMS",
+        "sourcePage": "70-79",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-DBMS-U05-T03",
+        "title": "First, second and third normal forms",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G10-DBMS-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-DBMS",
+        "curriculumSubjectCode": "TVET2078-G10-CE-DBMS",
+        "sourcePage": "70-79",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-DBMS-U05-PRACTICAL",
+        "title": "Suggested practical work — Relational Database Design",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 90,
+        "parentCode": "TVET2078-G10-DBMS-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-DBMS",
+        "curriculumSubjectCode": "TVET2078-G10-CE-DBMS",
+        "sourcePage": "70-79",
+        "practicalHours": 10,
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-DBMS-U06",
+        "title": "Database Transaction",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 6,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-DBMS",
+        "curriculumSubjectCode": "TVET2078-G10-CE-DBMS",
+        "sourcePage": "70-79",
+        "unitHours": 8,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-DBMS-U06-T01",
+        "title": "Transactions and concurrency",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G10-DBMS-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-DBMS",
+        "curriculumSubjectCode": "TVET2078-G10-CE-DBMS",
+        "sourcePage": "70-79",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-DBMS-U06-T02",
+        "title": "ACID properties",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G10-DBMS-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-DBMS",
+        "curriculumSubjectCode": "TVET2078-G10-CE-DBMS",
+        "sourcePage": "70-79",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-DBMS-U06-T03",
+        "title": "Transaction states",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G10-DBMS-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-DBMS",
+        "curriculumSubjectCode": "TVET2078-G10-CE-DBMS",
+        "sourcePage": "70-79",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-DBMS-U06-PRACTICAL",
+        "title": "Suggested practical work — Database Transaction",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 90,
+        "parentCode": "TVET2078-G10-DBMS-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-DBMS",
+        "curriculumSubjectCode": "TVET2078-G10-CE-DBMS",
+        "sourcePage": "70-79",
+        "practicalHours": 0,
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-DBMS-U07",
+        "title": "Database Backup, Recovery and Security",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 7,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-DBMS",
+        "curriculumSubjectCode": "TVET2078-G10-CE-DBMS",
+        "sourcePage": "70-79",
+        "unitHours": 8,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-DBMS-U07-T01",
+        "title": "Backup concepts and types",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G10-DBMS-U07",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-DBMS",
+        "curriculumSubjectCode": "TVET2078-G10-CE-DBMS",
+        "sourcePage": "70-79",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-DBMS-U07-T02",
+        "title": "Physical and logical backups",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G10-DBMS-U07",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-DBMS",
+        "curriculumSubjectCode": "TVET2078-G10-CE-DBMS",
+        "sourcePage": "70-79",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-DBMS-U07-T03",
+        "title": "Database failure causes",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G10-DBMS-U07",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-DBMS",
+        "curriculumSubjectCode": "TVET2078-G10-CE-DBMS",
+        "sourcePage": "70-79",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-DBMS-U07-T04",
+        "title": "Backup methods and recovery",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G10-DBMS-U07",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-DBMS",
+        "curriculumSubjectCode": "TVET2078-G10-CE-DBMS",
+        "sourcePage": "70-79",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-DBMS-U07-T05",
+        "title": "Redo/undo",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 5,
+        "parentCode": "TVET2078-G10-DBMS-U07",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-DBMS",
+        "curriculumSubjectCode": "TVET2078-G10-CE-DBMS",
+        "sourcePage": "70-79",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-DBMS-U07-T06",
+        "title": "Database security and common threats",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 6,
+        "parentCode": "TVET2078-G10-DBMS-U07",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-DBMS",
+        "curriculumSubjectCode": "TVET2078-G10-CE-DBMS",
+        "sourcePage": "70-79",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-DBMS-U07-PRACTICAL",
+        "title": "Suggested practical work — Database Backup, Recovery and Security",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 90,
+        "parentCode": "TVET2078-G10-DBMS-U07",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-DBMS",
+        "curriculumSubjectCode": "TVET2078-G10-CE-DBMS",
+        "sourcePage": "70-79",
+        "practicalHours": 5,
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-DIGITAL-U01",
+        "title": "Number System and Binary Arithmetic Operations",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 1,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-DIGITAL-MICROPROCESSOR",
+        "curriculumSubjectCode": "TVET2078-G10-CE-DIGITAL-MICROPROCESSOR",
+        "sourcePage": "80-88",
+        "unitHours": 12,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-DIGITAL-U01-T01",
+        "title": "Numbering systems: decimal, binary, octal and hexadecimal",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G10-DIGITAL-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-DIGITAL-MICROPROCESSOR",
+        "curriculumSubjectCode": "TVET2078-G10-CE-DIGITAL-MICROPROCESSOR",
+        "sourcePage": "80-88",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-DIGITAL-U01-T02",
+        "title": "Integer and fractional conversions",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G10-DIGITAL-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-DIGITAL-MICROPROCESSOR",
+        "curriculumSubjectCode": "TVET2078-G10-CE-DIGITAL-MICROPROCESSOR",
+        "sourcePage": "80-88",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-DIGITAL-U01-T03",
+        "title": "One's and two's complements",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G10-DIGITAL-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-DIGITAL-MICROPROCESSOR",
+        "curriculumSubjectCode": "TVET2078-G10-CE-DIGITAL-MICROPROCESSOR",
+        "sourcePage": "80-88",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-DIGITAL-U01-T04",
+        "title": "Binary addition, subtraction and multiplication",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G10-DIGITAL-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-DIGITAL-MICROPROCESSOR",
+        "curriculumSubjectCode": "TVET2078-G10-CE-DIGITAL-MICROPROCESSOR",
+        "sourcePage": "80-88",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-DIGITAL-U01-PRACTICAL",
+        "title": "Suggested practical work — Number System and Binary Arithmetic Operations",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 90,
+        "parentCode": "TVET2078-G10-DIGITAL-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-DIGITAL-MICROPROCESSOR",
+        "curriculumSubjectCode": "TVET2078-G10-CE-DIGITAL-MICROPROCESSOR",
+        "sourcePage": "80-88",
+        "practicalHours": 6,
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-DIGITAL-U02",
+        "title": "Concept of Logic Gates",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 2,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-DIGITAL-MICROPROCESSOR",
+        "curriculumSubjectCode": "TVET2078-G10-CE-DIGITAL-MICROPROCESSOR",
+        "sourcePage": "80-88",
+        "unitHours": 14,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-DIGITAL-U02-T01",
+        "title": "Gate notation and truth tables",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G10-DIGITAL-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-DIGITAL-MICROPROCESSOR",
+        "curriculumSubjectCode": "TVET2078-G10-CE-DIGITAL-MICROPROCESSOR",
+        "sourcePage": "80-88",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-DIGITAL-U02-T02",
+        "title": "Inverter, OR and AND gates",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G10-DIGITAL-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-DIGITAL-MICROPROCESSOR",
+        "curriculumSubjectCode": "TVET2078-G10-CE-DIGITAL-MICROPROCESSOR",
+        "sourcePage": "80-88",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-DIGITAL-U02-T03",
+        "title": "NOR, NAND and universal gates",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G10-DIGITAL-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-DIGITAL-MICROPROCESSOR",
+        "curriculumSubjectCode": "TVET2078-G10-CE-DIGITAL-MICROPROCESSOR",
+        "sourcePage": "80-88",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-DIGITAL-U02-T04",
+        "title": "De Morgan's theorem",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G10-DIGITAL-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-DIGITAL-MICROPROCESSOR",
+        "curriculumSubjectCode": "TVET2078-G10-CE-DIGITAL-MICROPROCESSOR",
+        "sourcePage": "80-88",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-DIGITAL-U02-PRACTICAL",
+        "title": "Suggested practical work — Concept of Logic Gates",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 90,
+        "parentCode": "TVET2078-G10-DIGITAL-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-DIGITAL-MICROPROCESSOR",
+        "curriculumSubjectCode": "TVET2078-G10-CE-DIGITAL-MICROPROCESSOR",
+        "sourcePage": "80-88",
+        "practicalHours": 18,
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-DIGITAL-U03",
+        "title": "Boolean Algebra and Karnaugh Map",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 3,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-DIGITAL-MICROPROCESSOR",
+        "curriculumSubjectCode": "TVET2078-G10-CE-DIGITAL-MICROPROCESSOR",
+        "sourcePage": "80-88",
+        "unitHours": 10,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-DIGITAL-U03-T01",
+        "title": "Boolean relationships and simplification",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G10-DIGITAL-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-DIGITAL-MICROPROCESSOR",
+        "curriculumSubjectCode": "TVET2078-G10-CE-DIGITAL-MICROPROCESSOR",
+        "sourcePage": "80-88",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-DIGITAL-U03-T02",
+        "title": "Sum-of-products form",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G10-DIGITAL-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-DIGITAL-MICROPROCESSOR",
+        "curriculumSubjectCode": "TVET2078-G10-CE-DIGITAL-MICROPROCESSOR",
+        "sourcePage": "80-88",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-DIGITAL-U03-T03",
+        "title": "Product-of-sums form",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G10-DIGITAL-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-DIGITAL-MICROPROCESSOR",
+        "curriculumSubjectCode": "TVET2078-G10-CE-DIGITAL-MICROPROCESSOR",
+        "sourcePage": "80-88",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-DIGITAL-U03-T04",
+        "title": "Algebraic simplification and Karnaugh maps",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G10-DIGITAL-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-DIGITAL-MICROPROCESSOR",
+        "curriculumSubjectCode": "TVET2078-G10-CE-DIGITAL-MICROPROCESSOR",
+        "sourcePage": "80-88",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-DIGITAL-U03-PRACTICAL",
+        "title": "Suggested practical work — Boolean Algebra and Karnaugh Map",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 90,
+        "parentCode": "TVET2078-G10-DIGITAL-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-DIGITAL-MICROPROCESSOR",
+        "curriculumSubjectCode": "TVET2078-G10-CE-DIGITAL-MICROPROCESSOR",
+        "sourcePage": "80-88",
+        "practicalHours": 7,
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-DIGITAL-U04",
+        "title": "Binary Arithmetic and Combinational Logic",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 4,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-DIGITAL-MICROPROCESSOR",
+        "curriculumSubjectCode": "TVET2078-G10-CE-DIGITAL-MICROPROCESSOR",
+        "sourcePage": "80-88",
+        "unitHours": 13,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-DIGITAL-U04-T01",
+        "title": "Half and full adders",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G10-DIGITAL-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-DIGITAL-MICROPROCESSOR",
+        "curriculumSubjectCode": "TVET2078-G10-CE-DIGITAL-MICROPROCESSOR",
+        "sourcePage": "80-88",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-DIGITAL-U04-T02",
+        "title": "Half and full subtractors",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G10-DIGITAL-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-DIGITAL-MICROPROCESSOR",
+        "curriculumSubjectCode": "TVET2078-G10-CE-DIGITAL-MICROPROCESSOR",
+        "sourcePage": "80-88",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-DIGITAL-U04-T03",
+        "title": "Code converters",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G10-DIGITAL-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-DIGITAL-MICROPROCESSOR",
+        "curriculumSubjectCode": "TVET2078-G10-CE-DIGITAL-MICROPROCESSOR",
+        "sourcePage": "80-88",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-DIGITAL-U04-T04",
+        "title": "Encoders and decoders",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G10-DIGITAL-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-DIGITAL-MICROPROCESSOR",
+        "curriculumSubjectCode": "TVET2078-G10-CE-DIGITAL-MICROPROCESSOR",
+        "sourcePage": "80-88",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-DIGITAL-U04-T05",
+        "title": "Multiplexers and demultiplexers",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 5,
+        "parentCode": "TVET2078-G10-DIGITAL-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-DIGITAL-MICROPROCESSOR",
+        "curriculumSubjectCode": "TVET2078-G10-CE-DIGITAL-MICROPROCESSOR",
+        "sourcePage": "80-88",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-DIGITAL-U04-PRACTICAL",
+        "title": "Suggested practical work — Binary Arithmetic and Combinational Logic",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 90,
+        "parentCode": "TVET2078-G10-DIGITAL-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-DIGITAL-MICROPROCESSOR",
+        "curriculumSubjectCode": "TVET2078-G10-CE-DIGITAL-MICROPROCESSOR",
+        "sourcePage": "80-88",
+        "practicalHours": 15,
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-DIGITAL-U05",
+        "title": "Introduction to Microprocessor and its Components",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 5,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-DIGITAL-MICROPROCESSOR",
+        "curriculumSubjectCode": "TVET2078-G10-CE-DIGITAL-MICROPROCESSOR",
+        "sourcePage": "80-88",
+        "unitHours": 15,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-DIGITAL-U05-T01",
+        "title": "Microprocessor concepts and applications",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G10-DIGITAL-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-DIGITAL-MICROPROCESSOR",
+        "curriculumSubjectCode": "TVET2078-G10-CE-DIGITAL-MICROPROCESSOR",
+        "sourcePage": "80-88",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-DIGITAL-U05-T02",
+        "title": "Microprocessor types",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G10-DIGITAL-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-DIGITAL-MICROPROCESSOR",
+        "curriculumSubjectCode": "TVET2078-G10-CE-DIGITAL-MICROPROCESSOR",
+        "sourcePage": "80-88",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-DIGITAL-U05-T03",
+        "title": "Input/output and memory",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G10-DIGITAL-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-DIGITAL-MICROPROCESSOR",
+        "curriculumSubjectCode": "TVET2078-G10-CE-DIGITAL-MICROPROCESSOR",
+        "sourcePage": "80-88",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-DIGITAL-U05-T04",
+        "title": "ALU, control unit and registers",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G10-DIGITAL-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-DIGITAL-MICROPROCESSOR",
+        "curriculumSubjectCode": "TVET2078-G10-CE-DIGITAL-MICROPROCESSOR",
+        "sourcePage": "80-88",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-DIGITAL-U05-T05",
+        "title": "8085 bus structure and architecture",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 5,
+        "parentCode": "TVET2078-G10-DIGITAL-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-DIGITAL-MICROPROCESSOR",
+        "curriculumSubjectCode": "TVET2078-G10-CE-DIGITAL-MICROPROCESSOR",
+        "sourcePage": "80-88",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-DIGITAL-U05-T06",
+        "title": "Pin configuration, flags, timing and interrupts",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 6,
+        "parentCode": "TVET2078-G10-DIGITAL-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-DIGITAL-MICROPROCESSOR",
+        "curriculumSubjectCode": "TVET2078-G10-CE-DIGITAL-MICROPROCESSOR",
+        "sourcePage": "80-88",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-DIGITAL-U05-T07",
+        "title": "Addressing modes",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 7,
+        "parentCode": "TVET2078-G10-DIGITAL-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-DIGITAL-MICROPROCESSOR",
+        "curriculumSubjectCode": "TVET2078-G10-CE-DIGITAL-MICROPROCESSOR",
+        "sourcePage": "80-88",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-DIGITAL-U05-PRACTICAL",
+        "title": "Suggested practical work — Introduction to Microprocessor and its Components",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 90,
+        "parentCode": "TVET2078-G10-DIGITAL-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-DIGITAL-MICROPROCESSOR",
+        "curriculumSubjectCode": "TVET2078-G10-CE-DIGITAL-MICROPROCESSOR",
+        "sourcePage": "80-88",
+        "practicalHours": 18,
+        "curriculumTrack": "technical_vocational"
+      }
+    ],
+    "cdc_learning_outcomes": [
+      {
+        "code": "TVET2078-G10-DS-U01-LO01",
+        "title": "Explain data structures, classify linear/non-linear forms and describe common operations.",
+        "skillArea": "DATA_STRUCTURE_AND_OOP_CONCEPT_USING_C_",
+        "order": 1,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-DATA-STRUCTURES-OOP",
+        "curriculumSubjectCode": "TVET2078-G10-CE-DATA-STRUCTURES-OOP",
+        "areaTitle": "Basic Introduction to Data Structure",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "sourcePage": "52-60",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-DS-U02-LO01",
+        "title": "Explain OOP and use fundamental C++ syntax and control structures.",
+        "skillArea": "DATA_STRUCTURE_AND_OOP_CONCEPT_USING_C_",
+        "order": 2,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-DATA-STRUCTURES-OOP",
+        "curriculumSubjectCode": "TVET2078-G10-CE-DATA-STRUCTURES-OOP",
+        "areaTitle": "Object-Oriented Programming using C++",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "sourcePage": "52-60",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-DS-U03-LO01",
+        "title": "Declare classes and objects and use members, access control and constructors.",
+        "skillArea": "DATA_STRUCTURE_AND_OOP_CONCEPT_USING_C_",
+        "order": 3,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-DATA-STRUCTURES-OOP",
+        "curriculumSubjectCode": "TVET2078-G10-CE-DATA-STRUCTURES-OOP",
+        "areaTitle": "Class and Object",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "sourcePage": "52-60",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-DS-U04-LO01",
+        "title": "Apply abstraction and encapsulation in object-oriented programs.",
+        "skillArea": "DATA_STRUCTURE_AND_OOP_CONCEPT_USING_C_",
+        "order": 4,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-DATA-STRUCTURES-OOP",
+        "curriculumSubjectCode": "TVET2078-G10-CE-DATA-STRUCTURES-OOP",
+        "areaTitle": "Abstraction and Encapsulation",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "sourcePage": "52-60",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-DS-U05-LO01",
+        "title": "Use inheritance and distinguish its common forms.",
+        "skillArea": "DATA_STRUCTURE_AND_OOP_CONCEPT_USING_C_",
+        "order": 5,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-DATA-STRUCTURES-OOP",
+        "curriculumSubjectCode": "TVET2078-G10-CE-DATA-STRUCTURES-OOP",
+        "areaTitle": "Inheritance",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "sourcePage": "52-60",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-DS-U06-LO01",
+        "title": "Explain polymorphism and demonstrate overriding.",
+        "skillArea": "DATA_STRUCTURE_AND_OOP_CONCEPT_USING_C_",
+        "order": 6,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-DATA-STRUCTURES-OOP",
+        "curriculumSubjectCode": "TVET2078-G10-CE-DATA-STRUCTURES-OOP",
+        "areaTitle": "Polymorphism",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "sourcePage": "52-60",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-HARDWARE-U01-LO01",
+        "title": "Explain basic electronic materials, circuit laws and semiconductor junctions.",
+        "skillArea": "COMPUTER_HARDWARE_ELECTRONICS_REPAIR_AND_MAINTENANCE",
+        "order": 1,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-HARDWARE-REPAIR",
+        "curriculumSubjectCode": "TVET2078-G10-CE-HARDWARE-REPAIR",
+        "areaTitle": "Introduction to Electronic Devices",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "sourcePage": "61-69",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-HARDWARE-U02-LO01",
+        "title": "Identify system components and explain input, processing and display units.",
+        "skillArea": "COMPUTER_HARDWARE_ELECTRONICS_REPAIR_AND_MAINTENANCE",
+        "order": 2,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-HARDWARE-REPAIR",
+        "curriculumSubjectCode": "TVET2078-G10-CE-HARDWARE-REPAIR",
+        "areaTitle": "Introduction to Computer System",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "sourcePage": "61-69",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-HARDWARE-U03-LO01",
+        "title": "Describe core system components and carry out basic configuration tasks.",
+        "skillArea": "COMPUTER_HARDWARE_ELECTRONICS_REPAIR_AND_MAINTENANCE",
+        "order": 3,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-HARDWARE-REPAIR",
+        "curriculumSubjectCode": "TVET2078-G10-CE-HARDWARE-REPAIR",
+        "areaTitle": "Overview on System's Core",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "sourcePage": "61-69",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-HARDWARE-U04-LO01",
+        "title": "Apply a systematic troubleshooting process to common computer faults.",
+        "skillArea": "COMPUTER_HARDWARE_ELECTRONICS_REPAIR_AND_MAINTENANCE",
+        "order": 4,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-HARDWARE-REPAIR",
+        "curriculumSubjectCode": "TVET2078-G10-CE-HARDWARE-REPAIR",
+        "areaTitle": "Troubleshooting Techniques",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "sourcePage": "61-69",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-HARDWARE-U05-LO01",
+        "title": "Perform preventive maintenance and diagnose common hardware/software issues.",
+        "skillArea": "COMPUTER_HARDWARE_ELECTRONICS_REPAIR_AND_MAINTENANCE",
+        "order": 5,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-HARDWARE-REPAIR",
+        "curriculumSubjectCode": "TVET2078-G10-CE-HARDWARE-REPAIR",
+        "areaTitle": "Repair and Maintenance",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "sourcePage": "61-69",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-HARDWARE-U06-LO01",
+        "title": "Configure backup and recovery practices and explain RAID.",
+        "skillArea": "COMPUTER_HARDWARE_ELECTRONICS_REPAIR_AND_MAINTENANCE",
+        "order": 6,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-HARDWARE-REPAIR",
+        "curriculumSubjectCode": "TVET2078-G10-CE-HARDWARE-REPAIR",
+        "areaTitle": "Backup and Recovery",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "sourcePage": "61-69",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-DBMS-U01-LO01",
+        "title": "Explain database fundamentals, users, architecture and schema.",
+        "skillArea": "DATABASE_MANAGEMENT_SYSTEM",
+        "order": 1,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-DBMS",
+        "curriculumSubjectCode": "TVET2078-G10-CE-DBMS",
+        "areaTitle": "Introduction to Database System",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "sourcePage": "70-79",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-DBMS-U02-LO01",
+        "title": "Design and interpret entity-relationship models and keys.",
+        "skillArea": "DATABASE_MANAGEMENT_SYSTEM",
+        "order": 2,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-DBMS",
+        "curriculumSubjectCode": "TVET2078-G10-CE-DBMS",
+        "areaTitle": "Entity Relationship Model",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "sourcePage": "70-79",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-DBMS-U03-LO01",
+        "title": "Explain relational concepts and map ER models to relational structures.",
+        "skillArea": "DATABASE_MANAGEMENT_SYSTEM",
+        "order": 3,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-DBMS",
+        "curriculumSubjectCode": "TVET2078-G10-CE-DBMS",
+        "areaTitle": "Relational Model",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "sourcePage": "70-79",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-DBMS-U04-LO01",
+        "title": "Use SQL commands, clauses, joins and views to manage relational data.",
+        "skillArea": "DATABASE_MANAGEMENT_SYSTEM",
+        "order": 4,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-DBMS",
+        "curriculumSubjectCode": "TVET2078-G10-CE-DBMS",
+        "areaTitle": "SQL Overview",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "sourcePage": "70-79",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-DBMS-U05-LO01",
+        "title": "Apply functional dependencies and normalization to relational design.",
+        "skillArea": "DATABASE_MANAGEMENT_SYSTEM",
+        "order": 5,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-DBMS",
+        "curriculumSubjectCode": "TVET2078-G10-CE-DBMS",
+        "areaTitle": "Relational Database Design",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "sourcePage": "70-79",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-DBMS-U06-LO01",
+        "title": "Explain transactions, concurrency and ACID properties.",
+        "skillArea": "DATABASE_MANAGEMENT_SYSTEM",
+        "order": 6,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-DBMS",
+        "curriculumSubjectCode": "TVET2078-G10-CE-DBMS",
+        "areaTitle": "Database Transaction",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "sourcePage": "70-79",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-DBMS-U07-LO01",
+        "title": "Plan database backup, recovery and basic security measures.",
+        "skillArea": "DATABASE_MANAGEMENT_SYSTEM",
+        "order": 7,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-DBMS",
+        "curriculumSubjectCode": "TVET2078-G10-CE-DBMS",
+        "areaTitle": "Database Backup, Recovery and Security",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "sourcePage": "70-79",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-DIGITAL-U01-LO01",
+        "title": "Convert between number systems and perform basic binary arithmetic.",
+        "skillArea": "DIGITAL_DESIGN_AND_MICROPROCESSOR",
+        "order": 1,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-DIGITAL-MICROPROCESSOR",
+        "curriculumSubjectCode": "TVET2078-G10-CE-DIGITAL-MICROPROCESSOR",
+        "areaTitle": "Number System and Binary Arithmetic Operations",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "sourcePage": "80-88",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-DIGITAL-U02-LO01",
+        "title": "Interpret logic-gate symbols and truth tables and apply gate logic.",
+        "skillArea": "DIGITAL_DESIGN_AND_MICROPROCESSOR",
+        "order": 2,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-DIGITAL-MICROPROCESSOR",
+        "curriculumSubjectCode": "TVET2078-G10-CE-DIGITAL-MICROPROCESSOR",
+        "areaTitle": "Concept of Logic Gates",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "sourcePage": "80-88",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-DIGITAL-U03-LO01",
+        "title": "Simplify Boolean expressions using algebraic and Karnaugh-map methods.",
+        "skillArea": "DIGITAL_DESIGN_AND_MICROPROCESSOR",
+        "order": 3,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-DIGITAL-MICROPROCESSOR",
+        "curriculumSubjectCode": "TVET2078-G10-CE-DIGITAL-MICROPROCESSOR",
+        "areaTitle": "Boolean Algebra and Karnaugh Map",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "sourcePage": "80-88",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-DIGITAL-U04-LO01",
+        "title": "Explain and construct basic combinational logic circuits.",
+        "skillArea": "DIGITAL_DESIGN_AND_MICROPROCESSOR",
+        "order": 4,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-DIGITAL-MICROPROCESSOR",
+        "curriculumSubjectCode": "TVET2078-G10-CE-DIGITAL-MICROPROCESSOR",
+        "areaTitle": "Binary Arithmetic and Combinational Logic",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "sourcePage": "80-88",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-DIGITAL-U05-LO01",
+        "title": "Explain microprocessor architecture and identify the principal components of an 8085 system.",
+        "skillArea": "DIGITAL_DESIGN_AND_MICROPROCESSOR",
+        "order": 5,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-COMPUTER-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CE-G10-DIGITAL-MICROPROCESSOR",
+        "curriculumSubjectCode": "TVET2078-G10-CE-DIGITAL-MICROPROCESSOR",
+        "areaTitle": "Introduction to Microprocessor and its Components",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "sourcePage": "80-88",
+        "curriculumTrack": "technical_vocational"
+      }
+    ]
+  }
+}
