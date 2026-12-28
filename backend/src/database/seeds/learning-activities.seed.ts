@@ -3749,6 +3749,13 @@ const gradeFourNepaliTeacherGuideRows: Array<{ day: number; pdfPage: number; pri
       { skillArea: 'writing', indicator: 'Compose a paragraph on the specified topic.' },
     ],
   },
+  {
+    day: 9, pdfPage: 83, printedPage: 76, unitCode: 'SPORTS', themeTitle: 'खेलकुदको महत्व',
+    outcomes: [
+      { skillArea: 'listening', indicator: 'Listen to the specified passage, answer oral questions and distinguish true from false statements.' },
+      { skillArea: 'writing', indicator: 'Present a paragraph composed on the specified topic as a project task.' },
+    ],
+  },
 ];
 const gradeFourNepaliTeacherGuideLearningOutcomes = gradeFourNepaliTeacherGuideRows.flatMap((group) =>
   group.outcomes.map((outcome, index) => ({
