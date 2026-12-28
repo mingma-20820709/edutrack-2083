@@ -1467,6 +1467,34 @@
       "edition": "2083 BS",
       "verificationStatus": "catalog_verified",
       "notes": "Official CDC guidance hosted on CEHRD Learning Portal. Inspected searchable PDF excerpts: it directs Grades 4–5 toward formative internal assessment integrated with teaching-learning, including classwork, participation, written/oral work, performance, presentations, projects, practical and creative work, maintained in individual portfolios. It describes a four-level achievement scale (Below basic=1, Basic=2, Proficient=3, Advanced=4) and subject/unit-specific assessment tools in the annexes. This is supplementary assessment guidance, not a replacement for the Grade 4–5 curriculum. Full annex-by-annex extraction and page-level validation remain pending."
+    },
+    {
+      "code": "CDC-G4-5-COMPULSORY-PUBLICATION-INDEX-2082",
+      "title": "आधारभूत शिक्षा पाठ्यक्रम, २०७८ (कक्षा ४-५) अनिवार्य विषयहरु",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/content/203/basic-education-curriculum-2078-grade-4-5-compulsory/",
+      "sourceType": "official_curriculum_publication_page",
+      "coverage": [
+        "Grades 4-5",
+        "Compulsory curriculum"
+      ],
+      "edition": "Curriculum 2078; CDC publication page dated 5 Bhadra 2082",
+      "verificationStatus": "catalog_verified",
+      "notes": "Official CDC publication page for the Grade 4–5 compulsory curriculum. The linked curriculum file still requires complete retrieval, page-by-page inspection and structured extraction before content records can be imported."
+    },
+    {
+      "code": "CDC-G6-8-COMPULSORY-PUBLICATION-2079-INDEX-2082",
+      "title": "आधारभूत शिक्षा पाठ्यक्रम, २०७९ (कक्षा ६-८) अनिवार्य विषयहरु",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://www.moecdc.gov.np/category/course--g-/?page=4",
+      "sourceType": "official_curriculum_publication_index",
+      "coverage": [
+        "Grades 6-8",
+        "Compulsory subjects"
+      ],
+      "edition": "2079 BS; CDC publication listing dated 23 Ashoj 2082",
+      "verificationStatus": "catalog_verified",
+      "notes": "CDC publication index explicitly lists the Grade 6–8 compulsory curriculum as 2079, distinct from the 2077 425-page basic curriculum catalogue record. Resolve the exact linked PDF and verify subject-level editions before extracting or assuming supersession."
     }
   ]
 }
