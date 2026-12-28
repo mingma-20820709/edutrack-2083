@@ -185,3 +185,10 @@ These rows are normalized transcriptions from the scanned Nepali learning-outcom
 The Grade 4 and Grade 5 assessment forms on physical PDF pages 123-148 add 174 first-pass learning-outcome indicators: 86 for Grade 4 (pages 123-135) and 88 for Grade 5 (pages 136-148). The subject is stored as `HPE`, with the guide's areas preserved, including personal/environmental hygiene, nutrition, disease prevention and safety, drill and exercise, athletics/gymnastics, local and ball games, yoga, drawing/colour, printing/clay/collage/construction, singing/music, and dance/acting.
 
 The records retain grade, source version 2083, page provenance, and assessment-task/tool suggestions. The latter are implementation aids and not additional CDC-prescribed outcomes. These are normalized first-pass transcriptions from the scanned Nepali columns; subject editors must verify terminology and each indicator against the source page images before production use. This import does not provide the complete HPE curriculum unit/lesson/topic hierarchy.
+
+### Grade 5 Nepali assessment annex
+
+The Grade 5 Nepali forms on physical PDF pages 33-47 (printed pages 32-46) add 90 first-pass learning-outcome indicators across 15 content areas, with six indicators per area. Each indicator records the six language dimensions shown in the source: listening, speaking, reading, writing, vocabulary, and language structure. The source version is 2083 and page provenance is retained.
+
+The inspected annex pages identify Grade 5; they are not Grade 4 Nepali forms. This import therefore adds Grade 5 only and does not infer Grade 4 outcomes. The Nepali text is normalized from scanned pages and requires editorial review, particularly legacy-font/OCR-sensitive terms in the vocabulary and grammar indicators.
+
