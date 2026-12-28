@@ -1356,6 +1356,2062 @@
         ]
       }
     ],
-    "cdc_learning_outcomes": []
+    "cdc_learning_outcomes": [
+      {
+        "code": "BAS2078-G4-ENG-LO-001-LISTENING",
+        "title": "Understand slow and carefully articulated English.",
+        "skillArea": "LISTENING",
+        "order": 1,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G4-ENGLISH",
+        "sourcePage": "46-47",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-ENG-LO-002-LISTENING",
+        "title": "Retrieve specific information (e.g., time, place, person, date) from texts on familiar topics of everyday life.",
+        "skillArea": "LISTENING",
+        "order": 2,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G4-ENGLISH",
+        "sourcePage": "46-47",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-ENG-LO-003-LISTENING",
+        "title": "Recognise familiar words and basic phrases and expressions relating to themselves, family and immediate surroundings.",
+        "skillArea": "LISTENING",
+        "order": 3,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G4-ENGLISH",
+        "sourcePage": "46-47",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-ENG-LO-004-LISTENING",
+        "title": "Follow short simple directions.",
+        "skillArea": "LISTENING",
+        "order": 4,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G4-ENGLISH",
+        "sourcePage": "46-47",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-ENG-LO-005-LISTENING",
+        "title": "Understand simple spoken descriptions about people, places and objects.",
+        "skillArea": "LISTENING",
+        "order": 5,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G4-ENGLISH",
+        "sourcePage": "46-47",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-ENG-LO-006-LISTENING",
+        "title": "Respond to simple questions in areas of immediate need.",
+        "skillArea": "LISTENING",
+        "order": 6,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G4-ENGLISH",
+        "sourcePage": "46-47",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-ENG-LO-007-LISTENING",
+        "title": "Respond to rhymes and songs having simple structures and rhyming patterns.",
+        "skillArea": "LISTENING",
+        "order": 7,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G4-ENGLISH",
+        "sourcePage": "46-47",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-ENG-LO-008-LISTENING",
+        "title": "Respond to a narrative containing an event and one exchange.",
+        "skillArea": "LISTENING",
+        "order": 8,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G4-ENGLISH",
+        "sourcePage": "46-47",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-ENG-LO-009-SPEAKING",
+        "title": "Ask and answer simple questions in areas of immediate need.",
+        "skillArea": "SPEAKING",
+        "order": 9,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G4-ENGLISH",
+        "sourcePage": "46-47",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-ENG-LO-010-SPEAKING",
+        "title": "Use appropriate phrases and sentences to introduce themselves.",
+        "skillArea": "SPEAKING",
+        "order": 10,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G4-ENGLISH",
+        "sourcePage": "46-47",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-ENG-LO-011-SPEAKING",
+        "title": "Ask and answer questions about themselves and other people.",
+        "skillArea": "SPEAKING",
+        "order": 11,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G4-ENGLISH",
+        "sourcePage": "46-47",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-ENG-LO-012-SPEAKING",
+        "title": "Communicate in a simple way that involves repetition and rephrasing.",
+        "skillArea": "SPEAKING",
+        "order": 12,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G4-ENGLISH",
+        "sourcePage": "46-47",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-ENG-LO-013-SPEAKING",
+        "title": "Initiate and respond to simple statements in areas of immediate need or on familiar topics.",
+        "skillArea": "SPEAKING",
+        "order": 13,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G4-ENGLISH",
+        "sourcePage": "46-47",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-ENG-LO-014-SPEAKING",
+        "title": "Use numbers, quantities, cost and time while speaking.",
+        "skillArea": "SPEAKING",
+        "order": 14,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G4-ENGLISH",
+        "sourcePage": "46-47",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-ENG-LO-015-SPEAKING",
+        "title": "Give simple descriptions of people, places, objects and pictures.",
+        "skillArea": "SPEAKING",
+        "order": 15,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G4-ENGLISH",
+        "sourcePage": "46-47",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-ENG-LO-016-SPEAKING",
+        "title": "Narrate short and simple stories.",
+        "skillArea": "SPEAKING",
+        "order": 16,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G4-ENGLISH",
+        "sourcePage": "46-47",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-ENG-LO-017-SPEAKING",
+        "title": "Express agreement or disagreement with someone using short and simple phrases.",
+        "skillArea": "SPEAKING",
+        "order": 17,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G4-ENGLISH",
+        "sourcePage": "46-47",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-ENG-LO-018-SPEAKING",
+        "title": "Participate in a variety of short and simple conversations.",
+        "skillArea": "SPEAKING",
+        "order": 18,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G4-ENGLISH",
+        "sourcePage": "46-47",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-ENG-LO-019-READING",
+        "title": "Retrieve specific information from short simple texts.",
+        "skillArea": "READING",
+        "order": 19,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G4-ENGLISH",
+        "sourcePage": "46-47",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-ENG-LO-020-READING",
+        "title": "Get an idea of the content of simple informational materials with the help of visual support.",
+        "skillArea": "READING",
+        "order": 20,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G4-ENGLISH",
+        "sourcePage": "46-47",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-ENG-LO-021-READING",
+        "title": "Read and follow short and simple written directions on how to get from one place to another.",
+        "skillArea": "READING",
+        "order": 21,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G4-ENGLISH",
+        "sourcePage": "46-47",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-ENG-LO-022-READING",
+        "title": "Read and retrieve information from short factual texts with the help of pictures.",
+        "skillArea": "READING",
+        "order": 22,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G4-ENGLISH",
+        "sourcePage": "46-47",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-ENG-LO-023-READING",
+        "title": "Read and understand short and simple stories.",
+        "skillArea": "READING",
+        "order": 23,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G4-ENGLISH",
+        "sourcePage": "46-47",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-ENG-LO-024-READING",
+        "title": "Make simple inferences from reading materials.",
+        "skillArea": "READING",
+        "order": 24,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G4-ENGLISH",
+        "sourcePage": "46-47",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-ENG-LO-025-READING",
+        "title": "Read and understand short and simple poems.",
+        "skillArea": "READING",
+        "order": 25,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G4-ENGLISH",
+        "sourcePage": "46-47",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-ENG-LO-026-READING",
+        "title": "Guess the meaning of unfamiliar words from contexts.",
+        "skillArea": "READING",
+        "order": 26,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G4-ENGLISH",
+        "sourcePage": "46-47",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-ENG-LO-027-READING",
+        "title": "Consult an English dictionary to look for the meaning.",
+        "skillArea": "READING",
+        "order": 27,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G4-ENGLISH",
+        "sourcePage": "46-47",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-ENG-LO-028-WRITING",
+        "title": "Copy out short texts presented in standard printed format.",
+        "skillArea": "WRITING",
+        "order": 28,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G4-ENGLISH",
+        "sourcePage": "46-47",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-ENG-LO-029-WRITING",
+        "title": "Use simple words and phrases to describe objects of everyday use.",
+        "skillArea": "WRITING",
+        "order": 29,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G4-ENGLISH",
+        "sourcePage": "46-47",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-ENG-LO-030-WRITING",
+        "title": "Write short and simple sentences about likes and dislikes, family and school activities.",
+        "skillArea": "WRITING",
+        "order": 30,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G4-ENGLISH",
+        "sourcePage": "46-47",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-ENG-LO-031-WRITING",
+        "title": "Write simple paragraphs about themselves and on familiar topics.",
+        "skillArea": "WRITING",
+        "order": 31,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G4-ENGLISH",
+        "sourcePage": "46-47",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-ENG-LO-032-WRITING",
+        "title": "Write short simple postcards, messages, letters and e-mails.",
+        "skillArea": "WRITING",
+        "order": 32,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G4-ENGLISH",
+        "sourcePage": "46-47",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-ENG-LO-033-WRITING",
+        "title": "Write date, name, nationality, address, age and date of birth on a registration form.",
+        "skillArea": "WRITING",
+        "order": 33,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G4-ENGLISH",
+        "sourcePage": "46-47",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-ENG-LO-034-WRITING",
+        "title": "Link words or sentences with very basic connectors (and, but, because).",
+        "skillArea": "WRITING",
+        "order": 34,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G4-ENGLISH",
+        "sourcePage": "46-47",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-ENG-LO-035-WRITING",
+        "title": "Write about pictures and familiar topics using short and simple phrases and sentences.",
+        "skillArea": "WRITING",
+        "order": 35,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G4-ENGLISH",
+        "sourcePage": "46-47",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-ENG-LO-036-WRITING",
+        "title": "Describe people, places and things in simple sentences.",
+        "skillArea": "WRITING",
+        "order": 36,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G4-ENGLISH",
+        "sourcePage": "46-47",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-ENG-LO-037-WRITING",
+        "title": "Use basic punctuation marks correctly.",
+        "skillArea": "WRITING",
+        "order": 37,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G4-ENGLISH",
+        "sourcePage": "46-47",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-ENG-LO-038-WRITING",
+        "title": "Write short and simple creative stories (completion and ordering).",
+        "skillArea": "WRITING",
+        "order": 38,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G4-ENGLISH",
+        "sourcePage": "46-47",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-ENG-LO-039-WRITING",
+        "title": "Write very simple poems and stories.",
+        "skillArea": "WRITING",
+        "order": 39,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G4-ENGLISH",
+        "sourcePage": "46-47",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-ENG-LO-001-LISTENING",
+        "title": "Understand slow and carefully articulated English.",
+        "skillArea": "LISTENING",
+        "order": 1,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G5-ENGLISH",
+        "sourcePage": "46-47",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-ENG-LO-002-LISTENING",
+        "title": "Retrieve specific information (e.g., time, place, person, date) from texts on familiar topics of everyday life.",
+        "skillArea": "LISTENING",
+        "order": 2,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G5-ENGLISH",
+        "sourcePage": "46-47",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-ENG-LO-003-LISTENING",
+        "title": "Recognise familiar words and basic phrases and expressions relating to themselves, family and immediate surroundings.",
+        "skillArea": "LISTENING",
+        "order": 3,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G5-ENGLISH",
+        "sourcePage": "46-47",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-ENG-LO-004-LISTENING",
+        "title": "Follow short simple instructions and directions.",
+        "skillArea": "LISTENING",
+        "order": 4,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G5-ENGLISH",
+        "sourcePage": "46-47",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-ENG-LO-005-LISTENING",
+        "title": "Understand simple spoken descriptions about people, places and objects.",
+        "skillArea": "LISTENING",
+        "order": 5,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G5-ENGLISH",
+        "sourcePage": "46-47",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-ENG-LO-006-LISTENING",
+        "title": "Respond to simple questions in areas of immediate need or on familiar topics.",
+        "skillArea": "LISTENING",
+        "order": 6,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G5-ENGLISH",
+        "sourcePage": "46-47",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-ENG-LO-007-LISTENING",
+        "title": "Respond to rhymes and songs having simple structures and rhyming patterns.",
+        "skillArea": "LISTENING",
+        "order": 7,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G5-ENGLISH",
+        "sourcePage": "46-47",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-ENG-LO-008-LISTENING",
+        "title": "Respond to a narrative containing an event and two exchanges.",
+        "skillArea": "LISTENING",
+        "order": 8,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G5-ENGLISH",
+        "sourcePage": "46-47",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-ENG-LO-009-SPEAKING",
+        "title": "Ask and answer simple questions in areas of immediate need or on familiar topics.",
+        "skillArea": "SPEAKING",
+        "order": 9,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G5-ENGLISH",
+        "sourcePage": "46-47",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-ENG-LO-010-SPEAKING",
+        "title": "Use appropriate phrases and sentences to introduce themselves and others.",
+        "skillArea": "SPEAKING",
+        "order": 10,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G5-ENGLISH",
+        "sourcePage": "46-47",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-ENG-LO-011-SPEAKING",
+        "title": "Ask and answer questions about themselves, other people and their surroundings.",
+        "skillArea": "SPEAKING",
+        "order": 11,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G5-ENGLISH",
+        "sourcePage": "46-47",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-ENG-LO-012-SPEAKING",
+        "title": "Communicate in a simple way that involves repetition, rephrasing and repair.",
+        "skillArea": "SPEAKING",
+        "order": 12,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G5-ENGLISH",
+        "sourcePage": "46-47",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-ENG-LO-013-SPEAKING",
+        "title": "Initiate and respond to simple statements on familiar topics.",
+        "skillArea": "SPEAKING",
+        "order": 13,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G5-ENGLISH",
+        "sourcePage": "46-47",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-ENG-LO-014-SPEAKING",
+        "title": "Use numbers, quantities, cost and time while speaking.",
+        "skillArea": "SPEAKING",
+        "order": 14,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G5-ENGLISH",
+        "sourcePage": "46-47",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-ENG-LO-015-SPEAKING",
+        "title": "Give simple descriptions of people, places, objects, pictures and actions.",
+        "skillArea": "SPEAKING",
+        "order": 15,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G5-ENGLISH",
+        "sourcePage": "46-47",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-ENG-LO-016-SPEAKING",
+        "title": "Narrate short and simple stories.",
+        "skillArea": "SPEAKING",
+        "order": 16,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G5-ENGLISH",
+        "sourcePage": "46-47",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-ENG-LO-017-SPEAKING",
+        "title": "Express agreement or disagreement with someone using simple phrases.",
+        "skillArea": "SPEAKING",
+        "order": 17,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G5-ENGLISH",
+        "sourcePage": "46-47",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-ENG-LO-018-SPEAKING",
+        "title": "Participate in a variety of simple conversations.",
+        "skillArea": "SPEAKING",
+        "order": 18,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G5-ENGLISH",
+        "sourcePage": "46-47",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-ENG-LO-019-READING",
+        "title": "Retrieve specific information from short simple texts.",
+        "skillArea": "READING",
+        "order": 19,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G5-ENGLISH",
+        "sourcePage": "46-47",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-ENG-LO-020-READING",
+        "title": "Get an idea of the content of simple informational materials with or without visual support.",
+        "skillArea": "READING",
+        "order": 20,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G5-ENGLISH",
+        "sourcePage": "46-47",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-ENG-LO-021-READING",
+        "title": "Read and follow short and simple written directions on how to get from one place to another.",
+        "skillArea": "READING",
+        "order": 21,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G5-ENGLISH",
+        "sourcePage": "46-47",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-ENG-LO-022-READING",
+        "title": "Read and retrieve information from short factual texts with or without pictures.",
+        "skillArea": "READING",
+        "order": 22,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G5-ENGLISH",
+        "sourcePage": "46-47",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-ENG-LO-023-READING",
+        "title": "Read and understand simple stories.",
+        "skillArea": "READING",
+        "order": 23,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G5-ENGLISH",
+        "sourcePage": "46-47",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-ENG-LO-024-READING",
+        "title": "Make simple inferences from reading materials.",
+        "skillArea": "READING",
+        "order": 24,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G5-ENGLISH",
+        "sourcePage": "46-47",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-ENG-LO-025-READING",
+        "title": "Read and understand simple poems.",
+        "skillArea": "READING",
+        "order": 25,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G5-ENGLISH",
+        "sourcePage": "46-47",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-ENG-LO-026-READING",
+        "title": "Guess the meaning of unfamiliar words from contexts.",
+        "skillArea": "READING",
+        "order": 26,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G5-ENGLISH",
+        "sourcePage": "46-47",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-ENG-LO-027-READING",
+        "title": "Consult an English dictionary to look for the meaning.",
+        "skillArea": "READING",
+        "order": 27,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G5-ENGLISH",
+        "sourcePage": "46-47",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-ENG-LO-028-WRITING",
+        "title": "Copy out short texts presented in standard printed format.",
+        "skillArea": "WRITING",
+        "order": 28,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G5-ENGLISH",
+        "sourcePage": "46-47",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-ENG-LO-029-WRITING",
+        "title": "Use simple words and phrases to describe objects of everyday use.",
+        "skillArea": "WRITING",
+        "order": 29,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G5-ENGLISH",
+        "sourcePage": "46-47",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-ENG-LO-030-WRITING",
+        "title": "Write short and simple sentences about likes and dislikes, family, school activities and free-time activities.",
+        "skillArea": "WRITING",
+        "order": 30,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G5-ENGLISH",
+        "sourcePage": "46-47",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-ENG-LO-031-WRITING",
+        "title": "Write simple paragraphs about themselves and on familiar topics.",
+        "skillArea": "WRITING",
+        "order": 31,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G5-ENGLISH",
+        "sourcePage": "46-47",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-ENG-LO-032-WRITING",
+        "title": "Write short simple postcards, messages, notes, letters and e-mails.",
+        "skillArea": "WRITING",
+        "order": 32,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G5-ENGLISH",
+        "sourcePage": "46-47",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-ENG-LO-033-WRITING",
+        "title": "Write date, name, nationality, address, age and date of birth on a registration form.",
+        "skillArea": "WRITING",
+        "order": 33,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G5-ENGLISH",
+        "sourcePage": "46-47",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-ENG-LO-034-WRITING",
+        "title": "Link words or sentences with basic connectors (and, but, because, so).",
+        "skillArea": "WRITING",
+        "order": 34,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G5-ENGLISH",
+        "sourcePage": "46-47",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-ENG-LO-035-WRITING",
+        "title": "Write about pictures and familiar topics using simple phrases and sentences.",
+        "skillArea": "WRITING",
+        "order": 35,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G5-ENGLISH",
+        "sourcePage": "46-47",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-ENG-LO-036-WRITING",
+        "title": "Describe people, places and things.",
+        "skillArea": "WRITING",
+        "order": 36,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G5-ENGLISH",
+        "sourcePage": "46-47",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-ENG-LO-037-WRITING",
+        "title": "Use basic punctuation marks correctly.",
+        "skillArea": "WRITING",
+        "order": 37,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G5-ENGLISH",
+        "sourcePage": "46-47",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-ENG-LO-038-WRITING",
+        "title": "Write short and creative stories (completion and ordering).",
+        "skillArea": "WRITING",
+        "order": 38,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G5-ENGLISH",
+        "sourcePage": "46-47",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-ENG-LO-039-WRITING",
+        "title": "Write simple poems and stories.",
+        "skillArea": "WRITING",
+        "order": 39,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G5-ENGLISH",
+        "sourcePage": "46-47",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-MATH-LO-001-GEOMETRY",
+        "title": "Measure and draw angles from 0° to 180° in multiples of 10° using a protractor.",
+        "skillArea": "GEOMETRY",
+        "order": 1,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G4-MATHEMATICS",
+        "sourcePage": "62-65",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-MATH-LO-002-GEOMETRY",
+        "title": "Identify the vertices, sides and angles of triangles and quadrilaterals.",
+        "skillArea": "GEOMETRY",
+        "order": 2,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G4-MATHEMATICS",
+        "sourcePage": "62-65",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-MATH-LO-003-GEOMETRY",
+        "title": "Measure the lengths of the sides of triangles and quadrilaterals.",
+        "skillArea": "GEOMETRY",
+        "order": 3,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G4-MATHEMATICS",
+        "sourcePage": "62-65",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-MATH-LO-004-GEOMETRY",
+        "title": "Identify the vertices, edges and faces of cubes and cuboids.",
+        "skillArea": "GEOMETRY",
+        "order": 4,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G4-MATHEMATICS",
+        "sourcePage": "62-65",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-MATH-LO-005-ARITHMETIC",
+        "title": "Represent, read and write numbers up to seven digits in place-value tables using Devanagari and Hindu-Arabic numerals according to the national system.",
+        "skillArea": "ARITHMETIC",
+        "order": 5,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G4-MATHEMATICS",
+        "sourcePage": "62-65",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-MATH-LO-006-ARITHMETIC",
+        "title": "Round four-digit numbers to the nearest ten and hundred.",
+        "skillArea": "ARITHMETIC",
+        "order": 6,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G4-MATHEMATICS",
+        "sourcePage": "62-65",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-MATH-LO-007-ARITHMETIC",
+        "title": "Add numbers up to five digits.",
+        "skillArea": "ARITHMETIC",
+        "order": 7,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G4-MATHEMATICS",
+        "sourcePage": "62-65",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-MATH-LO-008-ARITHMETIC",
+        "title": "Subtract numbers up to five digits.",
+        "skillArea": "ARITHMETIC",
+        "order": 8,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G4-MATHEMATICS",
+        "sourcePage": "62-65",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-MATH-LO-009-ARITHMETIC",
+        "title": "Multiply a number of up to three digits by a number of up to three digits.",
+        "skillArea": "ARITHMETIC",
+        "order": 9,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G4-MATHEMATICS",
+        "sourcePage": "62-65",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-MATH-LO-010-ARITHMETIC",
+        "title": "Divide a number of up to three digits by a number of up to two digits.",
+        "skillArea": "ARITHMETIC",
+        "order": 10,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G4-MATHEMATICS",
+        "sourcePage": "62-65",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-MATH-LO-011-ARITHMETIC",
+        "title": "Solve problems involving addition and subtraction.",
+        "skillArea": "ARITHMETIC",
+        "order": 11,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G4-MATHEMATICS",
+        "sourcePage": "62-65",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-MATH-LO-012-ARITHMETIC",
+        "title": "Compare fractions with like denominators.",
+        "skillArea": "ARITHMETIC",
+        "order": 12,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G4-MATHEMATICS",
+        "sourcePage": "62-65",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-MATH-LO-013-ARITHMETIC",
+        "title": "Distinguish proper fractions, improper fractions and mixed numbers.",
+        "skillArea": "ARITHMETIC",
+        "order": 13,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G4-MATHEMATICS",
+        "sourcePage": "62-65",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-MATH-LO-014-ARITHMETIC",
+        "title": "Represent tenths and hundredths using pictures, fractions and decimals.",
+        "skillArea": "ARITHMETIC",
+        "order": 14,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G4-MATHEMATICS",
+        "sourcePage": "62-65",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-MATH-LO-015-ARITHMETIC",
+        "title": "Establish the relationship among fractions, decimals and percentages using pictures.",
+        "skillArea": "ARITHMETIC",
+        "order": 15,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G4-MATHEMATICS",
+        "sourcePage": "62-65",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-MATH-LO-016-MEASUREMENT",
+        "title": "Convert units of time (year and month, day and hour, hour and minute, week and day).",
+        "skillArea": "MEASUREMENT",
+        "order": 16,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G4-MATHEMATICS",
+        "sourcePage": "62-65",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-MATH-LO-017-MEASUREMENT",
+        "title": "Perform multiplication and division involving rupees and paisa.",
+        "skillArea": "MEASUREMENT",
+        "order": 17,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G4-MATHEMATICS",
+        "sourcePage": "62-65",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-MATH-LO-018-MEASUREMENT",
+        "title": "Convert units of distance (centimetres and millimetres, metres and centimetres, kilometres and metres).",
+        "skillArea": "MEASUREMENT",
+        "order": 18,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G4-MATHEMATICS",
+        "sourcePage": "62-65",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-MATH-LO-019-MEASUREMENT",
+        "title": "Add and subtract distances expressed in centimetres, metres and kilometres.",
+        "skillArea": "MEASUREMENT",
+        "order": 19,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G4-MATHEMATICS",
+        "sourcePage": "62-65",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-MATH-LO-020-MEASUREMENT",
+        "title": "Convert litres and millilitres.",
+        "skillArea": "MEASUREMENT",
+        "order": 20,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G4-MATHEMATICS",
+        "sourcePage": "62-65",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-MATH-LO-021-MEASUREMENT",
+        "title": "Add and subtract litres and millilitres.",
+        "skillArea": "MEASUREMENT",
+        "order": 21,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G4-MATHEMATICS",
+        "sourcePage": "62-65",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-MATH-LO-022-MEASUREMENT",
+        "title": "Convert units of weight (kilograms and grams; kilograms and quintals).",
+        "skillArea": "MEASUREMENT",
+        "order": 22,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G4-MATHEMATICS",
+        "sourcePage": "62-65",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-MATH-LO-023-MEASUREMENT",
+        "title": "Add and subtract grams, kilograms and quintals.",
+        "skillArea": "MEASUREMENT",
+        "order": 23,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G4-MATHEMATICS",
+        "sourcePage": "62-65",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-MATH-LO-024-MEASUREMENT",
+        "title": "Find the area and perimeter of rectangular and square surfaces using square grids.",
+        "skillArea": "MEASUREMENT",
+        "order": 24,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G4-MATHEMATICS",
+        "sourcePage": "62-65",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-MATH-LO-025-STATISTICS",
+        "title": "Obtain and communicate information from bills.",
+        "skillArea": "STATISTICS",
+        "order": 25,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G4-MATHEMATICS",
+        "sourcePage": "62-65",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-MATH-LO-026-STATISTICS",
+        "title": "Obtain and communicate information from a simple budget.",
+        "skillArea": "STATISTICS",
+        "order": 26,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G4-MATHEMATICS",
+        "sourcePage": "62-65",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-MATH-LO-027-STATISTICS",
+        "title": "Obtain and communicate information from a given bar chart.",
+        "skillArea": "STATISTICS",
+        "order": 27,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G4-MATHEMATICS",
+        "sourcePage": "62-65",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-MATH-LO-028-ALGEBRA",
+        "title": "Perform addition, subtraction, multiplication and division using brackets.",
+        "skillArea": "ALGEBRA",
+        "order": 28,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G4-MATHEMATICS",
+        "sourcePage": "62-65",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-MATH-LO-029-ALGEBRA",
+        "title": "Identify variables and constants.",
+        "skillArea": "ALGEBRA",
+        "order": 29,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G4-MATHEMATICS",
+        "sourcePage": "62-65",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-MATH-LO-001-GEOMETRY",
+        "title": "Measure and draw angles from 0° to 180° using a protractor.",
+        "skillArea": "GEOMETRY",
+        "order": 1,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G5-MATHEMATICS",
+        "sourcePage": "62-65",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-MATH-LO-002-GEOMETRY",
+        "title": "Measure the interior angles of given triangles and quadrilaterals.",
+        "skillArea": "GEOMETRY",
+        "order": 2,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G5-MATHEMATICS",
+        "sourcePage": "62-65",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-MATH-LO-003-GEOMETRY",
+        "title": "Distinguish right, obtuse and acute angles.",
+        "skillArea": "GEOMETRY",
+        "order": 3,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G5-MATHEMATICS",
+        "sourcePage": "62-65",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-MATH-LO-004-GEOMETRY",
+        "title": "Draw perpendicular and parallel lines on square grids.",
+        "skillArea": "GEOMETRY",
+        "order": 4,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G5-MATHEMATICS",
+        "sourcePage": "62-65",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-MATH-LO-005-GEOMETRY",
+        "title": "Count the vertices, edges and faces of cubes and cuboids.",
+        "skillArea": "GEOMETRY",
+        "order": 5,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G5-MATHEMATICS",
+        "sourcePage": "62-65",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-MATH-LO-006-ARITHMETIC",
+        "title": "Represent, read and write numbers up to nine digits in place-value tables using Devanagari and Hindu-Arabic numerals in national and international systems.",
+        "skillArea": "ARITHMETIC",
+        "order": 6,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G5-MATHEMATICS",
+        "sourcePage": "62-65",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-MATH-LO-007-ARITHMETIC",
+        "title": "Round five-digit numbers to the nearest hundred and thousand.",
+        "skillArea": "ARITHMETIC",
+        "order": 7,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G5-MATHEMATICS",
+        "sourcePage": "62-65",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-MATH-LO-008-ARITHMETIC",
+        "title": "Distinguish prime and composite numbers from 1 to 100.",
+        "skillArea": "ARITHMETIC",
+        "order": 8,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G5-MATHEMATICS",
+        "sourcePage": "62-65",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-MATH-LO-009-ARITHMETIC",
+        "title": "Solve practical problems involving any three of the four operations: addition, subtraction, multiplication and division.",
+        "skillArea": "ARITHMETIC",
+        "order": 9,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G5-MATHEMATICS",
+        "sourcePage": "62-65",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-MATH-LO-010-ARITHMETIC",
+        "title": "Convert improper fractions and mixed numbers into each other.",
+        "skillArea": "ARITHMETIC",
+        "order": 10,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G5-MATHEMATICS",
+        "sourcePage": "62-65",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-MATH-LO-011-ARITHMETIC",
+        "title": "Add and subtract up to three fractions with like denominators.",
+        "skillArea": "ARITHMETIC",
+        "order": 11,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G5-MATHEMATICS",
+        "sourcePage": "62-65",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-MATH-LO-012-ARITHMETIC",
+        "title": "Convert decimals and fractions into each other.",
+        "skillArea": "ARITHMETIC",
+        "order": 12,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G5-MATHEMATICS",
+        "sourcePage": "62-65",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-MATH-LO-013-ARITHMETIC",
+        "title": "Add and subtract decimal numbers.",
+        "skillArea": "ARITHMETIC",
+        "order": 13,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G5-MATHEMATICS",
+        "sourcePage": "62-65",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-MATH-LO-014-ARITHMETIC",
+        "title": "Convert fractions and percentages into each other.",
+        "skillArea": "ARITHMETIC",
+        "order": 14,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G5-MATHEMATICS",
+        "sourcePage": "62-65",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-MATH-LO-015-ARITHMETIC",
+        "title": "Convert decimals and percentages into each other.",
+        "skillArea": "ARITHMETIC",
+        "order": 15,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G5-MATHEMATICS",
+        "sourcePage": "62-65",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-MATH-LO-016-MEASUREMENT",
+        "title": "Tell time using the 12-hour and 24-hour systems.",
+        "skillArea": "MEASUREMENT",
+        "order": 16,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G5-MATHEMATICS",
+        "sourcePage": "62-65",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-MATH-LO-017-MEASUREMENT",
+        "title": "Perform multiplication and division involving time.",
+        "skillArea": "MEASUREMENT",
+        "order": 17,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G5-MATHEMATICS",
+        "sourcePage": "62-65",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-MATH-LO-018-MEASUREMENT",
+        "title": "Perform multiplication and division involving millimetres and centimetres, centimetres and metres, and metres and kilometres.",
+        "skillArea": "MEASUREMENT",
+        "order": 18,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G5-MATHEMATICS",
+        "sourcePage": "62-65",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-MATH-LO-019-MEASUREMENT",
+        "title": "Multiply and divide millilitres and litres.",
+        "skillArea": "MEASUREMENT",
+        "order": 19,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G5-MATHEMATICS",
+        "sourcePage": "62-65",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-MATH-LO-020-MEASUREMENT",
+        "title": "Multiply and divide grams, kilograms and quintals.",
+        "skillArea": "MEASUREMENT",
+        "order": 20,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G5-MATHEMATICS",
+        "sourcePage": "62-65",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-MATH-LO-021-MEASUREMENT",
+        "title": "Find the area and perimeter of rectangular and square surfaces using length and breadth.",
+        "skillArea": "MEASUREMENT",
+        "order": 21,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G5-MATHEMATICS",
+        "sourcePage": "62-65",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-MATH-LO-022-MEASUREMENT",
+        "title": "Find the volume of cubes and cuboids by counting unit cubes.",
+        "skillArea": "MEASUREMENT",
+        "order": 22,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G5-MATHEMATICS",
+        "sourcePage": "62-65",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-MATH-LO-023-STATISTICS",
+        "title": "Prepare bills using a price list.",
+        "skillArea": "STATISTICS",
+        "order": 23,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G5-MATHEMATICS",
+        "sourcePage": "62-65",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-MATH-LO-024-STATISTICS",
+        "title": "Prepare a family or household budget.",
+        "skillArea": "STATISTICS",
+        "order": 24,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G5-MATHEMATICS",
+        "sourcePage": "62-65",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-MATH-LO-025-STATISTICS",
+        "title": "Present given or collected data in a table.",
+        "skillArea": "STATISTICS",
+        "order": 25,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G5-MATHEMATICS",
+        "sourcePage": "62-65",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-MATH-LO-026-STATISTICS",
+        "title": "Construct a bar chart using square grids.",
+        "skillArea": "STATISTICS",
+        "order": 26,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G5-MATHEMATICS",
+        "sourcePage": "62-65",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-MATH-LO-027-ALGEBRA",
+        "title": "Introduce algebraic terms and expressions.",
+        "skillArea": "ALGEBRA",
+        "order": 27,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G5-MATHEMATICS",
+        "sourcePage": "62-65",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-MATH-LO-028-ALGEBRA",
+        "title": "Distinguish like and unlike terms.",
+        "skillArea": "ALGEBRA",
+        "order": 28,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G5-MATHEMATICS",
+        "sourcePage": "62-65",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-MATH-LO-029-ALGEBRA",
+        "title": "Add and subtract like terms.",
+        "skillArea": "ALGEBRA",
+        "order": 29,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G5-MATHEMATICS",
+        "sourcePage": "62-65",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-MATH-LO-030-ALGEBRA",
+        "title": "Solve a one-variable equation using the equality principle.",
+        "skillArea": "ALGEBRA",
+        "order": 30,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G5-MATHEMATICS",
+        "sourcePage": "62-65",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      }
+    ]
   }
 }
