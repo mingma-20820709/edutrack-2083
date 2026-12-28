@@ -3427,7 +3427,7 @@ const gradeFourNepaliTeacherGuideRows: Array<{ day: number; pdfPage: number; pri
       { skillArea: 'language_structure', indicator: 'Identify words in the poem that have the same sounds and similar structures.' },
       { skillArea: 'language_structure', indicator: 'Identify the letters occurring in the rhyming lines of the poem.' },
     ],
-  },,
+  },
   {
     day: 5, pdfPage: 18, printedPage: 10,
     outcomes: [
