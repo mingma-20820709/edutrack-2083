@@ -1495,6 +1495,32 @@
       "edition": "2079 BS; CDC publication listing dated 23 Ashoj 2082",
       "verificationStatus": "catalog_verified",
       "notes": "CDC publication index explicitly lists the Grade 6–8 compulsory curriculum as 2079, distinct from the 2077 425-page basic curriculum catalogue record. Resolve the exact linked PDF and verify subject-level editions before extracting or assuming supersession."
+    },
+    {
+      "code": "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082-INDEX",
+      "title": "सामाजिक अध्ययन पाठ्यक्रम, २०८२ — आधारभूत तह (कक्षा ४–५)",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/category/course--g-/?page=3",
+      "sourceType": "official_curriculum_publication_index",
+      "coverage": [
+        "Grades 4-5 Social Studies"
+      ],
+      "edition": "2082 BS",
+      "verificationStatus": "catalog_verified",
+      "notes": "The official CDC curriculum publications index lists a separate Grade 4–5 Social Studies curriculum dated 6 Shrawan 2083. This is a subject-specific publication lead, not yet an inspected curriculum PDF. Resolve the exact file, confirm approval/implementation status and inspect the full document before importing outcomes, workload or content."
+    },
+    {
+      "code": "CDC-G6-8-SOCIAL-STUDIES-CURRICULUM-2082-INDEX",
+      "title": "सामाजिक अध्ययन पाठ्यक्रम, २०८२ — आधारभूत तह (कक्षा ६–८)",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/category/course--g-/?page=3",
+      "sourceType": "official_curriculum_publication_index",
+      "coverage": [
+        "Grades 6-8 Social Studies"
+      ],
+      "edition": "2082 BS",
+      "verificationStatus": "catalog_verified",
+      "notes": "The official CDC curriculum publications index lists a separate Grade 6–8 Social Studies curriculum dated 6 Shrawan 2083. This is a subject-specific publication lead, not yet an inspected curriculum PDF. Resolve the exact file, confirm approval/implementation status and inspect the full document before importing outcomes, workload or content."
     }
   ]
 }
