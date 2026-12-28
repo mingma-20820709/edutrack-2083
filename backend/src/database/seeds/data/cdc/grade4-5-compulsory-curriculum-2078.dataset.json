@@ -7611,6 +7611,306 @@
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
         ]
+      },
+      {
+        "code": "BAS2078-G4-NEP-LO-001",
+        "title": "१.१ अरूका कुरा ध्यानपूर्वक सुन्न।",
+        "skillArea": "LISTENING_SPEAKING",
+        "order": 1,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "NEPALI",
+        "curriculumSubjectCode": "BAS2078-G4-NEPALI",
+        "sourcePage": "14",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-NEP-LO-002",
+        "title": "१.२ सामान्य विषयमा सोधपुछ र कुराकानी गर्न।",
+        "skillArea": "LISTENING_SPEAKING",
+        "order": 2,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "NEPALI",
+        "curriculumSubjectCode": "BAS2078-G4-NEPALI",
+        "sourcePage": "14",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-NEP-LO-003",
+        "title": "१.३ सामान्य विषयमा छलफल गर्न।",
+        "skillArea": "LISTENING_SPEAKING",
+        "order": 3,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "NEPALI",
+        "curriculumSubjectCode": "BAS2078-G4-NEPALI",
+        "sourcePage": "14",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-NEP-LO-004",
+        "title": "२.१ आफ्ना विचार सिलसिला मिलाई व्यक्त गर्न।",
+        "skillArea": "LISTENING_SPEAKING",
+        "order": 4,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "NEPALI",
+        "curriculumSubjectCode": "BAS2078-G4-NEPALI",
+        "sourcePage": "14",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-NEP-LO-005",
+        "title": "२.२ शिष्टाचारका शब्द प्रयोग गरी बोल्न।",
+        "skillArea": "LISTENING_SPEAKING",
+        "order": 5,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "NEPALI",
+        "curriculumSubjectCode": "BAS2078-G4-NEPALI",
+        "sourcePage": "14",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-NEP-LO-006",
+        "title": "३.१ सुनेका कुराको आशयसहित वर्णन गर्न।",
+        "skillArea": "LISTENING_SPEAKING",
+        "order": 6,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "NEPALI",
+        "curriculumSubjectCode": "BAS2078-G4-NEPALI",
+        "sourcePage": "14",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-NEP-LO-007",
+        "title": "३.२ रेडियो टेलिभिजनमा प्रसारण भएका बाल उपयोगी कार्यक्रम सुनेर प्रतिक्रिया दिन।",
+        "skillArea": "LISTENING_SPEAKING",
+        "order": 7,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "NEPALI",
+        "curriculumSubjectCode": "BAS2078-G4-NEPALI",
+        "sourcePage": "14",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-NEP-LO-008",
+        "title": "३.३ अरूका कुरा सुनी भूमिका निर्वाहसहित विचार प्रस्तुत गर्न.",
+        "skillArea": "LISTENING_SPEAKING",
+        "order": 8,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "NEPALI",
+        "curriculumSubjectCode": "BAS2078-G4-NEPALI",
+        "sourcePage": "14",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-NEP-LO-001",
+        "title": "१.१ सामान्य विषयमा सोधपुछ, कुराकानी र अन्तरक्रिया गर्न।",
+        "skillArea": "LISTENING_SPEAKING",
+        "order": 1,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "NEPALI",
+        "curriculumSubjectCode": "BAS2078-G5-NEPALI",
+        "sourcePage": "14",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-NEP-LO-002",
+        "title": "१.२ सोधपुछ र कुराकानीका आधारमा प्रश्न निर्माण गरी उत्तर खोजी गर्न।",
+        "skillArea": "LISTENING_SPEAKING",
+        "order": 2,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "NEPALI",
+        "curriculumSubjectCode": "BAS2078-G5-NEPALI",
+        "sourcePage": "14",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-NEP-LO-003",
+        "title": "१.३ शिष्टाचारका शब्द प्रयोग गरी कुराकानी र अन्तरक्रिया गर्न।",
+        "skillArea": "LISTENING_SPEAKING",
+        "order": 3,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "NEPALI",
+        "curriculumSubjectCode": "BAS2078-G5-NEPALI",
+        "sourcePage": "14",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-NEP-LO-004",
+        "title": "२.१ आफूले देखेका वस्तु, चित्र वा अनुभवको सिलसिलाबद्ध वर्णन गर्न।",
+        "skillArea": "LISTENING_SPEAKING",
+        "order": 4,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "NEPALI",
+        "curriculumSubjectCode": "BAS2078-G5-NEPALI",
+        "sourcePage": "14",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-NEP-LO-005",
+        "title": "२.२ स्थान र घटनाको वर्णन गर्न।",
+        "skillArea": "LISTENING_SPEAKING",
+        "order": 5,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "NEPALI",
+        "curriculumSubjectCode": "BAS2078-G5-NEPALI",
+        "sourcePage": "14",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-NEP-LO-006",
+        "title": "२.३ परिचित व्यक्तिको व्यक्तित्व वर्णन गर्न।",
+        "skillArea": "LISTENING_SPEAKING",
+        "order": 6,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "NEPALI",
+        "curriculumSubjectCode": "BAS2078-G5-NEPALI",
+        "sourcePage": "14",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-NEP-LO-007",
+        "title": "२.४ अनुभव र कल्पनाका आधारमा छलफल र विषय वर्णन गर्न।",
+        "skillArea": "LISTENING_SPEAKING",
+        "order": 7,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "NEPALI",
+        "curriculumSubjectCode": "BAS2078-G5-NEPALI",
+        "sourcePage": "14",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-NEP-LO-008",
+        "title": "२.५ चित्र हेरी मौखिक वर्णन गर्न।",
+        "skillArea": "LISTENING_SPEAKING",
+        "order": 8,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "NEPALI",
+        "curriculumSubjectCode": "BAS2078-G5-NEPALI",
+        "sourcePage": "14",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-NEP-LO-009",
+        "title": "२.६ घर परिवार र समाजका बारेमा आफ्ना विचार व्यक्त गर्न।",
+        "skillArea": "LISTENING_SPEAKING",
+        "order": 9,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "NEPALI",
+        "curriculumSubjectCode": "BAS2078-G5-NEPALI",
+        "sourcePage": "14",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-NEP-LO-010",
+        "title": "३.१ निर्देशन सुनेर क्रमिक रूपमा पालना गर्न।",
+        "skillArea": "LISTENING_SPEAKING",
+        "order": 10,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "NEPALI",
+        "curriculumSubjectCode": "BAS2078-G5-NEPALI",
+        "sourcePage": "14",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-NEP-LO-011",
+        "title": "३.२ साधारण सूचना सुनेर बताउन।",
+        "skillArea": "LISTENING_SPEAKING",
+        "order": 11,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "NEPALI",
+        "curriculumSubjectCode": "BAS2078-G5-NEPALI",
+        "sourcePage": "14",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-NEP-LO-012",
+        "title": "३.३ कामका लागि अनुरोध गर्न.",
+        "skillArea": "LISTENING_SPEAKING",
+        "order": 12,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "NEPALI",
+        "curriculumSubjectCode": "BAS2078-G5-NEPALI",
+        "sourcePage": "14",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
       }
     ]
   }
