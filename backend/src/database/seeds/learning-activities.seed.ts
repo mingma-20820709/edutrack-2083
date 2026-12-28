@@ -345,8 +345,8 @@ const schemes = [
   {
     schemeCode: 'CDC-BASIC48-SCI-2080',
     sourceCode: 'CDC-INTERNAL-ASSESSMENT-BASIC-4-8-2080',
-    title: 'Science and Technology Grades 6-8 internal and external assessment: activity components',
-    grades: [6,7,8], subjectCode: 'SCIENCE-TECHNOLOGY', applicability: 'subject_specific',
+    title: 'Science and Technology Grades 4-8 internal and external assessment: activity components',
+    grades: [4,5,6,7,8], subjectCode: 'SCIENCE-TECHNOLOGY', applicability: 'subject_specific',
     internalTotal: 50, externalTotal: 50,
     components: [
       { code: 'PARTICIPATION', title: 'Participation', marks: 4, category: 'internal' },
@@ -354,7 +354,7 @@ const schemes = [
       { code: 'PROJECT_WORK', title: 'Project work', marks: 16, category: 'project', calculation: 'Assess each project using the 8-point rubric and convert to 16; average activity results by unit/term as specified.' },
       { code: 'TRIMESTER_EXAM', title: 'Trimester examinations', marks: 10, category: 'internal', calculation: 'Two trimester examinations are included in the internal assessment.' },
     ],
-    calculationRule: 'This scheme is limited to the Science and Technology Grades 6-8 assessment table in the 2080 standard. The later 2083 Grade 4-5 Student Assessment Guide establishes continuous formative assessment for Grades 4-5; do not apply this 50/50 scheme to Grades 4-5. Do not apply it to other subjects without their own source mapping.',
+    calculationRule: 'This scheme applies to Science and Technology Grades 4-8 as explicitly covered by the subject section in the 2080 standard. It must not be generalized to other subjects or grade bands without their own source mapping.',
     sourceLocation: { page: 34, section: 'Science and Technology Grades 4-8; Internal Assessment' },
   },
   ...['TVET-COMPUTER-ENGINEERING','TVET-PLANT-SCIENCE'].map((subjectCode) => ({
