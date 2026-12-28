@@ -142,7 +142,7 @@ const sources: SourceSeed[] = [
     documentType: 'teacher_guide', curriculumVersion: '2080', publishedYearBs: 2080,
     officialUrl: 'https://giwmscdnone.gov.np/media/pdf_upload/%E0%A4%A8%E0%A5%87%E0%A4%AA%E0%A4%BE%E0%A4%B2%E0%A5%80%20%E0%A4%95%E0%A4%95%E0%A5%8D%E0%A4%B7%E0%A4%BE%20%E0%A5%AA%20%E0%A5%A8%E0%A5%A6%E0%A5%AE%E0%A5%A6_vyjkxhb.pdf',
     verificationStatus: 'document_verified',
-    verificationNote: 'Official CDC-published Grade 4 Nepali teacher guide, first edition 2080, inspected. It contains lesson-wise learning outcomes, facilitation activities and assessment prompts across 15 units. Use it to source Grade 4 Nepali lesson/theme outcomes; do not treat suggested lesson activities as curriculum-mandated outcomes. A growing extraction of 317 normalized English learning outcomes is now seeded across Units 1-12 (Unit 12 currently includes Days 1-2 only), with lesson-day and physical PDF/printed-page provenance. The matching 2080 mirror provides 7,580 extracted lines but terminates during Unit 12 Day 2; the CDC-hosted PDF is currently available only through its indexed contents entry, not readable lesson pages. Units 1-2 each contain all eleven day-number records; detailed outcome-to-source row audits remain pending. Unit 12 Days 3-11 and Units 13-15 remain to be extracted.',
+    verificationNote: 'Official CDC-published Grade 4 Nepali teacher guide, first edition 2080, inspected. It contains lesson-wise learning outcomes, facilitation activities and assessment prompts across 15 units. Use it to source Grade 4 Nepali lesson/theme outcomes; do not treat suggested lesson activities as curriculum-mandated outcomes. A growing extraction of 324 normalized English learning outcomes is now seeded across Units 1-12 (Unit 12 currently includes Days 1-4 only), with lesson-day and physical PDF/printed-page provenance. The matching 2080 guide copy is now readable as a 271-page PDF with 8,930 extracted lines, including the remaining Unit 12 pages and Units 13-15. Units 1-2 each contain all eleven day-number records; detailed outcome-to-source row audits remain pending. Unit 12 Days 5-11 and Units 13-15 remain to be extracted.',
   },
   {
     sourceCode: 'CDC-STUDENT-ASSESSMENT-GUIDE-G1-3-2076',
@@ -4307,6 +4307,23 @@ const gradeFourNepaliTeacherGuideRows: Array<{ day: number; pdfPage: number; pri
       { skillArea: 'vocabulary', indicator: 'Pronounce story vocabulary, understand its meanings and use the words in sentences.' },
       { skillArea: 'listening', indicator: 'Understand the passage through listening and answer comprehension questions.' },
       { skillArea: 'speaking', indicator: 'Describe an event.' },
+    ],
+  },
+  {
+    day: 3, pdfPage: 227, printedPage: 220, unitCode: 'NISAFF', themeTitle: 'निसाफ',
+    outcomes: [
+      { skillArea: 'reading', indicator: 'Read paragraphs eight through fourteen aloud with appropriate pace, pauses and expression.' },
+      { skillArea: 'speaking', indicator: 'Pronounce the specified story words correctly.' },
+      { skillArea: 'vocabulary', indicator: 'Understand the meanings of new words and use them to construct sentences.' },
+      { skillArea: 'reading', indicator: 'Read the specified paragraph silently and demonstrate comprehension.' },
+    ],
+  },
+  {
+    day: 4, pdfPage: 229, printedPage: 222, unitCode: 'NISAFF', themeTitle: 'निसाफ',
+    outcomes: [
+      { skillArea: 'vocabulary', indicator: 'Understand the meanings of words used in the lesson and use them in sentences.' },
+      { skillArea: 'vocabulary', indicator: 'Identify, understand and use vocabulary related to traditional measures and currency.' },
+      { skillArea: 'speaking', indicator: 'Present inferences, imagination and opinions based on the lesson content.' },
     ],
   },
 ];
