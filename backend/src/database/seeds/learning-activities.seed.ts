@@ -3507,6 +3507,38 @@ const gradeFourNepaliTeacherGuideRows: Array<{ day: number; pdfPage: number; pri
       { skillArea: 'writing', indicator: 'Write the message or lesson conveyed by the story.' },
     ],
   },
+  {
+    day: 5, pdfPage: 36, printedPage: 29, unitCode: 'MURTI', themeTitle: 'सुनको मूर्ति',
+    outcomes: [
+      { skillArea: 'vocabulary', indicator: 'Identify and use synonyms and antonyms.' },
+    ],
+  },
+  {
+    day: 6, pdfPage: 37, printedPage: 30, unitCode: 'MURTI', themeTitle: 'सुनको मूर्ति',
+    outcomes: [
+      { skillArea: 'writing', indicator: 'Make an inference, develop an opinion and write a response based on the context.' },
+      { skillArea: 'writing', indicator: 'Construct questions based on the specified story.' },
+    ],
+  },
+  {
+    day: 7, pdfPage: 39, printedPage: 32, unitCode: 'MURTI', themeTitle: 'सुनको मूर्ति',
+    outcomes: [
+      { skillArea: 'speaking', indicator: 'Demonstrate respectful greetings and hospitality through role-play appropriate to the context.' },
+    ],
+  },
+  {
+    day: 8, pdfPage: 40, printedPage: 33, unitCode: 'MURTI', themeTitle: 'सुनको मूर्ति',
+    outcomes: [
+      { skillArea: 'language_structure', indicator: 'Identify and use adjectives based on the specified questions.' },
+    ],
+  },
+  {
+    day: 9, pdfPage: 41, printedPage: 34, unitCode: 'MURTI', themeTitle: 'सुनको मूर्ति',
+    outcomes: [
+      { skillArea: 'listening', indicator: 'Write dictated text after listening to the specified passage.' },
+      { skillArea: 'language_structure', indicator: 'Identify and use words containing the short-u vowel sign.' },
+    ],
+  },
 ];
 const gradeFourNepaliTeacherGuideLearningOutcomes = gradeFourNepaliTeacherGuideRows.flatMap((group) =>
   group.outcomes.map((outcome, index) => ({
