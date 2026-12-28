@@ -12,8 +12,8 @@
     ],
     "subject": "Social Studies",
     "curriculumEdition": "2082 BS",
-    "completeness": "partial-grade4-5-content-and-project-maps-with-assessment-framework",
-    "notes": "Draft partial extraction from the official 40-page CDC Social Studies curriculum 2082 PDF. It contains all 20 Grade 4 and 22 Grade 5 grade-wise learning outcomes, seven subject-area themes for each grade, and the official workload of five weekly periods / 160 annual working hours. Detailed content sections, topic headings and selected learning activities are represented across all seven areas for both grades (printed pages 4–30). The dedicated project/practical tables are represented by 15 Grade 4 PROJECT records (printed pages 31–32) and 16 Grade 5 PROJECT records (printed page 33). The assessment framework records the 50% internal / 50% external split and the internal components (4% participation, 36% project/practical work, 10% trimester examination) separately for each grade (printed pages 34–35). The complete facilitation guidance, every assessment prompt/rubric and remaining column-level details have not yet been exhaustively normalized and independently cross-checked. This dataset remains draft and is not ready for database apply."
+    "completeness": "partial-grade4-5-content-project-facilitation-and-assessment-framework",
+    "notes": "Draft partial extraction from the official 40-page CDC Social Studies curriculum 2082 PDF. It contains all 20 Grade 4 and 22 Grade 5 grade-wise learning outcomes, seven subject-area themes for each grade, and the official workload of five weekly periods / 160 annual working hours. Detailed content sections, topic headings and selected learning activities are represented across all seven areas for both grades (printed pages 4–30). The dedicated project/practical tables are represented by 15 Grade 4 PROJECT records (printed pages 31–32) and 16 Grade 5 PROJECT records (printed page 33). The assessment framework records the 50% internal / 50% external split and the internal components (4% participation, 36% project/practical work, 10% trimester examination) separately for each grade (printed pages 34–35). The shared facilitation guidance is now normalized into 15 learner-centred method records for each grade, with source-page provenance. The general formative-assessment evidence and instrument guidance is also represented for each grade. The detailed per-section sample assessment prompts and every project/practical rubric have not yet been exhaustively normalized and independently cross-checked. This dataset remains draft and is not ready for database apply."
   },
   "sources": [
     {
@@ -5606,6 +5606,622 @@
         "curriculumSubjectCode": "BAS2082-G5-SOC",
         "sourcePage": "35",
         "pdfPage": "37",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-FACILITATION",
+        "title": "कक्षा 4: सिकाइ सहजीकरणका विधिहरू",
+        "nodeType": "FACILITATION_GUIDANCE",
+        "order": 1,
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "sourcePage": "34-35",
+        "pdfPage": "35-36",
+        "description": "The curriculum recommends varied learner-centred methods connected to learners' own society and experience. Teachers should select methods and materials according to learners' needs and circumstances, ensure accessibility and reasonable accommodation, and avoid relying only on lecture.",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-FACILITATION-METHOD-01",
+        "title": "प्रश्नोत्तर",
+        "nodeType": "FACILITATION_METHOD",
+        "order": 1,
+        "parentCode": "BAS2082-G4-SOC-FACILITATION",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "sourcePage": "34-35",
+        "pdfPage": "35-36",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-FACILITATION-METHOD-02",
+        "title": "प्रदर्शन",
+        "nodeType": "FACILITATION_METHOD",
+        "order": 2,
+        "parentCode": "BAS2082-G4-SOC-FACILITATION",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "sourcePage": "34-35",
+        "pdfPage": "35-36",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-FACILITATION-METHOD-03",
+        "title": "समस्या समाधान",
+        "nodeType": "FACILITATION_METHOD",
+        "order": 3,
+        "parentCode": "BAS2082-G4-SOC-FACILITATION",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "sourcePage": "34-35",
+        "pdfPage": "35-36",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-FACILITATION-METHOD-04",
+        "title": "छलफल",
+        "nodeType": "FACILITATION_METHOD",
+        "order": 4,
+        "parentCode": "BAS2082-G4-SOC-FACILITATION",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "sourcePage": "34-35",
+        "pdfPage": "35-36",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-FACILITATION-METHOD-05",
+        "title": "अवलोकन",
+        "nodeType": "FACILITATION_METHOD",
+        "order": 5,
+        "parentCode": "BAS2082-G4-SOC-FACILITATION",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "sourcePage": "34-35",
+        "pdfPage": "35-36",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-FACILITATION-METHOD-06",
+        "title": "खोज",
+        "nodeType": "FACILITATION_METHOD",
+        "order": 6,
+        "parentCode": "BAS2082-G4-SOC-FACILITATION",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "sourcePage": "34-35",
+        "pdfPage": "35-36",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-FACILITATION-METHOD-07",
+        "title": "अभिनय",
+        "nodeType": "FACILITATION_METHOD",
+        "order": 7,
+        "parentCode": "BAS2082-G4-SOC-FACILITATION",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "sourcePage": "34-35",
+        "pdfPage": "35-36",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-FACILITATION-METHOD-08",
+        "title": "कथाकथन",
+        "nodeType": "FACILITATION_METHOD",
+        "order": 8,
+        "parentCode": "BAS2082-G4-SOC-FACILITATION",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "sourcePage": "34-35",
+        "pdfPage": "35-36",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-FACILITATION-METHOD-09",
+        "title": "अनुभव प्रस्तुतीकरण",
+        "nodeType": "FACILITATION_METHOD",
+        "order": 9,
+        "parentCode": "BAS2082-G4-SOC-FACILITATION",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "sourcePage": "34-35",
+        "pdfPage": "35-36",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-FACILITATION-METHOD-10",
+        "title": "परियोजना",
+        "nodeType": "FACILITATION_METHOD",
+        "order": 10,
+        "parentCode": "BAS2082-G4-SOC-FACILITATION",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "sourcePage": "34-35",
+        "pdfPage": "35-36",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-FACILITATION-METHOD-11",
+        "title": "प्रयोग",
+        "nodeType": "FACILITATION_METHOD",
+        "order": 11,
+        "parentCode": "BAS2082-G4-SOC-FACILITATION",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "sourcePage": "34-35",
+        "pdfPage": "35-36",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-FACILITATION-METHOD-12",
+        "title": "स्थलगत भ्रमण",
+        "nodeType": "FACILITATION_METHOD",
+        "order": 12,
+        "parentCode": "BAS2082-G4-SOC-FACILITATION",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "sourcePage": "34-35",
+        "pdfPage": "35-36",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-FACILITATION-METHOD-13",
+        "title": "घटनाअध्ययन",
+        "nodeType": "FACILITATION_METHOD",
+        "order": 13,
+        "parentCode": "BAS2082-G4-SOC-FACILITATION",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "sourcePage": "34-35",
+        "pdfPage": "35-36",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-FACILITATION-METHOD-14",
+        "title": "समालोचनात्मक चिन्तन",
+        "nodeType": "FACILITATION_METHOD",
+        "order": 14,
+        "parentCode": "BAS2082-G4-SOC-FACILITATION",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "sourcePage": "34-35",
+        "pdfPage": "35-36",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-FACILITATION-METHOD-15",
+        "title": "सामुदायिक कार्य",
+        "nodeType": "FACILITATION_METHOD",
+        "order": 15,
+        "parentCode": "BAS2082-G4-SOC-FACILITATION",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "sourcePage": "34-35",
+        "pdfPage": "35-36",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-ASSESSMENT-FORMATIVE-EVIDENCE",
+        "title": "निर्माणात्मक मूल्याङ्कनका प्रमाण तथा विधिहरू",
+        "nodeType": "ASSESSMENT_METHOD",
+        "order": 1,
+        "parentCode": "BAS2082-G4-SOC-ASSESSMENT-OVERVIEW",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "sourcePage": "34-35",
+        "pdfPage": "35-36",
+        "description": "Use formal and informal evidence integrated with teaching: classroom activities; observation of learner work and performance; homework; project work; oral and written work; unit and trimester examinations; self-assessment; and peer assessment. Maintain each learner's work portfolio and use evidence to provide corrective learning opportunities where minimum achievement is not met.",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G4-SOC-ASSESSMENT-INSTRUMENTS",
+        "title": "सिकाइ उपलब्धि मूल्याङ्कनका साधनहरू",
+        "nodeType": "ASSESSMENT_METHOD",
+        "order": 2,
+        "parentCode": "BAS2082-G4-SOC-ASSESSMENT-OVERVIEW",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "sourcePage": "34-35",
+        "pdfPage": "35-36",
+        "description": "The curriculum identifies checklists, rating scales, rubrics, creative-writing and presentation assessment, behaviour-observation forms, questions measuring different learning levels, and teacher records/notes on participation and achievement as usable assessment instruments.",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-FACILITATION",
+        "title": "कक्षा 5: सिकाइ सहजीकरणका विधिहरू",
+        "nodeType": "FACILITATION_GUIDANCE",
+        "order": 1,
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "sourcePage": "34-35",
+        "pdfPage": "35-36",
+        "description": "The curriculum recommends varied learner-centred methods connected to learners' own society and experience. Teachers should select methods and materials according to learners' needs and circumstances, ensure accessibility and reasonable accommodation, and avoid relying only on lecture.",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-FACILITATION-METHOD-01",
+        "title": "प्रश्नोत्तर",
+        "nodeType": "FACILITATION_METHOD",
+        "order": 1,
+        "parentCode": "BAS2082-G5-SOC-FACILITATION",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "sourcePage": "34-35",
+        "pdfPage": "35-36",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-FACILITATION-METHOD-02",
+        "title": "प्रदर्शन",
+        "nodeType": "FACILITATION_METHOD",
+        "order": 2,
+        "parentCode": "BAS2082-G5-SOC-FACILITATION",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "sourcePage": "34-35",
+        "pdfPage": "35-36",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-FACILITATION-METHOD-03",
+        "title": "समस्या समाधान",
+        "nodeType": "FACILITATION_METHOD",
+        "order": 3,
+        "parentCode": "BAS2082-G5-SOC-FACILITATION",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "sourcePage": "34-35",
+        "pdfPage": "35-36",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-FACILITATION-METHOD-04",
+        "title": "छलफल",
+        "nodeType": "FACILITATION_METHOD",
+        "order": 4,
+        "parentCode": "BAS2082-G5-SOC-FACILITATION",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "sourcePage": "34-35",
+        "pdfPage": "35-36",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-FACILITATION-METHOD-05",
+        "title": "अवलोकन",
+        "nodeType": "FACILITATION_METHOD",
+        "order": 5,
+        "parentCode": "BAS2082-G5-SOC-FACILITATION",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "sourcePage": "34-35",
+        "pdfPage": "35-36",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-FACILITATION-METHOD-06",
+        "title": "खोज",
+        "nodeType": "FACILITATION_METHOD",
+        "order": 6,
+        "parentCode": "BAS2082-G5-SOC-FACILITATION",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "sourcePage": "34-35",
+        "pdfPage": "35-36",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-FACILITATION-METHOD-07",
+        "title": "अभिनय",
+        "nodeType": "FACILITATION_METHOD",
+        "order": 7,
+        "parentCode": "BAS2082-G5-SOC-FACILITATION",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "sourcePage": "34-35",
+        "pdfPage": "35-36",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-FACILITATION-METHOD-08",
+        "title": "कथाकथन",
+        "nodeType": "FACILITATION_METHOD",
+        "order": 8,
+        "parentCode": "BAS2082-G5-SOC-FACILITATION",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "sourcePage": "34-35",
+        "pdfPage": "35-36",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-FACILITATION-METHOD-09",
+        "title": "अनुभव प्रस्तुतीकरण",
+        "nodeType": "FACILITATION_METHOD",
+        "order": 9,
+        "parentCode": "BAS2082-G5-SOC-FACILITATION",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "sourcePage": "34-35",
+        "pdfPage": "35-36",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-FACILITATION-METHOD-10",
+        "title": "परियोजना",
+        "nodeType": "FACILITATION_METHOD",
+        "order": 10,
+        "parentCode": "BAS2082-G5-SOC-FACILITATION",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "sourcePage": "34-35",
+        "pdfPage": "35-36",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-FACILITATION-METHOD-11",
+        "title": "प्रयोग",
+        "nodeType": "FACILITATION_METHOD",
+        "order": 11,
+        "parentCode": "BAS2082-G5-SOC-FACILITATION",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "sourcePage": "34-35",
+        "pdfPage": "35-36",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-FACILITATION-METHOD-12",
+        "title": "स्थलगत भ्रमण",
+        "nodeType": "FACILITATION_METHOD",
+        "order": 12,
+        "parentCode": "BAS2082-G5-SOC-FACILITATION",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "sourcePage": "34-35",
+        "pdfPage": "35-36",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-FACILITATION-METHOD-13",
+        "title": "घटनाअध्ययन",
+        "nodeType": "FACILITATION_METHOD",
+        "order": 13,
+        "parentCode": "BAS2082-G5-SOC-FACILITATION",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "sourcePage": "34-35",
+        "pdfPage": "35-36",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-FACILITATION-METHOD-14",
+        "title": "समालोचनात्मक चिन्तन",
+        "nodeType": "FACILITATION_METHOD",
+        "order": 14,
+        "parentCode": "BAS2082-G5-SOC-FACILITATION",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "sourcePage": "34-35",
+        "pdfPage": "35-36",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-FACILITATION-METHOD-15",
+        "title": "सामुदायिक कार्य",
+        "nodeType": "FACILITATION_METHOD",
+        "order": 15,
+        "parentCode": "BAS2082-G5-SOC-FACILITATION",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "sourcePage": "34-35",
+        "pdfPage": "35-36",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-ASSESSMENT-FORMATIVE-EVIDENCE",
+        "title": "निर्माणात्मक मूल्याङ्कनका प्रमाण तथा विधिहरू",
+        "nodeType": "ASSESSMENT_METHOD",
+        "order": 1,
+        "parentCode": "BAS2082-G5-SOC-ASSESSMENT-OVERVIEW",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "sourcePage": "34-35",
+        "pdfPage": "35-36",
+        "description": "Use formal and informal evidence integrated with teaching: classroom activities; observation of learner work and performance; homework; project work; oral and written work; unit and trimester examinations; self-assessment; and peer assessment. Maintain each learner's work portfolio and use evidence to provide corrective learning opportunities where minimum achievement is not met.",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-ASSESSMENT-INSTRUMENTS",
+        "title": "सिकाइ उपलब्धि मूल्याङ्कनका साधनहरू",
+        "nodeType": "ASSESSMENT_METHOD",
+        "order": 2,
+        "parentCode": "BAS2082-G5-SOC-ASSESSMENT-OVERVIEW",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "sourcePage": "34-35",
+        "pdfPage": "35-36",
+        "description": "The curriculum identifies checklists, rating scales, rubrics, creative-writing and presentation assessment, behaviour-observation forms, questions measuring different learning levels, and teacher records/notes on participation and achievement as usable assessment instruments.",
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
