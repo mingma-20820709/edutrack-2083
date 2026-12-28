@@ -142,7 +142,7 @@ const sources: SourceSeed[] = [
     documentType: 'teacher_guide', curriculumVersion: '2080', publishedYearBs: 2080,
     officialUrl: 'https://giwmscdnone.gov.np/media/pdf_upload/%E0%A4%A8%E0%A5%87%E0%A4%AA%E0%A4%BE%E0%A4%B2%E0%A5%80%20%E0%A4%95%E0%A4%95%E0%A5%8D%E0%A4%B7%E0%A4%BE%20%E0%A5%AA%20%E0%A5%A8%E0%A5%A6%E0%A5%AE%E0%A5%A6_vyjkxhb.pdf',
     verificationStatus: 'document_verified',
-    verificationNote: 'Official CDC-published Grade 4 Nepali teacher guide, first edition 2080, inspected. It contains lesson-wise learning outcomes, facilitation activities and assessment prompts across 15 units. Use it to source Grade 4 Nepali lesson/theme outcomes; do not treat suggested lesson activities as curriculum-mandated outcomes. Structured outcome extraction and page-level review are pending.',
+    verificationNote: 'Official CDC-published Grade 4 Nepali teacher guide, first edition 2080, inspected. It contains lesson-wise learning outcomes, facilitation activities and assessment prompts across 15 units. Use it to source Grade 4 Nepali lesson/theme outcomes; do not treat suggested lesson activities as curriculum-mandated outcomes. A first partial extraction of 11 outcomes from Unit 1, Days 1-4 is now seeded as normalized English renderings with physical PDF and printed-page provenance. The remaining lesson/day outcomes still require transcription and review.',
   },
   {
     sourceCode: 'CDC-STUDENT-ASSESSMENT-GUIDE-G1-3-2076',
@@ -3396,6 +3396,52 @@ const gradeFiveNepaliRows: Array<{ page: number; theme: string; indicators: stri
     'पुरुष र आदर सङ्गतियुक्त वाक्य पहिचान र प्रयोग गर्न।',
   ] },
 ];
+const gradeFourNepaliTeacherGuideRows: Array<{ day: number; pdfPage: number; printedPage: number; outcomes: Array<{ skillArea: string; indicator: string }> }> = [
+  {
+    day: 1, pdfPage: 10, printedPage: 2,
+    outcomes: [
+      { skillArea: 'speaking', indicator: 'Identify and describe visuals from the pre-reading section.' },
+      { skillArea: 'speaking', indicator: 'Recite the textbook poem with appropriate rhythm.' },
+      { skillArea: 'reading', indicator: 'Identify the structure of the textbook poem.' },
+      { skillArea: 'speaking', indicator: 'Pronounce new words used in the textbook poem.' },
+    ],
+  },
+  {
+    day: 2, pdfPage: 12, printedPage: 4,
+    outcomes: [
+      { skillArea: 'vocabulary', indicator: 'Understand the meanings of words used in the poem and use them in sentences.' },
+      { skillArea: 'reading', indicator: 'Read the textbook poem and demonstrate contextual comprehension.' },
+      { skillArea: 'writing', indicator: 'Convert rhythmic lines of the poem into prose.' },
+    ],
+  },
+  {
+    day: 3, pdfPage: 14, printedPage: 6,
+    outcomes: [
+      { skillArea: 'writing', indicator: 'Write the central meaning of the poem “All Are My Teachers”.' },
+      { skillArea: 'reading', indicator: 'Answer questions based on the textbook poem.' },
+    ],
+  },
+  {
+    day: 4, pdfPage: 16, printedPage: 8,
+    outcomes: [
+      { skillArea: 'language_structure', indicator: 'Identify words in the poem that have the same sounds and similar structures.' },
+      { skillArea: 'language_structure', indicator: 'Identify the letters occurring in the rhyming lines of the poem.' },
+    ],
+  },
+];
+const gradeFourNepaliTeacherGuideLearningOutcomes = gradeFourNepaliTeacherGuideRows.flatMap((group) =>
+  group.outcomes.map((outcome, index) => ({
+    outcomeCode: 'CDC-G4-NEP-GURU-D' + String(group.day).padStart(2, '0') + '-' + String(index + 1).padStart(2, '0'),
+    sourceCode: 'CDC-NEPALI-TEACHER-GUIDE-G4-2080', sourceVersion: '2080',
+    grade: 4, subjectCode: 'NEP', subjectName: 'Nepali',
+    themeTitle: 'सबै मेरा गुरु', skillArea: outcome.skillArea,
+    indicator: outcome.indicator,
+    suggestedAssessmentTasks: ['Teacher-guided oral or written task based on the lesson outcome'],
+    suggestedAssessmentTools: ['Teacher observation', 'Learner oral or written response'],
+    sourceLocation: { pdfPage: group.pdfPage, printedPage: group.printedPage, section: 'Unit 1: सबै मेरा गुरु; Day ' + group.day + '; learning-outcome column; normalized English rendering' },
+  })),
+);
+
 const gradeFiveNepaliLearningOutcomes = gradeFiveNepaliRows.flatMap((group) =>
   group.indicators.map((indicator, index) => ({
     outcomeCode: 'CDC-G5-NEP-P' + String(group.page).padStart(3, '0') + '-' + String(index + 1).padStart(2, '0'),
@@ -3626,7 +3672,7 @@ async function main() {
   const methodDocs = assessmentMethods.map((item) => ({
     ...item, sourceId: sourceIds.get(item.sourceCode), isActive: true,
   }));
-  const outcomeDocs = [...learningOutcomes, ...gradeTwoEnglishLearningOutcomes, ...gradeThreeEnglishLearningOutcomes, ...gradeFourFiveEnglishLearningOutcomes, ...gradeFourFiveMathLearningOutcomes, ...gradeFourFiveSocialStudiesLearningOutcomes, ...gradeFourFiveScienceLearningOutcomes, ...gradeFourFiveHpeLearningOutcomes, ...gradeFiveNepaliLearningOutcomes, ...nepaliLearningOutcomes, ...nepaliDailyLifeLearningOutcomes, ...nepaliThemeLearningOutcomes, ...gradeTwoNepaliLearningOutcomes, ...gradeThreeNepaliLearningOutcomes, ...gradeOneMathLearningOutcomes, ...gradeTwoMathLearningOutcomes, ...gradeThreeMathLearningOutcomes, ...gradeThreeMathAdditionalLearningOutcomes].map((item) => ({ ...item, sourceId: sourceIds.get(item.sourceCode), isActive: true }));
+  const outcomeDocs = [...learningOutcomes, ...gradeTwoEnglishLearningOutcomes, ...gradeThreeEnglishLearningOutcomes, ...gradeFourFiveEnglishLearningOutcomes, ...gradeFourFiveMathLearningOutcomes, ...gradeFourFiveSocialStudiesLearningOutcomes, ...gradeFourFiveScienceLearningOutcomes, ...gradeFourFiveHpeLearningOutcomes, ...gradeFiveNepaliLearningOutcomes, ...gradeFourNepaliTeacherGuideLearningOutcomes, ...nepaliLearningOutcomes, ...nepaliDailyLifeLearningOutcomes, ...nepaliThemeLearningOutcomes, ...gradeTwoNepaliLearningOutcomes, ...gradeThreeNepaliLearningOutcomes, ...gradeOneMathLearningOutcomes, ...gradeTwoMathLearningOutcomes, ...gradeThreeMathLearningOutcomes, ...gradeThreeMathAdditionalLearningOutcomes].map((item) => ({ ...item, sourceId: sourceIds.get(item.sourceCode), isActive: true }));
   const scaleDocs = assessmentScales.map((item) => ({
     ...item, sourceId: sourceIds.get(item.sourceCode), isActive: true,
   }));
