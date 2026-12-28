@@ -1,7 +1,7 @@
 {
   "manifestVersion": 1,
   "scope": "Initial official-source register for CDC curriculum ingestion. This is source metadata, not a curriculum-content dataset.",
-  "retrievedAt": "2026-12-27",
+  "retrievedAt": "2026-12-28",
   "sources": [
     {
       "code": "CDC-CATALOG-CURRICULA",
@@ -364,6 +364,36 @@
       ],
       "verificationStatus": "catalog_verified",
       "notes": "Official CDC publication page identifies the Grade 10 Science and Technology textbook for 2082. CDC Library catalogue independently records a Modified edition, Bhaktapur: CDC, 2082, 460 pages. Inspect the complete textbook and table of contents before importing detailed content; keep it separate from the already imported 2080 textbook edition."
+    },
+    {
+      "code": "CDC-GRADE-10-SCIENCE-TEACHER-GUIDE-2081",
+      "title": "शिक्षक निर्देशिका विज्ञान तथा प्रविधि कक्षा १० (२०८१)",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://lib.moecdc.gov.np/catalog/opac_css/index.php?id=14008&lvl=notice_display",
+      "sourceType": "official_teacher_guide_catalogue_record",
+      "coverage": [
+        "Grade 10 Science and Technology",
+        "Teacher guidance",
+        "Teaching-learning activities"
+      ],
+      "edition": "2081 BS",
+      "verificationStatus": "catalog_verified",
+      "notes": "CDC Library catalogue identifies the official Grade 10 Science and Technology teacher guide, 481 pages, and links an electronic copy (resource ID 10858). Use as a supplementary pedagogical source, not as a substitute for the student textbook or curriculum. Inspect the full guide before extracting structured teaching guidance."
+    },
+    {
+      "code": "CDC-GRADE-10-SCIENCE-SPECIFICATION-GRID-2082",
+      "title": "विशिष्टीकरण तालिका कक्षा १० विज्ञान तथा प्रविधि",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/content/273/specialization-schedule-class-10-science-and-technology/",
+      "sourceType": "official_assessment_specification_publication_page",
+      "coverage": [
+        "Grade 10 Science and Technology",
+        "Assessment specification",
+        "Examination blueprint"
+      ],
+      "edition": "2082 BS",
+      "verificationStatus": "catalog_verified",
+      "notes": "Official CDC publication page identifies the Grade 10 Science and Technology specification grid, listed on 8 Bhadra 2082. Retrieve and inspect its PDF before importing question-weighting, cognitive-level, marks or assessment data."
     }
   ]
 }
