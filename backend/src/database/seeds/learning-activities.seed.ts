@@ -4408,6 +4408,46 @@ const gradeFourNepaliTeacherGuideRows: Array<{ day: number; pdfPage: number; pri
     ],
   },
   {
+    day: 5, pdfPage: 225, printedPage: 224, unitCode: 'GHALEGAUN', themeTitle: 'घले गाउँ',
+    outcomes: [
+      { skillArea: 'reading', indicator: 'Read the specified paragraph silently and demonstrate comprehension.' },
+      { skillArea: 'reading', indicator: 'Answer lesson-based comprehension questions orally.' },
+      { skillArea: 'writing', indicator: 'Write concise answers to lesson-based comprehension questions.' },
+    ],
+  },
+  {
+    day: 6, pdfPage: 226, printedPage: 225, unitCode: 'GHALEGAUN', themeTitle: 'घले गाउँ',
+    outcomes: [
+      { skillArea: 'reading', indicator: 'Read the specified travelogue paragraphs silently and identify their main ideas.' },
+      { skillArea: 'writing', indicator: 'Make notes of the main points from a specified travelogue paragraph.' },
+      { skillArea: 'speaking', indicator: 'Present the main points noted from the travelogue to the class.' },
+    ],
+  },
+  {
+    day: 7, pdfPage: 228, printedPage: 227, unitCode: 'GHALEGAUN', themeTitle: 'घले गाउँ',
+    outcomes: [
+      { skillArea: 'reading', indicator: 'Read a specified paragraph silently and identify its main ideas.' },
+      { skillArea: 'writing', indicator: 'Record key points from a paragraph and use them to prepare a summary.' },
+      { skillArea: 'speaking', indicator: 'Describe a picture using its context, subject, characters, setting and imagination.' },
+    ],
+  },
+  {
+    day: 8, pdfPage: 230, printedPage: 229, unitCode: 'GHALEGAUN', themeTitle: 'घले गाउँ',
+    outcomes: [
+      { skillArea: 'writing', indicator: 'Write a sequential description of a journey or educational visit.' },
+      { skillArea: 'speaking', indicator: 'Describe one’s own place in a clear and meaningful sequence.' },
+    ],
+  },
+  {
+    day: 9, pdfPage: 231, printedPage: 230, unitCode: 'GHALEGAUN', themeTitle: 'घले गाउँ',
+    outcomes: [
+      { skillArea: 'speaking', indicator: 'Present a sequential account of a journey or visit.' },
+      { skillArea: 'writing', indicator: 'Write a description of a journey using relevant details in sequence.' },
+      { skillArea: 'language_structure', indicator: 'Identify and use singular and plural agreement in context.' },
+      { skillArea: 'language_structure', indicator: 'Identify and correctly use halant and ajanta forms in words.' },
+    ],
+  },
+  {
     day: 11, pdfPage: 216, printedPage: 213, unitCode: 'NISAFF', themeTitle: 'निसाफ',
     outcomes: [
       { skillArea: 'writing', indicator: 'Write a guided story using an appropriate title, relevant context and a meaningful conclusion.' },
