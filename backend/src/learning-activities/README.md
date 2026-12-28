@@ -224,3 +224,6 @@ The Grade 5 Nepali forms on physical PDF pages 33-47 (printed pages 32-46) add 9
 
 The inspected annex pages identify Grade 5; they are not Grade 4 Nepali forms. This import therefore adds Grade 5 only and does not infer Grade 4 outcomes. The Nepali text is normalized from scanned pages and requires editorial review, particularly legacy-font/OCR-sensitive terms in the vocabulary and grammar indicators.
 
+### Grades 4-8 Social Studies and Human Value Education assessment scheme
+
+The seed now includes the subject-specific 2080 internal/external assessment scheme for Social Studies and Human Value Education (Grades 4-8), transcribed from the official Internal Assessment Standards, physical PDF page 42. It records 50 internal and 50 external marks; the internal allocation is 4 marks for attendance/learning participation, 36 for project/practical work, and 10 for trimester examinations. The project/practical component follows the document's stated dimensions: completion, creativity, presentation, collaboration/responsibility/time management, and record keeping. The scheme is deliberately restricted to this subject and grade band; it must not be generalized to other subjects. The source's detailed rubric pages and assessment tools still require structured extraction and editorial review.
