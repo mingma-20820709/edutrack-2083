@@ -1333,6 +1333,22 @@
       "edition": "2078 BS",
       "verificationStatus": "verified",
       "notes": "Official CDC PDF opened and inspected. Grade 9 sections are present for Agriculture Extension and Computer Science, Principle of Agronomy, Basic Horticulture and Plant Protection. The Grade 9 subjects include scope/sequence, grade-wise learning outcomes, practical/project activities, learning facilitation, evaluation and specification grids. This verification supports the Grade 9 dataset only; Grade 10 and Grade 11–12 Plant Science sections remain separate extraction work."
+    },
+    {
+      "code": "CDC-ANIMAL-SCIENCE-CURRICULUM-G11-12-2078",
+      "title": "Secondary Level Curriculum, 2078 (Grade 11–12), Technical and Vocational Stream — Animal Science",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/storage/gallery/1674712833.pdf",
+      "sourceType": "official_curriculum_pdf",
+      "coverage": [
+        "Animal Science",
+        "Grade 11 disciplinary subjects",
+        "Grade 12 disciplinary subjects",
+        "Technical and vocational stream"
+      ],
+      "edition": "2078 BS",
+      "verificationStatus": "verified",
+      "notes": "Separate official CDC Grade 11–12 Animal Science PDF inspected. Its contents list identifies four Grade 11 disciplinary subjects (Ruminants Production and Management, Animal Nutrition, Veterinary Pharmacology, Commercial Poultry Farming) and four Grade 12 disciplinary subjects (Non-Ruminants Production and Management, Meat Science and Technology, Genetics and Animal Breeding, General Surgery and Radiology). Curriculum structure assigns 4 credits and 128 annual hours to each disciplinary subject. Source registration verifies the document and scope only; normalized grade-specific content datasets must be extracted and validated separately. Do not treat the table of contents or this source record as imported subject content."
     }
   ]
 }
