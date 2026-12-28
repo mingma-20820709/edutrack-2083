@@ -3468,6 +3468,13 @@ const gradeFourNepaliTeacherGuideRows: Array<{ day: number; pdfPage: number; pri
       { skillArea: 'writing', indicator: 'Write words or text from dictation.' },
       { skillArea: 'speaking', indicator: 'Present lessons drawn from the crow, dog, ant and moon in the listening text.' },
     ],
+  },,
+  {
+    day: 11, pdfPage: 28, printedPage: 20,
+    outcomes: [
+      { skillArea: 'speaking', indicator: 'Present a prepared project clearly to classmates.' },
+      { skillArea: 'speaking', indicator: 'Explain lessons learned from the crow, dog, ant and moon.' },
+    ],
   },
 ];
 const gradeFourNepaliTeacherGuideLearningOutcomes = gradeFourNepaliTeacherGuideRows.flatMap((group) =>
