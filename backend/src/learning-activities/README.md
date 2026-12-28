@@ -501,3 +501,25 @@ Unit 12, **निसाफ**, Day 5 has now been added from the learning-outcome
 The seed now contains **329 Grade 4 Nepali outcomes across 122 lesson-day records**. Unit 12 has 19 outcomes across Days 1-5. Remaining work: Unit 12 Days 6-11, Units 13-15, and the detailed row-by-row audit of Units 1-2. No facilitation-only instructions or assessment prompts were added as outcomes.
 
 Readable guide source, Day 5 outcome table: https://tejbinayak.edu.np/wp-content/uploads/2025/06/TG-Nepali-Grade-4.pdf
+
+
+### Unit 12 source-page provenance correction and Day 6
+
+A full-page recheck against the 271-page readable 2080 PDF exposed an earlier page-mapping error in the Unit 12 continuation notes and seed rows. The PDF's printed page labels are the authoritative page references; the physical PDF page is the one-based PDF page number. Unit 12 Day 1-6 now map as follows:
+
+| Day | Physical PDF page | Printed page |
+|---|---:|---:|
+| 1 | 197 | 195 |
+| 2 | 199 | 197 |
+| 3 | 201 | 199 |
+| 4 | 203 | 201 |
+| 5 | 204 | 202 |
+| 6 | 206 | 204 |
+
+The earlier Day 3-5 references to printed pages 220, 222 and 224 (and physical pages 227, 229 and 225) were incorrect and have been corrected in the seed. The older provisional page-mapping statements above are superseded by this table.
+
+Day 6's explicit learning-outcome column adds three outcomes: identify and use lesson vocabulary, identify and use collective nouns, and identify and use onomatopoeic words. The source table appears on printed page 204 (physical PDF page 206).
+
+The seed now contains **332 Grade 4 Nepali outcomes across 123 lesson-day records**. Unit 12 has **22 outcomes across Days 1-6**. Remaining extraction: Days 7-11 and Units 13-15; the Units 1-2 row-by-row audit is still outstanding.
+
+Source: *Nepali Teacher Guide, Grade 4*, first edition 2080, Unit 12 Days 1-6, https://tejbinayak.edu.np/wp-content/uploads/2025/06/TG-Nepali-Grade-4.pdf.
