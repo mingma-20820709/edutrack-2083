@@ -13,6 +13,7 @@ export class CdcCurriculumController {
       lessonCode: query.lessonCode,
       sourceCode: query.sourceCode,
       sourceVersion: query.sourceVersion,
+      educationLevel: query.educationLevel,
       limit: query.limit ? Number(query.limit) : undefined,
     };
   }
