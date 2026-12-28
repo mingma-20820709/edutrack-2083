@@ -564,6 +564,64 @@ const rubrics = [
     ],
     sourceLocation: { page: 44, section: 'Social Studies and Human Value Education Grades 4-8; project/practical work rubric' },
   },
+  {
+    rubricCode: 'CDC-BASIC48-MATH-PRACTICAL-PROJECT-2080',
+    sourceCode: 'CDC-INTERNAL-ASSESSMENT-BASIC-4-8-2080',
+    title: 'Mathematics Grades 4-8 practical/project work rubric (32 raw, 36 reported marks)',
+    activityType: 'project', grades: [4,5,6,7,8], subjectCode: 'MATHEMATICS',
+    rawMaximum: 32, reportedMaximum: 36, conversionMultiplier: 1,
+    criteria: [
+      { code: 'MATHEMATICAL_ACCURACY', title: 'Accuracy of mathematical knowledge and working', maximum: 4, reportedMaximum: 4, descriptors: [
+        { level: 4, description: 'Uses mathematical facts, concepts, symbols and procedures correctly and clearly.', marks: 4 },
+        { level: 3, description: 'Uses the correct method with a minor error in a mathematical statement, symbol or calculation.', marks: 3 },
+        { level: 2, description: 'Shows partial understanding; the method or calculation contains an error but some work is correct.', marks: 2 },
+        { level: 1, description: 'Shows major errors in mathematical concepts, symbols or working and cannot complete the task correctly.', marks: 1 },
+      ]},
+      { code: 'MATERIAL_QUALITY', title: 'Quality and suitability of prepared materials', maximum: 4, reportedMaximum: 4, descriptors: [
+        { level: 4, description: 'Prepared material is excellent, attractive, suitable and clearly communicates the mathematical idea.', marks: 4 },
+        { level: 3, description: 'Prepared material is attractive, suitable and clear, with minor shortcomings.', marks: 3 },
+        { level: 2, description: 'Prepared material communicates the idea but has noticeable shortcomings in suitability or clarity.', marks: 2 },
+        { level: 1, description: 'Prepared material has substantial errors or is unsuitable for explaining the mathematical idea.', marks: 1 },
+      ]},
+      { code: 'DISCUSSION_PARTICIPATION', title: 'Participation in peer discussion and group responsibility', maximum: 4, reportedMaximum: 4, descriptors: [
+        { level: 4, description: 'Participates actively in discussion and interaction and fulfils all assigned group responsibilities.', marks: 4 },
+        { level: 3, description: 'Participates actively and fulfils most assigned group responsibilities.', marks: 3 },
+        { level: 2, description: 'Participates inconsistently and fulfils responsibilities only sometimes.', marks: 2 },
+        { level: 1, description: 'Participates very little and does not fulfil assigned group responsibilities.', marks: 1 },
+      ]},
+      { code: 'TASK_COMPLETION', title: 'Completion of work according to instructions', maximum: 4, reportedMaximum: 4, descriptors: [
+        { level: 4, description: 'Completes the assigned work correctly and appropriately according to all instructions.', marks: 4 },
+        { level: 3, description: 'Completes the assigned work correctly according to most instructions.', marks: 3 },
+        { level: 2, description: 'Completes the work with some errors or only partly follows the instructions.', marks: 2 },
+        { level: 1, description: 'Attempts the work but does not complete it according to the instructions.', marks: 1 },
+      ]},
+      { code: 'TIME_MANAGEMENT', title: 'Completion within the prescribed time', maximum: 4, reportedMaximum: 4, descriptors: [
+        { level: 4, description: 'Completes the work in the prescribed stages and within the specified time.', marks: 4 },
+        { level: 3, description: 'Completes the work with a small delay beyond the specified time.', marks: 3 },
+        { level: 2, description: 'Takes longer than specified and has difficulty following the planned stages.', marks: 2 },
+        { level: 1, description: 'Needs substantial teacher assistance and takes considerably longer than the specified time.', marks: 1 },
+      ]},
+      { code: 'PRESENTATION', title: 'Presentation of completed work', maximum: 4, reportedMaximum: 8, descriptors: [
+        { level: 4, description: 'Presents the completed work independently with clear explanation and reasoning.', marks: 4 },
+        { level: 3, description: 'Presents the completed work independently with a satisfactory explanation.', marks: 3 },
+        { level: 2, description: 'Presents the completed work but the explanation needs support.', marks: 2 },
+        { level: 1, description: 'Only displays the completed work with little or no explanation.', marks: 1 },
+      ]},
+      { code: 'QUESTION_ANSWER_PARTICIPATION', title: 'Participation in question-and-answer', maximum: 4, reportedMaximum: 4, descriptors: [
+        { level: 4, description: 'Answers questions from the teacher and all peers correctly.', marks: 4 },
+        { level: 3, description: 'Answers questions from the teacher and some peers correctly.', marks: 3 },
+        { level: 2, description: 'Gives partly correct answers to questions from the teacher or peers.', marks: 2 },
+        { level: 1, description: 'Gives incorrect answers to most questions or cannot respond adequately.', marks: 1 },
+      ]},
+      { code: 'DOCUMENTATION', title: 'Documentation of process and results', maximum: 4, reportedMaximum: 4, descriptors: [
+        { level: 4, description: 'Documents the process and results clearly, sequentially and accurately.', marks: 4 },
+        { level: 3, description: 'Documents the process and results clearly with minor omissions.', marks: 3 },
+        { level: 2, description: 'Documents parts of the process and results but leaves important gaps.', marks: 2 },
+        { level: 1, description: 'Documentation is difficult to understand or does not adequately record the process and results.', marks: 1 },
+      ]},
+    ],
+    sourceLocation: { page: 29, section: 'Mathematics Grades 4-8; practical/project work evaluation criteria and sample rubric (printed pages 29-31)' },
+  },
 ];
 
 const assessmentMethods = [
@@ -3459,10 +3517,14 @@ async function main() {
   }
   for (const rubric of rubricDocs) {
     const criteriaTotal = rubric.criteria.reduce((sum, criterion) => sum + criterion.maximum, 0);
+    const hasCriterionConversions = rubric.criteria.some((criterion) => typeof criterion.reportedMaximum === 'number');
+    const reportedCriteriaTotal = hasCriterionConversions
+      ? rubric.criteria.reduce((sum, criterion) => sum + (criterion.reportedMaximum ?? criterion.maximum), 0)
+      : rubric.rawMaximum * rubric.conversionMultiplier;
     if (
       !Array.isArray(rubric.grades) || rubric.grades.length === 0 ||
       rubric.grades.some((grade) => !Number.isInteger(grade) || grade < 1 || grade > 12) ||
-      criteriaTotal !== rubric.rawMaximum || rubric.reportedMaximum <= 0 || rubric.conversionMultiplier <= 0
+      criteriaTotal !== rubric.rawMaximum || reportedCriteriaTotal !== rubric.reportedMaximum || rubric.reportedMaximum <= 0 || rubric.conversionMultiplier <= 0
     ) {
       throw new Error(`Invalid assessment rubric scope, maximum or conversion: ${rubric.rubricCode}`);
     }
