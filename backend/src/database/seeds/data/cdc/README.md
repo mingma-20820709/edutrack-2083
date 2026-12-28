@@ -6,6 +6,18 @@ This directory contains versioned, source-attributed CDC master data. It is inte
 
 The active implementation priority is ECED through Grade 10: ECED, Grades 1–8 (basic education), and Grades 9–10 (secondary education). Coverage includes applicable general and approved alternative/programme curricula listed by CDC, including technical/vocational, local curriculum, mother-tongue, Sanskrit and traditional education pathways. Each curriculum edition is stored independently. Grade 11–12 source records and already-imported datasets are retained for provenance and compatibility, but new Grade 11–12 extraction is out of the current implementation scope until ECED–10 coverage is substantially complete.
 
+## ECED–Grade 10 implementation queue
+
+The active delivery scope is ECED through Grade 10. The queue is ordered by education level, not by whichever PDF is easiest to find:
+
+1. **ECED:** inspect the 2077 curriculum and the CDC-listed 2082 revision first. The CDC library catalogue identifies the original 2077 publication as a 35-page Nepali document; the 2082 revision is a separate publication lead and must not be assumed identical to the original.
+2. **Grades 1–3:** inspect the integrated curriculum 2076 and the separately listed 2082 revision. The CDC library catalogue identifies the 2076 integrated curriculum as a 152-page Nepali document. Preserve its integrated/theme-based structure rather than forcing a conventional subject/chapter hierarchy.
+3. **Grades 4–5:** inspect the compulsory Basic Education Curriculum 2078. The CDC library catalogue identifies a 273-page first edition (2079), approved by a Government decision dated 2078/07/11. Subject-specific specification grids and assessment guidance are supplementary sources, not replacements for the curriculum.
+4. **Grades 6–8:** inspect the 2077 basic curriculum (425 pages) and separately verify the 2079 compulsory-subject publication and any 2082 subject-specific revisions. Do not assume the 2077 and 2079 documents are interchangeable or that a later publication automatically supersedes every subject.
+5. **Grades 9–10:** complete the general compulsory and optional curriculum coverage, then the CDC-listed technical/vocational, mother-tongue and other approved pathways. Existing Grade 9–10 datasets are partial subject/programme slices, not complete grade coverage.
+
+For every level, import only after inspecting the complete applicable official document. Record approval/effective status, edition, language, subject or integrated theme structure, workload, learning outcomes, content sequence and assessment separately. A catalogue entry, publication-page title, teacher guide or specification grid alone is not proof that the full curriculum content has been imported. Grade 11–12 extraction is paused while this queue is active.
+
 ## Source of truth
 
 Start from the official CDC library catalogue and the CDC's published curriculum listings. Do not infer missing textbook contents from third-party summaries.
