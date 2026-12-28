@@ -4372,6 +4372,13 @@ const gradeFourNepaliTeacherGuideRows: Array<{ day: number; pdfPage: number; pri
       { skillArea: 'language_structure', indicator: 'Identify and use words containing long इकार and long उकार vowel marks.' },
     ],
   },
+  {
+    day: 11, pdfPage: 216, printedPage: 213, unitCode: 'NISAFF', themeTitle: 'निसाफ',
+    outcomes: [
+      { skillArea: 'writing', indicator: 'Write a guided story using an appropriate title, relevant context and a meaningful conclusion.' },
+      { skillArea: 'writing', indicator: 'Review and improve story content in response to feedback.' },
+    ],
+  },
 ];
 const gradeFourNepaliTeacherGuideLearningOutcomes = gradeFourNepaliTeacherGuideRows.flatMap((group) =>
   group.outcomes.map((outcome, index) => ({
