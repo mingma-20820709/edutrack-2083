@@ -4259,6 +4259,30 @@ const gradeFourNepaliTeacherGuideRows: Array<{ day: number; pdfPage: number; pri
       { skillArea: 'information_literacy', indicator: 'Understand information presented in a wall calendar and present relevant information.' },
     ],
   },
+  {
+    day: 7, pdfPage: 217, printedPage: 210, unitCode: 'MUSEUM', themeTitle: 'नारायणहिटी दरबार सङ्ग्रहालय',
+    outcomes: [
+      { skillArea: 'reading', indicator: 'Read a specified essay paragraph silently and identify its main ideas.' },
+      { skillArea: 'writing', indicator: 'Record the main points from a specified paragraph.' },
+      { skillArea: 'writing', indicator: 'Write a summary of the essay using the main points.' },
+      { skillArea: 'speaking', indicator: 'Understand and describe a picture using relevant details.' },
+    ],
+  },
+  {
+    day: 8, pdfPage: 219, printedPage: 212, unitCode: 'MUSEUM', themeTitle: 'नारायणहिटी दरबार सङ्ग्रहालय',
+    outcomes: [
+      { skillArea: 'writing', indicator: 'Read a model news report and write a report following its structure.' },
+      { skillArea: 'writing', indicator: 'Write a guided paragraph based on a specified topic and main points.' },
+      { skillArea: 'speaking', indicator: 'Engage in a conversation focused on asking questions and expressing curiosity.' },
+    ],
+  },
+  {
+    day: 9, pdfPage: 221, printedPage: 214, unitCode: 'MUSEUM', themeTitle: 'नारायणहिटी दरबार सङ्ग्रहालय',
+    outcomes: [
+      { skillArea: 'language_structure', indicator: 'Identify and use case markers appropriately in sentences.' },
+      { skillArea: 'language_structure', indicator: 'Identify and correctly use short-i and short-u vowel forms in words.' },
+    ],
+  },
 ];
 const gradeFourNepaliTeacherGuideLearningOutcomes = gradeFourNepaliTeacherGuideRows.flatMap((group) =>
   group.outcomes.map((outcome, index) => ({
