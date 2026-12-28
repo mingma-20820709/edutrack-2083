@@ -1,0 +1,3891 @@
+{
+  "formatVersion": 1,
+  "datasetCode": "CDC-TVET-2078-COMPUTER-ENGINEERING-G9",
+  "datasetVersion": "1.0.0",
+  "status": "verified",
+  "generatedAt": "2026-12-28",
+  "coverageNote": "Verified Grade 9 disciplinary slice of the CDC Secondary Level Computer Engineering curriculum 2078. Includes the four Grade 9 technical subjects, official credit/annual workload and 64-hour theory/practical split, unit/topic hierarchy, concise outcome summaries, practical-work nodes and assessment metadata. Grade 10 subject sections in the same PDF are intentionally excluded and will be represented in a separate grade-specific dataset. The Website Design subject heading prints Working hrs: 28 while the course-structure table assigns 4 credits and 128 annual hours; the dataset follows the course-structure workload and flags the discrepancy for review.",
+  "sources": [
+    {
+      "code": "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078",
+      "title": "Secondary Level School Curriculum 2078 (Technical and Vocational Stream), Grade 9–10 — Computer Engineering",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/storage/gallery/1674640066.pdf",
+      "publicationYear": "2078 BS",
+      "retrievedAt": "2026-12-28"
+    }
+  ],
+  "collections": {
+    "cdc_curriculum_frameworks": [
+      {
+        "code": "NCF-2076",
+        "title": "National Curriculum Framework for School Education, 2076",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ]
+      }
+    ],
+    "cdc_curriculum_versions": [
+      {
+        "code": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "title": "Secondary Level Curriculum 2078 — Computer Engineering, Grade 9 disciplinary subjects",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "parentCode": "NCF-2076",
+        "frameworkCode": "NCF-2076",
+        "edition": "2078 BS",
+        "coverage": "Grade 9 disciplinary subjects only; Grade 10 subject content is present in the source PDF but excluded from this dataset.",
+        "curriculumScope": "national",
+        "jurisdictionLevel": "country",
+        "curriculumTrack": "technical_vocational",
+        "approvalStatus": "unknown",
+        "isNationallyApplicable": true,
+        "sourceEditionLabel": "Secondary Level School Curriculum 2078 (Technical and Vocational Stream), Grade 9–10 — Computer Engineering"
+      }
+    ],
+    "cdc_education_levels": [
+      {
+        "code": "SECONDARY",
+        "title": "Secondary Education",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "order": 3
+      }
+    ],
+    "cdc_grades": [
+      {
+        "code": "G9",
+        "title": "Grade 9",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "parentCode": "SECONDARY",
+        "gradeNumber": 9,
+        "order": 9
+      }
+    ],
+    "cdc_programmes": [
+      {
+        "code": "TVET-COMPUTER-ENGINEERING",
+        "title": "Technical and Vocational Education — Computer Engineering",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "educationLevelCode": "SECONDARY",
+        "curriculumTrack": "technical_vocational"
+      }
+    ],
+    "cdc_subjects": [
+      {
+        "code": "TVET-CE-G9-C-PROGRAMMING",
+        "title": "Programming Principles and Concept in C Language",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "subjectArea": "Computer Engineering",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET-CE-G9-FUNDAMENTALS-COMPUTER",
+        "title": "Fundamentals of Computer and Application",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "subjectArea": "Computer Engineering",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET-CE-G9-ELECTRO-SYSTEM",
+        "title": "Fundamentals of Electro-System",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "subjectArea": "Computer Engineering",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET-CE-G9-WEBSITE-DESIGN",
+        "title": "Website Design",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "subjectArea": "Computer Engineering",
+        "curriculumTrack": "technical_vocational"
+      }
+    ],
+    "cdc_curriculum_subjects": [
+      {
+        "code": "TVET2078-G9-CE-C-PROGRAMMING",
+        "title": "Programming Principles and Concept in C Language — Grade 9, Computer Engineering",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "parentCode": "TVET-CE-G9-C-PROGRAMMING",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-C-PROGRAMMING",
+        "programmeCode": "TVET-COMPUTER-ENGINEERING",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-CE-FUNDAMENTALS-COMPUTER",
+        "title": "Fundamentals of Computer and Application — Grade 9, Computer Engineering",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "parentCode": "TVET-CE-G9-FUNDAMENTALS-COMPUTER",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-FUNDAMENTALS-COMPUTER",
+        "programmeCode": "TVET-COMPUTER-ENGINEERING",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-CE-ELECTRO-SYSTEM",
+        "title": "Fundamentals of Electro-System — Grade 9, Computer Engineering",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "parentCode": "TVET-CE-G9-ELECTRO-SYSTEM",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-ELECTRO-SYSTEM",
+        "programmeCode": "TVET-COMPUTER-ENGINEERING",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-CE-WEBSITE-DESIGN",
+        "title": "Website Design — Grade 9, Computer Engineering",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "parentCode": "TVET-CE-G9-WEBSITE-DESIGN",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-WEBSITE-DESIGN",
+        "programmeCode": "TVET-COMPUTER-ENGINEERING",
+        "curriculumTrack": "technical_vocational"
+      }
+    ],
+    "cdc_workload_rules": [],
+    "cdc_subject_workloads": [
+      {
+        "code": "TVET2078-G9-CE-C-PROGRAMMING-WORKLOAD",
+        "title": "Grade 9 Programming Principles and Concept in C Language prescribed workload",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "parentCode": "TVET-CE-G9-C-PROGRAMMING",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-C-PROGRAMMING",
+        "programmeCode": "TVET-COMPUTER-ENGINEERING",
+        "creditHours": 4,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "theoryHours": 64,
+        "practicalHours": 64,
+        "assessmentInternalPercent": 50,
+        "assessmentExternalPercent": 50,
+        "externalExamDurationMinutes": 120,
+        "externalExamMarks": 50,
+        "internalAssessmentComponents": [
+          {
+            "name": "Classroom participation",
+            "percent": 5
+          },
+          {
+            "name": "Practical performance",
+            "percent": 15
+          },
+          {
+            "name": "Practical records",
+            "percent": 3
+          },
+          {
+            "name": "Project performance",
+            "percent": 10
+          },
+          {
+            "name": "Project records",
+            "percent": 2
+          },
+          {
+            "name": "Viva",
+            "percent": 5
+          },
+          {
+            "name": "Trimester examinations",
+            "percent": 10
+          }
+        ],
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-CE-FUNDAMENTALS-COMPUTER-WORKLOAD",
+        "title": "Grade 9 Fundamentals of Computer and Application prescribed workload",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "parentCode": "TVET-CE-G9-FUNDAMENTALS-COMPUTER",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-FUNDAMENTALS-COMPUTER",
+        "programmeCode": "TVET-COMPUTER-ENGINEERING",
+        "creditHours": 4,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "theoryHours": 64,
+        "practicalHours": 64,
+        "assessmentInternalPercent": 50,
+        "assessmentExternalPercent": 50,
+        "externalExamDurationMinutes": 120,
+        "externalExamMarks": 50,
+        "internalAssessmentComponents": [
+          {
+            "name": "Classroom participation",
+            "percent": 5
+          },
+          {
+            "name": "Practical performance",
+            "percent": 15
+          },
+          {
+            "name": "Practical records",
+            "percent": 3
+          },
+          {
+            "name": "Project performance",
+            "percent": 10
+          },
+          {
+            "name": "Project records",
+            "percent": 2
+          },
+          {
+            "name": "Viva",
+            "percent": 5
+          },
+          {
+            "name": "Trimester examinations",
+            "percent": 10
+          }
+        ],
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-CE-ELECTRO-SYSTEM-WORKLOAD",
+        "title": "Grade 9 Fundamentals of Electro-System prescribed workload",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "parentCode": "TVET-CE-G9-ELECTRO-SYSTEM",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-ELECTRO-SYSTEM",
+        "programmeCode": "TVET-COMPUTER-ENGINEERING",
+        "creditHours": 4,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "theoryHours": 64,
+        "practicalHours": 64,
+        "assessmentInternalPercent": 50,
+        "assessmentExternalPercent": 50,
+        "externalExamDurationMinutes": 120,
+        "externalExamMarks": 50,
+        "internalAssessmentComponents": [
+          {
+            "name": "Classroom participation",
+            "percent": 5
+          },
+          {
+            "name": "Practical performance",
+            "percent": 15
+          },
+          {
+            "name": "Practical records",
+            "percent": 3
+          },
+          {
+            "name": "Project performance",
+            "percent": 10
+          },
+          {
+            "name": "Project records",
+            "percent": 2
+          },
+          {
+            "name": "Viva",
+            "percent": 5
+          },
+          {
+            "name": "Trimester examinations",
+            "percent": 10
+          }
+        ],
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-CE-WEBSITE-DESIGN-WORKLOAD",
+        "title": "Grade 9 Website Design prescribed workload",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "parentCode": "TVET-CE-G9-WEBSITE-DESIGN",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-WEBSITE-DESIGN",
+        "programmeCode": "TVET-COMPUTER-ENGINEERING",
+        "creditHours": 4,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "theoryHours": 64,
+        "practicalHours": 64,
+        "assessmentInternalPercent": 50,
+        "assessmentExternalPercent": 50,
+        "externalExamDurationMinutes": 120,
+        "externalExamMarks": 50,
+        "internalAssessmentComponents": [
+          {
+            "name": "Classroom participation",
+            "percent": 5
+          },
+          {
+            "name": "Practical performance",
+            "percent": 15
+          },
+          {
+            "name": "Practical records",
+            "percent": 3
+          },
+          {
+            "name": "Project performance",
+            "percent": 10
+          },
+          {
+            "name": "Project records",
+            "percent": 2
+          },
+          {
+            "name": "Viva",
+            "percent": 5
+          },
+          {
+            "name": "Trimester examinations",
+            "percent": 10
+          }
+        ],
+        "curriculumTrack": "technical_vocational"
+      }
+    ],
+    "cdc_textbooks": [],
+    "cdc_textbook_editions": [],
+    "cdc_content_nodes": [
+      {
+        "code": "TVET2078-G9-C-U01",
+        "title": "Principles of Programming",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 1,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-C-PROGRAMMING",
+        "curriculumSubjectCode": "TVET2078-G9-CE-C-PROGRAMMING",
+        "sourcePage": "6-14",
+        "unitHours": 6,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-C-U01-T01",
+        "title": "Programming concepts",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G9-C-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-C-PROGRAMMING",
+        "curriculumSubjectCode": "TVET2078-G9-CE-C-PROGRAMMING",
+        "sourcePage": "6-14",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-C-U01-T02",
+        "title": "Programming-language categories",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G9-C-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-C-PROGRAMMING",
+        "curriculumSubjectCode": "TVET2078-G9-CE-C-PROGRAMMING",
+        "sourcePage": "6-14",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-C-U01-T03",
+        "title": "Scientific and business applications",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G9-C-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-C-PROGRAMMING",
+        "curriculumSubjectCode": "TVET2078-G9-CE-C-PROGRAMMING",
+        "sourcePage": "6-14",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-C-U01-T04",
+        "title": "Algorithms and flowcharts",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G9-C-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-C-PROGRAMMING",
+        "curriculumSubjectCode": "TVET2078-G9-CE-C-PROGRAMMING",
+        "sourcePage": "6-14",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-C-U01-PRACTICAL",
+        "title": "Suggested practical work — Principles of Programming",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 90,
+        "parentCode": "TVET2078-G9-C-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-C-PROGRAMMING",
+        "curriculumSubjectCode": "TVET2078-G9-CE-C-PROGRAMMING",
+        "sourcePage": "6-14",
+        "practicalHours": 2,
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-C-U02",
+        "title": "Fundamentals of C",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 2,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-C-PROGRAMMING",
+        "curriculumSubjectCode": "TVET2078-G9-CE-C-PROGRAMMING",
+        "sourcePage": "6-14",
+        "unitHours": 10,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-C-U02-T01",
+        "title": "C language and program structure",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G9-C-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-C-PROGRAMMING",
+        "curriculumSubjectCode": "TVET2078-G9-CE-C-PROGRAMMING",
+        "sourcePage": "6-14",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-C-U02-T02",
+        "title": "Tokens, identifiers and comments",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G9-C-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-C-PROGRAMMING",
+        "curriculumSubjectCode": "TVET2078-G9-CE-C-PROGRAMMING",
+        "sourcePage": "6-14",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-C-U02-T03",
+        "title": "Variables, constants and data types",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G9-C-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-C-PROGRAMMING",
+        "curriculumSubjectCode": "TVET2078-G9-CE-C-PROGRAMMING",
+        "sourcePage": "6-14",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-C-U02-T04",
+        "title": "Input/output and format specifiers",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G9-C-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-C-PROGRAMMING",
+        "curriculumSubjectCode": "TVET2078-G9-CE-C-PROGRAMMING",
+        "sourcePage": "6-14",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-C-U02-T05",
+        "title": "C operators",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 5,
+        "parentCode": "TVET2078-G9-C-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-C-PROGRAMMING",
+        "curriculumSubjectCode": "TVET2078-G9-CE-C-PROGRAMMING",
+        "sourcePage": "6-14",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-C-U02-PRACTICAL",
+        "title": "Suggested practical work — Fundamentals of C",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 90,
+        "parentCode": "TVET2078-G9-C-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-C-PROGRAMMING",
+        "curriculumSubjectCode": "TVET2078-G9-CE-C-PROGRAMMING",
+        "sourcePage": "6-14",
+        "practicalHours": 3,
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-C-U03",
+        "title": "Control Flow Statements",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 3,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-C-PROGRAMMING",
+        "curriculumSubjectCode": "TVET2078-G9-CE-C-PROGRAMMING",
+        "sourcePage": "6-14",
+        "unitHours": 16,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-C-U03-T01",
+        "title": "Decision statements: if, if-else, switch",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G9-C-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-C-PROGRAMMING",
+        "curriculumSubjectCode": "TVET2078-G9-CE-C-PROGRAMMING",
+        "sourcePage": "6-14",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-C-U03-T02",
+        "title": "Loops: for, while and do-while",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G9-C-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-C-PROGRAMMING",
+        "curriculumSubjectCode": "TVET2078-G9-CE-C-PROGRAMMING",
+        "sourcePage": "6-14",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-C-U03-T03",
+        "title": "Nested loops",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G9-C-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-C-PROGRAMMING",
+        "curriculumSubjectCode": "TVET2078-G9-CE-C-PROGRAMMING",
+        "sourcePage": "6-14",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-C-U03-T04",
+        "title": "Jump statements: break, continue, goto and return",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G9-C-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-C-PROGRAMMING",
+        "curriculumSubjectCode": "TVET2078-G9-CE-C-PROGRAMMING",
+        "sourcePage": "6-14",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-C-U03-PRACTICAL",
+        "title": "Suggested practical work — Control Flow Statements",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 90,
+        "parentCode": "TVET2078-G9-C-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-C-PROGRAMMING",
+        "curriculumSubjectCode": "TVET2078-G9-CE-C-PROGRAMMING",
+        "sourcePage": "6-14",
+        "practicalHours": 15,
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-C-U04",
+        "title": "Functions",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 4,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-C-PROGRAMMING",
+        "curriculumSubjectCode": "TVET2078-G9-CE-C-PROGRAMMING",
+        "sourcePage": "6-14",
+        "unitHours": 12,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-C-U04-T01",
+        "title": "Function declaration, definition and calling",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G9-C-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-C-PROGRAMMING",
+        "curriculumSubjectCode": "TVET2078-G9-CE-C-PROGRAMMING",
+        "sourcePage": "6-14",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-C-U04-T02",
+        "title": "Library and user-defined functions",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G9-C-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-C-PROGRAMMING",
+        "curriculumSubjectCode": "TVET2078-G9-CE-C-PROGRAMMING",
+        "sourcePage": "6-14",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-C-U04-T03",
+        "title": "Call by value and call by reference",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G9-C-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-C-PROGRAMMING",
+        "curriculumSubjectCode": "TVET2078-G9-CE-C-PROGRAMMING",
+        "sourcePage": "6-14",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-C-U04-T04",
+        "title": "Recursive functions",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G9-C-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-C-PROGRAMMING",
+        "curriculumSubjectCode": "TVET2078-G9-CE-C-PROGRAMMING",
+        "sourcePage": "6-14",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-C-U04-PRACTICAL",
+        "title": "Suggested practical work — Functions",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 90,
+        "parentCode": "TVET2078-G9-C-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-C-PROGRAMMING",
+        "curriculumSubjectCode": "TVET2078-G9-CE-C-PROGRAMMING",
+        "sourcePage": "6-14",
+        "practicalHours": 15,
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-C-U05",
+        "title": "Arrays and Strings",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 5,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-C-PROGRAMMING",
+        "curriculumSubjectCode": "TVET2078-G9-CE-C-PROGRAMMING",
+        "sourcePage": "6-14",
+        "unitHours": 10,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-C-U05-T01",
+        "title": "Array concepts and one-dimensional arrays",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G9-C-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-C-PROGRAMMING",
+        "curriculumSubjectCode": "TVET2078-G9-CE-C-PROGRAMMING",
+        "sourcePage": "6-14",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-C-U05-T02",
+        "title": "String declaration",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G9-C-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-C-PROGRAMMING",
+        "curriculumSubjectCode": "TVET2078-G9-CE-C-PROGRAMMING",
+        "sourcePage": "6-14",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-C-U05-T03",
+        "title": "String-handling functions",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G9-C-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-C-PROGRAMMING",
+        "curriculumSubjectCode": "TVET2078-G9-CE-C-PROGRAMMING",
+        "sourcePage": "6-14",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-C-U05-PRACTICAL",
+        "title": "Suggested practical work — Arrays and Strings",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 90,
+        "parentCode": "TVET2078-G9-C-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-C-PROGRAMMING",
+        "curriculumSubjectCode": "TVET2078-G9-CE-C-PROGRAMMING",
+        "sourcePage": "6-14",
+        "practicalHours": 15,
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-C-U06",
+        "title": "Structure and Union",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 6,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-C-PROGRAMMING",
+        "curriculumSubjectCode": "TVET2078-G9-CE-C-PROGRAMMING",
+        "sourcePage": "6-14",
+        "unitHours": 6,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-C-U06-T01",
+        "title": "Structure declaration and variables",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G9-C-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-C-PROGRAMMING",
+        "curriculumSubjectCode": "TVET2078-G9-CE-C-PROGRAMMING",
+        "sourcePage": "6-14",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-C-U06-T02",
+        "title": "Accessing structure members",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G9-C-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-C-PROGRAMMING",
+        "curriculumSubjectCode": "TVET2078-G9-CE-C-PROGRAMMING",
+        "sourcePage": "6-14",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-C-U06-T03",
+        "title": "Union declaration and variables",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G9-C-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-C-PROGRAMMING",
+        "curriculumSubjectCode": "TVET2078-G9-CE-C-PROGRAMMING",
+        "sourcePage": "6-14",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-C-U06-T04",
+        "title": "Structure-versus-union distinction",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G9-C-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-C-PROGRAMMING",
+        "curriculumSubjectCode": "TVET2078-G9-CE-C-PROGRAMMING",
+        "sourcePage": "6-14",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-C-U06-PRACTICAL",
+        "title": "Suggested practical work — Structure and Union",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 90,
+        "parentCode": "TVET2078-G9-C-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-C-PROGRAMMING",
+        "curriculumSubjectCode": "TVET2078-G9-CE-C-PROGRAMMING",
+        "sourcePage": "6-14",
+        "practicalHours": 7,
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-C-U07",
+        "title": "Pointers",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 7,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-C-PROGRAMMING",
+        "curriculumSubjectCode": "TVET2078-G9-CE-C-PROGRAMMING",
+        "sourcePage": "6-14",
+        "unitHours": 4,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-C-U07-T01",
+        "title": "Pointer concepts and declaration",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G9-C-U07",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-C-PROGRAMMING",
+        "curriculumSubjectCode": "TVET2078-G9-CE-C-PROGRAMMING",
+        "sourcePage": "6-14",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-C-U07-T02",
+        "title": "Referencing and dereferencing",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G9-C-U07",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-C-PROGRAMMING",
+        "curriculumSubjectCode": "TVET2078-G9-CE-C-PROGRAMMING",
+        "sourcePage": "6-14",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-C-U07-T03",
+        "title": "Pointer use and advantages",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G9-C-U07",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-C-PROGRAMMING",
+        "curriculumSubjectCode": "TVET2078-G9-CE-C-PROGRAMMING",
+        "sourcePage": "6-14",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-C-U07-PRACTICAL",
+        "title": "Suggested practical work — Pointers",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 90,
+        "parentCode": "TVET2078-G9-C-U07",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-C-PROGRAMMING",
+        "curriculumSubjectCode": "TVET2078-G9-CE-C-PROGRAMMING",
+        "sourcePage": "6-14",
+        "practicalHours": 7,
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-COMPUTER-U01",
+        "title": "Introduction to Computer",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 1,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-FUNDAMENTALS-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-CE-FUNDAMENTALS-COMPUTER",
+        "sourcePage": "15-27",
+        "unitHours": 8,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-COMPUTER-U01-T01",
+        "title": "Computer concepts and characteristics",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G9-COMPUTER-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-FUNDAMENTALS-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-CE-FUNDAMENTALS-COMPUTER",
+        "sourcePage": "15-27",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-COMPUTER-U01-T02",
+        "title": "Modern computer applications",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G9-COMPUTER-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-FUNDAMENTALS-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-CE-FUNDAMENTALS-COMPUTER",
+        "sourcePage": "15-27",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-COMPUTER-U01-T03",
+        "title": "Classification by size, data handling, purpose, model and brand",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G9-COMPUTER-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-FUNDAMENTALS-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-CE-FUNDAMENTALS-COMPUTER",
+        "sourcePage": "15-27",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-COMPUTER-U01-PRACTICAL",
+        "title": "Suggested practical work — Introduction to Computer",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 90,
+        "parentCode": "TVET2078-G9-COMPUTER-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-FUNDAMENTALS-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-CE-FUNDAMENTALS-COMPUTER",
+        "sourcePage": "15-27",
+        "practicalHours": 10,
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-COMPUTER-U02",
+        "title": "Computer Components",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 2,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-FUNDAMENTALS-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-CE-FUNDAMENTALS-COMPUTER",
+        "sourcePage": "15-27",
+        "unitHours": 10,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-COMPUTER-U02-T01",
+        "title": "Input, output, memory and processing units",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G9-COMPUTER-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-FUNDAMENTALS-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-CE-FUNDAMENTALS-COMPUTER",
+        "sourcePage": "15-27",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-COMPUTER-U02-T02",
+        "title": "Input devices",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G9-COMPUTER-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-FUNDAMENTALS-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-CE-FUNDAMENTALS-COMPUTER",
+        "sourcePage": "15-27",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-COMPUTER-U02-T03",
+        "title": "Soft-copy and hard-copy output devices",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G9-COMPUTER-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-FUNDAMENTALS-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-CE-FUNDAMENTALS-COMPUTER",
+        "sourcePage": "15-27",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-COMPUTER-U02-T04",
+        "title": "Memory unit and microprocessor",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G9-COMPUTER-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-FUNDAMENTALS-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-CE-FUNDAMENTALS-COMPUTER",
+        "sourcePage": "15-27",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-COMPUTER-U02-PRACTICAL",
+        "title": "Suggested practical work — Computer Components",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 90,
+        "parentCode": "TVET2078-G9-COMPUTER-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-FUNDAMENTALS-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-CE-FUNDAMENTALS-COMPUTER",
+        "sourcePage": "15-27",
+        "practicalHours": 10,
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-COMPUTER-U03",
+        "title": "Computer Software",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 3,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-FUNDAMENTALS-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-CE-FUNDAMENTALS-COMPUTER",
+        "sourcePage": "15-27",
+        "unitHours": 10,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-COMPUTER-U03-T01",
+        "title": "Software types and features",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G9-COMPUTER-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-FUNDAMENTALS-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-CE-FUNDAMENTALS-COMPUTER",
+        "sourcePage": "15-27",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-COMPUTER-U03-T02",
+        "title": "Operating-system concepts and functions",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G9-COMPUTER-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-FUNDAMENTALS-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-CE-FUNDAMENTALS-COMPUTER",
+        "sourcePage": "15-27",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-COMPUTER-U03-T03",
+        "title": "Operating-system types and user interfaces",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G9-COMPUTER-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-FUNDAMENTALS-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-CE-FUNDAMENTALS-COMPUTER",
+        "sourcePage": "15-27",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-COMPUTER-U03-T04",
+        "title": "Open-source and proprietary software",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G9-COMPUTER-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-FUNDAMENTALS-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-CE-FUNDAMENTALS-COMPUTER",
+        "sourcePage": "15-27",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-COMPUTER-U03-PRACTICAL",
+        "title": "Suggested practical work — Computer Software",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 90,
+        "parentCode": "TVET2078-G9-COMPUTER-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-FUNDAMENTALS-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-CE-FUNDAMENTALS-COMPUTER",
+        "sourcePage": "15-27",
+        "practicalHours": 10,
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-COMPUTER-U04",
+        "title": "Memory and Storage",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 4,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-FUNDAMENTALS-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-CE-FUNDAMENTALS-COMPUTER",
+        "sourcePage": "15-27",
+        "unitHours": 10,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-COMPUTER-U04-T01",
+        "title": "Memory types and hierarchy",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G9-COMPUTER-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-FUNDAMENTALS-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-CE-FUNDAMENTALS-COMPUTER",
+        "sourcePage": "15-27",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-COMPUTER-U04-T02",
+        "title": "Cache memory",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G9-COMPUTER-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-FUNDAMENTALS-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-CE-FUNDAMENTALS-COMPUTER",
+        "sourcePage": "15-27",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-COMPUTER-U04-T03",
+        "title": "Primary memory: RAM and ROM families",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G9-COMPUTER-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-FUNDAMENTALS-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-CE-FUNDAMENTALS-COMPUTER",
+        "sourcePage": "15-27",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-COMPUTER-U04-T04",
+        "title": "Secondary storage: magnetic, optical and flash",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G9-COMPUTER-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-FUNDAMENTALS-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-CE-FUNDAMENTALS-COMPUTER",
+        "sourcePage": "15-27",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-COMPUTER-U04-PRACTICAL",
+        "title": "Suggested practical work — Memory and Storage",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 90,
+        "parentCode": "TVET2078-G9-COMPUTER-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-FUNDAMENTALS-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-CE-FUNDAMENTALS-COMPUTER",
+        "sourcePage": "15-27",
+        "practicalHours": 6,
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-COMPUTER-U05",
+        "title": "Internet and its Application",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 5,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-FUNDAMENTALS-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-CE-FUNDAMENTALS-COMPUTER",
+        "sourcePage": "15-27",
+        "unitHours": 10,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-COMPUTER-U05-T01",
+        "title": "Internet history and connectivity",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G9-COMPUTER-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-FUNDAMENTALS-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-CE-FUNDAMENTALS-COMPUTER",
+        "sourcePage": "15-27",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-COMPUTER-U05-T02",
+        "title": "World Wide Web and email",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G9-COMPUTER-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-FUNDAMENTALS-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-CE-FUNDAMENTALS-COMPUTER",
+        "sourcePage": "15-27",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-COMPUTER-U05-T03",
+        "title": "Newsgroups, Telnet and IRC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G9-COMPUTER-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-FUNDAMENTALS-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-CE-FUNDAMENTALS-COMPUTER",
+        "sourcePage": "15-27",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-COMPUTER-U05-T04",
+        "title": "E-commerce, search engines, e-governance and remote control",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G9-COMPUTER-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-FUNDAMENTALS-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-CE-FUNDAMENTALS-COMPUTER",
+        "sourcePage": "15-27",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-COMPUTER-U05-PRACTICAL",
+        "title": "Suggested practical work — Internet and its Application",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 90,
+        "parentCode": "TVET2078-G9-COMPUTER-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-FUNDAMENTALS-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-CE-FUNDAMENTALS-COMPUTER",
+        "sourcePage": "15-27",
+        "practicalHours": 12,
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-COMPUTER-U06",
+        "title": "Multimedia",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 6,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-FUNDAMENTALS-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-CE-FUNDAMENTALS-COMPUTER",
+        "sourcePage": "15-27",
+        "unitHours": 8,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-COMPUTER-U06-T01",
+        "title": "Multimedia concepts",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G9-COMPUTER-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-FUNDAMENTALS-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-CE-FUNDAMENTALS-COMPUTER",
+        "sourcePage": "15-27",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-COMPUTER-U06-T02",
+        "title": "Text, audio, video, image and animation",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G9-COMPUTER-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-FUNDAMENTALS-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-CE-FUNDAMENTALS-COMPUTER",
+        "sourcePage": "15-27",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-COMPUTER-U06-T03",
+        "title": "Multimedia applications",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G9-COMPUTER-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-FUNDAMENTALS-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-CE-FUNDAMENTALS-COMPUTER",
+        "sourcePage": "15-27",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-COMPUTER-U06-PRACTICAL",
+        "title": "Suggested practical work — Multimedia",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 90,
+        "parentCode": "TVET2078-G9-COMPUTER-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-FUNDAMENTALS-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-CE-FUNDAMENTALS-COMPUTER",
+        "sourcePage": "15-27",
+        "practicalHours": 8,
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-COMPUTER-U07",
+        "title": "Emerging Technology",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 7,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-FUNDAMENTALS-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-CE-FUNDAMENTALS-COMPUTER",
+        "sourcePage": "15-27",
+        "unitHours": 8,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-COMPUTER-U07-T01",
+        "title": "Artificial intelligence",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G9-COMPUTER-U07",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-FUNDAMENTALS-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-CE-FUNDAMENTALS-COMPUTER",
+        "sourcePage": "15-27",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-COMPUTER-U07-T02",
+        "title": "Cloud and distributed computing",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G9-COMPUTER-U07",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-FUNDAMENTALS-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-CE-FUNDAMENTALS-COMPUTER",
+        "sourcePage": "15-27",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-COMPUTER-U07-T03",
+        "title": "Internet of Things",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G9-COMPUTER-U07",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-FUNDAMENTALS-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-CE-FUNDAMENTALS-COMPUTER",
+        "sourcePage": "15-27",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-COMPUTER-U07-T04",
+        "title": "Big data and data mining",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G9-COMPUTER-U07",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-FUNDAMENTALS-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-CE-FUNDAMENTALS-COMPUTER",
+        "sourcePage": "15-27",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-COMPUTER-U07-T05",
+        "title": "Cryptography, virtual reality and augmented reality",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 5,
+        "parentCode": "TVET2078-G9-COMPUTER-U07",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-FUNDAMENTALS-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-CE-FUNDAMENTALS-COMPUTER",
+        "sourcePage": "15-27",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-COMPUTER-U07-PRACTICAL",
+        "title": "Suggested practical work — Emerging Technology",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 90,
+        "parentCode": "TVET2078-G9-COMPUTER-U07",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-FUNDAMENTALS-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-CE-FUNDAMENTALS-COMPUTER",
+        "sourcePage": "15-27",
+        "practicalHours": 8,
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ELECTRO-U01",
+        "title": "Introduction to Electrostatics",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 1,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-ELECTRO-SYSTEM",
+        "curriculumSubjectCode": "TVET2078-G9-CE-ELECTRO-SYSTEM",
+        "sourcePage": "28-39",
+        "unitHours": 9,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ELECTRO-U01-T01",
+        "title": "Electricity and its history",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G9-ELECTRO-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-ELECTRO-SYSTEM",
+        "curriculumSubjectCode": "TVET2078-G9-CE-ELECTRO-SYSTEM",
+        "sourcePage": "28-39",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ELECTRO-U01-T02",
+        "title": "Static and dynamic electricity",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G9-ELECTRO-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-ELECTRO-SYSTEM",
+        "curriculumSubjectCode": "TVET2078-G9-CE-ELECTRO-SYSTEM",
+        "sourcePage": "28-39",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ELECTRO-U01-T03",
+        "title": "Atoms, charge and atomic structure",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G9-ELECTRO-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-ELECTRO-SYSTEM",
+        "curriculumSubjectCode": "TVET2078-G9-CE-ELECTRO-SYSTEM",
+        "sourcePage": "28-39",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ELECTRO-U01-T04",
+        "title": "Coulomb's law",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G9-ELECTRO-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-ELECTRO-SYSTEM",
+        "curriculumSubjectCode": "TVET2078-G9-CE-ELECTRO-SYSTEM",
+        "sourcePage": "28-39",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ELECTRO-U01-T05",
+        "title": "Electric field, potential and voltage",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 5,
+        "parentCode": "TVET2078-G9-ELECTRO-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-ELECTRO-SYSTEM",
+        "curriculumSubjectCode": "TVET2078-G9-CE-ELECTRO-SYSTEM",
+        "sourcePage": "28-39",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ELECTRO-U01-PRACTICAL",
+        "title": "Suggested practical work — Introduction to Electrostatics",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 90,
+        "parentCode": "TVET2078-G9-ELECTRO-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-ELECTRO-SYSTEM",
+        "curriculumSubjectCode": "TVET2078-G9-CE-ELECTRO-SYSTEM",
+        "sourcePage": "28-39",
+        "practicalHours": 6,
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ELECTRO-U02",
+        "title": "Electric Fundamentals",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 2,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-ELECTRO-SYSTEM",
+        "curriculumSubjectCode": "TVET2078-G9-CE-ELECTRO-SYSTEM",
+        "sourcePage": "28-39",
+        "unitHours": 13,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ELECTRO-U02-T01",
+        "title": "Voltage, current and resistance",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G9-ELECTRO-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-ELECTRO-SYSTEM",
+        "curriculumSubjectCode": "TVET2078-G9-CE-ELECTRO-SYSTEM",
+        "sourcePage": "28-39",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ELECTRO-U02-T02",
+        "title": "Electron movement in conductors",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G9-ELECTRO-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-ELECTRO-SYSTEM",
+        "curriculumSubjectCode": "TVET2078-G9-CE-ELECTRO-SYSTEM",
+        "sourcePage": "28-39",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ELECTRO-U02-T03",
+        "title": "Electricity sources: hydro, nuclear, wind, thermal and solar",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G9-ELECTRO-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-ELECTRO-SYSTEM",
+        "curriculumSubjectCode": "TVET2078-G9-CE-ELECTRO-SYSTEM",
+        "sourcePage": "28-39",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ELECTRO-U02-T04",
+        "title": "Conventional current direction",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G9-ELECTRO-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-ELECTRO-SYSTEM",
+        "curriculumSubjectCode": "TVET2078-G9-CE-ELECTRO-SYSTEM",
+        "sourcePage": "28-39",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ELECTRO-U02-T05",
+        "title": "Conductors, semiconductors and insulators",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 5,
+        "parentCode": "TVET2078-G9-ELECTRO-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-ELECTRO-SYSTEM",
+        "curriculumSubjectCode": "TVET2078-G9-CE-ELECTRO-SYSTEM",
+        "sourcePage": "28-39",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ELECTRO-U02-T06",
+        "title": "Factors affecting resistance",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 6,
+        "parentCode": "TVET2078-G9-ELECTRO-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-ELECTRO-SYSTEM",
+        "curriculumSubjectCode": "TVET2078-G9-CE-ELECTRO-SYSTEM",
+        "sourcePage": "28-39",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ELECTRO-U02-PRACTICAL",
+        "title": "Suggested practical work — Electric Fundamentals",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 90,
+        "parentCode": "TVET2078-G9-ELECTRO-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-ELECTRO-SYSTEM",
+        "curriculumSubjectCode": "TVET2078-G9-CE-ELECTRO-SYSTEM",
+        "sourcePage": "28-39",
+        "practicalHours": 6,
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ELECTRO-U03",
+        "title": "Electric Circuit",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 3,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-ELECTRO-SYSTEM",
+        "curriculumSubjectCode": "TVET2078-G9-CE-ELECTRO-SYSTEM",
+        "sourcePage": "28-39",
+        "unitHours": 13,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ELECTRO-U03-T01",
+        "title": "Open, closed, leakage, series and parallel circuits",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G9-ELECTRO-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-ELECTRO-SYSTEM",
+        "curriculumSubjectCode": "TVET2078-G9-CE-ELECTRO-SYSTEM",
+        "sourcePage": "28-39",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ELECTRO-U03-T02",
+        "title": "Series and parallel resistance",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G9-ELECTRO-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-ELECTRO-SYSTEM",
+        "curriculumSubjectCode": "TVET2078-G9-CE-ELECTRO-SYSTEM",
+        "sourcePage": "28-39",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ELECTRO-U03-T03",
+        "title": "Ohm's law",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G9-ELECTRO-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-ELECTRO-SYSTEM",
+        "curriculumSubjectCode": "TVET2078-G9-CE-ELECTRO-SYSTEM",
+        "sourcePage": "28-39",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ELECTRO-U03-T04",
+        "title": "Kirchhoff's current and voltage laws",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G9-ELECTRO-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-ELECTRO-SYSTEM",
+        "curriculumSubjectCode": "TVET2078-G9-CE-ELECTRO-SYSTEM",
+        "sourcePage": "28-39",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ELECTRO-U03-T05",
+        "title": "Circuit calculations",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 5,
+        "parentCode": "TVET2078-G9-ELECTRO-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-ELECTRO-SYSTEM",
+        "curriculumSubjectCode": "TVET2078-G9-CE-ELECTRO-SYSTEM",
+        "sourcePage": "28-39",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ELECTRO-U03-PRACTICAL",
+        "title": "Suggested practical work — Electric Circuit",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 90,
+        "parentCode": "TVET2078-G9-ELECTRO-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-ELECTRO-SYSTEM",
+        "curriculumSubjectCode": "TVET2078-G9-CE-ELECTRO-SYSTEM",
+        "sourcePage": "28-39",
+        "practicalHours": 12,
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ELECTRO-U04",
+        "title": "Electrical Power and Theory",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 4,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-ELECTRO-SYSTEM",
+        "curriculumSubjectCode": "TVET2078-G9-CE-ELECTRO-SYSTEM",
+        "sourcePage": "28-39",
+        "unitHours": 6,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ELECTRO-U04-T01",
+        "title": "Electrical power and units",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G9-ELECTRO-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-ELECTRO-SYSTEM",
+        "curriculumSubjectCode": "TVET2078-G9-CE-ELECTRO-SYSTEM",
+        "sourcePage": "28-39",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ELECTRO-U04-T02",
+        "title": "Electrical energy and applications",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G9-ELECTRO-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-ELECTRO-SYSTEM",
+        "curriculumSubjectCode": "TVET2078-G9-CE-ELECTRO-SYSTEM",
+        "sourcePage": "28-39",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ELECTRO-U04-T03",
+        "title": "Power and energy calculations",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G9-ELECTRO-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-ELECTRO-SYSTEM",
+        "curriculumSubjectCode": "TVET2078-G9-CE-ELECTRO-SYSTEM",
+        "sourcePage": "28-39",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ELECTRO-U04-PRACTICAL",
+        "title": "Suggested practical work — Electrical Power and Theory",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 90,
+        "parentCode": "TVET2078-G9-ELECTRO-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-ELECTRO-SYSTEM",
+        "curriculumSubjectCode": "TVET2078-G9-CE-ELECTRO-SYSTEM",
+        "sourcePage": "28-39",
+        "practicalHours": 8,
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ELECTRO-U05",
+        "title": "Cell and Capacitor",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 5,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-ELECTRO-SYSTEM",
+        "curriculumSubjectCode": "TVET2078-G9-CE-ELECTRO-SYSTEM",
+        "sourcePage": "28-39",
+        "unitHours": 10,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ELECTRO-U05-T01",
+        "title": "Primary and secondary cells",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G9-ELECTRO-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-ELECTRO-SYSTEM",
+        "curriculumSubjectCode": "TVET2078-G9-CE-ELECTRO-SYSTEM",
+        "sourcePage": "28-39",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ELECTRO-U05-T02",
+        "title": "Series and parallel cell connections",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G9-ELECTRO-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-ELECTRO-SYSTEM",
+        "curriculumSubjectCode": "TVET2078-G9-CE-ELECTRO-SYSTEM",
+        "sourcePage": "28-39",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ELECTRO-U05-T03",
+        "title": "Capacitance and units",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G9-ELECTRO-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-ELECTRO-SYSTEM",
+        "curriculumSubjectCode": "TVET2078-G9-CE-ELECTRO-SYSTEM",
+        "sourcePage": "28-39",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ELECTRO-U05-T04",
+        "title": "Factors and characteristics of capacitance",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G9-ELECTRO-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-ELECTRO-SYSTEM",
+        "curriculumSubjectCode": "TVET2078-G9-CE-ELECTRO-SYSTEM",
+        "sourcePage": "28-39",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ELECTRO-U05-T05",
+        "title": "Plate capacitors",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 5,
+        "parentCode": "TVET2078-G9-ELECTRO-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-ELECTRO-SYSTEM",
+        "curriculumSubjectCode": "TVET2078-G9-CE-ELECTRO-SYSTEM",
+        "sourcePage": "28-39",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ELECTRO-U05-PRACTICAL",
+        "title": "Suggested practical work — Cell and Capacitor",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 90,
+        "parentCode": "TVET2078-G9-ELECTRO-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-ELECTRO-SYSTEM",
+        "curriculumSubjectCode": "TVET2078-G9-CE-ELECTRO-SYSTEM",
+        "sourcePage": "28-39",
+        "practicalHours": 12,
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ELECTRO-U06",
+        "title": "Magnetism and Electromagnetism",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 6,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-ELECTRO-SYSTEM",
+        "curriculumSubjectCode": "TVET2078-G9-CE-ELECTRO-SYSTEM",
+        "sourcePage": "28-39",
+        "unitHours": 8,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ELECTRO-U06-T01",
+        "title": "Temporary and permanent magnets",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G9-ELECTRO-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-ELECTRO-SYSTEM",
+        "curriculumSubjectCode": "TVET2078-G9-CE-ELECTRO-SYSTEM",
+        "sourcePage": "28-39",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ELECTRO-U06-T02",
+        "title": "Magnetic and non-magnetic materials",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G9-ELECTRO-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-ELECTRO-SYSTEM",
+        "curriculumSubjectCode": "TVET2078-G9-CE-ELECTRO-SYSTEM",
+        "sourcePage": "28-39",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ELECTRO-U06-T03",
+        "title": "Magnetic field and flux terminology",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G9-ELECTRO-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-ELECTRO-SYSTEM",
+        "curriculumSubjectCode": "TVET2078-G9-CE-ELECTRO-SYSTEM",
+        "sourcePage": "28-39",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ELECTRO-U06-T04",
+        "title": "Magnetic effect of current",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G9-ELECTRO-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-ELECTRO-SYSTEM",
+        "curriculumSubjectCode": "TVET2078-G9-CE-ELECTRO-SYSTEM",
+        "sourcePage": "28-39",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ELECTRO-U06-T05",
+        "title": "Electromagnetic induction and Faraday's law",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 5,
+        "parentCode": "TVET2078-G9-ELECTRO-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-ELECTRO-SYSTEM",
+        "curriculumSubjectCode": "TVET2078-G9-CE-ELECTRO-SYSTEM",
+        "sourcePage": "28-39",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ELECTRO-U06-PRACTICAL",
+        "title": "Suggested practical work — Magnetism and Electromagnetism",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 90,
+        "parentCode": "TVET2078-G9-ELECTRO-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-ELECTRO-SYSTEM",
+        "curriculumSubjectCode": "TVET2078-G9-CE-ELECTRO-SYSTEM",
+        "sourcePage": "28-39",
+        "practicalHours": 8,
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ELECTRO-U07",
+        "title": "Fundamentals of Current and Phase Current",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 7,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-ELECTRO-SYSTEM",
+        "curriculumSubjectCode": "TVET2078-G9-CE-ELECTRO-SYSTEM",
+        "sourcePage": "28-39",
+        "unitHours": 5,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ELECTRO-U07-T01",
+        "title": "AC and DC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G9-ELECTRO-U07",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-ELECTRO-SYSTEM",
+        "curriculumSubjectCode": "TVET2078-G9-CE-ELECTRO-SYSTEM",
+        "sourcePage": "28-39",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ELECTRO-U07-T02",
+        "title": "Frequency, amplitude, time and power factor",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G9-ELECTRO-U07",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-ELECTRO-SYSTEM",
+        "curriculumSubjectCode": "TVET2078-G9-CE-ELECTRO-SYSTEM",
+        "sourcePage": "28-39",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ELECTRO-U07-T03",
+        "title": "Single-phase and three-phase systems",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G9-ELECTRO-U07",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-ELECTRO-SYSTEM",
+        "curriculumSubjectCode": "TVET2078-G9-CE-ELECTRO-SYSTEM",
+        "sourcePage": "28-39",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ELECTRO-U07-T04",
+        "title": "Three-phase applications",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G9-ELECTRO-U07",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-ELECTRO-SYSTEM",
+        "curriculumSubjectCode": "TVET2078-G9-CE-ELECTRO-SYSTEM",
+        "sourcePage": "28-39",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ELECTRO-U07-PRACTICAL",
+        "title": "Suggested practical work — Fundamentals of Current and Phase Current",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 90,
+        "parentCode": "TVET2078-G9-ELECTRO-U07",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-ELECTRO-SYSTEM",
+        "curriculumSubjectCode": "TVET2078-G9-CE-ELECTRO-SYSTEM",
+        "sourcePage": "28-39",
+        "practicalHours": 12,
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-WEB-U01",
+        "title": "Basics in Website Design",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 1,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-WEBSITE-DESIGN",
+        "curriculumSubjectCode": "TVET2078-G9-CE-WEBSITE-DESIGN",
+        "sourcePage": "40-48",
+        "unitHours": 6,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-WEB-U01-T01",
+        "title": "Internet history and World Wide Web",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G9-WEB-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-WEBSITE-DESIGN",
+        "curriculumSubjectCode": "TVET2078-G9-CE-WEBSITE-DESIGN",
+        "sourcePage": "40-48",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-WEB-U01-T02",
+        "title": "Web standards and protocols",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G9-WEB-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-WEBSITE-DESIGN",
+        "curriculumSubjectCode": "TVET2078-G9-CE-WEBSITE-DESIGN",
+        "sourcePage": "40-48",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-WEB-U01-T03",
+        "title": "Browsers and search engines",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G9-WEB-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-WEBSITE-DESIGN",
+        "curriculumSubjectCode": "TVET2078-G9-CE-WEBSITE-DESIGN",
+        "sourcePage": "40-48",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-WEB-U01-T04",
+        "title": "Domains and hosting",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G9-WEB-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-WEBSITE-DESIGN",
+        "curriculumSubjectCode": "TVET2078-G9-CE-WEBSITE-DESIGN",
+        "sourcePage": "40-48",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-WEB-U01-PRACTICAL",
+        "title": "Suggested practical work — Basics in Website Design",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 90,
+        "parentCode": "TVET2078-G9-WEB-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-WEBSITE-DESIGN",
+        "curriculumSubjectCode": "TVET2078-G9-CE-WEBSITE-DESIGN",
+        "sourcePage": "40-48",
+        "practicalHours": 2,
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-WEB-U02",
+        "title": "Website Design Principles",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 2,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-WEBSITE-DESIGN",
+        "curriculumSubjectCode": "TVET2078-G9-CE-WEBSITE-DESIGN",
+        "sourcePage": "40-48",
+        "unitHours": 4,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-WEB-U02-T01",
+        "title": "Website-development principles",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G9-WEB-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-WEBSITE-DESIGN",
+        "curriculumSubjectCode": "TVET2078-G9-CE-WEBSITE-DESIGN",
+        "sourcePage": "40-48",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-WEB-U02-T02",
+        "title": "Development phases",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G9-WEB-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-WEBSITE-DESIGN",
+        "curriculumSubjectCode": "TVET2078-G9-CE-WEBSITE-DESIGN",
+        "sourcePage": "40-48",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-WEB-U02-T03",
+        "title": "Importance of websites",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G9-WEB-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-WEBSITE-DESIGN",
+        "curriculumSubjectCode": "TVET2078-G9-CE-WEBSITE-DESIGN",
+        "sourcePage": "40-48",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-WEB-U02-PRACTICAL",
+        "title": "Suggested practical work — Website Design Principles",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 90,
+        "parentCode": "TVET2078-G9-WEB-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-WEBSITE-DESIGN",
+        "curriculumSubjectCode": "TVET2078-G9-CE-WEBSITE-DESIGN",
+        "sourcePage": "40-48",
+        "practicalHours": 2,
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-WEB-U03",
+        "title": "HTML Basics",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 3,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-WEBSITE-DESIGN",
+        "curriculumSubjectCode": "TVET2078-G9-CE-WEBSITE-DESIGN",
+        "sourcePage": "40-48",
+        "unitHours": 6,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-WEB-U03-T01",
+        "title": "HTML documents and structure",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G9-WEB-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-WEBSITE-DESIGN",
+        "curriculumSubjectCode": "TVET2078-G9-CE-WEBSITE-DESIGN",
+        "sourcePage": "40-48",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-WEB-U03-T02",
+        "title": "Paired and singular tags",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G9-WEB-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-WEBSITE-DESIGN",
+        "curriculumSubjectCode": "TVET2078-G9-CE-WEBSITE-DESIGN",
+        "sourcePage": "40-48",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-WEB-U03-T03",
+        "title": "HTML attributes and comments",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G9-WEB-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-WEBSITE-DESIGN",
+        "curriculumSubjectCode": "TVET2078-G9-CE-WEBSITE-DESIGN",
+        "sourcePage": "40-48",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-WEB-U03-PRACTICAL",
+        "title": "Suggested practical work — HTML Basics",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 90,
+        "parentCode": "TVET2078-G9-WEB-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-WEBSITE-DESIGN",
+        "curriculumSubjectCode": "TVET2078-G9-CE-WEBSITE-DESIGN",
+        "sourcePage": "40-48",
+        "practicalHours": 2,
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-WEB-U04",
+        "title": "HTML Elements",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 4,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-WEBSITE-DESIGN",
+        "curriculumSubjectCode": "TVET2078-G9-CE-WEBSITE-DESIGN",
+        "sourcePage": "40-48",
+        "unitHours": 15,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-WEB-U04-T01",
+        "title": "Headings, paragraphs and line breaks",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G9-WEB-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-WEBSITE-DESIGN",
+        "curriculumSubjectCode": "TVET2078-G9-CE-WEBSITE-DESIGN",
+        "sourcePage": "40-48",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-WEB-U04-T02",
+        "title": "Text formatting and lists",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G9-WEB-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-WEBSITE-DESIGN",
+        "curriculumSubjectCode": "TVET2078-G9-CE-WEBSITE-DESIGN",
+        "sourcePage": "40-48",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-WEB-U04-T03",
+        "title": "Tables, frames and hyperlinks",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G9-WEB-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-WEBSITE-DESIGN",
+        "curriculumSubjectCode": "TVET2078-G9-CE-WEBSITE-DESIGN",
+        "sourcePage": "40-48",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-WEB-U04-T04",
+        "title": "Images, audio, video and forms",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G9-WEB-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-WEBSITE-DESIGN",
+        "curriculumSubjectCode": "TVET2078-G9-CE-WEBSITE-DESIGN",
+        "sourcePage": "40-48",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-WEB-U04-PRACTICAL",
+        "title": "Suggested practical work — HTML Elements",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 90,
+        "parentCode": "TVET2078-G9-WEB-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-WEBSITE-DESIGN",
+        "curriculumSubjectCode": "TVET2078-G9-CE-WEBSITE-DESIGN",
+        "sourcePage": "40-48",
+        "practicalHours": 14,
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-WEB-U05",
+        "title": "HTML5 Basics",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 5,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-WEBSITE-DESIGN",
+        "curriculumSubjectCode": "TVET2078-G9-CE-WEBSITE-DESIGN",
+        "sourcePage": "40-48",
+        "unitHours": 5,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-WEB-U05-T01",
+        "title": "Semantic elements",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G9-WEB-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-WEBSITE-DESIGN",
+        "curriculumSubjectCode": "TVET2078-G9-CE-WEBSITE-DESIGN",
+        "sourcePage": "40-48",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-WEB-U05-T02",
+        "title": "Audio and video",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G9-WEB-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-WEBSITE-DESIGN",
+        "curriculumSubjectCode": "TVET2078-G9-CE-WEBSITE-DESIGN",
+        "sourcePage": "40-48",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-WEB-U05-T03",
+        "title": "Canvas and SVG",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G9-WEB-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-WEBSITE-DESIGN",
+        "curriculumSubjectCode": "TVET2078-G9-CE-WEBSITE-DESIGN",
+        "sourcePage": "40-48",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-WEB-U05-T04",
+        "title": "Drag-and-drop and enhanced forms",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G9-WEB-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-WEBSITE-DESIGN",
+        "curriculumSubjectCode": "TVET2078-G9-CE-WEBSITE-DESIGN",
+        "sourcePage": "40-48",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-WEB-U05-PRACTICAL",
+        "title": "Suggested practical work — HTML5 Basics",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 90,
+        "parentCode": "TVET2078-G9-WEB-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-WEBSITE-DESIGN",
+        "curriculumSubjectCode": "TVET2078-G9-CE-WEBSITE-DESIGN",
+        "sourcePage": "40-48",
+        "practicalHours": 4,
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-WEB-U06",
+        "title": "Cascading Style Sheets (CSS)",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 6,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-WEBSITE-DESIGN",
+        "curriculumSubjectCode": "TVET2078-G9-CE-WEBSITE-DESIGN",
+        "sourcePage": "40-48",
+        "unitHours": 18,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-WEB-U06-T01",
+        "title": "CSS types and selectors",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G9-WEB-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-WEBSITE-DESIGN",
+        "curriculumSubjectCode": "TVET2078-G9-CE-WEBSITE-DESIGN",
+        "sourcePage": "40-48",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-WEB-U06-T02",
+        "title": "Fonts, colors and backgrounds",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G9-WEB-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-WEBSITE-DESIGN",
+        "curriculumSubjectCode": "TVET2078-G9-CE-WEBSITE-DESIGN",
+        "sourcePage": "40-48",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-WEB-U06-T03",
+        "title": "Borders, margins, padding and text",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G9-WEB-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-WEBSITE-DESIGN",
+        "curriculumSubjectCode": "TVET2078-G9-CE-WEBSITE-DESIGN",
+        "sourcePage": "40-48",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-WEB-U06-T04",
+        "title": "Dimensions, positioning and overflow",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G9-WEB-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-WEBSITE-DESIGN",
+        "curriculumSubjectCode": "TVET2078-G9-CE-WEBSITE-DESIGN",
+        "sourcePage": "40-48",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-WEB-U06-T05",
+        "title": "Box model and navigation",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 5,
+        "parentCode": "TVET2078-G9-WEB-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-WEBSITE-DESIGN",
+        "curriculumSubjectCode": "TVET2078-G9-CE-WEBSITE-DESIGN",
+        "sourcePage": "40-48",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-WEB-U06-T06",
+        "title": "Advanced effects and website layout",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 6,
+        "parentCode": "TVET2078-G9-WEB-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-WEBSITE-DESIGN",
+        "curriculumSubjectCode": "TVET2078-G9-CE-WEBSITE-DESIGN",
+        "sourcePage": "40-48",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-WEB-U06-PRACTICAL",
+        "title": "Suggested practical work — Cascading Style Sheets (CSS)",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 90,
+        "parentCode": "TVET2078-G9-WEB-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-WEBSITE-DESIGN",
+        "curriculumSubjectCode": "TVET2078-G9-CE-WEBSITE-DESIGN",
+        "sourcePage": "40-48",
+        "practicalHours": 20,
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-WEB-U07",
+        "title": "JavaScript Fundamentals",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 7,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-WEBSITE-DESIGN",
+        "curriculumSubjectCode": "TVET2078-G9-CE-WEBSITE-DESIGN",
+        "sourcePage": "40-48",
+        "unitHours": 10,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-WEB-U07-T01",
+        "title": "JavaScript in browsers and HTML",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G9-WEB-U07",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-WEBSITE-DESIGN",
+        "curriculumSubjectCode": "TVET2078-G9-CE-WEBSITE-DESIGN",
+        "sourcePage": "40-48",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-WEB-U07-T02",
+        "title": "Variables and data types",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G9-WEB-U07",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-WEBSITE-DESIGN",
+        "curriculumSubjectCode": "TVET2078-G9-CE-WEBSITE-DESIGN",
+        "sourcePage": "40-48",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-WEB-U07-T03",
+        "title": "HTML DOM and DOM methods",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G9-WEB-U07",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-WEBSITE-DESIGN",
+        "curriculumSubjectCode": "TVET2078-G9-CE-WEBSITE-DESIGN",
+        "sourcePage": "40-48",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-WEB-U07-T04",
+        "title": "Conditional and loop statements",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G9-WEB-U07",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-WEBSITE-DESIGN",
+        "curriculumSubjectCode": "TVET2078-G9-CE-WEBSITE-DESIGN",
+        "sourcePage": "40-48",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-WEB-U07-T05",
+        "title": "Functions, dialogs and objects",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 5,
+        "parentCode": "TVET2078-G9-WEB-U07",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-WEBSITE-DESIGN",
+        "curriculumSubjectCode": "TVET2078-G9-CE-WEBSITE-DESIGN",
+        "sourcePage": "40-48",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-WEB-U07-PRACTICAL",
+        "title": "Suggested practical work — JavaScript Fundamentals",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 90,
+        "parentCode": "TVET2078-G9-WEB-U07",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-WEBSITE-DESIGN",
+        "curriculumSubjectCode": "TVET2078-G9-CE-WEBSITE-DESIGN",
+        "sourcePage": "40-48",
+        "practicalHours": 20,
+        "curriculumTrack": "technical_vocational"
+      }
+    ],
+    "cdc_learning_outcomes": [
+      {
+        "code": "TVET2078-G9-C-U01-LO01",
+        "title": "Use programming terminology and basic program-design tools.",
+        "skillArea": "PROGRAMMING_PRINCIPLES_AND_CONCEPT_IN_C_LANGUAGE",
+        "order": 1,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-C-PROGRAMMING",
+        "curriculumSubjectCode": "TVET2078-G9-CE-C-PROGRAMMING",
+        "areaTitle": "Principles of Programming",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "sourcePage": "6-14",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-C-U02-LO01",
+        "title": "Explain and write introductory C programs using data types, operators and input/output.",
+        "skillArea": "PROGRAMMING_PRINCIPLES_AND_CONCEPT_IN_C_LANGUAGE",
+        "order": 2,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-C-PROGRAMMING",
+        "curriculumSubjectCode": "TVET2078-G9-CE-C-PROGRAMMING",
+        "areaTitle": "Fundamentals of C",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "sourcePage": "6-14",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-C-U03-LO01",
+        "title": "Construct decision, iteration and jump control structures in C.",
+        "skillArea": "PROGRAMMING_PRINCIPLES_AND_CONCEPT_IN_C_LANGUAGE",
+        "order": 3,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-C-PROGRAMMING",
+        "curriculumSubjectCode": "TVET2078-G9-CE-C-PROGRAMMING",
+        "areaTitle": "Control Flow Statements",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "sourcePage": "6-14",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-C-U04-LO01",
+        "title": "Create and use functions, including recursion and different parameter-passing approaches.",
+        "skillArea": "PROGRAMMING_PRINCIPLES_AND_CONCEPT_IN_C_LANGUAGE",
+        "order": 4,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-C-PROGRAMMING",
+        "curriculumSubjectCode": "TVET2078-G9-CE-C-PROGRAMMING",
+        "areaTitle": "Functions",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "sourcePage": "6-14",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-C-U05-LO01",
+        "title": "Use arrays and standard string operations in C programs.",
+        "skillArea": "PROGRAMMING_PRINCIPLES_AND_CONCEPT_IN_C_LANGUAGE",
+        "order": 5,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-C-PROGRAMMING",
+        "curriculumSubjectCode": "TVET2078-G9-CE-C-PROGRAMMING",
+        "areaTitle": "Arrays and Strings",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "sourcePage": "6-14",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-C-U06-LO01",
+        "title": "Create and manipulate structures and unions and distinguish their storage behaviour.",
+        "skillArea": "PROGRAMMING_PRINCIPLES_AND_CONCEPT_IN_C_LANGUAGE",
+        "order": 6,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-C-PROGRAMMING",
+        "curriculumSubjectCode": "TVET2078-G9-CE-C-PROGRAMMING",
+        "areaTitle": "Structure and Union",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "sourcePage": "6-14",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-C-U07-LO01",
+        "title": "Use pointers and explain referencing and dereferencing.",
+        "skillArea": "PROGRAMMING_PRINCIPLES_AND_CONCEPT_IN_C_LANGUAGE",
+        "order": 7,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-C-PROGRAMMING",
+        "curriculumSubjectCode": "TVET2078-G9-CE-C-PROGRAMMING",
+        "areaTitle": "Pointers",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "sourcePage": "6-14",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-COMPUTER-U01-LO01",
+        "title": "Explain computer characteristics, applications and common classification approaches.",
+        "skillArea": "FUNDAMENTALS_OF_COMPUTER_AND_APPLICATION",
+        "order": 1,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-FUNDAMENTALS-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-CE-FUNDAMENTALS-COMPUTER",
+        "areaTitle": "Introduction to Computer",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "sourcePage": "15-27",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-COMPUTER-U02-LO01",
+        "title": "Identify computer system components and describe major input/output and processing devices.",
+        "skillArea": "FUNDAMENTALS_OF_COMPUTER_AND_APPLICATION",
+        "order": 2,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-FUNDAMENTALS-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-CE-FUNDAMENTALS-COMPUTER",
+        "areaTitle": "Computer Components",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "sourcePage": "15-27",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-COMPUTER-U03-LO01",
+        "title": "Differentiate software types and explain operating-system roles and interfaces.",
+        "skillArea": "FUNDAMENTALS_OF_COMPUTER_AND_APPLICATION",
+        "order": 3,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-FUNDAMENTALS-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-CE-FUNDAMENTALS-COMPUTER",
+        "areaTitle": "Computer Software",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "sourcePage": "15-27",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-COMPUTER-U04-LO01",
+        "title": "Compare primary and secondary memory and explain their characteristics.",
+        "skillArea": "FUNDAMENTALS_OF_COMPUTER_AND_APPLICATION",
+        "order": 4,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-FUNDAMENTALS-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-CE-FUNDAMENTALS-COMPUTER",
+        "areaTitle": "Memory and Storage",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "sourcePage": "15-27",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-COMPUTER-U05-LO01",
+        "title": "Explain internet connectivity and major internet services and applications.",
+        "skillArea": "FUNDAMENTALS_OF_COMPUTER_AND_APPLICATION",
+        "order": 5,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-FUNDAMENTALS-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-CE-FUNDAMENTALS-COMPUTER",
+        "areaTitle": "Internet and its Application",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "sourcePage": "15-27",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-COMPUTER-U06-LO01",
+        "title": "Describe multimedia components and their applications.",
+        "skillArea": "FUNDAMENTALS_OF_COMPUTER_AND_APPLICATION",
+        "order": 6,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-FUNDAMENTALS-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-CE-FUNDAMENTALS-COMPUTER",
+        "areaTitle": "Multimedia",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "sourcePage": "15-27",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-COMPUTER-U07-LO01",
+        "title": "Recognize major emerging technologies and explain their basic uses.",
+        "skillArea": "FUNDAMENTALS_OF_COMPUTER_AND_APPLICATION",
+        "order": 7,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-FUNDAMENTALS-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-CE-FUNDAMENTALS-COMPUTER",
+        "areaTitle": "Emerging Technology",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "sourcePage": "15-27",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ELECTRO-U01-LO01",
+        "title": "Explain basic electricity, charge, electrostatic concepts and voltage.",
+        "skillArea": "FUNDAMENTALS_OF_ELECTRO_SYSTEM",
+        "order": 1,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-ELECTRO-SYSTEM",
+        "curriculumSubjectCode": "TVET2078-G9-CE-ELECTRO-SYSTEM",
+        "areaTitle": "Introduction to Electrostatics",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "sourcePage": "28-39",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ELECTRO-U02-LO01",
+        "title": "Describe electrical quantities, sources, materials and resistance.",
+        "skillArea": "FUNDAMENTALS_OF_ELECTRO_SYSTEM",
+        "order": 2,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-ELECTRO-SYSTEM",
+        "curriculumSubjectCode": "TVET2078-G9-CE-ELECTRO-SYSTEM",
+        "areaTitle": "Electric Fundamentals",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "sourcePage": "28-39",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ELECTRO-U03-LO01",
+        "title": "Analyse basic circuits and apply Ohm's and Kirchhoff's laws.",
+        "skillArea": "FUNDAMENTALS_OF_ELECTRO_SYSTEM",
+        "order": 3,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-ELECTRO-SYSTEM",
+        "curriculumSubjectCode": "TVET2078-G9-CE-ELECTRO-SYSTEM",
+        "areaTitle": "Electric Circuit",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "sourcePage": "28-39",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ELECTRO-U04-LO01",
+        "title": "Calculate electrical power and energy and relate them to practical use.",
+        "skillArea": "FUNDAMENTALS_OF_ELECTRO_SYSTEM",
+        "order": 4,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-ELECTRO-SYSTEM",
+        "curriculumSubjectCode": "TVET2078-G9-CE-ELECTRO-SYSTEM",
+        "areaTitle": "Electrical Power and Theory",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "sourcePage": "28-39",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ELECTRO-U05-LO01",
+        "title": "Describe cells and capacitors and explain their connections and properties.",
+        "skillArea": "FUNDAMENTALS_OF_ELECTRO_SYSTEM",
+        "order": 5,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-ELECTRO-SYSTEM",
+        "curriculumSubjectCode": "TVET2078-G9-CE-ELECTRO-SYSTEM",
+        "areaTitle": "Cell and Capacitor",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "sourcePage": "28-39",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ELECTRO-U06-LO01",
+        "title": "Explain magnetic fields, electromagnetism and electromagnetic induction.",
+        "skillArea": "FUNDAMENTALS_OF_ELECTRO_SYSTEM",
+        "order": 6,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-ELECTRO-SYSTEM",
+        "curriculumSubjectCode": "TVET2078-G9-CE-ELECTRO-SYSTEM",
+        "areaTitle": "Magnetism and Electromagnetism",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "sourcePage": "28-39",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ELECTRO-U07-LO01",
+        "title": "Distinguish AC and DC and describe phase systems and their applications.",
+        "skillArea": "FUNDAMENTALS_OF_ELECTRO_SYSTEM",
+        "order": 7,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-ELECTRO-SYSTEM",
+        "curriculumSubjectCode": "TVET2078-G9-CE-ELECTRO-SYSTEM",
+        "areaTitle": "Fundamentals of Current and Phase Current",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "sourcePage": "28-39",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-WEB-U01-LO01",
+        "title": "Explain internet and web foundations, standards, protocols and hosting.",
+        "skillArea": "WEBSITE_DESIGN",
+        "order": 1,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-WEBSITE-DESIGN",
+        "curriculumSubjectCode": "TVET2078-G9-CE-WEBSITE-DESIGN",
+        "areaTitle": "Basics in Website Design",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "sourcePage": "40-48",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-WEB-U02-LO01",
+        "title": "Describe core website-design principles and development phases.",
+        "skillArea": "WEBSITE_DESIGN",
+        "order": 2,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-WEBSITE-DESIGN",
+        "curriculumSubjectCode": "TVET2078-G9-CE-WEBSITE-DESIGN",
+        "areaTitle": "Website Design Principles",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "sourcePage": "40-48",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-WEB-U03-LO01",
+        "title": "Create basic HTML documents using tags, attributes and comments.",
+        "skillArea": "WEBSITE_DESIGN",
+        "order": 3,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-WEBSITE-DESIGN",
+        "curriculumSubjectCode": "TVET2078-G9-CE-WEBSITE-DESIGN",
+        "areaTitle": "HTML Basics",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "sourcePage": "40-48",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-WEB-U04-LO01",
+        "title": "Build web pages using common HTML elements and embedded media.",
+        "skillArea": "WEBSITE_DESIGN",
+        "order": 4,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-WEBSITE-DESIGN",
+        "curriculumSubjectCode": "TVET2078-G9-CE-WEBSITE-DESIGN",
+        "areaTitle": "HTML Elements",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "sourcePage": "40-48",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-WEB-U05-LO01",
+        "title": "Use key HTML5 features for richer web documents.",
+        "skillArea": "WEBSITE_DESIGN",
+        "order": 5,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-WEBSITE-DESIGN",
+        "curriculumSubjectCode": "TVET2078-G9-CE-WEBSITE-DESIGN",
+        "areaTitle": "HTML5 Basics",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "sourcePage": "40-48",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-WEB-U06-LO01",
+        "title": "Style and lay out web pages with CSS selectors, properties and layout tools.",
+        "skillArea": "WEBSITE_DESIGN",
+        "order": 6,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-WEBSITE-DESIGN",
+        "curriculumSubjectCode": "TVET2078-G9-CE-WEBSITE-DESIGN",
+        "areaTitle": "Cascading Style Sheets (CSS)",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "sourcePage": "40-48",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-WEB-U07-LO01",
+        "title": "Add basic interaction to web pages using JavaScript, DOM, control flow and functions.",
+        "skillArea": "WEBSITE_DESIGN",
+        "order": 7,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-COMPUTER-ENGINEERING",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-CE-G9-WEBSITE-DESIGN",
+        "curriculumSubjectCode": "TVET2078-G9-CE-WEBSITE-DESIGN",
+        "areaTitle": "JavaScript Fundamentals",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078"
+        ],
+        "sourcePage": "40-48",
+        "curriculumTrack": "technical_vocational"
+      }
+    ]
+  }
+}
