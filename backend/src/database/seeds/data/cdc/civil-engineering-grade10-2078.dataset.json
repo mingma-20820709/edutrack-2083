@@ -5357,7 +5357,7 @@
         "curriculumTrack": "technical_vocational"
       },
       {
-        "code": "TVET2078-G10-CIVIL-ESTIMATING-P01",
+        "code": "TVET2078-G10-CIVIL-ESTIMATING-PP01",
         "title": "Convert measurement units and practice units for construction work items.",
         "verificationStatus": "verified",
         "sourceCodes": [
@@ -5375,8 +5375,8 @@
         "curriculumTrack": "technical_vocational"
       },
       {
-        "code": "TVET2078-G10-CIVIL-ESTIMATING-P02",
-        "title": "Calculate areas and volumes of regular/irregular shapes and solids.",
+        "code": "TVET2078-G10-CIVIL-ESTIMATING-PP02",
+        "title": "Calculate areas of regular and irregular geometrical shapes and volumes of regular geometrical solids.",
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-CIVIL-ENGINEERING-CURRICULUM-G9-12-2078"
@@ -5393,7 +5393,7 @@
         "curriculumTrack": "technical_vocational"
       },
       {
-        "code": "TVET2078-G10-CIVIL-ESTIMATING-P03",
+        "code": "TVET2078-G10-CIVIL-ESTIMATING-PP03",
         "title": "Prepare working drawings, job specifications and quantity estimates for masonry, walls, flooring, reinforcement, plastering, roofing, buildings, tanks, tap stands, earthworks and culverts.",
         "verificationStatus": "verified",
         "sourceCodes": [
@@ -5411,7 +5411,7 @@
         "curriculumTrack": "technical_vocational"
       },
       {
-        "code": "TVET2078-G10-CIVIL-ESTIMATING-P04",
+        "code": "TVET2078-G10-CIVIL-ESTIMATING-PP04",
         "title": "Analyze rates for earthwork, PCC, RCC reinforcement and brickwork under applicable norms.",
         "verificationStatus": "verified",
         "sourceCodes": [
@@ -5429,7 +5429,7 @@
         "curriculumTrack": "technical_vocational"
       },
       {
-        "code": "TVET2078-G10-CIVIL-ESTIMATING-P05",
+        "code": "TVET2078-G10-CIVIL-ESTIMATING-PP05",
         "title": "Prepare tender/quotation notices and documents and review award procedures.",
         "verificationStatus": "verified",
         "sourceCodes": [
@@ -5447,8 +5447,8 @@
         "curriculumTrack": "technical_vocational"
       },
       {
-        "code": "TVET2078-G10-CIVIL-ESTIMATING-P07",
-        "title": "Prepare and enter muster-roll formats.",
+        "code": "TVET2078-G10-CIVIL-ESTIMATING-PP06",
+        "title": "Prepare a construction-site layout showing its major components.",
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-CIVIL-ENGINEERING-CURRICULUM-G9-12-2078"
@@ -5465,8 +5465,8 @@
         "curriculumTrack": "technical_vocational"
       },
       {
-        "code": "TVET2078-G10-CIVIL-ESTIMATING-P08",
-        "title": "Prepare measurement books, enter measurements and prepare running bills.",
+        "code": "TVET2078-G10-CIVIL-ESTIMATING-PP07",
+        "title": "Prepare and enter muster-roll formats.",
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-CIVIL-ENGINEERING-CURRICULUM-G9-12-2078"
@@ -5483,8 +5483,8 @@
         "curriculumTrack": "technical_vocational"
       },
       {
-        "code": "TVET2078-G10-CIVIL-ESTIMATING-P09",
-        "title": "Set out a simple building layout.",
+        "code": "TVET2078-G10-CIVIL-ESTIMATING-PP08",
+        "title": "Prepare measurement books, enter measurements and prepare running bills.",
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-CIVIL-ENGINEERING-CURRICULUM-G9-12-2078"
@@ -5497,7 +5497,25 @@
         "subjectCode": "TVET-CIVIL-G10-ESTIMATING-COSTING-SUPERVISION",
         "curriculumSubjectCode": "TVET2078-G10-CIVIL-ESTIMATING",
         "sourcePage": "101-108",
-        "activityHours": 3,
+        "activityHours": 5,
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-CIVIL-ESTIMATING-PP09",
+        "title": "Set out a simple building layout.",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-CIVIL-ENGINEERING-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 90,
+        "parentCode": "TVET2078-G10-CIVIL-ESTIMATING-U10",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-CIVIL-ENGINEERING",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-CIVIL-G10-ESTIMATING-COSTING-SUPERVISION",
+        "curriculumSubjectCode": "TVET2078-G10-CIVIL-ESTIMATING",
+        "sourcePage": "101-108",
+        "activityHours": 4,
         "curriculumTrack": "technical_vocational"
       }
     ],
