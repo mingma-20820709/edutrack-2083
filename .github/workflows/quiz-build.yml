@@ -56,12 +56,28 @@ jobs:
             const manifest = JSON.parse(await readFile("src/database/seeds/data/cdc/source-register.json", "utf8"));
             if (!Array.isArray(manifest.sources) || manifest.sources.length === 0) throw new Error("CDC source register must contain sources");
             const codes = new Set();
+            const allowedStatuses = new Set(["verified", "catalog_verified", "needs_review", "draft"]);
+            const statusCounts = {};
             for (const source of manifest.sources) {
-              if (!source.code || codes.has(source.code)) throw new Error("Missing or duplicate CDC source code: " + source.code);
+              if (!source.code || !/^[A-Z0-9][A-Z0-9-]+$/.test(source.code) || codes.has(source.code)) {
+                throw new Error("Missing, malformed or duplicate CDC source code: " + source.code);
+              }
               codes.add(source.code);
-              if (!source.title || !source.publisher || !source.url?.startsWith("https://") || !source.sourceType || !source.verificationStatus) throw new Error("Incomplete CDC source metadata: " + source.code);
+              if (
+                typeof source.title !== "string" || !source.title.trim() ||
+                typeof source.publisher !== "string" || !source.publisher.trim() ||
+                typeof source.url !== "string" || !source.url.startsWith("https://") ||
+                typeof source.sourceType !== "string" || !source.sourceType.trim() ||
+                !allowedStatuses.has(source.verificationStatus) ||
+                !Array.isArray(source.coverage) || source.coverage.length === 0 ||
+                source.coverage.some((item) => typeof item !== "string" || !item.trim()) ||
+                typeof source.notes !== "string" || !source.notes.trim()
+              ) {
+                throw new Error("Incomplete or invalid CDC source metadata: " + source.code);
+              }
+              statusCounts[source.verificationStatus] = (statusCounts[source.verificationStatus] ?? 0) + 1;
             }
-            console.log("Validated " + codes.size + " unique CDC source-register entries.");
+            console.log("Validated " + codes.size + " unique CDC source-register entries: " + JSON.stringify(statusCounts));
           '
           node --input-type=module -e '
             import { readFile } from "node:fs/promises";
