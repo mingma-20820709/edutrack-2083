@@ -13,7 +13,7 @@
     "subject": "Social Studies",
     "curriculumEdition": "2082 BS",
     "completeness": "partial-grade4-5-outcomes-and-all-grade5-content-sections-with-selected-grade4-sections",
-    "notes": "Draft partial extraction. The official 40-page PDF was retrieved and inspected. This dataset transcribes 20 Grade 4 and 22 Grade 5 learning outcomes, seven subject areas per grade, and five weekly periods / 160 annual working hours. Detailed Grade 4 sections/topics/activities now cover selected areas 3–7 (printed pages 9–17). Grade 5 sections/topics/activities cover areas 1–7 (printed pages 18–30), with selected assessment prompts and project/practical tasks represented where transcribed. Remaining detailed Grade 4 areas 1–2, complete teaching/facilitation and assessment columns, complete project/practical task tables, and a full page-by-page cross-check remain outstanding. Not ready for apply. Grade 4 detailed sections/topics/activities for areas 1–2 have now also been transcribed from printed pages 4–8, completing at least selected detailed content coverage across all seven Grade 4 areas. Grade 4 areas 1–7 and Grade 5 areas 1–7 now have detailed content records, but the full official facilitation, assessment and project/practical columns have not yet been completely normalized and independently cross-checked."
+    "notes": "Draft partial extraction. The official 40-page PDF was retrieved and inspected. This dataset transcribes 20 Grade 4 and 22 Grade 5 learning outcomes, seven subject areas per grade, and five weekly periods / 160 annual working hours. Detailed Grade 4 sections/topics/activities now cover selected areas 3–7 (printed pages 9–17). Grade 5 sections/topics/activities cover areas 1–7 (printed pages 18–30), with selected assessment prompts and project/practical tasks represented where transcribed. Remaining detailed Grade 4 areas 1–2, complete teaching/facilitation and assessment columns, complete project/practical task tables, and a full page-by-page cross-check remain outstanding. Not ready for apply. Grade 4 detailed sections/topics/activities for areas 1–2 have now also been transcribed from printed pages 4–8, completing at least selected detailed content coverage across all seven Grade 4 areas. Grade 4 areas 1–7 and Grade 5 areas 1–7 now have detailed content records, but the full official facilitation, assessment and project/practical columns have not yet been completely normalized and independently cross-checked. Grade 5 project/practical tasks from the dedicated project-work table (printed page 33) have been normalized as PROJECT content nodes under their seven subject-area themes. Grade 4 project tasks and full teaching/assessment tables remain to be checked and normalized."
   },
   "sources": [
     {
@@ -4938,6 +4938,278 @@
         "sourceCodes": [
           "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
         ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-AREA-01-PROJECT-01",
+        "title": "समुदायमा आफू सहभागी भएको कुनै सामुदायिक कार्यको तथ्य सङ्कलन गरी प्रतिवेदन तयार गर्ने",
+        "nodeType": "PROJECT",
+        "order": 1,
+        "parentCode": "BAS2082-G5-SOC-AREA-01",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ],
+        "sourcePage": "33",
+        "pdfPage": "35"
+      },
+      {
+        "code": "BAS2082-G5-SOC-AREA-02-PROJECT-02",
+        "title": "आफूलाई मनपर्ने चाडपर्वबारे खोजी गरी पोस्टर तयार गर्ने",
+        "nodeType": "PROJECT",
+        "order": 2,
+        "parentCode": "BAS2082-G5-SOC-AREA-02",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ],
+        "sourcePage": "33",
+        "pdfPage": "35"
+      },
+      {
+        "code": "BAS2082-G5-SOC-AREA-02-PROJECT-03",
+        "title": "आफ्नो समुदाय वा परिवारको आफूलाई होम्याउने व्यक्तित्वबारे लेखी कक्षामा प्रस्तुत गर्ने",
+        "nodeType": "PROJECT",
+        "order": 3,
+        "parentCode": "BAS2082-G5-SOC-AREA-02",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ],
+        "sourcePage": "33",
+        "pdfPage": "35"
+      },
+      {
+        "code": "BAS2082-G5-SOC-AREA-03-PROJECT-04",
+        "title": "आफ्नो घरपरिवार र समुदायमा अन्धविश्वाससम्बन्धी घटना खोजी वा अनुभव समेटी कथा तयार गर्ने",
+        "nodeType": "PROJECT",
+        "order": 4,
+        "parentCode": "BAS2082-G5-SOC-AREA-03",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ],
+        "sourcePage": "33",
+        "pdfPage": "35"
+      },
+      {
+        "code": "BAS2082-G5-SOC-AREA-03-PROJECT-05",
+        "title": "बालअधिकार, बालश्रम र बालविवाहविरुद्ध जनचेतना जगाउने पोस्टर/प्लेकाड तयार गरी समुदायमा प्रदर्शन गर्ने",
+        "nodeType": "PROJECT",
+        "order": 5,
+        "parentCode": "BAS2082-G5-SOC-AREA-03",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ],
+        "sourcePage": "33",
+        "pdfPage": "35"
+      },
+      {
+        "code": "BAS2082-G5-SOC-AREA-04-PROJECT-06",
+        "title": "समुदायमा प्रचलित सामाजिक नियमहरूको सूची तयार गरी कक्षामा प्रस्तुत गर्ने",
+        "nodeType": "PROJECT",
+        "order": 6,
+        "parentCode": "BAS2082-G5-SOC-AREA-04",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ],
+        "sourcePage": "33",
+        "pdfPage": "35"
+      },
+      {
+        "code": "BAS2082-G5-SOC-AREA-04-PROJECT-07",
+        "title": "उपयुक्त सडक प्रयोग गरी ट्राफिक सङ्केत र सन्देश झल्कने पोस्टर तयार गर्ने",
+        "nodeType": "PROJECT",
+        "order": 7,
+        "parentCode": "BAS2082-G5-SOC-AREA-04",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ],
+        "sourcePage": "33",
+        "pdfPage": "35"
+      },
+      {
+        "code": "BAS2082-G5-SOC-AREA-05-PROJECT-08",
+        "title": "आफ्नो वरपरको भौगोलिक अवस्थाबारे पोस्टर तयार गर्ने",
+        "nodeType": "PROJECT",
+        "order": 8,
+        "parentCode": "BAS2082-G5-SOC-AREA-05",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ],
+        "sourcePage": "33",
+        "pdfPage": "35"
+      },
+      {
+        "code": "BAS2082-G5-SOC-AREA-05-PROJECT-09",
+        "title": "आफ्नो वडाको रेखाङ्कित नक्सामा मुख्य स्थान र चारपाँच तथ्य भरेर प्रस्तुत गर्ने",
+        "nodeType": "PROJECT",
+        "order": 9,
+        "parentCode": "BAS2082-G5-SOC-AREA-05",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ],
+        "sourcePage": "33",
+        "pdfPage": "35"
+      },
+      {
+        "code": "BAS2082-G5-SOC-AREA-06-PROJECT-10",
+        "title": "समुदायका मानिसले अपनाएका पेसा अवलोकन गरी विवरण र पेसाको महत्त्वबारे प्रतिवेदन तयार गर्ने",
+        "nodeType": "PROJECT",
+        "order": 10,
+        "parentCode": "BAS2082-G5-SOC-AREA-06",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ],
+        "sourcePage": "33",
+        "pdfPage": "35"
+      },
+      {
+        "code": "BAS2082-G5-SOC-AREA-06-PROJECT-11",
+        "title": "पेसागत सामग्रीको सुरक्षित प्रयोगसम्बन्धी पोस्टर बनाउने",
+        "nodeType": "PROJECT",
+        "order": 11,
+        "parentCode": "BAS2082-G5-SOC-AREA-06",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ],
+        "sourcePage": "33",
+        "pdfPage": "35"
+      },
+      {
+        "code": "BAS2082-G5-SOC-AREA-06-PROJECT-12",
+        "title": "स्थानीय हाटबजार वा बजारको अवलोकन भ्रमण गरी प्रतिवेदन तयार गर्ने",
+        "nodeType": "PROJECT",
+        "order": 12,
+        "parentCode": "BAS2082-G5-SOC-AREA-06",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ],
+        "sourcePage": "33",
+        "pdfPage": "35"
+      },
+      {
+        "code": "BAS2082-G5-SOC-AREA-06-PROJECT-13",
+        "title": "पुराना सामग्री, कार्डबोर्ड वा माटो प्रयोग गरी बचत बक्स बनाउने",
+        "nodeType": "PROJECT",
+        "order": 13,
+        "parentCode": "BAS2082-G5-SOC-AREA-06",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ],
+        "sourcePage": "33",
+        "pdfPage": "35"
+      },
+      {
+        "code": "BAS2082-G5-SOC-AREA-07-PROJECT-14",
+        "title": "समुदायका मानिसको रहनसहन, शिक्षा र पेसाबारे अध्ययन गरी टिपोट गर्ने",
+        "nodeType": "PROJECT",
+        "order": 14,
+        "parentCode": "BAS2082-G5-SOC-AREA-07",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ],
+        "sourcePage": "33",
+        "pdfPage": "35"
+      },
+      {
+        "code": "BAS2082-G5-SOC-AREA-07-PROJECT-15",
+        "title": "समुदायका ऐतिहासिक सम्पदाको सूची तयार गरी कक्षामा प्रस्तुत गर्ने",
+        "nodeType": "PROJECT",
+        "order": 15,
+        "parentCode": "BAS2082-G5-SOC-AREA-07",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ],
+        "sourcePage": "33",
+        "pdfPage": "35"
+      },
+      {
+        "code": "BAS2082-G5-SOC-AREA-07-PROJECT-16",
+        "title": "समुदायका सम्पदा संरक्षणमा सहभागी भई अनुभव प्रस्तुत गर्ने",
+        "nodeType": "PROJECT",
+        "order": 16,
+        "parentCode": "BAS2082-G5-SOC-AREA-07",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ],
+        "sourcePage": "33",
+        "pdfPage": "35"
       }
     ],
     "cdc_learning_outcomes": [
