@@ -3692,6 +3692,33 @@ const gradeFourNepaliTeacherGuideRows: Array<{ day: number; pdfPage: number; pri
       { skillArea: 'listening', indicator: 'Listen to a news item from an electronic source and present its key information.' },
     ],
   },
+  {
+    day: 1, pdfPage: 72, printedPage: 65, unitCode: 'SPORTS', themeTitle: 'खेलकुदको महत्व',
+    outcomes: [
+      { skillArea: 'speaking', indicator: 'Observe pictures of different sports and discuss what they show.' },
+      { skillArea: 'reading', indicator: 'Read the specified dialogue aloud with appropriate pace and expression.' },
+      { skillArea: 'vocabulary', indicator: 'Pronounce lesson words, explain their meanings and use them in sentences.' },
+    ],
+  },
+  {
+    day: 2, pdfPage: 74, printedPage: 67, unitCode: 'SPORTS', themeTitle: 'खेलकुदको महत्व',
+    outcomes: [
+      { skillArea: 'speaking', indicator: 'Read and perform the specified dialogue through role-play using appropriate gestures and expressions.' },
+    ],
+  },
+  {
+    day: 3, pdfPage: 75, printedPage: 68, unitCode: 'SPORTS', themeTitle: 'खेलकुदको महत्व',
+    outcomes: [
+      { skillArea: 'speaking', indicator: 'Identify the speakers in the dialogue, support an opinion with reasons and present ideas about the topic.' },
+      { skillArea: 'speaking', indicator: 'Present the main points or summary of the dialogue.' },
+    ],
+  },
+  {
+    day: 4, pdfPage: 76, printedPage: 69, unitCode: 'SPORTS', themeTitle: 'खेलकुदको महत्व',
+    outcomes: [
+      { skillArea: 'reading', indicator: 'Demonstrate comprehension of the specified dialogue and answer questions about its content.' },
+    ],
+  },
 ];
 const gradeFourNepaliTeacherGuideLearningOutcomes = gradeFourNepaliTeacherGuideRows.flatMap((group) =>
   group.outcomes.map((outcome, index) => ({
@@ -3702,7 +3729,7 @@ const gradeFourNepaliTeacherGuideLearningOutcomes = gradeFourNepaliTeacherGuideR
     indicator: outcome.indicator,
     suggestedAssessmentTasks: ['Teacher-guided oral or written task based on the lesson outcome'],
     suggestedAssessmentTools: ['Teacher observation', 'Learner oral or written response'],
-    sourceLocation: { pdfPage: group.pdfPage, printedPage: group.printedPage, section: ({ GURU: 'Unit 1: सबै मेरा गुरु', MURTI: 'Unit 2: सुनको मूर्ति', BOOK: 'Unit 3: मलाई पुस्तक मन पर्छ', LETTER: 'Unit 4: साथीलाई चिठी' }[group.unitCode ?? 'GURU']) + '; Day ' + group.day + '; learning-outcome column; normalized English rendering' },
+    sourceLocation: { pdfPage: group.pdfPage, printedPage: group.printedPage, section: ({ GURU: 'Unit 1: सबै मेरा गुरु', MURTI: 'Unit 2: सुनको मूर्ति', BOOK: 'Unit 3: मलाई पुस्तक मन पर्छ', LETTER: 'Unit 4: साथीलाई चिठी', SPORTS: 'Unit 5: खेलकुदको महत्व' }[group.unitCode ?? 'GURU']) + '; Day ' + group.day + '; learning-outcome column; normalized English rendering' },
   })),
 );
 
