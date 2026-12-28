@@ -12,8 +12,8 @@
     ],
     "subject": "Social Studies",
     "curriculumEdition": "2082 BS",
-    "completeness": "partial-grade4-5-content-project-facilitation-assessment-framework-2083-guidance-and-2082-specification-grid",
-    "notes": "Draft partial extraction from the official 40-page CDC Social Studies curriculum 2082 PDF. It contains all 20 Grade 4 and 22 Grade 5 grade-wise learning outcomes, seven subject-area themes for each grade, and the official workload of five weekly periods / 160 annual working hours. Detailed content sections, topic headings and selected learning activities are represented across all seven areas for both grades (printed pages 4–30). The dedicated project/practical tables are represented by 15 Grade 4 PROJECT records (printed pages 31–32) and 18 Grade 5 PROJECT records (printed page 33). The assessment framework records the 50% internal / 50% external split and the internal components (4% participation, 36% project/practical work, 10% trimester examination) separately for each grade (printed pages 34–35). The shared facilitation guidance is now normalized into 15 learner-centred method records for each grade, with source-page provenance. The general formative-assessment evidence and instrument guidance is also represented for each grade. The detailed per-section sample assessment prompts and every project/practical rubric have not yet been exhaustively normalized and independently cross-checked. This dataset remains draft and is not ready for database apply. The supplementary 2083 Grade 4–5 student-assessment guidance has now been inspected for its general framework and the Social Studies Annex 3(घ) grade-wise achievement-record tables. Six guidance records per grade capture 100% formative continuous classroom assessment, the four-level scale, portfolio evidence, corrective/remedial feedback, possible assessment instruments and the policy transition concerning internal examinations up to Grade 5. These are explicitly separate from the 2082 curriculum's 50% internal / 50% external assessment framework; the applicable implementation session must be confirmed. Full extraction of every Grade 4/5 Social Studies annex row, other subject annexes and detailed instrument/rubric criteria remains outstanding. The supplementary CDC Grade 4–5 Social Studies and Human Value Education specification-grid PDF has now been retrieved from its government-hosted media URL and inspected. A shared grid record captures 50 marks, 120 minutes, 20-question pattern and 48/34/18 cognitive weighting; the complete Grade 5 sample paper is transcribed as 20 assessment-sample-question nodes. The printed unit-wise allocation appears internally inconsistent (47 marks across rows versus 50 declared); it is explicitly flagged and not silently corrected. This supplementary grid is kept separate from the curriculum's internal/external assessment weighting and the 2083 formative-assessment guidance."
+    "completeness": "partial-grade4-5-content-project-facilitation-assessment-framework-2083-guidance-and-annex-3-gh-achievement-registers-and-2082-specification-grid",
+    "notes": "Draft partial extraction from the official 40-page CDC Social Studies curriculum 2082 PDF. It contains all 20 Grade 4 and 22 Grade 5 grade-wise learning outcomes, seven subject-area themes for each grade, and the official workload of five weekly periods / 160 annual working hours. Detailed content sections, topic headings and selected learning activities are represented across all seven areas for both grades (printed pages 4–30). The dedicated project/practical tables are represented by 15 Grade 4 PROJECT records (printed pages 31–32) and 18 Grade 5 PROJECT records (printed page 33). The assessment framework records the 50% internal / 50% external split and the internal components (4% participation, 36% project/practical work, 10% trimester examination) separately for each grade (printed pages 34–35). The shared facilitation guidance is now normalized into 15 learner-centred method records for each grade, with source-page provenance. The general formative-assessment evidence and instrument guidance is also represented for each grade. The detailed per-section sample assessment prompts and every project/practical rubric have not yet been exhaustively normalized and independently cross-checked. This dataset remains draft and is not ready for database apply. The supplementary 2083 Grade 4–5 student-assessment guidance has now been inspected for its general framework and the Social Studies Annex 3(घ) grade-wise achievement-record tables. Six guidance records per grade capture 100% formative continuous classroom assessment, the four-level scale, portfolio evidence, corrective/remedial feedback, possible assessment instruments and the policy transition concerning internal examinations up to Grade 5. These are explicitly separate from the 2082 curriculum's 50% internal / 50% external assessment framework; the applicable implementation session must be confirmed. Full extraction of every Grade 4/5 Social Studies annex row, other subject annexes and detailed instrument/rubric criteria remains outstanding. The supplementary CDC Grade 4–5 Social Studies and Human Value Education specification-grid PDF has now been retrieved from its government-hosted media URL and inspected. A shared grid record captures 50 marks, 120 minutes, 20-question pattern and 48/34/18 cognitive weighting; the complete Grade 5 sample paper is transcribed as 20 assessment-sample-question nodes. The printed unit-wise allocation appears internally inconsistent (47 marks across rows versus 50 declared); it is explicitly flagged and not silently corrected. This supplementary grid is kept separate from the curriculum's internal/external assessment weighting and the 2083 formative-assessment guidance. Annex 3(घ) of the official 2083 assessment guide has now been structurally extracted for both grades: seven Social Studies content-area registers per grade and 64 achievement rows (32 per grade). Each row stores its content indicator and learning-achievement statement, with fields for regular assessment date/rating, additional-support follow-up date/rating and remarks. Area-level formula and page provenance are preserved. These transcriptions remain needs_review pending Nepali-language visual proofread against the page images."
   },
   "sources": [
     {
@@ -6958,6 +6958,2340 @@
         "questionGroup": "C",
         "questionType": "LONG",
         "marks": 5
+      },
+      {
+        "code": "BAS2082-G4-SOC-ANNEX3GH-REGISTER",
+        "title": "कक्षा ४ सामाजिक अध्ययन सिकाइ उपलब्धि मूल्याङ्कन अभिलेख (अनुसूची ३ घ)",
+        "nodeType": "ASSESSMENT_ACHIEVEMENT_REGISTER",
+        "order": 1,
+        "parentCode": "BAS2082-G4-SOC-2083-GUIDE-FRAMEWORK",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "sourcePage": "91-97",
+        "pdfPage": "92-98",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
+        ],
+        "description": "Annex 3(घ) achievement-record template for Grade 4. Each achievement is recorded after regular teaching and again after additional learning support, with dates, ratings and remarks. The guide calculates area achievement percentage as total achievement ratings divided by (4 × number of listed achievements), multiplied by 100. Text is transcribed from the searchable PDF and awaits Nepali-language visual proofread."
+      },
+      {
+        "code": "BAS2082-G4-SOC-ANNEX3GH-AREA-01",
+        "title": "हामी र हाम्रो समुदाय",
+        "nodeType": "ASSESSMENT_ACHIEVEMENT_AREA",
+        "order": 1,
+        "parentCode": "BAS2082-G4-SOC-ANNEX3GH-REGISTER",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "sourcePage": "91",
+        "pdfPage": "92",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
+        ],
+        "achievementCount": 4,
+        "percentageFormula": "sumOfAchievementRatings / (4 * 4) * 100",
+        "recordingColumns": [
+          "regularAssessmentDate",
+          "regularAssessmentRating",
+          "afterAdditionalSupportDate",
+          "afterAdditionalSupportRating",
+          "remarks"
+        ],
+        "description": "Official subject-content area heading from Annex 3(घ). The register provides one regular classroom assessment and one additional-support follow-up assessment for each listed achievement."
+      },
+      {
+        "code": "BAS2082-G4-SOC-ANNEX3GH-AREA-01-ACH-01",
+        "title": "नजिकका छिमेकीहरूको सम्बन्ध पहिचान गरी सहयोग आदानप्रदान गर्न",
+        "nodeType": "ASSESSMENT_ACHIEVEMENT",
+        "order": 1,
+        "parentCode": "BAS2082-G4-SOC-ANNEX3GH-AREA-01",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "sourcePage": "91",
+        "pdfPage": "92",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
+        ],
+        "contentIndicator": "छिमेकीहरूसँगको सम्बन्ध र सहयोग",
+        "learningAchievement": "नजिकका छिमेकीहरूको सम्बन्ध पहिचान गरी सहयोग आदानप्रदान गर्न",
+        "recordingFields": {
+          "regularAssessment": {
+            "date": null,
+            "rating": null
+          },
+          "afterAdditionalSupport": {
+            "date": null,
+            "rating": null
+          },
+          "remarks": null
+        }
+      },
+      {
+        "code": "BAS2082-G4-SOC-ANNEX3GH-AREA-01-ACH-02",
+        "title": "आफ्ना छिमेकीहरूसँग उचित व्यवहार गर्न",
+        "nodeType": "ASSESSMENT_ACHIEVEMENT",
+        "order": 2,
+        "parentCode": "BAS2082-G4-SOC-ANNEX3GH-AREA-01",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "sourcePage": "91",
+        "pdfPage": "92",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
+        ],
+        "contentIndicator": "छिमेकीहरूप्रति गरिने उचित व्यवहार",
+        "learningAchievement": "आफ्ना छिमेकीहरूसँग उचित व्यवहार गर्न",
+        "recordingFields": {
+          "regularAssessment": {
+            "date": null,
+            "rating": null
+          },
+          "afterAdditionalSupport": {
+            "date": null,
+            "rating": null
+          },
+          "remarks": null
+        }
+      },
+      {
+        "code": "BAS2082-G4-SOC-ANNEX3GH-AREA-01-ACH-03",
+        "title": "आफ्ना छिमेकीहरूको काम एवम् पेसा बताउन र सम्मान गर्न",
+        "nodeType": "ASSESSMENT_ACHIEVEMENT",
+        "order": 3,
+        "parentCode": "BAS2082-G4-SOC-ANNEX3GH-AREA-01",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "sourcePage": "91",
+        "pdfPage": "92",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
+        ],
+        "contentIndicator": "आफ्ना छिमेकीहरूको काम र पेसा",
+        "learningAchievement": "आफ्ना छिमेकीहरूको काम एवम् पेसा बताउन र सम्मान गर्न",
+        "recordingFields": {
+          "regularAssessment": {
+            "date": null,
+            "rating": null
+          },
+          "afterAdditionalSupport": {
+            "date": null,
+            "rating": null
+          },
+          "remarks": null
+        }
+      },
+      {
+        "code": "BAS2082-G4-SOC-ANNEX3GH-AREA-01-ACH-04",
+        "title": "विभिन्न पेसा तथा व्यवसायमा प्रयोग हुने सामग्रीहरूको पहिचान र सुरक्षित प्रयोग गरी तिनीहरूको हिफाजत गर्न",
+        "nodeType": "ASSESSMENT_ACHIEVEMENT",
+        "order": 4,
+        "parentCode": "BAS2082-G4-SOC-ANNEX3GH-AREA-01",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "sourcePage": "91",
+        "pdfPage": "92",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
+        ],
+        "contentIndicator": "पेसागत र व्यावसायिक सामग्रीहरूको पहिचान र सुरक्षा",
+        "learningAchievement": "विभिन्न पेसा तथा व्यवसायमा प्रयोग हुने सामग्रीहरूको पहिचान र सुरक्षित प्रयोग गरी तिनीहरूको हिफाजत गर्न",
+        "recordingFields": {
+          "regularAssessment": {
+            "date": null,
+            "rating": null
+          },
+          "afterAdditionalSupport": {
+            "date": null,
+            "rating": null
+          },
+          "remarks": null
+        }
+      },
+      {
+        "code": "BAS2082-G4-SOC-ANNEX3GH-AREA-02",
+        "title": "हाम्रा मानव मूल्यमान्यता",
+        "nodeType": "ASSESSMENT_ACHIEVEMENT_AREA",
+        "order": 2,
+        "parentCode": "BAS2082-G4-SOC-ANNEX3GH-REGISTER",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "sourcePage": "92",
+        "pdfPage": "93",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
+        ],
+        "achievementCount": 5,
+        "percentageFormula": "sumOfAchievementRatings / (4 * 5) * 100",
+        "recordingColumns": [
+          "regularAssessmentDate",
+          "regularAssessmentRating",
+          "afterAdditionalSupportDate",
+          "afterAdditionalSupportRating",
+          "remarks"
+        ],
+        "description": "Official subject-content area heading from Annex 3(घ). The register provides one regular classroom assessment and one additional-support follow-up assessment for each listed achievement."
+      },
+      {
+        "code": "BAS2082-G4-SOC-ANNEX3GH-AREA-02-ACH-01",
+        "title": "मान्यजनको सम्मान गरी उनीहरूबाट प्रेरणा प्राप्त गर्न",
+        "nodeType": "ASSESSMENT_ACHIEVEMENT",
+        "order": 1,
+        "parentCode": "BAS2082-G4-SOC-ANNEX3GH-AREA-02",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "sourcePage": "92",
+        "pdfPage": "93",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
+        ],
+        "contentIndicator": "मान्यजनको सम्मान र प्रेरणा",
+        "learningAchievement": "मान्यजनको सम्मान गरी उनीहरूबाट प्रेरणा प्राप्त गर्न",
+        "recordingFields": {
+          "regularAssessment": {
+            "date": null,
+            "rating": null
+          },
+          "afterAdditionalSupport": {
+            "date": null,
+            "rating": null
+          },
+          "remarks": null
+        }
+      },
+      {
+        "code": "BAS2082-G4-SOC-ANNEX3GH-AREA-02-ACH-02",
+        "title": "असल बानी बसाल्न र व्यवहार गर्न",
+        "nodeType": "ASSESSMENT_ACHIEVEMENT",
+        "order": 2,
+        "parentCode": "BAS2082-G4-SOC-ANNEX3GH-AREA-02",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "sourcePage": "92",
+        "pdfPage": "93",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
+        ],
+        "contentIndicator": "असल बानी व्यवहार",
+        "learningAchievement": "असल बानी बसाल्न र व्यवहार गर्न",
+        "recordingFields": {
+          "regularAssessment": {
+            "date": null,
+            "rating": null
+          },
+          "afterAdditionalSupport": {
+            "date": null,
+            "rating": null
+          },
+          "remarks": null
+        }
+      },
+      {
+        "code": "BAS2082-G4-SOC-ANNEX3GH-AREA-02-ACH-03",
+        "title": "आफ्नो समुदायका विभिन्न भाषा, भेषभूषा, रहनसहन र चाडपर्वको पहिचान र सम्मान गर्न",
+        "nodeType": "ASSESSMENT_ACHIEVEMENT",
+        "order": 3,
+        "parentCode": "BAS2082-G4-SOC-ANNEX3GH-AREA-02",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "sourcePage": "92",
+        "pdfPage": "93",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
+        ],
+        "contentIndicator": "समुदायका भाषा, भेषभूषा, रहनसहन र चाडपर्व",
+        "learningAchievement": "आफ्नो समुदायका विभिन्न भाषा, भेषभूषा, रहनसहन र चाडपर्वको पहिचान र सम्मान गर्न",
+        "recordingFields": {
+          "regularAssessment": {
+            "date": null,
+            "rating": null
+          },
+          "afterAdditionalSupport": {
+            "date": null,
+            "rating": null
+          },
+          "remarks": null
+        }
+      },
+      {
+        "code": "BAS2082-G4-SOC-ANNEX3GH-AREA-02-ACH-04",
+        "title": "आफ्नो जन्मस्थानको महत्त्व बोध गरी अपनत्व प्रदर्शन गर्न",
+        "nodeType": "ASSESSMENT_ACHIEVEMENT",
+        "order": 4,
+        "parentCode": "BAS2082-G4-SOC-ANNEX3GH-AREA-02",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "sourcePage": "92",
+        "pdfPage": "93",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
+        ],
+        "contentIndicator": "आफ्नो जन्मस्थान",
+        "learningAchievement": "आफ्नो जन्मस्थानको महत्त्व बोध गरी अपनत्व प्रदर्शन गर्न",
+        "recordingFields": {
+          "regularAssessment": {
+            "date": null,
+            "rating": null
+          },
+          "afterAdditionalSupport": {
+            "date": null,
+            "rating": null
+          },
+          "remarks": null
+        }
+      },
+      {
+        "code": "BAS2082-G4-SOC-ANNEX3GH-AREA-02-ACH-05",
+        "title": "राष्ट्रिय विभूतिको सामान्य परिचय दिन र प्रेरणा प्राप्त गर्न",
+        "nodeType": "ASSESSMENT_ACHIEVEMENT",
+        "order": 5,
+        "parentCode": "BAS2082-G4-SOC-ANNEX3GH-AREA-02",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "sourcePage": "92",
+        "pdfPage": "93",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
+        ],
+        "contentIndicator": "हाम्रा केही राष्ट्रिय विभूति",
+        "learningAchievement": "राष्ट्रिय विभूतिको सामान्य परिचय दिन र प्रेरणा प्राप्त गर्न",
+        "recordingFields": {
+          "regularAssessment": {
+            "date": null,
+            "rating": null
+          },
+          "afterAdditionalSupport": {
+            "date": null,
+            "rating": null
+          },
+          "remarks": null
+        }
+      },
+      {
+        "code": "BAS2082-G4-SOC-ANNEX3GH-AREA-03",
+        "title": "नागरिक चेतना, कर्तव्य र अधिकार",
+        "nodeType": "ASSESSMENT_ACHIEVEMENT_AREA",
+        "order": 3,
+        "parentCode": "BAS2082-G4-SOC-ANNEX3GH-REGISTER",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "sourcePage": "93",
+        "pdfPage": "94",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
+        ],
+        "achievementCount": 5,
+        "percentageFormula": "sumOfAchievementRatings / (4 * 5) * 100",
+        "recordingColumns": [
+          "regularAssessmentDate",
+          "regularAssessmentRating",
+          "afterAdditionalSupportDate",
+          "afterAdditionalSupportRating",
+          "remarks"
+        ],
+        "description": "Official subject-content area heading from Annex 3(घ). The register provides one regular classroom assessment and one additional-support follow-up assessment for each listed achievement."
+      },
+      {
+        "code": "BAS2082-G4-SOC-ANNEX3GH-AREA-03-ACH-01",
+        "title": "व्यक्तिगत र पारिवारिक सुरक्षाको आवश्यकता बताउन र सुरक्षाका उपायहरू अपनाउन",
+        "nodeType": "ASSESSMENT_ACHIEVEMENT",
+        "order": 1,
+        "parentCode": "BAS2082-G4-SOC-ANNEX3GH-AREA-03",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "sourcePage": "93",
+        "pdfPage": "94",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
+        ],
+        "contentIndicator": "व्यक्तिगत र पारिवारिक सुरक्षा",
+        "learningAchievement": "व्यक्तिगत र पारिवारिक सुरक्षाको आवश्यकता बताउन र सुरक्षाका उपायहरू अपनाउन",
+        "recordingFields": {
+          "regularAssessment": {
+            "date": null,
+            "rating": null
+          },
+          "afterAdditionalSupport": {
+            "date": null,
+            "rating": null
+          },
+          "remarks": null
+        }
+      },
+      {
+        "code": "BAS2082-G4-SOC-ANNEX3GH-AREA-03-ACH-02",
+        "title": "आफ्नो अधिकारप्रति सजग रही कर्तव्य पूरा गर्न",
+        "nodeType": "ASSESSMENT_ACHIEVEMENT",
+        "order": 2,
+        "parentCode": "BAS2082-G4-SOC-ANNEX3GH-AREA-03",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "sourcePage": "93",
+        "pdfPage": "94",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
+        ],
+        "contentIndicator": "अधिकार र कर्तव्य",
+        "learningAchievement": "आफ्नो अधिकारप्रति सजग रही कर्तव्य पूरा गर्न",
+        "recordingFields": {
+          "regularAssessment": {
+            "date": null,
+            "rating": null
+          },
+          "afterAdditionalSupport": {
+            "date": null,
+            "rating": null
+          },
+          "remarks": null
+        }
+      },
+      {
+        "code": "BAS2082-G4-SOC-ANNEX3GH-AREA-03-ACH-03",
+        "title": "स्थानीय क्षेत्रका सार्वजनिक सम्पदाहरूको पहिचान गरी तिनीहरूको उचित उपयोग र संरक्षणमा सहभागी हुन",
+        "nodeType": "ASSESSMENT_ACHIEVEMENT",
+        "order": 3,
+        "parentCode": "BAS2082-G4-SOC-ANNEX3GH-AREA-03",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "sourcePage": "93",
+        "pdfPage": "94",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
+        ],
+        "contentIndicator": "आफ्नो स्थानीय क्षेत्रमा भएका सार्वजनिक सम्पदाहरूको संरक्षण",
+        "learningAchievement": "स्थानीय क्षेत्रका सार्वजनिक सम्पदाहरूको पहिचान गरी तिनीहरूको उचित उपयोग र संरक्षणमा सहभागी हुन",
+        "recordingFields": {
+          "regularAssessment": {
+            "date": null,
+            "rating": null
+          },
+          "afterAdditionalSupport": {
+            "date": null,
+            "rating": null
+          },
+          "remarks": null
+        }
+      },
+      {
+        "code": "BAS2082-G4-SOC-ANNEX3GH-AREA-03-ACH-04",
+        "title": "आफ्नो समुदायमा भएका विभिन्न व्यक्तिहरूसँग समान व्यवहार गर्न",
+        "nodeType": "ASSESSMENT_ACHIEVEMENT",
+        "order": 4,
+        "parentCode": "BAS2082-G4-SOC-ANNEX3GH-AREA-03",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "sourcePage": "93",
+        "pdfPage": "94",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
+        ],
+        "contentIndicator": "स्थानीय समुदायका मानिससँग समान व्यवहार, सम्मान र सहयोग",
+        "learningAchievement": "आफ्नो समुदायमा भएका विभिन्न व्यक्तिहरूसँग समान व्यवहार गर्न",
+        "recordingFields": {
+          "regularAssessment": {
+            "date": null,
+            "rating": null
+          },
+          "afterAdditionalSupport": {
+            "date": null,
+            "rating": null
+          },
+          "remarks": null
+        }
+      },
+      {
+        "code": "BAS2082-G4-SOC-ANNEX3GH-AREA-03-ACH-05",
+        "title": "स्थानीय स्तरका सेवा प्रदायक निकायले प्रदान गर्ने सेवाहरूको पहिचान र उपयोग गर्न",
+        "nodeType": "ASSESSMENT_ACHIEVEMENT",
+        "order": 5,
+        "parentCode": "BAS2082-G4-SOC-ANNEX3GH-AREA-03",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "sourcePage": "93",
+        "pdfPage": "94",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
+        ],
+        "contentIndicator": "स्थानीय स्तरका सेवा प्रदान गर्ने निकायहरू",
+        "learningAchievement": "स्थानीय स्तरका सेवा प्रदायक निकायले प्रदान गर्ने सेवाहरूको पहिचान र उपयोग गर्न",
+        "recordingFields": {
+          "regularAssessment": {
+            "date": null,
+            "rating": null
+          },
+          "afterAdditionalSupport": {
+            "date": null,
+            "rating": null
+          },
+          "remarks": null
+        }
+      },
+      {
+        "code": "BAS2082-G4-SOC-ANNEX3GH-AREA-04",
+        "title": "सामाजिक समस्या र समाधान",
+        "nodeType": "ASSESSMENT_ACHIEVEMENT_AREA",
+        "order": 4,
+        "parentCode": "BAS2082-G4-SOC-ANNEX3GH-REGISTER",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "sourcePage": "94",
+        "pdfPage": "95",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
+        ],
+        "achievementCount": 3,
+        "percentageFormula": "sumOfAchievementRatings / (4 * 3) * 100",
+        "recordingColumns": [
+          "regularAssessmentDate",
+          "regularAssessmentRating",
+          "afterAdditionalSupportDate",
+          "afterAdditionalSupportRating",
+          "remarks"
+        ],
+        "description": "Official subject-content area heading from Annex 3(घ). The register provides one regular classroom assessment and one additional-support follow-up assessment for each listed achievement."
+      },
+      {
+        "code": "BAS2082-G4-SOC-ANNEX3GH-AREA-04-ACH-01",
+        "title": "असल समाजको परिचय दिन र विशेषता बताउन",
+        "nodeType": "ASSESSMENT_ACHIEVEMENT",
+        "order": 1,
+        "parentCode": "BAS2082-G4-SOC-ANNEX3GH-AREA-04",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "sourcePage": "94",
+        "pdfPage": "95",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
+        ],
+        "contentIndicator": "असल समाज",
+        "learningAchievement": "असल समाजको परिचय दिन र विशेषता बताउन",
+        "recordingFields": {
+          "regularAssessment": {
+            "date": null,
+            "rating": null
+          },
+          "afterAdditionalSupport": {
+            "date": null,
+            "rating": null
+          },
+          "remarks": null
+        }
+      },
+      {
+        "code": "BAS2082-G4-SOC-ANNEX3GH-AREA-04-ACH-02",
+        "title": "सामाजिक समस्याहरूको पहिचान गर्न र समाधानका उपायहरू बताउन",
+        "nodeType": "ASSESSMENT_ACHIEVEMENT",
+        "order": 2,
+        "parentCode": "BAS2082-G4-SOC-ANNEX3GH-AREA-04",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "sourcePage": "94",
+        "pdfPage": "95",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
+        ],
+        "contentIndicator": "सामाजिक समस्या",
+        "learningAchievement": "सामाजिक समस्याहरूको पहिचान गर्न र समाधानका उपायहरू बताउन",
+        "recordingFields": {
+          "regularAssessment": {
+            "date": null,
+            "rating": null
+          },
+          "afterAdditionalSupport": {
+            "date": null,
+            "rating": null
+          },
+          "remarks": null
+        }
+      },
+      {
+        "code": "BAS2082-G4-SOC-ANNEX3GH-AREA-04-ACH-03",
+        "title": "सामाजिक समस्या समाधानमा स्थानीय टोल/समुदाय स्तरमा भएका सङ्घसंस्थाहरूको योगदान बताउन",
+        "nodeType": "ASSESSMENT_ACHIEVEMENT",
+        "order": 3,
+        "parentCode": "BAS2082-G4-SOC-ANNEX3GH-AREA-04",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "sourcePage": "94",
+        "pdfPage": "95",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
+        ],
+        "contentIndicator": "स्थानीयस्तरमा भएका सङ्घसंस्थाहरू",
+        "learningAchievement": "सामाजिक समस्या समाधानमा स्थानीय टोल/समुदाय स्तरमा भएका सङ्घसंस्थाहरूको योगदान बताउन",
+        "recordingFields": {
+          "regularAssessment": {
+            "date": null,
+            "rating": null
+          },
+          "afterAdditionalSupport": {
+            "date": null,
+            "rating": null
+          },
+          "remarks": null
+        }
+      },
+      {
+        "code": "BAS2082-G4-SOC-ANNEX3GH-AREA-05",
+        "title": "हाम्रो विगत",
+        "nodeType": "ASSESSMENT_ACHIEVEMENT_AREA",
+        "order": 5,
+        "parentCode": "BAS2082-G4-SOC-ANNEX3GH-REGISTER",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "sourcePage": "95",
+        "pdfPage": "96",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
+        ],
+        "achievementCount": 4,
+        "percentageFormula": "sumOfAchievementRatings / (4 * 4) * 100",
+        "recordingColumns": [
+          "regularAssessmentDate",
+          "regularAssessmentRating",
+          "afterAdditionalSupportDate",
+          "afterAdditionalSupportRating",
+          "remarks"
+        ],
+        "description": "Official subject-content area heading from Annex 3(घ). The register provides one regular classroom assessment and one additional-support follow-up assessment for each listed achievement."
+      },
+      {
+        "code": "BAS2082-G4-SOC-ANNEX3GH-AREA-05-ACH-01",
+        "title": "आफ्नो परिवार र छिमेकीको विगत बताउन",
+        "nodeType": "ASSESSMENT_ACHIEVEMENT",
+        "order": 1,
+        "parentCode": "BAS2082-G4-SOC-ANNEX3GH-AREA-05",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "sourcePage": "95",
+        "pdfPage": "96",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
+        ],
+        "contentIndicator": "आफ्नो परिवार र छिमेकीको विगत",
+        "learningAchievement": "आफ्नो परिवार र छिमेकीको विगत बताउन",
+        "recordingFields": {
+          "regularAssessment": {
+            "date": null,
+            "rating": null
+          },
+          "afterAdditionalSupport": {
+            "date": null,
+            "rating": null
+          },
+          "remarks": null
+        }
+      },
+      {
+        "code": "BAS2082-G4-SOC-ANNEX3GH-AREA-05-ACH-02",
+        "title": "आफ्नो गाउँ ठाउँको नाम र सो नाम रहनुको कारण बताउन",
+        "nodeType": "ASSESSMENT_ACHIEVEMENT",
+        "order": 2,
+        "parentCode": "BAS2082-G4-SOC-ANNEX3GH-AREA-05",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "sourcePage": "95",
+        "pdfPage": "96",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
+        ],
+        "contentIndicator": "आफ्नो गाउँ ठाउँ",
+        "learningAchievement": "आफ्नो गाउँ ठाउँको नाम र सो नाम रहनुको कारण बताउन",
+        "recordingFields": {
+          "regularAssessment": {
+            "date": null,
+            "rating": null
+          },
+          "afterAdditionalSupport": {
+            "date": null,
+            "rating": null
+          },
+          "remarks": null
+        }
+      },
+      {
+        "code": "BAS2082-G4-SOC-ANNEX3GH-AREA-05-ACH-03",
+        "title": "आफ्नो समुदायको विकासमा योगदान पुर्‍याउने व्यक्तिहरूको भूमिका बताउन",
+        "nodeType": "ASSESSMENT_ACHIEVEMENT",
+        "order": 3,
+        "parentCode": "BAS2082-G4-SOC-ANNEX3GH-AREA-05",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "sourcePage": "95",
+        "pdfPage": "96",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
+        ],
+        "contentIndicator": "आफ्नो समुदायको विकासमा योगदान पुर्‍याउने व्यक्ति",
+        "learningAchievement": "आफ्नो समुदायको विकासमा योगदान पुर्‍याउने व्यक्तिहरूको भूमिका बताउन",
+        "recordingFields": {
+          "regularAssessment": {
+            "date": null,
+            "rating": null
+          },
+          "afterAdditionalSupport": {
+            "date": null,
+            "rating": null
+          },
+          "remarks": null
+        }
+      },
+      {
+        "code": "BAS2082-G4-SOC-ANNEX3GH-AREA-05-ACH-04",
+        "title": "आफ्ना पुर्खाको योगदानको पहिचान र सम्मान गर्न",
+        "nodeType": "ASSESSMENT_ACHIEVEMENT",
+        "order": 4,
+        "parentCode": "BAS2082-G4-SOC-ANNEX3GH-AREA-05",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "sourcePage": "95",
+        "pdfPage": "96",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
+        ],
+        "contentIndicator": "आफ्नो पुर्खाको योगदान",
+        "learningAchievement": "आफ्ना पुर्खाको योगदानको पहिचान र सम्मान गर्न",
+        "recordingFields": {
+          "regularAssessment": {
+            "date": null,
+            "rating": null
+          },
+          "afterAdditionalSupport": {
+            "date": null,
+            "rating": null
+          },
+          "remarks": null
+        }
+      },
+      {
+        "code": "BAS2082-G4-SOC-ANNEX3GH-AREA-06",
+        "title": "हाम्रा आर्थिक क्रियाकलाप",
+        "nodeType": "ASSESSMENT_ACHIEVEMENT_AREA",
+        "order": 6,
+        "parentCode": "BAS2082-G4-SOC-ANNEX3GH-REGISTER",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "sourcePage": "96",
+        "pdfPage": "97",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
+        ],
+        "achievementCount": 5,
+        "percentageFormula": "sumOfAchievementRatings / (4 * 5) * 100",
+        "recordingColumns": [
+          "regularAssessmentDate",
+          "regularAssessmentRating",
+          "afterAdditionalSupportDate",
+          "afterAdditionalSupportRating",
+          "remarks"
+        ],
+        "description": "Official subject-content area heading from Annex 3(घ). The register provides one regular classroom assessment and one additional-support follow-up assessment for each listed achievement."
+      },
+      {
+        "code": "BAS2082-G4-SOC-ANNEX3GH-AREA-06-ACH-01",
+        "title": "आफ्नो समुदायका मानिसले गर्ने कामको पहिचान गरी सम्मान गर्न",
+        "nodeType": "ASSESSMENT_ACHIEVEMENT",
+        "order": 1,
+        "parentCode": "BAS2082-G4-SOC-ANNEX3GH-AREA-06",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "sourcePage": "96",
+        "pdfPage": "97",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
+        ],
+        "contentIndicator": "आफ्नो समुदायमा गरिने कामको पहिचान र सम्मान",
+        "learningAchievement": "आफ्नो समुदायका मानिसले गर्ने कामको पहिचान गरी सम्मान गर्न",
+        "recordingFields": {
+          "regularAssessment": {
+            "date": null,
+            "rating": null
+          },
+          "afterAdditionalSupport": {
+            "date": null,
+            "rating": null
+          },
+          "remarks": null
+        }
+      },
+      {
+        "code": "BAS2082-G4-SOC-ANNEX3GH-AREA-06-ACH-02",
+        "title": "आफ्नो स्थानीय क्षेत्रमा उत्पादित तथा निर्मित वस्तुहरूको पहिचान र उपयोग गर्न",
+        "nodeType": "ASSESSMENT_ACHIEVEMENT",
+        "order": 2,
+        "parentCode": "BAS2082-G4-SOC-ANNEX3GH-AREA-06",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "sourcePage": "96",
+        "pdfPage": "97",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
+        ],
+        "contentIndicator": "आफ्नो स्थानीय क्षेत्रमा उत्पादित तथा निर्मित वस्तुहरू",
+        "learningAchievement": "आफ्नो स्थानीय क्षेत्रमा उत्पादित तथा निर्मित वस्तुहरूको पहिचान र उपयोग गर्न",
+        "recordingFields": {
+          "regularAssessment": {
+            "date": null,
+            "rating": null
+          },
+          "afterAdditionalSupport": {
+            "date": null,
+            "rating": null
+          },
+          "remarks": null
+        }
+      },
+      {
+        "code": "BAS2082-G4-SOC-ANNEX3GH-AREA-06-ACH-03",
+        "title": "समुदायमा हुने आर्थिक क्रियाकलापको अवलोकन गरी विवरण प्रस्तुत गर्न",
+        "nodeType": "ASSESSMENT_ACHIEVEMENT",
+        "order": 3,
+        "parentCode": "BAS2082-G4-SOC-ANNEX3GH-AREA-06",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "sourcePage": "96",
+        "pdfPage": "97",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
+        ],
+        "contentIndicator": "समुदायका आर्थिक क्रियाकलापहरूको अवलोकन र विवरण सङ्कलन",
+        "learningAchievement": "समुदायमा हुने आर्थिक क्रियाकलापको अवलोकन गरी विवरण प्रस्तुत गर्न",
+        "recordingFields": {
+          "regularAssessment": {
+            "date": null,
+            "rating": null
+          },
+          "afterAdditionalSupport": {
+            "date": null,
+            "rating": null
+          },
+          "remarks": null
+        }
+      },
+      {
+        "code": "BAS2082-G4-SOC-ANNEX3GH-AREA-06-ACH-04",
+        "title": "दैनिक जीवनमा प्रयोग हुने वस्तुहरूको उपयोगमा मितव्ययिता अपनाउन",
+        "nodeType": "ASSESSMENT_ACHIEVEMENT",
+        "order": 4,
+        "parentCode": "BAS2082-G4-SOC-ANNEX3GH-AREA-06",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "sourcePage": "96",
+        "pdfPage": "97",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
+        ],
+        "contentIndicator": "दैनिक जीवनमा प्रयोग हुने वस्तुहरूको उपयोगमा मितव्ययिता",
+        "learningAchievement": "दैनिक जीवनमा प्रयोग हुने वस्तुहरूको उपयोगमा मितव्ययिता अपनाउन",
+        "recordingFields": {
+          "regularAssessment": {
+            "date": null,
+            "rating": null
+          },
+          "afterAdditionalSupport": {
+            "date": null,
+            "rating": null
+          },
+          "remarks": null
+        }
+      },
+      {
+        "code": "BAS2082-G4-SOC-ANNEX3GH-AREA-06-ACH-05",
+        "title": "स्थानीय हाटबजार/बजारमा हुने आर्थिक क्रियाकलापको अवलोकन गरी महत्त्व बताउन",
+        "nodeType": "ASSESSMENT_ACHIEVEMENT",
+        "order": 5,
+        "parentCode": "BAS2082-G4-SOC-ANNEX3GH-AREA-06",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "sourcePage": "96",
+        "pdfPage": "97",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
+        ],
+        "contentIndicator": "स्थानीय हाटबजार/बजार तथा मेला पर्वमा हुने आर्थिक क्रियाकलाप",
+        "learningAchievement": "स्थानीय हाटबजार/बजारमा हुने आर्थिक क्रियाकलापको अवलोकन गरी महत्त्व बताउन",
+        "recordingFields": {
+          "regularAssessment": {
+            "date": null,
+            "rating": null
+          },
+          "afterAdditionalSupport": {
+            "date": null,
+            "rating": null
+          },
+          "remarks": null
+        }
+      },
+      {
+        "code": "BAS2082-G4-SOC-ANNEX3GH-AREA-07",
+        "title": "हाम्रो पृथ्वी",
+        "nodeType": "ASSESSMENT_ACHIEVEMENT_AREA",
+        "order": 7,
+        "parentCode": "BAS2082-G4-SOC-ANNEX3GH-REGISTER",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "sourcePage": "97",
+        "pdfPage": "98",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
+        ],
+        "achievementCount": 6,
+        "percentageFormula": "sumOfAchievementRatings / (4 * 6) * 100",
+        "recordingColumns": [
+          "regularAssessmentDate",
+          "regularAssessmentRating",
+          "afterAdditionalSupportDate",
+          "afterAdditionalSupportRating",
+          "remarks"
+        ],
+        "description": "Official subject-content area heading from Annex 3(घ). The register provides one regular classroom assessment and one additional-support follow-up assessment for each listed achievement."
+      },
+      {
+        "code": "BAS2082-G4-SOC-ANNEX3GH-AREA-07-ACH-01",
+        "title": "हाम्रो पृथ्वीको सामान्य परिचय दिन",
+        "nodeType": "ASSESSMENT_ACHIEVEMENT",
+        "order": 1,
+        "parentCode": "BAS2082-G4-SOC-ANNEX3GH-AREA-07",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "sourcePage": "97",
+        "pdfPage": "98",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
+        ],
+        "contentIndicator": "पृथ्वी र यसका परिवार",
+        "learningAchievement": "हाम्रो पृथ्वीको सामान्य परिचय दिन",
+        "recordingFields": {
+          "regularAssessment": {
+            "date": null,
+            "rating": null
+          },
+          "afterAdditionalSupport": {
+            "date": null,
+            "rating": null
+          },
+          "remarks": null
+        }
+      },
+      {
+        "code": "BAS2082-G4-SOC-ANNEX3GH-AREA-07-ACH-02",
+        "title": "पृथ्वीबाट हामीले प्राप्त गर्ने विभिन्न साधन स्रोतको पहिचान गर्न",
+        "nodeType": "ASSESSMENT_ACHIEVEMENT",
+        "order": 2,
+        "parentCode": "BAS2082-G4-SOC-ANNEX3GH-AREA-07",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "sourcePage": "97",
+        "pdfPage": "98",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
+        ],
+        "contentIndicator": "पृथ्वीबाट हामीले प्राप्त गर्ने साधन स्रोतहरू",
+        "learningAchievement": "पृथ्वीबाट हामीले प्राप्त गर्ने विभिन्न साधन स्रोतको पहिचान गर्न",
+        "recordingFields": {
+          "regularAssessment": {
+            "date": null,
+            "rating": null
+          },
+          "afterAdditionalSupport": {
+            "date": null,
+            "rating": null
+          },
+          "remarks": null
+        }
+      },
+      {
+        "code": "BAS2082-G4-SOC-ANNEX3GH-AREA-07-ACH-03",
+        "title": "आफू बसेको स्थानीय तहको भौगोलिक स्वरूप, जनसङ्ख्या र सामाजिक रहनसहनको परिचय दिन",
+        "nodeType": "ASSESSMENT_ACHIEVEMENT",
+        "order": 3,
+        "parentCode": "BAS2082-G4-SOC-ANNEX3GH-AREA-07",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "sourcePage": "97",
+        "pdfPage": "98",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
+        ],
+        "contentIndicator": "आफू बसेको स्थानीय तह",
+        "learningAchievement": "आफू बसेको स्थानीय तहको भौगोलिक स्वरूप, जनसङ्ख्या र सामाजिक रहनसहनको परिचय दिन",
+        "recordingFields": {
+          "regularAssessment": {
+            "date": null,
+            "rating": null
+          },
+          "afterAdditionalSupport": {
+            "date": null,
+            "rating": null
+          },
+          "remarks": null
+        }
+      },
+      {
+        "code": "BAS2082-G4-SOC-ANNEX3GH-AREA-07-ACH-04",
+        "title": "विपद्को परिचय दिन र सावधानीका उपाय अवलम्बन गर्न",
+        "nodeType": "ASSESSMENT_ACHIEVEMENT",
+        "order": 4,
+        "parentCode": "BAS2082-G4-SOC-ANNEX3GH-AREA-07",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "sourcePage": "97",
+        "pdfPage": "98",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
+        ],
+        "contentIndicator": "स्थानीय विपद्",
+        "learningAchievement": "विपद्को परिचय दिन र सावधानीका उपाय अवलम्बन गर्न",
+        "recordingFields": {
+          "regularAssessment": {
+            "date": null,
+            "rating": null
+          },
+          "afterAdditionalSupport": {
+            "date": null,
+            "rating": null
+          },
+          "remarks": null
+        }
+      },
+      {
+        "code": "BAS2082-G4-SOC-ANNEX3GH-AREA-07-ACH-05",
+        "title": "हाम्रो गाउँ/टोल र विद्यालयको भौगोलिक अवस्थिति पहिचान गरी नक्सामा हुने मुख्य तथ्य सम्बन्धमा जानकारी लिन",
+        "nodeType": "ASSESSMENT_ACHIEVEMENT",
+        "order": 5,
+        "parentCode": "BAS2082-G4-SOC-ANNEX3GH-AREA-07",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "sourcePage": "97",
+        "pdfPage": "98",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
+        ],
+        "contentIndicator": "हाम्रो गाउँ/टोल र विद्यालय",
+        "learningAchievement": "हाम्रो गाउँ/टोल र विद्यालयको भौगोलिक अवस्थिति पहिचान गरी नक्सामा हुने मुख्य तथ्य सम्बन्धमा जानकारी लिन",
+        "recordingFields": {
+          "regularAssessment": {
+            "date": null,
+            "rating": null
+          },
+          "afterAdditionalSupport": {
+            "date": null,
+            "rating": null
+          },
+          "remarks": null
+        }
+      },
+      {
+        "code": "BAS2082-G4-SOC-ANNEX3GH-AREA-07-ACH-06",
+        "title": "आफू रहेको स्थानीय तह र जिल्लाको नक्सा उतार गरी सङ्केतमा देखाउन",
+        "nodeType": "ASSESSMENT_ACHIEVEMENT",
+        "order": 6,
+        "parentCode": "BAS2082-G4-SOC-ANNEX3GH-AREA-07",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G4-SOC",
+        "sourcePage": "97",
+        "pdfPage": "98",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
+        ],
+        "contentIndicator": "नक्साको सामान्य परिचय (सिमाना, दिशा, प्रमुख सङ्केतहरू)",
+        "learningAchievement": "आफू रहेको स्थानीय तह र जिल्लाको नक्सा उतार गरी सङ्केतमा देखाउन",
+        "recordingFields": {
+          "regularAssessment": {
+            "date": null,
+            "rating": null
+          },
+          "afterAdditionalSupport": {
+            "date": null,
+            "rating": null
+          },
+          "remarks": null
+        }
+      },
+      {
+        "code": "BAS2082-G5-SOC-ANNEX3GH-REGISTER",
+        "title": "कक्षा ५ सामाजिक अध्ययन सिकाइ उपलब्धि मूल्याङ्कन अभिलेख (अनुसूची ३ घ)",
+        "nodeType": "ASSESSMENT_ACHIEVEMENT_REGISTER",
+        "order": 1,
+        "parentCode": "BAS2082-G5-SOC-2083-GUIDE-FRAMEWORK",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "sourcePage": "98-104",
+        "pdfPage": "99-105",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
+        ],
+        "description": "Annex 3(घ) achievement-record template for Grade 5. Each achievement is recorded after regular teaching and again after additional learning support, with dates, ratings and remarks. The guide calculates area achievement percentage as total achievement ratings divided by (4 × number of listed achievements), multiplied by 100. Text is transcribed from the searchable PDF and awaits Nepali-language visual proofread."
+      },
+      {
+        "code": "BAS2082-G5-SOC-ANNEX3GH-AREA-01",
+        "title": "हामी र हाम्रो समुदाय",
+        "nodeType": "ASSESSMENT_ACHIEVEMENT_AREA",
+        "order": 1,
+        "parentCode": "BAS2082-G5-SOC-ANNEX3GH-REGISTER",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "sourcePage": "98",
+        "pdfPage": "99",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
+        ],
+        "achievementCount": 4,
+        "percentageFormula": "sumOfAchievementRatings / (4 * 4) * 100",
+        "recordingColumns": [
+          "regularAssessmentDate",
+          "regularAssessmentRating",
+          "afterAdditionalSupportDate",
+          "afterAdditionalSupportRating",
+          "remarks"
+        ],
+        "description": "Official subject-content area heading from Annex 3(घ). The register provides one regular classroom assessment and one additional-support follow-up assessment for each listed achievement."
+      },
+      {
+        "code": "BAS2082-G5-SOC-ANNEX3GH-AREA-01-ACH-01",
+        "title": "समुदायको विकासका लागि सञ्चालित सामुदायिक कार्यहरू पहिचान गरी तिनीहरूको महत्त्व बताउन",
+        "nodeType": "ASSESSMENT_ACHIEVEMENT",
+        "order": 1,
+        "parentCode": "BAS2082-G5-SOC-ANNEX3GH-AREA-01",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "sourcePage": "98",
+        "pdfPage": "99",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
+        ],
+        "contentIndicator": "समुदाय र सामुदायिक कार्य",
+        "learningAchievement": "समुदायको विकासका लागि सञ्चालित सामुदायिक कार्यहरू पहिचान गरी तिनीहरूको महत्त्व बताउन",
+        "recordingFields": {
+          "regularAssessment": {
+            "date": null,
+            "rating": null
+          },
+          "afterAdditionalSupport": {
+            "date": null,
+            "rating": null
+          },
+          "remarks": null
+        }
+      },
+      {
+        "code": "BAS2082-G5-SOC-ANNEX3GH-AREA-01-ACH-02",
+        "title": "आफ्नो समुदायमा सञ्चालित विभिन्न किसिमका सामुदायिक कार्यहरूमा सहयोग गर्न र सहभागी हुन",
+        "nodeType": "ASSESSMENT_ACHIEVEMENT",
+        "order": 2,
+        "parentCode": "BAS2082-G5-SOC-ANNEX3GH-AREA-01",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "sourcePage": "98",
+        "pdfPage": "99",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
+        ],
+        "contentIndicator": "विभिन्न सामुदायिक काममा सहयोग",
+        "learningAchievement": "आफ्नो समुदायमा सञ्चालित विभिन्न किसिमका सामुदायिक कार्यहरूमा सहयोग गर्न र सहभागी हुन",
+        "recordingFields": {
+          "regularAssessment": {
+            "date": null,
+            "rating": null
+          },
+          "afterAdditionalSupport": {
+            "date": null,
+            "rating": null
+          },
+          "remarks": null
+        }
+      },
+      {
+        "code": "BAS2082-G5-SOC-ANNEX3GH-AREA-01-ACH-03",
+        "title": "समुदायमा सामाजिक सम्बन्धको आवश्यकता बताउन र असल सामाजिक सम्बन्ध विकासका लागि आवश्यक उपायहरू अवलम्बन गर्न",
+        "nodeType": "ASSESSMENT_ACHIEVEMENT",
+        "order": 3,
+        "parentCode": "BAS2082-G5-SOC-ANNEX3GH-AREA-01",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "sourcePage": "98",
+        "pdfPage": "99",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
+        ],
+        "contentIndicator": "समुदायमा सामाजिक सम्बन्ध",
+        "learningAchievement": "समुदायमा सामाजिक सम्बन्धको आवश्यकता बताउन र असल सामाजिक सम्बन्ध विकासका लागि आवश्यक उपायहरू अवलम्बन गर्न",
+        "recordingFields": {
+          "regularAssessment": {
+            "date": null,
+            "rating": null
+          },
+          "afterAdditionalSupport": {
+            "date": null,
+            "rating": null
+          },
+          "remarks": null
+        }
+      },
+      {
+        "code": "BAS2082-G5-SOC-ANNEX3GH-AREA-01-ACH-04",
+        "title": "समुदायमा प्रचलित विभिन्न पेसा तथा व्यवसायहरू पहिचान गरी ती पेसाका मुख्य कार्य उल्लेख गर्न र सम्मान गर्न",
+        "nodeType": "ASSESSMENT_ACHIEVEMENT",
+        "order": 4,
+        "parentCode": "BAS2082-G5-SOC-ANNEX3GH-AREA-01",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "sourcePage": "98",
+        "pdfPage": "99",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
+        ],
+        "contentIndicator": "समुदायमा प्रचलित विभिन्न पेसा तथा व्यवसायहरू",
+        "learningAchievement": "समुदायमा प्रचलित विभिन्न पेसा तथा व्यवसायहरू पहिचान गरी ती पेसाका मुख्य कार्य उल्लेख गर्न र सम्मान गर्न",
+        "recordingFields": {
+          "regularAssessment": {
+            "date": null,
+            "rating": null
+          },
+          "afterAdditionalSupport": {
+            "date": null,
+            "rating": null
+          },
+          "remarks": null
+        }
+      },
+      {
+        "code": "BAS2082-G5-SOC-ANNEX3GH-AREA-02",
+        "title": "हाम्रा मानव मूल्यमान्यता",
+        "nodeType": "ASSESSMENT_ACHIEVEMENT_AREA",
+        "order": 2,
+        "parentCode": "BAS2082-G5-SOC-ANNEX3GH-REGISTER",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "sourcePage": "99",
+        "pdfPage": "100",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
+        ],
+        "achievementCount": 5,
+        "percentageFormula": "sumOfAchievementRatings / (4 * 5) * 100",
+        "recordingColumns": [
+          "regularAssessmentDate",
+          "regularAssessmentRating",
+          "afterAdditionalSupportDate",
+          "afterAdditionalSupportRating",
+          "remarks"
+        ],
+        "description": "Official subject-content area heading from Annex 3(घ). The register provides one regular classroom assessment and one additional-support follow-up assessment for each listed achievement."
+      },
+      {
+        "code": "BAS2082-G5-SOC-ANNEX3GH-AREA-02-ACH-01",
+        "title": "स्थानीय परम्परागत सामाजिक मान्यता तथा प्रचलनहरूको पहिचान गर्न",
+        "nodeType": "ASSESSMENT_ACHIEVEMENT",
+        "order": 1,
+        "parentCode": "BAS2082-G5-SOC-ANNEX3GH-AREA-02",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "sourcePage": "99",
+        "pdfPage": "100",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
+        ],
+        "contentIndicator": "हाम्रा परम्परागत सामाजिक मान्यता तथा प्रचलनहरू",
+        "learningAchievement": "स्थानीय परम्परागत सामाजिक मान्यता तथा प्रचलनहरूको पहिचान गर्न",
+        "recordingFields": {
+          "regularAssessment": {
+            "date": null,
+            "rating": null
+          },
+          "afterAdditionalSupport": {
+            "date": null,
+            "rating": null
+          },
+          "remarks": null
+        }
+      },
+      {
+        "code": "BAS2082-G5-SOC-ANNEX3GH-AREA-02-ACH-02",
+        "title": "स्थानीय भाषा, भेषभूषा, रहनसहन, मेलापर्व र जात्राहरूको परिचय दिई महत्त्व पहिचान गर्न",
+        "nodeType": "ASSESSMENT_ACHIEVEMENT",
+        "order": 2,
+        "parentCode": "BAS2082-G5-SOC-ANNEX3GH-AREA-02",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "sourcePage": "99",
+        "pdfPage": "100",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
+        ],
+        "contentIndicator": "स्थानीय भाषा, भेषभूषा, रहनसहन, मेलापर्व र जात्राहरू",
+        "learningAchievement": "स्थानीय भाषा, भेषभूषा, रहनसहन, मेलापर्व र जात्राहरूको परिचय दिई महत्त्व पहिचान गर्न",
+        "recordingFields": {
+          "regularAssessment": {
+            "date": null,
+            "rating": null
+          },
+          "afterAdditionalSupport": {
+            "date": null,
+            "rating": null
+          },
+          "remarks": null
+        }
+      },
+      {
+        "code": "BAS2082-G5-SOC-ANNEX3GH-AREA-02-ACH-03",
+        "title": "आफ्नो समुदायका प्रेरणादायी व्यक्तित्वको पहिचान र योगदानको खोजी गर्न",
+        "nodeType": "ASSESSMENT_ACHIEVEMENT",
+        "order": 3,
+        "parentCode": "BAS2082-G5-SOC-ANNEX3GH-AREA-02",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "sourcePage": "99",
+        "pdfPage": "100",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
+        ],
+        "contentIndicator": "आफ्नो समुदायका प्रेरणादायी व्यक्तित्व",
+        "learningAchievement": "आफ्नो समुदायका प्रेरणादायी व्यक्तित्वको पहिचान र योगदानको खोजी गर्न",
+        "recordingFields": {
+          "regularAssessment": {
+            "date": null,
+            "rating": null
+          },
+          "afterAdditionalSupport": {
+            "date": null,
+            "rating": null
+          },
+          "remarks": null
+        }
+      },
+      {
+        "code": "BAS2082-G5-SOC-ANNEX3GH-AREA-02-ACH-04",
+        "title": "अनुशासन तथा असल आचरण पालना गर्न",
+        "nodeType": "ASSESSMENT_ACHIEVEMENT",
+        "order": 4,
+        "parentCode": "BAS2082-G5-SOC-ANNEX3GH-AREA-02",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "sourcePage": "99",
+        "pdfPage": "100",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
+        ],
+        "contentIndicator": "अनुशासन तथा असल आचरण",
+        "learningAchievement": "अनुशासन तथा असल आचरण पालना गर्न",
+        "recordingFields": {
+          "regularAssessment": {
+            "date": null,
+            "rating": null
+          },
+          "afterAdditionalSupport": {
+            "date": null,
+            "rating": null
+          },
+          "remarks": null
+        }
+      },
+      {
+        "code": "BAS2082-G5-SOC-ANNEX3GH-AREA-02-ACH-05",
+        "title": "राष्ट्रिय विभूतिको सामान्य परिचय दिन र प्रेरणा प्राप्त गर्न",
+        "nodeType": "ASSESSMENT_ACHIEVEMENT",
+        "order": 5,
+        "parentCode": "BAS2082-G5-SOC-ANNEX3GH-AREA-02",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "sourcePage": "99",
+        "pdfPage": "100",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
+        ],
+        "contentIndicator": "हाम्रा केही राष्ट्रिय विभूति",
+        "learningAchievement": "राष्ट्रिय विभूतिको सामान्य परिचय दिन र प्रेरणा प्राप्त गर्न",
+        "recordingFields": {
+          "regularAssessment": {
+            "date": null,
+            "rating": null
+          },
+          "afterAdditionalSupport": {
+            "date": null,
+            "rating": null
+          },
+          "remarks": null
+        }
+      },
+      {
+        "code": "BAS2082-G5-SOC-ANNEX3GH-AREA-03",
+        "title": "नागरिक चेतना, कर्तव्य र अधिकार",
+        "nodeType": "ASSESSMENT_ACHIEVEMENT_AREA",
+        "order": 3,
+        "parentCode": "BAS2082-G5-SOC-ANNEX3GH-REGISTER",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "sourcePage": "100",
+        "pdfPage": "101",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
+        ],
+        "achievementCount": 5,
+        "percentageFormula": "sumOfAchievementRatings / (4 * 5) * 100",
+        "recordingColumns": [
+          "regularAssessmentDate",
+          "regularAssessmentRating",
+          "afterAdditionalSupportDate",
+          "afterAdditionalSupportRating",
+          "remarks"
+        ],
+        "description": "Official subject-content area heading from Annex 3(घ). The register provides one regular classroom assessment and one additional-support follow-up assessment for each listed achievement."
+      },
+      {
+        "code": "BAS2082-G5-SOC-ANNEX3GH-AREA-03-ACH-01",
+        "title": "प्राकृतिक तथा सांस्कृतिक सम्पदाहरूको संरक्षण र संवर्द्धनका लागि भएका स्थानीय प्रयासहरू खोजी गर्न",
+        "nodeType": "ASSESSMENT_ACHIEVEMENT",
+        "order": 1,
+        "parentCode": "BAS2082-G5-SOC-ANNEX3GH-AREA-03",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "sourcePage": "100",
+        "pdfPage": "101",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
+        ],
+        "contentIndicator": "हाम्रा सम्पदाहरूको संरक्षण तथा संवर्द्धनका लागि भएका स्थानीय प्रयासहरू",
+        "learningAchievement": "प्राकृतिक तथा सांस्कृतिक सम्पदाहरूको संरक्षण र संवर्द्धनका लागि भएका स्थानीय प्रयासहरू खोजी गर्न",
+        "recordingFields": {
+          "regularAssessment": {
+            "date": null,
+            "rating": null
+          },
+          "afterAdditionalSupport": {
+            "date": null,
+            "rating": null
+          },
+          "remarks": null
+        }
+      },
+      {
+        "code": "BAS2082-G5-SOC-ANNEX3GH-AREA-03-ACH-02",
+        "title": "परम्परागत रूपमा चलिआएका राम्रा सामाजिक नियमहरूको पालना गर्न",
+        "nodeType": "ASSESSMENT_ACHIEVEMENT",
+        "order": 2,
+        "parentCode": "BAS2082-G5-SOC-ANNEX3GH-AREA-03",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "sourcePage": "100",
+        "pdfPage": "101",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
+        ],
+        "contentIndicator": "परम्परागत रूपमा चलिआएका राम्रा सामाजिक नियमहरूको पालना, संरक्षण र संवर्द्धन",
+        "learningAchievement": "परम्परागत रूपमा चलिआएका राम्रा सामाजिक नियमहरूको पालना गर्न",
+        "recordingFields": {
+          "regularAssessment": {
+            "date": null,
+            "rating": null
+          },
+          "afterAdditionalSupport": {
+            "date": null,
+            "rating": null
+          },
+          "remarks": null
+        }
+      },
+      {
+        "code": "BAS2082-G5-SOC-ANNEX3GH-AREA-03-ACH-03",
+        "title": "साथीहरूबिच हुने सानातिना विवादको समाधान गरी शान्तिपूर्ण वातावरण कायम गर्ने कार्यमा सहयोग गर्न",
+        "nodeType": "ASSESSMENT_ACHIEVEMENT",
+        "order": 3,
+        "parentCode": "BAS2082-G5-SOC-ANNEX3GH-AREA-03",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "sourcePage": "100",
+        "pdfPage": "101",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
+        ],
+        "contentIndicator": "साथीहरूबिच हुने विवाद र मेलमिलाप",
+        "learningAchievement": "साथीहरूबिच हुने सानातिना विवादको समाधान गरी शान्तिपूर्ण वातावरण कायम गर्ने कार्यमा सहयोग गर्न",
+        "recordingFields": {
+          "regularAssessment": {
+            "date": null,
+            "rating": null
+          },
+          "afterAdditionalSupport": {
+            "date": null,
+            "rating": null
+          },
+          "remarks": null
+        }
+      },
+      {
+        "code": "BAS2082-G5-SOC-ANNEX3GH-AREA-03-ACH-04",
+        "title": "सडक सुरक्षा तथा ट्राफिक नियमको पालना गर्न र अरूलाई पनि सचेत गराउन",
+        "nodeType": "ASSESSMENT_ACHIEVEMENT",
+        "order": 4,
+        "parentCode": "BAS2082-G5-SOC-ANNEX3GH-AREA-03",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "sourcePage": "100",
+        "pdfPage": "101",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
+        ],
+        "contentIndicator": "सडक सुरक्षा र ट्राफिक नियम",
+        "learningAchievement": "सडक सुरक्षा तथा ट्राफिक नियमको पालना गर्न र अरूलाई पनि सचेत गराउन",
+        "recordingFields": {
+          "regularAssessment": {
+            "date": null,
+            "rating": null
+          },
+          "afterAdditionalSupport": {
+            "date": null,
+            "rating": null
+          },
+          "remarks": null
+        }
+      },
+      {
+        "code": "BAS2082-G5-SOC-ANNEX3GH-AREA-03-ACH-05",
+        "title": "व्यक्तिगत र पारिवारिक सुरक्षामा सहयोग पुर्‍याउने निकायहरूको पहिचान गर्न",
+        "nodeType": "ASSESSMENT_ACHIEVEMENT",
+        "order": 5,
+        "parentCode": "BAS2082-G5-SOC-ANNEX3GH-AREA-03",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "sourcePage": "100",
+        "pdfPage": "101",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
+        ],
+        "contentIndicator": "व्यक्तिगत र पारिवारिक सुरक्षामा सहयोग पुर्‍याउने निकायहरू",
+        "learningAchievement": "व्यक्तिगत र पारिवारिक सुरक्षामा सहयोग पुर्‍याउने निकायहरूको पहिचान गर्न",
+        "recordingFields": {
+          "regularAssessment": {
+            "date": null,
+            "rating": null
+          },
+          "afterAdditionalSupport": {
+            "date": null,
+            "rating": null
+          },
+          "remarks": null
+        }
+      },
+      {
+        "code": "BAS2082-G5-SOC-ANNEX3GH-AREA-04",
+        "title": "सामाजिक समस्या र समाधान",
+        "nodeType": "ASSESSMENT_ACHIEVEMENT_AREA",
+        "order": 4,
+        "parentCode": "BAS2082-G5-SOC-ANNEX3GH-REGISTER",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "sourcePage": "101",
+        "pdfPage": "102",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
+        ],
+        "achievementCount": 4,
+        "percentageFormula": "sumOfAchievementRatings / (4 * 4) * 100",
+        "recordingColumns": [
+          "regularAssessmentDate",
+          "regularAssessmentRating",
+          "afterAdditionalSupportDate",
+          "afterAdditionalSupportRating",
+          "remarks"
+        ],
+        "description": "Official subject-content area heading from Annex 3(घ). The register provides one regular classroom assessment and one additional-support follow-up assessment for each listed achievement."
+      },
+      {
+        "code": "BAS2082-G5-SOC-ANNEX3GH-AREA-04-ACH-01",
+        "title": "असल समाजको निर्माणमा सहयोग गर्न",
+        "nodeType": "ASSESSMENT_ACHIEVEMENT",
+        "order": 1,
+        "parentCode": "BAS2082-G5-SOC-ANNEX3GH-AREA-04",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "sourcePage": "101",
+        "pdfPage": "102",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
+        ],
+        "contentIndicator": "असल समाज निर्माणमा सहयोग",
+        "learningAchievement": "असल समाजको निर्माणमा सहयोग गर्न",
+        "recordingFields": {
+          "regularAssessment": {
+            "date": null,
+            "rating": null
+          },
+          "afterAdditionalSupport": {
+            "date": null,
+            "rating": null
+          },
+          "remarks": null
+        }
+      },
+      {
+        "code": "BAS2082-G5-SOC-ANNEX3GH-AREA-04-ACH-02",
+        "title": "मादक वा लागुपदार्थ सेवनबाट हुने असर बताउन र सचेत रहन",
+        "nodeType": "ASSESSMENT_ACHIEVEMENT",
+        "order": 2,
+        "parentCode": "BAS2082-G5-SOC-ANNEX3GH-AREA-04",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "sourcePage": "101",
+        "pdfPage": "102",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
+        ],
+        "contentIndicator": "सामाजिक समस्याका रूपमा लागुपदार्थ",
+        "learningAchievement": "मादक वा लागुपदार्थ सेवनबाट हुने असर बताउन र सचेत रहन",
+        "recordingFields": {
+          "regularAssessment": {
+            "date": null,
+            "rating": null
+          },
+          "afterAdditionalSupport": {
+            "date": null,
+            "rating": null
+          },
+          "remarks": null
+        }
+      },
+      {
+        "code": "BAS2082-G5-SOC-ANNEX3GH-AREA-04-ACH-03",
+        "title": "समाजमा चोरी, डकैती जस्ता घटनाबाट सुरक्षित रहन",
+        "nodeType": "ASSESSMENT_ACHIEVEMENT",
+        "order": 3,
+        "parentCode": "BAS2082-G5-SOC-ANNEX3GH-AREA-04",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "sourcePage": "101",
+        "pdfPage": "102",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
+        ],
+        "contentIndicator": "सामाजिक समस्याका रूपमा चोरी तथा डकैती र त्यसबाट बचावट",
+        "learningAchievement": "समाजमा चोरी, डकैती जस्ता घटनाबाट सुरक्षित रहन",
+        "recordingFields": {
+          "regularAssessment": {
+            "date": null,
+            "rating": null
+          },
+          "afterAdditionalSupport": {
+            "date": null,
+            "rating": null
+          },
+          "remarks": null
+        }
+      },
+      {
+        "code": "BAS2082-G5-SOC-ANNEX3GH-AREA-04-ACH-04",
+        "title": "सामाजिक समस्या समाधान गर्ने कार्यमा संलग्न सङ्घसंस्थाहरूको योगदान बताउन",
+        "nodeType": "ASSESSMENT_ACHIEVEMENT",
+        "order": 4,
+        "parentCode": "BAS2082-G5-SOC-ANNEX3GH-AREA-04",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "sourcePage": "101",
+        "pdfPage": "102",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
+        ],
+        "contentIndicator": "सामाजिक समस्या हटाउन सहयोग गर्ने सामाजिक सङ्घसंस्थाहरू",
+        "learningAchievement": "सामाजिक समस्या समाधान गर्ने कार्यमा संलग्न सङ्घसंस्थाहरूको योगदान बताउन",
+        "recordingFields": {
+          "regularAssessment": {
+            "date": null,
+            "rating": null
+          },
+          "afterAdditionalSupport": {
+            "date": null,
+            "rating": null
+          },
+          "remarks": null
+        }
+      },
+      {
+        "code": "BAS2082-G5-SOC-ANNEX3GH-AREA-05",
+        "title": "हाम्रो विगत",
+        "nodeType": "ASSESSMENT_ACHIEVEMENT_AREA",
+        "order": 5,
+        "parentCode": "BAS2082-G5-SOC-ANNEX3GH-REGISTER",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "sourcePage": "102",
+        "pdfPage": "103",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
+        ],
+        "achievementCount": 3,
+        "percentageFormula": "sumOfAchievementRatings / (4 * 3) * 100",
+        "recordingColumns": [
+          "regularAssessmentDate",
+          "regularAssessmentRating",
+          "afterAdditionalSupportDate",
+          "afterAdditionalSupportRating",
+          "remarks"
+        ],
+        "description": "Official subject-content area heading from Annex 3(घ). The register provides one regular classroom assessment and one additional-support follow-up assessment for each listed achievement."
+      },
+      {
+        "code": "BAS2082-G5-SOC-ANNEX3GH-AREA-05-ACH-01",
+        "title": "आफू रहेको समुदायको विगत र वर्तमान बताउन",
+        "nodeType": "ASSESSMENT_ACHIEVEMENT",
+        "order": 1,
+        "parentCode": "BAS2082-G5-SOC-ANNEX3GH-AREA-05",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "sourcePage": "102",
+        "pdfPage": "103",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
+        ],
+        "contentIndicator": "आफू बसेको समुदायको विगत",
+        "learningAchievement": "आफू रहेको समुदायको विगत र वर्तमान बताउन",
+        "recordingFields": {
+          "regularAssessment": {
+            "date": null,
+            "rating": null
+          },
+          "afterAdditionalSupport": {
+            "date": null,
+            "rating": null
+          },
+          "remarks": null
+        }
+      },
+      {
+        "code": "BAS2082-G5-SOC-ANNEX3GH-AREA-05-ACH-02",
+        "title": "आफ्नो समुदायमा भएका ऐतिहासिक वस्तुहरूको खोजी तथा संरक्षण कार्यमा सहभागी हुन",
+        "nodeType": "ASSESSMENT_ACHIEVEMENT",
+        "order": 2,
+        "parentCode": "BAS2082-G5-SOC-ANNEX3GH-AREA-05",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "sourcePage": "102",
+        "pdfPage": "103",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
+        ],
+        "contentIndicator": "हाम्रो समुदायमा भएका ऐतिहासिक वस्तुहरू",
+        "learningAchievement": "आफ्नो समुदायमा भएका ऐतिहासिक वस्तुहरूको खोजी तथा संरक्षण कार्यमा सहभागी हुन",
+        "recordingFields": {
+          "regularAssessment": {
+            "date": null,
+            "rating": null
+          },
+          "afterAdditionalSupport": {
+            "date": null,
+            "rating": null
+          },
+          "remarks": null
+        }
+      },
+      {
+        "code": "BAS2082-G5-SOC-ANNEX3GH-AREA-05-ACH-03",
+        "title": "नेपाल शब्दको उत्पत्तिसम्बन्धी विभिन्न किंवदन्तीहरू बताउन",
+        "nodeType": "ASSESSMENT_ACHIEVEMENT",
+        "order": 3,
+        "parentCode": "BAS2082-G5-SOC-ANNEX3GH-AREA-05",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "sourcePage": "102",
+        "pdfPage": "103",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
+        ],
+        "contentIndicator": "नेपाल शब्दको उत्पत्ति (विभिन्न किंवदन्ती)",
+        "learningAchievement": "नेपाल शब्दको उत्पत्तिसम्बन्धी विभिन्न किंवदन्तीहरू बताउन",
+        "recordingFields": {
+          "regularAssessment": {
+            "date": null,
+            "rating": null
+          },
+          "afterAdditionalSupport": {
+            "date": null,
+            "rating": null
+          },
+          "remarks": null
+        }
+      },
+      {
+        "code": "BAS2082-G5-SOC-ANNEX3GH-AREA-06",
+        "title": "हाम्रा आर्थिक क्रियाकलाप",
+        "nodeType": "ASSESSMENT_ACHIEVEMENT_AREA",
+        "order": 6,
+        "parentCode": "BAS2082-G5-SOC-ANNEX3GH-REGISTER",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "sourcePage": "103",
+        "pdfPage": "104",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
+        ],
+        "achievementCount": 5,
+        "percentageFormula": "sumOfAchievementRatings / (4 * 5) * 100",
+        "recordingColumns": [
+          "regularAssessmentDate",
+          "regularAssessmentRating",
+          "afterAdditionalSupportDate",
+          "afterAdditionalSupportRating",
+          "remarks"
+        ],
+        "description": "Official subject-content area heading from Annex 3(घ). The register provides one regular classroom assessment and one additional-support follow-up assessment for each listed achievement."
+      },
+      {
+        "code": "BAS2082-G5-SOC-ANNEX3GH-AREA-06-ACH-01",
+        "title": "आफ्नो समुदाय र क्षेत्रका मानिसले गर्ने श्रम/कामको सम्मान र सहयोग गर्न",
+        "nodeType": "ASSESSMENT_ACHIEVEMENT",
+        "order": 1,
+        "parentCode": "BAS2082-G5-SOC-ANNEX3GH-AREA-06",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "sourcePage": "103",
+        "pdfPage": "104",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
+        ],
+        "contentIndicator": "काम/श्रमको सम्मान र सहयोग",
+        "learningAchievement": "आफ्नो समुदाय र क्षेत्रका मानिसले गर्ने श्रम/कामको सम्मान र सहयोग गर्न",
+        "recordingFields": {
+          "regularAssessment": {
+            "date": null,
+            "rating": null
+          },
+          "afterAdditionalSupport": {
+            "date": null,
+            "rating": null
+          },
+          "remarks": null
+        }
+      },
+      {
+        "code": "BAS2082-G5-SOC-ANNEX3GH-AREA-06-ACH-02",
+        "title": "आफ्नो स्थानीय तहभित्रका आर्थिक क्रियाकलापको पहिचान गर्न र महत्त्व बताउन",
+        "nodeType": "ASSESSMENT_ACHIEVEMENT",
+        "order": 2,
+        "parentCode": "BAS2082-G5-SOC-ANNEX3GH-AREA-06",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "sourcePage": "103",
+        "pdfPage": "104",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
+        ],
+        "contentIndicator": "आफ्नो स्थानीय तहभित्रका आर्थिक क्रियाकलाप",
+        "learningAchievement": "आफ्नो स्थानीय तहभित्रका आर्थिक क्रियाकलापको पहिचान गर्न र महत्त्व बताउन",
+        "recordingFields": {
+          "regularAssessment": {
+            "date": null,
+            "rating": null
+          },
+          "afterAdditionalSupport": {
+            "date": null,
+            "rating": null
+          },
+          "remarks": null
+        }
+      },
+      {
+        "code": "BAS2082-G5-SOC-ANNEX3GH-AREA-06-ACH-03",
+        "title": "स्थानीय समुदायमा उत्पादन हुने वस्तुहरूको सूची तयार गर्न र बिक्री गर्ने बजारको नाम उल्लेख गर्न",
+        "nodeType": "ASSESSMENT_ACHIEVEMENT",
+        "order": 3,
+        "parentCode": "BAS2082-G5-SOC-ANNEX3GH-AREA-06",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "sourcePage": "103",
+        "pdfPage": "104",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
+        ],
+        "contentIndicator": "स्थानीय समुदायमा उत्पादन हुने वस्तुहरू",
+        "learningAchievement": "स्थानीय समुदायमा उत्पादन हुने वस्तुहरूको सूची तयार गर्न र बिक्री गर्ने बजारको नाम उल्लेख गर्न",
+        "recordingFields": {
+          "regularAssessment": {
+            "date": null,
+            "rating": null
+          },
+          "afterAdditionalSupport": {
+            "date": null,
+            "rating": null
+          },
+          "remarks": null
+        }
+      },
+      {
+        "code": "BAS2082-G5-SOC-ANNEX3GH-AREA-06-ACH-04",
+        "title": "हाम्रो देशका प्रमुख आर्थिक क्रियाकलाप उल्लेख गर्न",
+        "nodeType": "ASSESSMENT_ACHIEVEMENT",
+        "order": 4,
+        "parentCode": "BAS2082-G5-SOC-ANNEX3GH-AREA-06",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "sourcePage": "103",
+        "pdfPage": "104",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
+        ],
+        "contentIndicator": "देशमा भइरहेका आर्थिक क्रियाकलापहरू",
+        "learningAchievement": "हाम्रो देशका प्रमुख आर्थिक क्रियाकलाप उल्लेख गर्न",
+        "recordingFields": {
+          "regularAssessment": {
+            "date": null,
+            "rating": null
+          },
+          "afterAdditionalSupport": {
+            "date": null,
+            "rating": null
+          },
+          "remarks": null
+        }
+      },
+      {
+        "code": "BAS2082-G5-SOC-ANNEX3GH-AREA-06-ACH-05",
+        "title": "स्वदेशमा उत्पादित तथा निर्मित वस्तुहरूको उपयोगप्रति सचेत रहन",
+        "nodeType": "ASSESSMENT_ACHIEVEMENT",
+        "order": 5,
+        "parentCode": "BAS2082-G5-SOC-ANNEX3GH-AREA-06",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "sourcePage": "103",
+        "pdfPage": "104",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
+        ],
+        "contentIndicator": "स्वदेशमा उत्पादित तथा निर्मित वस्तुहरू र तिनको उपयोग",
+        "learningAchievement": "स्वदेशमा उत्पादित तथा निर्मित वस्तुहरूको उपयोगप्रति सचेत रहन",
+        "recordingFields": {
+          "regularAssessment": {
+            "date": null,
+            "rating": null
+          },
+          "afterAdditionalSupport": {
+            "date": null,
+            "rating": null
+          },
+          "remarks": null
+        }
+      },
+      {
+        "code": "BAS2082-G5-SOC-ANNEX3GH-AREA-07",
+        "title": "हाम्रो पृथ्वी",
+        "nodeType": "ASSESSMENT_ACHIEVEMENT_AREA",
+        "order": 7,
+        "parentCode": "BAS2082-G5-SOC-ANNEX3GH-REGISTER",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "sourcePage": "104",
+        "pdfPage": "105",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
+        ],
+        "achievementCount": 6,
+        "percentageFormula": "sumOfAchievementRatings / (4 * 6) * 100",
+        "recordingColumns": [
+          "regularAssessmentDate",
+          "regularAssessmentRating",
+          "afterAdditionalSupportDate",
+          "afterAdditionalSupportRating",
+          "remarks"
+        ],
+        "description": "Official subject-content area heading from Annex 3(घ). The register provides one regular classroom assessment and one additional-support follow-up assessment for each listed achievement."
+      },
+      {
+        "code": "BAS2082-G5-SOC-ANNEX3GH-AREA-07-ACH-01",
+        "title": "सौर्यमण्डल, ग्रह र उपग्रहको सामान्य परिचय दिन",
+        "nodeType": "ASSESSMENT_ACHIEVEMENT",
+        "order": 1,
+        "parentCode": "BAS2082-G5-SOC-ANNEX3GH-AREA-07",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "sourcePage": "104",
+        "pdfPage": "105",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
+        ],
+        "contentIndicator": "सौर्यमण्डल, ग्रह र उपग्रह",
+        "learningAchievement": "सौर्यमण्डल, ग्रह र उपग्रहको सामान्य परिचय दिन",
+        "recordingFields": {
+          "regularAssessment": {
+            "date": null,
+            "rating": null
+          },
+          "afterAdditionalSupport": {
+            "date": null,
+            "rating": null
+          },
+          "remarks": null
+        }
+      },
+      {
+        "code": "BAS2082-G5-SOC-ANNEX3GH-AREA-07-ACH-02",
+        "title": "पृथ्वीको बनोटको परिचय दिन",
+        "nodeType": "ASSESSMENT_ACHIEVEMENT",
+        "order": 2,
+        "parentCode": "BAS2082-G5-SOC-ANNEX3GH-AREA-07",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "sourcePage": "104",
+        "pdfPage": "105",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
+        ],
+        "contentIndicator": "पृथ्वीको बनोट",
+        "learningAchievement": "पृथ्वीको बनोटको परिचय दिन",
+        "recordingFields": {
+          "regularAssessment": {
+            "date": null,
+            "rating": null
+          },
+          "afterAdditionalSupport": {
+            "date": null,
+            "rating": null
+          },
+          "remarks": null
+        }
+      },
+      {
+        "code": "BAS2082-G5-SOC-ANNEX3GH-AREA-07-ACH-03",
+        "title": "नेपालको प्राकृतिक स्वरूप, हावापानी, वनस्पति, जनसङ्ख्या र सामाजिक जनजीवन उल्लेख गर्न",
+        "nodeType": "ASSESSMENT_ACHIEVEMENT",
+        "order": 3,
+        "parentCode": "BAS2082-G5-SOC-ANNEX3GH-AREA-07",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "sourcePage": "104",
+        "pdfPage": "105",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
+        ],
+        "contentIndicator": "नेपालको प्राकृतिक स्वरूप, हावापानी, वनस्पति, जनसङ्ख्या र सामाजिक जनजीवन",
+        "learningAchievement": "नेपालको प्राकृतिक स्वरूप, हावापानी, वनस्पति, जनसङ्ख्या र सामाजिक जनजीवन उल्लेख गर्न",
+        "recordingFields": {
+          "regularAssessment": {
+            "date": null,
+            "rating": null
+          },
+          "afterAdditionalSupport": {
+            "date": null,
+            "rating": null
+          },
+          "remarks": null
+        }
+      },
+      {
+        "code": "BAS2082-G5-SOC-ANNEX3GH-AREA-07-ACH-04",
+        "title": "स्थानीय विपद्को पहिचान गर्न र सावधानीका उपाय अपनाउन",
+        "nodeType": "ASSESSMENT_ACHIEVEMENT",
+        "order": 4,
+        "parentCode": "BAS2082-G5-SOC-ANNEX3GH-AREA-07",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "sourcePage": "104",
+        "pdfPage": "105",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
+        ],
+        "contentIndicator": "स्थानीय विपद् पहिचान",
+        "learningAchievement": "स्थानीय विपद्को पहिचान गर्न र सावधानीका उपाय अपनाउन",
+        "recordingFields": {
+          "regularAssessment": {
+            "date": null,
+            "rating": null
+          },
+          "afterAdditionalSupport": {
+            "date": null,
+            "rating": null
+          },
+          "remarks": null
+        }
+      },
+      {
+        "code": "BAS2082-G5-SOC-ANNEX3GH-AREA-07-ACH-05",
+        "title": "आफू रहेको प्रदेशको नक्सा उतार गरी आफ्नो जिल्ला र स्थानीय तह देखाउन",
+        "nodeType": "ASSESSMENT_ACHIEVEMENT",
+        "order": 5,
+        "parentCode": "BAS2082-G5-SOC-ANNEX3GH-AREA-07",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "sourcePage": "104",
+        "pdfPage": "105",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
+        ],
+        "contentIndicator": "नक्सा अध्ययन र प्रयोग (प्रदेश)",
+        "learningAchievement": "आफू रहेको प्रदेशको नक्सा उतार गरी आफ्नो जिल्ला र स्थानीय तह देखाउन",
+        "recordingFields": {
+          "regularAssessment": {
+            "date": null,
+            "rating": null
+          },
+          "afterAdditionalSupport": {
+            "date": null,
+            "rating": null
+          },
+          "remarks": null
+        }
+      },
+      {
+        "code": "BAS2082-G5-SOC-ANNEX3GH-AREA-07-ACH-06",
+        "title": "नेपालको नक्सा अध्ययन र प्रयोग गर्न",
+        "nodeType": "ASSESSMENT_ACHIEVEMENT",
+        "order": 6,
+        "parentCode": "BAS2082-G5-SOC-ANNEX3GH-AREA-07",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "sourcePage": "104",
+        "pdfPage": "105",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083"
+        ],
+        "contentIndicator": "नक्सा अध्ययन र प्रयोग (नेपाल)",
+        "learningAchievement": "नेपालको नक्सा अध्ययन र प्रयोग गर्न",
+        "recordingFields": {
+          "regularAssessment": {
+            "date": null,
+            "rating": null
+          },
+          "afterAdditionalSupport": {
+            "date": null,
+            "rating": null
+          },
+          "remarks": null
+        }
       }
     ],
     "cdc_learning_outcomes": [
