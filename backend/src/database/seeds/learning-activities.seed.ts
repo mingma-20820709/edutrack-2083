@@ -3634,6 +3634,23 @@ const gradeFourNepaliTeacherGuideRows: Array<{ day: number; pdfPage: number; pri
       { skillArea: 'writing', indicator: 'Compose a paragraph on the specified topic.' },
     ],
   },
+  {
+    day: 1, pdfPage: 68, printedPage: 61, unitCode: 'LETTER', themeTitle: 'साथीलाई चिठी',
+    outcomes: [
+      { skillArea: 'speaking', indicator: 'Observe the pre-reading visuals and discuss them.' },
+      { skillArea: 'reading', indicator: 'Read the textbook letter aloud.' },
+      { skillArea: 'reading', indicator: 'Read the specified text aloud within the allotted time.' },
+      { skillArea: 'vocabulary', indicator: 'Pronounce lesson words, explain their meanings and use them in sentences.' },
+    ],
+  },
+  {
+    day: 2, pdfPage: 70, printedPage: 63, unitCode: 'LETTER', themeTitle: 'साथीलाई चिठी',
+    outcomes: [
+      { skillArea: 'reading', indicator: 'Read the specified letter silently.' },
+      { skillArea: 'reading', indicator: 'Answer oral and written comprehension questions based on the letter.' },
+      { skillArea: 'writing', indicator: 'Identify the letter format and write a letter by imitating its style.' },
+    ],
+  },
 ];
 const gradeFourNepaliTeacherGuideLearningOutcomes = gradeFourNepaliTeacherGuideRows.flatMap((group) =>
   group.outcomes.map((outcome, index) => ({
