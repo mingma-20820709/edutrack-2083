@@ -464,3 +464,12 @@ Unit 12, **निसाफ**, is an 11-work-hour story unit. The first two lesso
 The matching 2080 guide copy exposes Unit 12 from printed page 194. The CDC-hosted edition's contents page lists Unit 12 from printed page 219; therefore the seed maps these two days provisionally to physical PDF pages 226 and 228 / printed pages 219 and 221. This edition-to-edition page mapping must be checked against rendered CDC PDF pages before publication. Only Days 1-2 are included; no outcomes for the remaining nine work-hours have been inferred.
 
 Cross-check source: https://tejbinayak.edu.np/wp-content/uploads/2025/06/TG-Nepali-Grade-4.pdf (Unit 12, Day 1-2). Official CDC edition and contents listing: https://giwmscdnone.gov.np/media/pdf_upload/%E0%A4%A8%E0%A5%87%E0%A4%AA%E0%A4%BE%E0%A4%B2%E0%A5%80%20%E0%A4%95%E0%A4%95%E0%A5%8D%E0%A4%B7%E0%A4%BE%20%E0%A5%AA%20%E0%A5%A8%E0%A5%A0%E0%A5%AE%E0%A5%A0_vyjkxhb.pdf
+
+
+### Source-audit note — Unit 12 continuation hold
+
+A second CDC-hosted copy of the Grade 4 Nepali Teacher Guide (2080) was located and checked against the Tejbinayak mirror. Both accessible text extractions stop within Unit 12, Day 2; the extracted text does not expose the subsequent lesson-day outcome tables or the Unit 13–15 pages. The Unit 12 introduction confirms the unit-wide skill scope (story context and character/event identification; timed expressive and silent reading; comprehension; character description; sequencing events; summary and guided/imitation story writing; gender agreement; long-i/long-u spelling; collective and onomatopoeic vocabulary; permission and polite requests), but those broad unit-introduction statements are not being duplicated as lesson-day outcomes.
+
+No additional lesson-day records have been added from guesses, textbook-only objectives or teaching-procedure text. Unit 12 remains 7 outcomes in Days 1-2 only. To continue accurately, the remaining guide pages (Unit 12 Day 3 onward, then Units 13-15) must be available from a complete copy or page images. The CDC contents page identifies Unit 13 घले गाउँ at printed page 214, Unit 14 जुनतारा हुन at page 234 and Unit 15 साथी at page 255. This note records a source-access limitation, not completion of those units.
+
+Checked copies: CDC-hosted PDF https://giwmscdnone.gov.np/media/pdf_upload/%E0%A4%A8%E0%A5%87%E0%A4%AA%E0%A4%BE%E0%A4%B2%E0%A5%80_d7bxiq3.pdf and matching mirror https://tejbinayak.edu.np/wp-content/uploads/2025/06/TG-Nepali-Grade-4.pdf.
