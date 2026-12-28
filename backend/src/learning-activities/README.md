@@ -554,3 +554,17 @@ The Unit 13 provenance section mapping has also been added to the seed. These re
 The seed now contains **357 Grade 4 Nepali outcomes across 132 lesson-day records**. Unit 13 has Days 1-4 recorded; Days 5 onward remain to be extracted. Units 14-15 remain unseeded, and Units 1-2 still require the detailed row-by-row content audit. These are extraction counts, not a claim that the full Grade 4 guide is complete or that database records have been imported.
 
 Readable first-edition 2080 guide: https://tejbinayak.edu.np/wp-content/uploads/2025/06/TG-Nepali-Grade-4.pdf (Unit 13, printed pages 216-222).
+
+
+### Unit 13 continuation — Days 5-9
+
+Five further lesson-day records have been added for **घले गाउँ** from the guide's learning-outcome column:
+- Day 5 — printed page 224 / physical PDF page 225: silent reading with comprehension; oral and written responses to lesson questions.
+- Day 6 — printed page 225 / physical PDF page 226: silent reading of travelogue paragraphs; identifying and noting main ideas; presenting the notes.
+- Day 7 — printed page 227 / physical PDF page 228: identifying main ideas in a paragraph; recording key points and preparing a summary; describing a picture with relevant context and details.
+- Day 8 — printed page 229 / physical PDF page 230: writing a sequential account of a journey or educational visit; describing one's own place in a meaningful sequence.
+- Day 9 — printed page 230 / physical PDF page 231: presenting and writing a sequential journey account; identifying and using singular/plural agreement; identifying and using halant and ajanta forms.
+
+The Unit 13 seed sequence now covers Days 1-9, with **30 normalized outcomes** in nine lesson-day records. The overall Grade 4 Nepali Teacher Guide seed now contains **372 outcomes across 137 lesson-day records**. Day 10 onward in Unit 13, Units 14-15, and the detailed row-by-row audits of Units 1-2 remain outstanding. Counts refer to seed records only; no database import has been performed.
+
+Source: *Nepali Teacher Guide, Grade 4*, first edition 2080, Unit 13, printed pages 224-230, readable copy https://tejbinayak.edu.np/wp-content/uploads/2025/06/TG-Nepali-Grade-4.pdf.
