@@ -4336,6 +4336,14 @@ const gradeFourNepaliTeacherGuideRows: Array<{ day: number; pdfPage: number; pri
       { skillArea: 'writing', indicator: 'Write answers to questions based on the lesson.' },
     ],
   },
+  {
+    day: 6, pdfPage: 206, printedPage: 204, unitCode: 'NISAFF', themeTitle: 'निसाफ',
+    outcomes: [
+      { skillArea: 'vocabulary', indicator: 'Identify lesson vocabulary, understand its meanings and use the words.' },
+      { skillArea: 'vocabulary', indicator: 'Identify and use collective nouns.' },
+      { skillArea: 'vocabulary', indicator: 'Identify and use onomatopoeic words.' },
+    ],
+  },
 ];
 const gradeFourNepaliTeacherGuideLearningOutcomes = gradeFourNepaliTeacherGuideRows.flatMap((group) =>
   group.outcomes.map((outcome, index) => ({
