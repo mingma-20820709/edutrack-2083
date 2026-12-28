@@ -484,6 +484,69 @@
       ],
       "verificationStatus": "catalog_verified",
       "notes": "CDC E-Library resource ID 10873 identifies an open-access PDF titled Economics Curriculum, Secondary Level, Grades 9 and 10 (195 KB; resource record dated 16 September 2024). The PDF download endpoint could not be retrieved for inspection in this pass; do not import curriculum topics, outcomes, workload or assessment until the complete document is reviewed."
+    },
+    {
+      "code": "CDC-BASIC-CURRICULUM-G6-8-2077-PDF",
+      "title": "आधारभूत शिक्षा पाठ्यक्रम २०७७ कक्षा ६–८",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/storage/gallery/1672124831.pdf",
+      "sourceType": "official_curriculum_pdf",
+      "coverage": [
+        "Grades 6-8",
+        "Nepali",
+        "English",
+        "Mathematics",
+        "Science and Technology",
+        "Social Studies",
+        "Human Value Education",
+        "Health and Physical Education",
+        "Creative Arts"
+      ],
+      "edition": "2077 BS",
+      "verificationStatus": "catalog_verified",
+      "notes": "Official CDC PDF identified through the CDC library record as the 425-page Basic Education Curriculum for Grades 6–8. Search-indexed PDF pages confirm subject-level curriculum content. Full page-by-page extraction, workload audit and subject-specific dataset import remain outstanding; do not infer complete subject coverage from catalogue metadata."
+    },
+    {
+      "code": "CDC-SOCIAL-STUDIES-CURRICULA-G4-8-2082-INDEX",
+      "title": "सामाजिक अध्ययन पाठ्यक्रम २०८२ — आधारभूत तह कक्षा ४–५ तथा ६–८",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/category/course--g-/?page=3",
+      "sourceType": "official_curriculum_publication_index",
+      "coverage": [
+        "Grades 4-5 Social Studies",
+        "Grades 6-8 Social Studies"
+      ],
+      "edition": "2082 BS",
+      "verificationStatus": "catalog_verified",
+      "notes": "The CDC publications index lists separate Social Studies 2082 curriculum documents for Grades 4–5 and Grades 6–8. The Grades 6–8 entry is labelled a curriculum test copy in CDC highlights. Retrieve the individual PDFs, establish approval/current status and inspect complete tables before importing."
+    },
+    {
+      "code": "CDC-EARLY-CHILDHOOD-CURRICULUM-2077-REV-2082",
+      "title": "प्रारम्भिक बालविकास र शिक्षाको पाठ्यक्रम, २०७७ (परिमार्जन, २०८२)",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/content/671/curriculum-of-early-childhood-development-and-education-/",
+      "sourceType": "official_curriculum_publication_page",
+      "coverage": [
+        "Early Childhood Development and Education",
+        "ECED"
+      ],
+      "edition": "2077 BS, revised 2082 BS",
+      "verificationStatus": "catalog_verified",
+      "notes": "Official CDC publication page identifies the 2077 ECED curriculum revised in 2082. The complete linked document and the revised learning/development domains, workload and assessment details must be inspected before importing."
+    },
+    {
+      "code": "CDC-BASIC-CURRICULUM-G1-3-2076-REV-2082",
+      "title": "आधारभूत तह (कक्षा १–३) को पाठ्यक्रम, २०७६ (परिमार्जन, २०८२)",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/category/course--g-/?page=3",
+      "sourceType": "official_curriculum_publication_index",
+      "coverage": [
+        "Grades 1-3",
+        "Integrated Curriculum"
+      ],
+      "edition": "2076 BS, revised 2082 BS",
+      "verificationStatus": "catalog_verified",
+      "notes": "The official CDC curriculum index lists the Grades 1–3 Basic Level Curriculum 2076 revised in 2082. The revised PDF, subject integration model, learning outcomes and grade-wise details must be retrieved and checked before import."
     }
   ]
 }
