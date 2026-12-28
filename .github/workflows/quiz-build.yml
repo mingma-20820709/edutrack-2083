@@ -79,11 +79,11 @@ jobs:
             if (content.length !== 143 || outcomes.length !== 45 || count !== 196 || methods.length !== 12 || assessment.length < 1) {
               throw new Error("Unexpected HPE coverage counts: " + JSON.stringify({content:content.length,outcomes:outcomes.length,total:count,methods:methods.length,assessment:assessment.length}));
             }
-            if (optionalCsContent.length !== 79 || optionalCsOutcomes.length !== 31 || optionalCsTotal !== 118) {
+            if (optionalCsContent.length !== 82 || optionalCsOutcomes.length !== 31 || optionalCsTotal !== 121) {
               throw new Error("Unexpected optional Computer Science coverage counts: " + JSON.stringify({content:optionalCsContent.length,outcomes:optionalCsOutcomes.length,total:optionalCsTotal}));
             }
             console.log("Verified HPE coverage counts: 143 content nodes, 45 outcomes, 12 teaching methods, 196 total records.");
-            console.log("Verified optional Computer Science coverage counts: 79 content nodes, 35 outcomes, 122 total records.");
+            console.log("Verified optional Computer Science coverage counts: 82 content nodes, 31 outcomes, 121 total records.");
           '
           for dataset in \
             src/database/seeds/data/cdc/grade9-english-2078.dataset.json \
