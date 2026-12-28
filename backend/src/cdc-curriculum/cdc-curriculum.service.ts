@@ -6,6 +6,8 @@ import { CDC_COLLECTIONS } from './schemas/cdc-record.schema.js';
 type RecordQuery = {
   datasetCode?: string; datasetVersion?: string; gradeCode?: string;
   subjectCode?: string; textbookCode?: string; parentCode?: string;
+  curriculumScope?: string; jurisdictionLevel?: string; jurisdictionCode?: string;
+  curriculumTrack?: string; approvalStatus?: string; languageCode?: string;
   nodeType?: string; verificationStatus?: string; search?: string;
   page?: number | string; limit?: number | string;
 };
@@ -47,7 +49,7 @@ export class CdcCurriculumService {
   async list(collection: string, query: RecordQuery) {
     if (!(CDC_COLLECTIONS as readonly string[]).includes(collection)) throw new BadRequestException('Unsupported CDC collection');
     const filter: Record<string, unknown> = {};
-    for (const key of ['datasetCode', 'datasetVersion', 'gradeCode', 'subjectCode', 'textbookCode', 'parentCode', 'nodeType', 'verificationStatus'] as const) {
+    for (const key of ['datasetCode', 'datasetVersion', 'gradeCode', 'subjectCode', 'textbookCode', 'parentCode', 'curriculumScope', 'jurisdictionLevel', 'jurisdictionCode', 'curriculumTrack', 'approvalStatus', 'languageCode', 'nodeType', 'verificationStatus'] as const) {
       const value = query[key];
       if (typeof value === 'string' && value.trim()) filter[key] = value.trim();
     }
@@ -86,7 +88,7 @@ export class CdcCurriculumService {
 
   async contentTree(query: RecordQuery) {
     const filter: Record<string, unknown> = {};
-    for (const key of ['datasetCode', 'datasetVersion', 'gradeCode', 'subjectCode', 'textbookCode', 'parentCode', 'nodeType', 'verificationStatus'] as const) {
+    for (const key of ['datasetCode', 'datasetVersion', 'gradeCode', 'subjectCode', 'textbookCode', 'parentCode', 'curriculumScope', 'jurisdictionLevel', 'jurisdictionCode', 'curriculumTrack', 'approvalStatus', 'languageCode', 'nodeType', 'verificationStatus'] as const) {
       const value = query[key];
       if (typeof value === 'string' && value.trim()) filter[key] = value.trim();
     }
