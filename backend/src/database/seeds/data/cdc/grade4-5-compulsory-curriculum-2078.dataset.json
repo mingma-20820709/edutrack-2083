@@ -4371,6 +4371,966 @@
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
         ]
+      },
+      {
+        "code": "BAS2078-G4-HPE-LO-001",
+        "title": "शरीरको हेरचाह र सरसफाइको आवश्यकता बताउन।",
+        "skillArea": "",
+        "order": 1,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G4-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "159-160",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-HPE-LO-002",
+        "title": "अनुहार, हातखुट्टा, हातनङ्गा र नङको सरसफाइ गर्न।",
+        "skillArea": "",
+        "order": 2,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G4-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "159-160",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-HPE-LO-003",
+        "title": "हात धुने तरिका प्रदर्शन गर्न।",
+        "skillArea": "",
+        "order": 3,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G4-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "159-160",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-HPE-LO-004",
+        "title": "उपयुक्त समय र विधिबाट दाँत माझ्न।",
+        "skillArea": "",
+        "order": 4,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G4-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "159-160",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-HPE-LO-005",
+        "title": "महिनावारीको परिचय दिन।",
+        "skillArea": "",
+        "order": 5,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G4-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "159-160",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-HPE-LO-006",
+        "title": "वातावरण सरसफाइको परिचय दिन।",
+        "skillArea": "",
+        "order": 6,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G4-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "159-160",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-HPE-LO-007",
+        "title": "घर वरपरको वातावरण सफा राख्न।",
+        "skillArea": "",
+        "order": 7,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G4-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "159-160",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-HPE-LO-008",
+        "title": "कक्षाकोठा, विद्यालय र घर वरपरको वातावरण सरसफाइमा सहभागी हुन।",
+        "skillArea": "",
+        "order": 8,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G4-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "159-160",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-HPE-LO-009",
+        "title": "चर्पी प्रयोगको आवश्यकता र महत्त्व बताउन।",
+        "skillArea": "",
+        "order": 9,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G4-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "159-160",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-HPE-LO-010",
+        "title": "वातावरण प्रदूषणको परिचय र कारण बताउन।",
+        "skillArea": "",
+        "order": 10,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G4-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "159-160",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-HPE-LO-011",
+        "title": "फोहोरमैलाको उचित विसर्जनको अभावमा समस्याहरू पहिचान गर्न।",
+        "skillArea": "",
+        "order": 11,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G4-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "159-160",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-HPE-LO-012",
+        "title": "खानाको परिचय र कार्य बताउन।",
+        "skillArea": "",
+        "order": 12,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G4-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "159-160",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-HPE-LO-013",
+        "title": "स्रोतका आधारमा खानाका आधारभूत प्रकारहरू वर्गीकरण गर्न।",
+        "skillArea": "",
+        "order": 13,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G4-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "159-160",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-HPE-LO-014",
+        "title": "सन्तुलित खानाको परिचय दिन।",
+        "skillArea": "",
+        "order": 14,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G4-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "159-160",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-HPE-LO-015",
+        "title": "स्वस्थकर खानाको छनोट र प्रयोग गर्न।",
+        "skillArea": "",
+        "order": 15,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G4-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "159-160",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-HPE-LO-016",
+        "title": "अल्पपोषक खानेकुरा (Junk Food) को परिचय दिन।",
+        "skillArea": "",
+        "order": 16,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G4-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "159-160",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-HPE-LO-017",
+        "title": "अल्पपोषक खानेकुरा प्रयोगप्रति सचेत रहन।",
+        "skillArea": "",
+        "order": 17,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G4-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "159-160",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-HPE-LO-018",
+        "title": "सरुवा रोगको परिचय दिन।",
+        "skillArea": "",
+        "order": 18,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G4-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "159-160",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-HPE-LO-019",
+        "title": "सरुवा रोग सर्ने माध्यमहरू बताउन।",
+        "skillArea": "",
+        "order": 19,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G4-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "159-160",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-HPE-LO-020",
+        "title": "दूषित खाना र पानीबाट सर्ने रोगको परिचय दिन।",
+        "skillArea": "",
+        "order": 20,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G4-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "159-160",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-HPE-LO-021",
+        "title": "दूषित खाना र पानीबाट सर्ने रोगहरूको रोकथामका उपाय अवलम्बन गर्न।",
+        "skillArea": "",
+        "order": 21,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G4-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "159-160",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-HPE-LO-022",
+        "title": "दूषित हावाबाट सर्ने रोगहरूको परिचय दिन।",
+        "skillArea": "",
+        "order": 22,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G4-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "159-160",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-HPE-LO-023",
+        "title": "दूषित हावाबाट सर्ने रोगको रोकथामका उपायहरू अवलम्बन गर्न।",
+        "skillArea": "",
+        "order": 23,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G4-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "159-160",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-HPE-LO-024",
+        "title": "धूमपानको परिचय दिन।",
+        "skillArea": "",
+        "order": 24,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G4-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "159-160",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-HPE-LO-025",
+        "title": "धूमपानका कारण बताउन।",
+        "skillArea": "",
+        "order": 25,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G4-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "159-160",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-HPE-LO-026",
+        "title": "धूमपानको प्रयोगले व्यक्ति, परिवार र समुदायमा पार्ने असरको सूची बनाउन।",
+        "skillArea": "",
+        "order": 26,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G4-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "159-160",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-HPE-LO-027",
+        "title": "धूमपानबाट बच्ने उपायहरू बताउन।",
+        "skillArea": "",
+        "order": 27,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G4-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "159-160",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-HPE-LO-028",
+        "title": "सुरक्षा र सुरक्षा शिक्षाको परिचय दिन।",
+        "skillArea": "",
+        "order": 28,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G4-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "159-160",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-HPE-LO-029",
+        "title": "सुरक्षा शिक्षाको महत्त्व बताउन।",
+        "skillArea": "",
+        "order": 29,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G4-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "159-160",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-HPE-LO-030",
+        "title": "घर, विद्यालय र खेलमैदानमा हुन सक्ने दुर्घटनाबाट बच्ने उपाय अपनाउन।",
+        "skillArea": "",
+        "order": 30,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G4-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "159-160",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-HPE-LO-031",
+        "title": "घाउचोटबाट बच्नका लागि सुरक्षाका उपाय अपनाउन।",
+        "skillArea": "",
+        "order": 31,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G4-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "159-160",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-HPE-LO-032",
+        "title": "पोलाइबाट बच्नका लागि सुरक्षाका उपाय अपनाउन.",
+        "skillArea": "",
+        "order": 32,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G4-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "159-160",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-HPE-LO-001",
+        "title": "जननेन्द्रियको हेरचाह र सरसफाइ गर्न।",
+        "skillArea": "",
+        "order": 1,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G5-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "159-160",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-HPE-LO-002",
+        "title": "सफा पहिरनको महत्त्व बताउन र प्रयोग गर्न।",
+        "skillArea": "",
+        "order": 2,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G5-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "159-160",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-HPE-LO-003",
+        "title": "आराम, निद्रा र शारीरिक व्यायामको महत्त्व बताउन।",
+        "skillArea": "",
+        "order": 3,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G5-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "159-160",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-HPE-LO-004",
+        "title": "महिनावारी हुँदा अपनाउनुपर्ने स्वास्थ्यकर तथा सुरक्षित व्यवहारहरू उल्लेख गर्न।",
+        "skillArea": "",
+        "order": 4,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G5-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "159-160",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-HPE-LO-005",
+        "title": "महिनावारी स्वच्छतामा परिवार र साथीहरूको भूमिका बताउन।",
+        "skillArea": "",
+        "order": 5,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G5-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "159-160",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-HPE-LO-006",
+        "title": "वातावरणीय सरसफाइको महत्त्व वर्णन गर्न।",
+        "skillArea": "",
+        "order": 6,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G5-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "159-160",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-HPE-LO-007",
+        "title": "पानी शुद्धीकरण गर्ने विधि अवलम्बन गर्न।",
+        "skillArea": "",
+        "order": 7,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G5-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "159-160",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-HPE-LO-008",
+        "title": "वातावरणीय प्रदूषणले स्वास्थ्यमा पार्ने प्रभावहरू बताउन।",
+        "skillArea": "",
+        "order": 8,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G5-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "159-160",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-HPE-LO-009",
+        "title": "वातावरणीय प्रदूषणबाट बच्ने उपायहरू उल्लेख गर्न।",
+        "skillArea": "",
+        "order": 9,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G5-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "159-160",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-HPE-LO-010",
+        "title": "वातावरणीय प्रदूषण न्यूनीकरण गर्ने उपायहरू बताउन।",
+        "skillArea": "",
+        "order": 10,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G5-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "159-160",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-HPE-LO-011",
+        "title": "जैविक र अजैविक फोहोरको व्यवस्थापन गर्न।",
+        "skillArea": "",
+        "order": 11,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G5-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "159-160",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-HPE-LO-012",
+        "title": "पोषण र पोषक तत्त्वको परिचय दिन।",
+        "skillArea": "",
+        "order": 12,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G5-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "159-160",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-HPE-LO-013",
+        "title": "पोषक तत्त्वको कार्य उल्लेख गर्न।",
+        "skillArea": "",
+        "order": 13,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G5-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "159-160",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-HPE-LO-014",
+        "title": "खानेकुराको संरक्षण गर्ने तरिकाहरू बताउन।",
+        "skillArea": "",
+        "order": 14,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G5-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "159-160",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-HPE-LO-015",
+        "title": "स्थानीय स्तरमा उत्पादन हुने खानेकुराको परिचय दिन।",
+        "skillArea": "",
+        "order": 15,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G5-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "159-160",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-HPE-LO-016",
+        "title": "स्थानीय खानेकुराबाट सन्तुलित खानाको छनोट र उपयोग गर्ने तरिका वर्णन गर्न।",
+        "skillArea": "",
+        "order": 16,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G5-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "159-160",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-HPE-LO-017",
+        "title": "अल्पपोषक खानेकुरा (Junk Food) ले स्वास्थ्यमा पार्ने असरहरू बताउन र यसबाट टाढा रहन।",
+        "skillArea": "",
+        "order": 17,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G5-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "159-160",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-HPE-LO-018",
+        "title": "प्रत्यक्ष सम्पर्कबाट सर्ने रोगको परिचय दिन।",
+        "skillArea": "",
+        "order": 18,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G5-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "159-160",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-HPE-LO-019",
+        "title": "प्रत्यक्ष सम्पर्कबाट सर्ने रोगको रोकथामका उपाय अपनाउन।",
+        "skillArea": "",
+        "order": 19,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G5-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "159-160",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-HPE-LO-020",
+        "title": "किराको टोकाइबाट सर्ने रोगको परिचय दिन।",
+        "skillArea": "",
+        "order": 20,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G5-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "159-160",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-HPE-LO-021",
+        "title": "किराको टोकाइबाट सर्ने रोगको रोकथामका उपाय अपनाउन।",
+        "skillArea": "",
+        "order": 21,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G5-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "159-160",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-HPE-LO-022",
+        "title": "जनावरको टोकाइबाट सर्ने रोगहरूको परिचय दिन।",
+        "skillArea": "",
+        "order": 22,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G5-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "159-160",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-HPE-LO-023",
+        "title": "जनावरको टोकाइबाट सर्ने रोगको रोकथामका उपाय अपनाउन।",
+        "skillArea": "",
+        "order": 23,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G5-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "159-160",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-HPE-LO-024",
+        "title": "नसर्ने रोगको परिचय, जोखिम तत्त्व र रोकथामका उपाय बताउन।",
+        "skillArea": "",
+        "order": 24,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G5-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "159-160",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-HPE-LO-025",
+        "title": "मद्यपानको परिचय, कारण र असर बताउन।",
+        "skillArea": "",
+        "order": 25,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G5-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "159-160",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-HPE-LO-026",
+        "title": "मद्यपानको प्रयोगले व्यक्ति, परिवार र समुदायमा पार्ने असरको सूची बनाउन।",
+        "skillArea": "",
+        "order": 26,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G5-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "159-160",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-HPE-LO-027",
+        "title": "मद्यपानबाट बच्ने उपायहरू बताउन.",
+        "skillArea": "",
+        "order": 27,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G5-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "159-160",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-HPE-LO-028",
+        "title": "सडक दुर्घटना न्यूनीकरणका लागि सम्भावित खतराबाट सुरक्षित हुने उपायहरू अपनाउन।",
+        "skillArea": "",
+        "order": 28,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G5-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "159-160",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-HPE-LO-029",
+        "title": "कुकुरको टोकाइबाट बच्नका लागि सुरक्षाका उपाय अपनाउन।",
+        "skillArea": "",
+        "order": 29,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G5-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "159-160",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-HPE-LO-030",
+        "title": "पानीमा डुब्नबाट बच्नका लागि सुरक्षाका उपाय अपनाउन।",
+        "skillArea": "",
+        "order": 30,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G5-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "159-160",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-HPE-LO-031",
+        "title": "प्राथमिक उपचारको परिचय दिन।",
+        "skillArea": "",
+        "order": 31,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G5-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "159-160",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-HPE-LO-032",
+        "title": "प्राथमिक उपचार आवश्यक हुने समूहहरू र तिनीहरूको आवश्यकता बताउन.",
+        "skillArea": "",
+        "order": 32,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G5-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "159-160",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
       }
     ]
   }
