@@ -384,7 +384,13 @@
         ],
         "creditHourDuration": 32,
         "unit": "hours per credit hour",
-        "sourcePage": "7 (PDF page 10)"
+        "sourcePage": "7 (PDF page 10)",
+        "curriculumVersionCode": "BASIC-G1-3-2076-REVISED-2082",
+        "programmeCode": "BASIC-G1-3",
+        "appliesToGradeRange": [
+          1,
+          3
+        ]
       }
     ],
     "cdc_subject_workloads": [
