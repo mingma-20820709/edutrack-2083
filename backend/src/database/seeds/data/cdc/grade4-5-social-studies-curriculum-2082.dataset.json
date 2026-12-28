@@ -13,7 +13,7 @@
     "subject": "Social Studies",
     "curriculumEdition": "2082 BS",
     "completeness": "partial-grade4-5-content-project-facilitation-and-assessment-framework",
-    "notes": "Draft partial extraction from the official 40-page CDC Social Studies curriculum 2082 PDF. It contains all 20 Grade 4 and 22 Grade 5 grade-wise learning outcomes, seven subject-area themes for each grade, and the official workload of five weekly periods / 160 annual working hours. Detailed content sections, topic headings and selected learning activities are represented across all seven areas for both grades (printed pages 4–30). The dedicated project/practical tables are represented by 15 Grade 4 PROJECT records (printed pages 31–32) and 16 Grade 5 PROJECT records (printed page 33). The assessment framework records the 50% internal / 50% external split and the internal components (4% participation, 36% project/practical work, 10% trimester examination) separately for each grade (printed pages 34–35). The shared facilitation guidance is now normalized into 15 learner-centred method records for each grade, with source-page provenance. The general formative-assessment evidence and instrument guidance is also represented for each grade. The detailed per-section sample assessment prompts and every project/practical rubric have not yet been exhaustively normalized and independently cross-checked. This dataset remains draft and is not ready for database apply."
+    "notes": "Draft partial extraction from the official 40-page CDC Social Studies curriculum 2082 PDF. It contains all 20 Grade 4 and 22 Grade 5 grade-wise learning outcomes, seven subject-area themes for each grade, and the official workload of five weekly periods / 160 annual working hours. Detailed content sections, topic headings and selected learning activities are represented across all seven areas for both grades (printed pages 4–30). The dedicated project/practical tables are represented by 15 Grade 4 PROJECT records (printed pages 31–32) and 18 Grade 5 PROJECT records (printed page 33). The assessment framework records the 50% internal / 50% external split and the internal components (4% participation, 36% project/practical work, 10% trimester examination) separately for each grade (printed pages 34–35). The shared facilitation guidance is now normalized into 15 learner-centred method records for each grade, with source-page provenance. The general formative-assessment evidence and instrument guidance is also represented for each grade. The detailed per-section sample assessment prompts and every project/practical rubric have not yet been exhaustively normalized and independently cross-checked. This dataset remains draft and is not ready for database apply."
   },
   "sources": [
     {
@@ -5060,7 +5060,7 @@
       },
       {
         "code": "BAS2082-G5-SOC-AREA-05-PROJECT-08",
-        "title": "आफ्नो वरपरको भौगोलिक अवस्थाबारे पोस्टर तयार गर्ने",
+        "title": "आफ्नो बसोबास रहेको स्थानमा पाइने वनस्पतिका पात, हाँगा, फलफूल आदि सङ्कलन गरी कक्षामा वनस्पति प्रदर्शनी गर्ने",
         "nodeType": "PROJECT",
         "order": 8,
         "parentCode": "BAS2082-G5-SOC-AREA-05",
@@ -5079,7 +5079,7 @@
         "code": "BAS2082-G5-SOC-AREA-05-PROJECT-09",
         "title": "आफ्नो वडाको रेखाङ्कित नक्सामा मुख्य स्थान र चारपाँच तथ्य भरेर प्रस्तुत गर्ने",
         "nodeType": "PROJECT",
-        "order": 9,
+        "order": 10,
         "parentCode": "BAS2082-G5-SOC-AREA-05",
         "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
         "gradeCode": "G5",
@@ -6226,6 +6226,40 @@
         "sourceCodes": [
           "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
         ]
+      },
+      {
+        "code": "BAS2082-G5-SOC-AREA-05-PROJECT-17",
+        "title": "विश्वको रेखाङ्कित नक्सामा एटलसको सहयोगले महादेशहरूमा फरक रङ भरी नाम लेख्ने र महासागरहरूमा आकासे निलो रङ भरी नाम लेखेर कक्षामा प्रदर्शन गर्ने",
+        "nodeType": "PROJECT",
+        "order": 9,
+        "parentCode": "BAS2082-G5-SOC-AREA-05",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ],
+        "sourcePage": "33",
+        "pdfPage": "35"
+      },
+      {
+        "code": "BAS2082-G5-SOC-AREA-05-PROJECT-18",
+        "title": "शिक्षकको सहयोगमा आगलागी तथा डढेलो लागेको अवस्थामा सुरक्षित रहने उपायको पूर्वाभ्यास गर्ने",
+        "nodeType": "PROJECT",
+        "order": 11,
+        "parentCode": "BAS2082-G5-SOC-AREA-05",
+        "curriculumVersionCode": "BASIC-2082-G4-5-SOC",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES",
+        "curriculumSubjectCode": "BAS2082-G5-SOC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
+        ],
+        "sourcePage": "33",
+        "pdfPage": "35"
       }
     ],
     "cdc_learning_outcomes": [
