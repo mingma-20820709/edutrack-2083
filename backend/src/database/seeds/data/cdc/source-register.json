@@ -1316,8 +1316,8 @@
         "Technical and vocational stream"
       ],
       "edition": "2078 BS",
-      "verificationStatus": "catalog_verified",
-      "notes": "Official CDC PDF search result confirms the Grade 9–12 Electrical Engineering technical/vocational curriculum, edition 2078. Search-indexed pages expose grade-wise outcomes and scope/sequence; full document extraction and workload audit remain outstanding."
+      "verificationStatus": "verified",
+      "notes": "Official CDC PDF opened and inspected. The complete Grade 9 subject sections are present for Computer Applications, Engineering Drawing, Basic Electrical Engineering, and Basic Electrical Installation and Workshop Technology, including scope/sequence, practical activities, facilitation, evaluation and specification grids. This verified source status supports the Grade 9 dataset only; Grade 10 and Grade 11–12 content still require separate audit."
     },
     {
       "code": "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078",
