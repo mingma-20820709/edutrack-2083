@@ -4293,7 +4293,7 @@ const gradeFourNepaliTeacherGuideRows: Array<{ day: number; pdfPage: number; pri
     ],
   },
   {
-    day: 1, pdfPage: 226, printedPage: 219, unitCode: 'NISAFF', themeTitle: 'निसाफ',
+    day: 1, pdfPage: 197, printedPage: 195, unitCode: 'NISAFF', themeTitle: 'निसाफ',
     outcomes: [
       { skillArea: 'speaking', indicator: 'Identify the context of the story and discuss it.' },
       { skillArea: 'reading', indicator: 'Read the story aloud within a measured time, observing appropriate pace, pauses and punctuation.' },
@@ -4301,7 +4301,7 @@ const gradeFourNepaliTeacherGuideRows: Array<{ day: number; pdfPage: number; pri
     ],
   },
   {
-    day: 2, pdfPage: 228, printedPage: 221, unitCode: 'NISAFF', themeTitle: 'निसाफ',
+    day: 2, pdfPage: 199, printedPage: 197, unitCode: 'NISAFF', themeTitle: 'निसाफ',
     outcomes: [
       { skillArea: 'reading', indicator: 'Read paragraphs seven through thirteen aloud with appropriate pace, pauses and expression.' },
       { skillArea: 'vocabulary', indicator: 'Pronounce story vocabulary, understand its meanings and use the words in sentences.' },
@@ -4310,7 +4310,7 @@ const gradeFourNepaliTeacherGuideRows: Array<{ day: number; pdfPage: number; pri
     ],
   },
   {
-    day: 3, pdfPage: 227, printedPage: 220, unitCode: 'NISAFF', themeTitle: 'निसाफ',
+    day: 3, pdfPage: 201, printedPage: 199, unitCode: 'NISAFF', themeTitle: 'निसाफ',
     outcomes: [
       { skillArea: 'reading', indicator: 'Read paragraphs eight through fourteen aloud with appropriate pace, pauses and expression.' },
       { skillArea: 'speaking', indicator: 'Pronounce the specified story words correctly.' },
@@ -4319,7 +4319,7 @@ const gradeFourNepaliTeacherGuideRows: Array<{ day: number; pdfPage: number; pri
     ],
   },
   {
-    day: 4, pdfPage: 229, printedPage: 222, unitCode: 'NISAFF', themeTitle: 'निसाफ',
+    day: 4, pdfPage: 203, printedPage: 201, unitCode: 'NISAFF', themeTitle: 'निसाफ',
     outcomes: [
       { skillArea: 'vocabulary', indicator: 'Understand the meanings of words used in the lesson and use them in sentences.' },
       { skillArea: 'vocabulary', indicator: 'Identify, understand and use vocabulary related to traditional measures and currency.' },
@@ -4327,7 +4327,7 @@ const gradeFourNepaliTeacherGuideRows: Array<{ day: number; pdfPage: number; pri
     ],
   },
   {
-    day: 5, pdfPage: 225, printedPage: 224, unitCode: 'NISAFF', themeTitle: 'निसाफ',
+    day: 5, pdfPage: 204, printedPage: 202, unitCode: 'NISAFF', themeTitle: 'निसाफ',
     outcomes: [
       { skillArea: 'reading', indicator: 'Read the specified paragraph silently and demonstrate comprehension.' },
       { skillArea: 'reading', indicator: 'Demonstrate comprehension of lesson-based questions through oral and written responses.' },
