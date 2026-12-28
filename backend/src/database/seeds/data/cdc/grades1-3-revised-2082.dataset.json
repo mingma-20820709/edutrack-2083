@@ -1,7 +1,7 @@
 {
   "formatVersion": 1,
   "datasetCode": "CDC-BASIC-G1-3-REVISED-2082",
-  "datasetVersion": "0.1.0-draft",
+  "datasetVersion": "0.2.0-draft",
   "status": "draft",
   "generatedAt": "2026-12-28",
   "coverage": {
@@ -12,8 +12,8 @@
       3
     ],
     "curriculumEdition": "2076 BS revised 2082 BS",
-    "completeness": "structural-foundation-only",
-    "notes": "Draft structural foundation only. The verified 259-page curriculum confirms the integrated Grades 1–3 design and the learning areas Nepali, English, Mathematics and Our Surroundings. Grade-wise outcomes, exact content/theme sequence, prescribed workload, teaching/implementation details and assessment mapping have not yet been fully extracted. This draft is intentionally not eligible for database apply."
+    "completeness": "partial-structure-and-workload",
+    "notes": "The official 259-page revised 2082 curriculum has been inspected. This draft now includes the integrated learning-area structure, Grades 1–3 learning-area links, the official shared workload table (weekly periods and annual hours), the 32-hour credit-hour conversion, and seven translated Grades 1–3 curriculum competencies. The seven English competency titles are editorial translations and remain needs_review. The curriculum-level national framework record is also needs_review because only its CDC catalogue record, not the full framework document, is included. Detailed grade-wise subject outcomes, full content/theme sequence, detailed teaching methods and assessment mapping remain outstanding. This dataset remains draft and is not eligible for database apply."
   },
   "sources": [
     {
@@ -23,6 +23,20 @@
       "url": "https://learning.cehrd.gov.np/pluginfile.php/115794/mod_resource/content/1/%E0%A4%86%E0%A4%A7%E0%A4%BE%E0%A4%B0%E0%A4%AD%E0%A5%82%E0%A4%A4%20%E0%A4%A4%E0%A4%B9%20(%E0%A4%95%E0%A4%95%E0%A5%8D%E0%A4%B7%E0%A4%BE%20%E0%A5%A7-%E0%A5%A9)%20%E0%A4%95%E0%A5%8B%20%E0%A4%AA%E0%A4%BE%E0%A4%A0%E0%A5%8D%E0%A4%AF%E0%A4%95%E0%A5%8D%E0%A4%B0%E0%A4%AE%2C%20%E0%A5%A8%E0%A5%A6%E0%A5%AD%E0%A5%AC%20(%E0%A4%AA%E0%A4%B0%E0%A4%BF%E0%A4%AE%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%9C%E0%A4%A8,%20%E0%A5%A8%E0%A5%A0%E0%A5%AE%E0%A5%A2).pdf",
       "publicationYear": "2082 BS (revision of 2076 BS)",
       "retrievedAt": "2026-12-28"
+    },
+    {
+      "code": "CDC-NCF-2076",
+      "title": "National Curriculum Framework for School Education, 2076",
+      "publisher": "Government of Nepal, Ministry of Education, Science and Technology; Curriculum Development Centre",
+      "url": "https://lib.moecdc.gov.np/catalog/opac_css/index.php?lvl=notice_display&id=12287",
+      "sourceType": "official_framework_catalogue_record",
+      "coverage": [
+        "School education framework"
+      ],
+      "edition": "2076 BS",
+      "verificationStatus": "catalog_verified",
+      "notes": "Official CDC library catalogue record for the national curriculum framework referenced by the Secondary Education Curriculum 2078.",
+      "retrievedAt": "2026-12-28"
     }
   ],
   "collections": {
@@ -30,10 +44,11 @@
       {
         "code": "NCF-2076",
         "title": "National Curriculum Framework for School Education, 2076",
-        "verificationStatus": "verified",
+        "verificationStatus": "needs_review",
         "sourceCodes": [
-          "CDC-BASIC-CURRICULUM-G1-3-2076-REVISED-2082"
-        ]
+          "CDC-NCF-2076"
+        ],
+        "notes": "Referenced by the revised Grades 1–3 curriculum and matched to the official CDC catalogue record; the framework document itself has not been retrieved and inspected in this dataset."
       }
     ],
     "cdc_curriculum_versions": [
@@ -151,6 +166,15 @@
           "CDC-BASIC-CURRICULUM-G1-3-2076-REVISED-2082"
         ],
         "subjectArea": "Integrated learning area"
+      },
+      {
+        "code": "LOCAL-LANGUAGE-OR-SUBJECT",
+        "title": "Mother Tongue / Local Subject (or both)",
+        "subjectArea": "Locally selected learning area",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-CURRICULUM-G1-3-2076-REVISED-2082"
+        ]
       }
     ],
     "cdc_curriculum_subjects": [
@@ -309,13 +333,470 @@
         "gradeCode": "G3",
         "subjectCode": "OUR-SURROUNDINGS",
         "programmeCode": "BASIC-G1-3"
+      },
+      {
+        "code": "BASIC2082-G1-LOCAL",
+        "title": "Mother Tongue / Local Subject — Grade 1",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-CURRICULUM-G1-3-2076-REVISED-2082"
+        ],
+        "parentCode": "LOCAL-LANGUAGE-OR-SUBJECT",
+        "curriculumVersionCode": "BASIC-G1-3-2076-REVISED-2082",
+        "gradeCode": "G1",
+        "subjectCode": "LOCAL-LANGUAGE-OR-SUBJECT",
+        "programmeCode": "BASIC-G1-3"
+      },
+      {
+        "code": "BASIC2082-G2-LOCAL",
+        "title": "Mother Tongue / Local Subject — Grade 2",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-CURRICULUM-G1-3-2076-REVISED-2082"
+        ],
+        "parentCode": "LOCAL-LANGUAGE-OR-SUBJECT",
+        "curriculumVersionCode": "BASIC-G1-3-2076-REVISED-2082",
+        "gradeCode": "G2",
+        "subjectCode": "LOCAL-LANGUAGE-OR-SUBJECT",
+        "programmeCode": "BASIC-G1-3"
+      },
+      {
+        "code": "BASIC2082-G3-LOCAL",
+        "title": "Mother Tongue / Local Subject — Grade 3",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-CURRICULUM-G1-3-2076-REVISED-2082"
+        ],
+        "parentCode": "LOCAL-LANGUAGE-OR-SUBJECT",
+        "curriculumVersionCode": "BASIC-G1-3-2076-REVISED-2082",
+        "gradeCode": "G3",
+        "subjectCode": "LOCAL-LANGUAGE-OR-SUBJECT",
+        "programmeCode": "BASIC-G1-3"
       }
     ],
-    "cdc_workload_rules": [],
-    "cdc_subject_workloads": [],
+    "cdc_workload_rules": [
+      {
+        "code": "BASIC-G1-3-2082-CREDIT-HOUR",
+        "title": "Basic Education Grades 1–3 credit-hour conversion",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-CURRICULUM-G1-3-2076-REVISED-2082"
+        ],
+        "creditHourDuration": 32,
+        "unit": "hours per credit hour",
+        "sourcePage": "7 (PDF page 10)"
+      }
+    ],
+    "cdc_subject_workloads": [
+      {
+        "code": "BASIC2082-G1-NEP-WORKLOAD",
+        "title": "Grade 1 Nepali prescribed workload",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-CURRICULUM-G1-3-2076-REVISED-2082"
+        ],
+        "parentCode": "NEP",
+        "curriculumVersionCode": "BASIC-G1-3-2076-REVISED-2082",
+        "gradeCode": "G1",
+        "subjectCode": "NEP",
+        "programmeCode": "BASIC-G1-3",
+        "weeklyPeriods": 5,
+        "annualWorkingHours": 160,
+        "creditHours": 5,
+        "workloadBasis": "official",
+        "sourcePage": "7 (PDF page 10)",
+        "workloadNote": "The curriculum presents a common Grades 1–3 structure; the grade-specific rows are normalized copies of that shared grade-band schedule, not separately stated grade allocations."
+      },
+      {
+        "code": "BASIC2082-G1-ENG-WORKLOAD",
+        "title": "Grade 1 English prescribed workload",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-CURRICULUM-G1-3-2076-REVISED-2082"
+        ],
+        "parentCode": "ENG",
+        "curriculumVersionCode": "BASIC-G1-3-2076-REVISED-2082",
+        "gradeCode": "G1",
+        "subjectCode": "ENG",
+        "programmeCode": "BASIC-G1-3",
+        "weeklyPeriods": 4,
+        "annualWorkingHours": 128,
+        "creditHours": 4,
+        "workloadBasis": "official",
+        "sourcePage": "7 (PDF page 10)",
+        "workloadNote": "The curriculum presents a common Grades 1–3 structure; the grade-specific rows are normalized copies of that shared grade-band schedule, not separately stated grade allocations."
+      },
+      {
+        "code": "BASIC2082-G1-MAT-WORKLOAD",
+        "title": "Grade 1 Mathematics prescribed workload",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-CURRICULUM-G1-3-2076-REVISED-2082"
+        ],
+        "parentCode": "MAT",
+        "curriculumVersionCode": "BASIC-G1-3-2076-REVISED-2082",
+        "gradeCode": "G1",
+        "subjectCode": "MAT",
+        "programmeCode": "BASIC-G1-3",
+        "weeklyPeriods": 4,
+        "annualWorkingHours": 128,
+        "creditHours": 4,
+        "workloadBasis": "official",
+        "sourcePage": "7 (PDF page 10)",
+        "workloadNote": "The curriculum presents a common Grades 1–3 structure; the grade-specific rows are normalized copies of that shared grade-band schedule, not separately stated grade allocations."
+      },
+      {
+        "code": "BASIC2082-G1-OUR-SURROUNDINGS-WORKLOAD",
+        "title": "Grade 1 Our Surroundings prescribed workload",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-CURRICULUM-G1-3-2076-REVISED-2082"
+        ],
+        "parentCode": "OUR-SURROUNDINGS",
+        "curriculumVersionCode": "BASIC-G1-3-2076-REVISED-2082",
+        "gradeCode": "G1",
+        "subjectCode": "OUR-SURROUNDINGS",
+        "programmeCode": "BASIC-G1-3",
+        "weeklyPeriods": 8,
+        "annualWorkingHours": 256,
+        "creditHours": 8,
+        "workloadBasis": "official",
+        "sourcePage": "7 (PDF page 10)",
+        "workloadNote": "The curriculum presents a common Grades 1–3 structure; the grade-specific rows are normalized copies of that shared grade-band schedule, not separately stated grade allocations."
+      },
+      {
+        "code": "BASIC2082-G1-LOCAL-LANGUAGE-OR-SUBJECT-WORKLOAD",
+        "title": "Grade 1 Mother Tongue / Local Subject (or both) prescribed workload",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-CURRICULUM-G1-3-2076-REVISED-2082"
+        ],
+        "parentCode": "LOCAL-LANGUAGE-OR-SUBJECT",
+        "curriculumVersionCode": "BASIC-G1-3-2076-REVISED-2082",
+        "gradeCode": "G1",
+        "subjectCode": "LOCAL-LANGUAGE-OR-SUBJECT",
+        "programmeCode": "BASIC-G1-3",
+        "weeklyPeriods": 5,
+        "annualWorkingHours": 160,
+        "creditHours": 5,
+        "workloadBasis": "official",
+        "sourcePage": "7 (PDF page 10)",
+        "workloadNote": "The curriculum presents a common Grades 1–3 structure; the grade-specific rows are normalized copies of that shared grade-band schedule, not separately stated grade allocations."
+      },
+      {
+        "code": "BASIC2082-G2-NEP-WORKLOAD",
+        "title": "Grade 2 Nepali prescribed workload",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-CURRICULUM-G1-3-2076-REVISED-2082"
+        ],
+        "parentCode": "NEP",
+        "curriculumVersionCode": "BASIC-G1-3-2076-REVISED-2082",
+        "gradeCode": "G2",
+        "subjectCode": "NEP",
+        "programmeCode": "BASIC-G1-3",
+        "weeklyPeriods": 5,
+        "annualWorkingHours": 160,
+        "creditHours": 5,
+        "workloadBasis": "official",
+        "sourcePage": "7 (PDF page 10)",
+        "workloadNote": "The curriculum presents a common Grades 1–3 structure; the grade-specific rows are normalized copies of that shared grade-band schedule, not separately stated grade allocations."
+      },
+      {
+        "code": "BASIC2082-G2-ENG-WORKLOAD",
+        "title": "Grade 2 English prescribed workload",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-CURRICULUM-G1-3-2076-REVISED-2082"
+        ],
+        "parentCode": "ENG",
+        "curriculumVersionCode": "BASIC-G1-3-2076-REVISED-2082",
+        "gradeCode": "G2",
+        "subjectCode": "ENG",
+        "programmeCode": "BASIC-G1-3",
+        "weeklyPeriods": 4,
+        "annualWorkingHours": 128,
+        "creditHours": 4,
+        "workloadBasis": "official",
+        "sourcePage": "7 (PDF page 10)",
+        "workloadNote": "The curriculum presents a common Grades 1–3 structure; the grade-specific rows are normalized copies of that shared grade-band schedule, not separately stated grade allocations."
+      },
+      {
+        "code": "BASIC2082-G2-MAT-WORKLOAD",
+        "title": "Grade 2 Mathematics prescribed workload",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-CURRICULUM-G1-3-2076-REVISED-2082"
+        ],
+        "parentCode": "MAT",
+        "curriculumVersionCode": "BASIC-G1-3-2076-REVISED-2082",
+        "gradeCode": "G2",
+        "subjectCode": "MAT",
+        "programmeCode": "BASIC-G1-3",
+        "weeklyPeriods": 4,
+        "annualWorkingHours": 128,
+        "creditHours": 4,
+        "workloadBasis": "official",
+        "sourcePage": "7 (PDF page 10)",
+        "workloadNote": "The curriculum presents a common Grades 1–3 structure; the grade-specific rows are normalized copies of that shared grade-band schedule, not separately stated grade allocations."
+      },
+      {
+        "code": "BASIC2082-G2-OUR-SURROUNDINGS-WORKLOAD",
+        "title": "Grade 2 Our Surroundings prescribed workload",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-CURRICULUM-G1-3-2076-REVISED-2082"
+        ],
+        "parentCode": "OUR-SURROUNDINGS",
+        "curriculumVersionCode": "BASIC-G1-3-2076-REVISED-2082",
+        "gradeCode": "G2",
+        "subjectCode": "OUR-SURROUNDINGS",
+        "programmeCode": "BASIC-G1-3",
+        "weeklyPeriods": 8,
+        "annualWorkingHours": 256,
+        "creditHours": 8,
+        "workloadBasis": "official",
+        "sourcePage": "7 (PDF page 10)",
+        "workloadNote": "The curriculum presents a common Grades 1–3 structure; the grade-specific rows are normalized copies of that shared grade-band schedule, not separately stated grade allocations."
+      },
+      {
+        "code": "BASIC2082-G2-LOCAL-LANGUAGE-OR-SUBJECT-WORKLOAD",
+        "title": "Grade 2 Mother Tongue / Local Subject (or both) prescribed workload",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-CURRICULUM-G1-3-2076-REVISED-2082"
+        ],
+        "parentCode": "LOCAL-LANGUAGE-OR-SUBJECT",
+        "curriculumVersionCode": "BASIC-G1-3-2076-REVISED-2082",
+        "gradeCode": "G2",
+        "subjectCode": "LOCAL-LANGUAGE-OR-SUBJECT",
+        "programmeCode": "BASIC-G1-3",
+        "weeklyPeriods": 5,
+        "annualWorkingHours": 160,
+        "creditHours": 5,
+        "workloadBasis": "official",
+        "sourcePage": "7 (PDF page 10)",
+        "workloadNote": "The curriculum presents a common Grades 1–3 structure; the grade-specific rows are normalized copies of that shared grade-band schedule, not separately stated grade allocations."
+      },
+      {
+        "code": "BASIC2082-G3-NEP-WORKLOAD",
+        "title": "Grade 3 Nepali prescribed workload",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-CURRICULUM-G1-3-2076-REVISED-2082"
+        ],
+        "parentCode": "NEP",
+        "curriculumVersionCode": "BASIC-G1-3-2076-REVISED-2082",
+        "gradeCode": "G3",
+        "subjectCode": "NEP",
+        "programmeCode": "BASIC-G1-3",
+        "weeklyPeriods": 5,
+        "annualWorkingHours": 160,
+        "creditHours": 5,
+        "workloadBasis": "official",
+        "sourcePage": "7 (PDF page 10)",
+        "workloadNote": "The curriculum presents a common Grades 1–3 structure; the grade-specific rows are normalized copies of that shared grade-band schedule, not separately stated grade allocations."
+      },
+      {
+        "code": "BASIC2082-G3-ENG-WORKLOAD",
+        "title": "Grade 3 English prescribed workload",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-CURRICULUM-G1-3-2076-REVISED-2082"
+        ],
+        "parentCode": "ENG",
+        "curriculumVersionCode": "BASIC-G1-3-2076-REVISED-2082",
+        "gradeCode": "G3",
+        "subjectCode": "ENG",
+        "programmeCode": "BASIC-G1-3",
+        "weeklyPeriods": 4,
+        "annualWorkingHours": 128,
+        "creditHours": 4,
+        "workloadBasis": "official",
+        "sourcePage": "7 (PDF page 10)",
+        "workloadNote": "The curriculum presents a common Grades 1–3 structure; the grade-specific rows are normalized copies of that shared grade-band schedule, not separately stated grade allocations."
+      },
+      {
+        "code": "BASIC2082-G3-MAT-WORKLOAD",
+        "title": "Grade 3 Mathematics prescribed workload",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-CURRICULUM-G1-3-2076-REVISED-2082"
+        ],
+        "parentCode": "MAT",
+        "curriculumVersionCode": "BASIC-G1-3-2076-REVISED-2082",
+        "gradeCode": "G3",
+        "subjectCode": "MAT",
+        "programmeCode": "BASIC-G1-3",
+        "weeklyPeriods": 4,
+        "annualWorkingHours": 128,
+        "creditHours": 4,
+        "workloadBasis": "official",
+        "sourcePage": "7 (PDF page 10)",
+        "workloadNote": "The curriculum presents a common Grades 1–3 structure; the grade-specific rows are normalized copies of that shared grade-band schedule, not separately stated grade allocations."
+      },
+      {
+        "code": "BASIC2082-G3-OUR-SURROUNDINGS-WORKLOAD",
+        "title": "Grade 3 Our Surroundings prescribed workload",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-CURRICULUM-G1-3-2076-REVISED-2082"
+        ],
+        "parentCode": "OUR-SURROUNDINGS",
+        "curriculumVersionCode": "BASIC-G1-3-2076-REVISED-2082",
+        "gradeCode": "G3",
+        "subjectCode": "OUR-SURROUNDINGS",
+        "programmeCode": "BASIC-G1-3",
+        "weeklyPeriods": 8,
+        "annualWorkingHours": 256,
+        "creditHours": 8,
+        "workloadBasis": "official",
+        "sourcePage": "7 (PDF page 10)",
+        "workloadNote": "The curriculum presents a common Grades 1–3 structure; the grade-specific rows are normalized copies of that shared grade-band schedule, not separately stated grade allocations."
+      },
+      {
+        "code": "BASIC2082-G3-LOCAL-LANGUAGE-OR-SUBJECT-WORKLOAD",
+        "title": "Grade 3 Mother Tongue / Local Subject (or both) prescribed workload",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-CURRICULUM-G1-3-2076-REVISED-2082"
+        ],
+        "parentCode": "LOCAL-LANGUAGE-OR-SUBJECT",
+        "curriculumVersionCode": "BASIC-G1-3-2076-REVISED-2082",
+        "gradeCode": "G3",
+        "subjectCode": "LOCAL-LANGUAGE-OR-SUBJECT",
+        "programmeCode": "BASIC-G1-3",
+        "weeklyPeriods": 5,
+        "annualWorkingHours": 160,
+        "creditHours": 5,
+        "workloadBasis": "official",
+        "sourcePage": "7 (PDF page 10)",
+        "workloadNote": "The curriculum presents a common Grades 1–3 structure; the grade-specific rows are normalized copies of that shared grade-band schedule, not separately stated grade allocations."
+      }
+    ],
     "cdc_textbooks": [],
     "cdc_textbook_editions": [],
     "cdc_content_nodes": [],
-    "cdc_learning_outcomes": []
+    "cdc_learning_outcomes": [
+      {
+        "code": "BASIC2082-G1-3-COMP-01",
+        "title": "Develop and use basic language and communication skills.",
+        "outcomeType": "grade_band_competency",
+        "gradeRange": [
+          1,
+          3
+        ],
+        "order": 1,
+        "curriculumVersionCode": "BASIC-G1-3-2076-REVISED-2082",
+        "sourcePage": "10 (PDF page 13)",
+        "verificationStatus": "needs_review",
+        "translationStatus": "editorial English translation; requires bilingual subject-matter review",
+        "sourceCodes": [
+          "CDC-BASIC-CURRICULUM-G1-3-2076-REVISED-2082"
+        ]
+      },
+      {
+        "code": "BASIC2082-G1-3-COMP-02",
+        "title": "Develop and use basic mathematical concepts and skills.",
+        "outcomeType": "grade_band_competency",
+        "gradeRange": [
+          1,
+          3
+        ],
+        "order": 2,
+        "curriculumVersionCode": "BASIC-G1-3-2076-REVISED-2082",
+        "sourcePage": "10 (PDF page 13)",
+        "verificationStatus": "needs_review",
+        "translationStatus": "editorial English translation; requires bilingual subject-matter review",
+        "sourceCodes": [
+          "CDC-BASIC-CURRICULUM-G1-3-2076-REVISED-2082"
+        ]
+      },
+      {
+        "code": "BASIC2082-G1-3-COMP-03",
+        "title": "Develop social and ethical qualities such as discipline, good conduct and self-reliance.",
+        "outcomeType": "grade_band_competency",
+        "gradeRange": [
+          1,
+          3
+        ],
+        "order": 3,
+        "curriculumVersionCode": "BASIC-G1-3-2076-REVISED-2082",
+        "sourcePage": "10 (PDF page 13)",
+        "verificationStatus": "needs_review",
+        "translationStatus": "editorial English translation; requires bilingual subject-matter review",
+        "sourceCodes": [
+          "CDC-BASIC-CURRICULUM-G1-3-2076-REVISED-2082"
+        ]
+      },
+      {
+        "code": "BASIC2082-G1-3-COMP-04",
+        "title": "Develop basic knowledge related to science, environment and information technology.",
+        "outcomeType": "grade_band_competency",
+        "gradeRange": [
+          1,
+          3
+        ],
+        "order": 4,
+        "curriculumVersionCode": "BASIC-G1-3-2076-REVISED-2082",
+        "sourcePage": "10 (PDF page 13)",
+        "verificationStatus": "needs_review",
+        "translationStatus": "editorial English translation; requires bilingual subject-matter review",
+        "sourceCodes": [
+          "CDC-BASIC-CURRICULUM-G1-3-2076-REVISED-2082"
+        ]
+      },
+      {
+        "code": "BASIC2082-G1-3-COMP-05",
+        "title": "Develop physical fitness, healthy habits and life skills.",
+        "outcomeType": "grade_band_competency",
+        "gradeRange": [
+          1,
+          3
+        ],
+        "order": 5,
+        "curriculumVersionCode": "BASIC-G1-3-2076-REVISED-2082",
+        "sourcePage": "10 (PDF page 13)",
+        "verificationStatus": "needs_review",
+        "translationStatus": "editorial English translation; requires bilingual subject-matter review",
+        "sourceCodes": [
+          "CDC-BASIC-CURRICULUM-G1-3-2076-REVISED-2082"
+        ]
+      },
+      {
+        "code": "BASIC2082-G1-3-COMP-06",
+        "title": "Develop interest in art and aesthetics, and creativity.",
+        "outcomeType": "grade_band_competency",
+        "gradeRange": [
+          1,
+          3
+        ],
+        "order": 6,
+        "curriculumVersionCode": "BASIC-G1-3-2076-REVISED-2082",
+        "sourcePage": "10 (PDF page 13)",
+        "verificationStatus": "needs_review",
+        "translationStatus": "editorial English translation; requires bilingual subject-matter review",
+        "sourceCodes": [
+          "CDC-BASIC-CURRICULUM-G1-3-2076-REVISED-2082"
+        ]
+      },
+      {
+        "code": "BASIC2082-G1-3-COMP-07",
+        "title": "Become familiar with one's surroundings and develop respect and equality towards different castes, religions, languages, cultures and regions.",
+        "outcomeType": "grade_band_competency",
+        "gradeRange": [
+          1,
+          3
+        ],
+        "order": 7,
+        "curriculumVersionCode": "BASIC-G1-3-2076-REVISED-2082",
+        "sourcePage": "10 (PDF page 13)",
+        "verificationStatus": "needs_review",
+        "translationStatus": "editorial English translation; requires bilingual subject-matter review",
+        "sourceCodes": [
+          "CDC-BASIC-CURRICULUM-G1-3-2076-REVISED-2082"
+        ]
+      }
+    ]
   }
 }
