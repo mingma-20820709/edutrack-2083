@@ -13,7 +13,7 @@
     "subject": "All compulsory curriculum subjects",
     "curriculumEdition": "2078 BS; First Edition 2079",
     "completeness": "grade-subject-framework-and-aggregate-workload-structure-only",
-    "notes": "Draft structural tranche based on CDC's official catalogue record for the 273-page first edition (2079), approved by Government decision dated 2078/07/11. It defines seven curriculum subject areas and 14 grade-subject links across Grades 4 and 5. The National Curriculum Framework 2076 specifies 32 annual credit hours for each grade from 4 to 10 and 32 working hours per credit, yielding an aggregate 1,024 annual working hours per grade. This does NOT specify 32 weekly periods or the allocation of hours to individual subjects. The two grade-level aggregate workload records are therefore marked needs_review pending direct reconciliation with the full Grade 4–5 curriculum PDF. Subject-wise outcomes, content sequence, learning activities, assessment methods, textbooks and exact grade-specific differences have not yet been transcribed from the full PDF. Keep status draft; do not apply."
+    "notes": "Draft structural tranche based on two distinct CDC catalogue records: the 273-page first edition (2079) compulsory-subject curriculum, approved by Government decision dated 2078/07/11, and the separate 183-page Basic Education Curriculum 2078 record. These are not assumed to be equivalent or superseding. NCF 2076 specifies 32 annual credit hours for each grade from 4 to 10 and 32 working hours per credit, yielding an aggregate 1,024 annual working hours per grade; this does NOT specify 32 weekly periods or subject-level allocations. The seven subject labels and 14 grade-subject links in this structural tranche are provisional pending direct inspection of the full 273-page compulsory curriculum PDF, so they are marked needs_review. Subject-wise outcomes, content sequence, learning activities, assessment methods, textbooks and exact grade-specific differences have not been transcribed. Keep status draft; do not apply."
   },
   "sources": [
     {
@@ -24,6 +24,15 @@
       "publicationYear": "2078 BS",
       "edition": "First Edition 2079",
       "retrievedAt": "2026-12-28"
+    },
+    {
+      "code": "CDC-NCF-2076",
+      "title": "National Curriculum Framework for School Education, 2076",
+      "publisher": "Government of Nepal, Ministry of Education, Science and Technology; Curriculum Development Centre",
+      "url": "https://lib.moecdc.gov.np/catalog/opac_css/index.php?lvl=notice_display&id=12287",
+      "publicationYear": "2076 BS",
+      "sourceType": "official_framework_catalogue_record",
+      "retrievedAt": "2026-12-28"
     }
   ],
   "collections": {
@@ -33,7 +42,7 @@
         "title": "राष्ट्रिय पाठ्यक्रम प्रारूप २०७६",
         "verificationStatus": "needs_review",
         "sourceCodes": [
-          "CDC-BASIC-G4-5-COMPULSORY-2078"
+          "CDC-NCF-2076"
         ]
       }
     ],
@@ -103,7 +112,7 @@
         "title": "नेपाली",
         "titleEn": "Nepali",
         "subjectArea": "Basic Education",
-        "verificationStatus": "catalog_verified",
+        "verificationStatus": "needs_review",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
         ]
@@ -113,7 +122,7 @@
         "title": "अङ्ग्रेजी",
         "titleEn": "English",
         "subjectArea": "Basic Education",
-        "verificationStatus": "catalog_verified",
+        "verificationStatus": "needs_review",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
         ]
@@ -123,7 +132,7 @@
         "title": "गणित",
         "titleEn": "Mathematics",
         "subjectArea": "Basic Education",
-        "verificationStatus": "catalog_verified",
+        "verificationStatus": "needs_review",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
         ]
@@ -133,7 +142,7 @@
         "title": "विज्ञान तथा प्रविधि",
         "titleEn": "Science and Technology",
         "subjectArea": "Basic Education",
-        "verificationStatus": "catalog_verified",
+        "verificationStatus": "needs_review",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
         ]
@@ -143,7 +152,7 @@
         "title": "सामाजिक अध्ययन तथा मानव मूल्य शिक्षा",
         "titleEn": "Social Studies and Human Value Education",
         "subjectArea": "Basic Education",
-        "verificationStatus": "catalog_verified",
+        "verificationStatus": "needs_review",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
         ]
@@ -153,7 +162,7 @@
         "title": "स्वास्थ्य, शारीरिक तथा सिर्जनात्मक कला",
         "titleEn": "Health, Physical Education and Creative Arts",
         "subjectArea": "Basic Education",
-        "verificationStatus": "catalog_verified",
+        "verificationStatus": "needs_review",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
         ]
@@ -163,7 +172,7 @@
         "title": "मातृभाषा वा स्थानीय विषय",
         "titleEn": "Mother Tongue or Local Subject",
         "subjectArea": "Basic Education",
-        "verificationStatus": "catalog_verified",
+        "verificationStatus": "needs_review",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
         ]
@@ -178,7 +187,7 @@
         "gradeCode": "G4",
         "subjectCode": "NEPALI",
         "programmeCode": "GENERAL-BASIC",
-        "verificationStatus": "catalog_verified",
+        "verificationStatus": "needs_review",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
         ]
@@ -191,7 +200,7 @@
         "gradeCode": "G4",
         "subjectCode": "ENGLISH",
         "programmeCode": "GENERAL-BASIC",
-        "verificationStatus": "catalog_verified",
+        "verificationStatus": "needs_review",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
         ]
@@ -204,7 +213,7 @@
         "gradeCode": "G4",
         "subjectCode": "MATHEMATICS",
         "programmeCode": "GENERAL-BASIC",
-        "verificationStatus": "catalog_verified",
+        "verificationStatus": "needs_review",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
         ]
@@ -217,7 +226,7 @@
         "gradeCode": "G4",
         "subjectCode": "SCIENCE-TECHNOLOGY",
         "programmeCode": "GENERAL-BASIC",
-        "verificationStatus": "catalog_verified",
+        "verificationStatus": "needs_review",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
         ]
@@ -230,7 +239,7 @@
         "gradeCode": "G4",
         "subjectCode": "SOCIAL-STUDIES-HUMAN-VALUES",
         "programmeCode": "GENERAL-BASIC",
-        "verificationStatus": "catalog_verified",
+        "verificationStatus": "needs_review",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
         ]
@@ -243,7 +252,7 @@
         "gradeCode": "G4",
         "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
         "programmeCode": "GENERAL-BASIC",
-        "verificationStatus": "catalog_verified",
+        "verificationStatus": "needs_review",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
         ]
@@ -256,7 +265,7 @@
         "gradeCode": "G4",
         "subjectCode": "MOTHER-TONGUE-OR-LOCAL",
         "programmeCode": "GENERAL-BASIC",
-        "verificationStatus": "catalog_verified",
+        "verificationStatus": "needs_review",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
         ]
@@ -269,7 +278,7 @@
         "gradeCode": "G5",
         "subjectCode": "NEPALI",
         "programmeCode": "GENERAL-BASIC",
-        "verificationStatus": "catalog_verified",
+        "verificationStatus": "needs_review",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
         ]
@@ -282,7 +291,7 @@
         "gradeCode": "G5",
         "subjectCode": "ENGLISH",
         "programmeCode": "GENERAL-BASIC",
-        "verificationStatus": "catalog_verified",
+        "verificationStatus": "needs_review",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
         ]
@@ -295,7 +304,7 @@
         "gradeCode": "G5",
         "subjectCode": "MATHEMATICS",
         "programmeCode": "GENERAL-BASIC",
-        "verificationStatus": "catalog_verified",
+        "verificationStatus": "needs_review",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
         ]
@@ -308,7 +317,7 @@
         "gradeCode": "G5",
         "subjectCode": "SCIENCE-TECHNOLOGY",
         "programmeCode": "GENERAL-BASIC",
-        "verificationStatus": "catalog_verified",
+        "verificationStatus": "needs_review",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
         ]
@@ -321,7 +330,7 @@
         "gradeCode": "G5",
         "subjectCode": "SOCIAL-STUDIES-HUMAN-VALUES",
         "programmeCode": "GENERAL-BASIC",
-        "verificationStatus": "catalog_verified",
+        "verificationStatus": "needs_review",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
         ]
@@ -334,7 +343,7 @@
         "gradeCode": "G5",
         "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
         "programmeCode": "GENERAL-BASIC",
-        "verificationStatus": "catalog_verified",
+        "verificationStatus": "needs_review",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
         ]
@@ -347,7 +356,7 @@
         "gradeCode": "G5",
         "subjectCode": "MOTHER-TONGUE-OR-LOCAL",
         "programmeCode": "GENERAL-BASIC",
-        "verificationStatus": "catalog_verified",
+        "verificationStatus": "needs_review",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
         ]
