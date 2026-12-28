@@ -4,7 +4,7 @@
   "datasetVersion": "1.0.0",
   "status": "verified",
   "generatedAt": "2026-12-27",
-  "coverageNote": "Verified Grade 10 slice of the official CDC Optional Computer Science Curriculum for Grades 9-10. Includes five Grade 10 areas, 42 detailed content topics, practical tasks, one official project-work description, five Grade 10 area teaching-activity summaries, 32 Grade 10 learning outcomes, five shared Grades 9-10 facilitation approaches, and the 4-credit/128-hour workload and 50:50 internal/external assessment framework. Grade 9-specific outcomes and content are excluded. This is curriculum data, not the separate Grade 10 textbook edition published in 2082.",
+  "coverageNote": "Verified Grade 10 slice of the official CDC Optional Computer Science Curriculum for Grades 9-10. Includes five Grade 10 areas, 45 detailed content topics, practical tasks, one official project-work description, five Grade 10 area teaching-activity summaries, 32 Grade 10 learning outcomes, five shared Grades 9-10 facilitation approaches, and the 4-credit/128-hour workload and 50:50 internal/external assessment framework. Grade 9-specific outcomes and content are excluded. This is curriculum data, not the separate Grade 10 textbook edition published in 2082.",
   "sources": [
     {
       "code": "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10",
@@ -802,150 +802,6 @@
         "workloadBasis": "official"
       },
       {
-        "code": "CDC-SEC2081-G10-OCS-U04-TOPIC-01",
-        "title": "Revision of Python basics",
-        "verificationStatus": "verified",
-        "sourceCodes": [
-          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
-        ],
-        "nodeType": "TOPIC",
-        "order": 1,
-        "parentCode": "CDC-SEC2081-G10-OCS-U04",
-        "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
-        "gradeCode": "G10",
-        "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
-        "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
-        "sourcePage": "13-16"
-      },
-      {
-        "code": "CDC-SEC2081-G10-OCS-U04-TOPIC-02",
-        "title": "User-defined functions: scope, parameter, argument, return type and parameter passing",
-        "verificationStatus": "verified",
-        "sourceCodes": [
-          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
-        ],
-        "nodeType": "TOPIC",
-        "order": 2,
-        "parentCode": "CDC-SEC2081-G10-OCS-U04",
-        "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
-        "gradeCode": "G10",
-        "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
-        "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
-        "sourcePage": "13-16"
-      },
-      {
-        "code": "CDC-SEC2081-G10-OCS-U04-TOPIC-03",
-        "title": "Libraries and packages; importing standard libraries",
-        "verificationStatus": "verified",
-        "sourceCodes": [
-          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
-        ],
-        "nodeType": "TOPIC",
-        "order": 3,
-        "parentCode": "CDC-SEC2081-G10-OCS-U04",
-        "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
-        "gradeCode": "G10",
-        "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
-        "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
-        "sourcePage": "13-16"
-      },
-      {
-        "code": "CDC-SEC2081-G10-OCS-U04-TOPIC-04",
-        "title": "Popular libraries: math, random, pandas, turtle and matplotlib",
-        "verificationStatus": "verified",
-        "sourceCodes": [
-          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
-        ],
-        "nodeType": "TOPIC",
-        "order": 4,
-        "parentCode": "CDC-SEC2081-G10-OCS-U04",
-        "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
-        "gradeCode": "G10",
-        "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
-        "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
-        "sourcePage": "13-16"
-      },
-      {
-        "code": "CDC-SEC2081-G10-OCS-U04-TOPIC-05",
-        "title": "Turtle graphics: forward, backward, left, right, penup, color, fillcolor and shapes",
-        "verificationStatus": "verified",
-        "sourceCodes": [
-          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
-        ],
-        "nodeType": "TOPIC",
-        "order": 5,
-        "parentCode": "CDC-SEC2081-G10-OCS-U04",
-        "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
-        "gradeCode": "G10",
-        "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
-        "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
-        "sourcePage": "13-16"
-      },
-      {
-        "code": "CDC-SEC2081-G10-OCS-U04-TOPIC-06",
-        "title": "Error handling: errors, exceptions and try-except blocks",
-        "verificationStatus": "verified",
-        "sourceCodes": [
-          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
-        ],
-        "nodeType": "TOPIC",
-        "order": 6,
-        "parentCode": "CDC-SEC2081-G10-OCS-U04",
-        "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
-        "gradeCode": "G10",
-        "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
-        "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
-        "sourcePage": "13-16"
-      },
-      {
-        "code": "CDC-SEC2081-G10-OCS-U04-TOPIC-07",
-        "title": "File handling: read, write and append modes",
-        "verificationStatus": "verified",
-        "sourceCodes": [
-          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
-        ],
-        "nodeType": "TOPIC",
-        "order": 7,
-        "parentCode": "CDC-SEC2081-G10-OCS-U04",
-        "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
-        "gradeCode": "G10",
-        "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
-        "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
-        "sourcePage": "13-16"
-      },
-      {
-        "code": "CDC-SEC2081-G10-OCS-U04-TOPIC-08",
-        "title": "Read and write CSV files using the pandas library",
-        "verificationStatus": "verified",
-        "sourceCodes": [
-          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
-        ],
-        "nodeType": "TOPIC",
-        "order": 8,
-        "parentCode": "CDC-SEC2081-G10-OCS-U04",
-        "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
-        "gradeCode": "G10",
-        "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
-        "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
-        "sourcePage": "13-16"
-      },
-      {
-        "code": "CDC-SEC2081-G10-OCS-U04-TOPIC-09",
-        "title": "Data visualization using suitable packages: line chart, pie plot and bar graph",
-        "verificationStatus": "verified",
-        "sourceCodes": [
-          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
-        ],
-        "nodeType": "TOPIC",
-        "order": 9,
-        "parentCode": "CDC-SEC2081-G10-OCS-U04",
-        "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
-        "gradeCode": "G10",
-        "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
-        "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
-        "sourcePage": "13-16"
-      },
-      {
         "code": "CDC-SEC2081-G10-OCS-U04-PRACTICAL-01",
         "title": "Demonstrate the structure of user-defined functions.",
         "verificationStatus": "verified",
@@ -1393,6 +1249,118 @@
         "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
         "sourcePage": "21",
         "scope": "shared Grades 9-10"
+      },
+      {
+        "code": "CDC-SEC2081-G10-OCS-U04-TOPIC-03",
+        "title": "Concept of library and packages in Python",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "CDC-SEC2081-G10-OCS-U04",
+        "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
+        "gradeCode": "G10",
+        "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
+        "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
+        "sourcePage": "15-16"
+      },
+      {
+        "code": "CDC-SEC2081-G10-OCS-U04-TOPIC-04",
+        "title": "Importing and using standard libraries; popular libraries including math, random, pandas, turtle and matplotlib",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "CDC-SEC2081-G10-OCS-U04",
+        "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
+        "gradeCode": "G10",
+        "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
+        "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
+        "sourcePage": "15-16"
+      },
+      {
+        "code": "CDC-SEC2081-G10-OCS-U04-TOPIC-05",
+        "title": "Turtle graphics: define and draw turtle; forward, backward, left, right, penup, color, fillcolor and shape functions",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
+        ],
+        "nodeType": "TOPIC",
+        "order": 5,
+        "parentCode": "CDC-SEC2081-G10-OCS-U04",
+        "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
+        "gradeCode": "G10",
+        "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
+        "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
+        "sourcePage": "15-16"
+      },
+      {
+        "code": "CDC-SEC2081-G10-OCS-U04-TOPIC-06",
+        "title": "Error handling: errors and exceptions; try-except blocks",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
+        ],
+        "nodeType": "TOPIC",
+        "order": 6,
+        "parentCode": "CDC-SEC2081-G10-OCS-U04",
+        "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
+        "gradeCode": "G10",
+        "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
+        "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
+        "sourcePage": "15-16"
+      },
+      {
+        "code": "CDC-SEC2081-G10-OCS-U04-TOPIC-07",
+        "title": "File handling in Python: concept and modes (read, write and append)",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
+        ],
+        "nodeType": "TOPIC",
+        "order": 7,
+        "parentCode": "CDC-SEC2081-G10-OCS-U04",
+        "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
+        "gradeCode": "G10",
+        "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
+        "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
+        "sourcePage": "15-16"
+      },
+      {
+        "code": "CDC-SEC2081-G10-OCS-U04-TOPIC-08",
+        "title": "Read and write CSV files using the standard library (for example, pandas)",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
+        ],
+        "nodeType": "TOPIC",
+        "order": 8,
+        "parentCode": "CDC-SEC2081-G10-OCS-U04",
+        "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
+        "gradeCode": "G10",
+        "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
+        "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
+        "sourcePage": "15-16"
+      },
+      {
+        "code": "CDC-SEC2081-G10-OCS-U04-TOPIC-09",
+        "title": "Data visualization using suitable packages (for example, matplotlib, plotly or ggplot): line chart, pie plot and bar graph",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
+        ],
+        "nodeType": "TOPIC",
+        "order": 9,
+        "parentCode": "CDC-SEC2081-G10-OCS-U04",
+        "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
+        "gradeCode": "G10",
+        "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
+        "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
+        "sourcePage": "15-16"
       }
     ],
     "cdc_learning_outcomes": [
