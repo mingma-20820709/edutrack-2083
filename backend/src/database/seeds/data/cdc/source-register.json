@@ -1273,6 +1273,66 @@
       "edition": "2078 BS",
       "verificationStatus": "verified",
       "notes": "Official CDC PDF inspected. The complete Grade 9 sections for Programming Principles and Concept in C Language, Fundamentals of Computer and Application, Fundamentals of Electro-System, and Website Design are present with outcomes, scope/sequence, practical work, facilitation, evaluation and specification grids. Grade 10 subjects are also present in this same PDF but are not part of the Grade 9 dataset."
+    },
+    {
+      "code": "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078",
+      "title": "Secondary Level School Curriculum (Grade 9–12) — Animal Science (Technical and Vocational Stream)",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/storage/gallery/1694338343.pdf",
+      "sourceType": "official_curriculum_pdf",
+      "coverage": [
+        "Animal Science",
+        "Grades 9-12",
+        "Technical and vocational stream"
+      ],
+      "edition": "2078 BS",
+      "verificationStatus": "catalog_verified",
+      "notes": "Official CDC PDF search result confirms the Grade 9–12 Animal Science technical/vocational curriculum, edition 2078. Full grade/subject extraction and workload audit remain outstanding."
+    },
+    {
+      "code": "CDC-CIVIL-ENGINEERING-CURRICULUM-G9-12-2078",
+      "title": "Secondary Level School Curriculum (Grade 9–12) — Civil Engineering (Technical and Vocational Stream)",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/storage/gallery/1694337975.pdf",
+      "sourceType": "official_curriculum_pdf",
+      "coverage": [
+        "Civil Engineering",
+        "Grades 9-12",
+        "Technical and vocational stream"
+      ],
+      "edition": "2078 BS",
+      "verificationStatus": "catalog_verified",
+      "notes": "Official CDC PDF search result confirms the Grade 9–12 Civil Engineering technical/vocational curriculum, edition 2078. Full grade/subject extraction and workload audit remain outstanding."
+    },
+    {
+      "code": "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078",
+      "title": "Secondary Level School Curriculum (Grade 9–12) — Electrical Engineering (Technical and Vocational Stream)",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/storage/gallery/1694337405.pdf",
+      "sourceType": "official_curriculum_pdf",
+      "coverage": [
+        "Electrical Engineering",
+        "Grades 9-12",
+        "Technical and vocational stream"
+      ],
+      "edition": "2078 BS",
+      "verificationStatus": "catalog_verified",
+      "notes": "Official CDC PDF search result confirms the Grade 9–12 Electrical Engineering technical/vocational curriculum, edition 2078. Search-indexed pages expose grade-wise outcomes and scope/sequence; full document extraction and workload audit remain outstanding."
+    },
+    {
+      "code": "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078",
+      "title": "Secondary Level School Curriculum (Grade 9–12) — Plant Science (Technical and Vocational Stream)",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/storage/gallery/1694340251.pdf",
+      "sourceType": "official_curriculum_pdf",
+      "coverage": [
+        "Plant Science",
+        "Grades 9-12",
+        "Technical and vocational stream"
+      ],
+      "edition": "2078 BS",
+      "verificationStatus": "catalog_verified",
+      "notes": "Official CDC PDF search result confirms the Grade 9–12 Plant Science technical/vocational curriculum, edition 2078. Full grade/subject extraction and workload audit remain outstanding."
     }
   ]
 }
