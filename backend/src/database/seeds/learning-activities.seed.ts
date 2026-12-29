@@ -142,7 +142,7 @@ const sources: SourceSeed[] = [
     documentType: 'teacher_guide', curriculumVersion: '2080', publishedYearBs: 2080,
     officialUrl: 'https://giwmscdnone.gov.np/media/pdf_upload/%E0%A4%A8%E0%A5%87%E0%A4%AA%E0%A4%BE%E0%A4%B2%E0%A5%80%20%E0%A4%95%E0%A4%95%E0%A5%8D%E0%A4%B7%E0%A4%BE%20%E0%A5%AA%20%E0%A5%A8%E0%A5%A6%E0%A5%AE%E0%A5%A6_vyjkxhb.pdf',
     verificationStatus: 'document_verified',
-    verificationNote: 'Official CDC-published Grade 4 Nepali teacher guide, first edition 2080, inspected. It contains lesson-wise learning outcomes, facilitation activities and assessment prompts across 15 units. Use it to source Grade 4 Nepali lesson/theme outcomes; do not treat suggested lesson activities as curriculum-mandated outcomes. An initial extraction of 437 normalized English learning outcomes is now seeded across 159 lesson-day records in all 15 units, with lesson-day and physical PDF/printed-page provenance. The matching first-edition 2080 guide is a 271-page PDF. Units 1-13 have completed first-pass outcome-column audits and source-page checks; Units 14-15 and any further wording corrections remain under audit. These counts describe seed-file records only, not database imports.',
+    verificationNote: 'Official CDC-published Grade 4 Nepali teacher guide, first edition 2080, inspected. It contains lesson-wise learning outcomes, facilitation activities and assessment prompts across 15 units. Use it to source Grade 4 Nepali lesson/theme outcomes; do not treat suggested lesson activities as curriculum-mandated outcomes. An initial extraction of 437 normalized English learning outcomes is now seeded across 159 lesson-day records in all 15 units, with lesson-day and physical PDF/printed-page provenance. The matching first-edition 2080 guide is a 271-page PDF. Units 1-14 have completed first-pass outcome-column audits and source-page checks; Unit 15 and any final consistency checks remain under audit. These counts describe seed-file records only, not database imports.',
   },
   {
     sourceCode: 'CDC-STUDENT-ASSESSMENT-GUIDE-G1-3-2076',
@@ -4465,7 +4465,7 @@ const gradeFourNepaliTeacherGuideRows: Array<{ day: number; pdfPage: number; pri
     ],
   },
   {
-    day: 2, pdfPage: 239, printedPage: 237, unitCode: 'JUNATARA', themeTitle: 'जुनतारा छुन',
+    day: 2, pdfPage: 238, printedPage: 236, unitCode: 'JUNATARA', themeTitle: 'जुनतारा छुन',
     outcomes: [
       { skillArea: 'vocabulary', indicator: 'Understand the meanings of words used in the poem and use them in sentences.' },
       { skillArea: 'reading', indicator: 'Read the poem and demonstrate contextual comprehension.' },
@@ -4473,22 +4473,21 @@ const gradeFourNepaliTeacherGuideRows: Array<{ day: number; pdfPage: number; pri
     ],
   },
   {
-    day: 3, pdfPage: 241, printedPage: 239, unitCode: 'JUNATARA', themeTitle: 'जुनतारा छुन',
+    day: 3, pdfPage: 240, printedPage: 238, unitCode: 'JUNATARA', themeTitle: 'जुनतारा छुन',
     outcomes: [
-      { skillArea: 'reading', indicator: 'Explain the meaning and central message of the poem.' },
+      { skillArea: 'reading', indicator: 'Explain the meaning and central message of the poem in the learner’s own words.' },
       { skillArea: 'reading', indicator: 'Answer questions based on the ideas expressed in the poem.' },
-      { skillArea: 'writing', indicator: 'Write the overall meaning of the poem in the learner’s own words.' },
     ],
   },
   {
-    day: 4, pdfPage: 242, printedPage: 240, unitCode: 'JUNATARA', themeTitle: 'जुनतारा छुन',
+    day: 4, pdfPage: 241, printedPage: 239, unitCode: 'JUNATARA', themeTitle: 'जुनतारा छुन',
     outcomes: [
       { skillArea: 'language_structure', indicator: 'Identify words in the poem that have the same sounds and similar structures.' },
       { skillArea: 'language_structure', indicator: 'Identify letters occurring in the stanzas of the poem.' },
     ],
   },
   {
-    day: 5, pdfPage: 243, printedPage: 241, unitCode: 'JUNATARA', themeTitle: 'जुनतारा छुन',
+    day: 5, pdfPage: 242, printedPage: 240, unitCode: 'JUNATARA', themeTitle: 'जुनतारा छुन',
     outcomes: [
       { skillArea: 'writing', indicator: 'Transcribe the specified stanza of the poem accurately.' },
       { skillArea: 'writing', indicator: 'Describe the meaning of the poem.' },
@@ -4503,9 +4502,9 @@ const gradeFourNepaliTeacherGuideRows: Array<{ day: number; pdfPage: number; pri
     ],
   },
   {
-    day: 7, pdfPage: 246, printedPage: 244, unitCode: 'JUNATARA', themeTitle: 'जुनतारा छुन',
+    day: 7, pdfPage: 245, printedPage: 243, unitCode: 'JUNATARA', themeTitle: 'जुनतारा छुन',
     outcomes: [
-      { skillArea: 'language_structure', indicator: 'Identify and use grammatical gender agreement in sentences.' },
+      { skillArea: 'language_structure', indicator: 'Identify and use grammatical person agreement in sentences.' },
     ],
   },
   {
@@ -4525,10 +4524,9 @@ const gradeFourNepaliTeacherGuideRows: Array<{ day: number; pdfPage: number; pri
     ],
   },
   {
-    day: 10, pdfPage: 250, printedPage: 247, unitCode: 'JUNATARA', themeTitle: 'जुनतारा छुन',
+    day: 10, pdfPage: 249, printedPage: 247, unitCode: 'JUNATARA', themeTitle: 'जुनतारा छुन',
     outcomes: [
-      { skillArea: 'speaking', indicator: 'Present a creative work to the class.' },
-      { skillArea: 'creative_expression', indicator: 'Compose and present an original poem.' },
+      { skillArea: 'creative_expression', indicator: 'Compose an original poem.' },
     ],
   },
 
