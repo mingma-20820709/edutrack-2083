@@ -123,7 +123,7 @@ The curriculum subject list and English course hours are now represented, but th
 
 ## Current learning-outcome import snapshot
 
-The current learning-outcome seed contains 1,911 records across the inspected guides: 1,269 from the Grades 1-3 guide (English 722, Nepali 466, Mathematics 81) and 642 from the Grades 4-5 guide (English 156, Nepali 90, Mathematics 60, Social Studies 64, Science 98, HPE/Creative Arts 174). These are first-pass transcriptions where noted in the subject sections above, not a certified exhaustive curriculum tree. Every source-derived outcome retains its guide version and physical PDF page provenance.
+The original Student Assessment Guide tranche contains 1,911 records across the inspected guides: 1,269 from the Grades 1-3 guide (English 722, Nepali 466, Mathematics 81) and 642 from the Grades 4-5 guide (English 156, Nepali 90, Mathematics 60, Social Studies 64, Science 98, HPE/Creative Arts 174). This is a source-specific subtotal; the Grade 4 Nepali Teacher Guide 2080 is a separate source and is added to the combined seed total below. These are first-pass transcriptions where noted in the subject sections above, not a certified exhaustive curriculum tree. Every source-derived outcome retains its guide version and physical PDF page provenance.
 
 ## Assessment integrity
 
@@ -1127,7 +1127,7 @@ The review found several extraction and allocation issues:
 
 **Unit 15 status:** 11/11 day records checked; 11/11 page references corrected/verified; all existing rows compared with the source outcome columns; duplicate or activity-only rows removed and the Day 9/10 assignment corrected. Unit 15 now contributes **36 normalized outcomes across 11 days**.
 
-**First-pass source audit complete:** all **15/15 units (100%)** have a first-pass outcome-column and source-page audit. The full seed contains **426 normalized English outcomes across 159 daily records**. This completion measure means every current seeded daily table has been checked once against the guide; it is not a claim of certified literal translation or exhaustive source extraction. A second cross-unit quality pass, local build/tests and CI verification remain separate checks. No database import or staging/production write has been performed.
+**First-pass source audit complete:** all **15/15 units (100%)** have a first-pass outcome-column and source-page audit. The Grade 4 Nepali Teacher Guide 2080 contributes **426 normalized English outcomes across 159 daily records**. This completion measure means every current seeded daily table has been checked once against the guide; it is not a claim of certified literal translation or exhaustive source extraction. The second cross-unit structural pass is also complete: all unit day sequences are consecutive, page references increase within units, no intra-day duplicate outcomes or empty indicators were found, and all 426 generated outcome codes are unique. The validator now runs in CI before backend unit/e2e tests. GitHub Actions workflow **#1379** completed successfully: backend build, seed integrity validation, unit tests, isolated database e2e tests, and frontend production build all passed. No database import or staging/production write has been performed.
 
 Source: *Nepali Teacher Guide, Grade 4*, first edition 2080, Unit 15, printed pages 249-267, https://tejbinayak.edu.np/wp-content/uploads/2025/06/TG-Nepali-Grade-4.pdf.
 
@@ -1156,3 +1156,12 @@ This command checks the fixed 2080 guide extraction before any database connecti
 - the extracted total remains 159 daily records and 426 outcomes.
 
 The same preflight validator runs automatically in the backend GitHub Actions workflow immediately after the backend build. It does not connect to MongoDB or write any data. The existing `--dry-run` and `--apply` modes continue to call the validator before previewing or writing.
+
+
+### Combined learning-outcome seed snapshot — 29 December 2026
+
+The current source-seed composition is **2,337 learning-outcome records** across the inspected guides:
+- **1,911** from the Student Assessment Guide sources (Grades 1-3 and Grades 4-5), as detailed in the source-specific subtotal above.
+- **426** from the separate CDC Nepali Teacher Guide, Grade 4, 2080 (15 units / 159 daily lesson records).
+
+These are records assembled by the seed code. They do not establish how many documents or records currently exist in MongoDB, because no database import was performed in this audit. The 426 Grade 4 Nepali English renderings remain normalized semantic translations, not certified verbatim English.
