@@ -122,8 +122,9 @@ export class GkService {
       sourceName: firstSource?.name || 'Verified GK knowledge record',
       sourceUrl: firstSource?.url,
       sourcePublishedAt: firstSource?.publishedAt,
-      verificationStatus: 'verified',
-      verifiedAt: new Date(),
+      // Source facts may be verified, but the generated wording, distractors,
+      // and language presentation still require an independent human review.
+      verificationStatus: 'needs_review',
       difficulty: dto.difficulty || 'medium',
       language: dto.language || 'english',
       presentationType: 'text',
