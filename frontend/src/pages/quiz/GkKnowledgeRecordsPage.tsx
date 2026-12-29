@@ -72,6 +72,10 @@ export function GkKnowledgeRecordsPage() {
   const [loading, setLoading] = useState(false);
   const [opened, setOpened] = useState(false);
   const [saving, setSaving] = useState(false);
+  const [importOpened, setImportOpened] = useState(false);
+  const [importJson, setImportJson] = useState('');
+  const [importBusy, setImportBusy] = useState(false);
+  const [importPreview, setImportPreview] = useState<{ total: number; ready: number; duplicates: number; inserted: number; rows: Array<{ index: number; title: string; outcome: 'ready' | 'duplicate'; reason?: string }> } | null>(null);
   const [form, setForm] = useState({ ...emptyForm });
 
   const roots = useMemo(() => categories.filter((item) => !item.parentId && item.knowledgeScope === form.knowledgeScope), [categories, form.knowledgeScope]);
@@ -213,6 +217,55 @@ export function GkKnowledgeRecordsPage() {
     }
   };
 
+  const previewImport = async () => {
+    let items: unknown;
+    try {
+      items = JSON.parse(importJson);
+      if (!Array.isArray(items) || items.length === 0 || items.length > 100) {
+        throw new Error('Paste a JSON array containing between 1 and 100 records.');
+      }
+    } catch (error) {
+      notifications.show({ title: 'Invalid import JSON', message: error instanceof Error ? error.message : 'Check the JSON format.', color: 'red' });
+      return;
+    }
+    setImportBusy(true);
+    try {
+      const { data } = await api.post('/gk/knowledge-records/import', { mode: 'preview', items });
+      setImportPreview(data);
+      notifications.show({ title: 'Import preview ready', message: `${data.ready} ready · ${data.duplicates} existing duplicates`, color: 'teal' });
+    } catch (error: unknown) {
+      const response = error as { response?: { data?: { message?: string | string[] } } };
+      const message = response.response?.data?.message;
+      notifications.show({ title: 'Import preview failed', message: Array.isArray(message) ? message.join(', ') : message || 'Check record fields, sources and taxonomy IDs.', color: 'red' });
+      setImportPreview(null);
+    } finally {
+      setImportBusy(false);
+    }
+  };
+
+  const applyImport = async () => {
+    let items: unknown;
+    try { items = JSON.parse(importJson); } catch {
+      notifications.show({ title: 'Invalid import JSON', message: 'Correct the JSON and preview again.', color: 'red' });
+      return;
+    }
+    setImportBusy(true);
+    try {
+      const { data } = await api.post('/gk/knowledge-records/import', { mode: 'apply', items });
+      notifications.show({ title: 'Import completed', message: `${data.inserted} records imported as pending review; ${data.duplicates} duplicates skipped.`, color: 'green' });
+      setImportOpened(false);
+      setImportJson('');
+      setImportPreview(null);
+      await loadRecords(1);
+    } catch (error: unknown) {
+      const response = error as { response?: { data?: { message?: string | string[] } } };
+      const message = response.response?.data?.message;
+      notifications.show({ title: 'Import failed', message: Array.isArray(message) ? message.join(', ') : message || 'The import could not be applied.', color: 'red' });
+    } finally {
+      setImportBusy(false);
+    }
+  };
+
   const generateQuestion = async (record: GkKnowledgeRecord, attributeKey: string) => {
     try {
       await api.post('/gk/questions/generate-from-knowledge', {
@@ -267,7 +320,7 @@ export function GkKnowledgeRecordsPage() {
           <Title order={2}>GK Knowledge Records</Title>
           <Text c="dimmed" mt={6}>Manage verified facts as reusable knowledge. Generate draft MCQs from compatible verified facts; generated questions still require review.</Text>
         </div>
-        {canManage && <Button leftSection={<IconPlus size={18} />} onClick={() => setOpened(true)}>Add knowledge record</Button>}
+        {canManage && <Group><Button variant="light" onClick={() => { setImportOpened(true); setImportPreview(null); }}>Bulk import</Button><Button leftSection={<IconPlus size={18} />} onClick={() => setOpened(true)}>Add knowledge record</Button></Group>}
       </div>
 
       <SimpleGrid cols={{ base: 1, sm: 3 }} mb="lg">
@@ -339,6 +392,33 @@ export function GkKnowledgeRecordsPage() {
         </Table.ScrollContainer>
         {totalPages > 1 && <Group justify="center" mt="md"><Pagination value={page} onChange={(value) => void loadRecords(value)} total={totalPages} /></Group>}
       </Card>
+
+      <Modal opened={importOpened} onClose={() => { setImportOpened(false); setImportPreview(null); }} title="Bulk import knowledge records" size="xl">
+        <Stack>
+          <Text size="sm" c="dimmed">Paste a JSON array of knowledge records. Each record must include knowledgeScope, categoryId, recordType, title and at least one source. Imports are always created as pending and need separate fact verification and publication approval. Maximum 100 records per batch.</Text>
+          <Textarea minRows={10} autosize value={importJson} onChange={(event) => { setImportJson(event.currentTarget.value); setImportPreview(null); }} placeholder={'[\n  {\n    "knowledgeScope": "NEPAL",\n    "categoryId": "YOUR_CATEGORY_ID",\n    "recordType": "PLACE",\n    "title": "Example place",\n    "attributes": [],\n    "sources": [{ "name": "Official source", "url": "https://example.gov.np" }]\n  }\n]'} />
+          <Group justify="flex-end">
+            <Button variant="default" onClick={() => { setImportOpened(false); setImportPreview(null); }}>Cancel</Button>
+            <Button loading={importBusy} onClick={() => void previewImport()}>Preview import</Button>
+          </Group>
+          {importPreview && <>
+            <SimpleGrid cols={3}>
+              <Card withBorder><Text size="xs" c="dimmed">Total rows</Text><Title order={3}>{importPreview.total}</Title></Card>
+              <Card withBorder><Text size="xs" c="dimmed">Ready to import</Text><Title order={3} c="teal">{importPreview.ready}</Title></Card>
+              <Card withBorder><Text size="xs" c="dimmed">Duplicates skipped</Text><Title order={3}>{importPreview.duplicates}</Title></Card>
+            </SimpleGrid>
+            <Table.ScrollContainer minWidth={500} mah={260}>
+              <Table striped>
+                <Table.Thead><Table.Tr><Table.Th>Row</Table.Th><Table.Th>Record</Table.Th><Table.Th>Result</Table.Th></Table.Tr></Table.Thead>
+                <Table.Tbody>{importPreview.rows.map((row) => <Table.Tr key={row.index}><Table.Td>{row.index}</Table.Td><Table.Td>{row.title}</Table.Td><Table.Td><Badge color={row.outcome === 'ready' ? 'teal' : 'yellow'}>{row.outcome}</Badge>{row.reason && <Text size="xs" c="dimmed">{row.reason}</Text>}</Table.Td></Table.Tr>)}</Table.Tbody>
+              </Table>
+            </Table.ScrollContainer>
+            <Group justify="flex-end">
+              <Button color="teal" disabled={importBusy || importPreview.ready === 0} loading={importBusy} onClick={() => void applyImport()}>Import {importPreview.ready} records</Button>
+            </Group>
+          </>}
+        </Stack>
+      </Modal>
 
       <Modal opened={opened} onClose={() => setOpened(false)} title="Add GK knowledge record" size="lg">
         <Stack>
