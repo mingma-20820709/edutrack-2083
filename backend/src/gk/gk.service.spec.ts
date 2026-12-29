@@ -657,6 +657,29 @@ describe('GkService', () => {
     await expect(validate([id, id])).rejects.toBeInstanceOf(BadRequestException);
   });
 
+  it('writes canonical topicId while preserving the legacy subtopicId alias', async () => {
+    const id = new Types.ObjectId();
+    const categoryId = new Types.ObjectId();
+    const subcategoryId = new Types.ObjectId();
+    const topicId = new Types.ObjectId();
+    const question: any = {
+      _id: id, categoryId, subcategoryId, subtopicId: topicId,
+      type: 'short_answer', options: [], knowledgeRecordIds: [],
+      sourceName: 'Test source', verificationStatus: 'unverified', status: 'draft',
+      save: vi.fn().mockResolvedValue(undefined),
+    };
+    questionModel.findOne.mockResolvedValue(question);
+    const assertHierarchy = vi.spyOn(service as any, 'assertCategory').mockResolvedValue(undefined);
+    vi.spyOn(service as any, 'assertApprovedKnowledgeRecords').mockResolvedValue(undefined);
+
+    await service.update(String(id), { topicId: String(topicId) } as any);
+
+    expect(assertHierarchy).toHaveBeenCalledWith(String(categoryId), String(subcategoryId), String(topicId));
+    expect(question.topicId).toEqual(topicId);
+    expect(question.subtopicId).toEqual(topicId);
+    expect(question.save).toHaveBeenCalledOnce();
+  });
+
   it('accepts a valid category → topic → subtopic hierarchy', async () => {
     const categoryId = new Types.ObjectId();
     const topicId = new Types.ObjectId();
