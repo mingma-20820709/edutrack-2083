@@ -55,8 +55,6 @@ export class GkService {
       _id: { $ne: source._id },
       scope: 'global',
       knowledgeScope: source.knowledgeScope,
-      categoryId: source.categoryId,
-      recordType: source.recordType,
       status: 'approved',
       verificationStatus: 'verified',
       attributes: { $elemMatch: { key: attribute.key, valueType: attribute.valueType, $or: [{ semanticType: answerSemanticType }, { semanticType: { $exists: false } }, { semanticType: null }] } },
