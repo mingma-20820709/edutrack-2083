@@ -71,7 +71,8 @@ export class GkQuestion {
   @Prop({ required: true, type: Types.ObjectId, ref: 'GkCategory' })
   categoryId: Types.ObjectId;
 
-  // Hierarchy: categoryId -> subcategoryId (topic) -> subtopicId.
+  // Canonical hierarchy: categoryId -> subcategoryId -> topicId.
+  // subtopicId remains a legacy alias for topicId during migration.
   @Prop({ type: Types.ObjectId, ref: 'GkCategory' })
   subcategoryId?: Types.ObjectId;
 
