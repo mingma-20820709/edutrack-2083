@@ -12,8 +12,8 @@
     ],
     "subject": "All compulsory curriculum subjects",
     "curriculumEdition": "2078 BS; First Edition 2079",
-    "completeness": "Grade 4–5 curriculum metadata, workloads, competencies and most subject learning outcomes are structured; Nepali Grade 4–5 reading/writing elaborations have been transcribed into a review tranche because some source-page footers identify older editions; Grade 5 textbook catalogue leads have been added without asserting curriculum-version alignment; detailed content, activities and assessment remain in progress.",
-    "notes": "The complete 273-page First Edition 2079 compulsory-subject curriculum has now been inspected as a PDF copy whose cover and approval details match the official CDC catalogue record. The copy is hosted by a school website; the CDC catalogue record remains the official bibliographic source. The document contents identify six CDC-authored subject sections (Nepali, English, Mathematics, Science and Technology, Social Studies and Human Value Education, and Health/Physical/Creative Arts); the mother-tongue/local subject curriculum is developed by the local level. Table 4 prescribes 32 credit hours / 1,024 annual working hours across the grade band: Nepali 5/160, English 5/160, Mathematics 5/160, Science and Technology 5/160, Social Studies and Human Value Education 5/160, Health/Physical/Creative Arts 3/96, and Mother Tongue or Local Subject 4/128. These are credit-hour and annual-working-hour values; the source does not label the first column as weekly periods. The subject-level outcomes, detailed content sequence, activities, assessment and grade-specific differences are not yet fully transcribed. Keep dataset draft and do not apply. Subject-level competencies have now been transcribed from the Nepali (printed pp. 14–15), English (p. 45), Mathematics (p. 61), and Science and Technology (p. 22) sections: 9 Nepali, 9 English, 7 Mathematics and 7 Science and Technology statements. They are stage-level Grade 4–5 competencies, shared across both grade links, not duplicated as grade-specific outcomes. The remaining Social Studies/Human Value Education and Health/Physical/Creative Arts competency sections, all grade-wise learning outcomes, detailed content sequences, learning activities and assessment tables remain to be extracted. Additional extraction, 2026-12-29: 67 Nepali reading and writing elaborations have been transcribed from the Grade 4–5 table pages 15–20. The accessible PDF has conflicting 2075/2076 footer labels on these pages even though the surrounding volume is the 2078 compulsory curriculum; these 67 rows are all marked needs_review and must not be counted as verified until edition/page alignment is confirmed. Grade 5 bibliographic leads now include five subject-level textbook records and six edition records. The Grade 5 English catalogue entry (2023, edition 1, 200 pages), 2080 Nepali and Mathematics publication pages, the translated 2023 Science edition, and 2025 Science/Health-Physical-Creative-Arts catalogue listings are kept separate; none are linked to the 2078 curriculumVersion or curriculumSubject until exact edition compatibility is verified. The catalogue's only Grade 5 Social Studies category entry found is a 2075 title and is intentionally not added as a 2078 textbook."
+    "completeness": "Grade 4–5 curriculum metadata, workloads, competencies and most subject learning outcomes are structured; Nepali Grade 4–5 reading/writing elaborations have been transcribed into a review tranche because some source-page footers identify older editions; Grade 5 textbook catalogue leads have been added without asserting curriculum-version alignment; detailed content, activities and assessment remain in progress.; Mathematics now has a grade-specific five-area/seventeen-unit hierarchy (44 content nodes across Grades 4 and 5), held at needs_review pending image-based page cross-check.",
+    "notes": "The complete 273-page First Edition 2079 compulsory-subject curriculum has now been inspected as a PDF copy whose cover and approval details match the official CDC catalogue record. The copy is hosted by a school website; the CDC catalogue record remains the official bibliographic source. The document contents identify six CDC-authored subject sections (Nepali, English, Mathematics, Science and Technology, Social Studies and Human Value Education, and Health/Physical/Creative Arts); the mother-tongue/local subject curriculum is developed by the local level. Table 4 prescribes 32 credit hours / 1,024 annual working hours across the grade band: Nepali 5/160, English 5/160, Mathematics 5/160, Science and Technology 5/160, Social Studies and Human Value Education 5/160, Health/Physical/Creative Arts 3/96, and Mother Tongue or Local Subject 4/128. These are credit-hour and annual-working-hour values; the source does not label the first column as weekly periods. The subject-level outcomes, detailed content sequence, activities, assessment and grade-specific differences are not yet fully transcribed. Keep dataset draft and do not apply. Subject-level competencies have now been transcribed from the Nepali (printed pp. 14–15), English (p. 45), Mathematics (p. 61), and Science and Technology (p. 22) sections: 9 Nepali, 9 English, 7 Mathematics and 7 Science and Technology statements. They are stage-level Grade 4–5 competencies, shared across both grade links, not duplicated as grade-specific outcomes. The remaining Social Studies/Human Value Education and Health/Physical/Creative Arts competency sections, all grade-wise learning outcomes, detailed content sequences, learning activities and assessment tables remain to be extracted. Additional extraction, 2026-12-29: 67 Nepali reading and writing elaborations have been transcribed from the Grade 4–5 table pages 15–20. The accessible PDF has conflicting 2075/2076 footer labels on these pages even though the surrounding volume is the 2078 compulsory curriculum; these 67 rows are all marked needs_review and must not be counted as verified until edition/page alignment is confirmed. Grade 5 bibliographic leads now include five subject-level textbook records and six edition records. The Grade 5 English catalogue entry (2023, edition 1, 200 pages), 2080 Nepali and Mathematics publication pages, the translated 2023 Science edition, and 2025 Science/Health-Physical-Creative-Arts catalogue listings are kept separate; none are linked to the 2078 curriculumVersion or curriculumSubject until exact edition compatibility is verified. The catalogue's only Grade 5 Social Studies category entry found is a 2075 title and is intentionally not added as a 2078 textbook. Additional curriculum-tree extraction (2026-12-29): the Mathematics Grade 4–5 content-area table on printed pages 62–65 yields five areas—Geometry, Arithmetic, Measurement, Statistics and Algebra—and 17 units (2, 5, 6, 2 and 2 respectively). These are now stored as separate Grade 4 and Grade 5 `CONTENT_AREA` and `UNIT` parent/child nodes (44 records). Their grade-specific outcomes remain in the learning-outcome collection. All 44 tree nodes are marked `needs_review` pending final page-image cross-check; no textbook chapter titles are inferred."
   },
   "sources": [
     {
@@ -1789,6 +1789,788 @@
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
         ]
+      },
+      {
+        "code": "BAS2078-G4-MATH-AREA-01",
+        "title": "ज्यामिति",
+        "nodeType": "CONTENT_AREA",
+        "order": 1,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G4-MATHEMATICS",
+        "sourcePage": "62-65",
+        "sourceSection": "Mathematics > Grade-wise content area and unit table",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Official curriculum content-area heading; retained as a separate grade-specific tree parent."
+      },
+      {
+        "code": "BAS2078-G4-MATH-AREA-01-UNIT-01",
+        "title": "रेखा र कोणहरू",
+        "nodeType": "UNIT",
+        "order": 1,
+        "parentCode": "BAS2078-G4-MATH-AREA-01",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G4-MATHEMATICS",
+        "sourcePage": "62-65",
+        "sourceSection": "Mathematics > ज्यामिति > रेखा र कोणहरू",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Official Grade 4–5 curriculum unit heading. Grade-specific learning outcomes are stored separately in cdc_learning_outcomes."
+      },
+      {
+        "code": "BAS2078-G4-MATH-AREA-01-UNIT-02",
+        "title": "ठोस वस्तुका आकारहरू",
+        "nodeType": "UNIT",
+        "order": 2,
+        "parentCode": "BAS2078-G4-MATH-AREA-01",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G4-MATHEMATICS",
+        "sourcePage": "62-65",
+        "sourceSection": "Mathematics > ज्यामिति > ठोस वस्तुका आकारहरू",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Official Grade 4–5 curriculum unit heading. Grade-specific learning outcomes are stored separately in cdc_learning_outcomes."
+      },
+      {
+        "code": "BAS2078-G4-MATH-AREA-02",
+        "title": "अङ्कगणित",
+        "nodeType": "CONTENT_AREA",
+        "order": 2,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G4-MATHEMATICS",
+        "sourcePage": "62-65",
+        "sourceSection": "Mathematics > Grade-wise content area and unit table",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Official curriculum content-area heading; retained as a separate grade-specific tree parent."
+      },
+      {
+        "code": "BAS2078-G4-MATH-AREA-02-UNIT-01",
+        "title": "सङ्ख्याको ज्ञान",
+        "nodeType": "UNIT",
+        "order": 1,
+        "parentCode": "BAS2078-G4-MATH-AREA-02",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G4-MATHEMATICS",
+        "sourcePage": "62-65",
+        "sourceSection": "Mathematics > अङ्कगणित > सङ्ख्याको ज्ञान",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Official Grade 4–5 curriculum unit heading. Grade-specific learning outcomes are stored separately in cdc_learning_outcomes."
+      },
+      {
+        "code": "BAS2078-G4-MATH-AREA-02-UNIT-02",
+        "title": "गणितका आधारभूत क्रियाहरू",
+        "nodeType": "UNIT",
+        "order": 2,
+        "parentCode": "BAS2078-G4-MATH-AREA-02",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G4-MATHEMATICS",
+        "sourcePage": "62-65",
+        "sourceSection": "Mathematics > अङ्कगणित > गणितका आधारभूत क्रियाहरू",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Official Grade 4–5 curriculum unit heading. Grade-specific learning outcomes are stored separately in cdc_learning_outcomes."
+      },
+      {
+        "code": "BAS2078-G4-MATH-AREA-02-UNIT-03",
+        "title": "भिन्न",
+        "nodeType": "UNIT",
+        "order": 3,
+        "parentCode": "BAS2078-G4-MATH-AREA-02",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G4-MATHEMATICS",
+        "sourcePage": "62-65",
+        "sourceSection": "Mathematics > अङ्कगणित > भिन्न",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Official Grade 4–5 curriculum unit heading. Grade-specific learning outcomes are stored separately in cdc_learning_outcomes."
+      },
+      {
+        "code": "BAS2078-G4-MATH-AREA-02-UNIT-04",
+        "title": "दशमलव",
+        "nodeType": "UNIT",
+        "order": 4,
+        "parentCode": "BAS2078-G4-MATH-AREA-02",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G4-MATHEMATICS",
+        "sourcePage": "62-65",
+        "sourceSection": "Mathematics > अङ्कगणित > दशमलव",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Official Grade 4–5 curriculum unit heading. Grade-specific learning outcomes are stored separately in cdc_learning_outcomes."
+      },
+      {
+        "code": "BAS2078-G4-MATH-AREA-02-UNIT-05",
+        "title": "प्रतिशत",
+        "nodeType": "UNIT",
+        "order": 5,
+        "parentCode": "BAS2078-G4-MATH-AREA-02",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G4-MATHEMATICS",
+        "sourcePage": "62-65",
+        "sourceSection": "Mathematics > अङ्कगणित > प्रतिशत",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Official Grade 4–5 curriculum unit heading. Grade-specific learning outcomes are stored separately in cdc_learning_outcomes."
+      },
+      {
+        "code": "BAS2078-G4-MATH-AREA-03",
+        "title": "नाप",
+        "nodeType": "CONTENT_AREA",
+        "order": 3,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G4-MATHEMATICS",
+        "sourcePage": "62-65",
+        "sourceSection": "Mathematics > Grade-wise content area and unit table",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Official curriculum content-area heading; retained as a separate grade-specific tree parent."
+      },
+      {
+        "code": "BAS2078-G4-MATH-AREA-03-UNIT-01",
+        "title": "समय",
+        "nodeType": "UNIT",
+        "order": 1,
+        "parentCode": "BAS2078-G4-MATH-AREA-03",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G4-MATHEMATICS",
+        "sourcePage": "62-65",
+        "sourceSection": "Mathematics > नाप > समय",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Official Grade 4–5 curriculum unit heading. Grade-specific learning outcomes are stored separately in cdc_learning_outcomes."
+      },
+      {
+        "code": "BAS2078-G4-MATH-AREA-03-UNIT-02",
+        "title": "मुद्रा",
+        "nodeType": "UNIT",
+        "order": 2,
+        "parentCode": "BAS2078-G4-MATH-AREA-03",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G4-MATHEMATICS",
+        "sourcePage": "62-65",
+        "sourceSection": "Mathematics > नाप > मुद्रा",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Official Grade 4–5 curriculum unit heading. Grade-specific learning outcomes are stored separately in cdc_learning_outcomes."
+      },
+      {
+        "code": "BAS2078-G4-MATH-AREA-03-UNIT-03",
+        "title": "दूरी",
+        "nodeType": "UNIT",
+        "order": 3,
+        "parentCode": "BAS2078-G4-MATH-AREA-03",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G4-MATHEMATICS",
+        "sourcePage": "62-65",
+        "sourceSection": "Mathematics > नाप > दूरी",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Official Grade 4–5 curriculum unit heading. Grade-specific learning outcomes are stored separately in cdc_learning_outcomes."
+      },
+      {
+        "code": "BAS2078-G4-MATH-AREA-03-UNIT-04",
+        "title": "क्षमता",
+        "nodeType": "UNIT",
+        "order": 4,
+        "parentCode": "BAS2078-G4-MATH-AREA-03",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G4-MATHEMATICS",
+        "sourcePage": "62-65",
+        "sourceSection": "Mathematics > नाप > क्षमता",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Official Grade 4–5 curriculum unit heading. Grade-specific learning outcomes are stored separately in cdc_learning_outcomes."
+      },
+      {
+        "code": "BAS2078-G4-MATH-AREA-03-UNIT-05",
+        "title": "तौल",
+        "nodeType": "UNIT",
+        "order": 5,
+        "parentCode": "BAS2078-G4-MATH-AREA-03",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G4-MATHEMATICS",
+        "sourcePage": "62-65",
+        "sourceSection": "Mathematics > नाप > तौल",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Official Grade 4–5 curriculum unit heading. Grade-specific learning outcomes are stored separately in cdc_learning_outcomes."
+      },
+      {
+        "code": "BAS2078-G4-MATH-AREA-03-UNIT-06",
+        "title": "परिमिति, क्षेत्रफल र आयतन",
+        "nodeType": "UNIT",
+        "order": 6,
+        "parentCode": "BAS2078-G4-MATH-AREA-03",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G4-MATHEMATICS",
+        "sourcePage": "62-65",
+        "sourceSection": "Mathematics > नाप > परिमिति, क्षेत्रफल र आयतन",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Official Grade 4–5 curriculum unit heading. Grade-specific learning outcomes are stored separately in cdc_learning_outcomes."
+      },
+      {
+        "code": "BAS2078-G4-MATH-AREA-04",
+        "title": "तथ्याङ्कशास्त्र",
+        "nodeType": "CONTENT_AREA",
+        "order": 4,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G4-MATHEMATICS",
+        "sourcePage": "62-65",
+        "sourceSection": "Mathematics > Grade-wise content area and unit table",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Official curriculum content-area heading; retained as a separate grade-specific tree parent."
+      },
+      {
+        "code": "BAS2078-G4-MATH-AREA-04-UNIT-01",
+        "title": "बिल र बजेट",
+        "nodeType": "UNIT",
+        "order": 1,
+        "parentCode": "BAS2078-G4-MATH-AREA-04",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G4-MATHEMATICS",
+        "sourcePage": "62-65",
+        "sourceSection": "Mathematics > तथ्याङ्कशास्त्र > बिल र बजेट",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Official Grade 4–5 curriculum unit heading. Grade-specific learning outcomes are stored separately in cdc_learning_outcomes."
+      },
+      {
+        "code": "BAS2078-G4-MATH-AREA-04-UNIT-02",
+        "title": "तथ्याङ्क",
+        "nodeType": "UNIT",
+        "order": 2,
+        "parentCode": "BAS2078-G4-MATH-AREA-04",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G4-MATHEMATICS",
+        "sourcePage": "62-65",
+        "sourceSection": "Mathematics > तथ्याङ्कशास्त्र > तथ्याङ्क",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Official Grade 4–5 curriculum unit heading. Grade-specific learning outcomes are stored separately in cdc_learning_outcomes."
+      },
+      {
+        "code": "BAS2078-G4-MATH-AREA-05",
+        "title": "बीजगणित",
+        "nodeType": "CONTENT_AREA",
+        "order": 5,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G4-MATHEMATICS",
+        "sourcePage": "62-65",
+        "sourceSection": "Mathematics > Grade-wise content area and unit table",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Official curriculum content-area heading; retained as a separate grade-specific tree parent."
+      },
+      {
+        "code": "BAS2078-G4-MATH-AREA-05-UNIT-01",
+        "title": "अभिव्यञ्जक",
+        "nodeType": "UNIT",
+        "order": 1,
+        "parentCode": "BAS2078-G4-MATH-AREA-05",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G4-MATHEMATICS",
+        "sourcePage": "62-65",
+        "sourceSection": "Mathematics > बीजगणित > अभिव्यञ्जक",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Official Grade 4–5 curriculum unit heading. Grade-specific learning outcomes are stored separately in cdc_learning_outcomes."
+      },
+      {
+        "code": "BAS2078-G4-MATH-AREA-05-UNIT-02",
+        "title": "समीकरण",
+        "nodeType": "UNIT",
+        "order": 2,
+        "parentCode": "BAS2078-G4-MATH-AREA-05",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G4-MATHEMATICS",
+        "sourcePage": "62-65",
+        "sourceSection": "Mathematics > बीजगणित > समीकरण",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Official Grade 4–5 curriculum unit heading. Grade-specific learning outcomes are stored separately in cdc_learning_outcomes."
+      },
+      {
+        "code": "BAS2078-G5-MATH-AREA-01",
+        "title": "ज्यामिति",
+        "nodeType": "CONTENT_AREA",
+        "order": 1,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G5-MATHEMATICS",
+        "sourcePage": "62-65",
+        "sourceSection": "Mathematics > Grade-wise content area and unit table",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Official curriculum content-area heading; retained as a separate grade-specific tree parent."
+      },
+      {
+        "code": "BAS2078-G5-MATH-AREA-01-UNIT-01",
+        "title": "रेखा र कोणहरू",
+        "nodeType": "UNIT",
+        "order": 1,
+        "parentCode": "BAS2078-G5-MATH-AREA-01",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G5-MATHEMATICS",
+        "sourcePage": "62-65",
+        "sourceSection": "Mathematics > ज्यामिति > रेखा र कोणहरू",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Official Grade 4–5 curriculum unit heading. Grade-specific learning outcomes are stored separately in cdc_learning_outcomes."
+      },
+      {
+        "code": "BAS2078-G5-MATH-AREA-01-UNIT-02",
+        "title": "ठोस वस्तुका आकारहरू",
+        "nodeType": "UNIT",
+        "order": 2,
+        "parentCode": "BAS2078-G5-MATH-AREA-01",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G5-MATHEMATICS",
+        "sourcePage": "62-65",
+        "sourceSection": "Mathematics > ज्यामिति > ठोस वस्तुका आकारहरू",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Official Grade 4–5 curriculum unit heading. Grade-specific learning outcomes are stored separately in cdc_learning_outcomes."
+      },
+      {
+        "code": "BAS2078-G5-MATH-AREA-02",
+        "title": "अङ्कगणित",
+        "nodeType": "CONTENT_AREA",
+        "order": 2,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G5-MATHEMATICS",
+        "sourcePage": "62-65",
+        "sourceSection": "Mathematics > Grade-wise content area and unit table",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Official curriculum content-area heading; retained as a separate grade-specific tree parent."
+      },
+      {
+        "code": "BAS2078-G5-MATH-AREA-02-UNIT-01",
+        "title": "सङ्ख्याको ज्ञान",
+        "nodeType": "UNIT",
+        "order": 1,
+        "parentCode": "BAS2078-G5-MATH-AREA-02",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G5-MATHEMATICS",
+        "sourcePage": "62-65",
+        "sourceSection": "Mathematics > अङ्कगणित > सङ्ख्याको ज्ञान",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Official Grade 4–5 curriculum unit heading. Grade-specific learning outcomes are stored separately in cdc_learning_outcomes."
+      },
+      {
+        "code": "BAS2078-G5-MATH-AREA-02-UNIT-02",
+        "title": "गणितका आधारभूत क्रियाहरू",
+        "nodeType": "UNIT",
+        "order": 2,
+        "parentCode": "BAS2078-G5-MATH-AREA-02",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G5-MATHEMATICS",
+        "sourcePage": "62-65",
+        "sourceSection": "Mathematics > अङ्कगणित > गणितका आधारभूत क्रियाहरू",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Official Grade 4–5 curriculum unit heading. Grade-specific learning outcomes are stored separately in cdc_learning_outcomes."
+      },
+      {
+        "code": "BAS2078-G5-MATH-AREA-02-UNIT-03",
+        "title": "भिन्न",
+        "nodeType": "UNIT",
+        "order": 3,
+        "parentCode": "BAS2078-G5-MATH-AREA-02",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G5-MATHEMATICS",
+        "sourcePage": "62-65",
+        "sourceSection": "Mathematics > अङ्कगणित > भिन्न",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Official Grade 4–5 curriculum unit heading. Grade-specific learning outcomes are stored separately in cdc_learning_outcomes."
+      },
+      {
+        "code": "BAS2078-G5-MATH-AREA-02-UNIT-04",
+        "title": "दशमलव",
+        "nodeType": "UNIT",
+        "order": 4,
+        "parentCode": "BAS2078-G5-MATH-AREA-02",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G5-MATHEMATICS",
+        "sourcePage": "62-65",
+        "sourceSection": "Mathematics > अङ्कगणित > दशमलव",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Official Grade 4–5 curriculum unit heading. Grade-specific learning outcomes are stored separately in cdc_learning_outcomes."
+      },
+      {
+        "code": "BAS2078-G5-MATH-AREA-02-UNIT-05",
+        "title": "प्रतिशत",
+        "nodeType": "UNIT",
+        "order": 5,
+        "parentCode": "BAS2078-G5-MATH-AREA-02",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G5-MATHEMATICS",
+        "sourcePage": "62-65",
+        "sourceSection": "Mathematics > अङ्कगणित > प्रतिशत",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Official Grade 4–5 curriculum unit heading. Grade-specific learning outcomes are stored separately in cdc_learning_outcomes."
+      },
+      {
+        "code": "BAS2078-G5-MATH-AREA-03",
+        "title": "नाप",
+        "nodeType": "CONTENT_AREA",
+        "order": 3,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G5-MATHEMATICS",
+        "sourcePage": "62-65",
+        "sourceSection": "Mathematics > Grade-wise content area and unit table",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Official curriculum content-area heading; retained as a separate grade-specific tree parent."
+      },
+      {
+        "code": "BAS2078-G5-MATH-AREA-03-UNIT-01",
+        "title": "समय",
+        "nodeType": "UNIT",
+        "order": 1,
+        "parentCode": "BAS2078-G5-MATH-AREA-03",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G5-MATHEMATICS",
+        "sourcePage": "62-65",
+        "sourceSection": "Mathematics > नाप > समय",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Official Grade 4–5 curriculum unit heading. Grade-specific learning outcomes are stored separately in cdc_learning_outcomes."
+      },
+      {
+        "code": "BAS2078-G5-MATH-AREA-03-UNIT-02",
+        "title": "मुद्रा",
+        "nodeType": "UNIT",
+        "order": 2,
+        "parentCode": "BAS2078-G5-MATH-AREA-03",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G5-MATHEMATICS",
+        "sourcePage": "62-65",
+        "sourceSection": "Mathematics > नाप > मुद्रा",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Official Grade 4–5 curriculum unit heading. Grade-specific learning outcomes are stored separately in cdc_learning_outcomes."
+      },
+      {
+        "code": "BAS2078-G5-MATH-AREA-03-UNIT-03",
+        "title": "दूरी",
+        "nodeType": "UNIT",
+        "order": 3,
+        "parentCode": "BAS2078-G5-MATH-AREA-03",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G5-MATHEMATICS",
+        "sourcePage": "62-65",
+        "sourceSection": "Mathematics > नाप > दूरी",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Official Grade 4–5 curriculum unit heading. Grade-specific learning outcomes are stored separately in cdc_learning_outcomes."
+      },
+      {
+        "code": "BAS2078-G5-MATH-AREA-03-UNIT-04",
+        "title": "क्षमता",
+        "nodeType": "UNIT",
+        "order": 4,
+        "parentCode": "BAS2078-G5-MATH-AREA-03",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G5-MATHEMATICS",
+        "sourcePage": "62-65",
+        "sourceSection": "Mathematics > नाप > क्षमता",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Official Grade 4–5 curriculum unit heading. Grade-specific learning outcomes are stored separately in cdc_learning_outcomes."
+      },
+      {
+        "code": "BAS2078-G5-MATH-AREA-03-UNIT-05",
+        "title": "तौल",
+        "nodeType": "UNIT",
+        "order": 5,
+        "parentCode": "BAS2078-G5-MATH-AREA-03",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G5-MATHEMATICS",
+        "sourcePage": "62-65",
+        "sourceSection": "Mathematics > नाप > तौल",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Official Grade 4–5 curriculum unit heading. Grade-specific learning outcomes are stored separately in cdc_learning_outcomes."
+      },
+      {
+        "code": "BAS2078-G5-MATH-AREA-03-UNIT-06",
+        "title": "परिमिति, क्षेत्रफल र आयतन",
+        "nodeType": "UNIT",
+        "order": 6,
+        "parentCode": "BAS2078-G5-MATH-AREA-03",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G5-MATHEMATICS",
+        "sourcePage": "62-65",
+        "sourceSection": "Mathematics > नाप > परिमिति, क्षेत्रफल र आयतन",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Official Grade 4–5 curriculum unit heading. Grade-specific learning outcomes are stored separately in cdc_learning_outcomes."
+      },
+      {
+        "code": "BAS2078-G5-MATH-AREA-04",
+        "title": "तथ्याङ्कशास्त्र",
+        "nodeType": "CONTENT_AREA",
+        "order": 4,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G5-MATHEMATICS",
+        "sourcePage": "62-65",
+        "sourceSection": "Mathematics > Grade-wise content area and unit table",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Official curriculum content-area heading; retained as a separate grade-specific tree parent."
+      },
+      {
+        "code": "BAS2078-G5-MATH-AREA-04-UNIT-01",
+        "title": "बिल र बजेट",
+        "nodeType": "UNIT",
+        "order": 1,
+        "parentCode": "BAS2078-G5-MATH-AREA-04",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G5-MATHEMATICS",
+        "sourcePage": "62-65",
+        "sourceSection": "Mathematics > तथ्याङ्कशास्त्र > बिल र बजेट",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Official Grade 4–5 curriculum unit heading. Grade-specific learning outcomes are stored separately in cdc_learning_outcomes."
+      },
+      {
+        "code": "BAS2078-G5-MATH-AREA-04-UNIT-02",
+        "title": "तथ्याङ्क",
+        "nodeType": "UNIT",
+        "order": 2,
+        "parentCode": "BAS2078-G5-MATH-AREA-04",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G5-MATHEMATICS",
+        "sourcePage": "62-65",
+        "sourceSection": "Mathematics > तथ्याङ्कशास्त्र > तथ्याङ्क",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Official Grade 4–5 curriculum unit heading. Grade-specific learning outcomes are stored separately in cdc_learning_outcomes."
+      },
+      {
+        "code": "BAS2078-G5-MATH-AREA-05",
+        "title": "बीजगणित",
+        "nodeType": "CONTENT_AREA",
+        "order": 5,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G5-MATHEMATICS",
+        "sourcePage": "62-65",
+        "sourceSection": "Mathematics > Grade-wise content area and unit table",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Official curriculum content-area heading; retained as a separate grade-specific tree parent."
+      },
+      {
+        "code": "BAS2078-G5-MATH-AREA-05-UNIT-01",
+        "title": "अभिव्यञ्जक",
+        "nodeType": "UNIT",
+        "order": 1,
+        "parentCode": "BAS2078-G5-MATH-AREA-05",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G5-MATHEMATICS",
+        "sourcePage": "62-65",
+        "sourceSection": "Mathematics > बीजगणित > अभिव्यञ्जक",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Official Grade 4–5 curriculum unit heading. Grade-specific learning outcomes are stored separately in cdc_learning_outcomes."
+      },
+      {
+        "code": "BAS2078-G5-MATH-AREA-05-UNIT-02",
+        "title": "समीकरण",
+        "nodeType": "UNIT",
+        "order": 2,
+        "parentCode": "BAS2078-G5-MATH-AREA-05",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G5-MATHEMATICS",
+        "sourcePage": "62-65",
+        "sourceSection": "Mathematics > बीजगणित > समीकरण",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Official Grade 4–5 curriculum unit heading. Grade-specific learning outcomes are stored separately in cdc_learning_outcomes."
       }
     ],
     "cdc_learning_outcomes": [
