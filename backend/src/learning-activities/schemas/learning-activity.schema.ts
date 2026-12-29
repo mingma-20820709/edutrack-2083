@@ -171,9 +171,6 @@ export class LearningOutcome {
   educationLevel?: string;
 
   @Prop({ trim: true })
-  sourceVersion?: string;
-
-  @Prop({ trim: true })
   outcomeText?: string;
 
   @Prop({ trim: true })
@@ -391,7 +388,7 @@ skipSchoolTenant(AssessmentScaleSchema);
  */
 @Schema({ timestamps: true, collection: 'cdc_learning_indicators' })
 export class LearningIndicator {
-  @Prop({ required: true, unique: true, trim: true, uppercase: true })
+  @Prop({ required: true, trim: true, uppercase: true })
   indicatorCode: string;
 
   @Prop({ type: Types.ObjectId, ref: LearningOutcome.name, required: true, index: true })
@@ -432,4 +429,5 @@ export class LearningIndicator {
 }
 export const LearningIndicatorSchema = SchemaFactory.createForClass(LearningIndicator);
 skipSchoolTenant(LearningIndicatorSchema);
+LearningIndicatorSchema.index({ sourceCode: 1, sourceVersion: 1, indicatorCode: 1 }, { unique: true });
 LearningIndicatorSchema.index({ outcomeId: 1, order: 1 }, { unique: true });
