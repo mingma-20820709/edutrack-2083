@@ -46,6 +46,7 @@ const emptyForm = {
   descriptionNepali: '',
   attributeKey: '',
   attributeType: 'TEXT',
+  attributeSemanticType: '',
   attributeValue: '',
   attributeValueNepali: '',
   attributeEndValue: '',
@@ -171,6 +172,9 @@ export function GkKnowledgeRecordsPage() {
         default:
           if (form.attributeValue.trim()) attributes = [{ key, valueType: 'TEXT', textValue: form.attributeValue.trim() }];
       }
+    }
+    if (form.attributeSemanticType) {
+      attributes = attributes.map((attribute) => ({ ...attribute, semanticType: form.attributeSemanticType }));
     }
     if (form.attributeValueNepali.trim()) {
       attributes = attributes.map((attribute) => ({ ...attribute, displayValueNepali: form.attributeValueNepali.trim() }));
@@ -353,6 +357,15 @@ export function GkKnowledgeRecordsPage() {
           <Text fw={600} size="sm">Optional typed fact</Text>
           <SimpleGrid cols={{ base: 1, sm: 2 }}>
             <TextInput label="Attribute key" placeholder="e.g. DATE_OF_BIRTH, CAPITAL_OF" value={form.attributeKey} onChange={(event) => setForm((old) => ({ ...old, attributeKey: event.currentTarget.value }))} />
+            <Select label="Semantic answer type (recommended)" clearable value={form.attributeSemanticType || null} onChange={(value) => setForm((old) => ({ ...old, attributeSemanticType: value || '' }))} description="Controls which verified facts may be used as answer choices. Required when the attribute key cannot be safely inferred." data={[
+              { value: 'PERSON', label: 'Person' }, { value: 'COUNTRY', label: 'Country' }, { value: 'PROVINCE', label: 'Province' },
+              { value: 'DISTRICT', label: 'District' }, { value: 'CITY', label: 'City' }, { value: 'PLACE', label: 'Place' },
+              { value: 'RIVER', label: 'River' }, { value: 'LAKE', label: 'Lake' }, { value: 'MOUNTAIN', label: 'Mountain' },
+              { value: 'ORGANISATION', label: 'Organisation' }, { value: 'EVENT', label: 'Event' }, { value: 'BOOK', label: 'Book' },
+              { value: 'LANGUAGE', label: 'Language' }, { value: 'NUMBER', label: 'Number' }, { value: 'CURRENCY', label: 'Currency' },
+              { value: 'DURATION', label: 'Duration' }, { value: 'DATE', label: 'Date' }, { value: 'YEAR', label: 'Year' },
+              { value: 'TEXT', label: 'Text' }, { value: 'BOOLEAN', label: 'Yes / No' },
+            ]} />
             <Select label="Value type" value={form.attributeType} onChange={(value) => setForm((old) => ({ ...old, attributeType: value || 'TEXT', attributeValue: '', attributeEndValue: '' }))} data={[
               { value: 'TEXT', label: 'Text' }, { value: 'NUMBER', label: 'Number' }, { value: 'YEAR', label: 'Year' },
               { value: 'DATE', label: 'Date' }, { value: 'DATE_RANGE', label: 'Date range' },
