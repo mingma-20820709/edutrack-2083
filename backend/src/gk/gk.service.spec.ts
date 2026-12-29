@@ -106,6 +106,13 @@ describe('GkService', () => {
     expect(() => validate([{ key: 'FOUNDING_YEAR', valueType: 'YEAR', numberValue: 1950, textValue: '1950' }])).toThrow(BadRequestException);
   });
 
+  it('accepts expanded geographic and heritage semantic answer types only with entity-compatible storage', () => {
+    const validate = (service as unknown as { assertKnowledgeAttributes: (attributes: any[]) => void }).assertKnowledgeAttributes.bind(service);
+    expect(() => validate([{ key: 'CONTINENT', valueType: 'TEXT', semanticType: 'CONTINENT', textValue: 'Asia' }])).not.toThrow();
+    expect(() => validate([{ key: 'NATIONAL_PARK', valueType: 'LOCATION', semanticType: 'NATIONAL_PARK', locationName: 'Chitwan National Park' }])).not.toThrow();
+    expect(() => validate([{ key: 'OCEAN', valueType: 'NUMBER', semanticType: 'OCEAN', numberValue: 5 }])).toThrow(BadRequestException);
+  });
+
   it('accepts structured locations and validates coordinate pairs and ranges', () => {
     const validate = (service as unknown as { assertKnowledgeAttributes: (attributes: any[]) => void }).assertKnowledgeAttributes.bind(service);
     expect(() => validate([{ key: 'LOCATION', valueType: 'LOCATION', locationName: 'Kathmandu', locationCountry: 'Nepal', latitude: 27.7172, longitude: 85.324 }])).not.toThrow();
