@@ -125,7 +125,7 @@ export class GkService {
   }
 
   private normalizeKnowledgeAnswer(value: string): string {
-    return value.normalize('NFKC').trim().replace(/\\s+/g, ' ').toLocaleLowerCase();
+    return value.normalize('NFKC').trim().replace(/\s+/g, ' ').toLocaleLowerCase();
   }
 
   private knowledgeAttributeLabel(key: string): string {
