@@ -3,7 +3,7 @@ import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard.js';
 import { RolesGuard } from '../auth/guards/roles.guard.js';
 import { Roles } from '../auth/decorators/roles.decorator.js';
-import { ACADEMIC_STAFF_ROLES, UserRole } from '../users/schemas/user.schema.js';
+import { UserRole } from '../users/schemas/user.schema.js';
 import {
   CreateLearningIndicatorDto, CreateLearningOutcomeDto, UpdateLearningIndicatorDto, UpdateLearningOutcomeDto,
 } from './dto/learning-curriculum-admin.dto.js';
@@ -13,7 +13,7 @@ import { LearningCurriculumAdminService } from './learning-curriculum-admin.serv
 @ApiBearerAuth()
 @Controller('learning-activities/admin')
 @UseGuards(JwtAuthGuard, RolesGuard)
-@Roles(...ACADEMIC_STAFF_ROLES, UserRole.PLATFORM_ADMIN)
+@Roles(UserRole.PLATFORM_ADMIN)
 export class LearningCurriculumAdminController {
   constructor(private readonly service: LearningCurriculumAdminService) {}
 
