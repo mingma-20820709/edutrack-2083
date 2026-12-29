@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model } from 'mongoose';
 import {
@@ -67,6 +67,59 @@ export class CdcCurriculumService {
   listThemes(filters: CurriculumFilters) {
     return this.themes.find(this.buildQuery(filters)).sort({ grade: 1, order: 1, themeCode: 1 })
       .limit(this.safeLimit(filters.limit)).lean().exec();
+  }
+
+  async createStructure(kind: 'domain' | 'competency' | 'theme', dto: {
+    sourceId: string; sourceCode: string; sourceVersion: string; educationLevel: string;
+    grade: number; code: string; title: string; titleNe?: string; description?: string;
+    descriptionNe?: string; parentCode?: string; subjectCode?: string; order?: number;
+    sourceLocation: Record<string, unknown>;
+  }) {
+    const common = {
+      sourceId: dto.sourceId, sourceCode: dto.sourceCode.trim().toUpperCase(),
+      sourceVersion: dto.sourceVersion.trim(), educationLevel: dto.educationLevel,
+      grade: dto.grade, subjectCode: dto.subjectCode?.trim().toUpperCase(),
+      sourceLocation: dto.sourceLocation, verificationStatus: 'pending_review', isActive: true,
+    };
+    if (kind === 'domain') return this.domains.create({
+      ...common, domainCode: dto.code.trim().toUpperCase(), parentDomainCode: dto.parentCode?.trim().toUpperCase(),
+      title: dto.title.trim(), titleNe: dto.titleNe, description: dto.description, descriptionNe: dto.descriptionNe,
+    });
+    if (kind === 'competency') return this.competencies.create({
+      ...common, competencyCode: dto.code.trim().toUpperCase(), domainCode: dto.parentCode?.trim().toUpperCase(),
+      statement: dto.title.trim(), statementNe: dto.titleNe, explanation: dto.description, explanationNe: dto.descriptionNe,
+    });
+    return this.themes.create({
+      ...common, themeCode: dto.code.trim().toUpperCase(), parentThemeCode: dto.parentCode?.trim().toUpperCase(),
+      title: dto.title.trim(), titleNe: dto.titleNe, description: dto.description, descriptionNe: dto.descriptionNe, order: dto.order,
+    });
+  }
+
+  async updateStructure(kind: 'domain' | 'competency' | 'theme', id: string, dto: Record<string, unknown>) {
+    const model = kind === 'domain' ? this.domains : kind === 'competency' ? this.competencies : this.themes;
+    const update: Record<string, unknown> = { ...dto };
+    if (dto.parentCode !== undefined) {
+      update[kind === 'domain' ? 'parentDomainCode' : kind === 'competency' ? 'domainCode' : 'parentThemeCode'] = String(dto.parentCode).trim().toUpperCase();
+      delete update.parentCode;
+    }
+    if (kind === 'competency') {
+      if (dto.title !== undefined) update.statement = dto.title;
+      if (dto.titleNe !== undefined) update.statementNe = dto.titleNe;
+      if (dto.description !== undefined) update.explanation = dto.description;
+      if (dto.descriptionNe !== undefined) update.explanationNe = dto.descriptionNe;
+      delete update.title; delete update.titleNe; delete update.description; delete update.descriptionNe;
+    }
+    if (dto.subjectCode !== undefined) update.subjectCode = String(dto.subjectCode).trim().toUpperCase();
+    const result = await model.findByIdAndUpdate(id, update, { new: true, runValidators: true }).exec();
+    if (!result) throw new NotFoundException('CDC curriculum record not found');
+    return result;
+  }
+
+  async archiveStructure(kind: 'domain' | 'competency' | 'theme', id: string) {
+    const model = kind === 'domain' ? this.domains : kind === 'competency' ? this.competencies : this.themes;
+    const result = await model.findByIdAndUpdate(id, { isActive: false }, { new: true }).exec();
+    if (!result) throw new NotFoundException('CDC curriculum record not found');
+    return result;
   }
 
   listTopics(filters: CurriculumFilters) {
