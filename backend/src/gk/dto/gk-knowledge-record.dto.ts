@@ -67,6 +67,13 @@ export class QueryGkKnowledgeRecordsDto {
   @IsOptional() @Type(() => Number) page = 1;
   @IsOptional() @Type(() => Number) limit = 20;
 }
+export class GenerateGkQuestionFromKnowledgeDto {
+  @IsMongoId() knowledgeRecordId: string;
+  @IsString() @IsNotEmpty() @MaxLength(80) attributeKey: string;
+  @IsOptional() @IsEnum(['english', 'nepali', 'bilingual']) language?: 'english' | 'nepali' | 'bilingual';
+  @IsOptional() @IsEnum(['easy', 'medium', 'hard']) difficulty?: 'easy' | 'medium' | 'hard';
+}
+
 export class ReviewGkKnowledgeRecordDto {
   @IsEnum(['approved', 'rejected']) status: 'approved' | 'rejected';
 }
