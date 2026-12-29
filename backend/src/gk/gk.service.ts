@@ -357,6 +357,9 @@ export class GkService {
   }
 
   async createKnowledgeRecord(dto: CreateGkKnowledgeRecordDto, userId: string) {
+    if (dto.verificationStatus === 'verified') {
+      throw new BadRequestException('New knowledge records must pass a separate verification step before they can be marked verified');
+    }
     await this.assertCategory(dto.categoryId, dto.subcategoryId, dto.topicId);
     await this.assertKnowledgeCategoryScope(dto.categoryId, dto.knowledgeScope);
     this.assertKnowledgeValidity(dto.validFrom, dto.validUntil);
@@ -391,6 +394,9 @@ export class GkService {
     await this.assertKnowledgeRelationships(dto.relationships ?? []);
     const nextStatus = dto.verificationStatus ?? record.verificationStatus;
     const nextSources = dto.sources ?? record.sources;
+    if (dto.verificationStatus === 'verified' && !nextSources?.length) {
+      throw new BadRequestException('Attach at least one source before marking a knowledge record verified');
+    }
     if (dto.status === 'approved' && (nextStatus !== 'verified' || !nextSources?.length)) {
       throw new BadRequestException('A knowledge record needs verified status and at least one source before approval');
     }
@@ -400,7 +406,7 @@ export class GkService {
     record.topicId = topicId ? new Types.ObjectId(topicId) : undefined;
     if (dto.relationships) record.relationships = dto.relationships.map((item) => ({ ...item, targetRecordId: new Types.ObjectId(item.targetRecordId) })) as any;
     if (dto.attributes) record.attributes = dto.attributes.map((item) => ({ ...item, recordValue: item.recordValue ? new Types.ObjectId(item.recordValue) : undefined })) as any;
-    if (dto.verificationStatus === 'verified' && !record.verifiedAt) record.verifiedAt = new Date();
+    if (dto.verificationStatus === 'verified') record.verifiedAt = new Date();
     if (dto.recordType) record.recordType = dto.recordType.toUpperCase();
     return record.save();
   }
