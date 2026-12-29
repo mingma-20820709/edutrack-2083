@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - feat/period-wise-gk-growth-quizzes
+      - feat/independent-public-gk
   pull_request:
     branches:
       - main
