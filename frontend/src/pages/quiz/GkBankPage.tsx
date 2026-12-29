@@ -143,8 +143,9 @@ export function GkBankPage() {
       return;
     }
     setSaving(true);
+    const { verificationStatus: _verificationStatus, ...editableForm } = form;
     const payload = {
-      ...form,
+      ...editableForm,
       options,
       mediaUrl: form.mediaUrl || undefined,
       mediaType: form.mediaType || undefined,
