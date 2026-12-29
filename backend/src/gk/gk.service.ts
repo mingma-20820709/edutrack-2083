@@ -54,7 +54,24 @@ export class GkService {
       filter.verificationStatus = 'verified';
     }
     else if (query.status) filter.status = query.status;
-    if (query.categoryId) filter.categoryId = new Types.ObjectId(query.categoryId);
+    if (query.knowledgeScope) {
+      const scopedCategories = await this.categoryModel.find({
+        scope: 'global',
+        knowledgeScope: query.knowledgeScope,
+        parentId: null,
+        isActive: true,
+      }).select('_id').lean();
+      const scopedIds = scopedCategories.map((category) => String(category._id));
+      if (query.categoryId) {
+        filter.categoryId = scopedIds.includes(query.categoryId)
+          ? new Types.ObjectId(query.categoryId)
+          : { $in: [] };
+      } else {
+        filter.categoryId = { $in: scopedCategories.map((category) => category._id) };
+      }
+    } else if (query.categoryId) {
+      filter.categoryId = new Types.ObjectId(query.categoryId);
+    }
     if (query.subcategoryId) filter.subcategoryId = new Types.ObjectId(query.subcategoryId);
     if (query.subtopicId) filter.subtopicId = new Types.ObjectId(query.subtopicId);
     if (role === UserRole.PLATFORM_ADMIN && query.verificationStatus) filter.verificationStatus = query.verificationStatus;
