@@ -6,6 +6,7 @@ export const GK_KNOWLEDGE_SCOPES = ['NEPAL', 'WORLD'] as const;
 export const GK_KNOWLEDGE_STATUSES = ['draft', 'pending', 'approved', 'rejected'] as const;
 export const GK_VERIFICATION_STATES = ['unverified', 'verified', 'needs_review'] as const;
 export const GK_ATTRIBUTE_TYPES = ['TEXT', 'NUMBER', 'DATE', 'YEAR', 'DATE_RANGE', 'BOOLEAN', 'RECORD_REF', 'LOCATION'] as const;
+export const GK_ATTRIBUTE_SEMANTIC_TYPES = ['PERSON', 'COUNTRY', 'PROVINCE', 'DISTRICT', 'CITY', 'PLACE', 'RIVER', 'LAKE', 'MOUNTAIN', 'ORGANISATION', 'EVENT', 'BOOK', 'LANGUAGE', 'NUMBER', 'CURRENCY', 'DURATION', 'DATE', 'YEAR', 'TEXT', 'BOOLEAN'] as const;
 
 @Schema({ _id: false })
 export class GkKnowledgeLabel {
@@ -18,6 +19,7 @@ export const GkKnowledgeLabelSchema = SchemaFactory.createForClass(GkKnowledgeLa
 export class GkKnowledgeAttribute {
   @Prop({ required: true, trim: true, uppercase: true, maxlength: 80 }) key: string;
   @Prop({ required: true, enum: GK_ATTRIBUTE_TYPES }) valueType: typeof GK_ATTRIBUTE_TYPES[number];
+  @Prop({ type: String, enum: GK_ATTRIBUTE_SEMANTIC_TYPES }) semanticType?: typeof GK_ATTRIBUTE_SEMANTIC_TYPES[number];
   @Prop({ type: String }) textValue?: string;
   @Prop({ type: Number }) numberValue?: number;
   @Prop({ type: Date }) dateValue?: Date;
