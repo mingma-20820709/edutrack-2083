@@ -28,6 +28,7 @@ describe('GkController access policy', () => {
     'update',
     'review',
     'remove',
+    'reviewQuestionReport',
   ] as const;
 
   it('allows authorized school roles to read the published global GK bank', () => {
@@ -84,4 +85,18 @@ describe('GkController access policy', () => {
       }
     }
   });
+  it('allows school staff to submit correction reports but reserves review for Platform Admin', () => {
+    const reportRoles = rolesFor('createQuestionReport');
+    expect(reportRoles).toContain(UserRole.ADMIN);
+    expect(reportRoles).toContain(UserRole.TEACHER);
+    expect(reportRoles).toContain(UserRole.QUIZ_COORDINATOR);
+    expect(reportRoles).not.toContain(UserRole.PLATFORM_ADMIN);
+    expect(rolesFor('questionReports')).toEqual([UserRole.PLATFORM_ADMIN]);
+    expect(rolesFor('reviewQuestionReport')).toEqual([UserRole.PLATFORM_ADMIN]);
+    expect(canActivate('createQuestionReport', UserRole.TEACHER)).toBe(true);
+    expect(canActivate('createQuestionReport', UserRole.PLATFORM_ADMIN)).toBe(false);
+    expect(canActivate('questionReports', UserRole.PLATFORM_ADMIN)).toBe(true);
+    expect(() => canActivate('questionReports', UserRole.ADMIN)).toThrow(ForbiddenException);
+  });
+
 });
