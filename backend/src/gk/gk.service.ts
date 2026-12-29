@@ -279,6 +279,20 @@ export class GkService {
           !item.sourceName?.trim() && !item.sourceUrl?.trim()) {
         throw new BadRequestException(`Import row ${index + 1} needs knowledge-record provenance or a named source reference`);
       }
+      if (!item.difficulty || !item.language || !item.questionFormat || !item.presentationType) {
+        throw new BadRequestException(`Import row ${index + 1} must explicitly provide difficulty, language, questionFormat and presentationType`);
+      }
+      if (!item.explanation?.trim()) {
+        throw new BadRequestException(`Import row ${index + 1} needs an evidence-based English explanation`);
+      }
+      if (item.language !== 'english') {
+        if (!item.textNepali?.trim() || !item.correctAnswerNepali?.trim() || !item.explanationNepali?.trim()) {
+          throw new BadRequestException(`Import row ${index + 1} needs reviewed Nepali question, answer and explanation text for its selected language`);
+        }
+        if ((item.options ?? []).some((option) => !option.textNepali?.trim())) {
+          throw new BadRequestException(`Import row ${index + 1} needs reviewed Nepali text for every displayed option`);
+        }
+      }
       const topicId = item.topicId ?? item.subtopicId;
       if (item.topicId && item.subtopicId && item.topicId !== item.subtopicId) {
         throw new BadRequestException(`Import row ${index + 1} has conflicting topicId and legacy subtopicId values`);
