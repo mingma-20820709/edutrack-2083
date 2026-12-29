@@ -1,0 +1,81 @@
+import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
+import { Types } from 'mongoose';
+import { skipSchoolTenant } from '../../schools/school-tenant.plugin.js';
+
+export const GK_KNOWLEDGE_SCOPES = ['NEPAL', 'WORLD'] as const;
+export const GK_KNOWLEDGE_STATUSES = ['draft', 'pending', 'approved', 'rejected'] as const;
+export const GK_VERIFICATION_STATES = ['unverified', 'verified', 'needs_review'] as const;
+export const GK_ATTRIBUTE_TYPES = ['TEXT', 'NUMBER', 'DATE', 'YEAR', 'DATE_RANGE', 'BOOLEAN', 'RECORD_REF', 'LOCATION'] as const;
+
+@Schema({ _id: false })
+export class GkKnowledgeLabel {
+  @Prop({ required: true, trim: true, maxlength: 300 }) value: string;
+  @Prop({ trim: true, maxlength: 300 }) valueNepali?: string;
+}
+export const GkKnowledgeLabelSchema = SchemaFactory.createForClass(GkKnowledgeLabel);
+
+@Schema({ _id: false })
+export class GkKnowledgeAttribute {
+  @Prop({ required: true, trim: true, uppercase: true, maxlength: 80 }) key: string;
+  @Prop({ required: true, enum: GK_ATTRIBUTE_TYPES }) valueType: typeof GK_ATTRIBUTE_TYPES[number];
+  @Prop({ type: String }) textValue?: string;
+  @Prop({ type: Number }) numberValue?: number;
+  @Prop({ type: Date }) dateValue?: Date;
+  @Prop({ type: Boolean }) booleanValue?: boolean;
+  @Prop({ type: Types.ObjectId, ref: 'GkKnowledgeRecord' }) recordValue?: Types.ObjectId;
+  @Prop({ trim: true, maxlength: 300 }) displayValue?: string;
+  @Prop({ trim: true, maxlength: 300 }) displayValueNepali?: string;
+}
+export const GkKnowledgeAttributeSchema = SchemaFactory.createForClass(GkKnowledgeAttribute);
+
+@Schema({ _id: false })
+export class GkKnowledgeRelationship {
+  @Prop({ required: true, trim: true, uppercase: true, maxlength: 80 }) relationType: string;
+  @Prop({ type: Types.ObjectId, ref: 'GkKnowledgeRecord', required: true }) targetRecordId: Types.ObjectId;
+  @Prop({ type: Date }) validFrom?: Date;
+  @Prop({ type: Date }) validUntil?: Date;
+  @Prop({ trim: true, maxlength: 500 }) note?: string;
+}
+export const GkKnowledgeRelationshipSchema = SchemaFactory.createForClass(GkKnowledgeRelationship);
+
+@Schema({ _id: false })
+export class GkKnowledgeSource {
+  @Prop({ required: true, trim: true, maxlength: 200 }) name: string;
+  @Prop({ trim: true, maxlength: 1500 }) url?: string;
+  @Prop({ type: Date }) publishedAt?: Date;
+  @Prop({ trim: true, maxlength: 1000 }) locator?: string;
+}
+export const GkKnowledgeSourceSchema = SchemaFactory.createForClass(GkKnowledgeSource);
+
+@Schema({ timestamps: true, collection: 'gk_knowledge_records' })
+export class GkKnowledgeRecord {
+  @Prop({ type: String, enum: ['global'], default: 'global', required: true }) scope: 'global';
+  @Prop({ required: true, enum: GK_KNOWLEDGE_SCOPES }) knowledgeScope: typeof GK_KNOWLEDGE_SCOPES[number];
+  @Prop({ type: Types.ObjectId, ref: 'GkCategory', required: true }) categoryId: Types.ObjectId;
+  @Prop({ type: Types.ObjectId, ref: 'GkCategory' }) subcategoryId?: Types.ObjectId;
+  @Prop({ type: Types.ObjectId, ref: 'GkCategory' }) topicId?: Types.ObjectId;
+  @Prop({ required: true, trim: true, uppercase: true, maxlength: 80 }) recordType: string;
+  @Prop({ required: true, trim: true, maxlength: 300 }) title: string;
+  @Prop({ trim: true, maxlength: 300 }) titleNepali?: string;
+  @Prop({ trim: true, maxlength: 3000 }) description?: string;
+  @Prop({ trim: true, maxlength: 3000 }) descriptionNepali?: string;
+  @Prop({ type: [String], default: [] }) aliases: string[];
+  @Prop({ type: [GkKnowledgeAttributeSchema], default: [] }) attributes: GkKnowledgeAttribute[];
+  @Prop({ type: [GkKnowledgeRelationshipSchema], default: [] }) relationships: GkKnowledgeRelationship[];
+  @Prop({ type: [GkKnowledgeSourceSchema], default: [] }) sources: GkKnowledgeSource[];
+  @Prop({ type: String, enum: GK_VERIFICATION_STATES, default: 'unverified' }) verificationStatus: typeof GK_VERIFICATION_STATES[number];
+  @Prop({ type: String, enum: GK_KNOWLEDGE_STATUSES, default: 'draft' }) status: typeof GK_KNOWLEDGE_STATUSES[number];
+  @Prop({ type: Date }) validFrom?: Date;
+  @Prop({ type: Date }) validUntil?: Date;
+  @Prop({ type: Date }) verifiedAt?: Date;
+  @Prop({ type: Types.ObjectId, ref: 'User' }) createdBy?: Types.ObjectId;
+  @Prop({ type: Types.ObjectId, ref: 'User' }) reviewedBy?: Types.ObjectId;
+  @Prop({ type: Date }) reviewedAt?: Date;
+  @Prop({ type: [String], default: [] }) tags: string[];
+}
+export const GkKnowledgeRecordSchema = SchemaFactory.createForClass(GkKnowledgeRecord);
+skipSchoolTenant(GkKnowledgeRecordSchema);
+GkKnowledgeRecordSchema.index({ knowledgeScope: 1, categoryId: 1, subcategoryId: 1, topicId: 1, status: 1 });
+GkKnowledgeRecordSchema.index({ recordType: 1, title: 1 });
+GkKnowledgeRecordSchema.index({ status: 1, verificationStatus: 1, updatedAt: -1 });
+GkKnowledgeRecordSchema.index({ title: 'text', titleNepali: 'text', description: 'text', aliases: 'text' });
