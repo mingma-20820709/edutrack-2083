@@ -210,6 +210,28 @@ export class GkService {
     return labels[key.toUpperCase()] || key.toLowerCase().replace(/_/g, ' ');
   }
 
+  private assertMediaConfiguration(
+    questionFormat: 'TEXT' | 'IMAGE' | undefined,
+    presentationType: string | undefined,
+    mediaUrl: string | undefined,
+    mediaType: string | undefined,
+  ) {
+    const visualPresentations = ['image', 'symbol', 'diagram', 'map', 'equation'];
+    const expectedType = presentationType === 'text' || !presentationType
+      ? undefined
+      : visualPresentations.includes(presentationType) ? 'image' : presentationType;
+    const requiresMedia = questionFormat === 'IMAGE' || Boolean(expectedType);
+    if (requiresMedia && !mediaUrl?.trim()) {
+      throw new BadRequestException('A media URL is required for non-text question presentation');
+    }
+    if (questionFormat === 'IMAGE' && mediaType !== 'image') {
+      throw new BadRequestException('Image-based questions must use an image media asset');
+    }
+    if (expectedType && mediaType !== expectedType) {
+      throw new BadRequestException(`The selected ${presentationType} presentation requires a ${expectedType} media asset`);
+    }
+  }
+
   async create(dto: CreateGkQuestionDto, userId: string) {
     if (dto.verificationStatus === 'verified' || dto.verifiedAt) {
       throw new BadRequestException('New GK questions must pass a separate verification step before they can be marked verified');
@@ -225,9 +247,7 @@ export class GkService {
     this.assertValidityWindow(dto.validFrom, dto.validUntil);
     this.assertVerificationSource(dto.verificationStatus, dto.sourceName, dto.sourceUrl);
     this.assertQuestionAnswerConfiguration(dto.type, dto.options ?? []);
-    if ((dto.questionFormat === 'IMAGE' || (dto.presentationType && dto.presentationType !== 'text')) && !dto.mediaUrl?.trim()) {
-      throw new BadRequestException('A media URL is required for non-text question presentation');
-    }
+    this.assertMediaConfiguration(dto.questionFormat, dto.presentationType, dto.mediaUrl, dto.mediaType);
     const options = dto.options ?? [];
     return new this.questionModel({
       ...dto,
@@ -356,9 +376,7 @@ export class GkService {
     question.subtopicId = subtopicId ? new Types.ObjectId(subtopicId) : undefined;
     if (dto.knowledgeRecordIds) question.knowledgeRecordIds = dto.knowledgeRecordIds.map((id) => new Types.ObjectId(id));
     this.assertQuestionAnswerConfiguration(question.type, question.options ?? []);
-    if ((question.questionFormat === 'IMAGE' || (question.presentationType && question.presentationType !== 'text')) && !question.mediaUrl?.trim()) {
-      throw new BadRequestException('A media URL is required for non-text question presentation');
-    }
+    this.assertMediaConfiguration(question.questionFormat, question.presentationType, question.mediaUrl, question.mediaType);
     return question.save();
   }
 
