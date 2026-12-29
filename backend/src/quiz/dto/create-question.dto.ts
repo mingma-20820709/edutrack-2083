@@ -132,8 +132,12 @@ export class CreateQuestionDto {
   mediaUrl?: string;
 
   @IsOptional()
-  @IsEnum(['image', 'audio', 'video'])
-  mediaType?: 'image' | 'audio' | 'video';
+  @IsEnum(['image', 'audio', 'video', 'document', 'animation'])
+  mediaType?: 'image' | 'audio' | 'video' | 'document' | 'animation';
+
+  @IsOptional()
+  @IsEnum(['text', 'image', 'audio', 'video', 'symbol', 'diagram', 'map', 'document', 'animation', 'equation'])
+  presentationType?: 'text' | 'image' | 'audio' | 'video' | 'symbol' | 'diagram' | 'map' | 'document' | 'animation' | 'equation';
 
   @IsOptional()
   @IsEnum(QUESTION_VISIBILITIES)
