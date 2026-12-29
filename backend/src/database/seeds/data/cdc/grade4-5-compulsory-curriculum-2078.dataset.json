@@ -12,8 +12,8 @@
     ],
     "subject": "All compulsory curriculum subjects",
     "curriculumEdition": "2078 BS; First Edition 2079",
-    "completeness": "Grade 4–5 curriculum metadata, workloads, competencies and most subject learning outcomes are structured; Nepali Grade 4–5 reading/writing elaborations have been transcribed into a review tranche because some source-page footers identify older editions; Grade 5 textbook catalogue leads have been added without asserting curriculum-version alignment; detailed content, activities and assessment remain in progress.; Mathematics now has a grade-specific five-area/seventeen-unit hierarchy (44 content nodes across Grades 4 and 5), held at needs_review pending image-based page cross-check.; English now has explicit grade-wise Listening, Speaking, Reading and Writing skill-area parent nodes and 33 official grade-specific language-function child nodes, all source-verified from the clearly headed 2078 page 47; the 78 existing grade-wise English learning outcomes are now linked to their exact skill-area parent.; Science and Technology now has eight grade-specific learning-area parents for Grades 4 and 5; all 98 grade-wise outcomes are linked to the matching area and have normalized area keys, held at needs_review pending page/footer cross-check.; Grade 5 Mathematics Measurement sequence corrected to five units (Time, Distance, Capacity, Weight, Perimeter/Area/Volume); the separate Currency unit remains Grade 4 only.; CDC English assessment model now includes shared Grade 4–5 internal/external framework, prescribed component marks and task specifications for reading, writing, listening and speaking.; English teaching-facilitation structure now includes 10 shared pedagogical principles and 25 methods/techniques linked to both Grade 4 and Grade 5.; Mathematics now includes grade-wise practical/project task records (15 Grade 4 and 17 Grade 5 examples) and 12 shared curriculum teaching-method records; project rows remain needs_review because of mixed footer/edition labels.; Supplementary ERO 2025 Grade 5 NASA framework now includes four subject-framework roots, Grade 5 Mathematics five-domain working-hour/weight blueprint, cognitive-domain weightings, four achievement standards, 27 Mathematics criteria, English four-skill assessment domains and Science three-domain weightages. ERO records are clearly marked as supplementary assessment metadata, never CDC curriculum content.; ERO NASA Grade 5 Mathematics now includes all 30 source-listed assessment learning outcomes, kept separate from the CDC learning-outcome collection and linked to their assessment domains and applicable ERO criteria.",
-    "notes": "The complete 273-page First Edition 2079 compulsory-subject curriculum has now been inspected as a PDF copy whose cover and approval details match the official CDC catalogue record. The copy is hosted by a school website; the CDC catalogue record remains the official bibliographic source. The document contents identify six CDC-authored subject sections (Nepali, English, Mathematics, Science and Technology, Social Studies and Human Value Education, and Health/Physical/Creative Arts); the mother-tongue/local subject curriculum is developed by the local level. Table 4 prescribes 32 credit hours / 1,024 annual working hours across the grade band: Nepali 5/160, English 5/160, Mathematics 5/160, Science and Technology 5/160, Social Studies and Human Value Education 5/160, Health/Physical/Creative Arts 3/96, and Mother Tongue or Local Subject 4/128. These are credit-hour and annual-working-hour values; the source does not label the first column as weekly periods. The subject-level outcomes, detailed content sequence, activities, assessment and grade-specific differences are not yet fully transcribed. Keep dataset draft and do not apply. Subject-level competencies have now been transcribed from the Nepali (printed pp. 14–15), English (p. 45), Mathematics (p. 61), and Science and Technology (p. 22) sections: 9 Nepali, 9 English, 7 Mathematics and 7 Science and Technology statements. They are stage-level Grade 4–5 competencies, shared across both grade links, not duplicated as grade-specific outcomes. The remaining Social Studies/Human Value Education and Health/Physical/Creative Arts competency sections, all grade-wise learning outcomes, detailed content sequences, learning activities and assessment tables remain to be extracted. Additional extraction, 2026-12-29: 67 Nepali reading and writing elaborations have been transcribed from the Grade 4–5 table pages 15–20. The accessible PDF has conflicting 2075/2076 footer labels on these pages even though the surrounding volume is the 2078 compulsory curriculum; these 67 rows are all marked needs_review and must not be counted as verified until edition/page alignment is confirmed. Grade 5 bibliographic leads now include five subject-level textbook records and six edition records. The Grade 5 English catalogue entry (2023, edition 1, 200 pages), 2080 Nepali and Mathematics publication pages, the translated 2023 Science edition, and 2025 Science/Health-Physical-Creative-Arts catalogue listings are kept separate; none are linked to the 2078 curriculumVersion or curriculumSubject until exact edition compatibility is verified. The catalogue's only Grade 5 Social Studies category entry found is a 2075 title and is intentionally not added as a 2078 textbook. Additional curriculum-tree extraction (2026-12-29): the Mathematics Grade 4–5 content-area table on printed pages 62–65 yields five areas—Geometry, Arithmetic, Measurement, Statistics and Algebra—and 17 units (2, 5, 6, 2 and 2 respectively). These are now stored as separate Grade 4 and Grade 5 `CONTENT_AREA` and `UNIT` parent/child nodes (44 records). Their grade-specific outcomes remain in the learning-outcome collection. All 44 tree nodes are marked `needs_review` pending final page-image cross-check; no textbook chapter titles are inferred. English hierarchy tranche (2026-12-29): Grade 4 and Grade 5 each have four explicit skill-area nodes (Listening, Speaking, Reading and Writing), with all 78 existing English learning outcomes linked to the matching grade/skill parent. The separate language-function tables on printed page 47 provide 16 functions for Grade 4 and 17 for Grade 5; these are represented as two `CONTENT_AREA` roots and 33 `LANGUAGE_FUNCTION` child nodes. All 43 new nodes are `verified` from the CDC-hosted 2078 Grade 4–5 compulsory-curriculum PDF; the Grade 5 list intentionally differs from Grade 4 (for example, congratulating and thanking, apologising, and instructions). Science hierarchy tranche (2026-12-29): the Science and Technology chapter introduction explicitly names eight learning areas—Scientific Learning, Information and Communication Technology, Living and Environment, Classification of Living Beings, Life Process, Matter, Energy in Daily Life, and Earth and Space. Eight grade-specific parent nodes per the curriculum's Grade 4/5 outcome table have been added (16 total). All 98 existing Science outcomes now point to the corresponding parent; the previously blank area labels on 44 outcomes have been populated, and the prior `ENERGY` label is normalized to the curriculum's actual area title `DAILY_LIFE_ENERGY`. Because the accessible scan mixes inconsistent footer/page numbering, the 16 area nodes and the new parent-link metadata remain `needs_review` pending final page-image comparison; this does not change the pre-existing outcome verification state. English language-function elaboration tranche (2026-12-29): all 16 Grade 4 and 17 Grade 5 function nodes now carry grade-specific grammar topics, reading-task suggestions, writing-task suggestions and suggested working hours from the companion English elaboration matrix. Each grade's function-linked workload reconciles to 160 hours. Because the matrix pages carry inconsistent older footer labels in the accessible scan, only the function names from the clearly headed 2078 language-function table remain `verified`; matrix-derived metadata is explicitly marked `elaborationVerificationStatus: needs_review` and is not promoted to verified curriculum content. Mathematics grade-differentiated outcome tranche (2026-12-29): all 34 grade-specific unit nodes now carry the exact Grade 4 or Grade 5 expectation set from the curriculum's content-area/unit matrix on printed pages 62–65. This preserves where the grade-level progression differs (e.g., 7-digit vs 9-digit numbers, fraction identification vs conversion/operations, and bar-chart reading vs data-table/bar-chart construction). Empty cells are kept empty rather than filled by inference. Expectation metadata is `needs_review` pending independent page-image and catalogue-copy reconciliation. Grade-specific Mathematics tree correction (2026-12-29): the Grade 4 measurement sequence has six units (Time, Currency, Distance, Capacity, Weight, Perimeter/Area/Volume), while the Grade 5 sequence has five (Time, Distance, Capacity, Weight, Perimeter/Area/Volume). The Grade 5 tree no longer inherits Grade 4's separate Currency unit; Distance is 3.2, Capacity 3.3, Weight 3.4, and Perimeter/Area/Volume 3.5. Grade 5's four remaining unit codes/orders were realigned accordingly. The earlier duplicated sixth Grade 5 unit node was removed before dataset import; no already-imported database records are affected because this draft dataset has not been applied. Mathematics learning-facilitation and assessment tranche (2026-12-29): all 33 grade-specific unit nodes (17 Grade 4 and 16 Grade 5) now include concise activity suggestions and evidence/assessment ideas, paraphrased from the curriculum's detailed subject-matter sequence tables. This covers manipulatives, place-value work, fraction/decimal models, real-life measurement, bills/budgets, bar charts, algebra cards and balance models. Detailed page/footer labels in this portion of the PDF are inconsistent, so these activity and assessment fields are all marked needs_review; they are not asserted as verified official textbook chapter content. English assessment structure tranche (2026-12-29): the clear 2078-labelled English assessment section on printed pages 59–60 is now structured as 33 content nodes: one shared Grade 4–5 framework; internal/external assessment roots (50 marks each); six internal components (participation 4, reading 8, writing 8, listening 10, speaking 10, terminal tests 10); two external components (reading 25, writing 25); and explicit task-format children (including comprehension formats, story retell, mechanics, paragraph, description, letter/message/email, listen-and-act/draw/answer/follow, dictation, question-answer, picture description, read-aloud, self-description and interview). Internal components sum to 50; external components sum to 50; total assessment weight is 100. The framework links to both Grade 4 and Grade 5 English curriculum-subject records. All framework, component and task rows are verified against the 2078-labelled assessment pages; the task nodes represent suggested assessment formats, not extra assessment weight. English teaching-facilitation tranche (2026-12-29): a shared pedagogical framework now records 10 source-stated principles and 25 classroom methods/techniques from printed page 57, linked to both Grade 4 and Grade 5 English subject records. Principles include communicative and learner-centred practice, exposure, personalisation, content-language integration, classroom diversity, audiovisual/ICT support, warmth and learner autonomy. Method records include Q&A, games, demonstration, TPS, individual/pair/group work, flashcards, chants, role-play, drilling, storytelling, reading aloud, cued dialogue, audio/video, sentence starters, silent reading, dictation, copying, controlled/guided/free writing, quizzes and puzzles. All 36 records are verified against the clearly 2078-labelled English facilitation section. Mathematics projects and pedagogy tranche (2026-12-29): 32 grade-specific PROJECT nodes have been added from the CDC's Grade 4–5 practical/project table (15 Grade 4, 17 Grade 5), linked to the relevant area or unit nodes. Project rows are kept `needs_review` pending the source page-image/edition-footer check. The Grade 5 currency-note project is explicitly flagged because the project list includes it under Measurement although the grade-wise Grade 5 unit/outcome matrix has no separate Currency unit. A shared Mathematics pedagogy framework adds 12 verified teaching-method nodes from the curriculum's 2078-labelled facilitation-method table: inductive, problem solving, deductive, role play, model drawing, structured problem solving, collaborative learning, discussion/question-answer, exploration/research, storytelling/song, project method and game method. ERO Grade 5 NASA framework tranche (2026-12-29): the official 2025, 117-page Education Review Office framework is registered in the dataset as a separate supplementary source. It is not a CDC curriculum or textbook. Four Grade 5 subject framework roots are included for Nepali, English, Mathematics and Science and Technology. The Mathematics blueprint records five curriculum content domains and their 160 annual working hours/weightages: Geometry 25h/16%, Arithmetic 60h/38%, Measurement 35h/22%, Statistics 15h/9%, Algebra 25h/15%; four cognitive domains are recorded at Knowledge 16%, Understanding 24%, Application 40%, Higher Ability 20%. Four Mathematics proficiency standards (Below-basic, Basic, Proficient, Advanced) and all 27 criterion headings from the ERO criteria table are represented; criterion rows remain `needs_review` pending visual proofing. English has four assessment skill domains (Listening, Speaking, Reading, Writing). Science and Technology has three ERO assessment content domains: Physical Science and ICT 59%, Life Science 28%, Earth Science 13%. The framework links to Grade 5 curriculum-subject records but every ERO item is marked supplementary (`isCurriculumContent:false`) so it cannot be mistaken for CDC-authored learning content. The PDF text was inspectable, but the screenshot service could not render the ERO PDF pages during this session; table-derived criteria/domain detail remains in `needs_review` where visual verification is necessary. ERO Grade 5 Mathematics learning-outcome tranche (2026-12-29): all 30 national-assessment learning outcomes enumerated in the ERO 2025 Mathematics framework (printed pp. 46–48) are represented as `ASSESSMENT_LEARNING_OUTCOME` nodes: Geometry 5, Arithmetic 10, Measurement 7, Statistics 4, Algebra 4. Each outcome links to its ERO domain node and one or more of the 27 ERO criterion nodes. They are intentionally separate from the 59 CDC Mathematics `LEARNING_OUTCOME` records and marked `isCurriculumContent:false`; they are not additional CDC syllabus outcomes. All 30 remain `needs_review` pending visual page-image verification of the ERO PDF table."
+    "completeness": "Grade 4–5 curriculum metadata, workloads, competencies and most subject learning outcomes are structured; Nepali Grade 4–5 reading/writing elaborations have been transcribed into a review tranche because some source-page footers identify older editions; Grade 5 textbook catalogue leads have been added without asserting curriculum-version alignment; detailed content, activities and assessment remain in progress.; Mathematics now has a grade-specific five-area/seventeen-unit hierarchy (44 content nodes across Grades 4 and 5), held at needs_review pending image-based page cross-check.; English now has explicit grade-wise Listening, Speaking, Reading and Writing skill-area parent nodes and 33 official grade-specific language-function child nodes, all source-verified from the clearly headed 2078 page 47; the 78 existing grade-wise English learning outcomes are now linked to their exact skill-area parent.; Science and Technology now has eight grade-specific learning-area parents for Grades 4 and 5; all 98 grade-wise outcomes are linked to the matching area and have normalized area keys, held at needs_review pending page/footer cross-check.; Grade 5 Mathematics Measurement sequence corrected to five units (Time, Distance, Capacity, Weight, Perimeter/Area/Volume); the separate Currency unit remains Grade 4 only.; CDC English assessment model now includes shared Grade 4–5 internal/external framework, prescribed component marks and task specifications for reading, writing, listening and speaking.; English teaching-facilitation structure now includes 10 shared pedagogical principles and 25 methods/techniques linked to both Grade 4 and Grade 5.; Mathematics now includes grade-wise practical/project task records (15 Grade 4 and 17 Grade 5 examples) and 12 shared curriculum teaching-method records; project rows remain needs_review because of mixed footer/edition labels.; Supplementary ERO 2025 Grade 5 NASA framework now includes four subject-framework roots, Grade 5 Mathematics five-domain working-hour/weight blueprint, cognitive-domain weightings, four achievement standards, 27 Mathematics criteria, English four-skill assessment domains and Science three-domain weightages. ERO records are clearly marked as supplementary assessment metadata, never CDC curriculum content.; ERO NASA Grade 5 Mathematics now includes all 30 source-listed assessment learning outcomes, kept separate from the CDC learning-outcome collection and linked to their assessment domains and applicable ERO criteria.; ERO Grade 5 English framework now includes nine general language competencies; 21 Grade 5 reading/writing assessment outcomes; nine reading criteria; six writing rubric constructs; three reading cognitive processes; four English reading proficiency standards; four writing proficiency standards; three stimulus contexts; and two assessment task types.",
+    "notes": "The complete 273-page First Edition 2079 compulsory-subject curriculum has now been inspected as a PDF copy whose cover and approval details match the official CDC catalogue record. The copy is hosted by a school website; the CDC catalogue record remains the official bibliographic source. The document contents identify six CDC-authored subject sections (Nepali, English, Mathematics, Science and Technology, Social Studies and Human Value Education, and Health/Physical/Creative Arts); the mother-tongue/local subject curriculum is developed by the local level. Table 4 prescribes 32 credit hours / 1,024 annual working hours across the grade band: Nepali 5/160, English 5/160, Mathematics 5/160, Science and Technology 5/160, Social Studies and Human Value Education 5/160, Health/Physical/Creative Arts 3/96, and Mother Tongue or Local Subject 4/128. These are credit-hour and annual-working-hour values; the source does not label the first column as weekly periods. The subject-level outcomes, detailed content sequence, activities, assessment and grade-specific differences are not yet fully transcribed. Keep dataset draft and do not apply. Subject-level competencies have now been transcribed from the Nepali (printed pp. 14–15), English (p. 45), Mathematics (p. 61), and Science and Technology (p. 22) sections: 9 Nepali, 9 English, 7 Mathematics and 7 Science and Technology statements. They are stage-level Grade 4–5 competencies, shared across both grade links, not duplicated as grade-specific outcomes. The remaining Social Studies/Human Value Education and Health/Physical/Creative Arts competency sections, all grade-wise learning outcomes, detailed content sequences, learning activities and assessment tables remain to be extracted. Additional extraction, 2026-12-29: 67 Nepali reading and writing elaborations have been transcribed from the Grade 4–5 table pages 15–20. The accessible PDF has conflicting 2075/2076 footer labels on these pages even though the surrounding volume is the 2078 compulsory curriculum; these 67 rows are all marked needs_review and must not be counted as verified until edition/page alignment is confirmed. Grade 5 bibliographic leads now include five subject-level textbook records and six edition records. The Grade 5 English catalogue entry (2023, edition 1, 200 pages), 2080 Nepali and Mathematics publication pages, the translated 2023 Science edition, and 2025 Science/Health-Physical-Creative-Arts catalogue listings are kept separate; none are linked to the 2078 curriculumVersion or curriculumSubject until exact edition compatibility is verified. The catalogue's only Grade 5 Social Studies category entry found is a 2075 title and is intentionally not added as a 2078 textbook. Additional curriculum-tree extraction (2026-12-29): the Mathematics Grade 4–5 content-area table on printed pages 62–65 yields five areas—Geometry, Arithmetic, Measurement, Statistics and Algebra—and 17 units (2, 5, 6, 2 and 2 respectively). These are now stored as separate Grade 4 and Grade 5 `CONTENT_AREA` and `UNIT` parent/child nodes (44 records). Their grade-specific outcomes remain in the learning-outcome collection. All 44 tree nodes are marked `needs_review` pending final page-image cross-check; no textbook chapter titles are inferred. English hierarchy tranche (2026-12-29): Grade 4 and Grade 5 each have four explicit skill-area nodes (Listening, Speaking, Reading and Writing), with all 78 existing English learning outcomes linked to the matching grade/skill parent. The separate language-function tables on printed page 47 provide 16 functions for Grade 4 and 17 for Grade 5; these are represented as two `CONTENT_AREA` roots and 33 `LANGUAGE_FUNCTION` child nodes. All 43 new nodes are `verified` from the CDC-hosted 2078 Grade 4–5 compulsory-curriculum PDF; the Grade 5 list intentionally differs from Grade 4 (for example, congratulating and thanking, apologising, and instructions). Science hierarchy tranche (2026-12-29): the Science and Technology chapter introduction explicitly names eight learning areas—Scientific Learning, Information and Communication Technology, Living and Environment, Classification of Living Beings, Life Process, Matter, Energy in Daily Life, and Earth and Space. Eight grade-specific parent nodes per the curriculum's Grade 4/5 outcome table have been added (16 total). All 98 existing Science outcomes now point to the corresponding parent; the previously blank area labels on 44 outcomes have been populated, and the prior `ENERGY` label is normalized to the curriculum's actual area title `DAILY_LIFE_ENERGY`. Because the accessible scan mixes inconsistent footer/page numbering, the 16 area nodes and the new parent-link metadata remain `needs_review` pending final page-image comparison; this does not change the pre-existing outcome verification state. English language-function elaboration tranche (2026-12-29): all 16 Grade 4 and 17 Grade 5 function nodes now carry grade-specific grammar topics, reading-task suggestions, writing-task suggestions and suggested working hours from the companion English elaboration matrix. Each grade's function-linked workload reconciles to 160 hours. Because the matrix pages carry inconsistent older footer labels in the accessible scan, only the function names from the clearly headed 2078 language-function table remain `verified`; matrix-derived metadata is explicitly marked `elaborationVerificationStatus: needs_review` and is not promoted to verified curriculum content. Mathematics grade-differentiated outcome tranche (2026-12-29): all 34 grade-specific unit nodes now carry the exact Grade 4 or Grade 5 expectation set from the curriculum's content-area/unit matrix on printed pages 62–65. This preserves where the grade-level progression differs (e.g., 7-digit vs 9-digit numbers, fraction identification vs conversion/operations, and bar-chart reading vs data-table/bar-chart construction). Empty cells are kept empty rather than filled by inference. Expectation metadata is `needs_review` pending independent page-image and catalogue-copy reconciliation. Grade-specific Mathematics tree correction (2026-12-29): the Grade 4 measurement sequence has six units (Time, Currency, Distance, Capacity, Weight, Perimeter/Area/Volume), while the Grade 5 sequence has five (Time, Distance, Capacity, Weight, Perimeter/Area/Volume). The Grade 5 tree no longer inherits Grade 4's separate Currency unit; Distance is 3.2, Capacity 3.3, Weight 3.4, and Perimeter/Area/Volume 3.5. Grade 5's four remaining unit codes/orders were realigned accordingly. The earlier duplicated sixth Grade 5 unit node was removed before dataset import; no already-imported database records are affected because this draft dataset has not been applied. Mathematics learning-facilitation and assessment tranche (2026-12-29): all 33 grade-specific unit nodes (17 Grade 4 and 16 Grade 5) now include concise activity suggestions and evidence/assessment ideas, paraphrased from the curriculum's detailed subject-matter sequence tables. This covers manipulatives, place-value work, fraction/decimal models, real-life measurement, bills/budgets, bar charts, algebra cards and balance models. Detailed page/footer labels in this portion of the PDF are inconsistent, so these activity and assessment fields are all marked needs_review; they are not asserted as verified official textbook chapter content. English assessment structure tranche (2026-12-29): the clear 2078-labelled English assessment section on printed pages 59–60 is now structured as 33 content nodes: one shared Grade 4–5 framework; internal/external assessment roots (50 marks each); six internal components (participation 4, reading 8, writing 8, listening 10, speaking 10, terminal tests 10); two external components (reading 25, writing 25); and explicit task-format children (including comprehension formats, story retell, mechanics, paragraph, description, letter/message/email, listen-and-act/draw/answer/follow, dictation, question-answer, picture description, read-aloud, self-description and interview). Internal components sum to 50; external components sum to 50; total assessment weight is 100. The framework links to both Grade 4 and Grade 5 English curriculum-subject records. All framework, component and task rows are verified against the 2078-labelled assessment pages; the task nodes represent suggested assessment formats, not extra assessment weight. English teaching-facilitation tranche (2026-12-29): a shared pedagogical framework now records 10 source-stated principles and 25 classroom methods/techniques from printed page 57, linked to both Grade 4 and Grade 5 English subject records. Principles include communicative and learner-centred practice, exposure, personalisation, content-language integration, classroom diversity, audiovisual/ICT support, warmth and learner autonomy. Method records include Q&A, games, demonstration, TPS, individual/pair/group work, flashcards, chants, role-play, drilling, storytelling, reading aloud, cued dialogue, audio/video, sentence starters, silent reading, dictation, copying, controlled/guided/free writing, quizzes and puzzles. All 36 records are verified against the clearly 2078-labelled English facilitation section. Mathematics projects and pedagogy tranche (2026-12-29): 32 grade-specific PROJECT nodes have been added from the CDC's Grade 4–5 practical/project table (15 Grade 4, 17 Grade 5), linked to the relevant area or unit nodes. Project rows are kept `needs_review` pending the source page-image/edition-footer check. The Grade 5 currency-note project is explicitly flagged because the project list includes it under Measurement although the grade-wise Grade 5 unit/outcome matrix has no separate Currency unit. A shared Mathematics pedagogy framework adds 12 verified teaching-method nodes from the curriculum's 2078-labelled facilitation-method table: inductive, problem solving, deductive, role play, model drawing, structured problem solving, collaborative learning, discussion/question-answer, exploration/research, storytelling/song, project method and game method. ERO Grade 5 NASA framework tranche (2026-12-29): the official 2025, 117-page Education Review Office framework is registered in the dataset as a separate supplementary source. It is not a CDC curriculum or textbook. Four Grade 5 subject framework roots are included for Nepali, English, Mathematics and Science and Technology. The Mathematics blueprint records five curriculum content domains and their 160 annual working hours/weightages: Geometry 25h/16%, Arithmetic 60h/38%, Measurement 35h/22%, Statistics 15h/9%, Algebra 25h/15%; four cognitive domains are recorded at Knowledge 16%, Understanding 24%, Application 40%, Higher Ability 20%. Four Mathematics proficiency standards (Below-basic, Basic, Proficient, Advanced) and all 27 criterion headings from the ERO criteria table are represented; criterion rows remain `needs_review` pending visual proofing. English has four assessment skill domains (Listening, Speaking, Reading, Writing). Science and Technology has three ERO assessment content domains: Physical Science and ICT 59%, Life Science 28%, Earth Science 13%. The framework links to Grade 5 curriculum-subject records but every ERO item is marked supplementary (`isCurriculumContent:false`) so it cannot be mistaken for CDC-authored learning content. The PDF text was inspectable, but the screenshot service could not render the ERO PDF pages during this session; table-derived criteria/domain detail remains in `needs_review` where visual verification is necessary. ERO Grade 5 Mathematics learning-outcome tranche (2026-12-29): all 30 national-assessment learning outcomes enumerated in the ERO 2025 Mathematics framework (printed pp. 46–48) are represented as `ASSESSMENT_LEARNING_OUTCOME` nodes: Geometry 5, Arithmetic 10, Measurement 7, Statistics 4, Algebra 4. Each outcome links to its ERO domain node and one or more of the 27 ERO criterion nodes. They are intentionally separate from the 59 CDC Mathematics `LEARNING_OUTCOME` records and marked `isCurriculumContent:false`; they are not additional CDC syllabus outcomes. All 30 remain `needs_review` pending visual page-image verification of the ERO PDF table. ERO Grade 5 English assessment tranche (2026-12-29): the official 2025 framework explicitly states that its NASA English test focuses on reading and writing, while the 2078 curriculum has four language skills. The dataset now separately records the nine general Grade 5 English competencies; 9 reading and 12 writing assessment learning outcomes; 9 reading criteria (L1.1–L4.3); six writing rubric constructs (subject matter, organization, coherence/cohesion, language correctness, vocabulary range and layout); three reading comprehension processes with approximate weights (literal 60%, reorganization 20%, inference 20%); four reading standards and four writing standards; three stimulus contexts (personal, local and global); and the two reading item formats (constructed-response short answer and selected-response MCQ). The reading stimulus guidance is also retained: use authentic, grade-appropriate texts not already in English textbooks, no longer than 150 words, with at least six questions per text and both response formats in as equal proportion as possible. These ERO nodes are supplementary (not CDC content) and marked needs_review pending page-image verification of the scanned tables."
   },
   "sources": [
     {
@@ -8896,6 +8896,1186 @@
         "frameworkOwner": "ERO",
         "isCurriculumContent": false,
         "description": "Solve a linear equation with one variable using the equality axiom."
+      },
+      {
+        "code": "ERO-NASA-2025-G5-ENGLISH-FRAMEWORK-COMPETENCY-01",
+        "title": "Listen and respond to familiar everyday expressions in English.",
+        "nodeType": "ASSESSMENT_COMPETENCY",
+        "order": 1,
+        "parentCode": "ERO-NASA-2025-G5-ENGLISH-FRAMEWORK",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G5-ENGLISH",
+        "sourcePage": "28",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "ERO-NASA-G5-ASSESSMENT-FRAMEWORK-2025"
+        ],
+        "frameworkOwner": "ERO",
+        "isCurriculumContent": false,
+        "description": "Listen and respond to familiar everyday expressions in English."
+      },
+      {
+        "code": "ERO-NASA-2025-G5-ENGLISH-FRAMEWORK-COMPETENCY-02",
+        "title": "Understand and follow slowly and carefully articulated simple speeches on familiar topics.",
+        "nodeType": "ASSESSMENT_COMPETENCY",
+        "order": 2,
+        "parentCode": "ERO-NASA-2025-G5-ENGLISH-FRAMEWORK",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G5-ENGLISH",
+        "sourcePage": "28",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "ERO-NASA-G5-ASSESSMENT-FRAMEWORK-2025"
+        ],
+        "frameworkOwner": "ERO",
+        "isCurriculumContent": false,
+        "description": "Understand and follow slowly and carefully articulated simple speeches on familiar topics."
+      },
+      {
+        "code": "ERO-NASA-2025-G5-ENGLISH-FRAMEWORK-COMPETENCY-03",
+        "title": "Communicate ideas, opinions and emotions orally in personal and local situations.",
+        "nodeType": "ASSESSMENT_COMPETENCY",
+        "order": 3,
+        "parentCode": "ERO-NASA-2025-G5-ENGLISH-FRAMEWORK",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G5-ENGLISH",
+        "sourcePage": "28",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "ERO-NASA-G5-ASSESSMENT-FRAMEWORK-2025"
+        ],
+        "frameworkOwner": "ERO",
+        "isCurriculumContent": false,
+        "description": "Communicate ideas, opinions and emotions orally in personal and local situations."
+      },
+      {
+        "code": "ERO-NASA-2025-G5-ENGLISH-FRAMEWORK-COMPETENCY-04",
+        "title": "Respond appropriately to basic language functions.",
+        "nodeType": "ASSESSMENT_COMPETENCY",
+        "order": 4,
+        "parentCode": "ERO-NASA-2025-G5-ENGLISH-FRAMEWORK",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G5-ENGLISH",
+        "sourcePage": "28",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "ERO-NASA-G5-ASSESSMENT-FRAMEWORK-2025"
+        ],
+        "frameworkOwner": "ERO",
+        "isCurriculumContent": false,
+        "description": "Respond appropriately to basic language functions."
+      },
+      {
+        "code": "ERO-NASA-2025-G5-ENGLISH-FRAMEWORK-COMPETENCY-05",
+        "title": "Read varied simple texts on familiar topics for understanding and pleasure.",
+        "nodeType": "ASSESSMENT_COMPETENCY",
+        "order": 5,
+        "parentCode": "ERO-NASA-2025-G5-ENGLISH-FRAMEWORK",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G5-ENGLISH",
+        "sourcePage": "28",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "ERO-NASA-G5-ASSESSMENT-FRAMEWORK-2025"
+        ],
+        "frameworkOwner": "ERO",
+        "isCurriculumContent": false,
+        "description": "Read varied simple texts on familiar topics for understanding and pleasure."
+      },
+      {
+        "code": "ERO-NASA-2025-G5-ENGLISH-FRAMEWORK-COMPETENCY-06",
+        "title": "Show control of basic English vocabulary.",
+        "nodeType": "ASSESSMENT_COMPETENCY",
+        "order": 6,
+        "parentCode": "ERO-NASA-2025-G5-ENGLISH-FRAMEWORK",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G5-ENGLISH",
+        "sourcePage": "28",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "ERO-NASA-G5-ASSESSMENT-FRAMEWORK-2025"
+        ],
+        "frameworkOwner": "ERO",
+        "isCurriculumContent": false,
+        "description": "Show control of basic English vocabulary."
+      },
+      {
+        "code": "ERO-NASA-2025-G5-ENGLISH-FRAMEWORK-COMPETENCY-07",
+        "title": "Write short and simple sentences to create a text.",
+        "nodeType": "ASSESSMENT_COMPETENCY",
+        "order": 7,
+        "parentCode": "ERO-NASA-2025-G5-ENGLISH-FRAMEWORK",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G5-ENGLISH",
+        "sourcePage": "28",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "ERO-NASA-G5-ASSESSMENT-FRAMEWORK-2025"
+        ],
+        "frameworkOwner": "ERO",
+        "isCurriculumContent": false,
+        "description": "Write short and simple sentences to create a text."
+      },
+      {
+        "code": "ERO-NASA-2025-G5-ENGLISH-FRAMEWORK-COMPETENCY-08",
+        "title": "Demonstrate familiarity with English sounds and their structures.",
+        "nodeType": "ASSESSMENT_COMPETENCY",
+        "order": 8,
+        "parentCode": "ERO-NASA-2025-G5-ENGLISH-FRAMEWORK",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G5-ENGLISH",
+        "sourcePage": "28",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "ERO-NASA-G5-ASSESSMENT-FRAMEWORK-2025"
+        ],
+        "frameworkOwner": "ERO",
+        "isCurriculumContent": false,
+        "description": "Demonstrate familiarity with English sounds and their structures."
+      },
+      {
+        "code": "ERO-NASA-2025-G5-ENGLISH-FRAMEWORK-COMPETENCY-09",
+        "title": "Demonstrate understanding of basic English grammar.",
+        "nodeType": "ASSESSMENT_COMPETENCY",
+        "order": 9,
+        "parentCode": "ERO-NASA-2025-G5-ENGLISH-FRAMEWORK",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G5-ENGLISH",
+        "sourcePage": "28",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "ERO-NASA-G5-ASSESSMENT-FRAMEWORK-2025"
+        ],
+        "frameworkOwner": "ERO",
+        "isCurriculumContent": false,
+        "description": "Demonstrate understanding of basic English grammar."
+      },
+      {
+        "code": "ERO-NASA-2025-G5-ENGLISH-FRAMEWORK-OUTCOME-READING-01",
+        "title": "Retrieve specific information from short, simple texts.",
+        "nodeType": "ASSESSMENT_LEARNING_OUTCOME",
+        "order": 1,
+        "parentCode": "ERO-NASA-2025-G5-ENGLISH-FRAMEWORK-SKILL-READING",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G5-ENGLISH",
+        "sourcePage": "28-29",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "ERO-NASA-G5-ASSESSMENT-FRAMEWORK-2025"
+        ],
+        "frameworkOwner": "ERO",
+        "isCurriculumContent": false,
+        "description": "Retrieve specific information from short, simple texts."
+      },
+      {
+        "code": "ERO-NASA-2025-G5-ENGLISH-FRAMEWORK-OUTCOME-READING-02",
+        "title": "Get the idea of the content of simple informational materials, with or without visual support.",
+        "nodeType": "ASSESSMENT_LEARNING_OUTCOME",
+        "order": 2,
+        "parentCode": "ERO-NASA-2025-G5-ENGLISH-FRAMEWORK-SKILL-READING",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G5-ENGLISH",
+        "sourcePage": "28-29",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "ERO-NASA-G5-ASSESSMENT-FRAMEWORK-2025"
+        ],
+        "frameworkOwner": "ERO",
+        "isCurriculumContent": false,
+        "description": "Get the idea of the content of simple informational materials, with or without visual support."
+      },
+      {
+        "code": "ERO-NASA-2025-G5-ENGLISH-FRAMEWORK-OUTCOME-READING-03",
+        "title": "Read and follow short, simple written directions on how to get from one place to another.",
+        "nodeType": "ASSESSMENT_LEARNING_OUTCOME",
+        "order": 3,
+        "parentCode": "ERO-NASA-2025-G5-ENGLISH-FRAMEWORK-SKILL-READING",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G5-ENGLISH",
+        "sourcePage": "28-29",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "ERO-NASA-G5-ASSESSMENT-FRAMEWORK-2025"
+        ],
+        "frameworkOwner": "ERO",
+        "isCurriculumContent": false,
+        "description": "Read and follow short, simple written directions on how to get from one place to another."
+      },
+      {
+        "code": "ERO-NASA-2025-G5-ENGLISH-FRAMEWORK-OUTCOME-READING-04",
+        "title": "Read and retrieve information from short factual texts, with or without pictures.",
+        "nodeType": "ASSESSMENT_LEARNING_OUTCOME",
+        "order": 4,
+        "parentCode": "ERO-NASA-2025-G5-ENGLISH-FRAMEWORK-SKILL-READING",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G5-ENGLISH",
+        "sourcePage": "28-29",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "ERO-NASA-G5-ASSESSMENT-FRAMEWORK-2025"
+        ],
+        "frameworkOwner": "ERO",
+        "isCurriculumContent": false,
+        "description": "Read and retrieve information from short factual texts, with or without pictures."
+      },
+      {
+        "code": "ERO-NASA-2025-G5-ENGLISH-FRAMEWORK-OUTCOME-READING-05",
+        "title": "Read and understand simple stories.",
+        "nodeType": "ASSESSMENT_LEARNING_OUTCOME",
+        "order": 5,
+        "parentCode": "ERO-NASA-2025-G5-ENGLISH-FRAMEWORK-SKILL-READING",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G5-ENGLISH",
+        "sourcePage": "28-29",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "ERO-NASA-G5-ASSESSMENT-FRAMEWORK-2025"
+        ],
+        "frameworkOwner": "ERO",
+        "isCurriculumContent": false,
+        "description": "Read and understand simple stories."
+      },
+      {
+        "code": "ERO-NASA-2025-G5-ENGLISH-FRAMEWORK-OUTCOME-READING-06",
+        "title": "Make simple inferences from reading materials.",
+        "nodeType": "ASSESSMENT_LEARNING_OUTCOME",
+        "order": 6,
+        "parentCode": "ERO-NASA-2025-G5-ENGLISH-FRAMEWORK-SKILL-READING",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G5-ENGLISH",
+        "sourcePage": "28-29",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "ERO-NASA-G5-ASSESSMENT-FRAMEWORK-2025"
+        ],
+        "frameworkOwner": "ERO",
+        "isCurriculumContent": false,
+        "description": "Make simple inferences from reading materials."
+      },
+      {
+        "code": "ERO-NASA-2025-G5-ENGLISH-FRAMEWORK-OUTCOME-READING-07",
+        "title": "Read and understand simple poems.",
+        "nodeType": "ASSESSMENT_LEARNING_OUTCOME",
+        "order": 7,
+        "parentCode": "ERO-NASA-2025-G5-ENGLISH-FRAMEWORK-SKILL-READING",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G5-ENGLISH",
+        "sourcePage": "28-29",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "ERO-NASA-G5-ASSESSMENT-FRAMEWORK-2025"
+        ],
+        "frameworkOwner": "ERO",
+        "isCurriculumContent": false,
+        "description": "Read and understand simple poems."
+      },
+      {
+        "code": "ERO-NASA-2025-G5-ENGLISH-FRAMEWORK-OUTCOME-READING-08",
+        "title": "Guess the meaning of unfamiliar words from context.",
+        "nodeType": "ASSESSMENT_LEARNING_OUTCOME",
+        "order": 8,
+        "parentCode": "ERO-NASA-2025-G5-ENGLISH-FRAMEWORK-SKILL-READING",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G5-ENGLISH",
+        "sourcePage": "28-29",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "ERO-NASA-G5-ASSESSMENT-FRAMEWORK-2025"
+        ],
+        "frameworkOwner": "ERO",
+        "isCurriculumContent": false,
+        "description": "Guess the meaning of unfamiliar words from context."
+      },
+      {
+        "code": "ERO-NASA-2025-G5-ENGLISH-FRAMEWORK-OUTCOME-READING-09",
+        "title": "Consult an English dictionary to find word meanings.",
+        "nodeType": "ASSESSMENT_LEARNING_OUTCOME",
+        "order": 9,
+        "parentCode": "ERO-NASA-2025-G5-ENGLISH-FRAMEWORK-SKILL-READING",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G5-ENGLISH",
+        "sourcePage": "28-29",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "ERO-NASA-G5-ASSESSMENT-FRAMEWORK-2025"
+        ],
+        "frameworkOwner": "ERO",
+        "isCurriculumContent": false,
+        "description": "Consult an English dictionary to find word meanings."
+      },
+      {
+        "code": "ERO-NASA-2025-G5-ENGLISH-FRAMEWORK-OUTCOME-WRITING-01",
+        "title": "Copy short texts presented in standard printed format.",
+        "nodeType": "ASSESSMENT_LEARNING_OUTCOME",
+        "order": 1,
+        "parentCode": "ERO-NASA-2025-G5-ENGLISH-FRAMEWORK-SKILL-WRITING",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G5-ENGLISH",
+        "sourcePage": "28-29",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "ERO-NASA-G5-ASSESSMENT-FRAMEWORK-2025"
+        ],
+        "frameworkOwner": "ERO",
+        "isCurriculumContent": false,
+        "description": "Copy short texts presented in standard printed format."
+      },
+      {
+        "code": "ERO-NASA-2025-G5-ENGLISH-FRAMEWORK-OUTCOME-WRITING-02",
+        "title": "Use simple words and phrases to describe everyday objects.",
+        "nodeType": "ASSESSMENT_LEARNING_OUTCOME",
+        "order": 2,
+        "parentCode": "ERO-NASA-2025-G5-ENGLISH-FRAMEWORK-SKILL-WRITING",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G5-ENGLISH",
+        "sourcePage": "28-29",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "ERO-NASA-G5-ASSESSMENT-FRAMEWORK-2025"
+        ],
+        "frameworkOwner": "ERO",
+        "isCurriculumContent": false,
+        "description": "Use simple words and phrases to describe everyday objects."
+      },
+      {
+        "code": "ERO-NASA-2025-G5-ENGLISH-FRAMEWORK-OUTCOME-WRITING-03",
+        "title": "Write short, simple sentences about likes/dislikes, family, school activities and free-time activities.",
+        "nodeType": "ASSESSMENT_LEARNING_OUTCOME",
+        "order": 3,
+        "parentCode": "ERO-NASA-2025-G5-ENGLISH-FRAMEWORK-SKILL-WRITING",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G5-ENGLISH",
+        "sourcePage": "28-29",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "ERO-NASA-G5-ASSESSMENT-FRAMEWORK-2025"
+        ],
+        "frameworkOwner": "ERO",
+        "isCurriculumContent": false,
+        "description": "Write short, simple sentences about likes/dislikes, family, school activities and free-time activities."
+      },
+      {
+        "code": "ERO-NASA-2025-G5-ENGLISH-FRAMEWORK-OUTCOME-WRITING-04",
+        "title": "Write simple paragraphs about oneself and familiar topics.",
+        "nodeType": "ASSESSMENT_LEARNING_OUTCOME",
+        "order": 4,
+        "parentCode": "ERO-NASA-2025-G5-ENGLISH-FRAMEWORK-SKILL-WRITING",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G5-ENGLISH",
+        "sourcePage": "28-29",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "ERO-NASA-G5-ASSESSMENT-FRAMEWORK-2025"
+        ],
+        "frameworkOwner": "ERO",
+        "isCurriculumContent": false,
+        "description": "Write simple paragraphs about oneself and familiar topics."
+      },
+      {
+        "code": "ERO-NASA-2025-G5-ENGLISH-FRAMEWORK-OUTCOME-WRITING-05",
+        "title": "Write short, simple postcards, messages, notes, letters and emails.",
+        "nodeType": "ASSESSMENT_LEARNING_OUTCOME",
+        "order": 5,
+        "parentCode": "ERO-NASA-2025-G5-ENGLISH-FRAMEWORK-SKILL-WRITING",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G5-ENGLISH",
+        "sourcePage": "28-29",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "ERO-NASA-G5-ASSESSMENT-FRAMEWORK-2025"
+        ],
+        "frameworkOwner": "ERO",
+        "isCurriculumContent": false,
+        "description": "Write short, simple postcards, messages, notes, letters and emails."
+      },
+      {
+        "code": "ERO-NASA-2025-G5-ENGLISH-FRAMEWORK-OUTCOME-WRITING-06",
+        "title": "Complete a registration form with date, name, nationality, address, age and date of birth.",
+        "nodeType": "ASSESSMENT_LEARNING_OUTCOME",
+        "order": 6,
+        "parentCode": "ERO-NASA-2025-G5-ENGLISH-FRAMEWORK-SKILL-WRITING",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G5-ENGLISH",
+        "sourcePage": "28-29",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "ERO-NASA-G5-ASSESSMENT-FRAMEWORK-2025"
+        ],
+        "frameworkOwner": "ERO",
+        "isCurriculumContent": false,
+        "description": "Complete a registration form with date, name, nationality, address, age and date of birth."
+      },
+      {
+        "code": "ERO-NASA-2025-G5-ENGLISH-FRAMEWORK-OUTCOME-WRITING-07",
+        "title": "Link words or sentences using basic connectors (and, but, because, so).",
+        "nodeType": "ASSESSMENT_LEARNING_OUTCOME",
+        "order": 7,
+        "parentCode": "ERO-NASA-2025-G5-ENGLISH-FRAMEWORK-SKILL-WRITING",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G5-ENGLISH",
+        "sourcePage": "28-29",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "ERO-NASA-G5-ASSESSMENT-FRAMEWORK-2025"
+        ],
+        "frameworkOwner": "ERO",
+        "isCurriculumContent": false,
+        "description": "Link words or sentences using basic connectors (and, but, because, so)."
+      },
+      {
+        "code": "ERO-NASA-2025-G5-ENGLISH-FRAMEWORK-OUTCOME-WRITING-08",
+        "title": "Write about pictures and familiar topics using simple phrases and sentences.",
+        "nodeType": "ASSESSMENT_LEARNING_OUTCOME",
+        "order": 8,
+        "parentCode": "ERO-NASA-2025-G5-ENGLISH-FRAMEWORK-SKILL-WRITING",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G5-ENGLISH",
+        "sourcePage": "28-29",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "ERO-NASA-G5-ASSESSMENT-FRAMEWORK-2025"
+        ],
+        "frameworkOwner": "ERO",
+        "isCurriculumContent": false,
+        "description": "Write about pictures and familiar topics using simple phrases and sentences."
+      },
+      {
+        "code": "ERO-NASA-2025-G5-ENGLISH-FRAMEWORK-OUTCOME-WRITING-09",
+        "title": "Describe people, places and things.",
+        "nodeType": "ASSESSMENT_LEARNING_OUTCOME",
+        "order": 9,
+        "parentCode": "ERO-NASA-2025-G5-ENGLISH-FRAMEWORK-SKILL-WRITING",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G5-ENGLISH",
+        "sourcePage": "28-29",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "ERO-NASA-G5-ASSESSMENT-FRAMEWORK-2025"
+        ],
+        "frameworkOwner": "ERO",
+        "isCurriculumContent": false,
+        "description": "Describe people, places and things."
+      },
+      {
+        "code": "ERO-NASA-2025-G5-ENGLISH-FRAMEWORK-OUTCOME-WRITING-10",
+        "title": "Use basic punctuation marks correctly.",
+        "nodeType": "ASSESSMENT_LEARNING_OUTCOME",
+        "order": 10,
+        "parentCode": "ERO-NASA-2025-G5-ENGLISH-FRAMEWORK-SKILL-WRITING",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G5-ENGLISH",
+        "sourcePage": "28-29",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "ERO-NASA-G5-ASSESSMENT-FRAMEWORK-2025"
+        ],
+        "frameworkOwner": "ERO",
+        "isCurriculumContent": false,
+        "description": "Use basic punctuation marks correctly."
+      },
+      {
+        "code": "ERO-NASA-2025-G5-ENGLISH-FRAMEWORK-OUTCOME-WRITING-11",
+        "title": "Write short creative stories by completing and ordering story elements.",
+        "nodeType": "ASSESSMENT_LEARNING_OUTCOME",
+        "order": 11,
+        "parentCode": "ERO-NASA-2025-G5-ENGLISH-FRAMEWORK-SKILL-WRITING",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G5-ENGLISH",
+        "sourcePage": "28-29",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "ERO-NASA-G5-ASSESSMENT-FRAMEWORK-2025"
+        ],
+        "frameworkOwner": "ERO",
+        "isCurriculumContent": false,
+        "description": "Write short creative stories by completing and ordering story elements."
+      },
+      {
+        "code": "ERO-NASA-2025-G5-ENGLISH-FRAMEWORK-OUTCOME-WRITING-12",
+        "title": "Write simple poems and stories.",
+        "nodeType": "ASSESSMENT_LEARNING_OUTCOME",
+        "order": 12,
+        "parentCode": "ERO-NASA-2025-G5-ENGLISH-FRAMEWORK-SKILL-WRITING",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G5-ENGLISH",
+        "sourcePage": "28-29",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "ERO-NASA-G5-ASSESSMENT-FRAMEWORK-2025"
+        ],
+        "frameworkOwner": "ERO",
+        "isCurriculumContent": false,
+        "description": "Write simple poems and stories."
+      },
+      {
+        "code": "ERO-NASA-2025-G5-ENGLISH-FRAMEWORK-READING-CRITERION-L1-1",
+        "title": "L1.1 — Retrieve one explicit piece of information by direct/close-word matching when it is adjacent to the matched words and competing information is limited.",
+        "nodeType": "ASSESSMENT_CRITERION",
+        "order": 1,
+        "parentCode": "ERO-NASA-2025-G5-ENGLISH-FRAMEWORK-SKILL-READING",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G5-ENGLISH",
+        "sourcePage": "31-33",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "ERO-NASA-G5-ASSESSMENT-FRAMEWORK-2025"
+        ],
+        "frameworkOwner": "ERO",
+        "criterionCode": "L1.1",
+        "standardLevel": "1",
+        "isCurriculumContent": false,
+        "description": "Retrieve one explicit piece of information by direct/close-word matching when it is adjacent to the matched words and competing information is limited."
+      },
+      {
+        "code": "ERO-NASA-2025-G5-ENGLISH-FRAMEWORK-READING-CRITERION-L1-2",
+        "title": "L1.2 — Retrieve one explicit piece of information by direct/close-word matching when it is nearby but not adjacent and competing information is present.",
+        "nodeType": "ASSESSMENT_CRITERION",
+        "order": 2,
+        "parentCode": "ERO-NASA-2025-G5-ENGLISH-FRAMEWORK-SKILL-READING",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G5-ENGLISH",
+        "sourcePage": "31-33",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "ERO-NASA-G5-ASSESSMENT-FRAMEWORK-2025"
+        ],
+        "frameworkOwner": "ERO",
+        "criterionCode": "L1.2",
+        "standardLevel": "1",
+        "isCurriculumContent": false,
+        "description": "Retrieve one explicit piece of information by direct/close-word matching when it is nearby but not adjacent and competing information is present."
+      },
+      {
+        "code": "ERO-NASA-2025-G5-ENGLISH-FRAMEWORK-READING-CRITERION-L2-1",
+        "title": "L2.1 — Retrieve one explicit piece of information by synonymous-word matching when competing information is limited.",
+        "nodeType": "ASSESSMENT_CRITERION",
+        "order": 3,
+        "parentCode": "ERO-NASA-2025-G5-ENGLISH-FRAMEWORK-SKILL-READING",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G5-ENGLISH",
+        "sourcePage": "31-33",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "ERO-NASA-G5-ASSESSMENT-FRAMEWORK-2025"
+        ],
+        "frameworkOwner": "ERO",
+        "criterionCode": "L2.1",
+        "standardLevel": "2",
+        "isCurriculumContent": false,
+        "description": "Retrieve one explicit piece of information by synonymous-word matching when competing information is limited."
+      },
+      {
+        "code": "ERO-NASA-2025-G5-ENGLISH-FRAMEWORK-READING-CRITERION-L2-2",
+        "title": "L2.2 — Retrieve one explicit piece of information by synonymous-word matching when the information is not prominent and competing information is present.",
+        "nodeType": "ASSESSMENT_CRITERION",
+        "order": 4,
+        "parentCode": "ERO-NASA-2025-G5-ENGLISH-FRAMEWORK-SKILL-READING",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G5-ENGLISH",
+        "sourcePage": "31-33",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "ERO-NASA-G5-ASSESSMENT-FRAMEWORK-2025"
+        ],
+        "frameworkOwner": "ERO",
+        "criterionCode": "L2.2",
+        "standardLevel": "2",
+        "isCurriculumContent": false,
+        "description": "Retrieve one explicit piece of information by synonymous-word matching when the information is not prominent and competing information is present."
+      },
+      {
+        "code": "ERO-NASA-2025-G5-ENGLISH-FRAMEWORK-READING-CRITERION-L3-1",
+        "title": "L3.1 — Relate two or more explicit pieces of information from consecutive sentences when there is no competing information.",
+        "nodeType": "ASSESSMENT_CRITERION",
+        "order": 5,
+        "parentCode": "ERO-NASA-2025-G5-ENGLISH-FRAMEWORK-SKILL-READING",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G5-ENGLISH",
+        "sourcePage": "31-33",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "ERO-NASA-G5-ASSESSMENT-FRAMEWORK-2025"
+        ],
+        "frameworkOwner": "ERO",
+        "criterionCode": "L3.1",
+        "standardLevel": "3",
+        "isCurriculumContent": false,
+        "description": "Relate two or more explicit pieces of information from consecutive sentences when there is no competing information."
+      },
+      {
+        "code": "ERO-NASA-2025-G5-ENGLISH-FRAMEWORK-READING-CRITERION-L3-2",
+        "title": "L3.2 — Relate two or more explicit pieces of information across sentences or paragraphs when information is not consecutive and some competing information is present.",
+        "nodeType": "ASSESSMENT_CRITERION",
+        "order": 6,
+        "parentCode": "ERO-NASA-2025-G5-ENGLISH-FRAMEWORK-SKILL-READING",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G5-ENGLISH",
+        "sourcePage": "31-33",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "ERO-NASA-G5-ASSESSMENT-FRAMEWORK-2025"
+        ],
+        "frameworkOwner": "ERO",
+        "criterionCode": "L3.2",
+        "standardLevel": "3",
+        "isCurriculumContent": false,
+        "description": "Relate two or more explicit pieces of information across sentences or paragraphs when information is not consecutive and some competing information is present."
+      },
+      {
+        "code": "ERO-NASA-2025-G5-ENGLISH-FRAMEWORK-READING-CRITERION-L4-1",
+        "title": "L4.1 — Infer meaning by relating two or more implicit pieces of information that show a causal relationship.",
+        "nodeType": "ASSESSMENT_CRITERION",
+        "order": 7,
+        "parentCode": "ERO-NASA-2025-G5-ENGLISH-FRAMEWORK-SKILL-READING",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G5-ENGLISH",
+        "sourcePage": "31-33",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "ERO-NASA-G5-ASSESSMENT-FRAMEWORK-2025"
+        ],
+        "frameworkOwner": "ERO",
+        "criterionCode": "L4.1",
+        "standardLevel": "4",
+        "isCurriculumContent": false,
+        "description": "Infer meaning by relating two or more implicit pieces of information that show a causal relationship."
+      },
+      {
+        "code": "ERO-NASA-2025-G5-ENGLISH-FRAMEWORK-READING-CRITERION-L4-2",
+        "title": "L4.2 — Compare characters, ideas or other elements by relating two or more implicit pieces of information.",
+        "nodeType": "ASSESSMENT_CRITERION",
+        "order": 8,
+        "parentCode": "ERO-NASA-2025-G5-ENGLISH-FRAMEWORK-SKILL-READING",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G5-ENGLISH",
+        "sourcePage": "31-33",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "ERO-NASA-G5-ASSESSMENT-FRAMEWORK-2025"
+        ],
+        "frameworkOwner": "ERO",
+        "criterionCode": "L4.2",
+        "standardLevel": "4",
+        "isCurriculumContent": false,
+        "description": "Compare characters, ideas or other elements by relating two or more implicit pieces of information."
+      },
+      {
+        "code": "ERO-NASA-2025-G5-ENGLISH-FRAMEWORK-READING-CRITERION-L4-3",
+        "title": "L4.3 — Infer the sequence of events, actions or steps when the sequence is not stated explicitly and competing information is present.",
+        "nodeType": "ASSESSMENT_CRITERION",
+        "order": 9,
+        "parentCode": "ERO-NASA-2025-G5-ENGLISH-FRAMEWORK-SKILL-READING",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G5-ENGLISH",
+        "sourcePage": "31-33",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "ERO-NASA-G5-ASSESSMENT-FRAMEWORK-2025"
+        ],
+        "frameworkOwner": "ERO",
+        "criterionCode": "L4.3",
+        "standardLevel": "4",
+        "isCurriculumContent": false,
+        "description": "Infer the sequence of events, actions or steps when the sequence is not stated explicitly and competing information is present."
+      },
+      {
+        "code": "ERO-NASA-2025-G5-ENGLISH-FRAMEWORK-WRITING-CONSTRUCT-SUBJECT_MATTER",
+        "title": "Subject matter",
+        "nodeType": "ASSESSMENT_RUBRIC_CRITERION",
+        "order": 1,
+        "parentCode": "ERO-NASA-2025-G5-ENGLISH-FRAMEWORK-SKILL-WRITING",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G5-ENGLISH",
+        "sourcePage": "35-36",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "ERO-NASA-G5-ASSESSMENT-FRAMEWORK-2025"
+        ],
+        "frameworkOwner": "ERO",
+        "isCurriculumContent": false,
+        "description": "Relevance, depth, accuracy and originality of the ideas/content in response to the prompt."
+      },
+      {
+        "code": "ERO-NASA-2025-G5-ENGLISH-FRAMEWORK-WRITING-CONSTRUCT-ORGANIZATION",
+        "title": "Organization",
+        "nodeType": "ASSESSMENT_RUBRIC_CRITERION",
+        "order": 2,
+        "parentCode": "ERO-NASA-2025-G5-ENGLISH-FRAMEWORK-SKILL-WRITING",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G5-ENGLISH",
+        "sourcePage": "35-36",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "ERO-NASA-G5-ASSESSMENT-FRAMEWORK-2025"
+        ],
+        "frameworkOwner": "ERO",
+        "isCurriculumContent": false,
+        "description": "Logical flow of ideas and supporting details."
+      },
+      {
+        "code": "ERO-NASA-2025-G5-ENGLISH-FRAMEWORK-WRITING-CONSTRUCT-COHERENCE_COHESION",
+        "title": "Coherence and cohesion",
+        "nodeType": "ASSESSMENT_RUBRIC_CRITERION",
+        "order": 3,
+        "parentCode": "ERO-NASA-2025-G5-ENGLISH-FRAMEWORK-SKILL-WRITING",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G5-ENGLISH",
+        "sourcePage": "35-36",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "ERO-NASA-G5-ASSESSMENT-FRAMEWORK-2025"
+        ],
+        "frameworkOwner": "ERO",
+        "isCurriculumContent": false,
+        "description": "Clear progression of ideas and smooth connections between sentences and paragraphs."
+      },
+      {
+        "code": "ERO-NASA-2025-G5-ENGLISH-FRAMEWORK-WRITING-CONSTRUCT-LANGUAGE_CORRECTNESS",
+        "title": "Appropriateness and correctness of language",
+        "nodeType": "ASSESSMENT_RUBRIC_CRITERION",
+        "order": 4,
+        "parentCode": "ERO-NASA-2025-G5-ENGLISH-FRAMEWORK-SKILL-WRITING",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G5-ENGLISH",
+        "sourcePage": "35-36",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "ERO-NASA-G5-ASSESSMENT-FRAMEWORK-2025"
+        ],
+        "frameworkOwner": "ERO",
+        "isCurriculumContent": false,
+        "description": "Grammar, mechanics, tone and cultural sensitivity."
+      },
+      {
+        "code": "ERO-NASA-2025-G5-ENGLISH-FRAMEWORK-WRITING-CONSTRUCT-VOCABULARY_RANGE",
+        "title": "Range of vocabulary",
+        "nodeType": "ASSESSMENT_RUBRIC_CRITERION",
+        "order": 5,
+        "parentCode": "ERO-NASA-2025-G5-ENGLISH-FRAMEWORK-SKILL-WRITING",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G5-ENGLISH",
+        "sourcePage": "35-36",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "ERO-NASA-G5-ASSESSMENT-FRAMEWORK-2025"
+        ],
+        "frameworkOwner": "ERO",
+        "isCurriculumContent": false,
+        "description": "Variety, precision and clarity of words and expressions appropriate to the prompt."
+      },
+      {
+        "code": "ERO-NASA-2025-G5-ENGLISH-FRAMEWORK-WRITING-CONSTRUCT-LAYOUT",
+        "title": "Layout",
+        "nodeType": "ASSESSMENT_RUBRIC_CRITERION",
+        "order": 6,
+        "parentCode": "ERO-NASA-2025-G5-ENGLISH-FRAMEWORK-SKILL-WRITING",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G5-ENGLISH",
+        "sourcePage": "35-36",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "ERO-NASA-G5-ASSESSMENT-FRAMEWORK-2025"
+        ],
+        "frameworkOwner": "ERO",
+        "isCurriculumContent": false,
+        "description": "Visual presentation and conformity to the required format for paragraphs, essays, letters and other text types."
+      },
+      {
+        "code": "ERO-NASA-2025-G5-ENGLISH-FRAMEWORK-READING-PROCESS-LITERAL_COMPREHENSION",
+        "title": "Literal comprehension",
+        "nodeType": "COGNITIVE_DOMAIN",
+        "order": 1,
+        "parentCode": "ERO-NASA-2025-G5-ENGLISH-FRAMEWORK-SKILL-READING",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G5-ENGLISH",
+        "sourcePage": "29-30",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "ERO-NASA-G5-ASSESSMENT-FRAMEWORK-2025"
+        ],
+        "frameworkOwner": "ERO",
+        "weightagePercent": 60,
+        "description": "Recognise information explicitly stated in a text, including facts, figures, vocabulary, dates, times and locations.",
+        "isCurriculumContent": false
+      },
+      {
+        "code": "ERO-NASA-2025-G5-ENGLISH-FRAMEWORK-READING-PROCESS-REORGANIZATION",
+        "title": "Reorganization",
+        "nodeType": "COGNITIVE_DOMAIN",
+        "order": 2,
+        "parentCode": "ERO-NASA-2025-G5-ENGLISH-FRAMEWORK-SKILL-READING",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G5-ENGLISH",
+        "sourcePage": "29-30",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "ERO-NASA-G5-ASSESSMENT-FRAMEWORK-2025"
+        ],
+        "frameworkOwner": "ERO",
+        "weightagePercent": 20,
+        "description": "Combine two or more explicit pieces of information to construct meaning.",
+        "isCurriculumContent": false
+      },
+      {
+        "code": "ERO-NASA-2025-G5-ENGLISH-FRAMEWORK-READING-PROCESS-INFERENCE",
+        "title": "Inference",
+        "nodeType": "COGNITIVE_DOMAIN",
+        "order": 3,
+        "parentCode": "ERO-NASA-2025-G5-ENGLISH-FRAMEWORK-SKILL-READING",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G5-ENGLISH",
+        "sourcePage": "29-30",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "ERO-NASA-G5-ASSESSMENT-FRAMEWORK-2025"
+        ],
+        "frameworkOwner": "ERO",
+        "weightagePercent": 20,
+        "description": "Deduce implied meaning from prior knowledge, intuition and textual clues.",
+        "isCurriculumContent": false
+      },
+      {
+        "code": "ERO-NASA-2025-G5-ENGLISH-FRAMEWORK-READING-STIMULUS-CONTEXT-PERSONAL",
+        "title": "Personal context",
+        "nodeType": "ASSESSMENT_STIMULUS_CONTEXT",
+        "order": 1,
+        "parentCode": "ERO-NASA-2025-G5-ENGLISH-FRAMEWORK-SKILL-READING",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G5-ENGLISH",
+        "sourcePage": "33-34",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "ERO-NASA-G5-ASSESSMENT-FRAMEWORK-2025"
+        ],
+        "frameworkOwner": "ERO",
+        "description": "Texts about oneself, family, stories and personal letters.",
+        "isCurriculumContent": false
+      },
+      {
+        "code": "ERO-NASA-2025-G5-ENGLISH-FRAMEWORK-READING-STIMULUS-CONTEXT-LOCAL",
+        "title": "Local/community context",
+        "nodeType": "ASSESSMENT_STIMULUS_CONTEXT",
+        "order": 2,
+        "parentCode": "ERO-NASA-2025-G5-ENGLISH-FRAMEWORK-SKILL-READING",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G5-ENGLISH",
+        "sourcePage": "33-34",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "ERO-NASA-G5-ASSESSMENT-FRAMEWORK-2025"
+        ],
+        "frameworkOwner": "ERO",
+        "description": "Everyday home, school, local-community and national settings, such as a timetable or hometown description.",
+        "isCurriculumContent": false
+      },
+      {
+        "code": "ERO-NASA-2025-G5-ENGLISH-FRAMEWORK-READING-STIMULUS-CONTEXT-GLOBAL",
+        "title": "Global/external context",
+        "nodeType": "ASSESSMENT_STIMULUS_CONTEXT",
+        "order": 3,
+        "parentCode": "ERO-NASA-2025-G5-ENGLISH-FRAMEWORK-SKILL-READING",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G5-ENGLISH",
+        "sourcePage": "33-34",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "ERO-NASA-G5-ASSESSMENT-FRAMEWORK-2025"
+        ],
+        "frameworkOwner": "ERO",
+        "description": "Broader community, national or global contexts, such as essays, charts and notices.",
+        "isCurriculumContent": false
+      },
+      {
+        "code": "ERO-NASA-2025-G5-ENGLISH-FRAMEWORK-READING-STANDARD-BELOW_BASIC",
+        "title": "Below Basic",
+        "nodeType": "PERFORMANCE_STANDARD",
+        "order": 1,
+        "parentCode": "ERO-NASA-2025-G5-ENGLISH-FRAMEWORK-SKILL-READING",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G5-ENGLISH",
+        "sourcePage": "31-33",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "ERO-NASA-G5-ASSESSMENT-FRAMEWORK-2025"
+        ],
+        "frameworkOwner": "ERO",
+        "description": "Shows prerequisite reading skills; locates a single explicit detail through direct or close-word matching in simple text.",
+        "isCurriculumContent": false
+      },
+      {
+        "code": "ERO-NASA-2025-G5-ENGLISH-FRAMEWORK-READING-STANDARD-BASIC",
+        "title": "Basic",
+        "nodeType": "PERFORMANCE_STANDARD",
+        "order": 2,
+        "parentCode": "ERO-NASA-2025-G5-ENGLISH-FRAMEWORK-SKILL-READING",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G5-ENGLISH",
+        "sourcePage": "31-33",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "ERO-NASA-G5-ASSESSMENT-FRAMEWORK-2025"
+        ],
+        "frameworkOwner": "ERO",
+        "description": "Retrieves explicit information using synonymous matching, including less prominent information.",
+        "isCurriculumContent": false
+      },
+      {
+        "code": "ERO-NASA-2025-G5-ENGLISH-FRAMEWORK-READING-STANDARD-PROFICIENT",
+        "title": "Proficient",
+        "nodeType": "PERFORMANCE_STANDARD",
+        "order": 3,
+        "parentCode": "ERO-NASA-2025-G5-ENGLISH-FRAMEWORK-SKILL-READING",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G5-ENGLISH",
+        "sourcePage": "31-33",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "ERO-NASA-G5-ASSESSMENT-FRAMEWORK-2025"
+        ],
+        "frameworkOwner": "ERO",
+        "description": "Connects multiple explicit details across sentences or paragraphs.",
+        "isCurriculumContent": false
+      },
+      {
+        "code": "ERO-NASA-2025-G5-ENGLISH-FRAMEWORK-READING-STANDARD-ADVANCED",
+        "title": "Advanced",
+        "nodeType": "PERFORMANCE_STANDARD",
+        "order": 4,
+        "parentCode": "ERO-NASA-2025-G5-ENGLISH-FRAMEWORK-SKILL-READING",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G5-ENGLISH",
+        "sourcePage": "31-33",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "ERO-NASA-G5-ASSESSMENT-FRAMEWORK-2025"
+        ],
+        "frameworkOwner": "ERO",
+        "description": "Makes inferences by connecting implicit information, comparing ideas and inferring unstated sequences.",
+        "isCurriculumContent": false
+      },
+      {
+        "code": "ERO-NASA-2025-G5-ENGLISH-FRAMEWORK-WRITING-STANDARD-BELOW_BASIC",
+        "title": "Below-basic",
+        "nodeType": "PERFORMANCE_STANDARD",
+        "order": 1,
+        "parentCode": "ERO-NASA-2025-G5-ENGLISH-FRAMEWORK-SKILL-WRITING",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G5-ENGLISH",
+        "sourcePage": "35-36",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "ERO-NASA-G5-ASSESSMENT-FRAMEWORK-2025"
+        ],
+        "frameworkOwner": "ERO",
+        "description": "Writing is not sufficiently relevant to the topic and shows very limited control of the expected text type.",
+        "isCurriculumContent": false
+      },
+      {
+        "code": "ERO-NASA-2025-G5-ENGLISH-FRAMEWORK-WRITING-STANDARD-BASIC",
+        "title": "Basic",
+        "nodeType": "PERFORMANCE_STANDARD",
+        "order": 2,
+        "parentCode": "ERO-NASA-2025-G5-ENGLISH-FRAMEWORK-SKILL-WRITING",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G5-ENGLISH",
+        "sourcePage": "35-36",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "ERO-NASA-G5-ASSESSMENT-FRAMEWORK-2025"
+        ],
+        "frameworkOwner": "ERO",
+        "description": "Ideas may be brief or listed with limited organization, vocabulary and control of writing conventions.",
+        "isCurriculumContent": false
+      },
+      {
+        "code": "ERO-NASA-2025-G5-ENGLISH-FRAMEWORK-WRITING-STANDARD-PROFICIENT",
+        "title": "Proficient",
+        "nodeType": "PERFORMANCE_STANDARD",
+        "order": 3,
+        "parentCode": "ERO-NASA-2025-G5-ENGLISH-FRAMEWORK-SKILL-WRITING",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G5-ENGLISH",
+        "sourcePage": "35-36",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "ERO-NASA-G5-ASSESSMENT-FRAMEWORK-2025"
+        ],
+        "frameworkOwner": "ERO",
+        "description": "Ideas show some elaboration and use of vocabulary, cohesion and language forms; errors may occur but generally do not block meaning.",
+        "isCurriculumContent": false
+      },
+      {
+        "code": "ERO-NASA-2025-G5-ENGLISH-FRAMEWORK-WRITING-STANDARD-ADVANCED",
+        "title": "Advanced",
+        "nodeType": "PERFORMANCE_STANDARD",
+        "order": 4,
+        "parentCode": "ERO-NASA-2025-G5-ENGLISH-FRAMEWORK-SKILL-WRITING",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G5-ENGLISH",
+        "sourcePage": "35-36",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "ERO-NASA-G5-ASSESSMENT-FRAMEWORK-2025"
+        ],
+        "frameworkOwner": "ERO",
+        "description": "Ideas are relevant, elaborated and original; text is coherently organized with suitable vocabulary, language control and format.",
+        "isCurriculumContent": false
+      },
+      {
+        "code": "ERO-NASA-2025-G5-ENGLISH-FRAMEWORK-READING-TASK-TYPE-CONSTRUCTED_RESPONSE",
+        "title": "Constructed response",
+        "nodeType": "ASSESSMENT_TASK_TYPE",
+        "order": 1,
+        "parentCode": "ERO-NASA-2025-G5-ENGLISH-FRAMEWORK-SKILL-READING",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G5-ENGLISH",
+        "sourcePage": "34",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "ERO-NASA-G5-ASSESSMENT-FRAMEWORK-2025"
+        ],
+        "frameworkOwner": "ERO",
+        "description": "Short-answer questions requiring learners to formulate a response.",
+        "isCurriculumContent": false
+      },
+      {
+        "code": "ERO-NASA-2025-G5-ENGLISH-FRAMEWORK-READING-TASK-TYPE-SELECTED_RESPONSE",
+        "title": "Selected response",
+        "nodeType": "ASSESSMENT_TASK_TYPE",
+        "order": 2,
+        "parentCode": "ERO-NASA-2025-G5-ENGLISH-FRAMEWORK-SKILL-READING",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G5-ENGLISH",
+        "sourcePage": "34",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "ERO-NASA-G5-ASSESSMENT-FRAMEWORK-2025"
+        ],
+        "frameworkOwner": "ERO",
+        "description": "Multiple-choice questions. Each reading text should normally carry at least six questions, using both constructed-response and selected-response tasks in as equal a proportion as possible.",
+        "isCurriculumContent": false
       }
     ],
     "cdc_learning_outcomes": [
