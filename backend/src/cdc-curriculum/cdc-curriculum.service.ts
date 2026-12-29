@@ -2,7 +2,7 @@ import { Injectable } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model } from 'mongoose';
 import {
-  CdcCurriculumLesson, CdcCurriculumSubject, CdcCurriculumTopic, CdcCurriculumUnit,
+  CdcCurriculumLesson, CdcCurriculumSubject, CdcCurriculumTopic, CdcCurriculumUnit,\n  CdcCurriculumDomain, CdcCurriculumCompetency, CdcCurriculumTheme,
 } from './schemas/cdc-curriculum.schema.js';
 
 type CurriculumFilters = {
@@ -16,7 +16,7 @@ export class CdcCurriculumService {
     @InjectModel(CdcCurriculumSubject.name) private readonly subjects: Model<CdcCurriculumSubject>,
     @InjectModel(CdcCurriculumUnit.name) private readonly units: Model<CdcCurriculumUnit>,
     @InjectModel(CdcCurriculumLesson.name) private readonly lessons: Model<CdcCurriculumLesson>,
-    @InjectModel(CdcCurriculumTopic.name) private readonly topics: Model<CdcCurriculumTopic>,
+    @InjectModel(CdcCurriculumTopic.name) private readonly topics: Model<CdcCurriculumTopic>,\n    @InjectModel(CdcCurriculumDomain.name) private readonly domains: Model<CdcCurriculumDomain>,\n    @InjectModel(CdcCurriculumCompetency.name) private readonly competencies: Model<CdcCurriculumCompetency>,\n    @InjectModel(CdcCurriculumTheme.name) private readonly themes: Model<CdcCurriculumTheme>,
   ) {}
 
   private buildQuery(filters: CurriculumFilters) {
@@ -50,7 +50,7 @@ export class CdcCurriculumService {
       .limit(this.safeLimit(filters.limit)).lean().exec();
   }
 
-  listTopics(filters: CurriculumFilters) {
+  listDomains(filters: CurriculumFilters) {\n    return this.domains.find(this.buildQuery(filters)).sort({ grade: 1, domainCode: 1 })\n      .limit(this.safeLimit(filters.limit)).lean().exec();\n  }\n\n  listCompetencies(filters: CurriculumFilters) {\n    return this.competencies.find(this.buildQuery(filters)).sort({ grade: 1, competencyCode: 1 })\n      .limit(this.safeLimit(filters.limit)).lean().exec();\n  }\n\n  listThemes(filters: CurriculumFilters) {\n    return this.themes.find(this.buildQuery(filters)).sort({ grade: 1, order: 1, themeCode: 1 })\n      .limit(this.safeLimit(filters.limit)).lean().exec();\n  }\n\n  listTopics(filters: CurriculumFilters) {
     return this.topics.find(this.buildQuery(filters)).sort({ grade: 1, subjectCode: 1, unitCode: 1, lessonCode: 1, topicNumber: 1 })
       .limit(this.safeLimit(filters.limit)).lean().exec();
   }
