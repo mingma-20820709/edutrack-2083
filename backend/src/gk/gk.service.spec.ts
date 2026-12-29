@@ -245,6 +245,8 @@ describe('GkService', () => {
     }, String(new Types.ObjectId()));
 
     expect(generated.status).toBe('pending');
+    expect(generated.verificationStatus).toBe('needs_review');
+    expect(generated.verifiedAt).toBeUndefined();
     expect(generated.type).toBe('mcq');
     expect(generated.options).toHaveLength(4);
     expect(generated.options.filter((option: any) => option.isCorrect)).toHaveLength(1);
