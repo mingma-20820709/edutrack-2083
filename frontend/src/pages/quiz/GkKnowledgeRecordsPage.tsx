@@ -121,7 +121,6 @@ export function GkKnowledgeRecordsPage() {
       notifications.show({ title: 'Required information missing', message: 'Choose a category and enter a title, record type and source.', color: 'yellow' });
       return;
     }
-    setSaving(true);
     let attributes: Array<Record<string, unknown>> = [];
     if (form.attributeKey.trim()) {
       const key = form.attributeKey.trim();
@@ -171,6 +170,11 @@ export function GkKnowledgeRecordsPage() {
           if (form.attributeValue.trim()) attributes = [{ key, valueType: 'TEXT', textValue: form.attributeValue.trim() }];
       }
     }
+    if (form.attributeType === 'LOCATION' && Boolean(form.attributeLatitude.trim()) !== Boolean(form.attributeLongitude.trim())) {
+      notifications.show({ title: 'Incomplete coordinates', message: 'Enter both latitude and longitude, or leave both blank.', color: 'yellow' });
+      return;
+    }
+    setSaving(true);
     try {
       await api.post('/gk/knowledge-records', {
         knowledgeScope: form.knowledgeScope,
