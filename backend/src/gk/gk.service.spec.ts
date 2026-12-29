@@ -43,6 +43,51 @@ describe('GkService', () => {
     expect(questionModel.findOne).not.toHaveBeenCalled();
   });
 
+  it('invalidates GK question approval when question content is edited', async () => {
+    const id = new Types.ObjectId();
+    const question: any = {
+      _id: id, scope: 'global', categoryId: new Types.ObjectId(),
+      type: 'short_answer', options: [], knowledgeRecordIds: [],
+      text: 'Old question', correctAnswer: 'Answer',
+      sourceName: 'Official source', verificationStatus: 'verified',
+      verifiedAt: new Date('2025-01-01T00:00:00.000Z'),
+      status: 'approved', reviewedBy: new Types.ObjectId(),
+      reviewedAt: new Date('2025-01-02T00:00:00.000Z'),
+      save: vi.fn().mockResolvedValue(undefined),
+    };
+    questionModel.findOne.mockResolvedValue(question);
+    vi.spyOn(service as any, 'assertCategory').mockResolvedValue(undefined);
+    vi.spyOn(service as any, 'assertApprovedKnowledgeRecords').mockResolvedValue(undefined);
+
+    await service.update(String(id), { text: 'Corrected question' } as any);
+
+    expect(question.text).toBe('Corrected question');
+    expect(question.verificationStatus).toBe('needs_review');
+    expect(question.verifiedAt).toBeUndefined();
+    expect(question.reviewedBy).toBeUndefined();
+    expect(question.reviewedAt).toBeUndefined();
+    expect(question.status).toBe('pending');
+    expect(question.save).toHaveBeenCalledOnce();
+  });
+
+  it('requires question edits and re-verification to happen in separate actions', async () => {
+    const id = new Types.ObjectId();
+    const question: any = {
+      _id: id, scope: 'global', categoryId: new Types.ObjectId(),
+      type: 'short_answer', options: [], knowledgeRecordIds: [],
+      text: 'Original question', correctAnswer: 'Answer',
+      sourceName: 'Official source', verificationStatus: 'verified', status: 'approved',
+    };
+    questionModel.findOne.mockResolvedValue(question);
+    vi.spyOn(service as any, 'assertCategory').mockResolvedValue(undefined);
+    vi.spyOn(service as any, 'assertApprovedKnowledgeRecords').mockResolvedValue(undefined);
+
+    await expect(service.update(String(id), {
+      text: 'Edited question', verificationStatus: 'verified',
+    } as any)).rejects.toThrow(/verify the question in a separate action/);
+    expect(question.text).toBe('Original question');
+  });
+
   it('rejects empty bulk knowledge imports before querying the database', async () => {
     await expect(service.importKnowledgeRecords([], 'preview', String(new Types.ObjectId())))
       .rejects.toThrow(/at least one knowledge record/);
