@@ -104,6 +104,17 @@ A batch is eligible for apply only after preview confirms:
 10. Every new record/question remains unverified and unpublished.
 11. The preview reports ready, duplicate and rejected rows separately, with a reason for every non-ready row.
 
+## Existing-question compatibility migration
+
+Legacy questions may have their deepest taxonomy node stored in `subtopicId`. New writes use `topicId`, while reads continue to support the legacy field. A preview-first backfill is available:
+
+```bash
+cd backend
+npm run migrate:gk-question-topic -- --dry-run
+```
+
+Review the candidate count and sample question/category references before considering `--apply`. The migration only copies `subtopicId` into `topicId` where the canonical field is absent; it does not delete or rewrite the legacy field. Do not run `--apply` until the dry-run is reviewed against the actual database.
+
 ## Seed order
 
 1. Finalize taxonomy and hierarchy compatibility.
