@@ -797,3 +797,26 @@ Days 2-8 were checked against their outcome columns for silent reading and compr
 **Unit 4 status:** 8/8 daily tables checked; 8/8 page references corrected; 17/17 retained outcome entries reviewed; one unsupported row removed. The seed now contains **440 normalized Grade 4 Nepali outcomes across 159 lesson-day records** after the correction. These remain seed-file records only; no database import or staging/production write has been performed.
 
 Source: *Nepali Teacher Guide, Grade 4*, first edition 2080, Unit 4, printed pages 52-62, https://tejbinayak.edu.np/wp-content/uploads/2025/06/TG-Nepali-Grade-4.pdf.
+
+
+### Unit 5 — खेलकुदको महत्व: page and learning-outcome audit
+
+The nine daily learning-outcome tables for Unit 5 were checked against the first-edition 2080 PDF, including the rendered page images and printed page footers. All nine PDF-page references in the seed had been five pages too high. The printed-page values were already correct and are retained.
+
+| Day | Correct PDF page index | Printed page |
+|---:|---:|---:|
+| 1 | 67 | 65 |
+| 2 | 69 | 67 |
+| 3 | 70 | 68 |
+| 4 | 71 | 69 |
+| 5 | 72 | 70 |
+| 6 | 74 | 72 |
+| 7 | 75 | 73 |
+| 8 | 77 | 75 |
+| 9 | 78 | 76 |
+
+The source learning-outcome column was compared with the seeded English rendering for all nine daily tables (19 normalized outcome entries). Day 6 required three wording corrections: paragraph completion is based on the specified prompts/questions, questions are constructed from the specified lesson text, and the specified content is represented through a drawing. The prior seed wording incorrectly added “prediction” and referred twice to a “dialogue” where the source outcome column says specified question/lesson content. The other seeded outcomes remain semantically aligned with the source column.
+
+**Unit 5 status:** 9/9 daily tables checked; 9/9 PDF page references corrected; 19/19 seeded outcome entries reviewed; three Day 6 statements tightened. The total remains **440 normalized outcomes across 159 lesson-day records**. No database import or staging/production write has been performed.
+
+Source: *Nepali Teacher Guide, Grade 4*, first edition 2080, Unit 5, printed pages 65-76, https://tejbinayak.edu.np/wp-content/uploads/2025/06/TG-Nepali-Grade-4.pdf.
