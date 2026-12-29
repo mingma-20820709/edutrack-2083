@@ -149,7 +149,7 @@ export class GkService {
     if (query.subcategoryId) filter.subcategoryId = new Types.ObjectId(query.subcategoryId);
     if (query.topicId) filter.topicId = new Types.ObjectId(query.topicId);
     if (query.search?.trim()) {
-      const escaped = query.search.trim().replace(/[.*+?^${}()|[\\]\\\\]/g, '\\\\$&');
+      const escaped = query.search.trim().replace(/[.*+?^\${}()|[\]\\]/g, '\\$&');
       filter.$or = [{ title: { $regex: escaped, $options: 'i' } }, { titleNepali: { $regex: escaped, $options: 'i' } }, { aliases: { $regex: escaped, $options: 'i' } }];
     }
     const page = Math.max(Number(query.page) || 1, 1);
