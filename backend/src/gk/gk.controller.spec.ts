@@ -1,4 +1,7 @@
 import 'reflect-metadata';
+import { ForbiddenException } from '@nestjs/common';
+import { Reflector } from '@nestjs/core';
+import { RolesGuard } from '../auth/guards/roles.guard.js';
 import { GkController } from './gk.controller.js';
 import { ROLES_KEY } from '../auth/decorators/roles.decorator.js';
 import { UserRole } from '../users/schemas/user.schema.js';
@@ -6,6 +9,26 @@ import { UserRole } from '../users/schemas/user.schema.js';
 describe('GkController access policy', () => {
   const rolesFor = (method: keyof GkController): UserRole[] =>
     Reflect.getMetadata(ROLES_KEY, GkController.prototype, method as string) ?? [];
+
+  const guard = new RolesGuard(new Reflector());
+  const canActivate = (method: keyof GkController, role: UserRole) =>
+    guard.canActivate({
+      getHandler: () => GkController.prototype[method],
+      getClass: () => GkController,
+      switchToHttp: () => ({ getRequest: () => ({ user: { role } }) }),
+    } as any);
+
+  const mutationMethods = [
+    'createKnowledgeRecord',
+    'importKnowledgeRecords',
+    'updateKnowledgeRecord',
+    'reviewKnowledgeRecord',
+    'generateFromKnowledge',
+    'create',
+    'update',
+    'review',
+    'remove',
+  ] as const;
 
   it('allows authorized school roles to read the published global GK bank', () => {
     for (const method of ['categories', 'findAll', 'knowledgeRecords'] as const) {
@@ -40,7 +63,7 @@ describe('GkController access policy', () => {
     }
   });
 
-  it('does not grant school roles access to global content mutations', () => {
+  it('allows Platform Admin and rejects school roles on every global mutation route', () => {
     const schoolRoles = [
       UserRole.ADMIN,
       UserRole.TEACHER,
@@ -49,23 +72,15 @@ describe('GkController access policy', () => {
       UserRole.PRINCIPAL,
       UserRole.QUIZ_COORDINATOR,
       UserRole.QUIZ_ORGANIZER,
+      UserRole.EXAM_COORDINATOR,
+      UserRole.ECA_COORDINATOR,
+      UserRole.QUIZ_CLUB_COACH,
     ];
-    const mutationMethods = [
-      'createKnowledgeRecord',
-      'importKnowledgeRecords',
-      'updateKnowledgeRecord',
-      'reviewKnowledgeRecord',
-      'generateFromKnowledge',
-      'create',
-      'update',
-      'review',
-      'remove',
-    ] as const;
 
     for (const method of mutationMethods) {
-      const allowedRoles = rolesFor(method);
+      expect(canActivate(method, UserRole.PLATFORM_ADMIN)).toBe(true);
       for (const schoolRole of schoolRoles) {
-        expect(allowedRoles).not.toContain(schoolRole);
+        expect(() => canActivate(method, schoolRole)).toThrow(ForbiddenException);
       }
     }
   });
