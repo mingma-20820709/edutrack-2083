@@ -82,12 +82,20 @@ The English annex forms have now been transcribed into the seed for all 16 Grade
 
 ## Initial seed coverage and limitations
 
-The first import includes:
-- Official source registry entries spanning ECED through Grade 12.
-- 33 activity records from the CDC Grade 4-8 internal assessment standard and the CDC Grade 9-12 Computer Engineering and Plant Science curricula.
-- 3 subject/stream-specific assessment schemes.
-- 2 Grade 4-5 Science practical/project rubric templates from the 2080 standard.
-- 11 Grade 4-5 assessment methods and 2 achievement scales from the 2083 assessment guide.
+## Current learning-activities and assessment seed snapshot
+
+The current `learning-activities.seed.ts` defines:
+- **16** source registry records (some are verified documents; others are official-listing-only and must not be treated as fully extracted).
+- **33** practical, project and guidance-example activity records.
+- **7** subject/grade-band assessment schemes.
+- **11** rubric templates, with subject-specific criteria and conversion rules.
+- **18** assessment methods (Grades 1-3, Grades 4-5, and Grades 4-8 sources).
+- **4** achievement scales (separate Grades 1-3 and Grades 4-5 learning-outcome and percentage/letter scales).
+- **14** CDC curriculum subject identity rows for Grades 4-5 (the seven subject areas filterable by grade).
+
+The combined learning-outcome seed contains **2,337** records: 1,911 from the inspected Student Assessment Guide sources and 426 from the separate Grade 4 Nepali Teacher Guide 2080 (15 units / 159 daily lesson records). These are source-code records, not a count read from MongoDB.
+
+The Grade 4-5 Science rubric is not generalized to other subjects or grades. Subject-specific and stream-specific assessment schemes retain their own grade/subject scopes. Listing-only sources are registered as sources, but they do not create inferred activity or assessment records.
 
 The Grade 4-5 Science rubric from the 2080 standard is not generalized to other subjects or grades. The 50/50 technical/vocational assessment schemes are not generalized to all Grade 9-12 subjects.
 
@@ -111,7 +119,11 @@ Read endpoints (under the global `/api` prefix):
 - `GET /api/cdc-curriculum/lessons?grade=4&subjectCode=ENG&unitCode=...`
 - `GET /api/cdc-curriculum/topics?grade=4&subjectCode=ENG&unitCode=...`
 
-All endpoints accept source filters and a bounded `limit` (maximum 5,000). The schema/API foundation is in place. The first curriculum seed batch now adds the six remaining Grades 4-5 subject identities for each grade from the 2083 assessment guide (12 subject records), plus the two verified English curriculum rows (14 subject records total). The official curriculum labels the combined Grades 4-5 English course as 5 credit hours and 160 annual working hours; these same published course totals are stored on both grade-filterable rows and must not be interpreted as separately allocated hours for each grade. Subject-specific credit/working-hour values for the remaining subjects, plus unit, lesson and topic records, still require source extraction. Do not treat the hierarchy as complete until those source-specific batches are added and their dry-run output is reviewed.
+All endpoints accept source filters and a bounded `limit` (maximum 5,000). The new schema/API foundation is in place. The current learning-activities seed adds 14 Grade 4-5 subject identity records: six subject identities per grade from the 2083 assessment guide plus two English rows from the 2078 curriculum. The official curriculum labels the combined Grades 4-5 English course as 5 credit hours and 160 annual working hours; these same published course totals are stored on both grade-filterable rows and must not be interpreted as separately allocated hours for each grade. **The new `cdc_curriculum_units`, `cdc_curriculum_lessons` and `cdc_curriculum_topics` collections do not yet have a corresponding Grades 4-5 hierarchy seed batch in this file.**
+
+A separate Grade 10 seed currently prepares a legacy hierarchy in `curriculum_units`, `curriculum_lessons` and `curriculum_topics`: 8 subjects, 101 units, 165 lessons and 537 topic headings. It is displayed by the existing Curriculum Library page through the legacy `/curriculum/reference` API. It is not yet migrated to the new `cdc_curriculum_*` schema and API. These Grade 10 topic labels are curated study mappings and some source-verification statuses explicitly require cross-checking; do not claim all 537 labels are verbatim CDC headings.
+
+The new hierarchy should not be marked complete until subject-specific credit/working-hour values and source-backed unit/lesson/topic records are extracted, the Grade 10 legacy collections are reconciled with the new global CDC model, and dry-run results are reviewed.
 
 ### First curriculum hierarchy seed: Grades 4-5 subject identities
 
