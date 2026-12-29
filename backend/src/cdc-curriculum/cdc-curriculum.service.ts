@@ -1,6 +1,6 @@
 import { BadRequestException, Injectable } from '@nestjs/common';
 import { InjectConnection } from '@nestjs/mongoose';
-import { Connection } from 'mongoose';
+import { Connection, Types } from 'mongoose';
 import { CDC_COLLECTIONS } from './schemas/cdc-record.schema.js';
 
 type RecordQuery = {
@@ -84,6 +84,119 @@ export class CdcCurriculumService {
       db.collection('cdc_catalogue_records').countDocuments(filter),
     ]);
     return { records, count: records.length, total, page, limit, pages: Math.ceil(total / limit) };
+  }
+
+  private assertEditableCollection(collection: string) {
+    if (!['cdc_content_nodes', 'cdc_learning_outcomes'].includes(collection)) {
+      throw new BadRequestException('Draft editing is currently limited to curriculum content nodes and learning outcomes.');
+    }
+  }
+
+  private async validateDraftReferences(
+    collection: string,
+    payload: Record<string, unknown>,
+    excludeId?: Types.ObjectId,
+  ) {
+    const db = this.getDb();
+    const datasetCode = String(payload.datasetCode ?? '').trim();
+    const datasetVersion = String(payload.datasetVersion ?? '').trim();
+    const code = String(payload.code ?? '').trim();
+    const sourceCodes = payload.sourceCodes;
+    if (!datasetCode || !datasetVersion || !code) {
+      throw new BadRequestException('datasetCode, datasetVersion and code are required.');
+    }
+    if (!Array.isArray(sourceCodes) || sourceCodes.length === 0 || sourceCodes.some((value) => typeof value !== 'string' || !value.trim())) {
+      throw new BadRequestException('At least one valid sourceCode is required.');
+    }
+    const duplicate = await db.collection(collection).findOne({
+      datasetCode, datasetVersion, code,
+      ...(excludeId ? { _id: { $ne: excludeId } } : {}),
+    });
+    if (duplicate) throw new BadRequestException(`Record code already exists in this dataset version: ${code}`);
+
+    const sources = await db.collection('cdc_sources').countDocuments({
+      datasetCode, datasetVersion, code: { $in: sourceCodes },
+    });
+    if (sources !== sourceCodes.length) {
+      throw new BadRequestException('Every sourceCode must identify a source registered in the same dataset version.');
+    }
+
+    if (payload.parentCode) {
+      if (collection !== 'cdc_content_nodes') {
+        throw new BadRequestException('Learning outcomes use explicit contentNodeCode links; parentCode is not supported here.');
+      }
+      const parent = await db.collection('cdc_content_nodes').findOne({
+        datasetCode, datasetVersion, code: String(payload.parentCode),
+      }, { projection: { _id: 1 } });
+      if (!parent) throw new BadRequestException('parentCode must reference a content node in the same dataset version.');
+    }
+
+    const referenceTargets: Record<string, string> = {
+      curriculumVersionCode: 'cdc_curriculum_versions',
+      gradeCode: 'cdc_grades',
+      subjectCode: 'cdc_subjects',
+      curriculumSubjectCode: 'cdc_curriculum_subjects',
+      contentNodeCode: 'cdc_content_nodes',
+    };
+    for (const [field, target] of Object.entries(referenceTargets)) {
+      const value = payload[field];
+      if (value === undefined || value === null || value === '') continue;
+      const exists = await db.collection(target).findOne({
+        datasetCode, datasetVersion, code: String(value),
+      }, { projection: { _id: 1 } });
+      if (!exists) throw new BadRequestException(`${field} must reference a record in the same dataset version.`);
+    }
+  }
+
+  async createDraft(collection: string, payload: Record<string, unknown>) {
+    this.assertEditableCollection(collection);
+    const allowed = new Set([
+      'code','title','titleNe','description','descriptionNe','datasetCode','datasetVersion',
+      'curriculumVersionCode','educationLevelCode','gradeCode','programmeCode','subjectCode',
+      'curriculumSubjectCode','contentNodeCode','parentCode','nodeType','order','sourceCodes',
+      'sourcePage','sourceSection','languageCode','learningOutcomeType','verificationNotes',
+    ]);
+    const clean = Object.fromEntries(Object.entries(payload).filter(([key]) => allowed.has(key)));
+    await this.validateDraftReferences(collection, clean);
+    const now = new Date();
+    const document = {
+      ...clean,
+      code: String(clean.code).trim(),
+      datasetCode: String(clean.datasetCode).trim(),
+      datasetVersion: String(clean.datasetVersion).trim(),
+      sourceCodes: (clean.sourceCodes as string[]).map((value) => value.trim()),
+      verificationStatus: 'draft',
+      createdAt: now,
+      updatedAt: now,
+    };
+    const result = await this.getDb().collection(collection).insertOne(document);
+    return { ...document, _id: result.insertedId };
+  }
+
+  async updateDraft(collection: string, id: string, payload: Record<string, unknown>) {
+    this.assertEditableCollection(collection);
+    if (!Types.ObjectId.isValid(id)) throw new BadRequestException('Invalid record id.');
+    const objectId = new Types.ObjectId(id);
+    const db = this.getDb();
+    const existing = await db.collection(collection).findOne({ _id: objectId });
+    if (!existing) throw new BadRequestException('Curriculum record was not found.');
+    if (!['draft', 'needs_review'].includes(String(existing.verificationStatus))) {
+      throw new BadRequestException('Only draft or needs-review records can be edited. Published/verified records require a new version.');
+    }
+    const allowed = new Set([
+      'title','titleNe','description','descriptionNe','educationLevelCode','gradeCode','programmeCode',
+      'subjectCode','curriculumSubjectCode','contentNodeCode','parentCode','nodeType','order',
+      'sourceCodes','sourcePage','sourceSection','languageCode','learningOutcomeType','verificationNotes',
+    ]);
+    const clean = Object.fromEntries(Object.entries(payload).filter(([key]) => allowed.has(key)));
+    const candidate = { ...existing, ...clean };
+    await this.validateDraftReferences(collection, candidate, objectId);
+    const result = await db.collection(collection).findOneAndUpdate(
+      { _id: objectId, verificationStatus: { $in: ['draft', 'needs_review'] } },
+      { $set: { ...clean, updatedAt: new Date() } },
+      { returnDocument: 'after' },
+    );
+    return result;
   }
 
   async contentTree(query: RecordQuery) {
