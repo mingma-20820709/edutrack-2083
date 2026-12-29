@@ -6424,12 +6424,13 @@
         "sourceSection": "Mathematics > Grade 5 > Practical/Project work > Solid-object feature register",
         "verificationStatus": "needs_review",
         "sourceCodes": [
-          "CDC-BASIC-G4-5-COMPULSORY-2078"
+          "CDC-BASIC-G4-5-COMPULSORY-2078",
+          "CDC-PUBLICATION-G5-MATHEMATICS-2080"
         ],
         "projectTask": "Collect familiar solids and record the number of vertices, faces and edges for each object.",
         "projectMode": "individual_or_group",
         "presentationExpected": true,
-        "projectReviewNote": "Paraphrased summary of a CDC-provided sample practical/project task. The accessible PDF has inconsistent older-edition footer labels in these pages; source and grade/edition alignment require visual cross-check before promoting to verified."
+        "projectReviewNote": "Paraphrased summary of a CDC-provided sample practical/project task. The accessible PDF has inconsistent older-edition footer labels in these pages; source and grade/edition alignment require visual cross-check before promoting to verified. Official CDC Grade 5 Mathematics textbook, First Edition 2023, printed p.33 contains a directly matching project to collect solid objects and record vertices, edges and surfaces. Curriculum-source page/edition mismatch remains unresolved, so status stays needs_review."
       },
       {
         "code": "BAS2078-G5-MATH-PROJECT-002",
@@ -6487,12 +6488,13 @@
         "sourceSection": "Mathematics > Grade 5 > Practical/Project work > Prime and composite roll-number groups",
         "verificationStatus": "needs_review",
         "sourceCodes": [
-          "CDC-BASIC-G4-5-COMPULSORY-2078"
+          "CDC-BASIC-G4-5-COMPULSORY-2078",
+          "CDC-PUBLICATION-G5-MATHEMATICS-2080"
         ],
         "projectTask": "List classmates' names and roll numbers, classify the roll numbers as prime or composite and display the groups.",
         "projectMode": "individual_or_group",
         "presentationExpected": true,
-        "projectReviewNote": "Paraphrased summary of a CDC-provided sample practical/project task. The accessible PDF has inconsistent older-edition footer labels in these pages; source and grade/edition alignment require visual cross-check before promoting to verified."
+        "projectReviewNote": "Paraphrased summary of a CDC-provided sample practical/project task. The accessible PDF has inconsistent older-edition footer labels in these pages; source and grade/edition alignment require visual cross-check before promoting to verified. Official CDC Grade 5 Mathematics textbook, First Edition 2023, printed p.59 contains a directly matching project to classify classmates' roll numbers into prime and composite groups and present them. Curriculum-source page/edition mismatch remains unresolved, so status stays needs_review."
       },
       {
         "code": "BAS2078-G5-MATH-PROJECT-005",
@@ -6571,12 +6573,13 @@
         "sourceSection": "Mathematics > Grade 5 > Practical/Project work > Book surface measurement",
         "verificationStatus": "needs_review",
         "sourceCodes": [
-          "CDC-BASIC-G4-5-COMPULSORY-2078"
+          "CDC-BASIC-G4-5-COMPULSORY-2078",
+          "CDC-PUBLICATION-G5-MATHEMATICS-2080"
         ],
         "projectTask": "Measure a book's length and width and calculate its area and perimeter.",
         "projectMode": "individual_or_group",
         "presentationExpected": true,
-        "projectReviewNote": "Paraphrased summary of a CDC-provided sample practical/project task. The accessible PDF has inconsistent older-edition footer labels in these pages; source and grade/edition alignment require visual cross-check before promoting to verified."
+        "projectReviewNote": "Paraphrased summary of a CDC-provided sample practical/project task. The accessible PDF has inconsistent older-edition footer labels in these pages; source and grade/edition alignment require visual cross-check before promoting to verified. Official CDC Grade 5 Mathematics textbook, First Edition 2023, printed p.166 asks students to measure the length, breadth and height of their Nepali textbook and calculate area, perimeter and volume. This corroborates the book-measurement concept, but the dataset task omits volume and the curriculum-source page/edition mismatch remains unresolved; status stays needs_review."
       },
       {
         "code": "BAS2078-G5-MATH-PROJECT-009",
