@@ -656,9 +656,15 @@ export class GkService {
     if (options.length < 2 || options.some((option) => !option.text?.trim())) {
       throw new BadRequestException('Choice questions need at least two non-empty options');
     }
-    const normalized = options.map((option) => option.text!.trim().toLocaleLowerCase());
+    const normalizeOption = (value: string) => value.normalize('NFKC').trim().replace(/\\s+/g, ' ').toLocaleLowerCase();
+    const normalized = options.map((option) => normalizeOption(option.text!));
     if (new Set(normalized).size !== normalized.length) {
       throw new BadRequestException('Choice options must not contain duplicates');
+    }
+    const nepaliOptions = options.map((option) => option.textNepali?.trim()).filter((value): value is string => Boolean(value));
+    const normalizedNepali = nepaliOptions.map(normalizeOption);
+    if (new Set(normalizedNepali).size !== normalizedNepali.length) {
+      throw new BadRequestException('Nepali choice options must not contain duplicates');
     }
     const correctCount = options.filter((option) => option.isCorrect).length;
     if (type === 'multiple_choice' ? correctCount < 1 : correctCount !== 1) {
