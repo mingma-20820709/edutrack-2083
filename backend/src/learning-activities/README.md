@@ -654,3 +654,20 @@ Source: *Nepali Teacher Guide, Grade 4*, first edition 2080, Unit 15, printed pa
 ### Verified count correction — Unit 15 complete
 
 A fresh parse of the committed seed file corrects the provisional arithmetic in the preceding progress notes. The authoritative current totals are **440 normalized outcomes across 159 lesson-day records**, not 445. Unit 15 contributes **39 outcomes across 11 days**. The full unit/day record check confirms Unit 15 Days 1-11 are present. This correction supersedes the provisional totals in the immediately preceding Unit 15 appendices. No database import has been performed.
+
+
+### Unit 1 source-page audit — Days 7-11
+
+A row-by-row check of the daily lesson headings and page labels in the first-edition 2080 guide corrected the remaining Unit 1 provenance references. The verified locations are:
+
+| Lesson day | PDF page index | Printed page |
+|---:|---:|---:|
+| 7 | 17 | 15 |
+| 8 | 18 | 16 |
+| 9 | 19 | 17 |
+| 10 | 20 | 18 |
+| 11 | 21 | 19 |
+
+These replace the previous incorrect page references in the seed. Together with the earlier corrections for Days 1-6, all 11 Unit 1 daily records now point to the guide pages containing their daily tables. This is a source-location audit; it does not by itself certify that every normalized outcome has been independently checked against every source-column row. Unit 2 still requires its detailed audit. Current seed totals remain **440 normalized outcomes across 159 lesson-day records**; no database import has been performed.
+
+Source: *Nepali Teacher Guide, Grade 4*, first edition 2080, Unit 1, printed pages 4-19, readable copy https://tejbinayak.edu.np/wp-content/uploads/2025/06/TG-Nepali-Grade-4.pdf.
