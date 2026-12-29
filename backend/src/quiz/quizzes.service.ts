@@ -3565,6 +3565,7 @@ export class QuizzesService {
     const filter: Record<string, unknown> = {
       scope: 'global',
       status: 'approved',
+      verificationStatus: 'verified',
       ...(autoPick.excludeQuestionIds?.length
         ? { _id: { $nin: autoPick.excludeQuestionIds.map((id) => new Types.ObjectId(id)) } }
         : {}),
@@ -3620,6 +3621,7 @@ export class QuizzesService {
       correctAnswer: question.correctAnswer,
       correctAnswerNepali: question.correctAnswerNepali,
       explanation: question.explanation,
+      explanationNepali: question.explanationNepali,
       mediaUrl: question.mediaUrl,
       mediaType: question.mediaType,
       compatibleRoundFormats: question.compatibleRoundFormats ?? [],
