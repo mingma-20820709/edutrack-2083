@@ -94,6 +94,8 @@ function AppRoutes() {
           <Route path="/platform" element={<PlatformDashboardPage />} />
           <Route path="/platform/credential-requests" element={<PlatformCredentialRequestsPage />} />
           <Route path="/platform/shared-academic-review" element={<PlatformSharedAcademicReviewPage />} />
+          <Route path="/platform/gk-bank" element={<GkBankPage />} />
+          <Route path="/platform/gk-knowledge" element={<GkKnowledgeRecordsPage />} />
           <Route path="/platform/schools/:id" element={<PlatformSchoolDetailPage />} />
         </Route>
       </Route>
@@ -133,7 +135,6 @@ function AppRoutes() {
           </Route>
           <Route element={<ProtectedRoute roles={['platform_admin', 'admin', 'academic_coordinator', 'academic_head', 'principal', 'exam_coordinator', 'teacher', 'eca_coordinator', 'quiz_club_coach', 'quiz_coordinator', 'quiz_organizer']} />}>
             <Route path="/gk-bank" element={<GkBankPage />} />
-            <Route path="/gk-knowledge" element={<GkKnowledgeRecordsPage />} />
           </Route>
           <Route element={<ProtectedRoute roles={allQuizParticipantRoles} />}>
             <Route path="/quiz" element={<QuizDashboardPage />} />
