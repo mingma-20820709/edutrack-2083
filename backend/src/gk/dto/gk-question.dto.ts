@@ -27,6 +27,7 @@ export class CreateGkQuestionDto {
   @IsOptional() @IsMongoId() subtopicId?: string;
   @IsOptional() @IsEnum(GK_DIFFICULTIES) difficulty?: GkDifficulty;
   @IsOptional() @IsEnum(GK_LANGUAGES) language?: GkLanguage;
+  @IsOptional() @IsEnum(['TEXT', 'IMAGE']) questionFormat?: 'TEXT' | 'IMAGE';
   @IsOptional() @IsEnum(GK_PRESENTATION_TYPES) presentationType?: typeof GK_PRESENTATION_TYPES[number];
   @IsOptional() @IsString() @MaxLength(500) mediaUrl?: string;
   @IsOptional() @IsEnum(GK_MEDIA_TYPES) mediaType?: typeof GK_MEDIA_TYPES[number];
@@ -58,7 +59,6 @@ export class UpdateGkQuestionDto {
   @IsOptional() @IsMongoId() subtopicId?: string;
   @IsOptional() @IsEnum(GK_DIFFICULTIES) difficulty?: GkDifficulty;
   @IsOptional() @IsEnum(GK_LANGUAGES) language?: GkLanguage;
-  @IsOptional() @IsEnum(['TEXT', 'IMAGE']) questionFormat?: 'TEXT' | 'IMAGE';
   @IsOptional() @IsEnum(GK_PRESENTATION_TYPES) presentationType?: typeof GK_PRESENTATION_TYPES[number];
   @IsOptional() @IsString() @MaxLength(500) mediaUrl?: string;
   @IsOptional() @IsEnum(GK_MEDIA_TYPES) mediaType?: typeof GK_MEDIA_TYPES[number];
