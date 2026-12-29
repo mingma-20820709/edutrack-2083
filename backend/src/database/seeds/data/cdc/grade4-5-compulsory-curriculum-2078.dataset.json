@@ -12,8 +12,8 @@
     ],
     "subject": "All compulsory curriculum subjects",
     "curriculumEdition": "2078 BS; First Edition 2079",
-    "completeness": "Grade 4–5 curriculum metadata, workloads, competencies and most subject learning outcomes are structured; Nepali Grade 4–5 reading/writing elaborations have been transcribed into a review tranche because some source-page footers identify older editions; Grade 5 textbook catalogue leads have been added without asserting curriculum-version alignment; detailed content, activities and assessment remain in progress.; Mathematics now has a grade-specific five-area/seventeen-unit hierarchy (44 content nodes across Grades 4 and 5), held at needs_review pending image-based page cross-check.; English now has explicit grade-wise Listening, Speaking, Reading and Writing skill-area parent nodes and 33 official grade-specific language-function child nodes, all source-verified from the clearly headed 2078 page 47; the 78 existing grade-wise English learning outcomes are now linked to their exact skill-area parent.; Science and Technology now has eight grade-specific learning-area parents for Grades 4 and 5; all 98 grade-wise outcomes are linked to the matching area and have normalized area keys, held at needs_review pending page/footer cross-check.; Grade 5 Mathematics Measurement sequence corrected to five units (Time, Distance, Capacity, Weight, Perimeter/Area/Volume); the separate Currency unit remains Grade 4 only.; CDC English assessment model now includes shared Grade 4–5 internal/external framework, prescribed component marks and task specifications for reading, writing, listening and speaking.; English teaching-facilitation structure now includes 10 shared pedagogical principles and 25 methods/techniques linked to both Grade 4 and Grade 5.; Mathematics now includes grade-wise practical/project task records (15 Grade 4 and 17 Grade 5 examples) and 12 shared curriculum teaching-method records; project rows remain needs_review because of mixed footer/edition labels.; Supplementary ERO 2025 Grade 5 NASA framework now includes four subject-framework roots, Grade 5 Mathematics five-domain working-hour/weight blueprint, cognitive-domain weightings, four achievement standards, 27 Mathematics criteria, English four-skill assessment domains and Science three-domain weightages. ERO records are clearly marked as supplementary assessment metadata, never CDC curriculum content.; ERO NASA Grade 5 Mathematics now includes all 30 source-listed assessment learning outcomes, kept separate from the CDC learning-outcome collection and linked to their assessment domains and applicable ERO criteria.; ERO Grade 5 English framework now includes nine general language competencies; 21 Grade 5 reading/writing assessment outcomes; nine reading criteria; six writing rubric constructs; three reading cognitive processes; four English reading proficiency standards; four writing proficiency standards; three stimulus contexts; and two assessment task types.; ERO Grade 5 Science and Technology framework now includes seven science competencies, four cognitive levels/weights, four performance standards, a 50/50 selected/constructed response booklet structure, seven assessment dimensions and eleven contextual stimulus formats.; ERO Grade 5 Nepali framework now includes six assessment purposes, nine shared Grade 4–5 language competencies, four proficiency-level labels and a 36-mark/120-minute test blueprint (Reading 24/67%, Writing 12/33%). The legacy Preeti table extraction is held at needs_review. Subject competency completion tranche (2026-12-29): the Social Studies and Human Value Education subject section contributes 10 shared Grade 4–5 competencies (printed p. 9), and the Health, Physical Education and Creative Arts section contributes 15 shared Grade 4–5 competencies (printed pp. 1–2 of that subject section). These 25 subject-specific competency records are linked to both grade-level subject records and verified against the CDC-published Basic Education Curriculum 2078 PDF text; they are stage-level competencies, not separate Grade 4 and Grade 5 outcome records.",
-    "notes": "The complete 273-page First Edition 2079 compulsory-subject curriculum has now been inspected as a PDF copy whose cover and approval details match the official CDC catalogue record. The copy is hosted by a school website; the CDC catalogue record remains the official bibliographic source. The document contents identify six CDC-authored subject sections (Nepali, English, Mathematics, Science and Technology, Social Studies and Human Value Education, and Health/Physical/Creative Arts); the mother-tongue/local subject curriculum is developed by the local level. Table 4 prescribes 32 credit hours / 1,024 annual working hours across the grade band: Nepali 5/160, English 5/160, Mathematics 5/160, Science and Technology 5/160, Social Studies and Human Value Education 5/160, Health/Physical/Creative Arts 3/96, and Mother Tongue or Local Subject 4/128. These are credit-hour and annual-working-hour values; the source does not label the first column as weekly periods. The subject-level outcomes, detailed content sequence, activities, assessment and grade-specific differences are not yet fully transcribed. Keep dataset draft and do not apply. Subject-level competencies have now been transcribed from the Nepali (printed pp. 14–15), English (p. 45), Mathematics (p. 61), and Science and Technology (p. 22) sections: 9 Nepali, 9 English, 7 Mathematics and 7 Science and Technology statements. They are stage-level Grade 4–5 competencies, shared across both grade links, not duplicated as grade-specific outcomes. The remaining Social Studies/Human Value Education and Health/Physical/Creative Arts competency sections, all grade-wise learning outcomes, detailed content sequences, learning activities and assessment tables remain to be extracted. Additional extraction, 2026-12-29: 67 Nepali reading and writing elaborations have been transcribed from the Grade 4–5 table pages 15–20. The accessible PDF has conflicting 2075/2076 footer labels on these pages even though the surrounding volume is the 2078 compulsory curriculum; these 67 rows are all marked needs_review and must not be counted as verified until edition/page alignment is confirmed. Grade 5 bibliographic leads now include five subject-level textbook records and six edition records. The Grade 5 English catalogue entry (2023, edition 1, 200 pages), 2080 Nepali and Mathematics publication pages, the translated 2023 Science edition, and 2025 Science/Health-Physical-Creative-Arts catalogue listings are kept separate; none are linked to the 2078 curriculumVersion or curriculumSubject until exact edition compatibility is verified. The catalogue's only Grade 5 Social Studies category entry found is a 2075 title and is intentionally not added as a 2078 textbook. Additional curriculum-tree extraction (2026-12-29): the Mathematics Grade 4–5 content-area table on printed pages 62–65 yields five areas—Geometry, Arithmetic, Measurement, Statistics and Algebra—and 17 units (2, 5, 6, 2 and 2 respectively). These are now stored as separate Grade 4 and Grade 5 `CONTENT_AREA` and `UNIT` parent/child nodes (44 records). Their grade-specific outcomes remain in the learning-outcome collection. All 44 tree nodes are marked `needs_review` pending final page-image cross-check; no textbook chapter titles are inferred. English hierarchy tranche (2026-12-29): Grade 4 and Grade 5 each have four explicit skill-area nodes (Listening, Speaking, Reading and Writing), with all 78 existing English learning outcomes linked to the matching grade/skill parent. The separate language-function tables on printed page 47 provide 16 functions for Grade 4 and 17 for Grade 5; these are represented as two `CONTENT_AREA` roots and 33 `LANGUAGE_FUNCTION` child nodes. All 43 new nodes are `verified` from the CDC-hosted 2078 Grade 4–5 compulsory-curriculum PDF; the Grade 5 list intentionally differs from Grade 4 (for example, congratulating and thanking, apologising, and instructions). Science hierarchy tranche (2026-12-29): the Science and Technology chapter introduction explicitly names eight learning areas—Scientific Learning, Information and Communication Technology, Living and Environment, Classification of Living Beings, Life Process, Matter, Energy in Daily Life, and Earth and Space. Eight grade-specific parent nodes per the curriculum's Grade 4/5 outcome table have been added (16 total). All 98 existing Science outcomes now point to the corresponding parent; the previously blank area labels on 44 outcomes have been populated, and the prior `ENERGY` label is normalized to the curriculum's actual area title `DAILY_LIFE_ENERGY`. Because the accessible scan mixes inconsistent footer/page numbering, the 16 area nodes and the new parent-link metadata remain `needs_review` pending final page-image comparison; this does not change the pre-existing outcome verification state. English language-function elaboration tranche (2026-12-29): all 16 Grade 4 and 17 Grade 5 function nodes now carry grade-specific grammar topics, reading-task suggestions, writing-task suggestions and suggested working hours from the companion English elaboration matrix. Each grade's function-linked workload reconciles to 160 hours. Because the matrix pages carry inconsistent older footer labels in the accessible scan, only the function names from the clearly headed 2078 language-function table remain `verified`; matrix-derived metadata is explicitly marked `elaborationVerificationStatus: needs_review` and is not promoted to verified curriculum content. Mathematics grade-differentiated outcome tranche (2026-12-29): all 34 grade-specific unit nodes now carry the exact Grade 4 or Grade 5 expectation set from the curriculum's content-area/unit matrix on printed pages 62–65. This preserves where the grade-level progression differs (e.g., 7-digit vs 9-digit numbers, fraction identification vs conversion/operations, and bar-chart reading vs data-table/bar-chart construction). Empty cells are kept empty rather than filled by inference. Expectation metadata is `needs_review` pending independent page-image and catalogue-copy reconciliation. Grade-specific Mathematics tree correction (2026-12-29): the Grade 4 measurement sequence has six units (Time, Currency, Distance, Capacity, Weight, Perimeter/Area/Volume), while the Grade 5 sequence has five (Time, Distance, Capacity, Weight, Perimeter/Area/Volume). The Grade 5 tree no longer inherits Grade 4's separate Currency unit; Distance is 3.2, Capacity 3.3, Weight 3.4, and Perimeter/Area/Volume 3.5. Grade 5's four remaining unit codes/orders were realigned accordingly. The earlier duplicated sixth Grade 5 unit node was removed before dataset import; no already-imported database records are affected because this draft dataset has not been applied. Mathematics learning-facilitation and assessment tranche (2026-12-29): all 33 grade-specific unit nodes (17 Grade 4 and 16 Grade 5) now include concise activity suggestions and evidence/assessment ideas, paraphrased from the curriculum's detailed subject-matter sequence tables. This covers manipulatives, place-value work, fraction/decimal models, real-life measurement, bills/budgets, bar charts, algebra cards and balance models. Detailed page/footer labels in this portion of the PDF are inconsistent, so these activity and assessment fields are all marked needs_review; they are not asserted as verified official textbook chapter content. English assessment structure tranche (2026-12-29): the clear 2078-labelled English assessment section on printed pages 59–60 is now structured as 33 content nodes: one shared Grade 4–5 framework; internal/external assessment roots (50 marks each); six internal components (participation 4, reading 8, writing 8, listening 10, speaking 10, terminal tests 10); two external components (reading 25, writing 25); and explicit task-format children (including comprehension formats, story retell, mechanics, paragraph, description, letter/message/email, listen-and-act/draw/answer/follow, dictation, question-answer, picture description, read-aloud, self-description and interview). Internal components sum to 50; external components sum to 50; total assessment weight is 100. The framework links to both Grade 4 and Grade 5 English curriculum-subject records. All framework, component and task rows are verified against the 2078-labelled assessment pages; the task nodes represent suggested assessment formats, not extra assessment weight. English teaching-facilitation tranche (2026-12-29): a shared pedagogical framework now records 10 source-stated principles and 25 classroom methods/techniques from printed page 57, linked to both Grade 4 and Grade 5 English subject records. Principles include communicative and learner-centred practice, exposure, personalisation, content-language integration, classroom diversity, audiovisual/ICT support, warmth and learner autonomy. Method records include Q&A, games, demonstration, TPS, individual/pair/group work, flashcards, chants, role-play, drilling, storytelling, reading aloud, cued dialogue, audio/video, sentence starters, silent reading, dictation, copying, controlled/guided/free writing, quizzes and puzzles. All 36 records are verified against the clearly 2078-labelled English facilitation section. Mathematics projects and pedagogy tranche (2026-12-29): 32 grade-specific PROJECT nodes have been added from the CDC's Grade 4–5 practical/project table (15 Grade 4, 17 Grade 5), linked to the relevant area or unit nodes. Project rows are kept `needs_review` pending the source page-image/edition-footer check. The Grade 5 currency-note project is explicitly flagged because the project list includes it under Measurement although the grade-wise Grade 5 unit/outcome matrix has no separate Currency unit. A shared Mathematics pedagogy framework adds 12 verified teaching-method nodes from the curriculum's 2078-labelled facilitation-method table: inductive, problem solving, deductive, role play, model drawing, structured problem solving, collaborative learning, discussion/question-answer, exploration/research, storytelling/song, project method and game method. ERO Grade 5 NASA framework tranche (2026-12-29): the official 2025, 117-page Education Review Office framework is registered in the dataset as a separate supplementary source. It is not a CDC curriculum or textbook. Four Grade 5 subject framework roots are included for Nepali, English, Mathematics and Science and Technology. The Mathematics blueprint records five curriculum content domains and their 160 annual working hours/weightages: Geometry 25h/16%, Arithmetic 60h/38%, Measurement 35h/22%, Statistics 15h/9%, Algebra 25h/15%; four cognitive domains are recorded at Knowledge 16%, Understanding 24%, Application 40%, Higher Ability 20%. Four Mathematics proficiency standards (Below-basic, Basic, Proficient, Advanced) and all 27 criterion headings from the ERO criteria table are represented; criterion rows remain `needs_review` pending visual proofing. English has four assessment skill domains (Listening, Speaking, Reading, Writing). Science and Technology has three ERO assessment content domains: Physical Science and ICT 59%, Life Science 28%, Earth Science 13%. The framework links to Grade 5 curriculum-subject records but every ERO item is marked supplementary (`isCurriculumContent:false`) so it cannot be mistaken for CDC-authored learning content. The PDF text was inspectable, but the screenshot service could not render the ERO PDF pages during this session; table-derived criteria/domain detail remains in `needs_review` where visual verification is necessary. ERO Grade 5 Mathematics learning-outcome tranche (2026-12-29): all 30 national-assessment learning outcomes enumerated in the ERO 2025 Mathematics framework (printed pp. 46–48) are represented as `ASSESSMENT_LEARNING_OUTCOME` nodes: Geometry 5, Arithmetic 10, Measurement 7, Statistics 4, Algebra 4. Each outcome links to its ERO domain node and one or more of the 27 ERO criterion nodes. They are intentionally separate from the 59 CDC Mathematics `LEARNING_OUTCOME` records and marked `isCurriculumContent:false`; they are not additional CDC syllabus outcomes. All 30 remain `needs_review` pending visual page-image verification of the ERO PDF table. ERO Grade 5 English assessment tranche (2026-12-29): the official 2025 framework explicitly states that its NASA English test focuses on reading and writing, while the 2078 curriculum has four language skills. The dataset now separately records the nine general Grade 5 English competencies; 9 reading and 12 writing assessment learning outcomes; 9 reading criteria (L1.1–L4.3); six writing rubric constructs (subject matter, organization, coherence/cohesion, language correctness, vocabulary range and layout); three reading comprehension processes with approximate weights (literal 60%, reorganization 20%, inference 20%); four reading standards and four writing standards; three stimulus contexts (personal, local and global); and the two reading item formats (constructed-response short answer and selected-response MCQ). The reading stimulus guidance is also retained: use authentic, grade-appropriate texts not already in English textbooks, no longer than 150 words, with at least six questions per text and both response formats in as equal proportion as possible. These ERO nodes are supplementary (not CDC content) and marked needs_review pending page-image verification of the scanned tables. ERO Grade 5 Science and Technology assessment tranche (2026-12-29): the ERO framework's seven shared Grade 4–5 science competencies are represented as Grade 5 assessment competencies (scientific process; safe ICT use; organism classification/life processes; organism–environment balance; weather/natural hazards; matter/energy; Earth/celestial bodies). Its Grade 5 cognitive blueprint is recorded as remembering 20%, understanding 30%, applying 30% (familiar and unique situations), and higher ability 20%. Four ascending performance standards (below-basic, basic, proficient, advanced) are added. Test booklet structure is split into Section A selected response 50% and Section B constructed response 50%. Seven assessment dimensions and eleven contextual stimulus formats (real-world verbal examples, charts, tables, graphs, figures, pictures, scenes, layouts, drawings, newspaper cuttings and historical scripts) are represented. These are ERO assessment-framework records, not CDC syllabus or textbook records, and remain needs_review until page images are checked. ERO Mathematics test blueprint tranche (2026-12-29): the test booklet has two sections—Section A Selected Response (MCQ) 50%, Section B Constructed Response 50%. The table-of-specifications allocates 40 total marks (not 100): Geometry criteria 1–3, 16%, 6 marks; Arithmetic 4–13, 38%, 15 marks; Measurement 14–21, 22%, 9 marks; Statistics 22–25, 9%, 4 marks; Algebra 26–27, 15%, 6 marks. It recommends approximately equal SR/CR weighting within each domain; each MCQ carries one mark. The suggested performance-standard weights are Below-basic 15%, Basic 35%, Proficient 35%, Advanced 15%, but ERO explicitly calls these tentative and says final weighting will be adjusted using actual learner scores. Four Math test specification nodes now preserve all these figures, plus the 16/24/40/20 cognitive mix. This is separate ERO assessment metadata, not a CDC course mark scheme. ERO Grade 5 Nepali framework tranche (2026-12-29): six stated national-assessment objectives have been translated into review records, alongside nine shared Grade 4–5 Nepali competencies. The assessment framework explicitly includes only reading and writing in the Grade 5 NASA test (not listening/speaking). The Grade 5 paper specification allocates Reading 24/36 marks (67%) and Writing 12/36 marks (33%) within 120 minutes. Four proficiency-level labels (below-basic, basic, proficient, advanced) are recorded without inventing cut scores or level-specific weightages. The source PDF uses legacy Preeti font on the Nepali pages; the six objectives and nine competency translations, as well as their table associations, remain `needs_review` until visually checked against original page images/decoded source. The page-19 numeric blueprint is preserved but also kept `needs_review` pending visual proofing of the legacy-font table. Additional competency extraction, 2026-12-29: the Social Studies and Human Value Education section (printed p. 9) provides 10 shared Grade 4–5 competencies; the Health, Physical Education and Creative Arts section (printed pp. 1–2 within the subject section) provides 15 shared Grade 4–5 competencies. These 25 records have been added as shared subject-level competency nodes linked to both grade records. They do not duplicate or replace the grade-wise learning outcomes."
+    "completeness": "Grade 4–5 curriculum metadata, workloads, competencies and most subject learning outcomes are structured; Nepali Grade 4–5 reading/writing elaborations have been transcribed into a review tranche because some source-page footers identify older editions; Grade 5 textbook catalogue leads have been added without asserting curriculum-version alignment; detailed content, activities and assessment remain in progress.; Mathematics now has a grade-specific five-area/seventeen-unit hierarchy (44 content nodes across Grades 4 and 5), held at needs_review pending image-based page cross-check.; English now has explicit grade-wise Listening, Speaking, Reading and Writing skill-area parent nodes and 33 official grade-specific language-function child nodes, all source-verified from the clearly headed 2078 page 47; the 78 existing grade-wise English learning outcomes are now linked to their exact skill-area parent.; Science and Technology now has eight grade-specific learning-area parents for Grades 4 and 5; all 98 grade-wise outcomes are linked to the matching area and have normalized area keys, held at needs_review pending page/footer cross-check.; Grade 5 Mathematics Measurement sequence corrected to five units (Time, Distance, Capacity, Weight, Perimeter/Area/Volume); the separate Currency unit remains Grade 4 only.; CDC English assessment model now includes shared Grade 4–5 internal/external framework, prescribed component marks and task specifications for reading, writing, listening and speaking.; English teaching-facilitation structure now includes 10 shared pedagogical principles and 25 methods/techniques linked to both Grade 4 and Grade 5.; Mathematics now includes grade-wise practical/project task records (15 Grade 4 and 17 Grade 5 examples) and 12 shared curriculum teaching-method records; project rows remain needs_review because of mixed footer/edition labels.; Supplementary ERO 2025 Grade 5 NASA framework now includes four subject-framework roots, Grade 5 Mathematics five-domain working-hour/weight blueprint, cognitive-domain weightings, four achievement standards, 27 Mathematics criteria, English four-skill assessment domains and Science three-domain weightages. ERO records are clearly marked as supplementary assessment metadata, never CDC curriculum content.; ERO NASA Grade 5 Mathematics now includes all 30 source-listed assessment learning outcomes, kept separate from the CDC learning-outcome collection and linked to their assessment domains and applicable ERO criteria.; ERO Grade 5 English framework now includes nine general language competencies; 21 Grade 5 reading/writing assessment outcomes; nine reading criteria; six writing rubric constructs; three reading cognitive processes; four English reading proficiency standards; four writing proficiency standards; three stimulus contexts; and two assessment task types.; ERO Grade 5 Science and Technology framework now includes seven science competencies, four cognitive levels/weights, four performance standards, a 50/50 selected/constructed response booklet structure, seven assessment dimensions and eleven contextual stimulus formats.; ERO Grade 5 Nepali framework now includes six assessment purposes, nine shared Grade 4–5 language competencies, four proficiency-level labels and a 36-mark/120-minute test blueprint (Reading 24/67%, Writing 12/33%). The legacy Preeti table extraction is held at needs_review. Subject competency completion tranche (2026-12-29): the Social Studies and Human Value Education subject section contributes 10 shared Grade 4–5 competencies (printed p. 9), and the Health, Physical Education and Creative Arts section contributes 15 shared Grade 4–5 competencies (printed pp. 1–2 of that subject section). These 25 subject-specific competency records are linked to both grade-level subject records and verified against the CDC-published Basic Education Curriculum 2078 PDF text; they are stage-level competencies, not separate Grade 4 and Grade 5 outcome records. Social Studies and Health/Physical/Creative Arts hierarchy tranche (2026-12-29): the 7 Social Studies content-area headings are now represented separately for Grades 4 and 5 (14 parent nodes) and the 64 existing Social Studies outcomes are linked by their source table sequence. These 14 parent nodes remain needs_review because the accessible curriculum copy has conflicting 2076 footer labels on the Social Studies pages despite the section heading identifying the 2078 Grade 4–5 curriculum. Health, Physical Education and Creative Arts now has three strand parents (Health Education, Physical Education, Creative Arts) and all 13 official units represented for each grade (32 nodes total); all 172 grade-wise outcomes are linked to their respective unit parents. The HPE headings and 13-unit structure are verified from the clearly headed 2078 section, printed pages 1–5.",
+    "notes": "The complete 273-page First Edition 2079 compulsory-subject curriculum has now been inspected as a PDF copy whose cover and approval details match the official CDC catalogue record. The copy is hosted by a school website; the CDC catalogue record remains the official bibliographic source. The document contents identify six CDC-authored subject sections (Nepali, English, Mathematics, Science and Technology, Social Studies and Human Value Education, and Health/Physical/Creative Arts); the mother-tongue/local subject curriculum is developed by the local level. Table 4 prescribes 32 credit hours / 1,024 annual working hours across the grade band: Nepali 5/160, English 5/160, Mathematics 5/160, Science and Technology 5/160, Social Studies and Human Value Education 5/160, Health/Physical/Creative Arts 3/96, and Mother Tongue or Local Subject 4/128. These are credit-hour and annual-working-hour values; the source does not label the first column as weekly periods. The subject-level outcomes, detailed content sequence, activities, assessment and grade-specific differences are not yet fully transcribed. Keep dataset draft and do not apply. Subject-level competencies have now been transcribed from the Nepali (printed pp. 14–15), English (p. 45), Mathematics (p. 61), and Science and Technology (p. 22) sections: 9 Nepali, 9 English, 7 Mathematics and 7 Science and Technology statements. They are stage-level Grade 4–5 competencies, shared across both grade links, not duplicated as grade-specific outcomes. The remaining Social Studies/Human Value Education and Health/Physical/Creative Arts competency sections, all grade-wise learning outcomes, detailed content sequences, learning activities and assessment tables remain to be extracted. Additional extraction, 2026-12-29: 67 Nepali reading and writing elaborations have been transcribed from the Grade 4–5 table pages 15–20. The accessible PDF has conflicting 2075/2076 footer labels on these pages even though the surrounding volume is the 2078 compulsory curriculum; these 67 rows are all marked needs_review and must not be counted as verified until edition/page alignment is confirmed. Grade 5 bibliographic leads now include five subject-level textbook records and six edition records. The Grade 5 English catalogue entry (2023, edition 1, 200 pages), 2080 Nepali and Mathematics publication pages, the translated 2023 Science edition, and 2025 Science/Health-Physical-Creative-Arts catalogue listings are kept separate; none are linked to the 2078 curriculumVersion or curriculumSubject until exact edition compatibility is verified. The catalogue's only Grade 5 Social Studies category entry found is a 2075 title and is intentionally not added as a 2078 textbook. Additional curriculum-tree extraction (2026-12-29): the Mathematics Grade 4–5 content-area table on printed pages 62–65 yields five areas—Geometry, Arithmetic, Measurement, Statistics and Algebra—and 17 units (2, 5, 6, 2 and 2 respectively). These are now stored as separate Grade 4 and Grade 5 `CONTENT_AREA` and `UNIT` parent/child nodes (44 records). Their grade-specific outcomes remain in the learning-outcome collection. All 44 tree nodes are marked `needs_review` pending final page-image cross-check; no textbook chapter titles are inferred. English hierarchy tranche (2026-12-29): Grade 4 and Grade 5 each have four explicit skill-area nodes (Listening, Speaking, Reading and Writing), with all 78 existing English learning outcomes linked to the matching grade/skill parent. The separate language-function tables on printed page 47 provide 16 functions for Grade 4 and 17 for Grade 5; these are represented as two `CONTENT_AREA` roots and 33 `LANGUAGE_FUNCTION` child nodes. All 43 new nodes are `verified` from the CDC-hosted 2078 Grade 4–5 compulsory-curriculum PDF; the Grade 5 list intentionally differs from Grade 4 (for example, congratulating and thanking, apologising, and instructions). Science hierarchy tranche (2026-12-29): the Science and Technology chapter introduction explicitly names eight learning areas—Scientific Learning, Information and Communication Technology, Living and Environment, Classification of Living Beings, Life Process, Matter, Energy in Daily Life, and Earth and Space. Eight grade-specific parent nodes per the curriculum's Grade 4/5 outcome table have been added (16 total). All 98 existing Science outcomes now point to the corresponding parent; the previously blank area labels on 44 outcomes have been populated, and the prior `ENERGY` label is normalized to the curriculum's actual area title `DAILY_LIFE_ENERGY`. Because the accessible scan mixes inconsistent footer/page numbering, the 16 area nodes and the new parent-link metadata remain `needs_review` pending final page-image comparison; this does not change the pre-existing outcome verification state. English language-function elaboration tranche (2026-12-29): all 16 Grade 4 and 17 Grade 5 function nodes now carry grade-specific grammar topics, reading-task suggestions, writing-task suggestions and suggested working hours from the companion English elaboration matrix. Each grade's function-linked workload reconciles to 160 hours. Because the matrix pages carry inconsistent older footer labels in the accessible scan, only the function names from the clearly headed 2078 language-function table remain `verified`; matrix-derived metadata is explicitly marked `elaborationVerificationStatus: needs_review` and is not promoted to verified curriculum content. Mathematics grade-differentiated outcome tranche (2026-12-29): all 34 grade-specific unit nodes now carry the exact Grade 4 or Grade 5 expectation set from the curriculum's content-area/unit matrix on printed pages 62–65. This preserves where the grade-level progression differs (e.g., 7-digit vs 9-digit numbers, fraction identification vs conversion/operations, and bar-chart reading vs data-table/bar-chart construction). Empty cells are kept empty rather than filled by inference. Expectation metadata is `needs_review` pending independent page-image and catalogue-copy reconciliation. Grade-specific Mathematics tree correction (2026-12-29): the Grade 4 measurement sequence has six units (Time, Currency, Distance, Capacity, Weight, Perimeter/Area/Volume), while the Grade 5 sequence has five (Time, Distance, Capacity, Weight, Perimeter/Area/Volume). The Grade 5 tree no longer inherits Grade 4's separate Currency unit; Distance is 3.2, Capacity 3.3, Weight 3.4, and Perimeter/Area/Volume 3.5. Grade 5's four remaining unit codes/orders were realigned accordingly. The earlier duplicated sixth Grade 5 unit node was removed before dataset import; no already-imported database records are affected because this draft dataset has not been applied. Mathematics learning-facilitation and assessment tranche (2026-12-29): all 33 grade-specific unit nodes (17 Grade 4 and 16 Grade 5) now include concise activity suggestions and evidence/assessment ideas, paraphrased from the curriculum's detailed subject-matter sequence tables. This covers manipulatives, place-value work, fraction/decimal models, real-life measurement, bills/budgets, bar charts, algebra cards and balance models. Detailed page/footer labels in this portion of the PDF are inconsistent, so these activity and assessment fields are all marked needs_review; they are not asserted as verified official textbook chapter content. English assessment structure tranche (2026-12-29): the clear 2078-labelled English assessment section on printed pages 59–60 is now structured as 33 content nodes: one shared Grade 4–5 framework; internal/external assessment roots (50 marks each); six internal components (participation 4, reading 8, writing 8, listening 10, speaking 10, terminal tests 10); two external components (reading 25, writing 25); and explicit task-format children (including comprehension formats, story retell, mechanics, paragraph, description, letter/message/email, listen-and-act/draw/answer/follow, dictation, question-answer, picture description, read-aloud, self-description and interview). Internal components sum to 50; external components sum to 50; total assessment weight is 100. The framework links to both Grade 4 and Grade 5 English curriculum-subject records. All framework, component and task rows are verified against the 2078-labelled assessment pages; the task nodes represent suggested assessment formats, not extra assessment weight. English teaching-facilitation tranche (2026-12-29): a shared pedagogical framework now records 10 source-stated principles and 25 classroom methods/techniques from printed page 57, linked to both Grade 4 and Grade 5 English subject records. Principles include communicative and learner-centred practice, exposure, personalisation, content-language integration, classroom diversity, audiovisual/ICT support, warmth and learner autonomy. Method records include Q&A, games, demonstration, TPS, individual/pair/group work, flashcards, chants, role-play, drilling, storytelling, reading aloud, cued dialogue, audio/video, sentence starters, silent reading, dictation, copying, controlled/guided/free writing, quizzes and puzzles. All 36 records are verified against the clearly 2078-labelled English facilitation section. Mathematics projects and pedagogy tranche (2026-12-29): 32 grade-specific PROJECT nodes have been added from the CDC's Grade 4–5 practical/project table (15 Grade 4, 17 Grade 5), linked to the relevant area or unit nodes. Project rows are kept `needs_review` pending the source page-image/edition-footer check. The Grade 5 currency-note project is explicitly flagged because the project list includes it under Measurement although the grade-wise Grade 5 unit/outcome matrix has no separate Currency unit. A shared Mathematics pedagogy framework adds 12 verified teaching-method nodes from the curriculum's 2078-labelled facilitation-method table: inductive, problem solving, deductive, role play, model drawing, structured problem solving, collaborative learning, discussion/question-answer, exploration/research, storytelling/song, project method and game method. ERO Grade 5 NASA framework tranche (2026-12-29): the official 2025, 117-page Education Review Office framework is registered in the dataset as a separate supplementary source. It is not a CDC curriculum or textbook. Four Grade 5 subject framework roots are included for Nepali, English, Mathematics and Science and Technology. The Mathematics blueprint records five curriculum content domains and their 160 annual working hours/weightages: Geometry 25h/16%, Arithmetic 60h/38%, Measurement 35h/22%, Statistics 15h/9%, Algebra 25h/15%; four cognitive domains are recorded at Knowledge 16%, Understanding 24%, Application 40%, Higher Ability 20%. Four Mathematics proficiency standards (Below-basic, Basic, Proficient, Advanced) and all 27 criterion headings from the ERO criteria table are represented; criterion rows remain `needs_review` pending visual proofing. English has four assessment skill domains (Listening, Speaking, Reading, Writing). Science and Technology has three ERO assessment content domains: Physical Science and ICT 59%, Life Science 28%, Earth Science 13%. The framework links to Grade 5 curriculum-subject records but every ERO item is marked supplementary (`isCurriculumContent:false`) so it cannot be mistaken for CDC-authored learning content. The PDF text was inspectable, but the screenshot service could not render the ERO PDF pages during this session; table-derived criteria/domain detail remains in `needs_review` where visual verification is necessary. ERO Grade 5 Mathematics learning-outcome tranche (2026-12-29): all 30 national-assessment learning outcomes enumerated in the ERO 2025 Mathematics framework (printed pp. 46–48) are represented as `ASSESSMENT_LEARNING_OUTCOME` nodes: Geometry 5, Arithmetic 10, Measurement 7, Statistics 4, Algebra 4. Each outcome links to its ERO domain node and one or more of the 27 ERO criterion nodes. They are intentionally separate from the 59 CDC Mathematics `LEARNING_OUTCOME` records and marked `isCurriculumContent:false`; they are not additional CDC syllabus outcomes. All 30 remain `needs_review` pending visual page-image verification of the ERO PDF table. ERO Grade 5 English assessment tranche (2026-12-29): the official 2025 framework explicitly states that its NASA English test focuses on reading and writing, while the 2078 curriculum has four language skills. The dataset now separately records the nine general Grade 5 English competencies; 9 reading and 12 writing assessment learning outcomes; 9 reading criteria (L1.1–L4.3); six writing rubric constructs (subject matter, organization, coherence/cohesion, language correctness, vocabulary range and layout); three reading comprehension processes with approximate weights (literal 60%, reorganization 20%, inference 20%); four reading standards and four writing standards; three stimulus contexts (personal, local and global); and the two reading item formats (constructed-response short answer and selected-response MCQ). The reading stimulus guidance is also retained: use authentic, grade-appropriate texts not already in English textbooks, no longer than 150 words, with at least six questions per text and both response formats in as equal proportion as possible. These ERO nodes are supplementary (not CDC content) and marked needs_review pending page-image verification of the scanned tables. ERO Grade 5 Science and Technology assessment tranche (2026-12-29): the ERO framework's seven shared Grade 4–5 science competencies are represented as Grade 5 assessment competencies (scientific process; safe ICT use; organism classification/life processes; organism–environment balance; weather/natural hazards; matter/energy; Earth/celestial bodies). Its Grade 5 cognitive blueprint is recorded as remembering 20%, understanding 30%, applying 30% (familiar and unique situations), and higher ability 20%. Four ascending performance standards (below-basic, basic, proficient, advanced) are added. Test booklet structure is split into Section A selected response 50% and Section B constructed response 50%. Seven assessment dimensions and eleven contextual stimulus formats (real-world verbal examples, charts, tables, graphs, figures, pictures, scenes, layouts, drawings, newspaper cuttings and historical scripts) are represented. These are ERO assessment-framework records, not CDC syllabus or textbook records, and remain needs_review until page images are checked. ERO Mathematics test blueprint tranche (2026-12-29): the test booklet has two sections—Section A Selected Response (MCQ) 50%, Section B Constructed Response 50%. The table-of-specifications allocates 40 total marks (not 100): Geometry criteria 1–3, 16%, 6 marks; Arithmetic 4–13, 38%, 15 marks; Measurement 14–21, 22%, 9 marks; Statistics 22–25, 9%, 4 marks; Algebra 26–27, 15%, 6 marks. It recommends approximately equal SR/CR weighting within each domain; each MCQ carries one mark. The suggested performance-standard weights are Below-basic 15%, Basic 35%, Proficient 35%, Advanced 15%, but ERO explicitly calls these tentative and says final weighting will be adjusted using actual learner scores. Four Math test specification nodes now preserve all these figures, plus the 16/24/40/20 cognitive mix. This is separate ERO assessment metadata, not a CDC course mark scheme. ERO Grade 5 Nepali framework tranche (2026-12-29): six stated national-assessment objectives have been translated into review records, alongside nine shared Grade 4–5 Nepali competencies. The assessment framework explicitly includes only reading and writing in the Grade 5 NASA test (not listening/speaking). The Grade 5 paper specification allocates Reading 24/36 marks (67%) and Writing 12/36 marks (33%) within 120 minutes. Four proficiency-level labels (below-basic, basic, proficient, advanced) are recorded without inventing cut scores or level-specific weightages. The source PDF uses legacy Preeti font on the Nepali pages; the six objectives and nine competency translations, as well as their table associations, remain `needs_review` until visually checked against original page images/decoded source. The page-19 numeric blueprint is preserved but also kept `needs_review` pending visual proofing of the legacy-font table. Additional competency extraction, 2026-12-29: the Social Studies and Human Value Education section (printed p. 9) provides 10 shared Grade 4–5 competencies; the Health, Physical Education and Creative Arts section (printed pp. 1–2 within the subject section) provides 15 shared Grade 4–5 competencies. These 25 records have been added as shared subject-level competency nodes linked to both grade records. They do not duplicate or replace the grade-wise learning outcomes. Additional hierarchy extraction (2026-12-29): Social Studies area names and outcome groupings are transcribed from the Grade 4–5 subject table (printed pp. 9–11), but their parent nodes are held at needs_review because the accessible copy's page footer conflicts with the 2078 section title. HPE hierarchy uses the explicit three strands in the curriculum introduction and 13 unit headings in the grade-wise learning-outcome matrix; Grade 4 and Grade 5 outcomes have been linked to their unit nodes in order, preserving separate grade-specific outcome text."
   },
   "sources": [
     {
@@ -12057,6 +12057,814 @@
           "BAS2078-G4-HEALTH-PHYSICAL-CREATIVE-ARTS",
           "BAS2078-G5-HEALTH-PHYSICAL-CREATIVE-ARTS"
         ]
+      },
+      {
+        "code": "BAS2078-G4-SOC-AREA-01",
+        "title": "हामी र हाम्रो समुदाय",
+        "nodeType": "CONTENT_AREA",
+        "order": 1,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES-HUMAN-VALUES",
+        "curriculumSubjectCode": "BAS2078-G4-SOCIAL-STUDIES-HUMAN-VALUES",
+        "sourcePage": "9-11",
+        "sourceSection": "Social Studies and Human Value Education > Grade-wise learning outcomes > Content area table",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Subject-area heading transcribed from the section headed Basic Education Curriculum 2078, Grade 4–5. The accessible copy has inconsistent older footer labels on the relevant Social Studies table pages; retain this hierarchy node at needs_review pending image/edition reconciliation."
+      },
+      {
+        "code": "BAS2078-G4-SOC-AREA-02",
+        "title": "हाम्रा मानव मूल्य मान्यता",
+        "nodeType": "CONTENT_AREA",
+        "order": 2,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES-HUMAN-VALUES",
+        "curriculumSubjectCode": "BAS2078-G4-SOCIAL-STUDIES-HUMAN-VALUES",
+        "sourcePage": "9-11",
+        "sourceSection": "Social Studies and Human Value Education > Grade-wise learning outcomes > Content area table",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Subject-area heading transcribed from the section headed Basic Education Curriculum 2078, Grade 4–5. The accessible copy has inconsistent older footer labels on the relevant Social Studies table pages; retain this hierarchy node at needs_review pending image/edition reconciliation."
+      },
+      {
+        "code": "BAS2078-G4-SOC-AREA-03",
+        "title": "नागरिक चेतना, कर्तव्य र अधिकार",
+        "nodeType": "CONTENT_AREA",
+        "order": 3,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES-HUMAN-VALUES",
+        "curriculumSubjectCode": "BAS2078-G4-SOCIAL-STUDIES-HUMAN-VALUES",
+        "sourcePage": "9-11",
+        "sourceSection": "Social Studies and Human Value Education > Grade-wise learning outcomes > Content area table",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Subject-area heading transcribed from the section headed Basic Education Curriculum 2078, Grade 4–5. The accessible copy has inconsistent older footer labels on the relevant Social Studies table pages; retain this hierarchy node at needs_review pending image/edition reconciliation."
+      },
+      {
+        "code": "BAS2078-G4-SOC-AREA-04",
+        "title": "सामाजिक समस्या र समाधान",
+        "nodeType": "CONTENT_AREA",
+        "order": 4,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES-HUMAN-VALUES",
+        "curriculumSubjectCode": "BAS2078-G4-SOCIAL-STUDIES-HUMAN-VALUES",
+        "sourcePage": "9-11",
+        "sourceSection": "Social Studies and Human Value Education > Grade-wise learning outcomes > Content area table",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Subject-area heading transcribed from the section headed Basic Education Curriculum 2078, Grade 4–5. The accessible copy has inconsistent older footer labels on the relevant Social Studies table pages; retain this hierarchy node at needs_review pending image/edition reconciliation."
+      },
+      {
+        "code": "BAS2078-G4-SOC-AREA-05",
+        "title": "हाम्रो विगत",
+        "nodeType": "CONTENT_AREA",
+        "order": 5,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES-HUMAN-VALUES",
+        "curriculumSubjectCode": "BAS2078-G4-SOCIAL-STUDIES-HUMAN-VALUES",
+        "sourcePage": "9-11",
+        "sourceSection": "Social Studies and Human Value Education > Grade-wise learning outcomes > Content area table",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Subject-area heading transcribed from the section headed Basic Education Curriculum 2078, Grade 4–5. The accessible copy has inconsistent older footer labels on the relevant Social Studies table pages; retain this hierarchy node at needs_review pending image/edition reconciliation."
+      },
+      {
+        "code": "BAS2078-G4-SOC-AREA-06",
+        "title": "हाम्रो आर्थिक क्रियाकलाप",
+        "nodeType": "CONTENT_AREA",
+        "order": 6,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES-HUMAN-VALUES",
+        "curriculumSubjectCode": "BAS2078-G4-SOCIAL-STUDIES-HUMAN-VALUES",
+        "sourcePage": "9-11",
+        "sourceSection": "Social Studies and Human Value Education > Grade-wise learning outcomes > Content area table",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Subject-area heading transcribed from the section headed Basic Education Curriculum 2078, Grade 4–5. The accessible copy has inconsistent older footer labels on the relevant Social Studies table pages; retain this hierarchy node at needs_review pending image/edition reconciliation."
+      },
+      {
+        "code": "BAS2078-G4-SOC-AREA-07",
+        "title": "हाम्रो पृथ्वी",
+        "nodeType": "CONTENT_AREA",
+        "order": 7,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES-HUMAN-VALUES",
+        "curriculumSubjectCode": "BAS2078-G4-SOCIAL-STUDIES-HUMAN-VALUES",
+        "sourcePage": "9-11",
+        "sourceSection": "Social Studies and Human Value Education > Grade-wise learning outcomes > Content area table",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Subject-area heading transcribed from the section headed Basic Education Curriculum 2078, Grade 4–5. The accessible copy has inconsistent older footer labels on the relevant Social Studies table pages; retain this hierarchy node at needs_review pending image/edition reconciliation."
+      },
+      {
+        "code": "BAS2078-G5-SOC-AREA-01",
+        "title": "हामी र हाम्रो समुदाय",
+        "nodeType": "CONTENT_AREA",
+        "order": 1,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES-HUMAN-VALUES",
+        "curriculumSubjectCode": "BAS2078-G5-SOCIAL-STUDIES-HUMAN-VALUES",
+        "sourcePage": "9-11",
+        "sourceSection": "Social Studies and Human Value Education > Grade-wise learning outcomes > Content area table",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Subject-area heading transcribed from the section headed Basic Education Curriculum 2078, Grade 4–5. The accessible copy has inconsistent older footer labels on the relevant Social Studies table pages; retain this hierarchy node at needs_review pending image/edition reconciliation."
+      },
+      {
+        "code": "BAS2078-G5-SOC-AREA-02",
+        "title": "हाम्रा मानव मूल्य मान्यता",
+        "nodeType": "CONTENT_AREA",
+        "order": 2,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES-HUMAN-VALUES",
+        "curriculumSubjectCode": "BAS2078-G5-SOCIAL-STUDIES-HUMAN-VALUES",
+        "sourcePage": "9-11",
+        "sourceSection": "Social Studies and Human Value Education > Grade-wise learning outcomes > Content area table",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Subject-area heading transcribed from the section headed Basic Education Curriculum 2078, Grade 4–5. The accessible copy has inconsistent older footer labels on the relevant Social Studies table pages; retain this hierarchy node at needs_review pending image/edition reconciliation."
+      },
+      {
+        "code": "BAS2078-G5-SOC-AREA-03",
+        "title": "नागरिक चेतना, कर्तव्य र अधिकार",
+        "nodeType": "CONTENT_AREA",
+        "order": 3,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES-HUMAN-VALUES",
+        "curriculumSubjectCode": "BAS2078-G5-SOCIAL-STUDIES-HUMAN-VALUES",
+        "sourcePage": "9-11",
+        "sourceSection": "Social Studies and Human Value Education > Grade-wise learning outcomes > Content area table",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Subject-area heading transcribed from the section headed Basic Education Curriculum 2078, Grade 4–5. The accessible copy has inconsistent older footer labels on the relevant Social Studies table pages; retain this hierarchy node at needs_review pending image/edition reconciliation."
+      },
+      {
+        "code": "BAS2078-G5-SOC-AREA-04",
+        "title": "सामाजिक समस्या र समाधान",
+        "nodeType": "CONTENT_AREA",
+        "order": 4,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES-HUMAN-VALUES",
+        "curriculumSubjectCode": "BAS2078-G5-SOCIAL-STUDIES-HUMAN-VALUES",
+        "sourcePage": "9-11",
+        "sourceSection": "Social Studies and Human Value Education > Grade-wise learning outcomes > Content area table",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Subject-area heading transcribed from the section headed Basic Education Curriculum 2078, Grade 4–5. The accessible copy has inconsistent older footer labels on the relevant Social Studies table pages; retain this hierarchy node at needs_review pending image/edition reconciliation."
+      },
+      {
+        "code": "BAS2078-G5-SOC-AREA-05",
+        "title": "हाम्रो विगत",
+        "nodeType": "CONTENT_AREA",
+        "order": 5,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES-HUMAN-VALUES",
+        "curriculumSubjectCode": "BAS2078-G5-SOCIAL-STUDIES-HUMAN-VALUES",
+        "sourcePage": "9-11",
+        "sourceSection": "Social Studies and Human Value Education > Grade-wise learning outcomes > Content area table",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Subject-area heading transcribed from the section headed Basic Education Curriculum 2078, Grade 4–5. The accessible copy has inconsistent older footer labels on the relevant Social Studies table pages; retain this hierarchy node at needs_review pending image/edition reconciliation."
+      },
+      {
+        "code": "BAS2078-G5-SOC-AREA-06",
+        "title": "हाम्रो आर्थिक क्रियाकलाप",
+        "nodeType": "CONTENT_AREA",
+        "order": 6,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES-HUMAN-VALUES",
+        "curriculumSubjectCode": "BAS2078-G5-SOCIAL-STUDIES-HUMAN-VALUES",
+        "sourcePage": "9-11",
+        "sourceSection": "Social Studies and Human Value Education > Grade-wise learning outcomes > Content area table",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Subject-area heading transcribed from the section headed Basic Education Curriculum 2078, Grade 4–5. The accessible copy has inconsistent older footer labels on the relevant Social Studies table pages; retain this hierarchy node at needs_review pending image/edition reconciliation."
+      },
+      {
+        "code": "BAS2078-G5-SOC-AREA-07",
+        "title": "हाम्रो पृथ्वी",
+        "nodeType": "CONTENT_AREA",
+        "order": 7,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES-HUMAN-VALUES",
+        "curriculumSubjectCode": "BAS2078-G5-SOCIAL-STUDIES-HUMAN-VALUES",
+        "sourcePage": "9-11",
+        "sourceSection": "Social Studies and Human Value Education > Grade-wise learning outcomes > Content area table",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Subject-area heading transcribed from the section headed Basic Education Curriculum 2078, Grade 4–5. The accessible copy has inconsistent older footer labels on the relevant Social Studies table pages; retain this hierarchy node at needs_review pending image/edition reconciliation."
+      },
+      {
+        "code": "BAS2078-G4-HPE-AREA-HEALTH",
+        "title": "स्वास्थ्य शिक्षा",
+        "nodeType": "CONTENT_AREA",
+        "order": 1,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G4-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "1-2",
+        "sourceSection": "Health, Physical Education and Creative Arts > Introduction > three stated subject strands",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Subject strand explicitly identified in the Grade 4–5 curriculum introduction."
+      },
+      {
+        "code": "BAS2078-G4-HPE-AREA-PHYSICAL",
+        "title": "शारीरिक शिक्षा",
+        "nodeType": "CONTENT_AREA",
+        "order": 2,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G4-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "1-2",
+        "sourceSection": "Health, Physical Education and Creative Arts > Introduction > three stated subject strands",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Subject strand explicitly identified in the Grade 4–5 curriculum introduction."
+      },
+      {
+        "code": "BAS2078-G4-HPE-AREA-CREATIVE",
+        "title": "सिर्जनात्मक कला",
+        "nodeType": "CONTENT_AREA",
+        "order": 3,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G4-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "1-2",
+        "sourceSection": "Health, Physical Education and Creative Arts > Introduction > three stated subject strands",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Subject strand explicitly identified in the Grade 4–5 curriculum introduction."
+      },
+      {
+        "code": "BAS2078-G4-HPE-UNIT-01",
+        "title": "व्यक्तिगत स्वच्छता",
+        "nodeType": "UNIT",
+        "order": 1,
+        "parentCode": "BAS2078-G4-HPE-AREA-HEALTH",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G4-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "2-5",
+        "sourceSection": "Health, Physical Education and Creative Arts > Grade-wise learning outcomes > Unit 1",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Official Grade 4–5 curriculum unit heading; grade-wise learning outcomes are stored separately."
+      },
+      {
+        "code": "BAS2078-G4-HPE-UNIT-02",
+        "title": "वातावरणीय सरसफाइ",
+        "nodeType": "UNIT",
+        "order": 2,
+        "parentCode": "BAS2078-G4-HPE-AREA-HEALTH",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G4-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "2-5",
+        "sourceSection": "Health, Physical Education and Creative Arts > Grade-wise learning outcomes > Unit 2",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Official Grade 4–5 curriculum unit heading; grade-wise learning outcomes are stored separately."
+      },
+      {
+        "code": "BAS2078-G4-HPE-UNIT-03",
+        "title": "खाना र पोषण",
+        "nodeType": "UNIT",
+        "order": 3,
+        "parentCode": "BAS2078-G4-HPE-AREA-HEALTH",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G4-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "2-5",
+        "sourceSection": "Health, Physical Education and Creative Arts > Grade-wise learning outcomes > Unit 3",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Official Grade 4–5 curriculum unit heading; grade-wise learning outcomes are stored separately."
+      },
+      {
+        "code": "BAS2078-G4-HPE-UNIT-04",
+        "title": "रोग, धूमपान र मद्यपान",
+        "nodeType": "UNIT",
+        "order": 4,
+        "parentCode": "BAS2078-G4-HPE-AREA-HEALTH",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G4-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "2-5",
+        "sourceSection": "Health, Physical Education and Creative Arts > Grade-wise learning outcomes > Unit 4",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Official Grade 4–5 curriculum unit heading; grade-wise learning outcomes are stored separately."
+      },
+      {
+        "code": "BAS2078-G4-HPE-UNIT-05",
+        "title": "सुरक्षा र प्राथमिक उपचार",
+        "nodeType": "UNIT",
+        "order": 5,
+        "parentCode": "BAS2078-G4-HPE-AREA-HEALTH",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G4-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "2-5",
+        "sourceSection": "Health, Physical Education and Creative Arts > Grade-wise learning outcomes > Unit 5",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Official Grade 4–5 curriculum unit heading; grade-wise learning outcomes are stored separately."
+      },
+      {
+        "code": "BAS2078-G4-HPE-UNIT-06",
+        "title": "कवाज र शारीरिक कसरत",
+        "nodeType": "UNIT",
+        "order": 6,
+        "parentCode": "BAS2078-G4-HPE-AREA-PHYSICAL",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G4-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "2-5",
+        "sourceSection": "Health, Physical Education and Creative Arts > Grade-wise learning outcomes > Unit 6",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Official Grade 4–5 curriculum unit heading; grade-wise learning outcomes are stored separately."
+      },
+      {
+        "code": "BAS2078-G4-HPE-UNIT-07",
+        "title": "एथलेटिक्स र जिम्नास्टिक्स",
+        "nodeType": "UNIT",
+        "order": 7,
+        "parentCode": "BAS2078-G4-HPE-AREA-PHYSICAL",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G4-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "2-5",
+        "sourceSection": "Health, Physical Education and Creative Arts > Grade-wise learning outcomes > Unit 7",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Official Grade 4–5 curriculum unit heading; grade-wise learning outcomes are stored separately."
+      },
+      {
+        "code": "BAS2078-G4-HPE-UNIT-08",
+        "title": "साधारण, स्थानीय र बल खेलहरू",
+        "nodeType": "UNIT",
+        "order": 8,
+        "parentCode": "BAS2078-G4-HPE-AREA-PHYSICAL",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G4-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "2-5",
+        "sourceSection": "Health, Physical Education and Creative Arts > Grade-wise learning outcomes > Unit 8",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Official Grade 4–5 curriculum unit heading; grade-wise learning outcomes are stored separately."
+      },
+      {
+        "code": "BAS2078-G4-HPE-UNIT-09",
+        "title": "योगासन",
+        "nodeType": "UNIT",
+        "order": 9,
+        "parentCode": "BAS2078-G4-HPE-AREA-PHYSICAL",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G4-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "2-5",
+        "sourceSection": "Health, Physical Education and Creative Arts > Grade-wise learning outcomes > Unit 9",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Official Grade 4–5 curriculum unit heading; grade-wise learning outcomes are stored separately."
+      },
+      {
+        "code": "BAS2078-G4-HPE-UNIT-10",
+        "title": "रेखाचित्र र रङ",
+        "nodeType": "UNIT",
+        "order": 10,
+        "parentCode": "BAS2078-G4-HPE-AREA-CREATIVE",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G4-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "2-5",
+        "sourceSection": "Health, Physical Education and Creative Arts > Grade-wise learning outcomes > Unit 10",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Official Grade 4–5 curriculum unit heading; grade-wise learning outcomes are stored separately."
+      },
+      {
+        "code": "BAS2078-G4-HPE-UNIT-11",
+        "title": "छपाइ, माटाको काम र निर्माण कार्य",
+        "nodeType": "UNIT",
+        "order": 11,
+        "parentCode": "BAS2078-G4-HPE-AREA-CREATIVE",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G4-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "2-5",
+        "sourceSection": "Health, Physical Education and Creative Arts > Grade-wise learning outcomes > Unit 11",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Official Grade 4–5 curriculum unit heading; grade-wise learning outcomes are stored separately."
+      },
+      {
+        "code": "BAS2078-G4-HPE-UNIT-12",
+        "title": "गायन र वादन",
+        "nodeType": "UNIT",
+        "order": 12,
+        "parentCode": "BAS2078-G4-HPE-AREA-CREATIVE",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G4-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "2-5",
+        "sourceSection": "Health, Physical Education and Creative Arts > Grade-wise learning outcomes > Unit 12",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Official Grade 4–5 curriculum unit heading; grade-wise learning outcomes are stored separately."
+      },
+      {
+        "code": "BAS2078-G4-HPE-UNIT-13",
+        "title": "नृत्य र अभिनय",
+        "nodeType": "UNIT",
+        "order": 13,
+        "parentCode": "BAS2078-G4-HPE-AREA-CREATIVE",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G4-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "2-5",
+        "sourceSection": "Health, Physical Education and Creative Arts > Grade-wise learning outcomes > Unit 13",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Official Grade 4–5 curriculum unit heading; grade-wise learning outcomes are stored separately."
+      },
+      {
+        "code": "BAS2078-G5-HPE-AREA-HEALTH",
+        "title": "स्वास्थ्य शिक्षा",
+        "nodeType": "CONTENT_AREA",
+        "order": 1,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G5-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "1-2",
+        "sourceSection": "Health, Physical Education and Creative Arts > Introduction > three stated subject strands",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Subject strand explicitly identified in the Grade 4–5 curriculum introduction."
+      },
+      {
+        "code": "BAS2078-G5-HPE-AREA-PHYSICAL",
+        "title": "शारीरिक शिक्षा",
+        "nodeType": "CONTENT_AREA",
+        "order": 2,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G5-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "1-2",
+        "sourceSection": "Health, Physical Education and Creative Arts > Introduction > three stated subject strands",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Subject strand explicitly identified in the Grade 4–5 curriculum introduction."
+      },
+      {
+        "code": "BAS2078-G5-HPE-AREA-CREATIVE",
+        "title": "सिर्जनात्मक कला",
+        "nodeType": "CONTENT_AREA",
+        "order": 3,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G5-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "1-2",
+        "sourceSection": "Health, Physical Education and Creative Arts > Introduction > three stated subject strands",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Subject strand explicitly identified in the Grade 4–5 curriculum introduction."
+      },
+      {
+        "code": "BAS2078-G5-HPE-UNIT-01",
+        "title": "व्यक्तिगत स्वच्छता",
+        "nodeType": "UNIT",
+        "order": 1,
+        "parentCode": "BAS2078-G5-HPE-AREA-HEALTH",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G5-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "2-5",
+        "sourceSection": "Health, Physical Education and Creative Arts > Grade-wise learning outcomes > Unit 1",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Official Grade 4–5 curriculum unit heading; grade-wise learning outcomes are stored separately."
+      },
+      {
+        "code": "BAS2078-G5-HPE-UNIT-02",
+        "title": "वातावरणीय सरसफाइ",
+        "nodeType": "UNIT",
+        "order": 2,
+        "parentCode": "BAS2078-G5-HPE-AREA-HEALTH",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G5-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "2-5",
+        "sourceSection": "Health, Physical Education and Creative Arts > Grade-wise learning outcomes > Unit 2",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Official Grade 4–5 curriculum unit heading; grade-wise learning outcomes are stored separately."
+      },
+      {
+        "code": "BAS2078-G5-HPE-UNIT-03",
+        "title": "खाना र पोषण",
+        "nodeType": "UNIT",
+        "order": 3,
+        "parentCode": "BAS2078-G5-HPE-AREA-HEALTH",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G5-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "2-5",
+        "sourceSection": "Health, Physical Education and Creative Arts > Grade-wise learning outcomes > Unit 3",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Official Grade 4–5 curriculum unit heading; grade-wise learning outcomes are stored separately."
+      },
+      {
+        "code": "BAS2078-G5-HPE-UNIT-04",
+        "title": "रोग, धूमपान र मद्यपान",
+        "nodeType": "UNIT",
+        "order": 4,
+        "parentCode": "BAS2078-G5-HPE-AREA-HEALTH",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G5-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "2-5",
+        "sourceSection": "Health, Physical Education and Creative Arts > Grade-wise learning outcomes > Unit 4",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Official Grade 4–5 curriculum unit heading; grade-wise learning outcomes are stored separately."
+      },
+      {
+        "code": "BAS2078-G5-HPE-UNIT-05",
+        "title": "सुरक्षा र प्राथमिक उपचार",
+        "nodeType": "UNIT",
+        "order": 5,
+        "parentCode": "BAS2078-G5-HPE-AREA-HEALTH",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G5-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "2-5",
+        "sourceSection": "Health, Physical Education and Creative Arts > Grade-wise learning outcomes > Unit 5",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Official Grade 4–5 curriculum unit heading; grade-wise learning outcomes are stored separately."
+      },
+      {
+        "code": "BAS2078-G5-HPE-UNIT-06",
+        "title": "कवाज र शारीरिक कसरत",
+        "nodeType": "UNIT",
+        "order": 6,
+        "parentCode": "BAS2078-G5-HPE-AREA-PHYSICAL",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G5-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "2-5",
+        "sourceSection": "Health, Physical Education and Creative Arts > Grade-wise learning outcomes > Unit 6",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Official Grade 4–5 curriculum unit heading; grade-wise learning outcomes are stored separately."
+      },
+      {
+        "code": "BAS2078-G5-HPE-UNIT-07",
+        "title": "एथलेटिक्स र जिम्नास्टिक्स",
+        "nodeType": "UNIT",
+        "order": 7,
+        "parentCode": "BAS2078-G5-HPE-AREA-PHYSICAL",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G5-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "2-5",
+        "sourceSection": "Health, Physical Education and Creative Arts > Grade-wise learning outcomes > Unit 7",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Official Grade 4–5 curriculum unit heading; grade-wise learning outcomes are stored separately."
+      },
+      {
+        "code": "BAS2078-G5-HPE-UNIT-08",
+        "title": "साधारण, स्थानीय र बल खेलहरू",
+        "nodeType": "UNIT",
+        "order": 8,
+        "parentCode": "BAS2078-G5-HPE-AREA-PHYSICAL",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G5-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "2-5",
+        "sourceSection": "Health, Physical Education and Creative Arts > Grade-wise learning outcomes > Unit 8",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Official Grade 4–5 curriculum unit heading; grade-wise learning outcomes are stored separately."
+      },
+      {
+        "code": "BAS2078-G5-HPE-UNIT-09",
+        "title": "योगासन",
+        "nodeType": "UNIT",
+        "order": 9,
+        "parentCode": "BAS2078-G5-HPE-AREA-PHYSICAL",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G5-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "2-5",
+        "sourceSection": "Health, Physical Education and Creative Arts > Grade-wise learning outcomes > Unit 9",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Official Grade 4–5 curriculum unit heading; grade-wise learning outcomes are stored separately."
+      },
+      {
+        "code": "BAS2078-G5-HPE-UNIT-10",
+        "title": "रेखाचित्र र रङ",
+        "nodeType": "UNIT",
+        "order": 10,
+        "parentCode": "BAS2078-G5-HPE-AREA-CREATIVE",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G5-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "2-5",
+        "sourceSection": "Health, Physical Education and Creative Arts > Grade-wise learning outcomes > Unit 10",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Official Grade 4–5 curriculum unit heading; grade-wise learning outcomes are stored separately."
+      },
+      {
+        "code": "BAS2078-G5-HPE-UNIT-11",
+        "title": "छपाइ, माटाको काम र निर्माण कार्य",
+        "nodeType": "UNIT",
+        "order": 11,
+        "parentCode": "BAS2078-G5-HPE-AREA-CREATIVE",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G5-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "2-5",
+        "sourceSection": "Health, Physical Education and Creative Arts > Grade-wise learning outcomes > Unit 11",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Official Grade 4–5 curriculum unit heading; grade-wise learning outcomes are stored separately."
+      },
+      {
+        "code": "BAS2078-G5-HPE-UNIT-12",
+        "title": "गायन र वादन",
+        "nodeType": "UNIT",
+        "order": 12,
+        "parentCode": "BAS2078-G5-HPE-AREA-CREATIVE",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G5-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "2-5",
+        "sourceSection": "Health, Physical Education and Creative Arts > Grade-wise learning outcomes > Unit 12",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Official Grade 4–5 curriculum unit heading; grade-wise learning outcomes are stored separately."
+      },
+      {
+        "code": "BAS2078-G5-HPE-UNIT-13",
+        "title": "नृत्य र अभिनय",
+        "nodeType": "UNIT",
+        "order": 13,
+        "parentCode": "BAS2078-G5-HPE-AREA-CREATIVE",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G5-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "sourcePage": "2-5",
+        "sourceSection": "Health, Physical Education and Creative Arts > Grade-wise learning outcomes > Unit 13",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Official Grade 4–5 curriculum unit heading; grade-wise learning outcomes are stored separately."
       }
     ],
     "cdc_learning_outcomes": [
@@ -14206,7 +15014,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-SOC-AREA-01"
       },
       {
         "code": "BAS2078-G4-SOC-LO-002",
@@ -14221,7 +15030,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-SOC-AREA-01"
       },
       {
         "code": "BAS2078-G4-SOC-LO-003",
@@ -14236,7 +15046,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-SOC-AREA-01"
       },
       {
         "code": "BAS2078-G4-SOC-LO-004",
@@ -14251,7 +15062,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-SOC-AREA-01"
       },
       {
         "code": "BAS2078-G4-SOC-LO-005",
@@ -14266,7 +15078,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-SOC-AREA-02"
       },
       {
         "code": "BAS2078-G4-SOC-LO-006",
@@ -14281,7 +15094,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-SOC-AREA-02"
       },
       {
         "code": "BAS2078-G4-SOC-LO-007",
@@ -14296,7 +15110,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-SOC-AREA-02"
       },
       {
         "code": "BAS2078-G4-SOC-LO-008",
@@ -14311,7 +15126,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-SOC-AREA-02"
       },
       {
         "code": "BAS2078-G4-SOC-LO-009",
@@ -14326,7 +15142,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-SOC-AREA-02"
       },
       {
         "code": "BAS2078-G4-SOC-LO-010",
@@ -14341,7 +15158,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-SOC-AREA-03"
       },
       {
         "code": "BAS2078-G4-SOC-LO-011",
@@ -14356,7 +15174,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-SOC-AREA-03"
       },
       {
         "code": "BAS2078-G4-SOC-LO-012",
@@ -14371,7 +15190,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-SOC-AREA-03"
       },
       {
         "code": "BAS2078-G4-SOC-LO-013",
@@ -14386,7 +15206,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-SOC-AREA-03"
       },
       {
         "code": "BAS2078-G4-SOC-LO-014",
@@ -14401,7 +15222,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-SOC-AREA-03"
       },
       {
         "code": "BAS2078-G4-SOC-LO-015",
@@ -14416,7 +15238,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-SOC-AREA-04"
       },
       {
         "code": "BAS2078-G4-SOC-LO-016",
@@ -14431,7 +15254,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-SOC-AREA-04"
       },
       {
         "code": "BAS2078-G4-SOC-LO-017",
@@ -14446,7 +15270,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-SOC-AREA-04"
       },
       {
         "code": "BAS2078-G4-SOC-LO-018",
@@ -14461,7 +15286,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-SOC-AREA-05"
       },
       {
         "code": "BAS2078-G4-SOC-LO-019",
@@ -14476,7 +15302,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-SOC-AREA-05"
       },
       {
         "code": "BAS2078-G4-SOC-LO-020",
@@ -14491,7 +15318,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-SOC-AREA-05"
       },
       {
         "code": "BAS2078-G4-SOC-LO-021",
@@ -14506,7 +15334,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-SOC-AREA-05"
       },
       {
         "code": "BAS2078-G4-SOC-LO-022",
@@ -14521,7 +15350,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-SOC-AREA-06"
       },
       {
         "code": "BAS2078-G4-SOC-LO-023",
@@ -14536,7 +15366,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-SOC-AREA-06"
       },
       {
         "code": "BAS2078-G4-SOC-LO-024",
@@ -14551,7 +15382,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-SOC-AREA-06"
       },
       {
         "code": "BAS2078-G4-SOC-LO-025",
@@ -14566,7 +15398,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-SOC-AREA-06"
       },
       {
         "code": "BAS2078-G4-SOC-LO-026",
@@ -14581,7 +15414,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-SOC-AREA-06"
       },
       {
         "code": "BAS2078-G4-SOC-LO-027",
@@ -14596,7 +15430,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-SOC-AREA-07"
       },
       {
         "code": "BAS2078-G4-SOC-LO-028",
@@ -14611,7 +15446,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-SOC-AREA-07"
       },
       {
         "code": "BAS2078-G4-SOC-LO-029",
@@ -14626,7 +15462,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-SOC-AREA-07"
       },
       {
         "code": "BAS2078-G4-SOC-LO-030",
@@ -14641,7 +15478,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-SOC-AREA-07"
       },
       {
         "code": "BAS2078-G4-SOC-LO-031",
@@ -14656,7 +15494,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-SOC-AREA-07"
       },
       {
         "code": "BAS2078-G4-SOC-LO-032",
@@ -14671,7 +15510,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-SOC-AREA-07"
       },
       {
         "code": "BAS2078-G5-SOC-LO-001",
@@ -14686,7 +15526,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-SOC-AREA-01"
       },
       {
         "code": "BAS2078-G5-SOC-LO-002",
@@ -14701,7 +15542,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-SOC-AREA-01"
       },
       {
         "code": "BAS2078-G5-SOC-LO-003",
@@ -14716,7 +15558,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-SOC-AREA-01"
       },
       {
         "code": "BAS2078-G5-SOC-LO-004",
@@ -14731,7 +15574,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-SOC-AREA-01"
       },
       {
         "code": "BAS2078-G5-SOC-LO-005",
@@ -14746,7 +15590,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-SOC-AREA-02"
       },
       {
         "code": "BAS2078-G5-SOC-LO-006",
@@ -14761,7 +15606,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-SOC-AREA-02"
       },
       {
         "code": "BAS2078-G5-SOC-LO-007",
@@ -14776,7 +15622,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-SOC-AREA-02"
       },
       {
         "code": "BAS2078-G5-SOC-LO-008",
@@ -14791,7 +15638,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-SOC-AREA-02"
       },
       {
         "code": "BAS2078-G5-SOC-LO-009",
@@ -14806,7 +15654,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-SOC-AREA-02"
       },
       {
         "code": "BAS2078-G5-SOC-LO-010",
@@ -14821,7 +15670,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-SOC-AREA-03"
       },
       {
         "code": "BAS2078-G5-SOC-LO-011",
@@ -14836,7 +15686,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-SOC-AREA-03"
       },
       {
         "code": "BAS2078-G5-SOC-LO-012",
@@ -14851,7 +15702,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-SOC-AREA-03"
       },
       {
         "code": "BAS2078-G5-SOC-LO-013",
@@ -14866,7 +15718,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-SOC-AREA-03"
       },
       {
         "code": "BAS2078-G5-SOC-LO-014",
@@ -14881,7 +15734,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-SOC-AREA-03"
       },
       {
         "code": "BAS2078-G5-SOC-LO-015",
@@ -14896,7 +15750,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-SOC-AREA-04"
       },
       {
         "code": "BAS2078-G5-SOC-LO-016",
@@ -14911,7 +15766,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-SOC-AREA-04"
       },
       {
         "code": "BAS2078-G5-SOC-LO-017",
@@ -14926,7 +15782,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-SOC-AREA-04"
       },
       {
         "code": "BAS2078-G5-SOC-LO-018",
@@ -14941,7 +15798,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-SOC-AREA-04"
       },
       {
         "code": "BAS2078-G5-SOC-LO-019",
@@ -14956,7 +15814,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-SOC-AREA-05"
       },
       {
         "code": "BAS2078-G5-SOC-LO-020",
@@ -14971,7 +15830,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-SOC-AREA-05"
       },
       {
         "code": "BAS2078-G5-SOC-LO-021",
@@ -14986,7 +15846,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-SOC-AREA-05"
       },
       {
         "code": "BAS2078-G5-SOC-LO-022",
@@ -15001,7 +15862,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-SOC-AREA-06"
       },
       {
         "code": "BAS2078-G5-SOC-LO-023",
@@ -15016,7 +15878,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-SOC-AREA-06"
       },
       {
         "code": "BAS2078-G5-SOC-LO-024",
@@ -15031,7 +15894,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-SOC-AREA-06"
       },
       {
         "code": "BAS2078-G5-SOC-LO-025",
@@ -15046,7 +15910,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-SOC-AREA-06"
       },
       {
         "code": "BAS2078-G5-SOC-LO-026",
@@ -15061,7 +15926,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-SOC-AREA-06"
       },
       {
         "code": "BAS2078-G5-SOC-LO-027",
@@ -15076,7 +15942,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-SOC-AREA-07"
       },
       {
         "code": "BAS2078-G5-SOC-LO-028",
@@ -15091,7 +15958,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-SOC-AREA-07"
       },
       {
         "code": "BAS2078-G5-SOC-LO-029",
@@ -15106,7 +15974,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-SOC-AREA-07"
       },
       {
         "code": "BAS2078-G5-SOC-LO-030",
@@ -15121,7 +15990,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-SOC-AREA-07"
       },
       {
         "code": "BAS2078-G5-SOC-LO-031",
@@ -15136,7 +16006,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-SOC-AREA-07"
       },
       {
         "code": "BAS2078-G5-SOC-LO-032",
@@ -15166,7 +16037,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-HPE-UNIT-01"
       },
       {
         "code": "BAS2078-G4-HPE-LO-002",
@@ -15181,7 +16053,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-HPE-UNIT-01"
       },
       {
         "code": "BAS2078-G4-HPE-LO-003",
@@ -15196,7 +16069,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-HPE-UNIT-01"
       },
       {
         "code": "BAS2078-G4-HPE-LO-004",
@@ -15211,7 +16085,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-HPE-UNIT-01"
       },
       {
         "code": "BAS2078-G4-HPE-LO-005",
@@ -15226,7 +16101,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-HPE-UNIT-01"
       },
       {
         "code": "BAS2078-G4-HPE-LO-006",
@@ -15241,7 +16117,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-HPE-UNIT-02"
       },
       {
         "code": "BAS2078-G4-HPE-LO-007",
@@ -15256,7 +16133,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-HPE-UNIT-02"
       },
       {
         "code": "BAS2078-G4-HPE-LO-008",
@@ -15271,7 +16149,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-HPE-UNIT-02"
       },
       {
         "code": "BAS2078-G4-HPE-LO-009",
@@ -15286,7 +16165,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-HPE-UNIT-02"
       },
       {
         "code": "BAS2078-G4-HPE-LO-010",
@@ -15301,7 +16181,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-HPE-UNIT-02"
       },
       {
         "code": "BAS2078-G4-HPE-LO-011",
@@ -15316,7 +16197,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-HPE-UNIT-02"
       },
       {
         "code": "BAS2078-G4-HPE-LO-012",
@@ -15331,7 +16213,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-HPE-UNIT-03"
       },
       {
         "code": "BAS2078-G4-HPE-LO-013",
@@ -15346,7 +16229,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-HPE-UNIT-03"
       },
       {
         "code": "BAS2078-G4-HPE-LO-014",
@@ -15361,7 +16245,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-HPE-UNIT-03"
       },
       {
         "code": "BAS2078-G4-HPE-LO-015",
@@ -15376,7 +16261,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-HPE-UNIT-03"
       },
       {
         "code": "BAS2078-G4-HPE-LO-016",
@@ -15391,7 +16277,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-HPE-UNIT-03"
       },
       {
         "code": "BAS2078-G4-HPE-LO-017",
@@ -15406,7 +16293,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-HPE-UNIT-03"
       },
       {
         "code": "BAS2078-G4-HPE-LO-018",
@@ -15421,7 +16309,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-HPE-UNIT-04"
       },
       {
         "code": "BAS2078-G4-HPE-LO-019",
@@ -15436,7 +16325,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-HPE-UNIT-04"
       },
       {
         "code": "BAS2078-G4-HPE-LO-020",
@@ -15451,7 +16341,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-HPE-UNIT-04"
       },
       {
         "code": "BAS2078-G4-HPE-LO-021",
@@ -15466,7 +16357,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-HPE-UNIT-04"
       },
       {
         "code": "BAS2078-G4-HPE-LO-022",
@@ -15481,7 +16373,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-HPE-UNIT-04"
       },
       {
         "code": "BAS2078-G4-HPE-LO-023",
@@ -15496,7 +16389,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-HPE-UNIT-04"
       },
       {
         "code": "BAS2078-G4-HPE-LO-024",
@@ -15511,7 +16405,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-HPE-UNIT-04"
       },
       {
         "code": "BAS2078-G4-HPE-LO-025",
@@ -15526,7 +16421,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-HPE-UNIT-04"
       },
       {
         "code": "BAS2078-G4-HPE-LO-026",
@@ -15541,7 +16437,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-HPE-UNIT-04"
       },
       {
         "code": "BAS2078-G4-HPE-LO-027",
@@ -15556,7 +16453,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-HPE-UNIT-04"
       },
       {
         "code": "BAS2078-G4-HPE-LO-028",
@@ -15571,7 +16469,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-HPE-UNIT-05"
       },
       {
         "code": "BAS2078-G4-HPE-LO-029",
@@ -15586,7 +16485,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-HPE-UNIT-05"
       },
       {
         "code": "BAS2078-G4-HPE-LO-030",
@@ -15601,7 +16501,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-HPE-UNIT-05"
       },
       {
         "code": "BAS2078-G4-HPE-LO-031",
@@ -15616,7 +16517,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-HPE-UNIT-05"
       },
       {
         "code": "BAS2078-G4-HPE-LO-032",
@@ -15631,7 +16533,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-HPE-UNIT-05"
       },
       {
         "code": "BAS2078-G5-HPE-LO-001",
@@ -15646,7 +16549,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-HPE-UNIT-01"
       },
       {
         "code": "BAS2078-G5-HPE-LO-002",
@@ -15661,7 +16565,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-HPE-UNIT-01"
       },
       {
         "code": "BAS2078-G5-HPE-LO-003",
@@ -15676,7 +16581,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-HPE-UNIT-01"
       },
       {
         "code": "BAS2078-G5-HPE-LO-004",
@@ -15691,7 +16597,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-HPE-UNIT-01"
       },
       {
         "code": "BAS2078-G5-HPE-LO-005",
@@ -15706,7 +16613,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-HPE-UNIT-01"
       },
       {
         "code": "BAS2078-G5-HPE-LO-006",
@@ -15721,7 +16629,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-HPE-UNIT-02"
       },
       {
         "code": "BAS2078-G5-HPE-LO-007",
@@ -15736,7 +16645,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-HPE-UNIT-02"
       },
       {
         "code": "BAS2078-G5-HPE-LO-008",
@@ -15751,7 +16661,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-HPE-UNIT-02"
       },
       {
         "code": "BAS2078-G5-HPE-LO-009",
@@ -15766,7 +16677,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-HPE-UNIT-02"
       },
       {
         "code": "BAS2078-G5-HPE-LO-010",
@@ -15781,7 +16693,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-HPE-UNIT-02"
       },
       {
         "code": "BAS2078-G5-HPE-LO-011",
@@ -15796,7 +16709,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-HPE-UNIT-02"
       },
       {
         "code": "BAS2078-G5-HPE-LO-012",
@@ -15811,7 +16725,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-HPE-UNIT-03"
       },
       {
         "code": "BAS2078-G5-HPE-LO-013",
@@ -15826,7 +16741,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-HPE-UNIT-03"
       },
       {
         "code": "BAS2078-G5-HPE-LO-014",
@@ -15841,7 +16757,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-HPE-UNIT-03"
       },
       {
         "code": "BAS2078-G5-HPE-LO-015",
@@ -15856,7 +16773,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-HPE-UNIT-03"
       },
       {
         "code": "BAS2078-G5-HPE-LO-016",
@@ -15871,7 +16789,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-HPE-UNIT-03"
       },
       {
         "code": "BAS2078-G5-HPE-LO-017",
@@ -15886,7 +16805,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-HPE-UNIT-03"
       },
       {
         "code": "BAS2078-G5-HPE-LO-018",
@@ -15901,7 +16821,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-HPE-UNIT-04"
       },
       {
         "code": "BAS2078-G5-HPE-LO-019",
@@ -15916,7 +16837,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-HPE-UNIT-04"
       },
       {
         "code": "BAS2078-G5-HPE-LO-020",
@@ -15931,7 +16853,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-HPE-UNIT-04"
       },
       {
         "code": "BAS2078-G5-HPE-LO-021",
@@ -15946,7 +16869,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-HPE-UNIT-04"
       },
       {
         "code": "BAS2078-G5-HPE-LO-022",
@@ -15961,7 +16885,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-HPE-UNIT-04"
       },
       {
         "code": "BAS2078-G5-HPE-LO-023",
@@ -15976,7 +16901,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-HPE-UNIT-04"
       },
       {
         "code": "BAS2078-G5-HPE-LO-024",
@@ -15991,7 +16917,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-HPE-UNIT-04"
       },
       {
         "code": "BAS2078-G5-HPE-LO-025",
@@ -16006,7 +16933,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-HPE-UNIT-04"
       },
       {
         "code": "BAS2078-G5-HPE-LO-026",
@@ -16021,7 +16949,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-HPE-UNIT-04"
       },
       {
         "code": "BAS2078-G5-HPE-LO-027",
@@ -16036,7 +16965,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-HPE-UNIT-04"
       },
       {
         "code": "BAS2078-G5-HPE-LO-028",
@@ -16051,7 +16981,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-HPE-UNIT-05"
       },
       {
         "code": "BAS2078-G5-HPE-LO-029",
@@ -16066,7 +16997,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-HPE-UNIT-05"
       },
       {
         "code": "BAS2078-G5-HPE-LO-030",
@@ -16081,7 +17013,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-HPE-UNIT-05"
       },
       {
         "code": "BAS2078-G5-HPE-LO-031",
@@ -16096,7 +17029,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-HPE-UNIT-05"
       },
       {
         "code": "BAS2078-G5-HPE-LO-032",
@@ -16111,7 +17045,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-HPE-UNIT-05"
       },
       {
         "code": "BAS2078-G4-HPE-LO-033",
@@ -16126,7 +17061,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-HPE-UNIT-06"
       },
       {
         "code": "BAS2078-G4-HPE-LO-034",
@@ -16141,7 +17077,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-HPE-UNIT-06"
       },
       {
         "code": "BAS2078-G4-HPE-LO-035",
@@ -16156,7 +17093,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-HPE-UNIT-06"
       },
       {
         "code": "BAS2078-G4-HPE-LO-036",
@@ -16171,7 +17109,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-HPE-UNIT-06"
       },
       {
         "code": "BAS2078-G4-HPE-LO-037",
@@ -16186,7 +17125,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-HPE-UNIT-07"
       },
       {
         "code": "BAS2078-G4-HPE-LO-038",
@@ -16201,7 +17141,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-HPE-UNIT-07"
       },
       {
         "code": "BAS2078-G4-HPE-LO-039",
@@ -16216,7 +17157,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-HPE-UNIT-07"
       },
       {
         "code": "BAS2078-G4-HPE-LO-040",
@@ -16231,7 +17173,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-HPE-UNIT-07"
       },
       {
         "code": "BAS2078-G4-HPE-LO-041",
@@ -16246,7 +17189,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-HPE-UNIT-07"
       },
       {
         "code": "BAS2078-G4-HPE-LO-042",
@@ -16261,7 +17205,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-HPE-UNIT-07"
       },
       {
         "code": "BAS2078-G4-HPE-LO-043",
@@ -16276,7 +17221,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-HPE-UNIT-07"
       },
       {
         "code": "BAS2078-G4-HPE-LO-044",
@@ -16291,7 +17237,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-HPE-UNIT-07"
       },
       {
         "code": "BAS2078-G4-HPE-LO-045",
@@ -16306,7 +17253,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-HPE-UNIT-07"
       },
       {
         "code": "BAS2078-G4-HPE-LO-046",
@@ -16321,7 +17269,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-HPE-UNIT-07"
       },
       {
         "code": "BAS2078-G4-HPE-LO-047",
@@ -16336,7 +17285,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-HPE-UNIT-08"
       },
       {
         "code": "BAS2078-G4-HPE-LO-048",
@@ -16351,7 +17301,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-HPE-UNIT-08"
       },
       {
         "code": "BAS2078-G4-HPE-LO-049",
@@ -16366,7 +17317,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-HPE-UNIT-08"
       },
       {
         "code": "BAS2078-G4-HPE-LO-050",
@@ -16381,7 +17333,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-HPE-UNIT-08"
       },
       {
         "code": "BAS2078-G4-HPE-LO-051",
@@ -16396,7 +17349,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-HPE-UNIT-08"
       },
       {
         "code": "BAS2078-G4-HPE-LO-052",
@@ -16411,7 +17365,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-HPE-UNIT-08"
       },
       {
         "code": "BAS2078-G4-HPE-LO-053",
@@ -16426,7 +17381,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-HPE-UNIT-08"
       },
       {
         "code": "BAS2078-G4-HPE-LO-054",
@@ -16441,7 +17397,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-HPE-UNIT-08"
       },
       {
         "code": "BAS2078-G4-HPE-LO-055",
@@ -16456,7 +17413,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-HPE-UNIT-08"
       },
       {
         "code": "BAS2078-G4-HPE-LO-056",
@@ -16471,7 +17429,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-HPE-UNIT-08"
       },
       {
         "code": "BAS2078-G4-HPE-LO-057",
@@ -16486,7 +17445,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-HPE-UNIT-09"
       },
       {
         "code": "BAS2078-G4-HPE-LO-058",
@@ -16501,7 +17461,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-HPE-UNIT-09"
       },
       {
         "code": "BAS2078-G4-HPE-LO-059",
@@ -16516,7 +17477,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-HPE-UNIT-09"
       },
       {
         "code": "BAS2078-G4-HPE-LO-060",
@@ -16531,7 +17493,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-HPE-UNIT-09"
       },
       {
         "code": "BAS2078-G4-HPE-LO-061",
@@ -16546,7 +17509,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-HPE-UNIT-09"
       },
       {
         "code": "BAS2078-G4-HPE-LO-062",
@@ -16561,7 +17525,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-HPE-UNIT-09"
       },
       {
         "code": "BAS2078-G4-HPE-LO-063",
@@ -16576,7 +17541,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-HPE-UNIT-10"
       },
       {
         "code": "BAS2078-G4-HPE-LO-064",
@@ -16591,7 +17557,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-HPE-UNIT-10"
       },
       {
         "code": "BAS2078-G4-HPE-LO-065",
@@ -16606,7 +17573,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-HPE-UNIT-10"
       },
       {
         "code": "BAS2078-G4-HPE-LO-066",
@@ -16621,7 +17589,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-HPE-UNIT-10"
       },
       {
         "code": "BAS2078-G4-HPE-LO-067",
@@ -16636,7 +17605,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-HPE-UNIT-10"
       },
       {
         "code": "BAS2078-G4-HPE-LO-068",
@@ -16651,7 +17621,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-HPE-UNIT-10"
       },
       {
         "code": "BAS2078-G4-HPE-LO-069",
@@ -16666,7 +17637,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-HPE-UNIT-10"
       },
       {
         "code": "BAS2078-G4-HPE-LO-070",
@@ -16681,7 +17653,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-HPE-UNIT-11"
       },
       {
         "code": "BAS2078-G4-HPE-LO-071",
@@ -16696,7 +17669,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-HPE-UNIT-11"
       },
       {
         "code": "BAS2078-G4-HPE-LO-072",
@@ -16711,7 +17685,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-HPE-UNIT-11"
       },
       {
         "code": "BAS2078-G4-HPE-LO-073",
@@ -16726,7 +17701,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-HPE-UNIT-11"
       },
       {
         "code": "BAS2078-G4-HPE-LO-074",
@@ -16741,7 +17717,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-HPE-UNIT-11"
       },
       {
         "code": "BAS2078-G4-HPE-LO-075",
@@ -16756,7 +17733,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-HPE-UNIT-11"
       },
       {
         "code": "BAS2078-G4-HPE-LO-076",
@@ -16771,7 +17749,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-HPE-UNIT-11"
       },
       {
         "code": "BAS2078-G4-HPE-LO-077",
@@ -16786,7 +17765,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-HPE-UNIT-12"
       },
       {
         "code": "BAS2078-G4-HPE-LO-078",
@@ -16801,7 +17781,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-HPE-UNIT-12"
       },
       {
         "code": "BAS2078-G4-HPE-LO-079",
@@ -16816,7 +17797,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-HPE-UNIT-12"
       },
       {
         "code": "BAS2078-G4-HPE-LO-080",
@@ -16831,7 +17813,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-HPE-UNIT-12"
       },
       {
         "code": "BAS2078-G4-HPE-LO-081",
@@ -16846,7 +17829,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-HPE-UNIT-12"
       },
       {
         "code": "BAS2078-G4-HPE-LO-082",
@@ -16861,7 +17845,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-HPE-UNIT-13"
       },
       {
         "code": "BAS2078-G4-HPE-LO-083",
@@ -16876,7 +17861,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-HPE-UNIT-13"
       },
       {
         "code": "BAS2078-G4-HPE-LO-084",
@@ -16891,7 +17877,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-HPE-UNIT-13"
       },
       {
         "code": "BAS2078-G5-HPE-LO-033",
@@ -16906,7 +17893,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-HPE-UNIT-06"
       },
       {
         "code": "BAS2078-G5-HPE-LO-034",
@@ -16921,7 +17909,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-HPE-UNIT-06"
       },
       {
         "code": "BAS2078-G5-HPE-LO-035",
@@ -16936,7 +17925,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-HPE-UNIT-06"
       },
       {
         "code": "BAS2078-G5-HPE-LO-036",
@@ -16951,7 +17941,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-HPE-UNIT-06"
       },
       {
         "code": "BAS2078-G5-HPE-LO-037",
@@ -16966,7 +17957,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-HPE-UNIT-07"
       },
       {
         "code": "BAS2078-G5-HPE-LO-038",
@@ -16981,7 +17973,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-HPE-UNIT-07"
       },
       {
         "code": "BAS2078-G5-HPE-LO-039",
@@ -16996,7 +17989,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-HPE-UNIT-07"
       },
       {
         "code": "BAS2078-G5-HPE-LO-040",
@@ -17011,7 +18005,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-HPE-UNIT-07"
       },
       {
         "code": "BAS2078-G5-HPE-LO-041",
@@ -17026,7 +18021,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-HPE-UNIT-07"
       },
       {
         "code": "BAS2078-G5-HPE-LO-042",
@@ -17041,7 +18037,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-HPE-UNIT-07"
       },
       {
         "code": "BAS2078-G5-HPE-LO-043",
@@ -17056,7 +18053,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-HPE-UNIT-07"
       },
       {
         "code": "BAS2078-G5-HPE-LO-044",
@@ -17071,7 +18069,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-HPE-UNIT-07"
       },
       {
         "code": "BAS2078-G5-HPE-LO-045",
@@ -17086,7 +18085,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-HPE-UNIT-07"
       },
       {
         "code": "BAS2078-G5-HPE-LO-046",
@@ -17101,7 +18101,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-HPE-UNIT-07"
       },
       {
         "code": "BAS2078-G5-HPE-LO-047",
@@ -17116,7 +18117,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-HPE-UNIT-08"
       },
       {
         "code": "BAS2078-G5-HPE-LO-048",
@@ -17131,7 +18133,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-HPE-UNIT-08"
       },
       {
         "code": "BAS2078-G5-HPE-LO-049",
@@ -17146,7 +18149,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-HPE-UNIT-08"
       },
       {
         "code": "BAS2078-G5-HPE-LO-050",
@@ -17161,7 +18165,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-HPE-UNIT-08"
       },
       {
         "code": "BAS2078-G5-HPE-LO-051",
@@ -17176,7 +18181,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-HPE-UNIT-08"
       },
       {
         "code": "BAS2078-G5-HPE-LO-052",
@@ -17191,7 +18197,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-HPE-UNIT-08"
       },
       {
         "code": "BAS2078-G5-HPE-LO-053",
@@ -17206,7 +18213,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-HPE-UNIT-08"
       },
       {
         "code": "BAS2078-G5-HPE-LO-054",
@@ -17221,7 +18229,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-HPE-UNIT-08"
       },
       {
         "code": "BAS2078-G5-HPE-LO-055",
@@ -17236,7 +18245,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-HPE-UNIT-08"
       },
       {
         "code": "BAS2078-G5-HPE-LO-056",
@@ -17251,7 +18261,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-HPE-UNIT-08"
       },
       {
         "code": "BAS2078-G5-HPE-LO-057",
@@ -17266,7 +18277,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-HPE-UNIT-08"
       },
       {
         "code": "BAS2078-G5-HPE-LO-058",
@@ -17281,7 +18293,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-HPE-UNIT-08"
       },
       {
         "code": "BAS2078-G5-HPE-LO-059",
@@ -17296,7 +18309,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-HPE-UNIT-09"
       },
       {
         "code": "BAS2078-G5-HPE-LO-060",
@@ -17311,7 +18325,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-HPE-UNIT-09"
       },
       {
         "code": "BAS2078-G5-HPE-LO-061",
@@ -17326,7 +18341,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-HPE-UNIT-09"
       },
       {
         "code": "BAS2078-G5-HPE-LO-062",
@@ -17341,7 +18357,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-HPE-UNIT-09"
       },
       {
         "code": "BAS2078-G5-HPE-LO-063",
@@ -17356,7 +18373,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-HPE-UNIT-09"
       },
       {
         "code": "BAS2078-G5-HPE-LO-064",
@@ -17371,7 +18389,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-HPE-UNIT-09"
       },
       {
         "code": "BAS2078-G5-HPE-LO-065",
@@ -17386,7 +18405,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-HPE-UNIT-10"
       },
       {
         "code": "BAS2078-G5-HPE-LO-066",
@@ -17401,7 +18421,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-HPE-UNIT-10"
       },
       {
         "code": "BAS2078-G5-HPE-LO-067",
@@ -17416,7 +18437,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-HPE-UNIT-10"
       },
       {
         "code": "BAS2078-G5-HPE-LO-068",
@@ -17431,7 +18453,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-HPE-UNIT-10"
       },
       {
         "code": "BAS2078-G5-HPE-LO-069",
@@ -17446,7 +18469,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-HPE-UNIT-10"
       },
       {
         "code": "BAS2078-G5-HPE-LO-070",
@@ -17461,7 +18485,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-HPE-UNIT-10"
       },
       {
         "code": "BAS2078-G5-HPE-LO-071",
@@ -17476,7 +18501,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-HPE-UNIT-10"
       },
       {
         "code": "BAS2078-G5-HPE-LO-072",
@@ -17491,7 +18517,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-HPE-UNIT-11"
       },
       {
         "code": "BAS2078-G5-HPE-LO-073",
@@ -17506,7 +18533,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-HPE-UNIT-11"
       },
       {
         "code": "BAS2078-G5-HPE-LO-074",
@@ -17521,7 +18549,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-HPE-UNIT-11"
       },
       {
         "code": "BAS2078-G5-HPE-LO-075",
@@ -17536,7 +18565,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-HPE-UNIT-11"
       },
       {
         "code": "BAS2078-G5-HPE-LO-076",
@@ -17551,7 +18581,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-HPE-UNIT-11"
       },
       {
         "code": "BAS2078-G5-HPE-LO-077",
@@ -17566,7 +18597,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-HPE-UNIT-11"
       },
       {
         "code": "BAS2078-G5-HPE-LO-078",
@@ -17581,7 +18613,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-HPE-UNIT-11"
       },
       {
         "code": "BAS2078-G5-HPE-LO-079",
@@ -17596,7 +18629,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-HPE-UNIT-11"
       },
       {
         "code": "BAS2078-G5-HPE-LO-080",
@@ -17611,7 +18645,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-HPE-UNIT-12"
       },
       {
         "code": "BAS2078-G5-HPE-LO-081",
@@ -17626,7 +18661,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-HPE-UNIT-12"
       },
       {
         "code": "BAS2078-G5-HPE-LO-082",
@@ -17641,7 +18677,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-HPE-UNIT-12"
       },
       {
         "code": "BAS2078-G5-HPE-LO-083",
@@ -17656,7 +18693,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-HPE-UNIT-12"
       },
       {
         "code": "BAS2078-G5-HPE-LO-084",
@@ -17671,7 +18709,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-HPE-UNIT-12"
       },
       {
         "code": "BAS2078-G5-HPE-LO-085",
@@ -17686,7 +18725,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-HPE-UNIT-12"
       },
       {
         "code": "BAS2078-G5-HPE-LO-086",
@@ -17701,7 +18741,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-HPE-UNIT-13"
       },
       {
         "code": "BAS2078-G5-HPE-LO-087",
@@ -17716,7 +18757,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-HPE-UNIT-13"
       },
       {
         "code": "BAS2078-G5-HPE-LO-088",
@@ -17731,7 +18773,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-HPE-UNIT-13"
       },
       {
         "code": "BAS2078-G4-SCI-LO-001",
