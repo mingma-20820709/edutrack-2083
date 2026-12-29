@@ -60,7 +60,22 @@ export class CdcCurriculumController {
     return this.service.listLessons(this.filters(query));
   }
 
-  @Get('domains')\n  domains(@Query() query: Record<string, string | undefined>) {\n    return this.service.listDomains(this.filters(query));\n  }\n\n  @Get('competencies')\n  competencies(@Query() query: Record<string, string | undefined>) {\n    return this.service.listCompetencies(this.filters(query));\n  }\n\n  @Get('themes')\n  themes(@Query() query: Record<string, string | undefined>) {\n    return this.service.listThemes(this.filters(query));\n  }\n\n  @Get('topics')
+  @Get('domains')
+  domains(@Query() query: Record<string, string | undefined>) {
+    return this.service.listDomains(this.filters(query));
+  }
+
+  @Get('competencies')
+  competencies(@Query() query: Record<string, string | undefined>) {
+    return this.service.listCompetencies(this.filters(query));
+  }
+
+  @Get('themes')
+  themes(@Query() query: Record<string, string | undefined>) {
+    return this.service.listThemes(this.filters(query));
+  }
+
+  @Get('topics')
   topics(@Query() query: Record<string, string | undefined>) {
     return this.service.listTopics(this.filters(query));
   }
