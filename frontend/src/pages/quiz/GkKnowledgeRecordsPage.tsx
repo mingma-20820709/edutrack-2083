@@ -27,7 +27,7 @@ type GkKnowledgeRecord = {
   titleNepali?: string;
   description?: string;
   descriptionNepali?: string;
-  attributes?: Array<{ key: string; valueType: string; textValue?: string; numberValue?: number; dateValue?: string; dateRangeStart?: string; dateRangeEnd?: string; booleanValue?: boolean; locationName?: string; locationCountry?: string; latitude?: number; longitude?: number; displayValue?: string; displayValueNepali?: string }>;
+  attributes?: Array<{ key: string; valueType: string; semanticType?: string; textValue?: string; numberValue?: number; dateValue?: string; dateRangeStart?: string; dateRangeEnd?: string; booleanValue?: boolean; locationName?: string; locationCountry?: string; latitude?: number; longitude?: number; displayValue?: string; displayValueNepali?: string }>;
   sources?: Array<{ name: string; url?: string }>;
   verificationStatus: 'unverified' | 'verified' | 'needs_review';
   status: 'draft' | 'pending' | 'approved' | 'rejected';
