@@ -4,6 +4,8 @@ import { isValidObjectId, Model, Types } from 'mongoose';
 import { UserRole } from '../users/schemas/user.schema.js';
 import { GkCategory } from './schemas/gk-category.schema.js';
 import { GkQuestion } from './schemas/gk-question.schema.js';
+import { GkKnowledgeRecord } from './schemas/gk-knowledge-record.schema.js';
+import { CreateGkKnowledgeRecordDto, QueryGkKnowledgeRecordsDto, ReviewGkKnowledgeRecordDto, UpdateGkKnowledgeRecordDto } from './dto/gk-knowledge-record.dto.js';
 import { CreateGkQuestionDto, QueryGkQuestionsDto, ReviewGkQuestionDto, UpdateGkQuestionDto } from './dto/gk-question.dto.js';
 
 @Injectable()
@@ -11,6 +13,7 @@ export class GkService {
   constructor(
     @InjectModel(GkCategory.name) private readonly categoryModel: Model<GkCategory>,
     @InjectModel(GkQuestion.name) private readonly questionModel: Model<GkQuestion>,
+    @InjectModel(GkKnowledgeRecord.name) private readonly knowledgeModel: Model<GkKnowledgeRecord>,
   ) {}
 
   async categories() {
@@ -129,6 +132,134 @@ export class GkService {
   async remove(id: string) {
     const question = await this.getQuestion(id);
     return question.deleteOne();
+  }
+
+  async knowledgeRecords(query: QueryGkKnowledgeRecordsDto, role: UserRole) {
+    const filter: Record<string, unknown> = { scope: 'global' };
+    if (role !== UserRole.PLATFORM_ADMIN) {
+      filter.status = 'approved';
+      filter.verificationStatus = 'verified';
+    } else {
+      if (query.status) filter.status = query.status;
+      if (query.verificationStatus) filter.verificationStatus = query.verificationStatus;
+    }
+    if (query.knowledgeScope) filter.knowledgeScope = query.knowledgeScope;
+    if (query.recordType) filter.recordType = query.recordType.toUpperCase();
+    if (query.categoryId) filter.categoryId = new Types.ObjectId(query.categoryId);
+    if (query.subcategoryId) filter.subcategoryId = new Types.ObjectId(query.subcategoryId);
+    if (query.topicId) filter.topicId = new Types.ObjectId(query.topicId);
+    if (query.search?.trim()) {
+      const escaped = query.search.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\
+  private async getQuestion(id: string) {');
+      filter.$or = [{ title: { $regex: escaped, $options: 'i' } }, { titleNepali: { $regex: escaped, $options: 'i' } }, { aliases: { $regex: escaped, $options: 'i' } }];
+    }
+    const page = Math.max(Number(query.page) || 1, 1);
+    const limit = Math.min(Math.max(Number(query.limit) || 20, 1), 100);
+    const skip = (page - 1) * limit;
+    const [data, total] = await Promise.all([
+      this.knowledgeModel.find(filter).sort({ updatedAt: -1 }).skip(skip).limit(limit)
+        .populate('categoryId', 'name nameNepali slug')
+        .populate('subcategoryId', 'name nameNepali slug')
+        .populate('topicId', 'name nameNepali slug').lean(),
+      this.knowledgeModel.countDocuments(filter),
+    ]);
+    return { data, pagination: { total, page, limit, totalPages: Math.ceil(total / limit) } };
+  }
+
+  async createKnowledgeRecord(dto: CreateGkKnowledgeRecordDto, userId: string) {
+    await this.assertCategory(dto.categoryId, dto.subcategoryId, dto.topicId);
+    this.assertKnowledgeValidity(dto.validFrom, dto.validUntil);
+    this.assertKnowledgeAttributes(dto.attributes ?? []);
+    if (dto.status === 'approved' && (dto.verificationStatus !== 'verified' || !dto.sources?.length)) {
+      throw new BadRequestException('A knowledge record needs verified status and at least one source before approval');
+    }
+    await this.assertKnowledgeRelationships(dto.relationships ?? []);
+    return new this.knowledgeModel({
+      ...dto,
+      scope: 'global',
+      categoryId: new Types.ObjectId(dto.categoryId),
+      subcategoryId: dto.subcategoryId ? new Types.ObjectId(dto.subcategoryId) : undefined,
+      topicId: dto.topicId ? new Types.ObjectId(dto.topicId) : undefined,
+      relationships: (dto.relationships ?? []).map((item) => ({ ...item, targetRecordId: new Types.ObjectId(item.targetRecordId) })),
+      attributes: (dto.attributes ?? []).map((item) => ({ ...item, recordValue: item.recordValue ? new Types.ObjectId(item.recordValue) : undefined })),
+      createdBy: new Types.ObjectId(userId),
+      recordType: dto.recordType.toUpperCase(),
+      status: dto.status ?? 'draft',
+    }).save();
+  }
+
+  async updateKnowledgeRecord(id: string, dto: UpdateGkKnowledgeRecordDto) {
+    const record = await this.getKnowledgeRecord(id);
+    const categoryId = dto.categoryId ?? String(record.categoryId);
+    const subcategoryId = dto.subcategoryId !== undefined ? dto.subcategoryId : (record.subcategoryId ? String(record.subcategoryId) : undefined);
+    const topicId = dto.topicId !== undefined ? dto.topicId : (record.topicId ? String(record.topicId) : undefined);
+    await this.assertCategory(categoryId, subcategoryId, topicId);
+    this.assertKnowledgeValidity(dto.validFrom ?? record.validFrom, dto.validUntil ?? record.validUntil);
+    this.assertKnowledgeAttributes(dto.attributes ?? record.attributes ?? []);
+    await this.assertKnowledgeRelationships(dto.relationships ?? []);
+    const nextStatus = dto.verificationStatus ?? record.verificationStatus;
+    const nextSources = dto.sources ?? record.sources;
+    if (dto.status === 'approved' && (nextStatus !== 'verified' || !nextSources?.length)) {
+      throw new BadRequestException('A knowledge record needs verified status and at least one source before approval');
+    }
+    Object.assign(record, dto);
+    record.categoryId = new Types.ObjectId(categoryId);
+    record.subcategoryId = subcategoryId ? new Types.ObjectId(subcategoryId) : undefined;
+    record.topicId = topicId ? new Types.ObjectId(topicId) : undefined;
+    if (dto.relationships) record.relationships = dto.relationships.map((item) => ({ ...item, targetRecordId: new Types.ObjectId(item.targetRecordId) })) as any;
+    if (dto.attributes) record.attributes = dto.attributes.map((item) => ({ ...item, recordValue: item.recordValue ? new Types.ObjectId(item.recordValue) : undefined })) as any;
+    if (dto.verificationStatus === 'verified' && !record.verifiedAt) record.verifiedAt = new Date();
+    if (dto.recordType) record.recordType = dto.recordType.toUpperCase();
+    return record.save();
+  }
+
+  async reviewKnowledgeRecord(id: string, dto: ReviewGkKnowledgeRecordDto, reviewerId: string) {
+    const record = await this.getKnowledgeRecord(id);
+    if (dto.status === 'approved' && (record.verificationStatus !== 'verified' || !record.sources?.length)) {
+      throw new BadRequestException('Verify the knowledge record and attach at least one source before approval');
+    }
+    record.status = dto.status;
+    record.reviewedBy = new Types.ObjectId(reviewerId);
+    record.reviewedAt = new Date();
+    return record.save();
+  }
+
+  private async getKnowledgeRecord(id: string) {
+    if (!isValidObjectId(id)) throw new BadRequestException('Invalid GK knowledge record ID');
+    const record = await this.knowledgeModel.findOne({ _id: new Types.ObjectId(id), scope: 'global' });
+    if (!record) throw new NotFoundException('GK knowledge record not found');
+    return record;
+  }
+
+  private assertKnowledgeValidity(from?: Date, until?: Date) {
+    if (from && until && new Date(until).getTime() < new Date(from).getTime()) {
+      throw new BadRequestException('Knowledge record validity end date must be after its start date');
+    }
+  }
+
+  private assertKnowledgeAttributes(attributes: any[]) {
+    for (const item of attributes) {
+      const supplied = [item.textValue !== undefined, item.numberValue !== undefined, item.dateValue !== undefined, item.booleanValue !== undefined, item.recordValue !== undefined].filter(Boolean).length;
+      if (supplied !== 1) throw new BadRequestException(`Attribute ${item.key} must contain exactly one typed value`);
+      const expected: Record<string, string> = { TEXT: 'textValue', NUMBER: 'numberValue', DATE: 'dateValue', YEAR: 'numberValue', BOOLEAN: 'booleanValue', RECORD_REF: 'recordValue', LOCATION: 'textValue', DATE_RANGE: 'textValue' };
+      if (expected[item.valueType] && item[expected[item.valueType]] === undefined) {
+        throw new BadRequestException(`Attribute ${item.key} has a value that does not match ${item.valueType}`);
+      }
+      if (item.valueType === 'YEAR' && (!Number.isInteger(item.numberValue) || item.numberValue < -5000 || item.numberValue > 5000)) {
+        throw new BadRequestException(`Attribute ${item.key} must contain a valid year`);
+      }
+    }
+  }
+
+  private async assertKnowledgeRelationships(relationships: any[]) {
+    for (const item of relationships) {
+      if (!isValidObjectId(String(item.targetRecordId))) throw new BadRequestException('Invalid related knowledge record ID');
+      const exists = await this.knowledgeModel.exists({ _id: new Types.ObjectId(item.targetRecordId), scope: 'global' });
+      if (!exists) throw new BadRequestException('A related knowledge record does not exist');
+      if (item.validFrom && item.validUntil && new Date(item.validUntil).getTime() < new Date(item.validFrom).getTime()) {
+        throw new BadRequestException('Relationship validity end date must be after its start date');
+      }
+    }
   }
 
   private async getQuestion(id: string) {
