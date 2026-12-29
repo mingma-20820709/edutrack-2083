@@ -494,15 +494,36 @@ export class GkService {
     this.assertKnowledgeValidity(dto.validFrom ?? record.validFrom, dto.validUntil ?? record.validUntil);
     this.assertKnowledgeAttributes(dto.attributes ?? record.attributes ?? []);
     await this.assertKnowledgeRelationships(dto.relationships ?? []);
-    const nextStatus = dto.verificationStatus ?? record.verificationStatus;
+    const nextVerificationStatus = dto.verificationStatus ?? record.verificationStatus;
     const nextSources = dto.sources ?? record.sources;
-    if (dto.verificationStatus === 'verified' && !nextSources?.length) {
-      throw new BadRequestException('Attach at least one source before marking a knowledge record verified');
+    if (nextVerificationStatus === 'verified' && !nextSources?.length) {
+      throw new BadRequestException('Attach at least one source before a knowledge record can remain verified');
     }
-    if (dto.status === 'approved' && (nextStatus !== 'verified' || !nextSources?.length)) {
+
+    // Any edit to factual content or its evidence invalidates the previous
+    // verification. The editor must save the change, then verify it separately.
+    const verificationSensitiveFields = [
+      'knowledgeScope', 'recordType', 'title', 'titleNepali', 'description',
+      'descriptionNepali', 'aliases', 'attributes', 'relationships', 'sources',
+      'validFrom', 'validUntil', 'categoryId', 'subcategoryId', 'topicId',
+    ] as const;
+    const factualContentChanged = verificationSensitiveFields.some((field) =>
+      Object.prototype.hasOwnProperty.call(dto, field),
+    );
+    if (factualContentChanged && dto.verificationStatus === 'verified') {
+      throw new BadRequestException('Save factual or source changes first, then verify the knowledge record in a separate action');
+    }
+    if (dto.status === 'approved' && (nextVerificationStatus !== 'verified' || !nextSources?.length)) {
       throw new BadRequestException('A knowledge record needs verified status and at least one source before approval');
     }
     Object.assign(record, dto);
+    if (factualContentChanged) {
+      record.verificationStatus = 'needs_review';
+      record.verifiedAt = undefined;
+      record.reviewedBy = undefined;
+      record.reviewedAt = undefined;
+      if (record.status === 'approved') record.status = 'pending';
+    }
     record.categoryId = new Types.ObjectId(categoryId);
     record.subcategoryId = subcategoryId ? new Types.ObjectId(subcategoryId) : undefined;
     record.topicId = topicId ? new Types.ObjectId(topicId) : undefined;
