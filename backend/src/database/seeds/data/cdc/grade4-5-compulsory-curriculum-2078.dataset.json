@@ -104,15 +104,17 @@
       "title": "गणित कक्षा ५ (२०८०)",
       "publisher": "Curriculum Development Centre, Nepal",
       "url": "https://moecdc.gov.np/content/124/mathematics-class-5/",
-      "sourceType": "official_textbook_publication_page",
+      "sourceType": "official_textbook_pdf",
       "publicationYear": "2080 BS",
-      "verificationStatus": "catalog_verified",
+      "verificationStatus": "verified",
       "retrievedAt": "2026-12-29",
-      "notes": "Official CDC publication page title identifies the Grade 5 Mathematics textbook for 2080 BS. The linked book file and its relationship to the 2078 Grade 4–5 curriculum have not yet been inspected.",
+      "notes": "Official CDC-hosted Mathematics, Grade 5 PDF inspected. Its title page identifies the Curriculum Development Centre as publisher and First Edition 2023; the preface states that the textbook is developed fully in accordance with the Basic Level Curriculum 2078. Relevant Grade 5 project-work evidence includes angle projects (printed pp. 8, 12, 20), solid-object project work (p. 33), prime/composite roll-number classification (p. 59), simplification statement work (p. 66), book measurement and area/perimeter/volume (p. 166), household bill and budget projects (pp. 175, 187), and data presentation work (p. 191). These are textbook corroboration, not proof that all 17 transcribed project nodes on the 2078 curriculum PDF pages 52-53 are correctly mapped. Exact task-level crosswalk is still required before changing any held project node to verified.",
       "coverage": [
         "Grade 5 Mathematics textbook",
         "Official CDC publication page"
-      ]
+      ],
+      "documentUrl": "https://moecdc.gov.np/storage/gallery/1709109482.pdf",
+      "pagination": "231 pages (viewer pagination; printed page references used in notes)"
     },
     {
       "code": "CDC-PUBLICATION-G5-SCIENCE-TRANSLATION-2023",
