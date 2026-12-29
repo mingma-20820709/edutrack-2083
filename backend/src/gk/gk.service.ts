@@ -23,6 +23,7 @@ export class GkService {
 
   async create(dto: CreateGkQuestionDto, userId: string) {
     await this.assertCategory(dto.categoryId, dto.subcategoryId, dto.subtopicId);
+    await this.assertApprovedKnowledgeRecords(dto.knowledgeRecordIds ?? []);
     this.assertValidityWindow(dto.validFrom, dto.validUntil);
     this.assertVerificationSource(dto.verificationStatus, dto.sourceName, dto.sourceUrl);
     if (dto.status === 'approved' && dto.verificationStatus !== 'verified') {
@@ -97,6 +98,7 @@ export class GkService {
         .populate('categoryId', 'name nameNepali slug')
         .populate('subcategoryId', 'name nameNepali slug parentId')
         .populate('subtopicId', 'name nameNepali slug parentId')
+        .populate('knowledgeRecordIds', 'title titleNepali recordType knowledgeScope sources')
         .populate('createdBy', 'displayName username').lean(),
       this.questionModel.countDocuments(filter),
     ]);
@@ -113,6 +115,7 @@ export class GkService {
       ? dto.subtopicId
       : (question.subtopicId ? String(question.subtopicId) : undefined);
     await this.assertCategory(categoryId, subcategoryId, subtopicId);
+    await this.assertApprovedKnowledgeRecords(dto.knowledgeRecordIds ?? question.knowledgeRecordIds?.map((id) => String(id)) ?? []);
     this.assertValidityWindow(dto.validFrom ?? question.validFrom, dto.validUntil ?? question.validUntil);
     const nextVerificationStatus = dto.verificationStatus ?? question.verificationStatus;
     this.assertVerificationSource(
@@ -128,6 +131,7 @@ export class GkService {
     question.categoryId = new Types.ObjectId(categoryId);
     question.subcategoryId = subcategoryId ? new Types.ObjectId(subcategoryId) : undefined;
     question.subtopicId = subtopicId ? new Types.ObjectId(subtopicId) : undefined;
+    if (dto.knowledgeRecordIds) question.knowledgeRecordIds = dto.knowledgeRecordIds.map((id) => new Types.ObjectId(id));
     this.assertQuestionAnswerConfiguration(question.type, question.options ?? []);
     if (question.presentationType && question.presentationType !== 'text' && !question.mediaUrl?.trim()) {
       throw new BadRequestException('A media URL is required for non-text question presentation');
@@ -240,6 +244,26 @@ export class GkService {
     record.reviewedBy = new Types.ObjectId(reviewerId);
     record.reviewedAt = new Date();
     return record.save();
+  }
+
+  private async assertApprovedKnowledgeRecords(ids: string[]) {
+    const uniqueIds = [...new Set(ids)];
+    if (uniqueIds.length !== ids.length) {
+      throw new BadRequestException('A question cannot reference the same knowledge record more than once');
+    }
+    if (!ids.length) return;
+    if (ids.some((id) => !isValidObjectId(id))) {
+      throw new BadRequestException('One or more knowledge record references are invalid');
+    }
+    const records = await this.knowledgeModel.find({
+      _id: { $in: ids.map((id) => new Types.ObjectId(id)) },
+      scope: 'global',
+      status: 'approved',
+      verificationStatus: 'verified',
+    }).select('_id').lean();
+    if (records.length !== ids.length) {
+      throw new BadRequestException('Questions may reference only approved and verified global knowledge records');
+    }
   }
 
   private async getKnowledgeRecord(id: string) {
