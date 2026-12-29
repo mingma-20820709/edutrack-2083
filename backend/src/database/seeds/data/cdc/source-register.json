@@ -1579,7 +1579,12 @@
       "pagination": "200 pages",
       "verificationStatus": "catalog_verified",
       "retrievedAt": "2026-12-29",
-      "notes": "Official CDC Library catalogue record identifies English Grade - 5, publisher year 2023, edition statement 1, and 200 pages. Catalogue metadata alone does not establish equivalence to the Grade 4–5 compulsory curriculum 2078."
+      "notes": "Official CDC Library catalogue record identifies English Grade - 5, publisher year 2023, edition statement 1, and 200 pages. Catalogue metadata alone does not establish equivalence to the Grade 4–5 compulsory curriculum 2078.",
+      "coverage": [
+        "Grade 5 English textbook",
+        "Official CDC Library catalogue",
+        "Bibliographic metadata"
+      ]
     },
     {
       "code": "CDC-CATALOG-G5-SCIENCE-HPCA-2025",
@@ -1590,7 +1595,12 @@
       "publicationYear": "2025",
       "verificationStatus": "catalog_verified",
       "retrievedAt": "2026-12-29",
-      "notes": "The CDC Library author listing identifies Science and Technology Grade 5 and Health, Physical and Creative Arts Grade 5 with publisher year 2025. Individual item edition statements, page counts, source files and mapping to the 2078 curriculum remain to be inspected."
+      "notes": "The CDC Library author listing identifies Science and Technology Grade 5 and Health, Physical and Creative Arts Grade 5 with publisher year 2025. Individual item edition statements, page counts, source files and mapping to the 2078 curriculum remain to be inspected.",
+      "coverage": [
+        "Grade 5 Science and Technology textbook",
+        "Grade 5 Health, Physical and Creative Arts textbook",
+        "Official CDC Library author catalogue"
+      ]
     },
     {
       "code": "CDC-PUBLICATION-G5-NEPALI-2080",
@@ -1601,7 +1611,11 @@
       "publicationYear": "2080 BS",
       "verificationStatus": "catalog_verified",
       "retrievedAt": "2026-12-29",
-      "notes": "Official CDC publication page title identifies the Grade 5 Nepali textbook for 2080 BS. The linked book file and its relationship to the 2078 Grade 4–5 curriculum have not yet been inspected."
+      "notes": "Official CDC publication page title identifies the Grade 5 Nepali textbook for 2080 BS. The linked book file and its relationship to the 2078 Grade 4–5 curriculum have not yet been inspected.",
+      "coverage": [
+        "Grade 5 Nepali textbook",
+        "Official CDC publication page"
+      ]
     },
     {
       "code": "CDC-PUBLICATION-G5-MATHEMATICS-2080",
@@ -1612,7 +1626,11 @@
       "publicationYear": "2080 BS",
       "verificationStatus": "catalog_verified",
       "retrievedAt": "2026-12-29",
-      "notes": "Official CDC publication page title identifies the Grade 5 Mathematics textbook for 2080 BS. The linked book file and its relationship to the 2078 Grade 4–5 curriculum have not yet been inspected."
+      "notes": "Official CDC publication page title identifies the Grade 5 Mathematics textbook for 2080 BS. The linked book file and its relationship to the 2078 Grade 4–5 curriculum have not yet been inspected.",
+      "coverage": [
+        "Grade 5 Mathematics textbook",
+        "Official CDC publication page"
+      ]
     },
     {
       "code": "CDC-PUBLICATION-G5-SCIENCE-TRANSLATION-2023",
@@ -1623,7 +1641,11 @@
       "publicationYear": "2023",
       "verificationStatus": "catalog_verified",
       "retrievedAt": "2026-12-29",
-      "notes": "Official CDC publication page identifies a translated Grade 5 Science and Technology edition dated 2023. It is retained separately from the CDC Library's 2025 Science and Technology Grade 5 listing until their relationship is checked."
+      "notes": "Official CDC publication page identifies a translated Grade 5 Science and Technology edition dated 2023. It is retained separately from the CDC Library's 2025 Science and Technology Grade 5 listing until their relationship is checked.",
+      "coverage": [
+        "Grade 5 Science and Technology translated textbook",
+        "Official CDC publication page"
+      ]
     },
     {
       "code": "CDC-CATALOG-G5-SOCIAL-STUDIES-2075",
@@ -1634,7 +1656,11 @@
       "publicationYear": "2075 BS",
       "verificationStatus": "catalog_verified",
       "retrievedAt": "2026-12-29",
-      "notes": "CDC Library Grade Five shelf exposes this older 2075 textbook entry. It is preserved as a historical catalogue lead only and is intentionally not mapped to the Grade 4–5 compulsory curriculum 2078; a current Grade 5 Social Studies and Human Value Education textbook record was not verified from this shelf."
+      "notes": "CDC Library Grade Five shelf exposes this older 2075 textbook entry. It is preserved as a historical catalogue lead only and is intentionally not mapped to the Grade 4–5 compulsory curriculum 2078; a current Grade 5 Social Studies and Human Value Education textbook record was not verified from this shelf.",
+      "coverage": [
+        "Historical Grade 5 Social Studies and Creative Arts textbook",
+        "Official CDC Library category shelf"
+      ]
     }
   ]
 }
