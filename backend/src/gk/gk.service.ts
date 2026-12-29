@@ -266,6 +266,87 @@ export class GkService {
     }).save();
   }
 
+  async importQuestions(items: CreateGkQuestionDto[], mode: 'preview' | 'apply', userId: string) {
+    if (!items.length) throw new BadRequestException('Provide at least one GK question to import');
+    if (items.length > 100) throw new BadRequestException('Question import batches are limited to 100 items');
+
+    const seen = new Set<string>();
+    const normalizedItems = items.map((item, index) => {
+      if (item.verificationStatus === 'verified' || item.verifiedAt || item.status === 'approved') {
+        throw new BadRequestException(`Import row ${index + 1} cannot be pre-verified or pre-approved`);
+      }
+      if (!item.knowledgeRecordIds?.length && !item.options?.some((option) => option.knowledgeRecordId) &&
+          !item.sourceName?.trim() && !item.sourceUrl?.trim()) {
+        throw new BadRequestException(`Import row ${index + 1} needs knowledge-record provenance or a named source reference`);
+      }
+      const topicId = item.topicId ?? item.subtopicId;
+      if (item.topicId && item.subtopicId && item.topicId !== item.subtopicId) {
+        throw new BadRequestException(`Import row ${index + 1} has conflicting topicId and legacy subtopicId values`);
+      }
+      const identity = [item.categoryId, this.normalizeKnowledgeAnswer(item.text)].join('|');
+      if (seen.has(identity)) throw new BadRequestException(`Import contains duplicate question text/category at row ${index + 1}`);
+      seen.add(identity);
+      return { ...item, topicId, subtopicId: topicId, text: item.text.trim() };
+    });
+
+    const categoryIds = [...new Set(normalizedItems.map((item) => item.categoryId))].map((id) => new Types.ObjectId(id));
+    const existing = await this.questionModel.find({
+      scope: 'global',
+      categoryId: { $in: categoryIds },
+    }).select('_id categoryId text').lean();
+    const existingKeys = new Set(existing.map((question: any) =>
+      [String(question.categoryId), this.normalizeKnowledgeAnswer(question.text)].join('|')));
+
+    const rows: Array<{ index: number; text: string; outcome: 'ready' | 'duplicate'; reason?: string }> = [];
+    for (let index = 0; index < normalizedItems.length; index += 1) {
+      const item = normalizedItems[index];
+      const identity = [item.categoryId, this.normalizeKnowledgeAnswer(item.text)].join('|');
+      if (existingKeys.has(identity)) {
+        rows.push({ index: index + 1, text: item.text, outcome: 'duplicate', reason: 'Matching question text already exists in this category' });
+        continue;
+      }
+      await this.assertCategory(item.categoryId, item.subcategoryId, item.topicId);
+      const provenanceIds = [
+        ...(item.knowledgeRecordIds ?? []),
+        ...(item.options ?? []).flatMap((option) => option.knowledgeRecordId ? [option.knowledgeRecordId] : []),
+      ];
+      this.assertUniqueKnowledgeRecordIds(item.knowledgeRecordIds ?? []);
+      this.assertUniqueKnowledgeRecordIds((item.options ?? []).flatMap((option) => option.knowledgeRecordId ? [option.knowledgeRecordId] : []));
+      await this.assertApprovedKnowledgeRecords([...new Set(provenanceIds)]);
+      this.assertValidityWindow(item.validFrom, item.validUntil);
+      this.assertQuestionAnswerConfiguration(item.type, item.options ?? []);
+      this.assertMediaConfiguration(item.questionFormat, item.presentationType, item.mediaUrl, item.mediaType);
+      rows.push({ index: index + 1, text: item.text, outcome: 'ready' });
+    }
+
+    const readyItems = normalizedItems.filter((item) => !existingKeys.has(
+      [item.categoryId, this.normalizeKnowledgeAnswer(item.text)].join('|')));
+    if (mode === 'preview') {
+      return { mode, total: items.length, ready: readyItems.length, duplicates: items.length - readyItems.length, inserted: 0, rows };
+    }
+
+    const documents = readyItems.map((item) => ({
+      ...item,
+      scope: 'global',
+      categoryId: new Types.ObjectId(item.categoryId),
+      subcategoryId: item.subcategoryId ? new Types.ObjectId(item.subcategoryId) : undefined,
+      topicId: item.topicId ? new Types.ObjectId(item.topicId) : undefined,
+      subtopicId: item.topicId ? new Types.ObjectId(item.topicId) : undefined,
+      knowledgeRecordIds: (item.knowledgeRecordIds ?? []).map((id) => new Types.ObjectId(id)),
+      options: (item.options ?? []).map((option) => ({
+        ...option,
+        knowledgeRecordId: option.knowledgeRecordId ? new Types.ObjectId(option.knowledgeRecordId) : undefined,
+      })),
+      createdBy: new Types.ObjectId(userId),
+      verificationStatus: 'unverified',
+      verifiedAt: undefined,
+      status: 'pending',
+      seedSource: item.seedSource?.trim() || 'gk-content-batch',
+    }));
+    const inserted = documents.length ? await this.questionModel.insertMany(documents, { ordered: true }) : [];
+    return { mode, total: items.length, ready: readyItems.length, duplicates: items.length - readyItems.length, inserted: inserted.length, rows };
+  }
+
   async findAll(query: QueryGkQuestionsDto, role: UserRole) {
     const filter: Record<string, unknown> = { scope: 'global' };
     // School users can consume approved global questions only. Draft, pending,
