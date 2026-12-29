@@ -1,6 +1,6 @@
 import { Type } from 'class-transformer';
 import { PartialType } from '@nestjs/swagger';
-import { IsArray, IsDate, IsEnum, IsMongoId, IsNotEmpty, IsNumber, IsOptional, IsString, MaxLength, ValidateNested } from 'class-validator';
+import { IsArray, IsBoolean, IsDate, IsEnum, IsMongoId, IsNotEmpty, IsNumber, IsOptional, IsString, MaxLength, ValidateNested } from 'class-validator';
 import { GK_ATTRIBUTE_TYPES, GK_KNOWLEDGE_SCOPES, GK_KNOWLEDGE_STATUSES, GK_VERIFICATION_STATES } from '../schemas/gk-knowledge-record.schema.js';
 
 export class GkKnowledgeAttributeDto {
@@ -9,7 +9,7 @@ export class GkKnowledgeAttributeDto {
   @IsOptional() @IsString() @MaxLength(3000) textValue?: string;
   @IsOptional() @Type(() => Number) @IsNumber() numberValue?: number;
   @IsOptional() @Type(() => Date) @IsDate() dateValue?: Date;
-  @IsOptional() booleanValue?: boolean;
+  @IsOptional() @IsBoolean() booleanValue?: boolean;
   @IsOptional() @IsMongoId() recordValue?: string;
   @IsOptional() @IsString() @MaxLength(300) displayValue?: string;
   @IsOptional() @IsString() @MaxLength(300) displayValueNepali?: string;
