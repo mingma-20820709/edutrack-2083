@@ -741,3 +741,34 @@ The review checked that each seeded statement is grounded in the correct day's o
 **Unit 1-2 audit status:** page provenance 22/22 verified; outcome-row comparison 22/22 daily tables and 46/46 seeded entries reviewed. The broader Grade 4 guide seed remains **440 normalized outcomes across 159 lesson-day records**. No database import or staging/production write has been performed.
 
 Source: *Nepali Teacher Guide, Grade 4*, first edition 2080, Units 1-2, printed pages 4-34, https://tejbinayak.edu.np/wp-content/uploads/2025/06/TG-Nepali-Grade-4.pdf.
+
+
+
+### Unit 3 — मलाई पुस्तक मन पर्छ: source audit and provenance correction
+
+The first-edition 2080 PDF was visually checked page-by-page for all twelve daily learning-outcome tables in Unit 3. The prior seed page references were offset and did not point to the correct source pages. All twelve records have now been corrected:
+
+| Day | PDF page index | Printed page |
+|---:|---:|---:|
+| 1 | 37 | 35 |
+| 2 | 39 | 37 |
+| 3 | 40 | 38 |
+| 4 | 41 | 39 |
+| 5 | 42 | 40 |
+| 6 | 43 | 41 |
+| 7 | 44 | 42 |
+| 8 | 45 | 43 |
+| 9 | 48 | 46 |
+| 10 | 49 | 47 |
+| 11 | 51 | 49 |
+| 12 | 52 | 50 |
+
+The source-column review covered the seeded outcome rows for all twelve days (21 normalized English entries). The main content sequence is: expressive reading and vocabulary; timed/pair reading; silent comprehension and main-point notes; essay structure and comprehension; multiple-meaning words; word formation and concise answers; question construction and summary; paragraph composition; welcome expression and long-इकार words; verb identification/use; listening comprehension and children's-program discussion; and paragraph composition under a specified title.
+
+One translation was tightened on Day 6: the unsupported word **“syllables”** was removed. The source says to form words by adding or removing वर्ण/अक्षर (letters/characters); the seed now says “Form new words by adding or removing letters.”
+
+The visual page check establishes the daily-table page locations. The English review is a normalized semantic rendering, not a certified word-for-word translation. No facilitation instructions or assessment-only prompts were added as learning outcomes.
+
+**Unit 3 status:** 12/12 daily tables reviewed; 12/12 page references corrected; 21/21 existing normalized outcome entries reviewed. Overall Grade 4 Nepali seed totals remain **440 outcomes across 159 lesson-day records**. No database import or staging/production write has been performed.
+
+Source: *Nepali Teacher Guide, Grade 4*, first edition 2080, Unit 3, printed pages 35-50, https://tejbinayak.edu.np/wp-content/uploads/2025/06/TG-Nepali-Grade-4.pdf.
