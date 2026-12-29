@@ -142,7 +142,7 @@ const sources: SourceSeed[] = [
     documentType: 'teacher_guide', curriculumVersion: '2080', publishedYearBs: 2080,
     officialUrl: 'https://giwmscdnone.gov.np/media/pdf_upload/%E0%A4%A8%E0%A5%87%E0%A4%AA%E0%A4%BE%E0%A4%B2%E0%A5%80%20%E0%A4%95%E0%A4%95%E0%A5%8D%E0%A4%B7%E0%A4%BE%20%E0%A5%AA%20%E0%A5%A8%E0%A5%A6%E0%A5%AE%E0%A5%A6_vyjkxhb.pdf',
     verificationStatus: 'document_verified',
-    verificationNote: 'Official CDC-published Grade 4 Nepali teacher guide, first edition 2080, inspected. It contains lesson-wise learning outcomes, facilitation activities and assessment prompts across 15 units. Use it to source Grade 4 Nepali lesson/theme outcomes; do not treat suggested lesson activities as curriculum-mandated outcomes. An initial extraction of 437 normalized English learning outcomes is now seeded across 159 lesson-day records in all 15 units, with lesson-day and physical PDF/printed-page provenance. The matching first-edition 2080 guide is a 271-page PDF. Units 1-7 have completed first-pass outcome-column audits and source-page checks; Unit 8 onward and any further wording corrections remain under audit. These counts describe seed-file records only, not database imports.',
+    verificationNote: 'Official CDC-published Grade 4 Nepali teacher guide, first edition 2080, inspected. It contains lesson-wise learning outcomes, facilitation activities and assessment prompts across 15 units. Use it to source Grade 4 Nepali lesson/theme outcomes; do not treat suggested lesson activities as curriculum-mandated outcomes. An initial extraction of 437 normalized English learning outcomes is now seeded across 159 lesson-day records in all 15 units, with lesson-day and physical PDF/printed-page provenance. The matching first-edition 2080 guide is a 271-page PDF. Units 1-8 have completed first-pass outcome-column audits and source-page checks; Unit 9 onward and any further wording corrections remain under audit. These counts describe seed-file records only, not database imports.',
   },
   {
     sourceCode: 'CDC-STUDENT-ASSESSMENT-GUIDE-G1-3-2076',
@@ -3944,7 +3944,7 @@ const gradeFourNepaliTeacherGuideRows: Array<{ day: number; pdfPage: number; pri
     ],
   },
   {
-    day: 1, pdfPage: 143, printedPage: 136, unitCode: 'ASPARAGUS', themeTitle: 'कुरिलो खेती',
+    day: 1, pdfPage: 121, printedPage: 119, unitCode: 'ASPARAGUS', themeTitle: 'कुरिलो खेती',
     outcomes: [
       { skillArea: 'speaking', indicator: 'Understand and describe the pictures provided in the lesson.' },
       { skillArea: 'speaking', indicator: 'Discuss the lesson topic and respond to related questions.' },
@@ -3954,7 +3954,7 @@ const gradeFourNepaliTeacherGuideRows: Array<{ day: number; pdfPage: number; pri
     ],
   },
   {
-    day: 2, pdfPage: 145, printedPage: 138, unitCode: 'ASPARAGUS', themeTitle: 'कुरिलो खेती',
+    day: 2, pdfPage: 123, printedPage: 121, unitCode: 'ASPARAGUS', themeTitle: 'कुरिलो खेती',
     outcomes: [
       { skillArea: 'reading', indicator: 'Read paragraphs three to six aloud with appropriate pace and pauses.' },
       { skillArea: 'vocabulary', indicator: 'Pronounce the specified lesson words accurately.' },
@@ -3963,7 +3963,7 @@ const gradeFourNepaliTeacherGuideRows: Array<{ day: number; pdfPage: number; pri
     ],
   },
   {
-    day: 3, pdfPage: 147, printedPage: 140, unitCode: 'ASPARAGUS', themeTitle: 'कुरिलो खेती',
+    day: 3, pdfPage: 124, printedPage: 122, unitCode: 'ASPARAGUS', themeTitle: 'कुरिलो खेती',
     outcomes: [
       { skillArea: 'reading', indicator: 'Read paragraphs seven to ten aloud with appropriate pace and pauses.' },
       { skillArea: 'vocabulary', indicator: 'Pronounce the specified lesson words accurately.' },
@@ -3973,14 +3973,14 @@ const gradeFourNepaliTeacherGuideRows: Array<{ day: number; pdfPage: number; pri
     ],
   },
   {
-    day: 4, pdfPage: 149, printedPage: 142, unitCode: 'ASPARAGUS', themeTitle: 'कुरिलो खेती',
+    day: 4, pdfPage: 125, printedPage: 123, unitCode: 'ASPARAGUS', themeTitle: 'कुरिलो खेती',
     outcomes: [
       { skillArea: 'vocabulary', indicator: 'Understand and use vocabulary from the lesson.' },
       { skillArea: 'vocabulary', indicator: 'Identify, understand and use words related to local technologies and tools.' },
     ],
   },
   {
-    day: 5, pdfPage: 151, printedPage: 144, unitCode: 'ASPARAGUS', themeTitle: 'कुरिलो खेती',
+    day: 5, pdfPage: 128, printedPage: 126, unitCode: 'ASPARAGUS', themeTitle: 'कुरिलो खेती',
     outcomes: [
       { skillArea: 'reading', indicator: 'Read the specified paragraphs rapidly.' },
       { skillArea: 'reading', indicator: 'Identify the paragraph in which a specified sentence occurs.' },
@@ -3988,7 +3988,7 @@ const gradeFourNepaliTeacherGuideRows: Array<{ day: number; pdfPage: number; pri
     ],
   },
   {
-    day: 6, pdfPage: 152, printedPage: 145, unitCode: 'ASPARAGUS', themeTitle: 'कुरिलो खेती',
+    day: 6, pdfPage: 129, printedPage: 127, unitCode: 'ASPARAGUS', themeTitle: 'कुरिलो खेती',
     outcomes: [
       { skillArea: 'reading', indicator: 'Demonstrate comprehension of the essay and identify its main subject.' },
       { skillArea: 'reading', indicator: 'Understand and explain the message conveyed by the essay.' },
@@ -3997,7 +3997,7 @@ const gradeFourNepaliTeacherGuideRows: Array<{ day: number; pdfPage: number; pri
     ],
   },
   {
-    day: 7, pdfPage: 154, printedPage: 147, unitCode: 'ASPARAGUS', themeTitle: 'कुरिलो खेती',
+    day: 7, pdfPage: 131, printedPage: 129, unitCode: 'ASPARAGUS', themeTitle: 'कुरिलो खेती',
     outcomes: [
       { skillArea: 'reading', indicator: 'Read the specified paragraphs silently and identify their main ideas.' },
       { skillArea: 'writing', indicator: 'Note the main points from the specified paragraphs.' },
@@ -4005,20 +4005,20 @@ const gradeFourNepaliTeacherGuideRows: Array<{ day: number; pdfPage: number; pri
     ],
   },
   {
-    day: 8, pdfPage: 155, printedPage: 148, unitCode: 'ASPARAGUS', themeTitle: 'कुरिलो खेती',
+    day: 8, pdfPage: 132, printedPage: 130, unitCode: 'ASPARAGUS', themeTitle: 'कुरिलो खेती',
     outcomes: [
       { skillArea: 'writing', indicator: 'Write a paragraph on the specified topic.' },
       { skillArea: 'speaking', indicator: 'Hold a conversation focused on a specified topic or problem.' },
     ],
   },
   {
-    day: 9, pdfPage: 157, printedPage: 150, unitCode: 'ASPARAGUS', themeTitle: 'कुरिलो खेती',
+    day: 9, pdfPage: 133, printedPage: 131, unitCode: 'ASPARAGUS', themeTitle: 'कुरिलो खेती',
     outcomes: [
       { skillArea: 'language_structure', indicator: 'Identify and correctly use present-tense verb forms in context.' },
     ],
   },
   {
-    day: 10, pdfPage: 158, printedPage: 151, unitCode: 'ASPARAGUS', themeTitle: 'कुरिलो खेती',
+    day: 10, pdfPage: 134, printedPage: 132, unitCode: 'ASPARAGUS', themeTitle: 'कुरिलो खेती',
     outcomes: [
       { skillArea: 'language_structure', indicator: 'Identify and correctly use the specified छ्य/क्ष letter patterns in words.' },
       { skillArea: 'listening', indicator: 'Listen to the specified passage and demonstrate comprehension of its content.' },
@@ -4028,7 +4028,7 @@ const gradeFourNepaliTeacherGuideRows: Array<{ day: number; pdfPage: number; pri
     ],
   },
   {
-    day: 11, pdfPage: 160, printedPage: 153, unitCode: 'ASPARAGUS', themeTitle: 'कुरिलो खेती',
+    day: 11, pdfPage: 136, printedPage: 134, unitCode: 'ASPARAGUS', themeTitle: 'कुरिलो खेती',
     outcomes: [
       { skillArea: 'project', indicator: 'Gather information about different occupations or businesses and write a paragraph based on the information collected.' },
     ],
