@@ -714,3 +714,18 @@ The relevant learning-outcome column progresses through inference/opinion and qu
 **Unit 2 source-page sequence is now verified for all 11 days.** This does not yet certify every English normalization as a literal one-to-one translation; that requires a separate content audit. Unit 1 and Unit 2 page provenance are now corrected across 22 lesson-day records. Current seed totals remain **440 normalized outcomes across 159 lesson-day records**; no database import has been performed.
 
 Source: *Nepali Teacher Guide, Grade 4*, first edition 2080, Unit 2, printed pages 22-34, readable copy https://tejbinayak.edu.np/wp-content/uploads/2025/06/TG-Nepali-Grade-4.pdf.
+
+
+
+### Unit 1 and Unit 2 outcome audit — first tranche
+
+A source-column comparison has now been carried out for Unit 1 Days 1-9 and Unit 2 Days 1-3 using the first-edition 2080 PDF, distinguishing the **learning-outcome** column from the separate teaching/facilitation and assessment sections.
+
+- **Unit 1, Days 1-9:** 19 normalized outcome entries reviewed. The recorded outcomes cover visual/context description, rhythmic poem recitation and structure, poem vocabulary and prose conversion, central meaning and comprehension, sound/structure and letter recognition, stanza transcription and opinion, content notes and self-introduction, nouns, pronouns, and short-i vowel-sign words.
+- **Unit 2, Days 1-3:** 9 normalized outcome entries reviewed. The recorded outcomes cover story context and timed expressive reading with vocabulary; silent reading, vocabulary and comprehension; and story structure, events and character description.
+
+Within this tranche, the seed's normalized outcome statements correspond to the source learning-outcome columns at the recorded lesson-day level. No seed wording or skill-area change was justified by the rows reviewed. This is a semantic/coverage check of the listed rows, not a certified literal translation, and it does not establish that no omitted row exists outside the inspected columns.
+
+**Audit progress:** 12 of the 22 Unit 1-2 daily tables have had an outcome-column comparison (28 existing normalized entries reviewed). Remaining: Unit 1 Days 10-11 and Unit 2 Days 4-11. The page-provenance audit remains complete for all 22 days. The overall seed remains **440 outcomes across 159 lesson-day records**. These are seed-file records only; no database import or staging/production write has been performed.
+
+Source: *Nepali Teacher Guide, Grade 4*, first edition 2080, Unit 1 printed pages 4-17 and Unit 2 printed pages 22-25, https://tejbinayak.edu.np/wp-content/uploads/2025/06/TG-Nepali-Grade-4.pdf.
