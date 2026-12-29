@@ -6,7 +6,7 @@ export const GK_KNOWLEDGE_SCOPES = ['NEPAL', 'WORLD'] as const;
 export const GK_KNOWLEDGE_STATUSES = ['draft', 'pending', 'approved', 'rejected'] as const;
 export const GK_VERIFICATION_STATES = ['unverified', 'verified', 'needs_review'] as const;
 export const GK_ATTRIBUTE_TYPES = ['TEXT', 'NUMBER', 'DATE', 'YEAR', 'DATE_RANGE', 'BOOLEAN', 'RECORD_REF', 'LOCATION'] as const;
-export const GK_ATTRIBUTE_SEMANTIC_TYPES = ['PERSON', 'COUNTRY', 'PROVINCE', 'DISTRICT', 'CITY', 'PLACE', 'RIVER', 'LAKE', 'MOUNTAIN', 'ORGANISATION', 'EVENT', 'BOOK', 'LANGUAGE', 'NUMBER', 'CURRENCY', 'DURATION', 'DATE', 'YEAR', 'TEXT', 'BOOLEAN'] as const;
+export const GK_ATTRIBUTE_SEMANTIC_TYPES = ['PERSON', 'COUNTRY', 'PROVINCE', 'DISTRICT', 'CITY', 'PLACE', 'CONTINENT', 'OCEAN', 'SEA', 'RIVER', 'LAKE', 'MOUNTAIN', 'DESERT', 'ISLAND', 'PENINSULA', 'NATIONAL_PARK', 'SPECIES', 'ORGANISATION', 'INSTITUTION', 'EVENT', 'TREATY', 'AWARD', 'BOOK', 'LANGUAGE', 'INVENTION', 'DISCOVERY', 'SPORT', 'TOURNAMENT', 'NUMBER', 'CURRENCY', 'DURATION', 'DATE', 'YEAR', 'TEXT', 'BOOLEAN'] as const;
 
 @Schema({ _id: false })
 export class GkKnowledgeLabel {
