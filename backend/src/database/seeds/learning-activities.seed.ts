@@ -3398,7 +3398,7 @@ const gradeFiveNepaliRows: Array<{ page: number; theme: string; indicators: stri
 ];
 const gradeFourNepaliTeacherGuideRows: Array<{ day: number; pdfPage: number; printedPage: number; unitCode?: string; themeTitle?: string; outcomes: Array<{ skillArea: string; indicator: string }> }> = [
   {
-    day: 1, pdfPage: 10, printedPage: 2,
+    day: 1, pdfPage: 6, printedPage: 4,
     outcomes: [
       { skillArea: 'speaking', indicator: 'Identify and describe visuals from the pre-reading section.' },
       { skillArea: 'speaking', indicator: 'Recite the textbook poem with appropriate rhythm.' },
@@ -3407,7 +3407,7 @@ const gradeFourNepaliTeacherGuideRows: Array<{ day: number; pdfPage: number; pri
     ],
   },
   {
-    day: 2, pdfPage: 12, printedPage: 4,
+    day: 2, pdfPage: 8, printedPage: 6,
     outcomes: [
       { skillArea: 'vocabulary', indicator: 'Understand the meanings of words used in the poem and use them in sentences.' },
       { skillArea: 'reading', indicator: 'Read the textbook poem and demonstrate contextual comprehension.' },
@@ -3415,14 +3415,14 @@ const gradeFourNepaliTeacherGuideRows: Array<{ day: number; pdfPage: number; pri
     ],
   },
   {
-    day: 3, pdfPage: 14, printedPage: 6,
+    day: 3, pdfPage: 10, printedPage: 8,
     outcomes: [
       { skillArea: 'writing', indicator: 'Write the central meaning of the poem “All Are My Teachers”.' },
       { skillArea: 'reading', indicator: 'Answer questions based on the textbook poem.' },
     ],
   },
   {
-    day: 4, pdfPage: 16, printedPage: 8,
+    day: 4, pdfPage: 12, printedPage: 10,
     outcomes: [
       { skillArea: 'language_structure', indicator: 'Identify words in the poem that have the same sounds and similar structures.' },
       { skillArea: 'language_structure', indicator: 'Identify the letters occurring in the rhyming lines of the poem.' },
