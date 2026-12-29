@@ -27,7 +27,7 @@ type GkKnowledgeRecord = {
   titleNepali?: string;
   description?: string;
   descriptionNepali?: string;
-  attributes?: Array<{ key: string; valueType: string; textValue?: string; numberValue?: number; dateValue?: string; dateRangeStart?: string; dateRangeEnd?: string; booleanValue?: boolean; locationName?: string; locationCountry?: string; latitude?: number; longitude?: number }>;
+  attributes?: Array<{ key: string; valueType: string; textValue?: string; numberValue?: number; dateValue?: string; dateRangeStart?: string; dateRangeEnd?: string; booleanValue?: boolean; locationName?: string; locationCountry?: string; latitude?: number; longitude?: number; displayValue?: string; displayValueNepali?: string }>;
   sources?: Array<{ name: string; url?: string }>;
   verificationStatus: 'unverified' | 'verified' | 'needs_review';
   status: 'draft' | 'pending' | 'approved' | 'rejected';
@@ -204,6 +204,30 @@ export function GkKnowledgeRecordsPage() {
     }
   };
 
+  const generateQuestion = async (record: GkKnowledgeRecord, attributeKey: string) => {
+    try {
+      await api.post('/gk/questions/generate-from-knowledge', {
+        knowledgeRecordId: record._id,
+        attributeKey,
+        language: 'english',
+        difficulty: 'medium',
+      });
+      notifications.show({
+        title: 'Draft question generated',
+        message: `A question based on ${record.title} was created and is waiting for question review.`,
+        color: 'green',
+      });
+    } catch (error: unknown) {
+      const response = error as { response?: { data?: { message?: string | string[] } } };
+      const message = response.response?.data?.message;
+      notifications.show({
+        title: 'Question generation unavailable',
+        message: Array.isArray(message) ? message.join(', ') : message || 'Add more approved records with matching fact attributes.',
+        color: 'yellow',
+      });
+    }
+  };
+
   const reviewRecord = async (record: GkKnowledgeRecord, status: 'approved' | 'rejected') => {
     try {
       await api.patch(`/gk/knowledge-records/${record._id}/review`, { status });
@@ -220,7 +244,7 @@ export function GkKnowledgeRecordsPage() {
         <div>
           <Text c="dimmed" size="sm">EduTrack Platform · Independent Public GK</Text>
           <Title order={2}>GK Knowledge Records</Title>
-          <Text c="dimmed" mt={6}>Manage verified facts as reusable knowledge. Questions can later be built from these records.</Text>
+          <Text c="dimmed" mt={6}>Manage verified facts as reusable knowledge. Generate draft MCQs from compatible verified facts; generated questions still require review.</Text>
         </div>
         {canManage && <Button leftSection={<IconPlus size={18} />} onClick={() => setOpened(true)}>Add knowledge record</Button>}
       </div>
@@ -263,7 +287,14 @@ export function GkKnowledgeRecordsPage() {
                               : attribute.valueType === 'YEAR' || attribute.valueType === 'NUMBER'
                                 ? String(attribute.numberValue ?? '—')
                                 : attribute.textValue ?? '—';
-                      return <Text key={`${attribute.key}-${index}`} size="xs" c="dimmed">{attribute.key}: {value}</Text>;
+                      const canGenerate = canManage && record.status === 'approved' && record.verificationStatus === 'verified'
+                        && ['TEXT', 'NUMBER', 'YEAR', 'DATE', 'BOOLEAN', 'LOCATION'].includes(attribute.valueType);
+                      return (
+                        <Group key={`${attribute.key}-${index}`} gap={6} wrap="nowrap">
+                          <Text size="xs" c="dimmed">{attribute.key}: {value}</Text>
+                          {canGenerate && <Button size="compact-xs" variant="subtle" onClick={() => void generateQuestion(record, attribute.key)}>Generate MCQ</Button>}
+                        </Group>
+                      );
                     })}
                   </Table.Td>
                   <Table.Td><Badge variant="light" color={record.knowledgeScope === 'NEPAL' ? 'teal' : 'blue'}>{record.knowledgeScope}</Badge></Table.Td>
