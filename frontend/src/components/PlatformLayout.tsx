@@ -23,6 +23,13 @@ const sections = [
     ],
   },
   {
+    label: 'Independent GK',
+    items: [
+      { label: 'GK Question Bank', path: '/platform/gk-bank', icon: IconBook },
+      { label: 'Knowledge Records', path: '/platform/gk-knowledge', icon: IconBook },
+    ],
+  },
+  {
     label: 'User Management',
     items: [
       { label: 'All Users', path: '#users', icon: IconUsers, planned: true },
@@ -112,7 +119,9 @@ export function PlatformLayout() {
             <Text size="sm" fw={650}>
               {location.pathname.startsWith('/platform/shared-academic-review') ? 'Shared Question Review'
                 : location.pathname.startsWith('/platform/credential-requests') ? 'Credential Requests'
-                  : location.pathname.startsWith('/platform/schools/') ? 'School Details' : 'Dashboard'}
+                  : location.pathname.startsWith('/platform/gk-bank') ? 'Independent GK Question Bank'
+                    : location.pathname.startsWith('/platform/gk-knowledge') ? 'GK Knowledge Records'
+                      : location.pathname.startsWith('/platform/schools/') ? 'School Details' : 'Dashboard'}
             </Text>
           </Breadcrumbs>
           <Outlet />
