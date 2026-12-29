@@ -89,7 +89,6 @@ describe('GkService', () => {
   });
 
   it('hides not-yet-valid and expired knowledge records from school users while retaining admin archive access', async () => {
-    const now = new Date();
     const queryChain: any = {
       sort: vi.fn().mockReturnThis(),
       skip: vi.fn().mockReturnThis(),
