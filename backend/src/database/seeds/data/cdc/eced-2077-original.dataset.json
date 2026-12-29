@@ -40,7 +40,7 @@
         "coverage": "One-year ECED programme for children who have completed four years of age; original 2077 edition only, not the separately published 2082 revision.",
         "curriculumScope": "national",
         "jurisdictionLevel": "country",
-        "curriculumTrack": "early_childhood",
+        "curriculumTrack": "eced",
         "approvalStatus": "approved",
         "isNationallyApplicable": true,
         "languageCode": "ne",
@@ -83,7 +83,7 @@
           "CDC-ECED-CURRICULUM-2077-ORIGINAL"
         ],
         "educationLevelCode": "ECED",
-        "curriculumTrack": "early_childhood"
+        "curriculumTrack": "eced"
       }
     ],
     "cdc_subjects": [
@@ -95,7 +95,7 @@
           "CDC-ECED-CURRICULUM-2077-ORIGINAL"
         ],
         "subjectArea": "Integrated early childhood learning",
-        "curriculumTrack": "early_childhood"
+        "curriculumTrack": "eced"
       }
     ],
     "cdc_curriculum_subjects": [
@@ -111,7 +111,7 @@
         "gradeCode": "ECED-4Y",
         "subjectCode": "ECED-INTEGRATED",
         "programmeCode": "ECED-NATIONAL",
-        "curriculumTrack": "early_childhood"
+        "curriculumTrack": "eced"
       }
     ],
     "cdc_workload_rules": [
@@ -157,7 +157,7 @@
         "subjectSkillHours": 192,
         "additionalLocalHoursMaximum": 256,
         "centreOperatingHours": 864,
-        "curriculumTrack": "early_childhood"
+        "curriculumTrack": "eced"
       }
     ],
     "cdc_textbooks": [],
@@ -177,7 +177,7 @@
         "subjectCode": "ECED-INTEGRATED",
         "curriculumSubjectCode": "ECED2077-INTEGRATED",
         "sourcePage": "25",
-        "curriculumTrack": "early_childhood",
+        "curriculumTrack": "eced",
         "titleNe": "शारीरिक सिप",
         "skillDomain": "FOUNDATIONAL_SKILLS",
         "description": "One of the six foundational skill-learning areas in the official curriculum. The 384 hours are prescribed collectively for all six areas; the source does not allocate a separate hour value to this individual area."
@@ -196,7 +196,7 @@
         "subjectCode": "ECED-INTEGRATED",
         "curriculumSubjectCode": "ECED2077-INTEGRATED",
         "sourcePage": "25",
-        "curriculumTrack": "early_childhood",
+        "curriculumTrack": "eced",
         "titleNe": "संवेगात्मक सिप",
         "skillDomain": "FOUNDATIONAL_SKILLS",
         "description": "One of the six foundational skill-learning areas in the official curriculum. The 384 hours are prescribed collectively for all six areas; the source does not allocate a separate hour value to this individual area."
@@ -215,7 +215,7 @@
         "subjectCode": "ECED-INTEGRATED",
         "curriculumSubjectCode": "ECED2077-INTEGRATED",
         "sourcePage": "25",
-        "curriculumTrack": "early_childhood",
+        "curriculumTrack": "eced",
         "titleNe": "सामाजिक, सांस्कृतिक र नैतिक सिप",
         "skillDomain": "FOUNDATIONAL_SKILLS",
         "description": "One of the six foundational skill-learning areas in the official curriculum. The 384 hours are prescribed collectively for all six areas; the source does not allocate a separate hour value to this individual area."
@@ -234,7 +234,7 @@
         "subjectCode": "ECED-INTEGRATED",
         "curriculumSubjectCode": "ECED2077-INTEGRATED",
         "sourcePage": "25",
-        "curriculumTrack": "early_childhood",
+        "curriculumTrack": "eced",
         "titleNe": "बौद्धिक तथा मानसिक सिप",
         "skillDomain": "FOUNDATIONAL_SKILLS",
         "description": "One of the six foundational skill-learning areas in the official curriculum. The 384 hours are prescribed collectively for all six areas; the source does not allocate a separate hour value to this individual area."
@@ -253,7 +253,7 @@
         "subjectCode": "ECED-INTEGRATED",
         "curriculumSubjectCode": "ECED2077-INTEGRATED",
         "sourcePage": "25",
-        "curriculumTrack": "early_childhood",
+        "curriculumTrack": "eced",
         "titleNe": "स्वास्थ्य, पोषण, सुरक्षा र वातावरण सिप",
         "skillDomain": "FOUNDATIONAL_SKILLS",
         "description": "One of the six foundational skill-learning areas in the official curriculum. The 384 hours are prescribed collectively for all six areas; the source does not allocate a separate hour value to this individual area."
@@ -272,7 +272,7 @@
         "subjectCode": "ECED-INTEGRATED",
         "curriculumSubjectCode": "ECED2077-INTEGRATED",
         "sourcePage": "25",
-        "curriculumTrack": "early_childhood",
+        "curriculumTrack": "eced",
         "titleNe": "सिर्जनात्मक सिप",
         "skillDomain": "FOUNDATIONAL_SKILLS",
         "description": "One of the six foundational skill-learning areas in the official curriculum. The 384 hours are prescribed collectively for all six areas; the source does not allocate a separate hour value to this individual area."
@@ -291,7 +291,7 @@
         "subjectCode": "ECED-INTEGRATED",
         "curriculumSubjectCode": "ECED2077-INTEGRATED",
         "sourcePage": "25",
-        "curriculumTrack": "early_childhood",
+        "curriculumTrack": "eced",
         "titleNe": "भाषिक सिप",
         "skillDomain": "SUBJECT_SKILLS",
         "description": "One of the five subject-skill learning areas in the official curriculum. The 192 hours are prescribed collectively for all five areas; the source does not allocate a separate hour value to this individual area."
@@ -310,7 +310,7 @@
         "subjectCode": "ECED-INTEGRATED",
         "curriculumSubjectCode": "ECED2077-INTEGRATED",
         "sourcePage": "25",
-        "curriculumTrack": "early_childhood",
+        "curriculumTrack": "eced",
         "titleNe": "पूर्वगणितीय सिप",
         "skillDomain": "SUBJECT_SKILLS",
         "description": "One of the five subject-skill learning areas in the official curriculum. The 192 hours are prescribed collectively for all five areas; the source does not allocate a separate hour value to this individual area."
@@ -329,7 +329,7 @@
         "subjectCode": "ECED-INTEGRATED",
         "curriculumSubjectCode": "ECED2077-INTEGRATED",
         "sourcePage": "25",
-        "curriculumTrack": "early_childhood",
+        "curriculumTrack": "eced",
         "titleNe": "दृश्यकला, कार्यतारिका र सिर्जनशीलता",
         "skillDomain": "SUBJECT_SKILLS",
         "description": "One of the five subject-skill learning areas in the official curriculum. The 192 hours are prescribed collectively for all five areas; the source does not allocate a separate hour value to this individual area."
@@ -348,7 +348,7 @@
         "subjectCode": "ECED-INTEGRATED",
         "curriculumSubjectCode": "ECED2077-INTEGRATED",
         "sourcePage": "25",
-        "curriculumTrack": "early_childhood",
+        "curriculumTrack": "eced",
         "titleNe": "वातावरण विज्ञान",
         "skillDomain": "SUBJECT_SKILLS",
         "description": "One of the five subject-skill learning areas in the official curriculum. The 192 hours are prescribed collectively for all five areas; the source does not allocate a separate hour value to this individual area."
@@ -367,7 +367,7 @@
         "subjectCode": "ECED-INTEGRATED",
         "curriculumSubjectCode": "ECED2077-INTEGRATED",
         "sourcePage": "25",
-        "curriculumTrack": "early_childhood",
+        "curriculumTrack": "eced",
         "titleNe": "सामाजिक अध्ययन",
         "skillDomain": "SUBJECT_SKILLS",
         "description": "One of the five subject-skill learning areas in the official curriculum. The 192 hours are prescribed collectively for all five areas; the source does not allocate a separate hour value to this individual area."
@@ -386,7 +386,7 @@
         "subjectCode": "ECED-INTEGRATED",
         "curriculumSubjectCode": "ECED2077-INTEGRATED",
         "sourcePage": "29-35",
-        "curriculumTrack": "early_childhood",
+        "curriculumTrack": "eced",
         "description": "Play-based, informal and child-centred facilitation using songs, poems, stories, demonstrations, audio-visual materials, observation, group work, projects and discussion; adapt to individual differences and abilities. Include family/community participation, inclusive support for children with disabilities, and appropriate learning environments."
       },
       {
@@ -403,7 +403,7 @@
         "subjectCode": "ECED-INTEGRATED",
         "curriculumSubjectCode": "ECED2077-INTEGRATED",
         "sourcePage": "36",
-        "curriculumTrack": "early_childhood",
+        "curriculumTrack": "eced",
         "description": "Assess continuously through observation of daily activities and records of children's development and learning. Do not require formal examinations. Maintain individual cumulative records, identify strengths and support needs, provide remedial support, and share progress with parents quarterly and at the end of the academic year."
       },
       {
@@ -420,7 +420,7 @@
         "subjectCode": "ECED-INTEGRATED",
         "curriculumSubjectCode": "ECED2077-INTEGRATED",
         "sourcePage": "37",
-        "curriculumTrack": "early_childhood",
+        "curriculumTrack": "eced",
         "schedule": [
           {
             "activity": "Arrival and settling",
@@ -478,7 +478,7 @@
         "subjectCode": "ECED-INTEGRATED",
         "curriculumSubjectCode": "ECED2077-INTEGRATED",
         "sourcePage": "3",
-        "curriculumTrack": "early_childhood"
+        "curriculumTrack": "eced"
       },
       {
         "code": "ECED2077-COMP-02",
@@ -494,7 +494,7 @@
         "subjectCode": "ECED-INTEGRATED",
         "curriculumSubjectCode": "ECED2077-INTEGRATED",
         "sourcePage": "3",
-        "curriculumTrack": "early_childhood"
+        "curriculumTrack": "eced"
       },
       {
         "code": "ECED2077-COMP-03",
@@ -510,7 +510,7 @@
         "subjectCode": "ECED-INTEGRATED",
         "curriculumSubjectCode": "ECED2077-INTEGRATED",
         "sourcePage": "3",
-        "curriculumTrack": "early_childhood"
+        "curriculumTrack": "eced"
       },
       {
         "code": "ECED2077-COMP-04",
@@ -526,7 +526,7 @@
         "subjectCode": "ECED-INTEGRATED",
         "curriculumSubjectCode": "ECED2077-INTEGRATED",
         "sourcePage": "3",
-        "curriculumTrack": "early_childhood"
+        "curriculumTrack": "eced"
       },
       {
         "code": "ECED2077-COMP-05",
@@ -542,7 +542,7 @@
         "subjectCode": "ECED-INTEGRATED",
         "curriculumSubjectCode": "ECED2077-INTEGRATED",
         "sourcePage": "3",
-        "curriculumTrack": "early_childhood"
+        "curriculumTrack": "eced"
       },
       {
         "code": "ECED2077-COMP-06",
@@ -558,7 +558,7 @@
         "subjectCode": "ECED-INTEGRATED",
         "curriculumSubjectCode": "ECED2077-INTEGRATED",
         "sourcePage": "3",
-        "curriculumTrack": "early_childhood"
+        "curriculumTrack": "eced"
       },
       {
         "code": "ECED2077-AREA-LO-01",
@@ -575,7 +575,7 @@
         "curriculumSubjectCode": "ECED2077-INTEGRATED",
         "areaTitle": "Physical skills",
         "sourcePage": "4-24",
-        "curriculumTrack": "early_childhood",
+        "curriculumTrack": "eced",
         "outcomeGranularity": "area_level_summary",
         "note": "Concise English summary of the official Nepali learning-outcome table; not a substitute for every detailed outcome bullet."
       },
@@ -594,7 +594,7 @@
         "curriculumSubjectCode": "ECED2077-INTEGRATED",
         "areaTitle": "Emotional skills",
         "sourcePage": "4-24",
-        "curriculumTrack": "early_childhood",
+        "curriculumTrack": "eced",
         "outcomeGranularity": "area_level_summary",
         "note": "Concise English summary of the official Nepali learning-outcome table; not a substitute for every detailed outcome bullet."
       },
@@ -613,7 +613,7 @@
         "curriculumSubjectCode": "ECED2077-INTEGRATED",
         "areaTitle": "Social, cultural and ethical skills",
         "sourcePage": "4-24",
-        "curriculumTrack": "early_childhood",
+        "curriculumTrack": "eced",
         "outcomeGranularity": "area_level_summary",
         "note": "Concise English summary of the official Nepali learning-outcome table; not a substitute for every detailed outcome bullet."
       },
@@ -632,7 +632,7 @@
         "curriculumSubjectCode": "ECED2077-INTEGRATED",
         "areaTitle": "Intellectual and mental skills",
         "sourcePage": "4-24",
-        "curriculumTrack": "early_childhood",
+        "curriculumTrack": "eced",
         "outcomeGranularity": "area_level_summary",
         "note": "Concise English summary of the official Nepali learning-outcome table; not a substitute for every detailed outcome bullet."
       },
@@ -651,7 +651,7 @@
         "curriculumSubjectCode": "ECED2077-INTEGRATED",
         "areaTitle": "Health, nutrition, safety and environment skills",
         "sourcePage": "4-24",
-        "curriculumTrack": "early_childhood",
+        "curriculumTrack": "eced",
         "outcomeGranularity": "area_level_summary",
         "note": "Concise English summary of the official Nepali learning-outcome table; not a substitute for every detailed outcome bullet."
       },
@@ -670,7 +670,7 @@
         "curriculumSubjectCode": "ECED2077-INTEGRATED",
         "areaTitle": "Creative skills",
         "sourcePage": "4-24",
-        "curriculumTrack": "early_childhood",
+        "curriculumTrack": "eced",
         "outcomeGranularity": "area_level_summary",
         "note": "Concise English summary of the official Nepali learning-outcome table; not a substitute for every detailed outcome bullet."
       },
@@ -689,7 +689,7 @@
         "curriculumSubjectCode": "ECED2077-INTEGRATED",
         "areaTitle": "Language skills",
         "sourcePage": "16-24",
-        "curriculumTrack": "early_childhood",
+        "curriculumTrack": "eced",
         "outcomeGranularity": "area_level_summary",
         "note": "Concise English summary of the official Nepali learning-outcome table; not a substitute for every detailed outcome bullet."
       },
@@ -708,7 +708,7 @@
         "curriculumSubjectCode": "ECED2077-INTEGRATED",
         "areaTitle": "Pre-mathematical skills",
         "sourcePage": "16-24",
-        "curriculumTrack": "early_childhood",
+        "curriculumTrack": "eced",
         "outcomeGranularity": "area_level_summary",
         "note": "Concise English summary of the official Nepali learning-outcome table; not a substitute for every detailed outcome bullet."
       },
@@ -727,7 +727,7 @@
         "curriculumSubjectCode": "ECED2077-INTEGRATED",
         "areaTitle": "Visual arts, work methods and creativity",
         "sourcePage": "16-24",
-        "curriculumTrack": "early_childhood",
+        "curriculumTrack": "eced",
         "outcomeGranularity": "area_level_summary",
         "note": "Concise English summary of the official Nepali learning-outcome table; not a substitute for every detailed outcome bullet."
       },
@@ -746,7 +746,7 @@
         "curriculumSubjectCode": "ECED2077-INTEGRATED",
         "areaTitle": "Environmental science",
         "sourcePage": "16-24",
-        "curriculumTrack": "early_childhood",
+        "curriculumTrack": "eced",
         "outcomeGranularity": "area_level_summary",
         "note": "Concise English summary of the official Nepali learning-outcome table; not a substitute for every detailed outcome bullet."
       },
@@ -765,7 +765,7 @@
         "curriculumSubjectCode": "ECED2077-INTEGRATED",
         "areaTitle": "Social studies",
         "sourcePage": "16-24",
-        "curriculumTrack": "early_childhood",
+        "curriculumTrack": "eced",
         "outcomeGranularity": "area_level_summary",
         "note": "Concise English summary of the official Nepali learning-outcome table; not a substitute for every detailed outcome bullet."
       }
