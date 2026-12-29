@@ -56,7 +56,7 @@ export class GkService {
 
     const answerKey = this.normalizeKnowledgeAnswer(correctAnswer);
     const seen = new Set([answerKey]);
-    const distractors: string[] = [];
+    const distractors: Array<{ text: string; recordId: Types.ObjectId }> = [];
     for (const record of candidates) {
       const matching = record.attributes?.find((item) =>
         item.key.toUpperCase() === attribute.key.toUpperCase() && item.valueType === attribute.valueType);
@@ -66,7 +66,7 @@ export class GkService {
       const normalized = this.normalizeKnowledgeAnswer(answer);
       if (!normalized || seen.has(normalized)) continue;
       seen.add(normalized);
-      distractors.push(answer);
+      distractors.push({ text: answer, recordId: record._id as Types.ObjectId });
       if (distractors.length === 3) break;
     }
     if (distractors.length < 3) {
@@ -79,7 +79,7 @@ export class GkService {
     const questionText = `What is the ${attributeLabel} of ${source.title}?`;
     const options = [
       { text: correctAnswer, isCorrect: true },
-      ...distractors.map((text) => ({ text, isCorrect: false })),
+      ...distractors.map(({ text }) => ({ text, isCorrect: false })),
     ];
     for (let index = options.length - 1; index > 0; index -= 1) {
       const swap = Math.floor(Math.random() * (index + 1));
@@ -91,7 +91,7 @@ export class GkService {
       text: questionText,
       type: 'mcq',
       options,
-      knowledgeRecordIds: [source._id],
+      knowledgeRecordIds: [source._id, ...distractors.map(({ recordId }) => recordId)],
       correctAnswer,
       explanation: source.description || `Answer derived from the verified ${attribute.key.toLowerCase()} fact for ${source.title}.`,
       categoryId: source.categoryId,
