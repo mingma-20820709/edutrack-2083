@@ -1731,6 +1731,24 @@
         "Nepali model question paper"
       ],
       "notes": "The accessible PDF's first page identifies the CDC as publisher and describes a Grade 4–5 Nepali specification grid based on the revised curriculum 2078. It is explicitly labelled “पृष्ठपोषण प्रति” (feedback copy). The extracted chart states 50 marks and 2 hours and is followed by a Grade 4 Nepali model paper. This is an assessment-specification source, not the full curriculum learning-outcome table. It does not by itself verify or replace the 67 held Grade 4–5 Nepali learning outcomes. Treat it as a separate feedback-copy source until final/adopted status and its relationship to CDC E-Library resource 11152 are confirmed."
+    },
+    {
+      "code": "CDC-G4-8-PROJECT-PRACTICAL-FACILITATION-2082",
+      "title": "आन्तरिक मूल्याङ्कनमा परियोजना तथा प्रयोगात्मक कार्य सञ्चालन सहजीकरण पुस्तिका, २०८२ (आधारभूत तह, कक्षा ४-८)",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/content/608/",
+      "publicationYear": "2082 BS",
+      "publicationDate": "2083-01-12 BS",
+      "sourceType": "official_guidance_publication_page",
+      "verificationStatus": "catalog_verified",
+      "retrievedAt": "2026-12-29",
+      "coverage": [
+        "Basic Level Grades 4-8 project-work facilitation",
+        "Practical-work facilitation",
+        "Language-skills and project-work activity guidance",
+        "Internal assessment support"
+      ],
+      "notes": "The official CDC publication page identifies this 2082 BS handbook for Basic Level Grades 4-8 and lists its publication date as 12 Baisakh 2083. Search-indexed text from an externally hosted copy is explicitly marked 'पृष्ठ पोषण प्रति' (feedback copy) and describes language-skill and project-work facilitation. The official PDF has not yet been independently downloaded and visually inspected. Treat this as supplementary guidance, not as the 2078 curriculum, not as an adopted curriculum amendment, and not as evidence to verify the 32 held Grade 4-5 Mathematics PROJECT nodes or the 67 held Nepali learning outcomes."
     }
   ]
 }
