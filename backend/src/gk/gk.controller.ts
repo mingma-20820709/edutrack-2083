@@ -7,6 +7,7 @@ import { CurrentUser } from '../auth/decorators/current-user.decorator.js';
 import { UserRole } from '../users/schemas/user.schema.js';
 import { CreateGkQuestionDto, QueryGkQuestionsDto, ReviewGkQuestionDto, UpdateGkQuestionDto } from './dto/gk-question.dto.js';
 import { GkService } from './gk.service.js';
+import { CreateGkKnowledgeRecordDto, QueryGkKnowledgeRecordsDto, ReviewGkKnowledgeRecordDto, UpdateGkKnowledgeRecordDto } from './dto/gk-knowledge-record.dto.js';
 
 const gkReaderRoles = [
   UserRole.PLATFORM_ADMIN, UserRole.ADMIN, UserRole.TEACHER,
@@ -32,6 +33,30 @@ export class GkController {
   @Roles(...gkReaderRoles)
   findAll(@Query() query: QueryGkQuestionsDto, @CurrentUser('role') role: UserRole) {
     return this.gk.findAll(query, role);
+  }
+
+  @Get('knowledge-records')
+  @Roles(...gkReaderRoles)
+  knowledgeRecords(@Query() query: QueryGkKnowledgeRecordsDto, @CurrentUser('role') role: UserRole) {
+    return this.gk.knowledgeRecords(query, role);
+  }
+
+  @Post('knowledge-records')
+  @Roles(UserRole.PLATFORM_ADMIN)
+  createKnowledgeRecord(@Body() dto: CreateGkKnowledgeRecordDto, @CurrentUser('userId') userId: string) {
+    return this.gk.createKnowledgeRecord(dto, userId);
+  }
+
+  @Patch('knowledge-records/:id')
+  @Roles(UserRole.PLATFORM_ADMIN)
+  updateKnowledgeRecord(@Param('id') id: string, @Body() dto: UpdateGkKnowledgeRecordDto) {
+    return this.gk.updateKnowledgeRecord(id, dto);
+  }
+
+  @Patch('knowledge-records/:id/review')
+  @Roles(UserRole.PLATFORM_ADMIN)
+  reviewKnowledgeRecord(@Param('id') id: string, @Body() dto: ReviewGkKnowledgeRecordDto, @CurrentUser('userId') reviewerId: string) {
+    return this.gk.reviewKnowledgeRecord(id, dto, reviewerId);
   }
 
   @Post('questions')
