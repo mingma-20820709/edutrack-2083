@@ -366,6 +366,29 @@ describe('GkService', () => {
     expect(normalize('ＡＢＣ')).toBe(normalize('ABC'));
   });
 
+  it('does not publish a legacy verified GK question without a source reference', async () => {
+    const id = new Types.ObjectId();
+    questionModel.findOne.mockResolvedValue({
+      _id: id, scope: 'global', verificationStatus: 'verified',
+      sourceName: '', sourceUrl: '', status: 'pending',
+    });
+    await expect(service.review(String(id), { status: 'approved' } as any, String(new Types.ObjectId())))
+      .rejects.toThrow(/attach a source reference/);
+  });
+
+  it('allows a verified GK question with a source to enter publication review', async () => {
+    const id = new Types.ObjectId();
+    const question = {
+      _id: id, scope: 'global', verificationStatus: 'verified',
+      sourceName: 'Official source', status: 'pending',
+      save: vi.fn().mockResolvedValue({ status: 'approved' }),
+    };
+    questionModel.findOne.mockResolvedValue(question);
+    await expect(service.review(String(id), { status: 'approved' } as any, String(new Types.ObjectId())))
+      .resolves.toMatchObject({ status: 'approved' });
+    expect(question.save).toHaveBeenCalledOnce();
+  });
+
   it('rejects duplicate knowledge provenance references within a question list', () => {
     const validate = (service as unknown as { assertUniqueKnowledgeRecordIds: (ids: string[]) => void }).assertUniqueKnowledgeRecordIds.bind(service);
     const id = new Types.ObjectId().toString();
