@@ -8,7 +8,7 @@ import { UserRole } from '../users/schemas/user.schema.js';
 
 describe('GkController access policy', () => {
   const rolesFor = (method: keyof GkController): UserRole[] =>
-    Reflect.getMetadata(ROLES_KEY, GkController.prototype, method as string) ?? [];
+    Reflect.getMetadata(ROLES_KEY, GkController.prototype[method]) ?? [];
 
   const guard = new RolesGuard(new Reflector());
   const canActivate = (method: keyof GkController, role: UserRole) =>
