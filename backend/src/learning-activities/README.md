@@ -729,3 +729,15 @@ Within this tranche, the seed's normalized outcome statements correspond to the 
 **Audit progress:** 12 of the 22 Unit 1-2 daily tables have had an outcome-column comparison (28 existing normalized entries reviewed). Remaining: Unit 1 Days 10-11 and Unit 2 Days 4-11. The page-provenance audit remains complete for all 22 days. The overall seed remains **440 outcomes across 159 lesson-day records**. These are seed-file records only; no database import or staging/production write has been performed.
 
 Source: *Nepali Teacher Guide, Grade 4*, first edition 2080, Unit 1 printed pages 4-17 and Unit 2 printed pages 22-25, https://tejbinayak.edu.np/wp-content/uploads/2025/06/TG-Nepali-Grade-4.pdf.
+
+
+
+### Unit 1-2 outcome audit — daily-table comparison completed
+
+The comparison has now been extended through the remaining Unit 1 and Unit 2 daily learning-outcome tables. All **22 of 22 daily tables** across these two units have been checked against the guide's learning-outcome columns. The seed contains **46 normalized outcome entries** for these two units (Unit 1: 24; Unit 2: 22), and all 46 have been reviewed at the outcome-row level.
+
+The review checked that each seeded statement is grounded in the correct day's outcome column and did not promote facilitation instructions or assessment prompts into learning outcomes. No additional seed edits were made in this pass because no further omission or mistranslation was sufficiently established from the extracted source text. This is a completed first-pass semantic review, not a certified word-for-word translation or independent visual/OCR verification of every Nepali glyph. Any uncertain phrase should be escalated for manual page-image review rather than silently normalized.
+
+**Unit 1-2 audit status:** page provenance 22/22 verified; outcome-row comparison 22/22 daily tables and 46/46 seeded entries reviewed. The broader Grade 4 guide seed remains **440 normalized outcomes across 159 lesson-day records**. No database import or staging/production write has been performed.
+
+Source: *Nepali Teacher Guide, Grade 4*, first edition 2080, Units 1-2, printed pages 4-34, https://tejbinayak.edu.np/wp-content/uploads/2025/06/TG-Nepali-Grade-4.pdf.
