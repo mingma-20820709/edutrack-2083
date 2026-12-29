@@ -1434,7 +1434,7 @@
       "approval": "Approved by Government of Nepal decision dated 2078/07/11",
       "language": "Nepali",
       "verificationStatus": "verified",
-      "notes": "Official CDC Library catalogue record independently confirms title, first edition 2079, 273 pages and approval date. The complete PDF copy has been inspected; its cover, publisher, approval and edition details match the catalogue. The accessible copy is hosted by a school website rather than a CDC domain, so the catalogue remains the bibliographic authority. Subject table, contents, competencies, assessment structure and page ranges were checked in the document.",
+      "notes": "Official CDC Library catalogue record independently confirms title, first edition 2079, 273 pages and approval date. The complete PDF copy has been inspected; its cover, publisher, approval and edition details match the catalogue. The accessible copy is hosted by a school website rather than a CDC domain, so the catalogue remains the bibliographic authority. Subject table, contents, competencies, assessment structure and page ranges were checked in the document. The Grade 4–5 Nepali reading/writing table pages in the accessible PDF show inconsistent older-edition footer labels (2075/2076) despite appearing within the 2078 volume. Those 67 transcribed elaborations are held at needs_review until the applicable edition and page alignment are independently confirmed.",
       "documentUrl": "https://tejbinayak.edu.np/wp-content/uploads/2025/06/class-4-5-com.-sub.pdf"
     },
     {
@@ -1567,6 +1567,74 @@
       "retrievedAt": "2026-12-29",
       "verificationStatus": "catalog_verified",
       "notes": "Official CDC Library Grade Four textbook shelf. Catalogue entries identify the listed Grade 4 titles and publication year 2079 BS. Used only for bibliographic textbook records; no unit, lesson or textbook content is inferred from the catalogue."
+    },
+    {
+      "code": "CDC-CATALOG-G5-ENGLISH-2023",
+      "title": "English Grade - 5 — CDC Library catalogue record (resource 15602)",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://lib.moecdc.gov.np/catalog/opac_css/index.php?id=15602&lvl=notice_display",
+      "sourceType": "official_textbook_catalogue",
+      "publicationYear": "2023",
+      "edition": "1",
+      "pagination": "200 pages",
+      "verificationStatus": "catalog_verified",
+      "retrievedAt": "2026-12-29",
+      "notes": "Official CDC Library catalogue record identifies English Grade - 5, publisher year 2023, edition statement 1, and 200 pages. Catalogue metadata alone does not establish equivalence to the Grade 4–5 compulsory curriculum 2078."
+    },
+    {
+      "code": "CDC-CATALOG-G5-SCIENCE-HPCA-2025",
+      "title": "CDC Library author catalogue — Grade 5 Science and Technology and Health, Physical and Creative Arts",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://lib.moecdc.gov.np/catalog/opac_css/index.php?id=5850&lvl=author_see",
+      "sourceType": "official_textbook_catalogue_author_listing",
+      "publicationYear": "2025",
+      "verificationStatus": "catalog_verified",
+      "retrievedAt": "2026-12-29",
+      "notes": "The CDC Library author listing identifies Science and Technology Grade 5 and Health, Physical and Creative Arts Grade 5 with publisher year 2025. Individual item edition statements, page counts, source files and mapping to the 2078 curriculum remain to be inspected."
+    },
+    {
+      "code": "CDC-PUBLICATION-G5-NEPALI-2080",
+      "title": "नेपाली कक्षा ५ (२०८०)",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/content/123/nepali-class-5--2080-/",
+      "sourceType": "official_textbook_publication_page",
+      "publicationYear": "2080 BS",
+      "verificationStatus": "catalog_verified",
+      "retrievedAt": "2026-12-29",
+      "notes": "Official CDC publication page title identifies the Grade 5 Nepali textbook for 2080 BS. The linked book file and its relationship to the 2078 Grade 4–5 curriculum have not yet been inspected."
+    },
+    {
+      "code": "CDC-PUBLICATION-G5-MATHEMATICS-2080",
+      "title": "गणित कक्षा ५ (२०८०)",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/content/124/mathematics-class-5/",
+      "sourceType": "official_textbook_publication_page",
+      "publicationYear": "2080 BS",
+      "verificationStatus": "catalog_verified",
+      "retrievedAt": "2026-12-29",
+      "notes": "Official CDC publication page title identifies the Grade 5 Mathematics textbook for 2080 BS. The linked book file and its relationship to the 2078 Grade 4–5 curriculum have not yet been inspected."
+    },
+    {
+      "code": "CDC-PUBLICATION-G5-SCIENCE-TRANSLATION-2023",
+      "title": "विज्ञान तथा प्रविधि कक्षा ५ (अनुवादित संस्करण २०२३)",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/content/119/science-/",
+      "sourceType": "official_textbook_publication_page",
+      "publicationYear": "2023",
+      "verificationStatus": "catalog_verified",
+      "retrievedAt": "2026-12-29",
+      "notes": "Official CDC publication page identifies a translated Grade 5 Science and Technology edition dated 2023. It is retained separately from the CDC Library's 2025 Science and Technology Grade 5 listing until their relationship is checked."
+    },
+    {
+      "code": "CDC-CATALOG-G5-SOCIAL-STUDIES-2075",
+      "title": "मेरो सामाजिक अध्ययन तथा सृजनात्मक कला कक्षा ५ (पाँच) — historical catalogue entry",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://lib.moecdc.gov.np/catalog/opac_css/index.php?id=20&lvl=categ_see",
+      "sourceType": "official_textbook_catalogue_category",
+      "publicationYear": "2075 BS",
+      "verificationStatus": "catalog_verified",
+      "retrievedAt": "2026-12-29",
+      "notes": "CDC Library Grade Five shelf exposes this older 2075 textbook entry. It is preserved as a historical catalogue lead only and is intentionally not mapped to the Grade 4–5 compulsory curriculum 2078; a current Grade 5 Social Studies and Human Value Education textbook record was not verified from this shelf."
     }
   ]
 }
