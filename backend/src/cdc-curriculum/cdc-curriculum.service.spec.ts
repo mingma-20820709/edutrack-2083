@@ -85,6 +85,37 @@ describe('CdcCurriculumService draft management', () => {
       .rejects.toThrow('Only draft or needs-review records can be edited.');
   });
 
+
+  it('uses the timestamp read from the draft as an optimistic concurrency guard', async () => {
+    const id = new Types.ObjectId();
+    const updatedAt = new Date('2026-12-29T10:00:00.000Z');
+    collection.findOne.mockResolvedValueOnce({
+      _id: id,
+      datasetCode: 'CDC-TEST',
+      datasetVersion: '2082',
+      code: 'NODE-001',
+      sourceCodes: ['SRC-001'],
+      verificationStatus: 'draft',
+      updatedAt,
+    });
+    collection.findOne.mockResolvedValueOnce(null);
+    collection.countDocuments.mockResolvedValueOnce(1);
+    collection.findOneAndUpdate.mockResolvedValueOnce(null);
+
+    await expect(service.updateDraft('cdc_content_nodes', id.toString(), { title: 'Changed' }))
+      .rejects.toThrow('Curriculum record changed during the update; reload it and try again.');
+
+    expect(collection.findOneAndUpdate).toHaveBeenCalledWith(
+      {
+        _id: id,
+        verificationStatus: { $in: ['draft', 'needs_review'] },
+        updatedAt,
+      },
+      { $set: { title: 'Changed', updatedAt: expect.any(Date) } },
+      { returnDocument: 'after' },
+    );
+  });
+
   it('rejects an update when the record changes before the write completes', async () => {
     const id = new Types.ObjectId();
     collection.findOne.mockResolvedValueOnce({
