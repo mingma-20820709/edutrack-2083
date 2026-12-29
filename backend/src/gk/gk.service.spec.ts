@@ -109,7 +109,7 @@ describe('GkService', () => {
     expect(filter.$and[1].$or[2].validUntil.$gte).toEqual(historicalDate);
   });
 
-  it('hides not-yet-valid and expired knowledge records from school users while retaining admin archive access', async () => {
+  it('filters school GK knowledge to approved current facts and preserves the admin review archive', async () => {
     const queryChain: any = {
       sort: vi.fn().mockReturnThis(),
       skip: vi.fn().mockReturnThis(),
@@ -145,7 +145,9 @@ describe('GkService', () => {
     knowledgeModel.countDocuments.mockResolvedValue(0);
     await service.knowledgeRecords({} as any, UserRole.PLATFORM_ADMIN);
     const adminFilter = knowledgeModel.find.mock.calls[0][0];
-    expect(adminFilter.$and).toBeUndefined();
+    expect(adminFilter.$and).toHaveLength(2);
+    expect(adminFilter.status).toBeUndefined();
+    expect(adminFilter.verificationStatus).toBeUndefined();
   });
 
   it('rejects empty bulk knowledge imports before querying the database', async () => {
