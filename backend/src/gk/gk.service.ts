@@ -384,6 +384,9 @@ export class GkService {
 
   async updateKnowledgeRecord(id: string, dto: UpdateGkKnowledgeRecordDto) {
     const record = await this.getKnowledgeRecord(id);
+    if (dto.status !== undefined && dto.status !== record.status) {
+      throw new BadRequestException('Use the dedicated review action to approve or reject a knowledge record');
+    }
     const categoryId = dto.categoryId ?? String(record.categoryId);
     const subcategoryId = dto.subcategoryId !== undefined ? dto.subcategoryId : (record.subcategoryId ? String(record.subcategoryId) : undefined);
     const topicId = dto.topicId !== undefined ? dto.topicId : (record.topicId ? String(record.topicId) : undefined);
