@@ -49,11 +49,28 @@ export class LearningActivitiesService {
     return this.outcomes.find(query).sort({ grade: 1, subjectCode: 1, themeTitle: 1, skillArea: 1, outcomeCode: 1 }).lean().exec();
   }
 
-  listLearningIndicators(filters: { outcomeId?: string; grade?: number; sourceCode?: string }) {
+  async listLearningIndicators(filters: { outcomeId?: string; grade?: number; sourceCode?: string }) {
     const query: Record<string, unknown> = { isActive: true };
     if (filters.outcomeId) query.outcomeId = filters.outcomeId;
-    if (filters.grade !== undefined) query.grade = filters.grade;
     if (filters.sourceCode) query.sourceCode = filters.sourceCode;
+
+    // Indicators inherit their grade from the linked learning outcome.
+    // Resolve matching outcomes instead of querying a grade field that
+    // does not exist on the indicator collection.
+    if (filters.grade !== undefined) {
+      const matchingOutcomes = await this.outcomes
+        .find({ grade: filters.grade, isActive: true })
+        .select({ _id: 1 })
+        .lean()
+        .exec();
+      const outcomeIds = matchingOutcomes.map((outcome) => outcome._id);
+      if (filters.outcomeId && !outcomeIds.some((id) => String(id) === filters.outcomeId)) {
+        return [];
+      }
+      if (outcomeIds.length === 0) return [];
+      query.outcomeId = filters.outcomeId ?? { $in: outcomeIds };
+    }
+
     return this.indicators.find(query).sort({ outcomeId: 1, order: 1 }).lean().exec();
   }
 
@@ -66,20 +83,20 @@ export class LearningActivitiesService {
 
   listRubrics(grade?: number, activityType?: string) {
     const query: { isActive: boolean; grades?: number; activityType?: string } = { isActive: true };
-    if (grade) query.grades = grade;
+    if (grade !== undefined) query.grades = grade;
     if (activityType) query.activityType = activityType;
     return this.rubrics.find(query).sort({ rubricCode: 1 }).lean().exec();
   }
   listAssessmentMethods(grade?: number, methodType?: string) {
     const query: { isActive: boolean; grades?: number; methodType?: string } = { isActive: true };
-    if (grade) query.grades = grade;
+    if (grade !== undefined) query.grades = grade;
     if (methodType) query.methodType = methodType;
     return this.methods.find(query).sort({ methodType: 1, methodCode: 1 }).lean().exec();
   }
 
   listAssessmentScales(grade?: number, scaleType?: string) {
     const query: { isActive: boolean; grades?: number; scaleType?: string } = { isActive: true };
-    if (grade) query.grades = grade;
+    if (grade !== undefined) query.grades = grade;
     if (scaleType) query.scaleType = scaleType;
     return this.scales.find(query).sort({ scaleCode: 1 }).lean().exec();
   }
