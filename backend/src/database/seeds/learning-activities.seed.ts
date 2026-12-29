@@ -3429,7 +3429,7 @@ const gradeFourNepaliTeacherGuideRows: Array<{ day: number; pdfPage: number; pri
     ],
   },
   {
-    day: 5, pdfPage: 18, printedPage: 10,
+    day: 5, pdfPage: 13, printedPage: 11,
     outcomes: [
       { skillArea: 'writing', indicator: 'Transcribe the specified stanza of the poem.' },
       { skillArea: 'writing', indicator: 'Describe the meaning of the poem.' },
@@ -3437,7 +3437,7 @@ const gradeFourNepaliTeacherGuideRows: Array<{ day: number; pdfPage: number; pri
     ],
   },
   {
-    day: 6, pdfPage: 20, printedPage: 12,
+    day: 6, pdfPage: 15, printedPage: 13,
     outcomes: [
       { skillArea: 'writing', indicator: 'Take notes on the content of the specified poem.' },
       { skillArea: 'speaking', indicator: 'Present a self-introduction.' },
