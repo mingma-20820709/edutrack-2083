@@ -11,6 +11,9 @@ export class GkCategory {
   @Prop({ type: String, enum: ['global'], default: 'global', required: true })
   scope: 'global';
 
+  @Prop({ type: String, enum: ['NEPAL', 'WORLD'], required: false, index: true })
+  knowledgeScope?: 'NEPAL' | 'WORLD';
+
   @Prop({ required: true, trim: true, maxlength: 100 })
   name: string;
 
@@ -36,4 +39,4 @@ export class GkCategory {
 export const GkCategorySchema = SchemaFactory.createForClass(GkCategory);
 skipSchoolTenant(GkCategorySchema);
 GkCategorySchema.index({ scope: 1, slug: 1 });
-GkCategorySchema.index({ scope: 1, parentId: 1, isActive: 1, sortOrder: 1 });
+GkCategorySchema.index({ scope: 1, knowledgeScope: 1, parentId: 1, isActive: 1, sortOrder: 1 });
