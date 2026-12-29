@@ -36,6 +36,7 @@ export class GkService {
     const options = dto.options ?? [];
     return new this.questionModel({
       ...dto,
+      knowledgeRecordIds: (dto.knowledgeRecordIds ?? []).map((id) => new Types.ObjectId(id)),
       verifiedAt: dto.verificationStatus === 'verified' ? (dto.verifiedAt ?? new Date()) : dto.verifiedAt,
       scope: 'global',
       categoryId: new Types.ObjectId(dto.categoryId),
