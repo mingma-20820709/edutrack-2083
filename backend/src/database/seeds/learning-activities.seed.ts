@@ -142,7 +142,7 @@ const sources: SourceSeed[] = [
     documentType: 'teacher_guide', curriculumVersion: '2080', publishedYearBs: 2080,
     officialUrl: 'https://giwmscdnone.gov.np/media/pdf_upload/%E0%A4%A8%E0%A5%87%E0%A4%AA%E0%A4%BE%E0%A4%B2%E0%A5%80%20%E0%A4%95%E0%A4%95%E0%A5%8D%E0%A4%B7%E0%A4%BE%20%E0%A5%AA%20%E0%A5%A8%E0%A5%A6%E0%A5%AE%E0%A5%A6_vyjkxhb.pdf',
     verificationStatus: 'document_verified',
-    verificationNote: 'Official CDC-published Grade 4 Nepali teacher guide, first edition 2080, inspected. It contains lesson-wise learning outcomes, facilitation activities and assessment prompts across 15 units. Use it to source Grade 4 Nepali lesson/theme outcomes; do not treat suggested lesson activities as curriculum-mandated outcomes. An initial extraction of 437 normalized English learning outcomes is now seeded across 159 lesson-day records in all 15 units, with lesson-day and physical PDF/printed-page provenance. The matching first-edition 2080 guide is a 271-page PDF. Units 1-8 have completed first-pass outcome-column audits and source-page checks; Unit 9 onward and any further wording corrections remain under audit. These counts describe seed-file records only, not database imports.',
+    verificationNote: 'Official CDC-published Grade 4 Nepali teacher guide, first edition 2080, inspected. It contains lesson-wise learning outcomes, facilitation activities and assessment prompts across 15 units. Use it to source Grade 4 Nepali lesson/theme outcomes; do not treat suggested lesson activities as curriculum-mandated outcomes. An initial extraction of 437 normalized English learning outcomes is now seeded across 159 lesson-day records in all 15 units, with lesson-day and physical PDF/printed-page provenance. The matching first-edition 2080 guide is a 271-page PDF. Units 1-9 have completed first-pass outcome-column audits and source-page checks; Unit 10 onward and any further wording corrections remain under audit. These counts describe seed-file records only, not database imports.',
   },
   {
     sourceCode: 'CDC-STUDENT-ASSESSMENT-GUIDE-G1-3-2076',
@@ -4034,17 +4034,14 @@ const gradeFourNepaliTeacherGuideRows: Array<{ day: number; pdfPage: number; pri
     ],
   },
   {
-    day: 1, pdfPage: 163, printedPage: 156, unitCode: 'PRIDE', themeTitle: 'घमण्डको फल',
+    day: 1, pdfPage: 138, printedPage: 136, unitCode: 'PRIDE', themeTitle: 'घमण्डको फल',
     outcomes: [
-      { skillArea: 'creative_expression', indicator: 'Compose a story and identify its message based on the pictures provided.' },
-      { skillArea: 'reading', indicator: 'Read the specified story paragraphs aloud with appropriate pace, pauses and gestures.' },
-      { skillArea: 'vocabulary', indicator: 'Pronounce the specified story words accurately.' },
-      { skillArea: 'vocabulary', indicator: 'Understand the meanings of specified story words and use them in sentences.' },
-      { skillArea: 'reading', indicator: 'Answer comprehension questions based on the first paragraph of the story.' },
+      { skillArea: 'creative_expression', indicator: 'Compose a story from the given pictures and grasp its message.' },
+      { skillArea: 'reading', indicator: 'Read the specified story paragraphs aloud with appropriate pace, rhythm and expression.' },
     ],
   },
   {
-    day: 2, pdfPage: 165, printedPage: 158, unitCode: 'PRIDE', themeTitle: 'घमण्डको फल',
+    day: 2, pdfPage: 140, printedPage: 138, unitCode: 'PRIDE', themeTitle: 'घमण्डको फल',
     outcomes: [
       { skillArea: 'reading', indicator: 'Read paragraphs four to seven aloud with appropriate pace, pauses and gestures.' },
       { skillArea: 'vocabulary', indicator: 'Pronounce the specified story words accurately.' },
@@ -4053,7 +4050,7 @@ const gradeFourNepaliTeacherGuideRows: Array<{ day: number; pdfPage: number; pri
     ],
   },
   {
-    day: 3, pdfPage: 167, printedPage: 160, unitCode: 'PRIDE', themeTitle: 'घमण्डको फल',
+    day: 3, pdfPage: 142, printedPage: 140, unitCode: 'PRIDE', themeTitle: 'घमण्डको फल',
     outcomes: [
       { skillArea: 'reading', indicator: 'Read the specified story paragraphs aloud with appropriate pace and expression.' },
       { skillArea: 'vocabulary', indicator: 'Pronounce the specified story words accurately.' },
@@ -4063,14 +4060,14 @@ const gradeFourNepaliTeacherGuideRows: Array<{ day: number; pdfPage: number; pri
     ],
   },
   {
-    day: 4, pdfPage: 169, printedPage: 162, unitCode: 'PRIDE', themeTitle: 'घमण्डको फल',
+    day: 4, pdfPage: 143, printedPage: 141, unitCode: 'PRIDE', themeTitle: 'घमण्डको फल',
     outcomes: [
       { skillArea: 'vocabulary', indicator: 'Understand and use vocabulary from the story.' },
       { skillArea: 'vocabulary', indicator: 'Distinguish inclusive (category) words from the words included within that category, and use them appropriately.' },
     ],
   },
   {
-    day: 5, pdfPage: 171, printedPage: 164, unitCode: 'PRIDE', themeTitle: 'घमण्डको फल',
+    day: 5, pdfPage: 146, printedPage: 144, unitCode: 'PRIDE', themeTitle: 'घमण्डको फल',
     outcomes: [
       { skillArea: 'writing', indicator: 'Write the specified story paragraphs from dictation.' },
       { skillArea: 'reading', indicator: 'Identify paragraphs and the sentences within each paragraph.' },
@@ -4079,7 +4076,7 @@ const gradeFourNepaliTeacherGuideRows: Array<{ day: number; pdfPage: number; pri
     ],
   },
   {
-    day: 6, pdfPage: 173, printedPage: 166, unitCode: 'PRIDE', themeTitle: 'घमण्डको फल',
+    day: 6, pdfPage: 147, printedPage: 145, unitCode: 'PRIDE', themeTitle: 'घमण्डको फल',
     outcomes: [
       { skillArea: 'reading', indicator: 'Arrange the events of the story in the correct sequence.' },
       { skillArea: 'writing', indicator: 'Construct questions based on the specified story paragraphs.' },
@@ -4088,7 +4085,7 @@ const gradeFourNepaliTeacherGuideRows: Array<{ day: number; pdfPage: number; pri
     ],
   },
   {
-    day: 7, pdfPage: 175, printedPage: 168, unitCode: 'PRIDE', themeTitle: 'घमण्डको फल',
+    day: 7, pdfPage: 149, printedPage: 147, unitCode: 'PRIDE', themeTitle: 'घमण्डको फल',
     outcomes: [
       { skillArea: 'writing', indicator: 'Write a paragraph based on a specified topic.' },
       { skillArea: 'information_literacy', indicator: 'Find and identify facts or reasons related to a topic.' },
@@ -4097,13 +4094,13 @@ const gradeFourNepaliTeacherGuideRows: Array<{ day: number; pdfPage: number; pri
     ],
   },
   {
-    day: 8, pdfPage: 177, printedPage: 170, unitCode: 'PRIDE', themeTitle: 'घमण्डको फल',
+    day: 8, pdfPage: 151, printedPage: 149, unitCode: 'PRIDE', themeTitle: 'घमण्डको फल',
     outcomes: [
       { skillArea: 'language_structure', indicator: 'Identify and use future-tense verb forms in context.' },
     ],
   },
   {
-    day: 9, pdfPage: 179, printedPage: 172, unitCode: 'PRIDE', themeTitle: 'घमण्डको फल',
+    day: 9, pdfPage: 152, printedPage: 150, unitCode: 'PRIDE', themeTitle: 'घमण्डको फल',
     outcomes: [
       { skillArea: 'language_structure', indicator: 'Distinguish and correctly use chandrabindu and shirbindu in words.' },
       { skillArea: 'listening', indicator: 'Answer listening-comprehension questions based on Listening Text 1.' },
@@ -4112,7 +4109,7 @@ const gradeFourNepaliTeacherGuideRows: Array<{ day: number; pdfPage: number; pri
     ],
   },
   {
-    day: 10, pdfPage: 181, printedPage: 174, unitCode: 'PRIDE', themeTitle: 'घमण्डको फल',
+    day: 10, pdfPage: 154, printedPage: 152, unitCode: 'PRIDE', themeTitle: 'घमण्डको फल',
     outcomes: [
       { skillArea: 'project', indicator: 'Compose and present a guided story based on the given points, with a coherent beginning, middle and ending.' },
     ],
