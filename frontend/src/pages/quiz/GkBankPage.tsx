@@ -13,7 +13,7 @@ type GkOption = { text: string; textNepali?: string; isCorrect: boolean; knowled
 type GkQuestion = {
   _id: string; text: string; textNepali?: string; type: string; options: GkOption[];
   correctAnswer: string; correctAnswerNepali?: string; explanation?: string; explanationNepali?: string; questionFormat?: 'TEXT' | 'IMAGE'; presentationType?: string; mediaUrl?: string; mediaType?: string;
-  categoryId: GkCategory | string; subcategoryId?: GkCategory | string; subtopicId?: GkCategory | string; sourceName?: string; sourceUrl?: string; sourcePublishedAt?: string; validFrom?: string; validUntil?: string; verificationStatus?: string; compatibleRoundFormats?: string[];
+  categoryId: GkCategory | string; subcategoryId?: GkCategory | string; topicId?: GkCategory | string; subtopicId?: GkCategory | string; sourceName?: string; sourceUrl?: string; sourcePublishedAt?: string; validFrom?: string; validUntil?: string; verificationStatus?: string; compatibleRoundFormats?: string[];
   difficulty: 'easy' | 'medium' | 'hard'; language: 'english' | 'nepali' | 'bilingual';
   status: 'draft' | 'pending' | 'approved' | 'rejected'; createdBy?: { _id: string; displayName?: string; username?: string };
 };
@@ -78,7 +78,7 @@ export function GkBankPage() {
     setLoading(true);
     try {
       const { data } = await api.get<PageResponse<GkQuestion>>('/gk/questions', {
-        params: { page: nextPage, limit: 15, search: search.trim() || undefined, knowledgeScope: scopeFilter || undefined, categoryId: categoryFilter || undefined, subcategoryId: topicFilter || undefined, subtopicId: subtopicFilter || undefined, difficulty: difficultyFilter || undefined, questionFormat: questionFormatFilter || undefined, verificationStatus: verificationFilter || undefined },
+        params: { page: nextPage, limit: 15, search: search.trim() || undefined, knowledgeScope: scopeFilter || undefined, categoryId: categoryFilter || undefined, subcategoryId: topicFilter || undefined, topicId: subtopicFilter || undefined, difficulty: difficultyFilter || undefined, questionFormat: questionFormatFilter || undefined, verificationStatus: verificationFilter || undefined },
       });
       setQuestions(data.data);
       setPage(data.pagination.page);
@@ -105,8 +105,9 @@ export function GkBankPage() {
     const subcategoryId = question.subcategoryId
       ? (typeof question.subcategoryId === 'string' ? question.subcategoryId : question.subcategoryId._id)
       : '';
-    const subtopicId = question.subtopicId
-      ? (typeof question.subtopicId === 'string' ? question.subtopicId : question.subtopicId._id)
+    const topicRef = question.topicId ?? question.subtopicId;
+    const subtopicId = topicRef
+      ? (typeof topicRef === 'string' ? topicRef : topicRef._id)
       : '';
     const category = categories.find((item) => item._id === categoryId);
     setScopeFilter(category?.knowledgeScope ?? null);
@@ -157,7 +158,7 @@ export function GkBankPage() {
       questionFormat: form.questionFormat, mediaUrl: form.mediaUrl || undefined,
       mediaType: form.mediaType || undefined,
       subcategoryId: form.subcategoryId || undefined,
-      subtopicId: form.subtopicId || undefined,
+      topicId: form.subtopicId || undefined,
       sourcePublishedAt: form.sourcePublishedAt || undefined,
       validFrom: form.validFrom || undefined,
       validUntil: form.validUntil || undefined,
@@ -272,8 +273,8 @@ export function GkBankPage() {
           <TextInput label="Search" placeholder="Search English or Nepali question..." leftSection={<IconSearch size={16} />} value={search} onChange={(event) => setSearch(event.currentTarget.value)} onKeyDown={(event) => { if (event.key === 'Enter') void loadQuestions(1); }} />
           <Select label="GK scope" placeholder="All scopes" clearable value={scopeFilter} onChange={(value) => { setScopeFilter((value as 'NEPAL' | 'WORLD' | 'IQ' | null) || null); setCategoryFilter(null); setTopicFilter(null); setSubtopicFilter(null); }} data={[{ value: 'NEPAL', label: 'Nepal GK / नेपाली सामान्य ज्ञान' }, { value: 'WORLD', label: 'World GK / विश्व सामान्य ज्ञान' }, { value: 'IQ', label: 'IQ & Reasoning / बौद्धिक क्षमता' }]} />
           <Select label="Category" placeholder="All categories" clearable value={categoryFilter} onChange={(value) => { setCategoryFilter(value); setTopicFilter(null); setSubtopicFilter(null); }} data={parents.map((item) => ({ value: item._id, label: item.name }))} />
-          <Select label="Topic" placeholder="All topics" clearable disabled={!categoryFilter} value={topicFilter} onChange={(value) => { setTopicFilter(value); setSubtopicFilter(null); }} data={filterTopics.map((item) => ({ value: item._id, label: item.name }))} />
-          <Select label="Subtopic" placeholder="All subtopics" clearable disabled={!topicFilter} value={subtopicFilter} onChange={setSubtopicFilter} data={filterSubtopics.map((item) => ({ value: item._id, label: item.name }))} />
+          <Select label="Subcategory" placeholder="All subcategories" clearable disabled={!categoryFilter} value={topicFilter} onChange={(value) => { setTopicFilter(value); setSubtopicFilter(null); }} data={filterTopics.map((item) => ({ value: item._id, label: item.name }))} />
+          <Select label="Topic" placeholder="All topics" clearable disabled={!topicFilter} value={subtopicFilter} onChange={setSubtopicFilter} data={filterSubtopics.map((item) => ({ value: item._id, label: item.name }))} />
           <Select label="Difficulty" placeholder="All levels" clearable value={difficultyFilter} onChange={setDifficultyFilter} data={['easy', 'medium', 'hard'].map((value) => ({ value, label: value[0].toUpperCase() + value.slice(1) }))} />
           {canManage && <Select label="Verification" placeholder="All verification states" clearable value={verificationFilter} onChange={setVerificationFilter} data={[{ value: 'verified', label: 'Verified' }, { value: 'unverified', label: 'Unverified' }, { value: 'needs_review', label: 'Needs review' }]} />}
           <Button variant="light" onClick={() => void loadQuestions(1)}>Apply</Button>
@@ -285,7 +286,7 @@ export function GkBankPage() {
               {questions.map((question) => (
                 <Table.Tr key={question._id}>
                   <Table.Td><Text fw={600} lineClamp={2}>{question.text}</Text>{question.textNepali && <Text size="xs" c="dimmed" lineClamp={1}>{question.textNepali}</Text>}{question.sourceName && <Text size="xs" c="dimmed">Source: {question.sourceName}</Text>}{question.sourceUrl && <Text size="xs" component="a" href={question.sourceUrl} target="_blank" rel="noopener noreferrer">Open source reference</Text>}{question.presentationType && question.presentationType !== 'text' && <Badge size="xs" variant="light">Presentation: {question.presentationType}</Badge>}{question.mediaUrl && <Stack gap={4} mt={6}><Text size="xs" fw={600}>Question media · {question.mediaType || question.presentationType || 'attachment'}</Text>{question.mediaType === 'image' || question.presentationType === 'image' ? <a href={question.mediaUrl} target="_blank" rel="noopener noreferrer" aria-label="Open full-size question image"><img src={question.mediaUrl} alt="Independent GK question media" loading="lazy" style={{ display: 'block', maxWidth: '100%', maxHeight: 180, objectFit: 'contain', borderRadius: 8 }} /></a> : question.mediaType === 'audio' || question.presentationType === 'audio' ? <audio controls preload="none" src={question.mediaUrl} style={{ maxWidth: '100%' }}>Your browser does not support audio playback.</audio> : question.mediaType === 'video' || question.presentationType === 'video' || question.mediaType === 'animation' || question.presentationType === 'animation' ? <video controls preload="none" src={question.mediaUrl} style={{ display: 'block', maxWidth: '100%', maxHeight: 180, borderRadius: 8 }}>Your browser does not support video playback.</video> : <Text size="xs" component="a" href={question.mediaUrl} target="_blank" rel="noopener noreferrer">Open attached {question.mediaType || question.presentationType || 'media'}</Text>}</Stack>}{question.options?.some((option) => option.knowledgeRecordId && typeof option.knowledgeRecordId !== 'string') && <Stack gap={2} mt={4}>{question.options.map((option, index) => option.knowledgeRecordId && typeof option.knowledgeRecordId !== 'string' ? <Text key={index} size="xs" c="dimmed">{option.isCorrect ? 'Correct fact' : 'Distractor fact'}: {option.knowledgeRecordId.title}</Text> : null)}</Stack>}</Table.Td>
-                  <Table.Td><Text size="sm">{categoryName(question.categoryId)}{question.subcategoryId ? ` / ${categoryName(question.subcategoryId)}` : ''}{question.subtopicId ? ` / ${categoryName(question.subtopicId)}` : ''}</Text></Table.Td>
+                  <Table.Td><Text size="sm">{categoryName(question.categoryId)}{question.subcategoryId ? ` / ${categoryName(question.subcategoryId)}` : ''}{(question.topicId || question.subtopicId) ? ` / ${categoryName(question.topicId || question.subtopicId!)}` : ''}</Text></Table.Td>
                   <Table.Td><Badge variant="light" color={question.difficulty === 'hard' ? 'red' : question.difficulty === 'easy' ? 'teal' : 'blue'}>{question.difficulty}</Badge></Table.Td>
                   <Table.Td>{question.language}</Table.Td>
                   <Table.Td>{canManage ? <Stack gap={4}><Badge color={question.status === 'approved' ? 'green' : question.status === 'rejected' ? 'red' : 'yellow'}>{question.status}</Badge><Badge variant="outline" color={question.verificationStatus === 'verified' ? 'teal' : 'gray'}>{question.verificationStatus || 'unverified'}</Badge></Stack> : <Badge color="green">Published</Badge>}</Table.Td>
@@ -307,8 +308,8 @@ export function GkBankPage() {
           <Textarea label="Question (Nepali)" minRows={2} value={form.textNepali} onChange={(event) => setForm((old) => ({ ...old, textNepali: event.currentTarget.value }))} />
           <SimpleGrid cols={{ base: 1, sm: 2 }}>
             <Select label="Category" required value={form.categoryId || null} onChange={(value) => setForm((old) => ({ ...old, categoryId: value || '', subcategoryId: '' }))} data={parents.map((item) => ({ value: item._id, label: item.name }))} />
-            <Select label="Topic" clearable value={form.subcategoryId || null} onChange={(value) => setForm((old) => ({ ...old, subcategoryId: value || '', subtopicId: '' }))} data={children.map((item) => ({ value: item._id, label: item.name }))} />
-            <Select label="Subtopic" clearable disabled={!form.subcategoryId} value={form.subtopicId || null} onChange={(value) => setForm((old) => ({ ...old, subtopicId: value || '' }))} data={subtopics.map((item) => ({ value: item._id, label: item.name }))} />
+            <Select label="Subcategory" clearable value={form.subcategoryId || null} onChange={(value) => setForm((old) => ({ ...old, subcategoryId: value || '', subtopicId: '' }))} data={children.map((item) => ({ value: item._id, label: item.name }))} />
+            <Select label="Topic" clearable disabled={!form.subcategoryId} value={form.subtopicId || null} onChange={(value) => setForm((old) => ({ ...old, subtopicId: value || '' }))} data={subtopics.map((item) => ({ value: item._id, label: item.name }))} />
             <Select label="Question type" value={form.type} onChange={(value) => setForm((old) => ({ ...old, type: value || 'mcq' }))} data={[{ value: 'mcq', label: 'Single correct MCQ' }, { value: 'multiple_choice', label: 'Multiple correct' }, { value: 'true_false', label: 'True / False' }, { value: 'short_answer', label: 'Direct answer' }, { value: 'image_based', label: 'Image-based' }, { value: 'audio_based', label: 'Audio-based' }]} />
             <Select label="Question format" value={form.questionFormat} onChange={(value) => setForm((old) => { const questionFormat = (value || 'TEXT') as 'TEXT' | 'IMAGE'; return { ...old, questionFormat, presentationType: questionFormat === 'IMAGE' ? 'image' : 'text', mediaType: questionFormat === 'IMAGE' ? 'image' : '' }; })} data={[{ value: 'TEXT', label: 'Text-based' }, { value: 'IMAGE', label: 'Image / visual-based' }]} />
             <Select label="Presentation type" value={form.presentationType} onChange={(value) => setForm((old) => { const presentationType = value || 'text'; const mediaType = presentationType === 'text' ? '' : ['image', 'symbol', 'diagram', 'map', 'equation'].includes(presentationType) ? 'image' : presentationType; const questionFormat = presentationType === 'text' || ['audio', 'video', 'document', 'animation'].includes(presentationType) ? 'TEXT' : 'IMAGE'; return { ...old, presentationType, questionFormat, mediaType }; })} data={['text', 'image', 'audio', 'video', 'symbol', 'diagram', 'map', 'document', 'animation', 'equation'].map((value) => ({ value, label: value[0].toUpperCase() + value.slice(1) }))} />
