@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
-  Badge, Button, Card, Checkbox, Group, Modal, Pagination,
+  Badge, Button, Card, Checkbox, Group, Modal, MultiSelect, Pagination,
   Select, SimpleGrid, Stack, Table, Text, TextInput, Textarea, Title,
 } from '@mantine/core';
 import { IconPlus, IconSearch, IconTrash, IconEdit, IconBook } from '@tabler/icons-react';
@@ -12,7 +12,7 @@ type GkCategory = { _id: string; name: string; nameNepali?: string; slug: string
 type GkOption = { text: string; textNepali?: string; isCorrect: boolean; knowledgeRecordId?: string | { _id: string; title: string; titleNepali?: string; sources?: Array<{ name: string; url?: string }> } };
 type GkQuestion = {
   _id: string; text: string; textNepali?: string; type: string; options: GkOption[];
-  correctAnswer: string; correctAnswerNepali?: string; explanation?: string; presentationType?: string; mediaUrl?: string; mediaType?: string;
+  correctAnswer: string; correctAnswerNepali?: string; explanation?: string; explanationNepali?: string; presentationType?: string; mediaUrl?: string; mediaType?: string;
   categoryId: GkCategory | string; subcategoryId?: GkCategory | string; subtopicId?: GkCategory | string; sourceName?: string; sourceUrl?: string; sourcePublishedAt?: string; validFrom?: string; validUntil?: string; verificationStatus?: string; compatibleRoundFormats?: string[];
   difficulty: 'easy' | 'medium' | 'hard'; language: 'english' | 'nepali' | 'bilingual';
   status: 'draft' | 'pending' | 'approved' | 'rejected'; createdBy?: { _id: string; displayName?: string; username?: string };
@@ -114,6 +114,7 @@ export function GkBankPage() {
       correctAnswer: question.correctAnswer,
       correctAnswerNepali: question.correctAnswerNepali || '',
       explanation: question.explanation || '',
+      explanationNepali: question.explanationNepali || '',
       categoryId,
       subcategoryId,
       subtopicId,
@@ -309,8 +310,7 @@ export function GkBankPage() {
             <TextInput type="date" label="Valid from" value={form.validFrom} onChange={(event) => setForm((old) => ({ ...old, validFrom: event.currentTarget.value }))} />
             <TextInput type="date" label="Valid until (current affairs expiry)" value={form.validUntil} onChange={(event) => setForm((old) => ({ ...old, validUntil: event.currentTarget.value }))} />
             <Text size="xs" c="dimmed">New or edited questions return to review. Verify the saved question separately before approving publication.</Text>
-            <Select label="Compatible round formats" placeholder="Choose formats" clearable searchable value={null} onChange={(value) => { if (value) setForm((old) => ({ ...old, compatibleRoundFormats: old.compatibleRoundFormats.includes(value) ? old.compatibleRoundFormats : [...old.compatibleRoundFormats, value] })); }} data={['standard_qa', 'direct_answer', 'mcq', 'written', 'true_false', 'fill_blank', 'one_word', 'matching', 'buzzer', 'early_buzzer', 'rapid_fire', 'fastest_finger', 'picture', 'audio', 'video', 'riddle', 'sequence', 'logical_reasoning', 'team_consensus', 'general_knowledge', 'current_affairs', 'geography', 'history', 'science', 'technology', 'sports', 'literature_language', 'culture_heritage', 'local_knowledge'].map((value) => ({ value, label: value.replaceAll('_', ' ') }))} />
-            {form.compatibleRoundFormats.length > 0 && <Text size="xs" c="dimmed">Compatible: {form.compatibleRoundFormats.join(', ')}</Text>}
+            <MultiSelect label="Compatible round formats" placeholder="Choose formats (leave empty for any format)" searchable clearable value={form.compatibleRoundFormats} onChange={(value) => setForm((old) => ({ ...old, compatibleRoundFormats: value }))} data={['standard_qa', 'direct_answer', 'mcq', 'written', 'true_false', 'fill_blank', 'one_word', 'matching', 'buzzer', 'early_buzzer', 'rapid_fire', 'fastest_finger', 'picture', 'audio', 'video', 'riddle', 'sequence', 'logical_reasoning', 'team_consensus', 'general_knowledge', 'current_affairs', 'geography', 'history', 'science', 'technology', 'sports', 'literature_language', 'culture_heritage', 'local_knowledge'].map((value) => ({ value, label: value.replaceAll('_', ' ') }))} />
           </SimpleGrid>
           <Group justify="flex-end"><Button variant="default" onClick={() => setOpened(false)}>Cancel</Button><Button loading={saving} onClick={() => void save()}>{editingId ? 'Save changes' : 'Save GK question'}</Button></Group>
         </Stack>
