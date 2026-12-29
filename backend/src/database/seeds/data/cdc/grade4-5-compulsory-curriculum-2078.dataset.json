@@ -12,8 +12,8 @@
     ],
     "subject": "All compulsory curriculum subjects",
     "curriculumEdition": "2078 BS; First Edition 2079",
-    "completeness": "Grade 4–5 curriculum metadata, workloads, competencies and most subject learning outcomes are structured; Nepali Grade 4–5 reading/writing elaborations have been transcribed into a review tranche because some source-page footers identify older editions; Grade 5 textbook catalogue leads have been added without asserting curriculum-version alignment; detailed content, activities and assessment remain in progress.; Mathematics now has a grade-specific five-area/seventeen-unit hierarchy (44 content nodes across Grades 4 and 5), held at needs_review pending image-based page cross-check.; English now has explicit grade-wise Listening, Speaking, Reading and Writing skill-area parent nodes and 33 official grade-specific language-function child nodes, all source-verified from the clearly headed 2078 page 47; the 78 existing grade-wise English learning outcomes are now linked to their exact skill-area parent.; Science and Technology now has eight grade-specific learning-area parents for Grades 4 and 5; all 98 grade-wise outcomes are linked to the matching area and have normalized area keys, held at needs_review pending page/footer cross-check.; Grade 5 Mathematics Measurement sequence corrected to five units (Time, Distance, Capacity, Weight, Perimeter/Area/Volume); the separate Currency unit remains Grade 4 only.; CDC English assessment model now includes shared Grade 4–5 internal/external framework, prescribed component marks and task specifications for reading, writing, listening and speaking.; English teaching-facilitation structure now includes 10 shared pedagogical principles and 25 methods/techniques linked to both Grade 4 and Grade 5.",
-    "notes": "The complete 273-page First Edition 2079 compulsory-subject curriculum has now been inspected as a PDF copy whose cover and approval details match the official CDC catalogue record. The copy is hosted by a school website; the CDC catalogue record remains the official bibliographic source. The document contents identify six CDC-authored subject sections (Nepali, English, Mathematics, Science and Technology, Social Studies and Human Value Education, and Health/Physical/Creative Arts); the mother-tongue/local subject curriculum is developed by the local level. Table 4 prescribes 32 credit hours / 1,024 annual working hours across the grade band: Nepali 5/160, English 5/160, Mathematics 5/160, Science and Technology 5/160, Social Studies and Human Value Education 5/160, Health/Physical/Creative Arts 3/96, and Mother Tongue or Local Subject 4/128. These are credit-hour and annual-working-hour values; the source does not label the first column as weekly periods. The subject-level outcomes, detailed content sequence, activities, assessment and grade-specific differences are not yet fully transcribed. Keep dataset draft and do not apply. Subject-level competencies have now been transcribed from the Nepali (printed pp. 14–15), English (p. 45), Mathematics (p. 61), and Science and Technology (p. 22) sections: 9 Nepali, 9 English, 7 Mathematics and 7 Science and Technology statements. They are stage-level Grade 4–5 competencies, shared across both grade links, not duplicated as grade-specific outcomes. The remaining Social Studies/Human Value Education and Health/Physical/Creative Arts competency sections, all grade-wise learning outcomes, detailed content sequences, learning activities and assessment tables remain to be extracted. Additional extraction, 2026-12-29: 67 Nepali reading and writing elaborations have been transcribed from the Grade 4–5 table pages 15–20. The accessible PDF has conflicting 2075/2076 footer labels on these pages even though the surrounding volume is the 2078 compulsory curriculum; these 67 rows are all marked needs_review and must not be counted as verified until edition/page alignment is confirmed. Grade 5 bibliographic leads now include five subject-level textbook records and six edition records. The Grade 5 English catalogue entry (2023, edition 1, 200 pages), 2080 Nepali and Mathematics publication pages, the translated 2023 Science edition, and 2025 Science/Health-Physical-Creative-Arts catalogue listings are kept separate; none are linked to the 2078 curriculumVersion or curriculumSubject until exact edition compatibility is verified. The catalogue's only Grade 5 Social Studies category entry found is a 2075 title and is intentionally not added as a 2078 textbook. Additional curriculum-tree extraction (2026-12-29): the Mathematics Grade 4–5 content-area table on printed pages 62–65 yields five areas—Geometry, Arithmetic, Measurement, Statistics and Algebra—and 17 units (2, 5, 6, 2 and 2 respectively). These are now stored as separate Grade 4 and Grade 5 `CONTENT_AREA` and `UNIT` parent/child nodes (44 records). Their grade-specific outcomes remain in the learning-outcome collection. All 44 tree nodes are marked `needs_review` pending final page-image cross-check; no textbook chapter titles are inferred. English hierarchy tranche (2026-12-29): Grade 4 and Grade 5 each have four explicit skill-area nodes (Listening, Speaking, Reading and Writing), with all 78 existing English learning outcomes linked to the matching grade/skill parent. The separate language-function tables on printed page 47 provide 16 functions for Grade 4 and 17 for Grade 5; these are represented as two `CONTENT_AREA` roots and 33 `LANGUAGE_FUNCTION` child nodes. All 43 new nodes are `verified` from the CDC-hosted 2078 Grade 4–5 compulsory-curriculum PDF; the Grade 5 list intentionally differs from Grade 4 (for example, congratulating and thanking, apologising, and instructions). Science hierarchy tranche (2026-12-29): the Science and Technology chapter introduction explicitly names eight learning areas—Scientific Learning, Information and Communication Technology, Living and Environment, Classification of Living Beings, Life Process, Matter, Energy in Daily Life, and Earth and Space. Eight grade-specific parent nodes per the curriculum's Grade 4/5 outcome table have been added (16 total). All 98 existing Science outcomes now point to the corresponding parent; the previously blank area labels on 44 outcomes have been populated, and the prior `ENERGY` label is normalized to the curriculum's actual area title `DAILY_LIFE_ENERGY`. Because the accessible scan mixes inconsistent footer/page numbering, the 16 area nodes and the new parent-link metadata remain `needs_review` pending final page-image comparison; this does not change the pre-existing outcome verification state. English language-function elaboration tranche (2026-12-29): all 16 Grade 4 and 17 Grade 5 function nodes now carry grade-specific grammar topics, reading-task suggestions, writing-task suggestions and suggested working hours from the companion English elaboration matrix. Each grade's function-linked workload reconciles to 160 hours. Because the matrix pages carry inconsistent older footer labels in the accessible scan, only the function names from the clearly headed 2078 language-function table remain `verified`; matrix-derived metadata is explicitly marked `elaborationVerificationStatus: needs_review` and is not promoted to verified curriculum content. Mathematics grade-differentiated outcome tranche (2026-12-29): all 34 grade-specific unit nodes now carry the exact Grade 4 or Grade 5 expectation set from the curriculum's content-area/unit matrix on printed pages 62–65. This preserves where the grade-level progression differs (e.g., 7-digit vs 9-digit numbers, fraction identification vs conversion/operations, and bar-chart reading vs data-table/bar-chart construction). Empty cells are kept empty rather than filled by inference. Expectation metadata is `needs_review` pending independent page-image and catalogue-copy reconciliation. Grade-specific Mathematics tree correction (2026-12-29): the Grade 4 measurement sequence has six units (Time, Currency, Distance, Capacity, Weight, Perimeter/Area/Volume), while the Grade 5 sequence has five (Time, Distance, Capacity, Weight, Perimeter/Area/Volume). The Grade 5 tree no longer inherits Grade 4's separate Currency unit; Distance is 3.2, Capacity 3.3, Weight 3.4, and Perimeter/Area/Volume 3.5. Grade 5's four remaining unit codes/orders were realigned accordingly. The earlier duplicated sixth Grade 5 unit node was removed before dataset import; no already-imported database records are affected because this draft dataset has not been applied. Mathematics learning-facilitation and assessment tranche (2026-12-29): all 33 grade-specific unit nodes (17 Grade 4 and 16 Grade 5) now include concise activity suggestions and evidence/assessment ideas, paraphrased from the curriculum's detailed subject-matter sequence tables. This covers manipulatives, place-value work, fraction/decimal models, real-life measurement, bills/budgets, bar charts, algebra cards and balance models. Detailed page/footer labels in this portion of the PDF are inconsistent, so these activity and assessment fields are all marked needs_review; they are not asserted as verified official textbook chapter content. English assessment structure tranche (2026-12-29): the clear 2078-labelled English assessment section on printed pages 59–60 is now structured as 33 content nodes: one shared Grade 4–5 framework; internal/external assessment roots (50 marks each); six internal components (participation 4, reading 8, writing 8, listening 10, speaking 10, terminal tests 10); two external components (reading 25, writing 25); and explicit task-format children (including comprehension formats, story retell, mechanics, paragraph, description, letter/message/email, listen-and-act/draw/answer/follow, dictation, question-answer, picture description, read-aloud, self-description and interview). Internal components sum to 50; external components sum to 50; total assessment weight is 100. The framework links to both Grade 4 and Grade 5 English curriculum-subject records. All framework, component and task rows are verified against the 2078-labelled assessment pages; the task nodes represent suggested assessment formats, not extra assessment weight. English teaching-facilitation tranche (2026-12-29): a shared pedagogical framework now records 10 source-stated principles and 25 classroom methods/techniques from printed page 57, linked to both Grade 4 and Grade 5 English subject records. Principles include communicative and learner-centred practice, exposure, personalisation, content-language integration, classroom diversity, audiovisual/ICT support, warmth and learner autonomy. Method records include Q&A, games, demonstration, TPS, individual/pair/group work, flashcards, chants, role-play, drilling, storytelling, reading aloud, cued dialogue, audio/video, sentence starters, silent reading, dictation, copying, controlled/guided/free writing, quizzes and puzzles. All 36 records are verified against the clearly 2078-labelled English facilitation section."
+    "completeness": "Grade 4–5 curriculum metadata, workloads, competencies and most subject learning outcomes are structured; Nepali Grade 4–5 reading/writing elaborations have been transcribed into a review tranche because some source-page footers identify older editions; Grade 5 textbook catalogue leads have been added without asserting curriculum-version alignment; detailed content, activities and assessment remain in progress.; Mathematics now has a grade-specific five-area/seventeen-unit hierarchy (44 content nodes across Grades 4 and 5), held at needs_review pending image-based page cross-check.; English now has explicit grade-wise Listening, Speaking, Reading and Writing skill-area parent nodes and 33 official grade-specific language-function child nodes, all source-verified from the clearly headed 2078 page 47; the 78 existing grade-wise English learning outcomes are now linked to their exact skill-area parent.; Science and Technology now has eight grade-specific learning-area parents for Grades 4 and 5; all 98 grade-wise outcomes are linked to the matching area and have normalized area keys, held at needs_review pending page/footer cross-check.; Grade 5 Mathematics Measurement sequence corrected to five units (Time, Distance, Capacity, Weight, Perimeter/Area/Volume); the separate Currency unit remains Grade 4 only.; CDC English assessment model now includes shared Grade 4–5 internal/external framework, prescribed component marks and task specifications for reading, writing, listening and speaking.; English teaching-facilitation structure now includes 10 shared pedagogical principles and 25 methods/techniques linked to both Grade 4 and Grade 5.; Mathematics now includes grade-wise practical/project task records (15 Grade 4 and 17 Grade 5 examples) and 12 shared curriculum teaching-method records; project rows remain needs_review because of mixed footer/edition labels.",
+    "notes": "The complete 273-page First Edition 2079 compulsory-subject curriculum has now been inspected as a PDF copy whose cover and approval details match the official CDC catalogue record. The copy is hosted by a school website; the CDC catalogue record remains the official bibliographic source. The document contents identify six CDC-authored subject sections (Nepali, English, Mathematics, Science and Technology, Social Studies and Human Value Education, and Health/Physical/Creative Arts); the mother-tongue/local subject curriculum is developed by the local level. Table 4 prescribes 32 credit hours / 1,024 annual working hours across the grade band: Nepali 5/160, English 5/160, Mathematics 5/160, Science and Technology 5/160, Social Studies and Human Value Education 5/160, Health/Physical/Creative Arts 3/96, and Mother Tongue or Local Subject 4/128. These are credit-hour and annual-working-hour values; the source does not label the first column as weekly periods. The subject-level outcomes, detailed content sequence, activities, assessment and grade-specific differences are not yet fully transcribed. Keep dataset draft and do not apply. Subject-level competencies have now been transcribed from the Nepali (printed pp. 14–15), English (p. 45), Mathematics (p. 61), and Science and Technology (p. 22) sections: 9 Nepali, 9 English, 7 Mathematics and 7 Science and Technology statements. They are stage-level Grade 4–5 competencies, shared across both grade links, not duplicated as grade-specific outcomes. The remaining Social Studies/Human Value Education and Health/Physical/Creative Arts competency sections, all grade-wise learning outcomes, detailed content sequences, learning activities and assessment tables remain to be extracted. Additional extraction, 2026-12-29: 67 Nepali reading and writing elaborations have been transcribed from the Grade 4–5 table pages 15–20. The accessible PDF has conflicting 2075/2076 footer labels on these pages even though the surrounding volume is the 2078 compulsory curriculum; these 67 rows are all marked needs_review and must not be counted as verified until edition/page alignment is confirmed. Grade 5 bibliographic leads now include five subject-level textbook records and six edition records. The Grade 5 English catalogue entry (2023, edition 1, 200 pages), 2080 Nepali and Mathematics publication pages, the translated 2023 Science edition, and 2025 Science/Health-Physical-Creative-Arts catalogue listings are kept separate; none are linked to the 2078 curriculumVersion or curriculumSubject until exact edition compatibility is verified. The catalogue's only Grade 5 Social Studies category entry found is a 2075 title and is intentionally not added as a 2078 textbook. Additional curriculum-tree extraction (2026-12-29): the Mathematics Grade 4–5 content-area table on printed pages 62–65 yields five areas—Geometry, Arithmetic, Measurement, Statistics and Algebra—and 17 units (2, 5, 6, 2 and 2 respectively). These are now stored as separate Grade 4 and Grade 5 `CONTENT_AREA` and `UNIT` parent/child nodes (44 records). Their grade-specific outcomes remain in the learning-outcome collection. All 44 tree nodes are marked `needs_review` pending final page-image cross-check; no textbook chapter titles are inferred. English hierarchy tranche (2026-12-29): Grade 4 and Grade 5 each have four explicit skill-area nodes (Listening, Speaking, Reading and Writing), with all 78 existing English learning outcomes linked to the matching grade/skill parent. The separate language-function tables on printed page 47 provide 16 functions for Grade 4 and 17 for Grade 5; these are represented as two `CONTENT_AREA` roots and 33 `LANGUAGE_FUNCTION` child nodes. All 43 new nodes are `verified` from the CDC-hosted 2078 Grade 4–5 compulsory-curriculum PDF; the Grade 5 list intentionally differs from Grade 4 (for example, congratulating and thanking, apologising, and instructions). Science hierarchy tranche (2026-12-29): the Science and Technology chapter introduction explicitly names eight learning areas—Scientific Learning, Information and Communication Technology, Living and Environment, Classification of Living Beings, Life Process, Matter, Energy in Daily Life, and Earth and Space. Eight grade-specific parent nodes per the curriculum's Grade 4/5 outcome table have been added (16 total). All 98 existing Science outcomes now point to the corresponding parent; the previously blank area labels on 44 outcomes have been populated, and the prior `ENERGY` label is normalized to the curriculum's actual area title `DAILY_LIFE_ENERGY`. Because the accessible scan mixes inconsistent footer/page numbering, the 16 area nodes and the new parent-link metadata remain `needs_review` pending final page-image comparison; this does not change the pre-existing outcome verification state. English language-function elaboration tranche (2026-12-29): all 16 Grade 4 and 17 Grade 5 function nodes now carry grade-specific grammar topics, reading-task suggestions, writing-task suggestions and suggested working hours from the companion English elaboration matrix. Each grade's function-linked workload reconciles to 160 hours. Because the matrix pages carry inconsistent older footer labels in the accessible scan, only the function names from the clearly headed 2078 language-function table remain `verified`; matrix-derived metadata is explicitly marked `elaborationVerificationStatus: needs_review` and is not promoted to verified curriculum content. Mathematics grade-differentiated outcome tranche (2026-12-29): all 34 grade-specific unit nodes now carry the exact Grade 4 or Grade 5 expectation set from the curriculum's content-area/unit matrix on printed pages 62–65. This preserves where the grade-level progression differs (e.g., 7-digit vs 9-digit numbers, fraction identification vs conversion/operations, and bar-chart reading vs data-table/bar-chart construction). Empty cells are kept empty rather than filled by inference. Expectation metadata is `needs_review` pending independent page-image and catalogue-copy reconciliation. Grade-specific Mathematics tree correction (2026-12-29): the Grade 4 measurement sequence has six units (Time, Currency, Distance, Capacity, Weight, Perimeter/Area/Volume), while the Grade 5 sequence has five (Time, Distance, Capacity, Weight, Perimeter/Area/Volume). The Grade 5 tree no longer inherits Grade 4's separate Currency unit; Distance is 3.2, Capacity 3.3, Weight 3.4, and Perimeter/Area/Volume 3.5. Grade 5's four remaining unit codes/orders were realigned accordingly. The earlier duplicated sixth Grade 5 unit node was removed before dataset import; no already-imported database records are affected because this draft dataset has not been applied. Mathematics learning-facilitation and assessment tranche (2026-12-29): all 33 grade-specific unit nodes (17 Grade 4 and 16 Grade 5) now include concise activity suggestions and evidence/assessment ideas, paraphrased from the curriculum's detailed subject-matter sequence tables. This covers manipulatives, place-value work, fraction/decimal models, real-life measurement, bills/budgets, bar charts, algebra cards and balance models. Detailed page/footer labels in this portion of the PDF are inconsistent, so these activity and assessment fields are all marked needs_review; they are not asserted as verified official textbook chapter content. English assessment structure tranche (2026-12-29): the clear 2078-labelled English assessment section on printed pages 59–60 is now structured as 33 content nodes: one shared Grade 4–5 framework; internal/external assessment roots (50 marks each); six internal components (participation 4, reading 8, writing 8, listening 10, speaking 10, terminal tests 10); two external components (reading 25, writing 25); and explicit task-format children (including comprehension formats, story retell, mechanics, paragraph, description, letter/message/email, listen-and-act/draw/answer/follow, dictation, question-answer, picture description, read-aloud, self-description and interview). Internal components sum to 50; external components sum to 50; total assessment weight is 100. The framework links to both Grade 4 and Grade 5 English curriculum-subject records. All framework, component and task rows are verified against the 2078-labelled assessment pages; the task nodes represent suggested assessment formats, not extra assessment weight. English teaching-facilitation tranche (2026-12-29): a shared pedagogical framework now records 10 source-stated principles and 25 classroom methods/techniques from printed page 57, linked to both Grade 4 and Grade 5 English subject records. Principles include communicative and learner-centred practice, exposure, personalisation, content-language integration, classroom diversity, audiovisual/ICT support, warmth and learner autonomy. Method records include Q&A, games, demonstration, TPS, individual/pair/group work, flashcards, chants, role-play, drilling, storytelling, reading aloud, cued dialogue, audio/video, sentence starters, silent reading, dictation, copying, controlled/guided/free writing, quizzes and puzzles. All 36 records are verified against the clearly 2078-labelled English facilitation section. Mathematics projects and pedagogy tranche (2026-12-29): 32 grade-specific PROJECT nodes have been added from the CDC's Grade 4–5 practical/project table (15 Grade 4, 17 Grade 5), linked to the relevant area or unit nodes. Project rows are kept `needs_review` pending the source page-image/edition-footer check. The Grade 5 currency-note project is explicitly flagged because the project list includes it under Measurement although the grade-wise Grade 5 unit/outcome matrix has no separate Currency unit. A shared Mathematics pedagogy framework adds 12 verified teaching-method nodes from the curriculum's 2078-labelled facilitation-method table: inductive, problem solving, deductive, role play, model drawing, structured problem solving, collaborative learning, discussion/question-answer, exploration/research, storytelling/song, project method and game method."
   },
   "sources": [
     {
@@ -6019,6 +6019,925 @@
           "CDC-BASIC-G4-5-COMPULSORY-2078"
         ],
         "description": "Classroom method/technique explicitly listed in the CDC Grade 4–5 English curriculum."
+      },
+      {
+        "code": "BAS2078-G4-MATH-PROJECT-001",
+        "title": "Solid-object survey and labelled drawings",
+        "nodeType": "PROJECT",
+        "order": 1,
+        "parentCode": "BAS2078-G4-MATH-AREA-01-UNIT-02",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G4-MATHEMATICS",
+        "sourcePage": "51-52",
+        "sourceSection": "Mathematics > Grade 4 > Practical/Project work > Solid-object survey and labelled drawings",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "projectTask": "Collect familiar solid objects, discuss their parts with classmates and draw the objects with labelled features.",
+        "projectMode": "individual_or_group",
+        "presentationExpected": true,
+        "projectReviewNote": "Paraphrased summary of a CDC-provided sample practical/project task. The accessible PDF has inconsistent older-edition footer labels in these pages; source and grade/edition alignment require visual cross-check before promoting to verified."
+      },
+      {
+        "code": "BAS2078-G4-MATH-PROJECT-002",
+        "title": "Build a geometric model and arrange angles",
+        "nodeType": "PROJECT",
+        "order": 2,
+        "parentCode": "BAS2078-G4-MATH-AREA-01-UNIT-01",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G4-MATHEMATICS",
+        "sourcePage": "51-52",
+        "sourceSection": "Mathematics > Grade 4 > Practical/Project work > Build a geometric model and arrange angles",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "projectTask": "Use locally available wood, plywood or bamboo to build a model and present angles arranged in increasing order.",
+        "projectMode": "individual_or_group",
+        "presentationExpected": true,
+        "projectReviewNote": "Paraphrased summary of a CDC-provided sample practical/project task. The accessible PDF has inconsistent older-edition footer labels in these pages; source and grade/edition alignment require visual cross-check before promoting to verified."
+      },
+      {
+        "code": "BAS2078-G4-MATH-PROJECT-003",
+        "title": "Construct and use a measuring scale",
+        "nodeType": "PROJECT",
+        "order": 3,
+        "parentCode": "BAS2078-G4-MATH-AREA-01",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G4-MATHEMATICS",
+        "sourcePage": "51-52",
+        "sourceSection": "Mathematics > Grade 4 > Practical/Project work > Construct and use a measuring scale",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "projectTask": "Make a simple scale from locally available materials and use it to measure objects.",
+        "projectMode": "individual_or_group",
+        "presentationExpected": true,
+        "projectReviewNote": "Paraphrased summary of a CDC-provided sample practical/project task. The accessible PDF has inconsistent older-edition footer labels in these pages; source and grade/edition alignment require visual cross-check before promoting to verified."
+      },
+      {
+        "code": "BAS2078-G4-MATH-PROJECT-004",
+        "title": "Number and number-name cards",
+        "nodeType": "PROJECT",
+        "order": 4,
+        "parentCode": "BAS2078-G4-MATH-AREA-02-UNIT-01",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G4-MATHEMATICS",
+        "sourcePage": "51-52",
+        "sourceSection": "Mathematics > Grade 4 > Practical/Project work > Number and number-name cards",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "projectTask": "Create matching number cards and number-name cards, mount them in two columns and display them in the classroom.",
+        "projectMode": "individual_or_group",
+        "presentationExpected": true,
+        "projectReviewNote": "Paraphrased summary of a CDC-provided sample practical/project task. The accessible PDF has inconsistent older-edition footer labels in these pages; source and grade/edition alignment require visual cross-check before promoting to verified."
+      },
+      {
+        "code": "BAS2078-G4-MATH-PROJECT-005",
+        "title": "Fraction picture models",
+        "nodeType": "PROJECT",
+        "order": 5,
+        "parentCode": "BAS2078-G4-MATH-AREA-02-UNIT-03",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G4-MATHEMATICS",
+        "sourcePage": "51-52",
+        "sourceSection": "Mathematics > Grade 4 > Practical/Project work > Fraction picture models",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "projectTask": "Construct pictorial models representing fractions.",
+        "projectMode": "individual_or_group",
+        "presentationExpected": true,
+        "projectReviewNote": "Paraphrased summary of a CDC-provided sample practical/project task. The accessible PDF has inconsistent older-edition footer labels in these pages; source and grade/edition alignment require visual cross-check before promoting to verified."
+      },
+      {
+        "code": "BAS2078-G4-MATH-PROJECT-006",
+        "title": "Equivalent-fraction chart",
+        "nodeType": "PROJECT",
+        "order": 6,
+        "parentCode": "BAS2078-G4-MATH-AREA-02-UNIT-03",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G4-MATHEMATICS",
+        "sourcePage": "51-52",
+        "sourceSection": "Mathematics > Grade 4 > Practical/Project work > Equivalent-fraction chart",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "projectTask": "Prepare multiplication tables from 1 to 10 and present ten equivalent fractions with their models.",
+        "projectMode": "individual_or_group",
+        "presentationExpected": true,
+        "projectReviewNote": "Paraphrased summary of a CDC-provided sample practical/project task. The accessible PDF has inconsistent older-edition footer labels in these pages; source and grade/edition alignment require visual cross-check before promoting to verified."
+      },
+      {
+        "code": "BAS2078-G4-MATH-PROJECT-007",
+        "title": "Fraction-decimal-percentage chart",
+        "nodeType": "PROJECT",
+        "order": 7,
+        "parentCode": "BAS2078-G4-MATH-AREA-02-UNIT-05",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G4-MATHEMATICS",
+        "sourcePage": "51-52",
+        "sourceSection": "Mathematics > Grade 4 > Practical/Project work > Fraction-decimal-percentage chart",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "projectTask": "Create tenths and hundredths diagrams on grid paper and present each as a fraction, decimal and percentage.",
+        "projectMode": "individual_or_group",
+        "presentationExpected": true,
+        "projectReviewNote": "Paraphrased summary of a CDC-provided sample practical/project task. The accessible PDF has inconsistent older-edition footer labels in these pages; source and grade/edition alignment require visual cross-check before promoting to verified."
+      },
+      {
+        "code": "BAS2078-G4-MATH-PROJECT-008",
+        "title": "Daily activity time table",
+        "nodeType": "PROJECT",
+        "order": 8,
+        "parentCode": "BAS2078-G4-MATH-AREA-03-UNIT-01",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G4-MATHEMATICS",
+        "sourcePage": "51-52",
+        "sourceSection": "Mathematics > Grade 4 > Practical/Project work > Daily activity time table",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "projectTask": "Prepare a timetable showing time spent on daily activities such as sleeping, eating, studying and playing.",
+        "projectMode": "individual_or_group",
+        "presentationExpected": true,
+        "projectReviewNote": "Paraphrased summary of a CDC-provided sample practical/project task. The accessible PDF has inconsistent older-edition footer labels in these pages; source and grade/edition alignment require visual cross-check before promoting to verified."
+      },
+      {
+        "code": "BAS2078-G4-MATH-PROJECT-009",
+        "title": "Grid-based area and perimeter model",
+        "nodeType": "PROJECT",
+        "order": 9,
+        "parentCode": "BAS2078-G4-MATH-AREA-03-UNIT-06",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G4-MATHEMATICS",
+        "sourcePage": "51-52",
+        "sourceSection": "Mathematics > Grade 4 > Practical/Project work > Grid-based area and perimeter model",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "projectTask": "Draw a rectangle and a square on large-grid graph paper, count the cells to find area and present the chart.",
+        "projectMode": "individual_or_group",
+        "presentationExpected": true,
+        "projectReviewNote": "Paraphrased summary of a CDC-provided sample practical/project task. The accessible PDF has inconsistent older-edition footer labels in these pages; source and grade/edition alignment require visual cross-check before promoting to verified."
+      },
+      {
+        "code": "BAS2078-G4-MATH-PROJECT-010",
+        "title": "Measure the school ground",
+        "nodeType": "PROJECT",
+        "order": 10,
+        "parentCode": "BAS2078-G4-MATH-AREA-03-UNIT-03",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G4-MATHEMATICS",
+        "sourcePage": "51-52",
+        "sourceSection": "Mathematics > Grade 4 > Practical/Project work > Measure the school ground",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "projectTask": "Measure the school football ground in metres and convert the measurement to centimetres and kilometres.",
+        "projectMode": "individual_or_group",
+        "presentationExpected": true,
+        "projectReviewNote": "Paraphrased summary of a CDC-provided sample practical/project task. The accessible PDF has inconsistent older-edition footer labels in these pages; source and grade/edition alignment require visual cross-check before promoting to verified."
+      },
+      {
+        "code": "BAS2078-G4-MATH-PROJECT-011",
+        "title": "Collect and interpret local bills",
+        "nodeType": "PROJECT",
+        "order": 11,
+        "parentCode": "BAS2078-G4-MATH-AREA-04-UNIT-01",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G4-MATHEMATICS",
+        "sourcePage": "51-52",
+        "sourceSection": "Mathematics > Grade 4 > Practical/Project work > Collect and interpret local bills",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "projectTask": "Collect bills from nearby shops or institutions and list the information that can be obtained from them.",
+        "projectMode": "individual_or_group",
+        "presentationExpected": true,
+        "projectReviewNote": "Paraphrased summary of a CDC-provided sample practical/project task. The accessible PDF has inconsistent older-edition footer labels in these pages; source and grade/edition alignment require visual cross-check before promoting to verified."
+      },
+      {
+        "code": "BAS2078-G4-MATH-PROJECT-012",
+        "title": "Bar-chart photo study",
+        "nodeType": "PROJECT",
+        "order": 12,
+        "parentCode": "BAS2078-G4-MATH-AREA-04-UNIT-02",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G4-MATHEMATICS",
+        "sourcePage": "51-52",
+        "sourceSection": "Mathematics > Grade 4 > Practical/Project work > Bar-chart photo study",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "projectTask": "Photograph three bar charts found around the school or in a library, record the information shown and discuss it with classmates.",
+        "projectMode": "individual_or_group",
+        "presentationExpected": true,
+        "projectReviewNote": "Paraphrased summary of a CDC-provided sample practical/project task. The accessible PDF has inconsistent older-edition footer labels in these pages; source and grade/edition alignment require visual cross-check before promoting to verified."
+      },
+      {
+        "code": "BAS2078-G4-MATH-PROJECT-013",
+        "title": "Compare household budgets",
+        "nodeType": "PROJECT",
+        "order": 13,
+        "parentCode": "BAS2078-G4-MATH-AREA-04-UNIT-01",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G4-MATHEMATICS",
+        "sourcePage": "51-52",
+        "sourceSection": "Mathematics > Grade 4 > Practical/Project work > Compare household budgets",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "projectTask": "Compare two Grade 5 household budgets and prepare a short report using the teacher-provided data.",
+        "projectMode": "individual_or_group",
+        "presentationExpected": true,
+        "projectReviewNote": "Paraphrased summary of a CDC-provided sample practical/project task. The accessible PDF has inconsistent older-edition footer labels in these pages; source and grade/edition alignment require visual cross-check before promoting to verified."
+      },
+      {
+        "code": "BAS2078-G4-MATH-PROJECT-014",
+        "title": "Variable and constant inventory",
+        "nodeType": "PROJECT",
+        "order": 14,
+        "parentCode": "BAS2078-G4-MATH-AREA-05-UNIT-01",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G4-MATHEMATICS",
+        "sourcePage": "51-52",
+        "sourceSection": "Mathematics > Grade 4 > Practical/Project work > Variable and constant inventory",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "projectTask": "Prepare a list of examples of variable and constant quantities.",
+        "projectMode": "individual_or_group",
+        "presentationExpected": true,
+        "projectReviewNote": "Paraphrased summary of a CDC-provided sample practical/project task. The accessible PDF has inconsistent older-edition footer labels in these pages; source and grade/edition alignment require visual cross-check before promoting to verified."
+      },
+      {
+        "code": "BAS2078-G4-MATH-PROJECT-015",
+        "title": "Bracketed-operation statement models",
+        "nodeType": "PROJECT",
+        "order": 15,
+        "parentCode": "BAS2078-G4-MATH-AREA-05-UNIT-01",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G4-MATHEMATICS",
+        "sourcePage": "51-52",
+        "sourceSection": "Mathematics > Grade 4 > Practical/Project work > Bracketed-operation statement models",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "projectTask": "Write two mathematical statements for each of addition, subtraction, multiplication and division, and prepare a visual representation using brackets.",
+        "projectMode": "individual_or_group",
+        "presentationExpected": true,
+        "projectReviewNote": "Paraphrased summary of a CDC-provided sample practical/project task. The accessible PDF has inconsistent older-edition footer labels in these pages; source and grade/edition alignment require visual cross-check before promoting to verified."
+      },
+      {
+        "code": "BAS2078-G5-MATH-PROJECT-001",
+        "title": "Solid-object feature register",
+        "nodeType": "PROJECT",
+        "order": 1,
+        "parentCode": "BAS2078-G5-MATH-AREA-01-UNIT-02",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G5-MATHEMATICS",
+        "sourcePage": "52-53",
+        "sourceSection": "Mathematics > Grade 5 > Practical/Project work > Solid-object feature register",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "projectTask": "Collect familiar solids and record the number of vertices, faces and edges for each object.",
+        "projectMode": "individual_or_group",
+        "presentationExpected": true,
+        "projectReviewNote": "Paraphrased summary of a CDC-provided sample practical/project task. The accessible PDF has inconsistent older-edition footer labels in these pages; source and grade/edition alignment require visual cross-check before promoting to verified."
+      },
+      {
+        "code": "BAS2078-G5-MATH-PROJECT-002",
+        "title": "Quadrilateral angle chart",
+        "nodeType": "PROJECT",
+        "order": 2,
+        "parentCode": "BAS2078-G5-MATH-AREA-01-UNIT-01",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G5-MATHEMATICS",
+        "sourcePage": "52-53",
+        "sourceSection": "Mathematics > Grade 5 > Practical/Project work > Quadrilateral angle chart",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "projectTask": "Draw a quadrilateral on chart paper, measure its angles and present the results.",
+        "projectMode": "individual_or_group",
+        "presentationExpected": true,
+        "projectReviewNote": "Paraphrased summary of a CDC-provided sample practical/project task. The accessible PDF has inconsistent older-edition footer labels in these pages; source and grade/edition alignment require visual cross-check before promoting to verified."
+      },
+      {
+        "code": "BAS2078-G5-MATH-PROJECT-003",
+        "title": "Sieve of Eratosthenes model",
+        "nodeType": "PROJECT",
+        "order": 3,
+        "parentCode": "BAS2078-G5-MATH-AREA-02-UNIT-01",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G5-MATHEMATICS",
+        "sourcePage": "52-53",
+        "sourceSection": "Mathematics > Grade 5 > Practical/Project work > Sieve of Eratosthenes model",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "projectTask": "Prepare a sieve chart and identify prime and composite numbers from 1 to 100.",
+        "projectMode": "individual_or_group",
+        "presentationExpected": true,
+        "projectReviewNote": "Paraphrased summary of a CDC-provided sample practical/project task. The accessible PDF has inconsistent older-edition footer labels in these pages; source and grade/edition alignment require visual cross-check before promoting to verified."
+      },
+      {
+        "code": "BAS2078-G5-MATH-PROJECT-004",
+        "title": "Prime and composite roll-number groups",
+        "nodeType": "PROJECT",
+        "order": 4,
+        "parentCode": "BAS2078-G5-MATH-AREA-02-UNIT-01",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G5-MATHEMATICS",
+        "sourcePage": "52-53",
+        "sourceSection": "Mathematics > Grade 5 > Practical/Project work > Prime and composite roll-number groups",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "projectTask": "List classmates' names and roll numbers, classify the roll numbers as prime or composite and display the groups.",
+        "projectMode": "individual_or_group",
+        "presentationExpected": true,
+        "projectReviewNote": "Paraphrased summary of a CDC-provided sample practical/project task. The accessible PDF has inconsistent older-edition footer labels in these pages; source and grade/edition alignment require visual cross-check before promoting to verified."
+      },
+      {
+        "code": "BAS2078-G5-MATH-PROJECT-005",
+        "title": "Fraction addition and subtraction models",
+        "nodeType": "PROJECT",
+        "order": 5,
+        "parentCode": "BAS2078-G5-MATH-AREA-02-UNIT-03",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G5-MATHEMATICS",
+        "sourcePage": "52-53",
+        "sourceSection": "Mathematics > Grade 5 > Practical/Project work > Fraction addition and subtraction models",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "projectTask": "Use transparent sheets to show addition and subtraction of fractions with like and unlike denominators pictorially.",
+        "projectMode": "individual_or_group",
+        "presentationExpected": true,
+        "projectReviewNote": "Paraphrased summary of a CDC-provided sample practical/project task. The accessible PDF has inconsistent older-edition footer labels in these pages; source and grade/edition alignment require visual cross-check before promoting to verified."
+      },
+      {
+        "code": "BAS2078-G5-MATH-PROJECT-006",
+        "title": "Currency-note collection and total",
+        "nodeType": "PROJECT",
+        "order": 6,
+        "parentCode": "BAS2078-G5-MATH-AREA-03",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G5-MATHEMATICS",
+        "sourcePage": "52-53",
+        "sourceSection": "Mathematics > Grade 5 > Practical/Project work > Currency-note collection and total",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "projectTask": "Collect examples of notes in use, mount them on card and calculate the total value. The source places this in the measurement project list although Grade 5 has no separate Currency unit in the grade-wise outcome table.",
+        "projectMode": "individual_or_group",
+        "presentationExpected": true,
+        "projectReviewNote": "Potential curriculum alignment discrepancy: retain under Measurement area for review; do not create or infer a Grade 5 Currency unit."
+      },
+      {
+        "code": "BAS2078-G5-MATH-PROJECT-007",
+        "title": "Classroom area and volume survey",
+        "nodeType": "PROJECT",
+        "order": 7,
+        "parentCode": "BAS2078-G5-MATH-AREA-03-UNIT-05",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G5-MATHEMATICS",
+        "sourcePage": "52-53",
+        "sourceSection": "Mathematics > Grade 5 > Practical/Project work > Classroom area and volume survey",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "projectTask": "Measure classroom length, width and height, record the measurements, calculate its area and volume and present the results.",
+        "projectMode": "individual_or_group",
+        "presentationExpected": true,
+        "projectReviewNote": "Paraphrased summary of a CDC-provided sample practical/project task. The accessible PDF has inconsistent older-edition footer labels in these pages; source and grade/edition alignment require visual cross-check before promoting to verified."
+      },
+      {
+        "code": "BAS2078-G5-MATH-PROJECT-008",
+        "title": "Book surface measurement",
+        "nodeType": "PROJECT",
+        "order": 8,
+        "parentCode": "BAS2078-G5-MATH-AREA-03-UNIT-05",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G5-MATHEMATICS",
+        "sourcePage": "52-53",
+        "sourceSection": "Mathematics > Grade 5 > Practical/Project work > Book surface measurement",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "projectTask": "Measure a book's length and width and calculate its area and perimeter.",
+        "projectMode": "individual_or_group",
+        "presentationExpected": true,
+        "projectReviewNote": "Paraphrased summary of a CDC-provided sample practical/project task. The accessible PDF has inconsistent older-edition footer labels in these pages; source and grade/edition alignment require visual cross-check before promoting to verified."
+      },
+      {
+        "code": "BAS2078-G5-MATH-PROJECT-009",
+        "title": "Cuboid-box volume study",
+        "nodeType": "PROJECT",
+        "order": 9,
+        "parentCode": "BAS2078-G5-MATH-AREA-03-UNIT-05",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G5-MATHEMATICS",
+        "sourcePage": "52-53",
+        "sourceSection": "Mathematics > Grade 5 > Practical/Project work > Cuboid-box volume study",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "projectTask": "Collect cardboard boxes, measure length, width and height with a tape and calculate each volume.",
+        "projectMode": "individual_or_group",
+        "presentationExpected": true,
+        "projectReviewNote": "Paraphrased summary of a CDC-provided sample practical/project task. The accessible PDF has inconsistent older-edition footer labels in these pages; source and grade/edition alignment require visual cross-check before promoting to verified."
+      },
+      {
+        "code": "BAS2078-G5-MATH-PROJECT-010",
+        "title": "Household food bill",
+        "nodeType": "PROJECT",
+        "order": 10,
+        "parentCode": "BAS2078-G5-MATH-AREA-04-UNIT-01",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G5-MATHEMATICS",
+        "sourcePage": "52-53",
+        "sourceSection": "Mathematics > Grade 5 > Practical/Project work > Household food bill",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "projectTask": "Prepare a bill for food items purchased for the household and discuss the information that can be obtained from it.",
+        "projectMode": "individual_or_group",
+        "presentationExpected": true,
+        "projectReviewNote": "Paraphrased summary of a CDC-provided sample practical/project task. The accessible PDF has inconsistent older-edition footer labels in these pages; source and grade/edition alignment require visual cross-check before promoting to verified."
+      },
+      {
+        "code": "BAS2078-G5-MATH-PROJECT-011",
+        "title": "Saraswati Puja estimated budget",
+        "nodeType": "PROJECT",
+        "order": 11,
+        "parentCode": "BAS2078-G5-MATH-AREA-04-UNIT-01",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G5-MATHEMATICS",
+        "sourcePage": "52-53",
+        "sourceSection": "Mathematics > Grade 5 > Practical/Project work > Saraswati Puja estimated budget",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "projectTask": "Identify likely expenditure sources and prepare an estimated budget for a school Saraswati Puja programme.",
+        "projectMode": "individual_or_group",
+        "presentationExpected": true,
+        "projectReviewNote": "Paraphrased summary of a CDC-provided sample practical/project task. The accessible PDF has inconsistent older-edition footer labels in these pages; source and grade/edition alignment require visual cross-check before promoting to verified."
+      },
+      {
+        "code": "BAS2078-G5-MATH-PROJECT-012",
+        "title": "Republic Day activity budget",
+        "nodeType": "PROJECT",
+        "order": 12,
+        "parentCode": "BAS2078-G5-MATH-AREA-04-UNIT-01",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G5-MATHEMATICS",
+        "sourcePage": "52-53",
+        "sourceSection": "Mathematics > Grade 5 > Practical/Project work > Republic Day activity budget",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "projectTask": "Identify sources of expenditure and prepare an estimated budget for a community Republic Day activity.",
+        "projectMode": "individual_or_group",
+        "presentationExpected": true,
+        "projectReviewNote": "Paraphrased summary of a CDC-provided sample practical/project task. The accessible PDF has inconsistent older-edition footer labels in these pages; source and grade/edition alignment require visual cross-check before promoting to verified."
+      },
+      {
+        "code": "BAS2078-G5-MATH-PROJECT-013",
+        "title": "Household gender-count bar chart",
+        "nodeType": "PROJECT",
+        "order": 13,
+        "parentCode": "BAS2078-G5-MATH-AREA-04-UNIT-02",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G5-MATHEMATICS",
+        "sourcePage": "52-53",
+        "sourceSection": "Mathematics > Grade 5 > Practical/Project work > Household gender-count bar chart",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "projectTask": "Record the number of women and men in the household and present the data in a bar chart on grid paper.",
+        "projectMode": "individual_or_group",
+        "presentationExpected": true,
+        "projectReviewNote": "Paraphrased summary of a CDC-provided sample practical/project task. The accessible PDF has inconsistent older-edition footer labels in these pages; source and grade/edition alignment require visual cross-check before promoting to verified."
+      },
+      {
+        "code": "BAS2078-G5-MATH-PROJECT-014",
+        "title": "Community occupation survey",
+        "nodeType": "PROJECT",
+        "order": 14,
+        "parentCode": "BAS2078-G5-MATH-AREA-04-UNIT-02",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G5-MATHEMATICS",
+        "sourcePage": "52-53",
+        "sourceSection": "Mathematics > Grade 5 > Practical/Project work > Community occupation survey",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "projectTask": "Ask 25 people in the neighbourhood about their occupations, prepare a table and make a bar chart from the results.",
+        "projectMode": "individual_or_group",
+        "presentationExpected": true,
+        "projectReviewNote": "Paraphrased summary of a CDC-provided sample practical/project task. The accessible PDF has inconsistent older-edition footer labels in these pages; source and grade/edition alignment require visual cross-check before promoting to verified."
+      },
+      {
+        "code": "BAS2078-G5-MATH-PROJECT-015",
+        "title": "Like and unlike algebraic terms chart",
+        "nodeType": "PROJECT",
+        "order": 15,
+        "parentCode": "BAS2078-G5-MATH-AREA-05-UNIT-01",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G5-MATHEMATICS",
+        "sourcePage": "52-53",
+        "sourceSection": "Mathematics > Grade 5 > Practical/Project work > Like and unlike algebraic terms chart",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "projectTask": "Collect or write algebraic terms, sort like and unlike terms into a table on card and present it.",
+        "projectMode": "individual_or_group",
+        "presentationExpected": true,
+        "projectReviewNote": "Paraphrased summary of a CDC-provided sample practical/project task. The accessible PDF has inconsistent older-edition footer labels in these pages; source and grade/edition alignment require visual cross-check before promoting to verified."
+      },
+      {
+        "code": "BAS2078-G5-MATH-PROJECT-016",
+        "title": "Five one-variable equations",
+        "nodeType": "PROJECT",
+        "order": 16,
+        "parentCode": "BAS2078-G5-MATH-AREA-05-UNIT-02",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G5-MATHEMATICS",
+        "sourcePage": "52-53",
+        "sourceSection": "Mathematics > Grade 5 > Practical/Project work > Five one-variable equations",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "projectTask": "Create and solve five equations and present the solutions on chart paper.",
+        "projectMode": "individual_or_group",
+        "presentationExpected": true,
+        "projectReviewNote": "Paraphrased summary of a CDC-provided sample practical/project task. The accessible PDF has inconsistent older-edition footer labels in these pages; source and grade/edition alignment require visual cross-check before promoting to verified."
+      },
+      {
+        "code": "BAS2078-G5-MATH-PROJECT-017",
+        "title": "Four-operation equation sentences",
+        "nodeType": "PROJECT",
+        "order": 17,
+        "parentCode": "BAS2078-G5-MATH-AREA-05-UNIT-02",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G5-MATHEMATICS",
+        "sourcePage": "52-53",
+        "sourceSection": "Mathematics > Grade 5 > Practical/Project work > Four-operation equation sentences",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "projectTask": "Write two equation-based mathematical statements for each of addition, subtraction, multiplication and division, and illustrate how to solve them.",
+        "projectMode": "individual_or_group",
+        "presentationExpected": true,
+        "projectReviewNote": "Paraphrased summary of a CDC-provided sample practical/project task. The accessible PDF has inconsistent older-edition footer labels in these pages; source and grade/edition alignment require visual cross-check before promoting to verified."
+      },
+      {
+        "code": "BAS2078-G4-5-MATH-PEDAGOGY",
+        "title": "Mathematics teaching methods — Grades 4–5",
+        "nodeType": "PEDAGOGICAL_FRAMEWORK",
+        "order": 1,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCodes": [
+          "BAS2078-G4-MATHEMATICS",
+          "BAS2078-G5-MATHEMATICS"
+        ],
+        "sourcePage": "52-54",
+        "sourceSection": "Mathematics > Learning facilitation methods and processes",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Shared teaching-method framework for Grade 4 and Grade 5 Mathematics, linked to both grade-specific curriculum-subject records."
+      },
+      {
+        "code": "BAS2078-G4-5-MATH-PEDAGOGY-METHOD-INDUCTIVE",
+        "title": "Inductive method",
+        "nodeType": "TEACHING_METHOD",
+        "order": 1,
+        "parentCode": "BAS2078-G4-5-MATH-PEDAGOGY",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCodes": [
+          "BAS2078-G4-MATHEMATICS",
+          "BAS2078-G5-MATHEMATICS"
+        ],
+        "sourcePage": "53-54",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Collect information, observe patterns, analyse, verify and draw conclusions."
+      },
+      {
+        "code": "BAS2078-G4-5-MATH-PEDAGOGY-METHOD-PROBLEM_SOLVING",
+        "title": "Problem-solving method",
+        "nodeType": "TEACHING_METHOD",
+        "order": 2,
+        "parentCode": "BAS2078-G4-5-MATH-PEDAGOGY",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCodes": [
+          "BAS2078-G4-MATHEMATICS",
+          "BAS2078-G5-MATHEMATICS"
+        ],
+        "sourcePage": "53-54",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Understand the problem, plan, carry out the plan, review the work and check the result."
+      },
+      {
+        "code": "BAS2078-G4-5-MATH-PEDAGOGY-METHOD-DEDUCTIVE",
+        "title": "Deductive method",
+        "nodeType": "TEACHING_METHOD",
+        "order": 3,
+        "parentCode": "BAS2078-G4-5-MATH-PEDAGOGY",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCodes": [
+          "BAS2078-G4-MATHEMATICS",
+          "BAS2078-G5-MATHEMATICS"
+        ],
+        "sourcePage": "53-54",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Present the problem, identify and apply the required formula, explain, analyse and generalise."
+      },
+      {
+        "code": "BAS2078-G4-5-MATH-PEDAGOGY-METHOD-ROLE_PLAY",
+        "title": "Role play",
+        "nodeType": "TEACHING_METHOD",
+        "order": 4,
+        "parentCode": "BAS2078-G4-5-MATH-PEDAGOGY",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCodes": [
+          "BAS2078-G4-MATHEMATICS",
+          "BAS2078-G5-MATHEMATICS"
+        ],
+        "sourcePage": "53-54",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Discuss a context and roles, enact them, then discuss and draw conclusions."
+      },
+      {
+        "code": "BAS2078-G4-5-MATH-PEDAGOGY-METHOD-MODEL_DRAWING",
+        "title": "Model-drawing method",
+        "nodeType": "TEACHING_METHOD",
+        "order": 5,
+        "parentCode": "BAS2078-G4-5-MATH-PEDAGOGY",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCodes": [
+          "BAS2078-G4-MATHEMATICS",
+          "BAS2078-G5-MATHEMATICS"
+        ],
+        "sourcePage": "53-54",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Understand the problem, represent it pictorially and solve through the model."
+      },
+      {
+        "code": "BAS2078-G4-5-MATH-PEDAGOGY-METHOD-STRUCTURED_PROBLEM_SOLVING",
+        "title": "Structured problem-solving",
+        "nodeType": "TEACHING_METHOD",
+        "order": 6,
+        "parentCode": "BAS2078-G4-5-MATH-PEDAGOGY",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCodes": [
+          "BAS2078-G4-MATHEMATICS",
+          "BAS2078-G5-MATHEMATICS"
+        ],
+        "sourcePage": "53-54",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Present the problem, work individually/in pairs/in groups, present findings and summarise."
+      },
+      {
+        "code": "BAS2078-G4-5-MATH-PEDAGOGY-METHOD-COLLABORATIVE_LEARNING",
+        "title": "Collaborative learning",
+        "nodeType": "TEACHING_METHOD",
+        "order": 7,
+        "parentCode": "BAS2078-G4-5-MATH-PEDAGOGY",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCodes": [
+          "BAS2078-G4-MATHEMATICS",
+          "BAS2078-G5-MATHEMATICS"
+        ],
+        "sourcePage": "53-54",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Form groups, present a problem and support group discussion, analysis and conclusion."
+      },
+      {
+        "code": "BAS2078-G4-5-MATH-PEDAGOGY-METHOD-DISCUSSION_QA",
+        "title": "Discussion and question-answer",
+        "nodeType": "TEACHING_METHOD",
+        "order": 8,
+        "parentCode": "BAS2078-G4-5-MATH-PEDAGOGY",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCodes": [
+          "BAS2078-G4-MATHEMATICS",
+          "BAS2078-G5-MATHEMATICS"
+        ],
+        "sourcePage": "53-54",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Use teacher–student and student–student questions to surface prior knowledge and assess understanding."
+      },
+      {
+        "code": "BAS2078-G4-5-MATH-PEDAGOGY-METHOD-EXPLORATION_RESEARCH",
+        "title": "Exploration and research",
+        "nodeType": "TEACHING_METHOD",
+        "order": 9,
+        "parentCode": "BAS2078-G4-5-MATH-PEDAGOGY",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCodes": [
+          "BAS2078-G4-MATHEMATICS",
+          "BAS2078-G5-MATHEMATICS"
+        ],
+        "sourcePage": "53-54",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Present a question, discuss how to investigate, let learners investigate and present conclusions."
+      },
+      {
+        "code": "BAS2078-G4-5-MATH-PEDAGOGY-METHOD-STORY_SONG",
+        "title": "Storytelling and song",
+        "nodeType": "TEACHING_METHOD",
+        "order": 10,
+        "parentCode": "BAS2078-G4-5-MATH-PEDAGOGY",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCodes": [
+          "BAS2078-G4-MATHEMATICS",
+          "BAS2078-G5-MATHEMATICS"
+        ],
+        "sourcePage": "53-54",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Introduce mathematical ideas through stories or songs, such as fractions and number operations."
+      },
+      {
+        "code": "BAS2078-G4-5-MATH-PEDAGOGY-METHOD-PROJECT_METHOD",
+        "title": "Project method",
+        "nodeType": "TEACHING_METHOD",
+        "order": 11,
+        "parentCode": "BAS2078-G4-5-MATH-PEDAGOGY",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCodes": [
+          "BAS2078-G4-MATHEMATICS",
+          "BAS2078-G5-MATHEMATICS"
+        ],
+        "sourcePage": "53-54",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Present a problem, plan the project, carry it out, keep records, analyse and present conclusions."
+      },
+      {
+        "code": "BAS2078-G4-5-MATH-PEDAGOGY-METHOD-GAME_METHOD",
+        "title": "Game method",
+        "nodeType": "TEACHING_METHOD",
+        "order": 12,
+        "parentCode": "BAS2078-G4-5-MATH-PEDAGOGY",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCodes": [
+          "BAS2078-G4-MATHEMATICS",
+          "BAS2078-G5-MATHEMATICS"
+        ],
+        "sourcePage": "53-54",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Use structured games to practise place value, rounding, prime/composite numbers, equations, graphs and polygons."
       }
     ],
     "cdc_learning_outcomes": [
