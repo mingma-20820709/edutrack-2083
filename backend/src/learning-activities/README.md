@@ -636,3 +636,16 @@ Four more lesson-day records have been added from the Unit 15 learning-outcome c
 - Day 9 — printed page 263 / physical PDF page 264: identify and use honorific forms and appropriate levels of honorific expression.
 
 Unit 15 now has Days 1-9 represented. Overall Grade 4 Nepali seed totals are **430 normalized outcomes across 157 lesson-day records**. Day 10 onward remains to be extracted before Unit 15 can be marked complete. No database import has been performed.
+
+
+### Unit 15 completion — Days 10-11
+
+The final two daily tables have been added:
+- Day 10 — printed page 265 / physical PDF page 267: transcribe the specified paragraph; identify and use joined and separated word forms (पदयोग / पदवियोग); edit and rewrite text using correct word spacing.
+- Day 11 — printed page 266 / physical PDF page 268: rewrite a guided story with changed characters; produce a coherent guided story with title, context and conclusion; present the rewritten story orally.
+
+The source labels this unit as 11 work-hours and provides daily lesson tables through Day 11. Unit 15, **साथी**, is now marked complete in the extraction: Days 1-11. The detailed row-by-row audit of Units 1-2 remains outstanding.
+
+The Grade 4 Nepali teacher-guide seed now has **445 normalized outcomes across 159 lesson-day records**. All 15 units have at least one recorded lesson sequence, and Units 13-15 are complete. These counts refer to source-backed seed entries, not database records. No database import has been performed.
+
+Source: *Nepali Teacher Guide, Grade 4*, first edition 2080, Unit 15, printed pages 250-266, https://tejbinayak.edu.np/wp-content/uploads/2025/06/TG-Nepali-Grade-4.pdf.
