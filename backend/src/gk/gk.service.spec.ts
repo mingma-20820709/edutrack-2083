@@ -143,6 +143,8 @@ describe('GkService', () => {
     expect(generated.options).toHaveLength(4);
     expect(generated.options.filter((option: any) => option.isCorrect)).toHaveLength(1);
     expect(generated.knowledgeRecordIds).toHaveLength(4);
+    expect(generated.options.every((option: any) => option.knowledgeRecordId)).toBe(true);
+    expect(new Set(generated.options.map((option: any) => String(option.knowledgeRecordId))).size).toBe(4);
     expect(new Set(generated.options.map((option: any) => option.text)).size).toBe(4);
   });
 
