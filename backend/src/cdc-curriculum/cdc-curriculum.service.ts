@@ -1,6 +1,7 @@
 import { BadRequestException, ConflictException, Injectable, NotFoundException } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model, Types } from 'mongoose';
+import { CurriculumSource } from '../learning-activities/schemas/learning-activity.schema.js';
 import {
   CdcCurriculumLesson, CdcCurriculumSubject, CdcCurriculumTopic, CdcCurriculumUnit,
   CdcCurriculumDomain, CdcCurriculumCompetency, CdcCurriculumTheme,
@@ -14,6 +15,7 @@ type CurriculumFilters = {
 @Injectable()
 export class CdcCurriculumService {
   constructor(
+    @InjectModel(CurriculumSource.name) private readonly sources: Model<CurriculumSource>,
     @InjectModel(CdcCurriculumSubject.name) private readonly subjects: Model<CdcCurriculumSubject>,
     @InjectModel(CdcCurriculumUnit.name) private readonly units: Model<CdcCurriculumUnit>,
     @InjectModel(CdcCurriculumLesson.name) private readonly lessons: Model<CdcCurriculumLesson>,
@@ -75,12 +77,30 @@ export class CdcCurriculumService {
     descriptionNe?: string; parentCode?: string; subjectCode?: string; order?: number;
     sourceLocation: Record<string, unknown>;
   }) {
+    if (!Types.ObjectId.isValid(dto.sourceId)) {
+      throw new BadRequestException('Invalid curriculum source id.');
+    }
+    const source = await this.sources.findById(dto.sourceId)
+      .select({ sourceCode: 1, curriculumVersion: 1, isActive: 1 })
+      .lean()
+      .exec();
+    if (!source || !source.isActive) {
+      throw new BadRequestException('The selected curriculum source does not exist or is inactive.');
+    }
+    const normalizedSourceCode = dto.sourceCode.trim().toUpperCase();
+    if (source.sourceCode !== normalizedSourceCode) {
+      throw new BadRequestException('sourceCode does not match the selected curriculum source.');
+    }
+    const requestedVersion = dto.sourceVersion.trim();
+    if (source.curriculumVersion?.trim() && source.curriculumVersion.trim() !== requestedVersion) {
+      throw new BadRequestException('sourceVersion does not match the selected curriculum source version.');
+    }
     if ((dto.grade === 0 && dto.educationLevel !== 'ECED') || (dto.grade > 0 && dto.educationLevel === 'ECED')) {
       throw new BadRequestException('ECED records must use grade 0; BASIC and SECONDARY records must use grades 1–12.');
     }
     const common = {
-      sourceId: dto.sourceId, sourceCode: dto.sourceCode.trim().toUpperCase(),
-      sourceVersion: dto.sourceVersion.trim(), educationLevel: dto.educationLevel,
+      sourceId: new Types.ObjectId(dto.sourceId), sourceCode: normalizedSourceCode,
+      sourceVersion: requestedVersion, educationLevel: dto.educationLevel,
       grade: dto.grade, subjectCode: dto.subjectCode?.trim().toUpperCase(),
       sourceLocation: dto.sourceLocation, verificationStatus: 'pending_review', isActive: true,
     };
