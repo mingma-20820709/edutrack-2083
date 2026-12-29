@@ -122,6 +122,60 @@ describe('GkService', () => {
     });
   });
 
+  it('invalidates prior verification when factual knowledge content is edited', async () => {
+    const id = new Types.ObjectId();
+    const record: any = {
+      _id: id,
+      scope: 'global',
+      knowledgeScope: 'NEPAL',
+      categoryId: new Types.ObjectId(),
+      title: 'Old title',
+      recordType: 'PLACE',
+      attributes: [],
+      relationships: [],
+      sources: [{ name: 'Official source', url: 'https://example.org' }],
+      verificationStatus: 'verified',
+      verifiedAt: new Date('2025-01-01T00:00:00.000Z'),
+      status: 'approved',
+      reviewedBy: new Types.ObjectId(),
+      reviewedAt: new Date('2025-01-02T00:00:00.000Z'),
+      save: vi.fn().mockResolvedValue(undefined),
+    };
+    knowledgeModel.findOne.mockResolvedValue(record);
+    vi.spyOn(service as any, 'assertCategory').mockResolvedValue(undefined);
+    vi.spyOn(service as any, 'assertKnowledgeCategoryScope').mockResolvedValue(undefined);
+    vi.spyOn(service as any, 'assertKnowledgeRelationships').mockResolvedValue(undefined);
+
+    await service.updateKnowledgeRecord(String(id), { title: 'Corrected title' } as any);
+
+    expect(record.title).toBe('Corrected title');
+    expect(record.verificationStatus).toBe('needs_review');
+    expect(record.verifiedAt).toBeUndefined();
+    expect(record.reviewedBy).toBeUndefined();
+    expect(record.reviewedAt).toBeUndefined();
+    expect(record.status).toBe('pending');
+    expect(record.save).toHaveBeenCalledOnce();
+  });
+
+  it('requires factual edits and re-verification to happen in separate actions', async () => {
+    const id = new Types.ObjectId();
+    const record: any = {
+      _id: id, scope: 'global', knowledgeScope: 'NEPAL',
+      categoryId: new Types.ObjectId(), title: 'Existing title', recordType: 'PLACE',
+      attributes: [], relationships: [], sources: [{ name: 'Official source' }],
+      verificationStatus: 'verified', status: 'approved',
+    };
+    knowledgeModel.findOne.mockResolvedValue(record);
+    vi.spyOn(service as any, 'assertCategory').mockResolvedValue(undefined);
+    vi.spyOn(service as any, 'assertKnowledgeCategoryScope').mockResolvedValue(undefined);
+    vi.spyOn(service as any, 'assertKnowledgeRelationships').mockResolvedValue(undefined);
+
+    await expect(service.updateKnowledgeRecord(String(id), {
+      title: 'Changed title', verificationStatus: 'verified',
+    } as any)).rejects.toThrow(/verify the knowledge record in a separate action/);
+    expect(record.title).toBe('Existing title');
+  });
+
   it('does not allow a newly submitted knowledge record to self-certify as verified', async () => {
     await expect(service.createKnowledgeRecord({
       verificationStatus: 'verified',
