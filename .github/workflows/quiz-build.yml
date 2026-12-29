@@ -48,6 +48,8 @@ jobs:
           cache-dependency-path: backend/package-lock.json
       - run: npm install --package-lock=true --legacy-peer-deps --no-audit --no-fund
       - run: npm run build
+      - name: Audit every checked-in CDC dataset (read-only)
+        run: npm run audit:cdc:master
       - name: Validate CDC datasets and exercise isolated MongoDB import
         run: |
           touch .env
