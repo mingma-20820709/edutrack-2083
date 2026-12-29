@@ -12,8 +12,8 @@
     ],
     "subject": "All compulsory curriculum subjects",
     "curriculumEdition": "2078 BS; First Edition 2079",
-    "completeness": "Grade 4–5 curriculum metadata, workloads, competencies and most subject learning outcomes are structured; Nepali Grade 4–5 reading/writing elaborations have been transcribed into a review tranche because some source-page footers identify older editions; Grade 5 textbook catalogue leads have been added without asserting curriculum-version alignment; detailed content, activities and assessment remain in progress.; Mathematics now has a grade-specific five-area/seventeen-unit hierarchy (44 content nodes across Grades 4 and 5), held at needs_review pending image-based page cross-check.; English now has explicit grade-wise Listening, Speaking, Reading and Writing skill-area parent nodes and 33 official grade-specific language-function child nodes, all source-verified from the clearly headed 2078 page 47; the 78 existing grade-wise English learning outcomes are now linked to their exact skill-area parent.",
-    "notes": "The complete 273-page First Edition 2079 compulsory-subject curriculum has now been inspected as a PDF copy whose cover and approval details match the official CDC catalogue record. The copy is hosted by a school website; the CDC catalogue record remains the official bibliographic source. The document contents identify six CDC-authored subject sections (Nepali, English, Mathematics, Science and Technology, Social Studies and Human Value Education, and Health/Physical/Creative Arts); the mother-tongue/local subject curriculum is developed by the local level. Table 4 prescribes 32 credit hours / 1,024 annual working hours across the grade band: Nepali 5/160, English 5/160, Mathematics 5/160, Science and Technology 5/160, Social Studies and Human Value Education 5/160, Health/Physical/Creative Arts 3/96, and Mother Tongue or Local Subject 4/128. These are credit-hour and annual-working-hour values; the source does not label the first column as weekly periods. The subject-level outcomes, detailed content sequence, activities, assessment and grade-specific differences are not yet fully transcribed. Keep dataset draft and do not apply. Subject-level competencies have now been transcribed from the Nepali (printed pp. 14–15), English (p. 45), Mathematics (p. 61), and Science and Technology (p. 22) sections: 9 Nepali, 9 English, 7 Mathematics and 7 Science and Technology statements. They are stage-level Grade 4–5 competencies, shared across both grade links, not duplicated as grade-specific outcomes. The remaining Social Studies/Human Value Education and Health/Physical/Creative Arts competency sections, all grade-wise learning outcomes, detailed content sequences, learning activities and assessment tables remain to be extracted. Additional extraction, 2026-12-29: 67 Nepali reading and writing elaborations have been transcribed from the Grade 4–5 table pages 15–20. The accessible PDF has conflicting 2075/2076 footer labels on these pages even though the surrounding volume is the 2078 compulsory curriculum; these 67 rows are all marked needs_review and must not be counted as verified until edition/page alignment is confirmed. Grade 5 bibliographic leads now include five subject-level textbook records and six edition records. The Grade 5 English catalogue entry (2023, edition 1, 200 pages), 2080 Nepali and Mathematics publication pages, the translated 2023 Science edition, and 2025 Science/Health-Physical-Creative-Arts catalogue listings are kept separate; none are linked to the 2078 curriculumVersion or curriculumSubject until exact edition compatibility is verified. The catalogue's only Grade 5 Social Studies category entry found is a 2075 title and is intentionally not added as a 2078 textbook. Additional curriculum-tree extraction (2026-12-29): the Mathematics Grade 4–5 content-area table on printed pages 62–65 yields five areas—Geometry, Arithmetic, Measurement, Statistics and Algebra—and 17 units (2, 5, 6, 2 and 2 respectively). These are now stored as separate Grade 4 and Grade 5 `CONTENT_AREA` and `UNIT` parent/child nodes (44 records). Their grade-specific outcomes remain in the learning-outcome collection. All 44 tree nodes are marked `needs_review` pending final page-image cross-check; no textbook chapter titles are inferred. English hierarchy tranche (2026-12-29): Grade 4 and Grade 5 each have four explicit skill-area nodes (Listening, Speaking, Reading and Writing), with all 78 existing English learning outcomes linked to the matching grade/skill parent. The separate language-function tables on printed page 47 provide 16 functions for Grade 4 and 17 for Grade 5; these are represented as two `CONTENT_AREA` roots and 33 `LANGUAGE_FUNCTION` child nodes. All 43 new nodes are `verified` from the CDC-hosted 2078 Grade 4–5 compulsory-curriculum PDF; the Grade 5 list intentionally differs from Grade 4 (for example, congratulating and thanking, apologising, and instructions)."
+    "completeness": "Grade 4–5 curriculum metadata, workloads, competencies and most subject learning outcomes are structured; Nepali Grade 4–5 reading/writing elaborations have been transcribed into a review tranche because some source-page footers identify older editions; Grade 5 textbook catalogue leads have been added without asserting curriculum-version alignment; detailed content, activities and assessment remain in progress.; Mathematics now has a grade-specific five-area/seventeen-unit hierarchy (44 content nodes across Grades 4 and 5), held at needs_review pending image-based page cross-check.; English now has explicit grade-wise Listening, Speaking, Reading and Writing skill-area parent nodes and 33 official grade-specific language-function child nodes, all source-verified from the clearly headed 2078 page 47; the 78 existing grade-wise English learning outcomes are now linked to their exact skill-area parent.; Science and Technology now has eight grade-specific learning-area parents for Grades 4 and 5; all 98 grade-wise outcomes are linked to the matching area and have normalized area keys, held at needs_review pending page/footer cross-check.",
+    "notes": "The complete 273-page First Edition 2079 compulsory-subject curriculum has now been inspected as a PDF copy whose cover and approval details match the official CDC catalogue record. The copy is hosted by a school website; the CDC catalogue record remains the official bibliographic source. The document contents identify six CDC-authored subject sections (Nepali, English, Mathematics, Science and Technology, Social Studies and Human Value Education, and Health/Physical/Creative Arts); the mother-tongue/local subject curriculum is developed by the local level. Table 4 prescribes 32 credit hours / 1,024 annual working hours across the grade band: Nepali 5/160, English 5/160, Mathematics 5/160, Science and Technology 5/160, Social Studies and Human Value Education 5/160, Health/Physical/Creative Arts 3/96, and Mother Tongue or Local Subject 4/128. These are credit-hour and annual-working-hour values; the source does not label the first column as weekly periods. The subject-level outcomes, detailed content sequence, activities, assessment and grade-specific differences are not yet fully transcribed. Keep dataset draft and do not apply. Subject-level competencies have now been transcribed from the Nepali (printed pp. 14–15), English (p. 45), Mathematics (p. 61), and Science and Technology (p. 22) sections: 9 Nepali, 9 English, 7 Mathematics and 7 Science and Technology statements. They are stage-level Grade 4–5 competencies, shared across both grade links, not duplicated as grade-specific outcomes. The remaining Social Studies/Human Value Education and Health/Physical/Creative Arts competency sections, all grade-wise learning outcomes, detailed content sequences, learning activities and assessment tables remain to be extracted. Additional extraction, 2026-12-29: 67 Nepali reading and writing elaborations have been transcribed from the Grade 4–5 table pages 15–20. The accessible PDF has conflicting 2075/2076 footer labels on these pages even though the surrounding volume is the 2078 compulsory curriculum; these 67 rows are all marked needs_review and must not be counted as verified until edition/page alignment is confirmed. Grade 5 bibliographic leads now include five subject-level textbook records and six edition records. The Grade 5 English catalogue entry (2023, edition 1, 200 pages), 2080 Nepali and Mathematics publication pages, the translated 2023 Science edition, and 2025 Science/Health-Physical-Creative-Arts catalogue listings are kept separate; none are linked to the 2078 curriculumVersion or curriculumSubject until exact edition compatibility is verified. The catalogue's only Grade 5 Social Studies category entry found is a 2075 title and is intentionally not added as a 2078 textbook. Additional curriculum-tree extraction (2026-12-29): the Mathematics Grade 4–5 content-area table on printed pages 62–65 yields five areas—Geometry, Arithmetic, Measurement, Statistics and Algebra—and 17 units (2, 5, 6, 2 and 2 respectively). These are now stored as separate Grade 4 and Grade 5 `CONTENT_AREA` and `UNIT` parent/child nodes (44 records). Their grade-specific outcomes remain in the learning-outcome collection. All 44 tree nodes are marked `needs_review` pending final page-image cross-check; no textbook chapter titles are inferred. English hierarchy tranche (2026-12-29): Grade 4 and Grade 5 each have four explicit skill-area nodes (Listening, Speaking, Reading and Writing), with all 78 existing English learning outcomes linked to the matching grade/skill parent. The separate language-function tables on printed page 47 provide 16 functions for Grade 4 and 17 for Grade 5; these are represented as two `CONTENT_AREA` roots and 33 `LANGUAGE_FUNCTION` child nodes. All 43 new nodes are `verified` from the CDC-hosted 2078 Grade 4–5 compulsory-curriculum PDF; the Grade 5 list intentionally differs from Grade 4 (for example, congratulating and thanking, apologising, and instructions). Science hierarchy tranche (2026-12-29): the Science and Technology chapter introduction explicitly names eight learning areas—Scientific Learning, Information and Communication Technology, Living and Environment, Classification of Living Beings, Life Process, Matter, Energy in Daily Life, and Earth and Space. Eight grade-specific parent nodes per the curriculum's Grade 4/5 outcome table have been added (16 total). All 98 existing Science outcomes now point to the corresponding parent; the previously blank area labels on 44 outcomes have been populated, and the prior `ENERGY` label is normalized to the curriculum's actual area title `DAILY_LIFE_ENERGY`. Because the accessible scan mixes inconsistent footer/page numbering, the 16 area nodes and the new parent-link metadata remain `needs_review` pending final page-image comparison; this does not change the pre-existing outcome verification state."
   },
   "sources": [
     {
@@ -3302,6 +3302,278 @@
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
         ]
+      },
+      {
+        "code": "BAS2078-G4-SCI-AREA-01",
+        "title": "वैज्ञानिक सिकाइ",
+        "nodeType": "LEARNING_AREA",
+        "order": 1,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G4-SCIENCE-TECHNOLOGY",
+        "sourcePage": "91-94",
+        "sourceSection": "Science and Technology > Grade 4 > Learning areas > वैज्ञानिक सिकाइ",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Official Science and Technology learning area in the Grade 4–5 compulsory curriculum. Node and outcome links are retained for page-image/edition-footer reconciliation."
+      },
+      {
+        "code": "BAS2078-G4-SCI-AREA-02",
+        "title": "सूचना तथा सञ्चार प्रविधि",
+        "nodeType": "LEARNING_AREA",
+        "order": 2,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G4-SCIENCE-TECHNOLOGY",
+        "sourcePage": "91-94",
+        "sourceSection": "Science and Technology > Grade 4 > Learning areas > सूचना तथा सञ्चार प्रविधि",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Official Science and Technology learning area in the Grade 4–5 compulsory curriculum. Node and outcome links are retained for page-image/edition-footer reconciliation."
+      },
+      {
+        "code": "BAS2078-G4-SCI-AREA-03",
+        "title": "जीव र वातावरण",
+        "nodeType": "LEARNING_AREA",
+        "order": 3,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G4-SCIENCE-TECHNOLOGY",
+        "sourcePage": "91-94",
+        "sourceSection": "Science and Technology > Grade 4 > Learning areas > जीव र वातावरण",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Official Science and Technology learning area in the Grade 4–5 compulsory curriculum. Node and outcome links are retained for page-image/edition-footer reconciliation."
+      },
+      {
+        "code": "BAS2078-G4-SCI-AREA-04",
+        "title": "जीवहरूको वर्गीकरण",
+        "nodeType": "LEARNING_AREA",
+        "order": 4,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G4-SCIENCE-TECHNOLOGY",
+        "sourcePage": "91-94",
+        "sourceSection": "Science and Technology > Grade 4 > Learning areas > जीवहरूको वर्गीकरण",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Official Science and Technology learning area in the Grade 4–5 compulsory curriculum. Node and outcome links are retained for page-image/edition-footer reconciliation."
+      },
+      {
+        "code": "BAS2078-G4-SCI-AREA-05",
+        "title": "जीवन प्रक्रिया",
+        "nodeType": "LEARNING_AREA",
+        "order": 5,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G4-SCIENCE-TECHNOLOGY",
+        "sourcePage": "91-94",
+        "sourceSection": "Science and Technology > Grade 4 > Learning areas > जीवन प्रक्रिया",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Official Science and Technology learning area in the Grade 4–5 compulsory curriculum. Node and outcome links are retained for page-image/edition-footer reconciliation."
+      },
+      {
+        "code": "BAS2078-G4-SCI-AREA-06",
+        "title": "पदार्थ",
+        "nodeType": "LEARNING_AREA",
+        "order": 6,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G4-SCIENCE-TECHNOLOGY",
+        "sourcePage": "91-94",
+        "sourceSection": "Science and Technology > Grade 4 > Learning areas > पदार्थ",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Official Science and Technology learning area in the Grade 4–5 compulsory curriculum. Node and outcome links are retained for page-image/edition-footer reconciliation."
+      },
+      {
+        "code": "BAS2078-G4-SCI-AREA-07",
+        "title": "दैनिक जीवनमा शक्ति",
+        "nodeType": "LEARNING_AREA",
+        "order": 7,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G4-SCIENCE-TECHNOLOGY",
+        "sourcePage": "91-94",
+        "sourceSection": "Science and Technology > Grade 4 > Learning areas > दैनिक जीवनमा शक्ति",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Official Science and Technology learning area in the Grade 4–5 compulsory curriculum. Node and outcome links are retained for page-image/edition-footer reconciliation."
+      },
+      {
+        "code": "BAS2078-G4-SCI-AREA-08",
+        "title": "पृथ्वी र अन्तरिक्ष",
+        "nodeType": "LEARNING_AREA",
+        "order": 8,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G4-SCIENCE-TECHNOLOGY",
+        "sourcePage": "91-94",
+        "sourceSection": "Science and Technology > Grade 4 > Learning areas > पृथ्वी र अन्तरिक्ष",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Official Science and Technology learning area in the Grade 4–5 compulsory curriculum. Node and outcome links are retained for page-image/edition-footer reconciliation."
+      },
+      {
+        "code": "BAS2078-G5-SCI-AREA-01",
+        "title": "वैज्ञानिक सिकाइ",
+        "nodeType": "LEARNING_AREA",
+        "order": 1,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G5-SCIENCE-TECHNOLOGY",
+        "sourcePage": "91-94",
+        "sourceSection": "Science and Technology > Grade 5 > Learning areas > वैज्ञानिक सिकाइ",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Official Science and Technology learning area in the Grade 4–5 compulsory curriculum. Node and outcome links are retained for page-image/edition-footer reconciliation."
+      },
+      {
+        "code": "BAS2078-G5-SCI-AREA-02",
+        "title": "सूचना तथा सञ्चार प्रविधि",
+        "nodeType": "LEARNING_AREA",
+        "order": 2,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G5-SCIENCE-TECHNOLOGY",
+        "sourcePage": "91-94",
+        "sourceSection": "Science and Technology > Grade 5 > Learning areas > सूचना तथा सञ्चार प्रविधि",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Official Science and Technology learning area in the Grade 4–5 compulsory curriculum. Node and outcome links are retained for page-image/edition-footer reconciliation."
+      },
+      {
+        "code": "BAS2078-G5-SCI-AREA-03",
+        "title": "जीव र वातावरण",
+        "nodeType": "LEARNING_AREA",
+        "order": 3,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G5-SCIENCE-TECHNOLOGY",
+        "sourcePage": "91-94",
+        "sourceSection": "Science and Technology > Grade 5 > Learning areas > जीव र वातावरण",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Official Science and Technology learning area in the Grade 4–5 compulsory curriculum. Node and outcome links are retained for page-image/edition-footer reconciliation."
+      },
+      {
+        "code": "BAS2078-G5-SCI-AREA-04",
+        "title": "जीवहरूको वर्गीकरण",
+        "nodeType": "LEARNING_AREA",
+        "order": 4,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G5-SCIENCE-TECHNOLOGY",
+        "sourcePage": "91-94",
+        "sourceSection": "Science and Technology > Grade 5 > Learning areas > जीवहरूको वर्गीकरण",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Official Science and Technology learning area in the Grade 4–5 compulsory curriculum. Node and outcome links are retained for page-image/edition-footer reconciliation."
+      },
+      {
+        "code": "BAS2078-G5-SCI-AREA-05",
+        "title": "जीवन प्रक्रिया",
+        "nodeType": "LEARNING_AREA",
+        "order": 5,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G5-SCIENCE-TECHNOLOGY",
+        "sourcePage": "91-94",
+        "sourceSection": "Science and Technology > Grade 5 > Learning areas > जीवन प्रक्रिया",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Official Science and Technology learning area in the Grade 4–5 compulsory curriculum. Node and outcome links are retained for page-image/edition-footer reconciliation."
+      },
+      {
+        "code": "BAS2078-G5-SCI-AREA-06",
+        "title": "पदार्थ",
+        "nodeType": "LEARNING_AREA",
+        "order": 6,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G5-SCIENCE-TECHNOLOGY",
+        "sourcePage": "91-94",
+        "sourceSection": "Science and Technology > Grade 5 > Learning areas > पदार्थ",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Official Science and Technology learning area in the Grade 4–5 compulsory curriculum. Node and outcome links are retained for page-image/edition-footer reconciliation."
+      },
+      {
+        "code": "BAS2078-G5-SCI-AREA-07",
+        "title": "दैनिक जीवनमा शक्ति",
+        "nodeType": "LEARNING_AREA",
+        "order": 7,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G5-SCIENCE-TECHNOLOGY",
+        "sourcePage": "91-94",
+        "sourceSection": "Science and Technology > Grade 5 > Learning areas > दैनिक जीवनमा शक्ति",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Official Science and Technology learning area in the Grade 4–5 compulsory curriculum. Node and outcome links are retained for page-image/edition-footer reconciliation."
+      },
+      {
+        "code": "BAS2078-G5-SCI-AREA-08",
+        "title": "पृथ्वी र अन्तरिक्ष",
+        "nodeType": "LEARNING_AREA",
+        "order": 8,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G5-SCIENCE-TECHNOLOGY",
+        "sourcePage": "91-94",
+        "sourceSection": "Science and Technology > Grade 5 > Learning areas > पृथ्वी र अन्तरिक्ष",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "Official Science and Technology learning area in the Grade 4–5 compulsory curriculum. Node and outcome links are retained for page-image/edition-footer reconciliation."
       }
     ],
     "cdc_learning_outcomes": [
@@ -8981,7 +9253,7 @@
       {
         "code": "BAS2078-G4-SCI-LO-001",
         "title": "वैज्ञानिक अध्ययनमा अवलोकन, वर्गीकरण र परीक्षणसम्बन्धी सामान्य क्रियाकलापहरू गर्ने र तिनको महत्त्व पत्ता लगाउन।",
-        "skillArea": "",
+        "skillArea": "SCIENTIFIC_LEARNING",
         "order": 1,
         "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
         "gradeCode": "G4",
@@ -8991,12 +9263,13 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-SCI-AREA-01"
       },
       {
         "code": "BAS2078-G4-SCI-LO-002",
         "title": "वैज्ञानिक उपकरणहरू चिन्ने र तिनीहरूको योजनाबद्ध चित्र बनाउन।",
-        "skillArea": "",
+        "skillArea": "SCIENTIFIC_LEARNING",
         "order": 2,
         "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
         "gradeCode": "G4",
@@ -9006,12 +9279,13 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-SCI-AREA-01"
       },
       {
         "code": "BAS2078-G4-SCI-LO-003",
         "title": "वैज्ञानिक प्रयोग गर्दा अपनाउनुपर्ने सावधानी बताउन र पालना गर्न।",
-        "skillArea": "",
+        "skillArea": "SCIENTIFIC_LEARNING",
         "order": 3,
         "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
         "gradeCode": "G4",
@@ -9021,12 +9295,13 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-SCI-AREA-01"
       },
       {
         "code": "BAS2078-G4-SCI-LO-004",
         "title": "नापको परिचय दिन र दैनिक जीवनमा नापका उदाहरणहरू खोजी गर्न।",
-        "skillArea": "",
+        "skillArea": "SCIENTIFIC_LEARNING",
         "order": 4,
         "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
         "gradeCode": "G4",
@@ -9036,12 +9311,13 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-SCI-AREA-01"
       },
       {
         "code": "BAS2078-G4-SCI-LO-005",
         "title": "वैज्ञानिक प्रयोगमा नापको महत्त्व बताउन.",
-        "skillArea": "",
+        "skillArea": "SCIENTIFIC_LEARNING",
         "order": 5,
         "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
         "gradeCode": "G4",
@@ -9051,12 +9327,13 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-SCI-AREA-01"
       },
       {
         "code": "BAS2078-G4-SCI-LO-006",
         "title": "पत्रपत्रिका, चिठी, सूचनापाटी, टिभी, रेडियो, टेलिफोन र मोबाइल फोनलाई सूचना तथा सञ्चारका स्रोतका रूपमा पहिचान गर्न।",
-        "skillArea": "",
+        "skillArea": "ICT",
         "order": 6,
         "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
         "gradeCode": "G4",
@@ -9066,12 +9343,13 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-SCI-AREA-02"
       },
       {
         "code": "BAS2078-G4-SCI-LO-007",
         "title": "कम्प्युटरको सामान्य परिचयसहित यसको प्रयोगका उदाहरणहरू खोजी गर्न।",
-        "skillArea": "",
+        "skillArea": "ICT",
         "order": 7,
         "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
         "gradeCode": "G4",
@@ -9081,12 +9359,13 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-SCI-AREA-02"
       },
       {
         "code": "BAS2078-G4-SCI-LO-008",
         "title": "Paint software र typing software चलाउन।",
-        "skillArea": "",
+        "skillArea": "ICT",
         "order": 8,
         "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
         "gradeCode": "G4",
@@ -9096,12 +9375,13 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-SCI-AREA-02"
       },
       {
         "code": "BAS2078-G4-SCI-LO-009",
         "title": "कम्प्युटर तथा मोबाइल फोन प्रयोग गर्दा व्यक्तिगत सुरक्षाका उपायहरू अपनाउन तथा कम्प्युटर सुरक्षाका उपायहरू अवलम्बन गर्न।",
-        "skillArea": "",
+        "skillArea": "ICT",
         "order": 9,
         "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
         "gradeCode": "G4",
@@ -9111,12 +9391,13 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-SCI-AREA-02"
       },
       {
         "code": "BAS2078-G4-SCI-LO-010",
         "title": "इन्टरनेटबाट सूचना तथा जानकारीहरू खोज्न.",
-        "skillArea": "",
+        "skillArea": "ICT",
         "order": 10,
         "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
         "gradeCode": "G4",
@@ -9126,12 +9407,13 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-SCI-AREA-02"
       },
       {
         "code": "BAS2078-G4-SCI-LO-011",
         "title": "जीवहरूलाई असर पार्ने वातावरणीय तत्त्वहरू (प्रकाश, ताप, हावा, पानी, माटो र अन्य जीवहरू) पहिचान गर्न।",
-        "skillArea": "",
+        "skillArea": "LIVING_ENVIRONMENT",
         "order": 11,
         "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
         "gradeCode": "G4",
@@ -9141,12 +9423,13 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-SCI-AREA-03"
       },
       {
         "code": "BAS2078-G4-SCI-LO-012",
         "title": "जीव र वातावरणीय तत्त्वहरूबीचको अन्तरसम्बन्ध वर्णन गर्न।",
-        "skillArea": "",
+        "skillArea": "LIVING_ENVIRONMENT",
         "order": 12,
         "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
         "gradeCode": "G4",
@@ -9156,12 +9439,13 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-SCI-AREA-03"
       },
       {
         "code": "BAS2078-G4-SCI-LO-013",
         "title": "मानिस र अन्य जीवहरूको सङ्ख्या वृद्धिले वातावरणमा पार्ने असर बताउन.",
-        "skillArea": "",
+        "skillArea": "LIVING_ENVIRONMENT",
         "order": 13,
         "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
         "gradeCode": "G4",
@@ -9171,12 +9455,13 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-SCI-AREA-03"
       },
       {
         "code": "BAS2078-G4-SCI-LO-014",
         "title": "मेरुदण्ड भएका र नभएका जनावरहरूको पहिचान गर्न।",
-        "skillArea": "",
+        "skillArea": "CLASSIFICATION",
         "order": 14,
         "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
         "gradeCode": "G4",
@@ -9186,12 +9471,13 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-SCI-AREA-04"
       },
       {
         "code": "BAS2078-G4-SCI-LO-015",
         "title": "फूल फुल्ने र फूल नफुल्ने बिरुवाहरू पहिचान गर्न र विशेषताका आधारमा तिनीहरूबीच भिन्नता छुट्याउन।",
-        "skillArea": "",
+        "skillArea": "CLASSIFICATION",
         "order": 15,
         "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
         "gradeCode": "G4",
@@ -9201,12 +9487,13 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-SCI-AREA-04"
       },
       {
         "code": "BAS2078-G4-SCI-LO-016",
         "title": "जमिनमा बस्ने र पानीमा बस्ने जनावरहरू चिनेर तिनीहरूका विशेषताहरू पहिचान गरी तुलना गर्न।",
-        "skillArea": "",
+        "skillArea": "CLASSIFICATION",
         "order": 16,
         "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
         "gradeCode": "G4",
@@ -9216,12 +9503,13 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-SCI-AREA-04"
       },
       {
         "code": "BAS2078-G4-SCI-LO-017",
         "title": "विभिन्न किसिमका बिरुवाका भागहरू चिनेर तिनीहरूको चित्र कोरी विभिन्न भागको नामाङ्कन गर्न।",
-        "skillArea": "",
+        "skillArea": "CLASSIFICATION",
         "order": 17,
         "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
         "gradeCode": "G4",
@@ -9231,12 +9519,13 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-SCI-AREA-04"
       },
       {
         "code": "BAS2078-G4-SCI-LO-018",
         "title": "बिरुवाहरूलाई झारपात, बुट्यान र रुखमा वर्गीकरण गर्न र तिनीहरूबीच भिन्नता छुट्याउन।",
-        "skillArea": "",
+        "skillArea": "CLASSIFICATION",
         "order": 18,
         "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
         "gradeCode": "G4",
@@ -9246,12 +9535,13 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-SCI-AREA-04"
       },
       {
         "code": "BAS2078-G4-SCI-LO-019",
         "title": "जमिनमा पाइने र पानीमा पाइने बिरुवाहरू चिनेर तिनीहरूका विशेषताहरू पहिचान गरी तुलना गर्न.",
-        "skillArea": "",
+        "skillArea": "CLASSIFICATION",
         "order": 19,
         "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
         "gradeCode": "G4",
@@ -9261,12 +9551,13 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-SCI-AREA-04"
       },
       {
         "code": "BAS2078-G4-SCI-LO-020",
         "title": "जनावरका विकासका चरणहरू वर्णन गर्न।",
-        "skillArea": "",
+        "skillArea": "LIFE_PROCESS",
         "order": 20,
         "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
         "gradeCode": "G4",
@@ -9276,12 +9567,13 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-SCI-AREA-05"
       },
       {
         "code": "BAS2078-G4-SCI-LO-021",
         "title": "पुतलीको जीवनचक्रका विभिन्न अवस्था अवलोकन गरी पहिचान गर्न र ती अवस्थाहरूको वर्णन गर्न।",
-        "skillArea": "",
+        "skillArea": "LIFE_PROCESS",
         "order": 21,
         "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
         "gradeCode": "G4",
@@ -9291,12 +9583,13 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-SCI-AREA-05"
       },
       {
         "code": "BAS2078-G4-SCI-LO-022",
         "title": "बिउबाट बिरुवा हुर्काउन र विभिन्न चरणहरू अवलोकन गरी वर्णन गर्न.",
-        "skillArea": "",
+        "skillArea": "LIFE_PROCESS",
         "order": 22,
         "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
         "gradeCode": "G4",
@@ -9306,12 +9599,13 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-SCI-AREA-05"
       },
       {
         "code": "BAS2078-G5-SCI-LO-001",
         "title": "वैज्ञानिक सिकाइ प्रक्रियाको परिचय दिन।",
-        "skillArea": "",
+        "skillArea": "SCIENTIFIC_LEARNING",
         "order": 1,
         "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
         "gradeCode": "G5",
@@ -9321,12 +9615,13 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-SCI-AREA-01"
       },
       {
         "code": "BAS2078-G5-SCI-LO-002",
         "title": "अवलोकन, प्रयोग र सोधखोजसम्बन्धी सामान्य क्रियाकलापहरू गर्न।",
-        "skillArea": "",
+        "skillArea": "SCIENTIFIC_LEARNING",
         "order": 2,
         "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
         "gradeCode": "G5",
@@ -9336,12 +9631,13 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-SCI-AREA-01"
       },
       {
         "code": "BAS2078-G5-SCI-LO-003",
         "title": "वैज्ञानिक अध्ययनमा अवलोकन, प्रयोग र सोधखोजको महत्त्व पत्ता लगाउन।",
-        "skillArea": "",
+        "skillArea": "SCIENTIFIC_LEARNING",
         "order": 3,
         "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
         "gradeCode": "G5",
@@ -9351,12 +9647,13 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-SCI-AREA-01"
       },
       {
         "code": "BAS2078-G5-SCI-LO-004",
         "title": "वैज्ञानिक उपकरणहरूको योजनाबद्ध चित्र बनाउन र प्रयोग उल्लेख गर्न।",
-        "skillArea": "",
+        "skillArea": "SCIENTIFIC_LEARNING",
         "order": 4,
         "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
         "gradeCode": "G5",
@@ -9366,12 +9663,13 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-SCI-AREA-01"
       },
       {
         "code": "BAS2078-G5-SCI-LO-005",
         "title": "लम्बाइ, पिण्ड र समयलाई क्रमशः मिटर स्केल, तराजु र स्टपवाचले मापन गर्न।",
-        "skillArea": "",
+        "skillArea": "SCIENTIFIC_LEARNING",
         "order": 5,
         "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
         "gradeCode": "G5",
@@ -9381,12 +9679,13 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-SCI-AREA-01"
       },
       {
         "code": "BAS2078-G5-SCI-LO-006",
         "title": "मेजरिङ सिलिन्डरको सहयोगले तरल र ठोस वस्तुको आयतन नाप्न.",
-        "skillArea": "",
+        "skillArea": "SCIENTIFIC_LEARNING",
         "order": 6,
         "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
         "gradeCode": "G5",
@@ -9396,12 +9695,13 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-SCI-AREA-01"
       },
       {
         "code": "BAS2078-G5-SCI-LO-007",
         "title": "सञ्चारका विभिन्न स्रोतहरूका उदाहरण दिन र ती स्रोतहरूबाट आवश्यक सूचनाहरू खोजी गर्न।",
-        "skillArea": "",
+        "skillArea": "ICT",
         "order": 7,
         "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
         "gradeCode": "G5",
@@ -9411,12 +9711,13 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-SCI-AREA-02"
       },
       {
         "code": "BAS2078-G5-SCI-LO-008",
         "title": "सञ्चारका प्रकारहरू (व्यक्तिगत सञ्चार, अन्तरवैयक्तिक सञ्चार, आम सञ्चार) को परिचय दिन र प्रयोग गर्न।",
-        "skillArea": "",
+        "skillArea": "ICT",
         "order": 8,
         "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
         "gradeCode": "G5",
@@ -9426,12 +9727,13 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-SCI-AREA-02"
       },
       {
         "code": "BAS2078-G5-SCI-LO-009",
         "title": "सिकाइका लागि मोबाइल फोनको प्रयोग गर्न।",
-        "skillArea": "",
+        "skillArea": "ICT",
         "order": 9,
         "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
         "gradeCode": "G5",
@@ -9441,12 +9743,13 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-SCI-AREA-02"
       },
       {
         "code": "BAS2078-G5-SCI-LO-010",
         "title": "कम्प्युटर र मानवबीच समानता र भिन्नता छुट्याउन।",
-        "skillArea": "",
+        "skillArea": "ICT",
         "order": 10,
         "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
         "gradeCode": "G5",
@@ -9456,12 +9759,13 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-SCI-AREA-02"
       },
       {
         "code": "BAS2078-G5-SCI-LO-011",
         "title": "वर्ड प्रोसेसरको प्रयोग गरी सरल डकुमेन्ट तयार गर्न।",
-        "skillArea": "",
+        "skillArea": "ICT",
         "order": 11,
         "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
         "gradeCode": "G5",
@@ -9471,12 +9775,13 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-SCI-AREA-02"
       },
       {
         "code": "BAS2078-G5-SCI-LO-012",
         "title": "Paint software अभ्यास गर्न र typing software चलाउन.",
-        "skillArea": "",
+        "skillArea": "ICT",
         "order": 12,
         "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
         "gradeCode": "G5",
@@ -9486,12 +9791,13 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-SCI-AREA-02"
       },
       {
         "code": "BAS2078-G5-SCI-LO-013",
         "title": "जीवहरूलाई ताप र प्रकाश शक्ति आवश्यक पर्छ भन्ने तथ्यलाई तर्कसहित प्रस्तुत गर्न।",
-        "skillArea": "",
+        "skillArea": "LIVING_ENVIRONMENT",
         "order": 13,
         "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
         "gradeCode": "G5",
@@ -9501,12 +9807,13 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-SCI-AREA-03"
       },
       {
         "code": "BAS2078-G5-SCI-LO-014",
         "title": "वातावरणमा उपलब्ध ऊर्जाका स्रोतहरू पहिचान गर्न।",
-        "skillArea": "",
+        "skillArea": "LIVING_ENVIRONMENT",
         "order": 14,
         "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
         "gradeCode": "G5",
@@ -9516,12 +9823,13 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-SCI-AREA-03"
       },
       {
         "code": "BAS2078-G5-SCI-LO-015",
         "title": "ऊर्जाको अत्यधिक र अनावश्यक प्रयोगले वातावरणमा पार्ने असरहरू बताउन।",
-        "skillArea": "",
+        "skillArea": "LIVING_ENVIRONMENT",
         "order": 15,
         "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
         "gradeCode": "G5",
@@ -9531,12 +9839,13 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-SCI-AREA-03"
       },
       {
         "code": "BAS2078-G5-SCI-LO-016",
         "title": "ऊर्जाको अधिक प्रयोगले वातावरणमा पार्ने असर घटाउने उपायहरू बताउन र व्यवहारमा उतार्न.",
-        "skillArea": "",
+        "skillArea": "LIVING_ENVIRONMENT",
         "order": 16,
         "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
         "gradeCode": "G5",
@@ -9546,12 +9855,13 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-SCI-AREA-03"
       },
       {
         "code": "BAS2078-G5-SCI-LO-017",
         "title": "मेरुदण्ड भएका जनावरहरूका सामान्य विशेषताहरू वर्णन गर्न।",
-        "skillArea": "",
+        "skillArea": "CLASSIFICATION",
         "order": 17,
         "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
         "gradeCode": "G5",
@@ -9561,12 +9871,13 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-SCI-AREA-04"
       },
       {
         "code": "BAS2078-G5-SCI-LO-018",
         "title": "बिरुवाका झार, जरा, डाँठ र पातका लक्षणहरू तुलना गरी तिनीहरूलाई एकदलीय र द्विदलीय समूहमा वर्गीकरण गर्न।",
-        "skillArea": "",
+        "skillArea": "CLASSIFICATION",
         "order": 18,
         "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
         "gradeCode": "G5",
@@ -9576,12 +9887,13 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-SCI-AREA-04"
       },
       {
         "code": "BAS2078-G5-SCI-LO-019",
         "title": "बिरुवाका विभिन्न भाग (जरा, डाँठ, पात, फूल, फल) का कार्यहरू वर्णन गर्न.",
-        "skillArea": "",
+        "skillArea": "CLASSIFICATION",
         "order": 19,
         "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
         "gradeCode": "G5",
@@ -9591,12 +9903,13 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-SCI-AREA-04"
       },
       {
         "code": "BAS2078-G5-SCI-LO-020",
         "title": "जीवन प्रक्रियाको सामान्य परिचय दिन।",
-        "skillArea": "",
+        "skillArea": "LIFE_PROCESS",
         "order": 20,
         "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
         "gradeCode": "G5",
@@ -9606,12 +9919,13 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-SCI-AREA-05"
       },
       {
         "code": "BAS2078-G5-SCI-LO-021",
         "title": "पोषण, निष्कासन, श्वासप्रश्वास, परिवहन र प्रजनन क्रियालाई जीवन प्रक्रियाका रूपमा व्याख्या गर्न।",
-        "skillArea": "",
+        "skillArea": "LIFE_PROCESS",
         "order": 21,
         "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
         "gradeCode": "G5",
@@ -9621,12 +9935,13 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-SCI-AREA-05"
       },
       {
         "code": "BAS2078-G5-SCI-LO-022",
         "title": "जीवन प्रक्रियाको आधारमा जनावर र बिरुवाहरूबीच भिन्नता छुट्याउन.",
-        "skillArea": "",
+        "skillArea": "LIFE_PROCESS",
         "order": 22,
         "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
         "gradeCode": "G5",
@@ -9636,7 +9951,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-SCI-AREA-05"
       },
       {
         "code": "BAS2078-G4-NEP-LO-001",
@@ -9951,7 +10267,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-SCI-AREA-06"
       },
       {
         "code": "BAS2078-G4-SCI-LO-024",
@@ -9966,7 +10283,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-SCI-AREA-06"
       },
       {
         "code": "BAS2078-G4-SCI-LO-025",
@@ -9981,7 +10299,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-SCI-AREA-06"
       },
       {
         "code": "BAS2078-G4-SCI-LO-026",
@@ -9996,7 +10315,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-SCI-AREA-06"
       },
       {
         "code": "BAS2078-G4-SCI-LO-027",
@@ -10011,7 +10331,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-SCI-AREA-06"
       },
       {
         "code": "BAS2078-G4-SCI-LO-028",
@@ -10026,7 +10347,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-SCI-AREA-06"
       },
       {
         "code": "BAS2078-G4-SCI-LO-029",
@@ -10041,7 +10363,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-SCI-AREA-06"
       },
       {
         "code": "BAS2078-G4-SCI-LO-030",
@@ -10056,7 +10379,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-SCI-AREA-06"
       },
       {
         "code": "BAS2078-G4-SCI-LO-031",
@@ -10071,7 +10395,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-SCI-AREA-06"
       },
       {
         "code": "BAS2078-G4-SCI-LO-032",
@@ -10086,7 +10411,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-SCI-AREA-06"
       },
       {
         "code": "BAS2078-G4-SCI-LO-033",
@@ -10101,7 +10427,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-SCI-AREA-06"
       },
       {
         "code": "BAS2078-G4-SCI-LO-034",
@@ -10116,7 +10443,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-SCI-AREA-06"
       },
       {
         "code": "BAS2078-G4-SCI-LO-035",
@@ -10131,7 +10459,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-SCI-AREA-06"
       },
       {
         "code": "BAS2078-G4-SCI-LO-036",
@@ -10146,12 +10475,13 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-SCI-AREA-06"
       },
       {
         "code": "BAS2078-G4-SCI-LO-037",
         "title": "शक्तिलाई काम गर्न सक्ने क्षमताका रूपमा उदाहरणसहित परिभाषित गर्न।",
-        "skillArea": "ENERGY",
+        "skillArea": "DAILY_LIFE_ENERGY",
         "order": 37,
         "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
         "gradeCode": "G4",
@@ -10161,12 +10491,13 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-SCI-AREA-07"
       },
       {
         "code": "BAS2078-G4-SCI-LO-038",
         "title": "मानिस, जनावर तथा इन्जिनलाई आवश्यक पर्ने शक्तिका स्रोत पहिचान गर्न।",
-        "skillArea": "ENERGY",
+        "skillArea": "DAILY_LIFE_ENERGY",
         "order": 38,
         "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
         "gradeCode": "G4",
@@ -10176,12 +10507,13 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-SCI-AREA-07"
       },
       {
         "code": "BAS2078-G4-SCI-LO-039",
         "title": "दैनिक जीवनमा विद्युत्को प्रयोगका उदाहरण दिन।",
-        "skillArea": "ENERGY",
+        "skillArea": "DAILY_LIFE_ENERGY",
         "order": 39,
         "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
         "gradeCode": "G4",
@@ -10191,12 +10523,13 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-SCI-AREA-07"
       },
       {
         "code": "BAS2078-G4-SCI-LO-040",
         "title": "विद्युत्का स्रोत पहिचान गरी बताउन।",
-        "skillArea": "ENERGY",
+        "skillArea": "DAILY_LIFE_ENERGY",
         "order": 40,
         "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
         "gradeCode": "G4",
@@ -10206,12 +10539,13 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-SCI-AREA-07"
       },
       {
         "code": "BAS2078-G4-SCI-LO-041",
         "title": "चालक र अचालक वस्तु छुट्याउन।",
-        "skillArea": "ENERGY",
+        "skillArea": "DAILY_LIFE_ENERGY",
         "order": 41,
         "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
         "gradeCode": "G4",
@@ -10221,12 +10555,13 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-SCI-AREA-07"
       },
       {
         "code": "BAS2078-G4-SCI-LO-042",
         "title": "चुम्बकको सहायताले चुम्बकीय र अचुम्बकीय वस्तु छुट्याउन।",
-        "skillArea": "ENERGY",
+        "skillArea": "DAILY_LIFE_ENERGY",
         "order": 42,
         "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
         "gradeCode": "G4",
@@ -10236,12 +10571,13 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-SCI-AREA-07"
       },
       {
         "code": "BAS2078-G4-SCI-LO-043",
         "title": "चुम्बकका गुण प्रदर्शन गरी विभिन्न चुम्बकको चुम्बकीय क्षमता तुलना गर्न।",
-        "skillArea": "ENERGY",
+        "skillArea": "DAILY_LIFE_ENERGY",
         "order": 43,
         "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
         "gradeCode": "G4",
@@ -10251,12 +10587,13 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-SCI-AREA-07"
       },
       {
         "code": "BAS2078-G4-SCI-LO-044",
         "title": "दैनिक जीवनमा चुम्बकको प्रयोग बताउन।",
-        "skillArea": "ENERGY",
+        "skillArea": "DAILY_LIFE_ENERGY",
         "order": 44,
         "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
         "gradeCode": "G4",
@@ -10266,7 +10603,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-SCI-AREA-07"
       },
       {
         "code": "BAS2078-G4-SCI-LO-045",
@@ -10281,7 +10619,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-SCI-AREA-08"
       },
       {
         "code": "BAS2078-G4-SCI-LO-046",
@@ -10296,7 +10635,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-SCI-AREA-08"
       },
       {
         "code": "BAS2078-G4-SCI-LO-047",
@@ -10311,7 +10651,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-SCI-AREA-08"
       },
       {
         "code": "BAS2078-G4-SCI-LO-048",
@@ -10326,7 +10667,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-SCI-AREA-08"
       },
       {
         "code": "BAS2078-G4-SCI-LO-049",
@@ -10341,7 +10683,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-SCI-AREA-08"
       },
       {
         "code": "BAS2078-G5-SCI-LO-023",
@@ -10356,7 +10699,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-SCI-AREA-06"
       },
       {
         "code": "BAS2078-G5-SCI-LO-024",
@@ -10371,7 +10715,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-SCI-AREA-06"
       },
       {
         "code": "BAS2078-G5-SCI-LO-025",
@@ -10386,7 +10731,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-SCI-AREA-06"
       },
       {
         "code": "BAS2078-G5-SCI-LO-026",
@@ -10401,7 +10747,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-SCI-AREA-06"
       },
       {
         "code": "BAS2078-G5-SCI-LO-027",
@@ -10416,7 +10763,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-SCI-AREA-06"
       },
       {
         "code": "BAS2078-G5-SCI-LO-028",
@@ -10431,7 +10779,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-SCI-AREA-06"
       },
       {
         "code": "BAS2078-G5-SCI-LO-029",
@@ -10446,7 +10795,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-SCI-AREA-06"
       },
       {
         "code": "BAS2078-G5-SCI-LO-030",
@@ -10461,7 +10811,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-SCI-AREA-06"
       },
       {
         "code": "BAS2078-G5-SCI-LO-031",
@@ -10476,7 +10827,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-SCI-AREA-06"
       },
       {
         "code": "BAS2078-G5-SCI-LO-032",
@@ -10491,12 +10843,13 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-SCI-AREA-06"
       },
       {
         "code": "BAS2078-G5-SCI-LO-033",
         "title": "प्रकाशका विभिन्न स्रोत पहिचान गर्न।",
-        "skillArea": "ENERGY",
+        "skillArea": "DAILY_LIFE_ENERGY",
         "order": 33,
         "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
         "gradeCode": "G5",
@@ -10506,12 +10859,13 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-SCI-AREA-07"
       },
       {
         "code": "BAS2078-G5-SCI-LO-035",
         "title": "पारदर्शी, अर्धपारदर्शी र अपारदर्शी वस्तु पहिचान गरी तिनको उपयोगिता बताउन।",
-        "skillArea": "ENERGY",
+        "skillArea": "DAILY_LIFE_ENERGY",
         "order": 35,
         "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
         "gradeCode": "G5",
@@ -10521,12 +10875,13 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-SCI-AREA-07"
       },
       {
         "code": "BAS2078-G5-SCI-LO-036",
         "title": "प्रकाशमा सात रङ हुन्छन् भन्ने तथ्य प्रदर्शन गर्न।",
-        "skillArea": "ENERGY",
+        "skillArea": "DAILY_LIFE_ENERGY",
         "order": 36,
         "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
         "gradeCode": "G5",
@@ -10536,12 +10891,13 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-SCI-AREA-07"
       },
       {
         "code": "BAS2078-G5-SCI-LO-037",
         "title": "ध्वनिलाई वस्तुको कम्पनबाट उत्पन्न हुने शक्तिका रूपमा उदाहरणसहित परिभाषित गर्न।",
-        "skillArea": "ENERGY",
+        "skillArea": "DAILY_LIFE_ENERGY",
         "order": 37,
         "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
         "gradeCode": "G5",
@@ -10551,12 +10907,13 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-SCI-AREA-07"
       },
       {
         "code": "BAS2078-G5-SCI-LO-038",
         "title": "ध्वनिका विभिन्न स्रोत पहिचान गर्न।",
-        "skillArea": "ENERGY",
+        "skillArea": "DAILY_LIFE_ENERGY",
         "order": 38,
         "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
         "gradeCode": "G5",
@@ -10566,12 +10923,13 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-SCI-AREA-07"
       },
       {
         "code": "BAS2078-G5-SCI-LO-039",
         "title": "ध्वनिलाई ठूलो र सानो तथा धोत्रो र तीक्ष्ण ध्वनिका रूपमा वर्गीकरण गर्न।",
-        "skillArea": "ENERGY",
+        "skillArea": "DAILY_LIFE_ENERGY",
         "order": 39,
         "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
         "gradeCode": "G5",
@@ -10581,12 +10939,13 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-SCI-AREA-07"
       },
       {
         "code": "BAS2078-G5-SCI-LO-040",
         "title": "प्रयोगद्वारा धोत्रो र तीक्ष्ण ध्वनि तथा ती ध्वनि उत्पन्न हुने अवस्था पहिचान गर्न।",
-        "skillArea": "ENERGY",
+        "skillArea": "DAILY_LIFE_ENERGY",
         "order": 40,
         "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
         "gradeCode": "G5",
@@ -10596,12 +10955,13 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-SCI-AREA-07"
       },
       {
         "code": "BAS2078-G5-SCI-LO-041",
         "title": "चर्को आवाजका नकारात्मक असर बताउन।",
-        "skillArea": "ENERGY",
+        "skillArea": "DAILY_LIFE_ENERGY",
         "order": 41,
         "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
         "gradeCode": "G5",
@@ -10611,12 +10971,13 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-SCI-AREA-07"
       },
       {
         "code": "BAS2078-G5-SCI-LO-042",
         "title": "ध्वनि प्रयोगसम्बन्धी असल आचरण अवलम्बन गर्न।",
-        "skillArea": "ENERGY",
+        "skillArea": "DAILY_LIFE_ENERGY",
         "order": 42,
         "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
         "gradeCode": "G5",
@@ -10626,12 +10987,13 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-SCI-AREA-07"
       },
       {
         "code": "BAS2078-G5-SCI-LO-043",
         "title": "ड्राई सेल, स्विच, सुचालक तार र टर्चको चित्र वा LED प्रयोग गरी बत्ती बाल्न र यसका आधारमा बन्द र खुला परिपथ वर्णन गर्न।",
-        "skillArea": "ENERGY",
+        "skillArea": "DAILY_LIFE_ENERGY",
         "order": 43,
         "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
         "gradeCode": "G5",
@@ -10641,12 +11003,13 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-SCI-AREA-07"
       },
       {
         "code": "BAS2078-G5-SCI-LO-044",
         "title": "परिपथमा तार, सेल, चिम र स्विचको कार्य बताउन।",
-        "skillArea": "ENERGY",
+        "skillArea": "DAILY_LIFE_ENERGY",
         "order": 44,
         "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
         "gradeCode": "G5",
@@ -10656,12 +11019,13 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-SCI-AREA-07"
       },
       {
         "code": "BAS2078-G5-SCI-LO-045",
         "title": "विद्युत्को प्रयोग गर्दा अपनाउनुपर्ने सुरक्षाका उपाय अवलम्बन गर्न।",
-        "skillArea": "ENERGY",
+        "skillArea": "DAILY_LIFE_ENERGY",
         "order": 45,
         "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
         "gradeCode": "G5",
@@ -10671,7 +11035,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-SCI-AREA-07"
       },
       {
         "code": "BAS2078-G5-SCI-LO-046",
@@ -10686,7 +11051,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-SCI-AREA-08"
       },
       {
         "code": "BAS2078-G5-SCI-LO-047",
@@ -10701,7 +11067,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-SCI-AREA-08"
       },
       {
         "code": "BAS2078-G5-SCI-LO-048",
@@ -10716,7 +11083,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-SCI-AREA-08"
       },
       {
         "code": "BAS2078-G5-SCI-LO-049",
@@ -10731,12 +11099,13 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-SCI-AREA-08"
       },
       {
         "code": "BAS2078-G5-SCI-LO-034",
         "title": "दृश्य र अदृश्य वस्तुको परिभाषा दिन र त्यस्ता वस्तुहरू चिन्हित गर्न।",
-        "skillArea": "ENERGY",
+        "skillArea": "DAILY_LIFE_ENERGY",
         "order": 34,
         "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
         "gradeCode": "G5",
@@ -10746,7 +11115,8 @@
         "verificationStatus": "needs_review",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-SCI-AREA-07"
       },
       {
         "code": "BAS2078-G4-NEP-LO-009",
