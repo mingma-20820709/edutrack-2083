@@ -12,8 +12,8 @@
     ],
     "subject": "All compulsory curriculum subjects",
     "curriculumEdition": "2078 BS; First Edition 2079",
-    "completeness": "Grade 4–5 curriculum metadata, workloads, competencies and most subject learning outcomes are structured; Nepali Grade 4–5 reading/writing elaborations have been transcribed into a review tranche because some source-page footers identify older editions; Grade 5 textbook catalogue leads have been added without asserting curriculum-version alignment; detailed content, activities and assessment remain in progress.; Mathematics now has a grade-specific five-area/seventeen-unit hierarchy (44 content nodes across Grades 4 and 5), held at needs_review pending image-based page cross-check.",
-    "notes": "The complete 273-page First Edition 2079 compulsory-subject curriculum has now been inspected as a PDF copy whose cover and approval details match the official CDC catalogue record. The copy is hosted by a school website; the CDC catalogue record remains the official bibliographic source. The document contents identify six CDC-authored subject sections (Nepali, English, Mathematics, Science and Technology, Social Studies and Human Value Education, and Health/Physical/Creative Arts); the mother-tongue/local subject curriculum is developed by the local level. Table 4 prescribes 32 credit hours / 1,024 annual working hours across the grade band: Nepali 5/160, English 5/160, Mathematics 5/160, Science and Technology 5/160, Social Studies and Human Value Education 5/160, Health/Physical/Creative Arts 3/96, and Mother Tongue or Local Subject 4/128. These are credit-hour and annual-working-hour values; the source does not label the first column as weekly periods. The subject-level outcomes, detailed content sequence, activities, assessment and grade-specific differences are not yet fully transcribed. Keep dataset draft and do not apply. Subject-level competencies have now been transcribed from the Nepali (printed pp. 14–15), English (p. 45), Mathematics (p. 61), and Science and Technology (p. 22) sections: 9 Nepali, 9 English, 7 Mathematics and 7 Science and Technology statements. They are stage-level Grade 4–5 competencies, shared across both grade links, not duplicated as grade-specific outcomes. The remaining Social Studies/Human Value Education and Health/Physical/Creative Arts competency sections, all grade-wise learning outcomes, detailed content sequences, learning activities and assessment tables remain to be extracted. Additional extraction, 2026-12-29: 67 Nepali reading and writing elaborations have been transcribed from the Grade 4–5 table pages 15–20. The accessible PDF has conflicting 2075/2076 footer labels on these pages even though the surrounding volume is the 2078 compulsory curriculum; these 67 rows are all marked needs_review and must not be counted as verified until edition/page alignment is confirmed. Grade 5 bibliographic leads now include five subject-level textbook records and six edition records. The Grade 5 English catalogue entry (2023, edition 1, 200 pages), 2080 Nepali and Mathematics publication pages, the translated 2023 Science edition, and 2025 Science/Health-Physical-Creative-Arts catalogue listings are kept separate; none are linked to the 2078 curriculumVersion or curriculumSubject until exact edition compatibility is verified. The catalogue's only Grade 5 Social Studies category entry found is a 2075 title and is intentionally not added as a 2078 textbook. Additional curriculum-tree extraction (2026-12-29): the Mathematics Grade 4–5 content-area table on printed pages 62–65 yields five areas—Geometry, Arithmetic, Measurement, Statistics and Algebra—and 17 units (2, 5, 6, 2 and 2 respectively). These are now stored as separate Grade 4 and Grade 5 `CONTENT_AREA` and `UNIT` parent/child nodes (44 records). Their grade-specific outcomes remain in the learning-outcome collection. All 44 tree nodes are marked `needs_review` pending final page-image cross-check; no textbook chapter titles are inferred."
+    "completeness": "Grade 4–5 curriculum metadata, workloads, competencies and most subject learning outcomes are structured; Nepali Grade 4–5 reading/writing elaborations have been transcribed into a review tranche because some source-page footers identify older editions; Grade 5 textbook catalogue leads have been added without asserting curriculum-version alignment; detailed content, activities and assessment remain in progress.; Mathematics now has a grade-specific five-area/seventeen-unit hierarchy (44 content nodes across Grades 4 and 5), held at needs_review pending image-based page cross-check.; English now has explicit grade-wise Listening, Speaking, Reading and Writing skill-area parent nodes and 33 official grade-specific language-function child nodes, all source-verified from the clearly headed 2078 page 47; the 78 existing grade-wise English learning outcomes are now linked to their exact skill-area parent.",
+    "notes": "The complete 273-page First Edition 2079 compulsory-subject curriculum has now been inspected as a PDF copy whose cover and approval details match the official CDC catalogue record. The copy is hosted by a school website; the CDC catalogue record remains the official bibliographic source. The document contents identify six CDC-authored subject sections (Nepali, English, Mathematics, Science and Technology, Social Studies and Human Value Education, and Health/Physical/Creative Arts); the mother-tongue/local subject curriculum is developed by the local level. Table 4 prescribes 32 credit hours / 1,024 annual working hours across the grade band: Nepali 5/160, English 5/160, Mathematics 5/160, Science and Technology 5/160, Social Studies and Human Value Education 5/160, Health/Physical/Creative Arts 3/96, and Mother Tongue or Local Subject 4/128. These are credit-hour and annual-working-hour values; the source does not label the first column as weekly periods. The subject-level outcomes, detailed content sequence, activities, assessment and grade-specific differences are not yet fully transcribed. Keep dataset draft and do not apply. Subject-level competencies have now been transcribed from the Nepali (printed pp. 14–15), English (p. 45), Mathematics (p. 61), and Science and Technology (p. 22) sections: 9 Nepali, 9 English, 7 Mathematics and 7 Science and Technology statements. They are stage-level Grade 4–5 competencies, shared across both grade links, not duplicated as grade-specific outcomes. The remaining Social Studies/Human Value Education and Health/Physical/Creative Arts competency sections, all grade-wise learning outcomes, detailed content sequences, learning activities and assessment tables remain to be extracted. Additional extraction, 2026-12-29: 67 Nepali reading and writing elaborations have been transcribed from the Grade 4–5 table pages 15–20. The accessible PDF has conflicting 2075/2076 footer labels on these pages even though the surrounding volume is the 2078 compulsory curriculum; these 67 rows are all marked needs_review and must not be counted as verified until edition/page alignment is confirmed. Grade 5 bibliographic leads now include five subject-level textbook records and six edition records. The Grade 5 English catalogue entry (2023, edition 1, 200 pages), 2080 Nepali and Mathematics publication pages, the translated 2023 Science edition, and 2025 Science/Health-Physical-Creative-Arts catalogue listings are kept separate; none are linked to the 2078 curriculumVersion or curriculumSubject until exact edition compatibility is verified. The catalogue's only Grade 5 Social Studies category entry found is a 2075 title and is intentionally not added as a 2078 textbook. Additional curriculum-tree extraction (2026-12-29): the Mathematics Grade 4–5 content-area table on printed pages 62–65 yields five areas—Geometry, Arithmetic, Measurement, Statistics and Algebra—and 17 units (2, 5, 6, 2 and 2 respectively). These are now stored as separate Grade 4 and Grade 5 `CONTENT_AREA` and `UNIT` parent/child nodes (44 records). Their grade-specific outcomes remain in the learning-outcome collection. All 44 tree nodes are marked `needs_review` pending final page-image cross-check; no textbook chapter titles are inferred. English hierarchy tranche (2026-12-29): Grade 4 and Grade 5 each have four explicit skill-area nodes (Listening, Speaking, Reading and Writing), with all 78 existing English learning outcomes linked to the matching grade/skill parent. The separate language-function tables on printed page 47 provide 16 functions for Grade 4 and 17 for Grade 5; these are represented as two `CONTENT_AREA` roots and 33 `LANGUAGE_FUNCTION` child nodes. All 43 new nodes are `verified` from the CDC-hosted 2078 Grade 4–5 compulsory-curriculum PDF; the Grade 5 list intentionally differs from Grade 4 (for example, congratulating and thanking, apologising, and instructions)."
   },
   "sources": [
     {
@@ -2571,6 +2571,737 @@
           "CDC-BASIC-G4-5-COMPULSORY-2078"
         ],
         "description": "Official Grade 4–5 curriculum unit heading. Grade-specific learning outcomes are stored separately in cdc_learning_outcomes."
+      },
+      {
+        "code": "BAS2078-G4-ENG-SKILL-LISTENING",
+        "title": "Listening",
+        "nodeType": "SKILL_AREA",
+        "order": 1,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G4-ENGLISH",
+        "sourcePage": "46-47",
+        "sourceSection": "English > Grade 4 > Listening",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "One of the four explicitly equal-priority core language skills identified in the Grade 4–5 English curriculum."
+      },
+      {
+        "code": "BAS2078-G4-ENG-SKILL-SPEAKING",
+        "title": "Speaking",
+        "nodeType": "SKILL_AREA",
+        "order": 2,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G4-ENGLISH",
+        "sourcePage": "46-47",
+        "sourceSection": "English > Grade 4 > Speaking",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "One of the four explicitly equal-priority core language skills identified in the Grade 4–5 English curriculum."
+      },
+      {
+        "code": "BAS2078-G4-ENG-SKILL-READING",
+        "title": "Reading",
+        "nodeType": "SKILL_AREA",
+        "order": 3,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G4-ENGLISH",
+        "sourcePage": "46-47",
+        "sourceSection": "English > Grade 4 > Reading",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "One of the four explicitly equal-priority core language skills identified in the Grade 4–5 English curriculum."
+      },
+      {
+        "code": "BAS2078-G4-ENG-SKILL-WRITING",
+        "title": "Writing",
+        "nodeType": "SKILL_AREA",
+        "order": 4,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G4-ENGLISH",
+        "sourcePage": "46-47",
+        "sourceSection": "English > Grade 4 > Writing",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "One of the four explicitly equal-priority core language skills identified in the Grade 4–5 English curriculum."
+      },
+      {
+        "code": "BAS2078-G4-ENG-AREA-LANGUAGE-FUNCTIONS",
+        "title": "Language Functions",
+        "nodeType": "CONTENT_AREA",
+        "order": 5,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G4-ENGLISH",
+        "sourcePage": "47",
+        "sourceSection": "English > Grade 4 > Language Functions",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "CDC Grade 4–5 English curriculum language-function table for Grade 4; distinct from the elaboration matrix, grammar and suggested reading/writing task details."
+      },
+      {
+        "code": "BAS2078-G4-ENG-AREA-LANGUAGE-FUNCTIONS-01",
+        "title": "Greeting, introducing and leave taking",
+        "nodeType": "LANGUAGE_FUNCTION",
+        "order": 1,
+        "parentCode": "BAS2078-G4-ENG-AREA-LANGUAGE-FUNCTIONS",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G4-ENGLISH",
+        "sourcePage": "47",
+        "sourceSection": "English > Grade 4 > Language Functions > Greeting, introducing and leave taking",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-ENG-AREA-LANGUAGE-FUNCTIONS-02",
+        "title": "Expressing possession",
+        "nodeType": "LANGUAGE_FUNCTION",
+        "order": 2,
+        "parentCode": "BAS2078-G4-ENG-AREA-LANGUAGE-FUNCTIONS",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G4-ENGLISH",
+        "sourcePage": "47",
+        "sourceSection": "English > Grade 4 > Language Functions > Expressing possession",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-ENG-AREA-LANGUAGE-FUNCTIONS-03",
+        "title": "Asking for information",
+        "nodeType": "LANGUAGE_FUNCTION",
+        "order": 3,
+        "parentCode": "BAS2078-G4-ENG-AREA-LANGUAGE-FUNCTIONS",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G4-ENGLISH",
+        "sourcePage": "47",
+        "sourceSection": "English > Grade 4 > Language Functions > Asking for information",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-ENG-AREA-LANGUAGE-FUNCTIONS-04",
+        "title": "Requesting and responding",
+        "nodeType": "LANGUAGE_FUNCTION",
+        "order": 4,
+        "parentCode": "BAS2078-G4-ENG-AREA-LANGUAGE-FUNCTIONS",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G4-ENGLISH",
+        "sourcePage": "47",
+        "sourceSection": "English > Grade 4 > Language Functions > Requesting and responding",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-ENG-AREA-LANGUAGE-FUNCTIONS-05",
+        "title": "Expressing quantity",
+        "nodeType": "LANGUAGE_FUNCTION",
+        "order": 5,
+        "parentCode": "BAS2078-G4-ENG-AREA-LANGUAGE-FUNCTIONS",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G4-ENGLISH",
+        "sourcePage": "47",
+        "sourceSection": "English > Grade 4 > Language Functions > Expressing quantity",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-ENG-AREA-LANGUAGE-FUNCTIONS-06",
+        "title": "Making comparison",
+        "nodeType": "LANGUAGE_FUNCTION",
+        "order": 6,
+        "parentCode": "BAS2078-G4-ENG-AREA-LANGUAGE-FUNCTIONS",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G4-ENGLISH",
+        "sourcePage": "47",
+        "sourceSection": "English > Grade 4 > Language Functions > Making comparison",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-ENG-AREA-LANGUAGE-FUNCTIONS-07",
+        "title": "Describing location",
+        "nodeType": "LANGUAGE_FUNCTION",
+        "order": 7,
+        "parentCode": "BAS2078-G4-ENG-AREA-LANGUAGE-FUNCTIONS",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G4-ENGLISH",
+        "sourcePage": "47",
+        "sourceSection": "English > Grade 4 > Language Functions > Describing location",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-ENG-AREA-LANGUAGE-FUNCTIONS-08",
+        "title": "Stating facts and truths",
+        "nodeType": "LANGUAGE_FUNCTION",
+        "order": 8,
+        "parentCode": "BAS2078-G4-ENG-AREA-LANGUAGE-FUNCTIONS",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G4-ENGLISH",
+        "sourcePage": "47",
+        "sourceSection": "English > Grade 4 > Language Functions > Stating facts and truths",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-ENG-AREA-LANGUAGE-FUNCTIONS-09",
+        "title": "Giving directions",
+        "nodeType": "LANGUAGE_FUNCTION",
+        "order": 9,
+        "parentCode": "BAS2078-G4-ENG-AREA-LANGUAGE-FUNCTIONS",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G4-ENGLISH",
+        "sourcePage": "47",
+        "sourceSection": "English > Grade 4 > Language Functions > Giving directions",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-ENG-AREA-LANGUAGE-FUNCTIONS-10",
+        "title": "Narrating past events",
+        "nodeType": "LANGUAGE_FUNCTION",
+        "order": 10,
+        "parentCode": "BAS2078-G4-ENG-AREA-LANGUAGE-FUNCTIONS",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G4-ENGLISH",
+        "sourcePage": "47",
+        "sourceSection": "English > Grade 4 > Language Functions > Narrating past events",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-ENG-AREA-LANGUAGE-FUNCTIONS-11",
+        "title": "Giving reasons",
+        "nodeType": "LANGUAGE_FUNCTION",
+        "order": 11,
+        "parentCode": "BAS2078-G4-ENG-AREA-LANGUAGE-FUNCTIONS",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G4-ENGLISH",
+        "sourcePage": "47",
+        "sourceSection": "English > Grade 4 > Language Functions > Giving reasons",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-ENG-AREA-LANGUAGE-FUNCTIONS-12",
+        "title": "Describing people and places",
+        "nodeType": "LANGUAGE_FUNCTION",
+        "order": 12,
+        "parentCode": "BAS2078-G4-ENG-AREA-LANGUAGE-FUNCTIONS",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G4-ENGLISH",
+        "sourcePage": "47",
+        "sourceSection": "English > Grade 4 > Language Functions > Describing people and places",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-ENG-AREA-LANGUAGE-FUNCTIONS-13",
+        "title": "Expressing likes and dislikes",
+        "nodeType": "LANGUAGE_FUNCTION",
+        "order": 13,
+        "parentCode": "BAS2078-G4-ENG-AREA-LANGUAGE-FUNCTIONS",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G4-ENGLISH",
+        "sourcePage": "47",
+        "sourceSection": "English > Grade 4 > Language Functions > Expressing likes and dislikes",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-ENG-AREA-LANGUAGE-FUNCTIONS-14",
+        "title": "Expressing ability",
+        "nodeType": "LANGUAGE_FUNCTION",
+        "order": 14,
+        "parentCode": "BAS2078-G4-ENG-AREA-LANGUAGE-FUNCTIONS",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G4-ENGLISH",
+        "sourcePage": "47",
+        "sourceSection": "English > Grade 4 > Language Functions > Expressing ability",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-ENG-AREA-LANGUAGE-FUNCTIONS-15",
+        "title": "Agreeing and disagreeing",
+        "nodeType": "LANGUAGE_FUNCTION",
+        "order": 15,
+        "parentCode": "BAS2078-G4-ENG-AREA-LANGUAGE-FUNCTIONS",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G4-ENGLISH",
+        "sourcePage": "47",
+        "sourceSection": "English > Grade 4 > Language Functions > Agreeing and disagreeing",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-ENG-AREA-LANGUAGE-FUNCTIONS-16",
+        "title": "Talking about future plans",
+        "nodeType": "LANGUAGE_FUNCTION",
+        "order": 16,
+        "parentCode": "BAS2078-G4-ENG-AREA-LANGUAGE-FUNCTIONS",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G4-ENGLISH",
+        "sourcePage": "47",
+        "sourceSection": "English > Grade 4 > Language Functions > Talking about future plans",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-ENG-SKILL-LISTENING",
+        "title": "Listening",
+        "nodeType": "SKILL_AREA",
+        "order": 1,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G5-ENGLISH",
+        "sourcePage": "46-47",
+        "sourceSection": "English > Grade 5 > Listening",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "One of the four explicitly equal-priority core language skills identified in the Grade 4–5 English curriculum."
+      },
+      {
+        "code": "BAS2078-G5-ENG-SKILL-SPEAKING",
+        "title": "Speaking",
+        "nodeType": "SKILL_AREA",
+        "order": 2,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G5-ENGLISH",
+        "sourcePage": "46-47",
+        "sourceSection": "English > Grade 5 > Speaking",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "One of the four explicitly equal-priority core language skills identified in the Grade 4–5 English curriculum."
+      },
+      {
+        "code": "BAS2078-G5-ENG-SKILL-READING",
+        "title": "Reading",
+        "nodeType": "SKILL_AREA",
+        "order": 3,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G5-ENGLISH",
+        "sourcePage": "46-47",
+        "sourceSection": "English > Grade 5 > Reading",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "One of the four explicitly equal-priority core language skills identified in the Grade 4–5 English curriculum."
+      },
+      {
+        "code": "BAS2078-G5-ENG-SKILL-WRITING",
+        "title": "Writing",
+        "nodeType": "SKILL_AREA",
+        "order": 4,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G5-ENGLISH",
+        "sourcePage": "46-47",
+        "sourceSection": "English > Grade 5 > Writing",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "One of the four explicitly equal-priority core language skills identified in the Grade 4–5 English curriculum."
+      },
+      {
+        "code": "BAS2078-G5-ENG-AREA-LANGUAGE-FUNCTIONS",
+        "title": "Language Functions",
+        "nodeType": "CONTENT_AREA",
+        "order": 5,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G5-ENGLISH",
+        "sourcePage": "47",
+        "sourceSection": "English > Grade 5 > Language Functions",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "description": "CDC Grade 4–5 English curriculum language-function table for Grade 5; distinct from the elaboration matrix, grammar and suggested reading/writing task details."
+      },
+      {
+        "code": "BAS2078-G5-ENG-AREA-LANGUAGE-FUNCTIONS-01",
+        "title": "Introducing and leave taking",
+        "nodeType": "LANGUAGE_FUNCTION",
+        "order": 1,
+        "parentCode": "BAS2078-G5-ENG-AREA-LANGUAGE-FUNCTIONS",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G5-ENGLISH",
+        "sourcePage": "47",
+        "sourceSection": "English > Grade 5 > Language Functions > Introducing and leave taking",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-ENG-AREA-LANGUAGE-FUNCTIONS-02",
+        "title": "Expressing possession",
+        "nodeType": "LANGUAGE_FUNCTION",
+        "order": 2,
+        "parentCode": "BAS2078-G5-ENG-AREA-LANGUAGE-FUNCTIONS",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G5-ENGLISH",
+        "sourcePage": "47",
+        "sourceSection": "English > Grade 5 > Language Functions > Expressing possession",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-ENG-AREA-LANGUAGE-FUNCTIONS-03",
+        "title": "Asking for information",
+        "nodeType": "LANGUAGE_FUNCTION",
+        "order": 3,
+        "parentCode": "BAS2078-G5-ENG-AREA-LANGUAGE-FUNCTIONS",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G5-ENGLISH",
+        "sourcePage": "47",
+        "sourceSection": "English > Grade 5 > Language Functions > Asking for information",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-ENG-AREA-LANGUAGE-FUNCTIONS-04",
+        "title": "Requesting and apologising",
+        "nodeType": "LANGUAGE_FUNCTION",
+        "order": 4,
+        "parentCode": "BAS2078-G5-ENG-AREA-LANGUAGE-FUNCTIONS",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G5-ENGLISH",
+        "sourcePage": "47",
+        "sourceSection": "English > Grade 5 > Language Functions > Requesting and apologising",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-ENG-AREA-LANGUAGE-FUNCTIONS-05",
+        "title": "Congratulating and thanking",
+        "nodeType": "LANGUAGE_FUNCTION",
+        "order": 5,
+        "parentCode": "BAS2078-G5-ENG-AREA-LANGUAGE-FUNCTIONS",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G5-ENGLISH",
+        "sourcePage": "47",
+        "sourceSection": "English > Grade 5 > Language Functions > Congratulating and thanking",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-ENG-AREA-LANGUAGE-FUNCTIONS-06",
+        "title": "Expressing quantity",
+        "nodeType": "LANGUAGE_FUNCTION",
+        "order": 6,
+        "parentCode": "BAS2078-G5-ENG-AREA-LANGUAGE-FUNCTIONS",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G5-ENGLISH",
+        "sourcePage": "47",
+        "sourceSection": "English > Grade 5 > Language Functions > Expressing quantity",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-ENG-AREA-LANGUAGE-FUNCTIONS-07",
+        "title": "Making comparison",
+        "nodeType": "LANGUAGE_FUNCTION",
+        "order": 7,
+        "parentCode": "BAS2078-G5-ENG-AREA-LANGUAGE-FUNCTIONS",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G5-ENGLISH",
+        "sourcePage": "47",
+        "sourceSection": "English > Grade 5 > Language Functions > Making comparison",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-ENG-AREA-LANGUAGE-FUNCTIONS-08",
+        "title": "Describing location",
+        "nodeType": "LANGUAGE_FUNCTION",
+        "order": 8,
+        "parentCode": "BAS2078-G5-ENG-AREA-LANGUAGE-FUNCTIONS",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G5-ENGLISH",
+        "sourcePage": "47",
+        "sourceSection": "English > Grade 5 > Language Functions > Describing location",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-ENG-AREA-LANGUAGE-FUNCTIONS-09",
+        "title": "Stating facts and truths",
+        "nodeType": "LANGUAGE_FUNCTION",
+        "order": 9,
+        "parentCode": "BAS2078-G5-ENG-AREA-LANGUAGE-FUNCTIONS",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G5-ENGLISH",
+        "sourcePage": "47",
+        "sourceSection": "English > Grade 5 > Language Functions > Stating facts and truths",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-ENG-AREA-LANGUAGE-FUNCTIONS-10",
+        "title": "Giving instructions and directions",
+        "nodeType": "LANGUAGE_FUNCTION",
+        "order": 10,
+        "parentCode": "BAS2078-G5-ENG-AREA-LANGUAGE-FUNCTIONS",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G5-ENGLISH",
+        "sourcePage": "47",
+        "sourceSection": "English > Grade 5 > Language Functions > Giving instructions and directions",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-ENG-AREA-LANGUAGE-FUNCTIONS-11",
+        "title": "Narrating past events",
+        "nodeType": "LANGUAGE_FUNCTION",
+        "order": 11,
+        "parentCode": "BAS2078-G5-ENG-AREA-LANGUAGE-FUNCTIONS",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G5-ENGLISH",
+        "sourcePage": "47",
+        "sourceSection": "English > Grade 5 > Language Functions > Narrating past events",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-ENG-AREA-LANGUAGE-FUNCTIONS-12",
+        "title": "Asking for and giving reasons",
+        "nodeType": "LANGUAGE_FUNCTION",
+        "order": 12,
+        "parentCode": "BAS2078-G5-ENG-AREA-LANGUAGE-FUNCTIONS",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G5-ENGLISH",
+        "sourcePage": "47",
+        "sourceSection": "English > Grade 5 > Language Functions > Asking for and giving reasons",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-ENG-AREA-LANGUAGE-FUNCTIONS-13",
+        "title": "Describing people, places and things",
+        "nodeType": "LANGUAGE_FUNCTION",
+        "order": 13,
+        "parentCode": "BAS2078-G5-ENG-AREA-LANGUAGE-FUNCTIONS",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G5-ENGLISH",
+        "sourcePage": "47",
+        "sourceSection": "English > Grade 5 > Language Functions > Describing people, places and things",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-ENG-AREA-LANGUAGE-FUNCTIONS-14",
+        "title": "Expressing likes and dislikes",
+        "nodeType": "LANGUAGE_FUNCTION",
+        "order": 14,
+        "parentCode": "BAS2078-G5-ENG-AREA-LANGUAGE-FUNCTIONS",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G5-ENGLISH",
+        "sourcePage": "47",
+        "sourceSection": "English > Grade 5 > Language Functions > Expressing likes and dislikes",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-ENG-AREA-LANGUAGE-FUNCTIONS-15",
+        "title": "Expressing ability",
+        "nodeType": "LANGUAGE_FUNCTION",
+        "order": 15,
+        "parentCode": "BAS2078-G5-ENG-AREA-LANGUAGE-FUNCTIONS",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G5-ENGLISH",
+        "sourcePage": "47",
+        "sourceSection": "English > Grade 5 > Language Functions > Expressing ability",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-ENG-AREA-LANGUAGE-FUNCTIONS-16",
+        "title": "Agreeing and disagreeing",
+        "nodeType": "LANGUAGE_FUNCTION",
+        "order": 16,
+        "parentCode": "BAS2078-G5-ENG-AREA-LANGUAGE-FUNCTIONS",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G5-ENGLISH",
+        "sourcePage": "47",
+        "sourceSection": "English > Grade 5 > Language Functions > Agreeing and disagreeing",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-ENG-AREA-LANGUAGE-FUNCTIONS-17",
+        "title": "Talking about future plans",
+        "nodeType": "LANGUAGE_FUNCTION",
+        "order": 17,
+        "parentCode": "BAS2078-G5-ENG-AREA-LANGUAGE-FUNCTIONS",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G5-ENGLISH",
+        "sourcePage": "47",
+        "sourceSection": "English > Grade 5 > Language Functions > Talking about future plans",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
       }
     ],
     "cdc_learning_outcomes": [
@@ -2587,7 +3318,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-ENG-SKILL-LISTENING"
       },
       {
         "code": "BAS2078-G4-ENG-LO-002-LISTENING",
@@ -2602,7 +3334,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-ENG-SKILL-LISTENING"
       },
       {
         "code": "BAS2078-G4-ENG-LO-003-LISTENING",
@@ -2617,7 +3350,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-ENG-SKILL-LISTENING"
       },
       {
         "code": "BAS2078-G4-ENG-LO-004-LISTENING",
@@ -2632,7 +3366,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-ENG-SKILL-LISTENING"
       },
       {
         "code": "BAS2078-G4-ENG-LO-005-LISTENING",
@@ -2647,7 +3382,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-ENG-SKILL-LISTENING"
       },
       {
         "code": "BAS2078-G4-ENG-LO-006-LISTENING",
@@ -2662,7 +3398,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-ENG-SKILL-LISTENING"
       },
       {
         "code": "BAS2078-G4-ENG-LO-007-LISTENING",
@@ -2677,7 +3414,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-ENG-SKILL-LISTENING"
       },
       {
         "code": "BAS2078-G4-ENG-LO-008-LISTENING",
@@ -2692,7 +3430,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-ENG-SKILL-LISTENING"
       },
       {
         "code": "BAS2078-G4-ENG-LO-009-SPEAKING",
@@ -2707,7 +3446,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-ENG-SKILL-SPEAKING"
       },
       {
         "code": "BAS2078-G4-ENG-LO-010-SPEAKING",
@@ -2722,7 +3462,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-ENG-SKILL-SPEAKING"
       },
       {
         "code": "BAS2078-G4-ENG-LO-011-SPEAKING",
@@ -2737,7 +3478,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-ENG-SKILL-SPEAKING"
       },
       {
         "code": "BAS2078-G4-ENG-LO-012-SPEAKING",
@@ -2752,7 +3494,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-ENG-SKILL-SPEAKING"
       },
       {
         "code": "BAS2078-G4-ENG-LO-013-SPEAKING",
@@ -2767,7 +3510,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-ENG-SKILL-SPEAKING"
       },
       {
         "code": "BAS2078-G4-ENG-LO-014-SPEAKING",
@@ -2782,7 +3526,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-ENG-SKILL-SPEAKING"
       },
       {
         "code": "BAS2078-G4-ENG-LO-015-SPEAKING",
@@ -2797,7 +3542,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-ENG-SKILL-SPEAKING"
       },
       {
         "code": "BAS2078-G4-ENG-LO-016-SPEAKING",
@@ -2812,7 +3558,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-ENG-SKILL-SPEAKING"
       },
       {
         "code": "BAS2078-G4-ENG-LO-017-SPEAKING",
@@ -2827,7 +3574,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-ENG-SKILL-SPEAKING"
       },
       {
         "code": "BAS2078-G4-ENG-LO-018-SPEAKING",
@@ -2842,7 +3590,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-ENG-SKILL-SPEAKING"
       },
       {
         "code": "BAS2078-G4-ENG-LO-019-READING",
@@ -2857,7 +3606,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-ENG-SKILL-READING"
       },
       {
         "code": "BAS2078-G4-ENG-LO-020-READING",
@@ -2872,7 +3622,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-ENG-SKILL-READING"
       },
       {
         "code": "BAS2078-G4-ENG-LO-021-READING",
@@ -2887,7 +3638,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-ENG-SKILL-READING"
       },
       {
         "code": "BAS2078-G4-ENG-LO-022-READING",
@@ -2902,7 +3654,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-ENG-SKILL-READING"
       },
       {
         "code": "BAS2078-G4-ENG-LO-023-READING",
@@ -2917,7 +3670,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-ENG-SKILL-READING"
       },
       {
         "code": "BAS2078-G4-ENG-LO-024-READING",
@@ -2932,7 +3686,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-ENG-SKILL-READING"
       },
       {
         "code": "BAS2078-G4-ENG-LO-025-READING",
@@ -2947,7 +3702,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-ENG-SKILL-READING"
       },
       {
         "code": "BAS2078-G4-ENG-LO-026-READING",
@@ -2962,7 +3718,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-ENG-SKILL-READING"
       },
       {
         "code": "BAS2078-G4-ENG-LO-027-READING",
@@ -2977,7 +3734,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-ENG-SKILL-READING"
       },
       {
         "code": "BAS2078-G4-ENG-LO-028-WRITING",
@@ -2992,7 +3750,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-ENG-SKILL-WRITING"
       },
       {
         "code": "BAS2078-G4-ENG-LO-029-WRITING",
@@ -3007,7 +3766,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-ENG-SKILL-WRITING"
       },
       {
         "code": "BAS2078-G4-ENG-LO-030-WRITING",
@@ -3022,7 +3782,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-ENG-SKILL-WRITING"
       },
       {
         "code": "BAS2078-G4-ENG-LO-031-WRITING",
@@ -3037,7 +3798,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-ENG-SKILL-WRITING"
       },
       {
         "code": "BAS2078-G4-ENG-LO-032-WRITING",
@@ -3052,7 +3814,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-ENG-SKILL-WRITING"
       },
       {
         "code": "BAS2078-G4-ENG-LO-033-WRITING",
@@ -3067,7 +3830,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-ENG-SKILL-WRITING"
       },
       {
         "code": "BAS2078-G4-ENG-LO-034-WRITING",
@@ -3082,7 +3846,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-ENG-SKILL-WRITING"
       },
       {
         "code": "BAS2078-G4-ENG-LO-035-WRITING",
@@ -3097,7 +3862,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-ENG-SKILL-WRITING"
       },
       {
         "code": "BAS2078-G4-ENG-LO-036-WRITING",
@@ -3112,7 +3878,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-ENG-SKILL-WRITING"
       },
       {
         "code": "BAS2078-G4-ENG-LO-037-WRITING",
@@ -3127,7 +3894,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-ENG-SKILL-WRITING"
       },
       {
         "code": "BAS2078-G4-ENG-LO-038-WRITING",
@@ -3142,7 +3910,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-ENG-SKILL-WRITING"
       },
       {
         "code": "BAS2078-G4-ENG-LO-039-WRITING",
@@ -3157,7 +3926,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G4-ENG-SKILL-WRITING"
       },
       {
         "code": "BAS2078-G5-ENG-LO-001-LISTENING",
@@ -3172,7 +3942,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-ENG-SKILL-LISTENING"
       },
       {
         "code": "BAS2078-G5-ENG-LO-002-LISTENING",
@@ -3187,7 +3958,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-ENG-SKILL-LISTENING"
       },
       {
         "code": "BAS2078-G5-ENG-LO-003-LISTENING",
@@ -3202,7 +3974,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-ENG-SKILL-LISTENING"
       },
       {
         "code": "BAS2078-G5-ENG-LO-004-LISTENING",
@@ -3217,7 +3990,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-ENG-SKILL-LISTENING"
       },
       {
         "code": "BAS2078-G5-ENG-LO-005-LISTENING",
@@ -3232,7 +4006,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-ENG-SKILL-LISTENING"
       },
       {
         "code": "BAS2078-G5-ENG-LO-006-LISTENING",
@@ -3247,7 +4022,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-ENG-SKILL-LISTENING"
       },
       {
         "code": "BAS2078-G5-ENG-LO-007-LISTENING",
@@ -3262,7 +4038,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-ENG-SKILL-LISTENING"
       },
       {
         "code": "BAS2078-G5-ENG-LO-008-LISTENING",
@@ -3277,7 +4054,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-ENG-SKILL-LISTENING"
       },
       {
         "code": "BAS2078-G5-ENG-LO-009-SPEAKING",
@@ -3292,7 +4070,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-ENG-SKILL-SPEAKING"
       },
       {
         "code": "BAS2078-G5-ENG-LO-010-SPEAKING",
@@ -3307,7 +4086,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-ENG-SKILL-SPEAKING"
       },
       {
         "code": "BAS2078-G5-ENG-LO-011-SPEAKING",
@@ -3322,7 +4102,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-ENG-SKILL-SPEAKING"
       },
       {
         "code": "BAS2078-G5-ENG-LO-012-SPEAKING",
@@ -3337,7 +4118,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-ENG-SKILL-SPEAKING"
       },
       {
         "code": "BAS2078-G5-ENG-LO-013-SPEAKING",
@@ -3352,7 +4134,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-ENG-SKILL-SPEAKING"
       },
       {
         "code": "BAS2078-G5-ENG-LO-014-SPEAKING",
@@ -3367,7 +4150,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-ENG-SKILL-SPEAKING"
       },
       {
         "code": "BAS2078-G5-ENG-LO-015-SPEAKING",
@@ -3382,7 +4166,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-ENG-SKILL-SPEAKING"
       },
       {
         "code": "BAS2078-G5-ENG-LO-016-SPEAKING",
@@ -3397,7 +4182,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-ENG-SKILL-SPEAKING"
       },
       {
         "code": "BAS2078-G5-ENG-LO-017-SPEAKING",
@@ -3412,7 +4198,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-ENG-SKILL-SPEAKING"
       },
       {
         "code": "BAS2078-G5-ENG-LO-018-SPEAKING",
@@ -3427,7 +4214,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-ENG-SKILL-SPEAKING"
       },
       {
         "code": "BAS2078-G5-ENG-LO-019-READING",
@@ -3442,7 +4230,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-ENG-SKILL-READING"
       },
       {
         "code": "BAS2078-G5-ENG-LO-020-READING",
@@ -3457,7 +4246,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-ENG-SKILL-READING"
       },
       {
         "code": "BAS2078-G5-ENG-LO-021-READING",
@@ -3472,7 +4262,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-ENG-SKILL-READING"
       },
       {
         "code": "BAS2078-G5-ENG-LO-022-READING",
@@ -3487,7 +4278,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-ENG-SKILL-READING"
       },
       {
         "code": "BAS2078-G5-ENG-LO-023-READING",
@@ -3502,7 +4294,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-ENG-SKILL-READING"
       },
       {
         "code": "BAS2078-G5-ENG-LO-024-READING",
@@ -3517,7 +4310,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-ENG-SKILL-READING"
       },
       {
         "code": "BAS2078-G5-ENG-LO-025-READING",
@@ -3532,7 +4326,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-ENG-SKILL-READING"
       },
       {
         "code": "BAS2078-G5-ENG-LO-026-READING",
@@ -3547,7 +4342,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-ENG-SKILL-READING"
       },
       {
         "code": "BAS2078-G5-ENG-LO-027-READING",
@@ -3562,7 +4358,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-ENG-SKILL-READING"
       },
       {
         "code": "BAS2078-G5-ENG-LO-028-WRITING",
@@ -3577,7 +4374,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-ENG-SKILL-WRITING"
       },
       {
         "code": "BAS2078-G5-ENG-LO-029-WRITING",
@@ -3592,7 +4390,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-ENG-SKILL-WRITING"
       },
       {
         "code": "BAS2078-G5-ENG-LO-030-WRITING",
@@ -3607,7 +4406,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-ENG-SKILL-WRITING"
       },
       {
         "code": "BAS2078-G5-ENG-LO-031-WRITING",
@@ -3622,7 +4422,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-ENG-SKILL-WRITING"
       },
       {
         "code": "BAS2078-G5-ENG-LO-032-WRITING",
@@ -3637,7 +4438,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-ENG-SKILL-WRITING"
       },
       {
         "code": "BAS2078-G5-ENG-LO-033-WRITING",
@@ -3652,7 +4454,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-ENG-SKILL-WRITING"
       },
       {
         "code": "BAS2078-G5-ENG-LO-034-WRITING",
@@ -3667,7 +4470,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-ENG-SKILL-WRITING"
       },
       {
         "code": "BAS2078-G5-ENG-LO-035-WRITING",
@@ -3682,7 +4486,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-ENG-SKILL-WRITING"
       },
       {
         "code": "BAS2078-G5-ENG-LO-036-WRITING",
@@ -3697,7 +4502,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-ENG-SKILL-WRITING"
       },
       {
         "code": "BAS2078-G5-ENG-LO-037-WRITING",
@@ -3712,7 +4518,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-ENG-SKILL-WRITING"
       },
       {
         "code": "BAS2078-G5-ENG-LO-038-WRITING",
@@ -3727,7 +4534,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-ENG-SKILL-WRITING"
       },
       {
         "code": "BAS2078-G5-ENG-LO-039-WRITING",
@@ -3742,7 +4550,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-ENG-SKILL-WRITING"
       },
       {
         "code": "BAS2078-G4-MATH-LO-001-GEOMETRY",
