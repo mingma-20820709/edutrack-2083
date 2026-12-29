@@ -36,6 +36,10 @@ export class GkService {
     if (attribute.valueType === 'RECORD_REF' || attribute.valueType === 'DATE_RANGE') {
       throw new BadRequestException('This attribute type is not yet supported for single-answer MCQ generation');
     }
+    const answerSemanticType = this.knowledgeAttributeSemanticType(attribute);
+    if (!answerSemanticType) {
+      throw new BadRequestException('Set a supported semantic answer type for this attribute before generating MCQs; the system will not guess the answer domain');
+    }
     const correctAnswer = this.knowledgeAttributeAnswer(attribute, 'english');
     if (!correctAnswer) throw new BadRequestException('The selected attribute has no usable English answer value');
     const needsNepali = dto.language === 'nepali' || dto.language === 'bilingual';
@@ -69,7 +73,7 @@ export class GkService {
     for (const record of candidates) {
       const matching = record.attributes?.find((item) =>
         item.key.toUpperCase() === attribute.key.toUpperCase() && item.valueType === attribute.valueType);
-      if (!matching) continue;
+      if (!matching || this.knowledgeAttributeSemanticType(matching) !== answerSemanticType) continue;
       const answer = this.knowledgeAttributeAnswer(matching, 'english');
       if (!answer) continue;
       const answerNepali = needsNepali ? this.knowledgeAttributeAnswer(matching, 'nepali') : undefined;
@@ -129,6 +133,27 @@ export class GkService {
       createdBy: new Types.ObjectId(userId),
       tags: [source.recordType.toLowerCase(), attribute.key.toLowerCase(), source.knowledgeScope.toLowerCase()],
     }).save();
+  }
+
+  private knowledgeAttributeSemanticType(attribute: any): string | undefined {
+    if (attribute.semanticType) return attribute.semanticType;
+    const key = String(attribute.key || '').toUpperCase();
+    const keyTypes: Record<string, string> = {
+      CAPITAL: 'CITY', CAPITAL_CITY: 'CITY', CITY: 'CITY', DISTRICT: 'DISTRICT',
+      PROVINCE: 'PROVINCE', COUNTRY: 'COUNTRY', NATION: 'COUNTRY',
+      RIVER: 'RIVER', LAKE: 'LAKE', MOUNTAIN: 'MOUNTAIN', PEAK: 'MOUNTAIN',
+      LOCATION: 'PLACE', PLACE: 'PLACE', HEADQUARTERS: 'PLACE',
+      RULER: 'PERSON', KING: 'PERSON', QUEEN: 'PERSON', PRIME_MINISTER: 'PERSON',
+      PRESIDENT: 'PERSON', MAYOR: 'PERSON', FOUNDER: 'PERSON', AUTHOR: 'PERSON',
+      INVENTOR: 'PERSON', SCIENTIST: 'PERSON', LEADER: 'PERSON',
+      EVENT_DATE: 'DATE', DATE_OF_BIRTH: 'DATE', DATE_OF_DEATH: 'DATE',
+      FOUNDING_YEAR: 'YEAR', ESTABLISHED_YEAR: 'YEAR', YEAR: 'YEAR',
+      HEIGHT: 'NUMBER', LENGTH: 'NUMBER', AREA: 'NUMBER', POPULATION: 'NUMBER',
+      NUMBER: 'NUMBER', DURATION: 'DURATION', CURRENCY: 'CURRENCY',
+      LANGUAGE: 'LANGUAGE', BOOK: 'BOOK', ORGANISATION: 'ORGANISATION',
+      EVENT: 'EVENT', IS_CAPITAL: 'BOOLEAN',
+    };
+    return keyTypes[key];
   }
 
   private knowledgeAttributeAnswer(attribute: any, language: 'english' | 'nepali' = 'english'): string | undefined {
