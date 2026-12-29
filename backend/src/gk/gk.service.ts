@@ -360,7 +360,7 @@ export class GkService {
       'correctAnswer', 'correctAnswerNepali', 'explanation', 'explanationNepali',
       'categoryId', 'subcategoryId', 'topicId', 'subtopicId', 'difficulty', 'language',
       'questionFormat', 'presentationType', 'mediaUrl', 'mediaType', 'sourceName', 'sourceUrl',
-      'sourcePublishedAt', 'validFrom', 'validUntil', 'compatibleRoundFormats',
+      'sourcePublishedAt', 'validFrom', 'validUntil', 'compatibleRoundFormats', 'seedSource',
     ] as const;
     const questionContentChanged = reviewSensitiveFields.some((field) =>
       Object.prototype.hasOwnProperty.call(dto, field),
