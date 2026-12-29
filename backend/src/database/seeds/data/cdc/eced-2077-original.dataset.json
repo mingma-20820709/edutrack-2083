@@ -1,0 +1,774 @@
+{
+  "formatVersion": 1,
+  "datasetCode": "CDC-ECED-2077-ORIGINAL",
+  "datasetVersion": "1.0.0",
+  "status": "verified",
+  "generatedAt": "2026-12-28",
+  "coverageNote": "Structured initial verified import of the original CDC ECED Curriculum 2077. Includes the framework, original edition, national ECED level/programme, integrated learning programme, official workload and operating-time distinctions, six foundational and five subject-skill areas, six curriculum competencies, concise area-level outcome summaries, implementation, assessment and illustrative daily schedule. The 11 area outcomes are concise English summaries of the Nepali outcome tables, not a full transcription of every detailed outcome bullet. The separately published 2077 curriculum revised in 2082 is excluded. Further detailed outcome granularity and revised-edition comparison remain outstanding.",
+  "sources": [
+    {
+      "code": "CDC-ECED-CURRICULUM-2077-ORIGINAL",
+      "title": "प्रारम्भिक बालविकास र शिक्षा पाठ्यक्रम, २०७७",
+      "publisher": "Government of Nepal, Ministry of Education, Science and Technology; Curriculum Development Centre",
+      "url": "https://giwmscdntwo.gov.np/media/pdf_upload/प्रारम्भिक%20बालविकास%20र%20शिक्षाको%20पाठ्यक्रम%2C%20२०७७_7g5pzro%20%281%29_flnyl7l.pdf",
+      "publicationYear": "2077 BS",
+      "retrievedAt": "2026-12-28"
+    }
+  ],
+  "collections": {
+    "cdc_curriculum_frameworks": [
+      {
+        "code": "NCF-2076",
+        "title": "National Curriculum Framework for School Education, 2076",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ECED-CURRICULUM-2077-ORIGINAL"
+        ]
+      }
+    ],
+    "cdc_curriculum_versions": [
+      {
+        "code": "ECED-2077-ORIGINAL",
+        "title": "Early Childhood Development and Education Curriculum, 2077 — Original Edition",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ECED-CURRICULUM-2077-ORIGINAL"
+        ],
+        "parentCode": "NCF-2076",
+        "frameworkCode": "NCF-2076",
+        "edition": "2077 BS",
+        "coverage": "One-year ECED programme for children who have completed four years of age; original 2077 edition only, not the separately published 2082 revision.",
+        "curriculumScope": "national",
+        "jurisdictionLevel": "country",
+        "curriculumTrack": "eced",
+        "approvalStatus": "approved",
+        "isNationallyApplicable": true,
+        "languageCode": "ne",
+        "script": "Devanagari",
+        "sourceEditionLabel": "प्रारम्भिक बालविकास र शिक्षा पाठ्यक्रम, २०७७"
+      }
+    ],
+    "cdc_education_levels": [
+      {
+        "code": "ECED",
+        "title": "Early Childhood Development and Education",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ECED-CURRICULUM-2077-ORIGINAL"
+        ],
+        "order": 1
+      }
+    ],
+    "cdc_grades": [
+      {
+        "code": "ECED-4Y",
+        "title": "ECED — age four (one-year programme)",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ECED-CURRICULUM-2077-ORIGINAL"
+        ],
+        "parentCode": "ECED",
+        "gradeNumber": 0,
+        "order": 0,
+        "ageFrom": 4,
+        "ageTo": 4
+      }
+    ],
+    "cdc_programmes": [
+      {
+        "code": "ECED-NATIONAL",
+        "title": "National Early Childhood Development and Education Programme",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ECED-CURRICULUM-2077-ORIGINAL"
+        ],
+        "educationLevelCode": "ECED",
+        "curriculumTrack": "eced"
+      }
+    ],
+    "cdc_subjects": [
+      {
+        "code": "ECED-INTEGRATED",
+        "title": "Integrated ECED learning programme",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ECED-CURRICULUM-2077-ORIGINAL"
+        ],
+        "subjectArea": "Integrated early childhood learning",
+        "curriculumTrack": "eced"
+      }
+    ],
+    "cdc_curriculum_subjects": [
+      {
+        "code": "ECED2077-INTEGRATED",
+        "title": "Integrated ECED learning programme — 2077",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ECED-CURRICULUM-2077-ORIGINAL"
+        ],
+        "parentCode": "ECED-INTEGRATED",
+        "curriculumVersionCode": "ECED-2077-ORIGINAL",
+        "gradeCode": "ECED-4Y",
+        "subjectCode": "ECED-INTEGRATED",
+        "programmeCode": "ECED-NATIONAL",
+        "curriculumTrack": "eced"
+      }
+    ],
+    "cdc_workload_rules": [
+      {
+        "code": "ECED2077-WORKLOAD-RULE",
+        "title": "ECED annual working-time framework",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ECED-CURRICULUM-2077-ORIGINAL"
+        ],
+        "curriculumVersionCode": "ECED-2077-ORIGINAL",
+        "gradeCode": "ECED-4Y",
+        "workloadBasis": "official",
+        "annualWorkingHours": 864,
+        "prescribedLearningHours": 576,
+        "foundationalSkillHours": 384,
+        "subjectSkillHours": 192,
+        "localContentAdditionalHours": 256,
+        "annualDays": 192,
+        "annualWeeks": 32,
+        "daysPerWeek": 6,
+        "dailyHours": 4.5,
+        "minimumDailyRestAndPlayHours": 1,
+        "notes": "The 576 prescribed learning hours comprise 384 foundational-skill hours and 192 subject-skill hours. Up to 256 additional annual hours are allocated for local content/activities. Separately, the curriculum specifies 192 days × 4.5 hours = 864 centre operating hours; this operating time includes learning, play, rest and snack time and must not be confused with prescribed learning hours."
+      }
+    ],
+    "cdc_subject_workloads": [
+      {
+        "code": "ECED2077-INTEGRATED-WORKLOAD",
+        "title": "Integrated ECED learning programme annual workload",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ECED-CURRICULUM-2077-ORIGINAL"
+        ],
+        "parentCode": "ECED-INTEGRATED",
+        "curriculumVersionCode": "ECED-2077-ORIGINAL",
+        "gradeCode": "ECED-4Y",
+        "subjectCode": "ECED-INTEGRATED",
+        "programmeCode": "ECED-NATIONAL",
+        "annualWorkingHours": 576,
+        "workloadBasis": "official",
+        "foundationalSkillHours": 384,
+        "subjectSkillHours": 192,
+        "additionalLocalHoursMaximum": 256,
+        "centreOperatingHours": 864,
+        "curriculumTrack": "eced"
+      }
+    ],
+    "cdc_textbooks": [],
+    "cdc_textbook_editions": [],
+    "cdc_content_nodes": [
+      {
+        "code": "ECED2077-FOUNDATIONAL-PHYSICAL",
+        "title": "Physical skills",
+        "nodeType": "SKILL_AREA",
+        "order": 1,
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ECED-CURRICULUM-2077-ORIGINAL"
+        ],
+        "curriculumVersionCode": "ECED-2077-ORIGINAL",
+        "gradeCode": "ECED-4Y",
+        "subjectCode": "ECED-INTEGRATED",
+        "curriculumSubjectCode": "ECED2077-INTEGRATED",
+        "sourcePage": "25",
+        "curriculumTrack": "eced",
+        "titleNe": "शारीरिक सिप",
+        "skillDomain": "FOUNDATIONAL_SKILLS",
+        "description": "One of the six foundational skill-learning areas in the official curriculum. The 384 hours are prescribed collectively for all six areas; the source does not allocate a separate hour value to this individual area."
+      },
+      {
+        "code": "ECED2077-FOUNDATIONAL-EMOTIONAL",
+        "title": "Emotional skills",
+        "nodeType": "SKILL_AREA",
+        "order": 2,
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ECED-CURRICULUM-2077-ORIGINAL"
+        ],
+        "curriculumVersionCode": "ECED-2077-ORIGINAL",
+        "gradeCode": "ECED-4Y",
+        "subjectCode": "ECED-INTEGRATED",
+        "curriculumSubjectCode": "ECED2077-INTEGRATED",
+        "sourcePage": "25",
+        "curriculumTrack": "eced",
+        "titleNe": "संवेगात्मक सिप",
+        "skillDomain": "FOUNDATIONAL_SKILLS",
+        "description": "One of the six foundational skill-learning areas in the official curriculum. The 384 hours are prescribed collectively for all six areas; the source does not allocate a separate hour value to this individual area."
+      },
+      {
+        "code": "ECED2077-FOUNDATIONAL-SOCIAL-CULTURAL-ETHICAL",
+        "title": "Social, cultural and ethical skills",
+        "nodeType": "SKILL_AREA",
+        "order": 3,
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ECED-CURRICULUM-2077-ORIGINAL"
+        ],
+        "curriculumVersionCode": "ECED-2077-ORIGINAL",
+        "gradeCode": "ECED-4Y",
+        "subjectCode": "ECED-INTEGRATED",
+        "curriculumSubjectCode": "ECED2077-INTEGRATED",
+        "sourcePage": "25",
+        "curriculumTrack": "eced",
+        "titleNe": "सामाजिक, सांस्कृतिक र नैतिक सिप",
+        "skillDomain": "FOUNDATIONAL_SKILLS",
+        "description": "One of the six foundational skill-learning areas in the official curriculum. The 384 hours are prescribed collectively for all six areas; the source does not allocate a separate hour value to this individual area."
+      },
+      {
+        "code": "ECED2077-FOUNDATIONAL-INTELLECTUAL-MENTAL",
+        "title": "Intellectual and mental skills",
+        "nodeType": "SKILL_AREA",
+        "order": 4,
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ECED-CURRICULUM-2077-ORIGINAL"
+        ],
+        "curriculumVersionCode": "ECED-2077-ORIGINAL",
+        "gradeCode": "ECED-4Y",
+        "subjectCode": "ECED-INTEGRATED",
+        "curriculumSubjectCode": "ECED2077-INTEGRATED",
+        "sourcePage": "25",
+        "curriculumTrack": "eced",
+        "titleNe": "बौद्धिक तथा मानसिक सिप",
+        "skillDomain": "FOUNDATIONAL_SKILLS",
+        "description": "One of the six foundational skill-learning areas in the official curriculum. The 384 hours are prescribed collectively for all six areas; the source does not allocate a separate hour value to this individual area."
+      },
+      {
+        "code": "ECED2077-FOUNDATIONAL-HEALTH-NUTRITION-SAFETY-ENVIRONMENT",
+        "title": "Health, nutrition, safety and environment skills",
+        "nodeType": "SKILL_AREA",
+        "order": 5,
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ECED-CURRICULUM-2077-ORIGINAL"
+        ],
+        "curriculumVersionCode": "ECED-2077-ORIGINAL",
+        "gradeCode": "ECED-4Y",
+        "subjectCode": "ECED-INTEGRATED",
+        "curriculumSubjectCode": "ECED2077-INTEGRATED",
+        "sourcePage": "25",
+        "curriculumTrack": "eced",
+        "titleNe": "स्वास्थ्य, पोषण, सुरक्षा र वातावरण सिप",
+        "skillDomain": "FOUNDATIONAL_SKILLS",
+        "description": "One of the six foundational skill-learning areas in the official curriculum. The 384 hours are prescribed collectively for all six areas; the source does not allocate a separate hour value to this individual area."
+      },
+      {
+        "code": "ECED2077-FOUNDATIONAL-CREATIVE",
+        "title": "Creative skills",
+        "nodeType": "SKILL_AREA",
+        "order": 6,
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ECED-CURRICULUM-2077-ORIGINAL"
+        ],
+        "curriculumVersionCode": "ECED-2077-ORIGINAL",
+        "gradeCode": "ECED-4Y",
+        "subjectCode": "ECED-INTEGRATED",
+        "curriculumSubjectCode": "ECED2077-INTEGRATED",
+        "sourcePage": "25",
+        "curriculumTrack": "eced",
+        "titleNe": "सिर्जनात्मक सिप",
+        "skillDomain": "FOUNDATIONAL_SKILLS",
+        "description": "One of the six foundational skill-learning areas in the official curriculum. The 384 hours are prescribed collectively for all six areas; the source does not allocate a separate hour value to this individual area."
+      },
+      {
+        "code": "ECED2077-SUBJECT-LANGUAGE",
+        "title": "Language skills",
+        "nodeType": "SKILL_AREA",
+        "order": 7,
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ECED-CURRICULUM-2077-ORIGINAL"
+        ],
+        "curriculumVersionCode": "ECED-2077-ORIGINAL",
+        "gradeCode": "ECED-4Y",
+        "subjectCode": "ECED-INTEGRATED",
+        "curriculumSubjectCode": "ECED2077-INTEGRATED",
+        "sourcePage": "25",
+        "curriculumTrack": "eced",
+        "titleNe": "भाषिक सिप",
+        "skillDomain": "SUBJECT_SKILLS",
+        "description": "One of the five subject-skill learning areas in the official curriculum. The 192 hours are prescribed collectively for all five areas; the source does not allocate a separate hour value to this individual area."
+      },
+      {
+        "code": "ECED2077-SUBJECT-PREMATHEMATICAL",
+        "title": "Pre-mathematical skills",
+        "nodeType": "SKILL_AREA",
+        "order": 8,
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ECED-CURRICULUM-2077-ORIGINAL"
+        ],
+        "curriculumVersionCode": "ECED-2077-ORIGINAL",
+        "gradeCode": "ECED-4Y",
+        "subjectCode": "ECED-INTEGRATED",
+        "curriculumSubjectCode": "ECED2077-INTEGRATED",
+        "sourcePage": "25",
+        "curriculumTrack": "eced",
+        "titleNe": "पूर्वगणितीय सिप",
+        "skillDomain": "SUBJECT_SKILLS",
+        "description": "One of the five subject-skill learning areas in the official curriculum. The 192 hours are prescribed collectively for all five areas; the source does not allocate a separate hour value to this individual area."
+      },
+      {
+        "code": "ECED2077-SUBJECT-VISUAL-ARTS-CRAFT-CREATIVITY",
+        "title": "Visual arts, work methods and creativity",
+        "nodeType": "SKILL_AREA",
+        "order": 9,
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ECED-CURRICULUM-2077-ORIGINAL"
+        ],
+        "curriculumVersionCode": "ECED-2077-ORIGINAL",
+        "gradeCode": "ECED-4Y",
+        "subjectCode": "ECED-INTEGRATED",
+        "curriculumSubjectCode": "ECED2077-INTEGRATED",
+        "sourcePage": "25",
+        "curriculumTrack": "eced",
+        "titleNe": "दृश्यकला, कार्यतारिका र सिर्जनशीलता",
+        "skillDomain": "SUBJECT_SKILLS",
+        "description": "One of the five subject-skill learning areas in the official curriculum. The 192 hours are prescribed collectively for all five areas; the source does not allocate a separate hour value to this individual area."
+      },
+      {
+        "code": "ECED2077-SUBJECT-ENVIRONMENTAL-SCIENCE",
+        "title": "Environmental science",
+        "nodeType": "SKILL_AREA",
+        "order": 10,
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ECED-CURRICULUM-2077-ORIGINAL"
+        ],
+        "curriculumVersionCode": "ECED-2077-ORIGINAL",
+        "gradeCode": "ECED-4Y",
+        "subjectCode": "ECED-INTEGRATED",
+        "curriculumSubjectCode": "ECED2077-INTEGRATED",
+        "sourcePage": "25",
+        "curriculumTrack": "eced",
+        "titleNe": "वातावरण विज्ञान",
+        "skillDomain": "SUBJECT_SKILLS",
+        "description": "One of the five subject-skill learning areas in the official curriculum. The 192 hours are prescribed collectively for all five areas; the source does not allocate a separate hour value to this individual area."
+      },
+      {
+        "code": "ECED2077-SUBJECT-SOCIAL-STUDIES",
+        "title": "Social studies",
+        "nodeType": "SKILL_AREA",
+        "order": 11,
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ECED-CURRICULUM-2077-ORIGINAL"
+        ],
+        "curriculumVersionCode": "ECED-2077-ORIGINAL",
+        "gradeCode": "ECED-4Y",
+        "subjectCode": "ECED-INTEGRATED",
+        "curriculumSubjectCode": "ECED2077-INTEGRATED",
+        "sourcePage": "25",
+        "curriculumTrack": "eced",
+        "titleNe": "सामाजिक अध्ययन",
+        "skillDomain": "SUBJECT_SKILLS",
+        "description": "One of the five subject-skill learning areas in the official curriculum. The 192 hours are prescribed collectively for all five areas; the source does not allocate a separate hour value to this individual area."
+      },
+      {
+        "code": "ECED2077-IMPLEMENTATION",
+        "title": "Learning facilitation and implementation",
+        "nodeType": "IMPLEMENTATION",
+        "order": 12,
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ECED-CURRICULUM-2077-ORIGINAL"
+        ],
+        "curriculumVersionCode": "ECED-2077-ORIGINAL",
+        "gradeCode": "ECED-4Y",
+        "subjectCode": "ECED-INTEGRATED",
+        "curriculumSubjectCode": "ECED2077-INTEGRATED",
+        "sourcePage": "29-35",
+        "curriculumTrack": "eced",
+        "description": "Play-based, informal and child-centred facilitation using songs, poems, stories, demonstrations, audio-visual materials, observation, group work, projects and discussion; adapt to individual differences and abilities. Include family/community participation, inclusive support for children with disabilities, and appropriate learning environments."
+      },
+      {
+        "code": "ECED2077-ASSESSMENT",
+        "title": "Continuous informal developmental assessment",
+        "nodeType": "ASSESSMENT",
+        "order": 13,
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ECED-CURRICULUM-2077-ORIGINAL"
+        ],
+        "curriculumVersionCode": "ECED-2077-ORIGINAL",
+        "gradeCode": "ECED-4Y",
+        "subjectCode": "ECED-INTEGRATED",
+        "curriculumSubjectCode": "ECED2077-INTEGRATED",
+        "sourcePage": "36",
+        "curriculumTrack": "eced",
+        "description": "Assess continuously through observation of daily activities and records of children's development and learning. Do not require formal examinations. Maintain individual cumulative records, identify strengths and support needs, provide remedial support, and share progress with parents quarterly and at the end of the academic year."
+      },
+      {
+        "code": "ECED2077-DAILY-SCHEDULE",
+        "title": "Illustrative daily activity schedule",
+        "nodeType": "SCHEDULE",
+        "order": 14,
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ECED-CURRICULUM-2077-ORIGINAL"
+        ],
+        "curriculumVersionCode": "ECED-2077-ORIGINAL",
+        "gradeCode": "ECED-4Y",
+        "subjectCode": "ECED-INTEGRATED",
+        "curriculumSubjectCode": "ECED2077-INTEGRATED",
+        "sourcePage": "37",
+        "curriculumTrack": "eced",
+        "schedule": [
+          {
+            "activity": "Arrival and settling",
+            "minutes": 15
+          },
+          {
+            "activity": "Entry and socialization",
+            "minutes": 30
+          },
+          {
+            "activity": "Planned group/theme activity",
+            "minutes": 60
+          },
+          {
+            "activity": "Rest",
+            "minutes": 30
+          },
+          {
+            "activity": "Snack",
+            "minutes": 30
+          },
+          {
+            "activity": "Free play",
+            "minutes": 15
+          },
+          {
+            "activity": "Music, acting or games",
+            "minutes": 15
+          },
+          {
+            "activity": "Planned theme activity",
+            "minutes": 60
+          },
+          {
+            "activity": "Review and departure",
+            "minutes": 15
+          }
+        ],
+        "totalMinutes": 270,
+        "note": "Illustrative daily timetable transcribed from Annex 1; institutions may adjust for local context."
+      }
+    ],
+    "cdc_learning_outcomes": [
+      {
+        "code": "ECED2077-COMP-01",
+        "title": "Use language for expression and communication.",
+        "learningOutcomeType": "CURRICULUM_COMPETENCY",
+        "order": 1,
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ECED-CURRICULUM-2077-ORIGINAL"
+        ],
+        "curriculumVersionCode": "ECED-2077-ORIGINAL",
+        "gradeCode": "ECED-4Y",
+        "subjectCode": "ECED-INTEGRATED",
+        "curriculumSubjectCode": "ECED2077-INTEGRATED",
+        "sourcePage": "3",
+        "curriculumTrack": "eced"
+      },
+      {
+        "code": "ECED2077-COMP-02",
+        "title": "Identify nutritious food items and use them in daily life.",
+        "learningOutcomeType": "CURRICULUM_COMPETENCY",
+        "order": 2,
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ECED-CURRICULUM-2077-ORIGINAL"
+        ],
+        "curriculumVersionCode": "ECED-2077-ORIGINAL",
+        "gradeCode": "ECED-4Y",
+        "subjectCode": "ECED-INTEGRATED",
+        "curriculumSubjectCode": "ECED2077-INTEGRATED",
+        "sourcePage": "3",
+        "curriculumTrack": "eced"
+      },
+      {
+        "code": "ECED2077-COMP-03",
+        "title": "Follow healthy habits and good social behaviour and demonstrate them when appropriate.",
+        "learningOutcomeType": "CURRICULUM_COMPETENCY",
+        "order": 3,
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ECED-CURRICULUM-2077-ORIGINAL"
+        ],
+        "curriculumVersionCode": "ECED-2077-ORIGINAL",
+        "gradeCode": "ECED-4Y",
+        "subjectCode": "ECED-INTEGRATED",
+        "curriculumSubjectCode": "ECED2077-INTEGRATED",
+        "sourcePage": "3",
+        "curriculumTrack": "eced"
+      },
+      {
+        "code": "ECED2077-COMP-04",
+        "title": "Adopt measures for personal safety.",
+        "learningOutcomeType": "CURRICULUM_COMPETENCY",
+        "order": 4,
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ECED-CURRICULUM-2077-ORIGINAL"
+        ],
+        "curriculumVersionCode": "ECED-2077-ORIGINAL",
+        "gradeCode": "ECED-4Y",
+        "subjectCode": "ECED-INTEGRATED",
+        "curriculumSubjectCode": "ECED2077-INTEGRATED",
+        "sourcePage": "3",
+        "curriculumTrack": "eced"
+      },
+      {
+        "code": "ECED2077-COMP-05",
+        "title": "Apply subject learning and creative thinking in everyday activities.",
+        "learningOutcomeType": "CURRICULUM_COMPETENCY",
+        "order": 5,
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ECED-CURRICULUM-2077-ORIGINAL"
+        ],
+        "curriculumVersionCode": "ECED-2077-ORIGINAL",
+        "gradeCode": "ECED-4Y",
+        "subjectCode": "ECED-INTEGRATED",
+        "curriculumSubjectCode": "ECED2077-INTEGRATED",
+        "sourcePage": "3",
+        "curriculumTrack": "eced"
+      },
+      {
+        "code": "ECED2077-COMP-06",
+        "title": "Participate in holistic-development activities and use foundational skills.",
+        "learningOutcomeType": "CURRICULUM_COMPETENCY",
+        "order": 6,
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ECED-CURRICULUM-2077-ORIGINAL"
+        ],
+        "curriculumVersionCode": "ECED-2077-ORIGINAL",
+        "gradeCode": "ECED-4Y",
+        "subjectCode": "ECED-INTEGRATED",
+        "curriculumSubjectCode": "ECED2077-INTEGRATED",
+        "sourcePage": "3",
+        "curriculumTrack": "eced"
+      },
+      {
+        "code": "ECED2077-AREA-LO-01",
+        "title": "Demonstrate gross- and fine-motor coordination, balance, movement, self-care and increasing independence in daily routines.",
+        "skillArea": "FOUNDATIONAL-PHYSICAL",
+        "order": 1,
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ECED-CURRICULUM-2077-ORIGINAL"
+        ],
+        "curriculumVersionCode": "ECED-2077-ORIGINAL",
+        "gradeCode": "ECED-4Y",
+        "subjectCode": "ECED-INTEGRATED",
+        "curriculumSubjectCode": "ECED2077-INTEGRATED",
+        "areaTitle": "Physical skills",
+        "sourcePage": "4-24",
+        "curriculumTrack": "eced",
+        "outcomeGranularity": "area_level_summary",
+        "note": "Concise English summary of the official Nepali learning-outcome table; not a substitute for every detailed outcome bullet."
+      },
+      {
+        "code": "ECED2077-AREA-LO-02",
+        "title": "Recognize and express emotions appropriately, develop positive self-concept, experience safety and practise self-regulation.",
+        "skillArea": "FOUNDATIONAL-EMOTIONAL",
+        "order": 2,
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ECED-CURRICULUM-2077-ORIGINAL"
+        ],
+        "curriculumVersionCode": "ECED-2077-ORIGINAL",
+        "gradeCode": "ECED-4Y",
+        "subjectCode": "ECED-INTEGRATED",
+        "curriculumSubjectCode": "ECED2077-INTEGRATED",
+        "areaTitle": "Emotional skills",
+        "sourcePage": "4-24",
+        "curriculumTrack": "eced",
+        "outcomeGranularity": "area_level_summary",
+        "note": "Concise English summary of the official Nepali learning-outcome table; not a substitute for every detailed outcome bullet."
+      },
+      {
+        "code": "ECED2077-AREA-LO-03",
+        "title": "Interact respectfully, cooperate, take turns, participate in group play, value cultural diversity and practise social responsibility.",
+        "skillArea": "FOUNDATIONAL-SOCIAL-CULTURAL-ETHICAL",
+        "order": 3,
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ECED-CURRICULUM-2077-ORIGINAL"
+        ],
+        "curriculumVersionCode": "ECED-2077-ORIGINAL",
+        "gradeCode": "ECED-4Y",
+        "subjectCode": "ECED-INTEGRATED",
+        "curriculumSubjectCode": "ECED2077-INTEGRATED",
+        "areaTitle": "Social, cultural and ethical skills",
+        "sourcePage": "4-24",
+        "curriculumTrack": "eced",
+        "outcomeGranularity": "area_level_summary",
+        "note": "Concise English summary of the official Nepali learning-outcome table; not a substitute for every detailed outcome bullet."
+      },
+      {
+        "code": "ECED2077-AREA-LO-04",
+        "title": "Develop curiosity, creativity, memory, classification, sequencing, pattern recognition, early reasoning and problem-solving.",
+        "skillArea": "FOUNDATIONAL-INTELLECTUAL-MENTAL",
+        "order": 4,
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ECED-CURRICULUM-2077-ORIGINAL"
+        ],
+        "curriculumVersionCode": "ECED-2077-ORIGINAL",
+        "gradeCode": "ECED-4Y",
+        "subjectCode": "ECED-INTEGRATED",
+        "curriculumSubjectCode": "ECED2077-INTEGRATED",
+        "areaTitle": "Intellectual and mental skills",
+        "sourcePage": "4-24",
+        "curriculumTrack": "eced",
+        "outcomeGranularity": "area_level_summary",
+        "note": "Concise English summary of the official Nepali learning-outcome table; not a substitute for every detailed outcome bullet."
+      },
+      {
+        "code": "ECED2077-AREA-LO-05",
+        "title": "Practise hygiene, healthy habits, nutrition awareness, personal safety and care for living things and the surrounding environment.",
+        "skillArea": "FOUNDATIONAL-HEALTH-NUTRITION-SAFETY-ENVIRONMENT",
+        "order": 5,
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ECED-CURRICULUM-2077-ORIGINAL"
+        ],
+        "curriculumVersionCode": "ECED-2077-ORIGINAL",
+        "gradeCode": "ECED-4Y",
+        "subjectCode": "ECED-INTEGRATED",
+        "curriculumSubjectCode": "ECED2077-INTEGRATED",
+        "areaTitle": "Health, nutrition, safety and environment skills",
+        "sourcePage": "4-24",
+        "curriculumTrack": "eced",
+        "outcomeGranularity": "area_level_summary",
+        "note": "Concise English summary of the official Nepali learning-outcome table; not a substitute for every detailed outcome bullet."
+      },
+      {
+        "code": "ECED2077-AREA-LO-06",
+        "title": "Express ideas through movement, music, drawing, painting, modelling, construction and creative play.",
+        "skillArea": "FOUNDATIONAL-CREATIVE",
+        "order": 6,
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ECED-CURRICULUM-2077-ORIGINAL"
+        ],
+        "curriculumVersionCode": "ECED-2077-ORIGINAL",
+        "gradeCode": "ECED-4Y",
+        "subjectCode": "ECED-INTEGRATED",
+        "curriculumSubjectCode": "ECED2077-INTEGRATED",
+        "areaTitle": "Creative skills",
+        "sourcePage": "4-24",
+        "curriculumTrack": "eced",
+        "outcomeGranularity": "area_level_summary",
+        "note": "Concise English summary of the official Nepali learning-outcome table; not a substitute for every detailed outcome bullet."
+      },
+      {
+        "code": "ECED2077-AREA-LO-07",
+        "title": "Listen attentively, communicate in complete sentences, converse, describe pictures or events, and begin recognizing and writing simple symbols/letters.",
+        "skillArea": "SUBJECT-LANGUAGE",
+        "order": 7,
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ECED-CURRICULUM-2077-ORIGINAL"
+        ],
+        "curriculumVersionCode": "ECED-2077-ORIGINAL",
+        "gradeCode": "ECED-4Y",
+        "subjectCode": "ECED-INTEGRATED",
+        "curriculumSubjectCode": "ECED2077-INTEGRATED",
+        "areaTitle": "Language skills",
+        "sourcePage": "16-24",
+        "curriculumTrack": "eced",
+        "outcomeGranularity": "area_level_summary",
+        "note": "Concise English summary of the official Nepali learning-outcome table; not a substitute for every detailed outcome bullet."
+      },
+      {
+        "code": "ECED2077-AREA-LO-08",
+        "title": "Use early concepts of number, quantity, comparison, measurement, time, shape, sorting, matching and patterns in everyday contexts.",
+        "skillArea": "SUBJECT-PREMATHEMATICAL",
+        "order": 8,
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ECED-CURRICULUM-2077-ORIGINAL"
+        ],
+        "curriculumVersionCode": "ECED-2077-ORIGINAL",
+        "gradeCode": "ECED-4Y",
+        "subjectCode": "ECED-INTEGRATED",
+        "curriculumSubjectCode": "ECED2077-INTEGRATED",
+        "areaTitle": "Pre-mathematical skills",
+        "sourcePage": "16-24",
+        "curriculumTrack": "eced",
+        "outcomeGranularity": "area_level_summary",
+        "note": "Concise English summary of the official Nepali learning-outcome table; not a substitute for every detailed outcome bullet."
+      },
+      {
+        "code": "ECED2077-AREA-LO-09",
+        "title": "Explore visual expression and creative making through drawing, colouring, painting, clay or dough, sand, cutting, folding, pasting, music and rhythm.",
+        "skillArea": "SUBJECT-VISUAL-ARTS-CRAFT-CREATIVITY",
+        "order": 9,
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ECED-CURRICULUM-2077-ORIGINAL"
+        ],
+        "curriculumVersionCode": "ECED-2077-ORIGINAL",
+        "gradeCode": "ECED-4Y",
+        "subjectCode": "ECED-INTEGRATED",
+        "curriculumSubjectCode": "ECED2077-INTEGRATED",
+        "areaTitle": "Visual arts, work methods and creativity",
+        "sourcePage": "16-24",
+        "curriculumTrack": "eced",
+        "outcomeGranularity": "area_level_summary",
+        "note": "Concise English summary of the official Nepali learning-outcome table; not a substitute for every detailed outcome bullet."
+      },
+      {
+        "code": "ECED2077-AREA-LO-10",
+        "title": "Observe and talk about living things, water, weather, local environment, seasons, transport and communication in familiar contexts.",
+        "skillArea": "SUBJECT-ENVIRONMENTAL-SCIENCE",
+        "order": 10,
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ECED-CURRICULUM-2077-ORIGINAL"
+        ],
+        "curriculumVersionCode": "ECED-2077-ORIGINAL",
+        "gradeCode": "ECED-4Y",
+        "subjectCode": "ECED-INTEGRATED",
+        "curriculumSubjectCode": "ECED2077-INTEGRATED",
+        "areaTitle": "Environmental science",
+        "sourcePage": "16-24",
+        "curriculumTrack": "eced",
+        "outcomeGranularity": "area_level_summary",
+        "note": "Concise English summary of the official Nepali learning-outcome table; not a substitute for every detailed outcome bullet."
+      },
+      {
+        "code": "ECED2077-AREA-LO-11",
+        "title": "Develop self-awareness, family and community relationships, cultural respect, good habits, cooperation, self-reliance and emerging leadership.",
+        "skillArea": "SUBJECT-SOCIAL-STUDIES",
+        "order": 11,
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ECED-CURRICULUM-2077-ORIGINAL"
+        ],
+        "curriculumVersionCode": "ECED-2077-ORIGINAL",
+        "gradeCode": "ECED-4Y",
+        "subjectCode": "ECED-INTEGRATED",
+        "curriculumSubjectCode": "ECED2077-INTEGRATED",
+        "areaTitle": "Social studies",
+        "sourcePage": "16-24",
+        "curriculumTrack": "eced",
+        "outcomeGranularity": "area_level_summary",
+        "note": "Concise English summary of the official Nepali learning-outcome table; not a substitute for every detailed outcome bullet."
+      }
+    ]
+  }
+}

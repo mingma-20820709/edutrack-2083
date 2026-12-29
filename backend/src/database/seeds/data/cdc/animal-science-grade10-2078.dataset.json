@@ -1,0 +1,4076 @@
+{
+  "formatVersion": 1,
+  "datasetCode": "CDC-TVET-2078-ANIMAL-SCIENCE-G10",
+  "datasetVersion": "1.0.0",
+  "status": "verified",
+  "generatedAt": "2026-12-28",
+  "coverageNote": "Verified Grade 10 slice of the CDC Secondary Level Animal Science curriculum 2078. Includes Animal Health-II, Dairy Product Technology, Veterinary Laboratory Technology, and Aquaculture and Fisheries. Each subject is 4 credit hours / 128 annual working hours with 64 theory and 64 practical hours. Official unit headings, scope/sequence topic summaries, unit-hour allocations, concise unit-level learning-outcome summaries, practical/project activities and assessment metadata are included. Outcome records are concise summaries, not verbatim copies of every numbered outcome. Grade 9 is in a separate dataset; Grade 11–12 content remains separate work.",
+  "sources": [
+    {
+      "code": "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078",
+      "title": "Secondary Level School Curriculum (Technical and Vocational Stream), Grade 9–12 — Animal Science",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/storage/gallery/1694338343.pdf",
+      "publicationYear": "2078 BS",
+      "retrievedAt": "2026-12-28"
+    }
+  ],
+  "collections": {
+    "cdc_curriculum_frameworks": [
+      {
+        "code": "NCF-2076",
+        "title": "National Curriculum Framework for School Education, 2076",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ]
+      }
+    ],
+    "cdc_curriculum_versions": [
+      {
+        "code": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "title": "Secondary Level Curriculum 2078 — Animal Science, Grade 10",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "parentCode": "NCF-2076",
+        "frameworkCode": "NCF-2076",
+        "edition": "2078 BS",
+        "coverage": "Grade 10 Animal Science subjects only. Grade 9 and Grade 11–12 subject content are in separate datasets/workstreams.",
+        "curriculumScope": "national",
+        "jurisdictionLevel": "country",
+        "curriculumTrack": "technical_vocational",
+        "approvalStatus": "unknown",
+        "isNationallyApplicable": true,
+        "sourceEditionLabel": "Secondary Level School Curriculum (Technical and Vocational Stream), Grade 9–12 — Animal Science, 2078"
+      }
+    ],
+    "cdc_education_levels": [
+      {
+        "code": "SECONDARY",
+        "title": "Secondary Education",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "order": 3
+      }
+    ],
+    "cdc_grades": [
+      {
+        "code": "G10",
+        "title": "Grade 10",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "parentCode": "SECONDARY",
+        "gradeNumber": 10,
+        "order": 10
+      }
+    ],
+    "cdc_programmes": [
+      {
+        "code": "TVET-ANIMAL-SCIENCE",
+        "title": "Technical and Vocational Education — Animal Science",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "educationLevelCode": "SECONDARY",
+        "curriculumTrack": "technical_vocational"
+      }
+    ],
+    "cdc_subjects": [
+      {
+        "code": "TVET-ANIMAL-G10-ANIMAL-HEALTH-II",
+        "title": "Animal Health–II",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "subjectArea": "Animal Science",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET-ANIMAL-G10-DAIRY-PRODUCT-TECHNOLOGY",
+        "title": "Dairy Product Technology",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "subjectArea": "Animal Science",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET-ANIMAL-G10-VETERINARY-LABORATORY-TECHNOLOGY",
+        "title": "Veterinary Laboratory Technology",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "subjectArea": "Animal Science",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET-ANIMAL-G10-AQUACULTURE-FISHERIES",
+        "title": "Aquaculture and Fisheries",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "subjectArea": "Animal Science",
+        "curriculumTrack": "technical_vocational"
+      }
+    ],
+    "cdc_curriculum_subjects": [
+      {
+        "code": "TVET2078-G10-ANIMAL-HEALTH-II",
+        "title": "Animal Health–II — Grade 10, Animal Science",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "parentCode": "TVET-ANIMAL-G10-ANIMAL-HEALTH-II",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-ANIMAL-HEALTH-II",
+        "programmeCode": "TVET-ANIMAL-SCIENCE",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-DAIRY-PRODUCT-TECH",
+        "title": "Dairy Product Technology — Grade 10, Animal Science",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "parentCode": "TVET-ANIMAL-G10-DAIRY-PRODUCT-TECHNOLOGY",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-DAIRY-PRODUCT-TECHNOLOGY",
+        "programmeCode": "TVET-ANIMAL-SCIENCE",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-VET-LAB-TECH",
+        "title": "Veterinary Laboratory Technology — Grade 10, Animal Science",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "parentCode": "TVET-ANIMAL-G10-VETERINARY-LABORATORY-TECHNOLOGY",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-VETERINARY-LABORATORY-TECHNOLOGY",
+        "programmeCode": "TVET-ANIMAL-SCIENCE",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-AQUACULTURE-FISHERIES",
+        "title": "Aquaculture and Fisheries — Grade 10, Animal Science",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "parentCode": "TVET-ANIMAL-G10-AQUACULTURE-FISHERIES",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-AQUACULTURE-FISHERIES",
+        "programmeCode": "TVET-ANIMAL-SCIENCE",
+        "curriculumTrack": "technical_vocational"
+      }
+    ],
+    "cdc_workload_rules": [],
+    "cdc_subject_workloads": [
+      {
+        "code": "TVET2078-G10-ANIMAL-HEALTH-II-WORKLOAD",
+        "title": "Grade 10 Animal Health–II prescribed workload",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "parentCode": "TVET-ANIMAL-G10-ANIMAL-HEALTH-II",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-ANIMAL-HEALTH-II",
+        "programmeCode": "TVET-ANIMAL-SCIENCE",
+        "creditHours": 4,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "theoryHours": 64,
+        "practicalHours": 64,
+        "assessmentInternalPercent": 50,
+        "assessmentExternalPercent": 50,
+        "externalExamDurationMinutes": 120,
+        "externalExamMarks": 50,
+        "internalAssessmentComponents": [
+          {
+            "name": "Classroom participation",
+            "percent": 5
+          },
+          {
+            "name": "Practical performance",
+            "percent": 15
+          },
+          {
+            "name": "Practical records",
+            "percent": 3
+          },
+          {
+            "name": "Project performance",
+            "percent": 10
+          },
+          {
+            "name": "Project records",
+            "percent": 2
+          },
+          {
+            "name": "Viva",
+            "percent": 5
+          },
+          {
+            "name": "Trimester examinations",
+            "percent": 10
+          }
+        ],
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-DAIRY-PRODUCT-TECH-WORKLOAD",
+        "title": "Grade 10 Dairy Product Technology prescribed workload",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "parentCode": "TVET-ANIMAL-G10-DAIRY-PRODUCT-TECHNOLOGY",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-DAIRY-PRODUCT-TECHNOLOGY",
+        "programmeCode": "TVET-ANIMAL-SCIENCE",
+        "creditHours": 4,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "theoryHours": 64,
+        "practicalHours": 64,
+        "assessmentInternalPercent": 50,
+        "assessmentExternalPercent": 50,
+        "externalExamDurationMinutes": 120,
+        "externalExamMarks": 50,
+        "internalAssessmentComponents": [
+          {
+            "name": "Classroom participation",
+            "percent": 5
+          },
+          {
+            "name": "Practical performance",
+            "percent": 15
+          },
+          {
+            "name": "Practical records",
+            "percent": 3
+          },
+          {
+            "name": "Project performance",
+            "percent": 10
+          },
+          {
+            "name": "Project records",
+            "percent": 2
+          },
+          {
+            "name": "Viva",
+            "percent": 5
+          },
+          {
+            "name": "Trimester examinations",
+            "percent": 10
+          }
+        ],
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-VET-LAB-TECH-WORKLOAD",
+        "title": "Grade 10 Veterinary Laboratory Technology prescribed workload",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "parentCode": "TVET-ANIMAL-G10-VETERINARY-LABORATORY-TECHNOLOGY",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-VETERINARY-LABORATORY-TECHNOLOGY",
+        "programmeCode": "TVET-ANIMAL-SCIENCE",
+        "creditHours": 4,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "theoryHours": 64,
+        "practicalHours": 64,
+        "assessmentInternalPercent": 50,
+        "assessmentExternalPercent": 50,
+        "externalExamDurationMinutes": 120,
+        "externalExamMarks": 50,
+        "internalAssessmentComponents": [
+          {
+            "name": "Classroom participation",
+            "percent": 5
+          },
+          {
+            "name": "Practical performance",
+            "percent": 15
+          },
+          {
+            "name": "Practical records",
+            "percent": 3
+          },
+          {
+            "name": "Project performance",
+            "percent": 10
+          },
+          {
+            "name": "Project records",
+            "percent": 2
+          },
+          {
+            "name": "Viva",
+            "percent": 5
+          },
+          {
+            "name": "Trimester examinations",
+            "percent": 10
+          }
+        ],
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-AQUACULTURE-FISHERIES-WORKLOAD",
+        "title": "Grade 10 Aquaculture and Fisheries prescribed workload",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "parentCode": "TVET-ANIMAL-G10-AQUACULTURE-FISHERIES",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-AQUACULTURE-FISHERIES",
+        "programmeCode": "TVET-ANIMAL-SCIENCE",
+        "creditHours": 4,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "theoryHours": 64,
+        "practicalHours": 64,
+        "assessmentInternalPercent": 50,
+        "assessmentExternalPercent": 50,
+        "externalExamDurationMinutes": 120,
+        "externalExamMarks": 50,
+        "internalAssessmentComponents": [
+          {
+            "name": "Classroom participation",
+            "percent": 5
+          },
+          {
+            "name": "Practical performance",
+            "percent": 15
+          },
+          {
+            "name": "Practical records",
+            "percent": 3
+          },
+          {
+            "name": "Project performance",
+            "percent": 10
+          },
+          {
+            "name": "Project records",
+            "percent": 2
+          },
+          {
+            "name": "Viva",
+            "percent": 5
+          },
+          {
+            "name": "Trimester examinations",
+            "percent": 10
+          }
+        ],
+        "curriculumTrack": "technical_vocational"
+      }
+    ],
+    "cdc_textbooks": [],
+    "cdc_textbook_editions": [],
+    "cdc_content_nodes": [
+      {
+        "code": "TVET2078-G10-ANIMAL-HEALTH2-U01",
+        "title": "Introduction to parasite and parasitology",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 1,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-ANIMAL-HEALTH-II",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-HEALTH-II",
+        "sourcePage": "35-45",
+        "unitHours": 2,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-HEALTH2-U01-T01",
+        "title": "Parasite and parasitology terminology",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G10-ANIMAL-HEALTH2-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-ANIMAL-HEALTH-II",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-HEALTH-II",
+        "sourcePage": "35-45",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-HEALTH2-U01-T02",
+        "title": "External and internal parasites",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G10-ANIMAL-HEALTH2-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-ANIMAL-HEALTH-II",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-HEALTH-II",
+        "sourcePage": "35-45",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-HEALTH2-U01-T03",
+        "title": "Definitive and intermediate hosts",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G10-ANIMAL-HEALTH2-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-ANIMAL-HEALTH-II",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-HEALTH-II",
+        "sourcePage": "35-45",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-HEALTH2-U02",
+        "title": "Disease caused by external parasites",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 2,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-ANIMAL-HEALTH-II",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-HEALTH-II",
+        "sourcePage": "35-45",
+        "unitHours": 4,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-HEALTH2-U02-T01",
+        "title": "Lice, ticks, mites, leeches and fleas: types, symptoms and treatment",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G10-ANIMAL-HEALTH2-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-ANIMAL-HEALTH-II",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-HEALTH-II",
+        "sourcePage": "35-45",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-HEALTH2-U02-T02",
+        "title": "Important diseases caused by external parasites",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G10-ANIMAL-HEALTH2-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-ANIMAL-HEALTH-II",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-HEALTH-II",
+        "sourcePage": "35-45",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-HEALTH2-U03",
+        "title": "Introduce helminth parasites",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 3,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-ANIMAL-HEALTH-II",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-HEALTH-II",
+        "sourcePage": "35-45",
+        "unitHours": 8,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-HEALTH2-U03-T01",
+        "title": "Common helminths of ruminants and non-ruminants",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G10-ANIMAL-HEALTH2-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-ANIMAL-HEALTH-II",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-HEALTH-II",
+        "sourcePage": "35-45",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-HEALTH2-U03-T02",
+        "title": "Effects of helminths on hosts",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G10-ANIMAL-HEALTH2-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-ANIMAL-HEALTH-II",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-HEALTH-II",
+        "sourcePage": "35-45",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-HEALTH2-U03-T03",
+        "title": "Liver fluke, roundworm, gid, hydatidosis, dog tapeworm and pork tapeworm: morphology, life cycle, diagnosis, treatment, prevention and control",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G10-ANIMAL-HEALTH2-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-ANIMAL-HEALTH-II",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-HEALTH-II",
+        "sourcePage": "35-45",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-HEALTH2-U04",
+        "title": "Protozoal diseases of livestock",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 4,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-ANIMAL-HEALTH-II",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-HEALTH-II",
+        "sourcePage": "35-45",
+        "unitHours": 2,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-HEALTH2-U04-T01",
+        "title": "Babesiosis (red-water disease)",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G10-ANIMAL-HEALTH2-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-ANIMAL-HEALTH-II",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-HEALTH-II",
+        "sourcePage": "35-45",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-HEALTH2-U04-T02",
+        "title": "Coccidiosis in calves",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G10-ANIMAL-HEALTH2-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-ANIMAL-HEALTH-II",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-HEALTH-II",
+        "sourcePage": "35-45",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-HEALTH2-U05",
+        "title": "Bacterial diseases of livestock",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 5,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-ANIMAL-HEALTH-II",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-HEALTH-II",
+        "sourcePage": "35-45",
+        "unitHours": 8,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-HEALTH2-U05-T01",
+        "title": "Haemorrhagic septicaemia",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G10-ANIMAL-HEALTH2-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-ANIMAL-HEALTH-II",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-HEALTH-II",
+        "sourcePage": "35-45",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-HEALTH2-U05-T02",
+        "title": "Anthrax and black quarter",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G10-ANIMAL-HEALTH2-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-ANIMAL-HEALTH-II",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-HEALTH-II",
+        "sourcePage": "35-45",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-HEALTH2-U05-T03",
+        "title": "Mastitis and brucellosis",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G10-ANIMAL-HEALTH2-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-ANIMAL-HEALTH-II",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-HEALTH-II",
+        "sourcePage": "35-45",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-HEALTH2-U05-T04",
+        "title": "Enterotoxaemia, pneumonia and tuberculosis",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G10-ANIMAL-HEALTH2-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-ANIMAL-HEALTH-II",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-HEALTH-II",
+        "sourcePage": "35-45",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-HEALTH2-U05-T05",
+        "title": "Transmission, symptoms, diagnosis, treatment, prevention and control",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 5,
+        "parentCode": "TVET2078-G10-ANIMAL-HEALTH2-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-ANIMAL-HEALTH-II",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-HEALTH-II",
+        "sourcePage": "35-45",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-HEALTH2-U06",
+        "title": "Viral diseases of livestock",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 6,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-ANIMAL-HEALTH-II",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-HEALTH-II",
+        "sourcePage": "35-45",
+        "unitHours": 7,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-HEALTH2-U06-T01",
+        "title": "Rabies and foot-and-mouth disease",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G10-ANIMAL-HEALTH2-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-ANIMAL-HEALTH-II",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-HEALTH-II",
+        "sourcePage": "35-45",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-HEALTH2-U06-T02",
+        "title": "Peste des petits ruminants (PPR)",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G10-ANIMAL-HEALTH2-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-ANIMAL-HEALTH-II",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-HEALTH-II",
+        "sourcePage": "35-45",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-HEALTH2-U06-T03",
+        "title": "Swine fever and canine distemper",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G10-ANIMAL-HEALTH2-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-ANIMAL-HEALTH-II",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-HEALTH-II",
+        "sourcePage": "35-45",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-HEALTH2-U06-T04",
+        "title": "Rinderpest and ORF",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G10-ANIMAL-HEALTH2-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-ANIMAL-HEALTH-II",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-HEALTH-II",
+        "sourcePage": "35-45",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-HEALTH2-U06-T05",
+        "title": "Transmission, symptoms, diagnosis, treatment, prevention and control",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 5,
+        "parentCode": "TVET2078-G10-ANIMAL-HEALTH2-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-ANIMAL-HEALTH-II",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-HEALTH-II",
+        "sourcePage": "35-45",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-HEALTH2-U07",
+        "title": "Fungal diseases of livestock",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 7,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-ANIMAL-HEALTH-II",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-HEALTH-II",
+        "sourcePage": "35-45",
+        "unitHours": 2,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-HEALTH2-U07-T01",
+        "title": "Ringworm",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G10-ANIMAL-HEALTH2-U07",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-ANIMAL-HEALTH-II",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-HEALTH-II",
+        "sourcePage": "35-45",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-HEALTH2-U07-T02",
+        "title": "Mycotoxicosis",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G10-ANIMAL-HEALTH2-U07",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-ANIMAL-HEALTH-II",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-HEALTH-II",
+        "sourcePage": "35-45",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-HEALTH2-U08",
+        "title": "Metabolic diseases and deficiency diseases",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 8,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-ANIMAL-HEALTH-II",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-HEALTH-II",
+        "sourcePage": "35-45",
+        "unitHours": 6,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-HEALTH2-U08-T01",
+        "title": "Milk fever",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G10-ANIMAL-HEALTH2-U08",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-ANIMAL-HEALTH-II",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-HEALTH-II",
+        "sourcePage": "35-45",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-HEALTH2-U08-T02",
+        "title": "Ketosis",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G10-ANIMAL-HEALTH2-U08",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-ANIMAL-HEALTH-II",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-HEALTH-II",
+        "sourcePage": "35-45",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-HEALTH2-U08-T03",
+        "title": "Vitamin and mineral deficiency diseases",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G10-ANIMAL-HEALTH2-U08",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-ANIMAL-HEALTH-II",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-HEALTH-II",
+        "sourcePage": "35-45",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-HEALTH2-U09",
+        "title": "Diseases of poultry",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 9,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-ANIMAL-HEALTH-II",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-HEALTH-II",
+        "sourcePage": "35-45",
+        "unitHours": 13,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-HEALTH2-U09-T01",
+        "title": "Bacterial: fowl cholera, pullorum disease, chronic respiratory disease and fowl typhoid",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G10-ANIMAL-HEALTH2-U09",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-ANIMAL-HEALTH-II",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-HEALTH-II",
+        "sourcePage": "35-45",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-HEALTH2-U09-T02",
+        "title": "Viral: Newcastle/Ranikhet, Marek's, infectious bursal disease, infectious bronchitis, fowl pox and avian influenza",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G10-ANIMAL-HEALTH2-U09",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-ANIMAL-HEALTH-II",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-HEALTH-II",
+        "sourcePage": "35-45",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-HEALTH2-U09-T03",
+        "title": "Protozoal: coccidiosis",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G10-ANIMAL-HEALTH2-U09",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-ANIMAL-HEALTH-II",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-HEALTH-II",
+        "sourcePage": "35-45",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-HEALTH2-U09-T04",
+        "title": "Fungal: brooder pneumonia and mycotoxicosis",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G10-ANIMAL-HEALTH2-U09",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-ANIMAL-HEALTH-II",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-HEALTH-II",
+        "sourcePage": "35-45",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-HEALTH2-U10",
+        "title": "Vaccine and vaccination schedule",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 10,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-ANIMAL-HEALTH-II",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-HEALTH-II",
+        "sourcePage": "35-45",
+        "unitHours": 4,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-HEALTH2-U10-T01",
+        "title": "Vaccine definition and uses",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G10-ANIMAL-HEALTH2-U10",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-ANIMAL-HEALTH-II",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-HEALTH-II",
+        "sourcePage": "35-45",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-HEALTH2-U10-T02",
+        "title": "Vaccine handling and storage",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G10-ANIMAL-HEALTH2-U10",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-ANIMAL-HEALTH-II",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-HEALTH-II",
+        "sourcePage": "35-45",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-HEALTH2-U10-T03",
+        "title": "Vaccination schedules for livestock and pets",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G10-ANIMAL-HEALTH2-U10",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-ANIMAL-HEALTH-II",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-HEALTH-II",
+        "sourcePage": "35-45",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-HEALTH2-U10-T04",
+        "title": "Vaccination schedules for layers, broilers and breeders",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G10-ANIMAL-HEALTH2-U10",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-ANIMAL-HEALTH-II",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-HEALTH-II",
+        "sourcePage": "35-45",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-HEALTH2-U11",
+        "title": "Public health",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 11,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-ANIMAL-HEALTH-II",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-HEALTH-II",
+        "sourcePage": "35-45",
+        "unitHours": 4,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-HEALTH2-U11-T01",
+        "title": "Zoonotic diseases",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G10-ANIMAL-HEALTH2-U11",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-ANIMAL-HEALTH-II",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-HEALTH-II",
+        "sourcePage": "35-45",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-HEALTH2-U11-T02",
+        "title": "Public awareness and prevention",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G10-ANIMAL-HEALTH2-U11",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-ANIMAL-HEALTH-II",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-HEALTH-II",
+        "sourcePage": "35-45",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-HEALTH2-U12",
+        "title": "Introduction of artificial insemination",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 12,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-ANIMAL-HEALTH-II",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-HEALTH-II",
+        "sourcePage": "35-45",
+        "unitHours": 4,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-HEALTH2-U12-T01",
+        "title": "Importance and scope of artificial insemination",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G10-ANIMAL-HEALTH2-U12",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-ANIMAL-HEALTH-II",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-HEALTH-II",
+        "sourcePage": "35-45",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-HEALTH2-U12-T02",
+        "title": "Advantages and disadvantages",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G10-ANIMAL-HEALTH2-U12",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-ANIMAL-HEALTH-II",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-HEALTH-II",
+        "sourcePage": "35-45",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-HEALTH2-U12-T03",
+        "title": "Insemination techniques",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G10-ANIMAL-HEALTH2-U12",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-ANIMAL-HEALTH-II",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-HEALTH-II",
+        "sourcePage": "35-45",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-HEALTH2-P01",
+        "title": "Identify common external parasites of farm animals and study their morphology.",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 90,
+        "parentCode": "TVET2078-G10-ANIMAL-HEALTH2-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-ANIMAL-HEALTH-II",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-HEALTH-II",
+        "sourcePage": "35-45",
+        "activityHours": 12,
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-HEALTH2-P02",
+        "title": "Identify internal parasites of cattle, buffalo, sheep, goats and poultry; collect and preserve parasites; examine faecal samples.",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 91,
+        "parentCode": "TVET2078-G10-ANIMAL-HEALTH2-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-ANIMAL-HEALTH-II",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-HEALTH-II",
+        "sourcePage": "35-45",
+        "activityHours": 16,
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-HEALTH2-P03",
+        "title": "Examine blood samples for protozoal diseases.",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 92,
+        "parentCode": "TVET2078-G10-ANIMAL-HEALTH2-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-ANIMAL-HEALTH-II",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-HEALTH-II",
+        "sourcePage": "35-45",
+        "activityHours": 8,
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-HEALTH2-P04",
+        "title": "Prepare vaccination schedules for cattle, buffalo, sheep, goats, poultry and pet animals.",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 93,
+        "parentCode": "TVET2078-G10-ANIMAL-HEALTH2-U10",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-ANIMAL-HEALTH-II",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-HEALTH-II",
+        "sourcePage": "35-45",
+        "activityHours": 12,
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-HEALTH2-P05",
+        "title": "Prepare an awareness pamphlet on zoonotic diseases.",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 94,
+        "parentCode": "TVET2078-G10-ANIMAL-HEALTH2-U11",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-ANIMAL-HEALTH-II",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-HEALTH-II",
+        "sourcePage": "35-45",
+        "activityHours": 4,
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-HEALTH2-P06",
+        "title": "Detect heat, demonstrate artificial-insemination techniques and pregnancy diagnosis in farm animals.",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 95,
+        "parentCode": "TVET2078-G10-ANIMAL-HEALTH2-U12",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-ANIMAL-HEALTH-II",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-HEALTH-II",
+        "sourcePage": "35-45",
+        "activityHours": 12,
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-DAIRY-U01",
+        "title": "Dairy industry in Nepal",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 1,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-DAIRY-PRODUCT-TECHNOLOGY",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-DAIRY-PRODUCT-TECH",
+        "sourcePage": "46-53",
+        "unitHours": 10,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-DAIRY-U01-T01",
+        "title": "History and importance of the dairy sector",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G10-ANIMAL-DAIRY-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-DAIRY-PRODUCT-TECHNOLOGY",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-DAIRY-PRODUCT-TECH",
+        "sourcePage": "46-53",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-DAIRY-U01-T02",
+        "title": "Branches, scope, importance and constraints of the dairy industry",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G10-ANIMAL-DAIRY-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-DAIRY-PRODUCT-TECHNOLOGY",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-DAIRY-PRODUCT-TECH",
+        "sourcePage": "46-53",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-DAIRY-U01-T03",
+        "title": "Milk production, collection, processing and marketing in Nepal",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G10-ANIMAL-DAIRY-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-DAIRY-PRODUCT-TECHNOLOGY",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-DAIRY-PRODUCT-TECH",
+        "sourcePage": "46-53",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-DAIRY-U01-T04",
+        "title": "Importance of milk and milk products",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G10-ANIMAL-DAIRY-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-DAIRY-PRODUCT-TECHNOLOGY",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-DAIRY-PRODUCT-TECH",
+        "sourcePage": "46-53",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-DAIRY-U01-T05",
+        "title": "Dairy-animal statistics",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 5,
+        "parentCode": "TVET2078-G10-ANIMAL-DAIRY-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-DAIRY-PRODUCT-TECHNOLOGY",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-DAIRY-PRODUCT-TECH",
+        "sourcePage": "46-53",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-DAIRY-U01-T06",
+        "title": "Major dairy industries in Nepal and their roles",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 6,
+        "parentCode": "TVET2078-G10-ANIMAL-DAIRY-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-DAIRY-PRODUCT-TECHNOLOGY",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-DAIRY-PRODUCT-TECH",
+        "sourcePage": "46-53",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-DAIRY-U02",
+        "title": "Explain milk and its composition",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 2,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-DAIRY-PRODUCT-TECHNOLOGY",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-DAIRY-PRODUCT-TECH",
+        "sourcePage": "46-53",
+        "unitHours": 8,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-DAIRY-U02-T01",
+        "title": "Definition of milk and colostrum",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G10-ANIMAL-DAIRY-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-DAIRY-PRODUCT-TECHNOLOGY",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-DAIRY-PRODUCT-TECH",
+        "sourcePage": "46-53",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-DAIRY-U02-T02",
+        "title": "Composition and nutritive value of milk",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G10-ANIMAL-DAIRY-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-DAIRY-PRODUCT-TECHNOLOGY",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-DAIRY-PRODUCT-TECH",
+        "sourcePage": "46-53",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-DAIRY-U02-T03",
+        "title": "Physical properties of milk",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G10-ANIMAL-DAIRY-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-DAIRY-PRODUCT-TECHNOLOGY",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-DAIRY-PRODUCT-TECH",
+        "sourcePage": "46-53",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-DAIRY-U02-T04",
+        "title": "Factors affecting milk composition",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G10-ANIMAL-DAIRY-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-DAIRY-PRODUCT-TECHNOLOGY",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-DAIRY-PRODUCT-TECH",
+        "sourcePage": "46-53",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-DAIRY-U03",
+        "title": "Dairy equipment, its cleaning and sanitization",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 3,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-DAIRY-PRODUCT-TECHNOLOGY",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-DAIRY-PRODUCT-TECH",
+        "sourcePage": "46-53",
+        "unitHours": 10,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-DAIRY-U03-T01",
+        "title": "Equipment used on dairy farms, chilling centres and dairy plants",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G10-ANIMAL-DAIRY-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-DAIRY-PRODUCT-TECHNOLOGY",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-DAIRY-PRODUCT-TECH",
+        "sourcePage": "46-53",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-DAIRY-U03-T02",
+        "title": "Farm milk utensils and milk-plant lines",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G10-ANIMAL-DAIRY-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-DAIRY-PRODUCT-TECHNOLOGY",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-DAIRY-PRODUCT-TECH",
+        "sourcePage": "46-53",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-DAIRY-U03-T03",
+        "title": "Sanitizing utensils and equipment",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G10-ANIMAL-DAIRY-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-DAIRY-PRODUCT-TECHNOLOGY",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-DAIRY-PRODUCT-TECH",
+        "sourcePage": "46-53",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-DAIRY-U03-T04",
+        "title": "Chemical sanitizers and dairy detergents",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G10-ANIMAL-DAIRY-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-DAIRY-PRODUCT-TECHNOLOGY",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-DAIRY-PRODUCT-TECH",
+        "sourcePage": "46-53",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-DAIRY-U03-T05",
+        "title": "Cleaning methods and clean-in-place systems",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 5,
+        "parentCode": "TVET2078-G10-ANIMAL-DAIRY-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-DAIRY-PRODUCT-TECHNOLOGY",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-DAIRY-PRODUCT-TECH",
+        "sourcePage": "46-53",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-DAIRY-U04",
+        "title": "Clean milk production",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 4,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-DAIRY-PRODUCT-TECHNOLOGY",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-DAIRY-PRODUCT-TECH",
+        "sourcePage": "46-53",
+        "unitHours": 6,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-DAIRY-U04-T01",
+        "title": "Hand and machine milking",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G10-ANIMAL-DAIRY-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-DAIRY-PRODUCT-TECHNOLOGY",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-DAIRY-PRODUCT-TECH",
+        "sourcePage": "46-53",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-DAIRY-U04-T02",
+        "title": "Concept and methods of clean milk production",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G10-ANIMAL-DAIRY-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-DAIRY-PRODUCT-TECHNOLOGY",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-DAIRY-PRODUCT-TECH",
+        "sourcePage": "46-53",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-DAIRY-U04-T03",
+        "title": "Raw and pasteurized milk",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G10-ANIMAL-DAIRY-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-DAIRY-PRODUCT-TECHNOLOGY",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-DAIRY-PRODUCT-TECH",
+        "sourcePage": "46-53",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-DAIRY-U04-T04",
+        "title": "Objectives of heat treatment",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G10-ANIMAL-DAIRY-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-DAIRY-PRODUCT-TECHNOLOGY",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-DAIRY-PRODUCT-TECH",
+        "sourcePage": "46-53",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-DAIRY-U05",
+        "title": "Milk quality and its test",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 5,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-DAIRY-PRODUCT-TECHNOLOGY",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-DAIRY-PRODUCT-TECH",
+        "sourcePage": "46-53",
+        "unitHours": 15,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-DAIRY-U05-T01",
+        "title": "Milk quality and quality characteristics",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G10-ANIMAL-DAIRY-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-DAIRY-PRODUCT-TECHNOLOGY",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-DAIRY-PRODUCT-TECH",
+        "sourcePage": "46-53",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-DAIRY-U05-T02",
+        "title": "Factors affecting milk quality and quality assurance at collection",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G10-ANIMAL-DAIRY-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-DAIRY-PRODUCT-TECHNOLOGY",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-DAIRY-PRODUCT-TECH",
+        "sourcePage": "46-53",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-DAIRY-U05-T03",
+        "title": "Organoleptic, alcohol and clot-on-boiling tests",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G10-ANIMAL-DAIRY-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-DAIRY-PRODUCT-TECHNOLOGY",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-DAIRY-PRODUCT-TECH",
+        "sourcePage": "46-53",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-DAIRY-U05-T04",
+        "title": "Fat and solids-not-fat tests",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G10-ANIMAL-DAIRY-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-DAIRY-PRODUCT-TECHNOLOGY",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-DAIRY-PRODUCT-TECH",
+        "sourcePage": "46-53",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-DAIRY-U05-T05",
+        "title": "Methylene-blue reduction and acidity tests",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 5,
+        "parentCode": "TVET2078-G10-ANIMAL-DAIRY-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-DAIRY-PRODUCT-TECHNOLOGY",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-DAIRY-PRODUCT-TECH",
+        "sourcePage": "46-53",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-DAIRY-U05-T06",
+        "title": "Tests of processed milk",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 6,
+        "parentCode": "TVET2078-G10-ANIMAL-DAIRY-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-DAIRY-PRODUCT-TECHNOLOGY",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-DAIRY-PRODUCT-TECH",
+        "sourcePage": "46-53",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-DAIRY-U06",
+        "title": "Dairy products and processing",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 6,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-DAIRY-PRODUCT-TECHNOLOGY",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-DAIRY-PRODUCT-TECH",
+        "sourcePage": "46-53",
+        "unitHours": 15,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-DAIRY-U06-T01",
+        "title": "Importance of dairy products",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G10-ANIMAL-DAIRY-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-DAIRY-PRODUCT-TECHNOLOGY",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-DAIRY-PRODUCT-TECH",
+        "sourcePage": "46-53",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-DAIRY-U06-T02",
+        "title": "Butter and ghee",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G10-ANIMAL-DAIRY-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-DAIRY-PRODUCT-TECHNOLOGY",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-DAIRY-PRODUCT-TECH",
+        "sourcePage": "46-53",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-DAIRY-U06-T03",
+        "title": "Yoghurt and lassi",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G10-ANIMAL-DAIRY-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-DAIRY-PRODUCT-TECHNOLOGY",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-DAIRY-PRODUCT-TECH",
+        "sourcePage": "46-53",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-DAIRY-U06-T04",
+        "title": "Chhena and paneer",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G10-ANIMAL-DAIRY-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-DAIRY-PRODUCT-TECHNOLOGY",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-DAIRY-PRODUCT-TECH",
+        "sourcePage": "46-53",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-DAIRY-U06-T05",
+        "title": "Khoa, cheese and condensed milk",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 5,
+        "parentCode": "TVET2078-G10-ANIMAL-DAIRY-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-DAIRY-PRODUCT-TECHNOLOGY",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-DAIRY-PRODUCT-TECH",
+        "sourcePage": "46-53",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-DAIRY-U06-T06",
+        "title": "Milk powder, ice cream and churpi",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 6,
+        "parentCode": "TVET2078-G10-ANIMAL-DAIRY-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-DAIRY-PRODUCT-TECHNOLOGY",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-DAIRY-PRODUCT-TECH",
+        "sourcePage": "46-53",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-DAIRY-U06-T07",
+        "title": "Traditional haluwa",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 7,
+        "parentCode": "TVET2078-G10-ANIMAL-DAIRY-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-DAIRY-PRODUCT-TECHNOLOGY",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-DAIRY-PRODUCT-TECH",
+        "sourcePage": "46-53",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-DAIRY-U06-T08",
+        "title": "Packaging, storage and distribution",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 8,
+        "parentCode": "TVET2078-G10-ANIMAL-DAIRY-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-DAIRY-PRODUCT-TECHNOLOGY",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-DAIRY-PRODUCT-TECH",
+        "sourcePage": "46-53",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-DAIRY-P01",
+        "title": "Identify commonly used dairy equipment.",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 90,
+        "parentCode": "TVET2078-G10-ANIMAL-DAIRY-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-DAIRY-PRODUCT-TECHNOLOGY",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-DAIRY-PRODUCT-TECH",
+        "sourcePage": "46-53",
+        "activityHours": 4,
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-DAIRY-P02",
+        "title": "Milk animals hygienically: prepare animal, shed and equipment; prepare udder and teats; practice hand milking.",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 91,
+        "parentCode": "TVET2078-G10-ANIMAL-DAIRY-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-DAIRY-PRODUCT-TECHNOLOGY",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-DAIRY-PRODUCT-TECH",
+        "sourcePage": "46-53",
+        "activityHours": 10,
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-DAIRY-P03",
+        "title": "Sample milk; estimate fat by Gerber method, specific gravity, SNF and total solids; conduct organoleptic, clot-on-boiling, alcohol, titratable-acidity and adulteration tests.",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 92,
+        "parentCode": "TVET2078-G10-ANIMAL-DAIRY-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-DAIRY-PRODUCT-TECHNOLOGY",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-DAIRY-PRODUCT-TECH",
+        "sourcePage": "46-53",
+        "activityHours": 25,
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-DAIRY-P04",
+        "title": "Pasteurize milk; prepare curd, khuwa, lassi, chhena, paneer, butter, ghee, ice cream and churpi; visit a milk collection/chilling centre and dairy-processing plant.",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 93,
+        "parentCode": "TVET2078-G10-ANIMAL-DAIRY-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-DAIRY-PRODUCT-TECHNOLOGY",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-DAIRY-PRODUCT-TECH",
+        "sourcePage": "46-53",
+        "activityHours": 25,
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-LAB-U01",
+        "title": "Common laboratory equipment and their functions",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 1,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-VETERINARY-LABORATORY-TECHNOLOGY",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-VET-LAB-TECH",
+        "sourcePage": "55-60",
+        "unitHours": 14,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-LAB-U01-T01",
+        "title": "Common veterinary laboratory equipment and uses",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G10-ANIMAL-LAB-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-VETERINARY-LABORATORY-TECHNOLOGY",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-VET-LAB-TECH",
+        "sourcePage": "55-60",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-LAB-U02",
+        "title": "General laboratory procedures",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 2,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-VETERINARY-LABORATORY-TECHNOLOGY",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-VET-LAB-TECH",
+        "sourcePage": "55-60",
+        "unitHours": 16,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-LAB-U02-T01",
+        "title": "Concept, importance and application of biosafety",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G10-ANIMAL-LAB-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-VETERINARY-LABORATORY-TECHNOLOGY",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-VET-LAB-TECH",
+        "sourcePage": "55-60",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-LAB-U02-T02",
+        "title": "Laboratory biosafety measures",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G10-ANIMAL-LAB-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-VETERINARY-LABORATORY-TECHNOLOGY",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-VET-LAB-TECH",
+        "sourcePage": "55-60",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-LAB-U02-T03",
+        "title": "Laboratory safety and first aid",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G10-ANIMAL-LAB-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-VETERINARY-LABORATORY-TECHNOLOGY",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-VET-LAB-TECH",
+        "sourcePage": "55-60",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-LAB-U02-T04",
+        "title": "Washing and cleaning glassware",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G10-ANIMAL-LAB-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-VETERINARY-LABORATORY-TECHNOLOGY",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-VET-LAB-TECH",
+        "sourcePage": "55-60",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-LAB-U02-T05",
+        "title": "Sterilization, antiseptics and disinfectants",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 5,
+        "parentCode": "TVET2078-G10-ANIMAL-LAB-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-VETERINARY-LABORATORY-TECHNOLOGY",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-VET-LAB-TECH",
+        "sourcePage": "55-60",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-LAB-U02-T06",
+        "title": "Storage of chemicals, reagents and vaccines",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 6,
+        "parentCode": "TVET2078-G10-ANIMAL-LAB-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-VETERINARY-LABORATORY-TECHNOLOGY",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-VET-LAB-TECH",
+        "sourcePage": "55-60",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-LAB-U02-T07",
+        "title": "Collection, storage, labelling and dispatch of samples",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 7,
+        "parentCode": "TVET2078-G10-ANIMAL-LAB-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-VETERINARY-LABORATORY-TECHNOLOGY",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-VET-LAB-TECH",
+        "sourcePage": "55-60",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-LAB-U03",
+        "title": "Sample collection procedure",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 3,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-VETERINARY-LABORATORY-TECHNOLOGY",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-VET-LAB-TECH",
+        "sourcePage": "55-60",
+        "unitHours": 16,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-LAB-U03-T01",
+        "title": "Faecal and external-parasite sample collection and examination tools",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G10-ANIMAL-LAB-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-VETERINARY-LABORATORY-TECHNOLOGY",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-VET-LAB-TECH",
+        "sourcePage": "55-60",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-LAB-U03-T02",
+        "title": "Skin-scraping test",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G10-ANIMAL-LAB-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-VETERINARY-LABORATORY-TECHNOLOGY",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-VET-LAB-TECH",
+        "sourcePage": "55-60",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-LAB-U03-T03",
+        "title": "Blood-sample collection from different animal species",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G10-ANIMAL-LAB-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-VETERINARY-LABORATORY-TECHNOLOGY",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-VET-LAB-TECH",
+        "sourcePage": "55-60",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-LAB-U03-T04",
+        "title": "Urine-sample collection",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G10-ANIMAL-LAB-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-VETERINARY-LABORATORY-TECHNOLOGY",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-VET-LAB-TECH",
+        "sourcePage": "55-60",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-LAB-U03-T05",
+        "title": "Excision of cysts, pus and abscesses",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 5,
+        "parentCode": "TVET2078-G10-ANIMAL-LAB-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-VETERINARY-LABORATORY-TECHNOLOGY",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-VET-LAB-TECH",
+        "sourcePage": "55-60",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-LAB-U04",
+        "title": "Necropsy and visceral sampling procedure",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 4,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-VETERINARY-LABORATORY-TECHNOLOGY",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-VET-LAB-TECH",
+        "sourcePage": "55-60",
+        "unitHours": 18,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-LAB-U04-T01",
+        "title": "Materials required for necropsy",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G10-ANIMAL-LAB-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-VETERINARY-LABORATORY-TECHNOLOGY",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-VET-LAB-TECH",
+        "sourcePage": "55-60",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-LAB-U04-T02",
+        "title": "Organ samples for disease diagnosis",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G10-ANIMAL-LAB-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-VETERINARY-LABORATORY-TECHNOLOGY",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-VET-LAB-TECH",
+        "sourcePage": "55-60",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-LAB-U04-T03",
+        "title": "Organs collected for bacterial identification",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G10-ANIMAL-LAB-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-VETERINARY-LABORATORY-TECHNOLOGY",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-VET-LAB-TECH",
+        "sourcePage": "55-60",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-LAB-U04-T04",
+        "title": "Milk sampling and California mastitis test",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G10-ANIMAL-LAB-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-VETERINARY-LABORATORY-TECHNOLOGY",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-VET-LAB-TECH",
+        "sourcePage": "55-60",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-LAB-P01",
+        "title": "Identify common veterinary laboratory equipment and handle a microscope.",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 90,
+        "parentCode": "TVET2078-G10-ANIMAL-LAB-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-VETERINARY-LABORATORY-TECHNOLOGY",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-VET-LAB-TECH",
+        "sourcePage": "55-60",
+        "activityHours": 20,
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-LAB-P02",
+        "title": "Prepare and clean glassware; perform sterilization; apply antiseptics and disinfectants.",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 91,
+        "parentCode": "TVET2078-G10-ANIMAL-LAB-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-VETERINARY-LABORATORY-TECHNOLOGY",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-VET-LAB-TECH",
+        "sourcePage": "55-60",
+        "activityHours": 20,
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-LAB-P03",
+        "title": "Perform skin-scraping tests, collect faecal and external-parasite samples, and collect blood samples from different animal species.",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 92,
+        "parentCode": "TVET2078-G10-ANIMAL-LAB-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-VETERINARY-LABORATORY-TECHNOLOGY",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-VET-LAB-TECH",
+        "sourcePage": "55-60",
+        "activityHours": 20,
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-LAB-P04",
+        "title": "Perform milk sampling and California mastitis testing.",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 93,
+        "parentCode": "TVET2078-G10-ANIMAL-LAB-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-VETERINARY-LABORATORY-TECHNOLOGY",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-VET-LAB-TECH",
+        "sourcePage": "55-60",
+        "activityHours": 4,
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-AQUACULTURE-U01",
+        "title": "Introduction and scope of fish farming",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 1,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-AQUACULTURE-FISHERIES",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-AQUACULTURE-FISHERIES",
+        "sourcePage": "62-70",
+        "unitHours": 4,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-AQUACULTURE-U01-T01",
+        "title": "History, scope and importance of fish farming in Nepal",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G10-ANIMAL-AQUACULTURE-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-AQUACULTURE-FISHERIES",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-AQUACULTURE-FISHERIES",
+        "sourcePage": "62-70",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-AQUACULTURE-U01-T02",
+        "title": "Fish-farming terminology",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G10-ANIMAL-AQUACULTURE-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-AQUACULTURE-FISHERIES",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-AQUACULTURE-FISHERIES",
+        "sourcePage": "62-70",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-AQUACULTURE-U01-T03",
+        "title": "Zoological classification of fish",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G10-ANIMAL-AQUACULTURE-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-AQUACULTURE-FISHERIES",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-AQUACULTURE-FISHERIES",
+        "sourcePage": "62-70",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-AQUACULTURE-U01-T04",
+        "title": "Economic importance of fish",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G10-ANIMAL-AQUACULTURE-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-AQUACULTURE-FISHERIES",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-AQUACULTURE-FISHERIES",
+        "sourcePage": "62-70",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-AQUACULTURE-U02",
+        "title": "Fish biodiversity in Nepal",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 2,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-AQUACULTURE-FISHERIES",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-AQUACULTURE-FISHERIES",
+        "sourcePage": "62-70",
+        "unitHours": 8,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-AQUACULTURE-U02-T01",
+        "title": "Indigenous and exotic fish species and identification",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G10-ANIMAL-AQUACULTURE-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-AQUACULTURE-FISHERIES",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-AQUACULTURE-FISHERIES",
+        "sourcePage": "62-70",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-AQUACULTURE-U02-T02",
+        "title": "External fish body parts and their functions",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G10-ANIMAL-AQUACULTURE-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-AQUACULTURE-FISHERIES",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-AQUACULTURE-FISHERIES",
+        "sourcePage": "62-70",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-AQUACULTURE-U02-T03",
+        "title": "Aquarium fish",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G10-ANIMAL-AQUACULTURE-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-AQUACULTURE-FISHERIES",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-AQUACULTURE-FISHERIES",
+        "sourcePage": "62-70",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-AQUACULTURE-U02-T04",
+        "title": "Integrated fish farming (fish with livestock)",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G10-ANIMAL-AQUACULTURE-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-AQUACULTURE-FISHERIES",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-AQUACULTURE-FISHERIES",
+        "sourcePage": "62-70",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-AQUACULTURE-U03",
+        "title": "Different types of fish ponds, construction and management",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 3,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-AQUACULTURE-FISHERIES",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-AQUACULTURE-FISHERIES",
+        "sourcePage": "62-70",
+        "unitHours": 8,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-AQUACULTURE-U03-T01",
+        "title": "Pond survey and layout plan",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G10-ANIMAL-AQUACULTURE-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-AQUACULTURE-FISHERIES",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-AQUACULTURE-FISHERIES",
+        "sourcePage": "62-70",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-AQUACULTURE-U03-T02",
+        "title": "Suitable land for fish culture",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G10-ANIMAL-AQUACULTURE-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-AQUACULTURE-FISHERIES",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-AQUACULTURE-FISHERIES",
+        "sourcePage": "62-70",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-AQUACULTURE-U03-T03",
+        "title": "Types of aquaculture ponds",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G10-ANIMAL-AQUACULTURE-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-AQUACULTURE-FISHERIES",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-AQUACULTURE-FISHERIES",
+        "sourcePage": "62-70",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-AQUACULTURE-U03-T04",
+        "title": "Pond preparation and management",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G10-ANIMAL-AQUACULTURE-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-AQUACULTURE-FISHERIES",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-AQUACULTURE-FISHERIES",
+        "sourcePage": "62-70",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-AQUACULTURE-U04",
+        "title": "Feed, feeding and water quality for fish culture",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 4,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-AQUACULTURE-FISHERIES",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-AQUACULTURE-FISHERIES",
+        "sourcePage": "62-70",
+        "unitHours": 8,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-AQUACULTURE-U04-T01",
+        "title": "Feeding habits of different fish",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G10-ANIMAL-AQUACULTURE-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-AQUACULTURE-FISHERIES",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-AQUACULTURE-FISHERIES",
+        "sourcePage": "62-70",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-AQUACULTURE-U04-T02",
+        "title": "Feed requirements at different growth stages",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G10-ANIMAL-AQUACULTURE-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-AQUACULTURE-FISHERIES",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-AQUACULTURE-FISHERIES",
+        "sourcePage": "62-70",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-AQUACULTURE-U04-T03",
+        "title": "Improved fodder grasses used in fish feeding",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G10-ANIMAL-AQUACULTURE-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-AQUACULTURE-FISHERIES",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-AQUACULTURE-FISHERIES",
+        "sourcePage": "62-70",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-AQUACULTURE-U04-T04",
+        "title": "Physical and chemical water-quality parameters",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G10-ANIMAL-AQUACULTURE-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-AQUACULTURE-FISHERIES",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-AQUACULTURE-FISHERIES",
+        "sourcePage": "62-70",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-AQUACULTURE-U04-T05",
+        "title": "Importance of water quality",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 5,
+        "parentCode": "TVET2078-G10-ANIMAL-AQUACULTURE-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-AQUACULTURE-FISHERIES",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-AQUACULTURE-FISHERIES",
+        "sourcePage": "62-70",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-AQUACULTURE-U05",
+        "title": "Fish culture system",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 5,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-AQUACULTURE-FISHERIES",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-AQUACULTURE-FISHERIES",
+        "sourcePage": "62-70",
+        "unitHours": 8,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-AQUACULTURE-U05-T01",
+        "title": "Monoculture and polyculture",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G10-ANIMAL-AQUACULTURE-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-AQUACULTURE-FISHERIES",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-AQUACULTURE-FISHERIES",
+        "sourcePage": "62-70",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-AQUACULTURE-U05-T02",
+        "title": "Fingerling production in paddy fields",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G10-ANIMAL-AQUACULTURE-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-AQUACULTURE-FISHERIES",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-AQUACULTURE-FISHERIES",
+        "sourcePage": "62-70",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-AQUACULTURE-U05-T03",
+        "title": "Nursing hatchlings, fry and fingerlings",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G10-ANIMAL-AQUACULTURE-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-AQUACULTURE-FISHERIES",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-AQUACULTURE-FISHERIES",
+        "sourcePage": "62-70",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-AQUACULTURE-U05-T04",
+        "title": "Fish breeding and types of breeding",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G10-ANIMAL-AQUACULTURE-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-AQUACULTURE-FISHERIES",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-AQUACULTURE-FISHERIES",
+        "sourcePage": "62-70",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-AQUACULTURE-U06",
+        "title": "Management of fish ponds",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 6,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-AQUACULTURE-FISHERIES",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-AQUACULTURE-FISHERIES",
+        "sourcePage": "62-70",
+        "unitHours": 8,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-AQUACULTURE-U06-T01",
+        "title": "Pond cleaning, maintenance and liming",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G10-ANIMAL-AQUACULTURE-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-AQUACULTURE-FISHERIES",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-AQUACULTURE-FISHERIES",
+        "sourcePage": "62-70",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-AQUACULTURE-U06-T02",
+        "title": "Pond preparation and management",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G10-ANIMAL-AQUACULTURE-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-AQUACULTURE-FISHERIES",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-AQUACULTURE-FISHERIES",
+        "sourcePage": "62-70",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-AQUACULTURE-U06-T03",
+        "title": "Feed and fertilizer use",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G10-ANIMAL-AQUACULTURE-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-AQUACULTURE-FISHERIES",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-AQUACULTURE-FISHERIES",
+        "sourcePage": "62-70",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-AQUACULTURE-U06-T04",
+        "title": "Organic and chemical fertilizers",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G10-ANIMAL-AQUACULTURE-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-AQUACULTURE-FISHERIES",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-AQUACULTURE-FISHERIES",
+        "sourcePage": "62-70",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-AQUACULTURE-U06-T05",
+        "title": "Pellet feed",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 5,
+        "parentCode": "TVET2078-G10-ANIMAL-AQUACULTURE-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-AQUACULTURE-FISHERIES",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-AQUACULTURE-FISHERIES",
+        "sourcePage": "62-70",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-AQUACULTURE-U06-T06",
+        "title": "Aquatic weeds and control",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 6,
+        "parentCode": "TVET2078-G10-ANIMAL-AQUACULTURE-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-AQUACULTURE-FISHERIES",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-AQUACULTURE-FISHERIES",
+        "sourcePage": "62-70",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-AQUACULTURE-U06-T07",
+        "title": "Fish predators and control",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 7,
+        "parentCode": "TVET2078-G10-ANIMAL-AQUACULTURE-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-AQUACULTURE-FISHERIES",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-AQUACULTURE-FISHERIES",
+        "sourcePage": "62-70",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-AQUACULTURE-U07",
+        "title": "Common fish disease, prevention and treatment",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 7,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-AQUACULTURE-FISHERIES",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-AQUACULTURE-FISHERIES",
+        "sourcePage": "62-70",
+        "unitHours": 4,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-AQUACULTURE-U07-T01",
+        "title": "Parasitic fish diseases, treatment and control",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G10-ANIMAL-AQUACULTURE-U07",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-AQUACULTURE-FISHERIES",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-AQUACULTURE-FISHERIES",
+        "sourcePage": "62-70",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-AQUACULTURE-U07-T02",
+        "title": "Bacterial and viral fish diseases, treatment and control",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G10-ANIMAL-AQUACULTURE-U07",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-AQUACULTURE-FISHERIES",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-AQUACULTURE-FISHERIES",
+        "sourcePage": "62-70",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-AQUACULTURE-U08",
+        "title": "Harvesting, marketing and preservation of fish",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 8,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-AQUACULTURE-FISHERIES",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-AQUACULTURE-FISHERIES",
+        "sourcePage": "62-70",
+        "unitHours": 8,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-AQUACULTURE-U08-T01",
+        "title": "Harvesting stages and timing",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G10-ANIMAL-AQUACULTURE-U08",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-AQUACULTURE-FISHERIES",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-AQUACULTURE-FISHERIES",
+        "sourcePage": "62-70",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-AQUACULTURE-U08-T02",
+        "title": "Fry, drag, gill, cast and other nets",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G10-ANIMAL-AQUACULTURE-U08",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-AQUACULTURE-FISHERIES",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-AQUACULTURE-FISHERIES",
+        "sourcePage": "62-70",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-AQUACULTURE-U08-T03",
+        "title": "Care of nets and fishing hooks",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G10-ANIMAL-AQUACULTURE-U08",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-AQUACULTURE-FISHERIES",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-AQUACULTURE-FISHERIES",
+        "sourcePage": "62-70",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-AQUACULTURE-U08-T04",
+        "title": "Fish harvesting methods",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G10-ANIMAL-AQUACULTURE-U08",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-AQUACULTURE-FISHERIES",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-AQUACULTURE-FISHERIES",
+        "sourcePage": "62-70",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-AQUACULTURE-U08-T05",
+        "title": "Ice use in transport",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 5,
+        "parentCode": "TVET2078-G10-ANIMAL-AQUACULTURE-U08",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-AQUACULTURE-FISHERIES",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-AQUACULTURE-FISHERIES",
+        "sourcePage": "62-70",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-AQUACULTURE-U08-T06",
+        "title": "Packaging and preservation: salting, smoking, freezing and canning",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 6,
+        "parentCode": "TVET2078-G10-ANIMAL-AQUACULTURE-U08",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-AQUACULTURE-FISHERIES",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-AQUACULTURE-FISHERIES",
+        "sourcePage": "62-70",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-AQUACULTURE-U08-T07",
+        "title": "Fish transportation and marketing",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 7,
+        "parentCode": "TVET2078-G10-ANIMAL-AQUACULTURE-U08",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-AQUACULTURE-FISHERIES",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-AQUACULTURE-FISHERIES",
+        "sourcePage": "62-70",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-AQUACULTURE-U09",
+        "title": "Utilization of village ponds in fish culture",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 9,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-AQUACULTURE-FISHERIES",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-AQUACULTURE-FISHERIES",
+        "sourcePage": "62-70",
+        "unitHours": 8,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-AQUACULTURE-U09-T01",
+        "title": "Management and utilization of existing ponds",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G10-ANIMAL-AQUACULTURE-U09",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-AQUACULTURE-FISHERIES",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-AQUACULTURE-FISHERIES",
+        "sourcePage": "62-70",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-AQUACULTURE-U09-T02",
+        "title": "Conservation and management of natural water bodies",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G10-ANIMAL-AQUACULTURE-U09",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-AQUACULTURE-FISHERIES",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-AQUACULTURE-FISHERIES",
+        "sourcePage": "62-70",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-AQUACULTURE-U09-T03",
+        "title": "Enclosure and cage culture",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G10-ANIMAL-AQUACULTURE-U09",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-AQUACULTURE-FISHERIES",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-AQUACULTURE-FISHERIES",
+        "sourcePage": "62-70",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-AQUACULTURE-U09-T04",
+        "title": "Trout culture and production technology",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G10-ANIMAL-AQUACULTURE-U09",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-AQUACULTURE-FISHERIES",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-AQUACULTURE-FISHERIES",
+        "sourcePage": "62-70",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-AQUACULTURE-P01",
+        "title": "Identify external and internal fish organs and distinguish male and female fish.",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 90,
+        "parentCode": "TVET2078-G10-ANIMAL-AQUACULTURE-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-AQUACULTURE-FISHERIES",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-AQUACULTURE-FISHERIES",
+        "sourcePage": "62-70",
+        "activityHours": 16,
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-AQUACULTURE-P02",
+        "title": "Prepare a basic fish-pond layout and design.",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 91,
+        "parentCode": "TVET2078-G10-ANIMAL-AQUACULTURE-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-AQUACULTURE-FISHERIES",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-AQUACULTURE-FISHERIES",
+        "sourcePage": "62-70",
+        "activityHours": 8,
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-AQUACULTURE-P03",
+        "title": "Measure physical and chemical water-quality parameters.",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 92,
+        "parentCode": "TVET2078-G10-ANIMAL-AQUACULTURE-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-AQUACULTURE-FISHERIES",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-AQUACULTURE-FISHERIES",
+        "sourcePage": "62-70",
+        "activityHours": 8,
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-AQUACULTURE-P04",
+        "title": "Identify fish diseases and demonstrate treatment/control approaches.",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 93,
+        "parentCode": "TVET2078-G10-ANIMAL-AQUACULTURE-U07",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-AQUACULTURE-FISHERIES",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-AQUACULTURE-FISHERIES",
+        "sourcePage": "62-70",
+        "activityHours": 12,
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-AQUACULTURE-P05",
+        "title": "Practice fish harvesting and preservation methods.",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 94,
+        "parentCode": "TVET2078-G10-ANIMAL-AQUACULTURE-U08",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-AQUACULTURE-FISHERIES",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-AQUACULTURE-FISHERIES",
+        "sourcePage": "62-70",
+        "activityHours": 10,
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-AQUACULTURE-P06",
+        "title": "Construct a cage using bamboo and netting and practise trout rearing.",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 95,
+        "parentCode": "TVET2078-G10-ANIMAL-AQUACULTURE-U09",
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-AQUACULTURE-FISHERIES",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-AQUACULTURE-FISHERIES",
+        "sourcePage": "62-70",
+        "activityHours": 10,
+        "curriculumTrack": "technical_vocational"
+      }
+    ],
+    "cdc_learning_outcomes": [
+      {
+        "code": "TVET2078-G10-ANIMAL-HEALTH2-U01-LO01",
+        "title": "Explain parasite terminology, parasite types and host relationships.",
+        "skillArea": "ANIMAL_HEALTH_II",
+        "order": 1,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-ANIMAL-HEALTH-II",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-HEALTH-II",
+        "areaTitle": "Introduction to parasite and parasitology",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "35-45",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-HEALTH2-U02-LO01",
+        "title": "Identify common external parasites and explain their effects and control.",
+        "skillArea": "ANIMAL_HEALTH_II",
+        "order": 2,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-ANIMAL-HEALTH-II",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-HEALTH-II",
+        "areaTitle": "Disease caused by external parasites",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "35-45",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-HEALTH2-U03-LO01",
+        "title": "Describe common helminths and their life cycles, diagnosis and control.",
+        "skillArea": "ANIMAL_HEALTH_II",
+        "order": 3,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-ANIMAL-HEALTH-II",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-HEALTH-II",
+        "areaTitle": "Introduce helminth parasites",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "35-45",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-HEALTH2-U04-LO01",
+        "title": "Explain common protozoal livestock diseases and their control.",
+        "skillArea": "ANIMAL_HEALTH_II",
+        "order": 4,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-ANIMAL-HEALTH-II",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-HEALTH-II",
+        "areaTitle": "Protozoal diseases of livestock",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "35-45",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-HEALTH2-U05-LO01",
+        "title": "Describe major bacterial livestock diseases and their prevention and control.",
+        "skillArea": "ANIMAL_HEALTH_II",
+        "order": 5,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-ANIMAL-HEALTH-II",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-HEALTH-II",
+        "areaTitle": "Bacterial diseases of livestock",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "35-45",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-HEALTH2-U06-LO01",
+        "title": "Describe major viral livestock diseases and their control.",
+        "skillArea": "ANIMAL_HEALTH_II",
+        "order": 6,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-ANIMAL-HEALTH-II",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-HEALTH-II",
+        "areaTitle": "Viral diseases of livestock",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "35-45",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-HEALTH2-U07-LO01",
+        "title": "Identify common fungal diseases of livestock.",
+        "skillArea": "ANIMAL_HEALTH_II",
+        "order": 7,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-ANIMAL-HEALTH-II",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-HEALTH-II",
+        "areaTitle": "Fungal diseases of livestock",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "35-45",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-HEALTH2-U08-LO01",
+        "title": "Explain common metabolic and nutritional-deficiency diseases.",
+        "skillArea": "ANIMAL_HEALTH_II",
+        "order": 8,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-ANIMAL-HEALTH-II",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-HEALTH-II",
+        "areaTitle": "Metabolic diseases and deficiency diseases",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "35-45",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-HEALTH2-U09-LO01",
+        "title": "Identify common poultry diseases and describe transmission, signs, diagnosis, treatment and control.",
+        "skillArea": "ANIMAL_HEALTH_II",
+        "order": 9,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-ANIMAL-HEALTH-II",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-HEALTH-II",
+        "areaTitle": "Diseases of poultry",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "35-45",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-HEALTH2-U10-LO01",
+        "title": "Explain vaccine handling and prepare livestock and poultry vaccination schedules.",
+        "skillArea": "ANIMAL_HEALTH_II",
+        "order": 10,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-ANIMAL-HEALTH-II",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-HEALTH-II",
+        "areaTitle": "Vaccine and vaccination schedule",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "35-45",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-HEALTH2-U11-LO01",
+        "title": "Explain zoonotic diseases and public-health awareness.",
+        "skillArea": "ANIMAL_HEALTH_II",
+        "order": 11,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-ANIMAL-HEALTH-II",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-HEALTH-II",
+        "areaTitle": "Public health",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "35-45",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-HEALTH2-U12-LO01",
+        "title": "Explain artificial insemination and its basic techniques.",
+        "skillArea": "ANIMAL_HEALTH_II",
+        "order": 12,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-ANIMAL-HEALTH-II",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-HEALTH-II",
+        "areaTitle": "Introduction of artificial insemination",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "35-45",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-DAIRY-U01-LO01",
+        "title": "Explain the dairy sector in Nepal, its value chain, status and major industry participants.",
+        "skillArea": "DAIRY_PRODUCT_TECHNOLOGY",
+        "order": 1,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-DAIRY-PRODUCT-TECHNOLOGY",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-DAIRY-PRODUCT-TECH",
+        "areaTitle": "Dairy industry in Nepal",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "46-53",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-DAIRY-U02-LO01",
+        "title": "Explain milk and colostrum, their composition, nutritive value and physical properties.",
+        "skillArea": "DAIRY_PRODUCT_TECHNOLOGY",
+        "order": 2,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-DAIRY-PRODUCT-TECHNOLOGY",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-DAIRY-PRODUCT-TECH",
+        "areaTitle": "Explain milk and its composition",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "46-53",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-DAIRY-U03-LO01",
+        "title": "Identify dairy equipment and explain cleaning, sanitation and clean-in-place procedures.",
+        "skillArea": "DAIRY_PRODUCT_TECHNOLOGY",
+        "order": 3,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-DAIRY-PRODUCT-TECHNOLOGY",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-DAIRY-PRODUCT-TECH",
+        "areaTitle": "Dairy equipment, its cleaning and sanitization",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "46-53",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-DAIRY-U04-LO01",
+        "title": "Demonstrate hygienic milking and explain clean-milk production and heat treatment.",
+        "skillArea": "DAIRY_PRODUCT_TECHNOLOGY",
+        "order": 4,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-DAIRY-PRODUCT-TECHNOLOGY",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-DAIRY-PRODUCT-TECH",
+        "areaTitle": "Clean milk production",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "46-53",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-DAIRY-U05-LO01",
+        "title": "Explain milk quality and perform common milk-quality tests.",
+        "skillArea": "DAIRY_PRODUCT_TECHNOLOGY",
+        "order": 5,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-DAIRY-PRODUCT-TECHNOLOGY",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-DAIRY-PRODUCT-TECH",
+        "areaTitle": "Milk quality and its test",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "46-53",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-DAIRY-U06-LO01",
+        "title": "Describe preparation, processing, packaging, storage and distribution of dairy products.",
+        "skillArea": "DAIRY_PRODUCT_TECHNOLOGY",
+        "order": 6,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-DAIRY-PRODUCT-TECHNOLOGY",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-DAIRY-PRODUCT-TECH",
+        "areaTitle": "Dairy products and processing",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "46-53",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-LAB-U01-LO01",
+        "title": "Identify common veterinary laboratory equipment and explain its function.",
+        "skillArea": "VETERINARY_LABORATORY_TECHNOLOGY",
+        "order": 1,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-VETERINARY-LABORATORY-TECHNOLOGY",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-VET-LAB-TECH",
+        "areaTitle": "Common laboratory equipment and their functions",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "55-60",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-LAB-U02-LO01",
+        "title": "Apply laboratory biosafety, cleaning, sterilization and sample-handling procedures.",
+        "skillArea": "VETERINARY_LABORATORY_TECHNOLOGY",
+        "order": 2,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-VETERINARY-LABORATORY-TECHNOLOGY",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-VET-LAB-TECH",
+        "areaTitle": "General laboratory procedures",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "55-60",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-LAB-U03-LO01",
+        "title": "Demonstrate collection and basic examination of veterinary samples.",
+        "skillArea": "VETERINARY_LABORATORY_TECHNOLOGY",
+        "order": 3,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-VETERINARY-LABORATORY-TECHNOLOGY",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-VET-LAB-TECH",
+        "areaTitle": "Sample collection procedure",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "55-60",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-LAB-U04-LO01",
+        "title": "Identify necropsy materials and describe visceral sampling and milk/CMT testing.",
+        "skillArea": "VETERINARY_LABORATORY_TECHNOLOGY",
+        "order": 4,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-VETERINARY-LABORATORY-TECHNOLOGY",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-VET-LAB-TECH",
+        "areaTitle": "Necropsy and visceral sampling procedure",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "55-60",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-AQUACULTURE-U01-LO01",
+        "title": "Explain fish farming in Nepal, basic terminology and the economic importance of fish.",
+        "skillArea": "AQUACULTURE_AND_FISHERIES",
+        "order": 1,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-AQUACULTURE-FISHERIES",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-AQUACULTURE-FISHERIES",
+        "areaTitle": "Introduction and scope of fish farming",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "62-70",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-AQUACULTURE-U02-LO01",
+        "title": "Identify indigenous and exotic fish and explain fish biodiversity and integrated farming.",
+        "skillArea": "AQUACULTURE_AND_FISHERIES",
+        "order": 2,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-AQUACULTURE-FISHERIES",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-AQUACULTURE-FISHERIES",
+        "areaTitle": "Fish biodiversity in Nepal",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "62-70",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-AQUACULTURE-U03-LO01",
+        "title": "Select suitable sites and describe fish-pond types, layout and preparation.",
+        "skillArea": "AQUACULTURE_AND_FISHERIES",
+        "order": 3,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-AQUACULTURE-FISHERIES",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-AQUACULTURE-FISHERIES",
+        "areaTitle": "Different types of fish ponds, construction and management",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "62-70",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-AQUACULTURE-U04-LO01",
+        "title": "Explain fish feeding and assess basic water-quality requirements.",
+        "skillArea": "AQUACULTURE_AND_FISHERIES",
+        "order": 4,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-AQUACULTURE-FISHERIES",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-AQUACULTURE-FISHERIES",
+        "areaTitle": "Feed, feeding and water quality for fish culture",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "62-70",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-AQUACULTURE-U05-LO01",
+        "title": "Compare fish-culture systems and describe breeding and nursery practices.",
+        "skillArea": "AQUACULTURE_AND_FISHERIES",
+        "order": 5,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-AQUACULTURE-FISHERIES",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-AQUACULTURE-FISHERIES",
+        "areaTitle": "Fish culture system",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "62-70",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-AQUACULTURE-U06-LO01",
+        "title": "Explain pond management, fertilization, feeding and control of weeds and predators.",
+        "skillArea": "AQUACULTURE_AND_FISHERIES",
+        "order": 6,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-AQUACULTURE-FISHERIES",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-AQUACULTURE-FISHERIES",
+        "areaTitle": "Management of fish ponds",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "62-70",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-AQUACULTURE-U07-LO01",
+        "title": "Identify common fish diseases and explain prevention and control.",
+        "skillArea": "AQUACULTURE_AND_FISHERIES",
+        "order": 7,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-AQUACULTURE-FISHERIES",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-AQUACULTURE-FISHERIES",
+        "areaTitle": "Common fish disease, prevention and treatment",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "62-70",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-AQUACULTURE-U08-LO01",
+        "title": "Describe fish harvesting, preservation, transport and marketing.",
+        "skillArea": "AQUACULTURE_AND_FISHERIES",
+        "order": 8,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-AQUACULTURE-FISHERIES",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-AQUACULTURE-FISHERIES",
+        "areaTitle": "Harvesting, marketing and preservation of fish",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "62-70",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G10-ANIMAL-AQUACULTURE-U09-LO01",
+        "title": "Explain village-pond use, cage culture and trout production.",
+        "skillArea": "AQUACULTURE_AND_FISHERIES",
+        "order": 9,
+        "curriculumVersionCode": "TVET-SEC-2078-G10-ANIMAL-SCIENCE",
+        "gradeCode": "G10",
+        "subjectCode": "TVET-ANIMAL-G10-AQUACULTURE-FISHERIES",
+        "curriculumSubjectCode": "TVET2078-G10-ANIMAL-AQUACULTURE-FISHERIES",
+        "areaTitle": "Utilization of village ponds in fish culture",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "62-70",
+        "curriculumTrack": "technical_vocational"
+      }
+    ]
+  }
+}

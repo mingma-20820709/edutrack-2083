@@ -41,6 +41,7 @@ import { QuizModule } from './quiz/quiz.module.js';
 import { HousesModule } from './houses/houses.module.js';
 import { GkModule } from './gk/gk.module.js';
 import { PlatformModule } from './platform/platform.module.js';
+import { CdcCurriculumModule } from './cdc-curriculum/cdc-curriculum.module.js';
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
 @Module({
@@ -92,6 +93,7 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
     HousesModule,
     GkModule,
     PlatformModule,
+    CdcCurriculumModule,
   ],
   controllers: [AppController],
   providers: [

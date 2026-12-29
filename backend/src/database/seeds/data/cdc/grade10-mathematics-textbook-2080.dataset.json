@@ -1,0 +1,385 @@
+{
+  "formatVersion": 1,
+  "datasetCode": "CDC-SEC-2078-G10-MATHEMATICS-TEXTBOOK",
+  "datasetVersion": "1.0.0",
+  "status": "verified",
+  "generatedAt": "2026-12-27",
+  "coverage": {
+    "level": "secondary",
+    "grade": "10",
+    "subject": "Mathematics",
+    "curriculumEdition": "2078 BS curriculum; 2080 BS textbook edition",
+    "completeness": "verified-textbook-table-of-contents",
+    "notes": "Verified Grade 10 Mathematics first-edition textbook published by CDC in 2080 BS and aligned to the Secondary Level Curriculum, Grades 9-10, 2078. This dataset contains the 14 official lesson headings and page ranges from the textbook contents page only; deeper subtopic hierarchy and workload allocations have not been inferred."
+  },
+  "sources": [
+    {
+      "code": "CDC-G10-MATHEMATICS-TEXTBOOK-2080",
+      "title": "Mathematics, Grade 10 (First Edition 2023 / 2080 BS)",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/storage/gallery/1687066510.pdf",
+      "publicationYear": "2080 BS",
+      "retrievedAt": "2026-12-27"
+    },
+    {
+      "code": "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10",
+      "title": "Secondary Education Curriculum 2078 (Grades 9 and 10)",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://lib.moecdc.gov.np/catalog/opac_css/index.php?id_rubrique=81&lvl=cmspage&pageid=6",
+      "publicationYear": "2078 BS",
+      "retrievedAt": "2026-12-27"
+    }
+  ],
+  "collections": {
+    "cdc_curriculum_frameworks": [
+      {
+        "code": "NCF-2076",
+        "title": "National Curriculum Framework for School Education, 2076",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      }
+    ],
+    "cdc_curriculum_versions": [
+      {
+        "code": "SEC-2078-G9-10",
+        "title": "Secondary Education Curriculum 2078 — Grades 9 and 10",
+        "parentCode": "NCF-2076",
+        "frameworkCode": "NCF-2076",
+        "edition": "2078 BS",
+        "coverage": "Grades 9 and 10",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      }
+    ],
+    "cdc_education_levels": [
+      {
+        "code": "SECONDARY",
+        "title": "Secondary Education",
+        "order": 3,
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      }
+    ],
+    "cdc_grades": [
+      {
+        "code": "G10",
+        "title": "Grade 10",
+        "parentCode": "SECONDARY",
+        "gradeNumber": 10,
+        "order": 10,
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      }
+    ],
+    "cdc_programmes": [
+      {
+        "code": "GENERAL-SECONDARY",
+        "title": "General Secondary Education",
+        "educationLevelCode": "SECONDARY",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      }
+    ],
+    "cdc_subjects": [
+      {
+        "code": "MATH",
+        "title": "Mathematics",
+        "subjectArea": "Mathematics",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G10-MATHEMATICS-TEXTBOOK-2080"
+        ]
+      }
+    ],
+    "cdc_curriculum_subjects": [
+      {
+        "code": "SEC2078-G10-MATH",
+        "title": "Mathematics — Grade 10",
+        "parentCode": "MATH",
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "MATH",
+        "programmeCode": "GENERAL-SECONDARY",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10",
+          "CDC-G10-MATHEMATICS-TEXTBOOK-2080"
+        ]
+      }
+    ],
+    "cdc_workload_rules": [],
+    "cdc_subject_workloads": [],
+    "cdc_textbooks": [
+      {
+        "code": "CDC-SEC2078-G10-MATH-TEXTBOOK-2080",
+        "title": "Mathematics, Grade 10",
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "MATH",
+        "curriculumSubjectCode": "SEC2078-G10-MATH",
+        "publisher": "Curriculum Development Centre, Nepal",
+        "publicationYear": "2080 BS",
+        "edition": "First Edition",
+        "language": "English translation",
+        "pageCount": 316,
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G10-MATHEMATICS-TEXTBOOK-2080"
+        ]
+      }
+    ],
+    "cdc_textbook_editions": [
+      {
+        "code": "CDC-SEC2078-G10-MATH-TEXTBOOK-2080-ED1",
+        "title": "Mathematics, Grade 10 — First Edition 2080 BS",
+        "parentCode": "CDC-SEC2078-G10-MATH-TEXTBOOK-2080",
+        "textbookCode": "CDC-SEC2078-G10-MATH-TEXTBOOK-2080",
+        "edition": "First Edition",
+        "publicationYear": "2080 BS",
+        "pageCount": 316,
+        "language": "English translation",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G10-MATHEMATICS-TEXTBOOK-2080"
+        ]
+      }
+    ],
+    "cdc_content_nodes": [
+      {
+        "code": "CDC-SEC2078-G10-MATH-LESSON-01",
+        "title": "Sets",
+        "nodeType": "LESSON",
+        "order": 1,
+        "pageRange": "1–25",
+        "textbookCode": "CDC-SEC2078-G10-MATH-TEXTBOOK-2080",
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "MATH",
+        "curriculumSubjectCode": "SEC2078-G10-MATH",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G10-MATHEMATICS-TEXTBOOK-2080"
+        ]
+      },
+      {
+        "code": "CDC-SEC2078-G10-MATH-LESSON-02",
+        "title": "Compound Interest",
+        "nodeType": "LESSON",
+        "order": 2,
+        "pageRange": "26–46",
+        "textbookCode": "CDC-SEC2078-G10-MATH-TEXTBOOK-2080",
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "MATH",
+        "curriculumSubjectCode": "SEC2078-G10-MATH",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G10-MATHEMATICS-TEXTBOOK-2080"
+        ]
+      },
+      {
+        "code": "CDC-SEC2078-G10-MATH-LESSON-03",
+        "title": "Growth and Depreciation",
+        "nodeType": "LESSON",
+        "order": 3,
+        "pageRange": "47–65",
+        "textbookCode": "CDC-SEC2078-G10-MATH-TEXTBOOK-2080",
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "MATH",
+        "curriculumSubjectCode": "SEC2078-G10-MATH",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G10-MATHEMATICS-TEXTBOOK-2080"
+        ]
+      },
+      {
+        "code": "CDC-SEC2078-G10-MATH-LESSON-04",
+        "title": "Currency and Exchange Rate",
+        "nodeType": "LESSON",
+        "order": 4,
+        "pageRange": "66–79",
+        "textbookCode": "CDC-SEC2078-G10-MATH-TEXTBOOK-2080",
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "MATH",
+        "curriculumSubjectCode": "SEC2078-G10-MATH",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G10-MATHEMATICS-TEXTBOOK-2080"
+        ]
+      },
+      {
+        "code": "CDC-SEC2078-G10-MATH-LESSON-05",
+        "title": "Area and Volume",
+        "nodeType": "LESSON",
+        "order": 5,
+        "pageRange": "80–129",
+        "textbookCode": "CDC-SEC2078-G10-MATH-TEXTBOOK-2080",
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "MATH",
+        "curriculumSubjectCode": "SEC2078-G10-MATH",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G10-MATHEMATICS-TEXTBOOK-2080"
+        ]
+      },
+      {
+        "code": "CDC-SEC2078-G10-MATH-LESSON-06",
+        "title": "Sequence and Series",
+        "nodeType": "LESSON",
+        "order": 6,
+        "pageRange": "130–151",
+        "textbookCode": "CDC-SEC2078-G10-MATH-TEXTBOOK-2080",
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "MATH",
+        "curriculumSubjectCode": "SEC2078-G10-MATH",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G10-MATHEMATICS-TEXTBOOK-2080"
+        ]
+      },
+      {
+        "code": "CDC-SEC2078-G10-MATH-LESSON-07",
+        "title": "Quadratic Equation",
+        "nodeType": "LESSON",
+        "order": 7,
+        "pageRange": "152–172",
+        "textbookCode": "CDC-SEC2078-G10-MATH-TEXTBOOK-2080",
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "MATH",
+        "curriculumSubjectCode": "SEC2078-G10-MATH",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G10-MATHEMATICS-TEXTBOOK-2080"
+        ]
+      },
+      {
+        "code": "CDC-SEC2078-G10-MATH-LESSON-08",
+        "title": "Algebraic Fraction",
+        "nodeType": "LESSON",
+        "order": 8,
+        "pageRange": "173–180",
+        "textbookCode": "CDC-SEC2078-G10-MATH-TEXTBOOK-2080",
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "MATH",
+        "curriculumSubjectCode": "SEC2078-G10-MATH",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G10-MATHEMATICS-TEXTBOOK-2080"
+        ]
+      },
+      {
+        "code": "CDC-SEC2078-G10-MATH-LESSON-09",
+        "title": "Indices",
+        "nodeType": "LESSON",
+        "order": 9,
+        "pageRange": "181–193",
+        "textbookCode": "CDC-SEC2078-G10-MATH-TEXTBOOK-2080",
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "MATH",
+        "curriculumSubjectCode": "SEC2078-G10-MATH",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G10-MATHEMATICS-TEXTBOOK-2080"
+        ]
+      },
+      {
+        "code": "CDC-SEC2078-G10-MATH-LESSON-10",
+        "title": "Triangles and Quadrilaterals",
+        "nodeType": "LESSON",
+        "order": 10,
+        "pageRange": "194–209",
+        "textbookCode": "CDC-SEC2078-G10-MATH-TEXTBOOK-2080",
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "MATH",
+        "curriculumSubjectCode": "SEC2078-G10-MATH",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G10-MATHEMATICS-TEXTBOOK-2080"
+        ]
+      },
+      {
+        "code": "CDC-SEC2078-G10-MATH-LESSON-11",
+        "title": "Construction",
+        "nodeType": "LESSON",
+        "order": 11,
+        "pageRange": "210–220",
+        "textbookCode": "CDC-SEC2078-G10-MATH-TEXTBOOK-2080",
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "MATH",
+        "curriculumSubjectCode": "SEC2078-G10-MATH",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G10-MATHEMATICS-TEXTBOOK-2080"
+        ]
+      },
+      {
+        "code": "CDC-SEC2078-G10-MATH-LESSON-12",
+        "title": "Circle",
+        "nodeType": "LESSON",
+        "order": 12,
+        "pageRange": "221–238",
+        "textbookCode": "CDC-SEC2078-G10-MATH-TEXTBOOK-2080",
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "MATH",
+        "curriculumSubjectCode": "SEC2078-G10-MATH",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G10-MATHEMATICS-TEXTBOOK-2080"
+        ]
+      },
+      {
+        "code": "CDC-SEC2078-G10-MATH-LESSON-13",
+        "title": "Statistics",
+        "nodeType": "LESSON",
+        "order": 13,
+        "pageRange": "239–270",
+        "textbookCode": "CDC-SEC2078-G10-MATH-TEXTBOOK-2080",
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "MATH",
+        "curriculumSubjectCode": "SEC2078-G10-MATH",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G10-MATHEMATICS-TEXTBOOK-2080"
+        ]
+      },
+      {
+        "code": "CDC-SEC2078-G10-MATH-LESSON-14",
+        "title": "Probability",
+        "nodeType": "LESSON",
+        "order": 14,
+        "pageRange": "271–293",
+        "textbookCode": "CDC-SEC2078-G10-MATH-TEXTBOOK-2080",
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "MATH",
+        "curriculumSubjectCode": "SEC2078-G10-MATH",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G10-MATHEMATICS-TEXTBOOK-2080"
+        ]
+      }
+    ],
+    "cdc_learning_outcomes": []
+  }
+}

@@ -1,0 +1,1807 @@
+{
+  "manifestVersion": 1,
+  "scope": "Initial official-source register for CDC curriculum ingestion. This is source metadata, not a curriculum-content dataset.",
+  "retrievedAt": "2026-12-28",
+  "sources": [
+    {
+      "code": "CDC-CATALOG-CURRICULA",
+      "title": "CDC Library curriculum catalogue",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://lib.moecdc.gov.np/catalog/opac_css/index.php?id_rubrique=177&lvl=cmspage&pageid=6",
+      "sourceType": "official_catalogue",
+      "coverage": [
+        "ECED",
+        "Grades 1-3",
+        "Grades 4-5",
+        "Grades 6-8",
+        "Grades 9-10",
+        "Grades 11-12",
+        "General",
+        "Audio",
+        "Sanskrit",
+        "Technical",
+        "Local curriculum",
+        "Mother tongue",
+        "Gurukul",
+        "Madrasa",
+        "Gonpa",
+        "Mundhum",
+        "Buddhist"
+      ],
+      "verificationStatus": "catalog_verified",
+      "notes": "Catalogue identifies the official curriculum groupings. Each linked curriculum edition must be separately inspected before importing detailed records."
+    },
+    {
+      "code": "CDC-CATALOG-TEXTBOOKS",
+      "title": "CDC Library textbook catalogue",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://lib.moecdc.gov.np/catalog/opac_css/index.php?id_rubrique=180&lvl=cmspage&pageid=6",
+      "sourceType": "official_catalogue",
+      "coverage": [
+        "Textbook editions across school grades and programmes"
+      ],
+      "verificationStatus": "catalog_verified",
+      "notes": "Use individual catalogue records to verify title, grade, language, publisher, edition and publication year."
+    },
+    {
+      "code": "CDC-CURRICULUM-PUBLICATIONS-2082",
+      "title": "CDC curriculum publications listing",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/category/course--g-/?page=7",
+      "sourceType": "official_publication_index",
+      "coverage": [
+        "Grade 9-10 Optional Mathematics",
+        "Grade 11-12 compulsory subjects",
+        "Grade 11-12 optional subject groups"
+      ],
+      "verificationStatus": "catalog_verified",
+      "notes": "The listing includes curriculum publications dated Bhadra 5, 2082. Follow each publication to its individual file and verify the current edition before importing."
+    },
+    {
+      "code": "CDC-INTEGRATED-GRADE-1-3-2076",
+      "title": "कक्षा एक देखि तीन सम्मका अनिवार्य विषयहरुको पाठ्यक्रम २०७६ [Integrated Curriculum]",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://lib.moecdc.gov.np/catalog/opac_css/index.php?id_rubrique=81&lvl=cmspage&pageid=6",
+      "sourceType": "official_catalogue_record",
+      "coverage": [
+        "Grades 1-3"
+      ],
+      "edition": "2076 BS",
+      "verificationStatus": "catalog_verified",
+      "notes": "Catalogue record describes the integrated curriculum and lists 152 pages. Extract exact structures from the curriculum document, not catalogue metadata."
+    },
+    {
+      "code": "CDC-SECONDARY-CURRICULUM-2078",
+      "title": "Secondary Level Curriculum, 2078",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/storage/gallery/1674713655.pdf",
+      "sourceType": "official_curriculum_pdf",
+      "coverage": [
+        "Grades 11-12"
+      ],
+      "edition": "2078 BS",
+      "verificationStatus": "needs_review",
+      "notes": "Historical official curriculum reference. The CDC publications index lists later 2082 updates for Grade 11-12 compulsory subjects; do not treat this PDF alone as the current edition."
+    },
+    {
+      "code": "CDC-GRADE-10-NEPALI-TEXTBOOK-2078",
+      "title": "नेपाली कक्षा -१०",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://lib.moecdc.gov.np/catalog/opac_css/index.php?id=13411&lvl=notice_display",
+      "sourceType": "official_textbook_catalogue_record",
+      "coverage": [
+        "Grade 10 Nepali"
+      ],
+      "edition": "Revised, 2078 BS",
+      "verificationStatus": "catalog_verified",
+      "notes": "Catalogue metadata identifies a revised Grade 10 Nepali textbook, 159 pages. Its content tree still requires page-by-page verification."
+    },
+    {
+      "code": "CDC-GRADE-12-TEXTBOOK-CATALOGUE",
+      "title": "Textbook Grade Twelve catalogue",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://lib.moecdc.gov.np/catalog/opac_css/index.php?id=22&lvl=etagere_see",
+      "sourceType": "official_textbook_catalogue",
+      "coverage": [
+        "Grade 12 English",
+        "Grade 12 Nepali",
+        "Grade 12 Social Studies and Life Skills"
+      ],
+      "verificationStatus": "catalog_verified",
+      "notes": "Catalogue entries show textbook records including 2078 editions. Verify each individual textbook record and any later edition."
+    },
+    {
+      "code": "CDC-CURRICULUM-GRADE-9-10-MANDATORY-2078-INDEX-2082",
+      "title": "माध्यमिक शिक्षा पाठ्यक्रम, २०७८ (कक्षा ९-१०) अनिवार्य विषयहरु",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/content/201/secondary-education-curssions--2078--class-9-10--mandatory/",
+      "sourceType": "official_curriculum_publication",
+      "coverage": [
+        "Grades 9-10 compulsory subjects"
+      ],
+      "edition": "2078 BS; CDC publication listing dated 5 Bhadra 2082",
+      "verificationStatus": "catalog_verified",
+      "notes": "Official CDC page identifies the mandatory Grade 9-10 curriculum publication. Retrieve and inspect the linked curriculum file before importing subject or content details."
+    },
+    {
+      "code": "CDC-CURRICULUM-GRADE-6-8-MANDATORY-2077-INDEX-2082",
+      "title": "आधारभूत शिक्षा पाठ्यक्रम, २०७७ (कक्षा ६-८) अनिवार्य विषयहरु",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/category/course--g-/?page=5",
+      "sourceType": "official_curriculum_publication_index",
+      "coverage": [
+        "Grades 6-8 compulsory subjects"
+      ],
+      "edition": "2077 BS; CDC publication listing dated 5 Bhadra 2082",
+      "verificationStatus": "catalog_verified",
+      "notes": "The official publication index lists this curriculum. Resolve the exact PDF from the CDC entry before content extraction."
+    },
+    {
+      "code": "CDC-GRADE-10-SCIENCE-TEXTBOOK-2082",
+      "title": "विज्ञान तथा प्रविधि कक्षा १०",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://lib.moecdc.gov.np/catalog/opac_css/index.php?id=15790&lvl=notice_display",
+      "sourceType": "official_textbook_catalogue_record",
+      "coverage": [
+        "Grade 10 Science and Technology"
+      ],
+      "edition": "Modified, 2082 BS",
+      "verificationStatus": "catalog_verified",
+      "notes": "CDC catalogue record identifies a modified Grade 10 Science and Technology textbook, 460 pages. Treat this as a distinct edition from the 2080 book."
+    },
+    {
+      "code": "CDC-GRADE-10-ENGLISH-TEXTBOOK-2023",
+      "title": "English Grade - 10",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://lib.moecdc.gov.np/catalog/opac_css/index.php?id=15627&lvl=notice_display",
+      "sourceType": "official_textbook_catalogue_record",
+      "coverage": [
+        "Grade 10 English"
+      ],
+      "edition": "2023 AD",
+      "verificationStatus": "catalog_verified",
+      "notes": "CDC catalogue record identifies the Grade 10 English textbook, first edition, 303 pages."
+    },
+    {
+      "code": "CDC-GRADE-10-SOCIAL-STUDIES-TEXTBOOK-2080",
+      "title": "सामाजिक अध्ययन कक्षा - 10",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://lib.moecdc.gov.np/catalog/opac_css/index.php?id=15630&lvl=notice_display",
+      "sourceType": "official_textbook_catalogue_record",
+      "coverage": [
+        "Grade 10 Social Studies"
+      ],
+      "edition": "2080 BS",
+      "verificationStatus": "catalog_verified",
+      "notes": "CDC catalogue record identifies the Grade 10 Social Studies textbook, first edition, 308 pages."
+    },
+    {
+      "code": "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10",
+      "title": "Secondary Education Curriculum 2078 (Grades 9 and 10) — Compulsory English",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/storage/gallery/1672123173.pdf",
+      "sourceType": "official_curriculum_pdf",
+      "coverage": [
+        "Grade 9 English",
+        "Grade 10 English"
+      ],
+      "edition": "2078 BS",
+      "verificationStatus": "verified",
+      "sourcePages": "Grade 10 themes, language functions, grammar and hours: printed pages 45–47; credit hours and annual working hours: printed page 39",
+      "notes": "The official PDF explicitly identifies English Grade 9 and 10, subject codes Eng.002/Eng.003, 5 credit hours and 160 annual working hours. The Grade 10 table lists 18 themes with per-theme hours totalling 160. This source supports the separate historical 2078 Grade 10 English curriculum dataset."
+    },
+    {
+      "code": "CDC-NCF-2076",
+      "title": "National Curriculum Framework for School Education, 2076",
+      "publisher": "Government of Nepal, Ministry of Education, Science and Technology; Curriculum Development Centre",
+      "url": "https://lib.moecdc.gov.np/catalog/opac_css/index.php?lvl=notice_display&id=12287",
+      "sourceType": "official_framework_catalogue_record",
+      "coverage": [
+        "School education framework"
+      ],
+      "edition": "2076 BS",
+      "verificationStatus": "catalog_verified",
+      "notes": "Official CDC library catalogue record for the national curriculum framework referenced by the Secondary Education Curriculum 2078."
+    },
+    {
+      "code": "CDC-G9-10-SOCIAL-CURRICULUM-2082",
+      "title": "सामाजिक अध्ययन पाठ्यक्रम, २०८२ — माध्यमिक तह (कक्षा ९–१०)",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://giwmscdnone.gov.np/media/pdf_upload/social%209-10_oe5hq7v.pdf",
+      "sourceType": "official_curriculum_pdf",
+      "coverage": [
+        "Grades 9-10 Social Studies"
+      ],
+      "edition": "2082 BS",
+      "verificationStatus": "verified",
+      "sourcePages": "Grade 10 subject areas and grade-wise learning outcomes: printed pages 2-4; subject workload 4 credit hours / 128 annual working hours: title page",
+      "notes": "The extracted PDF cover contains a stale 2079 heading, while its internal title page identifies the curriculum as 2082. Dataset imports the Grade 10-specific outcomes and prescribed workload; detailed content tables, activities and assessment criteria remain to be extracted."
+    },
+    {
+      "code": "CDC-GRADE-10-NEPALI-TEXTBOOK-2082",
+      "title": "नेपाली कक्षा १० (२०८२)",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/content/596/nepali-class---10/",
+      "sourceType": "official_textbook_publication_page",
+      "coverage": [
+        "Grade 10 Nepali"
+      ],
+      "edition": "2082 BS",
+      "verificationStatus": "catalog_verified",
+      "notes": "The official CDC publication page identifies the Grade 10 Nepali textbook edition 2082. The linked PDF and its complete contents hierarchy must be retrieved and checked before importing content nodes."
+    },
+    {
+      "code": "CDC-GRADE-10-ENGLISH-TEXTBOOK-2082",
+      "title": "अंग्रेजी कक्षा १० (२०८२)",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/content/590/english-class---10/",
+      "sourceType": "official_textbook_publication_page",
+      "coverage": [
+        "Grade 10 English"
+      ],
+      "edition": "2082 BS",
+      "verificationStatus": "catalog_verified",
+      "notes": "The official CDC publication page identifies the Grade 10 English textbook edition 2082. The linked PDF and its complete contents hierarchy must be retrieved and checked before importing content nodes."
+    },
+    {
+      "code": "CDC-GRADE-10-COMPUTER-SCIENCE-TEXTBOOK-2082",
+      "title": "Computer Science, Grade 10 — First Edition",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/content/493/computer-science--class-10-/",
+      "sourceType": "official_textbook_publication_page",
+      "coverage": [
+        "Grade 10 Optional Computer Science"
+      ],
+      "edition": "First Edition, 2082 BS",
+      "verificationStatus": "catalog_verified",
+      "notes": "Official CDC publication page identifies the English-edition Grade 10 optional Computer Science textbook, first edition 2082. CDC E-Library lists the PDF as resource ID 11301. The book preface states alignment to the Secondary Level Optional Computer Science Curriculum 2081. The complete PDF and contents pages must be checked before importing content nodes."
+    },
+    {
+      "code": "CDC-GRADE-9-COMPUTER-SCIENCE-TEXTBOOK-2081",
+      "title": "Computer Science, Grade 9 — English Version",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/content/56/computer-science-class-9--english-version-/",
+      "sourceType": "official_textbook_publication_page",
+      "coverage": [
+        "Grade 9 Optional Computer Science"
+      ],
+      "edition": "2081 BS",
+      "verificationStatus": "catalog_verified",
+      "notes": "Official CDC publication page identifies the Grade 9 optional Computer Science English textbook. The CDC-hosted PDF preface states that it follows the Secondary Level Optional Computer Science Curriculum 2080. Treat it as a separate Grade 9 edition; inspect the full PDF before content import."
+    },
+    {
+      "code": "CDC-GRADE-10-SOCIAL-STUDIES-TEXTBOOK-2082",
+      "title": "सामाजिक अध्ययन कक्षा १०",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/content/591/social-studies-class---10/",
+      "sourceType": "official_textbook_publication_page",
+      "coverage": [
+        "Grade 10 Social Studies"
+      ],
+      "edition": "2082 BS",
+      "verificationStatus": "catalog_verified",
+      "notes": "Official CDC publication page identifies the Grade 10 Social Studies textbook, 2082. This is distinct from the 2080 textbook catalogue record and the 2082 Grades 9-10 curriculum PDF. Inspect the full textbook and contents before importing nodes."
+    },
+    {
+      "code": "CDC-GRADE-10-MATHEMATICS-TEXTBOOK-2081",
+      "title": "गणित कक्षा १०",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/content/45/mathematics-class-10/",
+      "sourceType": "official_textbook_publication_page",
+      "coverage": [
+        "Grade 10 Mathematics"
+      ],
+      "edition": "2081 BS",
+      "verificationStatus": "catalog_verified",
+      "notes": "Official CDC publication page identifies the Grade 10 Mathematics textbook edition 2081. This is distinct from the 2023 English translation previously imported. Inspect the full Nepali edition before importing its contents."
+    },
+    {
+      "code": "CDC-GRADE-10-OPTIONAL-ECONOMICS-TEXTBOOK-2082",
+      "title": "ऐच्छिक अर्थशास्त्र कक्षा १०",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/content/568/economics-class---10/",
+      "sourceType": "official_textbook_publication_page",
+      "coverage": [
+        "Grade 10 Optional Economics"
+      ],
+      "edition": "2082 BS",
+      "verificationStatus": "catalog_verified",
+      "notes": "Official CDC publication page identifies the Grade 10 Optional Economics textbook edition 2082. Verify the full book and the corresponding optional subject curriculum before importing detailed content."
+    },
+    {
+      "code": "CDC-GRADE-10-OFFICE-OPERATIONS-ACCOUNTING-TEXTBOOK-2082",
+      "title": "ऐच्छिक कार्यालय सञ्चालन तथा लेखा कक्षा १०",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/content/597/office-operations-and-accounting-class-10/",
+      "sourceType": "official_textbook_publication_page",
+      "coverage": [
+        "Grade 10 Optional Office Operations and Accounting"
+      ],
+      "edition": "2082 BS",
+      "verificationStatus": "catalog_verified",
+      "notes": "Official CDC publication page identifies the Grade 10 Optional Office Operations and Accounting textbook edition 2082. Verify the full book and the corresponding curriculum before importing detailed content."
+    },
+    {
+      "code": "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10",
+      "title": "स्वास्थ्य र शारीरिक शिक्षा पाठ्यक्रम, २०८२ — माध्यमिक तह (कक्षा ९–१०)",
+      "publisher": "Government of Nepal, Ministry of Education, Science and Technology; Curriculum Development Centre",
+      "url": "https://giwmscdnone.gov.np/media/pdf_upload/HPE%20grade%209-10-G._af0az3b.pdf",
+      "sourceType": "official_curriculum_pdf",
+      "coverage": [
+        "Grades 9-10 Health and Physical Education"
+      ],
+      "edition": "2082 BS",
+      "verificationStatus": "verified",
+      "sourcePages": "Title/workload: PDF page 1 (4 credit hours, 128 annual working hours); Grade 10 detailed content examples: PDF pages 5, 10-12 and 14.",
+      "notes": "Official CDC curriculum PDF identifies Grades 9-10, Grade 10 subject code 3041, 4 credit hours and 128 annual working hours. The curriculum has nine subject areas and theory/practical hour allocations. Import full Grade 10 learning outcomes, detailed content, activities, assessment guidance and practical/project tasks only after extracting all relevant pages and auditing the grade-specific columns."
+    },
+    {
+      "code": "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10",
+      "title": "Computer Science Curriculum, Grades 9–10",
+      "publisher": "Government of Nepal, Ministry of Education, Science and Technology; Curriculum Development Centre",
+      "url": "https://moecdc.gov.np/storage/gallery/1726386456.pdf",
+      "sourceType": "official_curriculum_pdf",
+      "coverage": [
+        "Grades 9–10",
+        "Optional Computer Science",
+        "Grade 10 learning outcomes",
+        "Grade 10 content scope and sequence",
+        "Teaching-learning activities",
+        "Assessment framework"
+      ],
+      "verificationStatus": "verified",
+      "notes": "Imported as a Grade 10-only curriculum slice from the official Grades 9–10 curriculum PDF. Grade 9-specific outcomes and content are excluded. Do not confuse this curriculum with the separate Grade 10 Computer Science textbook, First Edition 2082 (CDC E-Library resource 11301). Grade 10 workload is 4 credit hours and 128 annual working hours."
+    },
+    {
+      "code": "CDC-GRADE-10-SCIENCE-TEXTBOOK-PUBLICATION-2082",
+      "title": "विज्ञान तथा प्रविधि कक्षा १० (२०८२)",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/content/592/science-and-technology-class---x/",
+      "sourceType": "official_textbook_publication_page",
+      "coverage": [
+        "Grade 10 Science and Technology",
+        "Modified textbook edition 2082"
+      ],
+      "verificationStatus": "catalog_verified",
+      "notes": "Official CDC publication page identifies the Grade 10 Science and Technology textbook for 2082. CDC Library catalogue independently records a Modified edition, Bhaktapur: CDC, 2082, 460 pages. Inspect the complete textbook and table of contents before importing detailed content; keep it separate from the already imported 2080 textbook edition."
+    },
+    {
+      "code": "CDC-GRADE-10-SCIENCE-TEACHER-GUIDE-2081",
+      "title": "शिक्षक निर्देशिका विज्ञान तथा प्रविधि कक्षा १० (२०८१)",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://lib.moecdc.gov.np/catalog/opac_css/index.php?id=14008&lvl=notice_display",
+      "sourceType": "official_teacher_guide_catalogue_record",
+      "coverage": [
+        "Grade 10 Science and Technology",
+        "Teacher guidance",
+        "Teaching-learning activities"
+      ],
+      "edition": "2081 BS",
+      "verificationStatus": "catalog_verified",
+      "notes": "CDC Library catalogue identifies the official Grade 10 Science and Technology teacher guide, 481 pages, and links an electronic copy (resource ID 10858). Use as a supplementary pedagogical source, not as a substitute for the student textbook or curriculum. Inspect the full guide before extracting structured teaching guidance."
+    },
+    {
+      "code": "CDC-GRADE-10-SCIENCE-SPECIFICATION-GRID-2082",
+      "title": "विशिष्टीकरण तालिका कक्षा १० विज्ञान तथा प्रविधि",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/content/273/specialization-schedule-class-10-science-and-technology/",
+      "sourceType": "official_assessment_specification_publication_page",
+      "coverage": [
+        "Grade 10 Science and Technology",
+        "Assessment specification",
+        "Examination blueprint"
+      ],
+      "edition": "2082 BS",
+      "verificationStatus": "catalog_verified",
+      "notes": "Official CDC publication page identifies the Grade 10 Science and Technology specification grid, listed on 8 Bhadra 2082. Retrieve and inspect its PDF before importing question-weighting, cognitive-level, marks or assessment data."
+    },
+    {
+      "code": "CDC-GRADE-9-ELECTIVE-MATHEMATICS-TEXTBOOK-2082",
+      "title": "ऐच्छिक गणित कक्षा ९ (अनुवादित संस्करण २०८२)",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://www.moecdc.gov.np/content/688/elective-mathematics-class-9--translated-version-2082-/",
+      "sourceType": "official_textbook_publication_page",
+      "coverage": [
+        "Grade 9",
+        "Elective Mathematics",
+        "Textbook edition 2082"
+      ],
+      "edition": "2082 BS",
+      "verificationStatus": "catalog_verified",
+      "notes": "Official CDC publication page identifies the translated Grade 9 Elective Mathematics textbook. The linked book must be retrieved and inspected before importing its content tree; do not infer chapters or workload from the publication title."
+    },
+    {
+      "code": "CDC-GRADE-9-10-ELECTIVE-MATHEMATICS-SPECIFICATION-GRID-2082",
+      "title": "विशिष्टीकरण तालिका र नमुना प्रश्नपत्र: कक्षा ९ र १० ऐच्छिक गणित",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/?page=1",
+      "sourceType": "official_assessment_publication_index",
+      "coverage": [
+        "Grades 9–10",
+        "Elective Mathematics",
+        "Specification grid",
+        "Sample question papers"
+      ],
+      "edition": "2082 BS",
+      "verificationStatus": "catalog_verified",
+      "notes": "CDC home-page publication index lists the specification grid and sample question papers for Grades 9 and 10 Elective Mathematics, citing the decision dated 2082/04/16. This is an index lead only; obtain and inspect the actual grid and sample papers before importing marks, cognitive levels or question structures."
+    },
+    {
+      "code": "CDC-GRADE-9-10-YOGA-EDUCATION-TEXTBOOKS-2082",
+      "title": "योग शिक्षा कक्षा ९ र १० (२०८२)",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://lib.moecdc.gov.np/catalog/opac_css/index.php?id=3291&l_typdoc=&lvl=publisher_see&nbr_lignes=177&page=1",
+      "sourceType": "official_library_catalogue_listing",
+      "coverage": [
+        "Grade 9 Yoga Education",
+        "Grade 10 Yoga Education",
+        "Textbook editions 2082"
+      ],
+      "edition": "2082 BS",
+      "verificationStatus": "catalog_verified",
+      "notes": "CDC Library publisher catalogue lists separate Grade 9 and Grade 10 Yoga Education textbooks, both published in 2082. The listing is a discovery source, not the full item records; retrieve each exact catalogue record and inspect its textbook before importing content."
+    },
+    {
+      "code": "CDC-GRADE-9-SCIENCE-SPECIFICATION-GRID-2082",
+      "title": "विशिष्टीकरण तालिका कक्षा ९ विज्ञान तथा प्रविधि",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/content/278/specialization-schedule-class-class-9-science-and/",
+      "sourceType": "official_assessment_specification_publication_page",
+      "coverage": [
+        "Grade 9 Science and Technology",
+        "Assessment specification",
+        "Examination blueprint"
+      ],
+      "edition": "2082 BS",
+      "verificationStatus": "catalog_verified",
+      "notes": "Official CDC publication page identifies the Grade 9 Science and Technology specification grid, listed on 8 Bhadra 2082. Retrieve and inspect the attached PDF before importing question weighting, cognitive levels, marks or assessment data."
+    },
+    {
+      "code": "CDC-GRADE-10-SCIENCE-TEACHER-GUIDE-PUBLICATION-2081",
+      "title": "शिक्षक निर्देशिका विज्ञान तथा प्रविधि कक्षा १० (२०८१)",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/content/207/teacher-directory-science-and-technology-classes-10/",
+      "sourceType": "official_teacher_guide_publication_page",
+      "coverage": [
+        "Grade 10 Science and Technology",
+        "Teacher guidance",
+        "Teaching-learning activities"
+      ],
+      "edition": "2081 BS",
+      "verificationStatus": "catalog_verified",
+      "notes": "Official CDC publication page for the Grade 10 Science and Technology teacher guide. The CDC Library catalogue independently identifies the 481-page guide and its e-copy resource 10858. Inspect the complete guide before extracting structured pedagogical content."
+    },
+    {
+      "code": "CDC-OPTIONAL-ECONOMICS-CURRICULUM-G9-10",
+      "title": "अर्थशास्र पाठ्यक्रम माध्यमिक तह कक्षा ९ र १०",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://lib.moecdc.gov.np/elibrary/?r=10873",
+      "sourceType": "official_curriculum_e_library_record",
+      "coverage": [
+        "Grades 9–10",
+        "Optional Economics",
+        "Economics curriculum"
+      ],
+      "verificationStatus": "catalog_verified",
+      "notes": "CDC E-Library resource ID 10873 identifies an open-access PDF titled Economics Curriculum, Secondary Level, Grades 9 and 10 (195 KB; resource record dated 16 September 2024). The PDF download endpoint could not be retrieved for inspection in this pass; do not import curriculum topics, outcomes, workload or assessment until the complete document is reviewed."
+    },
+    {
+      "code": "CDC-BASIC-CURRICULUM-G6-8-2077-PDF",
+      "title": "आधारभूत शिक्षा पाठ्यक्रम २०७७ कक्षा ६–८",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/storage/gallery/1672124831.pdf",
+      "sourceType": "official_curriculum_pdf",
+      "coverage": [
+        "Grades 6-8",
+        "Nepali",
+        "English",
+        "Mathematics",
+        "Science and Technology",
+        "Social Studies",
+        "Human Value Education",
+        "Health and Physical Education",
+        "Creative Arts"
+      ],
+      "edition": "2077 BS",
+      "verificationStatus": "catalog_verified",
+      "notes": "Official CDC PDF identified through the CDC library record as the 425-page Basic Education Curriculum for Grades 6–8. Search-indexed PDF pages confirm subject-level curriculum content. Full page-by-page extraction, workload audit and subject-specific dataset import remain outstanding; do not infer complete subject coverage from catalogue metadata."
+    },
+    {
+      "code": "CDC-SOCIAL-STUDIES-CURRICULA-G4-8-2082-INDEX",
+      "title": "सामाजिक अध्ययन पाठ्यक्रम २०८२ — आधारभूत तह कक्षा ४–५ तथा ६–८",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/category/course--g-/?page=3",
+      "sourceType": "official_curriculum_publication_index",
+      "coverage": [
+        "Grades 4-5 Social Studies",
+        "Grades 6-8 Social Studies"
+      ],
+      "edition": "2082 BS",
+      "verificationStatus": "catalog_verified",
+      "notes": "The CDC publications index lists separate Social Studies 2082 curriculum documents for Grades 4–5 and Grades 6–8. The Grades 6–8 entry is labelled a curriculum test copy in CDC highlights. Retrieve the individual PDFs, establish approval/current status and inspect complete tables before importing."
+    },
+    {
+      "code": "CDC-EARLY-CHILDHOOD-CURRICULUM-2077-REV-2082",
+      "title": "प्रारम्भिक बालविकास र शिक्षाको पाठ्यक्रम, २०७७ (परिमार्जन, २०८२)",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/content/671/curriculum-of-early-childhood-development-and-education-/",
+      "sourceType": "official_curriculum_publication_page",
+      "coverage": [
+        "Early Childhood Development and Education",
+        "ECED"
+      ],
+      "edition": "2077 BS, revised 2082 BS",
+      "verificationStatus": "catalog_verified",
+      "notes": "Official CDC publication page identifies the 2077 ECED curriculum revised in 2082. The complete linked document and the revised learning/development domains, workload and assessment details must be inspected before importing."
+    },
+    {
+      "code": "CDC-BASIC-CURRICULUM-G1-3-2076-REV-2082",
+      "title": "आधारभूत तह (कक्षा १–३) को पाठ्यक्रम, २०७६ (परिमार्जन, २०८२)",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/category/course--g-/?page=3",
+      "sourceType": "official_curriculum_publication_index",
+      "coverage": [
+        "Grades 1-3",
+        "Integrated Curriculum"
+      ],
+      "edition": "2076 BS, revised 2082 BS",
+      "verificationStatus": "catalog_verified",
+      "notes": "The official CDC curriculum index lists the Grades 1–3 Basic Level Curriculum 2076 revised in 2082. The revised PDF, subject integration model, learning outcomes and grade-wise details must be retrieved and checked before import."
+    },
+    {
+      "code": "CDC-GRADE-6-SCIENCE-TEXTBOOK-2021",
+      "title": "Science and Technology Grade - 6",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://lib.moecdc.gov.np/catalog/opac_css/index.php?id=15018&lvl=notice_display",
+      "sourceType": "official_textbook_catalogue_record",
+      "coverage": [
+        "Grade 6 Science and Technology textbook"
+      ],
+      "edition": "2021 AD",
+      "verificationStatus": "catalog_verified",
+      "notes": "CDC catalogue record identifies a 240-page English textbook published in 2021. Edition contents and alignment to the applicable curriculum version require inspection."
+    },
+    {
+      "code": "CDC-GRADE-7-SCIENCE-TEXTBOOK-2079",
+      "title": "विज्ञान तथा प्रविधि कक्षा - ७",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://lib.moecdc.gov.np/catalog/opac_css/index.php?id=15021&lvl=notice_display",
+      "sourceType": "official_textbook_catalogue_record",
+      "coverage": [
+        "Grade 7 Science and Technology textbook"
+      ],
+      "edition": "2079 BS",
+      "verificationStatus": "catalog_verified",
+      "notes": "CDC catalogue record identifies a 264-page Nepali textbook. Inspect the full textbook and edition before importing content nodes."
+    },
+    {
+      "code": "CDC-GRADE-8-SCIENCE-TEXTBOOK-2079",
+      "title": "विज्ञान तथा प्रविधि कक्षा - ८",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://lib.moecdc.gov.np/catalog/opac_css/index.php?id=15031&lvl=notice_display",
+      "sourceType": "official_textbook_catalogue_record",
+      "coverage": [
+        "Grade 8 Science and Technology textbook"
+      ],
+      "edition": "2079 BS",
+      "verificationStatus": "catalog_verified",
+      "notes": "CDC catalogue record identifies a 340-page Nepali textbook. Inspect the full textbook and edition before importing content nodes."
+    },
+    {
+      "code": "CDC-GRADE-8-ENGLISH-TEXTBOOK-2023",
+      "title": "English Grade 8",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://lib.moecdc.gov.np/catalog/opac_css/index.php?id=13722&lvl=notice_display",
+      "sourceType": "official_textbook_catalogue_record",
+      "coverage": [
+        "Grade 8 English textbook"
+      ],
+      "edition": "2023 AD",
+      "verificationStatus": "catalog_verified",
+      "notes": "CDC catalogue record identifies a 260-page electronic textbook. Verify the exact edition and inspect the full book before importing its contents."
+    },
+    {
+      "code": "CDC-GRADE-8-NEPALI-TEXTBOOK-2080",
+      "title": "नेपाली कक्षा ८ (२०८०)",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://lib.moecdc.gov.np/catalog/opac_css/index.php?id=13723&lvl=notice_display",
+      "sourceType": "official_textbook_catalogue_record",
+      "coverage": [
+        "Grade 8 Nepali textbook"
+      ],
+      "edition": "2080 BS",
+      "verificationStatus": "catalog_verified",
+      "notes": "CDC catalogue record identifies a first-edition, 217-page Nepali textbook. Inspect the complete book before importing content nodes."
+    },
+    {
+      "code": "CDC-GRADE-8-SOCIAL-STUDIES-TEXTBOOK-2080",
+      "title": "सामाजिक अध्ययन तथा मानव मूल्य शिक्षा कक्षा ८",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://lib.moecdc.gov.np/catalog/opac_css/index.php?id=13926&lvl=notice_display",
+      "sourceType": "official_textbook_catalogue_record",
+      "coverage": [
+        "Grade 8 Social Studies and Human Value Education textbook"
+      ],
+      "edition": "2080 BS",
+      "verificationStatus": "catalog_verified",
+      "notes": "CDC catalogue record identifies a first-edition, 208-page Nepali electronic textbook. Verify the complete document and its relationship to the 2082 curriculum before import."
+    },
+    {
+      "code": "CDC-GRADE-8-SCIENCE-TEACHER-GUIDE-2081",
+      "title": "शिक्षक निर्देशिका विज्ञान तथा प्रविधि कक्षा ८ (२०८१)",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://lib.moecdc.gov.np/catalog/opac_css/index.php?id=14030&lvl=notice_display",
+      "sourceType": "official_textbook_catalogue_record",
+      "coverage": [
+        "Grade 8 Science and Technology teacher guide"
+      ],
+      "edition": "2081 BS",
+      "verificationStatus": "catalog_verified",
+      "notes": "CDC catalogue record identifies a 344-page teacher guide. Use as a teaching-resource source, not as a replacement for the official curriculum or textbook."
+    },
+    {
+      "code": "CDC-GRADE-8-ENGLISH-TEACHER-GUIDE-2024",
+      "title": "Teacher's Guide English 8 (2024)",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://lib.moecdc.gov.np/catalog/opac_css/index.php?id=14010&lvl=notice_display",
+      "sourceType": "official_textbook_catalogue_record",
+      "coverage": [
+        "Grade 8 English teacher guide"
+      ],
+      "edition": "2024 AD",
+      "verificationStatus": "catalog_verified",
+      "notes": "CDC catalogue record identifies a 283-page teacher guide. Inspect the full guide and keep its instructional suggestions separate from mandated curriculum content."
+    },
+    {
+      "code": "CDC-GRADE-8-NEPALI-TEACHER-GUIDE-2081",
+      "title": "शिक्षक निर्देशिका आधारभूत तह, कक्षा ८ नेपाली (२०८१)",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://lib.moecdc.gov.np/catalog/opac_css/index.php?id=14005&lvl=notice_display",
+      "sourceType": "official_textbook_catalogue_record",
+      "coverage": [
+        "Grade 8 Nepali teacher guide"
+      ],
+      "edition": "2081 BS",
+      "verificationStatus": "catalog_verified",
+      "notes": "CDC catalogue record identifies a 467-page teacher guide. Inspect the full guide and keep instructional suggestions distinct from mandated curriculum content."
+    },
+    {
+      "code": "CDC-BASIC-CURRICULUM-G6-8-MANDATORY-2079",
+      "title": "आधारभूत शिक्षा पाठ्यक्रम, २०७९ (कक्षा ६-८) अनिवार्य विषयहरु",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/content/472/basic-teaching-courses--2079--class-6-8--mandatory/",
+      "sourceType": "official_curriculum_publication_page",
+      "coverage": [
+        "Grades 6-8 compulsory subjects"
+      ],
+      "edition": "2079 BS; CDC publication listing dated 23 Ashoj 2082",
+      "verificationStatus": "catalog_verified",
+      "notes": "Distinct from the 2077 Grade 6-8 curriculum. The CDC publication page identifies a 2079 compulsory-subject curriculum; confirm its approval/effective status and retrieve the complete attachment before importing or superseding any version."
+    },
+    {
+      "code": "CDC-SOCIAL-STUDIES-CURRICULUM-G4-5-2082",
+      "title": "सामाजिक अध्ययन पाठ्यक्रम, २०८२ आधारभूत तह (कक्षा ४–५)",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/category/course--g-/?page=3",
+      "sourceType": "official_curriculum_publication_index",
+      "coverage": [
+        "Grades 4-5 Social Studies"
+      ],
+      "edition": "2082 BS; CDC publication index",
+      "verificationStatus": "catalog_verified",
+      "notes": "Separate Grade 4–5 publication entry in the official CDC index. Retrieve the exact attachment and verify approval and full grade-wise content before import."
+    },
+    {
+      "code": "CDC-SOCIAL-STUDIES-CURRICULUM-G6-8-2082",
+      "title": "सामाजिक अध्ययन पाठ्यक्रम, २०८२ आधारभूत तह (कक्षा ६–८)",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/category/course--g-/?page=3",
+      "sourceType": "official_curriculum_publication_index",
+      "coverage": [
+        "Grades 6-8 Social Studies"
+      ],
+      "edition": "2082 BS; CDC publication index",
+      "verificationStatus": "catalog_verified",
+      "notes": "Separate Grade 6–8 publication entry in the official CDC index; one CDC highlights listing describes it as a curriculum test copy. Verify status (draft/test/approved) before treating it as an effective curriculum."
+    },
+    {
+      "code": "CDC-SOCIAL-STUDIES-CURRICULUM-G9-10-2082",
+      "title": "सामाजिक अध्ययन पाठ्यक्रम, २०८२ माध्यमिक तह (कक्षा ९–१०)",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/category/course--g-/?page=3",
+      "sourceType": "official_curriculum_publication_index",
+      "coverage": [
+        "Grades 9-10 Social Studies"
+      ],
+      "edition": "2082 BS; CDC publication index",
+      "verificationStatus": "catalog_verified",
+      "notes": "Separate Grade 9–10 Social Studies 2082 curriculum publication entry. The existing imported Grade 10 Social Studies dataset must remain linked to its exact source/edition; do not overwrite it until the new PDF is compared."
+    },
+    {
+      "code": "CDC-SOCIAL-STUDIES-CURRICULUM-G11-12-2082",
+      "title": "सामाजिक अध्ययन पाठ्यक्रम, २०८२ माध्यमिक तह (कक्षा ११–१२)",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/category/course--g-/?page=3",
+      "sourceType": "official_curriculum_publication_index",
+      "coverage": [
+        "Grades 11-12 Social Studies"
+      ],
+      "edition": "2082 BS; CDC publication index",
+      "verificationStatus": "catalog_verified",
+      "notes": "Separate Grade 11–12 Social Studies 2082 curriculum publication entry. Retrieve the complete PDF and verify subject status, grade-level structure, workload and assessment before import."
+    },
+    {
+      "code": "CDC-TECHNICAL-VOCATIONAL-CURRICULUM-INDEX",
+      "title": "प्राविधिक तथा व्यावसायिक शिक्षा — CDC curriculum index",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/category/technical-and-vocational-education/",
+      "sourceType": "official_curriculum_publication_index",
+      "coverage": [
+        "Technical and vocational education",
+        "Grades 9-12",
+        "Computer Engineering",
+        "Electrical Engineering",
+        "Civil Engineering",
+        "Animal Science",
+        "Plant Science",
+        "Music Education"
+      ],
+      "edition": "CDC catalogue index; entries include 2078 and later publications",
+      "verificationStatus": "catalog_verified",
+      "notes": "Official CDC index lists separate technical/vocational programme curricula. Each programme, subject, grade and edition must be imported as a separate curriculum version after inspecting its full official PDF; do not flatten all TVET streams into general secondary subjects."
+    },
+    {
+      "code": "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-12-2078",
+      "title": "Secondary Level School Curriculum (Technical and Vocational Stream): Computer Engineering, Grade 9–12",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/storage/gallery/1694337718.pdf",
+      "sourceType": "official_curriculum_pdf",
+      "coverage": [
+        "Computer Engineering",
+        "Grades 9-12",
+        "Technical and vocational stream"
+      ],
+      "edition": "2078 BS",
+      "verificationStatus": "catalog_verified",
+      "notes": "Official CDC PDF inspected. It contains the Grade 9 and Grade 10 disciplinary subject sections and a Grade 11–12 table of contents/course-structure references, but it does not provide the complete Grade 11 disciplinary subject detail used in the verified Grade 11 dataset. The separate CDC Grade 11–12 Computer Engineering volume (1674713349.pdf) is the source for Grade 11 subject sections. Do not treat a table-of-contents entry as extracted curriculum content."
+    },
+    {
+      "code": "CDC-TECHNICAL-VOCATIONAL-SYLLABUS-INDEX",
+      "title": "पाठ्यक्रम (T) — प्राविधिक तथा व्यावसायिक संकाय",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/category/syllabus--t-/?page=1",
+      "sourceType": "official_curriculum_publication_index",
+      "coverage": [
+        "Computer Engineering",
+        "Electrical Engineering",
+        "Civil Engineering",
+        "Animal Science",
+        "Plant Science",
+        "Music Education",
+        "Grades 9-12"
+      ],
+      "edition": "CDC catalogue index; publication listings include 2082",
+      "verificationStatus": "catalog_verified",
+      "notes": "Index identifies separately published technical/vocational curricula including Computer Engineering, Electrical Engineering, Civil Engineering, Animal Science, Plant Science and Music Education. Resolve each individual publication and inspect its attachment before creating programme/subject records."
+    },
+    {
+      "code": "CDC-SANSKRIT-CURRICULUM-INDEX",
+      "title": "संस्कृत पाठ्यक्रम — CDC library collection",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://lib.moecdc.gov.np/catalog/opac_css/index.php?id_rubrique=177&lvl=cmspage&pageid=6",
+      "sourceType": "official_library_curriculum_collection",
+      "coverage": [
+        "Sanskrit curricula",
+        "Traditional education pathways",
+        "Grades 9-12"
+      ],
+      "edition": "Multiple editions; exact edition varies by document",
+      "verificationStatus": "catalog_verified",
+      "notes": "CDC library explicitly maintains a separate Sanskrit curriculum collection. Catalogue entries and e-library documents must be enumerated and versioned individually; do not treat this collection landing page as a single curriculum."
+    },
+    {
+      "code": "CDC-LOCAL-CURRICULUM-DUDHAULI-G1-5-2080",
+      "title": "दुधौली: हाम्रो पहिचान स्थानीय पाठ्यक्रम (कक्षा १-५)",
+      "publisher": "Dudhauli Municipality; catalogued by Curriculum Development Centre Library",
+      "url": "https://lib.moecdc.gov.np/catalog/opac_css/index.php?id=13881&lvl=notice_display",
+      "sourceType": "official_library_local_curriculum_catalogue_record",
+      "coverage": [
+        "Local curriculum",
+        "Dudhauli Municipality",
+        "Grades 1-5"
+      ],
+      "edition": "2080 BS",
+      "verificationStatus": "catalog_verified",
+      "notes": "CDC Library catalogue identifies a 91-page municipal local curriculum published by Dudhauli Municipality, Sindhuli, with e-library resource 10551. This is municipality-owned local curriculum content, not a national compulsory curriculum; retain municipality ownership and applicability metadata."
+    },
+    {
+      "code": "CDC-LOCAL-CURRICULUM-MARIN-G1-8-2079",
+      "title": "स्थानीय पाठ्यक्रम मरीण गाउँपालिका सिन्धुली कक्षा १-८",
+      "publisher": "Marin Rural Municipality; catalogued by Curriculum Development Centre Library",
+      "url": "https://lib.moecdc.gov.np/catalog/opac_css/index.php?id=12175&lvl=notice_display",
+      "sourceType": "official_library_local_curriculum_catalogue_record",
+      "coverage": [
+        "Local curriculum",
+        "Marin Rural Municipality",
+        "Grades 1-8"
+      ],
+      "edition": "2079 BS, revised edition",
+      "verificationStatus": "catalog_verified",
+      "notes": "CDC Library catalogue identifies a revised 107-page municipal curriculum published by Marin Rural Municipality, Sindhuli, with e-library resource 9797. Keep it as a locality-scoped curriculum version; do not apply it nationally."
+    },
+    {
+      "code": "CDC-BANTHAWA-RAI-CURRICULUM-G6-8",
+      "title": "बान्तवा राई भाषा पाठ्यक्रम आधारभूत शिक्षा तह (कक्षा ६-८)",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/content/383/convertful-rye-language-curriculum-basic-education-level/",
+      "sourceType": "official_mother_tongue_curriculum_publication_page",
+      "coverage": [
+        "Mother-tongue curriculum",
+        "Banthawa Rai language",
+        "Grades 6-8"
+      ],
+      "edition": "CDC publication page dated 12 Bhadra 2082",
+      "verificationStatus": "catalog_verified",
+      "notes": "Official CDC publication page identifies a Banthawa Rai language curriculum for Basic Education Grades 6–8. Retrieve the complete attachment and inspect language script, grade-wise learning outcomes, workload and assessment before import."
+    },
+    {
+      "code": "CDC-AYURVEDA-CURRICULUM-G9-10-2083",
+      "title": "पाठ्यक्रम कक्षा ९ र १० आयुर्वेद",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/category/syllabus--s-/",
+      "sourceType": "official_sanskrit_traditional_curriculum_index",
+      "coverage": [
+        "Ayurveda education",
+        "Grades 9-10"
+      ],
+      "edition": "2083 BS",
+      "verificationStatus": "catalog_verified",
+      "notes": "CDC syllabus index lists a Grade 9–10 Ayurveda curriculum dated 26 Mangsir 2083. Verify the exact programme approval, full attachment and effective date before import."
+    },
+    {
+      "code": "CDC-SANSKRIT-COMPOSITION-CURRICULUM-G9-10-2082",
+      "title": "संस्कृतरचनापाठ्यक्रम: २०८२ (कक्षा : नवमी दशमी च)",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/category/syllabus--s-/",
+      "sourceType": "official_sanskrit_curriculum_publication_index",
+      "coverage": [
+        "Sanskrit composition",
+        "Grades 9-10"
+      ],
+      "edition": "2082 BS",
+      "verificationStatus": "catalog_verified",
+      "notes": "Separate Sanskrit composition curriculum publication listed by CDC. Retrieve the complete attachment and keep it distinct from Sanskrit language textbooks and other Sanskrit subjects."
+    },
+    {
+      "code": "CDC-KARMAKANDA-CURRICULUM-G9-10-2082",
+      "title": "माध्यमिकशिक्षापाठ्यक्रम: कर्मकाण्ड: कक्षा ९ र १०",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/content/436/",
+      "sourceType": "official_sanskrit_traditional_curriculum_publication_page",
+      "coverage": [
+        "Karmakanda",
+        "Grades 9-10",
+        "Sanskrit/Gurukul pathway"
+      ],
+      "edition": "2082 BS",
+      "verificationStatus": "catalog_verified",
+      "notes": "CDC publication page lists a separate Karmakanda curriculum. Inspect its complete structure and identify its intended institutional pathway."
+    },
+    {
+      "code": "CDC-NITISHASTRA-CURRICULUM-G9-10-2082",
+      "title": "माध्यमिकशिक्षापाठ्यक्रम: नीतिशास्रम् कक्षा ९ र १०",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/category/syllabus--s-/",
+      "sourceType": "official_sanskrit_traditional_curriculum_index",
+      "coverage": [
+        "Niti Shastra",
+        "Grades 9-10",
+        "Sanskrit/Gurukul pathway"
+      ],
+      "edition": "2082 BS",
+      "verificationStatus": "catalog_verified",
+      "notes": "CDC index lists a distinct Niti Shastra curriculum for Grades 9–10. Full PDF and approval status remain to be verified."
+    },
+    {
+      "code": "CDC-NYAYADARSHANA-CURRICULUM-G9-10-2082",
+      "title": "माध्यमिकशिक्षापाठ्यक्रम: न्यायदर्शनम् कक्षा ९-१०",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/category/syllabus--s-/",
+      "sourceType": "official_sanskrit_traditional_curriculum_index",
+      "coverage": [
+        "Nyaya Darshana",
+        "Grades 9-10",
+        "Sanskrit/Gurukul pathway"
+      ],
+      "edition": "2082 BS",
+      "verificationStatus": "catalog_verified",
+      "notes": "CDC index lists a distinct Nyaya Darshana curriculum. Full PDF and approval status remain to be verified."
+    },
+    {
+      "code": "CDC-PHALITA-JYOTISHA-CURRICULUM-G9-10-2082",
+      "title": "माध्यमिकशिक्षापाठ्यक्रम: फलितज्योतिषम् कक्षा ९-१०",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/category/syllabus--s-/",
+      "sourceType": "official_sanskrit_traditional_curriculum_index",
+      "coverage": [
+        "Phalita Jyotisha",
+        "Grades 9-10",
+        "Sanskrit/Gurukul pathway"
+      ],
+      "edition": "2082 BS",
+      "verificationStatus": "catalog_verified",
+      "notes": "CDC index lists a distinct Phalita Jyotisha curriculum. Full PDF and approval status remain to be verified."
+    },
+    {
+      "code": "CDC-SHUKLA-YAJURVEDA-CURRICULUM-G9-10-2082",
+      "title": "माध्यमिकशिक्षापाठ्यक्रम: शुक्लयजुर्वेद: कक्षा ९-१०",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/category/sanskrit--gurukul--vedavidyashram-education/?page=3",
+      "sourceType": "official_sanskrit_traditional_curriculum_index",
+      "coverage": [
+        "Shukla Yajurveda",
+        "Grades 9-10",
+        "Vedic education"
+      ],
+      "edition": "2082 BS",
+      "verificationStatus": "catalog_verified",
+      "notes": "CDC Sanskrit/Gurukul/Vedavidyashram index lists this as a distinct Grade 9–10 curriculum. Retrieve and inspect the full official document."
+    },
+    {
+      "code": "CDC-OPTIONAL-SANSKRIT-CURRICULUM-G9-10-2077",
+      "title": "माध्यमिकशिक्षापाठ्यक्रम: संस्कृतम् (ऐच्छिकम्) कक्षा ९-१०",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/category/sanskrit--gurukul--vedavidyashram-education/?page=3",
+      "sourceType": "official_sanskrit_curriculum_index",
+      "coverage": [
+        "Optional Sanskrit",
+        "Grades 9-10"
+      ],
+      "edition": "2077 BS",
+      "verificationStatus": "catalog_verified",
+      "notes": "CDC Sanskrit/Gurukul index lists optional Sanskrit as a separate curriculum. Verify its exact version and effective status."
+    },
+    {
+      "code": "CDC-URDU-CURRICULUM-G9-10-2077",
+      "title": "माध्यमिक शिक्षा पाठ्यक्रम २०७७, कक्षा ९-१०, उर्दु भाषा",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/category/course--m-/?page=1",
+      "sourceType": "official_madrasa_language_curriculum_index",
+      "coverage": [
+        "Urdu language",
+        "Grades 9-10"
+      ],
+      "edition": "2077 BS",
+      "verificationStatus": "catalog_verified",
+      "notes": "CDC publication index lists a separate Urdu curriculum for Grades 9–10. Keep as a language-specific curriculum version."
+    },
+    {
+      "code": "CDC-DINIYAT-CURRICULUM-G9-10-2077",
+      "title": "माध्यमिक शिक्षा पाठ्यक्रम २०७७, कक्षा ९-१०, दीनीयात",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/category/course--m-/?page=1",
+      "sourceType": "official_madrasa_curriculum_index",
+      "coverage": [
+        "Diniyat",
+        "Grades 9-10",
+        "Madarsa pathway"
+      ],
+      "edition": "2077 BS",
+      "verificationStatus": "catalog_verified",
+      "notes": "CDC publication index lists a separate Diniyat curriculum for Grades 9–10. Do not conflate this with the 2082 notice allowing Diniyat as an alternative to Science and Technology in Madarsa Grades 6–8."
+    },
+    {
+      "code": "CDC-ARABIC-CURRICULUM-G9-10-2077",
+      "title": "माध्यमिक शिक्षा पाठ्यक्रम २०७७, कक्षा ९-१०, अरेबिक भाषा",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/category/course--m-/?page=1",
+      "sourceType": "official_madrasa_language_curriculum_index",
+      "coverage": [
+        "Arabic language",
+        "Grades 9-10"
+      ],
+      "edition": "2077 BS",
+      "verificationStatus": "catalog_verified",
+      "notes": "CDC publication index lists a separate Arabic language curriculum for Grades 9–10. Full document extraction remains outstanding."
+    },
+    {
+      "code": "CDC-FIQH-CURRICULUM-G11-12-2078",
+      "title": "माध्यमिक शिक्षा पाठ्यक्रम, २०७८ कक्षा ११ र १२ फिक्ह शिक्षा",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/category/course--m-/?page=1",
+      "sourceType": "official_madrasa_curriculum_index",
+      "coverage": [
+        "Fiqh education",
+        "Grades 11-12",
+        "Madarsa pathway"
+      ],
+      "edition": "2078 BS",
+      "verificationStatus": "catalog_verified",
+      "notes": "CDC index lists Fiqh education as a separate Grade 11–12 curriculum. Retrieve and inspect its complete document."
+    },
+    {
+      "code": "CDC-URDU-CURRICULUM-G11-12-2078",
+      "title": "माध्यमिक शिक्षा पाठ्यक्रम, २०७८ कक्षा ११ र १२ उर्दु भाषा",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/category/course--m-/?page=1",
+      "sourceType": "official_madrasa_language_curriculum_index",
+      "coverage": [
+        "Urdu language",
+        "Grades 11-12"
+      ],
+      "edition": "2078 BS",
+      "verificationStatus": "catalog_verified",
+      "notes": "CDC index lists a separate Urdu curriculum for Grades 11–12. Keep it distinct from Grades 9–10 Urdu."
+    },
+    {
+      "code": "CDC-QURAN-CURRICULUM-G11-12-2078",
+      "title": "माध्यमिक शिक्षा पाठ्यक्रम २०७८ कक्षा ११ र १२ कुरआन शिक्षा",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/category/course--m-/?page=1",
+      "sourceType": "official_madrasa_curriculum_index",
+      "coverage": [
+        "Quran education",
+        "Grades 11-12",
+        "Madarsa pathway"
+      ],
+      "edition": "2078 BS",
+      "verificationStatus": "catalog_verified",
+      "notes": "CDC index lists Quran education as a separate Grade 11–12 curriculum. Full PDF, programme context and workload require inspection."
+    },
+    {
+      "code": "CDC-MAITHILI-CURRICULUM-G1-3-2083",
+      "title": "मैथिली भाषाक पाठ्यक्रम (कक्षा १-३)",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/category/maithili-mother-tongue/",
+      "sourceType": "official_mother_tongue_curriculum_index",
+      "coverage": [
+        "Maithili language",
+        "Grades 1-3",
+        "Mother-tongue curriculum"
+      ],
+      "edition": "2083 BS",
+      "verificationStatus": "catalog_verified",
+      "notes": "CDC Maithili mother-tongue index lists a Grade 1–3 curriculum dated 19 Shrawan 2083. Retrieve and inspect the full document; keep language and script metadata."
+    },
+    {
+      "code": "CDC-MAITHILI-CURRICULUM-G11-12-2078",
+      "title": "माध्यमिक शिक्षा (कक्षा ११ र १२) पाठ्यक्रम, २०७८ - मैथिली",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/category/maithili-mother-tongue/",
+      "sourceType": "official_mother_tongue_curriculum_index",
+      "coverage": [
+        "Maithili language",
+        "Grades 11-12",
+        "Mother-tongue curriculum"
+      ],
+      "edition": "2078 BS",
+      "verificationStatus": "catalog_verified",
+      "notes": "CDC Maithili mother-tongue index lists a separate Grade 11–12 curriculum. Retrieve the official document and preserve its edition."
+    },
+    {
+      "code": "CDC-BAYUNG-RAI-CURRICULUM-G1-3-2083",
+      "title": "बायुङ राई भाषा पाठ्यक्रम आधारभूत शिक्षा तह (कक्षा १-३)",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/category/130/",
+      "sourceType": "official_mother_tongue_curriculum_index",
+      "coverage": [
+        "Bayung Rai language",
+        "Grades 1-3",
+        "Mother-tongue curriculum"
+      ],
+      "edition": "2083 BS",
+      "verificationStatus": "catalog_verified",
+      "notes": "CDC Rai mother-tongue index lists a Grade 1–3 Bayung Rai curriculum dated 31 Bhadra 2083. Verify the language orthography, script, complete PDF and grade-level outcomes before import."
+    },
+    {
+      "code": "CDC-LIMBU-CURRICULUM-G9-10-2077",
+      "title": "माध्यमिक शिक्षा पाठ्यक्रम (कक्षा ९-१०) लिम्बु भाषा",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/category/limbu-motherless-language/",
+      "sourceType": "official_mother_tongue_curriculum_index",
+      "coverage": [
+        "Limbu language",
+        "Grades 9-10"
+      ],
+      "edition": "2077 BS",
+      "verificationStatus": "catalog_verified",
+      "notes": "CDC Limbu mother-tongue index lists a separate secondary curriculum for Grades 9–10. Inspect the complete source and preserve its language/script metadata."
+    },
+    {
+      "code": "CDC-AWADHI-CURRICULUM-G1-3-2083",
+      "title": "अवधी भाषा पाठ्यक्रम (कक्षा १-३)",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/category/awadhi-mother-language/",
+      "sourceType": "official_mother_tongue_curriculum_index",
+      "coverage": [
+        "Awadhi language",
+        "Grades 1-3"
+      ],
+      "edition": "2083 BS",
+      "verificationStatus": "catalog_verified",
+      "notes": "CDC Awadhi mother-tongue index lists a Grades 1–3 curriculum. Retrieve the full curriculum document before import."
+    },
+    {
+      "code": "CDC-DOTELI-CURRICULUM-G1-3-2082",
+      "title": "आधारभूत तह (कक्षा १-३) डोटेली भाषा पाठ्यक्रम",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/content/378/basic-level--class-1-3--dotted-language-course/",
+      "sourceType": "official_mother_tongue_curriculum_publication_page",
+      "coverage": [
+        "Doteli language",
+        "Grades 1-3"
+      ],
+      "edition": "2082 BS",
+      "verificationStatus": "catalog_verified",
+      "notes": "CDC publication page identifies a Doteli language curriculum for Grades 1–3. Verify the full PDF and orthography before importing."
+    },
+    {
+      "code": "CDC-CHAMLING-RAI-CURRICULUM-G6-8-2082",
+      "title": "चाम्लिङ राई भाषा पाठ्यक्रम आधारभूत शिक्षा तह (कक्षा ६-८)",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/content/382/champding-rai-course-basic-education-level--class/",
+      "sourceType": "official_mother_tongue_curriculum_publication_page",
+      "coverage": [
+        "Chamling Rai language",
+        "Grades 6-8"
+      ],
+      "edition": "2082 BS",
+      "verificationStatus": "catalog_verified",
+      "notes": "CDC publication page identifies a separate Chamling Rai curriculum for Grades 6–8. Keep distinct from the Bayung Rai and Banthawa Rai curricula."
+    },
+    {
+      "code": "CDC-YAKKHA-CURRICULUM-G1-3-2083",
+      "title": "याक्खा भाषाको पाठ्यक्रम (कक्षा १-३)",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/category/highlights-content/?page=3",
+      "sourceType": "official_mother_tongue_curriculum_index",
+      "coverage": [
+        "Yakkha language",
+        "Grades 1-3"
+      ],
+      "edition": "2083 BS",
+      "verificationStatus": "catalog_verified",
+      "notes": "CDC highlights index lists a Yakkha language curriculum for Grades 1–3. Locate and inspect the full linked document before import."
+    },
+    {
+      "code": "CDC-BHOJPURI-CURRICULUM-G1-3-2083",
+      "title": "भोजपुरी भाषा पाठ्यक्रम (कक्षा १-३)",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/category/highlights-content/?page=3",
+      "sourceType": "official_mother_tongue_curriculum_index",
+      "coverage": [
+        "Bhojpuri language",
+        "Grades 1-3"
+      ],
+      "edition": "2083 BS",
+      "verificationStatus": "catalog_verified",
+      "notes": "CDC highlights index lists a Bhojpuri language curriculum for Grades 1–3. Locate and inspect the full linked document before import."
+    },
+    {
+      "code": "CDC-KULUNG-CURRICULUM-G1-3-2083",
+      "title": "कुलुङ भाषा पाठ्यक्रम (कक्षा १-३)",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/category/highlights-content/?page=3",
+      "sourceType": "official_mother_tongue_curriculum_index",
+      "coverage": [
+        "Kulung language",
+        "Grades 1-3"
+      ],
+      "edition": "2083 BS",
+      "verificationStatus": "catalog_verified",
+      "notes": "CDC highlights index lists a Kulung language curriculum for Grades 1–3. Locate and inspect the full linked document before import."
+    },
+    {
+      "code": "CDC-LOCAL-CURRICULUM-DEVELOPMENT-GUIDELINE-2082",
+      "title": "स्थानीय पाठ्यक्रम विकास तथा कार्यान्वयन मार्गदर्शन (मातृभाषा सहित)",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/content/468/local-course-development-and-workout-guidance--with/",
+      "sourceType": "official_local_curriculum_guideline_publication_page",
+      "coverage": [
+        "Local curriculum development",
+        "Mother-tongue curricula",
+        "Local governments"
+      ],
+      "edition": "2082 BS",
+      "verificationStatus": "catalog_verified",
+      "notes": "CDC publication page identifies guidance for local curriculum development and implementation, including mother-tongue curricula. Use as process guidance, not as a curriculum dataset."
+    },
+    {
+      "code": "CDC-BASIC-CURRICULUM-G4-5-MANDATORY-2078",
+      "title": "आधारभूत शिक्षा पाठ्यक्रम, २०७८ (कक्षा ४-५) अनिवार्य विषयहरु",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://www.moecdc.gov.np/content/203/basic-education-courses--2078--class-4-5--mandatory/",
+      "sourceType": "official_curriculum_publication_page",
+      "coverage": [
+        "Grades 4-5 compulsory subjects",
+        "Nepali",
+        "English",
+        "Mathematics",
+        "Science and Technology",
+        "Social Studies and Human Value Education",
+        "Health, Physical Education and Creative Arts"
+      ],
+      "edition": "2078 BS; first edition 2079; CDC publication listing dated 5 Bhadra 2082",
+      "verificationStatus": "catalog_verified",
+      "notes": "CDC publication page and library catalogue identify the Grade 4–5 compulsory curriculum 2078; catalogue record describes the 273-page first edition (2079) and government approval decision dated 2078/07/11. Retrieve the exact PDF and inspect subject-wise outcomes, workload and assessment before import."
+    },
+    {
+      "code": "CDC-SECONDARY-CURRICULUM-G11-12-COMPULSORY-2077",
+      "title": "माध्यमिक शिक्षा पाठ्यक्रम २०७७ कक्षा ११ र १२ अनिवार्य विषय",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://lib.moecdc.gov.np/catalog/opac_css/index.php?id_rubrique=81&lvl=cmspage&pageid=6",
+      "sourceType": "official_library_curriculum_catalogue_record",
+      "coverage": [
+        "Grades 11-12 compulsory subjects",
+        "Nepali",
+        "English",
+        "Social Studies and Life Skills Education",
+        "Mathematics"
+      ],
+      "edition": "2077 BS",
+      "verificationStatus": "catalog_verified",
+      "notes": "CDC Library catalogue identifies the Grades 11–12 compulsory curriculum collection (94 pages) and subject-level records for Nepali, English, Social Studies and Life Skills Education, and Mathematics. Treat as a historical/versioned curriculum edition; inspect updated subject documents and subsequent 2082 publications before deciding current applicability."
+    },
+    {
+      "code": "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078",
+      "title": "Secondary Level Curriculum, 2078 (Grade 11–12), Technical and Vocational Stream — Computer Engineering",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/storage/gallery/1674713349.pdf",
+      "sourceType": "official_curriculum_pdf",
+      "coverage": [
+        "Computer Engineering",
+        "Grade 11 disciplinary subjects",
+        "Grade 12 disciplinary subjects",
+        "Technical and vocational stream"
+      ],
+      "edition": "2078 BS",
+      "verificationStatus": "verified",
+      "notes": "Official CDC PDF inspected. This file includes the Grade 11 curriculum sections (Programming in Java, Computer Organization and Architecture, Operating System, Web & Mobile Application Development) with outcomes, scope/sequence, practical activities, facilitation, evaluation and specification grids. The file's table of contents lists Grade 12 subjects, but the accessible PDF body ends partway through Visual Programming; Grade 12 content is incomplete in this file and is not included in the verified Grade 11 dataset."
+    },
+    {
+      "code": "CDC-COMPUTER-ENGINEERING-CURRICULUM-G9-10-2078",
+      "title": "Secondary Level School Curriculum 2078 (Technical and Vocational Stream), Grade 9–10 — Computer Engineering",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/storage/gallery/1674640066.pdf",
+      "sourceType": "official_curriculum_pdf",
+      "coverage": [
+        "Computer Engineering",
+        "Grade 9",
+        "Grade 10",
+        "Technical and vocational stream"
+      ],
+      "edition": "2078 BS",
+      "verificationStatus": "verified",
+      "notes": "Official CDC PDF inspected. The complete Grade 9 sections for Programming Principles and Concept in C Language, Fundamentals of Computer and Application, Fundamentals of Electro-System, and Website Design are present with outcomes, scope/sequence, practical work, facilitation, evaluation and specification grids. Grade 10 subjects are also present in this same PDF but are not part of the Grade 9 dataset."
+    },
+    {
+      "code": "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078",
+      "title": "Secondary Level School Curriculum (Grade 9–12) — Animal Science (Technical and Vocational Stream)",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/storage/gallery/1694338343.pdf",
+      "sourceType": "official_curriculum_pdf",
+      "coverage": [
+        "Animal Science",
+        "Grades 9-12",
+        "Technical and vocational stream"
+      ],
+      "edition": "2078 BS",
+      "verificationStatus": "verified",
+      "notes": "Official CDC PDF opened and inspected. Complete Grade 9 sections are present for Veterinary Extension and Computer Science, General LPM and Fodder Production, Veterinary Anatomy and Physiology, and Animal Health-I. Complete Grade 10 sections are present for Animal Health-II, Dairy Product Technology, Veterinary Laboratory Technology, and Aquaculture and Fisheries. These grade bands include competencies, grade-wise outcomes, scope/sequence, practical/project activities, facilitation, evaluation and specification grids. Grade 11–12 compulsory, academic and disciplinary subject sections are listed in the table of contents; each must be separately audited and extracted before being treated as complete."
+    },
+    {
+      "code": "CDC-CIVIL-ENGINEERING-CURRICULUM-G9-12-2078",
+      "title": "Secondary Level School Curriculum (Grade 9–12) — Civil Engineering (Technical and Vocational Stream)",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/storage/gallery/1694337975.pdf",
+      "sourceType": "official_curriculum_pdf",
+      "coverage": [
+        "Civil Engineering",
+        "Grades 9-12",
+        "Technical and vocational stream"
+      ],
+      "edition": "2078 BS",
+      "verificationStatus": "verified",
+      "notes": "Official CDC PDFs opened and inspected. Grade 9 sections are present in the Grade 9–12 document for Computer and Drawing, Water Supply and Sanitary Engineering, Construction Technology and Workshop Practice, and Water Resources Engineering. Grade 10 sections are separately present in the official Grade 9–10 document for Building Construction and Drawing, Highway Engineering, Engineering Surveying-I, and Estimating, Costing and Supervision-I. Both grade bands include scope/sequence, practical work, facilitation, evaluation and specification grids. Grade 11–12 disciplinary sections are listed in the Grade 9–12 table of contents but are not fully present in the accessible PDF body; import those only after complete source documents are retrieved."
+    },
+    {
+      "code": "CDC-ELECTRICAL-ENGINEERING-CURRICULUM-G9-12-2078",
+      "title": "Secondary Level School Curriculum (Grade 9–12) — Electrical Engineering (Technical and Vocational Stream)",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/storage/gallery/1694337405.pdf",
+      "sourceType": "official_curriculum_pdf",
+      "coverage": [
+        "Electrical Engineering",
+        "Grades 9-12",
+        "Technical and vocational stream"
+      ],
+      "edition": "2078 BS",
+      "verificationStatus": "verified",
+      "notes": "Official CDC PDF opened and inspected. Complete Grade 9 subject sections are present for Computer Applications, Engineering Drawing, Basic Electrical Engineering, and Basic Electrical Installation and Workshop Technology; complete Grade 10 sections are present for Electrical Machine, Basic Electronics, Industrial Installation and Maintenance, and Utilization of Electrical Energy. Both grade bands include scope/sequence, practical work, facilitation, evaluation and specification grids. This verification supports the Grade 9 and Grade 10 datasets; Grade 11–12 disciplinary content still requires separate audit."
+    },
+    {
+      "code": "CDC-PLANT-SCIENCE-CURRICULUM-G9-12-2078",
+      "title": "Secondary Level School Curriculum (Grade 9–12) — Plant Science (Technical and Vocational Stream)",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/storage/gallery/1694340251.pdf",
+      "sourceType": "official_curriculum_pdf",
+      "coverage": [
+        "Plant Science",
+        "Grades 9-12",
+        "Technical and vocational stream"
+      ],
+      "edition": "2078 BS",
+      "verificationStatus": "verified",
+      "notes": "Official CDC PDF opened and inspected. Grade 9 sections are present for Agriculture Extension and Computer Science, Principle of Agronomy, Basic Horticulture and Plant Protection. The Grade 9 subjects include scope/sequence, grade-wise learning outcomes, practical/project activities, learning facilitation, evaluation and specification grids. This verification supports the Grade 9 dataset only; Grade 10 and Grade 11–12 Plant Science sections remain separate extraction work."
+    },
+    {
+      "code": "CDC-ANIMAL-SCIENCE-CURRICULUM-G11-12-2078",
+      "title": "Secondary Level Curriculum, 2078 (Grade 11–12), Technical and Vocational Stream — Animal Science",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/storage/gallery/1674712833.pdf",
+      "sourceType": "official_curriculum_pdf",
+      "coverage": [
+        "Animal Science",
+        "Grade 11 disciplinary subjects",
+        "Grade 12 disciplinary subjects",
+        "Technical and vocational stream"
+      ],
+      "edition": "2078 BS",
+      "verificationStatus": "verified",
+      "notes": "Separate official CDC Grade 11–12 Animal Science PDF inspected. Its contents list identifies four Grade 11 disciplinary subjects (Ruminants Production and Management, Animal Nutrition, Veterinary Pharmacology, Commercial Poultry Farming) and four Grade 12 disciplinary subjects (Non-Ruminants Production and Management, Meat Science and Technology, Genetics and Animal Breeding, General Surgery and Radiology). Curriculum structure assigns 4 credits and 128 annual hours to each disciplinary subject. Source registration verifies the document and scope only; normalized grade-specific content datasets must be extracted and validated separately. Do not treat the table of contents or this source record as imported subject content."
+    },
+    {
+      "code": "CDC-ECED-CURRICULUM-2077-ORIGINAL",
+      "title": "प्रारम्भिक बालविकास र शिक्षा पाठ्यक्रम, २०७७",
+      "publisher": "Government of Nepal, Ministry of Education, Science and Technology; Curriculum Development Centre",
+      "url": "https://giwmscdntwo.gov.np/media/pdf_upload/प्रारम्भिक%20बालविकास%20र%20शिक्षाको%20पाठ्यक्रम%2C%20२०७७_7g5pzro%20%281%29_flnyl7l.pdf",
+      "sourceType": "official_curriculum_pdf",
+      "coverage": [
+        "Early Childhood Development and Education",
+        "ECED",
+        "One-year programme for children aged four"
+      ],
+      "edition": "2077 BS",
+      "language": "Nepali",
+      "verificationStatus": "verified",
+      "sourcePages": "Contents: printed pages 1–37; competencies pp. 3–4; skill-learning areas and annual hours p. 25; integrated/subject-skill outcome distribution p. 29; implementation pp. 29–35; assessment p. 36; daily schedule p. 37.",
+      "notes": "Original 2077 CDC curriculum PDF verified against its publisher imprint and contents. It defines six foundational skill-learning areas and five subject-skill areas; the prescribed learning-area workload is 384 foundational-skill hours plus 192 subject-skill hours (576 total), with up to 256 additional annual hours for local content/activities, giving 832 annual working hours. This is the original 2077 edition only. Do not treat it as the separately published 2077 curriculum revised in 2082; that revised edition requires its own PDF extraction and dataset."
+    },
+    {
+      "code": "CDC-BASIC-CURRICULUM-G1-3-2076-ORIGINAL",
+      "title": "आधारभूत तह (कक्षा १–३) को पाठ्यक्रम, २०७६",
+      "publisher": "Government of Nepal, Ministry of Education, Science and Technology; Curriculum Development Centre",
+      "url": "https://giwmscdnone.gov.np/media/pdf_upload/Basic%20Level%20%28Grade%201-%203%29%20Curriculum_vtgf727.pdf",
+      "sourceType": "official_curriculum_pdf",
+      "coverage": [
+        "Basic Education",
+        "Grades 1-3",
+        "Integrated curriculum"
+      ],
+      "edition": "2076 BS",
+      "language": "Nepali",
+      "verificationStatus": "verified",
+      "sourcePages": "Grade-wise competencies begin at printed page 26; source PDF identifies CDC as publisher and 2076 BS edition.",
+      "notes": "Original Grades 1–3 integrated curriculum PDF verified by the official government-hosted document and CDC imprint. The National Curriculum Framework 2076 specifies the integrated multidisciplinary/interdisciplinary theme-based structure and permits subject-skill areas for outcomes not covered by integrated themes. This is the original 2076 edition; CDC separately lists a 2076 curriculum revised in 2082, which requires its own PDF and content audit."
+    },
+    {
+      "code": "CDC-ECED-CURRICULUM-2077-REVISED-2082",
+      "title": "प्रारम्भिक बालविकास र शिक्षाको पाठ्यक्रम, २०७७ (परिमार्जन, २०८२)",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/content/671/curriculum-of-early-childhood-development-and-education-/",
+      "sourceType": "official_curriculum_publication_page",
+      "coverage": [
+        "Early Childhood Development and Education",
+        "ECED",
+        "Revised 2082 edition of the 2077 curriculum"
+      ],
+      "edition": "2077 BS; revised 2082 BS",
+      "language": "Nepali",
+      "verificationStatus": "catalog_verified",
+      "notes": "CDC's official publication page and curriculum listing identify this as the 2077 ECED curriculum revised in 2082. This is a distinct revised edition, not the original 2077 PDF. The linked full PDF must be retrieved and inspected before creating a content dataset or marking the source verified."
+    },
+    {
+      "code": "CDC-BASIC-CURRICULUM-G1-3-2076-REVISED-2082",
+      "title": "आधारभूत तह (कक्षा १–३) को पाठ्यक्रम, २०७६ (परिमार्जन, २०८२)",
+      "publisher": "Government of Nepal, Ministry of Education and Sports; Curriculum Development Centre (document imprint); CEHRD Learning Portal (host)",
+      "url": "https://learning.cehrd.gov.np/pluginfile.php/115794/mod_resource/content/1/%E0%A4%86%E0%A4%A7%E0%A4%BE%E0%A4%B0%E0%A4%AD%E0%A5%82%E0%A4%A4%20%E0%A4%A4%E0%A4%B9%20(%E0%A4%95%E0%A4%95%E0%A5%8D%E0%A4%B7%E0%A4%BE%20%E0%A5%A7-%E0%A5%A9)%20%E0%A4%95%E0%A5%8B%20%E0%A4%AA%E0%A4%BE%E0%A4%A0%E0%A5%8D%E0%A4%AF%E0%A4%95%E0%A5%8D%E0%A4%B0%E0%A4%AE%2C%20%E0%A5%A8%E0%A5%A6%E0%A5%AD%E0%A5%AC%20(%E0%A4%AA%E0%A4%B0%E0%A4%BF%E0%A4%AE%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%9C%E0%A4%A8,%20%E0%A5%A8%E0%A5%A0%E0%A5%AE%E0%A5%A2).pdf",
+      "sourceType": "official_government_hosted_curriculum_pdf",
+      "coverage": [
+        "Basic Education",
+        "Grades 1-3",
+        "Integrated curriculum",
+        "Revised 2082 edition"
+      ],
+      "edition": "2076 BS; revised 2082 BS",
+      "language": "Nepali",
+      "verificationStatus": "verified",
+      "sourcePages": "259-page PDF; title/edition on printed page 1; preface and revision rationale pp. 3–4; curriculum structure and grade-wise curriculum begins in contents at p. 10; integrated curriculum implementation and assessment sections are included.",
+      "notes": "Full 259-page PDF retrieved through the Government of Nepal CEHRD Learning Portal, which lists the file under Teacher Materials. The document imprint identifies CDC as publisher and explicitly labels the 2076 Grades 1–3 curriculum as revised in 2082. The preface states it updates the curriculum after five years of implementation and retains the integrated, interdisciplinary design. This source is distinct from the original 2076 edition. Content extraction, exact subject/grade outcome counts, workload, and assessment mapping are still required before creating a verified dataset."
+    },
+    {
+      "code": "CDC-BASIC-G4-5-COMPULSORY-2078",
+      "title": "आधारभूत शिक्षा पाठ्यक्रम, २०७८ (कक्षा ४-५) अनिवार्य विषयहरु",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://lib.moecdc.gov.np/elibrary/?r=10491",
+      "sourceType": "official_curriculum_catalogue_record",
+      "coverage": [
+        "Grades 4-5",
+        "Compulsory subjects"
+      ],
+      "edition": "First Edition 2079",
+      "publicationYear": "2022 (2079 BS)",
+      "pagination": "273 pages",
+      "approval": "Approved by Government of Nepal decision dated 2078/07/11",
+      "language": "Nepali",
+      "verificationStatus": "verified",
+      "notes": "Official CDC Library catalogue record independently confirms title, first edition 2079, 273 pages and approval date. The complete PDF copy has been inspected; its cover, publisher, approval and edition details match the catalogue. The accessible copy is hosted by a school website rather than a CDC domain, so the catalogue remains the bibliographic authority. Subject table, contents, competencies, assessment structure and page ranges were checked in the document. The Grade 4–5 Nepali reading/writing table pages in the accessible PDF show inconsistent older-edition footer labels (2075/2076) despite appearing within the 2078 volume. Those 67 transcribed elaborations are held at needs_review until the applicable edition and page alignment are independently confirmed. Audit finding (2026-12-29): the accessible PDF's project-work block around printed pages 51-53 is internally edition/grade-misaligned: it begins under a 'कक्षा ६' heading, then the Grade 5 project list is followed by a footer identifying the older Grade 4-5 curriculum 2076. Therefore, the 32 Grade 4/5 Mathematics PROJECT nodes currently mapped to these pages remain needs_review and must not be treated as verified 2078 project content until the correct current-edition pages are located.",
+      "documentUrl": "https://tejbinayak.edu.np/wp-content/uploads/2025/06/class-4-5-com.-sub.pdf"
+    },
+    {
+      "code": "CDC-BASIC-G4-5-2078",
+      "title": "आधारभुत शिक्षा पाठ्यक्रम २०७८ कक्षा ४-५",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://lib.moecdc.gov.np/elibrary/?r=9936",
+      "sourceType": "official_curriculum_catalogue_record",
+      "coverage": [
+        "Grades 4-5",
+        "Basic curriculum"
+      ],
+      "publicationYear": "2078 BS",
+      "pagination": "183 pages",
+      "language": "Nepali",
+      "verificationStatus": "catalog_verified",
+      "notes": "Separate official CDC catalogue record from the 273-page compulsory-subject first edition. Edition relationship and contents must be inspected before treating these as equivalent or superseded."
+    },
+    {
+      "code": "CEHRD-G4-5-ASSESSMENT-GUIDANCE-2083",
+      "title": "आधारभूत तह कक्षा ४-५ मा विद्यार्थी मूल्याङ्कन मार्गदर्शन २०८३",
+      "publisher": "Government of Nepal, Ministry of Education, Science and Technology; Curriculum Development Centre (CDC); CEHRD Learning Portal (host)",
+      "url": "https://learning.cehrd.gov.np/pluginfile.php/106343/mod_resource/content/1/%E0%A4%86%E0%A4%A7%E0%A4%BE%E0%A4%B0%E0%A4%AD%E0%A5%82%E0%A4%A4%20%E0%A4%A4%E0%A4%B9%20%E0%A4%95%E0%A4%95%E0%A5%8D%E0%A4%B7%E0%A4%BE%20%E0%A5%AA-%E0%A5%AB%20%20%E0%A4%AE%E0%A4%BE%20%E0%A4%B5%E0%A4%BF%E0%A4%A6%E0%A5%8D%E0%A4%AF%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%A5%E0%A5%80%20%E0%A4%AE%E0%A5%82%E0%A4%B2%E0%A5%8D%E0%A4%AF%E0%A4%BE%E0%A4%99%E0%A5%8D%E0%A4%95%E0%A4%A8%20%E0%A4%AE%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%97%E0%A4%A6%E0%A4%B0%E0%A5%8D%E0%A4%B6%E0%A4%A8%20%E0%A5%A8%E0%A5%A6%E0%A5%AE%E0%A5%A9.pdf",
+      "sourceType": "official_assessment_guidance_pdf",
+      "coverage": [
+        "Grades 4-5",
+        "Formative assessment",
+        "Learning achievement recording",
+        "Assessment instruments and rubrics"
+      ],
+      "edition": "2083 BS",
+      "verificationStatus": "verified",
+      "notes": "The complete official 149-page PDF was retrieved and inspected. General guidance covers continuous formative assessment, four-level achievement scale, portfolio evidence, corrective/remedial feedback and assessment tools. Annex 3(घ), printed pages 91–104 (PDF pages 92–105), contains seven Social Studies content-area registers for each of Grades 4 and 5, with 64 learning-achievement rows in total. All 64 rows and the regular-assessment / post-support follow-up fields were transcribed and visually cross-checked against the official page images in the Grade 4–5 Social Studies draft dataset. Other subject annexes and detailed instrument/rubric criteria remain separate extraction work. This supplementary 2083 guidance is not a replacement for the 2082 curriculum edition."
+    },
+    {
+      "code": "CDC-G4-5-COMPULSORY-PUBLICATION-INDEX-2082",
+      "title": "आधारभूत शिक्षा पाठ्यक्रम, २०७८ (कक्षा ४-५) अनिवार्य विषयहरु",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/content/203/basic-education-curriculum-2078-grade-4-5-compulsory/",
+      "sourceType": "official_curriculum_publication_page",
+      "coverage": [
+        "Grades 4-5",
+        "Compulsory curriculum"
+      ],
+      "edition": "Curriculum 2078; CDC publication page dated 5 Bhadra 2082",
+      "verificationStatus": "catalog_verified",
+      "notes": "Official CDC publication page for the Grade 4–5 compulsory curriculum. The linked curriculum file still requires complete retrieval, page-by-page inspection and structured extraction before content records can be imported."
+    },
+    {
+      "code": "CDC-G6-8-COMPULSORY-PUBLICATION-2079-INDEX-2082",
+      "title": "आधारभूत शिक्षा पाठ्यक्रम, २०७९ (कक्षा ६-८) अनिवार्य विषयहरु",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://www.moecdc.gov.np/category/course--g-/?page=4",
+      "sourceType": "official_curriculum_publication_index",
+      "coverage": [
+        "Grades 6-8",
+        "Compulsory subjects"
+      ],
+      "edition": "2079 BS; CDC publication listing dated 23 Ashoj 2082",
+      "verificationStatus": "catalog_verified",
+      "notes": "CDC publication index explicitly lists the Grade 6–8 compulsory curriculum as 2079, distinct from the 2077 425-page basic curriculum catalogue record. Resolve the exact linked PDF and verify subject-level editions before extracting or assuming supersession."
+    },
+    {
+      "code": "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082-INDEX",
+      "title": "सामाजिक अध्ययन पाठ्यक्रम, २०८२ — आधारभूत तह (कक्षा ४–५)",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://giwmscdnone.gov.np/media/pdf_upload/social%204-5_p1dnqmg.pdf",
+      "sourceType": "official_curriculum_pdf",
+      "coverage": [
+        "Grades 4-5 Social Studies"
+      ],
+      "edition": "2082 BS",
+      "verificationStatus": "verified",
+      "notes": "The exact official 40-page CDC PDF is resolved and opened. The title page specifies five weekly periods and 160 annual working hours. Printed pages 2–4 provide seven grade-level competencies and the Grade 4/5 outcome matrix (20 Grade 4 outcomes and 22 Grade 5 outcomes), plus seven subject areas. Printed pages 4–30 contain the grade-wise detailed content, topics and suggested learning activities; these are now represented across all seven areas for both grades in the draft dataset. Printed pages 31–33 provide grade-specific project/practical task tables, now represented as PROJECT records. Printed pages 34–35 define the 50% internal / 50% external assessment split and internal component weights (4% participation, 36% project/practical work, 10% trimester examination), now captured for both grades. The full facilitation prose and every assessment prompt/rubric still require complete normalization and independent cross-checking; the dataset remains draft and cannot be applied.",
+      "sourcePages": "40-page PDF. Visually inspected title/workload page; printed pages 2–4 (competencies, outcomes and subject areas); printed pages 4–35 (grade-wise content, activities, project/practical work and assessment framework). Detailed facilitation prose and all assessment prompts/rubrics remain to be normalized."
+    },
+    {
+      "code": "CDC-G6-8-SOCIAL-STUDIES-CURRICULUM-2082-INDEX",
+      "title": "सामाजिक अध्ययन पाठ्यक्रम, २०८२ — आधारभूत तह (कक्षा ६–८)",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://lib.moecdc.gov.np/elibrary/?r=11601",
+      "sourceType": "official_library_resource",
+      "coverage": [
+        "Grades 6-8 Social Studies"
+      ],
+      "edition": "2082 BS",
+      "verificationStatus": "catalog_verified",
+      "notes": "The official CDC library resource ID 11601 is identified for the separate Grade 6–8 Social Studies curriculum 2082; the CDC publications index lists it dated 6 Shrawan 2083. The linked resource/PDF is not yet accessible for full inspection. Confirm the exact PDF, approval/implementation status, workload and full contents before importing curriculum records."
+    },
+    {
+      "code": "CDC-G4-5-SOCIAL-STUDIES-SPECIFICATION-GRID-2082",
+      "title": "विशिष्टीकरण तालिका (कक्षा ४-५) सामाजिक अध्ययन तथा मानव मूल्य शिक्षा",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://giwmscdnone.gov.np/media/pdf_upload/%E0%A4%B5%E0%A4%BF%E0%A4%B6%E0%A4%BF%E0%A4%B7%E0%A5%8D%E0%A4%9F%E0%A5%80%E0%A4%95%E0%A4%B0%E0%A4%A3%20%E0%A4%A4%E0%A4%BE%E0%A4%B2%E0%A4%BF%E0%A4%95%E0%A4%BE%20%28%E0%A4%95%E0%A4%95%E0%A5%8D%E0%A4%B7%E0%A4%BE%20%E0%A5%AA-%E0%A5%AB%29%20%E0%A4%B8%E0%A4%BE%E0%A4%AE%E0%A4%BE%E0%A4%9C%E0%A4%BF%E0%A4%95%20%E0%A4%85%E0%A4%A7%E0%A5%8D%E0%A4%AF%E0%A4%AF%E0%A4%A8%20%E0%A4%A4%E0%A4%A5%E0%A4%BE%20%E0%A4%AE%E0%A4%BE%E0%A4%A8%E0%A4%B5%20%E0%A4%AE%E0%A5%82%E0%A4%B2%E0%A5%8D%E0%A4%AF%20%E0%A4%B6%E0%A4%BF%E0%A4%95%E0%A5%8D%E0%A4%B7%E0%A4%BE_fkre5qk.pdf",
+      "sourceType": "official_assessment_specification_grid_pdf",
+      "coverage": [
+        "Grades 4-5 Social Studies and Human Value Education",
+        "Assessment specification grid",
+        "Sample question paper"
+      ],
+      "publicationDate": "2082-05-09 BS",
+      "verificationStatus": "verified",
+      "notes": "The exact PDF linked from the official CDC publication listing was resolved through the government-hosted media domain and its complete searchable contents were inspected. The shared Grade 4–5 grid specifies 50 full marks, 2 hours, 160 working hours, 20 questions (8 very-short × 1, 9 short × 3, 3 long × 5) and cognitive weighting of 48% knowledge/understanding, 34% application/creative skills and 18% higher competency. The PDF also includes a Grade 5 sample paper with all 20 questions, now transcribed as assessment-sample records. The extracted unit-wise mark column displays a 47-mark sum (including 5 for Economic Activities) while the table total and question-type totals are 50; retain this discrepancy for visual/manual confirmation and do not silently adjust the printed unit allocation. Supplementary assessment evidence only; not a replacement for the 2082 curriculum or 2083 formative-assessment guidance.",
+      "pagination": "2 pages",
+      "sourcePages": "Page 1: Grade 4–5 shared specification grid; page 2: Grade 5 sample question paper."
+    },
+    {
+      "code": "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082",
+      "title": "सामाजिक अध्ययन पाठ्यक्रम, २०८२ — आधारभूत तह (कक्षा ४–५)",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://giwmscdnone.gov.np/media/pdf_upload/social%204-5_p1dnqmg.pdf",
+      "sourceType": "official_curriculum_pdf",
+      "coverage": [
+        "Grades 4-5 Social Studies"
+      ],
+      "edition": "2082 BS",
+      "pagination": "40 pages",
+      "verificationStatus": "verified",
+      "notes": "Exact official 40-page CDC curriculum PDF opened and inspected. The title/workload page specifies five weekly periods and 160 annual working hours. Printed pages 2–4 provide seven grade-level competencies, the Grade 4/5 outcome matrix (20 Grade 4 and 22 Grade 5 outcomes) and seven subject areas. Printed pages 4–30 contain grade-wise detailed content, topics and suggested learning activities; printed pages 31–33 contain grade-specific project/practical tables; printed pages 34–35 define the 50% internal / 50% external framework and internal component weights. The current dataset is still a partial extraction; detailed per-section assessment prompts, every project/practical rubric and complete page-by-page cross-check remain outstanding."
+    },
+    {
+      "code": "CDC-CATALOG-G4-TEXTBOOKS",
+      "title": "CDC Library — Textbook Grade Four catalogue",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://lib.moecdc.gov.np/catalog/opac_css/index.php?id=14&lvl=etagere_see",
+      "sourceType": "official_textbook_catalogue",
+      "coverage": [
+        "Grade 4 textbooks: English, Mathematics, Nepali, Science and Technology, Social Studies and Human Value Education, Health/Physical/Creative Arts"
+      ],
+      "retrievedAt": "2026-12-29",
+      "verificationStatus": "catalog_verified",
+      "notes": "Official CDC Library Grade Four textbook shelf. Catalogue entries identify the listed Grade 4 titles and publication year 2079 BS. Used only for bibliographic textbook records; no unit, lesson or textbook content is inferred from the catalogue."
+    },
+    {
+      "code": "CDC-CATALOG-G5-ENGLISH-2023",
+      "title": "English Grade - 5 — CDC Library catalogue record (resource 15602)",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://lib.moecdc.gov.np/catalog/opac_css/index.php?id=15602&lvl=notice_display",
+      "sourceType": "official_textbook_catalogue",
+      "publicationYear": "2023",
+      "edition": "1",
+      "pagination": "200 pages",
+      "verificationStatus": "catalog_verified",
+      "retrievedAt": "2026-12-29",
+      "notes": "Official CDC Library catalogue record identifies English Grade - 5, publisher year 2023, edition statement 1, and 200 pages. Catalogue metadata alone does not establish equivalence to the Grade 4–5 compulsory curriculum 2078.",
+      "coverage": [
+        "Grade 5 English textbook",
+        "Official CDC Library catalogue",
+        "Bibliographic metadata"
+      ]
+    },
+    {
+      "code": "CDC-CATALOG-G5-SCIENCE-HPCA-2025",
+      "title": "CDC Library author catalogue — Grade 5 Science and Technology and Health, Physical and Creative Arts",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://lib.moecdc.gov.np/catalog/opac_css/index.php?id=5850&lvl=author_see",
+      "sourceType": "official_textbook_catalogue_author_listing",
+      "publicationYear": "2025",
+      "verificationStatus": "catalog_verified",
+      "retrievedAt": "2026-12-29",
+      "notes": "The CDC Library author listing identifies Science and Technology Grade 5 and Health, Physical and Creative Arts Grade 5 with publisher year 2025. Individual item edition statements, page counts, source files and mapping to the 2078 curriculum remain to be inspected.",
+      "coverage": [
+        "Grade 5 Science and Technology textbook",
+        "Grade 5 Health, Physical and Creative Arts textbook",
+        "Official CDC Library author catalogue"
+      ]
+    },
+    {
+      "code": "CDC-PUBLICATION-G5-NEPALI-2080",
+      "title": "नेपाली कक्षा ५ (२०८०)",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/content/123/nepali-class-5--2080-/",
+      "sourceType": "official_textbook_publication_page",
+      "publicationYear": "2080 BS",
+      "verificationStatus": "catalog_verified",
+      "retrievedAt": "2026-12-29",
+      "notes": "Official CDC publication page title identifies the Grade 5 Nepali textbook for 2080 BS. The linked book file and its relationship to the 2078 Grade 4–5 curriculum have not yet been inspected.",
+      "coverage": [
+        "Grade 5 Nepali textbook",
+        "Official CDC publication page"
+      ]
+    },
+    {
+      "code": "CDC-PUBLICATION-G5-MATHEMATICS-2080",
+      "title": "गणित कक्षा ५ (२०८०)",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/content/124/mathematics-class-5/",
+      "sourceType": "official_textbook_pdf",
+      "publicationYear": "2080 BS",
+      "verificationStatus": "verified",
+      "retrievedAt": "2026-12-29",
+      "notes": "Official CDC-hosted Mathematics, Grade 5 PDF inspected. Its title page identifies the Curriculum Development Centre as publisher and First Edition 2023; the preface states that the textbook is developed fully in accordance with the Basic Level Curriculum 2078. Relevant Grade 5 project-work evidence includes angle projects (printed pp. 8, 12, 20), solid-object project work (p. 33), prime/composite roll-number classification (p. 59), simplification statement work (p. 66), book measurement and area/perimeter/volume (p. 166), household bill and budget projects (pp. 175, 187), and data presentation work (p. 191). These are textbook corroboration, not proof that all 17 transcribed project nodes on the 2078 curriculum PDF pages 52-53 are correctly mapped. Exact task-level crosswalk is still required before changing any held project node to verified.",
+      "coverage": [
+        "Grade 5 Mathematics textbook",
+        "Official CDC publication page"
+      ],
+      "documentUrl": "https://moecdc.gov.np/storage/gallery/1709109482.pdf",
+      "pagination": "231 pages (viewer pagination; printed page references used in notes)"
+    },
+    {
+      "code": "CDC-PUBLICATION-G5-SCIENCE-TRANSLATION-2023",
+      "title": "विज्ञान तथा प्रविधि कक्षा ५ (अनुवादित संस्करण २०२३)",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/content/119/science-/",
+      "sourceType": "official_textbook_publication_page",
+      "publicationYear": "2023",
+      "verificationStatus": "catalog_verified",
+      "retrievedAt": "2026-12-29",
+      "notes": "Official CDC publication page identifies a translated Grade 5 Science and Technology edition dated 2023. It is retained separately from the CDC Library's 2025 Science and Technology Grade 5 listing until their relationship is checked.",
+      "coverage": [
+        "Grade 5 Science and Technology translated textbook",
+        "Official CDC publication page"
+      ]
+    },
+    {
+      "code": "CDC-CATALOG-G5-SOCIAL-STUDIES-2075",
+      "title": "मेरो सामाजिक अध्ययन तथा सृजनात्मक कला कक्षा ५ (पाँच) — historical catalogue entry",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://lib.moecdc.gov.np/catalog/opac_css/index.php?id=20&lvl=categ_see",
+      "sourceType": "official_textbook_catalogue_category",
+      "publicationYear": "2075 BS",
+      "verificationStatus": "catalog_verified",
+      "retrievedAt": "2026-12-29",
+      "notes": "CDC Library Grade Five shelf exposes this older 2075 textbook entry. It is preserved as a historical catalogue lead only and is intentionally not mapped to the Grade 4–5 compulsory curriculum 2078; a current Grade 5 Social Studies and Human Value Education textbook record was not verified from this shelf.",
+      "coverage": [
+        "Historical Grade 5 Social Studies and Creative Arts textbook",
+        "Official CDC Library category shelf"
+      ]
+    },
+    {
+      "code": "CDC-PUBLICATION-G5-SOCIAL-STUDIES-2080",
+      "title": "सामाजिक अध्ययन तथा मानव मूल्य शिक्षा कक्षा ५ (२०८०)",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/content/118/social-studies-and-human-aritiology-class-5/",
+      "sourceType": "official_textbook_publication_page",
+      "publicationYear": "2080 BS",
+      "verificationStatus": "catalog_verified",
+      "coverage": [
+        "Grade 5 Social Studies and Human Value Education textbook",
+        "Official CDC publication page"
+      ],
+      "retrievedAt": "2026-12-29",
+      "notes": "Official CDC publication page identifies a Grade 5 Social Studies and Human Value Education textbook for 2080 BS. The linked textbook PDF and exact compatibility with the Grade 4–5 compulsory curriculum 2078 still require inspection; no curriculum-version linkage is inferred."
+    },
+    {
+      "code": "ERO-NASA-G5-ASSESSMENT-FRAMEWORK-2025",
+      "title": "Assessment Framework — National Assessment of Student Achievement, Grade 5 (Nepali, English, Mathematics and Science and Technology), 2025",
+      "publisher": "Government of Nepal, Ministry of Education, Science and Technology; Education Review Office",
+      "url": "https://www.ero.gov.np/upload_file/files/post/1753260380_278405479_Assessmet%20framework%205%20_2025.pdf",
+      "sourceType": "national_assessment_framework_pdf",
+      "publicationYear": "2025",
+      "pagination": "117 pages",
+      "verificationStatus": "catalog_verified",
+      "coverage": [
+        "Grade 5 national assessment",
+        "Nepali",
+        "English",
+        "Mathematics",
+        "Science and Technology",
+        "Performance standards and test specifications"
+      ],
+      "retrievedAt": "2026-12-29",
+      "notes": "Official ERO PDF opened and its searchable text inspected. It identifies Grade 5 competencies and learning outcomes, performance standards and test specifications for Nepali, English, Mathematics and Science and Technology. It is an ERO national-assessment framework, not a CDC curriculum or textbook; use as supplementary assessment evidence only and keep it separate from CDC's curriculum edition and workload."
+    },
+    {
+      "code": "CDC-G4-5-NEPALI-SPECIFICATION-GRID-2078",
+      "title": "Basic Level (Grade 4-5) Nepali Specification Grid 2078",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/content/306/basic-level--grade-4-5--nepali-specification-grid/",
+      "sourceType": "official_assessment_specification_grid_page",
+      "publicationDate": "2083-01-08 BS",
+      "verificationStatus": "catalog_verified",
+      "retrievedAt": "2026-12-29",
+      "coverage": [
+        "Grade 4 Nepali",
+        "Grade 5 Nepali",
+        "Curriculum 2078 assessment specification grid",
+        "Nepali assessment blueprint and sample questions"
+      ],
+      "notes": "Official CDC publication page identifies the Basic Level (Grade 4-5) Nepali Specification Grid 2078, published 8 Baisakh 2083. This is a high-priority source for reconciling the 67 Grade 4-5 Nepali reading, writing, vocabulary, language-structure and creative-writing outcomes currently held as needs_review. The linked PDF or CDC E-Library item (resource 11152) has not yet been retrieved and inspected; this page alone is catalogue evidence, not permission to verify or rewrite curriculum outcomes."
+    },
+    {
+      "code": "CDC-G4-5-NEPALI-SPECIFICATION-GRID-2078-FEEDBACK-COPY",
+      "title": "आधारभूत तह (कक्षा ४-५) को परिमार्जित पाठ्यक्रम, २०७८ मा आधारित विशिष्टीकरण तालिका — नेपाली (पृष्ठपोषण प्रति)",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://giwmscdnone.gov.np/media/pdf_upload/Grid-4-5-Nepali_65zzjdv.pdf",
+      "documentUrl": "https://giwmscdnone.gov.np/media/pdf_upload/Grid-4-5-Nepali_65zzjdv.pdf",
+      "publicationYear": "2078 BS",
+      "sourceType": "government_hosted_cdc_imprint_feedback_copy_pdf",
+      "verificationStatus": "needs_review",
+      "retrievedAt": "2026-12-29",
+      "coverage": [
+        "Grade 4 Nepali assessment specification",
+        "Grade 5 Nepali assessment specification",
+        "Nepali theoretical assessment blueprint",
+        "Nepali model question paper"
+      ],
+      "notes": "The accessible PDF's first page identifies the CDC as publisher and describes a Grade 4–5 Nepali specification grid based on the revised curriculum 2078. It is explicitly labelled “पृष्ठपोषण प्रति” (feedback copy). The extracted chart states 50 marks and 2 hours and is followed by a Grade 4 Nepali model paper. This is an assessment-specification source, not the full curriculum learning-outcome table. It does not by itself verify or replace the 67 held Grade 4–5 Nepali learning outcomes. Treat it as a separate feedback-copy source until final/adopted status and its relationship to CDC E-Library resource 11152 are confirmed."
+    },
+    {
+      "code": "CDC-G4-8-PROJECT-PRACTICAL-FACILITATION-2082",
+      "title": "आन्तरिक मूल्याङ्कनमा परियोजना तथा प्रयोगात्मक कार्य सञ्चालन सहजीकरण पुस्तिका, २०८२ (आधारभूत तह, कक्षा ४-८)",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/content/608/",
+      "publicationYear": "2082 BS",
+      "publicationDate": "2083-01-12 BS",
+      "sourceType": "official_guidance_publication_page",
+      "verificationStatus": "catalog_verified",
+      "retrievedAt": "2026-12-29",
+      "coverage": [
+        "Basic Level Grades 4-8 project-work facilitation",
+        "Practical-work facilitation",
+        "Language-skills and project-work activity guidance",
+        "Internal assessment support"
+      ],
+      "notes": "The official CDC publication page identifies this 2082 BS handbook for Basic Level Grades 4-8 and lists its publication date as 12 Baisakh 2083. Search-indexed text from an externally hosted copy is explicitly marked 'पृष्ठ पोषण प्रति' (feedback copy) and describes language-skill and project-work facilitation. The official PDF has not yet been independently downloaded and visually inspected. Treat this as supplementary guidance, not as the 2078 curriculum, not as an adopted curriculum amendment, and not as evidence to verify the 32 held Grade 4-5 Mathematics PROJECT nodes or the 67 held Nepali learning outcomes."
+    },
+    {
+      "code": "CDC-G4-MATHEMATICS-TEXTBOOK-TRANSLATED-2022",
+      "title": "गणित कक्षा ४ (अनुवादित संस्करण २०२२)",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/content/130/maths-class-4/",
+      "documentUrl": "https://moecdc.gov.np/storage/gallery/1708926663.pdf",
+      "publicationYear": "2022",
+      "sourceType": "official_textbook_publication_page",
+      "verificationStatus": "catalog_verified",
+      "retrievedAt": "2026-12-29",
+      "coverage": [
+        "Grade 4 Mathematics textbook",
+        "English translated edition 2022",
+        "Official CDC publication page"
+      ],
+      "notes": "The official CDC publication page identifies the Grade 4 Mathematics translated edition (2022) and provides a 231-page PDF viewer. The CDC Library Grade Four catalogue separately lists 'My Mathematics - Grade 4 (English Translation)'. The PDF could not be independently opened and visually inspected in this pass, so title-page details, edition/curriculum-version alignment and all project/activity crosswalks remain unverified. This translated edition is kept distinct from the existing Nepali Grade 4 Mathematics textbook record (2079 BS); do not infer that it replaces that edition or use it to verify any 2078 curriculum project node until its PDF and exact task text are checked."
+    },
+    {
+      "code": "CDC-G4-MATH-TEACHER-GUIDE-2080",
+      "title": "शिक्षक निर्देशिका गणित कक्षा ४ (२०८०)",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://www.moecdc.gov.np/content/641/teacher-guide-mathematics-class-4/",
+      "documentUrl": "https://www.moecdc.gov.np/storage/gallery/1698905900.pdf",
+      "publicationYear": "2080 BS",
+      "sourceType": "official_teacher_guide_publication_page",
+      "verificationStatus": "catalog_verified",
+      "retrievedAt": "2026-12-29",
+      "coverage": [
+        "Grade 4 Mathematics teacher guide",
+        "Teaching and learning facilitation",
+        "Grade 4 Mathematics classroom activities"
+      ],
+      "notes": "The official CDC teacher-guide category lists 'शिक्षक निर्देशिका गणित कक्षा ४' with a publication date of 5 Baisakh 2083, and the official CDC detail page identifies the same title. A public index of CDC educational resources supplies the likely PDF path ending 1698905900.pdf and labels the guide 2080 BS; the official PDF itself could not be independently opened or visually inspected in this pass. Therefore only the publication-page listing is catalog-verified. Do not use the guide to verify the 15 Grade 4 Mathematics PROJECT nodes or extract activity content until the PDF title page, edition, and exact project/activity text are inspected. Treat it as teacher guidance, not a replacement for the 2078 curriculum."
+    },
+    {
+      "code": "CDC-G5-MATH-TEACHER-GUIDE-2081",
+      "title": "शिक्षक निर्देशिका गणित कक्षा ५ (२०८१)",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/content/633/teacher-guide-class-5-maths/",
+      "documentUrl": "https://moecdc.gov.np/storage/gallery/1725358310.pdf",
+      "publicationYear": "2081 BS",
+      "sourceType": "official_teacher_guide_publication_page",
+      "verificationStatus": "catalog_verified",
+      "retrievedAt": "2026-12-29",
+      "coverage": [
+        "Grade 5 Mathematics teacher guide",
+        "Teaching and learning facilitation",
+        "Grade 5 Mathematics classroom activities"
+      ],
+      "notes": "The official CDC publication page identifies the Grade 5 Mathematics teacher guide, and the official CDC teacher-guide category lists the Grade 5 Mathematics guide. The likely PDF path ending 1725358310.pdf is identified by a public index of CDC educational resources, but the PDF itself has not yet been independently opened or visually inspected in this pass. Only the official publication-page listing is catalog-verified. Do not use this guide to verify the 17 Grade 5 Mathematics PROJECT nodes or extract activity content until the PDF title page, edition and exact project/activity text are inspected. Treat it as teacher guidance, not a replacement for the 2078 curriculum."
+    }
+  ]
+}

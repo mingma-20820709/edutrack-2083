@@ -1,0 +1,2052 @@
+{
+  "formatVersion": 1,
+  "datasetCode": "CDC-SEC-2081-G10-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM",
+  "datasetVersion": "1.0.0",
+  "status": "verified",
+  "generatedAt": "2026-12-27",
+  "coverageNote": "Verified Grade 10 slice of the official CDC Optional Computer Science Curriculum for Grades 9-10. Includes five Grade 10 areas, 45 detailed content topics, practical tasks, one official project-work description, five Grade 10 area teaching-activity summaries, 32 Grade 10 learning outcomes, five shared Grades 9-10 facilitation approaches, and the 4-credit/128-hour workload and 50:50 internal/external assessment framework, including the 50:50 internal/external split, internal evaluation components, and external cognitive-level weighting. Grade 9-specific outcomes and content are excluded. This is curriculum data, not the separate Grade 10 textbook edition published in 2082.",
+  "sources": [
+    {
+      "code": "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10",
+      "title": "Computer Science Curriculum, Grades 9–10",
+      "publisher": "Government of Nepal, Ministry of Education, Science and Technology; Curriculum Development Centre",
+      "url": "https://moecdc.gov.np/storage/gallery/1726386456.pdf",
+      "publicationYear": "2081 BS (CDC publication PDF; catalogue textbook edition is separately 2082)",
+      "retrievedAt": "2026-12-27"
+    }
+  ],
+  "collections": {
+    "cdc_curriculum_frameworks": [
+      {
+        "code": "NCF-2076",
+        "title": "National Curriculum Framework for School Education, 2076",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
+        ]
+      }
+    ],
+    "cdc_curriculum_versions": [
+      {
+        "code": "SEC-2081-G9-10-OPTIONAL-CS",
+        "title": "Optional Computer Science Curriculum — Grades 9 and 10",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
+        ],
+        "parentCode": "NCF-2076",
+        "frameworkCode": "NCF-2076",
+        "edition": "2081 BS",
+        "coverage": "Grades 9 and 10"
+      }
+    ],
+    "cdc_education_levels": [
+      {
+        "code": "SECONDARY",
+        "title": "Secondary Education",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
+        ],
+        "order": 3
+      }
+    ],
+    "cdc_grades": [
+      {
+        "code": "G10",
+        "title": "Grade 10",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
+        ],
+        "parentCode": "SECONDARY",
+        "gradeNumber": 10,
+        "order": 10
+      }
+    ],
+    "cdc_programmes": [
+      {
+        "code": "GENERAL-SECONDARY",
+        "title": "General Secondary Education",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
+        ],
+        "educationLevelCode": "SECONDARY"
+      }
+    ],
+    "cdc_subjects": [
+      {
+        "code": "OPTIONAL-COMPUTER-SCIENCE",
+        "title": "Optional Computer Science",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
+        ],
+        "subjectArea": "Computer Science"
+      }
+    ],
+    "cdc_curriculum_subjects": [
+      {
+        "code": "SEC2081-G10-OPTIONAL-CS",
+        "title": "Optional Computer Science — Grade 10",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
+        ],
+        "parentCode": "OPTIONAL-COMPUTER-SCIENCE",
+        "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
+        "gradeCode": "G10",
+        "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
+        "programmeCode": "GENERAL-SECONDARY"
+      }
+    ],
+    "cdc_workload_rules": [],
+    "cdc_subject_workloads": [
+      {
+        "code": "SEC2081-G10-OCS-WORKLOAD",
+        "title": "Grade 10 Optional Computer Science prescribed workload",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
+        ],
+        "parentCode": "OPTIONAL-COMPUTER-SCIENCE",
+        "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
+        "gradeCode": "G10",
+        "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
+        "programmeCode": "GENERAL-SECONDARY",
+        "creditHours": 4,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "assessmentInternalPercent": 50,
+        "assessmentExternalPercent": 50,
+        "theoryHours": 64,
+        "practicalHours": 64
+      }
+    ],
+    "cdc_textbooks": [],
+    "cdc_textbook_editions": [],
+    "cdc_content_nodes": [
+      {
+        "code": "CDC-SEC2081-G10-OCS-U01",
+        "title": "Computer Network and Communication",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
+        ],
+        "nodeType": "THEME",
+        "order": 1,
+        "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
+        "gradeCode": "G10",
+        "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
+        "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
+        "sourcePage": "13-20",
+        "annualWorkingHours": 20,
+        "workloadBasis": "official",
+        "evaluationTechniques": [
+          "Quizzes and tests",
+          "Peer evaluation",
+          "Presentation"
+        ]
+      },
+      {
+        "code": "CDC-SEC2081-G10-OCS-U01-TOPIC-01",
+        "title": "Concept of telecommunication and key terminology: definition, broadband, bandwidth, throughput, 3G/4G/5G, data packets and frequency",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "CDC-SEC2081-G10-OCS-U01",
+        "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
+        "gradeCode": "G10",
+        "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
+        "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
+        "sourcePage": "13-16"
+      },
+      {
+        "code": "CDC-SEC2081-G10-OCS-U01-TOPIC-02",
+        "title": "Communication media: wired (CAT6, optical fiber) and wireless (Wi-Fi, Bluetooth, RFID and satellites)",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "CDC-SEC2081-G10-OCS-U01",
+        "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
+        "gradeCode": "G10",
+        "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
+        "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
+        "sourcePage": "13-16"
+      },
+      {
+        "code": "CDC-SEC2081-G10-OCS-U01-TOPIC-03",
+        "title": "Connectors: RJ45 and media converter",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "CDC-SEC2081-G10-OCS-U01",
+        "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
+        "gradeCode": "G10",
+        "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
+        "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
+        "sourcePage": "13-16"
+      },
+      {
+        "code": "CDC-SEC2081-G10-OCS-U01-TOPIC-04",
+        "title": "Networking devices: repeater, hub, switch, bridge and router",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "CDC-SEC2081-G10-OCS-U01",
+        "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
+        "gradeCode": "G10",
+        "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
+        "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
+        "sourcePage": "13-16"
+      },
+      {
+        "code": "CDC-SEC2081-G10-OCS-U01-TOPIC-05",
+        "title": "Network topologies: bus, star, ring and hybrid",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
+        ],
+        "nodeType": "TOPIC",
+        "order": 5,
+        "parentCode": "CDC-SEC2081-G10-OCS-U01",
+        "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
+        "gradeCode": "G10",
+        "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
+        "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
+        "sourcePage": "13-16"
+      },
+      {
+        "code": "CDC-SEC2081-G10-OCS-U01-TOPIC-06",
+        "title": "Networks by coverage: PAN, LAN, MAN and WAN",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
+        ],
+        "nodeType": "TOPIC",
+        "order": 6,
+        "parentCode": "CDC-SEC2081-G10-OCS-U01",
+        "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
+        "gradeCode": "G10",
+        "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
+        "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
+        "sourcePage": "13-16"
+      },
+      {
+        "code": "CDC-SEC2081-G10-OCS-U01-TOPIC-07",
+        "title": "Network architecture: client-server and peer-to-peer",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
+        ],
+        "nodeType": "TOPIC",
+        "order": 7,
+        "parentCode": "CDC-SEC2081-G10-OCS-U01",
+        "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
+        "gradeCode": "G10",
+        "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
+        "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
+        "sourcePage": "13-16"
+      },
+      {
+        "code": "CDC-SEC2081-G10-OCS-U01-TOPIC-08",
+        "title": "IP addressing: IPv4 and IPv6",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
+        ],
+        "nodeType": "TOPIC",
+        "order": 8,
+        "parentCode": "CDC-SEC2081-G10-OCS-U01",
+        "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
+        "gradeCode": "G10",
+        "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
+        "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
+        "sourcePage": "13-16"
+      },
+      {
+        "code": "CDC-SEC2081-G10-OCS-U01-TOPIC-09",
+        "title": "Internet, intranet and extranet",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
+        ],
+        "nodeType": "TOPIC",
+        "order": 9,
+        "parentCode": "CDC-SEC2081-G10-OCS-U01",
+        "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
+        "gradeCode": "G10",
+        "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
+        "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
+        "sourcePage": "13-16"
+      },
+      {
+        "code": "CDC-SEC2081-G10-OCS-U01-PRACTICAL-01",
+        "title": "Demonstrate and identify networking devices and cables.",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
+        ],
+        "nodeType": "PRACTICAL",
+        "order": 1,
+        "parentCode": "CDC-SEC2081-G10-OCS-U01",
+        "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
+        "gradeCode": "G10",
+        "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
+        "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
+        "sourcePage": "13-16"
+      },
+      {
+        "code": "CDC-SEC2081-G10-OCS-U01-PRACTICAL-02",
+        "title": "Check the IP address and default gateway.",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
+        ],
+        "nodeType": "PRACTICAL",
+        "order": 2,
+        "parentCode": "CDC-SEC2081-G10-OCS-U01",
+        "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
+        "gradeCode": "G10",
+        "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
+        "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
+        "sourcePage": "13-16"
+      },
+      {
+        "code": "CDC-SEC2081-G10-OCS-U01-PRACTICAL-03",
+        "title": "Demonstrate ping, ipconfig, tracert and nslookup commands.",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
+        ],
+        "nodeType": "PRACTICAL",
+        "order": 3,
+        "parentCode": "CDC-SEC2081-G10-OCS-U01",
+        "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
+        "gradeCode": "G10",
+        "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
+        "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
+        "sourcePage": "13-16"
+      },
+      {
+        "code": "CDC-SEC2081-G10-OCS-U01-PRACTICAL-04",
+        "title": "Demonstrate RJ45 and fibre connectors.",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
+        ],
+        "nodeType": "PRACTICAL",
+        "order": 4,
+        "parentCode": "CDC-SEC2081-G10-OCS-U01",
+        "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
+        "gradeCode": "G10",
+        "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
+        "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
+        "sourcePage": "13-16"
+      },
+      {
+        "code": "CDC-SEC2081-G10-OCS-U01-TEACHING-ACTIVITY-01",
+        "title": "Use visuals and animations; demonstrate networking devices; discuss protocols and standards; organize practical group activities.",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
+        ],
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 1,
+        "parentCode": "CDC-SEC2081-G10-OCS-U01",
+        "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
+        "gradeCode": "G10",
+        "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
+        "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
+        "sourcePage": "19-20"
+      },
+      {
+        "code": "CDC-SEC2081-G10-OCS-U02",
+        "title": "Database Management System",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
+        ],
+        "nodeType": "THEME",
+        "order": 2,
+        "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
+        "gradeCode": "G10",
+        "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
+        "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
+        "sourcePage": "13-20",
+        "annualWorkingHours": 26,
+        "workloadBasis": "official",
+        "evaluationTechniques": [
+          "Quizzes and tests",
+          "Peer evaluation",
+          "Presentation"
+        ]
+      },
+      {
+        "code": "CDC-SEC2081-G10-OCS-U02-TOPIC-01",
+        "title": "Definition, importance and application of database",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "CDC-SEC2081-G10-OCS-U02",
+        "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
+        "gradeCode": "G10",
+        "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
+        "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
+        "sourcePage": "13-16"
+      },
+      {
+        "code": "CDC-SEC2081-G10-OCS-U02-TOPIC-02",
+        "title": "Data, information, database and DBMS",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "CDC-SEC2081-G10-OCS-U02",
+        "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
+        "gradeCode": "G10",
+        "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
+        "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
+        "sourcePage": "13-16"
+      },
+      {
+        "code": "CDC-SEC2081-G10-OCS-U02-TOPIC-03",
+        "title": "Data types: int, varchar, datetime, currency, etc.",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "CDC-SEC2081-G10-OCS-U02",
+        "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
+        "gradeCode": "G10",
+        "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
+        "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
+        "sourcePage": "13-16"
+      },
+      {
+        "code": "CDC-SEC2081-G10-OCS-U02-TOPIC-04",
+        "title": "Tables, rows and columns",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "CDC-SEC2081-G10-OCS-U02",
+        "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
+        "gradeCode": "G10",
+        "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
+        "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
+        "sourcePage": "13-16"
+      },
+      {
+        "code": "CDC-SEC2081-G10-OCS-U02-TOPIC-05",
+        "title": "Keys: primary key and foreign key",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
+        ],
+        "nodeType": "TOPIC",
+        "order": 5,
+        "parentCode": "CDC-SEC2081-G10-OCS-U02",
+        "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
+        "gradeCode": "G10",
+        "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
+        "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
+        "sourcePage": "13-16"
+      },
+      {
+        "code": "CDC-SEC2081-G10-OCS-U02-TOPIC-06",
+        "title": "Introduction to MySQL: tables, queries and reports",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
+        ],
+        "nodeType": "TOPIC",
+        "order": 6,
+        "parentCode": "CDC-SEC2081-G10-OCS-U02",
+        "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
+        "gradeCode": "G10",
+        "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
+        "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
+        "sourcePage": "13-16"
+      },
+      {
+        "code": "CDC-SEC2081-G10-OCS-U02-TOPIC-07",
+        "title": "DDL statements: CREATE, ALTER and DROP",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
+        ],
+        "nodeType": "TOPIC",
+        "order": 7,
+        "parentCode": "CDC-SEC2081-G10-OCS-U02",
+        "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
+        "gradeCode": "G10",
+        "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
+        "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
+        "sourcePage": "13-16"
+      },
+      {
+        "code": "CDC-SEC2081-G10-OCS-U02-TOPIC-08",
+        "title": "DML statements: SELECT, INSERT, UPDATE and DELETE",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
+        ],
+        "nodeType": "TOPIC",
+        "order": 8,
+        "parentCode": "CDC-SEC2081-G10-OCS-U02",
+        "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
+        "gradeCode": "G10",
+        "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
+        "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
+        "sourcePage": "13-16"
+      },
+      {
+        "code": "CDC-SEC2081-G10-OCS-U02-PRACTICAL-01",
+        "title": "Install an open-source database application such as MySQL.",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
+        ],
+        "nodeType": "PRACTICAL",
+        "order": 1,
+        "parentCode": "CDC-SEC2081-G10-OCS-U02",
+        "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
+        "gradeCode": "G10",
+        "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
+        "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
+        "sourcePage": "13-16"
+      },
+      {
+        "code": "CDC-SEC2081-G10-OCS-U02-PRACTICAL-02",
+        "title": "Create a database and tables with appropriate attributes and data types.",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
+        ],
+        "nodeType": "PRACTICAL",
+        "order": 2,
+        "parentCode": "CDC-SEC2081-G10-OCS-U02",
+        "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
+        "gradeCode": "G10",
+        "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
+        "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
+        "sourcePage": "13-16"
+      },
+      {
+        "code": "CDC-SEC2081-G10-OCS-U02-PRACTICAL-03",
+        "title": "Implement primary keys and define relationships using foreign keys.",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
+        ],
+        "nodeType": "PRACTICAL",
+        "order": 3,
+        "parentCode": "CDC-SEC2081-G10-OCS-U02",
+        "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
+        "gradeCode": "G10",
+        "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
+        "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
+        "sourcePage": "13-16"
+      },
+      {
+        "code": "CDC-SEC2081-G10-OCS-U02-PRACTICAL-04",
+        "title": "Modify tables with ALTER; insert, select, filter, update and delete records.",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
+        ],
+        "nodeType": "PRACTICAL",
+        "order": 4,
+        "parentCode": "CDC-SEC2081-G10-OCS-U02",
+        "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
+        "gradeCode": "G10",
+        "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
+        "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
+        "sourcePage": "13-16"
+      },
+      {
+        "code": "CDC-SEC2081-G10-OCS-U02-TEACHING-ACTIVITY-01",
+        "title": "Install MySQL or PostgreSQL; visualize DBMS concepts; practise SQL statements and document each statement.",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
+        ],
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 1,
+        "parentCode": "CDC-SEC2081-G10-OCS-U02",
+        "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
+        "gradeCode": "G10",
+        "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
+        "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
+        "sourcePage": "19-20"
+      },
+      {
+        "code": "CDC-SEC2081-G10-OCS-U03",
+        "title": "Multimedia",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
+        ],
+        "nodeType": "THEME",
+        "order": 3,
+        "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
+        "gradeCode": "G10",
+        "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
+        "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
+        "sourcePage": "13-20",
+        "annualWorkingHours": 22,
+        "workloadBasis": "official",
+        "evaluationTechniques": [
+          "Quizzes and tests",
+          "Peer evaluation",
+          "Presentation"
+        ]
+      },
+      {
+        "code": "CDC-SEC2081-G10-OCS-U03-TOPIC-01",
+        "title": "Concept of multimedia technology",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "CDC-SEC2081-G10-OCS-U03",
+        "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
+        "gradeCode": "G10",
+        "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
+        "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
+        "sourcePage": "13-16"
+      },
+      {
+        "code": "CDC-SEC2081-G10-OCS-U03-TOPIC-02",
+        "title": "Multimedia components: text, graphics, audio, video and animation",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "CDC-SEC2081-G10-OCS-U03",
+        "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
+        "gradeCode": "G10",
+        "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
+        "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
+        "sourcePage": "13-16"
+      },
+      {
+        "code": "CDC-SEC2081-G10-OCS-U03-TOPIC-03",
+        "title": "Graphics: raster and vector concepts; PNG, GIF, JPG, SVG and PDF formats",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "CDC-SEC2081-G10-OCS-U03",
+        "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
+        "gradeCode": "G10",
+        "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
+        "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
+        "sourcePage": "13-16"
+      },
+      {
+        "code": "CDC-SEC2081-G10-OCS-U03-TOPIC-04",
+        "title": "Audio: waveform concept and MP3, AAC and WAV formats",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "CDC-SEC2081-G10-OCS-U03",
+        "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
+        "gradeCode": "G10",
+        "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
+        "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
+        "sourcePage": "13-16"
+      },
+      {
+        "code": "CDC-SEC2081-G10-OCS-U03-TOPIC-05",
+        "title": "Video: frame rate and SD/HD resolution; MP4, MOV and AVI formats",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
+        ],
+        "nodeType": "TOPIC",
+        "order": 5,
+        "parentCode": "CDC-SEC2081-G10-OCS-U03",
+        "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
+        "gradeCode": "G10",
+        "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
+        "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
+        "sourcePage": "13-16"
+      },
+      {
+        "code": "CDC-SEC2081-G10-OCS-U03-TOPIC-06",
+        "title": "Animation: 2D and 3D concepts",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
+        ],
+        "nodeType": "TOPIC",
+        "order": 6,
+        "parentCode": "CDC-SEC2081-G10-OCS-U03",
+        "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
+        "gradeCode": "G10",
+        "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
+        "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
+        "sourcePage": "13-16"
+      },
+      {
+        "code": "CDC-SEC2081-G10-OCS-U03-PRACTICAL-01",
+        "title": "Create and edit graphics using layers, text, shapes, image placement, selection and exporting.",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
+        ],
+        "nodeType": "PRACTICAL",
+        "order": 1,
+        "parentCode": "CDC-SEC2081-G10-OCS-U03",
+        "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
+        "gradeCode": "G10",
+        "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
+        "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
+        "sourcePage": "13-16"
+      },
+      {
+        "code": "CDC-SEC2081-G10-OCS-U03-PRACTICAL-02",
+        "title": "Record, import, cut, apply effects to and export audio.",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
+        ],
+        "nodeType": "PRACTICAL",
+        "order": 2,
+        "parentCode": "CDC-SEC2081-G10-OCS-U03",
+        "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
+        "gradeCode": "G10",
+        "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
+        "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
+        "sourcePage": "13-16"
+      },
+      {
+        "code": "CDC-SEC2081-G10-OCS-U03-PRACTICAL-03",
+        "title": "Import video, work with timelines, cut, add transitions/effects/text and export.",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
+        ],
+        "nodeType": "PRACTICAL",
+        "order": 3,
+        "parentCode": "CDC-SEC2081-G10-OCS-U03",
+        "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
+        "gradeCode": "G10",
+        "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
+        "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
+        "sourcePage": "13-16"
+      },
+      {
+        "code": "CDC-SEC2081-G10-OCS-U03-PROJECT-01",
+        "title": "Create, edit and finalize an image, audio or video file using accessible lab tools, then demonstrate the output in class.",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
+        ],
+        "nodeType": "PROJECT",
+        "order": 1,
+        "parentCode": "CDC-SEC2081-G10-OCS-U03",
+        "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
+        "gradeCode": "G10",
+        "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
+        "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
+        "sourcePage": "14-16"
+      },
+      {
+        "code": "CDC-SEC2081-G10-OCS-U03-TEACHING-ACTIVITY-01",
+        "title": "Present multimedia concepts; create, edit and publish images, audio and video using available editing tools.",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
+        ],
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 1,
+        "parentCode": "CDC-SEC2081-G10-OCS-U03",
+        "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
+        "gradeCode": "G10",
+        "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
+        "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
+        "sourcePage": "19-20"
+      },
+      {
+        "code": "CDC-SEC2081-G10-OCS-U04",
+        "title": "Programming in Python",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
+        ],
+        "nodeType": "THEME",
+        "order": 4,
+        "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
+        "gradeCode": "G10",
+        "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
+        "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
+        "sourcePage": "13-20",
+        "annualWorkingHours": 34,
+        "workloadBasis": "official",
+        "evaluationTechniques": [
+          "Quizzes and tests",
+          "Peer evaluation",
+          "Presentation"
+        ]
+      },
+      {
+        "code": "CDC-SEC2081-G10-OCS-U04-PRACTICAL-01",
+        "title": "Demonstrate the structure of user-defined functions.",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
+        ],
+        "nodeType": "PRACTICAL",
+        "order": 1,
+        "parentCode": "CDC-SEC2081-G10-OCS-U04",
+        "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
+        "gradeCode": "G10",
+        "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
+        "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
+        "sourcePage": "13-16"
+      },
+      {
+        "code": "CDC-SEC2081-G10-OCS-U04-PRACTICAL-02",
+        "title": "Install and use packages and libraries such as pandas, turtle and matplotlib.",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
+        ],
+        "nodeType": "PRACTICAL",
+        "order": 2,
+        "parentCode": "CDC-SEC2081-G10-OCS-U04",
+        "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
+        "gradeCode": "G10",
+        "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
+        "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
+        "sourcePage": "13-16"
+      },
+      {
+        "code": "CDC-SEC2081-G10-OCS-U04-PRACTICAL-03",
+        "title": "Draw shapes and fill colours using turtle.",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
+        ],
+        "nodeType": "PRACTICAL",
+        "order": 3,
+        "parentCode": "CDC-SEC2081-G10-OCS-U04",
+        "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
+        "gradeCode": "G10",
+        "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
+        "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
+        "sourcePage": "13-16"
+      },
+      {
+        "code": "CDC-SEC2081-G10-OCS-U04-PRACTICAL-04",
+        "title": "Read and write CSV files using file-handling concepts.",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
+        ],
+        "nodeType": "PRACTICAL",
+        "order": 4,
+        "parentCode": "CDC-SEC2081-G10-OCS-U04",
+        "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
+        "gradeCode": "G10",
+        "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
+        "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
+        "sourcePage": "13-16"
+      },
+      {
+        "code": "CDC-SEC2081-G10-OCS-U04-PRACTICAL-05",
+        "title": "Plot bar, line and pie charts using matplotlib.",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
+        ],
+        "nodeType": "PRACTICAL",
+        "order": 5,
+        "parentCode": "CDC-SEC2081-G10-OCS-U04",
+        "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
+        "gradeCode": "G10",
+        "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
+        "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
+        "sourcePage": "13-16"
+      },
+      {
+        "code": "CDC-SEC2081-G10-OCS-U04-PROJECT-01",
+        "title": "Develop a simple project using libraries, user-defined functions and visualization tools; prepare a report outlining the development process.",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
+        ],
+        "nodeType": "PROJECT",
+        "order": 1,
+        "parentCode": "CDC-SEC2081-G10-OCS-U04",
+        "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
+        "gradeCode": "G10",
+        "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
+        "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
+        "sourcePage": "14-16"
+      },
+      {
+        "code": "CDC-SEC2081-G10-OCS-U04-TEACHING-ACTIVITY-01",
+        "title": "Use interactive Python sessions; demonstrate syntax and practical work; review code collaboratively; debug errors; assign small projects.",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
+        ],
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 1,
+        "parentCode": "CDC-SEC2081-G10-OCS-U04",
+        "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
+        "gradeCode": "G10",
+        "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
+        "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
+        "sourcePage": "19-20"
+      },
+      {
+        "code": "CDC-SEC2081-G10-OCS-U05",
+        "title": "AI and Contemporary Technologies",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
+        ],
+        "nodeType": "THEME",
+        "order": 5,
+        "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
+        "gradeCode": "G10",
+        "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
+        "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
+        "sourcePage": "13-20",
+        "annualWorkingHours": 26,
+        "workloadBasis": "official",
+        "evaluationTechniques": [
+          "Quizzes and tests",
+          "Peer evaluation",
+          "Presentation"
+        ]
+      },
+      {
+        "code": "CDC-SEC2081-G10-OCS-U05-TOPIC-01",
+        "title": "Concepts of artificial intelligence and machine learning",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "CDC-SEC2081-G10-OCS-U05",
+        "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
+        "gradeCode": "G10",
+        "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
+        "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
+        "sourcePage": "13-16"
+      },
+      {
+        "code": "CDC-SEC2081-G10-OCS-U05-TOPIC-02",
+        "title": "Machine-learning techniques: supervised and unsupervised",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "CDC-SEC2081-G10-OCS-U05",
+        "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
+        "gradeCode": "G10",
+        "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
+        "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
+        "sourcePage": "13-16"
+      },
+      {
+        "code": "CDC-SEC2081-G10-OCS-U05-TOPIC-03",
+        "title": "AI in robotics and simulation of simple robotic tasks",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "CDC-SEC2081-G10-OCS-U05",
+        "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
+        "gradeCode": "G10",
+        "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
+        "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
+        "sourcePage": "13-16"
+      },
+      {
+        "code": "CDC-SEC2081-G10-OCS-U05-TOPIC-04",
+        "title": "Generative AI tools (examples in source: Copilot, ChatGPT and Gemini)",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "CDC-SEC2081-G10-OCS-U05",
+        "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
+        "gradeCode": "G10",
+        "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
+        "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
+        "sourcePage": "13-16"
+      },
+      {
+        "code": "CDC-SEC2081-G10-OCS-U05-TOPIC-05",
+        "title": "AI-integrated tools in documents, email and office suites",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
+        ],
+        "nodeType": "TOPIC",
+        "order": 5,
+        "parentCode": "CDC-SEC2081-G10-OCS-U05",
+        "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
+        "gradeCode": "G10",
+        "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
+        "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
+        "sourcePage": "13-16"
+      },
+      {
+        "code": "CDC-SEC2081-G10-OCS-U05-TOPIC-06",
+        "title": "AI ethics: bias, privacy and security",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
+        ],
+        "nodeType": "TOPIC",
+        "order": 6,
+        "parentCode": "CDC-SEC2081-G10-OCS-U05",
+        "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
+        "gradeCode": "G10",
+        "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
+        "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
+        "sourcePage": "13-16"
+      },
+      {
+        "code": "CDC-SEC2081-G10-OCS-U05-TOPIC-07",
+        "title": "Internet of Things (IoT) and applications",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
+        ],
+        "nodeType": "TOPIC",
+        "order": 7,
+        "parentCode": "CDC-SEC2081-G10-OCS-U05",
+        "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
+        "gradeCode": "G10",
+        "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
+        "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
+        "sourcePage": "13-16"
+      },
+      {
+        "code": "CDC-SEC2081-G10-OCS-U05-TOPIC-08",
+        "title": "Virtual reality and extended reality (XR)",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
+        ],
+        "nodeType": "TOPIC",
+        "order": 8,
+        "parentCode": "CDC-SEC2081-G10-OCS-U05",
+        "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
+        "gradeCode": "G10",
+        "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
+        "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
+        "sourcePage": "13-16"
+      },
+      {
+        "code": "CDC-SEC2081-G10-OCS-U05-TOPIC-09",
+        "title": "Cloud computing and applications",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
+        ],
+        "nodeType": "TOPIC",
+        "order": 9,
+        "parentCode": "CDC-SEC2081-G10-OCS-U05",
+        "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
+        "gradeCode": "G10",
+        "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
+        "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
+        "sourcePage": "13-16"
+      },
+      {
+        "code": "CDC-SEC2081-G10-OCS-U05-TOPIC-10",
+        "title": "E-commerce, e-governance and e-education",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
+        ],
+        "nodeType": "TOPIC",
+        "order": 10,
+        "parentCode": "CDC-SEC2081-G10-OCS-U05",
+        "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
+        "gradeCode": "G10",
+        "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
+        "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
+        "sourcePage": "13-16"
+      },
+      {
+        "code": "CDC-SEC2081-G10-OCS-U05-PRACTICAL-01",
+        "title": "Demonstrate AI-based robotics simulations.",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
+        ],
+        "nodeType": "PRACTICAL",
+        "order": 1,
+        "parentCode": "CDC-SEC2081-G10-OCS-U05",
+        "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
+        "gradeCode": "G10",
+        "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
+        "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
+        "sourcePage": "13-16"
+      },
+      {
+        "code": "CDC-SEC2081-G10-OCS-U05-PRACTICAL-02",
+        "title": "Explore generative AI tools as part of the learning process.",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
+        ],
+        "nodeType": "PRACTICAL",
+        "order": 2,
+        "parentCode": "CDC-SEC2081-G10-OCS-U05",
+        "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
+        "gradeCode": "G10",
+        "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
+        "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
+        "sourcePage": "13-16"
+      },
+      {
+        "code": "CDC-SEC2081-G10-OCS-U05-PRACTICAL-03",
+        "title": "Explore e-commerce, e-governance and e-education websites.",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
+        ],
+        "nodeType": "PRACTICAL",
+        "order": 3,
+        "parentCode": "CDC-SEC2081-G10-OCS-U05",
+        "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
+        "gradeCode": "G10",
+        "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
+        "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
+        "sourcePage": "13-16"
+      },
+      {
+        "code": "CDC-SEC2081-G10-OCS-U05-PRACTICAL-04",
+        "title": "Explore virtual tours and XR practices.",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
+        ],
+        "nodeType": "PRACTICAL",
+        "order": 4,
+        "parentCode": "CDC-SEC2081-G10-OCS-U05",
+        "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
+        "gradeCode": "G10",
+        "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
+        "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
+        "sourcePage": "13-16"
+      },
+      {
+        "code": "CDC-SEC2081-G10-OCS-U05-TEACHING-ACTIVITY-01",
+        "title": "Introduce key terminology; explore machine-learning tools and AI-integrated tools; allow exploration of emerging technologies while excluding rapidly changing topics from evaluation.",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
+        ],
+        "nodeType": "LEARNING_ACTIVITY",
+        "order": 1,
+        "parentCode": "CDC-SEC2081-G10-OCS-U05",
+        "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
+        "gradeCode": "G10",
+        "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
+        "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
+        "sourcePage": "19-20"
+      },
+      {
+        "code": "CDC-SEC2081-G9-10-OCS-FACILITATION-01",
+        "title": "Project-based learning: investigate, plan, design and complete real-world computer-science projects with check-ins and peer review.",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
+        ],
+        "nodeType": "TEACHING_METHOD",
+        "order": 1,
+        "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
+        "gradeCode": "G10",
+        "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
+        "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
+        "sourcePage": "21",
+        "scope": "shared Grades 9-10"
+      },
+      {
+        "code": "CDC-SEC2081-G9-10-OCS-FACILITATION-02",
+        "title": "Practical coding labs: progress from simple exercises to more complex coding, experimentation and problem-solving.",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
+        ],
+        "nodeType": "TEACHING_METHOD",
+        "order": 2,
+        "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
+        "gradeCode": "G10",
+        "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
+        "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
+        "sourcePage": "21",
+        "scope": "shared Grades 9-10"
+      },
+      {
+        "code": "CDC-SEC2081-G9-10-OCS-FACILITATION-03",
+        "title": "Collaborative group work: assign roles, present project outcomes and evaluate individual and group contributions.",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
+        ],
+        "nodeType": "TEACHING_METHOD",
+        "order": 3,
+        "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
+        "gradeCode": "G10",
+        "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
+        "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
+        "sourcePage": "21",
+        "scope": "shared Grades 9-10"
+      },
+      {
+        "code": "CDC-SEC2081-G9-10-OCS-FACILITATION-04",
+        "title": "Peer mentorship: pair experienced students with less experienced students for guidance and code review.",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
+        ],
+        "nodeType": "TEACHING_METHOD",
+        "order": 4,
+        "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
+        "gradeCode": "G10",
+        "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
+        "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
+        "sourcePage": "21",
+        "scope": "shared Grades 9-10"
+      },
+      {
+        "code": "CDC-SEC2081-G9-10-OCS-FACILITATION-05",
+        "title": "Gamification and coding challenges: use contests, coding clubs, leaderboards, badges and achievements.",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
+        ],
+        "nodeType": "TEACHING_METHOD",
+        "order": 5,
+        "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
+        "gradeCode": "G10",
+        "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
+        "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
+        "sourcePage": "21",
+        "scope": "shared Grades 9-10"
+      },
+      {
+        "code": "CDC-SEC2081-G10-OCS-U04-TOPIC-01",
+        "title": "Revision of the basics of Python",
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "CDC-SEC2081-G10-OCS-U04",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
+        ],
+        "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
+        "gradeCode": "G10",
+        "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
+        "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
+        "sourcePage": "15-16"
+      },
+      {
+        "code": "CDC-SEC2081-G10-OCS-U04-TOPIC-02",
+        "title": "User-defined functions: scope, parameter, argument, return type and parameter passing",
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "CDC-SEC2081-G10-OCS-U04",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
+        ],
+        "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
+        "gradeCode": "G10",
+        "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
+        "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
+        "sourcePage": "15-16"
+      },
+      {
+        "code": "CDC-SEC2081-G10-OCS-U04-TOPIC-03",
+        "title": "Concept of libraries and packages in Python",
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "CDC-SEC2081-G10-OCS-U04",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
+        ],
+        "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
+        "gradeCode": "G10",
+        "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
+        "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
+        "sourcePage": "15-16"
+      },
+      {
+        "code": "CDC-SEC2081-G10-OCS-U04-SUBTOPIC-03-01",
+        "title": "Importing and using standard libraries",
+        "nodeType": "SUBTOPIC",
+        "order": 1,
+        "parentCode": "CDC-SEC2081-G10-OCS-U04-TOPIC-03",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
+        ],
+        "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
+        "gradeCode": "G10",
+        "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
+        "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
+        "sourcePage": "15-16"
+      },
+      {
+        "code": "CDC-SEC2081-G10-OCS-U04-SUBTOPIC-03-02",
+        "title": "Introduction to popular libraries: math, random, pandas, turtle and matplotlib",
+        "nodeType": "SUBTOPIC",
+        "order": 2,
+        "parentCode": "CDC-SEC2081-G10-OCS-U04-TOPIC-03",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
+        ],
+        "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
+        "gradeCode": "G10",
+        "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
+        "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
+        "sourcePage": "15-16"
+      },
+      {
+        "code": "CDC-SEC2081-G10-OCS-U04-TOPIC-04",
+        "title": "Graphics using Turtle: define and draw turtle; forward, backward, left, right, penup, color, fillcolor and shape functions",
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "CDC-SEC2081-G10-OCS-U04",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
+        ],
+        "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
+        "gradeCode": "G10",
+        "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
+        "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
+        "sourcePage": "15-16"
+      },
+      {
+        "code": "CDC-SEC2081-G10-OCS-U04-TOPIC-05",
+        "title": "Error handling: errors and exceptions; try-except blocks",
+        "nodeType": "TOPIC",
+        "order": 5,
+        "parentCode": "CDC-SEC2081-G10-OCS-U04",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
+        ],
+        "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
+        "gradeCode": "G10",
+        "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
+        "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
+        "sourcePage": "15-16"
+      },
+      {
+        "code": "CDC-SEC2081-G10-OCS-U04-TOPIC-06",
+        "title": "File handling using Python libraries",
+        "nodeType": "TOPIC",
+        "order": 6,
+        "parentCode": "CDC-SEC2081-G10-OCS-U04",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
+        ],
+        "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
+        "gradeCode": "G10",
+        "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
+        "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
+        "sourcePage": "15-16"
+      },
+      {
+        "code": "CDC-SEC2081-G10-OCS-U04-SUBTOPIC-06-01",
+        "title": "Concept of file handling in Python",
+        "nodeType": "SUBTOPIC",
+        "order": 1,
+        "parentCode": "CDC-SEC2081-G10-OCS-U04-TOPIC-06",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
+        ],
+        "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
+        "gradeCode": "G10",
+        "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
+        "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
+        "sourcePage": "15-16"
+      },
+      {
+        "code": "CDC-SEC2081-G10-OCS-U04-SUBTOPIC-06-02",
+        "title": "File handling modes: read, write and append",
+        "nodeType": "SUBTOPIC",
+        "order": 2,
+        "parentCode": "CDC-SEC2081-G10-OCS-U04-TOPIC-06",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
+        ],
+        "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
+        "gradeCode": "G10",
+        "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
+        "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
+        "sourcePage": "15-16"
+      },
+      {
+        "code": "CDC-SEC2081-G10-OCS-U04-SUBTOPIC-06-03",
+        "title": "Read and write CSV files using a standard library (for example, pandas)",
+        "nodeType": "SUBTOPIC",
+        "order": 3,
+        "parentCode": "CDC-SEC2081-G10-OCS-U04-TOPIC-06",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
+        ],
+        "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
+        "gradeCode": "G10",
+        "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
+        "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
+        "sourcePage": "15-16"
+      },
+      {
+        "code": "CDC-SEC2081-G10-OCS-U04-TOPIC-07",
+        "title": "Data visualization using suitable packages (for example, matplotlib, plotly or ggplot): line chart, pie plot and bar graph",
+        "nodeType": "TOPIC",
+        "order": 7,
+        "parentCode": "CDC-SEC2081-G10-OCS-U04",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
+        ],
+        "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
+        "gradeCode": "G10",
+        "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
+        "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
+        "sourcePage": "15-16"
+      },
+      {
+        "code": "CDC-SEC2081-G10-OCS-ASSESSMENT-FORMATIVE",
+        "title": "Formative evaluation: class tests, unit tests, oral question-answer, reflective writing, project work, practical work and home assignments.",
+        "order": 1,
+        "parentCode": null,
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
+        ],
+        "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
+        "gradeCode": "G10",
+        "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
+        "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
+        "sourcePage": "21-23",
+        "nodeType": "ASSESSMENT"
+      },
+      {
+        "code": "CDC-SEC2081-G10-OCS-ASSESSMENT-INTERNAL",
+        "title": "Internal evaluation: 50% of total marks; practical and project work 35%, trimester examinations 10%, classroom participation 5%.",
+        "order": 2,
+        "parentCode": null,
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
+        ],
+        "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
+        "gradeCode": "G10",
+        "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
+        "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
+        "sourcePage": "21-23",
+        "nodeType": "ASSESSMENT"
+      },
+      {
+        "code": "CDC-SEC2081-G10-OCS-ASSESSMENT-INTERNAL-RUBRIC",
+        "title": "Internal practical/project and participation rubric: classroom attendance 2%; homework, classwork, project/practical participation and learning engagement 3%; practical performance 20%; practical records 5%; project performance 5%; project records 5%; trimester test 10%.",
+        "order": 3,
+        "parentCode": null,
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
+        ],
+        "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
+        "gradeCode": "G10",
+        "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
+        "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
+        "sourcePage": "21-23",
+        "nodeType": "ASSESSMENT"
+      },
+      {
+        "code": "CDC-SEC2081-G10-OCS-ASSESSMENT-EXTERNAL",
+        "title": "External/final evaluation: written examination, 50% of total marks, based on the CDC specification grid.",
+        "order": 4,
+        "parentCode": null,
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
+        ],
+        "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
+        "gradeCode": "G10",
+        "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
+        "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
+        "sourcePage": "21-23",
+        "nodeType": "ASSESSMENT"
+      },
+      {
+        "code": "CDC-SEC2081-G10-OCS-ASSESSMENT-BLOOM-GRID",
+        "title": "External examination cognitive-level weighting: remembering 15%, understanding 30%, applying 30%, and higher ability (analysing, evaluating and creating) 25%.",
+        "order": 5,
+        "parentCode": null,
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
+        ],
+        "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
+        "gradeCode": "G10",
+        "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
+        "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
+        "sourcePage": "21-23",
+        "nodeType": "ASSESSMENT"
+      }
+    ],
+    "cdc_learning_outcomes": [
+      {
+        "code": "SEC2081-G10-OCS-LO-01",
+        "title": "Define telecommunication and common terminology.",
+        "skillArea": "OPTIONAL_COMPUTER_SCIENCE",
+        "order": 1,
+        "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
+        "gradeCode": "G10",
+        "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
+        "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
+        ],
+        "areaTitle": "Computer Network and Communication",
+        "sourcePage": "6-7"
+      },
+      {
+        "code": "SEC2081-G10-OCS-LO-02",
+        "title": "Describe wire and wireless communication media and channels.",
+        "skillArea": "OPTIONAL_COMPUTER_SCIENCE",
+        "order": 2,
+        "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
+        "gradeCode": "G10",
+        "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
+        "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
+        ],
+        "areaTitle": "Computer Network and Communication",
+        "sourcePage": "6-7"
+      },
+      {
+        "code": "SEC2081-G10-OCS-LO-03",
+        "title": "Demonstrate CAT and optical fiber connectors.",
+        "skillArea": "OPTIONAL_COMPUTER_SCIENCE",
+        "order": 3,
+        "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
+        "gradeCode": "G10",
+        "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
+        "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
+        ],
+        "areaTitle": "Computer Network and Communication",
+        "sourcePage": "6-7"
+      },
+      {
+        "code": "SEC2081-G10-OCS-LO-04",
+        "title": "Explain networking devices and their features.",
+        "skillArea": "OPTIONAL_COMPUTER_SCIENCE",
+        "order": 4,
+        "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
+        "gradeCode": "G10",
+        "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
+        "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
+        ],
+        "areaTitle": "Computer Network and Communication",
+        "sourcePage": "6-7"
+      },
+      {
+        "code": "SEC2081-G10-OCS-LO-05",
+        "title": "Describe types of networks.",
+        "skillArea": "OPTIONAL_COMPUTER_SCIENCE",
+        "order": 5,
+        "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
+        "gradeCode": "G10",
+        "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
+        "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
+        ],
+        "areaTitle": "Computer Network and Communication",
+        "sourcePage": "6-7"
+      },
+      {
+        "code": "SEC2081-G10-OCS-LO-06",
+        "title": "Differentiate between the internet, intranet, and extranet.",
+        "skillArea": "OPTIONAL_COMPUTER_SCIENCE",
+        "order": 6,
+        "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
+        "gradeCode": "G10",
+        "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
+        "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
+        ],
+        "areaTitle": "Computer Network and Communication",
+        "sourcePage": "6-7"
+      },
+      {
+        "code": "SEC2081-G10-OCS-LO-07",
+        "title": "Describe types of network architecture.",
+        "skillArea": "OPTIONAL_COMPUTER_SCIENCE",
+        "order": 7,
+        "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
+        "gradeCode": "G10",
+        "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
+        "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
+        ],
+        "areaTitle": "Computer Network and Communication",
+        "sourcePage": "6-7"
+      },
+      {
+        "code": "SEC2081-G10-OCS-LO-08",
+        "title": "Define the concept of database.",
+        "skillArea": "OPTIONAL_COMPUTER_SCIENCE",
+        "order": 8,
+        "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
+        "gradeCode": "G10",
+        "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
+        "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
+        ],
+        "areaTitle": "Database Management System",
+        "sourcePage": "6-7"
+      },
+      {
+        "code": "SEC2081-G10-OCS-LO-09",
+        "title": "Differentiate data, database and DBMS.",
+        "skillArea": "OPTIONAL_COMPUTER_SCIENCE",
+        "order": 9,
+        "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
+        "gradeCode": "G10",
+        "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
+        "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
+        ],
+        "areaTitle": "Database Management System",
+        "sourcePage": "6-7"
+      },
+      {
+        "code": "SEC2081-G10-OCS-LO-10",
+        "title": "Describe different data types used in DBMS.",
+        "skillArea": "OPTIONAL_COMPUTER_SCIENCE",
+        "order": 10,
+        "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
+        "gradeCode": "G10",
+        "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
+        "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
+        ],
+        "areaTitle": "Database Management System",
+        "sourcePage": "6-7"
+      },
+      {
+        "code": "SEC2081-G10-OCS-LO-11",
+        "title": "Explain fields, records and keys in DBMS.",
+        "skillArea": "OPTIONAL_COMPUTER_SCIENCE",
+        "order": 11,
+        "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
+        "gradeCode": "G10",
+        "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
+        "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
+        ],
+        "areaTitle": "Database Management System",
+        "sourcePage": "6-7"
+      },
+      {
+        "code": "SEC2081-G10-OCS-LO-12",
+        "title": "Illustrate the types of relationships.",
+        "skillArea": "OPTIONAL_COMPUTER_SCIENCE",
+        "order": 12,
+        "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
+        "gradeCode": "G10",
+        "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
+        "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
+        ],
+        "areaTitle": "Database Management System",
+        "sourcePage": "6-7"
+      },
+      {
+        "code": "SEC2081-G10-OCS-LO-13",
+        "title": "Operate MySQL or similar open-source DBMS software.",
+        "skillArea": "OPTIONAL_COMPUTER_SCIENCE",
+        "order": 13,
+        "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
+        "gradeCode": "G10",
+        "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
+        "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
+        ],
+        "areaTitle": "Database Management System",
+        "sourcePage": "6-7"
+      },
+      {
+        "code": "SEC2081-G10-OCS-LO-14",
+        "title": "Apply DDL and DML statements in SQL.",
+        "skillArea": "OPTIONAL_COMPUTER_SCIENCE",
+        "order": 14,
+        "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
+        "gradeCode": "G10",
+        "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
+        "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
+        ],
+        "areaTitle": "Database Management System",
+        "sourcePage": "6-7"
+      },
+      {
+        "code": "SEC2081-G10-OCS-LO-15",
+        "title": "Define the concept of multimedia.",
+        "skillArea": "OPTIONAL_COMPUTER_SCIENCE",
+        "order": 15,
+        "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
+        "gradeCode": "G10",
+        "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
+        "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
+        ],
+        "areaTitle": "Multimedia",
+        "sourcePage": "6-7"
+      },
+      {
+        "code": "SEC2081-G10-OCS-LO-16",
+        "title": "Explain the major components of multimedia.",
+        "skillArea": "OPTIONAL_COMPUTER_SCIENCE",
+        "order": 16,
+        "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
+        "gradeCode": "G10",
+        "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
+        "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
+        ],
+        "areaTitle": "Multimedia",
+        "sourcePage": "6-7"
+      },
+      {
+        "code": "SEC2081-G10-OCS-LO-17",
+        "title": "Demonstrate graphical file formats and manipulate images.",
+        "skillArea": "OPTIONAL_COMPUTER_SCIENCE",
+        "order": 17,
+        "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
+        "gradeCode": "G10",
+        "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
+        "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
+        ],
+        "areaTitle": "Multimedia",
+        "sourcePage": "6-7"
+      },
+      {
+        "code": "SEC2081-G10-OCS-LO-18",
+        "title": "Demonstrate audio file formats and edit audio files.",
+        "skillArea": "OPTIONAL_COMPUTER_SCIENCE",
+        "order": 18,
+        "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
+        "gradeCode": "G10",
+        "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
+        "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
+        ],
+        "areaTitle": "Multimedia",
+        "sourcePage": "6-7"
+      },
+      {
+        "code": "SEC2081-G10-OCS-LO-19",
+        "title": "Demonstrate video file formats and edit video files.",
+        "skillArea": "OPTIONAL_COMPUTER_SCIENCE",
+        "order": 19,
+        "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
+        "gradeCode": "G10",
+        "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
+        "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
+        ],
+        "areaTitle": "Multimedia",
+        "sourcePage": "6-7"
+      },
+      {
+        "code": "SEC2081-G10-OCS-LO-20",
+        "title": "Revise the Python working environment and basic concepts.",
+        "skillArea": "OPTIONAL_COMPUTER_SCIENCE",
+        "order": 20,
+        "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
+        "gradeCode": "G10",
+        "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
+        "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
+        ],
+        "areaTitle": "Programming in Python",
+        "sourcePage": "6-7"
+      },
+      {
+        "code": "SEC2081-G10-OCS-LO-21",
+        "title": "Design and demonstrate user-defined functions in Python.",
+        "skillArea": "OPTIONAL_COMPUTER_SCIENCE",
+        "order": 21,
+        "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
+        "gradeCode": "G10",
+        "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
+        "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
+        ],
+        "areaTitle": "Programming in Python",
+        "sourcePage": "6-7"
+      },
+      {
+        "code": "SEC2081-G10-OCS-LO-22",
+        "title": "Draw graphics using turtle functions.",
+        "skillArea": "OPTIONAL_COMPUTER_SCIENCE",
+        "order": 22,
+        "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
+        "gradeCode": "G10",
+        "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
+        "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
+        ],
+        "areaTitle": "Programming in Python",
+        "sourcePage": "6-7"
+      },
+      {
+        "code": "SEC2081-G10-OCS-LO-23",
+        "title": "Describe file handling in Python.",
+        "skillArea": "OPTIONAL_COMPUTER_SCIENCE",
+        "order": 23,
+        "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
+        "gradeCode": "G10",
+        "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
+        "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
+        ],
+        "areaTitle": "Programming in Python",
+        "sourcePage": "6-7"
+      },
+      {
+        "code": "SEC2081-G10-OCS-LO-24",
+        "title": "Read and write CSV files using the pandas library.",
+        "skillArea": "OPTIONAL_COMPUTER_SCIENCE",
+        "order": 24,
+        "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
+        "gradeCode": "G10",
+        "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
+        "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
+        ],
+        "areaTitle": "Programming in Python",
+        "sourcePage": "6-7"
+      },
+      {
+        "code": "SEC2081-G10-OCS-LO-25",
+        "title": "Plot line, pie and bar charts using a Python data-visualization tool.",
+        "skillArea": "OPTIONAL_COMPUTER_SCIENCE",
+        "order": 25,
+        "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
+        "gradeCode": "G10",
+        "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
+        "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
+        ],
+        "areaTitle": "Programming in Python",
+        "sourcePage": "6-7"
+      },
+      {
+        "code": "SEC2081-G10-OCS-LO-26",
+        "title": "Describe the concept of AI and its application.",
+        "skillArea": "OPTIONAL_COMPUTER_SCIENCE",
+        "order": 26,
+        "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
+        "gradeCode": "G10",
+        "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
+        "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
+        ],
+        "areaTitle": "AI and Contemporary Technologies",
+        "sourcePage": "6-7"
+      },
+      {
+        "code": "SEC2081-G10-OCS-LO-27",
+        "title": "Demonstrate generative AI tools and AI-integrated tools.",
+        "skillArea": "OPTIONAL_COMPUTER_SCIENCE",
+        "order": 27,
+        "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
+        "gradeCode": "G10",
+        "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
+        "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
+        ],
+        "areaTitle": "AI and Contemporary Technologies",
+        "sourcePage": "6-7"
+      },
+      {
+        "code": "SEC2081-G10-OCS-LO-28",
+        "title": "Define IoT and its application area.",
+        "skillArea": "OPTIONAL_COMPUTER_SCIENCE",
+        "order": 28,
+        "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
+        "gradeCode": "G10",
+        "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
+        "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
+        ],
+        "areaTitle": "AI and Contemporary Technologies",
+        "sourcePage": "6-7"
+      },
+      {
+        "code": "SEC2081-G10-OCS-LO-29",
+        "title": "Define XR.",
+        "skillArea": "OPTIONAL_COMPUTER_SCIENCE",
+        "order": 29,
+        "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
+        "gradeCode": "G10",
+        "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
+        "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
+        ],
+        "areaTitle": "AI and Contemporary Technologies",
+        "sourcePage": "6-7"
+      },
+      {
+        "code": "SEC2081-G10-OCS-LO-30",
+        "title": "Describe cloud computing and its applications.",
+        "skillArea": "OPTIONAL_COMPUTER_SCIENCE",
+        "order": 30,
+        "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
+        "gradeCode": "G10",
+        "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
+        "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
+        ],
+        "areaTitle": "AI and Contemporary Technologies",
+        "sourcePage": "6-7"
+      },
+      {
+        "code": "SEC2081-G10-OCS-LO-31",
+        "title": "Explain e-commerce, e-government and e-education.",
+        "skillArea": "OPTIONAL_COMPUTER_SCIENCE",
+        "order": 31,
+        "curriculumVersionCode": "SEC-2081-G9-10-OPTIONAL-CS",
+        "gradeCode": "G10",
+        "subjectCode": "OPTIONAL-COMPUTER-SCIENCE",
+        "curriculumSubjectCode": "SEC2081-G10-OPTIONAL-CS",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM-G9-10"
+        ],
+        "areaTitle": "AI and Contemporary Technologies",
+        "sourcePage": "6-7"
+      }
+    ]
+  }
+}

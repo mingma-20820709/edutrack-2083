@@ -1,0 +1,4314 @@
+{
+  "formatVersion": 1,
+  "datasetCode": "CDC-TVET-2078-COMPUTER-ENGINEERING-G11",
+  "datasetVersion": "1.0.0",
+  "status": "verified",
+  "generatedAt": "2026-12-28",
+  "coverageNote": "Verified Grade 11 disciplinary slice of the CDC Secondary Level Computer Engineering curriculum 2078. Includes four Grade 11 subjects, official subject credit/workload, 64-hour theory/practical split, unit/topic headings, concise outcome summaries, available suggested practical/project activities, facilitation/evaluation framework and source page references. The Grade 12 contents are not included: although listed in the table of contents, the available PDF body ends partway through Visual Programming. The Java practical-work table is labelled Grade 10 inside the Grade 11 Java section and is therefore excluded pending source clarification.",
+  "sources": [
+    {
+      "code": "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078",
+      "title": "Secondary Level Curriculum, 2078 (Grade 11–12), Technical and Vocational Stream — Computer Engineering",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/storage/gallery/1674713349.pdf",
+      "publicationYear": "2078 BS",
+      "retrievedAt": "2026-12-28"
+    }
+  ],
+  "collections": {
+    "cdc_curriculum_frameworks": [
+      {
+        "code": "NCF-2076",
+        "title": "National Curriculum Framework for School Education, 2076",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ]
+      }
+    ],
+    "cdc_curriculum_versions": [
+      {
+        "code": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "title": "Secondary Level Curriculum 2078 — Computer Engineering, Grade 11 disciplinary subjects",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "parentCode": "NCF-2076",
+        "frameworkCode": "NCF-2076",
+        "edition": "2078 BS",
+        "coverage": "Grade 11 disciplinary subjects only; Grade 12 disciplinary content is excluded because the available PDF ends partway through Visual Programming.",
+        "curriculumScope": "national",
+        "jurisdictionLevel": "country",
+        "curriculumTrack": "technical_vocational",
+        "approvalStatus": "unknown",
+        "isNationallyApplicable": true,
+        "sourceEditionLabel": "Secondary Level Curriculum, 2078 (Grade 11–12), Technical and Vocational Stream — Computer Engineering"
+      }
+    ],
+    "cdc_education_levels": [
+      {
+        "code": "SECONDARY",
+        "title": "Secondary Education",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "order": 3
+      }
+    ],
+    "cdc_grades": [
+      {
+        "code": "G11",
+        "title": "Grade 11",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "parentCode": "SECONDARY",
+        "gradeNumber": 11,
+        "order": 11
+      }
+    ],
+    "cdc_programmes": [
+      {
+        "code": "TVET-COMPUTER-ENGINEERING",
+        "title": "Technical and Vocational Education — Computer Engineering",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "educationLevelCode": "SECONDARY",
+        "curriculumTrack": "technical_vocational"
+      }
+    ],
+    "cdc_subjects": [
+      {
+        "code": "TVET-CE-JAVA",
+        "title": "Programming in Java",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "subjectArea": "Computer Engineering",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET-CE-COA",
+        "title": "Computer Organization and Architecture",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "subjectArea": "Computer Engineering",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET-CE-OS",
+        "title": "Operating System",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "subjectArea": "Computer Engineering",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET-CE-WMAD",
+        "title": "Web & Mobile Application Development",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "subjectArea": "Computer Engineering",
+        "curriculumTrack": "technical_vocational"
+      }
+    ],
+    "cdc_curriculum_subjects": [
+      {
+        "code": "TVET2078-G11-CE-JAVA",
+        "title": "Programming in Java — Grade 11, Computer Engineering",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "parentCode": "TVET-CE-JAVA",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-JAVA",
+        "programmeCode": "TVET-COMPUTER-ENGINEERING",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-CE-COA",
+        "title": "Computer Organization and Architecture — Grade 11, Computer Engineering",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "parentCode": "TVET-CE-COA",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-COA",
+        "programmeCode": "TVET-COMPUTER-ENGINEERING",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-CE-OS",
+        "title": "Operating System — Grade 11, Computer Engineering",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "parentCode": "TVET-CE-OS",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-OS",
+        "programmeCode": "TVET-COMPUTER-ENGINEERING",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-CE-WMAD",
+        "title": "Web & Mobile Application Development — Grade 11, Computer Engineering",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "parentCode": "TVET-CE-WMAD",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-WMAD",
+        "programmeCode": "TVET-COMPUTER-ENGINEERING",
+        "curriculumTrack": "technical_vocational"
+      }
+    ],
+    "cdc_workload_rules": [],
+    "cdc_subject_workloads": [
+      {
+        "code": "TVET2078-G11-CE-JAVA-WORKLOAD",
+        "title": "Grade 11 Programming in Java prescribed workload",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "parentCode": "TVET-CE-JAVA",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-JAVA",
+        "programmeCode": "TVET-COMPUTER-ENGINEERING",
+        "creditHours": 4,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "theoryHours": 64,
+        "practicalHours": 64,
+        "assessmentInternalPercent": 50,
+        "assessmentExternalPercent": 50,
+        "externalExamDurationMinutes": 120,
+        "externalExamMarks": 50,
+        "internalAssessmentComponents": [
+          {
+            "name": "Classroom participation",
+            "percent": 5
+          },
+          {
+            "name": "Practical performance",
+            "percent": 15
+          },
+          {
+            "name": "Practical records",
+            "percent": 3
+          },
+          {
+            "name": "Project performance",
+            "percent": 10
+          },
+          {
+            "name": "Project records",
+            "percent": 2
+          },
+          {
+            "name": "Viva",
+            "percent": 5
+          },
+          {
+            "name": "Trimester examinations",
+            "percent": 10
+          }
+        ],
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-CE-COA-WORKLOAD",
+        "title": "Grade 11 Computer Organization and Architecture prescribed workload",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "parentCode": "TVET-CE-COA",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-COA",
+        "programmeCode": "TVET-COMPUTER-ENGINEERING",
+        "creditHours": 4,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "theoryHours": 64,
+        "practicalHours": 64,
+        "assessmentInternalPercent": 50,
+        "assessmentExternalPercent": 50,
+        "externalExamDurationMinutes": 120,
+        "externalExamMarks": 50,
+        "internalAssessmentComponents": [
+          {
+            "name": "Classroom participation",
+            "percent": 5
+          },
+          {
+            "name": "Practical performance",
+            "percent": 15
+          },
+          {
+            "name": "Practical records",
+            "percent": 3
+          },
+          {
+            "name": "Project performance",
+            "percent": 10
+          },
+          {
+            "name": "Project records",
+            "percent": 2
+          },
+          {
+            "name": "Viva",
+            "percent": 5
+          },
+          {
+            "name": "Trimester examinations",
+            "percent": 10
+          }
+        ],
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-CE-OS-WORKLOAD",
+        "title": "Grade 11 Operating System prescribed workload",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "parentCode": "TVET-CE-OS",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-OS",
+        "programmeCode": "TVET-COMPUTER-ENGINEERING",
+        "creditHours": 4,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "theoryHours": 64,
+        "practicalHours": 64,
+        "assessmentInternalPercent": 50,
+        "assessmentExternalPercent": 50,
+        "externalExamDurationMinutes": 120,
+        "externalExamMarks": 50,
+        "internalAssessmentComponents": [
+          {
+            "name": "Classroom participation",
+            "percent": 5
+          },
+          {
+            "name": "Practical performance",
+            "percent": 15
+          },
+          {
+            "name": "Practical records",
+            "percent": 3
+          },
+          {
+            "name": "Project performance",
+            "percent": 10
+          },
+          {
+            "name": "Project records",
+            "percent": 2
+          },
+          {
+            "name": "Viva",
+            "percent": 5
+          },
+          {
+            "name": "Trimester examinations",
+            "percent": 10
+          }
+        ],
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-CE-WMAD-WORKLOAD",
+        "title": "Grade 11 Web & Mobile Application Development prescribed workload",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "parentCode": "TVET-CE-WMAD",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-WMAD",
+        "programmeCode": "TVET-COMPUTER-ENGINEERING",
+        "creditHours": 4,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "theoryHours": 64,
+        "practicalHours": 64,
+        "assessmentInternalPercent": 50,
+        "assessmentExternalPercent": 50,
+        "externalExamDurationMinutes": 120,
+        "externalExamMarks": 50,
+        "internalAssessmentComponents": [
+          {
+            "name": "Classroom participation",
+            "percent": 5
+          },
+          {
+            "name": "Practical performance",
+            "percent": 15
+          },
+          {
+            "name": "Practical records",
+            "percent": 3
+          },
+          {
+            "name": "Project performance",
+            "percent": 10
+          },
+          {
+            "name": "Project records",
+            "percent": 2
+          },
+          {
+            "name": "Viva",
+            "percent": 5
+          },
+          {
+            "name": "Trimester examinations",
+            "percent": 10
+          }
+        ],
+        "curriculumTrack": "technical_vocational"
+      }
+    ],
+    "cdc_textbooks": [],
+    "cdc_textbook_editions": [],
+    "cdc_content_nodes": [
+      {
+        "code": "TVET2078-G11-JAVA-U01",
+        "title": "JAVA Fundamentals",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 1,
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-JAVA",
+        "curriculumSubjectCode": "TVET2078-G11-CE-JAVA",
+        "sourcePage": "150-152",
+        "unitHours": 11,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-JAVA-U01-T01",
+        "title": "Introduction",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G11-JAVA-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-JAVA",
+        "curriculumSubjectCode": "TVET2078-G11-CE-JAVA",
+        "sourcePage": "150-152",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-JAVA-U01-T02",
+        "title": "Basic structure of Java program",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G11-JAVA-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-JAVA",
+        "curriculumSubjectCode": "TVET2078-G11-CE-JAVA",
+        "sourcePage": "150-152",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-JAVA-U01-T03",
+        "title": "Objects",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G11-JAVA-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-JAVA",
+        "curriculumSubjectCode": "TVET2078-G11-CE-JAVA",
+        "sourcePage": "150-152",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-JAVA-U01-T04",
+        "title": "Classes",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G11-JAVA-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-JAVA",
+        "curriculumSubjectCode": "TVET2078-G11-CE-JAVA",
+        "sourcePage": "150-152",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-JAVA-U01-T05",
+        "title": "Abstraction",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 5,
+        "parentCode": "TVET2078-G11-JAVA-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-JAVA",
+        "curriculumSubjectCode": "TVET2078-G11-CE-JAVA",
+        "sourcePage": "150-152",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-JAVA-U01-T06",
+        "title": "Inheritance",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 6,
+        "parentCode": "TVET2078-G11-JAVA-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-JAVA",
+        "curriculumSubjectCode": "TVET2078-G11-CE-JAVA",
+        "sourcePage": "150-152",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-JAVA-U01-T07",
+        "title": "Encapsulation",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 7,
+        "parentCode": "TVET2078-G11-JAVA-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-JAVA",
+        "curriculumSubjectCode": "TVET2078-G11-CE-JAVA",
+        "sourcePage": "150-152",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-JAVA-U01-T08",
+        "title": "Polymorphism",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 8,
+        "parentCode": "TVET2078-G11-JAVA-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-JAVA",
+        "curriculumSubjectCode": "TVET2078-G11-CE-JAVA",
+        "sourcePage": "150-152",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-JAVA-U02",
+        "title": "Data types and Variables",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 2,
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-JAVA",
+        "curriculumSubjectCode": "TVET2078-G11-CE-JAVA",
+        "sourcePage": "150-152",
+        "unitHours": 10,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-JAVA-U02-T01",
+        "title": "Data types",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G11-JAVA-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-JAVA",
+        "curriculumSubjectCode": "TVET2078-G11-CE-JAVA",
+        "sourcePage": "150-152",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-JAVA-U02-T02",
+        "title": "Identifiers",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G11-JAVA-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-JAVA",
+        "curriculumSubjectCode": "TVET2078-G11-CE-JAVA",
+        "sourcePage": "150-152",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-JAVA-U02-T03",
+        "title": "Variables and constants",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G11-JAVA-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-JAVA",
+        "curriculumSubjectCode": "TVET2078-G11-CE-JAVA",
+        "sourcePage": "150-152",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-JAVA-U02-T04",
+        "title": "Keywords",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G11-JAVA-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-JAVA",
+        "curriculumSubjectCode": "TVET2078-G11-CE-JAVA",
+        "sourcePage": "150-152",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-JAVA-U02-T05",
+        "title": "Access modifiers",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 5,
+        "parentCode": "TVET2078-G11-JAVA-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-JAVA",
+        "curriculumSubjectCode": "TVET2078-G11-CE-JAVA",
+        "sourcePage": "150-152",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-JAVA-U02-T06",
+        "title": "Escape sequences",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 6,
+        "parentCode": "TVET2078-G11-JAVA-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-JAVA",
+        "curriculumSubjectCode": "TVET2078-G11-CE-JAVA",
+        "sourcePage": "150-152",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-JAVA-U02-T07",
+        "title": "Comments",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 7,
+        "parentCode": "TVET2078-G11-JAVA-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-JAVA",
+        "curriculumSubjectCode": "TVET2078-G11-CE-JAVA",
+        "sourcePage": "150-152",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-JAVA-U02-T08",
+        "title": "Operators",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 8,
+        "parentCode": "TVET2078-G11-JAVA-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-JAVA",
+        "curriculumSubjectCode": "TVET2078-G11-CE-JAVA",
+        "sourcePage": "150-152",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-JAVA-U03",
+        "title": "Class and Object",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 3,
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-JAVA",
+        "curriculumSubjectCode": "TVET2078-G11-CE-JAVA",
+        "sourcePage": "150-152",
+        "unitHours": 8,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-JAVA-U03-T01",
+        "title": "Class and object concepts",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G11-JAVA-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-JAVA",
+        "curriculumSubjectCode": "TVET2078-G11-CE-JAVA",
+        "sourcePage": "150-152",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-JAVA-U03-T02",
+        "title": "Class and object declaration",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G11-JAVA-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-JAVA",
+        "curriculumSubjectCode": "TVET2078-G11-CE-JAVA",
+        "sourcePage": "150-152",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-JAVA-U03-T03",
+        "title": "Constructors",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G11-JAVA-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-JAVA",
+        "curriculumSubjectCode": "TVET2078-G11-CE-JAVA",
+        "sourcePage": "150-152",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-JAVA-U03-T04",
+        "title": "Inheritance",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G11-JAVA-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-JAVA",
+        "curriculumSubjectCode": "TVET2078-G11-CE-JAVA",
+        "sourcePage": "150-152",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-JAVA-U04",
+        "title": "Control Statements",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 4,
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-JAVA",
+        "curriculumSubjectCode": "TVET2078-G11-CE-JAVA",
+        "sourcePage": "150-152",
+        "unitHours": 12,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-JAVA-U04-T01",
+        "title": "Conditional statements: if",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G11-JAVA-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-JAVA",
+        "curriculumSubjectCode": "TVET2078-G11-CE-JAVA",
+        "sourcePage": "150-152",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-JAVA-U04-T02",
+        "title": "if-else",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G11-JAVA-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-JAVA",
+        "curriculumSubjectCode": "TVET2078-G11-CE-JAVA",
+        "sourcePage": "150-152",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-JAVA-U04-T03",
+        "title": "if-else-if ladder",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G11-JAVA-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-JAVA",
+        "curriculumSubjectCode": "TVET2078-G11-CE-JAVA",
+        "sourcePage": "150-152",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-JAVA-U04-T04",
+        "title": "switch",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G11-JAVA-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-JAVA",
+        "curriculumSubjectCode": "TVET2078-G11-CE-JAVA",
+        "sourcePage": "150-152",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-JAVA-U04-T05",
+        "title": "Loops: while",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 5,
+        "parentCode": "TVET2078-G11-JAVA-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-JAVA",
+        "curriculumSubjectCode": "TVET2078-G11-CE-JAVA",
+        "sourcePage": "150-152",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-JAVA-U04-T06",
+        "title": "do-while",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 6,
+        "parentCode": "TVET2078-G11-JAVA-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-JAVA",
+        "curriculumSubjectCode": "TVET2078-G11-CE-JAVA",
+        "sourcePage": "150-152",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-JAVA-U04-T07",
+        "title": "for",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 7,
+        "parentCode": "TVET2078-G11-JAVA-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-JAVA",
+        "curriculumSubjectCode": "TVET2078-G11-CE-JAVA",
+        "sourcePage": "150-152",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-JAVA-U04-T08",
+        "title": "break and continue",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 8,
+        "parentCode": "TVET2078-G11-JAVA-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-JAVA",
+        "curriculumSubjectCode": "TVET2078-G11-CE-JAVA",
+        "sourcePage": "150-152",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-JAVA-U05",
+        "title": "Arrays",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 5,
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-JAVA",
+        "curriculumSubjectCode": "TVET2078-G11-CE-JAVA",
+        "sourcePage": "150-152",
+        "unitHours": 8,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-JAVA-U05-T01",
+        "title": "Array definition",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G11-JAVA-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-JAVA",
+        "curriculumSubjectCode": "TVET2078-G11-CE-JAVA",
+        "sourcePage": "150-152",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-JAVA-U05-T02",
+        "title": "Array types",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G11-JAVA-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-JAVA",
+        "curriculumSubjectCode": "TVET2078-G11-CE-JAVA",
+        "sourcePage": "150-152",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-JAVA-U05-T03",
+        "title": "Array declaration",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G11-JAVA-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-JAVA",
+        "curriculumSubjectCode": "TVET2078-G11-CE-JAVA",
+        "sourcePage": "150-152",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-JAVA-U05-T04",
+        "title": "Array processing",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G11-JAVA-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-JAVA",
+        "curriculumSubjectCode": "TVET2078-G11-CE-JAVA",
+        "sourcePage": "150-152",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-JAVA-U05-T05",
+        "title": "Array class",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 5,
+        "parentCode": "TVET2078-G11-JAVA-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-JAVA",
+        "curriculumSubjectCode": "TVET2078-G11-CE-JAVA",
+        "sourcePage": "150-152",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-JAVA-U06",
+        "title": "String",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 6,
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-JAVA",
+        "curriculumSubjectCode": "TVET2078-G11-CE-JAVA",
+        "sourcePage": "150-152",
+        "unitHours": 10,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-JAVA-U06-T01",
+        "title": "String definition",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G11-JAVA-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-JAVA",
+        "curriculumSubjectCode": "TVET2078-G11-CE-JAVA",
+        "sourcePage": "150-152",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-JAVA-U06-T02",
+        "title": "String declaration",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G11-JAVA-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-JAVA",
+        "curriculumSubjectCode": "TVET2078-G11-CE-JAVA",
+        "sourcePage": "150-152",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-JAVA-U06-T03",
+        "title": "StringBuffer and StringBuilder",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G11-JAVA-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-JAVA",
+        "curriculumSubjectCode": "TVET2078-G11-CE-JAVA",
+        "sourcePage": "150-152",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-JAVA-U06-T04",
+        "title": "String methods: append, reverse, delete, insert",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G11-JAVA-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-JAVA",
+        "curriculumSubjectCode": "TVET2078-G11-CE-JAVA",
+        "sourcePage": "150-152",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-JAVA-U06-T05",
+        "title": "String length",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 5,
+        "parentCode": "TVET2078-G11-JAVA-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-JAVA",
+        "curriculumSubjectCode": "TVET2078-G11-CE-JAVA",
+        "sourcePage": "150-152",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-JAVA-U06-T06",
+        "title": "String concatenation",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 6,
+        "parentCode": "TVET2078-G11-JAVA-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-JAVA",
+        "curriculumSubjectCode": "TVET2078-G11-CE-JAVA",
+        "sourcePage": "150-152",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-JAVA-U07",
+        "title": "I/O and Java Applets",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 7,
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-JAVA",
+        "curriculumSubjectCode": "TVET2078-G11-CE-JAVA",
+        "sourcePage": "150-152",
+        "unitHours": 5,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-JAVA-U07-T01",
+        "title": "I/O streams",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G11-JAVA-U07",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-JAVA",
+        "curriculumSubjectCode": "TVET2078-G11-CE-JAVA",
+        "sourcePage": "150-152",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-JAVA-U07-T02",
+        "title": "Console read and write",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G11-JAVA-U07",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-JAVA",
+        "curriculumSubjectCode": "TVET2078-G11-CE-JAVA",
+        "sourcePage": "150-152",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-JAVA-U07-T03",
+        "title": "Applet concepts",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G11-JAVA-U07",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-JAVA",
+        "curriculumSubjectCode": "TVET2078-G11-CE-JAVA",
+        "sourcePage": "150-152",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-JAVA-U07-T04",
+        "title": "Embedding applets in HTML",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G11-JAVA-U07",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-JAVA",
+        "curriculumSubjectCode": "TVET2078-G11-CE-JAVA",
+        "sourcePage": "150-152",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-COA-U01",
+        "title": "Introduction to computer",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 1,
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-COA",
+        "curriculumSubjectCode": "TVET2078-G11-CE-COA",
+        "sourcePage": "158-160",
+        "unitHours": 10,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-COA-U01-T01",
+        "title": "Basic computer concepts",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G11-COA-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-COA",
+        "curriculumSubjectCode": "TVET2078-G11-CE-COA",
+        "sourcePage": "158-160",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-COA-U01-T02",
+        "title": "Computer organization and Von Neumann architecture",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G11-COA-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-COA",
+        "curriculumSubjectCode": "TVET2078-G11-CE-COA",
+        "sourcePage": "158-160",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-COA-U01-T03",
+        "title": "Hardware components",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G11-COA-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-COA",
+        "curriculumSubjectCode": "TVET2078-G11-CE-COA",
+        "sourcePage": "158-160",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-COA-U01-T04",
+        "title": "Power supply, casing, motherboard, CPU, chipset, real-time clock and BIOS",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G11-COA-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-COA",
+        "curriculumSubjectCode": "TVET2078-G11-CE-COA",
+        "sourcePage": "158-160",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-COA-U01-T05",
+        "title": "Ports and interfaces",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 5,
+        "parentCode": "TVET2078-G11-COA-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-COA",
+        "curriculumSubjectCode": "TVET2078-G11-CE-COA",
+        "sourcePage": "158-160",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-COA-U02",
+        "title": "Data Representation",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 2,
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-COA",
+        "curriculumSubjectCode": "TVET2078-G11-CE-COA",
+        "sourcePage": "158-160",
+        "unitHours": 6,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-COA-U02-T01",
+        "title": "Bits and bytes",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G11-COA-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-COA",
+        "curriculumSubjectCode": "TVET2078-G11-CE-COA",
+        "sourcePage": "158-160",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-COA-U02-T02",
+        "title": "Signed number representation",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G11-COA-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-COA",
+        "curriculumSubjectCode": "TVET2078-G11-CE-COA",
+        "sourcePage": "158-160",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-COA-U02-T03",
+        "title": "Floating-point representation",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G11-COA-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-COA",
+        "curriculumSubjectCode": "TVET2078-G11-CE-COA",
+        "sourcePage": "158-160",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-COA-U02-T04",
+        "title": "Binary-coded decimal",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G11-COA-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-COA",
+        "curriculumSubjectCode": "TVET2078-G11-CE-COA",
+        "sourcePage": "158-160",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-COA-U03",
+        "title": "Instruction format",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 3,
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-COA",
+        "curriculumSubjectCode": "TVET2078-G11-CE-COA",
+        "sourcePage": "158-160",
+        "unitHours": 10,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-COA-U03-T01",
+        "title": "Instruction formats",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G11-COA-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-COA",
+        "curriculumSubjectCode": "TVET2078-G11-CE-COA",
+        "sourcePage": "158-160",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-COA-U03-T02",
+        "title": "Instruction types",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G11-COA-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-COA",
+        "curriculumSubjectCode": "TVET2078-G11-CE-COA",
+        "sourcePage": "158-160",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-COA-U03-T03",
+        "title": "Instruction-set completeness",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G11-COA-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-COA",
+        "curriculumSubjectCode": "TVET2078-G11-CE-COA",
+        "sourcePage": "158-160",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-COA-U03-T04",
+        "title": "Instruction cycle",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G11-COA-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-COA",
+        "curriculumSubjectCode": "TVET2078-G11-CE-COA",
+        "sourcePage": "158-160",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-COA-U04",
+        "title": "Memory",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 4,
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-COA",
+        "curriculumSubjectCode": "TVET2078-G11-CE-COA",
+        "sourcePage": "158-160",
+        "unitHours": 12,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-COA-U04-T01",
+        "title": "Memory types: cache, primary and secondary",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G11-COA-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-COA",
+        "curriculumSubjectCode": "TVET2078-G11-CE-COA",
+        "sourcePage": "158-160",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-COA-U04-T02",
+        "title": "Memory hierarchy and characteristics",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G11-COA-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-COA",
+        "curriculumSubjectCode": "TVET2078-G11-CE-COA",
+        "sourcePage": "158-160",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-COA-U04-T03",
+        "title": "Memory measurement units and addresses",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G11-COA-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-COA",
+        "curriculumSubjectCode": "TVET2078-G11-CE-COA",
+        "sourcePage": "158-160",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-COA-U04-T04",
+        "title": "Error-correcting codes",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G11-COA-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-COA",
+        "curriculumSubjectCode": "TVET2078-G11-CE-COA",
+        "sourcePage": "158-160",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-COA-U04-T05",
+        "title": "SIMM, DIMM and RIMM",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 5,
+        "parentCode": "TVET2078-G11-COA-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-COA",
+        "curriculumSubjectCode": "TVET2078-G11-CE-COA",
+        "sourcePage": "158-160",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-COA-U04-T06",
+        "title": "Magnetic disks, DVD-RW and flash drives",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 6,
+        "parentCode": "TVET2078-G11-COA-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-COA",
+        "curriculumSubjectCode": "TVET2078-G11-CE-COA",
+        "sourcePage": "158-160",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-COA-U05",
+        "title": "Processor",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 5,
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-COA",
+        "curriculumSubjectCode": "TVET2078-G11-CE-COA",
+        "sourcePage": "158-160",
+        "unitHours": 14,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-COA-U05-T01",
+        "title": "Hardwired and microprogrammed control",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G11-COA-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-COA",
+        "curriculumSubjectCode": "TVET2078-G11-CE-COA",
+        "sourcePage": "158-160",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-COA-U05-T02",
+        "title": "Arithmetic and logic unit",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G11-COA-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-COA",
+        "curriculumSubjectCode": "TVET2078-G11-CE-COA",
+        "sourcePage": "158-160",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-COA-U05-T03",
+        "title": "Registers",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G11-COA-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-COA",
+        "curriculumSubjectCode": "TVET2078-G11-CE-COA",
+        "sourcePage": "158-160",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-COA-U05-T04",
+        "title": "Instruction execution",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G11-COA-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-COA",
+        "curriculumSubjectCode": "TVET2078-G11-CE-COA",
+        "sourcePage": "158-160",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-COA-U05-T05",
+        "title": "Bus architecture",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 5,
+        "parentCode": "TVET2078-G11-COA-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-COA",
+        "curriculumSubjectCode": "TVET2078-G11-CE-COA",
+        "sourcePage": "158-160",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-COA-U05-T06",
+        "title": "Addressing modes",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 6,
+        "parentCode": "TVET2078-G11-COA-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-COA",
+        "curriculumSubjectCode": "TVET2078-G11-CE-COA",
+        "sourcePage": "158-160",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-COA-U05-T07",
+        "title": "Processor types: RISC and CISC",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 7,
+        "parentCode": "TVET2078-G11-COA-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-COA",
+        "curriculumSubjectCode": "TVET2078-G11-CE-COA",
+        "sourcePage": "158-160",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-COA-U06",
+        "title": "Input/Output Organization",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 6,
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-COA",
+        "curriculumSubjectCode": "TVET2078-G11-CE-COA",
+        "sourcePage": "158-160",
+        "unitHours": 12,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-COA-U06-T01",
+        "title": "Peripheral devices",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G11-COA-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-COA",
+        "curriculumSubjectCode": "TVET2078-G11-CE-COA",
+        "sourcePage": "158-160",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-COA-U06-T02",
+        "title": "Basic I/O interfaces",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G11-COA-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-COA",
+        "curriculumSubjectCode": "TVET2078-G11-CE-COA",
+        "sourcePage": "158-160",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-COA-U06-T03",
+        "title": "I/O techniques",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G11-COA-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-COA",
+        "curriculumSubjectCode": "TVET2078-G11-CE-COA",
+        "sourcePage": "158-160",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-COA-U06-T04",
+        "title": "I/O processor",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G11-COA-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-COA",
+        "curriculumSubjectCode": "TVET2078-G11-CE-COA",
+        "sourcePage": "158-160",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-COA-U06-T05",
+        "title": "Serial, parallel, HDMI, VGA and USB ports",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 5,
+        "parentCode": "TVET2078-G11-COA-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-COA",
+        "curriculumSubjectCode": "TVET2078-G11-CE-COA",
+        "sourcePage": "158-160",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-COA-U01-PRACTICAL",
+        "title": "Suggested practical activities — Introduction to computer",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 90,
+        "parentCode": "TVET2078-G11-COA-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-COA",
+        "curriculumSubjectCode": "TVET2078-G11-CE-COA",
+        "sourcePage": "157-165",
+        "curriculumTrack": "technical_vocational",
+        "unitHours": 16
+      },
+      {
+        "code": "TVET2078-G11-COA-U01-PRACTICAL-01",
+        "title": "Demonstrate basic computer hardware components",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 1,
+        "parentCode": "TVET2078-G11-COA-U01-PRACTICAL",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-COA",
+        "curriculumSubjectCode": "TVET2078-G11-CE-COA",
+        "sourcePage": "157-165",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-COA-U04-PRACTICAL",
+        "title": "Suggested practical activities — Memory",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 90,
+        "parentCode": "TVET2078-G11-COA-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-COA",
+        "curriculumSubjectCode": "TVET2078-G11-CE-COA",
+        "sourcePage": "157-165",
+        "curriculumTrack": "technical_vocational",
+        "unitHours": 26
+      },
+      {
+        "code": "TVET2078-G11-COA-U04-PRACTICAL-01",
+        "title": "Identify memory components and storage devices",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 1,
+        "parentCode": "TVET2078-G11-COA-U04-PRACTICAL",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-COA",
+        "curriculumSubjectCode": "TVET2078-G11-CE-COA",
+        "sourcePage": "157-165",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-COA-U04-PRACTICAL-02",
+        "title": "Install hard drive, CD drive and RAM",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 2,
+        "parentCode": "TVET2078-G11-COA-U04-PRACTICAL",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-COA",
+        "curriculumSubjectCode": "TVET2078-G11-CE-COA",
+        "sourcePage": "157-165",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-COA-U04-PRACTICAL-03",
+        "title": "Demonstrate primary memory and memory modules",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 3,
+        "parentCode": "TVET2078-G11-COA-U04-PRACTICAL",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-COA",
+        "curriculumSubjectCode": "TVET2078-G11-CE-COA",
+        "sourcePage": "157-165",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-COA-U05-PRACTICAL",
+        "title": "Suggested practical activities — Processor",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 90,
+        "parentCode": "TVET2078-G11-COA-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-COA",
+        "curriculumSubjectCode": "TVET2078-G11-CE-COA",
+        "sourcePage": "157-165",
+        "curriculumTrack": "technical_vocational",
+        "unitHours": 12
+      },
+      {
+        "code": "TVET2078-G11-COA-U05-PRACTICAL-01",
+        "title": "Identify a processor on a motherboard",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 1,
+        "parentCode": "TVET2078-G11-COA-U05-PRACTICAL",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-COA",
+        "curriculumSubjectCode": "TVET2078-G11-CE-COA",
+        "sourcePage": "157-165",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-COA-U05-PRACTICAL-02",
+        "title": "Demonstrate processor operation with a simulator",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 2,
+        "parentCode": "TVET2078-G11-COA-U05-PRACTICAL",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-COA",
+        "curriculumSubjectCode": "TVET2078-G11-CE-COA",
+        "sourcePage": "157-165",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-COA-U06-PRACTICAL",
+        "title": "Suggested practical activities — Input/Output Organization",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 90,
+        "parentCode": "TVET2078-G11-COA-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-COA",
+        "curriculumSubjectCode": "TVET2078-G11-CE-COA",
+        "sourcePage": "157-165",
+        "curriculumTrack": "technical_vocational",
+        "unitHours": 10
+      },
+      {
+        "code": "TVET2078-G11-COA-U06-PRACTICAL-01",
+        "title": "Demonstrate input/output devices and computer ports",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 1,
+        "parentCode": "TVET2078-G11-COA-U06-PRACTICAL",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-COA",
+        "curriculumSubjectCode": "TVET2078-G11-CE-COA",
+        "sourcePage": "157-165",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-OS-U01",
+        "title": "Introduction to Operating System",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 1,
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-OS",
+        "curriculumSubjectCode": "TVET2078-G11-CE-OS",
+        "sourcePage": "167-170",
+        "unitHours": 12,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-OS-U01-T01",
+        "title": "Operating-system concept and functions",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G11-OS-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-OS",
+        "curriculumSubjectCode": "TVET2078-G11-CE-OS",
+        "sourcePage": "167-170",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-OS-U01-T02",
+        "title": "Types by processing: batch, time-sharing, multiprocessing, multitasking, real-time and distributed",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G11-OS-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-OS",
+        "curriculumSubjectCode": "TVET2078-G11-CE-OS",
+        "sourcePage": "167-170",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-OS-U01-T03",
+        "title": "Command-line and graphical interfaces",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G11-OS-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-OS",
+        "curriculumSubjectCode": "TVET2078-G11-CE-OS",
+        "sourcePage": "167-170",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-OS-U01-T04",
+        "title": "Single-user and multi-user systems",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G11-OS-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-OS",
+        "curriculumSubjectCode": "TVET2078-G11-CE-OS",
+        "sourcePage": "167-170",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-OS-U02",
+        "title": "Process and process scheduling",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 2,
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-OS",
+        "curriculumSubjectCode": "TVET2078-G11-CE-OS",
+        "sourcePage": "167-170",
+        "unitHours": 15,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-OS-U02-T01",
+        "title": "Process, program and life cycle",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G11-OS-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-OS",
+        "curriculumSubjectCode": "TVET2078-G11-CE-OS",
+        "sourcePage": "167-170",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-OS-U02-T02",
+        "title": "Process control block and process states",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G11-OS-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-OS",
+        "curriculumSubjectCode": "TVET2078-G11-CE-OS",
+        "sourcePage": "167-170",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-OS-U02-T03",
+        "title": "Scheduling queues",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G11-OS-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-OS",
+        "curriculumSubjectCode": "TVET2078-G11-CE-OS",
+        "sourcePage": "167-170",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-OS-U02-T04",
+        "title": "Short-, medium- and long-term schedulers",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G11-OS-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-OS",
+        "curriculumSubjectCode": "TVET2078-G11-CE-OS",
+        "sourcePage": "167-170",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-OS-U02-T05",
+        "title": "Preemptive and non-preemptive scheduling",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 5,
+        "parentCode": "TVET2078-G11-OS-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-OS",
+        "curriculumSubjectCode": "TVET2078-G11-CE-OS",
+        "sourcePage": "167-170",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-OS-U02-T06",
+        "title": "Threads and life cycle",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 6,
+        "parentCode": "TVET2078-G11-OS-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-OS",
+        "curriculumSubjectCode": "TVET2078-G11-CE-OS",
+        "sourcePage": "167-170",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-OS-U02-T07",
+        "title": "FCFS, SJF and SRT algorithms",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 7,
+        "parentCode": "TVET2078-G11-OS-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-OS",
+        "curriculumSubjectCode": "TVET2078-G11-CE-OS",
+        "sourcePage": "167-170",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-OS-U03",
+        "title": "Memory Management",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 3,
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-OS",
+        "curriculumSubjectCode": "TVET2078-G11-CE-OS",
+        "sourcePage": "167-170",
+        "unitHours": 10,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-OS-U03-T01",
+        "title": "Memory hierarchy and functions",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G11-OS-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-OS",
+        "curriculumSubjectCode": "TVET2078-G11-CE-OS",
+        "sourcePage": "167-170",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-OS-U03-T02",
+        "title": "Mono-programming and multiprogramming",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G11-OS-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-OS",
+        "curriculumSubjectCode": "TVET2078-G11-CE-OS",
+        "sourcePage": "167-170",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-OS-U03-T03",
+        "title": "Sharing and protection",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G11-OS-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-OS",
+        "curriculumSubjectCode": "TVET2078-G11-CE-OS",
+        "sourcePage": "167-170",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-OS-U03-T04",
+        "title": "Static and dynamic partitioning",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G11-OS-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-OS",
+        "curriculumSubjectCode": "TVET2078-G11-CE-OS",
+        "sourcePage": "167-170",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-OS-U03-T05",
+        "title": "Internal and external fragmentation",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 5,
+        "parentCode": "TVET2078-G11-OS-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-OS",
+        "curriculumSubjectCode": "TVET2078-G11-CE-OS",
+        "sourcePage": "167-170",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-OS-U03-T06",
+        "title": "Virtual memory and paging",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 6,
+        "parentCode": "TVET2078-G11-OS-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-OS",
+        "curriculumSubjectCode": "TVET2078-G11-CE-OS",
+        "sourcePage": "167-170",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-OS-U04",
+        "title": "Deadlock Management",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 4,
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-OS",
+        "curriculumSubjectCode": "TVET2078-G11-CE-OS",
+        "sourcePage": "167-170",
+        "unitHours": 10,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-OS-U04-T01",
+        "title": "Deadlock concept and necessary conditions",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G11-OS-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-OS",
+        "curriculumSubjectCode": "TVET2078-G11-CE-OS",
+        "sourcePage": "167-170",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-OS-U04-T02",
+        "title": "Mutual exclusion, hold-and-wait, no-preemption and circular wait",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G11-OS-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-OS",
+        "curriculumSubjectCode": "TVET2078-G11-CE-OS",
+        "sourcePage": "167-170",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-OS-U04-T03",
+        "title": "Deadlock prevention, avoidance, detection and recovery",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G11-OS-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-OS",
+        "curriculumSubjectCode": "TVET2078-G11-CE-OS",
+        "sourcePage": "167-170",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-OS-U05",
+        "title": "Concept of File Management",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 5,
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-OS",
+        "curriculumSubjectCode": "TVET2078-G11-CE-OS",
+        "sourcePage": "167-170",
+        "unitHours": 7,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-OS-U05-T01",
+        "title": "File management",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G11-OS-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-OS",
+        "curriculumSubjectCode": "TVET2078-G11-CE-OS",
+        "sourcePage": "167-170",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-OS-U05-T02",
+        "title": "File naming and operations",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G11-OS-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-OS",
+        "curriculumSubjectCode": "TVET2078-G11-CE-OS",
+        "sourcePage": "167-170",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-OS-U05-T03",
+        "title": "File extensions and file-system layout",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G11-OS-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-OS",
+        "curriculumSubjectCode": "TVET2078-G11-CE-OS",
+        "sourcePage": "167-170",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-OS-U05-T04",
+        "title": "Contiguous and indexed allocation",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G11-OS-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-OS",
+        "curriculumSubjectCode": "TVET2078-G11-CE-OS",
+        "sourcePage": "167-170",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-OS-U05-T05",
+        "title": "Free-space management",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 5,
+        "parentCode": "TVET2078-G11-OS-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-OS",
+        "curriculumSubjectCode": "TVET2078-G11-CE-OS",
+        "sourcePage": "167-170",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-OS-U06",
+        "title": "Linux",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 6,
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-OS",
+        "curriculumSubjectCode": "TVET2078-G11-CE-OS",
+        "sourcePage": "167-170",
+        "unitHours": 10,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-OS-U06-T01",
+        "title": "Linux operating system and features",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G11-OS-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-OS",
+        "curriculumSubjectCode": "TVET2078-G11-CE-OS",
+        "sourcePage": "167-170",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-OS-U06-T02",
+        "title": "Advantages and disadvantages",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G11-OS-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-OS",
+        "curriculumSubjectCode": "TVET2078-G11-CE-OS",
+        "sourcePage": "167-170",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-OS-U06-T03",
+        "title": "Linux family",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G11-OS-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-OS",
+        "curriculumSubjectCode": "TVET2078-G11-CE-OS",
+        "sourcePage": "167-170",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-OS-U06-T04",
+        "title": "Linux structure",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G11-OS-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-OS",
+        "curriculumSubjectCode": "TVET2078-G11-CE-OS",
+        "sourcePage": "167-170",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-OS-U06-T05",
+        "title": "Basic Linux commands",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 5,
+        "parentCode": "TVET2078-G11-OS-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-OS",
+        "curriculumSubjectCode": "TVET2078-G11-CE-OS",
+        "sourcePage": "167-170",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-OS-U01-PRACTICAL",
+        "title": "Suggested practical activities — Introduction to Operating System",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 90,
+        "parentCode": "TVET2078-G11-OS-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-OS",
+        "curriculumSubjectCode": "TVET2078-G11-CE-OS",
+        "sourcePage": "166-175",
+        "curriculumTrack": "technical_vocational",
+        "unitHours": 26
+      },
+      {
+        "code": "TVET2078-G11-OS-U01-PRACTICAL-01",
+        "title": "Demonstrate operating systems",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 1,
+        "parentCode": "TVET2078-G11-OS-U01-PRACTICAL",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-OS",
+        "curriculumSubjectCode": "TVET2078-G11-CE-OS",
+        "sourcePage": "166-175",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-OS-U01-PRACTICAL-02",
+        "title": "Use control panel and create user accounts",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 2,
+        "parentCode": "TVET2078-G11-OS-U01-PRACTICAL",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-OS",
+        "curriculumSubjectCode": "TVET2078-G11-CE-OS",
+        "sourcePage": "166-175",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-OS-U01-PRACTICAL-03",
+        "title": "Install operating systems, partition and format drives",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 3,
+        "parentCode": "TVET2078-G11-OS-U01-PRACTICAL",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-OS",
+        "curriculumSubjectCode": "TVET2078-G11-CE-OS",
+        "sourcePage": "166-175",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-OS-U01-PRACTICAL-04",
+        "title": "Configure BIOS password and install drivers",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 4,
+        "parentCode": "TVET2078-G11-OS-U01-PRACTICAL",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-OS",
+        "curriculumSubjectCode": "TVET2078-G11-CE-OS",
+        "sourcePage": "166-175",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-OS-U02-PRACTICAL",
+        "title": "Suggested practical activities — Process and process scheduling",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 90,
+        "parentCode": "TVET2078-G11-OS-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-OS",
+        "curriculumSubjectCode": "TVET2078-G11-CE-OS",
+        "sourcePage": "166-175",
+        "curriculumTrack": "technical_vocational",
+        "unitHours": 8
+      },
+      {
+        "code": "TVET2078-G11-OS-U02-PRACTICAL-01",
+        "title": "Develop programs for process-scheduling techniques",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 1,
+        "parentCode": "TVET2078-G11-OS-U02-PRACTICAL",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-OS",
+        "curriculumSubjectCode": "TVET2078-G11-CE-OS",
+        "sourcePage": "166-175",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-OS-U02-PRACTICAL-02",
+        "title": "Demonstrate process life cycle and process queues",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 2,
+        "parentCode": "TVET2078-G11-OS-U02-PRACTICAL",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-OS",
+        "curriculumSubjectCode": "TVET2078-G11-CE-OS",
+        "sourcePage": "166-175",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-OS-U03-PRACTICAL",
+        "title": "Suggested practical activities — Memory Management",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 90,
+        "parentCode": "TVET2078-G11-OS-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-OS",
+        "curriculumSubjectCode": "TVET2078-G11-CE-OS",
+        "sourcePage": "166-175",
+        "curriculumTrack": "technical_vocational",
+        "unitHours": 10
+      },
+      {
+        "code": "TVET2078-G11-OS-U03-PRACTICAL-01",
+        "title": "Illustrate memory hierarchy and programming models",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 1,
+        "parentCode": "TVET2078-G11-OS-U03-PRACTICAL",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-OS",
+        "curriculumSubjectCode": "TVET2078-G11-CE-OS",
+        "sourcePage": "166-175",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-OS-U03-PRACTICAL-02",
+        "title": "Present static and dynamic partitioning",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 2,
+        "parentCode": "TVET2078-G11-OS-U03-PRACTICAL",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-OS",
+        "curriculumSubjectCode": "TVET2078-G11-CE-OS",
+        "sourcePage": "166-175",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-OS-U04-PRACTICAL",
+        "title": "Suggested practical activities — Deadlock Management",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 90,
+        "parentCode": "TVET2078-G11-OS-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-OS",
+        "curriculumSubjectCode": "TVET2078-G11-CE-OS",
+        "sourcePage": "166-175",
+        "curriculumTrack": "technical_vocational",
+        "unitHours": 4
+      },
+      {
+        "code": "TVET2078-G11-OS-U04-PRACTICAL-01",
+        "title": "Illustrate deadlock detection, handling, prevention and avoidance",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 1,
+        "parentCode": "TVET2078-G11-OS-U04-PRACTICAL",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-OS",
+        "curriculumSubjectCode": "TVET2078-G11-CE-OS",
+        "sourcePage": "166-175",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-OS-U06-PRACTICAL",
+        "title": "Suggested practical activities — Linux",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 90,
+        "parentCode": "TVET2078-G11-OS-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-OS",
+        "curriculumSubjectCode": "TVET2078-G11-CE-OS",
+        "sourcePage": "166-175",
+        "curriculumTrack": "technical_vocational",
+        "unitHours": 16
+      },
+      {
+        "code": "TVET2078-G11-OS-U06-PRACTICAL-01",
+        "title": "Install Linux",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 1,
+        "parentCode": "TVET2078-G11-OS-U06-PRACTICAL",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-OS",
+        "curriculumSubjectCode": "TVET2078-G11-CE-OS",
+        "sourcePage": "166-175",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-OS-U06-PRACTICAL-02",
+        "title": "Execute Linux commands and directory operations",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 2,
+        "parentCode": "TVET2078-G11-OS-U06-PRACTICAL",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-OS",
+        "curriculumSubjectCode": "TVET2078-G11-CE-OS",
+        "sourcePage": "166-175",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-OS-U06-PRACTICAL-03",
+        "title": "Demonstrate paths, file commands and user management",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 3,
+        "parentCode": "TVET2078-G11-OS-U06-PRACTICAL",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-OS",
+        "curriculumSubjectCode": "TVET2078-G11-CE-OS",
+        "sourcePage": "166-175",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-WEB-U01",
+        "title": "Introduction to mobile applications",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 1,
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-WMAD",
+        "curriculumSubjectCode": "TVET2078-G11-CE-WMAD",
+        "sourcePage": "177-179",
+        "unitHours": 8,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-WEB-U01-T01",
+        "title": "Mobile-application concepts and history",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G11-WEB-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-WMAD",
+        "curriculumSubjectCode": "TVET2078-G11-CE-WMAD",
+        "sourcePage": "177-179",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-WEB-U01-T02",
+        "title": "Distribution platforms: Google Play, App Store, Windows Store and assistants",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G11-WEB-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-WMAD",
+        "curriculumSubjectCode": "TVET2078-G11-CE-WMAD",
+        "sourcePage": "177-179",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-WEB-U01-T03",
+        "title": "Mobile applications versus application software",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G11-WEB-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-WMAD",
+        "curriculumSubjectCode": "TVET2078-G11-CE-WMAD",
+        "sourcePage": "177-179",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-WEB-U02",
+        "title": "Mobile Operating Systems",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 2,
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-WMAD",
+        "curriculumSubjectCode": "TVET2078-G11-CE-WMAD",
+        "sourcePage": "177-179",
+        "unitHours": 12,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-WEB-U02-T01",
+        "title": "Need and effectiveness of mobile operating systems",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G11-WEB-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-WMAD",
+        "curriculumSubjectCode": "TVET2078-G11-CE-WMAD",
+        "sourcePage": "177-179",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-WEB-U02-T02",
+        "title": "Android, iOS and BlackBerry",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G11-WEB-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-WMAD",
+        "curriculumSubjectCode": "TVET2078-G11-CE-WMAD",
+        "sourcePage": "177-179",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-WEB-U03",
+        "title": "Android",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 3,
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-WMAD",
+        "curriculumSubjectCode": "TVET2078-G11-CE-WMAD",
+        "sourcePage": "177-179",
+        "unitHours": 12,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-WEB-U03-T01",
+        "title": "Android introduction and history",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G11-WEB-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-WMAD",
+        "curriculumSubjectCode": "TVET2078-G11-CE-WMAD",
+        "sourcePage": "177-179",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-WEB-U03-T02",
+        "title": "Versions and features",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G11-WEB-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-WMAD",
+        "curriculumSubjectCode": "TVET2078-G11-CE-WMAD",
+        "sourcePage": "177-179",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-WEB-U03-T03",
+        "title": "Working mechanism",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G11-WEB-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-WMAD",
+        "curriculumSubjectCode": "TVET2078-G11-CE-WMAD",
+        "sourcePage": "177-179",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-WEB-U03-T04",
+        "title": "Android Development Toolkit",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G11-WEB-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-WMAD",
+        "curriculumSubjectCode": "TVET2078-G11-CE-WMAD",
+        "sourcePage": "177-179",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-WEB-U04",
+        "title": "IOS",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 4,
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-WMAD",
+        "curriculumSubjectCode": "TVET2078-G11-CE-WMAD",
+        "sourcePage": "177-179",
+        "unitHours": 12,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-WEB-U04-T01",
+        "title": "iOS introduction and history",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G11-WEB-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-WMAD",
+        "curriculumSubjectCode": "TVET2078-G11-CE-WMAD",
+        "sourcePage": "177-179",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-WEB-U04-T02",
+        "title": "Versions and features",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G11-WEB-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-WMAD",
+        "curriculumSubjectCode": "TVET2078-G11-CE-WMAD",
+        "sourcePage": "177-179",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-WEB-U04-T03",
+        "title": "Working mechanism",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G11-WEB-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-WMAD",
+        "curriculumSubjectCode": "TVET2078-G11-CE-WMAD",
+        "sourcePage": "177-179",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-WEB-U04-T04",
+        "title": "iOS development toolkit",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G11-WEB-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-WMAD",
+        "curriculumSubjectCode": "TVET2078-G11-CE-WMAD",
+        "sourcePage": "177-179",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-WEB-U05",
+        "title": "Web applications",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 5,
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-WMAD",
+        "curriculumSubjectCode": "TVET2078-G11-CE-WMAD",
+        "sourcePage": "177-179",
+        "unitHours": 10,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-WEB-U05-T01",
+        "title": "Web-application concepts and history",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G11-WEB-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-WMAD",
+        "curriculumSubjectCode": "TVET2078-G11-CE-WMAD",
+        "sourcePage": "177-179",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-WEB-U05-T02",
+        "title": "Platforms used for web applications",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G11-WEB-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-WMAD",
+        "curriculumSubjectCode": "TVET2078-G11-CE-WMAD",
+        "sourcePage": "177-179",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-WEB-U05-T03",
+        "title": "Application server, database server and browser",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G11-WEB-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-WMAD",
+        "curriculumSubjectCode": "TVET2078-G11-CE-WMAD",
+        "sourcePage": "177-179",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-WEB-U05-T04",
+        "title": "Connecting web applications to databases",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G11-WEB-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-WMAD",
+        "curriculumSubjectCode": "TVET2078-G11-CE-WMAD",
+        "sourcePage": "177-179",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-WEB-U05-T05",
+        "title": "Accessing and retrieving database data",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 5,
+        "parentCode": "TVET2078-G11-WEB-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-WMAD",
+        "curriculumSubjectCode": "TVET2078-G11-CE-WMAD",
+        "sourcePage": "177-179",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-WEB-U06",
+        "title": "Web application life cycle models",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 6,
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-WMAD",
+        "curriculumSubjectCode": "TVET2078-G11-CE-WMAD",
+        "sourcePage": "177-179",
+        "unitHours": 10,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-WEB-U06-T01",
+        "title": "Web-application life cycle",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G11-WEB-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-WMAD",
+        "curriculumSubjectCode": "TVET2078-G11-CE-WMAD",
+        "sourcePage": "177-179",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-WEB-U06-T02",
+        "title": "Extreme Programming",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G11-WEB-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-WMAD",
+        "curriculumSubjectCode": "TVET2078-G11-CE-WMAD",
+        "sourcePage": "177-179",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-WEB-U06-T03",
+        "title": "Scrum",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G11-WEB-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-WMAD",
+        "curriculumSubjectCode": "TVET2078-G11-CE-WMAD",
+        "sourcePage": "177-179",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-WEB-U06-T04",
+        "title": "Time-box development",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G11-WEB-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-WMAD",
+        "curriculumSubjectCode": "TVET2078-G11-CE-WMAD",
+        "sourcePage": "177-179",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-WEB-U06-T05",
+        "title": "Feature-driven development",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 5,
+        "parentCode": "TVET2078-G11-WEB-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-WMAD",
+        "curriculumSubjectCode": "TVET2078-G11-CE-WMAD",
+        "sourcePage": "177-179",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-WEB-U01-PRACTICAL",
+        "title": "Suggested practical activities — Introduction to mobile applications",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 90,
+        "parentCode": "TVET2078-G11-WEB-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-WMAD",
+        "curriculumSubjectCode": "TVET2078-G11-CE-WMAD",
+        "sourcePage": "176-184",
+        "curriculumTrack": "technical_vocational",
+        "unitHours": 8
+      },
+      {
+        "code": "TVET2078-G11-WEB-U01-PRACTICAL-01",
+        "title": "Present mobile-application history",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 1,
+        "parentCode": "TVET2078-G11-WEB-U01-PRACTICAL",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-WMAD",
+        "curriculumSubjectCode": "TVET2078-G11-CE-WMAD",
+        "sourcePage": "176-184",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-WEB-U01-PRACTICAL-02",
+        "title": "Install and use applications from major stores",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 2,
+        "parentCode": "TVET2078-G11-WEB-U01-PRACTICAL",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-WMAD",
+        "curriculumSubjectCode": "TVET2078-G11-CE-WMAD",
+        "sourcePage": "176-184",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-WEB-U02-PRACTICAL",
+        "title": "Suggested practical activities — Mobile Operating Systems",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 90,
+        "parentCode": "TVET2078-G11-WEB-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-WMAD",
+        "curriculumSubjectCode": "TVET2078-G11-CE-WMAD",
+        "sourcePage": "176-184",
+        "curriculumTrack": "technical_vocational",
+        "unitHours": 8
+      },
+      {
+        "code": "TVET2078-G11-WEB-U02-PRACTICAL-01",
+        "title": "Prepare a comparison of older and modern mobile operating systems",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 1,
+        "parentCode": "TVET2078-G11-WEB-U02-PRACTICAL",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-WMAD",
+        "curriculumSubjectCode": "TVET2078-G11-CE-WMAD",
+        "sourcePage": "176-184",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-WEB-U03-PRACTICAL",
+        "title": "Suggested practical activities — Android",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 90,
+        "parentCode": "TVET2078-G11-WEB-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-WMAD",
+        "curriculumSubjectCode": "TVET2078-G11-CE-WMAD",
+        "sourcePage": "176-184",
+        "curriculumTrack": "technical_vocational",
+        "unitHours": 10
+      },
+      {
+        "code": "TVET2078-G11-WEB-U03-PRACTICAL-01",
+        "title": "Present Android features and versions",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 1,
+        "parentCode": "TVET2078-G11-WEB-U03-PRACTICAL",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-WMAD",
+        "curriculumSubjectCode": "TVET2078-G11-CE-WMAD",
+        "sourcePage": "176-184",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-WEB-U03-PRACTICAL-02",
+        "title": "Explore the Android development toolkit",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 2,
+        "parentCode": "TVET2078-G11-WEB-U03-PRACTICAL",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-WMAD",
+        "curriculumSubjectCode": "TVET2078-G11-CE-WMAD",
+        "sourcePage": "176-184",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-WEB-U03-PRACTICAL-03",
+        "title": "Write a simple Android application",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 3,
+        "parentCode": "TVET2078-G11-WEB-U03-PRACTICAL",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-WMAD",
+        "curriculumSubjectCode": "TVET2078-G11-CE-WMAD",
+        "sourcePage": "176-184",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-WEB-U04-PRACTICAL",
+        "title": "Suggested practical activities — IOS",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 90,
+        "parentCode": "TVET2078-G11-WEB-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-WMAD",
+        "curriculumSubjectCode": "TVET2078-G11-CE-WMAD",
+        "sourcePage": "176-184",
+        "curriculumTrack": "technical_vocational",
+        "unitHours": 10
+      },
+      {
+        "code": "TVET2078-G11-WEB-U04-PRACTICAL-01",
+        "title": "Present iOS features and versions",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 1,
+        "parentCode": "TVET2078-G11-WEB-U04-PRACTICAL",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-WMAD",
+        "curriculumSubjectCode": "TVET2078-G11-CE-WMAD",
+        "sourcePage": "176-184",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-WEB-U04-PRACTICAL-02",
+        "title": "Explore the iOS development toolkit",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 2,
+        "parentCode": "TVET2078-G11-WEB-U04-PRACTICAL",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-WMAD",
+        "curriculumSubjectCode": "TVET2078-G11-CE-WMAD",
+        "sourcePage": "176-184",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-WEB-U04-PRACTICAL-03",
+        "title": "Write a simple iOS application",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 3,
+        "parentCode": "TVET2078-G11-WEB-U04-PRACTICAL",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-WMAD",
+        "curriculumSubjectCode": "TVET2078-G11-CE-WMAD",
+        "sourcePage": "176-184",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-WEB-U05-PRACTICAL",
+        "title": "Suggested practical activities — Web applications",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 90,
+        "parentCode": "TVET2078-G11-WEB-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-WMAD",
+        "curriculumSubjectCode": "TVET2078-G11-CE-WMAD",
+        "sourcePage": "176-184",
+        "curriculumTrack": "technical_vocational",
+        "unitHours": 7
+      },
+      {
+        "code": "TVET2078-G11-WEB-U05-PRACTICAL-01",
+        "title": "Study web-application components",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 1,
+        "parentCode": "TVET2078-G11-WEB-U05-PRACTICAL",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-WMAD",
+        "curriculumSubjectCode": "TVET2078-G11-CE-WMAD",
+        "sourcePage": "176-184",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-WEB-U05-PRACTICAL-02",
+        "title": "Examine common web applications",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 2,
+        "parentCode": "TVET2078-G11-WEB-U05-PRACTICAL",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-WMAD",
+        "curriculumSubjectCode": "TVET2078-G11-CE-WMAD",
+        "sourcePage": "176-184",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-WEB-U05-PRACTICAL-03",
+        "title": "Install and explore a web application",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 3,
+        "parentCode": "TVET2078-G11-WEB-U05-PRACTICAL",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-WMAD",
+        "curriculumSubjectCode": "TVET2078-G11-CE-WMAD",
+        "sourcePage": "176-184",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-WEB-U06-PRACTICAL",
+        "title": "Suggested practical activities — Web application life cycle models",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 90,
+        "parentCode": "TVET2078-G11-WEB-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-WMAD",
+        "curriculumSubjectCode": "TVET2078-G11-CE-WMAD",
+        "sourcePage": "176-184",
+        "curriculumTrack": "technical_vocational",
+        "unitHours": 6
+      },
+      {
+        "code": "TVET2078-G11-WEB-U06-PRACTICAL-01",
+        "title": "Prepare a comparison of web-application life-cycle models",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 1,
+        "parentCode": "TVET2078-G11-WEB-U06-PRACTICAL",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-WMAD",
+        "curriculumSubjectCode": "TVET2078-G11-CE-WMAD",
+        "sourcePage": "176-184",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-WEB-PROJECT",
+        "title": "Project work",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "PROJECT",
+        "order": 99,
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-WMAD",
+        "curriculumSubjectCode": "TVET2078-G11-CE-WMAD",
+        "sourcePage": "176-184",
+        "curriculumTrack": "technical_vocational",
+        "unitHours": 15
+      },
+      {
+        "code": "TVET2078-G11-WEB-PROJECT-A1",
+        "title": "Develop a simple school-purpose mobile application with a database",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 1,
+        "parentCode": "TVET2078-G11-WEB-PROJECT",
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-WMAD",
+        "curriculumSubjectCode": "TVET2078-G11-CE-WMAD",
+        "sourcePage": "176-184",
+        "curriculumTrack": "technical_vocational"
+      }
+    ],
+    "cdc_learning_outcomes": [
+      {
+        "code": "TVET2078-G11-JAVA-U01-LO01",
+        "title": "Explain Java fundamentals and object-oriented programming concepts.",
+        "skillArea": "PROGRAMMING_IN_JAVA",
+        "order": 1,
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-JAVA",
+        "curriculumSubjectCode": "TVET2078-G11-CE-JAVA",
+        "areaTitle": "JAVA Fundamentals",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "sourcePage": "150-152",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-JAVA-U02-LO01",
+        "title": "Use Java data types, variables, constants, identifiers and operators.",
+        "skillArea": "PROGRAMMING_IN_JAVA",
+        "order": 2,
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-JAVA",
+        "curriculumSubjectCode": "TVET2078-G11-CE-JAVA",
+        "areaTitle": "Data types and Variables",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "sourcePage": "150-152",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-JAVA-U03-LO01",
+        "title": "Describe and construct classes, objects, constructors and inheritance.",
+        "skillArea": "PROGRAMMING_IN_JAVA",
+        "order": 3,
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-JAVA",
+        "curriculumSubjectCode": "TVET2078-G11-CE-JAVA",
+        "areaTitle": "Class and Object",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "sourcePage": "150-152",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-JAVA-U04-LO01",
+        "title": "Construct conditional and loop-based Java control flow.",
+        "skillArea": "PROGRAMMING_IN_JAVA",
+        "order": 4,
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-JAVA",
+        "curriculumSubjectCode": "TVET2078-G11-CE-JAVA",
+        "areaTitle": "Control Statements",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "sourcePage": "150-152",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-JAVA-U05-LO01",
+        "title": "Declare, construct and process Java arrays.",
+        "skillArea": "PROGRAMMING_IN_JAVA",
+        "order": 5,
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-JAVA",
+        "curriculumSubjectCode": "TVET2078-G11-CE-JAVA",
+        "areaTitle": "Arrays",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "sourcePage": "150-152",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-JAVA-U06-LO01",
+        "title": "Create and manipulate strings and string-buffer objects.",
+        "skillArea": "PROGRAMMING_IN_JAVA",
+        "order": 6,
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-JAVA",
+        "curriculumSubjectCode": "TVET2078-G11-CE-JAVA",
+        "areaTitle": "String",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "sourcePage": "150-152",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-JAVA-U07-LO01",
+        "title": "Use Java input/output streams and applet concepts.",
+        "skillArea": "PROGRAMMING_IN_JAVA",
+        "order": 7,
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-JAVA",
+        "curriculumSubjectCode": "TVET2078-G11-CE-JAVA",
+        "areaTitle": "I/O and Java Applets",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "sourcePage": "150-152",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-COA-U01-LO01",
+        "title": "Explain computer fundamentals, architecture and core hardware components.",
+        "skillArea": "COMPUTER_ORGANIZATION_AND_ARCHITECTURE",
+        "order": 1,
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-COA",
+        "curriculumSubjectCode": "TVET2078-G11-CE-COA",
+        "areaTitle": "Introduction to computer",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "sourcePage": "158-160",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-COA-U02-LO01",
+        "title": "Describe data representation and common numeric encodings.",
+        "skillArea": "COMPUTER_ORGANIZATION_AND_ARCHITECTURE",
+        "order": 2,
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-COA",
+        "curriculumSubjectCode": "TVET2078-G11-CE-COA",
+        "areaTitle": "Data Representation",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "sourcePage": "158-160",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-COA-U03-LO01",
+        "title": "Explain instruction formats, types, completeness and execution cycle.",
+        "skillArea": "COMPUTER_ORGANIZATION_AND_ARCHITECTURE",
+        "order": 3,
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-COA",
+        "curriculumSubjectCode": "TVET2078-G11-CE-COA",
+        "areaTitle": "Instruction format",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "sourcePage": "158-160",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-COA-U04-LO01",
+        "title": "Describe memory systems, hierarchy, storage media and error correction.",
+        "skillArea": "COMPUTER_ORGANIZATION_AND_ARCHITECTURE",
+        "order": 4,
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-COA",
+        "curriculumSubjectCode": "TVET2078-G11-CE-COA",
+        "areaTitle": "Memory",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "sourcePage": "158-160",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-COA-U05-LO01",
+        "title": "Explain processor components, operation, addressing and processor architectures.",
+        "skillArea": "COMPUTER_ORGANIZATION_AND_ARCHITECTURE",
+        "order": 5,
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-COA",
+        "curriculumSubjectCode": "TVET2078-G11-CE-COA",
+        "areaTitle": "Processor",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "sourcePage": "158-160",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-COA-U06-LO01",
+        "title": "Describe peripheral devices, interfaces, I/O techniques and ports.",
+        "skillArea": "COMPUTER_ORGANIZATION_AND_ARCHITECTURE",
+        "order": 6,
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-COA",
+        "curriculumSubjectCode": "TVET2078-G11-CE-COA",
+        "areaTitle": "Input/Output Organization",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "sourcePage": "158-160",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-OS-U01-LO01",
+        "title": "Explain operating-system functions and classify operating systems by processing, interface and users.",
+        "skillArea": "OPERATING_SYSTEM",
+        "order": 1,
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-OS",
+        "curriculumSubjectCode": "TVET2078-G11-CE-OS",
+        "areaTitle": "Introduction to Operating System",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "sourcePage": "167-170",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-OS-U02-LO01",
+        "title": "Describe processes, scheduling mechanisms, threads and scheduling algorithms.",
+        "skillArea": "OPERATING_SYSTEM",
+        "order": 2,
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-OS",
+        "curriculumSubjectCode": "TVET2078-G11-CE-OS",
+        "areaTitle": "Process and process scheduling",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "sourcePage": "167-170",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-OS-U03-LO01",
+        "title": "Explain memory management, partitioning, protection, fragmentation and virtual memory.",
+        "skillArea": "OPERATING_SYSTEM",
+        "order": 3,
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-OS",
+        "curriculumSubjectCode": "TVET2078-G11-CE-OS",
+        "areaTitle": "Memory Management",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "sourcePage": "167-170",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-OS-U04-LO01",
+        "title": "Explain deadlock conditions and methods for handling deadlocks.",
+        "skillArea": "OPERATING_SYSTEM",
+        "order": 4,
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-OS",
+        "curriculumSubjectCode": "TVET2078-G11-CE-OS",
+        "areaTitle": "Deadlock Management",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "sourcePage": "167-170",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-OS-U05-LO01",
+        "title": "Describe file systems, file operations, allocation and free-space management.",
+        "skillArea": "OPERATING_SYSTEM",
+        "order": 5,
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-OS",
+        "curriculumSubjectCode": "TVET2078-G11-CE-OS",
+        "areaTitle": "Concept of File Management",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "sourcePage": "167-170",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-OS-U06-LO01",
+        "title": "Use Linux concepts, structure and basic command-line operations.",
+        "skillArea": "OPERATING_SYSTEM",
+        "order": 6,
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-OS",
+        "curriculumSubjectCode": "TVET2078-G11-CE-OS",
+        "areaTitle": "Linux",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "sourcePage": "167-170",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-WEB-U01-LO01",
+        "title": "Explain mobile applications, their history and distribution platforms.",
+        "skillArea": "WEB_MOBILE_APPLICATION_DEVELOPMENT",
+        "order": 1,
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-WMAD",
+        "curriculumSubjectCode": "TVET2078-G11-CE-WMAD",
+        "areaTitle": "Introduction to mobile applications",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "sourcePage": "177-179",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-WEB-U02-LO01",
+        "title": "Compare mobile operating systems and explain their role.",
+        "skillArea": "WEB_MOBILE_APPLICATION_DEVELOPMENT",
+        "order": 2,
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-WMAD",
+        "curriculumSubjectCode": "TVET2078-G11-CE-WMAD",
+        "areaTitle": "Mobile Operating Systems",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "sourcePage": "177-179",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-WEB-U03-LO01",
+        "title": "Explain Android versions, operation and development tools.",
+        "skillArea": "WEB_MOBILE_APPLICATION_DEVELOPMENT",
+        "order": 3,
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-WMAD",
+        "curriculumSubjectCode": "TVET2078-G11-CE-WMAD",
+        "areaTitle": "Android",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "sourcePage": "177-179",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-WEB-U04-LO01",
+        "title": "Explain iOS versions, operation and development tools.",
+        "skillArea": "WEB_MOBILE_APPLICATION_DEVELOPMENT",
+        "order": 4,
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-WMAD",
+        "curriculumSubjectCode": "TVET2078-G11-CE-WMAD",
+        "areaTitle": "IOS",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "sourcePage": "177-179",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-WEB-U05-LO01",
+        "title": "Explain web applications, their platforms and database-backed components.",
+        "skillArea": "WEB_MOBILE_APPLICATION_DEVELOPMENT",
+        "order": 5,
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-WMAD",
+        "curriculumSubjectCode": "TVET2078-G11-CE-WMAD",
+        "areaTitle": "Web applications",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "sourcePage": "177-179",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G11-WEB-U06-LO01",
+        "title": "Describe web-application life-cycle models and compare common approaches.",
+        "skillArea": "WEB_MOBILE_APPLICATION_DEVELOPMENT",
+        "order": 6,
+        "curriculumVersionCode": "TVET-SEC-2078-G11-COMPUTER-ENGINEERING",
+        "gradeCode": "G11",
+        "subjectCode": "TVET-CE-WMAD",
+        "curriculumSubjectCode": "TVET2078-G11-CE-WMAD",
+        "areaTitle": "Web application life cycle models",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-COMPUTER-ENGINEERING-CURRICULUM-G11-12-2078"
+        ],
+        "sourcePage": "177-179",
+        "curriculumTrack": "technical_vocational"
+      }
+    ]
+  }
+}

@@ -1,0 +1,463 @@
+{
+  "formatVersion": 1,
+  "datasetCode": "CDC-SEC-2078-G10-SCIENCE-TEXTBOOK",
+  "datasetVersion": "1.0.0",
+  "status": "verified",
+  "generatedAt": "2026-12-27",
+  "coverage": {
+    "level": "secondary",
+    "grade": "10",
+    "subject": "Science and Technology",
+    "curriculumEdition": "2078 BS curriculum; 2080 BS textbook edition",
+    "completeness": "verified-textbook-table-of-contents",
+    "notes": "Verified Grade 10 Science and Technology textbook edition published by CDC in 2080 BS, aligned to the Grade 9-10 Secondary Level Curriculum 2078. This dataset contains the official 19 unit headings from the textbook contents pages only; no lesson, topic, learning outcome or workload detail has been inferred."
+  },
+  "sources": [
+    {
+      "code": "CDC-G10-SCIENCE-TEXTBOOK-2080",
+      "title": "Science and Technology, Grade 10 (First Edition 2023 / 2080 BS)",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/storage/gallery/1692097269.pdf",
+      "publicationYear": "2080 BS",
+      "retrievedAt": "2026-12-27"
+    },
+    {
+      "code": "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10",
+      "title": "Secondary Education Curriculum 2078 (Grades 9 and 10)",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://lib.moecdc.gov.np/catalog/opac_css/index.php?id_rubrique=81&lvl=cmspage&pageid=6",
+      "publicationYear": "2078 BS",
+      "retrievedAt": "2026-12-27"
+    }
+  ],
+  "collections": {
+    "cdc_curriculum_frameworks": [
+      {
+        "code": "NCF-2076",
+        "title": "National Curriculum Framework for School Education, 2076",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      }
+    ],
+    "cdc_curriculum_versions": [
+      {
+        "code": "SEC-2078-G9-10",
+        "title": "Secondary Education Curriculum 2078 — Grades 9 and 10",
+        "parentCode": "NCF-2076",
+        "frameworkCode": "NCF-2076",
+        "edition": "2078 BS",
+        "coverage": "Grades 9 and 10",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      }
+    ],
+    "cdc_education_levels": [
+      {
+        "code": "SECONDARY",
+        "title": "Secondary Education",
+        "order": 3,
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      }
+    ],
+    "cdc_grades": [
+      {
+        "code": "G10",
+        "title": "Grade 10",
+        "parentCode": "SECONDARY",
+        "gradeNumber": 10,
+        "order": 10,
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      }
+    ],
+    "cdc_programmes": [
+      {
+        "code": "GENERAL-SECONDARY",
+        "title": "General Secondary Education",
+        "educationLevelCode": "SECONDARY",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10"
+        ]
+      }
+    ],
+    "cdc_subjects": [
+      {
+        "code": "SCI",
+        "title": "Science and Technology",
+        "subjectArea": "Science",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G10-SCIENCE-TEXTBOOK-2080"
+        ]
+      }
+    ],
+    "cdc_curriculum_subjects": [
+      {
+        "code": "SEC2078-G10-SCI",
+        "title": "Science and Technology — Grade 10",
+        "parentCode": "SCI",
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SCI",
+        "programmeCode": "GENERAL-SECONDARY",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-SECONDARY-CURRICULUM-2078-GRADE-9-10",
+          "CDC-G10-SCIENCE-TEXTBOOK-2080"
+        ]
+      }
+    ],
+    "cdc_workload_rules": [],
+    "cdc_subject_workloads": [],
+    "cdc_textbooks": [
+      {
+        "code": "CDC-SEC2078-G10-SCI-TEXTBOOK-2080",
+        "title": "Science and Technology, Grade 10",
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SCI",
+        "curriculumSubjectCode": "SEC2078-G10-SCI",
+        "publisher": "Curriculum Development Centre, Nepal",
+        "publicationYear": "2080 BS",
+        "edition": "First Edition",
+        "language": "English",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G10-SCIENCE-TEXTBOOK-2080"
+        ]
+      }
+    ],
+    "cdc_textbook_editions": [
+      {
+        "code": "CDC-SEC2078-G10-SCI-TEXTBOOK-2080-ED1",
+        "title": "Science and Technology, Grade 10 — First Edition 2080 BS",
+        "parentCode": "CDC-SEC2078-G10-SCI-TEXTBOOK-2080",
+        "textbookCode": "CDC-SEC2078-G10-SCI-TEXTBOOK-2080",
+        "edition": "First Edition",
+        "publicationYear": "2080 BS",
+        "pageCount": 460,
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G10-SCIENCE-TEXTBOOK-2080"
+        ]
+      }
+    ],
+    "cdc_content_nodes": [
+      {
+        "code": "CDC-SEC2078-G10-SCI-UNIT-01",
+        "title": "Scientific Learning",
+        "nodeType": "UNIT",
+        "order": 1,
+        "textbookCode": "CDC-SEC2078-G10-SCI-TEXTBOOK-2080",
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SCI",
+        "curriculumSubjectCode": "SEC2078-G10-SCI",
+        "sourcePage": "1",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G10-SCIENCE-TEXTBOOK-2080"
+        ]
+      },
+      {
+        "code": "CDC-SEC2078-G10-SCI-UNIT-02",
+        "title": "Classification of Living Beings",
+        "nodeType": "UNIT",
+        "order": 2,
+        "textbookCode": "CDC-SEC2078-G10-SCI-TEXTBOOK-2080",
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SCI",
+        "curriculumSubjectCode": "SEC2078-G10-SCI",
+        "sourcePage": "15",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G10-SCIENCE-TEXTBOOK-2080"
+        ]
+      },
+      {
+        "code": "CDC-SEC2078-G10-SCI-UNIT-03",
+        "title": "Honey Bee",
+        "nodeType": "UNIT",
+        "order": 3,
+        "textbookCode": "CDC-SEC2078-G10-SCI-TEXTBOOK-2080",
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SCI",
+        "curriculumSubjectCode": "SEC2078-G10-SCI",
+        "sourcePage": "59",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G10-SCIENCE-TEXTBOOK-2080"
+        ]
+      },
+      {
+        "code": "CDC-SEC2078-G10-SCI-UNIT-04",
+        "title": "Heredity",
+        "nodeType": "UNIT",
+        "order": 4,
+        "textbookCode": "CDC-SEC2078-G10-SCI-TEXTBOOK-2080",
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SCI",
+        "curriculumSubjectCode": "SEC2078-G10-SCI",
+        "sourcePage": "73",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G10-SCIENCE-TEXTBOOK-2080"
+        ]
+      },
+      {
+        "code": "CDC-SEC2078-G10-SCI-UNIT-05",
+        "title": "Physiological Structure and Life Process",
+        "nodeType": "UNIT",
+        "order": 5,
+        "textbookCode": "CDC-SEC2078-G10-SCI-TEXTBOOK-2080",
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SCI",
+        "curriculumSubjectCode": "SEC2078-G10-SCI",
+        "sourcePage": "111",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G10-SCIENCE-TEXTBOOK-2080"
+        ]
+      },
+      {
+        "code": "CDC-SEC2078-G10-SCI-UNIT-06",
+        "title": "Nature and Environment",
+        "nodeType": "UNIT",
+        "order": 6,
+        "textbookCode": "CDC-SEC2078-G10-SCI-TEXTBOOK-2080",
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SCI",
+        "curriculumSubjectCode": "SEC2078-G10-SCI",
+        "sourcePage": "142",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G10-SCIENCE-TEXTBOOK-2080"
+        ]
+      },
+      {
+        "code": "CDC-SEC2078-G10-SCI-UNIT-07",
+        "title": "Motion and Force",
+        "nodeType": "UNIT",
+        "order": 7,
+        "textbookCode": "CDC-SEC2078-G10-SCI-TEXTBOOK-2080",
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SCI",
+        "curriculumSubjectCode": "SEC2078-G10-SCI",
+        "sourcePage": "167",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G10-SCIENCE-TEXTBOOK-2080"
+        ]
+      },
+      {
+        "code": "CDC-SEC2078-G10-SCI-UNIT-08",
+        "title": "Pressure",
+        "nodeType": "UNIT",
+        "order": 8,
+        "textbookCode": "CDC-SEC2078-G10-SCI-TEXTBOOK-2080",
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SCI",
+        "curriculumSubjectCode": "SEC2078-G10-SCI",
+        "sourcePage": "197",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G10-SCIENCE-TEXTBOOK-2080"
+        ]
+      },
+      {
+        "code": "CDC-SEC2078-G10-SCI-UNIT-09",
+        "title": "Heat",
+        "nodeType": "UNIT",
+        "order": 9,
+        "textbookCode": "CDC-SEC2078-G10-SCI-TEXTBOOK-2080",
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SCI",
+        "curriculumSubjectCode": "SEC2078-G10-SCI",
+        "sourcePage": "224",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G10-SCIENCE-TEXTBOOK-2080"
+        ]
+      },
+      {
+        "code": "CDC-SEC2078-G10-SCI-UNIT-10",
+        "title": "Wave",
+        "nodeType": "UNIT",
+        "order": 10,
+        "textbookCode": "CDC-SEC2078-G10-SCI-TEXTBOOK-2080",
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SCI",
+        "curriculumSubjectCode": "SEC2078-G10-SCI",
+        "sourcePage": "242",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G10-SCIENCE-TEXTBOOK-2080"
+        ]
+      },
+      {
+        "code": "CDC-SEC2078-G10-SCI-UNIT-11",
+        "title": "Electricity and Magnetism",
+        "nodeType": "UNIT",
+        "order": 11,
+        "textbookCode": "CDC-SEC2078-G10-SCI-TEXTBOOK-2080",
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SCI",
+        "curriculumSubjectCode": "SEC2078-G10-SCI",
+        "sourcePage": "302",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G10-SCIENCE-TEXTBOOK-2080"
+        ]
+      },
+      {
+        "code": "CDC-SEC2078-G10-SCI-UNIT-12",
+        "title": "Universe",
+        "nodeType": "UNIT",
+        "order": 12,
+        "textbookCode": "CDC-SEC2078-G10-SCI-TEXTBOOK-2080",
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SCI",
+        "curriculumSubjectCode": "SEC2078-G10-SCI",
+        "sourcePage": "328",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G10-SCIENCE-TEXTBOOK-2080"
+        ]
+      },
+      {
+        "code": "CDC-SEC2078-G10-SCI-UNIT-13",
+        "title": "Information and Communication Technology",
+        "nodeType": "UNIT",
+        "order": 13,
+        "textbookCode": "CDC-SEC2078-G10-SCI-TEXTBOOK-2080",
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SCI",
+        "curriculumSubjectCode": "SEC2078-G10-SCI",
+        "sourcePage": "339",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G10-SCIENCE-TEXTBOOK-2080"
+        ]
+      },
+      {
+        "code": "CDC-SEC2078-G10-SCI-UNIT-14",
+        "title": "Classification of Elements",
+        "nodeType": "UNIT",
+        "order": 14,
+        "textbookCode": "CDC-SEC2078-G10-SCI-TEXTBOOK-2080",
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SCI",
+        "curriculumSubjectCode": "SEC2078-G10-SCI",
+        "sourcePage": "363",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G10-SCIENCE-TEXTBOOK-2080"
+        ]
+      },
+      {
+        "code": "CDC-SEC2078-G10-SCI-UNIT-15",
+        "title": "Chemical Reaction",
+        "nodeType": "UNIT",
+        "order": 15,
+        "textbookCode": "CDC-SEC2078-G10-SCI-TEXTBOOK-2080",
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SCI",
+        "curriculumSubjectCode": "SEC2078-G10-SCI",
+        "sourcePage": "381",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G10-SCIENCE-TEXTBOOK-2080"
+        ]
+      },
+      {
+        "code": "CDC-SEC2078-G10-SCI-UNIT-16",
+        "title": "Gases",
+        "nodeType": "UNIT",
+        "order": 16,
+        "textbookCode": "CDC-SEC2078-G10-SCI-TEXTBOOK-2080",
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SCI",
+        "curriculumSubjectCode": "SEC2078-G10-SCI",
+        "sourcePage": "395",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G10-SCIENCE-TEXTBOOK-2080"
+        ]
+      },
+      {
+        "code": "CDC-SEC2078-G10-SCI-UNIT-17",
+        "title": "Metal and Not metals",
+        "nodeType": "UNIT",
+        "order": 17,
+        "textbookCode": "CDC-SEC2078-G10-SCI-TEXTBOOK-2080",
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SCI",
+        "curriculumSubjectCode": "SEC2078-G10-SCI",
+        "sourcePage": "415",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G10-SCIENCE-TEXTBOOK-2080"
+        ]
+      },
+      {
+        "code": "CDC-SEC2078-G10-SCI-UNIT-18",
+        "title": "Hydrocarbon and its Compounds",
+        "nodeType": "UNIT",
+        "order": 18,
+        "textbookCode": "CDC-SEC2078-G10-SCI-TEXTBOOK-2080",
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SCI",
+        "curriculumSubjectCode": "SEC2078-G10-SCI",
+        "sourcePage": "426",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G10-SCIENCE-TEXTBOOK-2080"
+        ]
+      },
+      {
+        "code": "CDC-SEC2078-G10-SCI-UNIT-19",
+        "title": "Chemicals used in Daily Life",
+        "nodeType": "UNIT",
+        "order": 19,
+        "textbookCode": "CDC-SEC2078-G10-SCI-TEXTBOOK-2080",
+        "curriculumVersionCode": "SEC-2078-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "SCI",
+        "curriculumSubjectCode": "SEC2078-G10-SCI",
+        "sourcePage": "442",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-G10-SCIENCE-TEXTBOOK-2080"
+        ]
+      }
+    ],
+    "cdc_learning_outcomes": []
+  }
+}

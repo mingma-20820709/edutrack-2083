@@ -1,0 +1,536 @@
+{
+  "formatVersion": 1,
+  "datasetCode": "CDC-ECED-2077-REVISED-2082",
+  "datasetVersion": "0.1.0-draft",
+  "status": "draft",
+  "generatedAt": "2026-12-29",
+  "coverage": {
+    "level": "eced",
+    "curriculumEdition": "2077 BS revised 2082 BS",
+    "implementationFrom": "Academic session 2084",
+    "completeness": "initial verified framework, programme, six curriculum competencies, eleven skill-area headings and workload transcription; detailed outcome elaborations and integrated content sequence remain outstanding",
+    "notes": [
+      "This is a separate revised-edition dataset. Do not merge it into CDC-ECED-2077-ORIGINAL.",
+      "The six competency statements are transcribed in Nepali and accompanied by editorial English titles; English translations remain needs_review.",
+      "The six foundational skill areas and five subject-skill areas are transcribed from the table on printed pages 2-3 (PDF pages 6-7).",
+      "Workload values are held at needs_review because the source overview states 832 annual working hours and 4 hours 30 minutes per day for 192 days (which calculates to 864); the table separately lists 384 foundational-skill hours and 576 subject-skill hours (960 combined). The source also allows up to 256 additional annual hours for local content. These values are preserved as stated and not reconciled by inference.",
+      "The detailed skill-outcome tables and integrated subject-area/content sequence are not yet fully extracted. This dataset is not eligible for database apply."
+    ]
+  },
+  "sources": [
+    {
+      "code": "CDC-ECED-CURRICULUM-2077-REVISED-2082",
+      "title": "प्रारम्भिक बालविकास र शिक्षाको पाठ्यक्रम, २०७७ (परिमार्जन, २०८२)",
+      "publisher": "Government of Nepal, Ministry of Education and Sports; Curriculum Development Centre, Sanothimi, Bhaktapur",
+      "sourceType": "official_curriculum_pdf_user_provided",
+      "publicationYear": "2077 BS; revised 2082 BS",
+      "edition": "2077 BS; revised 2082 BS",
+      "retrievedAt": "2026-12-29",
+      "verificationStatus": "verified",
+      "sourcePages": "Cover and approval details; printed pages 1-3 (PDF pages 5-7)",
+      "notes": "Uploaded 41-page CDC curriculum. The document states National Curriculum Development and Evaluation Council recommendation dated 2082/08/17 and implementation from academic session 2084. No public URL supplied."
+    }
+  ],
+  "collections": {
+    "cdc_curriculum_frameworks": [
+      {
+        "code": "NCF-2076",
+        "title": "National Curriculum Framework for School Education, 2076",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ECED-CURRICULUM-2077-REVISED-2082"
+        ]
+      }
+    ],
+    "cdc_curriculum_versions": [
+      {
+        "code": "ECED-2077-REVISED-2082",
+        "title": "Early Childhood Development and Education Curriculum, 2077 — Revised 2082",
+        "titleNe": "प्रारम्भिक बालविकास र शिक्षाको पाठ्यक्रम, २०७७ (परिमार्जन, २०८२)",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ECED-CURRICULUM-2077-REVISED-2082"
+        ],
+        "parentCode": "NCF-2076",
+        "frameworkCode": "NCF-2076",
+        "edition": "2077 BS; revised 2082 BS",
+        "coverage": "One-year ECED programme for children who have completed four years of age; revised 2082 edition.",
+        "curriculumScope": "national",
+        "jurisdictionLevel": "country",
+        "curriculumTrack": "eced",
+        "approvalStatus": "approved",
+        "isNationallyApplicable": true,
+        "languageCode": "ne",
+        "script": "Devanagari",
+        "sourceEditionLabel": "प्रारम्भिक बालविकास र शिक्षाको पाठ्यक्रम, २०७७ (परिमार्जन, २०८२)",
+        "approvalDate": "2082-08-17 BS",
+        "implementationFrom": "Academic session 2084"
+      }
+    ],
+    "cdc_education_levels": [
+      {
+        "code": "ECED",
+        "title": "Early Childhood Development and Education",
+        "titleNe": "प्रारम्भिक बालविकास तथा शिक्षा",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ECED-CURRICULUM-2077-REVISED-2082"
+        ],
+        "order": 1
+      }
+    ],
+    "cdc_grades": [
+      {
+        "code": "ECED-4Y",
+        "title": "ECED — age four (one-year programme)",
+        "titleNe": "चार वर्ष उमेर पूरा गरेका बालबालिकाका लागि एकवर्षे कार्यक्रम",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ECED-CURRICULUM-2077-REVISED-2082"
+        ],
+        "parentCode": "ECED",
+        "gradeNumber": 0,
+        "order": 0,
+        "ageFrom": 4,
+        "ageTo": 4
+      }
+    ],
+    "cdc_programmes": [
+      {
+        "code": "ECED-NATIONAL",
+        "title": "National Early Childhood Development and Education Programme",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ECED-CURRICULUM-2077-REVISED-2082"
+        ],
+        "educationLevelCode": "ECED",
+        "curriculumTrack": "eced"
+      }
+    ],
+    "cdc_subjects": [
+      {
+        "code": "ECED-INTEGRATED",
+        "title": "Integrated ECED learning programme",
+        "titleNe": "एकीकृत प्रारम्भिक बालविकास तथा शिक्षा सिकाइ कार्यक्रम",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ECED-CURRICULUM-2077-REVISED-2082"
+        ],
+        "subjectArea": "Integrated early childhood learning",
+        "curriculumTrack": "eced"
+      }
+    ],
+    "cdc_curriculum_subjects": [
+      {
+        "code": "ECED2082-INTEGRATED",
+        "title": "Integrated ECED learning programme — revised 2082",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ECED-CURRICULUM-2077-REVISED-2082"
+        ],
+        "parentCode": "ECED-INTEGRATED",
+        "curriculumVersionCode": "ECED-2077-REVISED-2082",
+        "gradeCode": "ECED-4Y",
+        "subjectCode": "ECED-INTEGRATED",
+        "programmeCode": "ECED-NATIONAL",
+        "curriculumTrack": "eced"
+      }
+    ],
+    "cdc_workload_rules": [
+      {
+        "code": "ECED2082-WORKLOAD-REVIEW",
+        "title": "ECED revised 2082 annual working-time framework",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-ECED-CURRICULUM-2077-REVISED-2082"
+        ],
+        "curriculumVersionCode": "ECED-2077-REVISED-2082",
+        "gradeCode": "ECED-4Y",
+        "workloadBasis": "official",
+        "annualWorkingHours": 832,
+        "calculatedAnnualWorkingHours": 864,
+        "annualDays": 192,
+        "dailyHours": 4.5,
+        "foundationalSkillHours": 384,
+        "subjectSkillHours": 576,
+        "additionalLocalHoursMaximum": 256,
+        "notes": "Preserve source figures separately: 832 annual hours stated in overview; 4.5 hours × 192 days calculates to 864; table gives 384 + 576 = 960 skill hours. Requires source/printing clarification; do not reconcile automatically."
+      }
+    ],
+    "cdc_subject_workloads": [
+      {
+        "code": "ECED2082-INTEGRATED-WORKLOAD",
+        "title": "Integrated ECED programme workload — revised 2082",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-ECED-CURRICULUM-2077-REVISED-2082"
+        ],
+        "parentCode": "ECED-INTEGRATED",
+        "curriculumVersionCode": "ECED-2077-REVISED-2082",
+        "gradeCode": "ECED-4Y",
+        "subjectCode": "ECED-INTEGRATED",
+        "programmeCode": "ECED-NATIONAL",
+        "annualWorkingHours": 832,
+        "workloadBasis": "official",
+        "foundationalSkillHours": 384,
+        "subjectSkillHours": 576,
+        "additionalLocalHoursMaximum": 256,
+        "centreOperatingHours": 864,
+        "curriculumTrack": "eced",
+        "notes": "Source arithmetic requires review; 864 centre operating hours are calculated from the stated 4.5 hours/day × 192 days, not an independently stated total."
+      }
+    ],
+    "cdc_textbooks": [],
+    "cdc_textbook_editions": [],
+    "cdc_content_nodes": [
+      {
+        "code": "ECED2082-FOUNDATIONAL-PHYSICAL",
+        "title": "Physical skills",
+        "titleNe": "शारीरिक सिप",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ECED-CURRICULUM-2077-REVISED-2082"
+        ],
+        "curriculumVersionCode": "ECED-2077-REVISED-2082",
+        "educationLevelCode": "ECED",
+        "gradeCode": "ECED-4Y",
+        "programmeCode": "ECED-NATIONAL",
+        "curriculumTrack": "eced",
+        "nodeType": "SKILL_AREA",
+        "order": 1,
+        "sourcePage": "2 (PDF page 6)",
+        "subjectCode": "ECED-INTEGRATED",
+        "curriculumSubjectCode": "ECED2082-INTEGRATED",
+        "skillDomain": "FOUNDATIONAL_SKILLS"
+      },
+      {
+        "code": "ECED2082-FOUNDATIONAL-EMOTIONAL",
+        "title": "Emotional skills",
+        "titleNe": "संवेगात्मक सिप",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ECED-CURRICULUM-2077-REVISED-2082"
+        ],
+        "curriculumVersionCode": "ECED-2077-REVISED-2082",
+        "educationLevelCode": "ECED",
+        "gradeCode": "ECED-4Y",
+        "programmeCode": "ECED-NATIONAL",
+        "curriculumTrack": "eced",
+        "nodeType": "SKILL_AREA",
+        "order": 2,
+        "sourcePage": "2 (PDF page 6)",
+        "subjectCode": "ECED-INTEGRATED",
+        "curriculumSubjectCode": "ECED2082-INTEGRATED",
+        "skillDomain": "FOUNDATIONAL_SKILLS"
+      },
+      {
+        "code": "ECED2082-FOUNDATIONAL-SOCIAL-CULTURAL-ETHICAL",
+        "title": "Social, cultural and ethical skills",
+        "titleNe": "सामाजिक, सांस्कृतिक र नैतिक सिप",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ECED-CURRICULUM-2077-REVISED-2082"
+        ],
+        "curriculumVersionCode": "ECED-2077-REVISED-2082",
+        "educationLevelCode": "ECED",
+        "gradeCode": "ECED-4Y",
+        "programmeCode": "ECED-NATIONAL",
+        "curriculumTrack": "eced",
+        "nodeType": "SKILL_AREA",
+        "order": 3,
+        "sourcePage": "2 (PDF page 6)",
+        "subjectCode": "ECED-INTEGRATED",
+        "curriculumSubjectCode": "ECED2082-INTEGRATED",
+        "skillDomain": "FOUNDATIONAL_SKILLS"
+      },
+      {
+        "code": "ECED2082-FOUNDATIONAL-INTELLECTUAL-MENTAL",
+        "title": "Intellectual and mental skills",
+        "titleNe": "बौद्धिक तथा मानसिक सिप",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ECED-CURRICULUM-2077-REVISED-2082"
+        ],
+        "curriculumVersionCode": "ECED-2077-REVISED-2082",
+        "educationLevelCode": "ECED",
+        "gradeCode": "ECED-4Y",
+        "programmeCode": "ECED-NATIONAL",
+        "curriculumTrack": "eced",
+        "nodeType": "SKILL_AREA",
+        "order": 4,
+        "sourcePage": "2 (PDF page 6)",
+        "subjectCode": "ECED-INTEGRATED",
+        "curriculumSubjectCode": "ECED2082-INTEGRATED",
+        "skillDomain": "FOUNDATIONAL_SKILLS"
+      },
+      {
+        "code": "ECED2082-FOUNDATIONAL-HEALTH-NUTRITION-SAFETY-ENVIRONMENT",
+        "title": "Health, nutrition, safety and environment skills",
+        "titleNe": "स्वास्थ्य, पोषण, सुरक्षा र वातावरण सिप",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ECED-CURRICULUM-2077-REVISED-2082"
+        ],
+        "curriculumVersionCode": "ECED-2077-REVISED-2082",
+        "educationLevelCode": "ECED",
+        "gradeCode": "ECED-4Y",
+        "programmeCode": "ECED-NATIONAL",
+        "curriculumTrack": "eced",
+        "nodeType": "SKILL_AREA",
+        "order": 5,
+        "sourcePage": "2 (PDF page 6)",
+        "subjectCode": "ECED-INTEGRATED",
+        "curriculumSubjectCode": "ECED2082-INTEGRATED",
+        "skillDomain": "FOUNDATIONAL_SKILLS"
+      },
+      {
+        "code": "ECED2082-FOUNDATIONAL-CREATIVE",
+        "title": "Creative skills",
+        "titleNe": "सिर्जनात्मक सिप",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ECED-CURRICULUM-2077-REVISED-2082"
+        ],
+        "curriculumVersionCode": "ECED-2077-REVISED-2082",
+        "educationLevelCode": "ECED",
+        "gradeCode": "ECED-4Y",
+        "programmeCode": "ECED-NATIONAL",
+        "curriculumTrack": "eced",
+        "nodeType": "SKILL_AREA",
+        "order": 6,
+        "sourcePage": "2 (PDF page 6)",
+        "subjectCode": "ECED-INTEGRATED",
+        "curriculumSubjectCode": "ECED2082-INTEGRATED",
+        "skillDomain": "FOUNDATIONAL_SKILLS"
+      },
+      {
+        "code": "ECED2082-SUBJECT-LANGUAGE",
+        "title": "Language skills",
+        "titleNe": "भाषिक सिप",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ECED-CURRICULUM-2077-REVISED-2082"
+        ],
+        "curriculumVersionCode": "ECED-2077-REVISED-2082",
+        "educationLevelCode": "ECED",
+        "gradeCode": "ECED-4Y",
+        "programmeCode": "ECED-NATIONAL",
+        "curriculumTrack": "eced",
+        "nodeType": "SKILL_AREA",
+        "order": 7,
+        "sourcePage": "3 (PDF page 7)",
+        "subjectCode": "ECED-INTEGRATED",
+        "curriculumSubjectCode": "ECED2082-INTEGRATED",
+        "skillDomain": "SUBJECT_SKILLS"
+      },
+      {
+        "code": "ECED2082-SUBJECT-PRE-MATHEMATICAL",
+        "title": "Pre-mathematical skills",
+        "titleNe": "पूर्वगणितीय सिप",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ECED-CURRICULUM-2077-REVISED-2082"
+        ],
+        "curriculumVersionCode": "ECED-2077-REVISED-2082",
+        "educationLevelCode": "ECED",
+        "gradeCode": "ECED-4Y",
+        "programmeCode": "ECED-NATIONAL",
+        "curriculumTrack": "eced",
+        "nodeType": "SKILL_AREA",
+        "order": 8,
+        "sourcePage": "3 (PDF page 7)",
+        "subjectCode": "ECED-INTEGRATED",
+        "curriculumSubjectCode": "ECED2082-INTEGRATED",
+        "skillDomain": "SUBJECT_SKILLS"
+      },
+      {
+        "code": "ECED2082-SUBJECT-VISUAL-PRACTICAL-CREATIVE",
+        "title": "Visual arts, practical work and creativity",
+        "titleNe": "दृश्यकला, कार्यतत्परता र सिर्जनशीलता",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ECED-CURRICULUM-2077-REVISED-2082"
+        ],
+        "curriculumVersionCode": "ECED-2077-REVISED-2082",
+        "educationLevelCode": "ECED",
+        "gradeCode": "ECED-4Y",
+        "programmeCode": "ECED-NATIONAL",
+        "curriculumTrack": "eced",
+        "nodeType": "SKILL_AREA",
+        "order": 9,
+        "sourcePage": "3 (PDF page 7)",
+        "subjectCode": "ECED-INTEGRATED",
+        "curriculumSubjectCode": "ECED2082-INTEGRATED",
+        "skillDomain": "SUBJECT_SKILLS"
+      },
+      {
+        "code": "ECED2082-SUBJECT-SURROUNDING-ENVIRONMENT",
+        "title": "Surrounding environment",
+        "titleNe": "वरपरको वातावरण",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ECED-CURRICULUM-2077-REVISED-2082"
+        ],
+        "curriculumVersionCode": "ECED-2077-REVISED-2082",
+        "educationLevelCode": "ECED",
+        "gradeCode": "ECED-4Y",
+        "programmeCode": "ECED-NATIONAL",
+        "curriculumTrack": "eced",
+        "nodeType": "SKILL_AREA",
+        "order": 10,
+        "sourcePage": "3 (PDF page 7)",
+        "subjectCode": "ECED-INTEGRATED",
+        "curriculumSubjectCode": "ECED2082-INTEGRATED",
+        "skillDomain": "SUBJECT_SKILLS"
+      },
+      {
+        "code": "ECED2082-SUBJECT-SOCIAL",
+        "title": "Social skills",
+        "titleNe": "सामाजिक सिप",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ECED-CURRICULUM-2077-REVISED-2082"
+        ],
+        "curriculumVersionCode": "ECED-2077-REVISED-2082",
+        "educationLevelCode": "ECED",
+        "gradeCode": "ECED-4Y",
+        "programmeCode": "ECED-NATIONAL",
+        "curriculumTrack": "eced",
+        "nodeType": "SKILL_AREA",
+        "order": 11,
+        "sourcePage": "3 (PDF page 7)",
+        "subjectCode": "ECED-INTEGRATED",
+        "curriculumSubjectCode": "ECED2082-INTEGRATED",
+        "skillDomain": "SUBJECT_SKILLS"
+      }
+    ],
+    "cdc_learning_outcomes": [
+      {
+        "code": "ECED2082-COMP-01",
+        "title": "Engagement in activities for holistic development",
+        "titleNe": "सर्वाङ्गीण विकासका क्रियाकलापमा संलग्नता",
+        "titleEn": "Engagement in activities for holistic development",
+        "learningOutcomeType": "CURRICULUM_COMPETENCY",
+        "order": 1,
+        "verificationStatus": "needs_review",
+        "translationStatus": "English rendering is an editorial translation; verify bilingually against the Nepali source.",
+        "sourceCodes": [
+          "CDC-ECED-CURRICULUM-2077-REVISED-2082"
+        ],
+        "curriculumVersionCode": "ECED-2077-REVISED-2082",
+        "educationLevelCode": "ECED",
+        "gradeCode": "ECED-4Y",
+        "subjectCode": "ECED-INTEGRATED",
+        "curriculumSubjectCode": "ECED2082-INTEGRATED",
+        "programmeCode": "ECED-NATIONAL",
+        "curriculumTrack": "eced",
+        "sourcePage": "2 (PDF page 6)"
+      },
+      {
+        "code": "ECED2082-COMP-02",
+        "title": "Development of nutritious eating and healthy habits",
+        "titleNe": "पोषणयुक्त खाना र स्वस्थकर बानी विकास",
+        "titleEn": "Development of nutritious eating and healthy habits",
+        "learningOutcomeType": "CURRICULUM_COMPETENCY",
+        "order": 2,
+        "verificationStatus": "needs_review",
+        "translationStatus": "English rendering is an editorial translation; verify bilingually against the Nepali source.",
+        "sourceCodes": [
+          "CDC-ECED-CURRICULUM-2077-REVISED-2082"
+        ],
+        "curriculumVersionCode": "ECED-2077-REVISED-2082",
+        "educationLevelCode": "ECED",
+        "gradeCode": "ECED-4Y",
+        "subjectCode": "ECED-INTEGRATED",
+        "curriculumSubjectCode": "ECED2082-INTEGRATED",
+        "programmeCode": "ECED-NATIONAL",
+        "curriculumTrack": "eced",
+        "sourcePage": "2 (PDF page 6)"
+      },
+      {
+        "code": "ECED2082-COMP-03",
+        "title": "Adoption of personal safety measures",
+        "titleNe": "वैयक्तिक सुरक्षाका उपायहरू अवलम्बन",
+        "titleEn": "Adoption of personal safety measures",
+        "learningOutcomeType": "CURRICULUM_COMPETENCY",
+        "order": 3,
+        "verificationStatus": "needs_review",
+        "translationStatus": "English rendering is an editorial translation; verify bilingually against the Nepali source.",
+        "sourceCodes": [
+          "CDC-ECED-CURRICULUM-2077-REVISED-2082"
+        ],
+        "curriculumVersionCode": "ECED-2077-REVISED-2082",
+        "educationLevelCode": "ECED",
+        "gradeCode": "ECED-4Y",
+        "subjectCode": "ECED-INTEGRATED",
+        "curriculumSubjectCode": "ECED2082-INTEGRATED",
+        "programmeCode": "ECED-NATIONAL",
+        "curriculumTrack": "eced",
+        "sourcePage": "2 (PDF page 6)"
+      },
+      {
+        "code": "ECED2082-COMP-04",
+        "title": "Adoption of cleanliness and social-habit behaviour",
+        "titleNe": "सरसफाइ र सामाजिक बानी व्यवहारको अवलम्बन",
+        "titleEn": "Adoption of cleanliness and social-habit behaviour",
+        "learningOutcomeType": "CURRICULUM_COMPETENCY",
+        "order": 4,
+        "verificationStatus": "needs_review",
+        "translationStatus": "English rendering is an editorial translation; verify bilingually against the Nepali source.",
+        "sourceCodes": [
+          "CDC-ECED-CURRICULUM-2077-REVISED-2082"
+        ],
+        "curriculumVersionCode": "ECED-2077-REVISED-2082",
+        "educationLevelCode": "ECED",
+        "gradeCode": "ECED-4Y",
+        "subjectCode": "ECED-INTEGRATED",
+        "curriculumSubjectCode": "ECED2082-INTEGRATED",
+        "programmeCode": "ECED-NATIONAL",
+        "curriculumTrack": "eced",
+        "sourcePage": "2 (PDF page 6)"
+      },
+      {
+        "code": "ECED2082-COMP-05",
+        "title": "Development of creative thinking",
+        "titleNe": "सिर्जनात्मक सोचको विकास",
+        "titleEn": "Development of creative thinking",
+        "learningOutcomeType": "CURRICULUM_COMPETENCY",
+        "order": 5,
+        "verificationStatus": "needs_review",
+        "translationStatus": "English rendering is an editorial translation; verify bilingually against the Nepali source.",
+        "sourceCodes": [
+          "CDC-ECED-CURRICULUM-2077-REVISED-2082"
+        ],
+        "curriculumVersionCode": "ECED-2077-REVISED-2082",
+        "educationLevelCode": "ECED",
+        "gradeCode": "ECED-4Y",
+        "subjectCode": "ECED-INTEGRATED",
+        "curriculumSubjectCode": "ECED2082-INTEGRATED",
+        "programmeCode": "ECED-NATIONAL",
+        "curriculumTrack": "eced",
+        "sourcePage": "2 (PDF page 6)"
+      },
+      {
+        "code": "ECED2082-COMP-06",
+        "title": "Development of language and communication skills",
+        "titleNe": "भाषिक तथा सञ्चार सिपको विकास",
+        "titleEn": "Development of language and communication skills",
+        "learningOutcomeType": "CURRICULUM_COMPETENCY",
+        "order": 6,
+        "verificationStatus": "needs_review",
+        "translationStatus": "English rendering is an editorial translation; verify bilingually against the Nepali source.",
+        "sourceCodes": [
+          "CDC-ECED-CURRICULUM-2077-REVISED-2082"
+        ],
+        "curriculumVersionCode": "ECED-2077-REVISED-2082",
+        "educationLevelCode": "ECED",
+        "gradeCode": "ECED-4Y",
+        "subjectCode": "ECED-INTEGRATED",
+        "curriculumSubjectCode": "ECED2082-INTEGRATED",
+        "programmeCode": "ECED-NATIONAL",
+        "curriculumTrack": "eced",
+        "sourcePage": "2 (PDF page 6)"
+      }
+    ]
+  }
+}

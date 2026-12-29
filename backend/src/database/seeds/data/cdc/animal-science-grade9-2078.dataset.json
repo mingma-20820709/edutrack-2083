@@ -1,0 +1,3715 @@
+{
+  "formatVersion": 1,
+  "datasetCode": "CDC-TVET-2078-ANIMAL-SCIENCE-G9",
+  "datasetVersion": "1.0.0",
+  "status": "verified",
+  "generatedAt": "2026-12-28",
+  "coverageNote": "Verified Grade 9 slice of the CDC Secondary Level Animal Science curriculum 2078. Includes Veterinary Extension and Computer Science, General LPM and Fodder Production, Veterinary Anatomy and Physiology, and Animal Health-I. Each subject is 4 credit hours / 128 annual working hours with 64 theory and 64 practical hours. Official unit headings, scope/sequence topic summaries, unit-hour allocations, concise unit-level learning-outcome summaries, practical/project activities and assessment metadata are included. Outcome records are concise summaries, not verbatim copies of every numbered outcome. Grade 10 and Grade 11–12 Animal Science content remain separate work.",
+  "sources": [
+    {
+      "code": "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078",
+      "title": "Secondary Level School Curriculum (Technical and Vocational Stream), Grade 9–12 — Animal Science",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/storage/gallery/1694338343.pdf",
+      "publicationYear": "2078 BS",
+      "retrievedAt": "2026-12-28"
+    }
+  ],
+  "collections": {
+    "cdc_curriculum_frameworks": [
+      {
+        "code": "NCF-2076",
+        "title": "National Curriculum Framework for School Education, 2076",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ]
+      }
+    ],
+    "cdc_curriculum_versions": [
+      {
+        "code": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "title": "Secondary Level Curriculum 2078 — Animal Science, Grade 9",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "parentCode": "NCF-2076",
+        "frameworkCode": "NCF-2076",
+        "edition": "2078 BS",
+        "coverage": "Grade 9 Animal Science subjects only. Grade 10 and Grade 11–12 subject content are not included in this dataset.",
+        "curriculumScope": "national",
+        "jurisdictionLevel": "country",
+        "curriculumTrack": "technical_vocational",
+        "approvalStatus": "unknown",
+        "isNationallyApplicable": true,
+        "sourceEditionLabel": "Secondary Level School Curriculum (Technical and Vocational Stream), Grade 9–12 — Animal Science, 2078"
+      }
+    ],
+    "cdc_education_levels": [
+      {
+        "code": "SECONDARY",
+        "title": "Secondary Education",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "order": 3
+      }
+    ],
+    "cdc_grades": [
+      {
+        "code": "G9",
+        "title": "Grade 9",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "parentCode": "SECONDARY",
+        "gradeNumber": 9,
+        "order": 9
+      }
+    ],
+    "cdc_programmes": [
+      {
+        "code": "TVET-ANIMAL-SCIENCE",
+        "title": "Technical and Vocational Education — Animal Science",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "educationLevelCode": "SECONDARY",
+        "curriculumTrack": "technical_vocational"
+      }
+    ],
+    "cdc_subjects": [
+      {
+        "code": "TVET-ANIMAL-G9-VETERINARY-EXTENSION-COMPUTER",
+        "title": "Veterinary Extension and Computer Science",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "subjectArea": "Animal Science",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET-ANIMAL-G9-GENERAL-LPM-FODDER",
+        "title": "General LPM (Livestock Production and Management) and Fodder Production",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "subjectArea": "Animal Science",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET-ANIMAL-G9-VETERINARY-ANATOMY-PHYSIOLOGY",
+        "title": "Veterinary Anatomy and Physiology",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "subjectArea": "Animal Science",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET-ANIMAL-G9-ANIMAL-HEALTH-I",
+        "title": "Animal Health–I",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "subjectArea": "Animal Science",
+        "curriculumTrack": "technical_vocational"
+      }
+    ],
+    "cdc_curriculum_subjects": [
+      {
+        "code": "TVET2078-G9-ANIMAL-VET-EXT-COMP",
+        "title": "Veterinary Extension and Computer Science — Grade 9, Animal Science",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "parentCode": "TVET-ANIMAL-G9-VETERINARY-EXTENSION-COMPUTER",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-VETERINARY-EXTENSION-COMPUTER",
+        "programmeCode": "TVET-ANIMAL-SCIENCE",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-GENERAL-LPM-FODDER",
+        "title": "General LPM (Livestock Production and Management) and Fodder Production — Grade 9, Animal Science",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "parentCode": "TVET-ANIMAL-G9-GENERAL-LPM-FODDER",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-GENERAL-LPM-FODDER",
+        "programmeCode": "TVET-ANIMAL-SCIENCE",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-VET-ANATOMY-PHYSIOLOGY",
+        "title": "Veterinary Anatomy and Physiology — Grade 9, Animal Science",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "parentCode": "TVET-ANIMAL-G9-VETERINARY-ANATOMY-PHYSIOLOGY",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-VETERINARY-ANATOMY-PHYSIOLOGY",
+        "programmeCode": "TVET-ANIMAL-SCIENCE",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-HEALTH-I",
+        "title": "Animal Health–I — Grade 9, Animal Science",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "parentCode": "TVET-ANIMAL-G9-ANIMAL-HEALTH-I",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-ANIMAL-HEALTH-I",
+        "programmeCode": "TVET-ANIMAL-SCIENCE",
+        "curriculumTrack": "technical_vocational"
+      }
+    ],
+    "cdc_workload_rules": [],
+    "cdc_subject_workloads": [
+      {
+        "code": "TVET2078-G9-ANIMAL-VET-EXT-COMP-WORKLOAD",
+        "title": "Grade 9 Veterinary Extension and Computer Science prescribed workload",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "parentCode": "TVET-ANIMAL-G9-VETERINARY-EXTENSION-COMPUTER",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-VETERINARY-EXTENSION-COMPUTER",
+        "programmeCode": "TVET-ANIMAL-SCIENCE",
+        "creditHours": 4,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "theoryHours": 64,
+        "practicalHours": 64,
+        "assessmentInternalPercent": 50,
+        "assessmentExternalPercent": 50,
+        "externalExamDurationMinutes": 120,
+        "externalExamMarks": 50,
+        "internalAssessmentComponents": [
+          {
+            "name": "Classroom participation",
+            "percent": 5
+          },
+          {
+            "name": "Practical performance",
+            "percent": 15
+          },
+          {
+            "name": "Practical records",
+            "percent": 3
+          },
+          {
+            "name": "Project performance",
+            "percent": 10
+          },
+          {
+            "name": "Project records",
+            "percent": 2
+          },
+          {
+            "name": "Viva",
+            "percent": 5
+          },
+          {
+            "name": "Trimester examinations",
+            "percent": 10
+          }
+        ],
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-GENERAL-LPM-FODDER-WORKLOAD",
+        "title": "Grade 9 General LPM (Livestock Production and Management) and Fodder Production prescribed workload",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "parentCode": "TVET-ANIMAL-G9-GENERAL-LPM-FODDER",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-GENERAL-LPM-FODDER",
+        "programmeCode": "TVET-ANIMAL-SCIENCE",
+        "creditHours": 4,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "theoryHours": 64,
+        "practicalHours": 64,
+        "assessmentInternalPercent": 50,
+        "assessmentExternalPercent": 50,
+        "externalExamDurationMinutes": 120,
+        "externalExamMarks": 50,
+        "internalAssessmentComponents": [
+          {
+            "name": "Classroom participation",
+            "percent": 5
+          },
+          {
+            "name": "Practical performance",
+            "percent": 15
+          },
+          {
+            "name": "Practical records",
+            "percent": 3
+          },
+          {
+            "name": "Project performance",
+            "percent": 10
+          },
+          {
+            "name": "Project records",
+            "percent": 2
+          },
+          {
+            "name": "Viva",
+            "percent": 5
+          },
+          {
+            "name": "Trimester examinations",
+            "percent": 10
+          }
+        ],
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-VET-ANATOMY-PHYSIOLOGY-WORKLOAD",
+        "title": "Grade 9 Veterinary Anatomy and Physiology prescribed workload",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "parentCode": "TVET-ANIMAL-G9-VETERINARY-ANATOMY-PHYSIOLOGY",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-VETERINARY-ANATOMY-PHYSIOLOGY",
+        "programmeCode": "TVET-ANIMAL-SCIENCE",
+        "creditHours": 4,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "theoryHours": 64,
+        "practicalHours": 64,
+        "assessmentInternalPercent": 50,
+        "assessmentExternalPercent": 50,
+        "externalExamDurationMinutes": 120,
+        "externalExamMarks": 50,
+        "internalAssessmentComponents": [
+          {
+            "name": "Classroom participation",
+            "percent": 5
+          },
+          {
+            "name": "Practical performance",
+            "percent": 15
+          },
+          {
+            "name": "Practical records",
+            "percent": 3
+          },
+          {
+            "name": "Project performance",
+            "percent": 10
+          },
+          {
+            "name": "Project records",
+            "percent": 2
+          },
+          {
+            "name": "Viva",
+            "percent": 5
+          },
+          {
+            "name": "Trimester examinations",
+            "percent": 10
+          }
+        ],
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-HEALTH-I-WORKLOAD",
+        "title": "Grade 9 Animal Health–I prescribed workload",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "parentCode": "TVET-ANIMAL-G9-ANIMAL-HEALTH-I",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-ANIMAL-HEALTH-I",
+        "programmeCode": "TVET-ANIMAL-SCIENCE",
+        "creditHours": 4,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "theoryHours": 64,
+        "practicalHours": 64,
+        "assessmentInternalPercent": 50,
+        "assessmentExternalPercent": 50,
+        "externalExamDurationMinutes": 120,
+        "externalExamMarks": 50,
+        "internalAssessmentComponents": [
+          {
+            "name": "Classroom participation",
+            "percent": 5
+          },
+          {
+            "name": "Practical performance",
+            "percent": 15
+          },
+          {
+            "name": "Practical records",
+            "percent": 3
+          },
+          {
+            "name": "Project performance",
+            "percent": 10
+          },
+          {
+            "name": "Project records",
+            "percent": 2
+          },
+          {
+            "name": "Viva",
+            "percent": 5
+          },
+          {
+            "name": "Trimester examinations",
+            "percent": 10
+          }
+        ],
+        "curriculumTrack": "technical_vocational"
+      }
+    ],
+    "cdc_textbooks": [],
+    "cdc_textbook_editions": [],
+    "cdc_content_nodes": [
+      {
+        "code": "TVET2078-G9-ANIMAL-EXTENSION-U01",
+        "title": "Introduction to livestock extension",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 1,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-VETERINARY-EXTENSION-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-VET-EXT-COMP",
+        "sourcePage": "1-12",
+        "unitHours": 4,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-EXTENSION-U01-T01",
+        "title": "Principles, genesis, meaning, definition, components, scope and elements of extension",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G9-ANIMAL-EXTENSION-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-VETERINARY-EXTENSION-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-VET-EXT-COMP",
+        "sourcePage": "1-12",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-EXTENSION-U01-T02",
+        "title": "Historical development of livestock extension in Nepal",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G9-ANIMAL-EXTENSION-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-VETERINARY-EXTENSION-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-VET-EXT-COMP",
+        "sourcePage": "1-12",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-EXTENSION-U01-T03",
+        "title": "Organizational structures of livestock extension systems in Nepal",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G9-ANIMAL-EXTENSION-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-VETERINARY-EXTENSION-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-VET-EXT-COMP",
+        "sourcePage": "1-12",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-EXTENSION-U01-T04",
+        "title": "Current status of livestock extension services in Nepal",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G9-ANIMAL-EXTENSION-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-VETERINARY-EXTENSION-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-VET-EXT-COMP",
+        "sourcePage": "1-12",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-EXTENSION-U02",
+        "title": "Communication and innovation, extension education systems",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 2,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-VETERINARY-EXTENSION-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-VET-EXT-COMP",
+        "sourcePage": "1-12",
+        "unitHours": 6,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-EXTENSION-U02-T01",
+        "title": "Types, models and process of communication",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G9-ANIMAL-EXTENSION-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-VETERINARY-EXTENSION-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-VET-EXT-COMP",
+        "sourcePage": "1-12",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-EXTENSION-U02-T02",
+        "title": "Organizational communication and upward, downward, lateral and horizontal flows",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G9-ANIMAL-EXTENSION-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-VETERINARY-EXTENSION-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-VET-EXT-COMP",
+        "sourcePage": "1-12",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-EXTENSION-U02-T03",
+        "title": "Diffusion of innovation, adoption process and adopter categories",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G9-ANIMAL-EXTENSION-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-VETERINARY-EXTENSION-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-VET-EXT-COMP",
+        "sourcePage": "1-12",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-EXTENSION-U02-T04",
+        "title": "Extension education systems, cooperatives and audiovisual aids",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G9-ANIMAL-EXTENSION-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-VETERINARY-EXTENSION-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-VET-EXT-COMP",
+        "sourcePage": "1-12",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-EXTENSION-U03",
+        "title": "Extension program planning, monitoring and evaluation",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 3,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-VETERINARY-EXTENSION-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-VET-EXT-COMP",
+        "sourcePage": "1-12",
+        "unitHours": 5,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-EXTENSION-U03-T01",
+        "title": "Concept and importance of programme planning",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G9-ANIMAL-EXTENSION-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-VETERINARY-EXTENSION-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-VET-EXT-COMP",
+        "sourcePage": "1-12",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-EXTENSION-U03-T02",
+        "title": "Programme monitoring, evaluation and follow-up",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G9-ANIMAL-EXTENSION-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-VETERINARY-EXTENSION-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-VET-EXT-COMP",
+        "sourcePage": "1-12",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-EXTENSION-U03-T03",
+        "title": "Extension programme planning process and decentralization",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G9-ANIMAL-EXTENSION-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-VETERINARY-EXTENSION-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-VET-EXT-COMP",
+        "sourcePage": "1-12",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-EXTENSION-U03-T04",
+        "title": "Need for evaluation of programme planning",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G9-ANIMAL-EXTENSION-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-VETERINARY-EXTENSION-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-VET-EXT-COMP",
+        "sourcePage": "1-12",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-EXTENSION-U04",
+        "title": "Concept of sociology, social mobilization and community development",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 4,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-VETERINARY-EXTENSION-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-VET-EXT-COMP",
+        "sourcePage": "1-12",
+        "unitHours": 8,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-EXTENSION-U04-T01",
+        "title": "Sociology and rural sociology and their importance in development",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G9-ANIMAL-EXTENSION-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-VETERINARY-EXTENSION-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-VET-EXT-COMP",
+        "sourcePage": "1-12",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-EXTENSION-U04-T02",
+        "title": "Concept and history of social mobilization in Nepal",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G9-ANIMAL-EXTENSION-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-VETERINARY-EXTENSION-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-VET-EXT-COMP",
+        "sourcePage": "1-12",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-EXTENSION-U04-T03",
+        "title": "Objectives of social mobilization in extension",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G9-ANIMAL-EXTENSION-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-VETERINARY-EXTENSION-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-VET-EXT-COMP",
+        "sourcePage": "1-12",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-EXTENSION-U04-T04",
+        "title": "Sustainable, rural and community development",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G9-ANIMAL-EXTENSION-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-VETERINARY-EXTENSION-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-VET-EXT-COMP",
+        "sourcePage": "1-12",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-EXTENSION-U04-T05",
+        "title": "Issues and problems of rural and community development programmes in Nepal",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 5,
+        "parentCode": "TVET2078-G9-ANIMAL-EXTENSION-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-VETERINARY-EXTENSION-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-VET-EXT-COMP",
+        "sourcePage": "1-12",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-EXTENSION-U05",
+        "title": "Group formation and group dynamics",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 5,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-VETERINARY-EXTENSION-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-VET-EXT-COMP",
+        "sourcePage": "1-12",
+        "unitHours": 8,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-EXTENSION-U05-T01",
+        "title": "Concept, principles and types of groups",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G9-ANIMAL-EXTENSION-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-VETERINARY-EXTENSION-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-VET-EXT-COMP",
+        "sourcePage": "1-12",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-EXTENSION-U05-T02",
+        "title": "Procedures and roles of group formation in extension",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G9-ANIMAL-EXTENSION-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-VETERINARY-EXTENSION-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-VET-EXT-COMP",
+        "sourcePage": "1-12",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-EXTENSION-U05-T03",
+        "title": "Group-leader dynamics in management",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G9-ANIMAL-EXTENSION-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-VETERINARY-EXTENSION-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-VET-EXT-COMP",
+        "sourcePage": "1-12",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-EXTENSION-U05-T04",
+        "title": "Group meetings for problem solving and decision making",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G9-ANIMAL-EXTENSION-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-VETERINARY-EXTENSION-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-VET-EXT-COMP",
+        "sourcePage": "1-12",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-EXTENSION-U05-T05",
+        "title": "Types of farmers' groups and their role in livestock extension",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 5,
+        "parentCode": "TVET2078-G9-ANIMAL-EXTENSION-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-VETERINARY-EXTENSION-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-VET-EXT-COMP",
+        "sourcePage": "1-12",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-EXTENSION-U05-T06",
+        "title": "Groups as a conflict-management mechanism",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 6,
+        "parentCode": "TVET2078-G9-ANIMAL-EXTENSION-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-VETERINARY-EXTENSION-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-VET-EXT-COMP",
+        "sourcePage": "1-12",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-EXTENSION-U06",
+        "title": "Introduction and concept of cooperative",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 6,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-VETERINARY-EXTENSION-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-VET-EXT-COMP",
+        "sourcePage": "1-12",
+        "unitHours": 3,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-EXTENSION-U06-T01",
+        "title": "Introduction to cooperatives",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G9-ANIMAL-EXTENSION-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-VETERINARY-EXTENSION-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-VET-EXT-COMP",
+        "sourcePage": "1-12",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-EXTENSION-U06-T02",
+        "title": "Impact of local cooperatives on livestock commodities",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G9-ANIMAL-EXTENSION-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-VETERINARY-EXTENSION-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-VET-EXT-COMP",
+        "sourcePage": "1-12",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-EXTENSION-U07",
+        "title": "Introduction to Computer",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 7,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-VETERINARY-EXTENSION-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-VET-EXT-COMP",
+        "sourcePage": "1-12",
+        "unitHours": 6,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-EXTENSION-U07-T01",
+        "title": "Computer concepts, history, characteristics, capabilities and limitations",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G9-ANIMAL-EXTENSION-U07",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-VETERINARY-EXTENSION-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-VET-EXT-COMP",
+        "sourcePage": "1-12",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-EXTENSION-U07-T02",
+        "title": "Types by data: analogue, digital and hybrid",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G9-ANIMAL-EXTENSION-U07",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-VETERINARY-EXTENSION-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-VET-EXT-COMP",
+        "sourcePage": "1-12",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-EXTENSION-U07-T03",
+        "title": "Types by size: micro, mini, mainframe and supercomputer",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G9-ANIMAL-EXTENSION-U07",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-VETERINARY-EXTENSION-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-VET-EXT-COMP",
+        "sourcePage": "1-12",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-EXTENSION-U07-T04",
+        "title": "Computer generations and their features",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G9-ANIMAL-EXTENSION-U07",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-VETERINARY-EXTENSION-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-VET-EXT-COMP",
+        "sourcePage": "1-12",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-EXTENSION-U07-T05",
+        "title": "Personal computer types: desktop, laptop, notebook and palmtop",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 5,
+        "parentCode": "TVET2078-G9-ANIMAL-EXTENSION-U07",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-VETERINARY-EXTENSION-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-VET-EXT-COMP",
+        "sourcePage": "1-12",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-EXTENSION-U08",
+        "title": "Computer system",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 8,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-VETERINARY-EXTENSION-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-VET-EXT-COMP",
+        "sourcePage": "1-12",
+        "unitHours": 12,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-EXTENSION-U08-T01",
+        "title": "Computer organization and hardware components",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G9-ANIMAL-EXTENSION-U08",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-VETERINARY-EXTENSION-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-VET-EXT-COMP",
+        "sourcePage": "1-12",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-EXTENSION-U08-T02",
+        "title": "Input, output, processor and storage",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G9-ANIMAL-EXTENSION-U08",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-VETERINARY-EXTENSION-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-VET-EXT-COMP",
+        "sourcePage": "1-12",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-EXTENSION-U08-T03",
+        "title": "Primary and secondary memory; cache, buffer, RAM, ROM, PROM, EPROM and EEPROM",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G9-ANIMAL-EXTENSION-U08",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-VETERINARY-EXTENSION-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-VET-EXT-COMP",
+        "sourcePage": "1-12",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-EXTENSION-U08-T04",
+        "title": "Magnetic, optical and flash storage devices",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G9-ANIMAL-EXTENSION-U08",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-VETERINARY-EXTENSION-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-VET-EXT-COMP",
+        "sourcePage": "1-12",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-EXTENSION-U08-T05",
+        "title": "Input devices and their functions",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 5,
+        "parentCode": "TVET2078-G9-ANIMAL-EXTENSION-U08",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-VETERINARY-EXTENSION-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-VET-EXT-COMP",
+        "sourcePage": "1-12",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-EXTENSION-U08-T06",
+        "title": "Monitor characteristics, video standards and printer types",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 6,
+        "parentCode": "TVET2078-G9-ANIMAL-EXTENSION-U08",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-VETERINARY-EXTENSION-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-VET-EXT-COMP",
+        "sourcePage": "1-12",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-EXTENSION-U08-T07",
+        "title": "Computer software and its importance",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 7,
+        "parentCode": "TVET2078-G9-ANIMAL-EXTENSION-U08",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-VETERINARY-EXTENSION-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-VET-EXT-COMP",
+        "sourcePage": "1-12",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-EXTENSION-U08-T08",
+        "title": "System software and application software",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 8,
+        "parentCode": "TVET2078-G9-ANIMAL-EXTENSION-U08",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-VETERINARY-EXTENSION-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-VET-EXT-COMP",
+        "sourcePage": "1-12",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-EXTENSION-U09",
+        "title": "Application of software",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 9,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-VETERINARY-EXTENSION-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-VET-EXT-COMP",
+        "sourcePage": "1-12",
+        "unitHours": 12,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-EXTENSION-U09-T01",
+        "title": "Word processing: interface, text entry/editing, formatting, tables, WordArt, charts and graphics",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G9-ANIMAL-EXTENSION-U09",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-VETERINARY-EXTENSION-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-VET-EXT-COMP",
+        "sourcePage": "1-12",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-EXTENSION-U09-T02",
+        "title": "Spreadsheets: worksheets, data, formulas, cell references, formatting, charts, sorting and filtering",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G9-ANIMAL-EXTENSION-U09",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-VETERINARY-EXTENSION-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-VET-EXT-COMP",
+        "sourcePage": "1-12",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-EXTENSION-U09-T03",
+        "title": "Presentation software: slides, transitions, animation, graphics, charts and multimedia",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G9-ANIMAL-EXTENSION-U09",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-VETERINARY-EXTENSION-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-VET-EXT-COMP",
+        "sourcePage": "1-12",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-EXTENSION-U09-T04",
+        "title": "Integrating data sources and presenting slide shows",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G9-ANIMAL-EXTENSION-U09",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-VETERINARY-EXTENSION-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-VET-EXT-COMP",
+        "sourcePage": "1-12",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-EXTENSION-P01",
+        "title": "Visit a livestock office and related stakeholders to study existing extension practices.",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 90,
+        "parentCode": "TVET2078-G9-ANIMAL-EXTENSION-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-VETERINARY-EXTENSION-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-VET-EXT-COMP",
+        "sourcePage": "1-12",
+        "activityHours": 7,
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-EXTENSION-P02",
+        "title": "Develop visual aids such as posters, charts, pamphlets, flash cards and graphs.",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 91,
+        "parentCode": "TVET2078-G9-ANIMAL-EXTENSION-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-VETERINARY-EXTENSION-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-VET-EXT-COMP",
+        "sourcePage": "1-12",
+        "activityHours": 10,
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-EXTENSION-P03",
+        "title": "Conduct an impact study on extension programme planning, monitoring and evaluation.",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 92,
+        "parentCode": "TVET2078-G9-ANIMAL-EXTENSION-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-VETERINARY-EXTENSION-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-VET-EXT-COMP",
+        "sourcePage": "1-12",
+        "activityHours": 5,
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-EXTENSION-P04",
+        "title": "Conduct an impact study of rural and community-development programmes in Nepal.",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 93,
+        "parentCode": "TVET2078-G9-ANIMAL-EXTENSION-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-VETERINARY-EXTENSION-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-VET-EXT-COMP",
+        "sourcePage": "1-12",
+        "activityHours": 5,
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-EXTENSION-P05",
+        "title": "Conduct a case study of a farmer group.",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 94,
+        "parentCode": "TVET2078-G9-ANIMAL-EXTENSION-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-VETERINARY-EXTENSION-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-VET-EXT-COMP",
+        "sourcePage": "1-12",
+        "activityHours": 5,
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-EXTENSION-P06",
+        "title": "Familiarize with different parts of a computer.",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 95,
+        "parentCode": "TVET2078-G9-ANIMAL-EXTENSION-U08",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-VETERINARY-EXTENSION-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-VET-EXT-COMP",
+        "sourcePage": "1-12",
+        "activityHours": 8,
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-EXTENSION-P07",
+        "title": "Install operating software.",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 96,
+        "parentCode": "TVET2078-G9-ANIMAL-EXTENSION-U08",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-VETERINARY-EXTENSION-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-VET-EXT-COMP",
+        "sourcePage": "1-12",
+        "activityHours": 12,
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-EXTENSION-P08",
+        "title": "Practice presentation-programme basics.",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 97,
+        "parentCode": "TVET2078-G9-ANIMAL-EXTENSION-U09",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-VETERINARY-EXTENSION-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-VET-EXT-COMP",
+        "sourcePage": "1-12",
+        "activityHours": 12,
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-LPM-U01",
+        "title": "Introduction",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 1,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-GENERAL-LPM-FODDER",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-GENERAL-LPM-FODDER",
+        "sourcePage": "13-21",
+        "unitHours": 4,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-LPM-U01-T01",
+        "title": "Livestock farming in Nepal: scope and importance",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G9-ANIMAL-LPM-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-GENERAL-LPM-FODDER",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-GENERAL-LPM-FODDER",
+        "sourcePage": "13-21",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-LPM-U01-T02",
+        "title": "Animal-husbandry terminology",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G9-ANIMAL-LPM-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-GENERAL-LPM-FODDER",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-GENERAL-LPM-FODDER",
+        "sourcePage": "13-21",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-LPM-U02",
+        "title": "Breeds of animals",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 2,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-GENERAL-LPM-FODDER",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-GENERAL-LPM-FODDER",
+        "sourcePage": "13-21",
+        "unitHours": 12,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-LPM-U02-T01",
+        "title": "Indigenous and exotic cattle breeds",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G9-ANIMAL-LPM-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-GENERAL-LPM-FODDER",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-GENERAL-LPM-FODDER",
+        "sourcePage": "13-21",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-LPM-U02-T02",
+        "title": "Indigenous and exotic buffalo breeds",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G9-ANIMAL-LPM-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-GENERAL-LPM-FODDER",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-GENERAL-LPM-FODDER",
+        "sourcePage": "13-21",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-LPM-U02-T03",
+        "title": "Sheep and goat breeds",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G9-ANIMAL-LPM-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-GENERAL-LPM-FODDER",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-GENERAL-LPM-FODDER",
+        "sourcePage": "13-21",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-LPM-U02-T04",
+        "title": "Pig and rabbit breeds",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G9-ANIMAL-LPM-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-GENERAL-LPM-FODDER",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-GENERAL-LPM-FODDER",
+        "sourcePage": "13-21",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-LPM-U02-T05",
+        "title": "Poultry breeds",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 5,
+        "parentCode": "TVET2078-G9-ANIMAL-LPM-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-GENERAL-LPM-FODDER",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-GENERAL-LPM-FODDER",
+        "sourcePage": "13-21",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-LPM-U03",
+        "title": "Care and management of animals",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 3,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-GENERAL-LPM-FODDER",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-GENERAL-LPM-FODDER",
+        "sourcePage": "13-21",
+        "unitHours": 12,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-LPM-U03-T01",
+        "title": "Care of milking and dry cattle and buffalo",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G9-ANIMAL-LPM-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-GENERAL-LPM-FODDER",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-GENERAL-LPM-FODDER",
+        "sourcePage": "13-21",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-LPM-U03-T02",
+        "title": "Management of pregnant cattle and buffalo, calves and heifers",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G9-ANIMAL-LPM-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-GENERAL-LPM-FODDER",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-GENERAL-LPM-FODDER",
+        "sourcePage": "13-21",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-LPM-U03-T03",
+        "title": "Care of pregnant/lactating does, kids, young stock and breeding bucks",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G9-ANIMAL-LPM-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-GENERAL-LPM-FODDER",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-GENERAL-LPM-FODDER",
+        "sourcePage": "13-21",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-LPM-U03-T04",
+        "title": "Care of pregnant/lactating ewes, lambs and young stock",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G9-ANIMAL-LPM-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-GENERAL-LPM-FODDER",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-GENERAL-LPM-FODDER",
+        "sourcePage": "13-21",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-LPM-U03-T05",
+        "title": "Care of pregnant/lactating sows and gilts, piglets, boars and young stock",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 5,
+        "parentCode": "TVET2078-G9-ANIMAL-LPM-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-GENERAL-LPM-FODDER",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-GENERAL-LPM-FODDER",
+        "sourcePage": "13-21",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-LPM-U04",
+        "title": "Farm management",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 4,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-GENERAL-LPM-FODDER",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-GENERAL-LPM-FODDER",
+        "sourcePage": "13-21",
+        "unitHours": 4,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-LPM-U04-T01",
+        "title": "Importance of farm management",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G9-ANIMAL-LPM-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-GENERAL-LPM-FODDER",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-GENERAL-LPM-FODDER",
+        "sourcePage": "13-21",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-LPM-U04-T02",
+        "title": "Disinfection, isolation, quarantine and carcass disposal",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G9-ANIMAL-LPM-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-GENERAL-LPM-FODDER",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-GENERAL-LPM-FODDER",
+        "sourcePage": "13-21",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-LPM-U05",
+        "title": "Introduction to fodder production",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 5,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-GENERAL-LPM-FODDER",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-GENERAL-LPM-FODDER",
+        "sourcePage": "13-21",
+        "unitHours": 6,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-LPM-U05-T01",
+        "title": "Introduction and terminology of fodder production",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G9-ANIMAL-LPM-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-GENERAL-LPM-FODDER",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-GENERAL-LPM-FODDER",
+        "sourcePage": "13-21",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-LPM-U05-T02",
+        "title": "Importance and scope of fodder production",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G9-ANIMAL-LPM-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-GENERAL-LPM-FODDER",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-GENERAL-LPM-FODDER",
+        "sourcePage": "13-21",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-LPM-U05-T03",
+        "title": "Classification of forage crops",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G9-ANIMAL-LPM-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-GENERAL-LPM-FODDER",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-GENERAL-LPM-FODDER",
+        "sourcePage": "13-21",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-LPM-U06",
+        "title": "Cultivation practice / propagation / nursery management",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 6,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-GENERAL-LPM-FODDER",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-GENERAL-LPM-FODDER",
+        "sourcePage": "13-21",
+        "unitHours": 16,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-LPM-U06-T01",
+        "title": "Annual cereal fodders: maize, teosinte, bajra and oat",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G9-ANIMAL-LPM-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-GENERAL-LPM-FODDER",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-GENERAL-LPM-FODDER",
+        "sourcePage": "13-21",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-LPM-U06-T02",
+        "title": "Perennial grasses: Napier, Para, Guinea, Setaria, Molasses and Paspalum",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G9-ANIMAL-LPM-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-GENERAL-LPM-FODDER",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-GENERAL-LPM-FODDER",
+        "sourcePage": "13-21",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-LPM-U06-T03",
+        "title": "Annual legumes: cowpea, pea, joint vetch and berseem",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G9-ANIMAL-LPM-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-GENERAL-LPM-FODDER",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-GENERAL-LPM-FODDER",
+        "sourcePage": "13-21",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-LPM-U06-T04",
+        "title": "Perennial legumes: Stylosanthes, lucerne and forage peanut",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G9-ANIMAL-LPM-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-GENERAL-LPM-FODDER",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-GENERAL-LPM-FODDER",
+        "sourcePage": "13-21",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-LPM-U06-T05",
+        "title": "Fodder trees: Ipil-ipil, Tanki, Badahar, Kimbu, Kabhro and Kutmiro",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 5,
+        "parentCode": "TVET2078-G9-ANIMAL-LPM-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-GENERAL-LPM-FODDER",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-GENERAL-LPM-FODDER",
+        "sourcePage": "13-21",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-LPM-U07",
+        "title": "Pasture/rangeland management",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 7,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-GENERAL-LPM-FODDER",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-GENERAL-LPM-FODDER",
+        "sourcePage": "13-21",
+        "unitHours": 6,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-LPM-U07-T01",
+        "title": "Importance and scope of pasture/rangeland management in Nepal",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G9-ANIMAL-LPM-U07",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-GENERAL-LPM-FODDER",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-GENERAL-LPM-FODDER",
+        "sourcePage": "13-21",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-LPM-U07-T02",
+        "title": "Animal feeding and grazing systems in Nepal",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G9-ANIMAL-LPM-U07",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-GENERAL-LPM-FODDER",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-GENERAL-LPM-FODDER",
+        "sourcePage": "13-21",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-LPM-U07-T03",
+        "title": "Plant poisoning in pasture and its management",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G9-ANIMAL-LPM-U07",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-GENERAL-LPM-FODDER",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-GENERAL-LPM-FODDER",
+        "sourcePage": "13-21",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-LPM-U07-T04",
+        "title": "Factors affecting pasture/rangeland management",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G9-ANIMAL-LPM-U07",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-GENERAL-LPM-FODDER",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-GENERAL-LPM-FODDER",
+        "sourcePage": "13-21",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-LPM-U08",
+        "title": "Conservation of fodder/forages",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 8,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-GENERAL-LPM-FODDER",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-GENERAL-LPM-FODDER",
+        "sourcePage": "13-21",
+        "unitHours": 4,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-LPM-U08-T01",
+        "title": "Hay making",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G9-ANIMAL-LPM-U08",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-GENERAL-LPM-FODDER",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-GENERAL-LPM-FODDER",
+        "sourcePage": "13-21",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-LPM-U08-T02",
+        "title": "Silage making",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G9-ANIMAL-LPM-U08",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-GENERAL-LPM-FODDER",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-GENERAL-LPM-FODDER",
+        "sourcePage": "13-21",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-LPM-P01",
+        "title": "Identify various breeds of livestock and poultry.",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 90,
+        "parentCode": "TVET2078-G9-ANIMAL-LPM-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-GENERAL-LPM-FODDER",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-GENERAL-LPM-FODDER",
+        "sourcePage": "13-21",
+        "activityHours": 12,
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-LPM-P02",
+        "title": "Practice approaching and handling farm animals; identification by tattooing, branding, ear tagging and notching; washing, grooming, exercise, dipping, spraying, clipping and shearing; drug routes and live-weight estimation.",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 91,
+        "parentCode": "TVET2078-G9-ANIMAL-LPM-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-GENERAL-LPM-FODDER",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-GENERAL-LPM-FODDER",
+        "sourcePage": "13-21",
+        "activityHours": 12,
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-LPM-P03",
+        "title": "Demonstrate disinfection, isolation, quarantine and carcass-disposal practices.",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 92,
+        "parentCode": "TVET2078-G9-ANIMAL-LPM-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-GENERAL-LPM-FODDER",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-GENERAL-LPM-FODDER",
+        "sourcePage": "13-21",
+        "activityHours": 8,
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-LPM-P04",
+        "title": "Identify common grasses, forage legumes and fodder trees.",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 93,
+        "parentCode": "TVET2078-G9-ANIMAL-LPM-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-GENERAL-LPM-FODDER",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-GENERAL-LPM-FODDER",
+        "sourcePage": "13-21",
+        "activityHours": 12,
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-LPM-P05",
+        "title": "Carry out cultivation practices of annual and perennial grasses and legumes; prepare a seasonal sowing and harvesting calendar for year-round green fodder.",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 94,
+        "parentCode": "TVET2078-G9-ANIMAL-LPM-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-GENERAL-LPM-FODDER",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-GENERAL-LPM-FODDER",
+        "sourcePage": "13-21",
+        "activityHours": 12,
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-LPM-P06",
+        "title": "Prepare hay and silage.",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 95,
+        "parentCode": "TVET2078-G9-ANIMAL-LPM-U08",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-GENERAL-LPM-FODDER",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-GENERAL-LPM-FODDER",
+        "sourcePage": "13-21",
+        "activityHours": 8,
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-ANATOMY-U01",
+        "title": "Introduction to anatomy",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 1,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-VETERINARY-ANATOMY-PHYSIOLOGY",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-VET-ANATOMY-PHYSIOLOGY",
+        "sourcePage": "22-27",
+        "unitHours": 4,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-ANATOMY-U01-T01",
+        "title": "Introduction to veterinary anatomy and anatomical terminology",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G9-ANIMAL-ANATOMY-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-VETERINARY-ANATOMY-PHYSIOLOGY",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-VET-ANATOMY-PHYSIOLOGY",
+        "sourcePage": "22-27",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-ANATOMY-U02",
+        "title": "Splanchnology",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 2,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-VETERINARY-ANATOMY-PHYSIOLOGY",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-VET-ANATOMY-PHYSIOLOGY",
+        "sourcePage": "22-27",
+        "unitHours": 16,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-ANATOMY-U02-T01",
+        "title": "Introduction to splanchnology",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G9-ANIMAL-ANATOMY-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-VETERINARY-ANATOMY-PHYSIOLOGY",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-VET-ANATOMY-PHYSIOLOGY",
+        "sourcePage": "22-27",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-ANATOMY-U02-T02",
+        "title": "Digestive system of farm animals",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G9-ANIMAL-ANATOMY-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-VETERINARY-ANATOMY-PHYSIOLOGY",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-VET-ANATOMY-PHYSIOLOGY",
+        "sourcePage": "22-27",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-ANATOMY-U02-T03",
+        "title": "Respiratory system of farm animals",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G9-ANIMAL-ANATOMY-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-VETERINARY-ANATOMY-PHYSIOLOGY",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-VET-ANATOMY-PHYSIOLOGY",
+        "sourcePage": "22-27",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-ANATOMY-U02-T04",
+        "title": "Urinary system of farm animals",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G9-ANIMAL-ANATOMY-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-VETERINARY-ANATOMY-PHYSIOLOGY",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-VET-ANATOMY-PHYSIOLOGY",
+        "sourcePage": "22-27",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-ANATOMY-U02-T05",
+        "title": "Reproductive system of farm animals",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 5,
+        "parentCode": "TVET2078-G9-ANIMAL-ANATOMY-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-VETERINARY-ANATOMY-PHYSIOLOGY",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-VET-ANATOMY-PHYSIOLOGY",
+        "sourcePage": "22-27",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-ANATOMY-U03",
+        "title": "Introduction to physiology",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 3,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-VETERINARY-ANATOMY-PHYSIOLOGY",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-VET-ANATOMY-PHYSIOLOGY",
+        "sourcePage": "22-27",
+        "unitHours": 4,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-ANATOMY-U03-T01",
+        "title": "Introduction to veterinary physiology and terminology",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G9-ANIMAL-ANATOMY-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-VETERINARY-ANATOMY-PHYSIOLOGY",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-VET-ANATOMY-PHYSIOLOGY",
+        "sourcePage": "22-27",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-ANATOMY-U04",
+        "title": "Digestive system",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 4,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-VETERINARY-ANATOMY-PHYSIOLOGY",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-VET-ANATOMY-PHYSIOLOGY",
+        "sourcePage": "22-27",
+        "unitHours": 16,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-ANATOMY-U04-T01",
+        "title": "Physiology of digestion in ruminants",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G9-ANIMAL-ANATOMY-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-VETERINARY-ANATOMY-PHYSIOLOGY",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-VET-ANATOMY-PHYSIOLOGY",
+        "sourcePage": "22-27",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-ANATOMY-U04-T02",
+        "title": "Physiology of digestion in non-ruminants",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G9-ANIMAL-ANATOMY-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-VETERINARY-ANATOMY-PHYSIOLOGY",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-VET-ANATOMY-PHYSIOLOGY",
+        "sourcePage": "22-27",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-ANATOMY-U04-T03",
+        "title": "Physiology of digestion in birds",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G9-ANIMAL-ANATOMY-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-VETERINARY-ANATOMY-PHYSIOLOGY",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-VET-ANATOMY-PHYSIOLOGY",
+        "sourcePage": "22-27",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-ANATOMY-U05",
+        "title": "Reproductive system",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 5,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-VETERINARY-ANATOMY-PHYSIOLOGY",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-VET-ANATOMY-PHYSIOLOGY",
+        "sourcePage": "22-27",
+        "unitHours": 24,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-ANATOMY-U05-T01",
+        "title": "Reproduction in different animal species and birds",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G9-ANIMAL-ANATOMY-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-VETERINARY-ANATOMY-PHYSIOLOGY",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-VET-ANATOMY-PHYSIOLOGY",
+        "sourcePage": "22-27",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-ANATOMY-U05-T02",
+        "title": "Gametogenesis and sexual cycle",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G9-ANIMAL-ANATOMY-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-VETERINARY-ANATOMY-PHYSIOLOGY",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-VET-ANATOMY-PHYSIOLOGY",
+        "sourcePage": "22-27",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-ANATOMY-U05-T03",
+        "title": "Ovulation and fertilization",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G9-ANIMAL-ANATOMY-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-VETERINARY-ANATOMY-PHYSIOLOGY",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-VET-ANATOMY-PHYSIOLOGY",
+        "sourcePage": "22-27",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-ANATOMY-U05-T04",
+        "title": "Implantation and pregnancy",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G9-ANIMAL-ANATOMY-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-VETERINARY-ANATOMY-PHYSIOLOGY",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-VET-ANATOMY-PHYSIOLOGY",
+        "sourcePage": "22-27",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-ANATOMY-U05-T05",
+        "title": "Parturition",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 5,
+        "parentCode": "TVET2078-G9-ANIMAL-ANATOMY-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-VETERINARY-ANATOMY-PHYSIOLOGY",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-VET-ANATOMY-PHYSIOLOGY",
+        "sourcePage": "22-27",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-ANATOMY-P01",
+        "title": "Study external body parts of farm animals.",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 90,
+        "parentCode": "TVET2078-G9-ANIMAL-ANATOMY-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-VETERINARY-ANATOMY-PHYSIOLOGY",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-VET-ANATOMY-PHYSIOLOGY",
+        "sourcePage": "22-27",
+        "activityHours": 8,
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-ANATOMY-P02",
+        "title": "Study digestive, respiratory, urinary and reproductive systems of farm animals.",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 91,
+        "parentCode": "TVET2078-G9-ANIMAL-ANATOMY-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-VETERINARY-ANATOMY-PHYSIOLOGY",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-VET-ANATOMY-PHYSIOLOGY",
+        "sourcePage": "22-27",
+        "activityHours": 24,
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-ANATOMY-P03",
+        "title": "Study the physiology of the digestive system.",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 92,
+        "parentCode": "TVET2078-G9-ANIMAL-ANATOMY-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-VETERINARY-ANATOMY-PHYSIOLOGY",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-VET-ANATOMY-PHYSIOLOGY",
+        "sourcePage": "22-27",
+        "activityHours": 16,
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-ANATOMY-P04",
+        "title": "Study the physiology of the reproductive system.",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 93,
+        "parentCode": "TVET2078-G9-ANIMAL-ANATOMY-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-VETERINARY-ANATOMY-PHYSIOLOGY",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-VET-ANATOMY-PHYSIOLOGY",
+        "sourcePage": "22-27",
+        "activityHours": 16,
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-HEALTH-U01",
+        "title": "Concept of health and disease",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 1,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-ANIMAL-HEALTH-I",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-HEALTH-I",
+        "sourcePage": "28-34",
+        "unitHours": 8,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-HEALTH-U01-T01",
+        "title": "Animal-health terminology",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G9-ANIMAL-HEALTH-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-ANIMAL-HEALTH-I",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-HEALTH-I",
+        "sourcePage": "28-34",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-HEALTH-U01-T02",
+        "title": "Signs of healthy and sick animals",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G9-ANIMAL-HEALTH-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-ANIMAL-HEALTH-I",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-HEALTH-I",
+        "sourcePage": "28-34",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-HEALTH-U01-T03",
+        "title": "Classification of diseases",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G9-ANIMAL-HEALTH-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-ANIMAL-HEALTH-I",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-HEALTH-I",
+        "sourcePage": "28-34",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-HEALTH-U02",
+        "title": "Microbiology and parasitology",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 2,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-ANIMAL-HEALTH-I",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-HEALTH-I",
+        "sourcePage": "28-34",
+        "unitHours": 14,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-HEALTH-U02-T01",
+        "title": "Microbiology and parasitology terminology",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G9-ANIMAL-HEALTH-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-ANIMAL-HEALTH-I",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-HEALTH-I",
+        "sourcePage": "28-34",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-HEALTH-U02-T02",
+        "title": "Bacteria, viruses, parasites and fungi causing infectious disease",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G9-ANIMAL-HEALTH-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-ANIMAL-HEALTH-I",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-HEALTH-I",
+        "sourcePage": "28-34",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-HEALTH-U02-T03",
+        "title": "Differences between bacteria and viruses",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G9-ANIMAL-HEALTH-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-ANIMAL-HEALTH-I",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-HEALTH-I",
+        "sourcePage": "28-34",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-HEALTH-U02-T04",
+        "title": "Immunity and immunization/vaccination",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G9-ANIMAL-HEALTH-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-ANIMAL-HEALTH-I",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-HEALTH-I",
+        "sourcePage": "28-34",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-HEALTH-U02-T05",
+        "title": "Common internal and external parasites, characteristics and control",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 5,
+        "parentCode": "TVET2078-G9-ANIMAL-HEALTH-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-ANIMAL-HEALTH-I",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-HEALTH-I",
+        "sourcePage": "28-34",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-HEALTH-U03",
+        "title": "Pharmacology",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 3,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-ANIMAL-HEALTH-I",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-HEALTH-I",
+        "sourcePage": "28-34",
+        "unitHours": 10,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-HEALTH-U03-T01",
+        "title": "Introduction to pharmacology",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G9-ANIMAL-HEALTH-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-ANIMAL-HEALTH-I",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-HEALTH-I",
+        "sourcePage": "28-34",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-HEALTH-U03-T02",
+        "title": "Routes of drug and medicine administration",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G9-ANIMAL-HEALTH-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-ANIMAL-HEALTH-I",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-HEALTH-I",
+        "sourcePage": "28-34",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-HEALTH-U03-T03",
+        "title": "Antibiotics",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G9-ANIMAL-HEALTH-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-ANIMAL-HEALTH-I",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-HEALTH-I",
+        "sourcePage": "28-34",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-HEALTH-U03-T04",
+        "title": "Factors affecting drug dosage",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G9-ANIMAL-HEALTH-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-ANIMAL-HEALTH-I",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-HEALTH-I",
+        "sourcePage": "28-34",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-HEALTH-U03-T05",
+        "title": "Traditional livestock pharmacological practices",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 5,
+        "parentCode": "TVET2078-G9-ANIMAL-HEALTH-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-ANIMAL-HEALTH-I",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-HEALTH-I",
+        "sourcePage": "28-34",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-HEALTH-U04",
+        "title": "Systemic disease of livestock, parasites and disorders of different livestock species",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 4,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-ANIMAL-HEALTH-I",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-HEALTH-I",
+        "sourcePage": "28-34",
+        "unitHours": 14,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-HEALTH-U04-T01",
+        "title": "Digestive disorders: stomatitis, tympany, impaction, diarrhoea and dysentery",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G9-ANIMAL-HEALTH-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-ANIMAL-HEALTH-I",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-HEALTH-I",
+        "sourcePage": "28-34",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-HEALTH-U04-T02",
+        "title": "Respiratory disorders: cough and pneumonia",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G9-ANIMAL-HEALTH-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-ANIMAL-HEALTH-I",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-HEALTH-I",
+        "sourcePage": "28-34",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-HEALTH-U04-T03",
+        "title": "Circulatory disorder: anaemia",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G9-ANIMAL-HEALTH-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-ANIMAL-HEALTH-I",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-HEALTH-I",
+        "sourcePage": "28-34",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-HEALTH-U04-T04",
+        "title": "Urinary disorders: nephritis and urine retention",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G9-ANIMAL-HEALTH-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-ANIMAL-HEALTH-I",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-HEALTH-I",
+        "sourcePage": "28-34",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-HEALTH-U04-T05",
+        "title": "Reproductive disorders: metritis and retained placenta",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 5,
+        "parentCode": "TVET2078-G9-ANIMAL-HEALTH-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-ANIMAL-HEALTH-I",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-HEALTH-I",
+        "sourcePage": "28-34",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-HEALTH-U04-T06",
+        "title": "Nervous-system disorders: laminitis and GID",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 6,
+        "parentCode": "TVET2078-G9-ANIMAL-HEALTH-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-ANIMAL-HEALTH-I",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-HEALTH-I",
+        "sourcePage": "28-34",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-HEALTH-U04-T07",
+        "title": "Skin conditions: dermatomycosis and allergy",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 7,
+        "parentCode": "TVET2078-G9-ANIMAL-HEALTH-U04",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-ANIMAL-HEALTH-I",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-HEALTH-I",
+        "sourcePage": "28-34",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-HEALTH-U05",
+        "title": "Pathology",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 5,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-ANIMAL-HEALTH-I",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-HEALTH-I",
+        "sourcePage": "28-34",
+        "unitHours": 8,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-HEALTH-U05-T01",
+        "title": "Inflammatory conditions of stomach, intestine, liver, kidney, lung, heart and mammary gland",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G9-ANIMAL-HEALTH-U05",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-ANIMAL-HEALTH-I",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-HEALTH-I",
+        "sourcePage": "28-34",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-HEALTH-U06",
+        "title": "First aid on surgical and gynecological cases",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "UNIT",
+        "order": 6,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-ANIMAL-HEALTH-I",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-HEALTH-I",
+        "sourcePage": "28-34",
+        "unitHours": 10,
+        "annualWorkingHours": 128,
+        "workloadBasis": "official",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-HEALTH-U06-T01",
+        "title": "Wounds and injuries",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "TVET2078-G9-ANIMAL-HEALTH-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-ANIMAL-HEALTH-I",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-HEALTH-I",
+        "sourcePage": "28-34",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-HEALTH-U06-T02",
+        "title": "Dislocation and fracture",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "TVET2078-G9-ANIMAL-HEALTH-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-ANIMAL-HEALTH-I",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-HEALTH-I",
+        "sourcePage": "28-34",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-HEALTH-U06-T03",
+        "title": "Infertility and anoestrus",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "TVET2078-G9-ANIMAL-HEALTH-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-ANIMAL-HEALTH-I",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-HEALTH-I",
+        "sourcePage": "28-34",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-HEALTH-U06-T04",
+        "title": "Dystocia",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "TVET2078-G9-ANIMAL-HEALTH-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-ANIMAL-HEALTH-I",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-HEALTH-I",
+        "sourcePage": "28-34",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-HEALTH-U06-T05",
+        "title": "Prolapse",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 5,
+        "parentCode": "TVET2078-G9-ANIMAL-HEALTH-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-ANIMAL-HEALTH-I",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-HEALTH-I",
+        "sourcePage": "28-34",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-HEALTH-U06-T06",
+        "title": "Euthanasia",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "TOPIC",
+        "order": 6,
+        "parentCode": "TVET2078-G9-ANIMAL-HEALTH-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-ANIMAL-HEALTH-I",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-HEALTH-I",
+        "sourcePage": "28-34",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-HEALTH-P01",
+        "title": "Differentiate healthy and sick animals; perform general clinical examination including temperature, pulse, respiration, palpation, percussion, auscultation, gait and behaviour; restrain animals; perform rumen-motility test.",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 90,
+        "parentCode": "TVET2078-G9-ANIMAL-HEALTH-U01",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-ANIMAL-HEALTH-I",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-HEALTH-I",
+        "sourcePage": "28-34",
+        "activityHours": 20,
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-HEALTH-P02",
+        "title": "Sterilize glassware and media; collect animal blood; prepare thin and thick blood smears; physically examine urine; examine faecal samples using different methods.",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 91,
+        "parentCode": "TVET2078-G9-ANIMAL-HEALTH-U02",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-ANIMAL-HEALTH-I",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-HEALTH-I",
+        "sourcePage": "28-34",
+        "activityHours": 20,
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-HEALTH-P03",
+        "title": "Demonstrate administration of drugs through different routes.",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 92,
+        "parentCode": "TVET2078-G9-ANIMAL-HEALTH-U03",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-ANIMAL-HEALTH-I",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-HEALTH-I",
+        "sourcePage": "28-34",
+        "activityHours": 12,
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-HEALTH-P04",
+        "title": "Treat wounds, manage fractures in animals and detect heat in farm animals.",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "nodeType": "ACTIVITY",
+        "order": 93,
+        "parentCode": "TVET2078-G9-ANIMAL-HEALTH-U06",
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-ANIMAL-HEALTH-I",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-HEALTH-I",
+        "sourcePage": "28-34",
+        "activityHours": 12,
+        "curriculumTrack": "technical_vocational"
+      }
+    ],
+    "cdc_learning_outcomes": [
+      {
+        "code": "TVET2078-G9-ANIMAL-EXTENSION-U01-LO01",
+        "title": "Explain extension principles, history, organization and current livestock-extension services.",
+        "skillArea": "VETERINARY_EXTENSION_AND_COMPUTER_SCIENCE",
+        "order": 1,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-VETERINARY-EXTENSION-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-VET-EXT-COMP",
+        "areaTitle": "Introduction to livestock extension",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "1-12",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-EXTENSION-U02-LO01",
+        "title": "Describe communication models, innovation adoption and extension education systems.",
+        "skillArea": "VETERINARY_EXTENSION_AND_COMPUTER_SCIENCE",
+        "order": 2,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-VETERINARY-EXTENSION-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-VET-EXT-COMP",
+        "areaTitle": "Communication and innovation, extension education systems",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "1-12",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-EXTENSION-U03-LO01",
+        "title": "Explain extension programme planning, monitoring, evaluation and follow-up.",
+        "skillArea": "VETERINARY_EXTENSION_AND_COMPUTER_SCIENCE",
+        "order": 3,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-VETERINARY-EXTENSION-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-VET-EXT-COMP",
+        "areaTitle": "Extension program planning, monitoring and evaluation",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "1-12",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-EXTENSION-U04-LO01",
+        "title": "Explain rural sociology, social mobilization and community-development concepts.",
+        "skillArea": "VETERINARY_EXTENSION_AND_COMPUTER_SCIENCE",
+        "order": 4,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-VETERINARY-EXTENSION-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-VET-EXT-COMP",
+        "areaTitle": "Concept of sociology, social mobilization and community development",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "1-12",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-EXTENSION-U05-LO01",
+        "title": "Explain farmer-group formation, leadership, group dynamics and conflict management.",
+        "skillArea": "VETERINARY_EXTENSION_AND_COMPUTER_SCIENCE",
+        "order": 5,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-VETERINARY-EXTENSION-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-VET-EXT-COMP",
+        "areaTitle": "Group formation and group dynamics",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "1-12",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-EXTENSION-U06-LO01",
+        "title": "Describe cooperatives and their role in livestock commodities.",
+        "skillArea": "VETERINARY_EXTENSION_AND_COMPUTER_SCIENCE",
+        "order": 6,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-VETERINARY-EXTENSION-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-VET-EXT-COMP",
+        "areaTitle": "Introduction and concept of cooperative",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "1-12",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-EXTENSION-U07-LO01",
+        "title": "Explain computer fundamentals, types, generations and personal-computer characteristics.",
+        "skillArea": "VETERINARY_EXTENSION_AND_COMPUTER_SCIENCE",
+        "order": 7,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-VETERINARY-EXTENSION-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-VET-EXT-COMP",
+        "areaTitle": "Introduction to Computer",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "1-12",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-EXTENSION-U08-LO01",
+        "title": "Identify computer components, memory, storage, input/output devices and software.",
+        "skillArea": "VETERINARY_EXTENSION_AND_COMPUTER_SCIENCE",
+        "order": 8,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-VETERINARY-EXTENSION-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-VET-EXT-COMP",
+        "areaTitle": "Computer system",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "1-12",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-EXTENSION-U09-LO01",
+        "title": "Use word-processing, spreadsheet and presentation applications for practical tasks.",
+        "skillArea": "VETERINARY_EXTENSION_AND_COMPUTER_SCIENCE",
+        "order": 9,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-VETERINARY-EXTENSION-COMPUTER",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-VET-EXT-COMP",
+        "areaTitle": "Application of software",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "1-12",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-LPM-U01-LO01",
+        "title": "Explain livestock farming in Nepal and common animal-husbandry terminology.",
+        "skillArea": "GENERAL_LPM_LIVESTOCK_PRODUCTION_AND_MANAGEMENT_AND_FODDER_PRODUCTION",
+        "order": 1,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-GENERAL-LPM-FODDER",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-GENERAL-LPM-FODDER",
+        "areaTitle": "Introduction",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "13-21",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-LPM-U02-LO01",
+        "title": "Identify indigenous and exotic breeds of major livestock and poultry.",
+        "skillArea": "GENERAL_LPM_LIVESTOCK_PRODUCTION_AND_MANAGEMENT_AND_FODDER_PRODUCTION",
+        "order": 2,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-GENERAL-LPM-FODDER",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-GENERAL-LPM-FODDER",
+        "areaTitle": "Breeds of animals",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "13-21",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-LPM-U03-LO01",
+        "title": "Describe routine care and management of cattle, buffalo, goats, sheep and pigs.",
+        "skillArea": "GENERAL_LPM_LIVESTOCK_PRODUCTION_AND_MANAGEMENT_AND_FODDER_PRODUCTION",
+        "order": 3,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-GENERAL-LPM-FODDER",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-GENERAL-LPM-FODDER",
+        "areaTitle": "Care and management of animals",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "13-21",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-LPM-U04-LO01",
+        "title": "Explain farm-management practices and basic biosecurity.",
+        "skillArea": "GENERAL_LPM_LIVESTOCK_PRODUCTION_AND_MANAGEMENT_AND_FODDER_PRODUCTION",
+        "order": 4,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-GENERAL-LPM-FODDER",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-GENERAL-LPM-FODDER",
+        "areaTitle": "Farm management",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "13-21",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-LPM-U05-LO01",
+        "title": "Explain fodder production concepts, terminology and forage classification.",
+        "skillArea": "GENERAL_LPM_LIVESTOCK_PRODUCTION_AND_MANAGEMENT_AND_FODDER_PRODUCTION",
+        "order": 5,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-GENERAL-LPM-FODDER",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-GENERAL-LPM-FODDER",
+        "areaTitle": "Introduction to fodder production",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "13-21",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-LPM-U06-LO01",
+        "title": "Describe cultivation and propagation practices for common fodder grasses, legumes and trees.",
+        "skillArea": "GENERAL_LPM_LIVESTOCK_PRODUCTION_AND_MANAGEMENT_AND_FODDER_PRODUCTION",
+        "order": 6,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-GENERAL-LPM-FODDER",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-GENERAL-LPM-FODDER",
+        "areaTitle": "Cultivation practice / propagation / nursery management",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "13-21",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-LPM-U07-LO01",
+        "title": "Explain pasture and rangeland management, grazing systems and plant-poisoning risks.",
+        "skillArea": "GENERAL_LPM_LIVESTOCK_PRODUCTION_AND_MANAGEMENT_AND_FODDER_PRODUCTION",
+        "order": 7,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-GENERAL-LPM-FODDER",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-GENERAL-LPM-FODDER",
+        "areaTitle": "Pasture/rangeland management",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "13-21",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-LPM-U08-LO01",
+        "title": "Describe hay and silage preparation for fodder conservation.",
+        "skillArea": "GENERAL_LPM_LIVESTOCK_PRODUCTION_AND_MANAGEMENT_AND_FODDER_PRODUCTION",
+        "order": 8,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-GENERAL-LPM-FODDER",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-GENERAL-LPM-FODDER",
+        "areaTitle": "Conservation of fodder/forages",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "13-21",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-ANATOMY-U01-LO01",
+        "title": "Define common veterinary-anatomy terms and identify external body regions.",
+        "skillArea": "VETERINARY_ANATOMY_AND_PHYSIOLOGY",
+        "order": 1,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-VETERINARY-ANATOMY-PHYSIOLOGY",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-VET-ANATOMY-PHYSIOLOGY",
+        "areaTitle": "Introduction to anatomy",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "22-27",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-ANATOMY-U02-LO01",
+        "title": "Identify and describe major digestive, respiratory, urinary and reproductive organs of farm animals.",
+        "skillArea": "VETERINARY_ANATOMY_AND_PHYSIOLOGY",
+        "order": 2,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-VETERINARY-ANATOMY-PHYSIOLOGY",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-VET-ANATOMY-PHYSIOLOGY",
+        "areaTitle": "Splanchnology",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "22-27",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-ANATOMY-U03-LO01",
+        "title": "Define common veterinary-physiology terms.",
+        "skillArea": "VETERINARY_ANATOMY_AND_PHYSIOLOGY",
+        "order": 3,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-VETERINARY-ANATOMY-PHYSIOLOGY",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-VET-ANATOMY-PHYSIOLOGY",
+        "areaTitle": "Introduction to physiology",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "22-27",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-ANATOMY-U04-LO01",
+        "title": "Explain comparative digestive physiology in ruminants, non-ruminants and birds.",
+        "skillArea": "VETERINARY_ANATOMY_AND_PHYSIOLOGY",
+        "order": 4,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-VETERINARY-ANATOMY-PHYSIOLOGY",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-VET-ANATOMY-PHYSIOLOGY",
+        "areaTitle": "Digestive system",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "22-27",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-ANATOMY-U05-LO01",
+        "title": "Explain animal reproductive physiology, gametogenesis, reproductive cycles, fertilization, pregnancy and parturition.",
+        "skillArea": "VETERINARY_ANATOMY_AND_PHYSIOLOGY",
+        "order": 5,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-VETERINARY-ANATOMY-PHYSIOLOGY",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-VET-ANATOMY-PHYSIOLOGY",
+        "areaTitle": "Reproductive system",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "22-27",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-HEALTH-U01-LO01",
+        "title": "Differentiate healthy and sick animals and classify common diseases.",
+        "skillArea": "ANIMAL_HEALTH_I",
+        "order": 1,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-ANIMAL-HEALTH-I",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-HEALTH-I",
+        "areaTitle": "Concept of health and disease",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "28-34",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-HEALTH-U02-LO01",
+        "title": "Identify major disease-causing organisms, explain immunity and describe parasite control.",
+        "skillArea": "ANIMAL_HEALTH_I",
+        "order": 2,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-ANIMAL-HEALTH-I",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-HEALTH-I",
+        "areaTitle": "Microbiology and parasitology",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "28-34",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-HEALTH-U03-LO01",
+        "title": "Explain basic pharmacology, medicine administration routes and dosage factors.",
+        "skillArea": "ANIMAL_HEALTH_I",
+        "order": 3,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-ANIMAL-HEALTH-I",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-HEALTH-I",
+        "areaTitle": "Pharmacology",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "28-34",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-HEALTH-U04-LO01",
+        "title": "Recognize common systemic livestock diseases and describe their basic signs.",
+        "skillArea": "ANIMAL_HEALTH_I",
+        "order": 4,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-ANIMAL-HEALTH-I",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-HEALTH-I",
+        "areaTitle": "Systemic disease of livestock, parasites and disorders of different livestock species",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "28-34",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-HEALTH-U05-LO01",
+        "title": "Introduce pathology and describe inflammatory conditions in major organs.",
+        "skillArea": "ANIMAL_HEALTH_I",
+        "order": 5,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-ANIMAL-HEALTH-I",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-HEALTH-I",
+        "areaTitle": "Pathology",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "28-34",
+        "curriculumTrack": "technical_vocational"
+      },
+      {
+        "code": "TVET2078-G9-ANIMAL-HEALTH-U06-LO01",
+        "title": "Describe first-aid considerations for common surgical and reproductive cases.",
+        "skillArea": "ANIMAL_HEALTH_I",
+        "order": 6,
+        "curriculumVersionCode": "TVET-SEC-2078-G9-ANIMAL-SCIENCE",
+        "gradeCode": "G9",
+        "subjectCode": "TVET-ANIMAL-G9-ANIMAL-HEALTH-I",
+        "curriculumSubjectCode": "TVET2078-G9-ANIMAL-HEALTH-I",
+        "areaTitle": "First aid on surgical and gynecological cases",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-ANIMAL-SCIENCE-CURRICULUM-G9-12-2078"
+        ],
+        "sourcePage": "28-34",
+        "curriculumTrack": "technical_vocational"
+      }
+    ]
+  }
+}

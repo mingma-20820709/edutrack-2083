@@ -1,0 +1,3229 @@
+{
+  "formatVersion": 1,
+  "datasetCode": "CDC-SEC-2082-G10-HEALTH-PHYSICAL-EDUCATION-CURRICULUM",
+  "datasetVersion": "1.0.0",
+  "status": "verified",
+  "generatedAt": "2026-12-27",
+  "coverageNote": "Verified Grade 10 HPE slice: nine subject areas, all 36 detailed-content section headings, 61 explicitly listed subtopics, 45 Grade 10 learning outcomes, nine area-wise project/practical-work summaries, learning-facilitation principles and 12 listed methods, and the internal/external assessment framework with CDC-prescribed marks and weighting. The project summaries are concise structured summaries, not verbatim transcription. Shared Grade 9-10 learning-facilitation and assessment guidance is linked to the Grade 10 slice; the Grade 9-specific outcomes/content are excluded.",
+  "sources": [
+    {
+      "code": "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10",
+      "title": "स्वास्थ्य र शारीरिक शिक्षा पाठ्यक्रम, २०८२ — माध्यमिक तह (कक्षा ९–१०)",
+      "publisher": "Government of Nepal, Ministry of Education, Science and Technology; Curriculum Development Centre",
+      "url": "https://giwmscdnone.gov.np/media/pdf_upload/HPE%20grade%209-10-G._af0az3b.pdf",
+      "publicationYear": "2082 BS",
+      "retrievedAt": "2026-12-27"
+    }
+  ],
+  "collections": {
+    "cdc_curriculum_frameworks": [
+      {
+        "code": "NCF-2076",
+        "title": "National Curriculum Framework for School Education, 2076",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ]
+      }
+    ],
+    "cdc_curriculum_versions": [
+      {
+        "code": "SEC-2082-G9-10",
+        "title": "Health and Physical Education Curriculum 2082 — Grades 9 and 10",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "parentCode": "NCF-2076",
+        "frameworkCode": "NCF-2076",
+        "edition": "2082 BS",
+        "coverage": "Grades 9 and 10"
+      }
+    ],
+    "cdc_education_levels": [
+      {
+        "code": "SECONDARY",
+        "title": "Secondary Education",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "order": 3
+      }
+    ],
+    "cdc_grades": [
+      {
+        "code": "G10",
+        "title": "Grade 10",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "parentCode": "SECONDARY",
+        "gradeNumber": 10,
+        "order": 10
+      }
+    ],
+    "cdc_programmes": [
+      {
+        "code": "GENERAL-SECONDARY",
+        "title": "General Secondary Education",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "educationLevelCode": "SECONDARY"
+      }
+    ],
+    "cdc_subjects": [
+      {
+        "code": "HPE",
+        "title": "Health and Physical Education",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "subjectArea": "Health and Physical Education"
+      }
+    ],
+    "cdc_curriculum_subjects": [
+      {
+        "code": "SEC2082-G10-HPE",
+        "title": "Health and Physical Education — Grade 10",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "parentCode": "HPE",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "programmeCode": "GENERAL-SECONDARY"
+      }
+    ],
+    "cdc_workload_rules": [],
+    "cdc_subject_workloads": [
+      {
+        "code": "SEC2082-G10-HPE-WORKLOAD",
+        "title": "Grade 10 Health and Physical Education prescribed workload",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "parentCode": "HPE",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "programmeCode": "GENERAL-SECONDARY",
+        "creditHours": 4,
+        "annualWorkingHours": 128,
+        "theoryHours": 64,
+        "practicalHours": 64,
+        "workloadBasis": "official",
+        "assessmentInternalPercent": 50,
+        "assessmentExternalPercent": 50
+      }
+    ],
+    "cdc_textbooks": [],
+    "cdc_textbook_editions": [],
+    "cdc_content_nodes": [
+      {
+        "code": "CDC-SEC2082-G10-HPE-AREA-01",
+        "title": "मानव शरीर तथा स्वसमायोजन",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "nodeType": "THEME",
+        "order": 1,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "7",
+        "theoryHours": 8,
+        "practicalHours": 4
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-SECTION-1-1",
+        "title": "१.१ किशोरावस्थाका परिवर्तन",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "nodeType": "CONTENT_SECTION",
+        "order": 1,
+        "parentCode": "CDC-SEC2082-G10-HPE-AREA-01",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "7"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-SECTION-1-1-TOPIC-01",
+        "title": "शारीरिक परिवर्तन",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "CDC-SEC2082-G10-HPE-SECTION-1-1",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "7"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-SECTION-1-1-TOPIC-02",
+        "title": "मानसिक परिवर्तन",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "CDC-SEC2082-G10-HPE-SECTION-1-1",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "7"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-SECTION-1-1-TOPIC-03",
+        "title": "संवेगात्मक परिवर्तन",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "CDC-SEC2082-G10-HPE-SECTION-1-1",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "7"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-SECTION-1-1-TOPIC-04",
+        "title": "सामाजिक परिवर्तन",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "CDC-SEC2082-G10-HPE-SECTION-1-1",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "7"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-SECTION-1-2",
+        "title": "१.२ मनोसामाजिक तथा संवेगात्मक स्वसमायोजनका सिप",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "nodeType": "CONTENT_SECTION",
+        "order": 2,
+        "parentCode": "CDC-SEC2082-G10-HPE-AREA-01",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "7"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-SECTION-1-2-TOPIC-01",
+        "title": "साथी सम्बन्ध र सामाजिक दबाबको सामना",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "CDC-SEC2082-G10-HPE-SECTION-1-2",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "7"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-SECTION-1-2-TOPIC-02",
+        "title": "आत्मसचेतता",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "CDC-SEC2082-G10-HPE-SECTION-1-2",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "7"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-SECTION-1-2-TOPIC-03",
+        "title": "निर्णय",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "CDC-SEC2082-G10-HPE-SECTION-1-2",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "7"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-SECTION-1-2-TOPIC-04",
+        "title": "प्रभावकारी सञ्चार र इन्कार (नाइँ भन्ने)",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "CDC-SEC2082-G10-HPE-SECTION-1-2",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "7"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-SECTION-1-2-TOPIC-05",
+        "title": "सम्झौता",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "nodeType": "TOPIC",
+        "order": 5,
+        "parentCode": "CDC-SEC2082-G10-HPE-SECTION-1-2",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "7"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-SECTION-1-2-TOPIC-06",
+        "title": "समानुभूति",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "nodeType": "TOPIC",
+        "order": 6,
+        "parentCode": "CDC-SEC2082-G10-HPE-SECTION-1-2",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "7"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-SECTION-1-2-TOPIC-07",
+        "title": "सहयोग",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "nodeType": "TOPIC",
+        "order": 7,
+        "parentCode": "CDC-SEC2082-G10-HPE-SECTION-1-2",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "7"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-SECTION-1-3",
+        "title": "१.३ सामाजिक लाञ्छना, विभेद र मानसिक स्वास्थ्य",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "nodeType": "CONTENT_SECTION",
+        "order": 3,
+        "parentCode": "CDC-SEC2082-G10-HPE-AREA-01",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "7"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-SECTION-1-4",
+        "title": "१.४ अटिजम र बौद्धिक अपाङ्गता भएका व्यक्तिहरूको हेरचाह",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "nodeType": "CONTENT_SECTION",
+        "order": 4,
+        "parentCode": "CDC-SEC2082-G10-HPE-AREA-01",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "7"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-AREA-02",
+        "title": "स्वस्थ जीवनशैली",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "nodeType": "THEME",
+        "order": 2,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "9",
+        "theoryHours": 8,
+        "practicalHours": 4
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-SECTION-2-1",
+        "title": "२.१ सुर्तीजन्य, मादक र लागुपदार्थप्रतिको मिथक र सत्य",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "nodeType": "CONTENT_SECTION",
+        "order": 1,
+        "parentCode": "CDC-SEC2082-G10-HPE-AREA-02",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "9"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-SECTION-2-2",
+        "title": "२.२ सुर्तीजन्य र मादक पदार्थको प्रयोग",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "nodeType": "CONTENT_SECTION",
+        "order": 2,
+        "parentCode": "CDC-SEC2082-G10-HPE-AREA-02",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "9"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-SECTION-2-2-TOPIC-01",
+        "title": "प्रकार र सेवनका असर",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "CDC-SEC2082-G10-HPE-SECTION-2-2",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "9"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-SECTION-2-2-TOPIC-02",
+        "title": "सामाजिक सञ्जाल, विज्ञापन, प्रवर्धन र प्रयोजनको प्रभाव",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "CDC-SEC2082-G10-HPE-SECTION-2-2",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "9"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-SECTION-2-2-TOPIC-03",
+        "title": "सुर्तीजन्य र मादक पदार्थको प्रयोग विरुद्ध किशोरकिशोरीको भूमिका",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "CDC-SEC2082-G10-HPE-SECTION-2-2",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "9"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-SECTION-2-3",
+        "title": "२.३ लागुपदार्थ",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "nodeType": "CONTENT_SECTION",
+        "order": 3,
+        "parentCode": "CDC-SEC2082-G10-HPE-AREA-02",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "9"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-SECTION-2-3-TOPIC-01",
+        "title": "लागुपदार्थको प्रयोग र असर",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "CDC-SEC2082-G10-HPE-SECTION-2-3",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "9"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-SECTION-2-3-TOPIC-02",
+        "title": "लागुपदार्थको प्रयोग विरुद्ध किशोरकिशोरीको भूमिका",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "CDC-SEC2082-G10-HPE-SECTION-2-3",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "9"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-SECTION-2-4",
+        "title": "२.४ भ्रामक विज्ञापनबाट बच्न सूचित निर्णय",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "nodeType": "CONTENT_SECTION",
+        "order": 4,
+        "parentCode": "CDC-SEC2082-G10-HPE-AREA-02",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "9"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-SECTION-2-5",
+        "title": "२.५ स्वस्थ जीवनशैलीका लागि नियमित योगाभ्यास",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "nodeType": "CONTENT_SECTION",
+        "order": 5,
+        "parentCode": "CDC-SEC2082-G10-HPE-AREA-02",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "9"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-SECTION-2-5-TOPIC-01",
+        "title": "सूक्ष्म योगक्रिया",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "CDC-SEC2082-G10-HPE-SECTION-2-5",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "9"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-SECTION-2-5-TOPIC-02",
+        "title": "आसन, प्राणायाम र ध्यान",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "CDC-SEC2082-G10-HPE-SECTION-2-5",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "9"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-AREA-03",
+        "title": "पोषण व्यवहार र खाद्य सुरक्षा",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "nodeType": "THEME",
+        "order": 3,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "9",
+        "theoryHours": 6,
+        "practicalHours": 4
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-SECTION-3-1",
+        "title": "३.१ अस्वस्थकर खानपिन",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "nodeType": "CONTENT_SECTION",
+        "order": 1,
+        "parentCode": "CDC-SEC2082-G10-HPE-AREA-03",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "9"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-SECTION-3-1-TOPIC-01",
+        "title": "अधिक चिल्लो/बोसो, चिनी र नुनयुक्त खानाको प्रयोगले निम्त्याउने असर र तिनीहरूको निरुत्साहन",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "CDC-SEC2082-G10-HPE-SECTION-3-1",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "9"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-SECTION-3-1-TOPIC-02",
+        "title": "अल्पपोषक खानाको प्रयोगले निम्त्याउने असर र तिनीहरूको निरुत्साहन",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "CDC-SEC2082-G10-HPE-SECTION-3-1",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "9"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-SECTION-3-2",
+        "title": "३.२ खाद्य सम्प्रभुता र अधिकार",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "nodeType": "CONTENT_SECTION",
+        "order": 2,
+        "parentCode": "CDC-SEC2082-G10-HPE-AREA-03",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "9"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-SECTION-3-3",
+        "title": "३.३ उपभोक्ता खाद्य साक्षरता",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "nodeType": "CONTENT_SECTION",
+        "order": 3,
+        "parentCode": "CDC-SEC2082-G10-HPE-AREA-03",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "9"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-SECTION-3-3-TOPIC-01",
+        "title": "खाद्य मिसावट र विषादीयुक्त खाद्यान्न",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "CDC-SEC2082-G10-HPE-SECTION-3-3",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "9"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-SECTION-3-3-TOPIC-02",
+        "title": "खाद्यवस्तुप्रतिको गलत धारणा (food faddism)",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "CDC-SEC2082-G10-HPE-SECTION-3-3",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "9"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-AREA-04",
+        "title": "स्वास्थ्य साक्षरता र रोगहरु",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "nodeType": "THEME",
+        "order": 4,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "10",
+        "theoryHours": 10,
+        "practicalHours": 4
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-SECTION-4-1",
+        "title": "४.१ स्वास्थ्य साक्षरता",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "nodeType": "CONTENT_SECTION",
+        "order": 1,
+        "parentCode": "CDC-SEC2082-G10-HPE-AREA-04",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "10"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-SECTION-4-1-TOPIC-01",
+        "title": "स्वास्थ्यका आनुवंशिक, व्यवहारिक र सामाजिक निर्धारकहरु",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "CDC-SEC2082-G10-HPE-SECTION-4-1",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "10"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-SECTION-4-1-TOPIC-02",
+        "title": "स्वास्थ्य साक्षरताले दैनिक जीवनमा पार्ने सकारात्मक प्रभाव",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "CDC-SEC2082-G10-HPE-SECTION-4-1",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "10"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-SECTION-4-2",
+        "title": "४.२ रोगको रोकथाम",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "nodeType": "CONTENT_SECTION",
+        "order": 2,
+        "parentCode": "CDC-SEC2082-G10-HPE-AREA-04",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "10"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-SECTION-4-2-TOPIC-01",
+        "title": "सर्ने रोगहरु : कालाजार, मलेरिया, जापानिज इन्सेफलाइटिस, स्क्रब टाइफस, डेंगी, शापु (SHAPU), एचआईभी र यौनजन्य सङ्क्रमणहरु",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "CDC-SEC2082-G10-HPE-SECTION-4-2",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "10"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-SECTION-4-2-TOPIC-02",
+        "title": "नसर्ने रोगहरु : मधुमेह, मुटु तथा रक्तनलीसम्बन्धी रोगहरु (उच्च रक्तचाप, हृदयघात र मस्तिष्कघात)",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "CDC-SEC2082-G10-HPE-SECTION-4-2",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "10"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-SECTION-4-3",
+        "title": "४.३ प्राथमिक उपचार",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "nodeType": "CONTENT_SECTION",
+        "order": 3,
+        "parentCode": "CDC-SEC2082-G10-HPE-AREA-04",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "10"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-SECTION-4-3-TOPIC-01",
+        "title": "प्राथमिक उपचारका नियम तथा सिद्धान्तहरु",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "CDC-SEC2082-G10-HPE-SECTION-4-3",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "10"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-SECTION-4-3-TOPIC-02",
+        "title": "दैनिक जीवनमा हुन सक्ने दुर्घटनाको प्राथमिक उपचार (घाउचोट, सर्पदंश, हड्डी खुस्किनु, मर्किनु, सडकनु, विद्युतको झट्का, मांशपेशी बाउँडिनु, पानीमा डुब्नु, कुकुरले टोक्नु, जलन)",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "CDC-SEC2082-G10-HPE-SECTION-4-3",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "10"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-AREA-05",
+        "title": "पर्यावरणीय तथा सामुदायिक स्वास्थ्य",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "nodeType": "THEME",
+        "order": 5,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "11",
+        "theoryHours": 10,
+        "practicalHours": 4
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-SECTION-5-1",
+        "title": "५.१ पर्यावरणीय स्वास्थ्य",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "nodeType": "CONTENT_SECTION",
+        "order": 1,
+        "parentCode": "CDC-SEC2082-G10-HPE-AREA-05",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "11"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-SECTION-5-1-TOPIC-01",
+        "title": "जलवायु परिवर्तन न्यूनीकरण",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "CDC-SEC2082-G10-HPE-SECTION-5-1",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "11"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-SECTION-5-1-TOPIC-02",
+        "title": "ठोस फोहोरमैला व्यवस्थापन",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "CDC-SEC2082-G10-HPE-SECTION-5-1",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "11"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-SECTION-5-2",
+        "title": "५.२ सामुदायिक स्वास्थ्य",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "nodeType": "CONTENT_SECTION",
+        "order": 2,
+        "parentCode": "CDC-SEC2082-G10-HPE-AREA-05",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "11"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-SECTION-5-2-TOPIC-01",
+        "title": "खुला सार्वजनिक स्थान, बगैंचा र खेलमैदान",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "CDC-SEC2082-G10-HPE-SECTION-5-2",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "11"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-SECTION-5-2-TOPIC-02",
+        "title": "किशोरकिशोरीमैत्री स्वास्थ्य सेवा",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "CDC-SEC2082-G10-HPE-SECTION-5-2",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "11"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-SECTION-5-2-TOPIC-03",
+        "title": "स्वास्थ्य प्रवर्धनात्मक विद्यालय",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "CDC-SEC2082-G10-HPE-SECTION-5-2",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "11"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-SECTION-5-2-TOPIC-04",
+        "title": "किशोरकिशोरीमैत्री सूचना केन्द्र",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "CDC-SEC2082-G10-HPE-SECTION-5-2",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "11"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-SECTION-5-2-TOPIC-05",
+        "title": "सामाजिक सुरक्षा र स्वास्थ्य बिमा",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "nodeType": "TOPIC",
+        "order": 5,
+        "parentCode": "CDC-SEC2082-G10-HPE-SECTION-5-2",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "11"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-SECTION-5-2-TOPIC-06",
+        "title": "विभिन्न रोगका लागि प्राप्त हुने विशेष स्वास्थ्य सेवा तथा सुविधाहरू",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "nodeType": "TOPIC",
+        "order": 6,
+        "parentCode": "CDC-SEC2082-G10-HPE-SECTION-5-2",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "11"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-AREA-06",
+        "title": "यौनिक तथा प्रजनन स्वास्थ्य",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "nodeType": "THEME",
+        "order": 6,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "11",
+        "theoryHours": 10,
+        "practicalHours": 4
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-SECTION-6-1",
+        "title": "६.१ यौनिक तथा लैङ्गिक विविधता र पहिचान",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "nodeType": "CONTENT_SECTION",
+        "order": 1,
+        "parentCode": "CDC-SEC2082-G10-HPE-AREA-06",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "11"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-SECTION-6-1-TOPIC-01",
+        "title": "यौनिक परिचय र अभिमुखीकरण",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "CDC-SEC2082-G10-HPE-SECTION-6-1",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "11"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-SECTION-6-1-TOPIC-02",
+        "title": "लैङ्गिक भेदभाव",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "CDC-SEC2082-G10-HPE-SECTION-6-1",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "11"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-SECTION-6-2",
+        "title": "६.२ यौनिक हिंसा र दुर्व्यवहार",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "nodeType": "CONTENT_SECTION",
+        "order": 2,
+        "parentCode": "CDC-SEC2082-G10-HPE-AREA-06",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "11"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-SECTION-6-2-TOPIC-01",
+        "title": "साइबर हिंसा र सुरक्षाका उपाय",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "CDC-SEC2082-G10-HPE-SECTION-6-2",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "11"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-SECTION-6-2-TOPIC-02",
+        "title": "यौनिक हिंसा र दुर्व्यवहारको असर",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "CDC-SEC2082-G10-HPE-SECTION-6-2",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "11"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-SECTION-6-2-TOPIC-03",
+        "title": "लैङ्गिक तथा यौनिक हिंसाको व्यवस्थापन",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "CDC-SEC2082-G10-HPE-SECTION-6-2",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "11"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-SECTION-6-3",
+        "title": "६.३ सुरक्षित मातृत्व तथा नवशिशु स्याहार",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "nodeType": "CONTENT_SECTION",
+        "order": 3,
+        "parentCode": "CDC-SEC2082-G10-HPE-AREA-06",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "11"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-SECTION-6-3-TOPIC-01",
+        "title": "सुरक्षित मातृत्वको महत्व",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "CDC-SEC2082-G10-HPE-SECTION-6-3",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "11"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-SECTION-6-3-TOPIC-02",
+        "title": "नवशिशु स्याहार तथा स्तनपान",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "CDC-SEC2082-G10-HPE-SECTION-6-3",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "11"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-SECTION-6-3-TOPIC-03",
+        "title": "खोप सेवा",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "CDC-SEC2082-G10-HPE-SECTION-6-3",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "11"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-AREA-07",
+        "title": "खेल विज्ञान",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "nodeType": "THEME",
+        "order": 7,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "12",
+        "theoryHours": 12,
+        "practicalHours": 0
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-SECTION-7-1",
+        "title": "७.१ शारीरिक तन्दुरुस्तीको अभिलेख र आत्ममूल्याङ्कन",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "nodeType": "CONTENT_SECTION",
+        "order": 1,
+        "parentCode": "CDC-SEC2082-G10-HPE-AREA-07",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "12"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-SECTION-7-2",
+        "title": "७.२ थकान र पुनर्लाभ",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "nodeType": "CONTENT_SECTION",
+        "order": 2,
+        "parentCode": "CDC-SEC2082-G10-HPE-AREA-07",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "12"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-SECTION-7-3",
+        "title": "७.३ खेलकुदमा प्रतिबन्धित औषधी",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "nodeType": "CONTENT_SECTION",
+        "order": 3,
+        "parentCode": "CDC-SEC2082-G10-HPE-AREA-07",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "12"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-SECTION-7-4",
+        "title": "७.४ खेलकुद तालिम र प्रशिक्षण",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "nodeType": "CONTENT_SECTION",
+        "order": 4,
+        "parentCode": "CDC-SEC2082-G10-HPE-AREA-07",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "12"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-SECTION-7-5",
+        "title": "७.५ खेलकुदमा फिजियोथेरापी",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "nodeType": "CONTENT_SECTION",
+        "order": 5,
+        "parentCode": "CDC-SEC2082-G10-HPE-AREA-07",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "12"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-SECTION-7-6",
+        "title": "७.६ खेलकुदमा उत्प्रेरणा",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "nodeType": "CONTENT_SECTION",
+        "order": 6,
+        "parentCode": "CDC-SEC2082-G10-HPE-AREA-07",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "12"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-SECTION-7-6-TOPIC-01",
+        "title": "उत्प्रेरणाको अवधारणा",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "CDC-SEC2082-G10-HPE-SECTION-7-6",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "12"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-SECTION-7-6-TOPIC-02",
+        "title": "खेलकुदमा उत्प्रेरणाको आवश्यकता",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "CDC-SEC2082-G10-HPE-SECTION-7-6",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "12"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-SECTION-7-7",
+        "title": "७.७ खेलकुदमा नैतिकता",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "nodeType": "CONTENT_SECTION",
+        "order": 7,
+        "parentCode": "CDC-SEC2082-G10-HPE-AREA-07",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "12"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-SECTION-7-7-TOPIC-01",
+        "title": "फेयर प्ले",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "CDC-SEC2082-G10-HPE-SECTION-7-7",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "12"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-SECTION-7-7-TOPIC-02",
+        "title": "डोपिङ र अनैतिक अभ्यासहरू",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "CDC-SEC2082-G10-HPE-SECTION-7-7",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "12"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-SECTION-7-7-TOPIC-03",
+        "title": "आचरण र अनुशासन",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "CDC-SEC2082-G10-HPE-SECTION-7-7",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "12"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-SECTION-7-7-TOPIC-04",
+        "title": "समावेशिता र विविधताको आदर",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "CDC-SEC2082-G10-HPE-SECTION-7-7",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "12"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-AREA-08",
+        "title": "एथलेटिक्स",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "nodeType": "THEME",
+        "order": 8,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "13",
+        "theoryHours": 0,
+        "practicalHours": 14
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-SECTION-8-1",
+        "title": "८.१ शरीर तताउने र चियाउने क्रियाकलाप",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "nodeType": "CONTENT_SECTION",
+        "order": 1,
+        "parentCode": "CDC-SEC2082-G10-HPE-AREA-08",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "13"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-SECTION-8-2",
+        "title": "८.२ रिले दौड",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "nodeType": "CONTENT_SECTION",
+        "order": 2,
+        "parentCode": "CDC-SEC2082-G10-HPE-AREA-08",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "13"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-SECTION-8-2-TOPIC-01",
+        "title": "नियम र सिपको अभ्यास",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "CDC-SEC2082-G10-HPE-SECTION-8-2",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "13"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-SECTION-8-3",
+        "title": "८.३ म्याराथन दौड",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "nodeType": "CONTENT_SECTION",
+        "order": 3,
+        "parentCode": "CDC-SEC2082-G10-HPE-AREA-08",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "13"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-SECTION-8-3-TOPIC-01",
+        "title": "नियम र सिपको अभ्यास",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "CDC-SEC2082-G10-HPE-SECTION-8-3",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "13"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-SECTION-8-4",
+        "title": "८.४ लामो दौड",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "nodeType": "CONTENT_SECTION",
+        "order": 4,
+        "parentCode": "CDC-SEC2082-G10-HPE-AREA-08",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "13"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-SECTION-8-4-TOPIC-01",
+        "title": "नियम र सिपको अभ्यास",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "CDC-SEC2082-G10-HPE-SECTION-8-4",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "13"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-SECTION-8-4-TOPIC-02",
+        "title": "म्याराथन र लामो दौड विकासको अभ्यास",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "CDC-SEC2082-G10-HPE-SECTION-8-4",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "13"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-SECTION-8-5",
+        "title": "८.५ ट्रिपल जम्प",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "nodeType": "CONTENT_SECTION",
+        "order": 5,
+        "parentCode": "CDC-SEC2082-G10-HPE-AREA-08",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "13"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-SECTION-8-5-TOPIC-01",
+        "title": "नियम र सिपको अभ्यास",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "CDC-SEC2082-G10-HPE-SECTION-8-5",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "13"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-SECTION-8-6",
+        "title": "८.६ ज्याभलिन थ्रो",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "nodeType": "CONTENT_SECTION",
+        "order": 6,
+        "parentCode": "CDC-SEC2082-G10-HPE-AREA-08",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "13"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-SECTION-8-6-TOPIC-01",
+        "title": "नियम र सिपको अभ्यास",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "CDC-SEC2082-G10-HPE-SECTION-8-6",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "13"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-SECTION-8-6-TOPIC-02",
+        "title": "ज्याभलिन थ्रो विकासको अभ्यास",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "CDC-SEC2082-G10-HPE-SECTION-8-6",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "13"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-SECTION-8-7",
+        "title": "८.७ पारा तथा विशेष खेलकुदको महत्व",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "nodeType": "CONTENT_SECTION",
+        "order": 7,
+        "parentCode": "CDC-SEC2082-G10-HPE-AREA-08",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "13"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-AREA-09",
+        "title": "खेलहरू",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "nodeType": "THEME",
+        "order": 9,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "13",
+        "theoryHours": 0,
+        "practicalHours": 26
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-SECTION-9-1",
+        "title": "९.१ शरीर तताउने र चियाउने क्रियाकलाप",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "nodeType": "CONTENT_SECTION",
+        "order": 1,
+        "parentCode": "CDC-SEC2082-G10-HPE-AREA-09",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "13"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-SECTION-9-2",
+        "title": "९.२ खेलहरू",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "nodeType": "CONTENT_SECTION",
+        "order": 2,
+        "parentCode": "CDC-SEC2082-G10-HPE-AREA-09",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "13"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-SECTION-9-2-TOPIC-01",
+        "title": "बास्केटबल, क्रिकेट, खो खो, ब्याडमिन्टन, बुद्धिचाल (चेस), मार्सल आर्ट (कुने तीनओटा खेल)",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "nodeType": "TOPIC",
+        "order": 1,
+        "parentCode": "CDC-SEC2082-G10-HPE-SECTION-9-2",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "13"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-SECTION-9-2-TOPIC-02",
+        "title": "छनोट गरिएका खेलहरूको आधारभूत सिप",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "nodeType": "TOPIC",
+        "order": 2,
+        "parentCode": "CDC-SEC2082-G10-HPE-SECTION-9-2",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "13"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-SECTION-9-2-TOPIC-03",
+        "title": "छनोट गरिएका खेलहरूमा निर्णयको सङ्केत",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "nodeType": "TOPIC",
+        "order": 3,
+        "parentCode": "CDC-SEC2082-G10-HPE-SECTION-9-2",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "13"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-SECTION-9-2-TOPIC-04",
+        "title": "छनोट गरिएका खेलहरूको नियम",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "nodeType": "TOPIC",
+        "order": 4,
+        "parentCode": "CDC-SEC2082-G10-HPE-SECTION-9-2",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "13"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-PROJECT-01",
+        "title": "कक्षा १० परियोजना तथा प्रयोगात्मक कार्य — मानव शरीर तथा स्वसमायोजन",
+        "description": "सामाजिक दबाबसम्बन्धी अवस्था छनोट गरी स्वसमायोजन सिप (नाइँ भन्ने, निर्णय लिने) प्रयोग गरेर समूह भूमिका अभिनय तयार गर्ने र सामाजिक लाञ्छनासम्बन्धी लघु भिडियो, मोबाइल नाटक वा पोस्टर अभिभावकको संलग्नतामा प्रस्तुत गर्ने।",
+        "nodeType": "PROJECT",
+        "order": 1,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "17-18",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "areaTitle": "मानव शरीर तथा स्वसमायोजन"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-PROJECT-02",
+        "title": "कक्षा १० परियोजना तथा प्रयोगात्मक कार्य — स्वस्थ जीवनशैली",
+        "description": "आधिकारिक स्वास्थ्य सूचना स्रोतबाट सुर्तीजन्य, मादक र लागुपदार्थका असरबारे सामग्री खोजी जनचेतनामूलक सामग्री तयार गर्ने; दुई हप्तासम्म सूक्ष्म योगक्रिया, योगासन, प्राणायाम र ध्यान अभ्यास गरी अनुभव प्रस्तुत गर्ने।",
+        "nodeType": "PROJECT",
+        "order": 2,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "17-18",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "areaTitle": "स्वस्थ जीवनशैली"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-PROJECT-03",
+        "title": "कक्षा १० परियोजना तथा प्रयोगात्मक कार्य — पोषण व्यवहार र खाद्य सुरक्षा",
+        "description": "३–५ जनाको समूहमा नजिकको बजारबाट कम्तीमा पाँच खाद्यवस्तु अवलोकन गरी मूल्य, तौल, उत्पादन/म्याद सकिने मिति र उत्पादक अभिलेख गर्ने; अल्पपोषक खानाका असरबारे जनचेतनामूलक सामग्री तयार गर्ने।",
+        "nodeType": "PROJECT",
+        "order": 3,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "17-18",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "areaTitle": "पोषण व्यवहार र खाद्य सुरक्षा"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-PROJECT-04",
+        "title": "कक्षा १० परियोजना तथा प्रयोगात्मक कार्य — स्वास्थ्य साक्षरता र रोगहरू",
+        "description": "सरकारी स्वास्थ्य संस्थामा रोग, जोखिमतत्व, रोकथाम र उपलब्ध सरकारी स्वास्थ्य सेवाबारे स्वास्थ्यकर्मीसँग जानकारी लिई प्रतिवेदन बनाउने; नसर्ने रोगबाट बच्न अपनाइएका पाँच स्वस्थ बानी प्रदर्शन गर्ने।",
+        "nodeType": "PROJECT",
+        "order": 4,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "17-18",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "areaTitle": "स्वास्थ्य साक्षरता र रोगहरू"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-PROJECT-05",
+        "title": "कक्षा १० परियोजना तथा प्रयोगात्मक कार्य — पर्यावरणीय तथा सामुदायिक स्वास्थ्य",
+        "description": "घर वा विद्यालयको फोहोर वर्गीकरण र व्यवस्थापन अभिलेख गर्ने; किशोरकिशोरीमैत्री स्वास्थ्य सेवाको उपलब्धता बुझ्ने; स्वास्थ्य प्रवर्द्धनात्मक विद्यालयका विशेषता आफ्नो विद्यालयसँग तुलना गर्ने।",
+        "nodeType": "PROJECT",
+        "order": 5,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "17-18",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "areaTitle": "पर्यावरणीय तथा सामुदायिक स्वास्थ्य"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-PROJECT-06",
+        "title": "कक्षा १० परियोजना तथा प्रयोगात्मक कार्य — यौनिक तथा प्रजनन स्वास्थ्य",
+        "description": "घर/समुदायमा लैङ्गिक विभेदका उदाहरण र समाधान सङ्कलन गर्ने; स्वास्थ्य संस्थाबाट गर्भनिरोधक सेवा तथा साधनबारे जानकारी लिने; सुरक्षित सेवा प्रदायकसँग पूर्वगर्भधारण परामर्शबारे अन्तर्वार्ता गर्ने।",
+        "nodeType": "PROJECT",
+        "order": 6,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "17-18",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "areaTitle": "यौनिक तथा प्रजनन स्वास्थ्य"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-PROJECT-07",
+        "title": "कक्षा १० परियोजना तथा प्रयोगात्मक कार्य — खेल विज्ञान",
+        "description": "हरेक महिना शारीरिक तन्दुरुस्ती मापन गरी प्रगति तुलना गर्ने; समूहमा खेलाडीका नैतिक आचरण र खेलकुद तालिमले शरीरमा पार्ने सकारात्मक प्रभावको सूची तयार गर्ने।",
+        "nodeType": "PROJECT",
+        "order": 7,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "17-18",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "areaTitle": "खेल विज्ञान"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-PROJECT-08",
+        "title": "कक्षा १० परियोजना तथा प्रयोगात्मक कार्य — एथलेटिक्स",
+        "description": "रिले, मझौला र लामो दौड अभ्यास/प्रतियोगितामा सहभागी भई उपलब्धि अभिलेख गर्ने; साथीको ट्रिपल जम्प र ज्याभलिन थ्रो सीप अवलोकन गरी प्रगति अभिलेख गर्ने; सामूहिक अभ्यास गर्ने।",
+        "nodeType": "PROJECT",
+        "order": 8,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "17-18",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "areaTitle": "एथलेटिक्स"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-PROJECT-09",
+        "title": "कक्षा १० परियोजना तथा प्रयोगात्मक कार्य — खेलहरू",
+        "description": "बास्केटबल, क्रिकेट, खो खो, ब्याडमिन्टन, बुद्धिचाल वा मार्सल आर्टमध्ये छनोट भएका खेलका आधारभूत सीप अभ्यास गर्ने र रणनीतिक योजना बनाई कुनै तीन खेल नियमपूर्वक खेल्ने।",
+        "nodeType": "PROJECT",
+        "order": 9,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "17-18",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "areaTitle": "खेलहरू"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-FACILITATION",
+        "title": "सिकाइ सहजीकरण प्रक्रिया",
+        "nodeType": "LEARNING_FACILITATION",
+        "description": "सैद्धान्तिक र प्रयोगात्मक दुवै पक्षलाई जोड्ने; स्थानीय स्रोत र विद्यालय वरपरका क्षेत्र उपयोग गर्ने; विद्यार्थीको रुचि, क्षमता, आवश्यकता, बहुबौद्धिकता र विविध सिकाइ क्षमताअनुसार विधि छनोट गर्ने। शिक्षकले सीप/व्यवहार प्रदर्शन गरेपछि विद्यार्थीलाई अभ्यासको समय र अवसर दिने।",
+        "order": 1,
+        "sourcePage": "19",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ]
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-FACILITATION-METHOD-01",
+        "title": "प्रश्नोत्तर",
+        "nodeType": "TEACHING_METHOD",
+        "description": "CDC मा उल्लेखित सिकाइ सहजीकरण विधि: Question Answer। विषयवस्तुको प्रकृति, स्थानीय परिवेश, विद्यार्थीको तह/उमेर/रुचि, फरक सिकाइ क्षमता, कक्षा आकार, पूर्वाधार र सामग्री उपलब्धताअनुसार उपयुक्त रूपमा प्रयोग गर्ने।",
+        "order": 2,
+        "sourcePage": "19-20",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "parentCode": "CDC-SEC2082-G10-HPE-FACILITATION",
+        "englishTitle": "Question Answer"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-FACILITATION-METHOD-02",
+        "title": "व्याख्यान",
+        "nodeType": "TEACHING_METHOD",
+        "description": "CDC मा उल्लेखित सिकाइ सहजीकरण विधि: Explanation। विषयवस्तुको प्रकृति, स्थानीय परिवेश, विद्यार्थीको तह/उमेर/रुचि, फरक सिकाइ क्षमता, कक्षा आकार, पूर्वाधार र सामग्री उपलब्धताअनुसार उपयुक्त रूपमा प्रयोग गर्ने।",
+        "order": 3,
+        "sourcePage": "19-20",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "parentCode": "CDC-SEC2082-G10-HPE-FACILITATION",
+        "englishTitle": "Explanation"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-FACILITATION-METHOD-03",
+        "title": "शैक्षिक भ्रमण",
+        "nodeType": "TEACHING_METHOD",
+        "description": "CDC मा उल्लेखित सिकाइ सहजीकरण विधि: Field Trip। विषयवस्तुको प्रकृति, स्थानीय परिवेश, विद्यार्थीको तह/उमेर/रुचि, फरक सिकाइ क्षमता, कक्षा आकार, पूर्वाधार र सामग्री उपलब्धताअनुसार उपयुक्त रूपमा प्रयोग गर्ने।",
+        "order": 4,
+        "sourcePage": "19-20",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "parentCode": "CDC-SEC2082-G10-HPE-FACILITATION",
+        "englishTitle": "Field Trip"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-FACILITATION-METHOD-04",
+        "title": "कलामा आधारित सिकाइ",
+        "nodeType": "TEACHING_METHOD",
+        "description": "CDC मा उल्लेखित सिकाइ सहजीकरण विधि: Art-based Learning। विषयवस्तुको प्रकृति, स्थानीय परिवेश, विद्यार्थीको तह/उमेर/रुचि, फरक सिकाइ क्षमता, कक्षा आकार, पूर्वाधार र सामग्री उपलब्धताअनुसार उपयुक्त रूपमा प्रयोग गर्ने।",
+        "order": 5,
+        "sourcePage": "19-20",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "parentCode": "CDC-SEC2082-G10-HPE-FACILITATION",
+        "englishTitle": "Art-based Learning"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-FACILITATION-METHOD-05",
+        "title": "प्रदर्शन",
+        "nodeType": "TEACHING_METHOD",
+        "description": "CDC मा उल्लेखित सिकाइ सहजीकरण विधि: Demonstration। विषयवस्तुको प्रकृति, स्थानीय परिवेश, विद्यार्थीको तह/उमेर/रुचि, फरक सिकाइ क्षमता, कक्षा आकार, पूर्वाधार र सामग्री उपलब्धताअनुसार उपयुक्त रूपमा प्रयोग गर्ने।",
+        "order": 6,
+        "sourcePage": "19-20",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "parentCode": "CDC-SEC2082-G10-HPE-FACILITATION",
+        "englishTitle": "Demonstration"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-FACILITATION-METHOD-06",
+        "title": "भूमिका निर्वाह र नाटक",
+        "nodeType": "TEACHING_METHOD",
+        "description": "CDC मा उल्लेखित सिकाइ सहजीकरण विधि: Role Play and Dramatization। विषयवस्तुको प्रकृति, स्थानीय परिवेश, विद्यार्थीको तह/उमेर/रुचि, फरक सिकाइ क्षमता, कक्षा आकार, पूर्वाधार र सामग्री उपलब्धताअनुसार उपयुक्त रूपमा प्रयोग गर्ने।",
+        "order": 7,
+        "sourcePage": "19-20",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "parentCode": "CDC-SEC2082-G10-HPE-FACILITATION",
+        "englishTitle": "Role Play and Dramatization"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-FACILITATION-METHOD-07",
+        "title": "सहकार्यात्मक सिकाइ",
+        "nodeType": "TEACHING_METHOD",
+        "description": "CDC मा उल्लेखित सिकाइ सहजीकरण विधि: Cooperative Learning। विषयवस्तुको प्रकृति, स्थानीय परिवेश, विद्यार्थीको तह/उमेर/रुचि, फरक सिकाइ क्षमता, कक्षा आकार, पूर्वाधार र सामग्री उपलब्धताअनुसार उपयुक्त रूपमा प्रयोग गर्ने।",
+        "order": 8,
+        "sourcePage": "19-20",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "parentCode": "CDC-SEC2082-G10-HPE-FACILITATION",
+        "englishTitle": "Cooperative Learning"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-FACILITATION-METHOD-08",
+        "title": "अन्तरक्रियात्मक छलफल",
+        "nodeType": "TEACHING_METHOD",
+        "description": "CDC मा उल्लेखित सिकाइ सहजीकरण विधि: Interactive Discussion। विषयवस्तुको प्रकृति, स्थानीय परिवेश, विद्यार्थीको तह/उमेर/रुचि, फरक सिकाइ क्षमता, कक्षा आकार, पूर्वाधार र सामग्री उपलब्धताअनुसार उपयुक्त रूपमा प्रयोग गर्ने।",
+        "order": 9,
+        "sourcePage": "19-20",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "parentCode": "CDC-SEC2082-G10-HPE-FACILITATION",
+        "englishTitle": "Interactive Discussion"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-FACILITATION-METHOD-09",
+        "title": "ड्रिल तथा अभ्यास",
+        "nodeType": "TEACHING_METHOD",
+        "description": "CDC मा उल्लेखित सिकाइ सहजीकरण विधि: Drill and Practice। विषयवस्तुको प्रकृति, स्थानीय परिवेश, विद्यार्थीको तह/उमेर/रुचि, फरक सिकाइ क्षमता, कक्षा आकार, पूर्वाधार र सामग्री उपलब्धताअनुसार उपयुक्त रूपमा प्रयोग गर्ने।",
+        "order": 10,
+        "sourcePage": "19-20",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "parentCode": "CDC-SEC2082-G10-HPE-FACILITATION",
+        "englishTitle": "Drill and Practice"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-FACILITATION-METHOD-10",
+        "title": "मामिला अध्ययन",
+        "nodeType": "TEACHING_METHOD",
+        "description": "CDC मा उल्लेखित सिकाइ सहजीकरण विधि: Case Study। विषयवस्तुको प्रकृति, स्थानीय परिवेश, विद्यार्थीको तह/उमेर/रुचि, फरक सिकाइ क्षमता, कक्षा आकार, पूर्वाधार र सामग्री उपलब्धताअनुसार उपयुक्त रूपमा प्रयोग गर्ने।",
+        "order": 11,
+        "sourcePage": "19-20",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "parentCode": "CDC-SEC2082-G10-HPE-FACILITATION",
+        "englishTitle": "Case Study"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-FACILITATION-METHOD-11",
+        "title": "अवलोकन",
+        "nodeType": "TEACHING_METHOD",
+        "description": "CDC मा उल्लेखित सिकाइ सहजीकरण विधि: Observation। विषयवस्तुको प्रकृति, स्थानीय परिवेश, विद्यार्थीको तह/उमेर/रुचि, फरक सिकाइ क्षमता, कक्षा आकार, पूर्वाधार र सामग्री उपलब्धताअनुसार उपयुक्त रूपमा प्रयोग गर्ने।",
+        "order": 12,
+        "sourcePage": "19-20",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "parentCode": "CDC-SEC2082-G10-HPE-FACILITATION",
+        "englishTitle": "Observation"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-FACILITATION-METHOD-12",
+        "title": "फ्लिप्ड सिकाइ",
+        "nodeType": "TEACHING_METHOD",
+        "description": "CDC मा उल्लेखित सिकाइ सहजीकरण विधि: Flipped Learning। विषयवस्तुको प्रकृति, स्थानीय परिवेश, विद्यार्थीको तह/उमेर/रुचि, फरक सिकाइ क्षमता, कक्षा आकार, पूर्वाधार र सामग्री उपलब्धताअनुसार उपयुक्त रूपमा प्रयोग गर्ने।",
+        "order": 13,
+        "sourcePage": "19-20",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "parentCode": "CDC-SEC2082-G10-HPE-FACILITATION",
+        "englishTitle": "Flipped Learning"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-FACILITATION-GUIDANCE-01",
+        "title": "विद्यार्थी सक्रिय सहभागिता",
+        "nodeType": "TEACHING_GUIDANCE",
+        "description": "विद्यार्थीलाई कार्य गरेर, प्रयोग गरेर र खोज गरेर सिक्ने अवसर दिने; कण्ठस्थमा मात्र निर्भर नरहने।",
+        "order": 14,
+        "sourcePage": "19-20",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "parentCode": "CDC-SEC2082-G10-HPE-FACILITATION"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-FACILITATION-GUIDANCE-02",
+        "title": "प्रदर्शनपछि अभ्यास",
+        "nodeType": "TEACHING_GUIDANCE",
+        "description": "शिक्षकले सम्बन्धित सीप वा व्यवहार प्रदर्शन गरेपछि विद्यार्थीलाई पर्याप्त अभ्यास समय र अवसर दिने।",
+        "order": 15,
+        "sourcePage": "19-20",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "parentCode": "CDC-SEC2082-G10-HPE-FACILITATION"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-FACILITATION-GUIDANCE-03",
+        "title": "सहकार्य र परियोजना",
+        "nodeType": "TEACHING_GUIDANCE",
+        "description": "साना परियोजना, छलफल, प्रतिवेदन प्रस्तुति र खोज अनुसन्धानमा विद्यार्थीलाई संलग्न गराउने।",
+        "order": 16,
+        "sourcePage": "19-20",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "parentCode": "CDC-SEC2082-G10-HPE-FACILITATION"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-FACILITATION-GUIDANCE-04",
+        "title": "समावेशी सहजीकरण र उपचारात्मक सहयोग",
+        "nodeType": "TEACHING_GUIDANCE",
+        "description": "विद्यार्थीका कमजोरी पहिचान गरी तत्काल सहयोग गर्ने; आवश्यकताअनुसार उपचारात्मक शिक्षण तथा बहुबौद्धिकताअनुकूल अवसर, मूल्याङ्कन साधन र स्रोत प्रयोग गर्ने।",
+        "order": 17,
+        "sourcePage": "19-20",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "parentCode": "CDC-SEC2082-G10-HPE-FACILITATION"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-ASSESSMENT",
+        "title": "विद्यार्थी मूल्याङ्कन",
+        "nodeType": "ASSESSMENT_FRAMEWORK",
+        "description": "मूल्याङ्कन सक्षमता, सिकाइ उपलब्धि र विषयवस्तुमा आधारित हुन्छ; सैद्धान्तिक र प्रयोगात्मक दुवै पक्ष समेटिन्छन्। कुल मूल्याङ्कनमा ५० प्रतिशत आन्तरिक र ५० प्रतिशत बाह्य मूल्याङ्कन हुन्छ। सैद्धान्तिक भाग लिखित परीक्षा तथा प्रयोगात्मक भाग परियोजना कार्य, ड्रिल र अभ्यासबाट मूल्याङ्कन गरिन्छ।",
+        "order": 18,
+        "sourcePage": "20-21",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "internalWeight": 50,
+        "externalWeight": 50,
+        "weightUnit": "percent"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-ASSESSMENT-INTERNAL",
+        "title": "आन्तरिक मूल्याङ्कन",
+        "nodeType": "ASSESSMENT_COMPONENT",
+        "description": "कक्षा शिक्षणकै क्रममा परियोजना, गृहकार्य, कक्षाकार्य, प्रस्तुतीकरण, ड्रिल तथा अभ्यास र उपलब्धि परीक्षाबाट सिकाइ सुधारका लागि निरन्तर अभिलेख राख्ने; सिकाइ कठिनाइ देखिए पुनःसिकाइ/सुधारात्मक सिकाइ गर्ने।",
+        "order": 19,
+        "sourcePage": "20",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "parentCode": "CDC-SEC2082-G10-HPE-ASSESSMENT",
+        "weight": 50,
+        "weightUnit": "percent"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-ASSESSMENT-INTERNAL-ITEM-1",
+        "title": "कक्षा उपस्थिति, कक्षाकार्य र गृहकार्य",
+        "nodeType": "ASSESSMENT_CRITERION",
+        "description": "आन्तरिक मूल्याङ्कनको CDC निर्धारित अङ्कभार।",
+        "order": 20,
+        "sourcePage": "20",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "parentCode": "CDC-SEC2082-G10-HPE-ASSESSMENT-INTERNAL",
+        "marks": 10,
+        "assessmentWeight": 10,
+        "weightUnit": "marks"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-ASSESSMENT-INTERNAL-ITEM-2",
+        "title": "स्वास्थ्य शिक्षाबाट परियोजना तथा प्रयोगात्मक कार्य",
+        "nodeType": "ASSESSMENT_CRITERION",
+        "description": "आन्तरिक मूल्याङ्कनको CDC निर्धारित अङ्कभार।",
+        "order": 21,
+        "sourcePage": "20",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "parentCode": "CDC-SEC2082-G10-HPE-ASSESSMENT-INTERNAL",
+        "marks": 15,
+        "assessmentWeight": 15,
+        "weightUnit": "marks"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-ASSESSMENT-INTERNAL-ITEM-3",
+        "title": "शारीरिक शिक्षाबाट खेल अभ्यास र प्रयोगात्मक कार्य",
+        "nodeType": "ASSESSMENT_CRITERION",
+        "description": "आन्तरिक मूल्याङ्कनको CDC निर्धारित अङ्कभार।",
+        "order": 22,
+        "sourcePage": "20",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "parentCode": "CDC-SEC2082-G10-HPE-ASSESSMENT-INTERNAL",
+        "marks": 25,
+        "assessmentWeight": 25,
+        "weightUnit": "marks"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-ASSESSMENT-PRACTICAL-RUBRIC",
+        "title": "प्रयोगात्मक तथा परियोजना कार्यको मूल्याङ्कनका आधार",
+        "nodeType": "ASSESSMENT_RUBRIC",
+        "description": "स्वास्थ्य शिक्षा र शारीरिक शिक्षाका परियोजना तथा प्रयोगात्मक कार्य सञ्चालन, सम्पादन र अभिलेखीकरणका लागि छुट्टाछुट्टै अङ्कभार।",
+        "order": 23,
+        "sourcePage": "21",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "parentCode": "CDC-SEC2082-G10-HPE-ASSESSMENT",
+        "totalMarks": 40
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-ASSESSMENT-PRACTICAL-RUBRIC-ITEM-1",
+        "title": "स्वास्थ्य शिक्षा: कार्य सञ्चालन तथा सम्पादन",
+        "nodeType": "ASSESSMENT_CRITERION",
+        "description": "प्रयोगात्मक तथा परियोजना कार्य मूल्याङ्कनको CDC निर्धारित अङ्कभार।",
+        "order": 24,
+        "sourcePage": "21",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "parentCode": "CDC-SEC2082-G10-HPE-ASSESSMENT-PRACTICAL-RUBRIC",
+        "marks": 12,
+        "assessmentWeight": 12,
+        "weightUnit": "marks"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-ASSESSMENT-PRACTICAL-RUBRIC-ITEM-2",
+        "title": "स्वास्थ्य शिक्षा: कार्यसम्पादन अभिलेखीकरण",
+        "nodeType": "ASSESSMENT_CRITERION",
+        "description": "प्रयोगात्मक तथा परियोजना कार्य मूल्याङ्कनको CDC निर्धारित अङ्कभार।",
+        "order": 25,
+        "sourcePage": "21",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "parentCode": "CDC-SEC2082-G10-HPE-ASSESSMENT-PRACTICAL-RUBRIC",
+        "marks": 3,
+        "assessmentWeight": 3,
+        "weightUnit": "marks"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-ASSESSMENT-PRACTICAL-RUBRIC-ITEM-3",
+        "title": "शारीरिक शिक्षा: प्रयोगात्मक कार्य सञ्चालन तथा सम्पादन",
+        "nodeType": "ASSESSMENT_CRITERION",
+        "description": "प्रयोगात्मक तथा परियोजना कार्य मूल्याङ्कनको CDC निर्धारित अङ्कभार।",
+        "order": 26,
+        "sourcePage": "21",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "parentCode": "CDC-SEC2082-G10-HPE-ASSESSMENT-PRACTICAL-RUBRIC",
+        "marks": 22,
+        "assessmentWeight": 22,
+        "weightUnit": "marks"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-ASSESSMENT-PRACTICAL-RUBRIC-ITEM-4",
+        "title": "शारीरिक शिक्षा: प्रयोगात्मक कार्य अभिलेखीकरण",
+        "nodeType": "ASSESSMENT_CRITERION",
+        "description": "प्रयोगात्मक तथा परियोजना कार्य मूल्याङ्कनको CDC निर्धारित अङ्कभार।",
+        "order": 27,
+        "sourcePage": "21",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "parentCode": "CDC-SEC2082-G10-HPE-ASSESSMENT-PRACTICAL-RUBRIC",
+        "marks": 3,
+        "assessmentWeight": 3,
+        "weightUnit": "marks"
+      },
+      {
+        "code": "CDC-SEC2082-G10-HPE-ASSESSMENT-EXTERNAL",
+        "title": "बाह्य मूल्याङ्कन",
+        "nodeType": "ASSESSMENT_COMPONENT",
+        "description": "अन्तिम परीक्षाको भार ५० प्रतिशत हुन्छ। यसमध्ये ८० प्रतिशत स्वास्थ्य शिक्षा र २० प्रतिशत शारीरिक शिक्षाबाट समावेश गर्नुपर्नेछ। प्रश्नहरू शैक्षिक सत्रको सुरुदेखि पढाइएका सबै पाठबाट समेटिने र ज्ञान/बोध, प्रयोग तथा उच्च दक्षतामा आधारित हुनेछन्। CDC को विशिष्टीकरण तालिका आधार मानी प्रश्नपत्र तयार गर्ने र आवश्यकताअनुसार reasonable accommodation गर्ने।",
+        "order": 28,
+        "sourcePage": "21",
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "parentCode": "CDC-SEC2082-G10-HPE-ASSESSMENT",
+        "weight": 50,
+        "weightUnit": "percent",
+        "healthEducationShare": 80,
+        "physicalEducationShare": 20
+      }
+    ],
+    "cdc_learning_outcomes": [
+      {
+        "code": "SEC2082-G10-HPE-LO-01",
+        "title": "किशोरावस्थामा आउने विभिन्न परिवर्तनलाई स्वीकार गर्दै स्वसमायोजित हुन",
+        "skillArea": "HEALTH_AND_PHYSICAL_EDUCATION",
+        "order": 1,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "3-6",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "areaTitle": "मानव शरीर तथा स्वसमायोजन"
+      },
+      {
+        "code": "SEC2082-G10-HPE-LO-02",
+        "title": "मनोसामाजिक तथा संवेगात्मक स्वसमायोजनका सिपहरूको अवलम्बन गर्न",
+        "skillArea": "HEALTH_AND_PHYSICAL_EDUCATION",
+        "order": 2,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "3-6",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "areaTitle": "मानव शरीर तथा स्वसमायोजन"
+      },
+      {
+        "code": "SEC2082-G10-HPE-LO-03",
+        "title": "सामाजिक लाञ्छना र विभेदले मानसिक स्वास्थ्यमा पार्ने प्रभाव बोध गर्न",
+        "skillArea": "HEALTH_AND_PHYSICAL_EDUCATION",
+        "order": 3,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "3-6",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "areaTitle": "मानव शरीर तथा स्वसमायोजन"
+      },
+      {
+        "code": "SEC2082-G10-HPE-LO-04",
+        "title": "अटिजम र बौद्धिक अपाङ्गता भएका व्यक्तिको हेरचाह गर्न",
+        "skillArea": "HEALTH_AND_PHYSICAL_EDUCATION",
+        "order": 4,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "3-6",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "areaTitle": "मानव शरीर तथा स्वसमायोजन"
+      },
+      {
+        "code": "SEC2082-G10-HPE-LO-05",
+        "title": "सुर्तीजन्य र मादक पदार्थको प्रयोगप्रति सचेत भई स्वस्थ जीवनशैली अपनाउन",
+        "skillArea": "HEALTH_AND_PHYSICAL_EDUCATION",
+        "order": 5,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "3-6",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "areaTitle": "स्वस्थ जीवनशैली"
+      },
+      {
+        "code": "SEC2082-G10-HPE-LO-06",
+        "title": "लागुपदार्थको प्रयोगले स्वास्थ्यमा पार्ने असरप्रति सचेत रही त्यसविरुद्ध भूमिका निर्वाह गर्न",
+        "skillArea": "HEALTH_AND_PHYSICAL_EDUCATION",
+        "order": 6,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "3-6",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "areaTitle": "स्वस्थ जीवनशैली"
+      },
+      {
+        "code": "SEC2082-G10-HPE-LO-07",
+        "title": "सुर्तीजन्य पदार्थ, मादक पदार्थ र लागुपदार्थसम्बन्धी मिथ्यकप्रति सचेत रही सत्यतथ्य सूचनाको खोजी गर्न",
+        "skillArea": "HEALTH_AND_PHYSICAL_EDUCATION",
+        "order": 7,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "3-6",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "areaTitle": "स्वस्थ जीवनशैली"
+      },
+      {
+        "code": "SEC2082-G10-HPE-LO-08",
+        "title": "भ्रामक विज्ञापनको पहिचान गरी सूचित निर्णय लिन सक्ने क्षमता विकास गर्न",
+        "skillArea": "HEALTH_AND_PHYSICAL_EDUCATION",
+        "order": 8,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "3-6",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "areaTitle": "स्वस्थ जीवनशैली"
+      },
+      {
+        "code": "SEC2082-G10-HPE-LO-09",
+        "title": "स्वस्थ जीवनशैली प्रवर्धनका लागि दैनिक जीवनमा योग अभ्यास गर्न",
+        "skillArea": "HEALTH_AND_PHYSICAL_EDUCATION",
+        "order": 9,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "3-6",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "areaTitle": "स्वस्थ जीवनशैली"
+      },
+      {
+        "code": "SEC2082-G10-HPE-LO-10",
+        "title": "अस्वस्थकर खानाले निम्त्याउने असरप्रति सचेत रही तिनीहरूको उपभोगलाई निरुत्साहन गर्ने बानीको विकास गर्न",
+        "skillArea": "HEALTH_AND_PHYSICAL_EDUCATION",
+        "order": 10,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "3-6",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "areaTitle": "पोषण व्यवहार र खाद्य सुरक्षा"
+      },
+      {
+        "code": "SEC2082-G10-HPE-LO-11",
+        "title": "खाद्य सम्प्रभुता र अधिकारप्रति सुसूचित रही खाद्य सुरक्षाका उपायहरूको खोजी तथा अनुसरण गर्न",
+        "skillArea": "HEALTH_AND_PHYSICAL_EDUCATION",
+        "order": 11,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "3-6",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "areaTitle": "पोषण व्यवहार र खाद्य सुरक्षा"
+      },
+      {
+        "code": "SEC2082-G10-HPE-LO-12",
+        "title": "खाद्य मिसावट र विषादीयुक्त खाद्यान्नको असरप्रति सचेत रही यसबाट बच्ने उपायहरू अवलम्बन गर्न र यस्ता कार्यका विरुद्धमा जागरण अभियान सञ्चालन गर्न",
+        "skillArea": "HEALTH_AND_PHYSICAL_EDUCATION",
+        "order": 12,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "3-6",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "areaTitle": "पोषण व्यवहार र खाद्य सुरक्षा"
+      },
+      {
+        "code": "SEC2082-G10-HPE-LO-13",
+        "title": "खाद्यवस्तुप्रतिको गलत धारणा बोध गरी उक्त अवधारणा न्यूनीकरणका उपायहरू अवलम्बन गर्न",
+        "skillArea": "HEALTH_AND_PHYSICAL_EDUCATION",
+        "order": 13,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "3-6",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "areaTitle": "पोषण व्यवहार र खाद्य सुरक्षा"
+      },
+      {
+        "code": "SEC2082-G10-HPE-LO-14",
+        "title": "स्वास्थ्यका निर्धारकहरूको पहिचान गरी स्वास्थ्य साक्षरताले दैनिक जीवनमा पार्ने सकारात्मक प्रभावको बोध गर्न",
+        "skillArea": "HEALTH_AND_PHYSICAL_EDUCATION",
+        "order": 14,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "3-6",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "areaTitle": "स्वास्थ्य साक्षरता र रोगहरू"
+      },
+      {
+        "code": "SEC2082-G10-HPE-LO-15",
+        "title": "कालाजार, मलेरिया, जापानिज इन्सेफलाइटिस, स्क्रब टाइफस, डेंगी, शापु (SHAPU), एचआईभी र यौनजन्य सङ्क्रमण जस्ता सर्ने रोगका कारण, लक्षण र सर्ने तरिकाहरूप्रति सचेत रही ती रोगविरुद्धका उपायहरू अवलम्बन गर्न",
+        "skillArea": "HEALTH_AND_PHYSICAL_EDUCATION",
+        "order": 15,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "3-6",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "areaTitle": "स्वास्थ्य साक्षरता र रोगहरू"
+      },
+      {
+        "code": "SEC2082-G10-HPE-LO-16",
+        "title": "मधुमेह, मुटु तथा रक्तनलीसम्बन्धी रोगहरू (उच्च रक्तचाप, हृदयघात र मस्तिष्कघात) का जोखिमतत्व तथा लक्षणप्रति सचेत रही ती रोगविरुद्धका उपाय अपनाउन",
+        "skillArea": "HEALTH_AND_PHYSICAL_EDUCATION",
+        "order": 16,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "3-6",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "areaTitle": "स्वास्थ्य साक्षरता र रोगहरू"
+      },
+      {
+        "code": "SEC2082-G10-HPE-LO-17",
+        "title": "प्राथमिक उपचारका आधारभूत नियमहरू प्रयोग गर्न",
+        "skillArea": "HEALTH_AND_PHYSICAL_EDUCATION",
+        "order": 17,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "3-6",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "areaTitle": "स्वास्थ्य साक्षरता र रोगहरू"
+      },
+      {
+        "code": "SEC2082-G10-HPE-LO-18",
+        "title": "दैनिक जीवनमा घट्न सक्ने दुर्घटनाहरूको प्राथमिक उपचारका तरिका अवलम्बन गर्न",
+        "skillArea": "HEALTH_AND_PHYSICAL_EDUCATION",
+        "order": 18,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "3-6",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "areaTitle": "स्वास्थ्य साक्षरता र रोगहरू"
+      },
+      {
+        "code": "SEC2082-G10-HPE-LO-19",
+        "title": "जलवायु परिवर्तनका कारकत्व तथा यसको असर न्यूनीकरणमा सामुदायिक सहभागिता र स्थानीय निकायको भूमिका उल्लेख गर्न",
+        "skillArea": "HEALTH_AND_PHYSICAL_EDUCATION",
+        "order": 19,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "3-6",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "areaTitle": "पर्यावरणीय तथा सामुदायिक स्वास्थ्य"
+      },
+      {
+        "code": "SEC2082-G10-HPE-LO-20",
+        "title": "ठोस फोहोरमैला व्यवस्थापनमा सामुदायिक सहभागिता र स्थानीय निकायको भूमिका प्रस्तुत गर्न",
+        "skillArea": "HEALTH_AND_PHYSICAL_EDUCATION",
+        "order": 20,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "3-6",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "areaTitle": "पर्यावरणीय तथा सामुदायिक स्वास्थ्य"
+      },
+      {
+        "code": "SEC2082-G10-HPE-LO-21",
+        "title": "सामुदायिक स्वास्थ्य प्रवर्द्धनमा खुला सार्वजनिक स्थान, बगैँचा र खेलमैदानको आवश्यकता तथा उपयोगिताको महत्व बताउन",
+        "skillArea": "HEALTH_AND_PHYSICAL_EDUCATION",
+        "order": 21,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "3-6",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "areaTitle": "पर्यावरणीय तथा सामुदायिक स्वास्थ्य"
+      },
+      {
+        "code": "SEC2082-G10-HPE-LO-22",
+        "title": "किशोरकिशोरीमैत्री स्वास्थ्य सेवा प्रदायक संस्थाहरूमा गई आवश्यकताबमोजिम सेवा लिन",
+        "skillArea": "HEALTH_AND_PHYSICAL_EDUCATION",
+        "order": 22,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "3-6",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "areaTitle": "पर्यावरणीय तथा सामुदायिक स्वास्थ्य"
+      },
+      {
+        "code": "SEC2082-G10-HPE-LO-23",
+        "title": "स्वास्थ्य प्रवर्द्धनात्मक विद्यालय कायम राख्नका लागि सहयोगी भूमिका निर्वाह गर्न",
+        "skillArea": "HEALTH_AND_PHYSICAL_EDUCATION",
+        "order": 23,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "3-6",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "areaTitle": "पर्यावरणीय तथा सामुदायिक स्वास्थ्य"
+      },
+      {
+        "code": "SEC2082-G10-HPE-LO-24",
+        "title": "किशोरकिशोरीमैत्री सूचना केन्द्रबाट आवश्यक सेवा लिन",
+        "skillArea": "HEALTH_AND_PHYSICAL_EDUCATION",
+        "order": 24,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "3-6",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "areaTitle": "पर्यावरणीय तथा सामुदायिक स्वास्थ्य"
+      },
+      {
+        "code": "SEC2082-G10-HPE-LO-25",
+        "title": "सामाजिक सुरक्षा र स्वास्थ्य बिमा कार्यक्रमअन्तर्गत प्राप्त हुने स्वास्थ्य सेवा तथा सुविधा प्राप्तिका लागि समुदायका मानिसलाई उत्प्रेरित गर्न",
+        "skillArea": "HEALTH_AND_PHYSICAL_EDUCATION",
+        "order": 25,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "3-6",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "areaTitle": "पर्यावरणीय तथा सामुदायिक स्वास्थ्य"
+      },
+      {
+        "code": "SEC2082-G10-HPE-LO-26",
+        "title": "नेपाल सरकारबाट प्रदान गरिने विशेष स्वास्थ्य सेवा तथा सुविधाको उपयोगमा समुदायका व्यक्तिहरूलाई सहयोग पुर्‍याउन",
+        "skillArea": "HEALTH_AND_PHYSICAL_EDUCATION",
+        "order": 26,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "3-6",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "areaTitle": "पर्यावरणीय तथा सामुदायिक स्वास्थ्य"
+      },
+      {
+        "code": "SEC2082-G10-HPE-LO-27",
+        "title": "यौनिक तथा लैङ्गिक विविधताको परिचय दिन र पहिचान गर्न",
+        "skillArea": "HEALTH_AND_PHYSICAL_EDUCATION",
+        "order": 27,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "3-6",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "areaTitle": "यौनिक तथा प्रजनन स्वास्थ्य"
+      },
+      {
+        "code": "SEC2082-G10-HPE-LO-28",
+        "title": "लैङ्गिक भेदभाव विरुद्ध सजगता अपनाउन",
+        "skillArea": "HEALTH_AND_PHYSICAL_EDUCATION",
+        "order": 28,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "3-6",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "areaTitle": "यौनिक तथा प्रजनन स्वास्थ्य"
+      },
+      {
+        "code": "SEC2082-G10-HPE-LO-29",
+        "title": "यौन दुर्व्यवहार र साइबर हिंसा पहिचान गरी तिनको प्रतिकारका लागि सुरक्षाका उपायहरू अवलम्बन गर्न सक्ने क्षमता विकास गर्न",
+        "skillArea": "HEALTH_AND_PHYSICAL_EDUCATION",
+        "order": 29,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "3-6",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "areaTitle": "यौनिक तथा प्रजनन स्वास्थ्य"
+      },
+      {
+        "code": "SEC2082-G10-HPE-LO-30",
+        "title": "सुरक्षित मातृत्व, नवशिशु स्याहार, स्तनपान र खोप सेवाको महत्वबोध तथा प्रयोग गर्न",
+        "skillArea": "HEALTH_AND_PHYSICAL_EDUCATION",
+        "order": 30,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "3-6",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "areaTitle": "यौनिक तथा प्रजनन स्वास्थ्य"
+      },
+      {
+        "code": "SEC2082-G10-HPE-LO-31",
+        "title": "व्यक्तिगत शारीरिक तन्दुरुस्तीको अभिलेख राख्न र आत्ममूल्याङ्कन गर्न",
+        "skillArea": "HEALTH_AND_PHYSICAL_EDUCATION",
+        "order": 31,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "3-6",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "areaTitle": "खेल विज्ञान"
+      },
+      {
+        "code": "SEC2082-G10-HPE-LO-32",
+        "title": "खेलाडीमा हुने थकानका कारणहरू र पुनर्लाभ प्राप्त गर्ने विधिहरूको व्याख्या गर्ने",
+        "skillArea": "HEALTH_AND_PHYSICAL_EDUCATION",
+        "order": 32,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "3-6",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "areaTitle": "खेल विज्ञान"
+      },
+      {
+        "code": "SEC2082-G10-HPE-LO-33",
+        "title": "खेलकुदमा प्रतिबन्धित औषधीको प्रयोगले पार्ने नकारात्मक असरहरूको वर्णन गर्ने",
+        "skillArea": "HEALTH_AND_PHYSICAL_EDUCATION",
+        "order": 33,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "3-6",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "areaTitle": "खेल विज्ञान"
+      },
+      {
+        "code": "SEC2082-G10-HPE-LO-34",
+        "title": "खेलकुद तालिम र प्रशिक्षणको महत्व बोध गरी खेलकुद प्रशिक्षणले शरीरमा पार्ने प्रभावहरू उल्लेख गर्ने",
+        "skillArea": "HEALTH_AND_PHYSICAL_EDUCATION",
+        "order": 34,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "3-6",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "areaTitle": "खेल विज्ञान"
+      },
+      {
+        "code": "SEC2082-G10-HPE-LO-35",
+        "title": "खेलकुदमा फिजियोथेरापीका पक्षहरू बताउन",
+        "skillArea": "HEALTH_AND_PHYSICAL_EDUCATION",
+        "order": 35,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "3-6",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "areaTitle": "खेल विज्ञान"
+      },
+      {
+        "code": "SEC2082-G10-HPE-LO-36",
+        "title": "उत्प्रेरणाको अवधारणा र खेलकुदमा यसको आवश्यकता बोध गर्ने",
+        "skillArea": "HEALTH_AND_PHYSICAL_EDUCATION",
+        "order": 36,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "3-6",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "areaTitle": "खेल विज्ञान"
+      },
+      {
+        "code": "SEC2082-G10-HPE-LO-37",
+        "title": "खेलकुदमा नैतिक आचरण पालना गर्ने",
+        "skillArea": "HEALTH_AND_PHYSICAL_EDUCATION",
+        "order": 37,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "3-6",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "areaTitle": "खेल विज्ञान"
+      },
+      {
+        "code": "SEC2082-G10-HPE-LO-38",
+        "title": "एथलेटिक्स क्रियाकलाप गर्नुअघि शरीर तताउने र एथलेटिक्स क्रियाकलाप समाप्तिपछि शरीर चिस्याउने क्रियाकलाप गर्ने",
+        "skillArea": "HEALTH_AND_PHYSICAL_EDUCATION",
+        "order": 38,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "3-6",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "areaTitle": "एथलेटिक्स"
+      },
+      {
+        "code": "SEC2082-G10-HPE-LO-39",
+        "title": "एथलेटिक्सका विधाहरू (रिले दौड, म्याराथन दौड, लामो दौड, ट्रिपल जम्प, ज्याभलिन थ्रो) को सिप प्रदर्शन गर्ने",
+        "skillArea": "HEALTH_AND_PHYSICAL_EDUCATION",
+        "order": 39,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "3-6",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "areaTitle": "एथलेटिक्स"
+      },
+      {
+        "code": "SEC2082-G10-HPE-LO-40",
+        "title": "एथलेटिक्सका विधाहरू (रिले दौड, म्याराथन दौड, लामो दौड, ट्रिपल जम्प, ज्याभलिन थ्रो) को नियमपूर्वक अभ्यास गर्ने",
+        "skillArea": "HEALTH_AND_PHYSICAL_EDUCATION",
+        "order": 40,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "3-6",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "areaTitle": "एथलेटिक्स"
+      },
+      {
+        "code": "SEC2082-G10-HPE-LO-41",
+        "title": "पारा तथा विशेष खेलकुदको महत्व बोध गर्ने",
+        "skillArea": "HEALTH_AND_PHYSICAL_EDUCATION",
+        "order": 41,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "3-6",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "areaTitle": "एथलेटिक्स"
+      },
+      {
+        "code": "SEC2082-G10-HPE-LO-42",
+        "title": "खेलकुद क्रियाकलाप गर्नुअघि शरीर तताउने र खेलकुद क्रियाकलाप समाप्तिपछि शरीर चिस्याउने क्रियाकलाप गर्न",
+        "skillArea": "HEALTH_AND_PHYSICAL_EDUCATION",
+        "order": 42,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "3-6",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "areaTitle": "खेलहरू"
+      },
+      {
+        "code": "SEC2082-G10-HPE-LO-43",
+        "title": "बास्केटबल, क्रिकेट, खो खो, ब्याडमिन्टन, बुद्धिचाल (चेस), मार्सल आर्ट (कुने तीनओटा खेल) खेलका आधारभूत सिपहरू प्रयोग गरी नियमपूर्वक खेल खेल्न",
+        "skillArea": "HEALTH_AND_PHYSICAL_EDUCATION",
+        "order": 43,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "3-6",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "areaTitle": "खेलहरू"
+      },
+      {
+        "code": "SEC2082-G10-HPE-LO-44",
+        "title": "बास्केटबल, क्रिकेट, खो खो, ब्याडमिन्टन, बुद्धिचाल (चेस), मार्सल आर्ट (कुने तीनओटा खेल) खेलमा रेफ्रीको सङ्केत अवलम्बन गर्न",
+        "skillArea": "HEALTH_AND_PHYSICAL_EDUCATION",
+        "order": 44,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "3-6",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "areaTitle": "खेलहरू"
+      },
+      {
+        "code": "SEC2082-G10-HPE-LO-45",
+        "title": "खेलको रणनीतिक योजना बनाई नियमपूर्वक खेल प्रदर्शन गर्न",
+        "skillArea": "HEALTH_AND_PHYSICAL_EDUCATION",
+        "order": 45,
+        "curriculumVersionCode": "SEC-2082-G9-10",
+        "gradeCode": "G10",
+        "subjectCode": "HPE",
+        "curriculumSubjectCode": "SEC2082-G10-HPE",
+        "sourcePage": "3-6",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-HEALTH-PHYSICAL-EDUCATION-CURRICULUM-2082-G9-10"
+        ],
+        "areaTitle": "खेलहरू"
+      }
+    ]
+  }
+}

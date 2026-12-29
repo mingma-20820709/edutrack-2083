@@ -1,12 +1,15 @@
-name: Quiz backend and frontend verification
+name: Backend and frontend verification
 
 on:
   push:
     branches:
       - feat/period-wise-gk-growth-quizzes
+      - feat/cdc-master-curriculum
   pull_request:
     branches:
       - main
+      - feat/period-wise-gk-growth-quizzes
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -45,6 +48,94 @@ jobs:
           cache-dependency-path: backend/package-lock.json
       - run: npm install --package-lock=true --legacy-peer-deps --no-audit --no-fund
       - run: npm run build
+      - name: Audit every checked-in CDC dataset (read-only)
+        run: npm run audit:cdc:master
+      - name: Validate CDC datasets and exercise isolated MongoDB import
+        run: |
+          touch .env
+          node --input-type=module -e '
+            import { readFile } from "node:fs/promises";
+            const manifest = JSON.parse(await readFile("src/database/seeds/data/cdc/source-register.json", "utf8"));
+            if (!Array.isArray(manifest.sources) || manifest.sources.length === 0) throw new Error("CDC source register must contain sources");
+            const codes = new Set();
+            const allowedStatuses = new Set(["verified", "catalog_verified", "needs_review", "draft"]);
+            const statusCounts = {};
+            for (const source of manifest.sources) {
+              if (!source.code || !/^[A-Z0-9][A-Z0-9-]+$/.test(source.code) || codes.has(source.code)) {
+                throw new Error("Missing, malformed or duplicate CDC source code: " + source.code);
+              }
+              codes.add(source.code);
+              if (
+                typeof source.title !== "string" || !source.title.trim() ||
+                typeof source.publisher !== "string" || !source.publisher.trim() ||
+                typeof source.url !== "string" || !source.url.startsWith("https://") ||
+                typeof source.sourceType !== "string" || !source.sourceType.trim() ||
+                !allowedStatuses.has(source.verificationStatus) ||
+                !Array.isArray(source.coverage) || source.coverage.length === 0 ||
+                source.coverage.some((item) => typeof item !== "string" || !item.trim()) ||
+                typeof source.notes !== "string" || !source.notes.trim()
+              ) {
+                throw new Error("Incomplete or invalid CDC source metadata: " + source.code);
+              }
+              statusCounts[source.verificationStatus] = (statusCounts[source.verificationStatus] ?? 0) + 1;
+            }
+            console.log("Validated " + codes.size + " unique CDC source-register entries: " + JSON.stringify(statusCounts));
+          '
+          node --input-type=module -e '
+            import { readFile } from "node:fs/promises";
+            const path = "src/database/seeds/data/cdc/grade10-health-physical-education-curriculum-2082.dataset.json";
+            const d = JSON.parse(await readFile(path, "utf8"));
+            const content = d.collections.cdc_content_nodes ?? [];
+            const outcomes = d.collections.cdc_learning_outcomes ?? [];
+            const count = Object.values(d.collections).reduce((n, rows) => n + rows.length, 0);
+            const methods = content.filter(x => x.nodeType === "TEACHING_METHOD");
+            const assessment = content.filter(x => String(x.code).includes("-ASSESSMENT"));
+            const optionalCs = JSON.parse(await readFile("src/database/seeds/data/cdc/grade10-optional-computer-science-curriculum-2081.dataset.json", "utf8"));
+            const optionalCsContent = optionalCs.collections.cdc_content_nodes ?? [];
+            const optionalCsOutcomes = optionalCs.collections.cdc_learning_outcomes ?? [];
+            const optionalCsTotal = Object.values(optionalCs.collections).reduce((n, rows) => n + rows.length, 0);
+            if (content.length !== 143 || outcomes.length !== 45 || count !== 196 || methods.length !== 12 || assessment.length < 1) {
+              throw new Error("Unexpected HPE coverage counts: " + JSON.stringify({content:content.length,outcomes:outcomes.length,total:count,methods:methods.length,assessment:assessment.length}));
+            }
+            if (optionalCsContent.length !== 87 || optionalCsOutcomes.length !== 31 || optionalCsTotal !== 126) {
+              throw new Error("Unexpected optional Computer Science coverage counts: " + JSON.stringify({content:optionalCsContent.length,outcomes:optionalCsOutcomes.length,total:optionalCsTotal}));
+            }
+            console.log("Verified HPE coverage counts: 143 content nodes, 45 outcomes, 12 teaching methods, 196 total records.");
+            console.log("Verified optional Computer Science coverage counts: 87 content nodes, 31 outcomes, 126 total records.");
+          '
+          for dataset in \
+            src/database/seeds/data/cdc/grade9-english-2078.dataset.json \
+            src/database/seeds/data/cdc/grade10-english-2078.dataset.json \
+            src/database/seeds/data/cdc/grade10-science-technology-textbook-2080.dataset.json \
+            src/database/seeds/data/cdc/grade10-mathematics-textbook-2080.dataset.json \
+            src/database/seeds/data/cdc/grade10-social-studies-curriculum-2082.dataset.json \
+            src/database/seeds/data/cdc/grade10-health-physical-education-curriculum-2082.dataset.json \
+            src/database/seeds/data/cdc/grade10-optional-computer-science-curriculum-2081.dataset.json; do
+            npm run seed:cdc:master -- --dry-run --strict --dataset "$dataset"
+          done
+          for dataset in \
+            src/database/seeds/data/cdc/grade9-english-2078.dataset.json \
+            src/database/seeds/data/cdc/grade10-english-2078.dataset.json \
+            src/database/seeds/data/cdc/grade10-science-technology-textbook-2080.dataset.json \
+            src/database/seeds/data/cdc/grade10-mathematics-textbook-2080.dataset.json \
+            src/database/seeds/data/cdc/grade10-social-studies-curriculum-2082.dataset.json \
+            src/database/seeds/data/cdc/grade10-health-physical-education-curriculum-2082.dataset.json; do
+            npm run seed:cdc:master -- --apply --dataset "$dataset"
+          done
+          npm run seed:cdc:master -- --apply --dataset src/database/seeds/data/cdc/grade10-social-studies-curriculum-2082.dataset.json
+          node --input-type=module -e '
+            import mongoose from "mongoose";
+            await mongoose.connect(process.env.MONGODB_URI);
+            const db = mongoose.connection.db;
+            const records = await db.collection("cdc_catalogue_records").countDocuments({});
+            if (records !== 12) throw new Error("Expected 12 normalized catalogue records, got " + records);
+            const grade10 = await db.collection("cdc_catalogue_records").findOne({ identityKey: "cdc_grades:G10" });
+            if (!grade10 || grade10.sourceDatasets.length !== 5) throw new Error("Grade 10 provenance should include five source datasets");
+            const framework = await db.collection("cdc_catalogue_records").findOne({ identityKey: "cdc_curriculum_frameworks:NCF-2076" });
+            if (!framework || framework.sourceDatasets.length !== 5) throw new Error("Framework provenance should include five distinct dataset versions");
+            console.log("Normalized CDC catalogue import and provenance checks passed.");
+            await mongoose.disconnect();
+          '
       - run: npm test
       - run: npm run test:e2e
 
