@@ -59,7 +59,7 @@ export class GkService {
       recordType: source.recordType,
       status: 'approved',
       verificationStatus: 'verified',
-      attributes: { $elemMatch: { key: attribute.key, valueType: attribute.valueType } },
+      attributes: { $elemMatch: { key: attribute.key, valueType: attribute.valueType, $or: [{ semanticType: answerSemanticType }, { semanticType: { $exists: false } }, { semanticType: null }] } },
       $and: [
         { $or: [{ validFrom: { $exists: false } }, { validFrom: null }, { validFrom: { $lte: now } }] },
         { $or: [{ validUntil: { $exists: false } }, { validUntil: null }, { validUntil: { $gte: now } }] },
