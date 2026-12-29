@@ -1,6 +1,6 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import { BadRequestException, ConflictException, Injectable, NotFoundException } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
-import { Model } from 'mongoose';
+import { Model, Types } from 'mongoose';
 import {
   CdcCurriculumLesson, CdcCurriculumSubject, CdcCurriculumTopic, CdcCurriculumUnit,
   CdcCurriculumDomain, CdcCurriculumCompetency, CdcCurriculumTheme,
@@ -75,27 +75,38 @@ export class CdcCurriculumService {
     descriptionNe?: string; parentCode?: string; subjectCode?: string; order?: number;
     sourceLocation: Record<string, unknown>;
   }) {
+    if ((dto.grade === 0 && dto.educationLevel !== 'ECED') || (dto.grade > 0 && dto.educationLevel === 'ECED')) {
+      throw new BadRequestException('ECED records must use grade 0; BASIC and SECONDARY records must use grades 1–12.');
+    }
     const common = {
       sourceId: dto.sourceId, sourceCode: dto.sourceCode.trim().toUpperCase(),
       sourceVersion: dto.sourceVersion.trim(), educationLevel: dto.educationLevel,
       grade: dto.grade, subjectCode: dto.subjectCode?.trim().toUpperCase(),
       sourceLocation: dto.sourceLocation, verificationStatus: 'pending_review', isActive: true,
     };
-    if (kind === 'domain') return this.domains.create({
+    try {
+    if (kind === 'domain') return await this.domains.create({
       ...common, domainCode: dto.code.trim().toUpperCase(), parentDomainCode: dto.parentCode?.trim().toUpperCase(),
       title: dto.title.trim(), titleNe: dto.titleNe, description: dto.description, descriptionNe: dto.descriptionNe,
     });
-    if (kind === 'competency') return this.competencies.create({
+    if (kind === 'competency') return await this.competencies.create({
       ...common, competencyCode: dto.code.trim().toUpperCase(), domainCode: dto.parentCode?.trim().toUpperCase(),
       statement: dto.title.trim(), statementNe: dto.titleNe, explanation: dto.description, explanationNe: dto.descriptionNe,
     });
-    return this.themes.create({
+    return await this.themes.create({
       ...common, themeCode: dto.code.trim().toUpperCase(), parentThemeCode: dto.parentCode?.trim().toUpperCase(),
       title: dto.title.trim(), titleNe: dto.titleNe, description: dto.description, descriptionNe: dto.descriptionNe, order: dto.order,
     });
+    } catch (error) {
+      if ((error as { code?: number }).code === 11000) {
+        throw new ConflictException('A record with this source, version and code already exists.');
+      }
+      throw error;
+    }
   }
 
   async updateStructure(kind: 'domain' | 'competency' | 'theme', id: string, dto: Record<string, unknown>) {
+    if (!Types.ObjectId.isValid(id)) throw new BadRequestException('Invalid curriculum record id.');
     const model = kind === 'domain' ? this.domains : kind === 'competency' ? this.competencies : this.themes;
     const update: Record<string, unknown> = { ...dto };
     if (dto.parentCode !== undefined) {
@@ -116,6 +127,7 @@ export class CdcCurriculumService {
   }
 
   async archiveStructure(kind: 'domain' | 'competency' | 'theme', id: string) {
+    if (!Types.ObjectId.isValid(id)) throw new BadRequestException('Invalid curriculum record id.');
     const model = kind === 'domain' ? this.domains : kind === 'competency' ? this.competencies : this.themes;
     const result = await model.findByIdAndUpdate(id, { isActive: false }, { new: true }).exec();
     if (!result) throw new NotFoundException('CDC curriculum record not found');
