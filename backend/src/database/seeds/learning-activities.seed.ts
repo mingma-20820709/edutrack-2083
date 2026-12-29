@@ -142,7 +142,7 @@ const sources: SourceSeed[] = [
     documentType: 'teacher_guide', curriculumVersion: '2080', publishedYearBs: 2080,
     officialUrl: 'https://giwmscdnone.gov.np/media/pdf_upload/%E0%A4%A8%E0%A5%87%E0%A4%AA%E0%A4%BE%E0%A4%B2%E0%A5%80%20%E0%A4%95%E0%A4%95%E0%A5%8D%E0%A4%B7%E0%A4%BE%20%E0%A5%AA%20%E0%A5%A8%E0%A5%A6%E0%A5%AE%E0%A5%A6_vyjkxhb.pdf',
     verificationStatus: 'document_verified',
-    verificationNote: 'Official CDC-published Grade 4 Nepali teacher guide, first edition 2080, inspected. It contains lesson-wise learning outcomes, facilitation activities and assessment prompts across 15 units. Use it to source Grade 4 Nepali lesson/theme outcomes; do not treat suggested lesson activities as curriculum-mandated outcomes. An initial extraction of 437 normalized English learning outcomes is now seeded across 159 lesson-day records in all 15 units, with lesson-day and physical PDF/printed-page provenance. The matching first-edition 2080 guide is a 271-page PDF. All 15 units have completed a first-pass learning-outcome-column and source-page audit. The seed currently contains 426 normalized English outcomes across 159 daily records. A final cross-unit consistency/build/CI review remains; counts describe seed-file records only, not database imports. These counts describe seed-file records only, not database imports.',
+    verificationNote: 'Official CDC-published Grade 4 Nepali teacher guide, first edition 2080, inspected. It contains lesson-wise learning outcomes, facilitation activities and assessment prompts across 15 units. Use it to source Grade 4 Nepali lesson/theme outcomes; do not treat suggested lesson activities as curriculum-mandated outcomes. The first-edition 2080 guide is a 271-page PDF. All 15 units have completed a first-pass learning-outcome-column and source-page audit. The seed contains 426 normalized English learning outcomes across 159 daily records, with day-level and physical PDF/printed-page provenance. A final build/CI check remains; counts describe seed-file records only, not database imports.',
   },
   {
     sourceCode: 'CDC-STUDENT-ASSESSMENT-GUIDE-G1-3-2076',
@@ -4365,6 +4365,13 @@ const gradeFourNepaliTeacherGuideRows: Array<{ day: number; pdfPage: number; pri
     ],
   },
   {
+    day: 11, pdfPage: 214, printedPage: 212, unitCode: 'NISAFF', themeTitle: 'निसाफ',
+    outcomes: [
+      { skillArea: 'writing', indicator: 'Write a guided story using an appropriate title, relevant context and a meaningful conclusion.' },
+      { skillArea: 'writing', indicator: 'Review and improve story content in response to feedback.' },
+    ],
+  },
+  {
     day: 1, pdfPage: 217, printedPage: 215, unitCode: 'GHALEGAUN', themeTitle: 'घले गाउँ',
     outcomes: [
       { skillArea: 'speaking', indicator: 'Demonstrate understanding of the lesson content and discuss it.' },
@@ -4445,13 +4452,6 @@ const gradeFourNepaliTeacherGuideRows: Array<{ day: number; pdfPage: number; pri
       { skillArea: 'listening', indicator: 'Answer comprehension questions based on Listening Text 13.' },
       { skillArea: 'speaking', indicator: 'Discuss and present information based on the listening material.' },
       { skillArea: 'creative_expression', indicator: 'Express personal ideas through a creative writing task.' },
-    ],
-  },
-  {
-    day: 11, pdfPage: 214, printedPage: 212, unitCode: 'NISAFF', themeTitle: 'निसाफ',
-    outcomes: [
-      { skillArea: 'writing', indicator: 'Write a guided story using an appropriate title, relevant context and a meaningful conclusion.' },
-      { skillArea: 'writing', indicator: 'Review and improve story content in response to feedback.' },
     ],
   },
 
