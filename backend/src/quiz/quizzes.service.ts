@@ -3516,7 +3516,11 @@ export class QuizzesService {
     if (configs?.length) {
       if (autoPick) throw new BadRequestException('Choose manual GK questions or automatic GK selection, not both');
       if (configs.length > questionLimit) throw new BadRequestException(`This round allows at most ${questionLimit} questions`);
-      const ids = configs.map((config) => new Types.ObjectId(config.questionId));
+      const configuredIds = configs.map((config) => config.questionId);
+      if (new Set(configuredIds).size !== configuredIds.length) {
+        throw new BadRequestException('A round cannot contain the same Independent GK question more than once');
+      }
+      const ids = configuredIds.map((id) => new Types.ObjectId(id));
       const docs = await this.gkQuestionModel.find({
         _id: { $in: ids },
         scope: 'global',
