@@ -13,6 +13,9 @@ export class CdcCurriculumSubject {
   @Prop({ required: true, trim: true })
   sourceVersion: string;
 
+  @Prop({ trim: true })
+  verificationStatus?: string;
+
   @Prop({ required: true, enum: ['ECED', 'BASIC', 'SECONDARY'] })
   educationLevel: string;
 
@@ -61,6 +64,9 @@ export class CdcCurriculumUnit {
   @Prop({ required: true, trim: true })
   sourceVersion: string;
 
+  @Prop({ trim: true })
+  verificationStatus?: string;
+
   @Prop({ required: true, enum: ['ECED', 'BASIC', 'SECONDARY'] })
   educationLevel: string;
 
@@ -104,6 +110,9 @@ export class CdcCurriculumLesson {
   @Prop({ required: true, trim: true })
   sourceVersion: string;
 
+  @Prop({ trim: true })
+  verificationStatus?: string;
+
   @Prop({ required: true, enum: ['ECED', 'BASIC', 'SECONDARY'] })
   educationLevel: string;
 
@@ -146,6 +155,9 @@ export class CdcCurriculumTopic {
 
   @Prop({ required: true, trim: true })
   sourceVersion: string;
+
+  @Prop({ trim: true })
+  verificationStatus?: string;
 
   @Prop({ required: true, enum: ['ECED', 'BASIC', 'SECONDARY'] })
   educationLevel: string;
