@@ -320,6 +320,26 @@
         "Textbook activities and exercises"
       ],
       "notes": "A search-indexed PDF copy is attributed to the CDC Grade 4 Social Studies and Human Value Education textbook; the official CDC Grade Four catalogue independently lists the matching title and publication year 2079 BS. The PDF itself has not been fully downloaded or visually inspected in this session. Use only as a provisional textbook-content source; do not use it to verify curriculum outcomes or mark its lesson hierarchy verified until the PDF and edition are checked against the official catalogue."
+    },
+    {
+      "code": "CDC-G4-SOCIAL-STUDIES-TEACHER-GUIDE-2079-FEEDBACK-DRAFT",
+      "title": "शिक्षक निर्देशिका सामाजिक अध्ययन तथा मानव मूल्य शिक्षा — कक्षा ४ (२०७९), पृष्ठपोषणका लागि मसौदा प्रति",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/content/241/scrutiny-4/",
+      "documentUrl": "https://www.moecdc.gov.np/storage/gallery/1708585729.pdf",
+      "publicationYear": "2079 BS",
+      "sourceType": "official_teacher_guide_feedback_draft_pdf",
+      "verificationStatus": "needs_review",
+      "retrievedAt": "2026-12-29",
+      "pagination": "117 pages",
+      "coverage": [
+        "Grade 4 Social Studies and Human Value Education teaching guidance",
+        "Lesson-level learning facilitation activities",
+        "Teaching-learning materials",
+        "Assessment and self-reflection",
+        "Project work"
+      ],
+      "notes": "The PDF cover explicitly labels this as a feedback draft (पृष्ठपोषणका लागि मसौदा प्रति), First Edition 2079. It is an official CDC-imprint teacher guide and supplementary pedagogical source, not the curriculum or final textbook. Extracted activities may be recorded only as draft-guide-derived teaching suggestions with needs_review status; do not use it to replace curriculum learning outcomes or promote Social Studies hierarchy nodes to verified. PDF text extraction uses legacy Preeti-encoded Nepali on several pages, so original-script visual checking is required before detailed transcription."
     }
   ],
   "collections": {
