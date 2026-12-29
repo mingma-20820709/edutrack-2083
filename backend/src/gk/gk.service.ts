@@ -64,6 +64,7 @@ export class GkService {
 
     const answerKey = this.normalizeKnowledgeAnswer(correctAnswer);
     const seen = new Set([answerKey]);
+    const seenNepali = new Set(correctAnswerNepali ? [this.normalizeKnowledgeAnswer(correctAnswerNepali)] : []);
     const distractors: Array<{ text: string; textNepali?: string; recordId: Types.ObjectId }> = [];
     for (const record of candidates) {
       const matching = record.attributes?.find((item) =>
@@ -75,7 +76,10 @@ export class GkService {
       if (needsNepali && !answerNepali) continue;
       const normalized = this.normalizeKnowledgeAnswer(answer);
       if (!normalized || seen.has(normalized)) continue;
+      const normalizedNepali = answerNepali ? this.normalizeKnowledgeAnswer(answerNepali) : undefined;
+      if (needsNepali && (!normalizedNepali || seenNepali.has(normalizedNepali))) continue;
       seen.add(normalized);
+      if (normalizedNepali) seenNepali.add(normalizedNepali);
       distractors.push({ text: answer, textNepali: answerNepali, recordId: record._id as Types.ObjectId });
       if (distractors.length === 3) break;
     }
