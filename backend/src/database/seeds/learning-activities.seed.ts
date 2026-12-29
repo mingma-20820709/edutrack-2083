@@ -24,7 +24,7 @@ const sources: SourceSeed[] = [
     documentType: 'curriculum', curriculumVersion: '2076-revised-2082', publishedYearBs: 2082,
     officialUrl: 'https://moecdc.gov.np/category/course--g-/?page=3',
     verificationStatus: 'official_listing_only',
-    verificationNote: 'Official CDC curriculum listing located; individual activity and assessment pages have not yet been extracted.',
+    verificationNote: 'Official CDC category listing identifies the 2076 Grades 1-3 curriculum as revised 2082 (listing dated 8 Sawan 2083). The CDC syllabus page also exposes the Grades 1-3 curriculum entry. Full attachment and individual activity/assessment pages have not yet been retrieved; keep this source listing-only. CDC currently displays a notice that download/upload work is blocked, so retry attachment retrieval when service is restored.',
   },
   {
     sourceCode: 'CDC-BASIC-CURRICULUM-G4-5-2078',
