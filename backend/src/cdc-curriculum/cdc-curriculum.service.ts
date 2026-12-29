@@ -107,7 +107,6 @@ export class CdcCurriculumService {
 
   async updateStructure(kind: 'domain' | 'competency' | 'theme', id: string, dto: Record<string, unknown>) {
     if (!Types.ObjectId.isValid(id)) throw new BadRequestException('Invalid curriculum record id.');
-    const model = kind === 'domain' ? this.domains : kind === 'competency' ? this.competencies : this.themes;
     const update: Record<string, unknown> = { ...dto };
     if (dto.parentCode !== undefined) {
       update[kind === 'domain' ? 'parentDomainCode' : kind === 'competency' ? 'domainCode' : 'parentThemeCode'] = String(dto.parentCode).trim().toUpperCase();
@@ -121,15 +120,22 @@ export class CdcCurriculumService {
       delete update.title; delete update.titleNe; delete update.description; delete update.descriptionNe;
     }
     if (dto.subjectCode !== undefined) update.subjectCode = String(dto.subjectCode).trim().toUpperCase();
-    const result = await model.findByIdAndUpdate(id, update, { new: true, runValidators: true }).exec();
+    const result = kind === 'domain'
+      ? await this.domains.findByIdAndUpdate(id, update, { new: true, runValidators: true }).exec()
+      : kind === 'competency'
+        ? await this.competencies.findByIdAndUpdate(id, update, { new: true, runValidators: true }).exec()
+        : await this.themes.findByIdAndUpdate(id, update, { new: true, runValidators: true }).exec();
     if (!result) throw new NotFoundException('CDC curriculum record not found');
     return result;
   }
 
   async archiveStructure(kind: 'domain' | 'competency' | 'theme', id: string) {
     if (!Types.ObjectId.isValid(id)) throw new BadRequestException('Invalid curriculum record id.');
-    const model = kind === 'domain' ? this.domains : kind === 'competency' ? this.competencies : this.themes;
-    const result = await model.findByIdAndUpdate(id, { isActive: false }, { new: true }).exec();
+    const result = kind === 'domain'
+      ? await this.domains.findByIdAndUpdate(id, { isActive: false }, { new: true }).exec()
+      : kind === 'competency'
+        ? await this.competencies.findByIdAndUpdate(id, { isActive: false }, { new: true }).exec()
+        : await this.themes.findByIdAndUpdate(id, { isActive: false }, { new: true }).exec();
     if (!result) throw new NotFoundException('CDC curriculum record not found');
     return result;
   }
