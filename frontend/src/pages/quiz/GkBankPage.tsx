@@ -8,7 +8,7 @@ import { notifications } from '@mantine/notifications';
 import api from '../../lib/api';
 import { useAuth } from '../../lib/useAuth';
 
-type GkCategory = { _id: string; name: string; nameNepali?: string; slug: string; parentId?: string | null };
+type GkCategory = { _id: string; name: string; nameNepali?: string; slug: string; parentId?: string | null; knowledgeScope?: 'NEPAL' | 'WORLD' };
 type GkOption = { text: string; textNepali?: string; isCorrect: boolean };
 type GkQuestion = {
   _id: string; text: string; textNepali?: string; type: string; options: GkOption[];
@@ -36,6 +36,7 @@ export function GkBankPage() {
   const { user } = useAuth();
   const canManage = user?.role === 'platform_admin';
   const [categories, setCategories] = useState<GkCategory[]>([]);
+  const [scopeFilter, setScopeFilter] = useState<'NEPAL' | 'WORLD' | null>(null);
   const [questions, setQuestions] = useState<GkQuestion[]>([]);
   const [page, setPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
@@ -52,7 +53,7 @@ export function GkBankPage() {
   const [saving, setSaving] = useState(false);
   const [form, setForm] = useState({ ...emptyForm });
 
-  const parents = useMemo(() => categories.filter((item) => !item.parentId), [categories]);
+  const parents = useMemo(() => categories.filter((item) => !item.parentId && (!scopeFilter || item.knowledgeScope === scopeFilter)), [categories, scopeFilter]);
   const children = useMemo(() => categories.filter((item) => item.parentId === form.categoryId), [categories, form.categoryId]);
   const subtopics = useMemo(() => categories.filter((item) => item.parentId === form.subcategoryId), [categories, form.subcategoryId]);
   const filterTopics = useMemo(() => categories.filter((item) => item.parentId === categoryFilter), [categories, categoryFilter]);
@@ -101,6 +102,8 @@ export function GkBankPage() {
     const subtopicId = question.subtopicId
       ? (typeof question.subtopicId === 'string' ? question.subtopicId : question.subtopicId._id)
       : '';
+    const category = categories.find((item) => item._id === categoryId);
+    setScopeFilter(category?.knowledgeScope ?? null);
     setEditingId(question._id);
     setForm({
       ...emptyForm,
@@ -218,6 +221,7 @@ export function GkBankPage() {
         </Group>
         <Group align="end" mb="md" grow>
           <TextInput label="Search" placeholder="Search English or Nepali question..." leftSection={<IconSearch size={16} />} value={search} onChange={(event) => setSearch(event.currentTarget.value)} onKeyDown={(event) => { if (event.key === 'Enter') void loadQuestions(1); }} />
+          <Select label="GK scope" placeholder="All scopes" clearable value={scopeFilter} onChange={(value) => { setScopeFilter((value as 'NEPAL' | 'WORLD' | null) || null); setCategoryFilter(null); setTopicFilter(null); setSubtopicFilter(null); }} data={[{ value: 'NEPAL', label: 'Nepal GK / नेपाली सामान्य ज्ञान' }, { value: 'WORLD', label: 'World GK / विश्व सामान्य ज्ञान' }]} />
           <Select label="Category" placeholder="All categories" clearable value={categoryFilter} onChange={(value) => { setCategoryFilter(value); setTopicFilter(null); setSubtopicFilter(null); }} data={parents.map((item) => ({ value: item._id, label: item.name }))} />
           <Select label="Topic" placeholder="All topics" clearable disabled={!categoryFilter} value={topicFilter} onChange={(value) => { setTopicFilter(value); setSubtopicFilter(null); }} data={filterTopics.map((item) => ({ value: item._id, label: item.name }))} />
           <Select label="Subtopic" placeholder="All subtopics" clearable disabled={!topicFilter} value={subtopicFilter} onChange={setSubtopicFilter} data={filterSubtopics.map((item) => ({ value: item._id, label: item.name }))} />
