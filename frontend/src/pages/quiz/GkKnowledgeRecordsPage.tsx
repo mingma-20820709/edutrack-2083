@@ -14,11 +14,11 @@ type GkCategory = {
   nameNepali?: string;
   slug: string;
   parentId?: string | null;
-  knowledgeScope?: 'NEPAL' | 'WORLD' | 'IQ';
+  knowledgeScope?: 'NEPAL' | 'WORLD' | 'IQ' | 'IQ';
 };
 type GkKnowledgeRecord = {
   _id: string;
-  knowledgeScope: 'NEPAL' | 'WORLD';
+  knowledgeScope: 'NEPAL' | 'WORLD' | 'IQ';
   categoryId: GkCategory | string;
   subcategoryId?: GkCategory | string;
   topicId?: GkCategory | string;
@@ -37,7 +37,7 @@ type GkKnowledgeRecord = {
 type PageResponse<T> = { data: T[]; pagination: { total: number; page: number; limit: number; totalPages: number } };
 
 const emptyForm = {
-  knowledgeScope: 'NEPAL' as 'NEPAL' | 'WORLD',
+  knowledgeScope: 'NEPAL' as 'NEPAL' | 'WORLD' | 'IQ',
   categoryId: '',
   subcategoryId: '',
   topicId: '',
@@ -64,7 +64,7 @@ export function GkKnowledgeRecordsPage() {
   const canManage = user?.role === 'platform_admin';
   const [categories, setCategories] = useState<GkCategory[]>([]);
   const [records, setRecords] = useState<GkKnowledgeRecord[]>([]);
-  const [scopeFilter, setScopeFilter] = useState<'NEPAL' | 'WORLD' | null>(null);
+  const [scopeFilter, setScopeFilter] = useState<'NEPAL' | 'WORLD' | 'IQ' | null>(null);
   const [statusFilter, setStatusFilter] = useState<string | null>(null);
   const [search, setSearch] = useState('');
   const [asOfDate, setAsOfDate] = useState('');
@@ -342,7 +342,7 @@ export function GkKnowledgeRecordsPage() {
           <TextInput label="Search" placeholder="Search English or Nepali records" leftSection={<IconSearch size={16} />} value={search} onChange={(event) => setSearch(event.currentTarget.value)} onKeyDown={(event) => { if (event.key === 'Enter') void loadRecords(1); }} />
           <TextInput label="Knowledge valid on" type="date" value={asOfDate} onChange={(event) => setAsOfDate(event.currentTarget.value)} description="Leave blank for facts valid today" />
           <Select label="Question language" value={generationLanguage} onChange={(value) => setGenerationLanguage((value || 'english') as typeof generationLanguage)} data={[{ value: 'english', label: 'English' }, { value: 'nepali', label: 'Nepali' }, { value: 'bilingual', label: 'Bilingual' }]} />
-          <Select label="Scope" clearable value={scopeFilter} onChange={(value) => setScopeFilter((value as 'NEPAL' | 'WORLD' | null) || null)} data={[{ value: 'NEPAL', label: 'Nepal GK' }, { value: 'WORLD', label: 'World GK' }, { value: 'IQ', label: 'IQ & Reasoning' }]} />
+          <Select label="Scope" clearable value={scopeFilter} onChange={(value) => setScopeFilter((value as 'NEPAL' | 'WORLD' | 'IQ' | null) || null)} data={[{ value: 'NEPAL', label: 'Nepal GK' }, { value: 'WORLD', label: 'World GK' }, { value: 'IQ', label: 'IQ & Reasoning' }]} />
           {canManage && <Select label="Status" clearable value={statusFilter} onChange={setStatusFilter} data={['draft', 'pending', 'approved', 'rejected'].map((value) => ({ value, label: value[0].toUpperCase() + value.slice(1) }))} />}
           <Button variant="light" onClick={() => void loadRecords(1)}>Apply</Button>
         </Group>
@@ -429,7 +429,7 @@ export function GkKnowledgeRecordsPage() {
         <Stack>
           <Text size="sm" c="dimmed">Add one fact or entity record. Attach a reliable source. Publication still requires platform review.</Text>
           <SimpleGrid cols={{ base: 1, sm: 2 }}>
-            <Select label="Knowledge scope" value={form.knowledgeScope} onChange={(value) => setForm((old) => ({ ...old, knowledgeScope: (value || 'NEPAL') as 'NEPAL' | 'WORLD', categoryId: '', subcategoryId: '', topicId: '' }))} data={[{ value: 'NEPAL', label: 'Nepal GK' }, { value: 'WORLD', label: 'World GK' }]} />
+            <Select label="Knowledge scope" value={form.knowledgeScope} onChange={(value) => setForm((old) => ({ ...old, knowledgeScope: (value || 'NEPAL') as 'NEPAL' | 'WORLD' | 'IQ', categoryId: '', subcategoryId: '', topicId: '' }))} data={[{ value: 'NEPAL', label: 'Nepal GK' }, { value: 'WORLD', label: 'World GK' }]} />
             <TextInput label="Record type" required value={form.recordType} onChange={(event) => setForm((old) => ({ ...old, recordType: event.currentTarget.value }))} placeholder="PERSON, EVENT, PLACE, RIVER…" />
             <Select label="Category" required value={form.categoryId || null} onChange={(value) => setForm((old) => ({ ...old, categoryId: value || '', subcategoryId: '', topicId: '' }))} data={roots.map((item) => ({ value: item._id, label: item.name }))} />
             <Select label="Subcategory" clearable value={form.subcategoryId || null} onChange={(value) => setForm((old) => ({ ...old, subcategoryId: value || '', topicId: '' }))} data={subcategories.map((item) => ({ value: item._id, label: item.name }))} />
