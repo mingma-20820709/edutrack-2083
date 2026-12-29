@@ -142,7 +142,7 @@ const sources: SourceSeed[] = [
     documentType: 'teacher_guide', curriculumVersion: '2080', publishedYearBs: 2080,
     officialUrl: 'https://giwmscdnone.gov.np/media/pdf_upload/%E0%A4%A8%E0%A5%87%E0%A4%AA%E0%A4%BE%E0%A4%B2%E0%A5%80%20%E0%A4%95%E0%A4%95%E0%A5%8D%E0%A4%B7%E0%A4%BE%20%E0%A5%AA%20%E0%A5%A8%E0%A5%A6%E0%A5%AE%E0%A5%A6_vyjkxhb.pdf',
     verificationStatus: 'document_verified',
-    verificationNote: 'Official CDC-published Grade 4 Nepali teacher guide, first edition 2080, inspected. It contains lesson-wise learning outcomes, facilitation activities and assessment prompts across 15 units. Use it to source Grade 4 Nepali lesson/theme outcomes; do not treat suggested lesson activities as curriculum-mandated outcomes. An initial extraction of 440 normalized English learning outcomes is now seeded across 159 lesson-day records in all 15 units, with lesson-day and physical PDF/printed-page provenance. The matching first-edition 2080 guide is a 271-page PDF. Units 1-5 have completed first-pass outcome-column audits and source-page checks; Unit 6 onward and any further wording corrections remain under audit. These counts describe seed-file records only, not database imports.',
+    verificationNote: 'Official CDC-published Grade 4 Nepali teacher guide, first edition 2080, inspected. It contains lesson-wise learning outcomes, facilitation activities and assessment prompts across 15 units. Use it to source Grade 4 Nepali lesson/theme outcomes; do not treat suggested lesson activities as curriculum-mandated outcomes. An initial extraction of 437 normalized English learning outcomes is now seeded across 159 lesson-day records in all 15 units, with lesson-day and physical PDF/printed-page provenance. The matching first-edition 2080 guide is a 271-page PDF. Units 1-7 have completed first-pass outcome-column audits and source-page checks; Unit 8 onward and any further wording corrections remain under audit. These counts describe seed-file records only, not database imports.',
   },
   {
     sourceCode: 'CDC-STUDENT-ASSESSMENT-GUIDE-G1-3-2076',
@@ -3756,7 +3756,7 @@ const gradeFourNepaliTeacherGuideRows: Array<{ day: number; pdfPage: number; pri
     ],
   },
   {
-    day: 1, pdfPage: 85, printedPage: 78, unitCode: 'LIE', themeTitle: 'भुटको परिणाम',
+    day: 1, pdfPage: 80, printedPage: 78, unitCode: 'LIE', themeTitle: 'भुटको परिणाम',
     outcomes: [
       { skillArea: 'speaking', indicator: 'Discuss the story topic and answer questions based on its content.' },
       { skillArea: 'reading', indicator: 'Read the specified story paragraphs aloud with appropriate pace, pauses and expression.' },
@@ -3766,7 +3766,7 @@ const gradeFourNepaliTeacherGuideRows: Array<{ day: number; pdfPage: number; pri
     ],
   },
   {
-    day: 2, pdfPage: 87, printedPage: 80, unitCode: 'LIE', themeTitle: 'भुटको परिणाम',
+    day: 2, pdfPage: 82, printedPage: 80, unitCode: 'LIE', themeTitle: 'भुटको परिणाम',
     outcomes: [
       { skillArea: 'reading', indicator: 'Read the specified story paragraphs aloud with appropriate pace, pauses and expression.' },
       { skillArea: 'vocabulary', indicator: 'Pronounce the specified story words accurately.' },
@@ -3783,14 +3783,14 @@ const gradeFourNepaliTeacherGuideRows: Array<{ day: number; pdfPage: number; pri
     ],
   },
   {
-    day: 4, pdfPage: 90, printedPage: 83, unitCode: 'LIE', themeTitle: 'भुटको परिणाम',
+    day: 4, pdfPage: 85, printedPage: 83, unitCode: 'LIE', themeTitle: 'भुटको परिणाम',
     outcomes: [
       { skillArea: 'vocabulary', indicator: 'Understand the meanings of lesson words and use them appropriately.' },
       { skillArea: 'vocabulary', indicator: 'Identify, understand and use words associated with social and community contexts.' },
     ],
   },
   {
-    day: 5, pdfPage: 92, printedPage: 85, unitCode: 'LIE', themeTitle: 'भुटको परिणाम',
+    day: 5, pdfPage: 87, printedPage: 85, unitCode: 'LIE', themeTitle: 'भुटको परिणाम',
     outcomes: [
       { skillArea: 'reading', indicator: 'Identify paragraphs and the sentences within each paragraph.' },
       { skillArea: 'reading', indicator: 'Identify the structure of the textbook story.' },
@@ -3798,7 +3798,7 @@ const gradeFourNepaliTeacherGuideRows: Array<{ day: number; pdfPage: number; pri
     ],
   },
   {
-    day: 6, pdfPage: 93, printedPage: 86, unitCode: 'LIE', themeTitle: 'भुटको परिणाम',
+    day: 6, pdfPage: 88, printedPage: 86, unitCode: 'LIE', themeTitle: 'भुटको परिणाम',
     outcomes: [
       { skillArea: 'reading', indicator: 'Read the specified story paragraph silently.' },
       { skillArea: 'reading', indicator: 'Read the specified story paragraph rapidly and accurately.' },
@@ -3806,20 +3806,20 @@ const gradeFourNepaliTeacherGuideRows: Array<{ day: number; pdfPage: number; pri
     ],
   },
   {
-    day: 7, pdfPage: 94, printedPage: 87, unitCode: 'LIE', themeTitle: 'भुटको परिणाम',
+    day: 7, pdfPage: 89, printedPage: 87, unitCode: 'LIE', themeTitle: 'भुटको परिणाम',
     outcomes: [
       { skillArea: 'writing', indicator: 'Write a summary of the textbook story.' },
       { skillArea: 'writing', indicator: 'Arrange the events of the story in the correct sequence.' },
     ],
   },
   {
-    day: 8, pdfPage: 97, printedPage: 90, unitCode: 'LIE', themeTitle: 'भुटको परिणाम',
+    day: 8, pdfPage: 92, printedPage: 90, unitCode: 'LIE', themeTitle: 'भुटको परिणाम',
     outcomes: [
       { skillArea: 'writing', indicator: 'Write a guided story based on the points provided.' },
     ],
   },
   {
-    day: 9, pdfPage: 98, printedPage: 91, unitCode: 'LIE', themeTitle: 'भुटको परिणाम',
+    day: 9, pdfPage: 93, printedPage: 91, unitCode: 'LIE', themeTitle: 'भुटको परिणाम',
     outcomes: [
       { skillArea: 'speaking', indicator: 'Interpret a given picture and describe it orally and in writing.' },
       { skillArea: 'speaking', indicator: 'Describe one’s own culture and way of life.' },
@@ -3827,14 +3827,14 @@ const gradeFourNepaliTeacherGuideRows: Array<{ day: number; pdfPage: number; pri
     ],
   },
   {
-    day: 10, pdfPage: 100, printedPage: 93, unitCode: 'LIE', themeTitle: 'भुटको परिणाम',
+    day: 10, pdfPage: 95, printedPage: 93, unitCode: 'LIE', themeTitle: 'भुटको परिणाम',
     outcomes: [
       { skillArea: 'language_structure', indicator: 'Identify and correctly use full stops, commas, question marks and exclamation marks.' },
       { skillArea: 'language_structure', indicator: 'Form new words by adding prefixes and suffixes.' },
     ],
   },
   {
-    day: 11, pdfPage: 103, printedPage: 96, unitCode: 'LIE', themeTitle: 'भुटको परिणाम',
+    day: 11, pdfPage: 98, printedPage: 96, unitCode: 'LIE', themeTitle: 'भुटको परिणाम',
     outcomes: [
       { skillArea: 'language_structure', indicator: 'Identify and use the letters य and ए correctly in words.' },
       { skillArea: 'listening', indicator: 'Listen to the specified passage and answer comprehension questions.' },
@@ -3843,24 +3843,24 @@ const gradeFourNepaliTeacherGuideRows: Array<{ day: number; pdfPage: number; pri
     ],
   },
   {
-    day: 12, pdfPage: 104, printedPage: 97, unitCode: 'LIE', themeTitle: 'भुटको परिणाम',
+    day: 12, pdfPage: 99, printedPage: 97, unitCode: 'LIE', themeTitle: 'भुटको परिणाम',
     outcomes: [
       { skillArea: 'information_literacy', indicator: 'Collect different types of notices and information.' },
       { skillArea: 'writing', indicator: 'Present collected information and write a notice based on it.' },
     ],
   },
   {
-    day: 1, pdfPage: 107, printedPage: 100, unitCode: 'MAHAVIR', themeTitle: 'समाजसेवी महावीर पुन',
+    day: 1, pdfPage: 102, printedPage: 100, unitCode: 'MAHAVIR', themeTitle: 'समाजसेवी महावीर पुन',
     outcomes: [
-      { skillArea: 'speaking', indicator: 'Describe and discuss pictures related to the lesson topic.' },
+      { skillArea: 'speaking', indicator: 'Understand and describe the given picture.' },
+      { skillArea: 'speaking', indicator: 'Discuss the lesson topic and respond to related questions.' },
       { skillArea: 'reading', indicator: 'Read the specified biography paragraphs aloud with appropriate pace and pauses.' },
-      { skillArea: 'vocabulary', indicator: 'Pronounce new words from the biography accurately.' },
-      { skillArea: 'vocabulary', indicator: 'Understand the meanings of new words in the biography and use them in sentences.' },
-      { skillArea: 'reading', indicator: 'Answer comprehension questions based on the specified biography paragraph.' },
+      { skillArea: 'vocabulary', indicator: 'Understand new biography words and use them in sentences.' },
+      { skillArea: 'reading', indicator: 'Answer comprehension questions based on the biography.' },
     ],
   },
   {
-    day: 2, pdfPage: 109, printedPage: 102, unitCode: 'MAHAVIR', themeTitle: 'समाजसेवी महावीर पुन',
+    day: 2, pdfPage: 104, printedPage: 102, unitCode: 'MAHAVIR', themeTitle: 'समाजसेवी महावीर पुन',
     outcomes: [
       { skillArea: 'reading', indicator: 'Read the specified biography paragraphs aloud.' },
       { skillArea: 'vocabulary', indicator: 'Pronounce new words used in the biography accurately.' },
@@ -3869,7 +3869,7 @@ const gradeFourNepaliTeacherGuideRows: Array<{ day: number; pdfPage: number; pri
     ],
   },
   {
-    day: 3, pdfPage: 110, printedPage: 103, unitCode: 'MAHAVIR', themeTitle: 'समाजसेवी महावीर पुन',
+    day: 3, pdfPage: 105, printedPage: 103, unitCode: 'MAHAVIR', themeTitle: 'समाजसेवी महावीर पुन',
     outcomes: [
       { skillArea: 'reading', indicator: 'Read the specified biography paragraphs aloud with appropriate pace and pauses.' },
       { skillArea: 'vocabulary', indicator: 'Pronounce new words used in the biography accurately.' },
@@ -3878,22 +3878,22 @@ const gradeFourNepaliTeacherGuideRows: Array<{ day: number; pdfPage: number; pri
     ],
   },
   {
-    day: 4, pdfPage: 111, printedPage: 104, unitCode: 'MAHAVIR', themeTitle: 'समाजसेवी महावीर पुन',
+    day: 4, pdfPage: 106, printedPage: 104, unitCode: 'MAHAVIR', themeTitle: 'समाजसेवी महावीर पुन',
     outcomes: [
-      { skillArea: 'vocabulary', indicator: 'Identify and use lesson vocabulary and abbreviated forms.' },
+      { skillArea: 'vocabulary', indicator: 'Identify and use vocabulary from the biography text.' },
+      { skillArea: 'language_structure', indicator: 'Identify and use abbreviated forms.' },
       { skillArea: 'reading', indicator: 'Identify the structure of the textbook biography.' },
-      { skillArea: 'reading', indicator: 'Recognize the beginning, middle and ending sections of a biography.' },
     ],
   },
   {
-    day: 5, pdfPage: 130, printedPage: 123, unitCode: 'MAHAVIR', themeTitle: 'समाजसेवी महावीर पुन',
+    day: 5, pdfPage: 108, printedPage: 106, unitCode: 'MAHAVIR', themeTitle: 'समाजसेवी महावीर पुन',
     outcomes: [
       { skillArea: 'reading', indicator: 'Answer oral and written questions based on the biography.' },
       { skillArea: 'reading', indicator: 'Identify the main events in the biography and arrange them in chronological order.' },
     ],
   },
   {
-    day: 6, pdfPage: 132, printedPage: 125, unitCode: 'MAHAVIR', themeTitle: 'समाजसेवी महावीर पुन',
+    day: 6, pdfPage: 109, printedPage: 107, unitCode: 'MAHAVIR', themeTitle: 'समाजसेवी महावीर पुन',
     outcomes: [
       { skillArea: 'reading', indicator: 'Identify and note the main ideas and important information in the biography.' },
       { skillArea: 'reading', indicator: 'Identify and explain the message conveyed by the biography.' },
@@ -3901,7 +3901,7 @@ const gradeFourNepaliTeacherGuideRows: Array<{ day: number; pdfPage: number; pri
     ],
   },
   {
-    day: 7, pdfPage: 133, printedPage: 126, unitCode: 'MAHAVIR', themeTitle: 'समाजसेवी महावीर पुन',
+    day: 7, pdfPage: 111, printedPage: 109, unitCode: 'MAHAVIR', themeTitle: 'समाजसेवी महावीर पुन',
     outcomes: [
       { skillArea: 'speaking', indicator: 'Understand and describe a specified picture.' },
       { skillArea: 'reading', indicator: 'Read the specified paragraph silently and note its main points.' },
@@ -3909,35 +3909,35 @@ const gradeFourNepaliTeacherGuideRows: Array<{ day: number; pdfPage: number; pri
     ],
   },
   {
-    day: 8, pdfPage: 134, printedPage: 127, unitCode: 'MAHAVIR', themeTitle: 'समाजसेवी महावीर पुन',
+    day: 8, pdfPage: 112, printedPage: 110, unitCode: 'MAHAVIR', themeTitle: 'समाजसेवी महावीर पुन',
     outcomes: [
       { skillArea: 'speaking', indicator: 'Describe the personality and contributions of a national figure.' },
       { skillArea: 'writing', indicator: 'Compose a guided biography using the points provided.' },
     ],
   },
   {
-    day: 9, pdfPage: 136, printedPage: 129, unitCode: 'MAHAVIR', themeTitle: 'समाजसेवी महावीर पुन',
+    day: 9, pdfPage: 114, printedPage: 112, unitCode: 'MAHAVIR', themeTitle: 'समाजसेवी महावीर पुन',
     outcomes: [
       { skillArea: 'writing', indicator: 'Write the specified paragraph from dictation.' },
       { skillArea: 'speaking', indicator: 'Use appropriate language to seek permission in a given situation.' },
     ],
   },
   {
-    day: 10, pdfPage: 138, printedPage: 131, unitCode: 'MAHAVIR', themeTitle: 'समाजसेवी महावीर पुन',
+    day: 10, pdfPage: 115, printedPage: 113, unitCode: 'MAHAVIR', themeTitle: 'समाजसेवी महावीर पुन',
     outcomes: [
       { skillArea: 'language_structure', indicator: 'Identify and correctly use past-tense verb forms in context.' },
     ],
   },
   {
-    day: 11, pdfPage: 139, printedPage: 132, unitCode: 'MAHAVIR', themeTitle: 'समाजसेवी महावीर पुन',
+    day: 11, pdfPage: 117, printedPage: 115, unitCode: 'MAHAVIR', themeTitle: 'समाजसेवी महावीर पुन',
     outcomes: [
       { skillArea: 'language_structure', indicator: 'Identify and correctly use words containing श, ष and स.' },
-      { skillArea: 'listening', indicator: 'Listen to the specified audio passage and respond to related oral questions.' },
+      { skillArea: 'listening', indicator: 'Participate in the specified listening and speaking activity.' },
       { skillArea: 'speaking', indicator: 'Prepare the information needed to write and present a personal profile.' },
     ],
   },
   {
-    day: 12, pdfPage: 141, printedPage: 134, unitCode: 'MAHAVIR', themeTitle: 'समाजसेवी महावीर पुन',
+    day: 12, pdfPage: 118, printedPage: 116, unitCode: 'MAHAVIR', themeTitle: 'समाजसेवी महावीर पुन',
     outcomes: [
       { skillArea: 'writing', indicator: 'Read and write a guided personal profile using a model.' },
       { skillArea: 'speaking', indicator: 'Prepare and present one’s own personal profile.' },
