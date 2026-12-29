@@ -142,7 +142,7 @@ const sources: SourceSeed[] = [
     documentType: 'teacher_guide', curriculumVersion: '2080', publishedYearBs: 2080,
     officialUrl: 'https://giwmscdnone.gov.np/media/pdf_upload/%E0%A4%A8%E0%A5%87%E0%A4%AA%E0%A4%BE%E0%A4%B2%E0%A5%80%20%E0%A4%95%E0%A4%95%E0%A5%8D%E0%A4%B7%E0%A4%BE%20%E0%A5%AA%20%E0%A5%A8%E0%A5%A6%E0%A5%AE%E0%A5%A6_vyjkxhb.pdf',
     verificationStatus: 'document_verified',
-    verificationNote: 'Official CDC-published Grade 4 Nepali teacher guide, first edition 2080, inspected. It contains lesson-wise learning outcomes, facilitation activities and assessment prompts across 15 units. Use it to source Grade 4 Nepali lesson/theme outcomes; do not treat suggested lesson activities as curriculum-mandated outcomes. An initial extraction of 437 normalized English learning outcomes is now seeded across 159 lesson-day records in all 15 units, with lesson-day and physical PDF/printed-page provenance. The matching first-edition 2080 guide is a 271-page PDF. Units 1-14 have completed first-pass outcome-column audits and source-page checks; Unit 15 and any final consistency checks remain under audit. These counts describe seed-file records only, not database imports.',
+    verificationNote: 'Official CDC-published Grade 4 Nepali teacher guide, first edition 2080, inspected. It contains lesson-wise learning outcomes, facilitation activities and assessment prompts across 15 units. Use it to source Grade 4 Nepali lesson/theme outcomes; do not treat suggested lesson activities as curriculum-mandated outcomes. An initial extraction of 437 normalized English learning outcomes is now seeded across 159 lesson-day records in all 15 units, with lesson-day and physical PDF/printed-page provenance. The matching first-edition 2080 guide is a 271-page PDF. All 15 units have completed a first-pass learning-outcome-column and source-page audit. The seed currently contains 426 normalized English outcomes across 159 daily records. A final cross-unit consistency/build/CI review remains; counts describe seed-file records only, not database imports. These counts describe seed-file records only, not database imports.',
   },
   {
     sourceCode: 'CDC-STUDENT-ASSESSMENT-GUIDE-G1-3-2076',
@@ -4531,26 +4531,24 @@ const gradeFourNepaliTeacherGuideRows: Array<{ day: number; pdfPage: number; pri
   },
 
   {
-    day: 1, pdfPage: 252, printedPage: 250, unitCode: 'SATHI', themeTitle: 'साथी',
+    day: 1, pdfPage: 251, printedPage: 249, unitCode: 'SATHI', themeTitle: 'साथी',
     outcomes: [
-      { skillArea: 'reading', indicator: 'Identify the context of the story and discuss it.' },
-      { skillArea: 'reading', indicator: 'Read the story aloud with appropriate pace, rhythm and expression.' },
-      { skillArea: 'vocabulary', indicator: 'Pronounce lesson vocabulary accurately, understand its meaning and use it in sentences.' },
-      { skillArea: 'reading', indicator: 'Recognize punctuation marks and use them to support expressive reading.' },
+      { skillArea: "speaking", indicator: "Identify the context of the story and discuss it." },
+      { skillArea: "reading", indicator: "Read the specified story paragraphs aloud with appropriate pace, rhythm and attention to punctuation." },
+      { skillArea: "vocabulary", indicator: "Pronounce lesson words, understand their meanings and use them in sentences." },
     ],
   },
   {
     day: 2, pdfPage: 253, printedPage: 251, unitCode: 'SATHI', themeTitle: 'साथी',
     outcomes: [
-      { skillArea: 'reading', indicator: 'Read the specified story paragraphs aloud with appropriate pace, rhythm and expression.' },
-      { skillArea: 'vocabulary', indicator: 'Pronounce difficult words accurately and explain their meanings.' },
-      { skillArea: 'vocabulary', indicator: 'Use new lesson words appropriately in sentences.' },
-      { skillArea: 'reading', indicator: 'Read the specified paragraph silently and answer comprehension questions.' },
-      { skillArea: 'speaking', indicator: 'Describe the main events of the story in sequence.' },
+      { skillArea: "reading", indicator: "Read paragraphs eleven through twenty-three aloud with appropriate pace, rhythm and expression." },
+      { skillArea: "vocabulary", indicator: "Pronounce lesson words, understand their meanings and use them in sentences." },
+      { skillArea: "listening", indicator: "Understand the story through listening and answer comprehension questions." },
+      { skillArea: "speaking", indicator: "Describe an event from the story." },
     ],
   },
   {
-    day: 3, pdfPage: 254, printedPage: 252, unitCode: 'SATHI', themeTitle: 'साथी',
+    day: 3, pdfPage: 255, printedPage: 253, unitCode: 'SATHI', themeTitle: 'साथी',
     outcomes: [
       { skillArea: 'reading', indicator: 'Read the specified paragraphs (24 to the end) aloud with appropriate pace, rhythm and expression.' },
       { skillArea: 'vocabulary', indicator: 'Pronounce specified lesson words correctly.' },
@@ -4559,7 +4557,7 @@ const gradeFourNepaliTeacherGuideRows: Array<{ day: number; pdfPage: number; pri
     ],
   },
   {
-    day: 4, pdfPage: 256, printedPage: 254, unitCode: 'SATHI', themeTitle: 'साथी',
+    day: 4, pdfPage: 257, printedPage: 255, unitCode: 'SATHI', themeTitle: 'साथी',
     outcomes: [
       { skillArea: 'reading', indicator: 'Identify the structure and sequence of events in the story.' },
       { skillArea: 'reading', indicator: 'Identify the main events of the story.' },
@@ -4577,7 +4575,7 @@ const gradeFourNepaliTeacherGuideRows: Array<{ day: number; pdfPage: number; pri
   },
 
   {
-    day: 6, pdfPage: 259, printedPage: 258, unitCode: 'SATHI', themeTitle: 'साथी',
+    day: 6, pdfPage: 260, printedPage: 258, unitCode: 'SATHI', themeTitle: 'साथी',
     outcomes: [
       { skillArea: 'listening', indicator: 'Write dictated text accurately, observing spelling and orthographic conventions.' },
       { skillArea: 'writing', indicator: 'Identify and record the main points from a story passage.' },
@@ -4602,28 +4600,27 @@ const gradeFourNepaliTeacherGuideRows: Array<{ day: number; pdfPage: number; pri
     ],
   },
   {
-    day: 9, pdfPage: 264, printedPage: 263, unitCode: 'SATHI', themeTitle: 'साथी',
+    day: 9, pdfPage: 265, printedPage: 263, unitCode: 'SATHI', themeTitle: 'साथी',
     outcomes: [
-      { skillArea: 'language_structure', indicator: 'Identify and use honorific forms of address appropriately.' },
-      { skillArea: 'language_structure', indicator: 'Choose appropriate levels of honorific expression in sentences.' },
+      { skillArea: "language_structure", indicator: "Identify and use honorific agreement appropriately." },
+      { skillArea: "writing", indicator: "Transcribe the specified text accurately." },
+      { skillArea: "language_structure", indicator: "Identify and use joined word forms (पदयोग)." },
+      { skillArea: "language_structure", indicator: "Identify and use separated word forms (पदवियोग)." },
     ],
   },
 
   {
-    day: 10, pdfPage: 267, printedPage: 265, unitCode: 'SATHI', themeTitle: 'साथी',
+    day: 10, pdfPage: 268, printedPage: 266, unitCode: 'SATHI', themeTitle: 'साथी',
     outcomes: [
-      { skillArea: 'writing', indicator: 'Transcribe the specified story paragraph accurately.' },
-      { skillArea: 'language_structure', indicator: 'Identify and use पदयोग (joined word forms) appropriately.' },
-      { skillArea: 'language_structure', indicator: 'Identify and use पदवियोग (separated word forms) appropriately.' },
-      { skillArea: 'writing', indicator: 'Edit and rewrite a paragraph accurately, applying correct word joining and separation.' },
+      { skillArea: "listening", indicator: "Answer comprehension questions based on Listening Text 15." },
+      { skillArea: "writing", indicator: "Write a directed story based on the listening text and specified instructions." },
     ],
   },
   {
-    day: 11, pdfPage: 268, printedPage: 266, unitCode: 'SATHI', themeTitle: 'साथी',
+    day: 11, pdfPage: 269, printedPage: 267, unitCode: 'SATHI', themeTitle: 'साथी',
     outcomes: [
-      { skillArea: 'creative_expression', indicator: 'Rewrite a guided story by changing its characters while retaining a coherent narrative.' },
-      { skillArea: 'writing', indicator: 'Write a guided story with an appropriate title, relevant context and a meaningful conclusion.' },
-      { skillArea: 'speaking', indicator: 'Present a rewritten story orally to the class.' },
+      { skillArea: "creative_expression", indicator: "Write a creative story." },
+      { skillArea: "writing", indicator: "Rewrite the story by changing its characters." },
     ],
   },
 ];
