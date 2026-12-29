@@ -1010,7 +1010,7 @@ Source: *Nepali Teacher Guide, Grade 4*, first edition 2080, Unit 11, printed pa
 
 ### Unit 12 — निसाफ: source-page and outcome-column audit
 
-The ten daily learning-outcome tables for Unit 12 were compared against the rendered first-edition 2080 PDF pages. The seed page references and several day allocations were inaccurate. The verified physical PDF page indexes and printed page numbers are:
+All eleven daily learning-outcome tables for Unit 12 were checked against the rendered first-edition 2080 PDF pages. The seed page references and several day allocations were inaccurate. The verified physical PDF page indexes and printed page numbers are:
 
 | Day | PDF page index | Printed page |
 |---:|---:|---:|
@@ -1024,15 +1024,17 @@ The ten daily learning-outcome tables for Unit 12 were compared against the rend
 | 8 | 208 | 206 |
 | 9 | 211 | 209 |
 | 10 | 213 | 211 |
+| 11 | 214 | 212 |
 
-The source-column review required substantial corrections to the middle and end of the unit:
+The source-column review required substantive corrections to the middle and end of the unit:
 - **Day 4** is story structure, identifying story events, and writing character profiles. The former vocabulary/traditional-measures/opinion statements did not match this day's outcome column.
 - **Day 5** is dictation, identifying and noting main points, writing a summary, and writing a message conveying the story. The previous silent-reading and question-answer entries were not the listed learning outcomes for this day.
-- **Day 9** is dictation plus identification and use of words containing long इकार and long उकार marks. These two outcomes had been placed under Day 10.
+- **Day 9** is dictation plus identification and use of words containing long इकार and long उकार marks. These two outcomes had been assigned to Day 10.
 - **Day 10** is listening comprehension based on Listening Text 12 and directed-story writing. These replace the misassigned dictation/vowel-mark outcomes.
+- **Day 11** is directed-story writing and reviewing/revising the lesson-based content. Its previously incorrect page reference is now corrected to PDF index 214 / printed page 212.
 
-Days 1-3 and 6-8 were reviewed and retained as semantically aligned with the corresponding learning-outcome columns. The original seed contained 30 statements across the ten daily records. The revised Unit 12 has **29 outcomes** because the Day 4, Day 5 and Day 10 content was replaced by the corresponding source outcomes, and the gender-agreement statement originally assigned to Day 9 was removed as unsupported for that day. The overall total is **431 normalized outcomes across 159 daily records**.
+Days 1-3 and 6-8 were reviewed and retained as semantically aligned with the corresponding learning-outcome columns. The original Unit 12 seed contained **32 outcomes across 11 daily records**. Replacing Day 4 and Day 5 content, moving the dictation/vowel-mark learning outcomes to Day 9, and assigning the listening/story-writing outcomes to Day 10 leaves the unit at **32 outcomes across 11 days**. The full Grade 4 Nepali teacher-guide seed remains **432 normalized outcomes across 159 daily records**.
 
-**Unit 12 status:** 10/10 daily tables reviewed; 10/10 page references corrected; all day assignments checked; Days 4, 5, 9 and 10 corrected. These are seed-file records only; no database import or staging/production write has been performed.
+**Unit 12 status:** 11/11 daily tables reviewed; 11/11 page references corrected; all day assignments checked; Days 4, 5, 9 and 10 corrected. These are seed-file records only; no database import or staging/production write has been performed.
 
-Source: *Nepali Teacher Guide, Grade 4*, first edition 2080, Unit 12, printed pages 194-211, https://tejbinayak.edu.np/wp-content/uploads/2025/06/TG-Nepali-Grade-4.pdf.
+Source: *Nepali Teacher Guide, Grade 4*, first edition 2080, Unit 12, printed pages 194-212, https://tejbinayak.edu.np/wp-content/uploads/2025/06/TG-Nepali-Grade-4.pdf.
