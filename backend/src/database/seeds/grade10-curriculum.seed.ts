@@ -298,7 +298,7 @@ async function main() {
     });
   }
 
-  const legacyCollections = [
+  const legacyCollections: { name: string; key: string; rows: Record<string, any>[] }[] = [
     { name: 'curriculum_units', key: 'code', rows: unitRows.map((row) => ({
       code: row.unitCode, curriculumVersion: version, classLevel: '10', subjectCode: row.subjectCode,
       subjectName: subjects.find((s) => s.code === row.subjectCode)?.name,
@@ -415,10 +415,11 @@ async function main() {
     sourceIds.set(sourceDoc.sourceCode, existing?._id ?? new mongoose.Types.ObjectId());
   }
 
-  const attachSourceIds = (rows: Record<string, any>[]) => rows.map((row) => ({
-    ...row,
-    sourceId: sourceIds.get(row.sourceCode),
-  }));
+  const attachSourceIds = (rows: Record<string, any>[]): Record<string, any>[] => rows.map((row): Record<string, any> => {
+    const sourceId = sourceIds.get(row.sourceCode);
+    if (!sourceId) throw new Error('Missing sourceId for Grade 10 source: ' + row.sourceCode);
+    return { ...row, sourceId };
+  });
   const normalizedSubjectDocs = attachSourceIds(subjectRows);
   const normalizedUnitDocs = attachSourceIds(unitRows);
   const normalizedLessonDocs = attachSourceIds(lessonRows);
