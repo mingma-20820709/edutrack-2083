@@ -2,7 +2,7 @@ import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
 import { Types } from 'mongoose';
 import { skipSchoolTenant } from '../../schools/school-tenant.plugin.js';
 
-export const GK_KNOWLEDGE_SCOPES = ['NEPAL', 'WORLD'] as const;
+export const GK_KNOWLEDGE_SCOPES = ['NEPAL', 'WORLD', 'IQ'] as const;
 export const GK_KNOWLEDGE_STATUSES = ['draft', 'pending', 'approved', 'rejected'] as const;
 export const GK_VERIFICATION_STATES = ['unverified', 'verified', 'needs_review'] as const;
 export const GK_ATTRIBUTE_TYPES = ['TEXT', 'NUMBER', 'DATE', 'YEAR', 'DATE_RANGE', 'BOOLEAN', 'RECORD_REF', 'LOCATION'] as const;
