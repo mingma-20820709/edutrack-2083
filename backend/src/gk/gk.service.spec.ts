@@ -187,6 +187,14 @@ describe('GkService', () => {
     expect(extract({ valueType: 'DATE_RANGE', dateRangeStart: new Date(), dateRangeEnd: new Date() })).toBeUndefined();
   });
 
+  it('uses explicit Nepali display values without inventing translations for text facts', () => {
+    const extract = (service as unknown as { knowledgeAttributeAnswer: (attribute: any, language?: 'english' | 'nepali') => string | undefined }).knowledgeAttributeAnswer.bind(service);
+    expect(extract({ valueType: 'TEXT', textValue: 'Kathmandu', displayValueNepali: 'काठमाडौं' }, 'nepali')).toBe('काठमाडौं');
+    expect(extract({ valueType: 'TEXT', textValue: 'Kathmandu' }, 'nepali')).toBeUndefined();
+    expect(extract({ valueType: 'YEAR', numberValue: 1951 }, 'nepali')).toBe('1951');
+    expect(extract({ valueType: 'BOOLEAN', booleanValue: false }, 'nepali')).toBe('होइन');
+  });
+
   it('normalizes fact answers before checking distractor uniqueness', () => {
     const normalize = (service as unknown as { normalizeKnowledgeAnswer: (value: string) => string }).normalizeKnowledgeAnswer.bind(service);
     expect(normalize('  KATHMANDU  ')).toBe(normalize('kathmandu'));
