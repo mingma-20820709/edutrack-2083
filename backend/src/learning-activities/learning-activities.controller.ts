@@ -18,7 +18,7 @@ export class LearningActivitiesController {
     @Query('sourceCode') sourceCode?: string,
   ) {
     return this.service.listActivities({
-      grade: grade ? Number(grade) : undefined,
+      grade: grade !== undefined ? Number(grade) : undefined,
       subjectCode,
       activityType,
       sourceCode,
