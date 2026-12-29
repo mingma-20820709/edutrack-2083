@@ -5242,7 +5242,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
-        ]
+        ],
+        "curriculumSubjectCode": "BAS2082-G4-SOC"
       },
       {
         "code": "BAS2082-G4-SOC-AREA-01-PROJECT-02",
@@ -5258,7 +5259,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
-        ]
+        ],
+        "curriculumSubjectCode": "BAS2082-G4-SOC"
       },
       {
         "code": "BAS2082-G4-SOC-AREA-02-PROJECT-03",
@@ -5274,7 +5276,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
-        ]
+        ],
+        "curriculumSubjectCode": "BAS2082-G4-SOC"
       },
       {
         "code": "BAS2082-G4-SOC-AREA-03-PROJECT-04",
@@ -5290,7 +5293,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
-        ]
+        ],
+        "curriculumSubjectCode": "BAS2082-G4-SOC"
       },
       {
         "code": "BAS2082-G4-SOC-AREA-04-PROJECT-05",
@@ -5306,7 +5310,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
-        ]
+        ],
+        "curriculumSubjectCode": "BAS2082-G4-SOC"
       },
       {
         "code": "BAS2082-G4-SOC-AREA-04-PROJECT-06",
@@ -5322,7 +5327,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
-        ]
+        ],
+        "curriculumSubjectCode": "BAS2082-G4-SOC"
       },
       {
         "code": "BAS2082-G4-SOC-AREA-04-PROJECT-07",
@@ -5338,7 +5344,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
-        ]
+        ],
+        "curriculumSubjectCode": "BAS2082-G4-SOC"
       },
       {
         "code": "BAS2082-G4-SOC-AREA-05-PROJECT-08",
@@ -5354,7 +5361,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
-        ]
+        ],
+        "curriculumSubjectCode": "BAS2082-G4-SOC"
       },
       {
         "code": "BAS2082-G4-SOC-AREA-05-PROJECT-09",
@@ -5370,7 +5378,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
-        ]
+        ],
+        "curriculumSubjectCode": "BAS2082-G4-SOC"
       },
       {
         "code": "BAS2082-G4-SOC-AREA-06-PROJECT-10",
@@ -5386,7 +5395,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
-        ]
+        ],
+        "curriculumSubjectCode": "BAS2082-G4-SOC"
       },
       {
         "code": "BAS2082-G4-SOC-AREA-06-PROJECT-11",
@@ -5402,7 +5412,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
-        ]
+        ],
+        "curriculumSubjectCode": "BAS2082-G4-SOC"
       },
       {
         "code": "BAS2082-G4-SOC-AREA-06-PROJECT-12",
@@ -5418,7 +5429,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
-        ]
+        ],
+        "curriculumSubjectCode": "BAS2082-G4-SOC"
       },
       {
         "code": "BAS2082-G4-SOC-AREA-06-PROJECT-13",
@@ -5434,7 +5446,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
-        ]
+        ],
+        "curriculumSubjectCode": "BAS2082-G4-SOC"
       },
       {
         "code": "BAS2082-G4-SOC-AREA-07-PROJECT-14",
@@ -5450,7 +5463,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
-        ]
+        ],
+        "curriculumSubjectCode": "BAS2082-G4-SOC"
       },
       {
         "code": "BAS2082-G4-SOC-AREA-07-PROJECT-15",
@@ -5466,7 +5480,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-G4-5-SOCIAL-STUDIES-CURRICULUM-2082"
-        ]
+        ],
+        "curriculumSubjectCode": "BAS2082-G4-SOC"
       },
       {
         "code": "BAS2082-G4-SOC-ASSESSMENT-OVERVIEW",
@@ -6557,7 +6572,11 @@
             "marks": 9
           }
         ],
-        "dataQualityNote": "The extracted unit-wise mark column sums to 47 although the document declares 50 marks and the question-type totals also sum to 50. The Economic Activities row is printed/extracted as 5; do not infer a corrected 8 without visual confirmation."
+        "dataQualityNote": "The extracted unit-wise mark column sums to 47 although the document declares 50 marks and the question-type totals also sum to 50. The Economic Activities row is printed/extracted as 5; do not infer a corrected 8 without visual confirmation.",
+        "curriculumSubjectCodes": [
+          "BAS2082-G4-SOC",
+          "BAS2082-G5-SOC"
+        ]
       },
       {
         "code": "BAS2082-G5-SOC-SPEC-Q01",
@@ -11313,7 +11332,8 @@
           "teacherSuggestion",
           "learnerReflection"
         ],
-        "description": "The official 2083 guide provides a project-work record with learning achievement, project title/description, 4-to-1 performance level and teacher suggestion. The criteria below are EduTrack-authored draft descriptors to operationalize that template for this specific 2082 curriculum project. They must be reviewed by subject teachers before classroom use."
+        "description": "The official 2083 guide provides a project-work record with learning achievement, project title/description, 4-to-1 performance level and teacher suggestion. The criteria below are EduTrack-authored draft descriptors to operationalize that template for this specific 2082 curriculum project. They must be reviewed by subject teachers before classroom use.",
+        "curriculumSubjectCode": "BAS2082-G4-SOC"
       },
       {
         "code": "BAS2082-G4-SOC-AREA-01-PROJECT-01-RUBRIC-2083-C1",
@@ -11339,7 +11359,8 @@
         "ratingScale": "1-4",
         "weight": null,
         "weightingPolicy": "No official criterion weights were published in the source; criteria are equally considered only when computing the draft mean rating.",
-        "description": "EduTrack-authored draft criterion aligned to the stated project task and the official four-level formative assessment scale. Subject-teacher review required."
+        "description": "EduTrack-authored draft criterion aligned to the stated project task and the official four-level formative assessment scale. Subject-teacher review required.",
+        "curriculumSubjectCode": "BAS2082-G4-SOC"
       },
       {
         "code": "BAS2082-G4-SOC-AREA-01-PROJECT-01-RUBRIC-2083-C2",
@@ -11365,7 +11386,8 @@
         "ratingScale": "1-4",
         "weight": null,
         "weightingPolicy": "No official criterion weights were published in the source; criteria are equally considered only when computing the draft mean rating.",
-        "description": "EduTrack-authored draft criterion aligned to the stated project task and the official four-level formative assessment scale. Subject-teacher review required."
+        "description": "EduTrack-authored draft criterion aligned to the stated project task and the official four-level formative assessment scale. Subject-teacher review required.",
+        "curriculumSubjectCode": "BAS2082-G4-SOC"
       },
       {
         "code": "BAS2082-G4-SOC-AREA-01-PROJECT-01-RUBRIC-2083-C3",
@@ -11391,7 +11413,8 @@
         "ratingScale": "1-4",
         "weight": null,
         "weightingPolicy": "No official criterion weights were published in the source; criteria are equally considered only when computing the draft mean rating.",
-        "description": "EduTrack-authored draft criterion aligned to the stated project task and the official four-level formative assessment scale. Subject-teacher review required."
+        "description": "EduTrack-authored draft criterion aligned to the stated project task and the official four-level formative assessment scale. Subject-teacher review required.",
+        "curriculumSubjectCode": "BAS2082-G4-SOC"
       },
       {
         "code": "BAS2082-G4-SOC-AREA-01-PROJECT-02-RUBRIC-2083",
@@ -11429,7 +11452,8 @@
           "teacherSuggestion",
           "learnerReflection"
         ],
-        "description": "The official 2083 guide provides a project-work record with learning achievement, project title/description, 4-to-1 performance level and teacher suggestion. The criteria below are EduTrack-authored draft descriptors to operationalize that template for this specific 2082 curriculum project. They must be reviewed by subject teachers before classroom use."
+        "description": "The official 2083 guide provides a project-work record with learning achievement, project title/description, 4-to-1 performance level and teacher suggestion. The criteria below are EduTrack-authored draft descriptors to operationalize that template for this specific 2082 curriculum project. They must be reviewed by subject teachers before classroom use.",
+        "curriculumSubjectCode": "BAS2082-G4-SOC"
       },
       {
         "code": "BAS2082-G4-SOC-AREA-01-PROJECT-02-RUBRIC-2083-C1",
@@ -11455,7 +11479,8 @@
         "ratingScale": "1-4",
         "weight": null,
         "weightingPolicy": "No official criterion weights were published in the source; criteria are equally considered only when computing the draft mean rating.",
-        "description": "EduTrack-authored draft criterion aligned to the stated project task and the official four-level formative assessment scale. Subject-teacher review required."
+        "description": "EduTrack-authored draft criterion aligned to the stated project task and the official four-level formative assessment scale. Subject-teacher review required.",
+        "curriculumSubjectCode": "BAS2082-G4-SOC"
       },
       {
         "code": "BAS2082-G4-SOC-AREA-01-PROJECT-02-RUBRIC-2083-C2",
@@ -11481,7 +11506,8 @@
         "ratingScale": "1-4",
         "weight": null,
         "weightingPolicy": "No official criterion weights were published in the source; criteria are equally considered only when computing the draft mean rating.",
-        "description": "EduTrack-authored draft criterion aligned to the stated project task and the official four-level formative assessment scale. Subject-teacher review required."
+        "description": "EduTrack-authored draft criterion aligned to the stated project task and the official four-level formative assessment scale. Subject-teacher review required.",
+        "curriculumSubjectCode": "BAS2082-G4-SOC"
       },
       {
         "code": "BAS2082-G4-SOC-AREA-01-PROJECT-02-RUBRIC-2083-C3",
@@ -11507,7 +11533,8 @@
         "ratingScale": "1-4",
         "weight": null,
         "weightingPolicy": "No official criterion weights were published in the source; criteria are equally considered only when computing the draft mean rating.",
-        "description": "EduTrack-authored draft criterion aligned to the stated project task and the official four-level formative assessment scale. Subject-teacher review required."
+        "description": "EduTrack-authored draft criterion aligned to the stated project task and the official four-level formative assessment scale. Subject-teacher review required.",
+        "curriculumSubjectCode": "BAS2082-G4-SOC"
       },
       {
         "code": "BAS2082-G4-SOC-AREA-02-PROJECT-03-RUBRIC-2083",
@@ -11545,7 +11572,8 @@
           "teacherSuggestion",
           "learnerReflection"
         ],
-        "description": "The official 2083 guide provides a project-work record with learning achievement, project title/description, 4-to-1 performance level and teacher suggestion. The criteria below are EduTrack-authored draft descriptors to operationalize that template for this specific 2082 curriculum project. They must be reviewed by subject teachers before classroom use."
+        "description": "The official 2083 guide provides a project-work record with learning achievement, project title/description, 4-to-1 performance level and teacher suggestion. The criteria below are EduTrack-authored draft descriptors to operationalize that template for this specific 2082 curriculum project. They must be reviewed by subject teachers before classroom use.",
+        "curriculumSubjectCode": "BAS2082-G4-SOC"
       },
       {
         "code": "BAS2082-G4-SOC-AREA-02-PROJECT-03-RUBRIC-2083-C1",
@@ -11571,7 +11599,8 @@
         "ratingScale": "1-4",
         "weight": null,
         "weightingPolicy": "No official criterion weights were published in the source; criteria are equally considered only when computing the draft mean rating.",
-        "description": "EduTrack-authored draft criterion aligned to the stated project task and the official four-level formative assessment scale. Subject-teacher review required."
+        "description": "EduTrack-authored draft criterion aligned to the stated project task and the official four-level formative assessment scale. Subject-teacher review required.",
+        "curriculumSubjectCode": "BAS2082-G4-SOC"
       },
       {
         "code": "BAS2082-G4-SOC-AREA-02-PROJECT-03-RUBRIC-2083-C2",
@@ -11597,7 +11626,8 @@
         "ratingScale": "1-4",
         "weight": null,
         "weightingPolicy": "No official criterion weights were published in the source; criteria are equally considered only when computing the draft mean rating.",
-        "description": "EduTrack-authored draft criterion aligned to the stated project task and the official four-level formative assessment scale. Subject-teacher review required."
+        "description": "EduTrack-authored draft criterion aligned to the stated project task and the official four-level formative assessment scale. Subject-teacher review required.",
+        "curriculumSubjectCode": "BAS2082-G4-SOC"
       },
       {
         "code": "BAS2082-G4-SOC-AREA-02-PROJECT-03-RUBRIC-2083-C3",
@@ -11623,7 +11653,8 @@
         "ratingScale": "1-4",
         "weight": null,
         "weightingPolicy": "No official criterion weights were published in the source; criteria are equally considered only when computing the draft mean rating.",
-        "description": "EduTrack-authored draft criterion aligned to the stated project task and the official four-level formative assessment scale. Subject-teacher review required."
+        "description": "EduTrack-authored draft criterion aligned to the stated project task and the official four-level formative assessment scale. Subject-teacher review required.",
+        "curriculumSubjectCode": "BAS2082-G4-SOC"
       },
       {
         "code": "BAS2082-G4-SOC-AREA-03-PROJECT-04-RUBRIC-2083",
@@ -11661,7 +11692,8 @@
           "teacherSuggestion",
           "learnerReflection"
         ],
-        "description": "The official 2083 guide provides a project-work record with learning achievement, project title/description, 4-to-1 performance level and teacher suggestion. The criteria below are EduTrack-authored draft descriptors to operationalize that template for this specific 2082 curriculum project. They must be reviewed by subject teachers before classroom use."
+        "description": "The official 2083 guide provides a project-work record with learning achievement, project title/description, 4-to-1 performance level and teacher suggestion. The criteria below are EduTrack-authored draft descriptors to operationalize that template for this specific 2082 curriculum project. They must be reviewed by subject teachers before classroom use.",
+        "curriculumSubjectCode": "BAS2082-G4-SOC"
       },
       {
         "code": "BAS2082-G4-SOC-AREA-03-PROJECT-04-RUBRIC-2083-C1",
@@ -11687,7 +11719,8 @@
         "ratingScale": "1-4",
         "weight": null,
         "weightingPolicy": "No official criterion weights were published in the source; criteria are equally considered only when computing the draft mean rating.",
-        "description": "EduTrack-authored draft criterion aligned to the stated project task and the official four-level formative assessment scale. Subject-teacher review required."
+        "description": "EduTrack-authored draft criterion aligned to the stated project task and the official four-level formative assessment scale. Subject-teacher review required.",
+        "curriculumSubjectCode": "BAS2082-G4-SOC"
       },
       {
         "code": "BAS2082-G4-SOC-AREA-03-PROJECT-04-RUBRIC-2083-C2",
@@ -11713,7 +11746,8 @@
         "ratingScale": "1-4",
         "weight": null,
         "weightingPolicy": "No official criterion weights were published in the source; criteria are equally considered only when computing the draft mean rating.",
-        "description": "EduTrack-authored draft criterion aligned to the stated project task and the official four-level formative assessment scale. Subject-teacher review required."
+        "description": "EduTrack-authored draft criterion aligned to the stated project task and the official four-level formative assessment scale. Subject-teacher review required.",
+        "curriculumSubjectCode": "BAS2082-G4-SOC"
       },
       {
         "code": "BAS2082-G4-SOC-AREA-03-PROJECT-04-RUBRIC-2083-C3",
@@ -11739,7 +11773,8 @@
         "ratingScale": "1-4",
         "weight": null,
         "weightingPolicy": "No official criterion weights were published in the source; criteria are equally considered only when computing the draft mean rating.",
-        "description": "EduTrack-authored draft criterion aligned to the stated project task and the official four-level formative assessment scale. Subject-teacher review required."
+        "description": "EduTrack-authored draft criterion aligned to the stated project task and the official four-level formative assessment scale. Subject-teacher review required.",
+        "curriculumSubjectCode": "BAS2082-G4-SOC"
       },
       {
         "code": "BAS2082-G4-SOC-AREA-04-PROJECT-05-RUBRIC-2083",
@@ -11777,7 +11812,8 @@
           "teacherSuggestion",
           "learnerReflection"
         ],
-        "description": "The official 2083 guide provides a project-work record with learning achievement, project title/description, 4-to-1 performance level and teacher suggestion. The criteria below are EduTrack-authored draft descriptors to operationalize that template for this specific 2082 curriculum project. They must be reviewed by subject teachers before classroom use."
+        "description": "The official 2083 guide provides a project-work record with learning achievement, project title/description, 4-to-1 performance level and teacher suggestion. The criteria below are EduTrack-authored draft descriptors to operationalize that template for this specific 2082 curriculum project. They must be reviewed by subject teachers before classroom use.",
+        "curriculumSubjectCode": "BAS2082-G4-SOC"
       },
       {
         "code": "BAS2082-G4-SOC-AREA-04-PROJECT-05-RUBRIC-2083-C1",
@@ -11803,7 +11839,8 @@
         "ratingScale": "1-4",
         "weight": null,
         "weightingPolicy": "No official criterion weights were published in the source; criteria are equally considered only when computing the draft mean rating.",
-        "description": "EduTrack-authored draft criterion aligned to the stated project task and the official four-level formative assessment scale. Subject-teacher review required."
+        "description": "EduTrack-authored draft criterion aligned to the stated project task and the official four-level formative assessment scale. Subject-teacher review required.",
+        "curriculumSubjectCode": "BAS2082-G4-SOC"
       },
       {
         "code": "BAS2082-G4-SOC-AREA-04-PROJECT-05-RUBRIC-2083-C2",
@@ -11829,7 +11866,8 @@
         "ratingScale": "1-4",
         "weight": null,
         "weightingPolicy": "No official criterion weights were published in the source; criteria are equally considered only when computing the draft mean rating.",
-        "description": "EduTrack-authored draft criterion aligned to the stated project task and the official four-level formative assessment scale. Subject-teacher review required."
+        "description": "EduTrack-authored draft criterion aligned to the stated project task and the official four-level formative assessment scale. Subject-teacher review required.",
+        "curriculumSubjectCode": "BAS2082-G4-SOC"
       },
       {
         "code": "BAS2082-G4-SOC-AREA-04-PROJECT-05-RUBRIC-2083-C3",
@@ -11855,7 +11893,8 @@
         "ratingScale": "1-4",
         "weight": null,
         "weightingPolicy": "No official criterion weights were published in the source; criteria are equally considered only when computing the draft mean rating.",
-        "description": "EduTrack-authored draft criterion aligned to the stated project task and the official four-level formative assessment scale. Subject-teacher review required."
+        "description": "EduTrack-authored draft criterion aligned to the stated project task and the official four-level formative assessment scale. Subject-teacher review required.",
+        "curriculumSubjectCode": "BAS2082-G4-SOC"
       },
       {
         "code": "BAS2082-G4-SOC-AREA-04-PROJECT-06-RUBRIC-2083",
@@ -11893,7 +11932,8 @@
           "teacherSuggestion",
           "learnerReflection"
         ],
-        "description": "The official 2083 guide provides a project-work record with learning achievement, project title/description, 4-to-1 performance level and teacher suggestion. The criteria below are EduTrack-authored draft descriptors to operationalize that template for this specific 2082 curriculum project. They must be reviewed by subject teachers before classroom use."
+        "description": "The official 2083 guide provides a project-work record with learning achievement, project title/description, 4-to-1 performance level and teacher suggestion. The criteria below are EduTrack-authored draft descriptors to operationalize that template for this specific 2082 curriculum project. They must be reviewed by subject teachers before classroom use.",
+        "curriculumSubjectCode": "BAS2082-G4-SOC"
       },
       {
         "code": "BAS2082-G4-SOC-AREA-04-PROJECT-06-RUBRIC-2083-C1",
@@ -11919,7 +11959,8 @@
         "ratingScale": "1-4",
         "weight": null,
         "weightingPolicy": "No official criterion weights were published in the source; criteria are equally considered only when computing the draft mean rating.",
-        "description": "EduTrack-authored draft criterion aligned to the stated project task and the official four-level formative assessment scale. Subject-teacher review required."
+        "description": "EduTrack-authored draft criterion aligned to the stated project task and the official four-level formative assessment scale. Subject-teacher review required.",
+        "curriculumSubjectCode": "BAS2082-G4-SOC"
       },
       {
         "code": "BAS2082-G4-SOC-AREA-04-PROJECT-06-RUBRIC-2083-C2",
@@ -11945,7 +11986,8 @@
         "ratingScale": "1-4",
         "weight": null,
         "weightingPolicy": "No official criterion weights were published in the source; criteria are equally considered only when computing the draft mean rating.",
-        "description": "EduTrack-authored draft criterion aligned to the stated project task and the official four-level formative assessment scale. Subject-teacher review required."
+        "description": "EduTrack-authored draft criterion aligned to the stated project task and the official four-level formative assessment scale. Subject-teacher review required.",
+        "curriculumSubjectCode": "BAS2082-G4-SOC"
       },
       {
         "code": "BAS2082-G4-SOC-AREA-04-PROJECT-06-RUBRIC-2083-C3",
@@ -11971,7 +12013,8 @@
         "ratingScale": "1-4",
         "weight": null,
         "weightingPolicy": "No official criterion weights were published in the source; criteria are equally considered only when computing the draft mean rating.",
-        "description": "EduTrack-authored draft criterion aligned to the stated project task and the official four-level formative assessment scale. Subject-teacher review required."
+        "description": "EduTrack-authored draft criterion aligned to the stated project task and the official four-level formative assessment scale. Subject-teacher review required.",
+        "curriculumSubjectCode": "BAS2082-G4-SOC"
       },
       {
         "code": "BAS2082-G4-SOC-AREA-04-PROJECT-07-RUBRIC-2083",
@@ -12009,7 +12052,8 @@
           "teacherSuggestion",
           "learnerReflection"
         ],
-        "description": "The official 2083 guide provides a project-work record with learning achievement, project title/description, 4-to-1 performance level and teacher suggestion. The criteria below are EduTrack-authored draft descriptors to operationalize that template for this specific 2082 curriculum project. They must be reviewed by subject teachers before classroom use."
+        "description": "The official 2083 guide provides a project-work record with learning achievement, project title/description, 4-to-1 performance level and teacher suggestion. The criteria below are EduTrack-authored draft descriptors to operationalize that template for this specific 2082 curriculum project. They must be reviewed by subject teachers before classroom use.",
+        "curriculumSubjectCode": "BAS2082-G4-SOC"
       },
       {
         "code": "BAS2082-G4-SOC-AREA-04-PROJECT-07-RUBRIC-2083-C1",
@@ -12035,7 +12079,8 @@
         "ratingScale": "1-4",
         "weight": null,
         "weightingPolicy": "No official criterion weights were published in the source; criteria are equally considered only when computing the draft mean rating.",
-        "description": "EduTrack-authored draft criterion aligned to the stated project task and the official four-level formative assessment scale. Subject-teacher review required."
+        "description": "EduTrack-authored draft criterion aligned to the stated project task and the official four-level formative assessment scale. Subject-teacher review required.",
+        "curriculumSubjectCode": "BAS2082-G4-SOC"
       },
       {
         "code": "BAS2082-G4-SOC-AREA-04-PROJECT-07-RUBRIC-2083-C2",
@@ -12061,7 +12106,8 @@
         "ratingScale": "1-4",
         "weight": null,
         "weightingPolicy": "No official criterion weights were published in the source; criteria are equally considered only when computing the draft mean rating.",
-        "description": "EduTrack-authored draft criterion aligned to the stated project task and the official four-level formative assessment scale. Subject-teacher review required."
+        "description": "EduTrack-authored draft criterion aligned to the stated project task and the official four-level formative assessment scale. Subject-teacher review required.",
+        "curriculumSubjectCode": "BAS2082-G4-SOC"
       },
       {
         "code": "BAS2082-G4-SOC-AREA-04-PROJECT-07-RUBRIC-2083-C3",
@@ -12087,7 +12133,8 @@
         "ratingScale": "1-4",
         "weight": null,
         "weightingPolicy": "No official criterion weights were published in the source; criteria are equally considered only when computing the draft mean rating.",
-        "description": "EduTrack-authored draft criterion aligned to the stated project task and the official four-level formative assessment scale. Subject-teacher review required."
+        "description": "EduTrack-authored draft criterion aligned to the stated project task and the official four-level formative assessment scale. Subject-teacher review required.",
+        "curriculumSubjectCode": "BAS2082-G4-SOC"
       },
       {
         "code": "BAS2082-G4-SOC-AREA-05-PROJECT-08-RUBRIC-2083",
@@ -12125,7 +12172,8 @@
           "teacherSuggestion",
           "learnerReflection"
         ],
-        "description": "The official 2083 guide provides a project-work record with learning achievement, project title/description, 4-to-1 performance level and teacher suggestion. The criteria below are EduTrack-authored draft descriptors to operationalize that template for this specific 2082 curriculum project. They must be reviewed by subject teachers before classroom use."
+        "description": "The official 2083 guide provides a project-work record with learning achievement, project title/description, 4-to-1 performance level and teacher suggestion. The criteria below are EduTrack-authored draft descriptors to operationalize that template for this specific 2082 curriculum project. They must be reviewed by subject teachers before classroom use.",
+        "curriculumSubjectCode": "BAS2082-G4-SOC"
       },
       {
         "code": "BAS2082-G4-SOC-AREA-05-PROJECT-08-RUBRIC-2083-C1",
@@ -12151,7 +12199,8 @@
         "ratingScale": "1-4",
         "weight": null,
         "weightingPolicy": "No official criterion weights were published in the source; criteria are equally considered only when computing the draft mean rating.",
-        "description": "EduTrack-authored draft criterion aligned to the stated project task and the official four-level formative assessment scale. Subject-teacher review required."
+        "description": "EduTrack-authored draft criterion aligned to the stated project task and the official four-level formative assessment scale. Subject-teacher review required.",
+        "curriculumSubjectCode": "BAS2082-G4-SOC"
       },
       {
         "code": "BAS2082-G4-SOC-AREA-05-PROJECT-08-RUBRIC-2083-C2",
@@ -12177,7 +12226,8 @@
         "ratingScale": "1-4",
         "weight": null,
         "weightingPolicy": "No official criterion weights were published in the source; criteria are equally considered only when computing the draft mean rating.",
-        "description": "EduTrack-authored draft criterion aligned to the stated project task and the official four-level formative assessment scale. Subject-teacher review required."
+        "description": "EduTrack-authored draft criterion aligned to the stated project task and the official four-level formative assessment scale. Subject-teacher review required.",
+        "curriculumSubjectCode": "BAS2082-G4-SOC"
       },
       {
         "code": "BAS2082-G4-SOC-AREA-05-PROJECT-08-RUBRIC-2083-C3",
@@ -12203,7 +12253,8 @@
         "ratingScale": "1-4",
         "weight": null,
         "weightingPolicy": "No official criterion weights were published in the source; criteria are equally considered only when computing the draft mean rating.",
-        "description": "EduTrack-authored draft criterion aligned to the stated project task and the official four-level formative assessment scale. Subject-teacher review required."
+        "description": "EduTrack-authored draft criterion aligned to the stated project task and the official four-level formative assessment scale. Subject-teacher review required.",
+        "curriculumSubjectCode": "BAS2082-G4-SOC"
       },
       {
         "code": "BAS2082-G4-SOC-AREA-05-PROJECT-09-RUBRIC-2083",
@@ -12241,7 +12292,8 @@
           "teacherSuggestion",
           "learnerReflection"
         ],
-        "description": "The official 2083 guide provides a project-work record with learning achievement, project title/description, 4-to-1 performance level and teacher suggestion. The criteria below are EduTrack-authored draft descriptors to operationalize that template for this specific 2082 curriculum project. They must be reviewed by subject teachers before classroom use."
+        "description": "The official 2083 guide provides a project-work record with learning achievement, project title/description, 4-to-1 performance level and teacher suggestion. The criteria below are EduTrack-authored draft descriptors to operationalize that template for this specific 2082 curriculum project. They must be reviewed by subject teachers before classroom use.",
+        "curriculumSubjectCode": "BAS2082-G4-SOC"
       },
       {
         "code": "BAS2082-G4-SOC-AREA-05-PROJECT-09-RUBRIC-2083-C1",
@@ -12267,7 +12319,8 @@
         "ratingScale": "1-4",
         "weight": null,
         "weightingPolicy": "No official criterion weights were published in the source; criteria are equally considered only when computing the draft mean rating.",
-        "description": "EduTrack-authored draft criterion aligned to the stated project task and the official four-level formative assessment scale. Subject-teacher review required."
+        "description": "EduTrack-authored draft criterion aligned to the stated project task and the official four-level formative assessment scale. Subject-teacher review required.",
+        "curriculumSubjectCode": "BAS2082-G4-SOC"
       },
       {
         "code": "BAS2082-G4-SOC-AREA-05-PROJECT-09-RUBRIC-2083-C2",
@@ -12293,7 +12346,8 @@
         "ratingScale": "1-4",
         "weight": null,
         "weightingPolicy": "No official criterion weights were published in the source; criteria are equally considered only when computing the draft mean rating.",
-        "description": "EduTrack-authored draft criterion aligned to the stated project task and the official four-level formative assessment scale. Subject-teacher review required."
+        "description": "EduTrack-authored draft criterion aligned to the stated project task and the official four-level formative assessment scale. Subject-teacher review required.",
+        "curriculumSubjectCode": "BAS2082-G4-SOC"
       },
       {
         "code": "BAS2082-G4-SOC-AREA-05-PROJECT-09-RUBRIC-2083-C3",
@@ -12319,7 +12373,8 @@
         "ratingScale": "1-4",
         "weight": null,
         "weightingPolicy": "No official criterion weights were published in the source; criteria are equally considered only when computing the draft mean rating.",
-        "description": "EduTrack-authored draft criterion aligned to the stated project task and the official four-level formative assessment scale. Subject-teacher review required."
+        "description": "EduTrack-authored draft criterion aligned to the stated project task and the official four-level formative assessment scale. Subject-teacher review required.",
+        "curriculumSubjectCode": "BAS2082-G4-SOC"
       },
       {
         "code": "BAS2082-G4-SOC-AREA-06-PROJECT-10-RUBRIC-2083",
@@ -12357,7 +12412,8 @@
           "teacherSuggestion",
           "learnerReflection"
         ],
-        "description": "The official 2083 guide provides a project-work record with learning achievement, project title/description, 4-to-1 performance level and teacher suggestion. The criteria below are EduTrack-authored draft descriptors to operationalize that template for this specific 2082 curriculum project. They must be reviewed by subject teachers before classroom use."
+        "description": "The official 2083 guide provides a project-work record with learning achievement, project title/description, 4-to-1 performance level and teacher suggestion. The criteria below are EduTrack-authored draft descriptors to operationalize that template for this specific 2082 curriculum project. They must be reviewed by subject teachers before classroom use.",
+        "curriculumSubjectCode": "BAS2082-G4-SOC"
       },
       {
         "code": "BAS2082-G4-SOC-AREA-06-PROJECT-10-RUBRIC-2083-C1",
@@ -12383,7 +12439,8 @@
         "ratingScale": "1-4",
         "weight": null,
         "weightingPolicy": "No official criterion weights were published in the source; criteria are equally considered only when computing the draft mean rating.",
-        "description": "EduTrack-authored draft criterion aligned to the stated project task and the official four-level formative assessment scale. Subject-teacher review required."
+        "description": "EduTrack-authored draft criterion aligned to the stated project task and the official four-level formative assessment scale. Subject-teacher review required.",
+        "curriculumSubjectCode": "BAS2082-G4-SOC"
       },
       {
         "code": "BAS2082-G4-SOC-AREA-06-PROJECT-10-RUBRIC-2083-C2",
@@ -12409,7 +12466,8 @@
         "ratingScale": "1-4",
         "weight": null,
         "weightingPolicy": "No official criterion weights were published in the source; criteria are equally considered only when computing the draft mean rating.",
-        "description": "EduTrack-authored draft criterion aligned to the stated project task and the official four-level formative assessment scale. Subject-teacher review required."
+        "description": "EduTrack-authored draft criterion aligned to the stated project task and the official four-level formative assessment scale. Subject-teacher review required.",
+        "curriculumSubjectCode": "BAS2082-G4-SOC"
       },
       {
         "code": "BAS2082-G4-SOC-AREA-06-PROJECT-10-RUBRIC-2083-C3",
@@ -12435,7 +12493,8 @@
         "ratingScale": "1-4",
         "weight": null,
         "weightingPolicy": "No official criterion weights were published in the source; criteria are equally considered only when computing the draft mean rating.",
-        "description": "EduTrack-authored draft criterion aligned to the stated project task and the official four-level formative assessment scale. Subject-teacher review required."
+        "description": "EduTrack-authored draft criterion aligned to the stated project task and the official four-level formative assessment scale. Subject-teacher review required.",
+        "curriculumSubjectCode": "BAS2082-G4-SOC"
       },
       {
         "code": "BAS2082-G4-SOC-AREA-06-PROJECT-11-RUBRIC-2083",
@@ -12473,7 +12532,8 @@
           "teacherSuggestion",
           "learnerReflection"
         ],
-        "description": "The official 2083 guide provides a project-work record with learning achievement, project title/description, 4-to-1 performance level and teacher suggestion. The criteria below are EduTrack-authored draft descriptors to operationalize that template for this specific 2082 curriculum project. They must be reviewed by subject teachers before classroom use."
+        "description": "The official 2083 guide provides a project-work record with learning achievement, project title/description, 4-to-1 performance level and teacher suggestion. The criteria below are EduTrack-authored draft descriptors to operationalize that template for this specific 2082 curriculum project. They must be reviewed by subject teachers before classroom use.",
+        "curriculumSubjectCode": "BAS2082-G4-SOC"
       },
       {
         "code": "BAS2082-G4-SOC-AREA-06-PROJECT-11-RUBRIC-2083-C1",
@@ -12499,7 +12559,8 @@
         "ratingScale": "1-4",
         "weight": null,
         "weightingPolicy": "No official criterion weights were published in the source; criteria are equally considered only when computing the draft mean rating.",
-        "description": "EduTrack-authored draft criterion aligned to the stated project task and the official four-level formative assessment scale. Subject-teacher review required."
+        "description": "EduTrack-authored draft criterion aligned to the stated project task and the official four-level formative assessment scale. Subject-teacher review required.",
+        "curriculumSubjectCode": "BAS2082-G4-SOC"
       },
       {
         "code": "BAS2082-G4-SOC-AREA-06-PROJECT-11-RUBRIC-2083-C2",
@@ -12525,7 +12586,8 @@
         "ratingScale": "1-4",
         "weight": null,
         "weightingPolicy": "No official criterion weights were published in the source; criteria are equally considered only when computing the draft mean rating.",
-        "description": "EduTrack-authored draft criterion aligned to the stated project task and the official four-level formative assessment scale. Subject-teacher review required."
+        "description": "EduTrack-authored draft criterion aligned to the stated project task and the official four-level formative assessment scale. Subject-teacher review required.",
+        "curriculumSubjectCode": "BAS2082-G4-SOC"
       },
       {
         "code": "BAS2082-G4-SOC-AREA-06-PROJECT-11-RUBRIC-2083-C3",
@@ -12551,7 +12613,8 @@
         "ratingScale": "1-4",
         "weight": null,
         "weightingPolicy": "No official criterion weights were published in the source; criteria are equally considered only when computing the draft mean rating.",
-        "description": "EduTrack-authored draft criterion aligned to the stated project task and the official four-level formative assessment scale. Subject-teacher review required."
+        "description": "EduTrack-authored draft criterion aligned to the stated project task and the official four-level formative assessment scale. Subject-teacher review required.",
+        "curriculumSubjectCode": "BAS2082-G4-SOC"
       },
       {
         "code": "BAS2082-G4-SOC-AREA-06-PROJECT-12-RUBRIC-2083",
@@ -12589,7 +12652,8 @@
           "teacherSuggestion",
           "learnerReflection"
         ],
-        "description": "The official 2083 guide provides a project-work record with learning achievement, project title/description, 4-to-1 performance level and teacher suggestion. The criteria below are EduTrack-authored draft descriptors to operationalize that template for this specific 2082 curriculum project. They must be reviewed by subject teachers before classroom use."
+        "description": "The official 2083 guide provides a project-work record with learning achievement, project title/description, 4-to-1 performance level and teacher suggestion. The criteria below are EduTrack-authored draft descriptors to operationalize that template for this specific 2082 curriculum project. They must be reviewed by subject teachers before classroom use.",
+        "curriculumSubjectCode": "BAS2082-G4-SOC"
       },
       {
         "code": "BAS2082-G4-SOC-AREA-06-PROJECT-12-RUBRIC-2083-C1",
@@ -12615,7 +12679,8 @@
         "ratingScale": "1-4",
         "weight": null,
         "weightingPolicy": "No official criterion weights were published in the source; criteria are equally considered only when computing the draft mean rating.",
-        "description": "EduTrack-authored draft criterion aligned to the stated project task and the official four-level formative assessment scale. Subject-teacher review required."
+        "description": "EduTrack-authored draft criterion aligned to the stated project task and the official four-level formative assessment scale. Subject-teacher review required.",
+        "curriculumSubjectCode": "BAS2082-G4-SOC"
       },
       {
         "code": "BAS2082-G4-SOC-AREA-06-PROJECT-12-RUBRIC-2083-C2",
@@ -12641,7 +12706,8 @@
         "ratingScale": "1-4",
         "weight": null,
         "weightingPolicy": "No official criterion weights were published in the source; criteria are equally considered only when computing the draft mean rating.",
-        "description": "EduTrack-authored draft criterion aligned to the stated project task and the official four-level formative assessment scale. Subject-teacher review required."
+        "description": "EduTrack-authored draft criterion aligned to the stated project task and the official four-level formative assessment scale. Subject-teacher review required.",
+        "curriculumSubjectCode": "BAS2082-G4-SOC"
       },
       {
         "code": "BAS2082-G4-SOC-AREA-06-PROJECT-12-RUBRIC-2083-C3",
@@ -12667,7 +12733,8 @@
         "ratingScale": "1-4",
         "weight": null,
         "weightingPolicy": "No official criterion weights were published in the source; criteria are equally considered only when computing the draft mean rating.",
-        "description": "EduTrack-authored draft criterion aligned to the stated project task and the official four-level formative assessment scale. Subject-teacher review required."
+        "description": "EduTrack-authored draft criterion aligned to the stated project task and the official four-level formative assessment scale. Subject-teacher review required.",
+        "curriculumSubjectCode": "BAS2082-G4-SOC"
       },
       {
         "code": "BAS2082-G4-SOC-AREA-06-PROJECT-13-RUBRIC-2083",
@@ -12705,7 +12772,8 @@
           "teacherSuggestion",
           "learnerReflection"
         ],
-        "description": "The official 2083 guide provides a project-work record with learning achievement, project title/description, 4-to-1 performance level and teacher suggestion. The criteria below are EduTrack-authored draft descriptors to operationalize that template for this specific 2082 curriculum project. They must be reviewed by subject teachers before classroom use."
+        "description": "The official 2083 guide provides a project-work record with learning achievement, project title/description, 4-to-1 performance level and teacher suggestion. The criteria below are EduTrack-authored draft descriptors to operationalize that template for this specific 2082 curriculum project. They must be reviewed by subject teachers before classroom use.",
+        "curriculumSubjectCode": "BAS2082-G4-SOC"
       },
       {
         "code": "BAS2082-G4-SOC-AREA-06-PROJECT-13-RUBRIC-2083-C1",
@@ -12731,7 +12799,8 @@
         "ratingScale": "1-4",
         "weight": null,
         "weightingPolicy": "No official criterion weights were published in the source; criteria are equally considered only when computing the draft mean rating.",
-        "description": "EduTrack-authored draft criterion aligned to the stated project task and the official four-level formative assessment scale. Subject-teacher review required."
+        "description": "EduTrack-authored draft criterion aligned to the stated project task and the official four-level formative assessment scale. Subject-teacher review required.",
+        "curriculumSubjectCode": "BAS2082-G4-SOC"
       },
       {
         "code": "BAS2082-G4-SOC-AREA-06-PROJECT-13-RUBRIC-2083-C2",
@@ -12757,7 +12826,8 @@
         "ratingScale": "1-4",
         "weight": null,
         "weightingPolicy": "No official criterion weights were published in the source; criteria are equally considered only when computing the draft mean rating.",
-        "description": "EduTrack-authored draft criterion aligned to the stated project task and the official four-level formative assessment scale. Subject-teacher review required."
+        "description": "EduTrack-authored draft criterion aligned to the stated project task and the official four-level formative assessment scale. Subject-teacher review required.",
+        "curriculumSubjectCode": "BAS2082-G4-SOC"
       },
       {
         "code": "BAS2082-G4-SOC-AREA-06-PROJECT-13-RUBRIC-2083-C3",
@@ -12783,7 +12853,8 @@
         "ratingScale": "1-4",
         "weight": null,
         "weightingPolicy": "No official criterion weights were published in the source; criteria are equally considered only when computing the draft mean rating.",
-        "description": "EduTrack-authored draft criterion aligned to the stated project task and the official four-level formative assessment scale. Subject-teacher review required."
+        "description": "EduTrack-authored draft criterion aligned to the stated project task and the official four-level formative assessment scale. Subject-teacher review required.",
+        "curriculumSubjectCode": "BAS2082-G4-SOC"
       },
       {
         "code": "BAS2082-G4-SOC-AREA-07-PROJECT-14-RUBRIC-2083",
@@ -12821,7 +12892,8 @@
           "teacherSuggestion",
           "learnerReflection"
         ],
-        "description": "The official 2083 guide provides a project-work record with learning achievement, project title/description, 4-to-1 performance level and teacher suggestion. The criteria below are EduTrack-authored draft descriptors to operationalize that template for this specific 2082 curriculum project. They must be reviewed by subject teachers before classroom use."
+        "description": "The official 2083 guide provides a project-work record with learning achievement, project title/description, 4-to-1 performance level and teacher suggestion. The criteria below are EduTrack-authored draft descriptors to operationalize that template for this specific 2082 curriculum project. They must be reviewed by subject teachers before classroom use.",
+        "curriculumSubjectCode": "BAS2082-G4-SOC"
       },
       {
         "code": "BAS2082-G4-SOC-AREA-07-PROJECT-14-RUBRIC-2083-C1",
@@ -12847,7 +12919,8 @@
         "ratingScale": "1-4",
         "weight": null,
         "weightingPolicy": "No official criterion weights were published in the source; criteria are equally considered only when computing the draft mean rating.",
-        "description": "EduTrack-authored draft criterion aligned to the stated project task and the official four-level formative assessment scale. Subject-teacher review required."
+        "description": "EduTrack-authored draft criterion aligned to the stated project task and the official four-level formative assessment scale. Subject-teacher review required.",
+        "curriculumSubjectCode": "BAS2082-G4-SOC"
       },
       {
         "code": "BAS2082-G4-SOC-AREA-07-PROJECT-14-RUBRIC-2083-C2",
@@ -12873,7 +12946,8 @@
         "ratingScale": "1-4",
         "weight": null,
         "weightingPolicy": "No official criterion weights were published in the source; criteria are equally considered only when computing the draft mean rating.",
-        "description": "EduTrack-authored draft criterion aligned to the stated project task and the official four-level formative assessment scale. Subject-teacher review required."
+        "description": "EduTrack-authored draft criterion aligned to the stated project task and the official four-level formative assessment scale. Subject-teacher review required.",
+        "curriculumSubjectCode": "BAS2082-G4-SOC"
       },
       {
         "code": "BAS2082-G4-SOC-AREA-07-PROJECT-14-RUBRIC-2083-C3",
@@ -12899,7 +12973,8 @@
         "ratingScale": "1-4",
         "weight": null,
         "weightingPolicy": "No official criterion weights were published in the source; criteria are equally considered only when computing the draft mean rating.",
-        "description": "EduTrack-authored draft criterion aligned to the stated project task and the official four-level formative assessment scale. Subject-teacher review required."
+        "description": "EduTrack-authored draft criterion aligned to the stated project task and the official four-level formative assessment scale. Subject-teacher review required.",
+        "curriculumSubjectCode": "BAS2082-G4-SOC"
       },
       {
         "code": "BAS2082-G4-SOC-AREA-07-PROJECT-15-RUBRIC-2083",
@@ -12937,7 +13012,8 @@
           "teacherSuggestion",
           "learnerReflection"
         ],
-        "description": "The official 2083 guide provides a project-work record with learning achievement, project title/description, 4-to-1 performance level and teacher suggestion. The criteria below are EduTrack-authored draft descriptors to operationalize that template for this specific 2082 curriculum project. They must be reviewed by subject teachers before classroom use."
+        "description": "The official 2083 guide provides a project-work record with learning achievement, project title/description, 4-to-1 performance level and teacher suggestion. The criteria below are EduTrack-authored draft descriptors to operationalize that template for this specific 2082 curriculum project. They must be reviewed by subject teachers before classroom use.",
+        "curriculumSubjectCode": "BAS2082-G4-SOC"
       },
       {
         "code": "BAS2082-G4-SOC-AREA-07-PROJECT-15-RUBRIC-2083-C1",
@@ -12963,7 +13039,8 @@
         "ratingScale": "1-4",
         "weight": null,
         "weightingPolicy": "No official criterion weights were published in the source; criteria are equally considered only when computing the draft mean rating.",
-        "description": "EduTrack-authored draft criterion aligned to the stated project task and the official four-level formative assessment scale. Subject-teacher review required."
+        "description": "EduTrack-authored draft criterion aligned to the stated project task and the official four-level formative assessment scale. Subject-teacher review required.",
+        "curriculumSubjectCode": "BAS2082-G4-SOC"
       },
       {
         "code": "BAS2082-G4-SOC-AREA-07-PROJECT-15-RUBRIC-2083-C2",
@@ -12989,7 +13066,8 @@
         "ratingScale": "1-4",
         "weight": null,
         "weightingPolicy": "No official criterion weights were published in the source; criteria are equally considered only when computing the draft mean rating.",
-        "description": "EduTrack-authored draft criterion aligned to the stated project task and the official four-level formative assessment scale. Subject-teacher review required."
+        "description": "EduTrack-authored draft criterion aligned to the stated project task and the official four-level formative assessment scale. Subject-teacher review required.",
+        "curriculumSubjectCode": "BAS2082-G4-SOC"
       },
       {
         "code": "BAS2082-G4-SOC-AREA-07-PROJECT-15-RUBRIC-2083-C3",
@@ -13015,7 +13093,8 @@
         "ratingScale": "1-4",
         "weight": null,
         "weightingPolicy": "No official criterion weights were published in the source; criteria are equally considered only when computing the draft mean rating.",
-        "description": "EduTrack-authored draft criterion aligned to the stated project task and the official four-level formative assessment scale. Subject-teacher review required."
+        "description": "EduTrack-authored draft criterion aligned to the stated project task and the official four-level formative assessment scale. Subject-teacher review required.",
+        "curriculumSubjectCode": "BAS2082-G4-SOC"
       },
       {
         "code": "BAS2082-G5-SOC-AREA-05-PROJECT-17-RUBRIC-2083",
