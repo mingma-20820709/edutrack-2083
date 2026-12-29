@@ -953,3 +953,30 @@ Days 2-10 were compared with the learning-outcome column and retained. This incl
 **Unit 9 status:** 10/10 daily tables checked; 10/10 page references corrected; 34 original outcome entries reviewed; three Day 1 rows removed, leaving 31 Unit 9 outcomes. Overall seed totals are now **434 normalized outcomes across 159 lesson-day records**. No database import or staging/production write has been performed.
 
 Source: *Nepali Teacher Guide, Grade 4*, first edition 2080, Unit 9, printed pages 136-152, https://tejbinayak.edu.np/wp-content/uploads/2025/06/TG-Nepali-Grade-4.pdf.
+
+
+### Unit 10 — सानी नदी: source-page and outcome-column audit
+
+The eleven daily learning-outcome tables for Unit 10 were checked against the first-edition 2080 guide. The old seed references pointed into a much later printed-page range. The actual poem lesson starts at printed page 155, and the day tables span printed pages 156-171. The corrected seed provenance is:
+
+| Day | PDF page index | Printed page |
+|---:|---:|---:|
+| 1 | 158 | 156 |
+| 2 | 159 | 157 |
+| 3 | 160 | 158 |
+| 4 | 162 | 160 |
+| 5 | 163 | 161 |
+| 6 | 166 | 164 |
+| 7 | 167 | 165 |
+| 8 | 169 | 167 |
+| 9 | 170 | 168 |
+| 10 | 172 | 170 |
+| 11 | 173 | 171 |
+
+All **30 seeded outcome statements** were compared with the corresponding daily learning-outcome tables and retained. The progression represented by the seed is consistent with the source: picture/context discussion, rhythmic poem reading and structure; vocabulary and comprehension; sound substitution and word formation; correct word forms, transcription and comprehension; poem completion, prose conversion and stanza meaning; interpretation and visual representation; dictation and polite request language; verb aspect; word order and fifth nasal consonants; listening-text performance and local folk-song project work; and collection, singing and writing of a local folk song.
+
+Teaching/facilitation directions and assessment prompts were not added as learning outcomes. The English statements are normalized semantic renderings rather than certified literal translations.
+
+**Unit 10 status:** 11/11 daily tables checked; 11/11 PDF page references corrected; 30/30 seeded outcomes reviewed. The overall Grade 4 Nepali teacher-guide array remains **434 normalized outcomes across 159 daily records**. No database import or staging/production write has been performed.
+
+Source: *Nepali Teacher Guide, Grade 4*, first edition 2080, Unit 10, printed pages 155-171, https://tejbinayak.edu.np/wp-content/uploads/2025/06/TG-Nepali-Grade-4.pdf.
