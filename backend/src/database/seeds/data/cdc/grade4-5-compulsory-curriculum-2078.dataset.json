@@ -16022,7 +16022,8 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "parentCode": "BAS2078-G5-SOC-AREA-07"
       },
       {
         "code": "BAS2078-G4-HPE-LO-001",
