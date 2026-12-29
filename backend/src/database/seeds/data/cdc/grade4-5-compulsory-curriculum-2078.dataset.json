@@ -19113,7 +19113,7 @@
       },
       {
         "code": "BAS2078-G5-SCI-LO-034",
-        "title": "दृश्य र अदृश्य वस्तुको परिभाषा दिन र त्यस्ता वस्तुहरू चिन्हित गर्न।",
+        "title": "दीप्त र अदीप्त वस्तुको परिभाषा दिन र त्यस्ता वस्तुहरू चिन्न।",
         "skillArea": "DAILY_LIFE_ENERGY",
         "order": 34,
         "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
@@ -19121,7 +19121,7 @@
         "subjectCode": "SCIENCE-TECHNOLOGY",
         "curriculumSubjectCode": "BAS2078-G5-SCIENCE-TECHNOLOGY",
         "sourcePage": "80-81",
-        "verificationStatus": "needs_review",
+        "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
         ],
