@@ -10,7 +10,7 @@ import { GkKnowledgeRecord } from './schemas/gk-knowledge-record.schema.js';
 describe('GkService', () => {
   const categoryModel = { findOne: vi.fn(), find: vi.fn() };
   const questionModel = { findOne: vi.fn(), find: vi.fn(), countDocuments: vi.fn() };
-  const knowledgeModel = { findOne: vi.fn(), find: vi.fn(), countDocuments: vi.fn(), exists: vi.fn() };
+  const knowledgeModel = { findOne: vi.fn(), find: vi.fn(), countDocuments: vi.fn(), exists: vi.fn(), insertMany: vi.fn() };
   let service: GkService;
 
   beforeEach(() => {
@@ -48,6 +48,57 @@ describe('GkService', () => {
     await expect(service.importKnowledgeRecords([item] as any, 'preview', String(new Types.ObjectId())))
       .rejects.toThrow(/cannot be pre-verified or pre-approved/);
     expect(knowledgeModel.find).not.toHaveBeenCalled();
+  });
+
+  it('previews valid knowledge imports without writing records', async () => {
+    const categoryId = new Types.ObjectId();
+    const item = {
+      knowledgeScope: 'NEPAL', categoryId: String(categoryId), recordType: 'PLACE', title: 'Pokhara',
+      sources: [{ name: 'Official source', url: 'https://example.org' }],
+    };
+    knowledgeModel.find.mockReturnValue({
+      select: vi.fn().mockReturnValue({ lean: vi.fn().mockResolvedValue([]) }),
+    });
+    categoryModel.findOne.mockImplementation((filter: any) => {
+      if (Object.prototype.hasOwnProperty.call(filter, 'parentId')) {
+        return { select: vi.fn().mockResolvedValue({ knowledgeScope: 'NEPAL' }) };
+      }
+      return Promise.resolve({ _id: categoryId, parentId: null });
+    });
+
+    const result = await service.importKnowledgeRecords([item] as any, 'preview', String(new Types.ObjectId()));
+
+    expect(result).toMatchObject({ mode: 'preview', total: 1, ready: 1, duplicates: 0, inserted: 0 });
+    expect(result.rows[0]).toMatchObject({ index: 1, title: 'Pokhara', outcome: 'ready' });
+    expect(knowledgeModel.insertMany).not.toHaveBeenCalled();
+  });
+
+  it('applies imports only as pending and unverified records', async () => {
+    const categoryId = new Types.ObjectId();
+    const userId = new Types.ObjectId();
+    const item = {
+      knowledgeScope: 'NEPAL', categoryId: String(categoryId), recordType: 'place', title: 'Pokhara',
+      sources: [{ name: 'Official source', url: 'https://example.org' }],
+    };
+    knowledgeModel.find.mockReturnValue({
+      select: vi.fn().mockReturnValue({ lean: vi.fn().mockResolvedValue([]) }),
+    });
+    knowledgeModel.insertMany.mockImplementation(async (documents: any[]) => documents);
+    categoryModel.findOne.mockImplementation((filter: any) => {
+      if (Object.prototype.hasOwnProperty.call(filter, 'parentId')) {
+        return { select: vi.fn().mockResolvedValue({ knowledgeScope: 'NEPAL' }) };
+      }
+      return Promise.resolve({ _id: categoryId, parentId: null });
+    });
+
+    const result = await service.importKnowledgeRecords([item] as any, 'apply', String(userId));
+
+    expect(result).toMatchObject({ mode: 'apply', total: 1, ready: 1, duplicates: 0, inserted: 1 });
+    const inserted = knowledgeModel.insertMany.mock.calls[0][0];
+    expect(inserted[0]).toMatchObject({
+      scope: 'global', recordType: 'PLACE', verificationStatus: 'needs_review',
+      status: 'pending', createdBy: userId,
+    });
   });
 
   it('does not allow a newly submitted knowledge record to self-certify as verified', async () => {
