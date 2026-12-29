@@ -303,6 +303,28 @@ export function GkBankPage() {
             <Textarea label="Explanation (English)" value={form.explanation} onChange={(event) => setForm((old) => ({ ...old, explanation: event.currentTarget.value }))} />
             <Textarea label="Explanation (Nepali)" value={form.explanationNepali} onChange={(event) => setForm((old) => ({ ...old, explanationNepali: event.currentTarget.value }))} />
           </SimpleGrid>
+          <Card withBorder radius="md" p="md" bg="var(--mantine-color-body)">
+            <Group justify="space-between" mb="xs">
+              <Text fw={700}>Live question preview</Text>
+              <Badge variant="light">{form.language}</Badge>
+            </Group>
+            <Stack gap="xs">
+              <Text fw={600}>{form.text.trim() || 'Your English question will appear here.'}</Text>
+              {form.textNepali.trim() && <Text lang="ne" c="dimmed">{form.textNepali}</Text>}
+              {['mcq', 'multiple_choice', 'true_false'].includes(form.type) && form.options.filter((option) => option.text.trim() || option.textNepali?.trim()).map((option, index) => (
+                <Group key={index} gap="xs" wrap="nowrap">
+                  <Badge variant="outline" color={option.isCorrect ? 'teal' : 'gray'}>{String.fromCharCode(65 + index)}</Badge>
+                  <Stack gap={0}>
+                    {option.text.trim() && <Text size="sm">{option.text}</Text>}
+                    {option.textNepali?.trim() && <Text size="sm" lang="ne" c="dimmed">{option.textNepali}</Text>}
+                  </Stack>
+                </Group>
+              ))}
+              <Text size="sm"><Text span fw={600}>Answer: </Text>{form.correctAnswer || 'Not entered'}{form.correctAnswerNepali.trim() ? ` / ${form.correctAnswerNepali}` : ''}</Text>
+              {(form.explanation.trim() || form.explanationNepali.trim()) && <Text size="sm" c="dimmed">{[form.explanation, form.explanationNepali].filter(Boolean).join(' / ')}</Text>}
+              {form.presentationType !== 'text' && <Badge variant="light" color="blue">Presentation: {form.presentationType}{form.mediaUrl ? ' · media attached' : ' · media URL required'}</Badge>}
+            </Stack>
+          </Card>
           <SimpleGrid cols={{ base: 1, sm: 2 }}>
             <TextInput label="Source / reference name" value={form.sourceName} onChange={(event) => setForm((old) => ({ ...old, sourceName: event.currentTarget.value }))} placeholder="e.g. Nepal Tourism Board" />
             <TextInput label="Source URL" value={form.sourceUrl} onChange={(event) => setForm((old) => ({ ...old, sourceUrl: event.currentTarget.value }))} placeholder="https://..." />
