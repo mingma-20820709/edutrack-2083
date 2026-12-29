@@ -117,6 +117,19 @@ describe('QuizService & QuizzesService', () => {
     expect(questions).toHaveLength(1);
   });
 
+  it('rejects duplicate Independent GK question IDs in manual round selection', async () => {
+    const questionId = new Types.ObjectId().toString();
+    const build = (quizzesService as unknown as {
+      buildIndependentGkQuizQuestions: (...args: unknown[]) => Promise<unknown[]>;
+    }).buildIndependentGkQuizQuestions.bind(quizzesService);
+
+    await expect(build([
+      { questionId },
+      { questionId },
+    ], undefined, 10, [])).rejects.toBeInstanceOf(BadRequestException);
+    expect(gkQuestionModel.find).not.toHaveBeenCalled();
+  });
+
   it('uses score, correct answers, fewer wrong answers and submission time as ranking tie-breakers', async () => {
     const quizId = new Types.ObjectId();
     const attempts = [
