@@ -225,7 +225,7 @@ export class GkService {
     this.assertValidityWindow(dto.validFrom, dto.validUntil);
     this.assertVerificationSource(dto.verificationStatus, dto.sourceName, dto.sourceUrl);
     this.assertQuestionAnswerConfiguration(dto.type, dto.options ?? []);
-    if (dto.presentationType && dto.presentationType !== 'text' && !dto.mediaUrl?.trim()) {
+    if ((dto.questionFormat === 'IMAGE' || (dto.presentationType && dto.presentationType !== 'text')) && !dto.mediaUrl?.trim()) {
       throw new BadRequestException('A media URL is required for non-text question presentation');
     }
     const options = dto.options ?? [];
@@ -331,7 +331,7 @@ export class GkService {
       'text', 'textNepali', 'type', 'options', 'knowledgeRecordIds',
       'correctAnswer', 'correctAnswerNepali', 'explanation', 'explanationNepali',
       'categoryId', 'subcategoryId', 'subtopicId', 'difficulty', 'language',
-      'presentationType', 'mediaUrl', 'mediaType', 'sourceName', 'sourceUrl',
+      'questionFormat', 'presentationType', 'mediaUrl', 'mediaType', 'sourceName', 'sourceUrl',
       'sourcePublishedAt', 'validFrom', 'validUntil', 'compatibleRoundFormats',
     ] as const;
     const questionContentChanged = reviewSensitiveFields.some((field) =>
@@ -355,7 +355,7 @@ export class GkService {
     question.subtopicId = subtopicId ? new Types.ObjectId(subtopicId) : undefined;
     if (dto.knowledgeRecordIds) question.knowledgeRecordIds = dto.knowledgeRecordIds.map((id) => new Types.ObjectId(id));
     this.assertQuestionAnswerConfiguration(question.type, question.options ?? []);
-    if (question.presentationType && question.presentationType !== 'text' && !question.mediaUrl?.trim()) {
+    if ((question.questionFormat === 'IMAGE' || (question.presentationType && question.presentationType !== 'text')) && !question.mediaUrl?.trim()) {
       throw new BadRequestException('A media URL is required for non-text question presentation');
     }
     return question.save();
@@ -603,7 +603,7 @@ export class GkService {
     return record;
   }
 
-  private async assertKnowledgeCategoryScope(categoryId: string, knowledgeScope: 'NEPAL' | 'WORLD') {
+  private async assertKnowledgeCategoryScope(categoryId: string, knowledgeScope: 'NEPAL' | 'WORLD' | 'IQ') {
     const category = await this.categoryModel.findOne({
       _id: new Types.ObjectId(categoryId),
       scope: 'global',
