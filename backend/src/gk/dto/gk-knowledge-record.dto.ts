@@ -1,4 +1,5 @@
 import { Type } from 'class-transformer';
+import { PartialType } from '@nestjs/swagger';
 import { IsArray, IsDate, IsEnum, IsMongoId, IsNotEmpty, IsNumber, IsOptional, IsString, MaxLength, ValidateNested } from 'class-validator';
 import { GK_ATTRIBUTE_TYPES, GK_KNOWLEDGE_SCOPES, GK_KNOWLEDGE_STATUSES, GK_VERIFICATION_STATES } from '../schemas/gk-knowledge-record.schema.js';
 
@@ -46,7 +47,7 @@ export class CreateGkKnowledgeRecordDto {
   @IsOptional() @Type(() => Date) @IsDate() validUntil?: Date;
   @IsOptional() @IsArray() @IsString({ each: true }) tags?: string[];
 }
-export class UpdateGkKnowledgeRecordDto extends CreateGkKnowledgeRecordDto {}
+export class UpdateGkKnowledgeRecordDto extends PartialType(CreateGkKnowledgeRecordDto) {}
 export class QueryGkKnowledgeRecordsDto {
   @IsOptional() @IsEnum(GK_KNOWLEDGE_SCOPES) knowledgeScope?: typeof GK_KNOWLEDGE_SCOPES[number];
   @IsOptional() @IsString() recordType?: string;
