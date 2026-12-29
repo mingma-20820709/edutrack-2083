@@ -13,7 +13,7 @@
     "subject": "All compulsory curriculum subjects",
     "curriculumEdition": "2078 BS; First Edition 2079",
     "completeness": "Grade 4–5 curriculum metadata, workloads, competencies and most subject learning outcomes are structured; Nepali Grade 4–5 reading/writing elaborations have been transcribed into a review tranche because some source-page footers identify older editions; Grade 5 textbook catalogue leads have been added without asserting curriculum-version alignment; detailed content, activities and assessment remain in progress.; Mathematics now has a grade-specific five-area/seventeen-unit hierarchy (44 content nodes across Grades 4 and 5), held at needs_review pending image-based page cross-check.; English now has explicit grade-wise Listening, Speaking, Reading and Writing skill-area parent nodes and 33 official grade-specific language-function child nodes, all source-verified from the clearly headed 2078 page 47; the 78 existing grade-wise English learning outcomes are now linked to their exact skill-area parent.; Science and Technology now has eight grade-specific learning-area parents for Grades 4 and 5; all 98 grade-wise outcomes are linked to the matching area and have normalized area keys, held at needs_review pending page/footer cross-check.; Grade 5 Mathematics Measurement sequence corrected to five units (Time, Distance, Capacity, Weight, Perimeter/Area/Volume); the separate Currency unit remains Grade 4 only.",
-    "notes": "The complete 273-page First Edition 2079 compulsory-subject curriculum has now been inspected as a PDF copy whose cover and approval details match the official CDC catalogue record. The copy is hosted by a school website; the CDC catalogue record remains the official bibliographic source. The document contents identify six CDC-authored subject sections (Nepali, English, Mathematics, Science and Technology, Social Studies and Human Value Education, and Health/Physical/Creative Arts); the mother-tongue/local subject curriculum is developed by the local level. Table 4 prescribes 32 credit hours / 1,024 annual working hours across the grade band: Nepali 5/160, English 5/160, Mathematics 5/160, Science and Technology 5/160, Social Studies and Human Value Education 5/160, Health/Physical/Creative Arts 3/96, and Mother Tongue or Local Subject 4/128. These are credit-hour and annual-working-hour values; the source does not label the first column as weekly periods. The subject-level outcomes, detailed content sequence, activities, assessment and grade-specific differences are not yet fully transcribed. Keep dataset draft and do not apply. Subject-level competencies have now been transcribed from the Nepali (printed pp. 14–15), English (p. 45), Mathematics (p. 61), and Science and Technology (p. 22) sections: 9 Nepali, 9 English, 7 Mathematics and 7 Science and Technology statements. They are stage-level Grade 4–5 competencies, shared across both grade links, not duplicated as grade-specific outcomes. The remaining Social Studies/Human Value Education and Health/Physical/Creative Arts competency sections, all grade-wise learning outcomes, detailed content sequences, learning activities and assessment tables remain to be extracted. Additional extraction, 2026-12-29: 67 Nepali reading and writing elaborations have been transcribed from the Grade 4–5 table pages 15–20. The accessible PDF has conflicting 2075/2076 footer labels on these pages even though the surrounding volume is the 2078 compulsory curriculum; these 67 rows are all marked needs_review and must not be counted as verified until edition/page alignment is confirmed. Grade 5 bibliographic leads now include five subject-level textbook records and six edition records. The Grade 5 English catalogue entry (2023, edition 1, 200 pages), 2080 Nepali and Mathematics publication pages, the translated 2023 Science edition, and 2025 Science/Health-Physical-Creative-Arts catalogue listings are kept separate; none are linked to the 2078 curriculumVersion or curriculumSubject until exact edition compatibility is verified. The catalogue's only Grade 5 Social Studies category entry found is a 2075 title and is intentionally not added as a 2078 textbook. Additional curriculum-tree extraction (2026-12-29): the Mathematics Grade 4–5 content-area table on printed pages 62–65 yields five areas—Geometry, Arithmetic, Measurement, Statistics and Algebra—and 17 units (2, 5, 6, 2 and 2 respectively). These are now stored as separate Grade 4 and Grade 5 `CONTENT_AREA` and `UNIT` parent/child nodes (44 records). Their grade-specific outcomes remain in the learning-outcome collection. All 44 tree nodes are marked `needs_review` pending final page-image cross-check; no textbook chapter titles are inferred. English hierarchy tranche (2026-12-29): Grade 4 and Grade 5 each have four explicit skill-area nodes (Listening, Speaking, Reading and Writing), with all 78 existing English learning outcomes linked to the matching grade/skill parent. The separate language-function tables on printed page 47 provide 16 functions for Grade 4 and 17 for Grade 5; these are represented as two `CONTENT_AREA` roots and 33 `LANGUAGE_FUNCTION` child nodes. All 43 new nodes are `verified` from the CDC-hosted 2078 Grade 4–5 compulsory-curriculum PDF; the Grade 5 list intentionally differs from Grade 4 (for example, congratulating and thanking, apologising, and instructions). Science hierarchy tranche (2026-12-29): the Science and Technology chapter introduction explicitly names eight learning areas—Scientific Learning, Information and Communication Technology, Living and Environment, Classification of Living Beings, Life Process, Matter, Energy in Daily Life, and Earth and Space. Eight grade-specific parent nodes per the curriculum's Grade 4/5 outcome table have been added (16 total). All 98 existing Science outcomes now point to the corresponding parent; the previously blank area labels on 44 outcomes have been populated, and the prior `ENERGY` label is normalized to the curriculum's actual area title `DAILY_LIFE_ENERGY`. Because the accessible scan mixes inconsistent footer/page numbering, the 16 area nodes and the new parent-link metadata remain `needs_review` pending final page-image comparison; this does not change the pre-existing outcome verification state. English language-function elaboration tranche (2026-12-29): all 16 Grade 4 and 17 Grade 5 function nodes now carry grade-specific grammar topics, reading-task suggestions, writing-task suggestions and suggested working hours from the companion English elaboration matrix. Each grade's function-linked workload reconciles to 160 hours. Because the matrix pages carry inconsistent older footer labels in the accessible scan, only the function names from the clearly headed 2078 language-function table remain `verified`; matrix-derived metadata is explicitly marked `elaborationVerificationStatus: needs_review` and is not promoted to verified curriculum content. Mathematics grade-differentiated outcome tranche (2026-12-29): all 34 grade-specific unit nodes now carry the exact Grade 4 or Grade 5 expectation set from the curriculum's content-area/unit matrix on printed pages 62–65. This preserves where the grade-level progression differs (e.g., 7-digit vs 9-digit numbers, fraction identification vs conversion/operations, and bar-chart reading vs data-table/bar-chart construction). Empty cells are kept empty rather than filled by inference. Expectation metadata is `needs_review` pending independent page-image and catalogue-copy reconciliation. Grade-specific Mathematics tree correction (2026-12-29): the Grade 4 measurement sequence has six units (Time, Currency, Distance, Capacity, Weight, Perimeter/Area/Volume), while the Grade 5 sequence has five (Time, Distance, Capacity, Weight, Perimeter/Area/Volume). The Grade 5 tree no longer inherits Grade 4's separate Currency unit; Distance is 3.2, Capacity 3.3, Weight 3.4, and Perimeter/Area/Volume 3.5. Grade 5's four remaining unit codes/orders were realigned accordingly. The earlier duplicated sixth Grade 5 unit node was removed before dataset import; no already-imported database records are affected because this draft dataset has not been applied."
+    "notes": "The complete 273-page First Edition 2079 compulsory-subject curriculum has now been inspected as a PDF copy whose cover and approval details match the official CDC catalogue record. The copy is hosted by a school website; the CDC catalogue record remains the official bibliographic source. The document contents identify six CDC-authored subject sections (Nepali, English, Mathematics, Science and Technology, Social Studies and Human Value Education, and Health/Physical/Creative Arts); the mother-tongue/local subject curriculum is developed by the local level. Table 4 prescribes 32 credit hours / 1,024 annual working hours across the grade band: Nepali 5/160, English 5/160, Mathematics 5/160, Science and Technology 5/160, Social Studies and Human Value Education 5/160, Health/Physical/Creative Arts 3/96, and Mother Tongue or Local Subject 4/128. These are credit-hour and annual-working-hour values; the source does not label the first column as weekly periods. The subject-level outcomes, detailed content sequence, activities, assessment and grade-specific differences are not yet fully transcribed. Keep dataset draft and do not apply. Subject-level competencies have now been transcribed from the Nepali (printed pp. 14–15), English (p. 45), Mathematics (p. 61), and Science and Technology (p. 22) sections: 9 Nepali, 9 English, 7 Mathematics and 7 Science and Technology statements. They are stage-level Grade 4–5 competencies, shared across both grade links, not duplicated as grade-specific outcomes. The remaining Social Studies/Human Value Education and Health/Physical/Creative Arts competency sections, all grade-wise learning outcomes, detailed content sequences, learning activities and assessment tables remain to be extracted. Additional extraction, 2026-12-29: 67 Nepali reading and writing elaborations have been transcribed from the Grade 4–5 table pages 15–20. The accessible PDF has conflicting 2075/2076 footer labels on these pages even though the surrounding volume is the 2078 compulsory curriculum; these 67 rows are all marked needs_review and must not be counted as verified until edition/page alignment is confirmed. Grade 5 bibliographic leads now include five subject-level textbook records and six edition records. The Grade 5 English catalogue entry (2023, edition 1, 200 pages), 2080 Nepali and Mathematics publication pages, the translated 2023 Science edition, and 2025 Science/Health-Physical-Creative-Arts catalogue listings are kept separate; none are linked to the 2078 curriculumVersion or curriculumSubject until exact edition compatibility is verified. The catalogue's only Grade 5 Social Studies category entry found is a 2075 title and is intentionally not added as a 2078 textbook. Additional curriculum-tree extraction (2026-12-29): the Mathematics Grade 4–5 content-area table on printed pages 62–65 yields five areas—Geometry, Arithmetic, Measurement, Statistics and Algebra—and 17 units (2, 5, 6, 2 and 2 respectively). These are now stored as separate Grade 4 and Grade 5 `CONTENT_AREA` and `UNIT` parent/child nodes (44 records). Their grade-specific outcomes remain in the learning-outcome collection. All 44 tree nodes are marked `needs_review` pending final page-image cross-check; no textbook chapter titles are inferred. English hierarchy tranche (2026-12-29): Grade 4 and Grade 5 each have four explicit skill-area nodes (Listening, Speaking, Reading and Writing), with all 78 existing English learning outcomes linked to the matching grade/skill parent. The separate language-function tables on printed page 47 provide 16 functions for Grade 4 and 17 for Grade 5; these are represented as two `CONTENT_AREA` roots and 33 `LANGUAGE_FUNCTION` child nodes. All 43 new nodes are `verified` from the CDC-hosted 2078 Grade 4–5 compulsory-curriculum PDF; the Grade 5 list intentionally differs from Grade 4 (for example, congratulating and thanking, apologising, and instructions). Science hierarchy tranche (2026-12-29): the Science and Technology chapter introduction explicitly names eight learning areas—Scientific Learning, Information and Communication Technology, Living and Environment, Classification of Living Beings, Life Process, Matter, Energy in Daily Life, and Earth and Space. Eight grade-specific parent nodes per the curriculum's Grade 4/5 outcome table have been added (16 total). All 98 existing Science outcomes now point to the corresponding parent; the previously blank area labels on 44 outcomes have been populated, and the prior `ENERGY` label is normalized to the curriculum's actual area title `DAILY_LIFE_ENERGY`. Because the accessible scan mixes inconsistent footer/page numbering, the 16 area nodes and the new parent-link metadata remain `needs_review` pending final page-image comparison; this does not change the pre-existing outcome verification state. English language-function elaboration tranche (2026-12-29): all 16 Grade 4 and 17 Grade 5 function nodes now carry grade-specific grammar topics, reading-task suggestions, writing-task suggestions and suggested working hours from the companion English elaboration matrix. Each grade's function-linked workload reconciles to 160 hours. Because the matrix pages carry inconsistent older footer labels in the accessible scan, only the function names from the clearly headed 2078 language-function table remain `verified`; matrix-derived metadata is explicitly marked `elaborationVerificationStatus: needs_review` and is not promoted to verified curriculum content. Mathematics grade-differentiated outcome tranche (2026-12-29): all 34 grade-specific unit nodes now carry the exact Grade 4 or Grade 5 expectation set from the curriculum's content-area/unit matrix on printed pages 62–65. This preserves where the grade-level progression differs (e.g., 7-digit vs 9-digit numbers, fraction identification vs conversion/operations, and bar-chart reading vs data-table/bar-chart construction). Empty cells are kept empty rather than filled by inference. Expectation metadata is `needs_review` pending independent page-image and catalogue-copy reconciliation. Grade-specific Mathematics tree correction (2026-12-29): the Grade 4 measurement sequence has six units (Time, Currency, Distance, Capacity, Weight, Perimeter/Area/Volume), while the Grade 5 sequence has five (Time, Distance, Capacity, Weight, Perimeter/Area/Volume). The Grade 5 tree no longer inherits Grade 4's separate Currency unit; Distance is 3.2, Capacity 3.3, Weight 3.4, and Perimeter/Area/Volume 3.5. Grade 5's four remaining unit codes/orders were realigned accordingly. The earlier duplicated sixth Grade 5 unit node was removed before dataset import; no already-imported database records are affected because this draft dataset has not been applied. Mathematics learning-facilitation and assessment tranche (2026-12-29): all 33 grade-specific unit nodes (17 Grade 4 and 16 Grade 5) now include concise activity suggestions and evidence/assessment ideas, paraphrased from the curriculum's detailed subject-matter sequence tables. This covers manipulatives, place-value work, fraction/decimal models, real-life measurement, bills/budgets, bar charts, algebra cards and balance models. Detailed page/footer labels in this portion of the PDF are inconsistent, so these activity and assessment fields are all marked needs_review; they are not asserted as verified official textbook chapter content."
   },
   "sources": [
     {
@@ -1832,7 +1832,18 @@
         "expectationSourcePage": "62-65",
         "expectationSourceSection": "Mathematics > Grade-wise learning outcomes > Content area/unit table",
         "expectationVerificationStatus": "needs_review",
-        "expectationNotes": "Grade-specific expectations transcribed from the 2078-labelled Grade 4/5 unit matrix. The source PDF carries inconsistent edition/footer labels on adjacent pages; retain in review until checked against the page image and catalogue-hosted copy."
+        "expectationNotes": "Grade-specific expectations transcribed from the 2078-labelled Grade 4/5 unit matrix. The source PDF carries inconsistent edition/footer labels on adjacent pages; retain in review until checked against the page image and catalogue-hosted copy.",
+        "learningActivitySuggestions": [
+          "Use local flat objects and drawings to identify polygon sides, vertices and angles.",
+          "Measure and draw selected angles with a protractor; compare side lengths in triangles and quadrilaterals."
+        ],
+        "assessmentEvidenceSuggestions": [
+          "Observe accurate protractor use and correct identification of sides/vertices/angles.",
+          "Check drawn and measured angles and labelled figures."
+        ],
+        "teachingAssessmentSourcePage": "66-73",
+        "teachingAssessmentVerificationStatus": "needs_review",
+        "teachingAssessmentNotes": "Summarized curriculum learning-facilitation and assessment ideas. The accessible PDF contains mixed edition/footer labels across these detailed sequence pages; retain at needs_review until cross-checked against the exact CDC catalogue copy."
       },
       {
         "code": "BAS2078-G4-MATH-AREA-01-UNIT-02",
@@ -1857,7 +1868,17 @@
         "expectationSourcePage": "62-65",
         "expectationSourceSection": "Mathematics > Grade-wise learning outcomes > Content area/unit table",
         "expectationVerificationStatus": "needs_review",
-        "expectationNotes": "Grade-specific expectations transcribed from the 2078-labelled Grade 4/5 unit matrix. The source PDF carries inconsistent edition/footer labels on adjacent pages; retain in review until checked against the page image and catalogue-hosted copy."
+        "expectationNotes": "Grade-specific expectations transcribed from the 2078-labelled Grade 4/5 unit matrix. The source PDF carries inconsistent edition/footer labels on adjacent pages; retain in review until checked against the page image and catalogue-hosted copy.",
+        "learningActivitySuggestions": [
+          "Collect familiar solid objects such as boxes, soap and game pieces.",
+          "Group objects and mark their vertices, edges and faces; sketch one solid."
+        ],
+        "assessmentEvidenceSuggestions": [
+          "Observe classification of solid objects and the accuracy of labelled sketches."
+        ],
+        "teachingAssessmentSourcePage": "66-73",
+        "teachingAssessmentVerificationStatus": "needs_review",
+        "teachingAssessmentNotes": "Summarized curriculum learning-facilitation and assessment ideas. The accessible PDF contains mixed edition/footer labels across these detailed sequence pages; retain at needs_review until cross-checked against the exact CDC catalogue copy."
       },
       {
         "code": "BAS2078-G4-MATH-AREA-02",
@@ -1900,7 +1921,17 @@
         "expectationSourcePage": "62-65",
         "expectationSourceSection": "Mathematics > Grade-wise learning outcomes > Content area/unit table",
         "expectationVerificationStatus": "needs_review",
-        "expectationNotes": "Grade-specific expectations transcribed from the 2078-labelled Grade 4/5 unit matrix. The source PDF carries inconsistent edition/footer labels on adjacent pages; retain in review until checked against the page image and catalogue-hosted copy."
+        "expectationNotes": "Grade-specific expectations transcribed from the 2078-labelled Grade 4/5 unit matrix. The source PDF carries inconsistent edition/footer labels on adjacent pages; retain in review until checked against the page image and catalogue-hosted copy.",
+        "learningActivitySuggestions": [
+          "Use place-value charts, number cards and an abacus to build and read large numbers.",
+          "Use a number line to round four-digit numbers to tens and hundreds."
+        ],
+        "assessmentEvidenceSuggestions": [
+          "Read/write numbers in a place-value table and complete rounding exercises."
+        ],
+        "teachingAssessmentSourcePage": "66-73",
+        "teachingAssessmentVerificationStatus": "needs_review",
+        "teachingAssessmentNotes": "Summarized curriculum learning-facilitation and assessment ideas. The accessible PDF contains mixed edition/footer labels across these detailed sequence pages; retain at needs_review until cross-checked against the exact CDC catalogue copy."
       },
       {
         "code": "BAS2078-G4-MATH-AREA-02-UNIT-02",
@@ -1928,7 +1959,17 @@
         "expectationSourcePage": "62-65",
         "expectationSourceSection": "Mathematics > Grade-wise learning outcomes > Content area/unit table",
         "expectationVerificationStatus": "needs_review",
-        "expectationNotes": "Grade-specific expectations transcribed from the 2078-labelled Grade 4/5 unit matrix. The source PDF carries inconsistent edition/footer labels on adjacent pages; retain in review until checked against the page image and catalogue-hosted copy."
+        "expectationNotes": "Grade-specific expectations transcribed from the 2078-labelled Grade 4/5 unit matrix. The source PDF carries inconsistent edition/footer labels on adjacent pages; retain in review until checked against the page image and catalogue-hosted copy.",
+        "learningActivitySuggestions": [
+          "Practise addition and subtraction with base-ten materials and place-value charts.",
+          "Solve practical household-expense problems; practise multiplication with a Napier's bones aid and division through multiplication tables."
+        ],
+        "assessmentEvidenceSuggestions": [
+          "Check classwork on all four operations and practical addition/subtraction word problems."
+        ],
+        "teachingAssessmentSourcePage": "66-73",
+        "teachingAssessmentVerificationStatus": "needs_review",
+        "teachingAssessmentNotes": "Summarized curriculum learning-facilitation and assessment ideas. The accessible PDF contains mixed edition/footer labels across these detailed sequence pages; retain at needs_review until cross-checked against the exact CDC catalogue copy."
       },
       {
         "code": "BAS2078-G4-MATH-AREA-02-UNIT-03",
@@ -1954,7 +1995,17 @@
         "expectationSourcePage": "62-65",
         "expectationSourceSection": "Mathematics > Grade-wise learning outcomes > Content area/unit table",
         "expectationVerificationStatus": "needs_review",
-        "expectationNotes": "Grade-specific expectations transcribed from the 2078-labelled Grade 4/5 unit matrix. The source PDF carries inconsistent edition/footer labels on adjacent pages; retain in review until checked against the page image and catalogue-hosted copy."
+        "expectationNotes": "Grade-specific expectations transcribed from the 2078-labelled Grade 4/5 unit matrix. The source PDF carries inconsistent edition/footer labels on adjacent pages; retain in review until checked against the page image and catalogue-hosted copy.",
+        "learningActivitySuggestions": [
+          "Use fraction stories and fraction charts to compare fractions with like denominators.",
+          "Represent proper fractions, improper fractions and mixed numbers with pictures."
+        ],
+        "assessmentEvidenceSuggestions": [
+          "Ask learners to compare fractions and label/represent the three fraction forms."
+        ],
+        "teachingAssessmentSourcePage": "66-73",
+        "teachingAssessmentVerificationStatus": "needs_review",
+        "teachingAssessmentNotes": "Summarized curriculum learning-facilitation and assessment ideas. The accessible PDF contains mixed edition/footer labels across these detailed sequence pages; retain at needs_review until cross-checked against the exact CDC catalogue copy."
       },
       {
         "code": "BAS2078-G4-MATH-AREA-02-UNIT-04",
@@ -1979,7 +2030,17 @@
         "expectationSourcePage": "62-65",
         "expectationSourceSection": "Mathematics > Grade-wise learning outcomes > Content area/unit table",
         "expectationVerificationStatus": "needs_review",
-        "expectationNotes": "Grade-specific expectations transcribed from the 2078-labelled Grade 4/5 unit matrix. The source PDF carries inconsistent edition/footer labels on adjacent pages; retain in review until checked against the page image and catalogue-hosted copy."
+        "expectationNotes": "Grade-specific expectations transcribed from the 2078-labelled Grade 4/5 unit matrix. The source PDF carries inconsistent edition/footer labels on adjacent pages; retain in review until checked against the page image and catalogue-hosted copy.",
+        "learningActivitySuggestions": [
+          "Shade tenths and hundredths on grid diagrams.",
+          "Write the same shaded quantity as a fraction and decimal."
+        ],
+        "assessmentEvidenceSuggestions": [
+          "Review classwork/homework and group picture-to-fraction/decimal conversions."
+        ],
+        "teachingAssessmentSourcePage": "66-73",
+        "teachingAssessmentVerificationStatus": "needs_review",
+        "teachingAssessmentNotes": "Summarized curriculum learning-facilitation and assessment ideas. The accessible PDF contains mixed edition/footer labels across these detailed sequence pages; retain at needs_review until cross-checked against the exact CDC catalogue copy."
       },
       {
         "code": "BAS2078-G4-MATH-AREA-02-UNIT-05",
@@ -2004,7 +2065,17 @@
         "expectationSourcePage": "62-65",
         "expectationSourceSection": "Mathematics > Grade-wise learning outcomes > Content area/unit table",
         "expectationVerificationStatus": "needs_review",
-        "expectationNotes": "Grade-specific expectations transcribed from the 2078-labelled Grade 4/5 unit matrix. The source PDF carries inconsistent edition/footer labels on adjacent pages; retain in review until checked against the page image and catalogue-hosted copy."
+        "expectationNotes": "Grade-specific expectations transcribed from the 2078-labelled Grade 4/5 unit matrix. The source PDF carries inconsistent edition/footer labels on adjacent pages; retain in review until checked against the page image and catalogue-hosted copy.",
+        "learningActivitySuggestions": [
+          "Use shaded tenths/hundredths grids to show equivalent fractions, decimals and percentages.",
+          "Prepare a class chart connecting fraction, decimal and percentage forms."
+        ],
+        "assessmentEvidenceSuggestions": [
+          "Check conversion worksheets and the equivalence chart/project."
+        ],
+        "teachingAssessmentSourcePage": "66-73",
+        "teachingAssessmentVerificationStatus": "needs_review",
+        "teachingAssessmentNotes": "Summarized curriculum learning-facilitation and assessment ideas. The accessible PDF contains mixed edition/footer labels across these detailed sequence pages; retain at needs_review until cross-checked against the exact CDC catalogue copy."
       },
       {
         "code": "BAS2078-G4-MATH-AREA-03",
@@ -2047,7 +2118,19 @@
         "expectationSourcePage": "62-65",
         "expectationSourceSection": "Mathematics > Grade-wise learning outcomes > Content area/unit table",
         "expectationVerificationStatus": "needs_review",
-        "expectationNotes": "Grade-specific expectations transcribed from the 2078-labelled Grade 4/5 unit matrix. The source PDF carries inconsistent edition/footer labels on adjacent pages; retain in review until checked against the page image and catalogue-hosted copy."
+        "expectationNotes": "Grade-specific expectations transcribed from the 2078-labelled Grade 4/5 unit matrix. The source PDF carries inconsistent edition/footer labels on adjacent pages; retain in review until checked against the page image and catalogue-hosted copy.",
+        "learningActivitySuggestions": [
+          "Observe clocks and practise converting years/months, days/hours, hours/minutes and weeks/days.",
+          "Solve daily-life time addition/subtraction situations; create a short time-use record."
+        ],
+        "assessmentEvidenceSuggestions": [
+          "Check time conversions and word problems; review a rubric-based time-use worksheet/project."
+        ],
+        "teachingAssessmentSourcePage": "66-73",
+        "teachingAssessmentVerificationStatus": "needs_review",
+        "teachingAssessmentNotes": "Summarized curriculum learning-facilitation and assessment ideas. The accessible PDF contains mixed edition/footer labels across these detailed sequence pages; retain at needs_review until cross-checked against the exact CDC catalogue copy.",
+        "sourceWorkingHours": 6,
+        "workingHoursVerificationStatus": "needs_review"
       },
       {
         "code": "BAS2078-G4-MATH-AREA-03-UNIT-02",
@@ -2072,7 +2155,19 @@
         "expectationSourcePage": "62-65",
         "expectationSourceSection": "Mathematics > Grade-wise learning outcomes > Content area/unit table",
         "expectationVerificationStatus": "needs_review",
-        "expectationNotes": "Grade-specific expectations transcribed from the 2078-labelled Grade 4/5 unit matrix. The source PDF carries inconsistent edition/footer labels on adjacent pages; retain in review until checked against the page image and catalogue-hosted copy."
+        "expectationNotes": "Grade-specific expectations transcribed from the 2078-labelled Grade 4/5 unit matrix. The source PDF carries inconsistent edition/footer labels on adjacent pages; retain in review until checked against the page image and catalogue-hosted copy.",
+        "learningActivitySuggestions": [
+          "Use a price list with rupees and paisa; let groups select items and calculate total prices.",
+          "Use total cost and unit price to model multiplication and division."
+        ],
+        "assessmentEvidenceSuggestions": [
+          "Observe participation and check rupee/paisa multiplication and division problems."
+        ],
+        "teachingAssessmentSourcePage": "66-73",
+        "teachingAssessmentVerificationStatus": "needs_review",
+        "teachingAssessmentNotes": "Summarized curriculum learning-facilitation and assessment ideas. The accessible PDF contains mixed edition/footer labels across these detailed sequence pages; retain at needs_review until cross-checked against the exact CDC catalogue copy.",
+        "sourceWorkingHours": 5,
+        "workingHoursVerificationStatus": "needs_review"
       },
       {
         "code": "BAS2078-G4-MATH-AREA-03-UNIT-03",
@@ -2098,7 +2193,19 @@
         "expectationSourcePage": "62-65",
         "expectationSourceSection": "Mathematics > Grade-wise learning outcomes > Content area/unit table",
         "expectationVerificationStatus": "needs_review",
-        "expectationNotes": "Grade-specific expectations transcribed from the 2078-labelled Grade 4/5 unit matrix. The source PDF carries inconsistent edition/footer labels on adjacent pages; retain in review until checked against the page image and catalogue-hosted copy."
+        "expectationNotes": "Grade-specific expectations transcribed from the 2078-labelled Grade 4/5 unit matrix. The source PDF carries inconsistent edition/footer labels on adjacent pages; retain in review until checked against the page image and catalogue-hosted copy.",
+        "learningActivitySuggestions": [
+          "Measure classroom objects and school-ground distances with rulers and measuring tape.",
+          "Convert centimetres, metres and kilometres and solve addition/subtraction tasks."
+        ],
+        "assessmentEvidenceSuggestions": [
+          "Use a checklist for measuring and unit conversions; review a distance-measurement project."
+        ],
+        "teachingAssessmentSourcePage": "66-73",
+        "teachingAssessmentVerificationStatus": "needs_review",
+        "teachingAssessmentNotes": "Summarized curriculum learning-facilitation and assessment ideas. The accessible PDF contains mixed edition/footer labels across these detailed sequence pages; retain at needs_review until cross-checked against the exact CDC catalogue copy.",
+        "sourceWorkingHours": 6,
+        "workingHoursVerificationStatus": "needs_review"
       },
       {
         "code": "BAS2078-G4-MATH-AREA-03-UNIT-04",
@@ -2124,7 +2231,19 @@
         "expectationSourcePage": "62-65",
         "expectationSourceSection": "Mathematics > Grade-wise learning outcomes > Content area/unit table",
         "expectationVerificationStatus": "needs_review",
-        "expectationNotes": "Grade-specific expectations transcribed from the 2078-labelled Grade 4/5 unit matrix. The source PDF carries inconsistent edition/footer labels on adjacent pages; retain in review until checked against the page image and catalogue-hosted copy."
+        "expectationNotes": "Grade-specific expectations transcribed from the 2078-labelled Grade 4/5 unit matrix. The source PDF carries inconsistent edition/footer labels on adjacent pages; retain in review until checked against the page image and catalogue-hosted copy.",
+        "learningActivitySuggestions": [
+          "Compare containers of different capacities and discuss litre/millilitre relationships.",
+          "Practise converting, adding and subtracting measured capacities."
+        ],
+        "assessmentEvidenceSuggestions": [
+          "Observe practical measuring and check litre/millilitre conversion and operations."
+        ],
+        "teachingAssessmentSourcePage": "66-73",
+        "teachingAssessmentVerificationStatus": "needs_review",
+        "teachingAssessmentNotes": "Summarized curriculum learning-facilitation and assessment ideas. The accessible PDF contains mixed edition/footer labels across these detailed sequence pages; retain at needs_review until cross-checked against the exact CDC catalogue copy.",
+        "sourceWorkingHours": 6,
+        "workingHoursVerificationStatus": "needs_review"
       },
       {
         "code": "BAS2078-G4-MATH-AREA-03-UNIT-05",
@@ -2150,7 +2269,19 @@
         "expectationSourcePage": "62-65",
         "expectationSourceSection": "Mathematics > Grade-wise learning outcomes > Content area/unit table",
         "expectationVerificationStatus": "needs_review",
-        "expectationNotes": "Grade-specific expectations transcribed from the 2078-labelled Grade 4/5 unit matrix. The source PDF carries inconsistent edition/footer labels on adjacent pages; retain in review until checked against the page image and catalogue-hosted copy."
+        "expectationNotes": "Grade-specific expectations transcribed from the 2078-labelled Grade 4/5 unit matrix. The source PDF carries inconsistent edition/footer labels on adjacent pages; retain in review until checked against the page image and catalogue-hosted copy.",
+        "learningActivitySuggestions": [
+          "Use a balance scale to compare masses and discuss gram, kilogram and quintal relationships.",
+          "Practise converting, adding and subtracting mass quantities."
+        ],
+        "assessmentEvidenceSuggestions": [
+          "Use a checklist/rubric for weighing, unit conversion and mass word problems."
+        ],
+        "teachingAssessmentSourcePage": "66-73",
+        "teachingAssessmentVerificationStatus": "needs_review",
+        "teachingAssessmentNotes": "Summarized curriculum learning-facilitation and assessment ideas. The accessible PDF contains mixed edition/footer labels across these detailed sequence pages; retain at needs_review until cross-checked against the exact CDC catalogue copy.",
+        "sourceWorkingHours": 6,
+        "workingHoursVerificationStatus": "needs_review"
       },
       {
         "code": "BAS2078-G4-MATH-AREA-03-UNIT-06",
@@ -2175,7 +2306,19 @@
         "expectationSourcePage": "62-65",
         "expectationSourceSection": "Mathematics > Grade-wise learning outcomes > Content area/unit table",
         "expectationVerificationStatus": "needs_review",
-        "expectationNotes": "Grade-specific expectations transcribed from the 2078-labelled Grade 4/5 unit matrix. The source PDF carries inconsistent edition/footer labels on adjacent pages; retain in review until checked against the page image and catalogue-hosted copy."
+        "expectationNotes": "Grade-specific expectations transcribed from the 2078-labelled Grade 4/5 unit matrix. The source PDF carries inconsistent edition/footer labels on adjacent pages; retain in review until checked against the page image and catalogue-hosted copy.",
+        "learningActivitySuggestions": [
+          "Use square grids to count area and perimeter of rectangles and squares.",
+          "Draw and label rectangular/square surfaces on grid paper."
+        ],
+        "assessmentEvidenceSuggestions": [
+          "Check grid-based area/perimeter tasks and observe group problem solving."
+        ],
+        "teachingAssessmentSourcePage": "66-73",
+        "teachingAssessmentVerificationStatus": "needs_review",
+        "teachingAssessmentNotes": "Summarized curriculum learning-facilitation and assessment ideas. The accessible PDF contains mixed edition/footer labels across these detailed sequence pages; retain at needs_review until cross-checked against the exact CDC catalogue copy.",
+        "sourceWorkingHours": 6,
+        "workingHoursVerificationStatus": "needs_review"
       },
       {
         "code": "BAS2078-G4-MATH-AREA-04",
@@ -2218,7 +2361,17 @@
         "expectationSourcePage": "62-65",
         "expectationSourceSection": "Mathematics > Grade-wise learning outcomes > Content area/unit table",
         "expectationVerificationStatus": "needs_review",
-        "expectationNotes": "Grade-specific expectations transcribed from the 2078-labelled Grade 4/5 unit matrix. The source PDF carries inconsistent edition/footer labels on adjacent pages; retain in review until checked against the page image and catalogue-hosted copy."
+        "expectationNotes": "Grade-specific expectations transcribed from the 2078-labelled Grade 4/5 unit matrix. The source PDF carries inconsistent edition/footer labels on adjacent pages; retain in review until checked against the page image and catalogue-hosted copy.",
+        "learningActivitySuggestions": [
+          "Collect sample shop bills and identify item, price and quantity information.",
+          "Read a simple household budget and compare income and expense headings."
+        ],
+        "assessmentEvidenceSuggestions": [
+          "Ask learners to interpret bills and answer questions from a sample family budget."
+        ],
+        "teachingAssessmentSourcePage": "66-73",
+        "teachingAssessmentVerificationStatus": "needs_review",
+        "teachingAssessmentNotes": "Summarized curriculum learning-facilitation and assessment ideas. The accessible PDF contains mixed edition/footer labels across these detailed sequence pages; retain at needs_review until cross-checked against the exact CDC catalogue copy."
       },
       {
         "code": "BAS2078-G4-MATH-AREA-04-UNIT-02",
@@ -2243,7 +2396,17 @@
         "expectationSourcePage": "62-65",
         "expectationSourceSection": "Mathematics > Grade-wise learning outcomes > Content area/unit table",
         "expectationVerificationStatus": "needs_review",
-        "expectationNotes": "Grade-specific expectations transcribed from the 2078-labelled Grade 4/5 unit matrix. The source PDF carries inconsistent edition/footer labels on adjacent pages; retain in review until checked against the page image and catalogue-hosted copy."
+        "expectationNotes": "Grade-specific expectations transcribed from the 2078-labelled Grade 4/5 unit matrix. The source PDF carries inconsistent edition/footer labels on adjacent pages; retain in review until checked against the page image and catalogue-hosted copy.",
+        "learningActivitySuggestions": [
+          "Read simple and multi-column bar charts showing item names and quantities.",
+          "Discuss what information can be retrieved from a bar chart."
+        ],
+        "assessmentEvidenceSuggestions": [
+          "Show a bar chart and ask learners to state item names, quantities and comparisons."
+        ],
+        "teachingAssessmentSourcePage": "66-73",
+        "teachingAssessmentVerificationStatus": "needs_review",
+        "teachingAssessmentNotes": "Summarized curriculum learning-facilitation and assessment ideas. The accessible PDF contains mixed edition/footer labels across these detailed sequence pages; retain at needs_review until cross-checked against the exact CDC catalogue copy."
       },
       {
         "code": "BAS2078-G4-MATH-AREA-05",
@@ -2286,7 +2449,17 @@
         "expectationSourcePage": "62-65",
         "expectationSourceSection": "Mathematics > Grade-wise learning outcomes > Content area/unit table",
         "expectationVerificationStatus": "needs_review",
-        "expectationNotes": "Grade-specific expectations transcribed from the 2078-labelled Grade 4/5 unit matrix. The source PDF carries inconsistent edition/footer labels on adjacent pages; retain in review until checked against the page image and catalogue-hosted copy."
+        "expectationNotes": "Grade-specific expectations transcribed from the 2078-labelled Grade 4/5 unit matrix. The source PDF carries inconsistent edition/footer labels on adjacent pages; retain in review until checked against the page image and catalogue-hosted copy.",
+        "learningActivitySuggestions": [
+          "Solve expressions that use brackets and the four arithmetic operations.",
+          "Use cards with changing and fixed values to distinguish variables from constants."
+        ],
+        "assessmentEvidenceSuggestions": [
+          "Check bracketed-operation exercises and examples identifying variables/constants."
+        ],
+        "teachingAssessmentSourcePage": "66-73",
+        "teachingAssessmentVerificationStatus": "needs_review",
+        "teachingAssessmentNotes": "Summarized curriculum learning-facilitation and assessment ideas. The accessible PDF contains mixed edition/footer labels across these detailed sequence pages; retain at needs_review until cross-checked against the exact CDC catalogue copy."
       },
       {
         "code": "BAS2078-G4-MATH-AREA-05-UNIT-02",
@@ -2310,7 +2483,12 @@
         "expectationSourceSection": "Mathematics > Grade-wise learning outcomes > Content area/unit table",
         "expectationVerificationStatus": "needs_review",
         "expectationNotes": "Grade-specific expectations transcribed from the 2078-labelled Grade 4/5 unit matrix. The source PDF carries inconsistent edition/footer labels on adjacent pages; retain in review until checked against the page image and catalogue-hosted copy.",
-        "gradeSpecificExpectationNote": "The source matrix does not show a separate expectation for this grade in this unit; no objective has been inferred."
+        "gradeSpecificExpectationNote": "The source matrix does not show a separate expectation for this grade in this unit; no objective has been inferred.",
+        "learningActivitySuggestions": [],
+        "assessmentEvidenceSuggestions": [],
+        "teachingAssessmentSourcePage": "66-73",
+        "teachingAssessmentVerificationStatus": "needs_review",
+        "teachingAssessmentNotes": "The Grade 4 column of the grade-wise expectation table is blank for the equation unit; no Grade 4 objective or activity has been inferred."
       },
       {
         "code": "BAS2078-G5-MATH-AREA-01",
@@ -2355,7 +2533,17 @@
         "expectationSourcePage": "62-65",
         "expectationSourceSection": "Mathematics > Grade-wise learning outcomes > Content area/unit table",
         "expectationVerificationStatus": "needs_review",
-        "expectationNotes": "Grade-specific expectations transcribed from the 2078-labelled Grade 4/5 unit matrix. The source PDF carries inconsistent edition/footer labels on adjacent pages; retain in review until checked against the page image and catalogue-hosted copy."
+        "expectationNotes": "Grade-specific expectations transcribed from the 2078-labelled Grade 4/5 unit matrix. The source PDF carries inconsistent edition/footer labels on adjacent pages; retain in review until checked against the page image and catalogue-hosted copy.",
+        "learningActivitySuggestions": [
+          "Measure and draw angles from 0° to 180° with a protractor.",
+          "Measure triangle/quadrilateral interior angles and use square-grid paper and set squares to draw perpendicular and parallel lines."
+        ],
+        "assessmentEvidenceSuggestions": [
+          "Check protractor drawings, angle classification and perpendicular/parallel line tasks."
+        ],
+        "teachingAssessmentSourcePage": "73-79",
+        "teachingAssessmentVerificationStatus": "needs_review",
+        "teachingAssessmentNotes": "Summarized curriculum learning-facilitation and assessment ideas. The accessible PDF contains mixed edition/footer labels across these detailed sequence pages; retain at needs_review until cross-checked against the exact CDC catalogue copy."
       },
       {
         "code": "BAS2078-G5-MATH-AREA-01-UNIT-02",
@@ -2380,7 +2568,17 @@
         "expectationSourcePage": "62-65",
         "expectationSourceSection": "Mathematics > Grade-wise learning outcomes > Content area/unit table",
         "expectationVerificationStatus": "needs_review",
-        "expectationNotes": "Grade-specific expectations transcribed from the 2078-labelled Grade 4/5 unit matrix. The source PDF carries inconsistent edition/footer labels on adjacent pages; retain in review until checked against the page image and catalogue-hosted copy."
+        "expectationNotes": "Grade-specific expectations transcribed from the 2078-labelled Grade 4/5 unit matrix. The source PDF carries inconsistent edition/footer labels on adjacent pages; retain in review until checked against the page image and catalogue-hosted copy.",
+        "learningActivitySuggestions": [
+          "Provide each group with a solid model or box sample.",
+          "Count and record the vertices, edges and faces of each object."
+        ],
+        "assessmentEvidenceSuggestions": [
+          "Observe group work and check the solid-object property table."
+        ],
+        "teachingAssessmentSourcePage": "73-79",
+        "teachingAssessmentVerificationStatus": "needs_review",
+        "teachingAssessmentNotes": "Summarized curriculum learning-facilitation and assessment ideas. The accessible PDF contains mixed edition/footer labels across these detailed sequence pages; retain at needs_review until cross-checked against the exact CDC catalogue copy."
       },
       {
         "code": "BAS2078-G5-MATH-AREA-02",
@@ -2424,7 +2622,17 @@
         "expectationSourcePage": "62-65",
         "expectationSourceSection": "Mathematics > Grade-wise learning outcomes > Content area/unit table",
         "expectationVerificationStatus": "needs_review",
-        "expectationNotes": "Grade-specific expectations transcribed from the 2078-labelled Grade 4/5 unit matrix. The source PDF carries inconsistent edition/footer labels on adjacent pages; retain in review until checked against the page image and catalogue-hosted copy."
+        "expectationNotes": "Grade-specific expectations transcribed from the 2078-labelled Grade 4/5 unit matrix. The source PDF carries inconsistent edition/footer labels on adjacent pages; retain in review until checked against the page image and catalogue-hosted copy.",
+        "learningActivitySuggestions": [
+          "Use number charts and place-value pocket tables to represent national and international numbers.",
+          "Round numbers with a number line and use the sieve method to separate prime and composite numbers."
+        ],
+        "assessmentEvidenceSuggestions": [
+          "Check place-value tables, number reading/writing, rounding and prime/composite classification."
+        ],
+        "teachingAssessmentSourcePage": "73-79",
+        "teachingAssessmentVerificationStatus": "needs_review",
+        "teachingAssessmentNotes": "Summarized curriculum learning-facilitation and assessment ideas. The accessible PDF contains mixed edition/footer labels across these detailed sequence pages; retain at needs_review until cross-checked against the exact CDC catalogue copy."
       },
       {
         "code": "BAS2078-G5-MATH-AREA-02-UNIT-02",
@@ -2449,7 +2657,17 @@
         "expectationSourcePage": "62-65",
         "expectationSourceSection": "Mathematics > Grade-wise learning outcomes > Content area/unit table",
         "expectationVerificationStatus": "needs_review",
-        "expectationNotes": "Grade-specific expectations transcribed from the 2078-labelled Grade 4/5 unit matrix. The source PDF carries inconsistent edition/footer labels on adjacent pages; retain in review until checked against the page image and catalogue-hosted copy."
+        "expectationNotes": "Grade-specific expectations transcribed from the 2078-labelled Grade 4/5 unit matrix. The source PDF carries inconsistent edition/footer labels on adjacent pages; retain in review until checked against the page image and catalogue-hosted copy.",
+        "learningActivitySuggestions": [
+          "Discuss and solve practical problems combining any three basic operations.",
+          "Translate word problems into mathematical statements and simplify."
+        ],
+        "assessmentEvidenceSuggestions": [
+          "Observe classwork and check mixed-operation word-problem solutions."
+        ],
+        "teachingAssessmentSourcePage": "73-79",
+        "teachingAssessmentVerificationStatus": "needs_review",
+        "teachingAssessmentNotes": "Summarized curriculum learning-facilitation and assessment ideas. The accessible PDF contains mixed edition/footer labels across these detailed sequence pages; retain at needs_review until cross-checked against the exact CDC catalogue copy."
       },
       {
         "code": "BAS2078-G5-MATH-AREA-02-UNIT-03",
@@ -2475,7 +2693,17 @@
         "expectationSourcePage": "62-65",
         "expectationSourceSection": "Mathematics > Grade-wise learning outcomes > Content area/unit table",
         "expectationVerificationStatus": "needs_review",
-        "expectationNotes": "Grade-specific expectations transcribed from the 2078-labelled Grade 4/5 unit matrix. The source PDF carries inconsistent edition/footer labels on adjacent pages; retain in review until checked against the page image and catalogue-hosted copy."
+        "expectationNotes": "Grade-specific expectations transcribed from the 2078-labelled Grade 4/5 unit matrix. The source PDF carries inconsistent edition/footer labels on adjacent pages; retain in review until checked against the page image and catalogue-hosted copy.",
+        "learningActivitySuggestions": [
+          "Use pictures and fraction models to convert improper fractions and mixed numbers.",
+          "Practise addition/subtraction of like-denominator fractions, then apply to practical situations."
+        ],
+        "assessmentEvidenceSuggestions": [
+          "Check conversions, classwork/homework and a practical fraction project."
+        ],
+        "teachingAssessmentSourcePage": "73-79",
+        "teachingAssessmentVerificationStatus": "needs_review",
+        "teachingAssessmentNotes": "Summarized curriculum learning-facilitation and assessment ideas. The accessible PDF contains mixed edition/footer labels across these detailed sequence pages; retain at needs_review until cross-checked against the exact CDC catalogue copy."
       },
       {
         "code": "BAS2078-G5-MATH-AREA-02-UNIT-04",
@@ -2501,7 +2729,17 @@
         "expectationSourcePage": "62-65",
         "expectationSourceSection": "Mathematics > Grade-wise learning outcomes > Content area/unit table",
         "expectationVerificationStatus": "needs_review",
-        "expectationNotes": "Grade-specific expectations transcribed from the 2078-labelled Grade 4/5 unit matrix. The source PDF carries inconsistent edition/footer labels on adjacent pages; retain in review until checked against the page image and catalogue-hosted copy."
+        "expectationNotes": "Grade-specific expectations transcribed from the 2078-labelled Grade 4/5 unit matrix. The source PDF carries inconsistent edition/footer labels on adjacent pages; retain in review until checked against the page image and catalogue-hosted copy.",
+        "learningActivitySuggestions": [
+          "Use shaded picture models to convert fractions and decimals.",
+          "Discuss and solve everyday addition/subtraction problems involving decimals."
+        ],
+        "assessmentEvidenceSuggestions": [
+          "Observe group discussion and check conversion and decimal-operation work."
+        ],
+        "teachingAssessmentSourcePage": "73-79",
+        "teachingAssessmentVerificationStatus": "needs_review",
+        "teachingAssessmentNotes": "Summarized curriculum learning-facilitation and assessment ideas. The accessible PDF contains mixed edition/footer labels across these detailed sequence pages; retain at needs_review until cross-checked against the exact CDC catalogue copy."
       },
       {
         "code": "BAS2078-G5-MATH-AREA-02-UNIT-05",
@@ -2527,7 +2765,17 @@
         "expectationSourcePage": "62-65",
         "expectationSourceSection": "Mathematics > Grade-wise learning outcomes > Content area/unit table",
         "expectationVerificationStatus": "needs_review",
-        "expectationNotes": "Grade-specific expectations transcribed from the 2078-labelled Grade 4/5 unit matrix. The source PDF carries inconsistent edition/footer labels on adjacent pages; retain in review until checked against the page image and catalogue-hosted copy."
+        "expectationNotes": "Grade-specific expectations transcribed from the 2078-labelled Grade 4/5 unit matrix. The source PDF carries inconsistent edition/footer labels on adjacent pages; retain in review until checked against the page image and catalogue-hosted copy.",
+        "learningActivitySuggestions": [
+          "Use sample charts and shaded grids to convert fractions, decimals and percentages.",
+          "Create a chart showing equivalent values in all three forms."
+        ],
+        "assessmentEvidenceSuggestions": [
+          "Check conversion work and a real-life fraction/decimal/percentage chart."
+        ],
+        "teachingAssessmentSourcePage": "73-79",
+        "teachingAssessmentVerificationStatus": "needs_review",
+        "teachingAssessmentNotes": "Summarized curriculum learning-facilitation and assessment ideas. The accessible PDF contains mixed edition/footer labels across these detailed sequence pages; retain at needs_review until cross-checked against the exact CDC catalogue copy."
       },
       {
         "code": "BAS2078-G5-MATH-AREA-03",
@@ -2570,7 +2818,17 @@
         "expectationSourcePage": "62-65",
         "expectationSourceSection": "Mathematics > Grade-wise learning outcomes > Content area/unit table",
         "expectationVerificationStatus": "needs_review",
-        "expectationNotes": "Grade-specific expectations transcribed from the 2078-labelled Grade 4/5 unit matrix. The source PDF carries inconsistent edition/footer labels on adjacent pages; retain in review until checked against the page image and catalogue-hosted copy."
+        "expectationNotes": "Grade-specific expectations transcribed from the 2078-labelled Grade 4/5 unit matrix. The source PDF carries inconsistent edition/footer labels on adjacent pages; retain in review until checked against the page image and catalogue-hosted copy.",
+        "learningActivitySuggestions": [
+          "Compare 12-hour and 24-hour times using daily schedules.",
+          "Solve multiplication/division problems involving time units and build a daily activity timetable."
+        ],
+        "assessmentEvidenceSuggestions": [
+          "Check schedule entries in both time systems and time multiplication/division tasks."
+        ],
+        "teachingAssessmentSourcePage": "73-79",
+        "teachingAssessmentVerificationStatus": "needs_review",
+        "teachingAssessmentNotes": "Summarized curriculum learning-facilitation and assessment ideas. The accessible PDF contains mixed edition/footer labels across these detailed sequence pages; retain at needs_review until cross-checked against the exact CDC catalogue copy."
       },
       {
         "code": "BAS2078-G5-MATH-AREA-03-UNIT-02",
@@ -2595,7 +2853,17 @@
         "expectationSourcePage": "62-65",
         "expectationSourceSection": "Mathematics > Grade 5 > Measurement > 3.2 Distance",
         "expectationVerificationStatus": "needs_review",
-        "expectationNotes": "Grade-specific expectations transcribed from the 2078-labelled Grade 4/5 unit matrix. The source PDF carries inconsistent edition/footer labels on adjacent pages; retain in review until checked against the page image and catalogue-hosted copy."
+        "expectationNotes": "Grade-specific expectations transcribed from the 2078-labelled Grade 4/5 unit matrix. The source PDF carries inconsistent edition/footer labels on adjacent pages; retain in review until checked against the page image and catalogue-hosted copy.",
+        "learningActivitySuggestions": [
+          "Measure nearby objects or distances and record them in millimetres, centimetres, metres or kilometres.",
+          "Solve simple multiplication/division problems involving distance units."
+        ],
+        "assessmentEvidenceSuggestions": [
+          "Observe measurement work and check distance-unit multiplication/division problems."
+        ],
+        "teachingAssessmentSourcePage": "73-79",
+        "teachingAssessmentVerificationStatus": "needs_review",
+        "teachingAssessmentNotes": "Summarized curriculum learning-facilitation and assessment ideas. The accessible PDF contains mixed edition/footer labels across these detailed sequence pages; retain at needs_review until cross-checked against the exact CDC catalogue copy."
       },
       {
         "code": "BAS2078-G5-MATH-AREA-03-UNIT-03",
@@ -2620,7 +2888,17 @@
         "expectationSourcePage": "62-65",
         "expectationSourceSection": "Mathematics > Grade 5 > Measurement > 3.3 Capacity",
         "expectationVerificationStatus": "needs_review",
-        "expectationNotes": "Grade-specific expectations transcribed from the 2078-labelled Grade 4/5 unit matrix. The source PDF carries inconsistent edition/footer labels on adjacent pages; retain in review until checked against the page image and catalogue-hosted copy."
+        "expectationNotes": "Grade-specific expectations transcribed from the 2078-labelled Grade 4/5 unit matrix. The source PDF carries inconsistent edition/footer labels on adjacent pages; retain in review until checked against the page image and catalogue-hosted copy.",
+        "learningActivitySuggestions": [
+          "Use containers of different capacities to explore litre/millilitre relationships.",
+          "Model and practise multiplication and division with capacity quantities."
+        ],
+        "assessmentEvidenceSuggestions": [
+          "Check classwork and practical litre/millilitre multiplication/division problems."
+        ],
+        "teachingAssessmentSourcePage": "73-79",
+        "teachingAssessmentVerificationStatus": "needs_review",
+        "teachingAssessmentNotes": "Summarized curriculum learning-facilitation and assessment ideas. The accessible PDF contains mixed edition/footer labels across these detailed sequence pages; retain at needs_review until cross-checked against the exact CDC catalogue copy."
       },
       {
         "code": "BAS2078-G5-MATH-AREA-03-UNIT-04",
@@ -2645,7 +2923,17 @@
         "expectationSourcePage": "62-65",
         "expectationSourceSection": "Mathematics > Grade 5 > Measurement > 3.4 Weight",
         "expectationVerificationStatus": "needs_review",
-        "expectationNotes": "Grade-specific expectations transcribed from the 2078-labelled Grade 4/5 unit matrix. The source PDF carries inconsistent edition/footer labels on adjacent pages; retain in review until checked against the page image and catalogue-hosted copy."
+        "expectationNotes": "Grade-specific expectations transcribed from the 2078-labelled Grade 4/5 unit matrix. The source PDF carries inconsistent edition/footer labels on adjacent pages; retain in review until checked against the page image and catalogue-hosted copy.",
+        "learningActivitySuggestions": [
+          "Use a balance scale to explore gram, kilogram and quintal relationships.",
+          "Model multiplication/division with mass units and practise conversions."
+        ],
+        "assessmentEvidenceSuggestions": [
+          "Observe group work and check mass multiplication/division and conversion tasks."
+        ],
+        "teachingAssessmentSourcePage": "73-79",
+        "teachingAssessmentVerificationStatus": "needs_review",
+        "teachingAssessmentNotes": "Summarized curriculum learning-facilitation and assessment ideas. The accessible PDF contains mixed edition/footer labels across these detailed sequence pages; retain at needs_review until cross-checked against the exact CDC catalogue copy."
       },
       {
         "code": "BAS2078-G5-MATH-AREA-03-UNIT-05",
@@ -2671,7 +2959,17 @@
         "expectationSourcePage": "62-65",
         "expectationSourceSection": "Mathematics > Grade 5 > Measurement > 3.5 Perimeter, Area and Volume",
         "expectationVerificationStatus": "needs_review",
-        "expectationNotes": "Grade-specific expectations transcribed from the 2078-labelled Grade 4/5 unit matrix. The source PDF carries inconsistent edition/footer labels on adjacent pages; retain in review until checked against the page image and catalogue-hosted copy."
+        "expectationNotes": "Grade-specific expectations transcribed from the 2078-labelled Grade 4/5 unit matrix. The source PDF carries inconsistent edition/footer labels on adjacent pages; retain in review until checked against the page image and catalogue-hosted copy.",
+        "learningActivitySuggestions": [
+          "Use rectangular grids and unit cubes to find area, perimeter and the volume of cuboids.",
+          "Build cuboid models with unit cubes and calculate volume from the dimensions."
+        ],
+        "assessmentEvidenceSuggestions": [
+          "Use a rubric/checklist to assess area/perimeter calculations and unit-cube volume tasks."
+        ],
+        "teachingAssessmentSourcePage": "73-79",
+        "teachingAssessmentVerificationStatus": "needs_review",
+        "teachingAssessmentNotes": "Summarized curriculum learning-facilitation and assessment ideas. The accessible PDF contains mixed edition/footer labels across these detailed sequence pages; retain at needs_review until cross-checked against the exact CDC catalogue copy."
       },
       {
         "code": "BAS2078-G5-MATH-AREA-04",
@@ -2714,7 +3012,17 @@
         "expectationSourcePage": "62-65",
         "expectationSourceSection": "Mathematics > Grade-wise learning outcomes > Content area/unit table",
         "expectationVerificationStatus": "needs_review",
-        "expectationNotes": "Grade-specific expectations transcribed from the 2078-labelled Grade 4/5 unit matrix. The source PDF carries inconsistent edition/footer labels on adjacent pages; retain in review until checked against the page image and catalogue-hosted copy."
+        "expectationNotes": "Grade-specific expectations transcribed from the 2078-labelled Grade 4/5 unit matrix. The source PDF carries inconsistent edition/footer labels on adjacent pages; retain in review until checked against the page image and catalogue-hosted copy.",
+        "learningActivitySuggestions": [
+          "Study sample shop bills and prepare bills from price lists.",
+          "Create a household budget from income and expense categories; design a budget for a school event."
+        ],
+        "assessmentEvidenceSuggestions": [
+          "Check prepared bills and a household/school-event budget project."
+        ],
+        "teachingAssessmentSourcePage": "73-79",
+        "teachingAssessmentVerificationStatus": "needs_review",
+        "teachingAssessmentNotes": "Summarized curriculum learning-facilitation and assessment ideas. The accessible PDF contains mixed edition/footer labels across these detailed sequence pages; retain at needs_review until cross-checked against the exact CDC catalogue copy."
       },
       {
         "code": "BAS2078-G5-MATH-AREA-04-UNIT-02",
@@ -2740,7 +3048,17 @@
         "expectationSourcePage": "62-65",
         "expectationSourceSection": "Mathematics > Grade-wise learning outcomes > Content area/unit table",
         "expectationVerificationStatus": "needs_review",
-        "expectationNotes": "Grade-specific expectations transcribed from the 2078-labelled Grade 4/5 unit matrix. The source PDF carries inconsistent edition/footer labels on adjacent pages; retain in review until checked against the page image and catalogue-hosted copy."
+        "expectationNotes": "Grade-specific expectations transcribed from the 2078-labelled Grade 4/5 unit matrix. The source PDF carries inconsistent edition/footer labels on adjacent pages; retain in review until checked against the page image and catalogue-hosted copy.",
+        "learningActivitySuggestions": [
+          "Collect or use given item-and-price data, organize it in a table and make a bar chart on square-grid paper.",
+          "Discuss comparisons from the table and chart."
+        ],
+        "assessmentEvidenceSuggestions": [
+          "Review data tables and bar-chart projects; ask questions to check interpretation."
+        ],
+        "teachingAssessmentSourcePage": "73-79",
+        "teachingAssessmentVerificationStatus": "needs_review",
+        "teachingAssessmentNotes": "Summarized curriculum learning-facilitation and assessment ideas. The accessible PDF contains mixed edition/footer labels across these detailed sequence pages; retain at needs_review until cross-checked against the exact CDC catalogue copy."
       },
       {
         "code": "BAS2078-G5-MATH-AREA-05",
@@ -2784,7 +3102,17 @@
         "expectationSourcePage": "62-65",
         "expectationSourceSection": "Mathematics > Grade-wise learning outcomes > Content area/unit table",
         "expectationVerificationStatus": "needs_review",
-        "expectationNotes": "Grade-specific expectations transcribed from the 2078-labelled Grade 4/5 unit matrix. The source PDF carries inconsistent edition/footer labels on adjacent pages; retain in review until checked against the page image and catalogue-hosted copy."
+        "expectationNotes": "Grade-specific expectations transcribed from the 2078-labelled Grade 4/5 unit matrix. The source PDF carries inconsistent edition/footer labels on adjacent pages; retain in review until checked against the page image and catalogue-hosted copy.",
+        "learningActivitySuggestions": [
+          "Use cards and concrete objects to represent algebraic terms and expressions.",
+          "Group like/unlike terms and model addition/subtraction of like terms with identical objects."
+        ],
+        "assessmentEvidenceSuggestions": [
+          "Check term/expression identification, like/unlike sorting and classwork/homework."
+        ],
+        "teachingAssessmentSourcePage": "73-79",
+        "teachingAssessmentVerificationStatus": "needs_review",
+        "teachingAssessmentNotes": "Summarized curriculum learning-facilitation and assessment ideas. The accessible PDF contains mixed edition/footer labels across these detailed sequence pages; retain at needs_review until cross-checked against the exact CDC catalogue copy."
       },
       {
         "code": "BAS2078-G5-MATH-AREA-05-UNIT-02",
@@ -2809,7 +3137,17 @@
         "expectationSourcePage": "62-65",
         "expectationSourceSection": "Mathematics > Grade-wise learning outcomes > Content area/unit table",
         "expectationVerificationStatus": "needs_review",
-        "expectationNotes": "Grade-specific expectations transcribed from the 2078-labelled Grade 4/5 unit matrix. The source PDF carries inconsistent edition/footer labels on adjacent pages; retain in review until checked against the page image and catalogue-hosted copy."
+        "expectationNotes": "Grade-specific expectations transcribed from the 2078-labelled Grade 4/5 unit matrix. The source PDF carries inconsistent edition/footer labels on adjacent pages; retain in review until checked against the page image and catalogue-hosted copy.",
+        "learningActivitySuggestions": [
+          "Use balance strips, a balanced rod or scales to demonstrate equality.",
+          "Solve one-variable equations by preserving balance on both sides."
+        ],
+        "assessmentEvidenceSuggestions": [
+          "Ask learners to solve one-variable equations and explain the balance step."
+        ],
+        "teachingAssessmentSourcePage": "73-79",
+        "teachingAssessmentVerificationStatus": "needs_review",
+        "teachingAssessmentNotes": "Summarized curriculum learning-facilitation and assessment ideas. The accessible PDF contains mixed edition/footer labels across these detailed sequence pages; retain at needs_review until cross-checked against the exact CDC catalogue copy."
       },
       {
         "code": "BAS2078-G4-ENG-SKILL-LISTENING",
