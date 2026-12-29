@@ -1,6 +1,6 @@
 import { Type } from 'class-transformer';
 import { PartialType } from '@nestjs/swagger';
-import { ArrayMaxSize, IsArray, IsBoolean, IsDate, IsEnum, IsMongoId, IsNotEmpty, IsNumber, IsOptional, IsString, MaxLength, ValidateNested } from 'class-validator';
+import { ArrayMaxSize, IsArray, IsBoolean, IsDate, IsEnum, IsMongoId, IsNotEmpty, IsNumber, IsOptional, IsString, IsUrl, MaxLength, ValidateNested } from 'class-validator';
 import { GK_ATTRIBUTE_SEMANTIC_TYPES, GK_ATTRIBUTE_TYPES, GK_KNOWLEDGE_SCOPES, GK_KNOWLEDGE_STATUSES, GK_VERIFICATION_STATES } from '../schemas/gk-knowledge-record.schema.js';
 
 export class GkKnowledgeAttributeDto {
@@ -31,7 +31,7 @@ export class GkKnowledgeRelationshipDto {
 }
 export class GkKnowledgeSourceDto {
   @IsString() @IsNotEmpty() @MaxLength(200) name: string;
-  @IsOptional() @IsString() @MaxLength(1500) url?: string;
+  @IsOptional() @IsString() @IsUrl({ protocols: ['http', 'https'], require_protocol: true }) @MaxLength(1500) url?: string;
   @IsOptional() @Type(() => Date) @IsDate() publishedAt?: Date;
   @IsOptional() @IsString() @MaxLength(1000) locator?: string;
 }
