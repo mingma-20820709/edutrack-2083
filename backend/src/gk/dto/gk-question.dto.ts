@@ -1,5 +1,5 @@
 import { Type } from 'class-transformer';
-import { IsArray, IsBoolean, IsDate, IsEnum, IsInt, IsMongoId, IsNotEmpty, IsOptional, IsString, IsUrl, Min, Max, MaxLength, ValidateNested } from 'class-validator';
+import { ArrayMaxSize, IsArray, IsBoolean, IsDate, IsEnum, IsInt, IsMongoId, IsNotEmpty, IsOptional, IsString, IsUrl, Min, Max, MaxLength, ValidateNested } from 'class-validator';
 import { GK_DIFFICULTIES, GK_LANGUAGES, GK_MEDIA_TYPES, GK_PRESENTATION_TYPES, GK_QUESTION_STATUSES, GK_QUESTION_TYPES, type GkDifficulty, type GkLanguage, type GkQuestionStatus, type GkQuestionType } from '../schemas/gk-question.schema.js';
 
 const VERIFICATION_STATES = ['unverified', 'verified', 'needs_review'] as const;
@@ -96,6 +96,13 @@ export class QueryGkQuestionsDto {
   @IsOptional() @IsEnum(VERIFICATION_STATES) verificationStatus?: typeof VERIFICATION_STATES[number];
   @IsOptional() @Type(() => Number) @IsInt() @Min(1) page = 1;
   @IsOptional() @Type(() => Number) @IsInt() @Min(1) @Max(100) limit = 20;
+}
+
+export class ImportGkQuestionsDto {
+  @IsEnum(['preview', 'apply']) mode: 'preview' | 'apply';
+  @IsArray() @ValidateNested({ each: true }) @Type(() => CreateGkQuestionDto)
+  @ArrayMaxSize(100)
+  items: CreateGkQuestionDto[];
 }
 
 export class ReviewGkQuestionDto {
