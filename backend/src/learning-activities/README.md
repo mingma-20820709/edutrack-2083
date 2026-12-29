@@ -694,3 +694,23 @@ The guide's daily learning-outcome tables and printed page footers were checked 
 These corrections replace the prior references for Unit 2 Days 2-5. The relevant source tables identify silent reading and comprehension (Day 2), story structure/events and character description (Day 3), summary and story message (Day 4), and synonyms/antonyms (Day 5). Unit 2 Days 6-11 remain to be checked. This records source-page corrections, not a full independent audit of every outcome in the unit.
 
 Source: *Nepali Teacher Guide, Grade 4*, first edition 2080, Unit 2, daily tables around printed pages 23-27, readable copy https://tejbinayak.edu.np/wp-content/uploads/2025/06/TG-Nepali-Grade-4.pdf.
+
+
+### Unit 2 source-page audit — Days 6-11 and full sequence
+
+The remaining six daily tables for **सुनको मूर्ति** have now been checked against the first-edition 2080 guide. The seed source references are corrected:
+
+| Lesson day | PDF page index | Printed page |
+|---:|---:|---:|
+| 6 | 29 | 28 |
+| 7 | 30 | 29 |
+| 8 | 31 | 30 |
+| 9 | 33 | 32 |
+| 10 | 34 | 33 |
+| 11 | 35 | 34 |
+
+The relevant learning-outcome column progresses through inference/opinion and question construction (Day 6), respectful speech (Day 7), adjective use (Day 8), dictation and short-u vowel-sign words (Day 9), listening comprehension and guided story writing (Day 10), and guided story writing/picture-story presentation (Day 11). These descriptions are checked against the outcome column, not inferred from teaching procedures or assessment prompts.
+
+**Unit 2 source-page sequence is now verified for all 11 days.** This does not yet certify every English normalization as a literal one-to-one translation; that requires a separate content audit. Unit 1 and Unit 2 page provenance are now corrected across 22 lesson-day records. Current seed totals remain **440 normalized outcomes across 159 lesson-day records**; no database import has been performed.
+
+Source: *Nepali Teacher Guide, Grade 4*, first edition 2080, Unit 2, printed pages 22-34, readable copy https://tejbinayak.edu.np/wp-content/uploads/2025/06/TG-Nepali-Grade-4.pdf.
