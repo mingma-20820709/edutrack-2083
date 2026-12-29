@@ -46,6 +46,7 @@ export function GkBankPage() {
   const [topicFilter, setTopicFilter] = useState<string | null>(null);
   const [subtopicFilter, setSubtopicFilter] = useState<string | null>(null);
   const [difficultyFilter, setDifficultyFilter] = useState<string | null>(null);
+  const [questionFormatFilter, setQuestionFormatFilter] = useState<'TEXT' | 'IMAGE' | null>(null);
   const [verificationFilter, setVerificationFilter] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [opened, setOpened] = useState(false);
@@ -77,7 +78,7 @@ export function GkBankPage() {
     setLoading(true);
     try {
       const { data } = await api.get<PageResponse<GkQuestion>>('/gk/questions', {
-        params: { page: nextPage, limit: 15, search: search.trim() || undefined, knowledgeScope: scopeFilter || undefined, categoryId: categoryFilter || undefined, subcategoryId: topicFilter || undefined, subtopicId: subtopicFilter || undefined, difficulty: difficultyFilter || undefined, verificationStatus: verificationFilter || undefined },
+        params: { page: nextPage, limit: 15, search: search.trim() || undefined, knowledgeScope: scopeFilter || undefined, categoryId: categoryFilter || undefined, subcategoryId: topicFilter || undefined, subtopicId: subtopicFilter || undefined, difficulty: difficultyFilter || undefined, questionFormat: questionFormatFilter || undefined, verificationStatus: verificationFilter || undefined },
       });
       setQuestions(data.data);
       setPage(data.pagination.page);
@@ -88,7 +89,7 @@ export function GkBankPage() {
     } finally {
       setLoading(false);
     }
-  }, [search, scopeFilter, categoryFilter, topicFilter, subtopicFilter, difficultyFilter, verificationFilter]);
+  }, [search, scopeFilter, categoryFilter, topicFilter, subtopicFilter, difficultyFilter, questionFormatFilter, verificationFilter]);
 
   useEffect(() => { void loadCategories(); }, [loadCategories]);
   useEffect(() => { void loadQuestions(1); }, [loadQuestions]);
@@ -267,6 +268,7 @@ export function GkBankPage() {
           <Text size="sm" c="dimmed">{total} questions</Text>
         </Group>
         <Group align="end" mb="md" grow>
+          <Select label="Question format" placeholder="Text and image" clearable value={questionFormatFilter} onChange={(value) => setQuestionFormatFilter((value as 'TEXT' | 'IMAGE' | null) || null)} data={[{ value: 'TEXT', label: 'Text-based' }, { value: 'IMAGE', label: 'Image-based' }]} />
           <TextInput label="Search" placeholder="Search English or Nepali question..." leftSection={<IconSearch size={16} />} value={search} onChange={(event) => setSearch(event.currentTarget.value)} onKeyDown={(event) => { if (event.key === 'Enter') void loadQuestions(1); }} />
           <Select label="GK scope" placeholder="All scopes" clearable value={scopeFilter} onChange={(value) => { setScopeFilter((value as 'NEPAL' | 'WORLD' | 'IQ' | null) || null); setCategoryFilter(null); setTopicFilter(null); setSubtopicFilter(null); }} data={[{ value: 'NEPAL', label: 'Nepal GK / नेपाली सामान्य ज्ञान' }, { value: 'WORLD', label: 'World GK / विश्व सामान्य ज्ञान' }, { value: 'IQ', label: 'IQ & Reasoning / बौद्धिक क्षमता' }]} />
           <Select label="Category" placeholder="All categories" clearable value={categoryFilter} onChange={(value) => { setCategoryFilter(value); setTopicFilter(null); setSubtopicFilter(null); }} data={parents.map((item) => ({ value: item._id, label: item.name }))} />
