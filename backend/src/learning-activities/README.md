@@ -1068,3 +1068,32 @@ Days 1-5 and Day 10 were compared with their source outcome columns and retained
 **Unit 13 status:** 10/10 daily tables checked; 10/10 page references corrected; all Unit 13 outcome rows reviewed; Days 6-9 corrected.
 
 Source: *Nepali Teacher Guide, Grade 4*, first edition 2080, Unit 13, printed pages 214-232, https://tejbinayak.edu.np/wp-content/uploads/2025/06/TG-Nepali-Grade-4.pdf.
+
+
+### Unit 14 — जुनतारा छुन: source-page and outcome-column audit
+
+The ten daily learning-outcome tables for Unit 14 were checked against the rendered first-edition 2080 PDF pages. The verified references are:
+
+| Day | PDF page index | Printed page |
+|---:|---:|---:|
+| 1 | 237 | 235 |
+| 2 | 238 | 236 |
+| 3 | 240 | 238 |
+| 4 | 241 | 239 |
+| 5 | 242 | 240 |
+| 6 | 244 | 242 |
+| 7 | 245 | 243 |
+| 8 | 247 | 245 |
+| 9 | 248 | 246 |
+| 10 | 249 | 247 |
+
+The outcome-column review found three issues:
+- **Day 3:** the source lists a poem-meaning/interpretation outcome and a poem-based question-answer outcome. The seed previously split the meaning outcome into two nearly duplicate rows (“explain the message” and “write the overall meaning”). These were consolidated into one outcome.
+- **Day 7:** the source is about grammatical **person** agreement (पुरुष सङ्गति), not gender agreement. The English wording has been corrected.
+- **Day 10:** the learning-outcome column lists poem composition. “Present a creative work to the class” was a teaching/presentation activity, not a separate learning outcome, and has been removed.
+
+The other seeded outcomes for Days 1-2, 4-6 and 8-9 were compared with the source columns and retained. The unit now contributes **23 normalized outcomes across 10 days**, down from 25. Overall seed totals are **429 outcomes across 159 lesson-day records**. No database import or staging/production write has been performed.
+
+**Unit 14 status:** 10/10 daily tables checked; 10/10 page references verified/corrected; all seeded outcomes compared with the learning-outcome column; Day 3, Day 7 and Day 10 corrected.
+
+Source: *Nepali Teacher Guide, Grade 4*, first edition 2080, Unit 14, printed pages 234-247, https://tejbinayak.edu.np/wp-content/uploads/2025/06/TG-Nepali-Grade-4.pdf.
