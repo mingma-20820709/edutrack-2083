@@ -4,7 +4,7 @@ type TaxonomyCategory = {
   slug: string;
   name: string;
   nameNepali: string;
-  scope: 'NEPAL' | 'WORLD';
+  scope: 'NEPAL' | 'WORLD' | 'IQ';
   subcategories: Array<{ slug: string; name: string; nameNepali: string }>;
 };
 
@@ -190,9 +190,65 @@ const taxonomy: TaxonomyCategory[] = [
     { slug: 'world-science-news', name: 'Science and Technology News', nameNepali: 'विज्ञान तथा प्रविधि समाचार' },
     { slug: 'summits-conferences', name: 'Summits and Conferences', nameNepali: 'शिखर सम्मेलन तथा गोष्ठीहरू' },
   ]},
+  { scope: 'IQ', slug: 'iq-reasoning', name: 'IQ and Reasoning', nameNepali: 'बौद्धिक क्षमता तथा तर्कशक्ति', subcategories: [
+    { slug: 'iq-verbal-reasoning', name: 'Verbal Reasoning', nameNepali: 'शाब्दिक तर्कशक्ति' },
+    { slug: 'iq-numerical-reasoning', name: 'Numerical Reasoning', nameNepali: 'संख्यात्मक तर्कशक्ति' },
+    { slug: 'iq-logical-reasoning', name: 'Logical Reasoning', nameNepali: 'तार्किक तर्कशक्ति' },
+    { slug: 'iq-analytical-reasoning', name: 'Analytical Reasoning', nameNepali: 'विश्लेषणात्मक तर्कशक्ति' },
+    { slug: 'iq-pattern-recognition', name: 'Pattern Recognition', nameNepali: 'ढाँचा पहिचान' },
+    { slug: 'iq-spatial-reasoning', name: 'Spatial Reasoning', nameNepali: 'स्थानिक तर्कशक्ति' },
+    { slug: 'iq-nonverbal-reasoning', name: 'Non-verbal Reasoning', nameNepali: 'अशाब्दिक तर्कशक्ति' },
+    { slug: 'iq-puzzles-brainteasers', name: 'Puzzles and Brainteasers', nameNepali: 'पहेली तथा मस्तिष्क परीक्षण' },
+  ]},
 ];
 
 const topicsBySubcategory: Record<string, Array<{ slug: string; name: string; nameNepali: string }>> = {
+  'iq-verbal-reasoning': [
+    { slug: 'iq-analogies', name: 'Analogies', nameNepali: 'सादृश्यता' },
+    { slug: 'iq-classification', name: 'Classification and Odd One Out', nameNepali: 'वर्गीकरण तथा फरक वस्तु' },
+    { slug: 'iq-word-relations', name: 'Word Relationships', nameNepali: 'शब्द सम्बन्ध' },
+    { slug: 'iq-coding-decoding', name: 'Coding and Decoding', nameNepali: 'सांकेतिक भाषा' },
+  ],
+  'iq-numerical-reasoning': [
+    { slug: 'iq-number-series', name: 'Number Series', nameNepali: 'संख्या श्रृङ्खला' },
+    { slug: 'iq-missing-numbers', name: 'Missing Numbers', nameNepali: 'हराएका संख्याहरू' },
+    { slug: 'iq-mathematical-operations', name: 'Mathematical Operations', nameNepali: 'गणितीय संक्रियाहरू' },
+    { slug: 'iq-quantitative-comparison', name: 'Quantitative Comparison', nameNepali: 'परिमाणात्मक तुलना' },
+  ],
+  'iq-logical-reasoning': [
+    { slug: 'iq-statements-conclusions', name: 'Statements and Conclusions', nameNepali: 'कथन तथा निष्कर्ष' },
+    { slug: 'iq-syllogisms', name: 'Syllogisms', nameNepali: 'न्यायवाक्य' },
+    { slug: 'iq-blood-relations', name: 'Family and Relationship Problems', nameNepali: 'पारिवारिक तथा नाता सम्बन्ध' },
+    { slug: 'iq-direction-sense', name: 'Direction Sense', nameNepali: 'दिशा ज्ञान' },
+  ],
+  'iq-analytical-reasoning': [
+    { slug: 'iq-seating-arrangements', name: 'Seating Arrangements', nameNepali: 'बसाइ व्यवस्थापन' },
+    { slug: 'iq-order-ranking', name: 'Order and Ranking', nameNepali: 'क्रम तथा श्रेणी' },
+    { slug: 'iq-calendar-clock', name: 'Calendar and Clock', nameNepali: 'पात्रो तथा घडी' },
+    { slug: 'iq-condition-based-puzzles', name: 'Condition-based Puzzles', nameNepali: 'सर्तमा आधारित पहेली' },
+  ],
+  'iq-pattern-recognition': [
+    { slug: 'iq-figure-series', name: 'Figure Series', nameNepali: 'आकृति श्रृङ्खला' },
+    { slug: 'iq-missing-patterns', name: 'Missing Patterns', nameNepali: 'हराएका ढाँचाहरू' },
+    { slug: 'iq-matrix-reasoning', name: 'Matrix Reasoning', nameNepali: 'म्याट्रिक्स तर्क' },
+  ],
+  'iq-spatial-reasoning': [
+    { slug: 'iq-mirror-images', name: 'Mirror Images', nameNepali: 'ऐना प्रतिबिम्ब' },
+    { slug: 'iq-water-images', name: 'Water Images', nameNepali: 'पानीमा देखिने प्रतिबिम्ब' },
+    { slug: 'iq-paper-folding-cutting', name: 'Paper Folding and Cutting', nameNepali: 'कागज पट्याउने तथा काट्ने' },
+    { slug: 'iq-rotation-views', name: 'Rotation and Different Views', nameNepali: 'घुमाइ तथा विभिन्न दृश्य' },
+  ],
+  'iq-nonverbal-reasoning': [
+    { slug: 'iq-figure-classification', name: 'Figure Classification', nameNepali: 'आकृति वर्गीकरण' },
+    { slug: 'iq-figure-completion', name: 'Figure Completion', nameNepali: 'आकृति पूरा गर्ने' },
+    { slug: 'iq-embedded-figures', name: 'Embedded Figures', nameNepali: 'लुकेका आकृतिहरू' },
+    { slug: 'iq-cube-dice', name: 'Cubes and Dice', nameNepali: 'घन तथा पासा' },
+  ],
+  'iq-puzzles-brainteasers': [
+    { slug: 'iq-matchstick-puzzles', name: 'Matchstick Puzzles', nameNepali: 'सलाईका काँटीका पहेली' },
+    { slug: 'iq-sequence-puzzles', name: 'Sequence Puzzles', nameNepali: 'क्रम पहेली' },
+    { slug: 'iq-lateral-thinking', name: 'Lateral Thinking', nameNepali: 'अलग सोचाइका पहेली' },
+  ],
   'modern-nepal': [
     { slug: 'nepal-unification', name: 'Unification of Nepal', nameNepali: 'नेपालको एकीकरण' },
     { slug: 'rana-period', name: 'Rana Period', nameNepali: 'राणा शासनकाल' },
@@ -319,13 +375,13 @@ async function main() {
   const existingSeeded = await collection.countDocuments({ scope: 'global', slug: { $in: slugs } });
   console.log(JSON.stringify({
     mode: mode === '--apply' ? 'apply' : 'dry-run',
-    scopes: ['NEPAL', 'WORLD'],
+    scopes: ['NEPAL', 'WORLD', 'IQ'],
     categories: taxonomy.length,
     subcategories: subcategoryCount,
     topics: topicCount,
     totalNodes: taxonomy.length + subcategoryCount + topicCount,
     alreadyPresent: existingSeeded,
-    estimatedCreates: taxonomy.length + subcategoryCount - existingSeeded,
+    estimatedCreates: Math.max(taxonomy.length + subcategoryCount + topicCount - existingSeeded, 0),
     note: 'Idempotent by stable slug. Only taxonomy nodes are written; no facts or questions are generated.',
   }, null, 2));
 
@@ -333,7 +389,7 @@ async function main() {
     await collection.bulkWrite(rootOps, { ordered: false });
     await collection.bulkWrite(childOps, { ordered: false });
     if (topicOps.length) await collection.bulkWrite(topicOps, { ordered: false });
-    console.log('Independent GK Nepal/World taxonomy seeded.');
+    console.log('Independent GK Nepal/World/IQ taxonomy seeded.');
   }
 }
 
