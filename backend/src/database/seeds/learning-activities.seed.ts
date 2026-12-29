@@ -3477,7 +3477,7 @@ const gradeFourNepaliTeacherGuideRows: Array<{ day: number; pdfPage: number; pri
     ],
   },
   {
-    day: 1, pdfPage: 31, printedPage: 23, unitCode: 'MURTI', themeTitle: 'सुनको मूर्ति',
+    day: 1, pdfPage: 23, printedPage: 22, unitCode: 'MURTI', themeTitle: 'सुनको मूर्ति',
     outcomes: [
       { skillArea: 'reading', indicator: 'Identify the context of the story and discuss it.' },
       { skillArea: 'reading', indicator: 'Read paragraphs 1–5 aloud at an appropriate pace, observing pauses and punctuation.' },
