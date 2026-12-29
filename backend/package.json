@@ -33,7 +33,8 @@
     "audit:school-integration": "node --env-file=.env.school-test --import tsx src/database/seeds/school-integration-audit.ts",
     "seed:grade10-curriculum": "node --env-file=.env --import tsx src/database/seeds/grade10-curriculum.seed.ts",
     "seed:learning-activities": "node --env-file=.env --import tsx src/database/seeds/learning-activities.seed.ts",
-    "validate:learning-activities": "node --import tsx src/database/seeds/learning-activities.seed.ts --validate-only"
+    "validate:learning-activities": "node --import tsx src/database/seeds/learning-activities.seed.ts --validate-only",
+    "validate:grade10-curriculum": "node --import tsx src/database/seeds/grade10-curriculum.seed.ts --validate-only"
   },
   "dependencies": {
     "@nestjs/common": "^12.0.1",
