@@ -2,6 +2,7 @@ import { Module } from '@nestjs/common';
 import { MongooseModule } from '@nestjs/mongoose';
 import { CdcCurriculumController } from './cdc-curriculum.controller.js';
 import { CdcCurriculumService } from './cdc-curriculum.service.js';
+import { LearningActivitiesModule } from '../learning-activities/learning-activities.module.js';
 import {
   CdcCurriculumLesson, CdcCurriculumLessonSchema,
   CdcCurriculumSubject, CdcCurriculumSubjectSchema,
@@ -14,6 +15,7 @@ import {
 
 @Module({
   imports: [
+    LearningActivitiesModule,
     MongooseModule.forFeature([
       { name: CdcCurriculumSubject.name, schema: CdcCurriculumSubjectSchema },
       { name: CdcCurriculumUnit.name, schema: CdcCurriculumUnitSchema },
