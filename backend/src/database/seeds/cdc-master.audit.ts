@@ -92,7 +92,7 @@ async function main() {
         }
         const verification = row.verificationStatus ?? 'missing';
         addCount(verificationTotals, verification);
-        if (!['verified', 'needs_review', 'draft'].includes(verification)) {
+        if (!['verified', 'catalog_verified', 'needs_review', 'draft'].includes(verification)) {
           errors.push(`${name}/${collection}/${row.code}: invalid verificationStatus "${verification}".`);
         }
       }
