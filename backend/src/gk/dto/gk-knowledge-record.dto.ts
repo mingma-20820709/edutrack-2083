@@ -9,6 +9,13 @@ export class GkKnowledgeAttributeDto {
   @IsOptional() @IsString() @MaxLength(3000) textValue?: string;
   @IsOptional() @Type(() => Number) @IsNumber() numberValue?: number;
   @IsOptional() @Type(() => Date) @IsDate() dateValue?: Date;
+  @IsOptional() @Type(() => Date) @IsDate() dateRangeStart?: Date;
+  @IsOptional() @Type(() => Date) @IsDate() dateRangeEnd?: Date;
+  @IsOptional() @IsString() @MaxLength(300) locationName?: string;
+  @IsOptional() @IsString() @MaxLength(300) locationAddress?: string;
+  @IsOptional() @IsString() @MaxLength(120) locationCountry?: string;
+  @IsOptional() @Type(() => Number) @IsNumber() latitude?: number;
+  @IsOptional() @Type(() => Number) @IsNumber() longitude?: number;
   @IsOptional() @IsBoolean() booleanValue?: boolean;
   @IsOptional() @IsMongoId() recordValue?: string;
   @IsOptional() @IsString() @MaxLength(300) displayValue?: string;
