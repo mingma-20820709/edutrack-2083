@@ -28,6 +28,24 @@ describe('GkService', () => {
     );
   });
 
+  it('requires image-based questions to reference an image asset', () => {
+    expect(() => (service as any).assertMediaConfiguration('IMAGE', 'image', 'https://cdn.example.test/q.png', 'audio'))
+      .toThrow(/must use an image media asset/);
+    expect(() => (service as any).assertMediaConfiguration('IMAGE', 'image', '', 'image'))
+      .toThrow(/media URL is required/);
+    expect(() => (service as any).assertMediaConfiguration('IMAGE', 'image', 'https://cdn.example.test/q.png', 'image'))
+      .not.toThrow();
+  });
+
+  it('matches non-text presentation types to their media asset types', () => {
+    expect(() => (service as any).assertMediaConfiguration('TEXT', 'audio', 'https://cdn.example.test/q.mp3', 'image'))
+      .toThrow(/requires a audio media asset/);
+    expect(() => (service as any).assertMediaConfiguration('TEXT', 'diagram', 'https://cdn.example.test/q.png', 'image'))
+      .not.toThrow();
+    expect(() => (service as any).assertMediaConfiguration('TEXT', 'text', undefined, undefined))
+      .not.toThrow();
+  });
+
   it('accepts a correction report only for a currently published global question', async () => {
     const questionId = new Types.ObjectId();
     const reporterId = new Types.ObjectId();
