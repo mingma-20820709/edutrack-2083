@@ -8,7 +8,7 @@ import { notifications } from '@mantine/notifications';
 import api from '../../lib/api';
 import { useAuth } from '../../lib/useAuth';
 
-type GkCategory = { _id: string; name: string; nameNepali?: string; slug: string; parentId?: string | null; knowledgeScope?: 'NEPAL' | 'WORLD' | 'IQ' | 'IQ' };
+type GkCategory = { _id: string; name: string; nameNepali?: string; slug: string; parentId?: string | null; knowledgeScope?: 'NEPAL' | 'WORLD' | 'IQ' };
 type GkOption = { text: string; textNepali?: string; isCorrect: boolean; knowledgeRecordId?: string | { _id: string; title: string; titleNepali?: string; sources?: Array<{ name: string; url?: string }> } };
 type GkQuestion = {
   _id: string; text: string; textNepali?: string; type: string; options: GkOption[];
