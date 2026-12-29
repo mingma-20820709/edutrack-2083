@@ -260,6 +260,13 @@ describe('GkService', () => {
     expect(normalize('ＡＢＣ')).toBe(normalize('ABC'));
   });
 
+  it('rejects duplicate knowledge provenance references within a question list', () => {
+    const validate = (service as unknown as { assertUniqueKnowledgeRecordIds: (ids: string[]) => void }).assertUniqueKnowledgeRecordIds.bind(service);
+    const id = new Types.ObjectId().toString();
+    expect(() => validate([id, id])).toThrow(BadRequestException);
+    expect(() => validate([id, new Types.ObjectId().toString()])).not.toThrow();
+  });
+
   it('requires every linked GK knowledge record to be approved and verified', async () => {
     const id = new Types.ObjectId();
     knowledgeModel.find.mockReturnValue({
