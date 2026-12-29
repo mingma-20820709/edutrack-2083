@@ -129,6 +129,25 @@ export function PlatformDashboardPage() {
         </SimpleGrid>
 
         <Card radius="lg" p="lg" className="platform-panel">
+          <Group justify="space-between" align="center" mb="sm">
+            <div>
+              <Text fw={700}>Independent GK · Global content control</Text>
+              <Text size="xs" c="dimmed">Centrally governed knowledge and reusable questions for every school.</Text>
+            </div>
+            <Badge color="teal" variant="light">Platform owned</Badge>
+          </Group>
+          <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="sm">
+            <Button component={Link} to="/platform/gk-knowledge" variant="light" leftSection={<IconSchool size={16} />}>
+              Manage knowledge records
+            </Button>
+            <Button component={Link} to="/platform/gk-bank" variant="light" leftSection={<IconChartBar size={16} />}>
+              Review GK questions
+            </Button>
+          </SimpleGrid>
+          <Text size="xs" c="dimmed" mt="sm">Schools can browse published questions; only Platform Admin can create, verify, approve, reject or archive canonical content.</Text>
+        </Card>
+
+        <Card radius="lg" p="lg" className="platform-panel">
           <Group justify="space-between" mb="md">
             <div>
               <Text fw={700}>Tenant Growth · Last 12 Months</Text>
