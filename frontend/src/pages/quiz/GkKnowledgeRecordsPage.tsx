@@ -14,7 +14,7 @@ type GkCategory = {
   nameNepali?: string;
   slug: string;
   parentId?: string | null;
-  knowledgeScope?: 'NEPAL' | 'WORLD' | 'IQ' | 'IQ';
+  knowledgeScope?: 'NEPAL' | 'WORLD' | 'IQ';
 };
 type GkKnowledgeRecord = {
   _id: string;
@@ -429,7 +429,7 @@ export function GkKnowledgeRecordsPage() {
         <Stack>
           <Text size="sm" c="dimmed">Add one fact or entity record. Attach a reliable source. Publication still requires platform review.</Text>
           <SimpleGrid cols={{ base: 1, sm: 2 }}>
-            <Select label="Knowledge scope" value={form.knowledgeScope} onChange={(value) => setForm((old) => ({ ...old, knowledgeScope: (value || 'NEPAL') as 'NEPAL' | 'WORLD' | 'IQ', categoryId: '', subcategoryId: '', topicId: '' }))} data={[{ value: 'NEPAL', label: 'Nepal GK' }, { value: 'WORLD', label: 'World GK' }]} />
+            <Select label="Knowledge scope" value={form.knowledgeScope} onChange={(value) => setForm((old) => ({ ...old, knowledgeScope: (value || 'NEPAL') as 'NEPAL' | 'WORLD' | 'IQ', categoryId: '', subcategoryId: '', topicId: '' }))} data={[{ value: 'NEPAL', label: 'Nepal GK' }, { value: 'WORLD', label: 'World GK' }, { value: 'IQ', label: 'IQ & Reasoning' }]} />
             <TextInput label="Record type" required value={form.recordType} onChange={(event) => setForm((old) => ({ ...old, recordType: event.currentTarget.value }))} placeholder="PERSON, EVENT, PLACE, RIVER…" />
             <Select label="Category" required value={form.categoryId || null} onChange={(value) => setForm((old) => ({ ...old, categoryId: value || '', subcategoryId: '', topicId: '' }))} data={roots.map((item) => ({ value: item._id, label: item.name }))} />
             <Select label="Subcategory" clearable value={form.subcategoryId || null} onChange={(value) => setForm((old) => ({ ...old, subcategoryId: value || '', topicId: '' }))} data={subcategories.map((item) => ({ value: item._id, label: item.name }))} />
