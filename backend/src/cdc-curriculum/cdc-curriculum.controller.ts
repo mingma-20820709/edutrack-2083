@@ -3,7 +3,7 @@ import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard.js';
 import { RolesGuard } from '../auth/guards/roles.guard.js';
 import { Roles } from '../auth/decorators/roles.decorator.js';
-import { ACADEMIC_STAFF_ROLES } from '../users/schemas/user.schema.js';
+import { ACADEMIC_STAFF_ROLES, UserRole } from '../users/schemas/user.schema.js';
 import { CdcCurriculumService } from './cdc-curriculum.service.js';
 
 @ApiTags('CDC curriculum')
@@ -24,7 +24,7 @@ export class CdcCurriculumController {
   tree(@Query() query: Record<string, string>) { return this.service.contentTree(query); }
 
   @Post('records/:collection')
-  @Roles('admin', 'academic_coordinator', 'academic_head', 'principal')
+  @Roles(UserRole.ADMIN, UserRole.ACADEMIC_COORDINATOR, UserRole.ACADEMIC_HEAD, UserRole.PRINCIPAL)
   createDraft(
     @Param('collection') collection: string,
     @Body() body: Record<string, unknown>,
