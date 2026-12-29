@@ -335,8 +335,8 @@ export class GkService {
 
   async review(id: string, dto: ReviewGkQuestionDto, reviewerId: string) {
     const question = await this.getQuestion(id);
-    if (dto.status === 'approved' && question.verificationStatus !== 'verified') {
-      throw new BadRequestException('Verify the source and accuracy before approving this GK question');
+    if (dto.status === 'approved' && (question.verificationStatus !== 'verified' || (!question.sourceName?.trim() && !question.sourceUrl?.trim()))) {
+      throw new BadRequestException('Verify the question and attach a source reference before approving it');
     }
     question.status = dto.status;
     question.reviewedBy = new Types.ObjectId(reviewerId);
