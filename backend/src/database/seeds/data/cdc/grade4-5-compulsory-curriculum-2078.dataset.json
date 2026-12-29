@@ -39,6 +39,16 @@
       "publicationYear": "2076 BS",
       "sourceType": "official_framework_catalogue_record",
       "retrievedAt": "2026-12-28"
+    },
+    {
+      "code": "CDC-CATALOG-G4-TEXTBOOKS",
+      "title": "CDC Library — Textbook Grade Four catalogue",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://lib.moecdc.gov.np/catalog/opac_css/index.php?id=14&lvl=etagere_see",
+      "publicationYear": "2079 BS",
+      "retrievedAt": "2026-12-29",
+      "sourceType": "official_textbook_catalogue",
+      "notes": "Official CDC Library Grade Four textbook shelf. Catalogue entries identify the listed Grade 4 titles and publication year 2079 BS. Used only for bibliographic textbook records; no unit, lesson or textbook content is inferred from the catalogue."
     }
   ],
   "collections": {
@@ -640,7 +650,98 @@
         "description": "Table 4, printed page 7, gives 4 पाठ्यघण्टा and 128 annual working hours for the shared Grade 4–5 curriculum structure. The table does not label पाठ्यघण्टा as weekly periods. The mother-tongue/local subject curriculum and materials are developed locally."
       }
     ],
-    "cdc_textbooks": [],
+    "cdc_textbooks": [
+      {
+        "code": "CDC-BAS2078-G4-ENGLISH-TEXTBOOK-2079",
+        "title": "English grade 4, 2079",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCode": "BAS2078-G4-ENGLISH",
+        "publisher": "Curriculum Development Centre, Nepal",
+        "publicationYear": "2079 BS",
+        "language": "English",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-CATALOG-G4-TEXTBOOKS"
+        ]
+      },
+      {
+        "code": "CDC-BAS2078-G4-MATHEMATICS-TEXTBOOK-2079",
+        "title": "गणित कक्षा ४, २०७९",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G4-MATHEMATICS",
+        "publisher": "Curriculum Development Centre, Nepal",
+        "publicationYear": "2079 BS",
+        "language": "Nepali",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-CATALOG-G4-TEXTBOOKS"
+        ]
+      },
+      {
+        "code": "CDC-BAS2078-G4-NEPALI-TEXTBOOK-2079",
+        "title": "नेपाली कक्षा ४, २०७९",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "NEPALI",
+        "curriculumSubjectCode": "BAS2078-G4-NEPALI",
+        "publisher": "Curriculum Development Centre, Nepal",
+        "publicationYear": "2079 BS",
+        "language": "Nepali",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-CATALOG-G4-TEXTBOOKS"
+        ]
+      },
+      {
+        "code": "CDC-BAS2078-G4-SCIENCE-TECHNOLOGY-TEXTBOOK-2079",
+        "title": "विज्ञान तथा प्रविधि कक्षा ४, २०७९",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G4-SCIENCE-TECHNOLOGY",
+        "publisher": "Curriculum Development Centre, Nepal",
+        "publicationYear": "2079 BS",
+        "language": "Nepali",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-CATALOG-G4-TEXTBOOKS"
+        ]
+      },
+      {
+        "code": "CDC-BAS2078-G4-SOCIAL-STUDIES-HUMAN-VALUES-TEXTBOOK-2079",
+        "title": "सामाजिक अध्ययन तथा मानव मूल्य शिक्षा कक्षा ४, २०७९",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "SOCIAL-STUDIES-HUMAN-VALUES",
+        "curriculumSubjectCode": "BAS2078-G4-SOCIAL-STUDIES-HUMAN-VALUES",
+        "publisher": "Curriculum Development Centre, Nepal",
+        "publicationYear": "2079 BS",
+        "language": "Nepali",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-CATALOG-G4-TEXTBOOKS"
+        ]
+      },
+      {
+        "code": "CDC-BAS2078-G4-HEALTH-PHYSICAL-CREATIVE-ARTS-TEXTBOOK-2079",
+        "title": "स्वास्थ्य, शारीरिक तथा सिर्जनात्मक कला, कक्षा ४, २०७९",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "curriculumSubjectCode": "BAS2078-G4-HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "publisher": "Curriculum Development Centre, Nepal",
+        "publicationYear": "2079 BS",
+        "language": "Nepali",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-CATALOG-G4-TEXTBOOKS"
+        ]
+      }
+    ],
     "cdc_textbook_editions": [],
     "cdc_content_nodes": [
       {
