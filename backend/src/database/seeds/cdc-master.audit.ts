@@ -120,7 +120,7 @@ async function main() {
         }
         if (collection === 'cdc_content_nodes') {
           const links = Array.isArray(row.curriculumSubjectCodes) ? row.curriculumSubjectCodes : [];
-          if (!row.textbookCode && !row.curriculumSubjectCode && links.length === 0 && !row.parentCode && row.nodeType !== 'NATIONAL_ASSESSMENT_FRAMEWORK') {
+          if (!row.textbookCode && !row.curriculumSubjectCode && links.length === 0 && row.nodeType !== 'NATIONAL_ASSESSMENT_FRAMEWORK') {
             errors.push(`${name}/cdc_content_nodes/${row.code}: no curriculum-subject or textbook link.`);
           }
           for (const link of links) {
