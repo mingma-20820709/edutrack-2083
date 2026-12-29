@@ -88,6 +88,46 @@ describe('GkService', () => {
     expect(question.text).toBe('Original question');
   });
 
+  it('hides not-yet-valid and expired knowledge records from school users while retaining admin archive access', async () => {
+    const now = new Date();
+    const queryChain: any = {
+      sort: vi.fn().mockReturnThis(),
+      skip: vi.fn().mockReturnThis(),
+      limit: vi.fn().mockReturnThis(),
+      populate: vi.fn().mockReturnThis(),
+      lean: vi.fn().mockResolvedValue([]),
+    };
+    knowledgeModel.find.mockReturnValue(queryChain);
+    knowledgeModel.countDocuments.mockResolvedValue(0);
+
+    await service.knowledgeRecords({} as any, UserRole.TEACHER);
+
+    const publicFilter = knowledgeModel.find.mock.calls[0][0];
+    expect(publicFilter.status).toBe('approved');
+    expect(publicFilter.verificationStatus).toBe('verified');
+    expect(publicFilter.$and).toHaveLength(2);
+    expect(publicFilter.$and[0].$or).toEqual([
+      { validFrom: { $exists: false } }, { validFrom: null }, { validFrom: { $lte: expect.any(Date) } },
+    ]);
+    expect(publicFilter.$and[1].$or).toEqual([
+      { validUntil: { $exists: false } }, { validUntil: null }, { validUntil: { $gte: expect.any(Date) } },
+    ]);
+
+    vi.clearAllMocks();
+    const adminChain: any = {
+      sort: vi.fn().mockReturnThis(),
+      skip: vi.fn().mockReturnThis(),
+      limit: vi.fn().mockReturnThis(),
+      populate: vi.fn().mockReturnThis(),
+      lean: vi.fn().mockResolvedValue([]),
+    };
+    knowledgeModel.find.mockReturnValue(adminChain);
+    knowledgeModel.countDocuments.mockResolvedValue(0);
+    await service.knowledgeRecords({} as any, UserRole.PLATFORM_ADMIN);
+    const adminFilter = knowledgeModel.find.mock.calls[0][0];
+    expect(adminFilter.$and).toBeUndefined();
+  });
+
   it('rejects empty bulk knowledge imports before querying the database', async () => {
     await expect(service.importKnowledgeRecords([], 'preview', String(new Types.ObjectId())))
       .rejects.toThrow(/at least one knowledge record/);
