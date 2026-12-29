@@ -505,6 +505,18 @@ export class GkService {
   private assertKnowledgeAttributes(attributes: any[]) {
     for (const item of attributes) {
       const key = String(item.key || 'Unknown');
+      if (item.semanticType) {
+        const entityTypes = ['PERSON', 'COUNTRY', 'PROVINCE', 'DISTRICT', 'CITY', 'PLACE', 'RIVER', 'LAKE', 'MOUNTAIN', 'ORGANISATION', 'EVENT', 'BOOK', 'LANGUAGE', 'TEXT'];
+        const compatible = item.semanticType === 'DATE' ? item.valueType === 'DATE'
+          : item.semanticType === 'YEAR' ? item.valueType === 'YEAR'
+            : item.semanticType === 'BOOLEAN' ? item.valueType === 'BOOLEAN'
+              : ['NUMBER', 'CURRENCY', 'DURATION'].includes(item.semanticType) ? ['NUMBER', 'YEAR'].includes(item.valueType)
+                : entityTypes.includes(item.semanticType) ? ['TEXT', 'LOCATION'].includes(item.valueType)
+                  : false;
+        if (!compatible) {
+          throw new BadRequestException(`Attribute ${key} semantic type ${item.semanticType} is incompatible with value type ${item.valueType}`);
+        }
+      }
       const scalarFields = ['textValue', 'numberValue', 'dateValue', 'booleanValue', 'recordValue'];
       const scalarCount = scalarFields.filter((field) => item[field] !== undefined && item[field] !== null).length;
       const hasScalar = scalarCount > 0;
