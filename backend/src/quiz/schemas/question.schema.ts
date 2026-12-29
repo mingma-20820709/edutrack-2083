@@ -47,6 +47,10 @@ export class QuestionOption {
   @Prop({ trim: true, maxlength: 500 })
   textNepali?: string;
 
+  // Present only on option snapshots sourced from the independent public GK bank.
+  @Prop({ type: Types.ObjectId, ref: 'GkKnowledgeRecord' })
+  knowledgeRecordId?: Types.ObjectId;
+
   @Prop({ default: false })
   isCorrect: boolean;
 }
