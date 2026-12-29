@@ -142,7 +142,7 @@ const sources: SourceSeed[] = [
     documentType: 'teacher_guide', curriculumVersion: '2080', publishedYearBs: 2080,
     officialUrl: 'https://giwmscdnone.gov.np/media/pdf_upload/%E0%A4%A8%E0%A5%87%E0%A4%AA%E0%A4%BE%E0%A4%B2%E0%A5%80%20%E0%A4%95%E0%A4%95%E0%A5%8D%E0%A4%B7%E0%A4%BE%20%E0%A5%AA%20%E0%A5%A8%E0%A5%A6%E0%A5%AE%E0%A5%A6_vyjkxhb.pdf',
     verificationStatus: 'document_verified',
-    verificationNote: 'Official CDC-published Grade 4 Nepali teacher guide, first edition 2080, inspected. It contains lesson-wise learning outcomes, facilitation activities and assessment prompts across 15 units. Use it to source Grade 4 Nepali lesson/theme outcomes; do not treat suggested lesson activities as curriculum-mandated outcomes. An initial extraction of 437 normalized English learning outcomes is now seeded across 159 lesson-day records in all 15 units, with lesson-day and physical PDF/printed-page provenance. The matching first-edition 2080 guide is a 271-page PDF. Units 1-11 have completed first-pass outcome-column audits and source-page checks; Units 12-15 and any further wording corrections remain under audit. These counts describe seed-file records only, not database imports.',
+    verificationNote: 'Official CDC-published Grade 4 Nepali teacher guide, first edition 2080, inspected. It contains lesson-wise learning outcomes, facilitation activities and assessment prompts across 15 units. Use it to source Grade 4 Nepali lesson/theme outcomes; do not treat suggested lesson activities as curriculum-mandated outcomes. An initial extraction of 437 normalized English learning outcomes is now seeded across 159 lesson-day records in all 15 units, with lesson-day and physical PDF/printed-page provenance. The matching first-edition 2080 guide is a 271-page PDF. Units 1-12 have completed first-pass outcome-column audits and source-page checks; Units 13-15 and any further wording corrections remain under audit. These counts describe seed-file records only, not database imports.',
   },
   {
     sourceCode: 'CDC-STUDENT-ASSESSMENT-GUIDE-G1-3-2076',
@@ -4285,7 +4285,7 @@ const gradeFourNepaliTeacherGuideRows: Array<{ day: number; pdfPage: number; pri
     ],
   },
   {
-    day: 1, pdfPage: 197, printedPage: 195, unitCode: 'NISAFF', themeTitle: 'निसाफ',
+    day: 1, pdfPage: 196, printedPage: 194, unitCode: 'NISAFF', themeTitle: 'निसाफ',
     outcomes: [
       { skillArea: 'speaking', indicator: 'Identify the context of the story and discuss it.' },
       { skillArea: 'reading', indicator: 'Read the story aloud within a measured time, observing appropriate pace, pauses and punctuation.' },
@@ -4293,7 +4293,7 @@ const gradeFourNepaliTeacherGuideRows: Array<{ day: number; pdfPage: number; pri
     ],
   },
   {
-    day: 2, pdfPage: 199, printedPage: 197, unitCode: 'NISAFF', themeTitle: 'निसाफ',
+    day: 2, pdfPage: 198, printedPage: 196, unitCode: 'NISAFF', themeTitle: 'निसाफ',
     outcomes: [
       { skillArea: 'reading', indicator: 'Read paragraphs seven through thirteen aloud with appropriate pace, pauses and expression.' },
       { skillArea: 'vocabulary', indicator: 'Pronounce story vocabulary, understand its meanings and use the words in sentences.' },
@@ -4302,7 +4302,7 @@ const gradeFourNepaliTeacherGuideRows: Array<{ day: number; pdfPage: number; pri
     ],
   },
   {
-    day: 3, pdfPage: 201, printedPage: 199, unitCode: 'NISAFF', themeTitle: 'निसाफ',
+    day: 3, pdfPage: 200, printedPage: 198, unitCode: 'NISAFF', themeTitle: 'निसाफ',
     outcomes: [
       { skillArea: 'reading', indicator: 'Read paragraphs eight through fourteen aloud with appropriate pace, pauses and expression.' },
       { skillArea: 'speaking', indicator: 'Pronounce the specified story words correctly.' },
@@ -4311,25 +4311,24 @@ const gradeFourNepaliTeacherGuideRows: Array<{ day: number; pdfPage: number; pri
     ],
   },
   {
-    day: 4, pdfPage: 203, printedPage: 201, unitCode: 'NISAFF', themeTitle: 'निसाफ',
+    day: 4, pdfPage: 202, printedPage: 200, unitCode: 'NISAFF', themeTitle: 'निसाफ',
     outcomes: [
-      { skillArea: 'vocabulary', indicator: 'Understand the meanings of words used in the lesson and use them in sentences.' },
-      { skillArea: 'vocabulary', indicator: 'Identify, understand and use vocabulary related to traditional measures and currency.' },
-      { skillArea: 'speaking', indicator: 'Present inferences, imagination and opinions based on the lesson content.' },
+      { skillArea: 'reading', indicator: 'Identify the structure of the story.' },
+      { skillArea: 'reading', indicator: 'Identify the events in the story.' },
+      { skillArea: 'writing', indicator: 'Write a profile of the characters in the story.' },
     ],
   },
   {
-    day: 5, pdfPage: 204, printedPage: 202, unitCode: 'NISAFF', themeTitle: 'निसाफ',
+    day: 5, pdfPage: 203, printedPage: 201, unitCode: 'NISAFF', themeTitle: 'निसाफ',
     outcomes: [
-      { skillArea: 'reading', indicator: 'Read the specified paragraph silently and demonstrate comprehension.' },
-      { skillArea: 'reading', indicator: 'Demonstrate comprehension of lesson-based questions through oral and written responses.' },
-      { skillArea: 'reading', indicator: 'Read the specified paragraph aloud within the allotted time.' },
-      { skillArea: 'speaking', indicator: 'Give oral answers to questions based on the lesson.' },
-      { skillArea: 'writing', indicator: 'Write answers to questions based on the lesson.' },
+      { skillArea: 'writing', indicator: 'Write the specified text accurately from dictation.' },
+      { skillArea: 'writing', indicator: 'Identify and note the main points from the story.' },
+      { skillArea: 'writing', indicator: 'Write a summary of the story.' },
+      { skillArea: 'writing', indicator: 'Write a message conveying the story’s main idea.' },
     ],
   },
   {
-    day: 6, pdfPage: 206, printedPage: 204, unitCode: 'NISAFF', themeTitle: 'निसाफ',
+    day: 6, pdfPage: 205, printedPage: 203, unitCode: 'NISAFF', themeTitle: 'निसाफ',
     outcomes: [
       { skillArea: 'vocabulary', indicator: 'Identify lesson vocabulary, understand its meanings and use the words.' },
       { skillArea: 'vocabulary', indicator: 'Identify and use collective nouns.' },
@@ -4352,16 +4351,17 @@ const gradeFourNepaliTeacherGuideRows: Array<{ day: number; pdfPage: number; pri
     ],
   },
   {
-    day: 9, pdfPage: 210, printedPage: 208, unitCode: 'NISAFF', themeTitle: 'निसाफ',
-    outcomes: [
-      { skillArea: 'language_structure', indicator: 'Identify and use grammatical gender agreement in sentences.' },
-    ],
-  },
-  {
-    day: 10, pdfPage: 211, printedPage: 209, unitCode: 'NISAFF', themeTitle: 'निसाफ',
+    day: 9, pdfPage: 211, printedPage: 209, unitCode: 'NISAFF', themeTitle: 'निसाफ',
     outcomes: [
       { skillArea: 'writing', indicator: 'Complete dictation accurately.' },
       { skillArea: 'language_structure', indicator: 'Identify and use words containing long इकार and long उकार vowel marks.' },
+    ],
+  },
+  {
+    day: 10, pdfPage: 213, printedPage: 211, unitCode: 'NISAFF', themeTitle: 'निसाफ',
+    outcomes: [
+      { skillArea: 'listening', indicator: 'Answer comprehension questions based on Listening Text 12.' },
+      { skillArea: 'writing', indicator: 'Write a directed story based on the specified instructions.' },
     ],
   },
   {
