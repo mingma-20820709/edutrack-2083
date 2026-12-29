@@ -3485,7 +3485,7 @@ const gradeFourNepaliTeacherGuideRows: Array<{ day: number; pdfPage: number; pri
     ],
   },
   {
-    day: 2, pdfPage: 33, printedPage: 25, unitCode: 'MURTI', themeTitle: 'सुनको मूर्ति',
+    day: 2, pdfPage: 25, printedPage: 24, unitCode: 'MURTI', themeTitle: 'सुनको मूर्ति',
     outcomes: [
       { skillArea: 'reading', indicator: 'Read the specified paragraphs silently and demonstrate comprehension.' },
       { skillArea: 'vocabulary', indicator: 'Pronounce lesson words, explain their meanings and use them in sentences.' },
@@ -3493,7 +3493,7 @@ const gradeFourNepaliTeacherGuideRows: Array<{ day: number; pdfPage: number; pri
     ],
   },
   {
-    day: 3, pdfPage: 34, printedPage: 27, unitCode: 'MURTI', themeTitle: 'सुनको मूर्ति',
+    day: 3, pdfPage: 26, printedPage: 25, unitCode: 'MURTI', themeTitle: 'सुनको मूर्ति',
     outcomes: [
       { skillArea: 'reading', indicator: 'Identify the structure of the story.' },
       { skillArea: 'reading', indicator: 'Identify the events in the textbook story.' },
@@ -3501,14 +3501,14 @@ const gradeFourNepaliTeacherGuideRows: Array<{ day: number; pdfPage: number; pri
     ],
   },
   {
-    day: 4, pdfPage: 35, printedPage: 28, unitCode: 'MURTI', themeTitle: 'सुनको मूर्ति',
+    day: 4, pdfPage: 27, printedPage: 26, unitCode: 'MURTI', themeTitle: 'सुनको मूर्ति',
     outcomes: [
       { skillArea: 'writing', indicator: 'Write a summary of the story.' },
       { skillArea: 'writing', indicator: 'Write the message or lesson conveyed by the story.' },
     ],
   },
   {
-    day: 5, pdfPage: 36, printedPage: 29, unitCode: 'MURTI', themeTitle: 'सुनको मूर्ति',
+    day: 5, pdfPage: 28, printedPage: 27, unitCode: 'MURTI', themeTitle: 'सुनको मूर्ति',
     outcomes: [
       { skillArea: 'vocabulary', indicator: 'Identify and use synonyms and antonyms.' },
     ],
