@@ -71,6 +71,7 @@ export class QueryGkKnowledgeRecordsDto {
   @IsOptional() @IsMongoId() topicId?: string;
   @IsOptional() @IsEnum(GK_KNOWLEDGE_STATUSES) status?: typeof GK_KNOWLEDGE_STATUSES[number];
   @IsOptional() @IsEnum(GK_VERIFICATION_STATES) verificationStatus?: typeof GK_VERIFICATION_STATES[number];
+  @IsOptional() @Type(() => Date) @IsDate() asOf?: Date;
   @IsOptional() @IsString() search?: string;
   @IsOptional() @Type(() => Number) page = 1;
   @IsOptional() @Type(() => Number) limit = 20;
