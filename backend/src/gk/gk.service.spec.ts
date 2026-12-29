@@ -282,7 +282,7 @@ describe('GkService', () => {
     expect(result).toMatchObject({ mode: 'apply', total: 1, ready: 1, duplicates: 0, inserted: 1 });
     const inserted = knowledgeModel.insertMany.mock.calls[0][0];
     expect(inserted[0]).toMatchObject({
-      scope: 'global', recordType: 'PLACE', verificationStatus: 'needs_review',
+      scope: 'global', recordType: 'PLACE', verificationStatus: 'unverified',
       status: 'pending', createdBy: userId,
     });
   });
