@@ -296,7 +296,11 @@ export class GkService {
     for (const item of attributes) {
       const key = String(item.key || 'Unknown');
       const scalarFields = ['textValue', 'numberValue', 'dateValue', 'booleanValue', 'recordValue'];
-      const hasScalar = scalarFields.some((field) => item[field] !== undefined && item[field] !== null);
+      const scalarCount = scalarFields.filter((field) => item[field] !== undefined && item[field] !== null).length;
+      const hasScalar = scalarCount > 0;
+      if (hasScalar && scalarCount !== 1) {
+        throw new BadRequestException(`Attribute ${key} must contain exactly one scalar value`);
+      }
       const hasDateRange = item.dateRangeStart !== undefined || item.dateRangeEnd !== undefined;
       const hasLocation = [item.locationName, item.locationAddress, item.locationCountry, item.latitude, item.longitude]
         .some((value) => value !== undefined && value !== null && value !== '');
