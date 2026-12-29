@@ -47,6 +47,7 @@ const emptyForm = {
   attributeKey: '',
   attributeType: 'TEXT',
   attributeValue: '',
+  attributeValueNepali: '',
   attributeEndValue: '',
   attributeLatitude: '',
   attributeLongitude: '',
@@ -63,6 +64,7 @@ export function GkKnowledgeRecordsPage() {
   const [scopeFilter, setScopeFilter] = useState<'NEPAL' | 'WORLD' | null>(null);
   const [statusFilter, setStatusFilter] = useState<string | null>(null);
   const [search, setSearch] = useState('');
+  const [generationLanguage, setGenerationLanguage] = useState<'english' | 'nepali' | 'bilingual'>('english');
   const [page, setPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
   const [total, setTotal] = useState(0);
@@ -170,6 +172,9 @@ export function GkKnowledgeRecordsPage() {
           if (form.attributeValue.trim()) attributes = [{ key, valueType: 'TEXT', textValue: form.attributeValue.trim() }];
       }
     }
+    if (form.attributeValueNepali.trim()) {
+      attributes = attributes.map((attribute) => ({ ...attribute, displayValueNepali: form.attributeValueNepali.trim() }));
+    }
     if (form.attributeType === 'LOCATION' && Boolean(form.attributeLatitude.trim()) !== Boolean(form.attributeLongitude.trim())) {
       notifications.show({ title: 'Incomplete coordinates', message: 'Enter both latitude and longitude, or leave both blank.', color: 'yellow' });
       return;
@@ -209,7 +214,7 @@ export function GkKnowledgeRecordsPage() {
       await api.post('/gk/questions/generate-from-knowledge', {
         knowledgeRecordId: record._id,
         attributeKey,
-        language: 'english',
+        language: generationLanguage,
         difficulty: 'medium',
       });
       notifications.show({
@@ -262,6 +267,7 @@ export function GkKnowledgeRecordsPage() {
         </Group>
         <Group align="end" mb="md" grow>
           <TextInput label="Search" placeholder="Search English or Nepali records" leftSection={<IconSearch size={16} />} value={search} onChange={(event) => setSearch(event.currentTarget.value)} onKeyDown={(event) => { if (event.key === 'Enter') void loadRecords(1); }} />
+          <Select label="Question language" value={generationLanguage} onChange={(value) => setGenerationLanguage((value || 'english') as typeof generationLanguage)} data={[{ value: 'english', label: 'English' }, { value: 'nepali', label: 'Nepali' }, { value: 'bilingual', label: 'Bilingual' }]} />
           <Select label="Scope" clearable value={scopeFilter} onChange={(value) => setScopeFilter((value as 'NEPAL' | 'WORLD' | null) || null)} data={[{ value: 'NEPAL', label: 'Nepal GK' }, { value: 'WORLD', label: 'World GK' }]} />
           {canManage && <Select label="Status" clearable value={statusFilter} onChange={setStatusFilter} data={['draft', 'pending', 'approved', 'rejected'].map((value) => ({ value, label: value[0].toUpperCase() + value.slice(1) }))} />}
           <Button variant="light" onClick={() => void loadRecords(1)}>Apply</Button>
@@ -348,6 +354,7 @@ export function GkKnowledgeRecordsPage() {
               <TextInput label="Longitude (optional)" type="number" value={form.attributeLongitude} onChange={(event) => setForm((old) => ({ ...old, attributeLongitude: event.currentTarget.value }))} />
             </>}
           </SimpleGrid>
+          <TextInput label="Nepali display value (optional)" value={form.attributeValueNepali} onChange={(event) => setForm((old) => ({ ...old, attributeValueNepali: event.currentTarget.value }))} description="Used for Nepali and bilingual answer choices. Enter a reviewed translation; the generator will not invent one." />
           <Text fw={600} size="sm">Source and verification</Text>
           <TextInput label="Source name" required value={form.sourceName} onChange={(event) => setForm((old) => ({ ...old, sourceName: event.currentTarget.value }))} placeholder="Official source, book, institution…" />
           <TextInput label="Source URL" value={form.sourceUrl} onChange={(event) => setForm((old) => ({ ...old, sourceUrl: event.currentTarget.value }))} placeholder="https://…" />
