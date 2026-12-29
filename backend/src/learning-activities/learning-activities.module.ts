@@ -10,6 +10,7 @@ import {
   CurriculumSource, CurriculumSourceSchema,
   LearningActivity, LearningActivitySchema,
   LearningOutcome, LearningOutcomeSchema,
+  LearningIndicator, LearningIndicatorSchema,
 } from './schemas/learning-activity.schema.js';
 
 @Module({
@@ -18,6 +19,7 @@ import {
       { name: CurriculumSource.name, schema: CurriculumSourceSchema },
       { name: LearningActivity.name, schema: LearningActivitySchema },
       { name: LearningOutcome.name, schema: LearningOutcomeSchema },
+      { name: LearningIndicator.name, schema: LearningIndicatorSchema },
       { name: AssessmentScheme.name, schema: AssessmentSchemeSchema },
       { name: AssessmentRubric.name, schema: AssessmentRubricSchema },
       { name: AssessmentMethod.name, schema: AssessmentMethodSchema },
