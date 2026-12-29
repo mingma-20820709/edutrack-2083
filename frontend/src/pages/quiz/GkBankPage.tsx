@@ -173,6 +173,18 @@ export function GkBankPage() {
     }
   };
 
+  const verifyQuestion = async (question: GkQuestion) => {
+    try {
+      await api.patch(`/gk/questions/${question._id}`, { verificationStatus: 'verified' });
+      notifications.show({ title: 'Question verified', message: 'The saved question is now eligible for publication review.', color: 'teal' });
+      await loadQuestions(page);
+    } catch (error: unknown) {
+      const response = error as { response?: { data?: { message?: string | string[] } } };
+      const message = response.response?.data?.message;
+      notifications.show({ title: 'Verification failed', message: Array.isArray(message) ? message.join(', ') : message || 'Check the question source and saved content.', color: 'red' });
+    }
+  };
+
   const review = async (question: GkQuestion, status: 'approved' | 'rejected') => {
     try {
       await api.patch(`/gk/questions/${question._id}/review`, { status });
@@ -243,7 +255,7 @@ export function GkBankPage() {
                   <Table.Td><Badge variant="light" color={question.difficulty === 'hard' ? 'red' : question.difficulty === 'easy' ? 'teal' : 'blue'}>{question.difficulty}</Badge></Table.Td>
                   <Table.Td>{question.language}</Table.Td>
                   <Table.Td><Stack gap={4}><Badge color={question.status === 'approved' ? 'green' : question.status === 'rejected' ? 'red' : 'yellow'}>{question.status}</Badge><Badge variant="outline" color={question.verificationStatus === 'verified' ? 'teal' : 'gray'}>{question.verificationStatus || 'unverified'}</Badge></Stack></Table.Td>
-                  <Table.Td><Group gap={6} wrap="nowrap">{canManage && <>{['pending', 'draft'].includes(question.status) && question.verificationStatus === 'verified' && <Button size="xs" color="green" variant="light" onClick={() => void review(question, 'approved')}>Approve</Button>}{['pending', 'draft'].includes(question.status) && question.verificationStatus !== 'verified' && <Text size="xs" c="orange">Verify before approval</Text>}{question.status !== 'rejected' && <Button size="xs" color="orange" variant="subtle" onClick={() => void review(question, 'rejected')}>Reject</Button>}<Button size="xs" variant="subtle" leftSection={<IconEdit size={14} />} onClick={() => openEdit(question)}>Edit</Button><Button size="xs" color="red" variant="subtle" leftSection={<IconTrash size={14} />} onClick={() => void remove(question)}>Delete</Button></>}</Group></Table.Td>
+                  <Table.Td><Group gap={6} wrap="nowrap">{canManage && <>{['pending', 'draft'].includes(question.status) && question.verificationStatus !== 'verified' && <Button size="xs" color="teal" variant="light" onClick={() => void verifyQuestion(question)}>Verify</Button>}{['pending', 'draft'].includes(question.status) && question.verificationStatus === 'verified' && <Button size="xs" color="green" variant="light" onClick={() => void review(question, 'approved')}>Approve</Button>}{question.status !== 'rejected' && <Button size="xs" color="orange" variant="subtle" onClick={() => void review(question, 'rejected')}>Reject</Button>}<Button size="xs" variant="subtle" leftSection={<IconEdit size={14} />} onClick={() => openEdit(question)}>Edit</Button><Button size="xs" color="red" variant="subtle" leftSection={<IconTrash size={14} />} onClick={() => void remove(question)}>Delete</Button></>}</Group></Table.Td>
                 </Table.Tr>
               ))}
               {!questions.length && <Table.Tr><Table.Td colSpan={6}><Text ta="center" c="dimmed" py="lg">{loading ? 'Loading questions…' : 'No independent GK questions found.'}</Text></Table.Td></Table.Tr>}
@@ -295,7 +307,7 @@ export function GkBankPage() {
             <TextInput type="date" label="Source publication date" value={form.sourcePublishedAt} onChange={(event) => setForm((old) => ({ ...old, sourcePublishedAt: event.currentTarget.value }))} />
             <TextInput type="date" label="Valid from" value={form.validFrom} onChange={(event) => setForm((old) => ({ ...old, validFrom: event.currentTarget.value }))} />
             <TextInput type="date" label="Valid until (current affairs expiry)" value={form.validUntil} onChange={(event) => setForm((old) => ({ ...old, validUntil: event.currentTarget.value }))} />
-            <Select label="Verification" value={form.verificationStatus} onChange={(value) => setForm((old) => ({ ...old, verificationStatus: value || 'unverified' }))} data={[{ value: 'unverified', label: 'Unverified' }, { value: 'verified', label: 'Verified' }, { value: 'needs_review', label: 'Needs review' }]} />
+            <Text size="xs" c="dimmed">New or edited questions return to review. Verify the saved question separately before approving publication.</Text>
             <Select label="Compatible round formats" placeholder="Choose formats" clearable searchable value={null} onChange={(value) => { if (value) setForm((old) => ({ ...old, compatibleRoundFormats: old.compatibleRoundFormats.includes(value) ? old.compatibleRoundFormats : [...old.compatibleRoundFormats, value] })); }} data={['standard_qa', 'direct_answer', 'mcq', 'written', 'true_false', 'fill_blank', 'one_word', 'matching', 'buzzer', 'early_buzzer', 'rapid_fire', 'fastest_finger', 'picture', 'audio', 'video', 'riddle', 'sequence', 'logical_reasoning', 'team_consensus', 'general_knowledge', 'current_affairs', 'geography', 'history', 'science', 'technology', 'sports', 'literature_language', 'culture_heritage', 'local_knowledge'].map((value) => ({ value, label: value.replaceAll('_', ' ') }))} />
             {form.compatibleRoundFormats.length > 0 && <Text size="xs" c="dimmed">Compatible: {form.compatibleRoundFormats.join(', ')}</Text>}
           </SimpleGrid>
