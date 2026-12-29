@@ -7,7 +7,7 @@ import { CurrentUser } from '../auth/decorators/current-user.decorator.js';
 import { UserRole } from '../users/schemas/user.schema.js';
 import { CreateGkQuestionDto, QueryGkQuestionsDto, ReviewGkQuestionDto, UpdateGkQuestionDto } from './dto/gk-question.dto.js';
 import { GkService } from './gk.service.js';
-import { CreateGkKnowledgeRecordDto, GenerateGkQuestionFromKnowledgeDto, QueryGkKnowledgeRecordsDto, ReviewGkKnowledgeRecordDto, UpdateGkKnowledgeRecordDto } from './dto/gk-knowledge-record.dto.js';
+import { CreateGkKnowledgeRecordDto, GenerateGkQuestionFromKnowledgeDto, ImportGkKnowledgeRecordsDto, QueryGkKnowledgeRecordsDto, ReviewGkKnowledgeRecordDto, UpdateGkKnowledgeRecordDto } from './dto/gk-knowledge-record.dto.js';
 
 const gkReaderRoles = [
   UserRole.PLATFORM_ADMIN, UserRole.ADMIN, UserRole.TEACHER,
@@ -45,6 +45,12 @@ export class GkController {
   @Roles(UserRole.PLATFORM_ADMIN)
   createKnowledgeRecord(@Body() dto: CreateGkKnowledgeRecordDto, @CurrentUser('userId') userId: string) {
     return this.gk.createKnowledgeRecord(dto, userId);
+  }
+
+  @Post('knowledge-records/import')
+  @Roles(UserRole.PLATFORM_ADMIN)
+  importKnowledgeRecords(@Body() dto: ImportGkKnowledgeRecordsDto, @CurrentUser('userId') userId: string) {
+    return this.gk.importKnowledgeRecords(dto.items, dto.mode, userId);
   }
 
   @Patch('knowledge-records/:id')
