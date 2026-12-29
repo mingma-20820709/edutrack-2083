@@ -33,7 +33,7 @@ export class CdcCurriculumController {
   }
 
   @Patch('records/:collection/:id')
-  @Roles('admin', 'academic_coordinator', 'academic_head', 'principal')
+  @Roles(UserRole.ADMIN, UserRole.ACADEMIC_COORDINATOR, UserRole.ACADEMIC_HEAD, UserRole.PRINCIPAL)
   updateDraft(
     @Param('collection') collection: string,
     @Param('id') id: string,
