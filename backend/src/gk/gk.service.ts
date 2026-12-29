@@ -526,7 +526,7 @@ export class GkService {
       relationships: (dto.relationships ?? []).map((item) => ({ ...item, targetRecordId: new Types.ObjectId(item.targetRecordId) })),
       attributes: (dto.attributes ?? []).map((item) => ({ ...item, recordValue: item.recordValue ? new Types.ObjectId(item.recordValue) : undefined })),
       createdBy: new Types.ObjectId(userId),
-      verificationStatus: 'needs_review',
+      verificationStatus: 'unverified',
       status: 'pending',
     }));
     const inserted = documents.length ? await this.knowledgeModel.insertMany(documents, { ordered: true }) : [];
