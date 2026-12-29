@@ -2325,7 +2325,7 @@ export class QuizzesService {
         text: question.text,
         textNepali: question.textNepali,
         type: question.type as QuestionType,
-        options: (question.options ?? []).map((option) => ({ text: option.text, textNepali: option.textNepali, isCorrect: option.isCorrect })),
+        options: (question.options ?? []).map((option) => ({ text: option.text, textNepali: option.textNepali, knowledgeRecordId: option.knowledgeRecordId, isCorrect: option.isCorrect })),
         correctAnswer: question.correctAnswer,
         correctAnswerNepali: question.correctAnswerNepali,
         explanation: question.explanation,
@@ -2362,7 +2362,7 @@ export class QuizzesService {
         text: question.text,
         textNepali: question.textNepali,
         type: question.type as QuestionType,
-        options: (question.options ?? []).map((option) => ({ text: option.text, textNepali: option.textNepali, isCorrect: option.isCorrect })),
+        options: (question.options ?? []).map((option) => ({ text: option.text, textNepali: option.textNepali, knowledgeRecordId: option.knowledgeRecordId, isCorrect: option.isCorrect })),
         correctAnswer: question.correctAnswer,
         correctAnswerNepali: question.correctAnswerNepali,
         explanation: question.explanation,
@@ -3412,6 +3412,7 @@ export class QuizzesService {
           options: (question.options ?? []).map((option) => ({
             text: option.text,
             textNepali: option.textNepali,
+            knowledgeRecordId: option.knowledgeRecordId,
             isCorrect: option.isCorrect,
           })),
           correctAnswer: question.correctAnswer,
@@ -3484,6 +3485,7 @@ export class QuizzesService {
       options: (question.options ?? []).map((option) => ({
         text: option.text,
         textNepali: option.textNepali,
+        knowledgeRecordId: option.knowledgeRecordId,
         isCorrect: option.isCorrect,
       })),
       correctAnswer: question.correctAnswer,
@@ -3550,6 +3552,7 @@ export class QuizzesService {
           options: (question.options ?? []).map((option) => ({
             text: option.text,
             textNepali: option.textNepali,
+            knowledgeRecordId: option.knowledgeRecordId,
             isCorrect: option.isCorrect,
           })),
           correctAnswer: question.correctAnswer,
@@ -3624,6 +3627,7 @@ export class QuizzesService {
       options: (question.options ?? []).map((option) => ({
         text: option.text,
         textNepali: option.textNepali,
+        knowledgeRecordId: option.knowledgeRecordId,
         isCorrect: option.isCorrect,
       })),
       correctAnswer: question.correctAnswer,
