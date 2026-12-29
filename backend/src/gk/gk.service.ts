@@ -5,8 +5,10 @@ import { UserRole } from '../users/schemas/user.schema.js';
 import { GkCategory } from './schemas/gk-category.schema.js';
 import { GkQuestion } from './schemas/gk-question.schema.js';
 import { GkKnowledgeRecord } from './schemas/gk-knowledge-record.schema.js';
+import { GkQuestionReport } from './schemas/gk-question-report.schema.js';
 import { CreateGkKnowledgeRecordDto, GenerateGkQuestionFromKnowledgeDto, QueryGkKnowledgeRecordsDto, ReviewGkKnowledgeRecordDto, UpdateGkKnowledgeRecordDto } from './dto/gk-knowledge-record.dto.js';
 import { CreateGkQuestionDto, QueryGkQuestionsDto, ReviewGkQuestionDto, UpdateGkQuestionDto } from './dto/gk-question.dto.js';
+import { CreateGkQuestionReportDto, QueryGkQuestionReportsDto, ReviewGkQuestionReportDto } from './dto/gk-question-report.dto.js';
 
 @Injectable()
 export class GkService {
@@ -14,6 +16,7 @@ export class GkService {
     @InjectModel(GkCategory.name) private readonly categoryModel: Model<GkCategory>,
     @InjectModel(GkQuestion.name) private readonly questionModel: Model<GkQuestion>,
     @InjectModel(GkKnowledgeRecord.name) private readonly knowledgeModel: Model<GkKnowledgeRecord>,
+    @InjectModel(GkQuestionReport.name) private readonly questionReportModel: Model<GkQuestionReport>,
   ) {}
 
   async categories() {
@@ -692,6 +695,71 @@ export class GkService {
         throw new BadRequestException('Relationship validity end date must be after its start date');
       }
     }
+  }
+
+  async createQuestionReport(dto: CreateGkQuestionReportDto, reporterId: string, schoolId: string, reporterRole: UserRole) {
+    if (!isValidObjectId(dto.questionId) || !isValidObjectId(reporterId) || !isValidObjectId(schoolId)) {
+      throw new BadRequestException('A valid question, user, and school are required to submit a GK report');
+    }
+    const now = new Date();
+    const question = await this.questionModel.findOne({
+      _id: new Types.ObjectId(dto.questionId),
+      scope: 'global',
+      status: 'approved',
+      verificationStatus: 'verified',
+      $and: [
+        { $or: [{ validFrom: { $exists: false } }, { validFrom: null }, { validFrom: { $lte: now } }] },
+        { $or: [{ validUntil: { $exists: false } }, { validUntil: null }, { validUntil: { $gte: now } }] },
+      ],
+    }).select('_id');
+    if (!question) throw new NotFoundException('Published GK question not found');
+    const existing = await this.questionReportModel.findOne({
+      questionId: question._id,
+      schoolId: new Types.ObjectId(schoolId),
+      reporterId: new Types.ObjectId(reporterId),
+      status: { $in: ['open', 'under_review'] },
+    });
+    if (existing) throw new BadRequestException('You already have an open report for this question');
+    return new this.questionReportModel({
+      questionId: question._id,
+      schoolId: new Types.ObjectId(schoolId),
+      reporterId: new Types.ObjectId(reporterId),
+      reporterRole,
+      reason: dto.reason,
+      details: dto.details.trim(),
+      status: 'open',
+    }).save();
+  }
+
+  async questionReports(query: QueryGkQuestionReportsDto) {
+    const filter: Record<string, unknown> = {};
+    if (query.status) filter.status = query.status;
+    if (query.reason) filter.reason = query.reason;
+    const page = query.page ?? 1;
+    const limit = query.limit ?? 25;
+    const [items, total] = await Promise.all([
+      this.questionReportModel.find(filter)
+        .populate('questionId', 'text textNepali categoryId sourceName sourceUrl')
+        .populate('schoolId', 'name code')
+        .populate('reporterId', 'displayName email role')
+        .sort({ createdAt: -1 }).skip((page - 1) * limit).limit(limit).lean(),
+      this.questionReportModel.countDocuments(filter),
+    ]);
+    return { items, total, page, limit, pages: Math.ceil(total / limit) };
+  }
+
+  async reviewQuestionReport(id: string, dto: ReviewGkQuestionReportDto, reviewerId: string) {
+    if (!isValidObjectId(id) || !isValidObjectId(reviewerId)) throw new BadRequestException('Invalid report or reviewer ID');
+    const report = await this.questionReportModel.findById(id);
+    if (!report) throw new NotFoundException('GK question report not found');
+    if (report.status === 'resolved' || report.status === 'rejected' || report.status === 'duplicate') {
+      throw new BadRequestException('This GK report has already been closed');
+    }
+    report.status = dto.status;
+    report.reviewNotes = dto.reviewNotes?.trim();
+    report.reviewedBy = new Types.ObjectId(reviewerId);
+    report.reviewedAt = new Date();
+    return report.save();
   }
 
   private async getQuestion(id: string) {
