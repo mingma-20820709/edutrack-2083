@@ -4586,6 +4586,39 @@ const gradeFourNepaliTeacherGuideRows: Array<{ day: number; pdfPage: number; pri
       { skillArea: 'vocabulary', indicator: 'Understand lesson vocabulary and use the words and their meanings in context.' },
     ],
   },
+
+  {
+    day: 6, pdfPage: 259, printedPage: 258, unitCode: 'SATHI', themeTitle: 'साथी',
+    outcomes: [
+      { skillArea: 'listening', indicator: 'Write dictated text accurately, observing spelling and orthographic conventions.' },
+      { skillArea: 'writing', indicator: 'Identify and record the main points from a story passage.' },
+      { skillArea: 'writing', indicator: 'Write a summary by selecting and organizing the main points.' },
+      { skillArea: 'writing', indicator: 'Write a message conveying the central message of the story.' },
+    ],
+  },
+  {
+    day: 7, pdfPage: 262, printedPage: 260, unitCode: 'SATHI', themeTitle: 'साथी',
+    outcomes: [
+      { skillArea: 'reading', indicator: 'Identify the structure of the story.' },
+      { skillArea: 'speaking', indicator: 'Answer questions orally based on the story.' },
+      { skillArea: 'writing', indicator: 'Write concise answers to questions based on the story.' },
+      { skillArea: 'writing', indicator: 'Formulate questions based on the story.' },
+    ],
+  },
+  {
+    day: 8, pdfPage: 263, printedPage: 261, unitCode: 'SATHI', themeTitle: 'साथी',
+    outcomes: [
+      { skillArea: 'reading', indicator: 'Interpret a picture and use its context to compose a story.' },
+      { skillArea: 'speaking', indicator: 'Describe a personal experience with appropriate context and expression.' },
+    ],
+  },
+  {
+    day: 9, pdfPage: 264, printedPage: 263, unitCode: 'SATHI', themeTitle: 'साथी',
+    outcomes: [
+      { skillArea: 'language_structure', indicator: 'Identify and use honorific forms of address appropriately.' },
+      { skillArea: 'language_structure', indicator: 'Choose appropriate levels of honorific expression in sentences.' },
+    ],
+  },
 ];
 const gradeFourNepaliTeacherGuideLearningOutcomes = gradeFourNepaliTeacherGuideRows.flatMap((group) =>
   group.outcomes.map((outcome, index) => ({
