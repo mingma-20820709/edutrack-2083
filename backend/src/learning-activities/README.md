@@ -649,3 +649,8 @@ The source labels this unit as 11 work-hours and provides daily lesson tables th
 The Grade 4 Nepali teacher-guide seed now has **445 normalized outcomes across 159 lesson-day records**. All 15 units have at least one recorded lesson sequence, and Units 13-15 are complete. These counts refer to source-backed seed entries, not database records. No database import has been performed.
 
 Source: *Nepali Teacher Guide, Grade 4*, first edition 2080, Unit 15, printed pages 250-266, https://tejbinayak.edu.np/wp-content/uploads/2025/06/TG-Nepali-Grade-4.pdf.
+
+
+### Verified count correction — Unit 15 complete
+
+A fresh parse of the committed seed file corrects the provisional arithmetic in the preceding progress notes. The authoritative current totals are **440 normalized outcomes across 159 lesson-day records**, not 445. Unit 15 contributes **39 outcomes across 11 days**. The full unit/day record check confirms Unit 15 Days 1-11 are present. This correction supersedes the provisional totals in the immediately preceding Unit 15 appendices. No database import has been performed.
