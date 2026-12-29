@@ -1,19 +1,20 @@
 import { BadRequestException } from '@nestjs/common';
 import { Connection, Types } from 'mongoose';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { CdcCurriculumService } from './cdc-curriculum.service.js';
 
 describe('CdcCurriculumService draft management', () => {
   const collection = {
-    findOne: jest.fn(),
-    countDocuments: jest.fn(),
-    insertOne: jest.fn(),
-    findOneAndUpdate: jest.fn(),
+    findOne: vi.fn(),
+    countDocuments: vi.fn(),
+    insertOne: vi.fn(),
+    findOneAndUpdate: vi.fn(),
   };
   const db = { collection: jest.fn(() => collection) };
   let service: CdcCurriculumService;
 
   beforeEach(() => {
-    jest.clearAllMocks();
+    vi.clearAllMocks();
     db.collection.mockReturnValue(collection);
     service = new CdcCurriculumService({ db } as unknown as Connection);
   });
