@@ -360,9 +360,14 @@ export function GkKnowledgeRecordsPage() {
             <Select label="Semantic answer type (recommended)" clearable value={form.attributeSemanticType || null} onChange={(value) => setForm((old) => ({ ...old, attributeSemanticType: value || '' }))} description="Controls which verified facts may be used as answer choices. Required when the attribute key cannot be safely inferred." data={[
               { value: 'PERSON', label: 'Person' }, { value: 'COUNTRY', label: 'Country' }, { value: 'PROVINCE', label: 'Province' },
               { value: 'DISTRICT', label: 'District' }, { value: 'CITY', label: 'City' }, { value: 'PLACE', label: 'Place' },
+              { value: 'CONTINENT', label: 'Continent' }, { value: 'OCEAN', label: 'Ocean' }, { value: 'SEA', label: 'Sea' },
+              { value: 'DESERT', label: 'Desert' }, { value: 'ISLAND', label: 'Island' }, { value: 'PENINSULA', label: 'Peninsula' },
               { value: 'RIVER', label: 'River' }, { value: 'LAKE', label: 'Lake' }, { value: 'MOUNTAIN', label: 'Mountain' },
-              { value: 'ORGANISATION', label: 'Organisation' }, { value: 'EVENT', label: 'Event' }, { value: 'BOOK', label: 'Book' },
-              { value: 'LANGUAGE', label: 'Language' }, { value: 'NUMBER', label: 'Number' }, { value: 'CURRENCY', label: 'Currency' },
+              { value: 'NATIONAL_PARK', label: 'National park' }, { value: 'SPECIES', label: 'Species' },
+              { value: 'ORGANISATION', label: 'Organisation' }, { value: 'INSTITUTION', label: 'Institution' }, { value: 'EVENT', label: 'Event' },
+              { value: 'TREATY', label: 'Treaty / agreement' }, { value: 'AWARD', label: 'Award' }, { value: 'BOOK', label: 'Book' },
+              { value: 'LANGUAGE', label: 'Language' }, { value: 'INVENTION', label: 'Invention' }, { value: 'DISCOVERY', label: 'Discovery' },
+              { value: 'SPORT', label: 'Sport' }, { value: 'TOURNAMENT', label: 'Tournament' }, { value: 'NUMBER', label: 'Number' }, { value: 'CURRENCY', label: 'Currency' },
               { value: 'DURATION', label: 'Duration' }, { value: 'DATE', label: 'Date' }, { value: 'YEAR', label: 'Year' },
               { value: 'TEXT', label: 'Text' }, { value: 'BOOLEAN', label: 'Yes / No' },
             ]} />
