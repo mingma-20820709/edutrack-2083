@@ -650,7 +650,7 @@ export class GkService {
     return question;
   }
 
-  private assertQuestionAnswerConfiguration(type: string, options: Array<{ text?: string; isCorrect?: boolean }>) {
+  private assertQuestionAnswerConfiguration(type: string, options: Array<{ text?: string; textNepali?: string; isCorrect?: boolean }>) {
     const choiceTypes = ['mcq', 'multiple_choice', 'true_false'];
     if (!choiceTypes.includes(type)) return;
     if (options.length < 2 || options.some((option) => !option.text?.trim())) {
