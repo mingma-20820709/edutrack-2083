@@ -4918,10 +4918,14 @@ const curriculumSubjectSeeds = [
 ];
 
 async function main() {
-  const mode = process.argv.includes('--apply') ? 'apply' : process.argv.includes('--dry-run') ? 'dry-run' : undefined;
+  const mode = process.argv.includes('--validate-only') ? 'validate-only' : process.argv.includes('--apply') ? 'apply' : process.argv.includes('--dry-run') ? 'dry-run' : undefined;
+  if (!mode || process.argv.filter((arg) => ['--validate-only', '--apply', '--dry-run'].includes(arg)).length !== 1) {
+    throw new Error('Usage: npm run seed:learning-activities -- --validate-only | --dry-run | --apply');
+  }
   validateGradeFourNepaliTeacherGuideRows();
-  if (!mode || process.argv.filter((arg) => arg === '--apply' || arg === '--dry-run').length !== 1) {
-    throw new Error('Usage: npm run seed:learning-activities -- --dry-run | --apply');
+  if (mode === 'validate-only') {
+    console.log('Grade 4 Nepali teacher-guide seed integrity: PASS (15 units, 159 daily records, 426 outcomes).');
+    return;
   }
   if (!process.env.MONGODB_URI) throw new Error('MONGODB_URI is not configured.');
   await mongoose.connect(process.env.MONGODB_URI);
