@@ -36,8 +36,16 @@ export class GkService {
     if (attribute.valueType === 'RECORD_REF' || attribute.valueType === 'DATE_RANGE') {
       throw new BadRequestException('This attribute type is not yet supported for single-answer MCQ generation');
     }
-    const correctAnswer = this.knowledgeAttributeAnswer(attribute);
-    if (!correctAnswer) throw new BadRequestException('The selected attribute has no usable answer value');
+    const correctAnswer = this.knowledgeAttributeAnswer(attribute, 'english');
+    if (!correctAnswer) throw new BadRequestException('The selected attribute has no usable English answer value');
+    const needsNepali = dto.language === 'nepali' || dto.language === 'bilingual';
+    if (needsNepali && !source.titleNepali?.trim()) {
+      throw new BadRequestException('Add a Nepali title to the source knowledge record before generating a Nepali or bilingual question');
+    }
+    const correctAnswerNepali = needsNepali ? this.knowledgeAttributeAnswer(attribute, 'nepali') : undefined;
+    if (needsNepali && !correctAnswerNepali) {
+      throw new BadRequestException('Add a verified Nepali display value for this fact before generating a Nepali or bilingual question');
+    }
 
     const candidates = await this.knowledgeModel.find({
       _id: { $ne: source._id },
@@ -56,17 +64,19 @@ export class GkService {
 
     const answerKey = this.normalizeKnowledgeAnswer(correctAnswer);
     const seen = new Set([answerKey]);
-    const distractors: Array<{ text: string; recordId: Types.ObjectId }> = [];
+    const distractors: Array<{ text: string; textNepali?: string; recordId: Types.ObjectId }> = [];
     for (const record of candidates) {
       const matching = record.attributes?.find((item) =>
         item.key.toUpperCase() === attribute.key.toUpperCase() && item.valueType === attribute.valueType);
       if (!matching) continue;
-      const answer = this.knowledgeAttributeAnswer(matching);
+      const answer = this.knowledgeAttributeAnswer(matching, 'english');
       if (!answer) continue;
+      const answerNepali = needsNepali ? this.knowledgeAttributeAnswer(matching, 'nepali') : undefined;
+      if (needsNepali && !answerNepali) continue;
       const normalized = this.normalizeKnowledgeAnswer(answer);
       if (!normalized || seen.has(normalized)) continue;
       seen.add(normalized);
-      distractors.push({ text: answer, recordId: record._id as Types.ObjectId });
+      distractors.push({ text: answer, textNepali: answerNepali, recordId: record._id as Types.ObjectId });
       if (distractors.length === 3) break;
     }
     if (distractors.length < 3) {
@@ -77,9 +87,12 @@ export class GkService {
 
     const attributeLabel = this.knowledgeAttributeLabel(attribute.key);
     const questionText = `What is the ${attributeLabel} of ${source.title}?`;
+    const questionTextNepali = needsNepali
+      ? `${source.titleNepali} को ${this.knowledgeAttributeLabelNepali(attribute.key)} के हो?`
+      : undefined;
     const options = [
-      { text: correctAnswer, knowledgeRecordId: source._id, isCorrect: true },
-      ...distractors.map(({ text, recordId }) => ({ text, knowledgeRecordId: recordId, isCorrect: false })),
+      { text: correctAnswer, ...(needsNepali ? { textNepali: correctAnswerNepali } : {}), knowledgeRecordId: source._id, isCorrect: true },
+      ...distractors.map(({ text, textNepali, recordId }) => ({ text, ...(needsNepali ? { textNepali } : {}), knowledgeRecordId: recordId, isCorrect: false })),
     ];
     for (let index = options.length - 1; index > 0; index -= 1) {
       const swap = Math.floor(Math.random() * (index + 1));
@@ -89,11 +102,14 @@ export class GkService {
     return new this.questionModel({
       scope: 'global',
       text: questionText,
+      ...(questionTextNepali ? { textNepali: questionTextNepali } : {}),
       type: 'mcq',
       options,
       knowledgeRecordIds: [source._id, ...distractors.map(({ recordId }) => recordId)],
       correctAnswer,
+      ...(correctAnswerNepali ? { correctAnswerNepali } : {}),
       explanation: source.description || `Answer derived from the verified ${attribute.key.toLowerCase()} fact for ${source.title}.`,
+      ...(needsNepali && source.descriptionNepali ? { explanationNepali: source.descriptionNepali } : {}),
       categoryId: source.categoryId,
       subcategoryId: source.subcategoryId,
       subtopicId: source.topicId,
@@ -111,17 +127,28 @@ export class GkService {
     }).save();
   }
 
-  private knowledgeAttributeAnswer(attribute: any): string | undefined {
-    if (attribute.displayValue?.trim()) return attribute.displayValue.trim();
+  private knowledgeAttributeAnswer(attribute: any, language: 'english' | 'nepali' = 'english'): string | undefined {
+    if (language === 'nepali' && attribute.displayValueNepali?.trim()) return attribute.displayValueNepali.trim();
+    if (language === 'english' && attribute.displayValue?.trim()) return attribute.displayValue.trim();
     switch (attribute.valueType) {
-      case 'TEXT': return attribute.textValue?.trim() || undefined;
+      case 'TEXT': return language === 'english' ? attribute.textValue?.trim() || undefined : undefined;
       case 'NUMBER':
       case 'YEAR': return attribute.numberValue === undefined ? undefined : String(attribute.numberValue);
       case 'DATE': return attribute.dateValue ? new Date(attribute.dateValue).toISOString().slice(0, 10) : undefined;
-      case 'BOOLEAN': return attribute.booleanValue === undefined ? undefined : (attribute.booleanValue ? 'Yes' : 'No');
-      case 'LOCATION': return attribute.locationName?.trim() || attribute.locationAddress?.trim() || undefined;
+      case 'BOOLEAN': return attribute.booleanValue === undefined ? undefined : (language === 'nepali' ? (attribute.booleanValue ? 'हो' : 'होइन') : (attribute.booleanValue ? 'Yes' : 'No'));
+      case 'LOCATION': return language === 'english' ? attribute.locationName?.trim() || attribute.locationAddress?.trim() || undefined : undefined;
       default: return undefined;
     }
+  }
+
+  private knowledgeAttributeLabelNepali(key: string): string {
+    const labels: Record<string, string> = {
+      CAPITAL: 'राजधानी', CAPITAL_CITY: 'राजधानी', FOUNDING_YEAR: 'स्थापना वर्ष', ESTABLISHED_YEAR: 'स्थापना वर्ष',
+      DATE_OF_BIRTH: 'जन्म मिति', DATE_OF_DEATH: 'मृत्यु मिति', EVENT_DATE: 'मिति', YEAR: 'वर्ष',
+      RULER: 'शासक', KING: 'राजा', PRIME_MINISTER: 'प्रधानमन्त्री', PRESIDENT: 'राष्ट्रपति',
+      HEADQUARTERS: 'मुख्यालय', LOCATION: 'स्थान', HEIGHT: 'उचाइ', LENGTH: 'लम्बाइ', AREA: 'क्षेत्रफल', POPULATION: 'जनसङ्ख्या',
+    };
+    return labels[key.toUpperCase()] || key.toLowerCase().replace(/_/g, ' ');
   }
 
   private normalizeKnowledgeAnswer(value: string): string {
