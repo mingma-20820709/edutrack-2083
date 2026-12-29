@@ -33,7 +33,7 @@ export class LearningCurriculumAdminService {
   async createOutcome(dto: Record<string, any>) {
     this.validateLevel(dto.grade, dto.educationLevel);
     const provenance = await this.source(dto.sourceId, dto.sourceCode, dto.sourceVersion);
-    const outcomeCode = `${provenance.sourceCode}-G${dto.grade}-${dto.subjectCode.trim().toUpperCase()}-${new Types.ObjectId().toString().slice(-8).toUpperCase()}`;
+    const outcomeCode = String(dto.outcomeCode).trim().toUpperCase();
     try {
       return await this.outcomes.create({
         ...dto, ...provenance, outcomeCode, subjectCode: dto.subjectCode.trim().toUpperCase(),
