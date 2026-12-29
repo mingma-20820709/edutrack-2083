@@ -83,6 +83,40 @@ describe('QuizService & QuizzesService', () => {
     );
   });
 
+  it('auto-picks only verified and approved Independent GK questions', async () => {
+    const candidate = {
+      _id: new Types.ObjectId(),
+      scope: 'global',
+      status: 'approved',
+      verificationStatus: 'verified',
+      text: 'Which city is the capital of Nepal?',
+      type: 'mcq',
+      options: [
+        { text: 'Kathmandu', isCorrect: true },
+        { text: 'Pokhara', isCorrect: false },
+      ],
+      correctAnswer: 'Kathmandu',
+      difficulty: 'easy',
+      compatibleRoundFormats: [],
+    };
+    gkQuestionModel.find.mockReturnValue({
+      limit: vi.fn().mockResolvedValue([candidate]),
+    });
+
+    const build = (quizzesService as unknown as {
+      buildIndependentGkQuizQuestions: (...args: unknown[]) => Promise<unknown[]>;
+    }).buildIndependentGkQuizQuestions.bind(quizzesService);
+
+    const questions = await build(undefined, { count: 1 }, 10, []);
+
+    expect(gkQuestionModel.find).toHaveBeenCalledWith(expect.objectContaining({
+      scope: 'global',
+      status: 'approved',
+      verificationStatus: 'verified',
+    }));
+    expect(questions).toHaveLength(1);
+  });
+
   it('uses score, correct answers, fewer wrong answers and submission time as ranking tie-breakers', async () => {
     const quizId = new Types.ObjectId();
     const attempts = [
