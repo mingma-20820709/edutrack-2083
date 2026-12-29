@@ -8584,23 +8584,8 @@
         ]
       },
       {
-        "code": "BAS2078-G5-SCI-LO-034",
-        "title": "पारदर्शी, अर्धपारदर्शी र अपारदर्शी वस्तु पहिचान गरी तिनको उपयोगिता बताउन।",
-        "skillArea": "ENERGY",
-        "order": 34,
-        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
-        "gradeCode": "G5",
-        "subjectCode": "SCIENCE-TECHNOLOGY",
-        "curriculumSubjectCode": "BAS2078-G5-SCIENCE-TECHNOLOGY",
-        "sourcePage": "80-81",
-        "verificationStatus": "verified",
-        "sourceCodes": [
-          "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
-      },
-      {
         "code": "BAS2078-G5-SCI-LO-035",
-        "title": "प्रकाशमा सात रङ हुन्छन् भन्ने तथ्य प्रदर्शन गर्न।",
+        "title": "पारदर्शी, अर्धपारदर्शी र अपारदर्शी वस्तु पहिचान गरी तिनको उपयोगिता बताउन।",
         "skillArea": "ENERGY",
         "order": 35,
         "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
@@ -8615,7 +8600,7 @@
       },
       {
         "code": "BAS2078-G5-SCI-LO-036",
-        "title": "ध्वनिलाई वस्तुको कम्पनबाट उत्पन्न हुने शक्तिका रूपमा उदाहरणसहित परिभाषित गर्न।",
+        "title": "प्रकाशमा सात रङ हुन्छन् भन्ने तथ्य प्रदर्शन गर्न।",
         "skillArea": "ENERGY",
         "order": 36,
         "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
@@ -8630,7 +8615,7 @@
       },
       {
         "code": "BAS2078-G5-SCI-LO-037",
-        "title": "ध्वनिका विभिन्न स्रोत पहिचान गर्न।",
+        "title": "ध्वनिलाई वस्तुको कम्पनबाट उत्पन्न हुने शक्तिका रूपमा उदाहरणसहित परिभाषित गर्न।",
         "skillArea": "ENERGY",
         "order": 37,
         "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
@@ -8645,7 +8630,7 @@
       },
       {
         "code": "BAS2078-G5-SCI-LO-038",
-        "title": "ध्वनिलाई ठूलो र सानो तथा धोत्रो र तीक्ष्ण ध्वनिका रूपमा वर्गीकरण गर्न।",
+        "title": "ध्वनिका विभिन्न स्रोत पहिचान गर्न।",
         "skillArea": "ENERGY",
         "order": 38,
         "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
@@ -8660,7 +8645,7 @@
       },
       {
         "code": "BAS2078-G5-SCI-LO-039",
-        "title": "प्रयोगद्वारा धोत्रो र तीक्ष्ण ध्वनि तथा ती ध्वनि उत्पन्न हुने अवस्था पहिचान गर्न।",
+        "title": "ध्वनिलाई ठूलो र सानो तथा धोत्रो र तीक्ष्ण ध्वनिका रूपमा वर्गीकरण गर्न।",
         "skillArea": "ENERGY",
         "order": 39,
         "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
@@ -8675,7 +8660,7 @@
       },
       {
         "code": "BAS2078-G5-SCI-LO-040",
-        "title": "चर्को आवाजका नकारात्मक असर बताउन।",
+        "title": "प्रयोगद्वारा धोत्रो र तीक्ष्ण ध्वनि तथा ती ध्वनि उत्पन्न हुने अवस्था पहिचान गर्न।",
         "skillArea": "ENERGY",
         "order": 40,
         "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
@@ -8690,7 +8675,7 @@
       },
       {
         "code": "BAS2078-G5-SCI-LO-041",
-        "title": "ध्वनि प्रयोगसम्बन्धी असल आचरण अवलम्बन गर्न।",
+        "title": "चर्को आवाजका नकारात्मक असर बताउन।",
         "skillArea": "ENERGY",
         "order": 41,
         "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
@@ -8705,7 +8690,7 @@
       },
       {
         "code": "BAS2078-G5-SCI-LO-042",
-        "title": "ड्राई सेल, स्विच, सुचालक तार र टर्चको चित्र वा LED प्रयोग गरी बत्ती बाल्न र यसका आधारमा बन्द र खुला परिपथ वर्णन गर्न।",
+        "title": "ध्वनि प्रयोगसम्बन्धी असल आचरण अवलम्बन गर्न।",
         "skillArea": "ENERGY",
         "order": 42,
         "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
@@ -8720,7 +8705,7 @@
       },
       {
         "code": "BAS2078-G5-SCI-LO-043",
-        "title": "परिपथमा तार, सेल, चिम र स्विचको कार्य बताउन।",
+        "title": "ड्राई सेल, स्विच, सुचालक तार र टर्चको चित्र वा LED प्रयोग गरी बत्ती बाल्न र यसका आधारमा बन्द र खुला परिपथ वर्णन गर्न।",
         "skillArea": "ENERGY",
         "order": 43,
         "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
@@ -8735,7 +8720,7 @@
       },
       {
         "code": "BAS2078-G5-SCI-LO-044",
-        "title": "विद्युत्को प्रयोग गर्दा अपनाउनुपर्ने सुरक्षाका उपाय अवलम्बन गर्न।",
+        "title": "परिपथमा तार, सेल, चिम र स्विचको कार्य बताउन।",
         "skillArea": "ENERGY",
         "order": 44,
         "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
@@ -8750,8 +8735,8 @@
       },
       {
         "code": "BAS2078-G5-SCI-LO-045",
-        "title": "आकाशमा सूर्य, पृथ्वी, चन्द्रमा र अन्य आकाशीय पिण्ड रहेको तथ्य बताउन।",
-        "skillArea": "EARTH_SPACE",
+        "title": "विद्युत्को प्रयोग गर्दा अपनाउनुपर्ने सुरक्षाका उपाय अवलम्बन गर्न।",
+        "skillArea": "ENERGY",
         "order": 45,
         "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
         "gradeCode": "G5",
@@ -8765,7 +8750,7 @@
       },
       {
         "code": "BAS2078-G5-SCI-LO-046",
-        "title": "पृथ्वी आफ्नो अक्षमा निरन्तर घुमिरहने प्रक्रिया प्रदर्शन गरी दिन र रात हुने कारण व्याख्या गर्न।",
+        "title": "आकाशमा सूर्य, पृथ्वी, चन्द्रमा र अन्य आकाशीय पिण्ड रहेको तथ्य बताउन।",
         "skillArea": "EARTH_SPACE",
         "order": 46,
         "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
@@ -8780,7 +8765,7 @@
       },
       {
         "code": "BAS2078-G5-SCI-LO-047",
-        "title": "पृथ्वीले सूर्यको वरिपरि र चन्द्रमाले पृथ्वीको वरिपरि परिक्रमा गर्ने प्रक्रिया उपयुक्त मोडेलद्वारा प्रदर्शन गर्न।",
+        "title": "पृथ्वी आफ्नो अक्षमा निरन्तर घुमिरहने प्रक्रिया प्रदर्शन गरी दिन र रात हुने कारण व्याख्या गर्न।",
         "skillArea": "EARTH_SPACE",
         "order": 47,
         "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
@@ -8795,7 +8780,7 @@
       },
       {
         "code": "BAS2078-G5-SCI-LO-048",
-        "title": "चन्द्रमाको आकारमा आउने परिवर्तन अवलोकन गरी चन्द्रमाका कला सचित्र वर्णन गर्न।",
+        "title": "पृथ्वीले सूर्यको वरिपरि र चन्द्रमाले पृथ्वीको वरिपरि परिक्रमा गर्ने प्रक्रिया उपयुक्त मोडेलद्वारा प्रदर्शन गर्न।",
         "skillArea": "EARTH_SPACE",
         "order": 48,
         "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
@@ -8804,6 +8789,36 @@
         "curriculumSubjectCode": "BAS2078-G5-SCIENCE-TECHNOLOGY",
         "sourcePage": "80-81",
         "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-SCI-LO-049",
+        "title": "चन्द्रमाको आकारमा आउने परिवर्तन अवलोकन गरी चन्द्रमाका कला सचित्र वर्णन गर्न।",
+        "skillArea": "EARTH_SPACE",
+        "order": 49,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G5-SCIENCE-TECHNOLOGY",
+        "sourcePage": "80-81",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-SCI-LO-034",
+        "title": "दृश्य र अदृश्य वस्तुको परिभाषा दिन र त्यस्ता वस्तुहरू चिन्हित गर्न।",
+        "skillArea": "ENERGY",
+        "order": 34,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G5-SCIENCE-TECHNOLOGY",
+        "sourcePage": "80-81",
+        "verificationStatus": "needs_review",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
         ]
