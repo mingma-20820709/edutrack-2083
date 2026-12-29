@@ -1713,6 +1713,24 @@
         "Nepali assessment blueprint and sample questions"
       ],
       "notes": "Official CDC publication page identifies the Basic Level (Grade 4-5) Nepali Specification Grid 2078, published 8 Baisakh 2083. This is a high-priority source for reconciling the 67 Grade 4-5 Nepali reading, writing, vocabulary, language-structure and creative-writing outcomes currently held as needs_review. The linked PDF or CDC E-Library item (resource 11152) has not yet been retrieved and inspected; this page alone is catalogue evidence, not permission to verify or rewrite curriculum outcomes."
+    },
+    {
+      "code": "CDC-G4-5-NEPALI-SPECIFICATION-GRID-2078-FEEDBACK-COPY",
+      "title": "आधारभूत तह (कक्षा ४-५) को परिमार्जित पाठ्यक्रम, २०७८ मा आधारित विशिष्टीकरण तालिका — नेपाली (पृष्ठपोषण प्रति)",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://giwmscdnone.gov.np/media/pdf_upload/Grid-4-5-Nepali_65zzjdv.pdf",
+      "documentUrl": "https://giwmscdnone.gov.np/media/pdf_upload/Grid-4-5-Nepali_65zzjdv.pdf",
+      "publicationYear": "2078 BS",
+      "sourceType": "government_hosted_cdc_imprint_feedback_copy_pdf",
+      "verificationStatus": "needs_review",
+      "retrievedAt": "2026-12-29",
+      "coverage": [
+        "Grade 4 Nepali assessment specification",
+        "Grade 5 Nepali assessment specification",
+        "Nepali theoretical assessment blueprint",
+        "Nepali model question paper"
+      ],
+      "notes": "The accessible PDF's first page identifies the CDC as publisher and describes a Grade 4–5 Nepali specification grid based on the revised curriculum 2078. It is explicitly labelled “पृष्ठपोषण प्रति” (feedback copy). The extracted chart states 50 marks and 2 hours and is followed by a Grade 4 Nepali model paper. This is an assessment-specification source, not the full curriculum learning-outcome table. It does not by itself verify or replace the 67 held Grade 4–5 Nepali learning outcomes. Treat it as a separate feedback-copy source until final/adopted status and its relationship to CDC E-Library resource 11152 are confirmed."
     }
   ]
 }
