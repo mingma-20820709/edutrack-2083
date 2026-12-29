@@ -22,6 +22,39 @@ describe('GkService', () => {
     );
   });
 
+  it('requires exactly one correct option for single-answer MCQ', () => {
+    const validate = (service as unknown as { assertQuestionAnswerConfiguration: (type: string, options: Array<{ text: string; isCorrect: boolean }>) => void }).assertQuestionAnswerConfiguration.bind(service);
+    expect(() => validate('mcq', [
+      { text: 'A', isCorrect: true },
+      { text: 'B', isCorrect: true },
+    ])).toThrow(BadRequestException);
+  });
+
+  it('rejects duplicate choice options', () => {
+    const validate = (service as unknown as { assertQuestionAnswerConfiguration: (type: string, options: Array<{ text: string; isCorrect: boolean }>) => void }).assertQuestionAnswerConfiguration.bind(service);
+    expect(() => validate('mcq', [
+      { text: 'Kathmandu', isCorrect: true },
+      { text: ' kathmandu ', isCorrect: false },
+    ])).toThrow(BadRequestException);
+  });
+
+  it('allows multiple correct options only for multiple-choice response type', () => {
+    const validate = (service as unknown as { assertQuestionAnswerConfiguration: (type: string, options: Array<{ text: string; isCorrect: boolean }>) => void }).assertQuestionAnswerConfiguration.bind(service);
+    expect(() => validate('multiple_choice', [
+      { text: 'A', isCorrect: true },
+      { text: 'B', isCorrect: true },
+    ])).not.toThrow();
+  });
+
+  it('requires exactly two options for true/false questions', () => {
+    const validate = (service as unknown as { assertQuestionAnswerConfiguration: (type: string, options: Array<{ text: string; isCorrect: boolean }>) => void }).assertQuestionAnswerConfiguration.bind(service);
+    expect(() => validate('true_false', [
+      { text: 'True', isCorrect: true },
+      { text: 'False', isCorrect: false },
+      { text: 'Maybe', isCorrect: false },
+    ])).toThrow(BadRequestException);
+  });
+
   it('accepts a valid category → topic → subtopic hierarchy', async () => {
     const categoryId = new Types.ObjectId();
     const topicId = new Types.ObjectId();
