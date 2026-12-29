@@ -9,7 +9,7 @@ import api from '../../lib/api';
 import { useAuth } from '../../lib/useAuth';
 
 type GkCategory = { _id: string; name: string; nameNepali?: string; slug: string; parentId?: string | null; knowledgeScope?: 'NEPAL' | 'WORLD' };
-type GkOption = { text: string; textNepali?: string; isCorrect: boolean };
+type GkOption = { text: string; textNepali?: string; isCorrect: boolean; knowledgeRecordId?: string | { _id: string; title: string; titleNepali?: string; sources?: Array<{ name: string; url?: string }> } };
 type GkQuestion = {
   _id: string; text: string; textNepali?: string; type: string; options: GkOption[];
   correctAnswer: string; correctAnswerNepali?: string; explanation?: string; presentationType?: string; mediaUrl?: string; mediaType?: string;
@@ -126,7 +126,7 @@ export function GkBankPage() {
       compatibleRoundFormats: question.compatibleRoundFormats || [],
       difficulty: question.difficulty,
       language: question.language,
-      options: question.options?.length ? question.options.map((option) => ({ ...option })) : emptyForm.options.map((option) => ({ ...option })),
+      options: question.options?.length ? question.options.map((option) => ({ ...option, knowledgeRecordId: option.knowledgeRecordId && typeof option.knowledgeRecordId !== 'string' ? option.knowledgeRecordId._id : option.knowledgeRecordId })) : emptyForm.options.map((option) => ({ ...option })),
     });
     setOpened(true);
   };
@@ -238,7 +238,7 @@ export function GkBankPage() {
             <Table.Tbody>
               {questions.map((question) => (
                 <Table.Tr key={question._id}>
-                  <Table.Td><Text fw={600} lineClamp={2}>{question.text}</Text>{question.textNepali && <Text size="xs" c="dimmed" lineClamp={1}>{question.textNepali}</Text>}{question.sourceName && <Text size="xs" c="dimmed">Source: {question.sourceName}</Text>}</Table.Td>
+                  <Table.Td><Text fw={600} lineClamp={2}>{question.text}</Text>{question.textNepali && <Text size="xs" c="dimmed" lineClamp={1}>{question.textNepali}</Text>}{question.sourceName && <Text size="xs" c="dimmed">Source: {question.sourceName}</Text>}{question.options?.some((option) => option.knowledgeRecordId && typeof option.knowledgeRecordId !== 'string') && <Stack gap={2} mt={4}>{question.options.map((option, index) => option.knowledgeRecordId && typeof option.knowledgeRecordId !== 'string' ? <Text key={index} size="xs" c="dimmed">{option.isCorrect ? 'Correct fact' : 'Distractor fact'}: {option.knowledgeRecordId.title}</Text> : null)}</Stack>}</Table.Td>
                   <Table.Td><Text size="sm">{categoryName(question.categoryId)}{question.subcategoryId ? ` / ${categoryName(question.subcategoryId)}` : ''}{question.subtopicId ? ` / ${categoryName(question.subtopicId)}` : ''}</Text></Table.Td>
                   <Table.Td><Badge variant="light" color={question.difficulty === 'hard' ? 'red' : question.difficulty === 'easy' ? 'teal' : 'blue'}>{question.difficulty}</Badge></Table.Td>
                   <Table.Td>{question.language}</Table.Td>
