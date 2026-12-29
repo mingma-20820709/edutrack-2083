@@ -142,7 +142,7 @@ const sources: SourceSeed[] = [
     documentType: 'teacher_guide', curriculumVersion: '2080', publishedYearBs: 2080,
     officialUrl: 'https://giwmscdnone.gov.np/media/pdf_upload/%E0%A4%A8%E0%A5%87%E0%A4%AA%E0%A4%BE%E0%A4%B2%E0%A5%80%20%E0%A4%95%E0%A4%95%E0%A5%8D%E0%A4%B7%E0%A4%BE%20%E0%A5%AA%20%E0%A5%A8%E0%A5%A6%E0%A5%AE%E0%A5%A6_vyjkxhb.pdf',
     verificationStatus: 'document_verified',
-    verificationNote: 'Official CDC-published Grade 4 Nepali teacher guide, first edition 2080, inspected. It contains lesson-wise learning outcomes, facilitation activities and assessment prompts across 15 units. Use it to source Grade 4 Nepali lesson/theme outcomes; do not treat suggested lesson activities as curriculum-mandated outcomes. The first-edition 2080 guide is a 271-page PDF. All 15 units have completed a first-pass learning-outcome-column and source-page audit. The seed contains 426 normalized English learning outcomes across 159 daily records, with day-level and physical PDF/printed-page provenance. A final build/CI check remains; counts describe seed-file records only, not database imports.',
+    verificationNote: 'Official CDC-published Grade 4 Nepali teacher guide, first edition 2080, inspected. It contains lesson-wise learning outcomes, facilitation activities and assessment prompts across 15 units. Use it to source Grade 4 Nepali lesson/theme outcomes; do not treat suggested lesson activities as curriculum-mandated outcomes. The first-edition 2080 guide is a 271-page PDF. All 15 units have completed a first-pass learning-outcome-column and source-page audit. The seed contains 426 normalized English learning outcomes across 159 daily records, with day-level and physical PDF/printed-page provenance. A preflight validator enforces unit coverage, consecutive days, ordered source pages, non-empty outcomes and unique indicators before preview or database writes. Counts describe seed-file records only, not database imports.',
   },
   {
     sourceCode: 'CDC-STUDENT-ASSESSMENT-GUIDE-G1-3-2076',
@@ -4624,6 +4624,92 @@ const gradeFourNepaliTeacherGuideRows: Array<{ day: number; pdfPage: number; pri
     ],
   },
 ];
+const gradeFourNepaliTeacherGuideExpectedDayCounts: Record<string, number> = {
+  GURU: 11,
+  MURTI: 11,
+  BOOK: 12,
+  LETTER: 8,
+  SPORTS: 9,
+  LIE: 12,
+  MAHAVIR: 12,
+  ASPARAGUS: 11,
+  PRIDE: 10,
+  RIVER: 11,
+  MUSEUM: 10,
+  NISAFF: 11,
+  GHALEGAUN: 10,
+  JUNATARA: 10,
+  SATHI: 11,
+};
+
+function validateGradeFourNepaliTeacherGuideRows(): void {
+  const grouped = new Map<string, typeof gradeFourNepaliTeacherGuideRows>();
+
+  for (const row of gradeFourNepaliTeacherGuideRows) {
+    const unitCode = row.unitCode ?? 'GURU';
+    if (!Number.isInteger(row.day) || row.day < 1) {
+      throw new Error(`Invalid Grade 4 Nepali lesson day for unit ${unitCode}.`);
+    }
+    if (!Number.isInteger(row.pdfPage) || row.pdfPage < 0 ||
+        !Number.isInteger(row.printedPage) || row.printedPage < 1) {
+      throw new Error(`Invalid Grade 4 Nepali source page for ${unitCode} Day ${row.day}.`);
+    }
+    if (!Array.isArray(row.outcomes) || row.outcomes.length === 0) {
+      throw new Error(`No learning outcomes recorded for ${unitCode} Day ${row.day}.`);
+    }
+
+    const dayIndicators = new Set<string>();
+    for (const outcome of row.outcomes) {
+      if (!outcome.skillArea?.trim() || !outcome.indicator?.trim()) {
+        throw new Error(`Empty skill area or indicator in ${unitCode} Day ${row.day}.`);
+      }
+      const normalizedIndicator = outcome.indicator.trim().normalize('NFKC').toLocaleLowerCase();
+      if (dayIndicators.has(normalizedIndicator)) {
+        throw new Error(`Duplicate learning outcome in ${unitCode} Day ${row.day}: ${outcome.indicator}`);
+      }
+      dayIndicators.add(normalizedIndicator);
+    }
+
+    const unitRows = grouped.get(unitCode) ?? [];
+    unitRows.push(row);
+    grouped.set(unitCode, unitRows);
+  }
+
+  const expectedUnitCodes = Object.keys(gradeFourNepaliTeacherGuideExpectedDayCounts);
+  const unexpectedUnitCodes = [...grouped.keys()].filter((unitCode) => !expectedUnitCodes.includes(unitCode));
+  const missingUnitCodes = expectedUnitCodes.filter((unitCode) => !grouped.has(unitCode));
+  if (unexpectedUnitCodes.length || missingUnitCodes.length) {
+    throw new Error(`Invalid Grade 4 Nepali unit coverage. Missing: ${missingUnitCodes.join(', ') || 'none'}; unexpected: ${unexpectedUnitCodes.join(', ') || 'none'}.`);
+  }
+
+  let dailyRecordCount = 0;
+  let outcomeCount = 0;
+  for (const [unitCode, expectedDayCount] of Object.entries(gradeFourNepaliTeacherGuideExpectedDayCounts)) {
+    const unitRows = grouped.get(unitCode) ?? [];
+    if (unitRows.length !== expectedDayCount) {
+      throw new Error(`Expected ${expectedDayCount} daily records for ${unitCode}; found ${unitRows.length}.`);
+    }
+    for (let index = 0; index < unitRows.length; index += 1) {
+      const row = unitRows[index];
+      if (row.day !== index + 1) {
+        throw new Error(`Non-consecutive lesson days for ${unitCode}: expected Day ${index + 1}, found Day ${row.day}.`);
+      }
+      if (index > 0) {
+        const previous = unitRows[index - 1];
+        if (row.pdfPage <= previous.pdfPage || row.printedPage <= previous.printedPage) {
+          throw new Error(`Non-increasing source page sequence for ${unitCode} Day ${row.day}.`);
+        }
+      }
+      dailyRecordCount += 1;
+      outcomeCount += row.outcomes.length;
+    }
+  }
+
+  if (dailyRecordCount !== 159 || outcomeCount !== 426) {
+    throw new Error(`Unexpected Grade 4 Nepali extraction totals: ${dailyRecordCount} daily records / ${outcomeCount} outcomes (expected 159 / 426).`);
+  }
+}
+
 const gradeFourNepaliTeacherGuideLearningOutcomes = gradeFourNepaliTeacherGuideRows.flatMap((group) =>
   group.outcomes.map((outcome, index) => ({
     outcomeCode: 'CDC-G4-NEP-' + (group.unitCode ?? 'GURU') + '-D' + String(group.day).padStart(2, '0') + '-' + String(index + 1).padStart(2, '0'),
@@ -4833,6 +4919,7 @@ const curriculumSubjectSeeds = [
 
 async function main() {
   const mode = process.argv.includes('--apply') ? 'apply' : process.argv.includes('--dry-run') ? 'dry-run' : undefined;
+  validateGradeFourNepaliTeacherGuideRows();
   if (!mode || process.argv.filter((arg) => arg === '--apply' || arg === '--dry-run').length !== 1) {
     throw new Error('Usage: npm run seed:learning-activities -- --dry-run | --apply');
   }
