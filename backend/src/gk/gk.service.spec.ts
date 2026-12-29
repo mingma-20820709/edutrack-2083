@@ -104,6 +104,48 @@ describe('GkService', () => {
     expect(() => validate([{ key: 'IS_CAPITAL', valueType: 'BOOLEAN', booleanValue: false }])).not.toThrow();
   });
 
+  it('creates a pending MCQ with four distinct options and provenance for every fact', async () => {
+    const sourceId = new Types.ObjectId();
+    const categoryId = new Types.ObjectId();
+    const source = {
+      _id: sourceId,
+      status: 'approved',
+      verificationStatus: 'verified',
+      attributes: [{ key: 'CAPITAL', valueType: 'TEXT', textValue: 'Kathmandu' }],
+      knowledgeScope: 'NEPAL',
+      categoryId,
+      recordType: 'COUNTRY',
+      title: 'Nepal',
+      sources: [{ name: 'Official reference', url: 'https://example.org/source' }],
+    };
+    knowledgeModel.findOne.mockResolvedValue(source);
+    knowledgeModel.find.mockReturnValue({
+      limit: vi.fn().mockReturnValue({
+        lean: vi.fn().mockResolvedValue(['Thimphu', 'Dhaka', 'New Delhi'].map((value) => ({
+          _id: new Types.ObjectId(),
+          attributes: [{ key: 'CAPITAL', valueType: 'TEXT', textValue: value }],
+        }))),
+      }),
+    });
+    const questionConstructor = vi.fn(function (this: any, payload: any) {
+      Object.assign(this, payload);
+      this.save = vi.fn().mockResolvedValue(this);
+    });
+    (service as any).questionModel = questionConstructor;
+
+    const generated = await service.generateQuestionFromKnowledge({
+      knowledgeRecordId: String(sourceId),
+      attributeKey: 'CAPITAL',
+    }, String(new Types.ObjectId()));
+
+    expect(generated.status).toBe('pending');
+    expect(generated.type).toBe('mcq');
+    expect(generated.options).toHaveLength(4);
+    expect(generated.options.filter((option: any) => option.isCorrect)).toHaveLength(1);
+    expect(generated.knowledgeRecordIds).toHaveLength(4);
+    expect(new Set(generated.options.map((option: any) => option.text)).size).toBe(4);
+  });
+
   it('refuses to generate an MCQ when three distinct verified distractors are unavailable', async () => {
     const sourceId = new Types.ObjectId();
     const categoryId = new Types.ObjectId();
