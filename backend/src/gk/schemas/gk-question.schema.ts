@@ -115,6 +115,9 @@ export class GkQuestion {
   mediaUrl?: string;
 
   // Presentation describes what the participant sees/hears; type remains the response/evaluation format.
+  @Prop({ type: String, enum: ['TEXT', 'IMAGE'], default: 'TEXT' })
+  questionFormat: 'TEXT' | 'IMAGE';
+
   @Prop({ type: String, enum: GK_PRESENTATION_TYPES, default: 'text' })
   presentationType: (typeof GK_PRESENTATION_TYPES)[number];
 
