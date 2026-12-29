@@ -142,7 +142,7 @@ const sources: SourceSeed[] = [
     documentType: 'teacher_guide', curriculumVersion: '2080', publishedYearBs: 2080,
     officialUrl: 'https://giwmscdnone.gov.np/media/pdf_upload/%E0%A4%A8%E0%A5%87%E0%A4%AA%E0%A4%BE%E0%A4%B2%E0%A5%80%20%E0%A4%95%E0%A4%95%E0%A5%8D%E0%A4%B7%E0%A4%BE%20%E0%A5%AA%20%E0%A5%A8%E0%A5%A6%E0%A5%AE%E0%A5%A6_vyjkxhb.pdf',
     verificationStatus: 'document_verified',
-    verificationNote: 'Official CDC-published Grade 4 Nepali teacher guide, first edition 2080, inspected. It contains lesson-wise learning outcomes, facilitation activities and assessment prompts across 15 units. Use it to source Grade 4 Nepali lesson/theme outcomes; do not treat suggested lesson activities as curriculum-mandated outcomes. An initial extraction of 437 normalized English learning outcomes is now seeded across 159 lesson-day records in all 15 units, with lesson-day and physical PDF/printed-page provenance. The matching first-edition 2080 guide is a 271-page PDF. Units 1-9 have completed first-pass outcome-column audits and source-page checks; Unit 10 onward and any further wording corrections remain under audit. These counts describe seed-file records only, not database imports.',
+    verificationNote: 'Official CDC-published Grade 4 Nepali teacher guide, first edition 2080, inspected. It contains lesson-wise learning outcomes, facilitation activities and assessment prompts across 15 units. Use it to source Grade 4 Nepali lesson/theme outcomes; do not treat suggested lesson activities as curriculum-mandated outcomes. An initial extraction of 437 normalized English learning outcomes is now seeded across 159 lesson-day records in all 15 units, with lesson-day and physical PDF/printed-page provenance. The matching first-edition 2080 guide is a 271-page PDF. Units 1-10 have completed first-pass outcome-column audits and source-page checks; Units 11-15 and any further wording corrections remain under audit. These counts describe seed-file records only, not database imports.',
   },
   {
     sourceCode: 'CDC-STUDENT-ASSESSMENT-GUIDE-G1-3-2076',
@@ -4115,7 +4115,7 @@ const gradeFourNepaliTeacherGuideRows: Array<{ day: number; pdfPage: number; pri
     ],
   },
   {
-    day: 1, pdfPage: 184, printedPage: 177, unitCode: 'RIVER', themeTitle: 'सानी नदी',
+    day: 1, pdfPage: 158, printedPage: 156, unitCode: 'RIVER', themeTitle: 'सानी नदी',
     outcomes: [
       { skillArea: 'speaking', indicator: 'Discuss pictures and the lesson topic, sharing relevant ideas.' },
       { skillArea: 'reading', indicator: 'Recite the specified stanzas of the poem with appropriate rhythm and pauses.' },
@@ -4123,7 +4123,7 @@ const gradeFourNepaliTeacherGuideRows: Array<{ day: number; pdfPage: number; pri
     ],
   },
   {
-    day: 2, pdfPage: 186, printedPage: 179, unitCode: 'RIVER', themeTitle: 'सानी नदी',
+    day: 2, pdfPage: 159, printedPage: 157, unitCode: 'RIVER', themeTitle: 'सानी नदी',
     outcomes: [
       { skillArea: 'vocabulary', indicator: 'Pronounce the specified words from the poem accurately.' },
       { skillArea: 'vocabulary', indicator: 'Understand the meanings of new words and use them in sentences.' },
@@ -4131,7 +4131,7 @@ const gradeFourNepaliTeacherGuideRows: Array<{ day: number; pdfPage: number; pri
     ],
   },
   {
-    day: 3, pdfPage: 188, printedPage: 181, unitCode: 'RIVER', themeTitle: 'सानी नदी',
+    day: 3, pdfPage: 160, printedPage: 158, unitCode: 'RIVER', themeTitle: 'सानी नदी',
     outcomes: [
       { skillArea: 'vocabulary', indicator: 'Understand and use vocabulary from the poem.' },
       { skillArea: 'vocabulary', indicator: 'Create new rhyming or structurally similar words by changing sounds.' },
@@ -4140,7 +4140,7 @@ const gradeFourNepaliTeacherGuideRows: Array<{ day: number; pdfPage: number; pri
     ],
   },
   {
-    day: 4, pdfPage: 190, printedPage: 183, unitCode: 'RIVER', themeTitle: 'सानी नदी',
+    day: 4, pdfPage: 162, printedPage: 160, unitCode: 'RIVER', themeTitle: 'सानी नदी',
     outcomes: [
       { skillArea: 'vocabulary', indicator: 'Identify the correct forms of words used in the poem.' },
       { skillArea: 'writing', indicator: 'Transcribe the specified stanza of the poem accurately and legibly.' },
@@ -4148,7 +4148,7 @@ const gradeFourNepaliTeacherGuideRows: Array<{ day: number; pdfPage: number; pri
     ],
   },
   {
-    day: 5, pdfPage: 192, printedPage: 185, unitCode: 'RIVER', themeTitle: 'सानी नदी',
+    day: 5, pdfPage: 163, printedPage: 161, unitCode: 'RIVER', themeTitle: 'सानी नदी',
     outcomes: [
       { skillArea: 'writing', indicator: 'Reconstruct the poem by filling in omitted words.' },
       { skillArea: 'writing', indicator: 'Convert the stanzas of the poem into prose.' },
@@ -4156,7 +4156,7 @@ const gradeFourNepaliTeacherGuideRows: Array<{ day: number; pdfPage: number; pri
     ],
   },
   {
-    day: 6, pdfPage: 194, printedPage: 187, unitCode: 'RIVER', themeTitle: 'सानी नदी',
+    day: 6, pdfPage: 166, printedPage: 164, unitCode: 'RIVER', themeTitle: 'सानी नदी',
     outcomes: [
       { skillArea: 'writing', indicator: 'Explain the meaning of a specified stanza of the poem.' },
       { skillArea: 'reading', indicator: 'Demonstrate understanding of the main subject of the poem.' },
@@ -4164,27 +4164,27 @@ const gradeFourNepaliTeacherGuideRows: Array<{ day: number; pdfPage: number; pri
     ],
   },
   {
-    day: 7, pdfPage: 196, printedPage: 189, unitCode: 'RIVER', themeTitle: 'सानी नदी',
+    day: 7, pdfPage: 167, printedPage: 165, unitCode: 'RIVER', themeTitle: 'सानी नदी',
     outcomes: [
       { skillArea: 'writing', indicator: 'Write the specified stanza of the poem from dictation.' },
       { skillArea: 'speaking', indicator: 'Make a polite request to an appropriate person about a topic or problem.' },
     ],
   },
   {
-    day: 8, pdfPage: 198, printedPage: 191, unitCode: 'RIVER', themeTitle: 'सानी नदी',
+    day: 8, pdfPage: 169, printedPage: 167, unitCode: 'RIVER', themeTitle: 'सानी नदी',
     outcomes: [
       { skillArea: 'language_structure', indicator: 'Identify and use the imperfect and perfect aspects of verbs in context.' },
     ],
   },
   {
-    day: 9, pdfPage: 200, printedPage: 193, unitCode: 'RIVER', themeTitle: 'सानी नदी',
+    day: 9, pdfPage: 170, printedPage: 168, unitCode: 'RIVER', themeTitle: 'सानी नदी',
     outcomes: [
       { skillArea: 'language_structure', indicator: 'Arrange words in the correct order to form meaningful sentences.' },
       { skillArea: 'language_structure', indicator: 'Identify and correctly use the fifth nasal consonants in words.' },
     ],
   },
   {
-    day: 10, pdfPage: 201, printedPage: 194, unitCode: 'RIVER', themeTitle: 'सानी नदी',
+    day: 10, pdfPage: 172, printedPage: 170, unitCode: 'RIVER', themeTitle: 'सानी नदी',
     outcomes: [
       { skillArea: 'listening', indicator: 'Sing Listening Text 10 with appropriate rhythm.' },
       { skillArea: 'listening', indicator: 'Complete the specified listening-comprehension activities based on Listening Text 10.' },
@@ -4192,7 +4192,7 @@ const gradeFourNepaliTeacherGuideRows: Array<{ day: number; pdfPage: number; pri
     ],
   },
   {
-    day: 11, pdfPage: 202, printedPage: 195, unitCode: 'RIVER', themeTitle: 'सानी नदी',
+    day: 11, pdfPage: 173, printedPage: 171, unitCode: 'RIVER', themeTitle: 'सानी नदी',
     outcomes: [
       { skillArea: 'listening', indicator: 'Listen to and identify a local folk song collected from the community.' },
       { skillArea: 'speaking', indicator: 'Sing a collected local folk song.' },
