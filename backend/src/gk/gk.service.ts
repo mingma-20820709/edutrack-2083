@@ -5,7 +5,7 @@ import { UserRole } from '../users/schemas/user.schema.js';
 import { GkCategory } from './schemas/gk-category.schema.js';
 import { GkQuestion } from './schemas/gk-question.schema.js';
 import { GkKnowledgeRecord } from './schemas/gk-knowledge-record.schema.js';
-import { CreateGkKnowledgeRecordDto, QueryGkKnowledgeRecordsDto, ReviewGkKnowledgeRecordDto, UpdateGkKnowledgeRecordDto } from './dto/gk-knowledge-record.dto.js';
+import { CreateGkKnowledgeRecordDto, GenerateGkQuestionFromKnowledgeDto, QueryGkKnowledgeRecordsDto, ReviewGkKnowledgeRecordDto, UpdateGkKnowledgeRecordDto } from './dto/gk-knowledge-record.dto.js';
 import { CreateGkQuestionDto, QueryGkQuestionsDto, ReviewGkQuestionDto, UpdateGkQuestionDto } from './dto/gk-question.dto.js';
 
 @Injectable()
@@ -19,6 +19,137 @@ export class GkService {
   async categories() {
     return this.categoryModel.find({ scope: 'global', isActive: true })
       .sort({ parentId: 1, sortOrder: 1, name: 1 }).lean();
+  }
+
+  async generateQuestionFromKnowledge(dto: GenerateGkQuestionFromKnowledgeDto, userId: string) {
+    const source = await this.getKnowledgeRecord(dto.knowledgeRecordId);
+    if (source.status !== 'approved' || source.verificationStatus !== 'verified') {
+      throw new BadRequestException('Question generation requires an approved and verified knowledge record');
+    }
+    const now = new Date();
+    if ((source.validFrom && new Date(source.validFrom).getTime() > now.getTime()) ||
+        (source.validUntil && new Date(source.validUntil).getTime() < now.getTime())) {
+      throw new BadRequestException('The selected knowledge record is outside its validity period');
+    }
+    const attribute = source.attributes?.find((item) => item.key.toUpperCase() === dto.attributeKey.trim().toUpperCase());
+    if (!attribute) throw new BadRequestException('The selected attribute does not exist on this knowledge record');
+    if (attribute.valueType === 'RECORD_REF' || attribute.valueType === 'DATE_RANGE') {
+      throw new BadRequestException('This attribute type is not yet supported for single-answer MCQ generation');
+    }
+    const correctAnswer = this.knowledgeAttributeAnswer(attribute);
+    if (!correctAnswer) throw new BadRequestException('The selected attribute has no usable answer value');
+
+    const candidates = await this.knowledgeModel.find({
+      _id: { $ne: source._id },
+      scope: 'global',
+      knowledgeScope: source.knowledgeScope,
+      categoryId: source.categoryId,
+      recordType: source.recordType,
+      status: 'approved',
+      verificationStatus: 'verified',
+      attributes: { $elemMatch: { key: attribute.key, valueType: attribute.valueType } },
+      $and: [
+        { $or: [{ validFrom: { $exists: false } }, { validFrom: null }, { validFrom: { $lte: now } }] },
+        { $or: [{ validUntil: { $exists: false } }, { validUntil: null }, { validUntil: { $gte: now } }] },
+      ],
+    }).limit(200).lean();
+
+    const answerKey = this.normalizeKnowledgeAnswer(correctAnswer);
+    const seen = new Set([answerKey]);
+    const distractors: string[] = [];
+    for (const record of candidates) {
+      const matching = record.attributes?.find((item) =>
+        item.key.toUpperCase() === attribute.key.toUpperCase() && item.valueType === attribute.valueType);
+      if (!matching) continue;
+      const answer = this.knowledgeAttributeAnswer(matching);
+      if (!answer) continue;
+      const normalized = this.normalizeKnowledgeAnswer(answer);
+      if (!normalized || seen.has(normalized)) continue;
+      seen.add(normalized);
+      distractors.push(answer);
+      if (distractors.length === 3) break;
+    }
+    if (distractors.length < 3) {
+      throw new BadRequestException(
+        `Not enough distinct verified facts for safe distractors: need 3, found ${distractors.length}. Add more approved records with the same record type and attribute.`,
+      );
+    }
+
+    const attributeLabel = this.knowledgeAttributeLabel(attribute.key);
+    const questionText = `What is the ${attributeLabel} of ${source.title}?`;
+    const options = [
+      { text: correctAnswer, isCorrect: true },
+      ...distractors.map((text) => ({ text, isCorrect: false })),
+    ];
+    for (let index = options.length - 1; index > 0; index -= 1) {
+      const swap = Math.floor(Math.random() * (index + 1));
+      [options[index], options[swap]] = [options[swap], options[index]];
+    }
+    const firstSource = source.sources?.[0];
+    return new this.questionModel({
+      scope: 'global',
+      text: questionText,
+      type: 'mcq',
+      options,
+      knowledgeRecordIds: [source._id],
+      correctAnswer,
+      explanation: source.description || `Answer derived from the verified ${attribute.key.toLowerCase()} fact for ${source.title}.`,
+      categoryId: source.categoryId,
+      subcategoryId: source.subcategoryId,
+      subtopicId: source.topicId,
+      sourceName: firstSource?.name || 'Verified GK knowledge record',
+      sourceUrl: firstSource?.url,
+      sourcePublishedAt: firstSource?.publishedAt,
+      verificationStatus: 'verified',
+      verifiedAt: new Date(),
+      difficulty: dto.difficulty || 'medium',
+      language: dto.language || 'english',
+      presentationType: 'text',
+      status: 'pending',
+      createdBy: new Types.ObjectId(userId),
+      tags: [source.recordType.toLowerCase(), attribute.key.toLowerCase(), source.knowledgeScope.toLowerCase()],
+    }).save();
+  }
+
+  private knowledgeAttributeAnswer(attribute: any): string | undefined {
+    if (attribute.displayValue?.trim()) return attribute.displayValue.trim();
+    switch (attribute.valueType) {
+      case 'TEXT': return attribute.textValue?.trim() || undefined;
+      case 'NUMBER':
+      case 'YEAR': return attribute.numberValue === undefined ? undefined : String(attribute.numberValue);
+      case 'DATE': return attribute.dateValue ? new Date(attribute.dateValue).toISOString().slice(0, 10) : undefined;
+      case 'BOOLEAN': return attribute.booleanValue === undefined ? undefined : (attribute.booleanValue ? 'Yes' : 'No');
+      case 'LOCATION': return attribute.locationName?.trim() || attribute.locationAddress?.trim() || undefined;
+      default: return undefined;
+    }
+  }
+
+  private normalizeKnowledgeAnswer(value: string): string {
+    return value.normalize('NFKC').trim().replace(/\\s+/g, ' ').toLocaleLowerCase();
+  }
+
+  private knowledgeAttributeLabel(key: string): string {
+    const labels: Record<string, string> = {
+      CAPITAL: 'capital city',
+      CAPITAL_CITY: 'capital city',
+      FOUNDING_YEAR: 'founding year',
+      ESTABLISHED_YEAR: 'year of establishment',
+      DATE_OF_BIRTH: 'date of birth',
+      DATE_OF_DEATH: 'date of death',
+      EVENT_DATE: 'date',
+      YEAR: 'year',
+      RULER: 'ruler',
+      KING: 'king',
+      PRIME_MINISTER: 'prime minister',
+      PRESIDENT: 'president',
+      HEADQUARTERS: 'headquarters',
+      LOCATION: 'location',
+      HEIGHT: 'height',
+      LENGTH: 'length',
+      AREA: 'area',
+      POPULATION: 'population',
+    };
+    return labels[key.toUpperCase()] || key.toLowerCase().replace(/_/g, ' ');
   }
 
   async create(dto: CreateGkQuestionDto, userId: string) {
