@@ -24,6 +24,12 @@ export class CreateGkQuestionDto {
   @IsMongoId() categoryId: string;
   // subcategoryId is the topic-level field retained for compatibility.
   @IsOptional() @IsMongoId() subcategoryId?: string;
+  @IsOptional() @IsMongoId() topicId?: string;
+  /** @deprecated Use topicId. Kept for existing clients. */
+  @IsOptional() @IsMongoId() topicId?: string;
+  /** @deprecated Use topicId. Kept for existing clients. */
+  @IsOptional() @IsMongoId() topicId?: string;
+  /** @deprecated Use topicId. Kept for existing clients. */
   @IsOptional() @IsMongoId() subtopicId?: string;
   @IsOptional() @IsEnum(GK_DIFFICULTIES) difficulty?: GkDifficulty;
   @IsOptional() @IsEnum(GK_LANGUAGES) language?: GkLanguage;
