@@ -104,6 +104,20 @@ describe('GkService', () => {
     expect(() => validate([{ key: 'IS_CAPITAL', valueType: 'BOOLEAN', booleanValue: false }])).not.toThrow();
   });
 
+  it('extracts usable answers from supported typed knowledge attributes', () => {
+    const extract = (service as unknown as { knowledgeAttributeAnswer: (attribute: any) => string | undefined }).knowledgeAttributeAnswer.bind(service);
+    expect(extract({ valueType: 'YEAR', numberValue: 1956 })).toBe('1956');
+    expect(extract({ valueType: 'BOOLEAN', booleanValue: false })).toBe('No');
+    expect(extract({ valueType: 'LOCATION', locationName: 'Pokhara' })).toBe('Pokhara');
+    expect(extract({ valueType: 'DATE_RANGE', dateRangeStart: new Date(), dateRangeEnd: new Date() })).toBeUndefined();
+  });
+
+  it('normalizes fact answers before checking distractor uniqueness', () => {
+    const normalize = (service as unknown as { normalizeKnowledgeAnswer: (value: string) => string }).normalizeKnowledgeAnswer.bind(service);
+    expect(normalize('  KATHMANDU  ')).toBe(normalize('kathmandu'));
+    expect(normalize('ＡＢＣ')).toBe(normalize('ABC'));
+  });
+
   it('requires every linked GK knowledge record to be approved and verified', async () => {
     const id = new Types.ObjectId();
     knowledgeModel.find.mockReturnValue({
