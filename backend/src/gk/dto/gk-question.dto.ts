@@ -16,7 +16,6 @@ export class CreateGkQuestionDto {
   @IsEnum(GK_QUESTION_TYPES) type: GkQuestionType;
   @IsOptional() @IsArray() @ValidateNested({ each: true }) @Type(() => GkOptionDto) options?: GkOptionDto[];
   @IsOptional() @IsArray() @IsMongoId({ each: true }) knowledgeRecordIds?: string[];
-  @IsOptional() @IsArray() @IsMongoId({ each: true }) knowledgeRecordIds?: string[];
   @IsString() @IsNotEmpty() @MaxLength(1000) correctAnswer: string;
   @IsOptional() @IsString() @MaxLength(1000) correctAnswerNepali?: string;
   @IsOptional() @IsString() @MaxLength(1500) explanation?: string;
@@ -47,6 +46,7 @@ export class UpdateGkQuestionDto {
   @IsOptional() @IsString() @MaxLength(1500) textNepali?: string;
   @IsOptional() @IsEnum(GK_QUESTION_TYPES) type?: GkQuestionType;
   @IsOptional() @IsArray() @ValidateNested({ each: true }) @Type(() => GkOptionDto) options?: GkOptionDto[];
+  @IsOptional() @IsArray() @IsMongoId({ each: true }) knowledgeRecordIds?: string[];
   @IsOptional() @IsString() @IsNotEmpty() @MaxLength(1000) correctAnswer?: string;
   @IsOptional() @IsString() @MaxLength(1000) correctAnswerNepali?: string;
   @IsOptional() @IsString() @MaxLength(1500) explanation?: string;
