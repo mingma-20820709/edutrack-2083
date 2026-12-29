@@ -22,14 +22,10 @@ export class CreateGkQuestionDto {
   @IsOptional() @IsString() @MaxLength(1500) explanation?: string;
   @IsOptional() @IsString() @MaxLength(1500) explanationNepali?: string;
   @IsMongoId() categoryId: string;
-  // subcategoryId is the topic-level field retained for compatibility.
   @IsOptional() @IsMongoId() subcategoryId?: string;
+  /** Canonical leaf node reference, matching knowledge-record topicId. */
   @IsOptional() @IsMongoId() topicId?: string;
-  /** @deprecated Use topicId. Kept for existing clients. */
-  @IsOptional() @IsMongoId() topicId?: string;
-  /** @deprecated Use topicId. Kept for existing clients. */
-  @IsOptional() @IsMongoId() topicId?: string;
-  /** @deprecated Use topicId. Kept for existing clients. */
+  /** @deprecated Use topicId. Retained for existing clients and records. */
   @IsOptional() @IsMongoId() subtopicId?: string;
   @IsOptional() @IsEnum(GK_DIFFICULTIES) difficulty?: GkDifficulty;
   @IsOptional() @IsEnum(GK_LANGUAGES) language?: GkLanguage;
@@ -62,6 +58,8 @@ export class UpdateGkQuestionDto {
   @IsOptional() @IsString() @MaxLength(1500) explanationNepali?: string;
   @IsOptional() @IsMongoId() categoryId?: string;
   @IsOptional() @IsMongoId() subcategoryId?: string;
+  @IsOptional() @IsMongoId() topicId?: string;
+  /** @deprecated Use topicId. Retained for existing clients and records. */
   @IsOptional() @IsMongoId() subtopicId?: string;
   @IsOptional() @IsEnum(GK_DIFFICULTIES) difficulty?: GkDifficulty;
   @IsOptional() @IsEnum(GK_LANGUAGES) language?: GkLanguage;
@@ -85,6 +83,8 @@ export class QueryGkQuestionsDto {
   @IsOptional() @IsString() search?: string;
   @IsOptional() @IsMongoId() categoryId?: string;
   @IsOptional() @IsMongoId() subcategoryId?: string;
+  @IsOptional() @IsMongoId() topicId?: string;
+  /** @deprecated Use topicId. Retained for existing clients and records. */
   @IsOptional() @IsMongoId() subtopicId?: string;
   @IsOptional() @IsEnum(GK_DIFFICULTIES) difficulty?: GkDifficulty;
   @IsOptional() @IsEnum(GK_LANGUAGES) language?: GkLanguage;
