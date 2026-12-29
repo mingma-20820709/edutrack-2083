@@ -611,3 +611,17 @@ Two final lesson-day records have been added:
 Unit 14 is now complete with **25 normalized outcomes across Days 1-10**. The overall Grade 4 Nepali seed now contains **401 outcomes across 148 lesson-day records**. Unit 15 remains to be extracted, and the detailed row-by-row audits of Units 1-2 remain outstanding. These are source-backed seed counts only; no database import has been performed.
 
 Source: *Nepali Teacher Guide, Grade 4*, first edition 2080, Unit 14, printed pages 235-247, https://tejbinayak.edu.np/wp-content/uploads/2025/06/TG-Nepali-Grade-4.pdf.
+
+
+### Unit 15 — साथी — Days 1-5
+
+The final Grade 4 Nepali guide unit, **साथी**, is now being extracted. Five daily lesson records have been added from the learning-outcome column:
+- Day 1 — printed page 250 / physical PDF page 252: identify and discuss story context; read aloud expressively; pronounce, understand and use lesson vocabulary; recognize punctuation in expressive reading.
+- Day 2 — printed page 251 / physical PDF page 253: expressive reading of specified paragraphs; pronunciation and meaning of difficult words; use vocabulary in sentences; silent reading/comprehension; describe story events in sequence.
+- Day 3 — printed page 252 / physical PDF page 254: expressive reading of paragraphs 24 to the end; pronunciation and contextual use of vocabulary; silent reading/comprehension.
+- Day 4 — printed page 254 / physical PDF page 256: identify story structure and event sequence; identify main events; write character profiles.
+- Day 5 — printed page 256 / physical PDF page 258: identify and use inclusive/exclusive words, kinship terms and ornament-related vocabulary; use lesson vocabulary in context.
+
+The Grade 4 Nepali seed now contains **418 normalized outcomes across 153 lesson-day records**. Unit 15 currently has Days 1-5 represented; its remaining daily tables must be extracted before this final unit can be marked complete. These are source-backed seed records only; no database import has been performed.
+
+Source: *Nepali Teacher Guide, Grade 4*, first edition 2080, Unit 15, printed pages 250-256, https://tejbinayak.edu.np/wp-content/uploads/2025/06/TG-Nepali-Grade-4.pdf.
