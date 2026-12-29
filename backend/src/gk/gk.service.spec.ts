@@ -365,6 +365,16 @@ describe('GkService', () => {
     ).rejects.toBeInstanceOf(BadRequestException);
   });
 
+  it('rejects duplicate Nepali choice labels even when English labels differ', () => {
+    const validate = (service as unknown as {
+      assertQuestionAnswerConfiguration: (type: string, options: Array<{ text: string; textNepali?: string; isCorrect?: boolean }>) => void;
+    }).assertQuestionAnswerConfiguration.bind(service);
+    expect(() => validate('mcq', [
+      { text: 'Kathmandu', textNepali: 'काठमाडौं', isCorrect: true },
+      { text: 'Capital A', textNepali: ' काठमाडौं ', isCorrect: false },
+    ])).toThrow(/Nepali choice options must not contain duplicates/);
+  });
+
   it('does not approve a GK question until its source is verified', async () => {
     const questionId = new Types.ObjectId();
     questionModel.findOne.mockResolvedValue({
