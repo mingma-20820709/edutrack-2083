@@ -8,6 +8,7 @@ import { UserRole } from '../users/schemas/user.schema.js';
 import { CreateGkQuestionDto, QueryGkQuestionsDto, ReviewGkQuestionDto, UpdateGkQuestionDto } from './dto/gk-question.dto.js';
 import { GkService } from './gk.service.js';
 import { CreateGkKnowledgeRecordDto, GenerateGkQuestionFromKnowledgeDto, ImportGkKnowledgeRecordsDto, QueryGkKnowledgeRecordsDto, ReviewGkKnowledgeRecordDto, UpdateGkKnowledgeRecordDto } from './dto/gk-knowledge-record.dto.js';
+import { CreateGkQuestionReportDto, QueryGkQuestionReportsDto, ReviewGkQuestionReportDto } from './dto/gk-question-report.dto.js';
 
 const gkReaderRoles = [
   UserRole.PLATFORM_ADMIN, UserRole.ADMIN, UserRole.TEACHER,
@@ -39,6 +40,38 @@ export class GkController {
   @Roles(...gkReaderRoles)
   knowledgeRecords(@Query() query: QueryGkKnowledgeRecordsDto, @CurrentUser('role') role: UserRole) {
     return this.gk.knowledgeRecords(query, role);
+  }
+
+  @Post('question-reports')
+  @Roles(
+    UserRole.ADMIN, UserRole.TEACHER, UserRole.ECA_COORDINATOR,
+    UserRole.QUIZ_CLUB_COACH, UserRole.QUIZ_COORDINATOR, UserRole.QUIZ_ORGANIZER,
+    UserRole.ACADEMIC_COORDINATOR, UserRole.ACADEMIC_HEAD, UserRole.PRINCIPAL,
+    UserRole.EXAM_COORDINATOR,
+  )
+  createQuestionReport(
+    @Body() dto: CreateGkQuestionReportDto,
+    @CurrentUser('userId') userId: string,
+    @CurrentUser('schoolId') schoolId: string,
+    @CurrentUser('role') role: UserRole,
+  ) {
+    return this.gk.createQuestionReport(dto, userId, schoolId, role);
+  }
+
+  @Get('question-reports')
+  @Roles(UserRole.PLATFORM_ADMIN)
+  questionReports(@Query() query: QueryGkQuestionReportsDto) {
+    return this.gk.questionReports(query);
+  }
+
+  @Patch('question-reports/:id/review')
+  @Roles(UserRole.PLATFORM_ADMIN)
+  reviewQuestionReport(
+    @Param('id') id: string,
+    @Body() dto: ReviewGkQuestionReportDto,
+    @CurrentUser('userId') reviewerId: string,
+  ) {
+    return this.gk.reviewQuestionReport(id, dto, reviewerId);
   }
 
   @Post('knowledge-records')
