@@ -253,6 +253,12 @@ describe('GkService', () => {
     expect(new Set(generated.options.map((option: any) => String(option.knowledgeRecordId))).size).toBe(4);
     expect(new Set(generated.options.map((option: any) => option.text)).size).toBe(4);
     expect(generated.options.some((option: any) => option.text === 'Not a city')).toBe(false);
+    const candidateFilter = knowledgeModel.find.mock.calls[0][0];
+    expect(candidateFilter.categoryId).toBeUndefined();
+    expect(candidateFilter.recordType).toBeUndefined();
+    expect(candidateFilter.attributes.$elemMatch.$or).toEqual([
+      { semanticType: 'CITY' }, { semanticType: { $exists: false } }, { semanticType: null },
+    ]);
   });
 
   it('generates bilingual questions only when all four facts have explicit Nepali values', async () => {
