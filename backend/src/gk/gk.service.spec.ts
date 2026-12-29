@@ -22,6 +22,34 @@ describe('GkService', () => {
     );
   });
 
+  it('rejects empty bulk knowledge imports before querying the database', async () => {
+    await expect(service.importKnowledgeRecords([], 'preview', String(new Types.ObjectId())))
+      .rejects.toThrow(/at least one knowledge record/);
+    expect(knowledgeModel.find).not.toHaveBeenCalled();
+  });
+
+  it('rejects duplicate identities inside one bulk import batch', async () => {
+    const categoryId = new Types.ObjectId().toString();
+    const item = {
+      knowledgeScope: 'NEPAL', categoryId, recordType: 'PLACE', title: 'Pokhara',
+      sources: [{ name: 'Official source', url: 'https://example.org' }],
+    };
+    await expect(service.importKnowledgeRecords([item, { ...item, title: '  POKHARA  ' }] as any, 'preview', String(new Types.ObjectId())))
+      .rejects.toThrow(/duplicate title\/type\/scope/);
+    expect(knowledgeModel.find).not.toHaveBeenCalled();
+  });
+
+  it('does not allow bulk import rows to arrive pre-verified or pre-approved', async () => {
+    const item = {
+      knowledgeScope: 'NEPAL', categoryId: new Types.ObjectId().toString(),
+      recordType: 'PLACE', title: 'Pokhara', verificationStatus: 'verified',
+      sources: [{ name: 'Official source' }],
+    };
+    await expect(service.importKnowledgeRecords([item] as any, 'preview', String(new Types.ObjectId())))
+      .rejects.toThrow(/cannot be pre-verified or pre-approved/);
+    expect(knowledgeModel.find).not.toHaveBeenCalled();
+  });
+
   it('does not allow a newly submitted knowledge record to self-certify as verified', async () => {
     await expect(service.createKnowledgeRecord({
       verificationStatus: 'verified',
