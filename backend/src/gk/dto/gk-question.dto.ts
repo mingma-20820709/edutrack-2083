@@ -7,6 +7,7 @@ const VERIFICATION_STATES = ['unverified', 'verified', 'needs_review'] as const;
 export class GkOptionDto {
   @IsString() @IsNotEmpty() @MaxLength(500) text: string;
   @IsOptional() @IsString() @MaxLength(500) textNepali?: string;
+  @IsOptional() @IsMongoId() knowledgeRecordId?: string;
   @IsOptional() @IsBoolean() isCorrect?: boolean;
 }
 
