@@ -678,3 +678,19 @@ Source: *Nepali Teacher Guide, Grade 4*, first edition 2080, Unit 1, printed pag
 The Unit 2, **सुनको मूर्ति**, first daily learning-outcome table begins at PDF page index 23 and corresponds to printed page 22. The seed's former reference (PDF page 31 / printed page 23) was incorrect and has been corrected. The table's learning-outcome column includes context identification and discussion, timed expressive reading of paragraphs 1-5, and vocabulary pronunciation, meaning and sentence use. Unit 2 Days 2-11 remain under source-page verification; no broad page-offset assumption has been applied.
 
 Source: *Nepali Teacher Guide, Grade 4*, first edition 2080, Unit 2 Day 1, readable copy https://tejbinayak.edu.np/wp-content/uploads/2025/06/TG-Nepali-Grade-4.pdf.
+
+
+### Unit 2 source-page audit — Days 2-5
+
+The guide's daily learning-outcome tables and printed page footers were checked for the next four lesson days. The seed references are corrected as follows:
+
+| Lesson day | PDF page index | Printed page |
+|---:|---:|---:|
+| 2 | 25 | 24 |
+| 3 | 26 | 25 |
+| 4 | 27 | 26 |
+| 5 | 28 | 27 |
+
+These corrections replace the prior references for Unit 2 Days 2-5. The relevant source tables identify silent reading and comprehension (Day 2), story structure/events and character description (Day 3), summary and story message (Day 4), and synonyms/antonyms (Day 5). Unit 2 Days 6-11 remain to be checked. This records source-page corrections, not a full independent audit of every outcome in the unit.
+
+Source: *Nepali Teacher Guide, Grade 4*, first edition 2080, Unit 2, daily tables around printed pages 23-27, readable copy https://tejbinayak.edu.np/wp-content/uploads/2025/06/TG-Nepali-Grade-4.pdf.
