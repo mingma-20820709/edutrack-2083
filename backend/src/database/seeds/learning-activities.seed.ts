@@ -142,7 +142,7 @@ const sources: SourceSeed[] = [
     documentType: 'teacher_guide', curriculumVersion: '2080', publishedYearBs: 2080,
     officialUrl: 'https://giwmscdnone.gov.np/media/pdf_upload/%E0%A4%A8%E0%A5%87%E0%A4%AA%E0%A4%BE%E0%A4%B2%E0%A5%80%20%E0%A4%95%E0%A4%95%E0%A5%8D%E0%A4%B7%E0%A4%BE%20%E0%A5%AA%20%E0%A5%A8%E0%A5%A6%E0%A5%AE%E0%A5%A6_vyjkxhb.pdf',
     verificationStatus: 'document_verified',
-    verificationNote: 'Official CDC-published Grade 4 Nepali teacher guide, first edition 2080, inspected. It contains lesson-wise learning outcomes, facilitation activities and assessment prompts across 15 units. Use it to source Grade 4 Nepali lesson/theme outcomes; do not treat suggested lesson activities as curriculum-mandated outcomes. A growing extraction of 324 normalized English learning outcomes is now seeded across Units 1-12 (Unit 12 currently includes Days 1-4 only), with lesson-day and physical PDF/printed-page provenance. The matching 2080 guide copy is now readable as a 271-page PDF with 8,930 extracted lines, including the remaining Unit 12 pages and Units 13-15. Units 1-2 each contain all eleven day-number records; detailed outcome-to-source row audits remain pending. Unit 12 Days 5-11 and Units 13-15 remain to be extracted.',
+    verificationNote: 'Official CDC-published Grade 4 Nepali teacher guide, first edition 2080, inspected. It contains lesson-wise learning outcomes, facilitation activities and assessment prompts across 15 units. Use it to source Grade 4 Nepali lesson/theme outcomes; do not treat suggested lesson activities as curriculum-mandated outcomes. An initial extraction of 440 normalized English learning outcomes is now seeded across 159 lesson-day records in all 15 units, with lesson-day and physical PDF/printed-page provenance. The matching first-edition 2080 guide is a 271-page PDF. Units 1-4 have completed first-pass outcome-column audits and source-page checks; Unit 5 onward and any further wording corrections remain under audit. These counts describe seed-file records only, not database imports.',
   },
   {
     sourceCode: 'CDC-STUDENT-ASSESSMENT-GUIDE-G1-3-2076',
@@ -3692,7 +3692,7 @@ const gradeFourNepaliTeacherGuideRows: Array<{ day: number; pdfPage: number; pri
     ],
   },
   {
-    day: 1, pdfPage: 72, printedPage: 65, unitCode: 'SPORTS', themeTitle: 'खेलकुदको महत्व',
+    day: 1, pdfPage: 67, printedPage: 65, unitCode: 'SPORTS', themeTitle: 'खेलकुदको महत्व',
     outcomes: [
       { skillArea: 'speaking', indicator: 'Observe pictures of different sports and discuss what they show.' },
       { skillArea: 'reading', indicator: 'Read the specified dialogue aloud with appropriate pace and expression.' },
@@ -3700,48 +3700,48 @@ const gradeFourNepaliTeacherGuideRows: Array<{ day: number; pdfPage: number; pri
     ],
   },
   {
-    day: 2, pdfPage: 74, printedPage: 67, unitCode: 'SPORTS', themeTitle: 'खेलकुदको महत्व',
+    day: 2, pdfPage: 69, printedPage: 67, unitCode: 'SPORTS', themeTitle: 'खेलकुदको महत्व',
     outcomes: [
       { skillArea: 'speaking', indicator: 'Read and perform the specified dialogue through role-play using appropriate gestures and expressions.' },
     ],
   },
   {
-    day: 3, pdfPage: 75, printedPage: 68, unitCode: 'SPORTS', themeTitle: 'खेलकुदको महत्व',
+    day: 3, pdfPage: 70, printedPage: 68, unitCode: 'SPORTS', themeTitle: 'खेलकुदको महत्व',
     outcomes: [
       { skillArea: 'speaking', indicator: 'Identify the speakers in the dialogue, support an opinion with reasons and present ideas about the topic.' },
       { skillArea: 'speaking', indicator: 'Present the main points or summary of the dialogue.' },
     ],
   },
   {
-    day: 4, pdfPage: 76, printedPage: 69, unitCode: 'SPORTS', themeTitle: 'खेलकुदको महत्व',
+    day: 4, pdfPage: 71, printedPage: 69, unitCode: 'SPORTS', themeTitle: 'खेलकुदको महत्व',
     outcomes: [
       { skillArea: 'reading', indicator: 'Demonstrate comprehension of the specified dialogue and answer questions about its content.' },
     ],
   },
   {
-    day: 5, pdfPage: 77, printedPage: 70, unitCode: 'SPORTS', themeTitle: 'खेलकुदको महत्व',
+    day: 5, pdfPage: 72, printedPage: 70, unitCode: 'SPORTS', themeTitle: 'खेलकुदको महत्व',
     outcomes: [
       { skillArea: 'vocabulary', indicator: 'Identify and use homophones with different meanings in context.' },
       { skillArea: 'listening', indicator: 'Listen to a specified paragraph and identify homophones heard in it.' },
     ],
   },
   {
-    day: 6, pdfPage: 79, printedPage: 72, unitCode: 'SPORTS', themeTitle: 'खेलकुदको महत्व',
+    day: 6, pdfPage: 74, printedPage: 72, unitCode: 'SPORTS', themeTitle: 'खेलकुदको महत्व',
     outcomes: [
-      { skillArea: 'writing', indicator: 'Complete a paragraph using prediction and relevant details.' },
-      { skillArea: 'writing', indicator: 'Construct questions based on the specified dialogue.' },
-      { skillArea: 'creative_expression', indicator: 'Represent a specified topic from the dialogue through a drawing.' },
+      { skillArea: 'writing', indicator: 'Complete a paragraph based on the specified prompts or questions.' },
+      { skillArea: 'writing', indicator: 'Construct questions based on the specified lesson text.' },
+      { skillArea: 'creative_expression', indicator: 'Represent the specified content through a drawing.' },
     ],
   },
   {
-    day: 7, pdfPage: 80, printedPage: 73, unitCode: 'SPORTS', themeTitle: 'खेलकुदको महत्व',
+    day: 7, pdfPage: 75, printedPage: 73, unitCode: 'SPORTS', themeTitle: 'खेलकुदको महत्व',
     outcomes: [
       { skillArea: 'writing', indicator: 'Write a dialogue on a specified topic.' },
       { skillArea: 'speaking', indicator: 'Perform a role-play based on a specified situation and respond to others’ performances.' },
     ],
   },
   {
-    day: 8, pdfPage: 82, printedPage: 75, unitCode: 'SPORTS', themeTitle: 'खेलकुदको महत्व',
+    day: 8, pdfPage: 77, printedPage: 75, unitCode: 'SPORTS', themeTitle: 'खेलकुदको महत्व',
     outcomes: [
       { skillArea: 'language_structure', indicator: 'Identify and classify nouns, pronouns, adjectives and verbs.' },
       { skillArea: 'language_structure', indicator: 'Identify and correctly use words containing ब and व.' },
@@ -3749,7 +3749,7 @@ const gradeFourNepaliTeacherGuideRows: Array<{ day: number; pdfPage: number; pri
     ],
   },
   {
-    day: 9, pdfPage: 83, printedPage: 76, unitCode: 'SPORTS', themeTitle: 'खेलकुदको महत्व',
+    day: 9, pdfPage: 78, printedPage: 76, unitCode: 'SPORTS', themeTitle: 'खेलकुदको महत्व',
     outcomes: [
       { skillArea: 'listening', indicator: 'Listen to the specified passage, answer oral questions and distinguish true from false statements.' },
       { skillArea: 'writing', indicator: 'Present a paragraph composed on the specified topic as a project task.' },
