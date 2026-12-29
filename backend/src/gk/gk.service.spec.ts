@@ -29,6 +29,14 @@ describe('GkService', () => {
     expect(categoryModel.findOne).not.toHaveBeenCalled();
   });
 
+  it('keeps approve and reject decisions inside the dedicated review action', async () => {
+    const id = new Types.ObjectId();
+    knowledgeModel.findOne.mockResolvedValue({ _id: id, scope: 'global', status: 'pending' });
+    await expect(service.updateKnowledgeRecord(String(id), { status: 'approved' } as any))
+      .rejects.toThrow(/dedicated review action/);
+    expect(categoryModel.findOne).not.toHaveBeenCalled();
+  });
+
   it('rejects a knowledge record whose scope conflicts with its root category', async () => {
     const categoryId = new Types.ObjectId();
     categoryModel.findOne.mockReturnValue({
