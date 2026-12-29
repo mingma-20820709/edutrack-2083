@@ -100,7 +100,9 @@ describe('QuizService & QuizzesService', () => {
       compatibleRoundFormats: [],
     };
     gkQuestionModel.find.mockReturnValue({
-      limit: vi.fn().mockResolvedValue([candidate]),
+      limit: vi.fn().mockReturnValue({
+        lean: vi.fn().mockResolvedValue([candidate]),
+      }),
     });
 
     const build = (quizzesService as unknown as {
