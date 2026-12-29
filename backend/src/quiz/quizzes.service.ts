@@ -3597,7 +3597,14 @@ export class QuizzesService {
       filter.subtopicId = { $in: autoPick.subtopicIds.map((id) => new Types.ObjectId(id)) };
     }
     if (autoPick.difficulty && autoPick.difficulty !== 'mixed') filter.difficulty = autoPick.difficulty;
-    const typeFilter = autoPick.types?.length ? autoPick.types : allowedTypes;
+    const typeFilter = autoPick.types?.length && allowedTypes.length
+      ? autoPick.types.filter((type) => allowedTypes.includes(type as QuestionType))
+      : autoPick.types?.length
+        ? autoPick.types
+        : allowedTypes;
+    if (autoPick.types?.length && allowedTypes.length && !typeFilter.length) {
+      throw new BadRequestException('The selected GK question types do not match this round question format');
+    }
     if (typeFilter.length) filter.type = { $in: typeFilter };
     const now = new Date();
     const eligibilityConditions: Record<string, unknown>[] = [
