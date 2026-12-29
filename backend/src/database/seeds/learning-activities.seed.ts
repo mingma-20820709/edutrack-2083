@@ -142,7 +142,7 @@ const sources: SourceSeed[] = [
     documentType: 'teacher_guide', curriculumVersion: '2080', publishedYearBs: 2080,
     officialUrl: 'https://giwmscdnone.gov.np/media/pdf_upload/%E0%A4%A8%E0%A5%87%E0%A4%AA%E0%A4%BE%E0%A4%B2%E0%A5%80%20%E0%A4%95%E0%A4%95%E0%A5%8D%E0%A4%B7%E0%A4%BE%20%E0%A5%AA%20%E0%A5%A8%E0%A5%A6%E0%A5%AE%E0%A5%A6_vyjkxhb.pdf',
     verificationStatus: 'document_verified',
-    verificationNote: 'Official CDC-published Grade 4 Nepali teacher guide, first edition 2080, inspected. It contains lesson-wise learning outcomes, facilitation activities and assessment prompts across 15 units. Use it to source Grade 4 Nepali lesson/theme outcomes; do not treat suggested lesson activities as curriculum-mandated outcomes. An initial extraction of 440 normalized English learning outcomes is now seeded across 159 lesson-day records in all 15 units, with lesson-day and physical PDF/printed-page provenance. The matching first-edition 2080 guide is a 271-page PDF. Units 1-4 have completed first-pass outcome-column audits and source-page checks; Unit 5 onward and any further wording corrections remain under audit. These counts describe seed-file records only, not database imports.',
+    verificationNote: 'Official CDC-published Grade 4 Nepali teacher guide, first edition 2080, inspected. It contains lesson-wise learning outcomes, facilitation activities and assessment prompts across 15 units. Use it to source Grade 4 Nepali lesson/theme outcomes; do not treat suggested lesson activities as curriculum-mandated outcomes. An initial extraction of 440 normalized English learning outcomes is now seeded across 159 lesson-day records in all 15 units, with lesson-day and physical PDF/printed-page provenance. The matching first-edition 2080 guide is a 271-page PDF. Units 1-5 have completed first-pass outcome-column audits and source-page checks; Unit 6 onward and any further wording corrections remain under audit. These counts describe seed-file records only, not database imports.',
   },
   {
     sourceCode: 'CDC-STUDENT-ASSESSMENT-GUIDE-G1-3-2076',
@@ -3775,7 +3775,7 @@ const gradeFourNepaliTeacherGuideRows: Array<{ day: number; pdfPage: number; pri
     ],
   },
   {
-    day: 3, pdfPage: 88, printedPage: 81, unitCode: 'LIE', themeTitle: 'भुटको परिणाम',
+    day: 3, pdfPage: 84, printedPage: 82, unitCode: 'LIE', themeTitle: 'भुटको परिणाम',
     outcomes: [
       { skillArea: 'reading', indicator: 'Read the specified story paragraphs aloud with appropriate pace, pauses and expression.' },
       { skillArea: 'vocabulary', indicator: 'Pronounce the specified story words accurately.' },
@@ -3787,16 +3787,14 @@ const gradeFourNepaliTeacherGuideRows: Array<{ day: number; pdfPage: number; pri
     outcomes: [
       { skillArea: 'vocabulary', indicator: 'Understand the meanings of lesson words and use them appropriately.' },
       { skillArea: 'vocabulary', indicator: 'Identify, understand and use words associated with social and community contexts.' },
-      { skillArea: 'reading', indicator: 'Identify paragraphs and the sentences within each paragraph.' },
-      { skillArea: 'reading', indicator: 'Identify the structure of the textbook story.' },
-      { skillArea: 'speaking', indicator: 'Describe a story character based on the content of the text.' },
     ],
   },
   {
     day: 5, pdfPage: 92, printedPage: 85, unitCode: 'LIE', themeTitle: 'भुटको परिणाम',
     outcomes: [
-      { skillArea: 'speaking', indicator: 'Answer oral questions based on the textbook story.' },
-      { skillArea: 'writing', indicator: 'Write answers to questions based on the textbook story.' },
+      { skillArea: 'reading', indicator: 'Identify paragraphs and the sentences within each paragraph.' },
+      { skillArea: 'reading', indicator: 'Identify the structure of the textbook story.' },
+      { skillArea: 'speaking', indicator: 'Describe a story character based on the content of the text.' },
     ],
   },
   {
