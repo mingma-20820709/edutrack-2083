@@ -142,7 +142,7 @@ const sources: SourceSeed[] = [
     documentType: 'teacher_guide', curriculumVersion: '2080', publishedYearBs: 2080,
     officialUrl: 'https://giwmscdnone.gov.np/media/pdf_upload/%E0%A4%A8%E0%A5%87%E0%A4%AA%E0%A4%BE%E0%A4%B2%E0%A5%80%20%E0%A4%95%E0%A4%95%E0%A5%8D%E0%A4%B7%E0%A4%BE%20%E0%A5%AA%20%E0%A5%A8%E0%A5%A6%E0%A5%AE%E0%A5%A6_vyjkxhb.pdf',
     verificationStatus: 'document_verified',
-    verificationNote: 'Official CDC-published Grade 4 Nepali teacher guide, first edition 2080, inspected. It contains lesson-wise learning outcomes, facilitation activities and assessment prompts across 15 units. Use it to source Grade 4 Nepali lesson/theme outcomes; do not treat suggested lesson activities as curriculum-mandated outcomes. An initial extraction of 437 normalized English learning outcomes is now seeded across 159 lesson-day records in all 15 units, with lesson-day and physical PDF/printed-page provenance. The matching first-edition 2080 guide is a 271-page PDF. Units 1-10 have completed first-pass outcome-column audits and source-page checks; Units 11-15 and any further wording corrections remain under audit. These counts describe seed-file records only, not database imports.',
+    verificationNote: 'Official CDC-published Grade 4 Nepali teacher guide, first edition 2080, inspected. It contains lesson-wise learning outcomes, facilitation activities and assessment prompts across 15 units. Use it to source Grade 4 Nepali lesson/theme outcomes; do not treat suggested lesson activities as curriculum-mandated outcomes. An initial extraction of 437 normalized English learning outcomes is now seeded across 159 lesson-day records in all 15 units, with lesson-day and physical PDF/printed-page provenance. The matching first-edition 2080 guide is a 271-page PDF. Units 1-11 have completed first-pass outcome-column audits and source-page checks; Units 12-15 and any further wording corrections remain under audit. These counts describe seed-file records only, not database imports.',
   },
   {
     sourceCode: 'CDC-STUDENT-ASSESSMENT-GUIDE-G1-3-2076',
@@ -4200,7 +4200,7 @@ const gradeFourNepaliTeacherGuideRows: Array<{ day: number; pdfPage: number; pri
     ],
   },
   {
-    day: 1, pdfPage: 203, printedPage: 196, unitCode: 'MUSEUM', themeTitle: 'नारायणहिटी दरबार सङ्ग्रहालय',
+    day: 1, pdfPage: 175, printedPage: 173, unitCode: 'MUSEUM', themeTitle: 'नारायणहिटी दरबार सङ्ग्रहालय',
     outcomes: [
       { skillArea: 'speaking', indicator: 'Discuss the lesson topic after understanding the introductory text.' },
       { skillArea: 'speaking', indicator: 'Understand and describe the lesson-related picture.' },
@@ -4210,16 +4210,14 @@ const gradeFourNepaliTeacherGuideRows: Array<{ day: number; pdfPage: number; pri
     ],
   },
   {
-    day: 2, pdfPage: 205, printedPage: 198, unitCode: 'MUSEUM', themeTitle: 'नारायणहिटी दरबार सङ्ग्रहालय',
+    day: 2, pdfPage: 177, printedPage: 175, unitCode: 'MUSEUM', themeTitle: 'नारायणहिटी दरबार सङ्ग्रहालय',
     outcomes: [
-      { skillArea: 'reading', indicator: 'Read specified essay paragraphs aloud within a measured time, using appropriate pace and pauses.' },
-      { skillArea: 'vocabulary', indicator: 'Pronounce specified words accurately, understand their meanings and use them in sentences.' },
-      { skillArea: 'reading', indicator: 'Answer comprehension questions based on the specified essay paragraphs.' },
-      { skillArea: 'speaking', indicator: 'Describe a specified cultural topic using relevant details.' },
+      { skillArea: 'reading', indicator: 'Read the specified essay paragraphs aloud fluently, with appropriate pace and pronunciation.' },
+      { skillArea: 'vocabulary', indicator: 'Understand the meanings of new words and use them in sentences.' },
     ],
   },
   {
-    day: 3, pdfPage: 207, printedPage: 200, unitCode: 'MUSEUM', themeTitle: 'नारायणहिटी दरबार सङ्ग्रहालय',
+    day: 3, pdfPage: 180, printedPage: 178, unitCode: 'MUSEUM', themeTitle: 'नारायणहिटी दरबार सङ्ग्रहालय',
     outcomes: [
       { skillArea: 'reading', indicator: 'Read the specified essay paragraphs aloud accurately with appropriate pace and pauses.' },
       { skillArea: 'vocabulary', indicator: 'Pronounce specified words accurately.' },
@@ -4229,7 +4227,7 @@ const gradeFourNepaliTeacherGuideRows: Array<{ day: number; pdfPage: number; pri
     ],
   },
   {
-    day: 4, pdfPage: 211, printedPage: 204, unitCode: 'MUSEUM', themeTitle: 'नारायणहिटी दरबार सङ्ग्रहालय',
+    day: 4, pdfPage: 182, printedPage: 180, unitCode: 'MUSEUM', themeTitle: 'नारायणहिटी दरबार सङ्ग्रहालय',
     outcomes: [
       { skillArea: 'vocabulary', indicator: 'Understand the meanings of words used in the essay and use them appropriately.' },
       { skillArea: 'vocabulary', indicator: 'Identify technical and terminological words, understand their meanings and use them.' },
@@ -4237,7 +4235,7 @@ const gradeFourNepaliTeacherGuideRows: Array<{ day: number; pdfPage: number; pri
     ],
   },
   {
-    day: 5, pdfPage: 213, printedPage: 206, unitCode: 'MUSEUM', themeTitle: 'नारायणहिटी दरबार सङ्ग्रहालय',
+    day: 5, pdfPage: 184, printedPage: 182, unitCode: 'MUSEUM', themeTitle: 'नारायणहिटी दरबार सङ्ग्रहालय',
     outcomes: [
       { skillArea: 'reading', indicator: 'Read the specified essay paragraph aloud within the allotted time.' },
       { skillArea: 'speaking', indicator: 'Give oral answers to comprehension questions based on the essay.' },
@@ -4245,7 +4243,7 @@ const gradeFourNepaliTeacherGuideRows: Array<{ day: number; pdfPage: number; pri
     ],
   },
   {
-    day: 6, pdfPage: 215, printedPage: 208, unitCode: 'MUSEUM', themeTitle: 'नारायणहिटी दरबार सङ्ग्रहालय',
+    day: 6, pdfPage: 186, printedPage: 184, unitCode: 'MUSEUM', themeTitle: 'नारायणहिटी दरबार सङ्ग्रहालय',
     outcomes: [
       { skillArea: 'reading', indicator: 'Demonstrate understanding of the main subject of the essay.' },
       { skillArea: 'speaking', indicator: 'Summarize the essay and present its main ideas to the class.' },
@@ -4254,7 +4252,7 @@ const gradeFourNepaliTeacherGuideRows: Array<{ day: number; pdfPage: number; pri
     ],
   },
   {
-    day: 7, pdfPage: 217, printedPage: 210, unitCode: 'MUSEUM', themeTitle: 'नारायणहिटी दरबार सङ्ग्रहालय',
+    day: 7, pdfPage: 187, printedPage: 185, unitCode: 'MUSEUM', themeTitle: 'नारायणहिटी दरबार सङ्ग्रहालय',
     outcomes: [
       { skillArea: 'reading', indicator: 'Read a specified essay paragraph silently and identify its main ideas.' },
       { skillArea: 'writing', indicator: 'Record the main points from a specified paragraph.' },
@@ -4263,7 +4261,7 @@ const gradeFourNepaliTeacherGuideRows: Array<{ day: number; pdfPage: number; pri
     ],
   },
   {
-    day: 8, pdfPage: 219, printedPage: 212, unitCode: 'MUSEUM', themeTitle: 'नारायणहिटी दरबार सङ्ग्रहालय',
+    day: 8, pdfPage: 190, printedPage: 188, unitCode: 'MUSEUM', themeTitle: 'नारायणहिटी दरबार सङ्ग्रहालय',
     outcomes: [
       { skillArea: 'writing', indicator: 'Read a model news report and write a report following its structure.' },
       { skillArea: 'writing', indicator: 'Write a guided paragraph based on a specified topic and main points.' },
@@ -4271,14 +4269,14 @@ const gradeFourNepaliTeacherGuideRows: Array<{ day: number; pdfPage: number; pri
     ],
   },
   {
-    day: 9, pdfPage: 221, printedPage: 214, unitCode: 'MUSEUM', themeTitle: 'नारायणहिटी दरबार सङ्ग्रहालय',
+    day: 9, pdfPage: 192, printedPage: 190, unitCode: 'MUSEUM', themeTitle: 'नारायणहिटी दरबार सङ्ग्रहालय',
     outcomes: [
       { skillArea: 'language_structure', indicator: 'Identify and use case markers appropriately in sentences.' },
       { skillArea: 'language_structure', indicator: 'Identify and correctly use short-i and short-u vowel forms in words.' },
     ],
   },
   {
-    day: 10, pdfPage: 223, printedPage: 216, unitCode: 'MUSEUM', themeTitle: 'नारायणहिटी दरबार सङ्ग्रहालय',
+    day: 10, pdfPage: 193, printedPage: 191, unitCode: 'MUSEUM', themeTitle: 'नारायणहिटी दरबार सङ्ग्रहालय',
     outcomes: [
       { skillArea: 'listening', indicator: 'Listen to and understand the content of Listening Text 11.' },
       { skillArea: 'listening', indicator: 'Answer comprehension questions based on Listening Text 11.' },
