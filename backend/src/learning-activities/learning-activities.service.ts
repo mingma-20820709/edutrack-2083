@@ -8,7 +8,8 @@ export class LearningActivitiesService {
   constructor(
     @InjectModel(CurriculumSource.name) private readonly sources: Model<CurriculumSource>,
     @InjectModel(LearningActivity.name) private readonly activities: Model<LearningActivity>,
-    @InjectModel(LearningOutcome.name) private readonly outcomes: Model<LearningOutcome>,\n    @InjectModel(LearningIndicator.name) private readonly indicators: Model<LearningIndicator>,
+    @InjectModel(LearningOutcome.name) private readonly outcomes: Model<LearningOutcome>,
+    @InjectModel(LearningIndicator.name) private readonly indicators: Model<LearningIndicator>,
     @InjectModel(AssessmentScheme.name) private readonly schemes: Model<AssessmentScheme>,
     @InjectModel(AssessmentRubric.name) private readonly rubrics: Model<AssessmentRubric>,
     @InjectModel(AssessmentMethod.name) private readonly methods: Model<AssessmentMethod>,
@@ -48,7 +49,15 @@ export class LearningActivitiesService {
     return this.outcomes.find(query).sort({ grade: 1, subjectCode: 1, themeTitle: 1, skillArea: 1, outcomeCode: 1 }).lean().exec();
   }
 
-  listLearningIndicators(filters: { outcomeId?: string; grade?: number; sourceCode?: string }) {\n    const query: Record<string, unknown> = { isActive: true };\n    if (filters.outcomeId) query.outcomeId = filters.outcomeId;\n    if (filters.grade !== undefined) query.grade = filters.grade;\n    if (filters.sourceCode) query.sourceCode = filters.sourceCode;\n    return this.indicators.find(query).sort({ outcomeId: 1, order: 1 }).lean().exec();\n  }\n\n  listAssessmentSchemes(grade?: number, subjectCode?: string) {
+  listLearningIndicators(filters: { outcomeId?: string; grade?: number; sourceCode?: string }) {
+    const query: Record<string, unknown> = { isActive: true };
+    if (filters.outcomeId) query.outcomeId = filters.outcomeId;
+    if (filters.grade !== undefined) query.grade = filters.grade;
+    if (filters.sourceCode) query.sourceCode = filters.sourceCode;
+    return this.indicators.find(query).sort({ outcomeId: 1, order: 1 }).lean().exec();
+  }
+
+  listAssessmentSchemes(grade?: number, subjectCode?: string) {
     const query: { isActive: boolean; grades?: number; subjectCode?: string } = { isActive: true };
     if (grade) query.grades = grade;
     if (subjectCode) query.subjectCode = subjectCode;
