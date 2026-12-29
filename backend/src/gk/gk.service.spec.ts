@@ -104,6 +104,37 @@ describe('GkService', () => {
     expect(() => validate([{ key: 'IS_CAPITAL', valueType: 'BOOLEAN', booleanValue: false }])).not.toThrow();
   });
 
+  it('refuses to generate an MCQ when three distinct verified distractors are unavailable', async () => {
+    const sourceId = new Types.ObjectId();
+    const categoryId = new Types.ObjectId();
+    const source = {
+      _id: sourceId,
+      status: 'approved',
+      verificationStatus: 'verified',
+      validFrom: undefined,
+      validUntil: undefined,
+      attributes: [{ key: 'CAPITAL', valueType: 'TEXT', textValue: 'Kathmandu' }],
+      knowledgeScope: 'NEPAL',
+      categoryId,
+      recordType: 'COUNTRY',
+      title: 'Nepal',
+      sources: [{ name: 'Official reference' }],
+    };
+    knowledgeModel.findOne.mockResolvedValue(source);
+    knowledgeModel.find.mockReturnValue({
+      limit: vi.fn().mockReturnValue({
+        lean: vi.fn().mockResolvedValue([
+          { _id: new Types.ObjectId(), attributes: [{ key: 'CAPITAL', valueType: 'TEXT', textValue: 'Thimphu' }] },
+          { _id: new Types.ObjectId(), attributes: [{ key: 'CAPITAL', valueType: 'TEXT', textValue: 'Thimphu' }] },
+        ]),
+      }),
+    });
+    await expect(service.generateQuestionFromKnowledge({
+      knowledgeRecordId: String(sourceId),
+      attributeKey: 'CAPITAL',
+    }, String(new Types.ObjectId()))).rejects.toThrow(/Not enough distinct verified facts/);
+  });
+
   it('extracts usable answers from supported typed knowledge attributes', () => {
     const extract = (service as unknown as { knowledgeAttributeAnswer: (attribute: any) => string | undefined }).knowledgeAttributeAnswer.bind(service);
     expect(extract({ valueType: 'YEAR', numberValue: 1956 })).toBe('1956');
