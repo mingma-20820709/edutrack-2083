@@ -121,6 +121,7 @@ export class GkService {
       ...(needsNepali && source.descriptionNepali ? { explanationNepali: source.descriptionNepali } : {}),
       categoryId: source.categoryId,
       subcategoryId: source.subcategoryId,
+      topicId: source.topicId,
       subtopicId: source.topicId,
       sourceName: firstSource?.name || 'Verified GK knowledge record',
       sourceUrl: firstSource?.url,
@@ -239,7 +240,9 @@ export class GkService {
     if (dto.status === 'approved') {
       throw new BadRequestException('New GK questions must be created as draft or pending and published through the separate review workflow');
     }
-    await this.assertCategory(dto.categoryId, dto.subcategoryId, dto.subtopicId);
+    const topicId = dto.topicId ?? dto.subtopicId;
+    if (dto.topicId && dto.subtopicId && dto.topicId !== dto.subtopicId) throw new BadRequestException('Use one topic reference; topicId and legacy subtopicId cannot differ');
+    await this.assertCategory(dto.categoryId, dto.subcategoryId, topicId);
     const optionKnowledgeIds = (dto.options ?? []).flatMap((option) => option.knowledgeRecordId ? [option.knowledgeRecordId] : []);
     this.assertUniqueKnowledgeRecordIds(dto.knowledgeRecordIds ?? []);
     this.assertUniqueKnowledgeRecordIds(optionKnowledgeIds);
@@ -256,7 +259,8 @@ export class GkService {
       scope: 'global',
       categoryId: new Types.ObjectId(dto.categoryId),
       subcategoryId: dto.subcategoryId ? new Types.ObjectId(dto.subcategoryId) : undefined,
-      subtopicId: dto.subtopicId ? new Types.ObjectId(dto.subtopicId) : undefined,
+      topicId: topicId ? new Types.ObjectId(topicId) : undefined,
+      subtopicId: topicId ? new Types.ObjectId(topicId) : undefined,
       createdBy: new Types.ObjectId(userId),
       status: dto.status ?? 'draft',
     }).save();
