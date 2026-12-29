@@ -116,6 +116,8 @@ describe('GkService', () => {
   it('rejects mismatched typed attribute payloads and accepts a false boolean', () => {
     const validate = (service as unknown as { assertKnowledgeAttributes: (attributes: any[]) => void }).assertKnowledgeAttributes.bind(service);
     expect(() => validate([{ key: 'IS_CAPITAL', valueType: 'BOOLEAN', textValue: 'yes' }])).toThrow(BadRequestException);
+    expect(() => validate([{ key: 'RULER', valueType: 'YEAR', numberValue: 1950, semanticType: 'PERSON' }])).toThrow(BadRequestException);
+    expect(() => validate([{ key: 'RULER', valueType: 'TEXT', textValue: 'A ruler', semanticType: 'PERSON' }])).not.toThrow();
     expect(() => validate([{ key: 'IS_CAPITAL', valueType: 'BOOLEAN', booleanValue: false }])).not.toThrow();
   });
 
