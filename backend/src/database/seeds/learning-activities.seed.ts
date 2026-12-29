@@ -14,8 +14,8 @@ const sources: SourceSeed[] = [
     titleNe: 'प्रारम्भिक बालविकास र शिक्षाको पाठ्यक्रम, २०७७ (परिमार्जन, २०८२)',
     documentType: 'curriculum', curriculumVersion: '2077-revised-2082', publishedYearBs: 2082,
     officialUrl: 'https://moecdc.gov.np/content/671/curriculum-of-early-childhood-development-and-education-/',
-    verificationStatus: 'official_listing_only',
-    verificationNote: 'Official CDC publication listing located; full document text and activity pages must be extracted before activity records are imported.',
+    verificationStatus: 'document_verified',
+    verificationNote: 'Full 41-page CDC curriculum PDF inspected. First-pass extraction recorded in CDC-ECED-2082-EXTRACTION.md: six programme competencies; foundational and subject-specific skill domains; 13 integrated themes; daily schedule; and developmental progress assessment. Dense theme-matrix cells and every row-level trimester descriptor still require second-pass normalization before database outcome/indicator import.',
   },
   {
     sourceCode: 'CDC-GRADE-1-3-CURRICULUM-2076-R2082',
