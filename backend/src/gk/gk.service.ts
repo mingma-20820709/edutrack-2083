@@ -184,6 +184,7 @@ export class GkService {
 
   async createKnowledgeRecord(dto: CreateGkKnowledgeRecordDto, userId: string) {
     await this.assertCategory(dto.categoryId, dto.subcategoryId, dto.topicId);
+    await this.assertKnowledgeCategoryScope(dto.categoryId, dto.knowledgeScope);
     this.assertKnowledgeValidity(dto.validFrom, dto.validUntil);
     this.assertKnowledgeAttributes(dto.attributes ?? []);
     if (dto.status === 'approved' && (dto.verificationStatus !== 'verified' || !dto.sources?.length)) {
@@ -210,6 +211,7 @@ export class GkService {
     const subcategoryId = dto.subcategoryId !== undefined ? dto.subcategoryId : (record.subcategoryId ? String(record.subcategoryId) : undefined);
     const topicId = dto.topicId !== undefined ? dto.topicId : (record.topicId ? String(record.topicId) : undefined);
     await this.assertCategory(categoryId, subcategoryId, topicId);
+    await this.assertKnowledgeCategoryScope(categoryId, dto.knowledgeScope ?? record.knowledgeScope);
     this.assertKnowledgeValidity(dto.validFrom ?? record.validFrom, dto.validUntil ?? record.validUntil);
     this.assertKnowledgeAttributes(dto.attributes ?? record.attributes ?? []);
     await this.assertKnowledgeRelationships(dto.relationships ?? []);
@@ -245,6 +247,18 @@ export class GkService {
     const record = await this.knowledgeModel.findOne({ _id: new Types.ObjectId(id), scope: 'global' });
     if (!record) throw new NotFoundException('GK knowledge record not found');
     return record;
+  }
+
+  private async assertKnowledgeCategoryScope(categoryId: string, knowledgeScope: 'NEPAL' | 'WORLD') {
+    const category = await this.categoryModel.findOne({
+      _id: new Types.ObjectId(categoryId),
+      scope: 'global',
+      parentId: null,
+      isActive: true,
+    }).select('knowledgeScope');
+    if (!category || category.knowledgeScope !== knowledgeScope) {
+      throw new BadRequestException('Knowledge scope must match the selected top-level GK category');
+    }
   }
 
   private assertKnowledgeValidity(from?: Date, until?: Date) {
