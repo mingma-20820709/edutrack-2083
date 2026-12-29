@@ -282,6 +282,7 @@ export class GkService {
     if (query.difficulty) filter.difficulty = query.difficulty;
     if (query.language) filter.language = query.language;
     if (query.type) filter.type = query.type;
+    if (query.questionFormat) filter.questionFormat = query.questionFormat;
     if (query.search?.trim()) {
       const escaped = query.search.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
       filter.$or = [{ text: { $regex: escaped, $options: 'i' } }, { textNepali: { $regex: escaped, $options: 'i' } }];
