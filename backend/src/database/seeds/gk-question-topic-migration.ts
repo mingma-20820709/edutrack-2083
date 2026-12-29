@@ -34,7 +34,7 @@ async function main() {
       topicIdFromLegacySubtopicId: String(item.subtopicId),
       question: item.text,
     })),
-    writes: mode === 'apply' ? 'Only the candidate documents above the sample limit are eligible; no other fields are changed.' : 0,
+    writes: mode === 'apply' ? 'Only matching candidate documents are updated; the displayed sample is limited to 20 rows.' : 0,
   }, null, 2));
 
   if (mode === 'apply' && total > 0) {
