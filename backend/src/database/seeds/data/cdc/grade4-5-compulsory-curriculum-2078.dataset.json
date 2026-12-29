@@ -12,8 +12,8 @@
     ],
     "subject": "All compulsory curriculum subjects",
     "curriculumEdition": "2078 BS; First Edition 2079",
-    "completeness": "Grade 4–5 curriculum metadata, workloads, competencies and most subject learning outcomes are structured; Nepali Grade 4–5 reading/writing elaborations have been transcribed into a review tranche because some source-page footers identify older editions; Grade 5 textbook catalogue leads have been added without asserting curriculum-version alignment; detailed content, activities and assessment remain in progress.; Mathematics now has a grade-specific five-area/seventeen-unit hierarchy (44 content nodes across Grades 4 and 5), held at needs_review pending image-based page cross-check.; English now has explicit grade-wise Listening, Speaking, Reading and Writing skill-area parent nodes and 33 official grade-specific language-function child nodes, all source-verified from the clearly headed 2078 page 47; the 78 existing grade-wise English learning outcomes are now linked to their exact skill-area parent.; Science and Technology now has eight grade-specific learning-area parents for Grades 4 and 5; all 98 grade-wise outcomes are linked to the matching area and have normalized area keys, held at needs_review pending page/footer cross-check.; Grade 5 Mathematics Measurement sequence corrected to five units (Time, Distance, Capacity, Weight, Perimeter/Area/Volume); the separate Currency unit remains Grade 4 only.; CDC English assessment model now includes shared Grade 4–5 internal/external framework, prescribed component marks and task specifications for reading, writing, listening and speaking.; English teaching-facilitation structure now includes 10 shared pedagogical principles and 25 methods/techniques linked to both Grade 4 and Grade 5.; Mathematics now includes grade-wise practical/project task records (15 Grade 4 and 17 Grade 5 examples) and 12 shared curriculum teaching-method records; project rows remain needs_review because of mixed footer/edition labels.; Supplementary ERO 2025 Grade 5 NASA framework now includes four subject-framework roots, Grade 5 Mathematics five-domain working-hour/weight blueprint, cognitive-domain weightings, four achievement standards, 27 Mathematics criteria, English four-skill assessment domains and Science three-domain weightages. ERO records are clearly marked as supplementary assessment metadata, never CDC curriculum content.",
-    "notes": "The complete 273-page First Edition 2079 compulsory-subject curriculum has now been inspected as a PDF copy whose cover and approval details match the official CDC catalogue record. The copy is hosted by a school website; the CDC catalogue record remains the official bibliographic source. The document contents identify six CDC-authored subject sections (Nepali, English, Mathematics, Science and Technology, Social Studies and Human Value Education, and Health/Physical/Creative Arts); the mother-tongue/local subject curriculum is developed by the local level. Table 4 prescribes 32 credit hours / 1,024 annual working hours across the grade band: Nepali 5/160, English 5/160, Mathematics 5/160, Science and Technology 5/160, Social Studies and Human Value Education 5/160, Health/Physical/Creative Arts 3/96, and Mother Tongue or Local Subject 4/128. These are credit-hour and annual-working-hour values; the source does not label the first column as weekly periods. The subject-level outcomes, detailed content sequence, activities, assessment and grade-specific differences are not yet fully transcribed. Keep dataset draft and do not apply. Subject-level competencies have now been transcribed from the Nepali (printed pp. 14–15), English (p. 45), Mathematics (p. 61), and Science and Technology (p. 22) sections: 9 Nepali, 9 English, 7 Mathematics and 7 Science and Technology statements. They are stage-level Grade 4–5 competencies, shared across both grade links, not duplicated as grade-specific outcomes. The remaining Social Studies/Human Value Education and Health/Physical/Creative Arts competency sections, all grade-wise learning outcomes, detailed content sequences, learning activities and assessment tables remain to be extracted. Additional extraction, 2026-12-29: 67 Nepali reading and writing elaborations have been transcribed from the Grade 4–5 table pages 15–20. The accessible PDF has conflicting 2075/2076 footer labels on these pages even though the surrounding volume is the 2078 compulsory curriculum; these 67 rows are all marked needs_review and must not be counted as verified until edition/page alignment is confirmed. Grade 5 bibliographic leads now include five subject-level textbook records and six edition records. The Grade 5 English catalogue entry (2023, edition 1, 200 pages), 2080 Nepali and Mathematics publication pages, the translated 2023 Science edition, and 2025 Science/Health-Physical-Creative-Arts catalogue listings are kept separate; none are linked to the 2078 curriculumVersion or curriculumSubject until exact edition compatibility is verified. The catalogue's only Grade 5 Social Studies category entry found is a 2075 title and is intentionally not added as a 2078 textbook. Additional curriculum-tree extraction (2026-12-29): the Mathematics Grade 4–5 content-area table on printed pages 62–65 yields five areas—Geometry, Arithmetic, Measurement, Statistics and Algebra—and 17 units (2, 5, 6, 2 and 2 respectively). These are now stored as separate Grade 4 and Grade 5 `CONTENT_AREA` and `UNIT` parent/child nodes (44 records). Their grade-specific outcomes remain in the learning-outcome collection. All 44 tree nodes are marked `needs_review` pending final page-image cross-check; no textbook chapter titles are inferred. English hierarchy tranche (2026-12-29): Grade 4 and Grade 5 each have four explicit skill-area nodes (Listening, Speaking, Reading and Writing), with all 78 existing English learning outcomes linked to the matching grade/skill parent. The separate language-function tables on printed page 47 provide 16 functions for Grade 4 and 17 for Grade 5; these are represented as two `CONTENT_AREA` roots and 33 `LANGUAGE_FUNCTION` child nodes. All 43 new nodes are `verified` from the CDC-hosted 2078 Grade 4–5 compulsory-curriculum PDF; the Grade 5 list intentionally differs from Grade 4 (for example, congratulating and thanking, apologising, and instructions). Science hierarchy tranche (2026-12-29): the Science and Technology chapter introduction explicitly names eight learning areas—Scientific Learning, Information and Communication Technology, Living and Environment, Classification of Living Beings, Life Process, Matter, Energy in Daily Life, and Earth and Space. Eight grade-specific parent nodes per the curriculum's Grade 4/5 outcome table have been added (16 total). All 98 existing Science outcomes now point to the corresponding parent; the previously blank area labels on 44 outcomes have been populated, and the prior `ENERGY` label is normalized to the curriculum's actual area title `DAILY_LIFE_ENERGY`. Because the accessible scan mixes inconsistent footer/page numbering, the 16 area nodes and the new parent-link metadata remain `needs_review` pending final page-image comparison; this does not change the pre-existing outcome verification state. English language-function elaboration tranche (2026-12-29): all 16 Grade 4 and 17 Grade 5 function nodes now carry grade-specific grammar topics, reading-task suggestions, writing-task suggestions and suggested working hours from the companion English elaboration matrix. Each grade's function-linked workload reconciles to 160 hours. Because the matrix pages carry inconsistent older footer labels in the accessible scan, only the function names from the clearly headed 2078 language-function table remain `verified`; matrix-derived metadata is explicitly marked `elaborationVerificationStatus: needs_review` and is not promoted to verified curriculum content. Mathematics grade-differentiated outcome tranche (2026-12-29): all 34 grade-specific unit nodes now carry the exact Grade 4 or Grade 5 expectation set from the curriculum's content-area/unit matrix on printed pages 62–65. This preserves where the grade-level progression differs (e.g., 7-digit vs 9-digit numbers, fraction identification vs conversion/operations, and bar-chart reading vs data-table/bar-chart construction). Empty cells are kept empty rather than filled by inference. Expectation metadata is `needs_review` pending independent page-image and catalogue-copy reconciliation. Grade-specific Mathematics tree correction (2026-12-29): the Grade 4 measurement sequence has six units (Time, Currency, Distance, Capacity, Weight, Perimeter/Area/Volume), while the Grade 5 sequence has five (Time, Distance, Capacity, Weight, Perimeter/Area/Volume). The Grade 5 tree no longer inherits Grade 4's separate Currency unit; Distance is 3.2, Capacity 3.3, Weight 3.4, and Perimeter/Area/Volume 3.5. Grade 5's four remaining unit codes/orders were realigned accordingly. The earlier duplicated sixth Grade 5 unit node was removed before dataset import; no already-imported database records are affected because this draft dataset has not been applied. Mathematics learning-facilitation and assessment tranche (2026-12-29): all 33 grade-specific unit nodes (17 Grade 4 and 16 Grade 5) now include concise activity suggestions and evidence/assessment ideas, paraphrased from the curriculum's detailed subject-matter sequence tables. This covers manipulatives, place-value work, fraction/decimal models, real-life measurement, bills/budgets, bar charts, algebra cards and balance models. Detailed page/footer labels in this portion of the PDF are inconsistent, so these activity and assessment fields are all marked needs_review; they are not asserted as verified official textbook chapter content. English assessment structure tranche (2026-12-29): the clear 2078-labelled English assessment section on printed pages 59–60 is now structured as 33 content nodes: one shared Grade 4–5 framework; internal/external assessment roots (50 marks each); six internal components (participation 4, reading 8, writing 8, listening 10, speaking 10, terminal tests 10); two external components (reading 25, writing 25); and explicit task-format children (including comprehension formats, story retell, mechanics, paragraph, description, letter/message/email, listen-and-act/draw/answer/follow, dictation, question-answer, picture description, read-aloud, self-description and interview). Internal components sum to 50; external components sum to 50; total assessment weight is 100. The framework links to both Grade 4 and Grade 5 English curriculum-subject records. All framework, component and task rows are verified against the 2078-labelled assessment pages; the task nodes represent suggested assessment formats, not extra assessment weight. English teaching-facilitation tranche (2026-12-29): a shared pedagogical framework now records 10 source-stated principles and 25 classroom methods/techniques from printed page 57, linked to both Grade 4 and Grade 5 English subject records. Principles include communicative and learner-centred practice, exposure, personalisation, content-language integration, classroom diversity, audiovisual/ICT support, warmth and learner autonomy. Method records include Q&A, games, demonstration, TPS, individual/pair/group work, flashcards, chants, role-play, drilling, storytelling, reading aloud, cued dialogue, audio/video, sentence starters, silent reading, dictation, copying, controlled/guided/free writing, quizzes and puzzles. All 36 records are verified against the clearly 2078-labelled English facilitation section. Mathematics projects and pedagogy tranche (2026-12-29): 32 grade-specific PROJECT nodes have been added from the CDC's Grade 4–5 practical/project table (15 Grade 4, 17 Grade 5), linked to the relevant area or unit nodes. Project rows are kept `needs_review` pending the source page-image/edition-footer check. The Grade 5 currency-note project is explicitly flagged because the project list includes it under Measurement although the grade-wise Grade 5 unit/outcome matrix has no separate Currency unit. A shared Mathematics pedagogy framework adds 12 verified teaching-method nodes from the curriculum's 2078-labelled facilitation-method table: inductive, problem solving, deductive, role play, model drawing, structured problem solving, collaborative learning, discussion/question-answer, exploration/research, storytelling/song, project method and game method. ERO Grade 5 NASA framework tranche (2026-12-29): the official 2025, 117-page Education Review Office framework is registered in the dataset as a separate supplementary source. It is not a CDC curriculum or textbook. Four Grade 5 subject framework roots are included for Nepali, English, Mathematics and Science and Technology. The Mathematics blueprint records five curriculum content domains and their 160 annual working hours/weightages: Geometry 25h/16%, Arithmetic 60h/38%, Measurement 35h/22%, Statistics 15h/9%, Algebra 25h/15%; four cognitive domains are recorded at Knowledge 16%, Understanding 24%, Application 40%, Higher Ability 20%. Four Mathematics proficiency standards (Below-basic, Basic, Proficient, Advanced) and all 27 criterion headings from the ERO criteria table are represented; criterion rows remain `needs_review` pending visual proofing. English has four assessment skill domains (Listening, Speaking, Reading, Writing). Science and Technology has three ERO assessment content domains: Physical Science and ICT 59%, Life Science 28%, Earth Science 13%. The framework links to Grade 5 curriculum-subject records but every ERO item is marked supplementary (`isCurriculumContent:false`) so it cannot be mistaken for CDC-authored learning content. The PDF text was inspectable, but the screenshot service could not render the ERO PDF pages during this session; table-derived criteria/domain detail remains in `needs_review` where visual verification is necessary."
+    "completeness": "Grade 4–5 curriculum metadata, workloads, competencies and most subject learning outcomes are structured; Nepali Grade 4–5 reading/writing elaborations have been transcribed into a review tranche because some source-page footers identify older editions; Grade 5 textbook catalogue leads have been added without asserting curriculum-version alignment; detailed content, activities and assessment remain in progress.; Mathematics now has a grade-specific five-area/seventeen-unit hierarchy (44 content nodes across Grades 4 and 5), held at needs_review pending image-based page cross-check.; English now has explicit grade-wise Listening, Speaking, Reading and Writing skill-area parent nodes and 33 official grade-specific language-function child nodes, all source-verified from the clearly headed 2078 page 47; the 78 existing grade-wise English learning outcomes are now linked to their exact skill-area parent.; Science and Technology now has eight grade-specific learning-area parents for Grades 4 and 5; all 98 grade-wise outcomes are linked to the matching area and have normalized area keys, held at needs_review pending page/footer cross-check.; Grade 5 Mathematics Measurement sequence corrected to five units (Time, Distance, Capacity, Weight, Perimeter/Area/Volume); the separate Currency unit remains Grade 4 only.; CDC English assessment model now includes shared Grade 4–5 internal/external framework, prescribed component marks and task specifications for reading, writing, listening and speaking.; English teaching-facilitation structure now includes 10 shared pedagogical principles and 25 methods/techniques linked to both Grade 4 and Grade 5.; Mathematics now includes grade-wise practical/project task records (15 Grade 4 and 17 Grade 5 examples) and 12 shared curriculum teaching-method records; project rows remain needs_review because of mixed footer/edition labels.; Supplementary ERO 2025 Grade 5 NASA framework now includes four subject-framework roots, Grade 5 Mathematics five-domain working-hour/weight blueprint, cognitive-domain weightings, four achievement standards, 27 Mathematics criteria, English four-skill assessment domains and Science three-domain weightages. ERO records are clearly marked as supplementary assessment metadata, never CDC curriculum content.; ERO NASA Grade 5 Mathematics now includes all 30 source-listed assessment learning outcomes, kept separate from the CDC learning-outcome collection and linked to their assessment domains and applicable ERO criteria.",
+    "notes": "The complete 273-page First Edition 2079 compulsory-subject curriculum has now been inspected as a PDF copy whose cover and approval details match the official CDC catalogue record. The copy is hosted by a school website; the CDC catalogue record remains the official bibliographic source. The document contents identify six CDC-authored subject sections (Nepali, English, Mathematics, Science and Technology, Social Studies and Human Value Education, and Health/Physical/Creative Arts); the mother-tongue/local subject curriculum is developed by the local level. Table 4 prescribes 32 credit hours / 1,024 annual working hours across the grade band: Nepali 5/160, English 5/160, Mathematics 5/160, Science and Technology 5/160, Social Studies and Human Value Education 5/160, Health/Physical/Creative Arts 3/96, and Mother Tongue or Local Subject 4/128. These are credit-hour and annual-working-hour values; the source does not label the first column as weekly periods. The subject-level outcomes, detailed content sequence, activities, assessment and grade-specific differences are not yet fully transcribed. Keep dataset draft and do not apply. Subject-level competencies have now been transcribed from the Nepali (printed pp. 14–15), English (p. 45), Mathematics (p. 61), and Science and Technology (p. 22) sections: 9 Nepali, 9 English, 7 Mathematics and 7 Science and Technology statements. They are stage-level Grade 4–5 competencies, shared across both grade links, not duplicated as grade-specific outcomes. The remaining Social Studies/Human Value Education and Health/Physical/Creative Arts competency sections, all grade-wise learning outcomes, detailed content sequences, learning activities and assessment tables remain to be extracted. Additional extraction, 2026-12-29: 67 Nepali reading and writing elaborations have been transcribed from the Grade 4–5 table pages 15–20. The accessible PDF has conflicting 2075/2076 footer labels on these pages even though the surrounding volume is the 2078 compulsory curriculum; these 67 rows are all marked needs_review and must not be counted as verified until edition/page alignment is confirmed. Grade 5 bibliographic leads now include five subject-level textbook records and six edition records. The Grade 5 English catalogue entry (2023, edition 1, 200 pages), 2080 Nepali and Mathematics publication pages, the translated 2023 Science edition, and 2025 Science/Health-Physical-Creative-Arts catalogue listings are kept separate; none are linked to the 2078 curriculumVersion or curriculumSubject until exact edition compatibility is verified. The catalogue's only Grade 5 Social Studies category entry found is a 2075 title and is intentionally not added as a 2078 textbook. Additional curriculum-tree extraction (2026-12-29): the Mathematics Grade 4–5 content-area table on printed pages 62–65 yields five areas—Geometry, Arithmetic, Measurement, Statistics and Algebra—and 17 units (2, 5, 6, 2 and 2 respectively). These are now stored as separate Grade 4 and Grade 5 `CONTENT_AREA` and `UNIT` parent/child nodes (44 records). Their grade-specific outcomes remain in the learning-outcome collection. All 44 tree nodes are marked `needs_review` pending final page-image cross-check; no textbook chapter titles are inferred. English hierarchy tranche (2026-12-29): Grade 4 and Grade 5 each have four explicit skill-area nodes (Listening, Speaking, Reading and Writing), with all 78 existing English learning outcomes linked to the matching grade/skill parent. The separate language-function tables on printed page 47 provide 16 functions for Grade 4 and 17 for Grade 5; these are represented as two `CONTENT_AREA` roots and 33 `LANGUAGE_FUNCTION` child nodes. All 43 new nodes are `verified` from the CDC-hosted 2078 Grade 4–5 compulsory-curriculum PDF; the Grade 5 list intentionally differs from Grade 4 (for example, congratulating and thanking, apologising, and instructions). Science hierarchy tranche (2026-12-29): the Science and Technology chapter introduction explicitly names eight learning areas—Scientific Learning, Information and Communication Technology, Living and Environment, Classification of Living Beings, Life Process, Matter, Energy in Daily Life, and Earth and Space. Eight grade-specific parent nodes per the curriculum's Grade 4/5 outcome table have been added (16 total). All 98 existing Science outcomes now point to the corresponding parent; the previously blank area labels on 44 outcomes have been populated, and the prior `ENERGY` label is normalized to the curriculum's actual area title `DAILY_LIFE_ENERGY`. Because the accessible scan mixes inconsistent footer/page numbering, the 16 area nodes and the new parent-link metadata remain `needs_review` pending final page-image comparison; this does not change the pre-existing outcome verification state. English language-function elaboration tranche (2026-12-29): all 16 Grade 4 and 17 Grade 5 function nodes now carry grade-specific grammar topics, reading-task suggestions, writing-task suggestions and suggested working hours from the companion English elaboration matrix. Each grade's function-linked workload reconciles to 160 hours. Because the matrix pages carry inconsistent older footer labels in the accessible scan, only the function names from the clearly headed 2078 language-function table remain `verified`; matrix-derived metadata is explicitly marked `elaborationVerificationStatus: needs_review` and is not promoted to verified curriculum content. Mathematics grade-differentiated outcome tranche (2026-12-29): all 34 grade-specific unit nodes now carry the exact Grade 4 or Grade 5 expectation set from the curriculum's content-area/unit matrix on printed pages 62–65. This preserves where the grade-level progression differs (e.g., 7-digit vs 9-digit numbers, fraction identification vs conversion/operations, and bar-chart reading vs data-table/bar-chart construction). Empty cells are kept empty rather than filled by inference. Expectation metadata is `needs_review` pending independent page-image and catalogue-copy reconciliation. Grade-specific Mathematics tree correction (2026-12-29): the Grade 4 measurement sequence has six units (Time, Currency, Distance, Capacity, Weight, Perimeter/Area/Volume), while the Grade 5 sequence has five (Time, Distance, Capacity, Weight, Perimeter/Area/Volume). The Grade 5 tree no longer inherits Grade 4's separate Currency unit; Distance is 3.2, Capacity 3.3, Weight 3.4, and Perimeter/Area/Volume 3.5. Grade 5's four remaining unit codes/orders were realigned accordingly. The earlier duplicated sixth Grade 5 unit node was removed before dataset import; no already-imported database records are affected because this draft dataset has not been applied. Mathematics learning-facilitation and assessment tranche (2026-12-29): all 33 grade-specific unit nodes (17 Grade 4 and 16 Grade 5) now include concise activity suggestions and evidence/assessment ideas, paraphrased from the curriculum's detailed subject-matter sequence tables. This covers manipulatives, place-value work, fraction/decimal models, real-life measurement, bills/budgets, bar charts, algebra cards and balance models. Detailed page/footer labels in this portion of the PDF are inconsistent, so these activity and assessment fields are all marked needs_review; they are not asserted as verified official textbook chapter content. English assessment structure tranche (2026-12-29): the clear 2078-labelled English assessment section on printed pages 59–60 is now structured as 33 content nodes: one shared Grade 4–5 framework; internal/external assessment roots (50 marks each); six internal components (participation 4, reading 8, writing 8, listening 10, speaking 10, terminal tests 10); two external components (reading 25, writing 25); and explicit task-format children (including comprehension formats, story retell, mechanics, paragraph, description, letter/message/email, listen-and-act/draw/answer/follow, dictation, question-answer, picture description, read-aloud, self-description and interview). Internal components sum to 50; external components sum to 50; total assessment weight is 100. The framework links to both Grade 4 and Grade 5 English curriculum-subject records. All framework, component and task rows are verified against the 2078-labelled assessment pages; the task nodes represent suggested assessment formats, not extra assessment weight. English teaching-facilitation tranche (2026-12-29): a shared pedagogical framework now records 10 source-stated principles and 25 classroom methods/techniques from printed page 57, linked to both Grade 4 and Grade 5 English subject records. Principles include communicative and learner-centred practice, exposure, personalisation, content-language integration, classroom diversity, audiovisual/ICT support, warmth and learner autonomy. Method records include Q&A, games, demonstration, TPS, individual/pair/group work, flashcards, chants, role-play, drilling, storytelling, reading aloud, cued dialogue, audio/video, sentence starters, silent reading, dictation, copying, controlled/guided/free writing, quizzes and puzzles. All 36 records are verified against the clearly 2078-labelled English facilitation section. Mathematics projects and pedagogy tranche (2026-12-29): 32 grade-specific PROJECT nodes have been added from the CDC's Grade 4–5 practical/project table (15 Grade 4, 17 Grade 5), linked to the relevant area or unit nodes. Project rows are kept `needs_review` pending the source page-image/edition-footer check. The Grade 5 currency-note project is explicitly flagged because the project list includes it under Measurement although the grade-wise Grade 5 unit/outcome matrix has no separate Currency unit. A shared Mathematics pedagogy framework adds 12 verified teaching-method nodes from the curriculum's 2078-labelled facilitation-method table: inductive, problem solving, deductive, role play, model drawing, structured problem solving, collaborative learning, discussion/question-answer, exploration/research, storytelling/song, project method and game method. ERO Grade 5 NASA framework tranche (2026-12-29): the official 2025, 117-page Education Review Office framework is registered in the dataset as a separate supplementary source. It is not a CDC curriculum or textbook. Four Grade 5 subject framework roots are included for Nepali, English, Mathematics and Science and Technology. The Mathematics blueprint records five curriculum content domains and their 160 annual working hours/weightages: Geometry 25h/16%, Arithmetic 60h/38%, Measurement 35h/22%, Statistics 15h/9%, Algebra 25h/15%; four cognitive domains are recorded at Knowledge 16%, Understanding 24%, Application 40%, Higher Ability 20%. Four Mathematics proficiency standards (Below-basic, Basic, Proficient, Advanced) and all 27 criterion headings from the ERO criteria table are represented; criterion rows remain `needs_review` pending visual proofing. English has four assessment skill domains (Listening, Speaking, Reading, Writing). Science and Technology has three ERO assessment content domains: Physical Science and ICT 59%, Life Science 28%, Earth Science 13%. The framework links to Grade 5 curriculum-subject records but every ERO item is marked supplementary (`isCurriculumContent:false`) so it cannot be mistaken for CDC-authored learning content. The PDF text was inspectable, but the screenshot service could not render the ERO PDF pages during this session; table-derived criteria/domain detail remains in `needs_review` where visual verification is necessary. ERO Grade 5 Mathematics learning-outcome tranche (2026-12-29): all 30 national-assessment learning outcomes enumerated in the ERO 2025 Mathematics framework (printed pp. 46–48) are represented as `ASSESSMENT_LEARNING_OUTCOME` nodes: Geometry 5, Arithmetic 10, Measurement 7, Statistics 4, Algebra 4. Each outcome links to its ERO domain node and one or more of the 27 ERO criterion nodes. They are intentionally separate from the 59 CDC Mathematics `LEARNING_OUTCOME` records and marked `isCurriculumContent:false`; they are not additional CDC syllabus outcomes. All 30 remain `needs_review` pending visual page-image verification of the ERO PDF table."
   },
   "sources": [
     {
@@ -8205,6 +8205,697 @@
         "description": "The Earth and Space.",
         "frameworkOwner": "ERO",
         "isCurriculumContent": false
+      },
+      {
+        "code": "ERO-NASA-2025-G5-MATHEMATICS-FRAMEWORK-OUTCOME-01",
+        "title": "Measure and construct angles from 0° to 180° using a protractor.",
+        "nodeType": "ASSESSMENT_LEARNING_OUTCOME",
+        "order": 1,
+        "parentCode": "ERO-NASA-2025-G5-MATHEMATICS-FRAMEWORK-DOMAIN-GEOMETRY",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G5-MATHEMATICS",
+        "sourcePage": "46-48",
+        "sourceSection": "ERO NASA 2025 > Mathematics > GEOMETRY learning outcomes",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "ERO-NASA-G5-ASSESSMENT-FRAMEWORK-2025"
+        ],
+        "assessmentCriterionCodes": [
+          "ERO-NASA-2025-G5-MATHEMATICS-FRAMEWORK-CRITERION-01"
+        ],
+        "frameworkOwner": "ERO",
+        "isCurriculumContent": false,
+        "description": "Measure and construct angles from 0° to 180° using a protractor."
+      },
+      {
+        "code": "ERO-NASA-2025-G5-MATHEMATICS-FRAMEWORK-OUTCOME-02",
+        "title": "Measure the interior angles of a given triangle and quadrilateral.",
+        "nodeType": "ASSESSMENT_LEARNING_OUTCOME",
+        "order": 2,
+        "parentCode": "ERO-NASA-2025-G5-MATHEMATICS-FRAMEWORK-DOMAIN-GEOMETRY",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G5-MATHEMATICS",
+        "sourcePage": "46-48",
+        "sourceSection": "ERO NASA 2025 > Mathematics > GEOMETRY learning outcomes",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "ERO-NASA-G5-ASSESSMENT-FRAMEWORK-2025"
+        ],
+        "assessmentCriterionCodes": [
+          "ERO-NASA-2025-G5-MATHEMATICS-FRAMEWORK-CRITERION-01"
+        ],
+        "frameworkOwner": "ERO",
+        "isCurriculumContent": false,
+        "description": "Measure the interior angles of a given triangle and quadrilateral."
+      },
+      {
+        "code": "ERO-NASA-2025-G5-MATHEMATICS-FRAMEWORK-OUTCOME-03",
+        "title": "Distinguish right angles, obtuse angles and acute angles.",
+        "nodeType": "ASSESSMENT_LEARNING_OUTCOME",
+        "order": 3,
+        "parentCode": "ERO-NASA-2025-G5-MATHEMATICS-FRAMEWORK-DOMAIN-GEOMETRY",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G5-MATHEMATICS",
+        "sourcePage": "46-48",
+        "sourceSection": "ERO NASA 2025 > Mathematics > GEOMETRY learning outcomes",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "ERO-NASA-G5-ASSESSMENT-FRAMEWORK-2025"
+        ],
+        "assessmentCriterionCodes": [
+          "ERO-NASA-2025-G5-MATHEMATICS-FRAMEWORK-CRITERION-02"
+        ],
+        "frameworkOwner": "ERO",
+        "isCurriculumContent": false,
+        "description": "Distinguish right angles, obtuse angles and acute angles."
+      },
+      {
+        "code": "ERO-NASA-2025-G5-MATHEMATICS-FRAMEWORK-OUTCOME-04",
+        "title": "Construct perpendicular and parallel lines on square-grid paper.",
+        "nodeType": "ASSESSMENT_LEARNING_OUTCOME",
+        "order": 4,
+        "parentCode": "ERO-NASA-2025-G5-MATHEMATICS-FRAMEWORK-DOMAIN-GEOMETRY",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G5-MATHEMATICS",
+        "sourcePage": "46-48",
+        "sourceSection": "ERO NASA 2025 > Mathematics > GEOMETRY learning outcomes",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "ERO-NASA-G5-ASSESSMENT-FRAMEWORK-2025"
+        ],
+        "assessmentCriterionCodes": [
+          "ERO-NASA-2025-G5-MATHEMATICS-FRAMEWORK-CRITERION-01"
+        ],
+        "frameworkOwner": "ERO",
+        "isCurriculumContent": false,
+        "description": "Construct perpendicular and parallel lines on square-grid paper."
+      },
+      {
+        "code": "ERO-NASA-2025-G5-MATHEMATICS-FRAMEWORK-OUTCOME-05",
+        "title": "Count the vertices, edges and surfaces of cubes and cuboids.",
+        "nodeType": "ASSESSMENT_LEARNING_OUTCOME",
+        "order": 5,
+        "parentCode": "ERO-NASA-2025-G5-MATHEMATICS-FRAMEWORK-DOMAIN-GEOMETRY",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G5-MATHEMATICS",
+        "sourcePage": "46-48",
+        "sourceSection": "ERO NASA 2025 > Mathematics > GEOMETRY learning outcomes",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "ERO-NASA-G5-ASSESSMENT-FRAMEWORK-2025"
+        ],
+        "assessmentCriterionCodes": [
+          "ERO-NASA-2025-G5-MATHEMATICS-FRAMEWORK-CRITERION-03"
+        ],
+        "frameworkOwner": "ERO",
+        "isCurriculumContent": false,
+        "description": "Count the vertices, edges and surfaces of cubes and cuboids."
+      },
+      {
+        "code": "ERO-NASA-2025-G5-MATHEMATICS-FRAMEWORK-OUTCOME-06",
+        "title": "Present numbers in national and international place-value tables and read/write numbers up to nine digits.",
+        "nodeType": "ASSESSMENT_LEARNING_OUTCOME",
+        "order": 6,
+        "parentCode": "ERO-NASA-2025-G5-MATHEMATICS-FRAMEWORK-DOMAIN-ARITHMETIC",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G5-MATHEMATICS",
+        "sourcePage": "46-48",
+        "sourceSection": "ERO NASA 2025 > Mathematics > ARITHMETIC learning outcomes",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "ERO-NASA-G5-ASSESSMENT-FRAMEWORK-2025"
+        ],
+        "assessmentCriterionCodes": [
+          "ERO-NASA-2025-G5-MATHEMATICS-FRAMEWORK-CRITERION-04"
+        ],
+        "frameworkOwner": "ERO",
+        "isCurriculumContent": false,
+        "description": "Present numbers in national and international place-value tables and read/write numbers up to nine digits."
+      },
+      {
+        "code": "ERO-NASA-2025-G5-MATHEMATICS-FRAMEWORK-OUTCOME-07",
+        "title": "Round five-digit numbers to the nearest hundred and thousand.",
+        "nodeType": "ASSESSMENT_LEARNING_OUTCOME",
+        "order": 7,
+        "parentCode": "ERO-NASA-2025-G5-MATHEMATICS-FRAMEWORK-DOMAIN-ARITHMETIC",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G5-MATHEMATICS",
+        "sourcePage": "46-48",
+        "sourceSection": "ERO NASA 2025 > Mathematics > ARITHMETIC learning outcomes",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "ERO-NASA-G5-ASSESSMENT-FRAMEWORK-2025"
+        ],
+        "assessmentCriterionCodes": [
+          "ERO-NASA-2025-G5-MATHEMATICS-FRAMEWORK-CRITERION-05"
+        ],
+        "frameworkOwner": "ERO",
+        "isCurriculumContent": false,
+        "description": "Round five-digit numbers to the nearest hundred and thousand."
+      },
+      {
+        "code": "ERO-NASA-2025-G5-MATHEMATICS-FRAMEWORK-OUTCOME-08",
+        "title": "Identify prime and composite numbers from 1 to 100.",
+        "nodeType": "ASSESSMENT_LEARNING_OUTCOME",
+        "order": 8,
+        "parentCode": "ERO-NASA-2025-G5-MATHEMATICS-FRAMEWORK-DOMAIN-ARITHMETIC",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G5-MATHEMATICS",
+        "sourcePage": "46-48",
+        "sourceSection": "ERO NASA 2025 > Mathematics > ARITHMETIC learning outcomes",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "ERO-NASA-G5-ASSESSMENT-FRAMEWORK-2025"
+        ],
+        "assessmentCriterionCodes": [
+          "ERO-NASA-2025-G5-MATHEMATICS-FRAMEWORK-CRITERION-06"
+        ],
+        "frameworkOwner": "ERO",
+        "isCurriculumContent": false,
+        "description": "Identify prime and composite numbers from 1 to 100."
+      },
+      {
+        "code": "ERO-NASA-2025-G5-MATHEMATICS-FRAMEWORK-OUTCOME-09",
+        "title": "Solve daily-life problems involving any three of the four fundamental operations.",
+        "nodeType": "ASSESSMENT_LEARNING_OUTCOME",
+        "order": 9,
+        "parentCode": "ERO-NASA-2025-G5-MATHEMATICS-FRAMEWORK-DOMAIN-ARITHMETIC",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G5-MATHEMATICS",
+        "sourcePage": "46-48",
+        "sourceSection": "ERO NASA 2025 > Mathematics > ARITHMETIC learning outcomes",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "ERO-NASA-G5-ASSESSMENT-FRAMEWORK-2025"
+        ],
+        "assessmentCriterionCodes": [
+          "ERO-NASA-2025-G5-MATHEMATICS-FRAMEWORK-CRITERION-07",
+          "ERO-NASA-2025-G5-MATHEMATICS-FRAMEWORK-CRITERION-08"
+        ],
+        "frameworkOwner": "ERO",
+        "isCurriculumContent": false,
+        "description": "Solve daily-life problems involving any three of the four fundamental operations."
+      },
+      {
+        "code": "ERO-NASA-2025-G5-MATHEMATICS-FRAMEWORK-OUTCOME-10",
+        "title": "Convert improper fractions and mixed numbers into one another.",
+        "nodeType": "ASSESSMENT_LEARNING_OUTCOME",
+        "order": 10,
+        "parentCode": "ERO-NASA-2025-G5-MATHEMATICS-FRAMEWORK-DOMAIN-ARITHMETIC",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G5-MATHEMATICS",
+        "sourcePage": "46-48",
+        "sourceSection": "ERO NASA 2025 > Mathematics > ARITHMETIC learning outcomes",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "ERO-NASA-G5-ASSESSMENT-FRAMEWORK-2025"
+        ],
+        "assessmentCriterionCodes": [
+          "ERO-NASA-2025-G5-MATHEMATICS-FRAMEWORK-CRITERION-09"
+        ],
+        "frameworkOwner": "ERO",
+        "isCurriculumContent": false,
+        "description": "Convert improper fractions and mixed numbers into one another."
+      },
+      {
+        "code": "ERO-NASA-2025-G5-MATHEMATICS-FRAMEWORK-OUTCOME-11",
+        "title": "Add and subtract like fractions (up to three fractions).",
+        "nodeType": "ASSESSMENT_LEARNING_OUTCOME",
+        "order": 11,
+        "parentCode": "ERO-NASA-2025-G5-MATHEMATICS-FRAMEWORK-DOMAIN-ARITHMETIC",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G5-MATHEMATICS",
+        "sourcePage": "46-48",
+        "sourceSection": "ERO NASA 2025 > Mathematics > ARITHMETIC learning outcomes",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "ERO-NASA-G5-ASSESSMENT-FRAMEWORK-2025"
+        ],
+        "assessmentCriterionCodes": [
+          "ERO-NASA-2025-G5-MATHEMATICS-FRAMEWORK-CRITERION-09"
+        ],
+        "frameworkOwner": "ERO",
+        "isCurriculumContent": false,
+        "description": "Add and subtract like fractions (up to three fractions)."
+      },
+      {
+        "code": "ERO-NASA-2025-G5-MATHEMATICS-FRAMEWORK-OUTCOME-12",
+        "title": "Convert fractions and decimals into each other.",
+        "nodeType": "ASSESSMENT_LEARNING_OUTCOME",
+        "order": 12,
+        "parentCode": "ERO-NASA-2025-G5-MATHEMATICS-FRAMEWORK-DOMAIN-ARITHMETIC",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G5-MATHEMATICS",
+        "sourcePage": "46-48",
+        "sourceSection": "ERO NASA 2025 > Mathematics > ARITHMETIC learning outcomes",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "ERO-NASA-G5-ASSESSMENT-FRAMEWORK-2025"
+        ],
+        "assessmentCriterionCodes": [
+          "ERO-NASA-2025-G5-MATHEMATICS-FRAMEWORK-CRITERION-10"
+        ],
+        "frameworkOwner": "ERO",
+        "isCurriculumContent": false,
+        "description": "Convert fractions and decimals into each other."
+      },
+      {
+        "code": "ERO-NASA-2025-G5-MATHEMATICS-FRAMEWORK-OUTCOME-13",
+        "title": "Add and subtract decimal numbers.",
+        "nodeType": "ASSESSMENT_LEARNING_OUTCOME",
+        "order": 13,
+        "parentCode": "ERO-NASA-2025-G5-MATHEMATICS-FRAMEWORK-DOMAIN-ARITHMETIC",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G5-MATHEMATICS",
+        "sourcePage": "46-48",
+        "sourceSection": "ERO NASA 2025 > Mathematics > ARITHMETIC learning outcomes",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "ERO-NASA-G5-ASSESSMENT-FRAMEWORK-2025"
+        ],
+        "assessmentCriterionCodes": [
+          "ERO-NASA-2025-G5-MATHEMATICS-FRAMEWORK-CRITERION-11"
+        ],
+        "frameworkOwner": "ERO",
+        "isCurriculumContent": false,
+        "description": "Add and subtract decimal numbers."
+      },
+      {
+        "code": "ERO-NASA-2025-G5-MATHEMATICS-FRAMEWORK-OUTCOME-14",
+        "title": "Convert fractions and percentages into each other.",
+        "nodeType": "ASSESSMENT_LEARNING_OUTCOME",
+        "order": 14,
+        "parentCode": "ERO-NASA-2025-G5-MATHEMATICS-FRAMEWORK-DOMAIN-ARITHMETIC",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G5-MATHEMATICS",
+        "sourcePage": "46-48",
+        "sourceSection": "ERO NASA 2025 > Mathematics > ARITHMETIC learning outcomes",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "ERO-NASA-G5-ASSESSMENT-FRAMEWORK-2025"
+        ],
+        "assessmentCriterionCodes": [
+          "ERO-NASA-2025-G5-MATHEMATICS-FRAMEWORK-CRITERION-12"
+        ],
+        "frameworkOwner": "ERO",
+        "isCurriculumContent": false,
+        "description": "Convert fractions and percentages into each other."
+      },
+      {
+        "code": "ERO-NASA-2025-G5-MATHEMATICS-FRAMEWORK-OUTCOME-15",
+        "title": "Convert decimals and percentages into each other.",
+        "nodeType": "ASSESSMENT_LEARNING_OUTCOME",
+        "order": 15,
+        "parentCode": "ERO-NASA-2025-G5-MATHEMATICS-FRAMEWORK-DOMAIN-ARITHMETIC",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G5-MATHEMATICS",
+        "sourcePage": "46-48",
+        "sourceSection": "ERO NASA 2025 > Mathematics > ARITHMETIC learning outcomes",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "ERO-NASA-G5-ASSESSMENT-FRAMEWORK-2025"
+        ],
+        "assessmentCriterionCodes": [
+          "ERO-NASA-2025-G5-MATHEMATICS-FRAMEWORK-CRITERION-13"
+        ],
+        "frameworkOwner": "ERO",
+        "isCurriculumContent": false,
+        "description": "Convert decimals and percentages into each other."
+      },
+      {
+        "code": "ERO-NASA-2025-G5-MATHEMATICS-FRAMEWORK-OUTCOME-16",
+        "title": "Express time in both 12-hour and 24-hour systems.",
+        "nodeType": "ASSESSMENT_LEARNING_OUTCOME",
+        "order": 16,
+        "parentCode": "ERO-NASA-2025-G5-MATHEMATICS-FRAMEWORK-DOMAIN-MEASUREMENT",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G5-MATHEMATICS",
+        "sourcePage": "46-48",
+        "sourceSection": "ERO NASA 2025 > Mathematics > MEASUREMENT learning outcomes",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "ERO-NASA-G5-ASSESSMENT-FRAMEWORK-2025"
+        ],
+        "assessmentCriterionCodes": [
+          "ERO-NASA-2025-G5-MATHEMATICS-FRAMEWORK-CRITERION-14"
+        ],
+        "frameworkOwner": "ERO",
+        "isCurriculumContent": false,
+        "description": "Express time in both 12-hour and 24-hour systems."
+      },
+      {
+        "code": "ERO-NASA-2025-G5-MATHEMATICS-FRAMEWORK-OUTCOME-17",
+        "title": "Solve multiplication and division problems involving time units (year/month, week/day, month/day, day/hour and hour/minute).",
+        "nodeType": "ASSESSMENT_LEARNING_OUTCOME",
+        "order": 17,
+        "parentCode": "ERO-NASA-2025-G5-MATHEMATICS-FRAMEWORK-DOMAIN-MEASUREMENT",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G5-MATHEMATICS",
+        "sourcePage": "46-48",
+        "sourceSection": "ERO NASA 2025 > Mathematics > MEASUREMENT learning outcomes",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "ERO-NASA-G5-ASSESSMENT-FRAMEWORK-2025"
+        ],
+        "assessmentCriterionCodes": [
+          "ERO-NASA-2025-G5-MATHEMATICS-FRAMEWORK-CRITERION-15"
+        ],
+        "frameworkOwner": "ERO",
+        "isCurriculumContent": false,
+        "description": "Solve multiplication and division problems involving time units (year/month, week/day, month/day, day/hour and hour/minute)."
+      },
+      {
+        "code": "ERO-NASA-2025-G5-MATHEMATICS-FRAMEWORK-OUTCOME-18",
+        "title": "Solve multiplication and division problems involving millimetres/centimetres, centimetres/metres and metres/kilometres.",
+        "nodeType": "ASSESSMENT_LEARNING_OUTCOME",
+        "order": 18,
+        "parentCode": "ERO-NASA-2025-G5-MATHEMATICS-FRAMEWORK-DOMAIN-MEASUREMENT",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G5-MATHEMATICS",
+        "sourcePage": "46-48",
+        "sourceSection": "ERO NASA 2025 > Mathematics > MEASUREMENT learning outcomes",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "ERO-NASA-G5-ASSESSMENT-FRAMEWORK-2025"
+        ],
+        "assessmentCriterionCodes": [
+          "ERO-NASA-2025-G5-MATHEMATICS-FRAMEWORK-CRITERION-16"
+        ],
+        "frameworkOwner": "ERO",
+        "isCurriculumContent": false,
+        "description": "Solve multiplication and division problems involving millimetres/centimetres, centimetres/metres and metres/kilometres."
+      },
+      {
+        "code": "ERO-NASA-2025-G5-MATHEMATICS-FRAMEWORK-OUTCOME-19",
+        "title": "Solve multiplication and division problems involving millilitres and litres.",
+        "nodeType": "ASSESSMENT_LEARNING_OUTCOME",
+        "order": 19,
+        "parentCode": "ERO-NASA-2025-G5-MATHEMATICS-FRAMEWORK-DOMAIN-MEASUREMENT",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G5-MATHEMATICS",
+        "sourcePage": "46-48",
+        "sourceSection": "ERO NASA 2025 > Mathematics > MEASUREMENT learning outcomes",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "ERO-NASA-G5-ASSESSMENT-FRAMEWORK-2025"
+        ],
+        "assessmentCriterionCodes": [
+          "ERO-NASA-2025-G5-MATHEMATICS-FRAMEWORK-CRITERION-17"
+        ],
+        "frameworkOwner": "ERO",
+        "isCurriculumContent": false,
+        "description": "Solve multiplication and division problems involving millilitres and litres."
+      },
+      {
+        "code": "ERO-NASA-2025-G5-MATHEMATICS-FRAMEWORK-OUTCOME-20",
+        "title": "Solve multiplication and division problems involving grams, kilograms and quintals.",
+        "nodeType": "ASSESSMENT_LEARNING_OUTCOME",
+        "order": 20,
+        "parentCode": "ERO-NASA-2025-G5-MATHEMATICS-FRAMEWORK-DOMAIN-MEASUREMENT",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G5-MATHEMATICS",
+        "sourcePage": "46-48",
+        "sourceSection": "ERO NASA 2025 > Mathematics > MEASUREMENT learning outcomes",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "ERO-NASA-G5-ASSESSMENT-FRAMEWORK-2025"
+        ],
+        "assessmentCriterionCodes": [
+          "ERO-NASA-2025-G5-MATHEMATICS-FRAMEWORK-CRITERION-18"
+        ],
+        "frameworkOwner": "ERO",
+        "isCurriculumContent": false,
+        "description": "Solve multiplication and division problems involving grams, kilograms and quintals."
+      },
+      {
+        "code": "ERO-NASA-2025-G5-MATHEMATICS-FRAMEWORK-OUTCOME-21",
+        "title": "Calculate the perimeter of rectangular and square surfaces using length and width.",
+        "nodeType": "ASSESSMENT_LEARNING_OUTCOME",
+        "order": 21,
+        "parentCode": "ERO-NASA-2025-G5-MATHEMATICS-FRAMEWORK-DOMAIN-MEASUREMENT",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G5-MATHEMATICS",
+        "sourcePage": "46-48",
+        "sourceSection": "ERO NASA 2025 > Mathematics > MEASUREMENT learning outcomes",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "ERO-NASA-G5-ASSESSMENT-FRAMEWORK-2025"
+        ],
+        "assessmentCriterionCodes": [
+          "ERO-NASA-2025-G5-MATHEMATICS-FRAMEWORK-CRITERION-19"
+        ],
+        "frameworkOwner": "ERO",
+        "isCurriculumContent": false,
+        "description": "Calculate the perimeter of rectangular and square surfaces using length and width."
+      },
+      {
+        "code": "ERO-NASA-2025-G5-MATHEMATICS-FRAMEWORK-OUTCOME-22",
+        "title": "Calculate the volume of a given cube or cuboid.",
+        "nodeType": "ASSESSMENT_LEARNING_OUTCOME",
+        "order": 22,
+        "parentCode": "ERO-NASA-2025-G5-MATHEMATICS-FRAMEWORK-DOMAIN-MEASUREMENT",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G5-MATHEMATICS",
+        "sourcePage": "46-48",
+        "sourceSection": "ERO NASA 2025 > Mathematics > MEASUREMENT learning outcomes",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "ERO-NASA-G5-ASSESSMENT-FRAMEWORK-2025"
+        ],
+        "assessmentCriterionCodes": [
+          "ERO-NASA-2025-G5-MATHEMATICS-FRAMEWORK-CRITERION-21"
+        ],
+        "frameworkOwner": "ERO",
+        "isCurriculumContent": false,
+        "description": "Calculate the volume of a given cube or cuboid."
+      },
+      {
+        "code": "ERO-NASA-2025-G5-MATHEMATICS-FRAMEWORK-OUTCOME-23",
+        "title": "Prepare bills from price lists.",
+        "nodeType": "ASSESSMENT_LEARNING_OUTCOME",
+        "order": 23,
+        "parentCode": "ERO-NASA-2025-G5-MATHEMATICS-FRAMEWORK-DOMAIN-STATISTICS",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G5-MATHEMATICS",
+        "sourcePage": "46-48",
+        "sourceSection": "ERO NASA 2025 > Mathematics > STATISTICS learning outcomes",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "ERO-NASA-G5-ASSESSMENT-FRAMEWORK-2025"
+        ],
+        "assessmentCriterionCodes": [
+          "ERO-NASA-2025-G5-MATHEMATICS-FRAMEWORK-CRITERION-22"
+        ],
+        "frameworkOwner": "ERO",
+        "isCurriculumContent": false,
+        "description": "Prepare bills from price lists."
+      },
+      {
+        "code": "ERO-NASA-2025-G5-MATHEMATICS-FRAMEWORK-OUTCOME-24",
+        "title": "Prepare a family budget.",
+        "nodeType": "ASSESSMENT_LEARNING_OUTCOME",
+        "order": 24,
+        "parentCode": "ERO-NASA-2025-G5-MATHEMATICS-FRAMEWORK-DOMAIN-STATISTICS",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G5-MATHEMATICS",
+        "sourcePage": "46-48",
+        "sourceSection": "ERO NASA 2025 > Mathematics > STATISTICS learning outcomes",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "ERO-NASA-G5-ASSESSMENT-FRAMEWORK-2025"
+        ],
+        "assessmentCriterionCodes": [
+          "ERO-NASA-2025-G5-MATHEMATICS-FRAMEWORK-CRITERION-23"
+        ],
+        "frameworkOwner": "ERO",
+        "isCurriculumContent": false,
+        "description": "Prepare a family budget."
+      },
+      {
+        "code": "ERO-NASA-2025-G5-MATHEMATICS-FRAMEWORK-OUTCOME-25",
+        "title": "Present given or collected information in a table.",
+        "nodeType": "ASSESSMENT_LEARNING_OUTCOME",
+        "order": 25,
+        "parentCode": "ERO-NASA-2025-G5-MATHEMATICS-FRAMEWORK-DOMAIN-STATISTICS",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G5-MATHEMATICS",
+        "sourcePage": "46-48",
+        "sourceSection": "ERO NASA 2025 > Mathematics > STATISTICS learning outcomes",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "ERO-NASA-G5-ASSESSMENT-FRAMEWORK-2025"
+        ],
+        "assessmentCriterionCodes": [
+          "ERO-NASA-2025-G5-MATHEMATICS-FRAMEWORK-CRITERION-24"
+        ],
+        "frameworkOwner": "ERO",
+        "isCurriculumContent": false,
+        "description": "Present given or collected information in a table."
+      },
+      {
+        "code": "ERO-NASA-2025-G5-MATHEMATICS-FRAMEWORK-OUTCOME-26",
+        "title": "Construct bar graphs using square-grid paper.",
+        "nodeType": "ASSESSMENT_LEARNING_OUTCOME",
+        "order": 26,
+        "parentCode": "ERO-NASA-2025-G5-MATHEMATICS-FRAMEWORK-DOMAIN-STATISTICS",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G5-MATHEMATICS",
+        "sourcePage": "46-48",
+        "sourceSection": "ERO NASA 2025 > Mathematics > STATISTICS learning outcomes",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "ERO-NASA-G5-ASSESSMENT-FRAMEWORK-2025"
+        ],
+        "assessmentCriterionCodes": [
+          "ERO-NASA-2025-G5-MATHEMATICS-FRAMEWORK-CRITERION-25"
+        ],
+        "frameworkOwner": "ERO",
+        "isCurriculumContent": false,
+        "description": "Construct bar graphs using square-grid paper."
+      },
+      {
+        "code": "ERO-NASA-2025-G5-MATHEMATICS-FRAMEWORK-OUTCOME-27",
+        "title": "Introduce algebraic terms and expressions.",
+        "nodeType": "ASSESSMENT_LEARNING_OUTCOME",
+        "order": 27,
+        "parentCode": "ERO-NASA-2025-G5-MATHEMATICS-FRAMEWORK-DOMAIN-ALGEBRA",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G5-MATHEMATICS",
+        "sourcePage": "46-48",
+        "sourceSection": "ERO NASA 2025 > Mathematics > ALGEBRA learning outcomes",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "ERO-NASA-G5-ASSESSMENT-FRAMEWORK-2025"
+        ],
+        "assessmentCriterionCodes": [
+          "ERO-NASA-2025-G5-MATHEMATICS-FRAMEWORK-CRITERION-26"
+        ],
+        "frameworkOwner": "ERO",
+        "isCurriculumContent": false,
+        "description": "Introduce algebraic terms and expressions."
+      },
+      {
+        "code": "ERO-NASA-2025-G5-MATHEMATICS-FRAMEWORK-OUTCOME-28",
+        "title": "Distinguish like terms and unlike terms.",
+        "nodeType": "ASSESSMENT_LEARNING_OUTCOME",
+        "order": 28,
+        "parentCode": "ERO-NASA-2025-G5-MATHEMATICS-FRAMEWORK-DOMAIN-ALGEBRA",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G5-MATHEMATICS",
+        "sourcePage": "46-48",
+        "sourceSection": "ERO NASA 2025 > Mathematics > ALGEBRA learning outcomes",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "ERO-NASA-G5-ASSESSMENT-FRAMEWORK-2025"
+        ],
+        "assessmentCriterionCodes": [
+          "ERO-NASA-2025-G5-MATHEMATICS-FRAMEWORK-CRITERION-26"
+        ],
+        "frameworkOwner": "ERO",
+        "isCurriculumContent": false,
+        "description": "Distinguish like terms and unlike terms."
+      },
+      {
+        "code": "ERO-NASA-2025-G5-MATHEMATICS-FRAMEWORK-OUTCOME-29",
+        "title": "Add and subtract like algebraic terms.",
+        "nodeType": "ASSESSMENT_LEARNING_OUTCOME",
+        "order": 29,
+        "parentCode": "ERO-NASA-2025-G5-MATHEMATICS-FRAMEWORK-DOMAIN-ALGEBRA",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G5-MATHEMATICS",
+        "sourcePage": "46-48",
+        "sourceSection": "ERO NASA 2025 > Mathematics > ALGEBRA learning outcomes",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "ERO-NASA-G5-ASSESSMENT-FRAMEWORK-2025"
+        ],
+        "assessmentCriterionCodes": [
+          "ERO-NASA-2025-G5-MATHEMATICS-FRAMEWORK-CRITERION-26"
+        ],
+        "frameworkOwner": "ERO",
+        "isCurriculumContent": false,
+        "description": "Add and subtract like algebraic terms."
+      },
+      {
+        "code": "ERO-NASA-2025-G5-MATHEMATICS-FRAMEWORK-OUTCOME-30",
+        "title": "Solve a linear equation with one variable using the equality axiom.",
+        "nodeType": "ASSESSMENT_LEARNING_OUTCOME",
+        "order": 30,
+        "parentCode": "ERO-NASA-2025-G5-MATHEMATICS-FRAMEWORK-DOMAIN-ALGEBRA",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "MATHEMATICS",
+        "curriculumSubjectCode": "BAS2078-G5-MATHEMATICS",
+        "sourcePage": "46-48",
+        "sourceSection": "ERO NASA 2025 > Mathematics > ALGEBRA learning outcomes",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "ERO-NASA-G5-ASSESSMENT-FRAMEWORK-2025"
+        ],
+        "assessmentCriterionCodes": [
+          "ERO-NASA-2025-G5-MATHEMATICS-FRAMEWORK-CRITERION-27"
+        ],
+        "frameworkOwner": "ERO",
+        "isCurriculumContent": false,
+        "description": "Solve a linear equation with one variable using the equality axiom."
       }
     ],
     "cdc_learning_outcomes": [
