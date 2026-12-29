@@ -2,6 +2,7 @@ import { BadRequestException, ConflictException, Injectable, NotFoundException }
 import { InjectModel } from '@nestjs/mongoose';
 import { Model, Types } from 'mongoose';
 import { CurriculumSource, LearningIndicator, LearningOutcome } from './schemas/learning-activity.schema.js';
+import { CreateLearningIndicatorDto, CreateLearningOutcomeDto, UpdateLearningIndicatorDto, UpdateLearningOutcomeDto } from './dto/learning-curriculum-admin.dto.js';
 
 @Injectable()
 export class LearningCurriculumAdminService {
@@ -30,7 +31,7 @@ export class LearningCurriculumAdminService {
     }
   }
 
-  async createOutcome(dto: Record<string, any>) {
+  async createOutcome(dto: CreateLearningOutcomeDto) {
     this.validateLevel(dto.grade, dto.educationLevel);
     const provenance = await this.source(dto.sourceId, dto.sourceCode, dto.sourceVersion);
     const outcomeCode = String(dto.outcomeCode).trim().toUpperCase();
@@ -45,7 +46,7 @@ export class LearningCurriculumAdminService {
     }
   }
 
-  async updateOutcome(id: string, dto: Record<string, unknown>) {
+  async updateOutcome(id: string, dto: UpdateLearningOutcomeDto) {
     if (!Types.ObjectId.isValid(id)) throw new BadRequestException('Invalid learning outcome id.');
     const result = await this.outcomes.findByIdAndUpdate(id, dto, { new: true, runValidators: true }).exec();
     if (!result) throw new NotFoundException('Learning outcome not found.');
@@ -60,7 +61,7 @@ export class LearningCurriculumAdminService {
     return result;
   }
 
-  async createIndicator(dto: Record<string, any>) {
+  async createIndicator(dto: CreateLearningIndicatorDto) {
     if (!Types.ObjectId.isValid(dto.outcomeId)) throw new BadRequestException('Invalid learning outcome id.');
     const outcome = await this.outcomes.findById(dto.outcomeId).lean().exec();
     if (!outcome || !outcome.isActive) throw new BadRequestException('The linked learning outcome does not exist or is inactive.');
@@ -77,7 +78,7 @@ export class LearningCurriculumAdminService {
     }
   }
 
-  async updateIndicator(id: string, dto: Record<string, unknown>) {
+  async updateIndicator(id: string, dto: UpdateLearningIndicatorDto) {
     if (!Types.ObjectId.isValid(id)) throw new BadRequestException('Invalid learning indicator id.');
     const result = await this.indicators.findByIdAndUpdate(id, dto, { new: true, runValidators: true }).exec();
     if (!result) throw new NotFoundException('Learning indicator not found.');
