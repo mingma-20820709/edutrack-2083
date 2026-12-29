@@ -220,7 +220,7 @@ export function GkBankPage() {
         <div>
           <Text c="dimmed" size="sm">Quiz & Event Management</Text>
           <Title order={2}>Independent GK Bank</Title>
-          <Text c="dimmed" mt={6}>Create and manage standalone General Knowledge questions. Academic questions will remain in the separate Academic Question Bank.</Text>
+          <Text c="dimmed" mt={6}>{canManage ? 'Manage the canonical, platform-owned General Knowledge bank. Academic questions remain in the separate Academic Question Bank.' : 'Browse published Nepal and World General Knowledge questions for school learning and competitions. Global content is maintained centrally by Platform Admin.'}</Text>
         </div>
         {canManage && <Button leftSection={<IconPlus size={18} />} onClick={openNew}>Add GK question</Button>}
       </div>
@@ -243,12 +243,12 @@ export function GkBankPage() {
           <Select label="Topic" placeholder="All topics" clearable disabled={!categoryFilter} value={topicFilter} onChange={(value) => { setTopicFilter(value); setSubtopicFilter(null); }} data={filterTopics.map((item) => ({ value: item._id, label: item.name }))} />
           <Select label="Subtopic" placeholder="All subtopics" clearable disabled={!topicFilter} value={subtopicFilter} onChange={setSubtopicFilter} data={filterSubtopics.map((item) => ({ value: item._id, label: item.name }))} />
           <Select label="Difficulty" placeholder="All levels" clearable value={difficultyFilter} onChange={setDifficultyFilter} data={['easy', 'medium', 'hard'].map((value) => ({ value, label: value[0].toUpperCase() + value.slice(1) }))} />
-          <Select label="Verification" placeholder="All verification states" clearable value={verificationFilter} onChange={setVerificationFilter} data={[{ value: 'verified', label: 'Verified' }, { value: 'unverified', label: 'Unverified' }, { value: 'needs_review', label: 'Needs review' }]} />
+          {canManage && <Select label="Verification" placeholder="All verification states" clearable value={verificationFilter} onChange={setVerificationFilter} data={[{ value: 'verified', label: 'Verified' }, { value: 'unverified', label: 'Unverified' }, { value: 'needs_review', label: 'Needs review' }]} />}
           <Button variant="light" onClick={() => void loadQuestions(1)}>Apply</Button>
         </Group>
         <Table.ScrollContainer minWidth={760}>
           <Table striped highlightOnHover>
-            <Table.Thead><Table.Tr><Table.Th>Question</Table.Th><Table.Th>Category</Table.Th><Table.Th>Difficulty</Table.Th><Table.Th>Language</Table.Th><Table.Th>Status</Table.Th><Table.Th>Actions</Table.Th></Table.Tr></Table.Thead>
+            <Table.Thead><Table.Tr><Table.Th>Question</Table.Th><Table.Th>Category</Table.Th><Table.Th>Difficulty</Table.Th><Table.Th>Language</Table.Th><Table.Th>{canManage ? 'Review status' : 'Availability'}</Table.Th>{canManage && <Table.Th>Actions</Table.Th>}</Table.Tr></Table.Thead>
             <Table.Tbody>
               {questions.map((question) => (
                 <Table.Tr key={question._id}>
@@ -256,11 +256,11 @@ export function GkBankPage() {
                   <Table.Td><Text size="sm">{categoryName(question.categoryId)}{question.subcategoryId ? ` / ${categoryName(question.subcategoryId)}` : ''}{question.subtopicId ? ` / ${categoryName(question.subtopicId)}` : ''}</Text></Table.Td>
                   <Table.Td><Badge variant="light" color={question.difficulty === 'hard' ? 'red' : question.difficulty === 'easy' ? 'teal' : 'blue'}>{question.difficulty}</Badge></Table.Td>
                   <Table.Td>{question.language}</Table.Td>
-                  <Table.Td><Stack gap={4}><Badge color={question.status === 'approved' ? 'green' : question.status === 'rejected' ? 'red' : 'yellow'}>{question.status}</Badge><Badge variant="outline" color={question.verificationStatus === 'verified' ? 'teal' : 'gray'}>{question.verificationStatus || 'unverified'}</Badge></Stack></Table.Td>
-                  <Table.Td><Group gap={6} wrap="nowrap">{canManage && <>{['pending', 'draft'].includes(question.status) && question.verificationStatus !== 'verified' && <Button size="xs" color="teal" variant="light" onClick={() => void verifyQuestion(question)}>Verify</Button>}{['pending', 'draft'].includes(question.status) && question.verificationStatus === 'verified' && <Button size="xs" color="green" variant="light" onClick={() => void review(question, 'approved')}>Approve</Button>}{question.status !== 'rejected' && <Button size="xs" color="orange" variant="subtle" onClick={() => void review(question, 'rejected')}>Reject</Button>}<Button size="xs" variant="subtle" leftSection={<IconEdit size={14} />} onClick={() => openEdit(question)}>Edit</Button><Button size="xs" color="red" variant="subtle" leftSection={<IconTrash size={14} />} onClick={() => void remove(question)}>Delete</Button></>}</Group></Table.Td>
+                  <Table.Td>{canManage ? <Stack gap={4}><Badge color={question.status === 'approved' ? 'green' : question.status === 'rejected' ? 'red' : 'yellow'}>{question.status}</Badge><Badge variant="outline" color={question.verificationStatus === 'verified' ? 'teal' : 'gray'}>{question.verificationStatus || 'unverified'}</Badge></Stack> : <Badge color="green">Published</Badge>}</Table.Td>
+                  {canManage && <Table.Td><Group gap={6} wrap="nowrap">{['pending', 'draft'].includes(question.status) && question.verificationStatus !== 'verified' && <Button size="xs" color="teal" variant="light" onClick={() => void verifyQuestion(question)}>Verify</Button>}{['pending', 'draft'].includes(question.status) && question.verificationStatus === 'verified' && <Button size="xs" color="green" variant="light" onClick={() => void review(question, 'approved')}>Approve</Button>}{question.status !== 'rejected' && <Button size="xs" color="orange" variant="subtle" onClick={() => void review(question, 'rejected')}>Reject</Button>}<Button size="xs" variant="subtle" leftSection={<IconEdit size={14} />} onClick={() => openEdit(question)}>Edit</Button><Button size="xs" color="red" variant="subtle" leftSection={<IconTrash size={14} />} onClick={() => void remove(question)}>Delete</Button></Group></Table.Td>}
                 </Table.Tr>
               ))}
-              {!questions.length && <Table.Tr><Table.Td colSpan={6}><Text ta="center" c="dimmed" py="lg">{loading ? 'Loading questions…' : 'No independent GK questions found.'}</Text></Table.Td></Table.Tr>}
+              {!questions.length && <Table.Tr><Table.Td colSpan={canManage ? 6 : 5}><Text ta="center" c="dimmed" py="lg">{loading ? 'Loading questions…' : 'No independent GK questions found.'}</Text></Table.Td></Table.Tr>}
             </Table.Tbody>
           </Table>
         </Table.ScrollContainer>
