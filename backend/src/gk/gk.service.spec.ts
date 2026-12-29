@@ -79,6 +79,26 @@ describe('GkService', () => {
     ])).toThrow(BadRequestException);
   });
 
+  it('accepts a structured date range and rejects an inverted range', () => {
+    const validate = (service as unknown as { assertKnowledgeAttributes: (attributes: any[]) => void }).assertKnowledgeAttributes.bind(service);
+    expect(() => validate([{ key: 'EVENT_PERIOD', valueType: 'DATE_RANGE', dateRangeStart: new Date('1950-01-01'), dateRangeEnd: new Date('1951-01-01') }])).not.toThrow();
+    expect(() => validate([{ key: 'EVENT_PERIOD', valueType: 'DATE_RANGE', dateRangeStart: new Date('1951-01-01'), dateRangeEnd: new Date('1950-01-01') }])).toThrow(BadRequestException);
+    expect(() => validate([{ key: 'EVENT_PERIOD', valueType: 'DATE_RANGE', dateRangeStart: new Date('1950-01-01') }])).toThrow(BadRequestException);
+  });
+
+  it('accepts structured locations and validates coordinate pairs and ranges', () => {
+    const validate = (service as unknown as { assertKnowledgeAttributes: (attributes: any[]) => void }).assertKnowledgeAttributes.bind(service);
+    expect(() => validate([{ key: 'LOCATION', valueType: 'LOCATION', locationName: 'Kathmandu', locationCountry: 'Nepal', latitude: 27.7172, longitude: 85.324 }])).not.toThrow();
+    expect(() => validate([{ key: 'LOCATION', valueType: 'LOCATION', locationName: 'Kathmandu', latitude: 27.7 }])).toThrow(BadRequestException);
+    expect(() => validate([{ key: 'LOCATION', valueType: 'LOCATION', locationName: 'Kathmandu', latitude: 95, longitude: 85 }])).toThrow(BadRequestException);
+  });
+
+  it('rejects mismatched typed attribute payloads and accepts a false boolean', () => {
+    const validate = (service as unknown as { assertKnowledgeAttributes: (attributes: any[]) => void }).assertKnowledgeAttributes.bind(service);
+    expect(() => validate([{ key: 'IS_CAPITAL', valueType: 'BOOLEAN', textValue: 'yes' }])).toThrow(BadRequestException);
+    expect(() => validate([{ key: 'IS_CAPITAL', valueType: 'BOOLEAN', booleanValue: false }])).not.toThrow();
+  });
+
   it('accepts a valid category → topic → subtopic hierarchy', async () => {
     const categoryId = new Types.ObjectId();
     const topicId = new Types.ObjectId();
