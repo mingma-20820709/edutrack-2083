@@ -142,7 +142,7 @@ const sources: SourceSeed[] = [
     documentType: 'teacher_guide', curriculumVersion: '2080', publishedYearBs: 2080,
     officialUrl: 'https://giwmscdnone.gov.np/media/pdf_upload/%E0%A4%A8%E0%A5%87%E0%A4%AA%E0%A4%BE%E0%A4%B2%E0%A5%80%20%E0%A4%95%E0%A4%95%E0%A5%8D%E0%A4%B7%E0%A4%BE%20%E0%A5%AA%20%E0%A5%A8%E0%A5%A6%E0%A5%AE%E0%A5%A6_vyjkxhb.pdf',
     verificationStatus: 'document_verified',
-    verificationNote: 'Official CDC-published Grade 4 Nepali teacher guide, first edition 2080, inspected. It contains lesson-wise learning outcomes, facilitation activities and assessment prompts across 15 units. Use it to source Grade 4 Nepali lesson/theme outcomes; do not treat suggested lesson activities as curriculum-mandated outcomes. An initial extraction of 437 normalized English learning outcomes is now seeded across 159 lesson-day records in all 15 units, with lesson-day and physical PDF/printed-page provenance. The matching first-edition 2080 guide is a 271-page PDF. Units 1-12 have completed first-pass outcome-column audits and source-page checks; Units 13-15 and any further wording corrections remain under audit. These counts describe seed-file records only, not database imports.',
+    verificationNote: 'Official CDC-published Grade 4 Nepali teacher guide, first edition 2080, inspected. It contains lesson-wise learning outcomes, facilitation activities and assessment prompts across 15 units. Use it to source Grade 4 Nepali lesson/theme outcomes; do not treat suggested lesson activities as curriculum-mandated outcomes. An initial extraction of 437 normalized English learning outcomes is now seeded across 159 lesson-day records in all 15 units, with lesson-day and physical PDF/printed-page provenance. The matching first-edition 2080 guide is a 271-page PDF. Units 1-13 have completed first-pass outcome-column audits and source-page checks; Units 14-15 and any further wording corrections remain under audit. These counts describe seed-file records only, not database imports.',
   },
   {
     sourceCode: 'CDC-STUDENT-ASSESSMENT-GUIDE-G1-3-2076',
@@ -4365,7 +4365,7 @@ const gradeFourNepaliTeacherGuideRows: Array<{ day: number; pdfPage: number; pri
     ],
   },
   {
-    day: 1, pdfPage: 218, printedPage: 216, unitCode: 'GHALEGAUN', themeTitle: 'घले गाउँ',
+    day: 1, pdfPage: 217, printedPage: 215, unitCode: 'GHALEGAUN', themeTitle: 'घले गाउँ',
     outcomes: [
       { skillArea: 'speaking', indicator: 'Demonstrate understanding of the lesson content and discuss it.' },
       { skillArea: 'speaking', indicator: 'Understand and describe pictures related to the travel topic.' },
@@ -4375,7 +4375,7 @@ const gradeFourNepaliTeacherGuideRows: Array<{ day: number; pdfPage: number; pri
     ],
   },
   {
-    day: 2, pdfPage: 220, printedPage: 218, unitCode: 'GHALEGAUN', themeTitle: 'घले गाउँ',
+    day: 2, pdfPage: 219, printedPage: 217, unitCode: 'GHALEGAUN', themeTitle: 'घले गाउँ',
     outcomes: [
       { skillArea: 'reading', indicator: 'Read the specified paragraphs aloud with appropriate pace, pauses and expression.' },
       { skillArea: 'vocabulary', indicator: 'Understand the meanings of new words and use them to construct sentences.' },
@@ -4383,7 +4383,7 @@ const gradeFourNepaliTeacherGuideRows: Array<{ day: number; pdfPage: number; pri
     ],
   },
   {
-    day: 3, pdfPage: 222, printedPage: 220, unitCode: 'GHALEGAUN', themeTitle: 'घले गाउँ',
+    day: 3, pdfPage: 221, printedPage: 219, unitCode: 'GHALEGAUN', themeTitle: 'घले गाउँ',
     outcomes: [
       { skillArea: 'reading', indicator: 'Read the specified paragraphs aloud with appropriate pace and expression.' },
       { skillArea: 'vocabulary', indicator: 'Pronounce specified words correctly.' },
@@ -4392,7 +4392,7 @@ const gradeFourNepaliTeacherGuideRows: Array<{ day: number; pdfPage: number; pri
     ],
   },
   {
-    day: 4, pdfPage: 224, printedPage: 222, unitCode: 'GHALEGAUN', themeTitle: 'घले गाउँ',
+    day: 4, pdfPage: 223, printedPage: 221, unitCode: 'GHALEGAUN', themeTitle: 'घले गाउँ',
     outcomes: [
       { skillArea: 'vocabulary', indicator: 'Understand the meanings of words used in the lesson and use them appropriately.' },
       { skillArea: 'vocabulary', indicator: 'Identify, understand and use vocabulary related to traditional measurement and currency.' },
@@ -4400,7 +4400,7 @@ const gradeFourNepaliTeacherGuideRows: Array<{ day: number; pdfPage: number; pri
     ],
   },
   {
-    day: 5, pdfPage: 225, printedPage: 224, unitCode: 'GHALEGAUN', themeTitle: 'घले गाउँ',
+    day: 5, pdfPage: 225, printedPage: 223, unitCode: 'GHALEGAUN', themeTitle: 'घले गाउँ',
     outcomes: [
       { skillArea: 'reading', indicator: 'Read the specified paragraph silently and demonstrate comprehension.' },
       { skillArea: 'reading', indicator: 'Answer lesson-based comprehension questions orally.' },
@@ -4408,39 +4408,38 @@ const gradeFourNepaliTeacherGuideRows: Array<{ day: number; pdfPage: number; pri
     ],
   },
   {
-    day: 6, pdfPage: 226, printedPage: 225, unitCode: 'GHALEGAUN', themeTitle: 'घले गाउँ',
+    day: 6, pdfPage: 226, printedPage: 224, unitCode: 'GHALEGAUN', themeTitle: 'घले गाउँ',
     outcomes: [
-      { skillArea: 'reading', indicator: 'Read the specified travelogue paragraphs silently and identify their main ideas.' },
-      { skillArea: 'writing', indicator: 'Make notes of the main points from a specified travelogue paragraph.' },
-      { skillArea: 'speaking', indicator: 'Present the main points noted from the travelogue to the class.' },
+      { skillArea: 'reading', indicator: 'Demonstrate understanding of the content of the travelogue.' },
+      { skillArea: 'reading', indicator: 'Grasp the summary of the travelogue and present it to the class.' },
+      { skillArea: 'writing', indicator: 'Construct questions from a specified paragraph and identify their answers.' },
+      { skillArea: 'speaking', indicator: 'Describe the subject matter in a context-appropriate way.' },
     ],
   },
   {
-    day: 7, pdfPage: 228, printedPage: 227, unitCode: 'GHALEGAUN', themeTitle: 'घले गाउँ',
+    day: 7, pdfPage: 229, printedPage: 227, unitCode: 'GHALEGAUN', themeTitle: 'घले गाउँ',
     outcomes: [
-      { skillArea: 'reading', indicator: 'Read a specified paragraph silently and identify its main ideas.' },
-      { skillArea: 'writing', indicator: 'Record key points from a paragraph and use them to prepare a summary.' },
-      { skillArea: 'speaking', indicator: 'Describe a picture using its context, subject, characters, setting and imagination.' },
+      { skillArea: 'reading', indicator: 'Read the specified travelogue paragraph silently and note its main points.' },
+      { skillArea: 'writing', indicator: 'Transcribe the specified travelogue paragraph accurately.' },
+      { skillArea: 'speaking', indicator: 'Interpret a picture and describe it.' },
     ],
   },
   {
-    day: 8, pdfPage: 230, printedPage: 229, unitCode: 'GHALEGAUN', themeTitle: 'घले गाउँ',
+    day: 8, pdfPage: 231, printedPage: 229, unitCode: 'GHALEGAUN', themeTitle: 'घले गाउँ',
     outcomes: [
-      { skillArea: 'writing', indicator: 'Write a sequential description of a journey or educational visit.' },
-      { skillArea: 'speaking', indicator: 'Describe one’s own place in a clear and meaningful sequence.' },
+      { skillArea: 'speaking', indicator: 'Present one’s own journey in a clear sequence.' },
+      { skillArea: 'writing', indicator: 'Write a description of a journey.' },
     ],
   },
   {
-    day: 9, pdfPage: 231, printedPage: 230, unitCode: 'GHALEGAUN', themeTitle: 'घले गाउँ',
+    day: 9, pdfPage: 232, printedPage: 230, unitCode: 'GHALEGAUN', themeTitle: 'घले गाउँ',
     outcomes: [
-      { skillArea: 'speaking', indicator: 'Present a sequential account of a journey or visit.' },
-      { skillArea: 'writing', indicator: 'Write a description of a journey using relevant details in sequence.' },
       { skillArea: 'language_structure', indicator: 'Identify and use singular and plural agreement in context.' },
       { skillArea: 'language_structure', indicator: 'Identify and correctly use halant and ajanta forms in words.' },
     ],
   },
   {
-    day: 10, pdfPage: 234, printedPage: 233, unitCode: 'GHALEGAUN', themeTitle: 'घले गाउँ',
+    day: 10, pdfPage: 234, printedPage: 232, unitCode: 'GHALEGAUN', themeTitle: 'घले गाउँ',
     outcomes: [
       { skillArea: 'listening', indicator: 'Listen to and understand Listening Text 13.' },
       { skillArea: 'listening', indicator: 'Answer comprehension questions based on Listening Text 13.' },
