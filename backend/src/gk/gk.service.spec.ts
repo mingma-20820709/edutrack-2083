@@ -10,7 +10,7 @@ import { GkQuestionReport } from './schemas/gk-question-report.schema.js';
 
 describe('GkService', () => {
   const categoryModel = { findOne: vi.fn(), find: vi.fn() };
-  const questionModel = { findOne: vi.fn(), find: vi.fn(), countDocuments: vi.fn() };
+  const questionModel = { findOne: vi.fn(), find: vi.fn(), countDocuments: vi.fn(), insertMany: vi.fn() };
   const knowledgeModel = { findOne: vi.fn(), find: vi.fn(), countDocuments: vi.fn(), exists: vi.fn(), insertMany: vi.fn() };
   const questionReportModel: any = Object.assign(
     vi.fn().mockImplementation(function (this: Record<string, any>, data: Record<string, any>) { Object.assign(this, data); this.save = vi.fn().mockResolvedValue(this); }),
@@ -678,6 +678,57 @@ describe('GkService', () => {
     expect(question.topicId).toEqual(topicId);
     expect(question.subtopicId).toEqual(topicId);
     expect(question.save).toHaveBeenCalledOnce();
+  });
+
+  it('previews valid question imports without inserting them', async () => {
+    const categoryId = new Types.ObjectId();
+    const item = {
+      text: 'Which city is known as the tourism capital of Nepal?',
+      type: 'short_answer', correctAnswer: 'Pokhara', categoryId: String(categoryId),
+      sourceName: 'Reviewed reference source', status: 'pending',
+    };
+    questionModel.find.mockReturnValue({
+      select: vi.fn().mockReturnValue({ lean: vi.fn().mockResolvedValue([]) }),
+    });
+    categoryModel.findOne.mockResolvedValue({ _id: categoryId, parentId: null, scope: 'global' });
+
+    const result = await service.importQuestions([item] as any, 'preview', String(new Types.ObjectId()));
+
+    expect(result).toMatchObject({ mode: 'preview', total: 1, ready: 1, duplicates: 0, inserted: 0 });
+    expect(questionModel.insertMany).not.toHaveBeenCalled();
+  });
+
+  it('applies question imports as pending and unverified with platform provenance', async () => {
+    const categoryId = new Types.ObjectId();
+    const userId = new Types.ObjectId();
+    const item = {
+      text: 'Which city is known as the tourism capital of Nepal?',
+      type: 'short_answer', correctAnswer: 'Pokhara', categoryId: String(categoryId),
+      sourceName: 'Reviewed reference source', seedSource: 'nepal-gk-batch-01',
+    };
+    questionModel.find.mockReturnValue({
+      select: vi.fn().mockReturnValue({ lean: vi.fn().mockResolvedValue([]) }),
+    });
+    questionModel.insertMany.mockImplementation(async (documents: any[]) => documents);
+    categoryModel.findOne.mockResolvedValue({ _id: categoryId, parentId: null, scope: 'global' });
+
+    const result = await service.importQuestions([item] as any, 'apply', String(userId));
+
+    expect(result).toMatchObject({ mode: 'apply', total: 1, ready: 1, duplicates: 0, inserted: 1 });
+    expect(questionModel.insertMany.mock.calls[0][0][0]).toMatchObject({
+      scope: 'global', categoryId, status: 'pending', verificationStatus: 'unverified',
+      createdBy: userId, seedSource: 'nepal-gk-batch-01',
+    });
+  });
+
+  it('rejects question import rows without factual provenance', async () => {
+    const item = {
+      text: 'What is the answer?', type: 'short_answer', correctAnswer: 'Answer',
+      categoryId: new Types.ObjectId().toString(),
+    };
+    await expect(service.importQuestions([item] as any, 'preview', String(new Types.ObjectId())))
+      .rejects.toThrow(/needs knowledge-record provenance or a named source reference/);
+    expect(questionModel.find).not.toHaveBeenCalled();
   });
 
   it('accepts a valid category → topic → subtopic hierarchy', async () => {
