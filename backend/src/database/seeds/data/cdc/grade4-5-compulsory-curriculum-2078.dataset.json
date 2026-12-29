@@ -13,7 +13,7 @@
     "subject": "All compulsory curriculum subjects",
     "curriculumEdition": "2078 BS; First Edition 2079",
     "completeness": "Grade 4–5 curriculum metadata, workloads, competencies and most subject learning outcomes are structured; Nepali Grade 4–5 reading/writing elaborations have been transcribed into a review tranche because some source-page footers identify older editions; Grade 5 textbook catalogue leads have been added without asserting curriculum-version alignment; detailed content, activities and assessment remain in progress.; Mathematics now has a grade-specific five-area/seventeen-unit hierarchy (44 content nodes across Grades 4 and 5), held at needs_review pending image-based page cross-check.; English now has explicit grade-wise Listening, Speaking, Reading and Writing skill-area parent nodes and 33 official grade-specific language-function child nodes, all source-verified from the clearly headed 2078 page 47; the 78 existing grade-wise English learning outcomes are now linked to their exact skill-area parent.; Science and Technology now has eight grade-specific learning-area parents for Grades 4 and 5; all 98 grade-wise outcomes are linked to the matching area and have normalized area keys, held at needs_review pending page/footer cross-check.",
-    "notes": "The complete 273-page First Edition 2079 compulsory-subject curriculum has now been inspected as a PDF copy whose cover and approval details match the official CDC catalogue record. The copy is hosted by a school website; the CDC catalogue record remains the official bibliographic source. The document contents identify six CDC-authored subject sections (Nepali, English, Mathematics, Science and Technology, Social Studies and Human Value Education, and Health/Physical/Creative Arts); the mother-tongue/local subject curriculum is developed by the local level. Table 4 prescribes 32 credit hours / 1,024 annual working hours across the grade band: Nepali 5/160, English 5/160, Mathematics 5/160, Science and Technology 5/160, Social Studies and Human Value Education 5/160, Health/Physical/Creative Arts 3/96, and Mother Tongue or Local Subject 4/128. These are credit-hour and annual-working-hour values; the source does not label the first column as weekly periods. The subject-level outcomes, detailed content sequence, activities, assessment and grade-specific differences are not yet fully transcribed. Keep dataset draft and do not apply. Subject-level competencies have now been transcribed from the Nepali (printed pp. 14–15), English (p. 45), Mathematics (p. 61), and Science and Technology (p. 22) sections: 9 Nepali, 9 English, 7 Mathematics and 7 Science and Technology statements. They are stage-level Grade 4–5 competencies, shared across both grade links, not duplicated as grade-specific outcomes. The remaining Social Studies/Human Value Education and Health/Physical/Creative Arts competency sections, all grade-wise learning outcomes, detailed content sequences, learning activities and assessment tables remain to be extracted. Additional extraction, 2026-12-29: 67 Nepali reading and writing elaborations have been transcribed from the Grade 4–5 table pages 15–20. The accessible PDF has conflicting 2075/2076 footer labels on these pages even though the surrounding volume is the 2078 compulsory curriculum; these 67 rows are all marked needs_review and must not be counted as verified until edition/page alignment is confirmed. Grade 5 bibliographic leads now include five subject-level textbook records and six edition records. The Grade 5 English catalogue entry (2023, edition 1, 200 pages), 2080 Nepali and Mathematics publication pages, the translated 2023 Science edition, and 2025 Science/Health-Physical-Creative-Arts catalogue listings are kept separate; none are linked to the 2078 curriculumVersion or curriculumSubject until exact edition compatibility is verified. The catalogue's only Grade 5 Social Studies category entry found is a 2075 title and is intentionally not added as a 2078 textbook. Additional curriculum-tree extraction (2026-12-29): the Mathematics Grade 4–5 content-area table on printed pages 62–65 yields five areas—Geometry, Arithmetic, Measurement, Statistics and Algebra—and 17 units (2, 5, 6, 2 and 2 respectively). These are now stored as separate Grade 4 and Grade 5 `CONTENT_AREA` and `UNIT` parent/child nodes (44 records). Their grade-specific outcomes remain in the learning-outcome collection. All 44 tree nodes are marked `needs_review` pending final page-image cross-check; no textbook chapter titles are inferred. English hierarchy tranche (2026-12-29): Grade 4 and Grade 5 each have four explicit skill-area nodes (Listening, Speaking, Reading and Writing), with all 78 existing English learning outcomes linked to the matching grade/skill parent. The separate language-function tables on printed page 47 provide 16 functions for Grade 4 and 17 for Grade 5; these are represented as two `CONTENT_AREA` roots and 33 `LANGUAGE_FUNCTION` child nodes. All 43 new nodes are `verified` from the CDC-hosted 2078 Grade 4–5 compulsory-curriculum PDF; the Grade 5 list intentionally differs from Grade 4 (for example, congratulating and thanking, apologising, and instructions). Science hierarchy tranche (2026-12-29): the Science and Technology chapter introduction explicitly names eight learning areas—Scientific Learning, Information and Communication Technology, Living and Environment, Classification of Living Beings, Life Process, Matter, Energy in Daily Life, and Earth and Space. Eight grade-specific parent nodes per the curriculum's Grade 4/5 outcome table have been added (16 total). All 98 existing Science outcomes now point to the corresponding parent; the previously blank area labels on 44 outcomes have been populated, and the prior `ENERGY` label is normalized to the curriculum's actual area title `DAILY_LIFE_ENERGY`. Because the accessible scan mixes inconsistent footer/page numbering, the 16 area nodes and the new parent-link metadata remain `needs_review` pending final page-image comparison; this does not change the pre-existing outcome verification state."
+    "notes": "The complete 273-page First Edition 2079 compulsory-subject curriculum has now been inspected as a PDF copy whose cover and approval details match the official CDC catalogue record. The copy is hosted by a school website; the CDC catalogue record remains the official bibliographic source. The document contents identify six CDC-authored subject sections (Nepali, English, Mathematics, Science and Technology, Social Studies and Human Value Education, and Health/Physical/Creative Arts); the mother-tongue/local subject curriculum is developed by the local level. Table 4 prescribes 32 credit hours / 1,024 annual working hours across the grade band: Nepali 5/160, English 5/160, Mathematics 5/160, Science and Technology 5/160, Social Studies and Human Value Education 5/160, Health/Physical/Creative Arts 3/96, and Mother Tongue or Local Subject 4/128. These are credit-hour and annual-working-hour values; the source does not label the first column as weekly periods. The subject-level outcomes, detailed content sequence, activities, assessment and grade-specific differences are not yet fully transcribed. Keep dataset draft and do not apply. Subject-level competencies have now been transcribed from the Nepali (printed pp. 14–15), English (p. 45), Mathematics (p. 61), and Science and Technology (p. 22) sections: 9 Nepali, 9 English, 7 Mathematics and 7 Science and Technology statements. They are stage-level Grade 4–5 competencies, shared across both grade links, not duplicated as grade-specific outcomes. The remaining Social Studies/Human Value Education and Health/Physical/Creative Arts competency sections, all grade-wise learning outcomes, detailed content sequences, learning activities and assessment tables remain to be extracted. Additional extraction, 2026-12-29: 67 Nepali reading and writing elaborations have been transcribed from the Grade 4–5 table pages 15–20. The accessible PDF has conflicting 2075/2076 footer labels on these pages even though the surrounding volume is the 2078 compulsory curriculum; these 67 rows are all marked needs_review and must not be counted as verified until edition/page alignment is confirmed. Grade 5 bibliographic leads now include five subject-level textbook records and six edition records. The Grade 5 English catalogue entry (2023, edition 1, 200 pages), 2080 Nepali and Mathematics publication pages, the translated 2023 Science edition, and 2025 Science/Health-Physical-Creative-Arts catalogue listings are kept separate; none are linked to the 2078 curriculumVersion or curriculumSubject until exact edition compatibility is verified. The catalogue's only Grade 5 Social Studies category entry found is a 2075 title and is intentionally not added as a 2078 textbook. Additional curriculum-tree extraction (2026-12-29): the Mathematics Grade 4–5 content-area table on printed pages 62–65 yields five areas—Geometry, Arithmetic, Measurement, Statistics and Algebra—and 17 units (2, 5, 6, 2 and 2 respectively). These are now stored as separate Grade 4 and Grade 5 `CONTENT_AREA` and `UNIT` parent/child nodes (44 records). Their grade-specific outcomes remain in the learning-outcome collection. All 44 tree nodes are marked `needs_review` pending final page-image cross-check; no textbook chapter titles are inferred. English hierarchy tranche (2026-12-29): Grade 4 and Grade 5 each have four explicit skill-area nodes (Listening, Speaking, Reading and Writing), with all 78 existing English learning outcomes linked to the matching grade/skill parent. The separate language-function tables on printed page 47 provide 16 functions for Grade 4 and 17 for Grade 5; these are represented as two `CONTENT_AREA` roots and 33 `LANGUAGE_FUNCTION` child nodes. All 43 new nodes are `verified` from the CDC-hosted 2078 Grade 4–5 compulsory-curriculum PDF; the Grade 5 list intentionally differs from Grade 4 (for example, congratulating and thanking, apologising, and instructions). Science hierarchy tranche (2026-12-29): the Science and Technology chapter introduction explicitly names eight learning areas—Scientific Learning, Information and Communication Technology, Living and Environment, Classification of Living Beings, Life Process, Matter, Energy in Daily Life, and Earth and Space. Eight grade-specific parent nodes per the curriculum's Grade 4/5 outcome table have been added (16 total). All 98 existing Science outcomes now point to the corresponding parent; the previously blank area labels on 44 outcomes have been populated, and the prior `ENERGY` label is normalized to the curriculum's actual area title `DAILY_LIFE_ENERGY`. Because the accessible scan mixes inconsistent footer/page numbering, the 16 area nodes and the new parent-link metadata remain `needs_review` pending final page-image comparison; this does not change the pre-existing outcome verification state. English language-function elaboration tranche (2026-12-29): all 16 Grade 4 and 17 Grade 5 function nodes now carry grade-specific grammar topics, reading-task suggestions, writing-task suggestions and suggested working hours from the companion English elaboration matrix. Each grade's function-linked workload reconciles to 160 hours. Because the matrix pages carry inconsistent older footer labels in the accessible scan, only the function names from the clearly headed 2078 language-function table remain `verified`; matrix-derived metadata is explicitly marked `elaborationVerificationStatus: needs_review` and is not promoted to verified curriculum content."
   },
   "sources": [
     {
@@ -2672,7 +2672,24 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "grammarTopics": [
+          "Present simple of be",
+          "Prepositions in/from"
+        ],
+        "readingTaskSuggestions": [
+          "First-day-at-school text",
+          "Personal profile"
+        ],
+        "writingTaskSuggestions": [
+          "Registration form",
+          "Short profile of a friend",
+          "Capital letters and full stops"
+        ],
+        "suggestedWorkingHours": 9,
+        "elaborationSourcePage": "48-59",
+        "elaborationVerificationStatus": "needs_review",
+        "elaborationNotes": "Structured summary of the function-linked grammar, reading/writing task matrix. The names on the language-function table are verified; this additional elaboration matrix remains needs_review until the page/footer edition labels are reconciled."
       },
       {
         "code": "BAS2078-G4-ENG-AREA-LANGUAGE-FUNCTIONS-02",
@@ -2689,7 +2706,22 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "grammarTopics": [
+          "Possessive adjectives",
+          "Personal pronouns"
+        ],
+        "readingTaskSuggestions": [
+          "Personal belongings",
+          "Short poem"
+        ],
+        "writingTaskSuggestions": [
+          "Notes and short messages"
+        ],
+        "suggestedWorkingHours": 11,
+        "elaborationSourcePage": "48-59",
+        "elaborationVerificationStatus": "needs_review",
+        "elaborationNotes": "Structured summary of the function-linked grammar, reading/writing task matrix. The names on the language-function table are verified; this additional elaboration matrix remains needs_review until the page/footer edition labels are reconciled."
       },
       {
         "code": "BAS2078-G4-ENG-AREA-LANGUAGE-FUNCTIONS-03",
@@ -2706,7 +2738,23 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "grammarTopics": [
+          "Adverbs of frequency",
+          "Question forms"
+        ],
+        "readingTaskSuggestions": [
+          "Schedules and timetables",
+          "Rules and regulations"
+        ],
+        "writingTaskSuggestions": [
+          "Classroom rules",
+          "Question mark"
+        ],
+        "suggestedWorkingHours": 11,
+        "elaborationSourcePage": "48-59",
+        "elaborationVerificationStatus": "needs_review",
+        "elaborationNotes": "Structured summary of the function-linked grammar, reading/writing task matrix. The names on the language-function table are verified; this additional elaboration matrix remains needs_review until the page/footer edition labels are reconciled."
       },
       {
         "code": "BAS2078-G4-ENG-AREA-LANGUAGE-FUNCTIONS-04",
@@ -2723,7 +2771,22 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "grammarTopics": [
+          "Past simple of be",
+          "Negative forms"
+        ],
+        "readingTaskSuggestions": [
+          "Letter",
+          "Story"
+        ],
+        "writingTaskSuggestions": [
+          "Personal letter"
+        ],
+        "suggestedWorkingHours": 10,
+        "elaborationSourcePage": "48-59",
+        "elaborationVerificationStatus": "needs_review",
+        "elaborationNotes": "Structured summary of the function-linked grammar, reading/writing task matrix. The names on the language-function table are verified; this additional elaboration matrix remains needs_review until the page/footer edition labels are reconciled."
       },
       {
         "code": "BAS2078-G4-ENG-AREA-LANGUAGE-FUNCTIONS-05",
@@ -2740,7 +2803,24 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "grammarTopics": [
+          "Countable and uncountable nouns",
+          "Much/many",
+          "A/an"
+        ],
+        "readingTaskSuggestions": [
+          "Market and shopping context",
+          "Short story"
+        ],
+        "writingTaskSuggestions": [
+          "Shopping list",
+          "Exclamation mark"
+        ],
+        "suggestedWorkingHours": 10,
+        "elaborationSourcePage": "48-59",
+        "elaborationVerificationStatus": "needs_review",
+        "elaborationNotes": "Structured summary of the function-linked grammar, reading/writing task matrix. The names on the language-function table are verified; this additional elaboration matrix remains needs_review until the page/footer edition labels are reconciled."
       },
       {
         "code": "BAS2078-G4-ENG-AREA-LANGUAGE-FUNCTIONS-06",
@@ -2757,7 +2837,21 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "grammarTopics": [
+          "Comparative adjectives",
+          "Superlative adjectives"
+        ],
+        "readingTaskSuggestions": [
+          "Countries and lifestyles"
+        ],
+        "writingTaskSuggestions": [
+          "Written comparisons"
+        ],
+        "suggestedWorkingHours": 9,
+        "elaborationSourcePage": "48-59",
+        "elaborationVerificationStatus": "needs_review",
+        "elaborationNotes": "Structured summary of the function-linked grammar, reading/writing task matrix. The names on the language-function table are verified; this additional elaboration matrix remains needs_review until the page/footer edition labels are reconciled."
       },
       {
         "code": "BAS2078-G4-ENG-AREA-LANGUAGE-FUNCTIONS-07",
@@ -2774,7 +2868,21 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "grammarTopics": [
+          "Prepositions of location"
+        ],
+        "readingTaskSuggestions": [
+          "Place description",
+          "Story"
+        ],
+        "writingTaskSuggestions": [
+          "Description of a place"
+        ],
+        "suggestedWorkingHours": 9,
+        "elaborationSourcePage": "48-59",
+        "elaborationVerificationStatus": "needs_review",
+        "elaborationNotes": "Structured summary of the function-linked grammar, reading/writing task matrix. The names on the language-function table are verified; this additional elaboration matrix remains needs_review until the page/footer edition labels are reconciled."
       },
       {
         "code": "BAS2078-G4-ENG-AREA-LANGUAGE-FUNCTIONS-08",
@@ -2791,7 +2899,21 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "grammarTopics": [
+          "Present simple",
+          "Negative statements"
+        ],
+        "readingTaskSuggestions": [
+          "Factual texts about animals, birds or inventions"
+        ],
+        "writingTaskSuggestions": [
+          "Paragraph based on facts"
+        ],
+        "suggestedWorkingHours": 10,
+        "elaborationSourcePage": "48-59",
+        "elaborationVerificationStatus": "needs_review",
+        "elaborationNotes": "Structured summary of the function-linked grammar, reading/writing task matrix. The names on the language-function table are verified; this additional elaboration matrix remains needs_review until the page/footer edition labels are reconciled."
       },
       {
         "code": "BAS2078-G4-ENG-AREA-LANGUAGE-FUNCTIONS-09",
@@ -2808,7 +2930,22 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "grammarTopics": [
+          "Imperatives: affirmative and negative",
+          "Prepositions of direction"
+        ],
+        "readingTaskSuggestions": [
+          "Maps and directions",
+          "Place description"
+        ],
+        "writingTaskSuggestions": [
+          "Giving written directions"
+        ],
+        "suggestedWorkingHours": 11,
+        "elaborationSourcePage": "48-59",
+        "elaborationVerificationStatus": "needs_review",
+        "elaborationNotes": "Structured summary of the function-linked grammar, reading/writing task matrix. The names on the language-function table are verified; this additional elaboration matrix remains needs_review until the page/footer edition labels are reconciled."
       },
       {
         "code": "BAS2078-G4-ENG-AREA-LANGUAGE-FUNCTIONS-10",
@@ -2825,7 +2962,23 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "grammarTopics": [
+          "Past simple"
+        ],
+        "readingTaskSuggestions": [
+          "Story",
+          "Biography"
+        ],
+        "writingTaskSuggestions": [
+          "Complete/order a story",
+          "Describe a special event",
+          "Comma use"
+        ],
+        "suggestedWorkingHours": 9,
+        "elaborationSourcePage": "48-59",
+        "elaborationVerificationStatus": "needs_review",
+        "elaborationNotes": "Structured summary of the function-linked grammar, reading/writing task matrix. The names on the language-function table are verified; this additional elaboration matrix remains needs_review until the page/footer edition labels are reconciled."
       },
       {
         "code": "BAS2078-G4-ENG-AREA-LANGUAGE-FUNCTIONS-11",
@@ -2842,7 +2995,23 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "grammarTopics": [
+          "Past simple",
+          "Conjunctions and/but/because"
+        ],
+        "readingTaskSuggestions": [
+          "Personal experience",
+          "Short note"
+        ],
+        "writingTaskSuggestions": [
+          "Paragraph giving reasons",
+          "Justification of a point"
+        ],
+        "suggestedWorkingHours": 10,
+        "elaborationSourcePage": "48-59",
+        "elaborationVerificationStatus": "needs_review",
+        "elaborationNotes": "Structured summary of the function-linked grammar, reading/writing task matrix. The names on the language-function table are verified; this additional elaboration matrix remains needs_review until the page/footer edition labels are reconciled."
       },
       {
         "code": "BAS2078-G4-ENG-AREA-LANGUAGE-FUNCTIONS-12",
@@ -2859,7 +3028,22 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "grammarTopics": [
+          "Common and demonstrative adjectives",
+          "Present continuous"
+        ],
+        "readingTaskSuggestions": [
+          "Famous people",
+          "Famous places"
+        ],
+        "writingTaskSuggestions": [
+          "Description of a person or place"
+        ],
+        "suggestedWorkingHours": 11,
+        "elaborationSourcePage": "48-59",
+        "elaborationVerificationStatus": "needs_review",
+        "elaborationNotes": "Structured summary of the function-linked grammar, reading/writing task matrix. The names on the language-function table are verified; this additional elaboration matrix remains needs_review until the page/footer edition labels are reconciled."
       },
       {
         "code": "BAS2078-G4-ENG-AREA-LANGUAGE-FUNCTIONS-13",
@@ -2876,7 +3060,21 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "grammarTopics": [
+          "Verb + -ing after like/love/hate",
+          "Negation"
+        ],
+        "readingTaskSuggestions": [
+          "Hobbies and interests"
+        ],
+        "writingTaskSuggestions": [
+          "Short paragraph about preferences"
+        ],
+        "suggestedWorkingHours": 11,
+        "elaborationSourcePage": "48-59",
+        "elaborationVerificationStatus": "needs_review",
+        "elaborationNotes": "Structured summary of the function-linked grammar, reading/writing task matrix. The names on the language-function table are verified; this additional elaboration matrix remains needs_review until the page/footer edition labels are reconciled."
       },
       {
         "code": "BAS2078-G4-ENG-AREA-LANGUAGE-FUNCTIONS-14",
@@ -2893,7 +3091,21 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "grammarTopics": [
+          "Modals can/can't/could/couldn't"
+        ],
+        "readingTaskSuggestions": [
+          "Sports-related text",
+          "Conversation"
+        ],
+        "writingTaskSuggestions": [
+          "Paragraph about ability"
+        ],
+        "suggestedWorkingHours": 11,
+        "elaborationSourcePage": "48-59",
+        "elaborationVerificationStatus": "needs_review",
+        "elaborationNotes": "Structured summary of the function-linked grammar, reading/writing task matrix. The names on the language-function table are verified; this additional elaboration matrix remains needs_review until the page/footer edition labels are reconciled."
       },
       {
         "code": "BAS2078-G4-ENG-AREA-LANGUAGE-FUNCTIONS-15",
@@ -2910,7 +3122,21 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "grammarTopics": [
+          "Question forms"
+        ],
+        "readingTaskSuggestions": [
+          "Story",
+          "Short poem"
+        ],
+        "writingTaskSuggestions": [
+          "Paragraph expressing agreement/disagreement"
+        ],
+        "suggestedWorkingHours": 10,
+        "elaborationSourcePage": "48-59",
+        "elaborationVerificationStatus": "needs_review",
+        "elaborationNotes": "Structured summary of the function-linked grammar, reading/writing task matrix. The names on the language-function table are verified; this additional elaboration matrix remains needs_review until the page/footer edition labels are reconciled."
       },
       {
         "code": "BAS2078-G4-ENG-AREA-LANGUAGE-FUNCTIONS-16",
@@ -2927,7 +3153,23 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "grammarTopics": [
+          "Going-to future",
+          "Simple future"
+        ],
+        "readingTaskSuggestions": [
+          "Schedule",
+          "Letter"
+        ],
+        "writingTaskSuggestions": [
+          "To-do list",
+          "Future plan"
+        ],
+        "suggestedWorkingHours": 8,
+        "elaborationSourcePage": "48-59",
+        "elaborationVerificationStatus": "needs_review",
+        "elaborationNotes": "Structured summary of the function-linked grammar, reading/writing task matrix. The names on the language-function table are verified; this additional elaboration matrix remains needs_review until the page/footer edition labels are reconciled."
       },
       {
         "code": "BAS2078-G5-ENG-SKILL-LISTENING",
@@ -3029,7 +3271,23 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "grammarTopics": [
+          "Present simple",
+          "Time prepositions on/in/at"
+        ],
+        "readingTaskSuggestions": [
+          "Meeting new friends",
+          "Short poem"
+        ],
+        "writingTaskSuggestions": [
+          "Personal profile",
+          "Capital letters and full stops"
+        ],
+        "suggestedWorkingHours": 9,
+        "elaborationSourcePage": "48-59",
+        "elaborationVerificationStatus": "needs_review",
+        "elaborationNotes": "Structured summary of the function-linked grammar, reading/writing task matrix. The names on the language-function table are verified; this additional elaboration matrix remains needs_review until the page/footer edition labels are reconciled."
       },
       {
         "code": "BAS2078-G5-ENG-AREA-LANGUAGE-FUNCTIONS-02",
@@ -3046,7 +3304,22 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "grammarTopics": [
+          "Possessive adjectives",
+          "Personal pronouns"
+        ],
+        "readingTaskSuggestions": [
+          "Room description",
+          "Short poem"
+        ],
+        "writingTaskSuggestions": [
+          "Notes and short messages"
+        ],
+        "suggestedWorkingHours": 9,
+        "elaborationSourcePage": "48-59",
+        "elaborationVerificationStatus": "needs_review",
+        "elaborationNotes": "Structured summary of the function-linked grammar, reading/writing task matrix. The names on the language-function table are verified; this additional elaboration matrix remains needs_review until the page/footer edition labels are reconciled."
       },
       {
         "code": "BAS2078-G5-ENG-AREA-LANGUAGE-FUNCTIONS-03",
@@ -3063,7 +3336,23 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "grammarTopics": [
+          "Question forms",
+          "Past simple of be",
+          "Adverbs of frequency"
+        ],
+        "readingTaskSuggestions": [
+          "Timetable",
+          "Brochure"
+        ],
+        "writingTaskSuggestions": [
+          "Personal letter"
+        ],
+        "suggestedWorkingHours": 9,
+        "elaborationSourcePage": "48-59",
+        "elaborationVerificationStatus": "needs_review",
+        "elaborationNotes": "Structured summary of the function-linked grammar, reading/writing task matrix. The names on the language-function table are verified; this additional elaboration matrix remains needs_review until the page/footer edition labels are reconciled."
       },
       {
         "code": "BAS2078-G5-ENG-AREA-LANGUAGE-FUNCTIONS-04",
@@ -3080,7 +3369,22 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "grammarTopics": [
+          "Question forms",
+          "Negative forms"
+        ],
+        "readingTaskSuggestions": [
+          "Story",
+          "Letter"
+        ],
+        "writingTaskSuggestions": [
+          "Letter of request or apology"
+        ],
+        "suggestedWorkingHours": 9,
+        "elaborationSourcePage": "48-59",
+        "elaborationVerificationStatus": "needs_review",
+        "elaborationNotes": "Structured summary of the function-linked grammar, reading/writing task matrix. The names on the language-function table are verified; this additional elaboration matrix remains needs_review until the page/footer edition labels are reconciled."
       },
       {
         "code": "BAS2078-G5-ENG-AREA-LANGUAGE-FUNCTIONS-05",
@@ -3097,7 +3401,23 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "grammarTopics": [
+          "Adverbs"
+        ],
+        "readingTaskSuggestions": [
+          "Congratulation message",
+          "Thank-you note"
+        ],
+        "writingTaskSuggestions": [
+          "Postcard",
+          "Congratulation/thank-you message",
+          "Exclamation mark"
+        ],
+        "suggestedWorkingHours": 9,
+        "elaborationSourcePage": "48-59",
+        "elaborationVerificationStatus": "needs_review",
+        "elaborationNotes": "Structured summary of the function-linked grammar, reading/writing task matrix. The names on the language-function table are verified; this additional elaboration matrix remains needs_review until the page/footer edition labels are reconciled."
       },
       {
         "code": "BAS2078-G5-ENG-AREA-LANGUAGE-FUNCTIONS-06",
@@ -3114,7 +3434,23 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "grammarTopics": [
+          "Uncountable nouns",
+          "Much/many",
+          "A/an"
+        ],
+        "readingTaskSuggestions": [
+          "Grocery-store context",
+          "Short poem"
+        ],
+        "writingTaskSuggestions": [
+          "Paragraph about quantity"
+        ],
+        "suggestedWorkingHours": 9,
+        "elaborationSourcePage": "48-59",
+        "elaborationVerificationStatus": "needs_review",
+        "elaborationNotes": "Structured summary of the function-linked grammar, reading/writing task matrix. The names on the language-function table are verified; this additional elaboration matrix remains needs_review until the page/footer edition labels are reconciled."
       },
       {
         "code": "BAS2078-G5-ENG-AREA-LANGUAGE-FUNCTIONS-07",
@@ -3131,7 +3467,23 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "grammarTopics": [
+          "Comparative adjectives",
+          "Superlative adjectives",
+          "Article the"
+        ],
+        "readingTaskSuggestions": [
+          "Factual text",
+          "Short poem"
+        ],
+        "writingTaskSuggestions": [
+          "Comparative paragraph"
+        ],
+        "suggestedWorkingHours": 9,
+        "elaborationSourcePage": "48-59",
+        "elaborationVerificationStatus": "needs_review",
+        "elaborationNotes": "Structured summary of the function-linked grammar, reading/writing task matrix. The names on the language-function table are verified; this additional elaboration matrix remains needs_review until the page/footer edition labels are reconciled."
       },
       {
         "code": "BAS2078-G5-ENG-AREA-LANGUAGE-FUNCTIONS-08",
@@ -3148,7 +3500,21 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "grammarTopics": [
+          "Prepositions of location"
+        ],
+        "readingTaskSuggestions": [
+          "Famous place",
+          "Factual text"
+        ],
+        "writingTaskSuggestions": [
+          "Description of a place"
+        ],
+        "suggestedWorkingHours": 9,
+        "elaborationSourcePage": "48-59",
+        "elaborationVerificationStatus": "needs_review",
+        "elaborationNotes": "Structured summary of the function-linked grammar, reading/writing task matrix. The names on the language-function table are verified; this additional elaboration matrix remains needs_review until the page/footer edition labels are reconciled."
       },
       {
         "code": "BAS2078-G5-ENG-AREA-LANGUAGE-FUNCTIONS-09",
@@ -3165,7 +3531,22 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "grammarTopics": [
+          "Present simple",
+          "Negative statements"
+        ],
+        "readingTaskSuggestions": [
+          "Informative text",
+          "Short poem"
+        ],
+        "writingTaskSuggestions": [
+          "Factual paragraph"
+        ],
+        "suggestedWorkingHours": 9,
+        "elaborationSourcePage": "48-59",
+        "elaborationVerificationStatus": "needs_review",
+        "elaborationNotes": "Structured summary of the function-linked grammar, reading/writing task matrix. The names on the language-function table are verified; this additional elaboration matrix remains needs_review until the page/footer edition labels are reconciled."
       },
       {
         "code": "BAS2078-G5-ENG-AREA-LANGUAGE-FUNCTIONS-10",
@@ -3182,7 +3563,23 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "grammarTopics": [
+          "Prepositions of direction",
+          "Imperatives: affirmative and negative"
+        ],
+        "readingTaskSuggestions": [
+          "Map",
+          "Recipe"
+        ],
+        "writingTaskSuggestions": [
+          "Directions",
+          "Recipe"
+        ],
+        "suggestedWorkingHours": 9,
+        "elaborationSourcePage": "48-59",
+        "elaborationVerificationStatus": "needs_review",
+        "elaborationNotes": "Structured summary of the function-linked grammar, reading/writing task matrix. The names on the language-function table are verified; this additional elaboration matrix remains needs_review until the page/footer edition labels are reconciled."
       },
       {
         "code": "BAS2078-G5-ENG-AREA-LANGUAGE-FUNCTIONS-11",
@@ -3199,7 +3596,23 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "grammarTopics": [
+          "Past simple",
+          "Past continuous"
+        ],
+        "readingTaskSuggestions": [
+          "Story",
+          "Short poem"
+        ],
+        "writingTaskSuggestions": [
+          "Story completion",
+          "Short story"
+        ],
+        "suggestedWorkingHours": 10,
+        "elaborationSourcePage": "48-59",
+        "elaborationVerificationStatus": "needs_review",
+        "elaborationNotes": "Structured summary of the function-linked grammar, reading/writing task matrix. The names on the language-function table are verified; this additional elaboration matrix remains needs_review until the page/footer edition labels are reconciled."
       },
       {
         "code": "BAS2078-G5-ENG-AREA-LANGUAGE-FUNCTIONS-12",
@@ -3216,7 +3629,24 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "grammarTopics": [
+          "Past simple",
+          "Conjunctions and/but/because"
+        ],
+        "readingTaskSuggestions": [
+          "Story",
+          "Email"
+        ],
+        "writingTaskSuggestions": [
+          "Message",
+          "Personal letter",
+          "Email"
+        ],
+        "suggestedWorkingHours": 10,
+        "elaborationSourcePage": "48-59",
+        "elaborationVerificationStatus": "needs_review",
+        "elaborationNotes": "Structured summary of the function-linked grammar, reading/writing task matrix. The names on the language-function table are verified; this additional elaboration matrix remains needs_review until the page/footer edition labels are reconciled."
       },
       {
         "code": "BAS2078-G5-ENG-AREA-LANGUAGE-FUNCTIONS-13",
@@ -3233,7 +3663,24 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "grammarTopics": [
+          "Adjectives",
+          "Present continuous"
+        ],
+        "readingTaskSuggestions": [
+          "Jobs and professions",
+          "Simple brochure",
+          "Descriptive paragraph"
+        ],
+        "writingTaskSuggestions": [
+          "Description of people/places/things",
+          "Comma and question mark"
+        ],
+        "suggestedWorkingHours": 10,
+        "elaborationSourcePage": "48-59",
+        "elaborationVerificationStatus": "needs_review",
+        "elaborationNotes": "Structured summary of the function-linked grammar, reading/writing task matrix. The names on the language-function table are verified; this additional elaboration matrix remains needs_review until the page/footer edition labels are reconciled."
       },
       {
         "code": "BAS2078-G5-ENG-AREA-LANGUAGE-FUNCTIONS-14",
@@ -3250,7 +3697,21 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "grammarTopics": [
+          "Verb + -ing after like/hate/enjoy/love"
+        ],
+        "readingTaskSuggestions": [
+          "Hobbies and interests",
+          "Short poem"
+        ],
+        "writingTaskSuggestions": [
+          "Paragraph about preferences"
+        ],
+        "suggestedWorkingHours": 10,
+        "elaborationSourcePage": "48-59",
+        "elaborationVerificationStatus": "needs_review",
+        "elaborationNotes": "Structured summary of the function-linked grammar, reading/writing task matrix. The names on the language-function table are verified; this additional elaboration matrix remains needs_review until the page/footer edition labels are reconciled."
       },
       {
         "code": "BAS2078-G5-ENG-AREA-LANGUAGE-FUNCTIONS-15",
@@ -3267,7 +3728,21 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "grammarTopics": [
+          "Modals can/can't/could/couldn't"
+        ],
+        "readingTaskSuggestions": [
+          "Sports-related text",
+          "Short poem"
+        ],
+        "writingTaskSuggestions": [
+          "Paragraph about ability"
+        ],
+        "suggestedWorkingHours": 10,
+        "elaborationSourcePage": "48-59",
+        "elaborationVerificationStatus": "needs_review",
+        "elaborationNotes": "Structured summary of the function-linked grammar, reading/writing task matrix. The names on the language-function table are verified; this additional elaboration matrix remains needs_review until the page/footer edition labels are reconciled."
       },
       {
         "code": "BAS2078-G5-ENG-AREA-LANGUAGE-FUNCTIONS-16",
@@ -3284,7 +3759,22 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "grammarTopics": [
+          "Question forms",
+          "Basic intensifiers"
+        ],
+        "readingTaskSuggestions": [
+          "Story",
+          "Family-related context"
+        ],
+        "writingTaskSuggestions": [
+          "Paragraph expressing agreement/disagreement"
+        ],
+        "suggestedWorkingHours": 10,
+        "elaborationSourcePage": "48-59",
+        "elaborationVerificationStatus": "needs_review",
+        "elaborationNotes": "Structured summary of the function-linked grammar, reading/writing task matrix. The names on the language-function table are verified; this additional elaboration matrix remains needs_review until the page/footer edition labels are reconciled."
       },
       {
         "code": "BAS2078-G5-ENG-AREA-LANGUAGE-FUNCTIONS-17",
@@ -3301,7 +3791,23 @@
         "verificationStatus": "verified",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
-        ]
+        ],
+        "grammarTopics": [
+          "Going-to future",
+          "Simple future"
+        ],
+        "readingTaskSuggestions": [
+          "Factual text about plans and intentions",
+          "Short poem"
+        ],
+        "writingTaskSuggestions": [
+          "Messages",
+          "Emails about future plans"
+        ],
+        "suggestedWorkingHours": 10,
+        "elaborationSourcePage": "48-59",
+        "elaborationVerificationStatus": "needs_review",
+        "elaborationNotes": "Structured summary of the function-linked grammar, reading/writing task matrix. The names on the language-function table are verified; this additional elaboration matrix remains needs_review until the page/footer edition labels are reconciled."
       },
       {
         "code": "BAS2078-G4-SCI-AREA-01",
