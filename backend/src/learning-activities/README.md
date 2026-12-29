@@ -848,3 +848,55 @@ The remaining seeded outcomes for Days 1-3 and 6-12 were checked against their d
 **Unit 6 status:** 12/12 daily tables checked; 12/12 page references verified; all seeded outcomes reviewed; two unsupported Day 5 entries removed and three outcomes reassigned from Day 4 to Day 5. Unit 6 now contributes 34 outcomes across 12 days. The overall seed contains **438 normalized outcomes across 159 lesson-day records**. No database import or staging/production write has been performed.
 
 Source: *Nepali Teacher Guide, Grade 4*, first edition 2080, Unit 6, printed pages 78-97, https://tejbinayak.edu.np/wp-content/uploads/2025/06/TG-Nepali-Grade-4.pdf.
+
+
+### Unit 6 correction — verified source-page references in seed
+
+A post-audit seed inspection found that the intended Unit 6 page map recorded in the audit note had not been fully applied to the seed rows. This correction now applies the verified physical PDF page indexes to all twelve Unit 6 daily records, preserving their printed-page values. The corrected seed map is:
+
+| Day | PDF page index | Printed page |
+|---:|---:|---:|
+| 1 | 80 | 78 |
+| 2 | 82 | 80 |
+| 3 | 84 | 82 |
+| 4 | 85 | 83 |
+| 5 | 87 | 85 |
+| 6 | 88 | 86 |
+| 7 | 89 | 87 |
+| 8 | 92 | 90 |
+| 9 | 93 | 91 |
+| 10 | 95 | 93 |
+| 11 | 98 | 96 |
+| 12 | 99 | 97 |
+
+This corrects the seed provenance values; it does not change the Unit 6 outcome wording or the two unsupported entries already removed. Unit 6 still contributes 34 outcomes over 12 days.
+
+### Unit 7 — समाजसेवी महावीर पुन: source audit and provenance correction
+
+All twelve Unit 7 daily learning-outcome tables were checked against the rendered first-edition PDF pages. The former page references were substantially misaligned from Day 5 onward, and the first four PDF indexes were also five pages too high. The correct table locations are:
+
+| Day | PDF page index | Printed page |
+|---:|---:|---:|
+| 1 | 102 | 100 |
+| 2 | 104 | 102 |
+| 3 | 105 | 103 |
+| 4 | 106 | 104 |
+| 5 | 108 | 106 |
+| 6 | 109 | 107 |
+| 7 | 111 | 109 |
+| 8 | 112 | 110 |
+| 9 | 114 | 112 |
+| 10 | 115 | 113 |
+| 11 | 117 | 115 |
+| 12 | 118 | 116 |
+
+The outcome-column comparison covered all 34 seeded outcome entries. Three areas were refined:
+- Day 1 now separates picture description, topic discussion/question response, expressive reading, vocabulary use and text comprehension. Pronunciation is not listed as a standalone outcome in the middle column; it was previously split out as an extra item while the topic-discussion outcome was omitted.
+- Day 4 now separates vocabulary use, abbreviated-form use and biography-structure identification. The previous wording had merged two source outcomes and added a redundant beginning/middle/end statement.
+- Day 11's listening/speaking outcome is generalized to the source's specified listening-and-speaking activity rather than assuming a particular audio passage and oral-question format.
+
+Other seeded Unit 7 outcomes were retained after comparison with the corresponding daily tables. The semantic rendering remains an English normalization, not a certified literal translation.
+
+**Unit 7 status:** 12/12 daily tables checked; 12/12 page references corrected; 34/34 seeded outcomes reviewed. The current Grade 4 Nepali teacher-guide array contains **437 normalized outcomes across 159 daily records**. No database import or staging/production write has been performed.
+
+Source: *Nepali Teacher Guide, Grade 4*, first edition 2080, Unit 7, printed pages 100-116, https://tejbinayak.edu.np/wp-content/uploads/2025/06/TG-Nepali-Grade-4.pdf.
