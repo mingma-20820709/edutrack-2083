@@ -685,6 +685,8 @@ describe('GkService', () => {
     const item = {
       text: 'Which city is known as the tourism capital of Nepal?',
       type: 'short_answer', correctAnswer: 'Pokhara', categoryId: String(categoryId),
+      explanation: 'Pokhara is identified by the cited reference as a major tourism centre.',
+      difficulty: 'medium', language: 'english', questionFormat: 'TEXT', presentationType: 'text',
       sourceName: 'Reviewed reference source', status: 'pending',
     };
     questionModel.find.mockReturnValue({
@@ -704,6 +706,8 @@ describe('GkService', () => {
     const item = {
       text: 'Which city is known as the tourism capital of Nepal?',
       type: 'short_answer', correctAnswer: 'Pokhara', categoryId: String(categoryId),
+      explanation: 'Pokhara is identified by the cited reference as a major tourism centre.',
+      difficulty: 'medium', language: 'english', questionFormat: 'TEXT', presentationType: 'text',
       sourceName: 'Reviewed reference source', seedSource: 'nepal-gk-batch-01',
     };
     questionModel.find.mockReturnValue({
