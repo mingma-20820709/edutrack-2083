@@ -1,6 +1,6 @@
 import { Type } from 'class-transformer';
 import { IsArray, IsBoolean, IsDate, IsEnum, IsInt, IsMongoId, IsNotEmpty, IsOptional, IsString, Min, Max, MaxLength, ValidateNested } from 'class-validator';
-import { GK_DIFFICULTIES, GK_LANGUAGES, GK_QUESTION_STATUSES, GK_QUESTION_TYPES, type GkDifficulty, type GkLanguage, type GkQuestionStatus, type GkQuestionType } from '../schemas/gk-question.schema.js';
+import { GK_DIFFICULTIES, GK_LANGUAGES, GK_MEDIA_TYPES, GK_PRESENTATION_TYPES, GK_QUESTION_STATUSES, GK_QUESTION_TYPES, type GkDifficulty, type GkLanguage, type GkQuestionStatus, type GkQuestionType } from '../schemas/gk-question.schema.js';
 
 const VERIFICATION_STATES = ['unverified', 'verified', 'needs_review'] as const;
 
@@ -25,8 +25,9 @@ export class CreateGkQuestionDto {
   @IsOptional() @IsMongoId() subtopicId?: string;
   @IsOptional() @IsEnum(GK_DIFFICULTIES) difficulty?: GkDifficulty;
   @IsOptional() @IsEnum(GK_LANGUAGES) language?: GkLanguage;
+  @IsOptional() @IsEnum(GK_PRESENTATION_TYPES) presentationType?: typeof GK_PRESENTATION_TYPES[number];
   @IsOptional() @IsString() @MaxLength(500) mediaUrl?: string;
-  @IsOptional() @IsEnum(['image', 'audio']) mediaType?: 'image' | 'audio';
+  @IsOptional() @IsEnum(GK_MEDIA_TYPES) mediaType?: typeof GK_MEDIA_TYPES[number];
   @IsOptional() @IsEnum(GK_QUESTION_STATUSES) status?: GkQuestionStatus;
   @IsOptional() @IsString() @MaxLength(160) sourceName?: string;
   @IsOptional() @IsString() @MaxLength(1000) sourceUrl?: string;
@@ -53,8 +54,9 @@ export class UpdateGkQuestionDto {
   @IsOptional() @IsMongoId() subtopicId?: string;
   @IsOptional() @IsEnum(GK_DIFFICULTIES) difficulty?: GkDifficulty;
   @IsOptional() @IsEnum(GK_LANGUAGES) language?: GkLanguage;
+  @IsOptional() @IsEnum(GK_PRESENTATION_TYPES) presentationType?: typeof GK_PRESENTATION_TYPES[number];
   @IsOptional() @IsString() @MaxLength(500) mediaUrl?: string;
-  @IsOptional() @IsEnum(['image', 'audio']) mediaType?: 'image' | 'audio';
+  @IsOptional() @IsEnum(GK_MEDIA_TYPES) mediaType?: typeof GK_MEDIA_TYPES[number];
   @IsOptional() @IsEnum(GK_QUESTION_STATUSES) status?: GkQuestionStatus;
   @IsOptional() @IsString() @MaxLength(160) sourceName?: string;
   @IsOptional() @IsString() @MaxLength(1000) sourceUrl?: string;
