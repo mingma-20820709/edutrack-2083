@@ -24,6 +24,7 @@ describe('GkController access policy', () => {
     'updateKnowledgeRecord',
     'reviewKnowledgeRecord',
     'generateFromKnowledge',
+    'importQuestions',
     'create',
     'update',
     'review',
@@ -55,6 +56,7 @@ describe('GkController access policy', () => {
   it('restricts every global question mutation to Platform Admin', () => {
     for (const method of [
       'generateFromKnowledge',
+      'importQuestions',
       'create',
       'update',
       'review',
