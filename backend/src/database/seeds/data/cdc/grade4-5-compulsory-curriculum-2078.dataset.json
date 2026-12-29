@@ -128,6 +128,21 @@
         "Grade 5 Science and Technology translated textbook",
         "Official CDC publication page"
       ]
+    },
+    {
+      "code": "CDC-PUBLICATION-G5-SOCIAL-STUDIES-2080",
+      "title": "सामाजिक अध्ययन तथा मानव मूल्य शिक्षा कक्षा ५ (२०८०)",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/content/118/social-studies-and-human-aritiology-class-5/",
+      "sourceType": "official_textbook_publication_page",
+      "publicationYear": "2080 BS",
+      "verificationStatus": "catalog_verified",
+      "coverage": [
+        "Grade 5 Social Studies and Human Value Education textbook",
+        "Official CDC publication page"
+      ],
+      "retrievedAt": "2026-12-29",
+      "notes": "Official CDC publication page identifies the Grade 5 Social Studies and Human Value Education textbook for 2080 BS. The 2075 Grade 5 catalogue shelf item is a separate historical publication. The linked 2080 textbook PDF and its exact alignment to the Grade 4–5 curriculum 2078 have not yet been inspected; no curriculumVersionCode or curriculumSubjectCode is assigned."
     }
   ],
   "collections": {
@@ -884,6 +899,20 @@
           "CDC-PUBLICATION-G5-MATHEMATICS-2080"
         ],
         "description": "Official CDC publication page identifies a Grade 5 Mathematics textbook for 2080 BS. Exact textbook file, edition metadata and alignment to the Grade 4–5 curriculum 2078 remain to be inspected."
+      },
+      {
+        "code": "CDC-G5-SOCIAL-STUDIES-HUMAN-VALUES-TEXTBOOK",
+        "title": "सामाजिक अध्ययन तथा मानव मूल्य शिक्षा कक्षा ५ (२०८०)",
+        "gradeCode": "G5",
+        "subjectCode": "SOCIAL-STUDIES-HUMAN-VALUES",
+        "publisher": "Curriculum Development Centre, Nepal",
+        "publicationYear": "2080 BS",
+        "language": "Nepali",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-PUBLICATION-G5-SOCIAL-STUDIES-2080"
+        ],
+        "description": "The official CDC publication page identifies a Grade 5 Social Studies and Human Value Education textbook for 2080 BS. The PDF and compatibility with the Grade 4–5 compulsory curriculum 2078 still require inspection, so the book is not linked to that curriculum version."
       }
     ],
     "cdc_textbook_editions": [
@@ -1035,6 +1064,17 @@
           "CDC-CATALOG-G4-TEXTBOOKS"
         ],
         "description": "The official CDC Grade Four shelf identifies this title and publication year (2079 BS), but does not provide a numbered edition statement or page count on the shelf. This edition row captures only that bibliographic year; exact edition and pagination remain unverified."
+      },
+      {
+        "code": "CDC-G5-SOCIAL-STUDIES-TEXTBOOK-2080",
+        "title": "सामाजिक अध्ययन तथा मानव मूल्य शिक्षा कक्षा ५ — २०८०",
+        "parentCode": "CDC-G5-SOCIAL-STUDIES-HUMAN-VALUES-TEXTBOOK",
+        "textbookCode": "CDC-G5-SOCIAL-STUDIES-HUMAN-VALUES-TEXTBOOK",
+        "publicationYear": "2080 BS",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-PUBLICATION-G5-SOCIAL-STUDIES-2080"
+        ]
       }
     ],
     "cdc_content_nodes": [
