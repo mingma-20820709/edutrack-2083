@@ -2,6 +2,8 @@ import { Module } from '@nestjs/common';
 import { MongooseModule } from '@nestjs/mongoose';
 import { LearningActivitiesController } from './learning-activities.controller.js';
 import { LearningActivitiesService } from './learning-activities.service.js';
+import { LearningCurriculumAdminController } from './learning-curriculum-admin.controller.js';
+import { LearningCurriculumAdminService } from './learning-curriculum-admin.service.js';
 import {
   AssessmentRubric, AssessmentRubricSchema,
   AssessmentScheme, AssessmentSchemeSchema,
@@ -26,8 +28,8 @@ import {
       { name: AssessmentScale.name, schema: AssessmentScaleSchema },
     ]),
   ],
-  controllers: [LearningActivitiesController],
-  providers: [LearningActivitiesService],
-  exports: [LearningActivitiesService, MongooseModule],
+  controllers: [LearningActivitiesController, LearningCurriculumAdminController],
+  providers: [LearningActivitiesService, LearningCurriculumAdminService],
+  exports: [LearningActivitiesService, LearningCurriculumAdminService, MongooseModule],
 })
 export class LearningActivitiesModule {}
