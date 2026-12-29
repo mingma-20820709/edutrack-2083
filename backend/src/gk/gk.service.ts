@@ -185,10 +185,10 @@ export class GkService {
 
   async create(dto: CreateGkQuestionDto, userId: string) {
     await this.assertCategory(dto.categoryId, dto.subcategoryId, dto.subtopicId);
-    await this.assertApprovedKnowledgeRecords([
+    await this.assertApprovedKnowledgeRecords([...new Set([
       ...(dto.knowledgeRecordIds ?? []),
       ...(dto.options ?? []).flatMap((option) => option.knowledgeRecordId ? [option.knowledgeRecordId] : []),
-    ]);
+    ])]);
     this.assertValidityWindow(dto.validFrom, dto.validUntil);
     this.assertVerificationSource(dto.verificationStatus, dto.sourceName, dto.sourceUrl);
     if (dto.status === 'approved' && dto.verificationStatus !== 'verified') {
@@ -282,10 +282,10 @@ export class GkService {
       ? dto.subtopicId
       : (question.subtopicId ? String(question.subtopicId) : undefined);
     await this.assertCategory(categoryId, subcategoryId, subtopicId);
-    await this.assertApprovedKnowledgeRecords([
+    await this.assertApprovedKnowledgeRecords([...new Set([
       ...(dto.knowledgeRecordIds ?? question.knowledgeRecordIds?.map((id) => String(id)) ?? []),
       ...((dto.options ?? question.options ?? []).flatMap((option: any) => option.knowledgeRecordId ? [String(option.knowledgeRecordId)] : [])),
-    ]);
+    ])]);
     this.assertValidityWindow(dto.validFrom ?? question.validFrom, dto.validUntil ?? question.validUntil);
     const nextVerificationStatus = dto.verificationStatus ?? question.verificationStatus;
     this.assertVerificationSource(
