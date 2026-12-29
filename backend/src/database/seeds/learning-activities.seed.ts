@@ -4540,6 +4540,52 @@ const gradeFourNepaliTeacherGuideRows: Array<{ day: number; pdfPage: number; pri
       { skillArea: 'creative_expression', indicator: 'Compose and present an original poem.' },
     ],
   },
+
+  {
+    day: 1, pdfPage: 252, printedPage: 250, unitCode: 'SATHI', themeTitle: 'साथी',
+    outcomes: [
+      { skillArea: 'reading', indicator: 'Identify the context of the story and discuss it.' },
+      { skillArea: 'reading', indicator: 'Read the story aloud with appropriate pace, rhythm and expression.' },
+      { skillArea: 'vocabulary', indicator: 'Pronounce lesson vocabulary accurately, understand its meaning and use it in sentences.' },
+      { skillArea: 'reading', indicator: 'Recognize punctuation marks and use them to support expressive reading.' },
+    ],
+  },
+  {
+    day: 2, pdfPage: 253, printedPage: 251, unitCode: 'SATHI', themeTitle: 'साथी',
+    outcomes: [
+      { skillArea: 'reading', indicator: 'Read the specified story paragraphs aloud with appropriate pace, rhythm and expression.' },
+      { skillArea: 'vocabulary', indicator: 'Pronounce difficult words accurately and explain their meanings.' },
+      { skillArea: 'vocabulary', indicator: 'Use new lesson words appropriately in sentences.' },
+      { skillArea: 'reading', indicator: 'Read the specified paragraph silently and answer comprehension questions.' },
+      { skillArea: 'speaking', indicator: 'Describe the main events of the story in sequence.' },
+    ],
+  },
+  {
+    day: 3, pdfPage: 254, printedPage: 252, unitCode: 'SATHI', themeTitle: 'साथी',
+    outcomes: [
+      { skillArea: 'reading', indicator: 'Read the specified paragraphs (24 to the end) aloud with appropriate pace, rhythm and expression.' },
+      { skillArea: 'vocabulary', indicator: 'Pronounce specified lesson words correctly.' },
+      { skillArea: 'vocabulary', indicator: 'Understand the meanings of new words and use them in sentences.' },
+      { skillArea: 'reading', indicator: 'Read the specified paragraphs silently and answer comprehension questions.' },
+    ],
+  },
+  {
+    day: 4, pdfPage: 256, printedPage: 254, unitCode: 'SATHI', themeTitle: 'साथी',
+    outcomes: [
+      { skillArea: 'reading', indicator: 'Identify the structure and sequence of events in the story.' },
+      { skillArea: 'reading', indicator: 'Identify the main events of the story.' },
+      { skillArea: 'writing', indicator: 'Write profiles of the characters in the story.' },
+    ],
+  },
+  {
+    day: 5, pdfPage: 258, printedPage: 256, unitCode: 'SATHI', themeTitle: 'साथी',
+    outcomes: [
+      { skillArea: 'vocabulary', indicator: 'Identify and use inclusive and exclusive words appropriately.' },
+      { skillArea: 'vocabulary', indicator: 'Identify and use kinship terms appropriately.' },
+      { skillArea: 'vocabulary', indicator: 'Identify and use words denoting ornaments appropriately.' },
+      { skillArea: 'vocabulary', indicator: 'Understand lesson vocabulary and use the words and their meanings in context.' },
+    ],
+  },
 ];
 const gradeFourNepaliTeacherGuideLearningOutcomes = gradeFourNepaliTeacherGuideRows.flatMap((group) =>
   group.outcomes.map((outcome, index) => ({
@@ -4550,7 +4596,7 @@ const gradeFourNepaliTeacherGuideLearningOutcomes = gradeFourNepaliTeacherGuideR
     indicator: outcome.indicator,
     suggestedAssessmentTasks: ['Teacher-guided oral or written task based on the lesson outcome'],
     suggestedAssessmentTools: ['Teacher observation', 'Learner oral or written response'],
-    sourceLocation: { pdfPage: group.pdfPage, printedPage: group.printedPage, section: ({ GURU: 'Unit 1: सबै मेरा गुरु', MURTI: 'Unit 2: सुनको मूर्ति', BOOK: 'Unit 3: मलाई पुस्तक मन पर्छ', LETTER: 'Unit 4: साथीलाई चिठी', SPORTS: 'Unit 5: खेलकुदको महत्व', LIE: 'Unit 6: भुटको परिणाम', MAHAVIR: 'Unit 7: समाजसेवी महावीर पुन', ASPARAGUS: 'Unit 8: कुरिलो खेती', PRIDE: 'Unit 9: घमण्डको फल', RIVER: 'Unit 10: सानी नदी', MUSEUM: 'Unit 11: नारायणहिटी दरबार सङ्ग्रहालय', NISAFF: 'Unit 12: निसाफ', GHALEGAUN: 'Unit 13: घले गाउँ', JUNATARA: 'Unit 14: जुनतारा छुन' }[group.unitCode ?? 'GURU']) + '; Day ' + group.day + '; learning-outcome column; normalized English rendering' },
+    sourceLocation: { pdfPage: group.pdfPage, printedPage: group.printedPage, section: ({ GURU: 'Unit 1: सबै मेरा गुरु', MURTI: 'Unit 2: सुनको मूर्ति', BOOK: 'Unit 3: मलाई पुस्तक मन पर्छ', LETTER: 'Unit 4: साथीलाई चिठी', SPORTS: 'Unit 5: खेलकुदको महत्व', LIE: 'Unit 6: भुटको परिणाम', MAHAVIR: 'Unit 7: समाजसेवी महावीर पुन', ASPARAGUS: 'Unit 8: कुरिलो खेती', PRIDE: 'Unit 9: घमण्डको फल', RIVER: 'Unit 10: सानी नदी', MUSEUM: 'Unit 11: नारायणहिटी दरबार सङ्ग्रहालय', NISAFF: 'Unit 12: निसाफ', GHALEGAUN: 'Unit 13: घले गाउँ', JUNATARA: 'Unit 14: जुनतारा छुन', SATHI: 'Unit 15: साथी' }[group.unitCode ?? 'GURU']) + '; Day ' + group.day + '; learning-outcome column; normalized English rendering' },
   })),
 );
 
