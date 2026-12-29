@@ -192,6 +192,60 @@ const taxonomy: TaxonomyCategory[] = [
   ]},
 ];
 
+const topicsBySubcategory: Record<string, Array<{ slug: string; name: string; nameNepali: string }>> = {
+  'modern-nepal': [
+    { slug: 'nepal-unification', name: 'Unification of Nepal', nameNepali: 'नेपालको एकीकरण' },
+    { slug: 'rana-period', name: 'Rana Period', nameNepali: 'राणा शासनकाल' },
+    { slug: 'democracy-movements', name: 'Democracy Movements', nameNepali: 'प्रजातान्त्रिक आन्दोलनहरू' },
+    { slug: 'federal-republic-transition', name: 'Federal Democratic Republic', nameNepali: 'संघीय लोकतान्त्रिक गणतन्त्र' },
+  ],
+  'kings-dynasties': [
+    { slug: 'kirat-licchavi-dynasties', name: 'Kirat and Licchavi Dynasties', nameNepali: 'किराँत तथा लिच्छवि वंश' },
+    { slug: 'malla-dynasty', name: 'Malla Dynasty', nameNepali: 'मल्ल वंश' },
+    { slug: 'shah-dynasty', name: 'Shah Dynasty', nameNepali: 'शाह वंश' },
+  ],
+  'historical-events-movements': [
+    { slug: 'sugauli-treaty', name: 'Treaty of Sugauli', nameNepali: 'सुगौली सन्धि' },
+    { slug: '1951-democratic-change', name: 'Political Change of 1951', nameNepali: 'वि.सं. २००७ को राजनीतिक परिवर्तन' },
+    { slug: '1990-democracy-movement', name: 'People’s Movement of 1990', nameNepali: 'वि.सं. २०४६ को जनआन्दोलन' },
+    { slug: '2006-peoples-movement', name: 'People’s Movement of 2006', nameNepali: 'वि.सं. २०६२/६३ को जनआन्दोलन' },
+  ],
+  'provinces-districts': [
+    { slug: 'nepal-seven-provinces', name: 'Seven Provinces', nameNepali: 'सात प्रदेश' },
+    { slug: 'district-headquarters', name: 'Districts and Headquarters', nameNepali: 'जिल्ला तथा सदरमुकाम' },
+    { slug: 'local-government-structure', name: 'Local Government Structure', nameNepali: 'स्थानीय तहको संरचना' },
+  ],
+  'rivers-lakes': [
+    { slug: 'koshi-river-system', name: 'Koshi River System', nameNepali: 'कोशी नदी प्रणाली' },
+    { slug: 'gandaki-river-system', name: 'Gandaki River System', nameNepali: 'गण्डकी नदी प्रणाली' },
+    { slug: 'karnali-river-system', name: 'Karnali River System', nameNepali: 'कर्णाली नदी प्रणाली' },
+    { slug: 'major-lakes-nepal', name: 'Major Lakes of Nepal', nameNepali: 'नेपालका प्रमुख तालहरू' },
+  ],
+  'mountains-himalayas': [
+    { slug: 'eight-thousanders', name: 'Eight-thousand-metre Peaks', nameNepali: 'आठ हजार मिटरभन्दा अग्ला हिमाल' },
+    { slug: 'mountain-ranges-nepal', name: 'Mountain Ranges', nameNepali: 'हिमशृङ्खलाहरू' },
+    { slug: 'mountain-base-camps', name: 'Mountain Base Camps', nameNepali: 'हिमालका आधार शिविरहरू' },
+  ],
+  'countries-capitals': [
+    { slug: 'asian-countries-capitals', name: 'Asian Countries and Capitals', nameNepali: 'एसियाली देश तथा राजधानीहरू' },
+    { slug: 'european-countries-capitals', name: 'European Countries and Capitals', nameNepali: 'युरोपेली देश तथा राजधानीहरू' },
+    { slug: 'african-countries-capitals', name: 'African Countries and Capitals', nameNepali: 'अफ्रिकी देश तथा राजधानीहरू' },
+    { slug: 'americas-countries-capitals', name: 'Countries of the Americas', nameNepali: 'अमेरिकी महादेशका देशहरू' },
+    { slug: 'oceania-countries-capitals', name: 'Oceania Countries and Capitals', nameNepali: 'ओसिनियाका देश तथा राजधानीहरू' },
+  ],
+  'world-wars': [
+    { slug: 'world-war-one', name: 'First World War', nameNepali: 'प्रथम विश्वयुद्ध' },
+    { slug: 'world-war-two', name: 'Second World War', nameNepali: 'दोस्रो विश्वयुद्ध' },
+    { slug: 'post-war-world-order', name: 'Post-war World Order', nameNepali: 'युद्धपछिको विश्व व्यवस्था' },
+  ],
+  'ancient-civilizations': [
+    { slug: 'mesopotamia', name: 'Mesopotamian Civilization', nameNepali: 'मेसोपोटामिया सभ्यता' },
+    { slug: 'ancient-egypt', name: 'Ancient Egypt', nameNepali: 'प्राचीन इजिप्ट' },
+    { slug: 'indus-valley', name: 'Indus Valley Civilization', nameNepali: 'सिन्धु घाटी सभ्यता' },
+    { slug: 'ancient-china-greece-rome', name: 'China, Greece and Rome', nameNepali: 'चीन, ग्रिस तथा रोम' },
+  ],
+};
+
 function parseMode(): '--dry-run' | '--apply' {
   const args = process.argv.slice(2);
   if (args.length !== 1 || !['--dry-run', '--apply'].includes(args[0])) {
@@ -213,7 +267,9 @@ async function main() {
   const now = new Date();
   const rootOps: any[] = [];
   const childOps: any[] = [];
+  const topicOps: any[] = [];
   let subcategoryCount = 0;
+  let topicCount = 0;
 
   for (const [index, category] of taxonomy.entries()) {
     const rootId = idsBySlug.get(category.slug) ?? new Types.ObjectId();
@@ -229,27 +285,45 @@ async function main() {
     });
     for (const [childIndex, child] of category.subcategories.entries()) {
       subcategoryCount += 1;
+      const childId = idsBySlug.get(child.slug) ?? new Types.ObjectId();
       childOps.push({
         updateOne: {
           filter: { scope: 'global', slug: child.slug },
           update: {
             $set: { scope: 'global', knowledgeScope: category.scope, name: child.name, nameNepali: child.nameNepali, slug: child.slug, parentId: rootId, isActive: true, sortOrder: childIndex * 10 },
-            $setOnInsert: { isSystem: true, createdAt: now },
+            $setOnInsert: { _id: childId, isSystem: true, createdAt: now },
           },
           upsert: true,
         },
       });
+      for (const [topicIndex, topic] of (topicsBySubcategory[child.slug] ?? []).entries()) {
+        topicCount += 1;
+        topicOps.push({
+          updateOne: {
+            filter: { scope: 'global', slug: topic.slug },
+            update: {
+              $set: { scope: 'global', knowledgeScope: category.scope, name: topic.name, nameNepali: topic.nameNepali, slug: topic.slug, parentId: childId, isActive: true, sortOrder: topicIndex * 10 },
+              $setOnInsert: { isSystem: true, createdAt: now },
+            },
+            upsert: true,
+          },
+        });
+      }
     }
   }
 
-  const slugs = taxonomy.flatMap((category) => [category.slug, ...category.subcategories.map((item) => item.slug)]);
+  const slugs = taxonomy.flatMap((category) => [
+    category.slug,
+    ...category.subcategories.flatMap((item) => [item.slug, ...(topicsBySubcategory[item.slug] ?? []).map((topic) => topic.slug)]),
+  ]);
   const existingSeeded = await collection.countDocuments({ scope: 'global', slug: { $in: slugs } });
   console.log(JSON.stringify({
     mode: mode === '--apply' ? 'apply' : 'dry-run',
     scopes: ['NEPAL', 'WORLD'],
     categories: taxonomy.length,
     subcategories: subcategoryCount,
-    totalNodes: taxonomy.length + subcategoryCount,
+    topics: topicCount,
+    totalNodes: taxonomy.length + subcategoryCount + topicCount,
     alreadyPresent: existingSeeded,
     estimatedCreates: taxonomy.length + subcategoryCount - existingSeeded,
     note: 'Idempotent by stable slug. Only taxonomy nodes are written; no facts or questions are generated.',
@@ -258,6 +332,7 @@ async function main() {
   if (mode === '--apply') {
     await collection.bulkWrite(rootOps, { ordered: false });
     await collection.bulkWrite(childOps, { ordered: false });
+    if (topicOps.length) await collection.bulkWrite(topicOps, { ordered: false });
     console.log('Independent GK Nepal/World taxonomy seeded.');
   }
 }
