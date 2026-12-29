@@ -27,6 +27,7 @@ export class CreateGkQuestionDto {
   @IsOptional() @IsMongoId() subtopicId?: string;
   @IsOptional() @IsEnum(GK_DIFFICULTIES) difficulty?: GkDifficulty;
   @IsOptional() @IsEnum(GK_LANGUAGES) language?: GkLanguage;
+  @IsOptional() @IsEnum(['TEXT', 'IMAGE']) questionFormat?: 'TEXT' | 'IMAGE';
   @IsOptional() @IsEnum(GK_PRESENTATION_TYPES) presentationType?: typeof GK_PRESENTATION_TYPES[number];
   @IsOptional() @IsString() @MaxLength(500) mediaUrl?: string;
   @IsOptional() @IsEnum(GK_MEDIA_TYPES) mediaType?: typeof GK_MEDIA_TYPES[number];
@@ -73,7 +74,7 @@ export class UpdateGkQuestionDto {
 }
 
 export class QueryGkQuestionsDto {
-  @IsOptional() @IsEnum(['NEPAL', 'WORLD']) knowledgeScope?: 'NEPAL' | 'WORLD';
+  @IsOptional() @IsEnum(['NEPAL', 'WORLD', 'IQ']) knowledgeScope?: 'NEPAL' | 'WORLD' | 'IQ';
   @IsOptional() @IsString() search?: string;
   @IsOptional() @IsMongoId() categoryId?: string;
   @IsOptional() @IsMongoId() subcategoryId?: string;
