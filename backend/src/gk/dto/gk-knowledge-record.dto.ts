@@ -70,7 +70,7 @@ export class QueryGkKnowledgeRecordsDto {
 export class GenerateGkQuestionFromKnowledgeDto {
   @IsMongoId() knowledgeRecordId: string;
   @IsString() @IsNotEmpty() @MaxLength(80) attributeKey: string;
-  @IsOptional() @IsEnum(['english', 'nepali', 'bilingual']) language?: 'english' | 'nepali' | 'bilingual';
+  @IsOptional() @IsEnum(['english']) language?: 'english';
   @IsOptional() @IsEnum(['easy', 'medium', 'hard']) difficulty?: 'easy' | 'medium' | 'hard';
 }
 
