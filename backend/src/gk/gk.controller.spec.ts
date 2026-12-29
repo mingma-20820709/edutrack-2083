@@ -94,7 +94,7 @@ describe('GkController access policy', () => {
     expect(rolesFor('questionReports')).toEqual([UserRole.PLATFORM_ADMIN]);
     expect(rolesFor('reviewQuestionReport')).toEqual([UserRole.PLATFORM_ADMIN]);
     expect(canActivate('createQuestionReport', UserRole.TEACHER)).toBe(true);
-    expect(canActivate('createQuestionReport', UserRole.PLATFORM_ADMIN)).toBe(false);
+    expect(() => canActivate('createQuestionReport', UserRole.PLATFORM_ADMIN)).toThrow(ForbiddenException);
     expect(canActivate('questionReports', UserRole.PLATFORM_ADMIN)).toBe(true);
     expect(() => canActivate('questionReports', UserRole.ADMIN)).toThrow(ForbiddenException);
   });
