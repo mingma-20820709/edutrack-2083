@@ -1,0 +1,64 @@
+import { Type } from 'class-transformer';
+import { IsArray, IsDate, IsEnum, IsMongoId, IsNotEmpty, IsNumber, IsOptional, IsString, MaxLength, ValidateNested } from 'class-validator';
+import { GK_ATTRIBUTE_TYPES, GK_KNOWLEDGE_SCOPES, GK_KNOWLEDGE_STATUSES, GK_VERIFICATION_STATES } from '../schemas/gk-knowledge-record.schema.js';
+
+export class GkKnowledgeAttributeDto {
+  @IsString() @IsNotEmpty() @MaxLength(80) key: string;
+  @IsEnum(GK_ATTRIBUTE_TYPES) valueType: typeof GK_ATTRIBUTE_TYPES[number];
+  @IsOptional() @IsString() @MaxLength(3000) textValue?: string;
+  @IsOptional() @Type(() => Number) @IsNumber() numberValue?: number;
+  @IsOptional() @Type(() => Date) @IsDate() dateValue?: Date;
+  @IsOptional() booleanValue?: boolean;
+  @IsOptional() @IsMongoId() recordValue?: string;
+  @IsOptional() @IsString() @MaxLength(300) displayValue?: string;
+  @IsOptional() @IsString() @MaxLength(300) displayValueNepali?: string;
+}
+export class GkKnowledgeRelationshipDto {
+  @IsString() @IsNotEmpty() @MaxLength(80) relationType: string;
+  @IsMongoId() targetRecordId: string;
+  @IsOptional() @Type(() => Date) @IsDate() validFrom?: Date;
+  @IsOptional() @Type(() => Date) @IsDate() validUntil?: Date;
+  @IsOptional() @IsString() @MaxLength(500) note?: string;
+}
+export class GkKnowledgeSourceDto {
+  @IsString() @IsNotEmpty() @MaxLength(200) name: string;
+  @IsOptional() @IsString() @MaxLength(1500) url?: string;
+  @IsOptional() @Type(() => Date) @IsDate() publishedAt?: Date;
+  @IsOptional() @IsString() @MaxLength(1000) locator?: string;
+}
+export class CreateGkKnowledgeRecordDto {
+  @IsEnum(GK_KNOWLEDGE_SCOPES) knowledgeScope: typeof GK_KNOWLEDGE_SCOPES[number];
+  @IsMongoId() categoryId: string;
+  @IsOptional() @IsMongoId() subcategoryId?: string;
+  @IsOptional() @IsMongoId() topicId?: string;
+  @IsString() @IsNotEmpty() @MaxLength(80) recordType: string;
+  @IsString() @IsNotEmpty() @MaxLength(300) title: string;
+  @IsOptional() @IsString() @MaxLength(300) titleNepali?: string;
+  @IsOptional() @IsString() @MaxLength(3000) description?: string;
+  @IsOptional() @IsString() @MaxLength(3000) descriptionNepali?: string;
+  @IsOptional() @IsArray() @IsString({ each: true }) aliases?: string[];
+  @IsOptional() @IsArray() @ValidateNested({ each: true }) @Type(() => GkKnowledgeAttributeDto) attributes?: GkKnowledgeAttributeDto[];
+  @IsOptional() @IsArray() @ValidateNested({ each: true }) @Type(() => GkKnowledgeRelationshipDto) relationships?: GkKnowledgeRelationshipDto[];
+  @IsOptional() @IsArray() @ValidateNested({ each: true }) @Type(() => GkKnowledgeSourceDto) sources?: GkKnowledgeSourceDto[];
+  @IsOptional() @IsEnum(GK_VERIFICATION_STATES) verificationStatus?: typeof GK_VERIFICATION_STATES[number];
+  @IsOptional() @IsEnum(GK_KNOWLEDGE_STATUSES) status?: typeof GK_KNOWLEDGE_STATUSES[number];
+  @IsOptional() @Type(() => Date) @IsDate() validFrom?: Date;
+  @IsOptional() @Type(() => Date) @IsDate() validUntil?: Date;
+  @IsOptional() @IsArray() @IsString({ each: true }) tags?: string[];
+}
+export class UpdateGkKnowledgeRecordDto extends CreateGkKnowledgeRecordDto {}
+export class QueryGkKnowledgeRecordsDto {
+  @IsOptional() @IsEnum(GK_KNOWLEDGE_SCOPES) knowledgeScope?: typeof GK_KNOWLEDGE_SCOPES[number];
+  @IsOptional() @IsString() recordType?: string;
+  @IsOptional() @IsMongoId() categoryId?: string;
+  @IsOptional() @IsMongoId() subcategoryId?: string;
+  @IsOptional() @IsMongoId() topicId?: string;
+  @IsOptional() @IsEnum(GK_KNOWLEDGE_STATUSES) status?: typeof GK_KNOWLEDGE_STATUSES[number];
+  @IsOptional() @IsEnum(GK_VERIFICATION_STATES) verificationStatus?: typeof GK_VERIFICATION_STATES[number];
+  @IsOptional() @IsString() search?: string;
+  @IsOptional() @Type(() => Number) page = 1;
+  @IsOptional() @Type(() => Number) limit = 20;
+}
+export class ReviewGkKnowledgeRecordDto {
+  @IsEnum(['approved', 'rejected']) status: 'approved' | 'rejected';
+}
