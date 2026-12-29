@@ -12,8 +12,8 @@
     ],
     "subject": "All compulsory curriculum subjects",
     "curriculumEdition": "2078 BS; First Edition 2079",
-    "completeness": "curriculum metadata, grade-subject workload, grade-band competencies, and subject-level competency statements for Nepali, English, Mathematics and Science & Technology; grade-wise learning outcomes, unit/content sequences, activities and assessment for all subjects remain in progress",
-    "notes": "The complete 273-page First Edition 2079 compulsory-subject curriculum has now been inspected as a PDF copy whose cover and approval details match the official CDC catalogue record. The copy is hosted by a school website; the CDC catalogue record remains the official bibliographic source. The document contents identify six CDC-authored subject sections (Nepali, English, Mathematics, Science and Technology, Social Studies and Human Value Education, and Health/Physical/Creative Arts); the mother-tongue/local subject curriculum is developed by the local level. Table 4 prescribes 32 credit hours / 1,024 annual working hours across the grade band: Nepali 5/160, English 5/160, Mathematics 5/160, Science and Technology 5/160, Social Studies and Human Value Education 5/160, Health/Physical/Creative Arts 3/96, and Mother Tongue or Local Subject 4/128. These are credit-hour and annual-working-hour values; the source does not label the first column as weekly periods. The subject-level outcomes, detailed content sequence, activities, assessment and grade-specific differences are not yet fully transcribed. Keep dataset draft and do not apply. Subject-level competencies have now been transcribed from the Nepali (printed pp. 14–15), English (p. 45), Mathematics (p. 61), and Science and Technology (p. 22) sections: 9 Nepali, 9 English, 7 Mathematics and 7 Science and Technology statements. They are stage-level Grade 4–5 competencies, shared across both grade links, not duplicated as grade-specific outcomes. The remaining Social Studies/Human Value Education and Health/Physical/Creative Arts competency sections, all grade-wise learning outcomes, detailed content sequences, learning activities and assessment tables remain to be extracted."
+    "completeness": "Grade 4–5 curriculum metadata, workloads, competencies and most subject learning outcomes are structured; Nepali Grade 4–5 reading/writing elaborations have been transcribed into a review tranche because some source-page footers identify older editions; Grade 5 textbook catalogue leads have been added without asserting curriculum-version alignment; detailed content, activities and assessment remain in progress.",
+    "notes": "The complete 273-page First Edition 2079 compulsory-subject curriculum has now been inspected as a PDF copy whose cover and approval details match the official CDC catalogue record. The copy is hosted by a school website; the CDC catalogue record remains the official bibliographic source. The document contents identify six CDC-authored subject sections (Nepali, English, Mathematics, Science and Technology, Social Studies and Human Value Education, and Health/Physical/Creative Arts); the mother-tongue/local subject curriculum is developed by the local level. Table 4 prescribes 32 credit hours / 1,024 annual working hours across the grade band: Nepali 5/160, English 5/160, Mathematics 5/160, Science and Technology 5/160, Social Studies and Human Value Education 5/160, Health/Physical/Creative Arts 3/96, and Mother Tongue or Local Subject 4/128. These are credit-hour and annual-working-hour values; the source does not label the first column as weekly periods. The subject-level outcomes, detailed content sequence, activities, assessment and grade-specific differences are not yet fully transcribed. Keep dataset draft and do not apply. Subject-level competencies have now been transcribed from the Nepali (printed pp. 14–15), English (p. 45), Mathematics (p. 61), and Science and Technology (p. 22) sections: 9 Nepali, 9 English, 7 Mathematics and 7 Science and Technology statements. They are stage-level Grade 4–5 competencies, shared across both grade links, not duplicated as grade-specific outcomes. The remaining Social Studies/Human Value Education and Health/Physical/Creative Arts competency sections, all grade-wise learning outcomes, detailed content sequences, learning activities and assessment tables remain to be extracted. Additional extraction, 2026-12-29: 67 Nepali reading and writing elaborations have been transcribed from the Grade 4–5 table pages 15–20. The accessible PDF has conflicting 2075/2076 footer labels on these pages even though the surrounding volume is the 2078 compulsory curriculum; these 67 rows are all marked needs_review and must not be counted as verified until edition/page alignment is confirmed. Grade 5 bibliographic leads now include five subject-level textbook records and six edition records. The Grade 5 English catalogue entry (2023, edition 1, 200 pages), 2080 Nepali and Mathematics publication pages, the translated 2023 Science edition, and 2025 Science/Health-Physical-Creative-Arts catalogue listings are kept separate; none are linked to the 2078 curriculumVersion or curriculumSubject until exact edition compatibility is verified. The catalogue's only Grade 5 Social Studies category entry found is a 2075 title and is intentionally not added as a 2078 textbook."
   },
   "sources": [
     {
@@ -49,6 +49,63 @@
       "retrievedAt": "2026-12-29",
       "sourceType": "official_textbook_catalogue",
       "notes": "Official CDC Library Grade Four textbook shelf. Catalogue entries identify the listed Grade 4 titles and publication year 2079 BS. Used only for bibliographic textbook records; no unit, lesson or textbook content is inferred from the catalogue."
+    },
+    {
+      "code": "CDC-CATALOG-G5-ENGLISH-2023",
+      "title": "English Grade - 5 — CDC Library catalogue record (resource 15602)",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://lib.moecdc.gov.np/catalog/opac_css/index.php?id=15602&lvl=notice_display",
+      "sourceType": "official_textbook_catalogue",
+      "publicationYear": "2023",
+      "edition": "1",
+      "pagination": "200 pages",
+      "verificationStatus": "catalog_verified",
+      "retrievedAt": "2026-12-29",
+      "notes": "Official CDC Library catalogue record identifies English Grade - 5, publisher year 2023, edition statement 1, and 200 pages. Curriculum alignment to the 2078 compulsory-subject edition is not inferred from catalogue metadata alone."
+    },
+    {
+      "code": "CDC-CATALOG-G5-SCIENCE-HPCA-2025",
+      "title": "CDC Library author catalogue — Grade 5 Science and Technology and Health, Physical and Creative Arts",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://lib.moecdc.gov.np/catalog/opac_css/index.php?id=5850&lvl=author_see",
+      "sourceType": "official_textbook_catalogue_author_listing",
+      "publicationYear": "2025",
+      "verificationStatus": "catalog_verified",
+      "retrievedAt": "2026-12-29",
+      "notes": "The CDC Library author listing shows Science and Technology Grade 5 and Health, Physical and Creative Arts Grade 5 with publisher year 2025. Individual item edition statements, page counts, source files and mapping to the 2078 curriculum remain to be inspected."
+    },
+    {
+      "code": "CDC-PUBLICATION-G5-NEPALI-2080",
+      "title": "नेपाली कक्षा ५ (२०८०)",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/content/123/nepali-class-5--2080-/",
+      "sourceType": "official_textbook_publication_page",
+      "publicationYear": "2080 BS",
+      "verificationStatus": "catalog_verified",
+      "retrievedAt": "2026-12-29",
+      "notes": "Official CDC publication page title identifies the Grade 5 Nepali textbook for 2080 BS. The linked book file and its relationship to the 2078 Grade 4–5 curriculum have not yet been inspected."
+    },
+    {
+      "code": "CDC-PUBLICATION-G5-MATHEMATICS-2080",
+      "title": "गणित कक्षा ५ (२०८०)",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/content/124/mathematics-class-5/",
+      "sourceType": "official_textbook_publication_page",
+      "publicationYear": "2080 BS",
+      "verificationStatus": "catalog_verified",
+      "retrievedAt": "2026-12-29",
+      "notes": "Official CDC publication page title identifies the Grade 5 Mathematics textbook for 2080 BS. The linked book file and its relationship to the 2078 Grade 4–5 curriculum have not yet been inspected."
+    },
+    {
+      "code": "CDC-PUBLICATION-G5-SCIENCE-TRANSLATION-2023",
+      "title": "विज्ञान तथा प्रविधि कक्षा ५ (अनुवादित संस्करण २०२३)",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/content/119/science-/",
+      "sourceType": "official_textbook_publication_page",
+      "publicationYear": "2023",
+      "verificationStatus": "catalog_verified",
+      "retrievedAt": "2026-12-29",
+      "notes": "Official CDC publication page identifies a translated Grade 5 Science and Technology edition dated 2023. It is retained separately from the catalogue's 2025 Science and Technology Grade 5 listing until their relation is checked."
     }
   ],
   "collections": {
@@ -740,9 +797,146 @@
         "sourceCodes": [
           "CDC-CATALOG-G4-TEXTBOOKS"
         ]
+      },
+      {
+        "code": "CDC-G5-ENGLISH-TEXTBOOK",
+        "title": "English Grade - 5",
+        "gradeCode": "G5",
+        "subjectCode": "ENGLISH",
+        "publisher": "Curriculum Development Centre, Nepal",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-CATALOG-G5-ENGLISH-2023"
+        ],
+        "description": "CDC Library catalogue lists a Grade 5 English textbook (edition statement 1, 200 pages, publisher year 2023). It is recorded as a Grade 5 catalogue item only; direct equivalence to the Grade 4–5 compulsory curriculum 2078 has not yet been confirmed."
+      },
+      {
+        "code": "CDC-G5-SCIENCE-TECHNOLOGY-TEXTBOOK",
+        "title": "Science and Technology Grade 5",
+        "gradeCode": "G5",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "publisher": "Curriculum Development Centre, Nepal",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-CATALOG-G5-SCIENCE-HPCA-2025",
+          "CDC-PUBLICATION-G5-SCIENCE-TRANSLATION-2023"
+        ],
+        "description": "Two distinct CDC leads are retained as editions: a Science and Technology Grade 5 catalogue listing dated 2025, and an official CDC page for the translated 2023 version. Their relationship and alignment with the 2078 curriculum require confirmation."
+      },
+      {
+        "code": "CDC-G5-HEALTH-PHYSICAL-CREATIVE-ARTS-TEXTBOOK",
+        "title": "Health, Physical and Creative Arts Grade 5",
+        "gradeCode": "G5",
+        "subjectCode": "HEALTH-PHYSICAL-CREATIVE-ARTS",
+        "publisher": "Curriculum Development Centre, Nepal",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-CATALOG-G5-SCIENCE-HPCA-2025"
+        ],
+        "description": "CDC Library author catalogue lists this Grade 5 title with publisher year 2025. It is not linked to curriculum version 2078 until the exact edition and alignment are inspected."
+      },
+      {
+        "code": "CDC-G5-NEPALI-TEXTBOOK",
+        "title": "नेपाली कक्षा ५ (२०८०)",
+        "gradeCode": "G5",
+        "subjectCode": "NEPALI",
+        "publisher": "Curriculum Development Centre, Nepal",
+        "publicationYear": "2080 BS",
+        "language": "Nepali",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-PUBLICATION-G5-NEPALI-2080"
+        ],
+        "description": "Official CDC publication page identifies a Grade 5 Nepali textbook for 2080 BS. Exact textbook file, edition metadata and alignment to the Grade 4–5 curriculum 2078 remain to be inspected."
+      },
+      {
+        "code": "CDC-G5-MATHEMATICS-TEXTBOOK",
+        "title": "गणित कक्षा ५ (२०८०)",
+        "gradeCode": "G5",
+        "subjectCode": "MATHEMATICS",
+        "publisher": "Curriculum Development Centre, Nepal",
+        "publicationYear": "2080 BS",
+        "language": "Nepali",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-PUBLICATION-G5-MATHEMATICS-2080"
+        ],
+        "description": "Official CDC publication page identifies a Grade 5 Mathematics textbook for 2080 BS. Exact textbook file, edition metadata and alignment to the Grade 4–5 curriculum 2078 remain to be inspected."
       }
     ],
-    "cdc_textbook_editions": [],
+    "cdc_textbook_editions": [
+      {
+        "code": "CDC-G5-ENGLISH-TEXTBOOK-ED1-2023",
+        "title": "English Grade - 5 — Edition 1 (2023)",
+        "parentCode": "CDC-G5-ENGLISH-TEXTBOOK",
+        "textbookCode": "CDC-G5-ENGLISH-TEXTBOOK",
+        "edition": "1",
+        "publicationYear": "2023",
+        "pageCount": 200,
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-CATALOG-G5-ENGLISH-2023"
+        ]
+      },
+      {
+        "code": "CDC-G5-SCIENCE-TEXTBOOK-TRANSLATED-2023",
+        "title": "विज्ञान तथा प्रविधि कक्षा ५ — अनुवादित संस्करण २०२३",
+        "parentCode": "CDC-G5-SCIENCE-TECHNOLOGY-TEXTBOOK",
+        "textbookCode": "CDC-G5-SCIENCE-TECHNOLOGY-TEXTBOOK",
+        "edition": "Translated version 2023",
+        "publicationYear": "2023",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-PUBLICATION-G5-SCIENCE-TRANSLATION-2023"
+        ]
+      },
+      {
+        "code": "CDC-G5-SCIENCE-TEXTBOOK-CATALOGUE-2025",
+        "title": "Science and Technology Grade 5 — catalogue listing 2025",
+        "parentCode": "CDC-G5-SCIENCE-TECHNOLOGY-TEXTBOOK",
+        "textbookCode": "CDC-G5-SCIENCE-TECHNOLOGY-TEXTBOOK",
+        "edition": "Catalogue issue 2025; numbered edition not stated",
+        "publicationYear": "2025",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-CATALOG-G5-SCIENCE-HPCA-2025"
+        ]
+      },
+      {
+        "code": "CDC-G5-HPCA-TEXTBOOK-CATALOGUE-2025",
+        "title": "Health, Physical and Creative Arts Grade 5 — catalogue listing 2025",
+        "parentCode": "CDC-G5-HEALTH-PHYSICAL-CREATIVE-ARTS-TEXTBOOK",
+        "textbookCode": "CDC-G5-HEALTH-PHYSICAL-CREATIVE-ARTS-TEXTBOOK",
+        "edition": "Catalogue issue 2025; numbered edition not stated",
+        "publicationYear": "2025",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-CATALOG-G5-SCIENCE-HPCA-2025"
+        ]
+      },
+      {
+        "code": "CDC-G5-NEPALI-TEXTBOOK-2080",
+        "title": "नेपाली कक्षा ५ — २०८०",
+        "parentCode": "CDC-G5-NEPALI-TEXTBOOK",
+        "textbookCode": "CDC-G5-NEPALI-TEXTBOOK",
+        "publicationYear": "2080 BS",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-PUBLICATION-G5-NEPALI-2080"
+        ]
+      },
+      {
+        "code": "CDC-G5-MATHEMATICS-TEXTBOOK-2080",
+        "title": "गणित कक्षा ५ — २०८०",
+        "parentCode": "CDC-G5-MATHEMATICS-TEXTBOOK",
+        "textbookCode": "CDC-G5-MATHEMATICS-TEXTBOOK",
+        "publicationYear": "2080 BS",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-PUBLICATION-G5-MATHEMATICS-2080"
+        ]
+      }
+    ],
     "cdc_content_nodes": [
       {
         "code": "BAS2078-G4-5-COMPETENCY-01",
@@ -8818,6 +9012,1078 @@
         "subjectCode": "SCIENCE-TECHNOLOGY",
         "curriculumSubjectCode": "BAS2078-G5-SCIENCE-TECHNOLOGY",
         "sourcePage": "80-81",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-NEP-LO-009",
+        "title": "४.१ चित्र हेरेर शब्द चयन र लेखन",
+        "skillArea": "READING",
+        "order": 9,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "NEPALI",
+        "curriculumSubjectCode": "BAS2078-G4-NEPALI",
+        "sourcePage": "15-20",
+        "sourceSection": "Nepali > Grade-wise learning outcomes > Reading and writing",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-NEP-LO-010",
+        "title": "४.२ शब्दअनुसार चित्र बनाउने",
+        "skillArea": "READING",
+        "order": 10,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "NEPALI",
+        "curriculumSubjectCode": "BAS2078-G4-NEPALI",
+        "sourcePage": "15-20",
+        "sourceSection": "Nepali > Grade-wise learning outcomes > Reading and writing",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-NEP-LO-011",
+        "title": "४.३ पाठका प्रयुक्त शब्दको अर्थ बताउन",
+        "skillArea": "READING",
+        "order": 11,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "NEPALI",
+        "curriculumSubjectCode": "BAS2078-G4-NEPALI",
+        "sourcePage": "15-20",
+        "sourceSection": "Nepali > Grade-wise learning outcomes > Reading and writing",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-NEP-LO-012",
+        "title": "४.४ पाठका प्रयुक्त शब्दलाई वाक्यमा प्रयोग गर्न",
+        "skillArea": "READING",
+        "order": 12,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "NEPALI",
+        "curriculumSubjectCode": "BAS2078-G4-NEPALI",
+        "sourcePage": "15-20",
+        "sourceSection": "Nepali > Grade-wise learning outcomes > Reading and writing",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-NEP-LO-013",
+        "title": "५.१ विषयवस्तुको सस्वर र मौन पठन गर्ने",
+        "skillArea": "READING",
+        "order": 13,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "NEPALI",
+        "curriculumSubjectCode": "BAS2078-G4-NEPALI",
+        "sourcePage": "15-20",
+        "sourceSection": "Nepali > Grade-wise learning outcomes > Reading and writing",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-NEP-LO-014",
+        "title": "५.२ विषयवस्तु पढेर खण्डनमण्डन गर्ने",
+        "skillArea": "READING",
+        "order": 14,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "NEPALI",
+        "curriculumSubjectCode": "BAS2078-G4-NEPALI",
+        "sourcePage": "15-20",
+        "sourceSection": "Nepali > Grade-wise learning outcomes > Reading and writing",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-NEP-LO-015",
+        "title": "५.३ पाठ पढी घटनाक्रम पहिचान गर्ने",
+        "skillArea": "READING",
+        "order": 15,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "NEPALI",
+        "curriculumSubjectCode": "BAS2078-G4-NEPALI",
+        "sourcePage": "15-20",
+        "sourceSection": "Nepali > Grade-wise learning outcomes > Reading and writing",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-NEP-LO-016",
+        "title": "५.४ घटनाक्रमको चित्रात्मक प्रस्तुति गर्ने",
+        "skillArea": "READING",
+        "order": 16,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "NEPALI",
+        "curriculumSubjectCode": "BAS2078-G4-NEPALI",
+        "sourcePage": "15-20",
+        "sourceSection": "Nepali > Grade-wise learning outcomes > Reading and writing",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-NEP-LO-017",
+        "title": "१.१ निर्धारित अनुच्छेदको श्रुतिलेखन गर्ने",
+        "skillArea": "WRITING",
+        "order": 17,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "NEPALI",
+        "curriculumSubjectCode": "BAS2078-G4-NEPALI",
+        "sourcePage": "15-20",
+        "sourceSection": "Nepali > Grade-wise learning outcomes > Reading and writing",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-NEP-LO-018",
+        "title": "१.२ निर्धारित अनुच्छेदको अनुलेखन गर्ने",
+        "skillArea": "WRITING",
+        "order": 18,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "NEPALI",
+        "curriculumSubjectCode": "BAS2078-G4-NEPALI",
+        "sourcePage": "15-20",
+        "sourceSection": "Nepali > Grade-wise learning outcomes > Reading and writing",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-NEP-LO-019",
+        "title": "२.१ निर्धारित विषयमा लिखित वर्णन गर्ने",
+        "skillArea": "WRITING",
+        "order": 19,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "NEPALI",
+        "curriculumSubjectCode": "BAS2078-G4-NEPALI",
+        "sourcePage": "15-20",
+        "sourceSection": "Nepali > Grade-wise learning outcomes > Reading and writing",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-NEP-LO-020",
+        "title": "२.२ निर्धारित विषयमा चिठी लेखन",
+        "skillArea": "WRITING",
+        "order": 20,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "NEPALI",
+        "curriculumSubjectCode": "BAS2078-G4-NEPALI",
+        "sourcePage": "15-20",
+        "sourceSection": "Nepali > Grade-wise learning outcomes > Reading and writing",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-NEP-LO-021",
+        "title": "२.३ निर्धारित विषयमा अनुच्छेद लेखन",
+        "skillArea": "WRITING",
+        "order": 21,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "NEPALI",
+        "curriculumSubjectCode": "BAS2078-G4-NEPALI",
+        "sourcePage": "15-20",
+        "sourceSection": "Nepali > Grade-wise learning outcomes > Reading and writing",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-NEP-LO-022",
+        "title": "२.४ पढेका विषयवस्तुको भाव लेखन",
+        "skillArea": "WRITING",
+        "order": 22,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "NEPALI",
+        "curriculumSubjectCode": "BAS2078-G4-NEPALI",
+        "sourcePage": "15-20",
+        "sourceSection": "Nepali > Grade-wise learning outcomes > Reading and writing",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-NEP-LO-023",
+        "title": "३.१ अनुच्छेदमा प्रयुक्त नाम, सर्वनाम, विशेषण र क्रिया पहिचान गर्न",
+        "skillArea": "LANGUAGE_STRUCTURE",
+        "order": 23,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "NEPALI",
+        "curriculumSubjectCode": "BAS2078-G4-NEPALI",
+        "sourcePage": "15-20",
+        "sourceSection": "Nepali > Grade-wise learning outcomes > Reading and writing",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-NEP-LO-024",
+        "title": "३.२ नाम, सर्वनाम, विशेषण र क्रिया प्रयोग गरी वाक्य वा अनुच्छेद रचना गर्न",
+        "skillArea": "LANGUAGE_STRUCTURE",
+        "order": 24,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "NEPALI",
+        "curriculumSubjectCode": "BAS2078-G4-NEPALI",
+        "sourcePage": "15-20",
+        "sourceSection": "Nepali > Grade-wise learning outcomes > Reading and writing",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-NEP-LO-025",
+        "title": "३.३ काल, पक्षका आधारमा वाक्य तथा पाठको रचना गर्न",
+        "skillArea": "LANGUAGE_STRUCTURE",
+        "order": 25,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "NEPALI",
+        "curriculumSubjectCode": "BAS2078-G4-NEPALI",
+        "sourcePage": "15-20",
+        "sourceSection": "Nepali > Grade-wise learning outcomes > Reading and writing",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-NEP-LO-026",
+        "title": "३.४ लिङ्ग, वचन, पुरुष र आदर सूचित मिले नमिलेको पहिचान गरी वाक्य रचना गर्न",
+        "skillArea": "LANGUAGE_STRUCTURE",
+        "order": 26,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "NEPALI",
+        "curriculumSubjectCode": "BAS2078-G4-NEPALI",
+        "sourcePage": "15-20",
+        "sourceSection": "Nepali > Grade-wise learning outcomes > Reading and writing",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-NEP-LO-027",
+        "title": "३.५ विभक्तिको पहिचान र प्रयोग गर्न",
+        "skillArea": "LANGUAGE_STRUCTURE",
+        "order": 27,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "NEPALI",
+        "curriculumSubjectCode": "BAS2078-G4-NEPALI",
+        "sourcePage": "15-20",
+        "sourceSection": "Nepali > Grade-wise learning outcomes > Reading and writing",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-NEP-LO-028",
+        "title": "३.६ पूर्णविराम, अल्पविराम, प्रश्नवाचक, योजक र विस्मयादिबोधक चिह्न पहिचान गर्न",
+        "skillArea": "LANGUAGE_STRUCTURE",
+        "order": 28,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "NEPALI",
+        "curriculumSubjectCode": "BAS2078-G4-NEPALI",
+        "sourcePage": "15-20",
+        "sourceSection": "Nepali > Grade-wise learning outcomes > Reading and writing",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-NEP-LO-029",
+        "title": "३.७ लेख्य चिह्नको प्रयोग गरी वाक्य वा अनुच्छेद लेख्न",
+        "skillArea": "LANGUAGE_STRUCTURE",
+        "order": 29,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "NEPALI",
+        "curriculumSubjectCode": "BAS2078-G4-NEPALI",
+        "sourcePage": "15-20",
+        "sourceSection": "Nepali > Grade-wise learning outcomes > Reading and writing",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-NEP-LO-030",
+        "title": "४.१ आफूले सुनेका, देखेका र अनुभव गरेका घटना तथा विषयवस्तुको लिखित वर्णन गर्न",
+        "skillArea": "WRITING",
+        "order": 30,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "NEPALI",
+        "curriculumSubjectCode": "BAS2078-G4-NEPALI",
+        "sourcePage": "15-20",
+        "sourceSection": "Nepali > Grade-wise learning outcomes > Reading and writing",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-NEP-LO-031",
+        "title": "४.२ वाक्य गठन र सङ्गति मिलाई विषयवस्तुको लिखित वर्णन गर्न",
+        "skillArea": "WRITING",
+        "order": 31,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "NEPALI",
+        "curriculumSubjectCode": "BAS2078-G4-NEPALI",
+        "sourcePage": "15-20",
+        "sourceSection": "Nepali > Grade-wise learning outcomes > Reading and writing",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-NEP-LO-032",
+        "title": "४.३ पढेका विषयवस्तुबाट नयाँ शब्द सङ्कलन गरी शब्दभण्डार वृद्धि गर्न",
+        "skillArea": "VOCABULARY",
+        "order": 32,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "NEPALI",
+        "curriculumSubjectCode": "BAS2078-G4-NEPALI",
+        "sourcePage": "15-20",
+        "sourceSection": "Nepali > Grade-wise learning outcomes > Reading and writing",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-NEP-LO-033",
+        "title": "५.१ पाठमा प्रयुक्त शब्द पहिचान गरी अर्थ लेख्न",
+        "skillArea": "VOCABULARY",
+        "order": 33,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "NEPALI",
+        "curriculumSubjectCode": "BAS2078-G4-NEPALI",
+        "sourcePage": "15-20",
+        "sourceSection": "Nepali > Grade-wise learning outcomes > Reading and writing",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-NEP-LO-034",
+        "title": "५.२ पाठमा प्रयुक्त शब्दलाई अर्थ खुल्ने गरी वाक्यमा प्रयोग गर्न",
+        "skillArea": "VOCABULARY",
+        "order": 34,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "NEPALI",
+        "curriculumSubjectCode": "BAS2078-G4-NEPALI",
+        "sourcePage": "15-20",
+        "sourceSection": "Nepali > Grade-wise learning outcomes > Reading and writing",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-NEP-LO-035",
+        "title": "६.१ लेख्य चिह्न र वर्णविन्यास मिलाई अनुच्छेदको श्रुतिलेखन गर्न",
+        "skillArea": "WRITING",
+        "order": 35,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "NEPALI",
+        "curriculumSubjectCode": "BAS2078-G4-NEPALI",
+        "sourcePage": "15-20",
+        "sourceSection": "Nepali > Grade-wise learning outcomes > Reading and writing",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-NEP-LO-036",
+        "title": "६.२ लेख्य चिह्न र वर्णविन्यास मिलाई अनुच्छेद लेख्न",
+        "skillArea": "WRITING",
+        "order": 36,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "NEPALI",
+        "curriculumSubjectCode": "BAS2078-G4-NEPALI",
+        "sourcePage": "15-20",
+        "sourceSection": "Nepali > Grade-wise learning outcomes > Reading and writing",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-NEP-LO-037",
+        "title": "७.१ कुनै विषयमा निर्देशित लेखन (गद्य र पद्य) गर्न",
+        "skillArea": "CREATIVE_WRITING",
+        "order": 37,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "NEPALI",
+        "curriculumSubjectCode": "BAS2078-G4-NEPALI",
+        "sourcePage": "15-20",
+        "sourceSection": "Nepali > Grade-wise learning outcomes > Reading and writing",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-NEP-LO-038",
+        "title": "७.२ कुनै विषयमा अनुकरणात्मक लेखन गर्न",
+        "skillArea": "CREATIVE_WRITING",
+        "order": 38,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "NEPALI",
+        "curriculumSubjectCode": "BAS2078-G4-NEPALI",
+        "sourcePage": "15-20",
+        "sourceSection": "Nepali > Grade-wise learning outcomes > Reading and writing",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-NEP-LO-039",
+        "title": "७.३ कुनै विषयमा स्वतन्त्र लेखन गर्न",
+        "skillArea": "CREATIVE_WRITING",
+        "order": 39,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "NEPALI",
+        "curriculumSubjectCode": "BAS2078-G4-NEPALI",
+        "sourcePage": "15-20",
+        "sourceSection": "Nepali > Grade-wise learning outcomes > Reading and writing",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-NEP-LO-013",
+        "title": "४.१ पाठमा प्रयुक्त नयाँ शब्द पहिचान गर्न",
+        "skillArea": "READING",
+        "order": 13,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "NEPALI",
+        "curriculumSubjectCode": "BAS2078-G5-NEPALI",
+        "sourcePage": "15-20",
+        "sourceSection": "Nepali > Grade-wise learning outcomes > Reading and writing",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-NEP-LO-014",
+        "title": "४.२ पाठमा प्रयुक्त नयाँ शब्दको अर्थबोध गर्ने गरी पढ्न",
+        "skillArea": "READING",
+        "order": 14,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "NEPALI",
+        "curriculumSubjectCode": "BAS2078-G5-NEPALI",
+        "sourcePage": "15-20",
+        "sourceSection": "Nepali > Grade-wise learning outcomes > Reading and writing",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-NEP-LO-015",
+        "title": "४.३ शब्दभण्डार वृद्धि गर्ने गरी विभिन्न पाठ पढ्न",
+        "skillArea": "READING",
+        "order": 15,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "NEPALI",
+        "curriculumSubjectCode": "BAS2078-G5-NEPALI",
+        "sourcePage": "15-20",
+        "sourceSection": "Nepali > Grade-wise learning outcomes > Reading and writing",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-NEP-LO-016",
+        "title": "४.४ पाठगत संरचना बोध गर्ने गरी पढ्न",
+        "skillArea": "READING",
+        "order": 16,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "NEPALI",
+        "curriculumSubjectCode": "BAS2078-G5-NEPALI",
+        "sourcePage": "15-20",
+        "sourceSection": "Nepali > Grade-wise learning outcomes > Reading and writing",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-NEP-LO-017",
+        "title": "५.१ मुद्रित तथा विद्युतीय सामग्री पढेर विषयवस्तु बोध गरी आशय बताउन",
+        "skillArea": "READING",
+        "order": 17,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "NEPALI",
+        "curriculumSubjectCode": "BAS2078-G5-NEPALI",
+        "sourcePage": "15-20",
+        "sourceSection": "Nepali > Grade-wise learning outcomes > Reading and writing",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-NEP-LO-018",
+        "title": "५.२ चित्रेपात्रो पढी सूचना वर्णन गर्न",
+        "skillArea": "READING",
+        "order": 18,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "NEPALI",
+        "curriculumSubjectCode": "BAS2078-G5-NEPALI",
+        "sourcePage": "15-20",
+        "sourceSection": "Nepali > Grade-wise learning outcomes > Reading and writing",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-NEP-LO-019",
+        "title": "५.३ बाल सामग्रीहरू सोचपूर्वक पढ्न",
+        "skillArea": "READING",
+        "order": 19,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "NEPALI",
+        "curriculumSubjectCode": "BAS2078-G5-NEPALI",
+        "sourcePage": "15-20",
+        "sourceSection": "Nepali > Grade-wise learning outcomes > Reading and writing",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-NEP-LO-020",
+        "title": "५.४ चिठी, पत्रपत्रिका, विज्ञापन र निमन्त्रण पढेर विषयवस्तु बोध गर्न",
+        "skillArea": "READING",
+        "order": 20,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "NEPALI",
+        "curriculumSubjectCode": "BAS2078-G5-NEPALI",
+        "sourcePage": "15-20",
+        "sourceSection": "Nepali > Grade-wise learning outcomes > Reading and writing",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-NEP-LO-021",
+        "title": "५.५ चिठी र निमन्त्रण पत्रको ढाँचा बोध गर्न",
+        "skillArea": "READING",
+        "order": 21,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "NEPALI",
+        "curriculumSubjectCode": "BAS2078-G5-NEPALI",
+        "sourcePage": "15-20",
+        "sourceSection": "Nepali > Grade-wise learning outcomes > Reading and writing",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-NEP-LO-022",
+        "title": "१.१ दिइएका विषयमा लिखित वर्णन गर्ने",
+        "skillArea": "WRITING",
+        "order": 22,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "NEPALI",
+        "curriculumSubjectCode": "BAS2078-G5-NEPALI",
+        "sourcePage": "15-20",
+        "sourceSection": "Nepali > Grade-wise learning outcomes > Reading and writing",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-NEP-LO-023",
+        "title": "१.२ आफूलाई मन पर्ने विषयमा स्वतन्त्र लेखन गर्ने",
+        "skillArea": "WRITING",
+        "order": 23,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "NEPALI",
+        "curriculumSubjectCode": "BAS2078-G5-NEPALI",
+        "sourcePage": "15-20",
+        "sourceSection": "Nepali > Grade-wise learning outcomes > Reading and writing",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-NEP-LO-024",
+        "title": "१.३ निर्दिष्ट विषयमा अनुच्छेद लेखन गर्ने",
+        "skillArea": "WRITING",
+        "order": 24,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "NEPALI",
+        "curriculumSubjectCode": "BAS2078-G5-NEPALI",
+        "sourcePage": "15-20",
+        "sourceSection": "Nepali > Grade-wise learning outcomes > Reading and writing",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-NEP-LO-025",
+        "title": "२.१ लेख्य चिह्न र वर्णविन्यास मिलाई अनुच्छेदको अनुलेखन गर्ने",
+        "skillArea": "WRITING",
+        "order": 25,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "NEPALI",
+        "curriculumSubjectCode": "BAS2078-G5-NEPALI",
+        "sourcePage": "15-20",
+        "sourceSection": "Nepali > Grade-wise learning outcomes > Reading and writing",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-NEP-LO-026",
+        "title": "२.२ लेख्य चिह्न र वर्णविन्यास मिलाई अनुच्छेदको श्रुतिलेखन गर्ने",
+        "skillArea": "WRITING",
+        "order": 26,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "NEPALI",
+        "curriculumSubjectCode": "BAS2078-G5-NEPALI",
+        "sourcePage": "15-20",
+        "sourceSection": "Nepali > Grade-wise learning outcomes > Reading and writing",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-NEP-LO-027",
+        "title": "२.३ दिइएका बुँदाका आधारमा निर्देशित लेखन गर्ने",
+        "skillArea": "WRITING",
+        "order": 27,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "NEPALI",
+        "curriculumSubjectCode": "BAS2078-G5-NEPALI",
+        "sourcePage": "15-20",
+        "sourceSection": "Nepali > Grade-wise learning outcomes > Reading and writing",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-NEP-LO-028",
+        "title": "२.४ पूर्णविराम, प्रश्नवाचक, योजक, अल्पविराम, उदाहरण र विस्मयादिबोधक चिह्न प्रयोग गरी वाक्य वा अनुच्छेद लेख्न",
+        "skillArea": "WRITING",
+        "order": 28,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "NEPALI",
+        "curriculumSubjectCode": "BAS2078-G5-NEPALI",
+        "sourcePage": "15-20",
+        "sourceSection": "Nepali > Grade-wise learning outcomes > Reading and writing",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-NEP-LO-029",
+        "title": "२.५ पढेका विषयवस्तुको सारांश लेख्न",
+        "skillArea": "WRITING",
+        "order": 29,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "NEPALI",
+        "curriculumSubjectCode": "BAS2078-G5-NEPALI",
+        "sourcePage": "15-20",
+        "sourceSection": "Nepali > Grade-wise learning outcomes > Reading and writing",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-NEP-LO-030",
+        "title": "३.१ आफूले सुनेका, देखेका र अनुभव गरेका घटना तथा विषयवस्तुको लिखित वर्णन गर्न",
+        "skillArea": "WRITING",
+        "order": 30,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "NEPALI",
+        "curriculumSubjectCode": "BAS2078-G5-NEPALI",
+        "sourcePage": "15-20",
+        "sourceSection": "Nepali > Grade-wise learning outcomes > Reading and writing",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-NEP-LO-031",
+        "title": "३.२ वाक्य गठन र सङ्गति मिलाई विषयवस्तुको वर्णन गर्न",
+        "skillArea": "WRITING",
+        "order": 31,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "NEPALI",
+        "curriculumSubjectCode": "BAS2078-G5-NEPALI",
+        "sourcePage": "15-20",
+        "sourceSection": "Nepali > Grade-wise learning outcomes > Reading and writing",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-NEP-LO-032",
+        "title": "३.३ पढेका विषयवस्तुबाट नयाँ शब्द सङ्कलन गरी वाक्यमा प्रयोग गर्न",
+        "skillArea": "VOCABULARY",
+        "order": 32,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "NEPALI",
+        "curriculumSubjectCode": "BAS2078-G5-NEPALI",
+        "sourcePage": "15-20",
+        "sourceSection": "Nepali > Grade-wise learning outcomes > Reading and writing",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-NEP-LO-033",
+        "title": "४.१ घरायसी चिठी, निमन्त्रण र निवेदनको ढाँचा अनुकरण गर्न",
+        "skillArea": "WRITING",
+        "order": 33,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "NEPALI",
+        "curriculumSubjectCode": "BAS2078-G5-NEPALI",
+        "sourcePage": "15-20",
+        "sourceSection": "Nepali > Grade-wise learning outcomes > Reading and writing",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-NEP-LO-034",
+        "title": "४.२ घरायसी चिठी र निवेदन लेख्न",
+        "skillArea": "WRITING",
+        "order": 34,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "NEPALI",
+        "curriculumSubjectCode": "BAS2078-G5-NEPALI",
+        "sourcePage": "15-20",
+        "sourceSection": "Nepali > Grade-wise learning outcomes > Reading and writing",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-NEP-LO-035",
+        "title": "५.१ लिङ्ग, वचन, पुरुष र आदर मिले निमिलेका वाक्य पहिचान गर्न",
+        "skillArea": "LANGUAGE_STRUCTURE",
+        "order": 35,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "NEPALI",
+        "curriculumSubjectCode": "BAS2078-G5-NEPALI",
+        "sourcePage": "15-20",
+        "sourceSection": "Nepali > Grade-wise learning outcomes > Reading and writing",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-NEP-LO-036",
+        "title": "५.२ लिङ्ग, वचन, पुरुष र आदर प्रयोग गरी वाक्य लेख्न",
+        "skillArea": "LANGUAGE_STRUCTURE",
+        "order": 36,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "NEPALI",
+        "curriculumSubjectCode": "BAS2078-G5-NEPALI",
+        "sourcePage": "15-20",
+        "sourceSection": "Nepali > Grade-wise learning outcomes > Reading and writing",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-NEP-LO-037",
+        "title": "५.३ लिङ्ग, वचन, पुरुष र आदर प्रयोग गरी अनुच्छेद लेख्न",
+        "skillArea": "LANGUAGE_STRUCTURE",
+        "order": 37,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "NEPALI",
+        "curriculumSubjectCode": "BAS2078-G5-NEPALI",
+        "sourcePage": "15-20",
+        "sourceSection": "Nepali > Grade-wise learning outcomes > Reading and writing",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-NEP-LO-038",
+        "title": "५.४ वाक्यमा लिङ्ग, वचन, पुरुष र आदर परिवर्तन गर्न",
+        "skillArea": "LANGUAGE_STRUCTURE",
+        "order": 38,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "NEPALI",
+        "curriculumSubjectCode": "BAS2078-G5-NEPALI",
+        "sourcePage": "15-20",
+        "sourceSection": "Nepali > Grade-wise learning outcomes > Reading and writing",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-NEP-LO-039",
+        "title": "६.१ अनुच्छेदमा प्रयुक्त नाम, सर्वनाम, विशेषण र क्रिया पहिचान गरी वाक्य वा अनुच्छेद रचना गर्न",
+        "skillArea": "LANGUAGE_STRUCTURE",
+        "order": 39,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "NEPALI",
+        "curriculumSubjectCode": "BAS2078-G5-NEPALI",
+        "sourcePage": "15-20",
+        "sourceSection": "Nepali > Grade-wise learning outcomes > Reading and writing",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-NEP-LO-040",
+        "title": "६.२ काल, पक्ष, करण र अकरणका आधारमा वाक्य तथा पाठको रचना गर्न",
+        "skillArea": "LANGUAGE_STRUCTURE",
+        "order": 40,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "NEPALI",
+        "curriculumSubjectCode": "BAS2078-G5-NEPALI",
+        "sourcePage": "15-20",
+        "sourceSection": "Nepali > Grade-wise learning outcomes > Reading and writing",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-NEP-LO-041",
+        "title": "६.३ सङ्केतका आधारमा वाक्य परिवर्तन गर्न",
+        "skillArea": "LANGUAGE_STRUCTURE",
+        "order": 41,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "NEPALI",
+        "curriculumSubjectCode": "BAS2078-G5-NEPALI",
+        "sourcePage": "15-20",
+        "sourceSection": "Nepali > Grade-wise learning outcomes > Reading and writing",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-NEP-LO-042",
+        "title": "६.४ कारक र विभक्तिको पहिचान र प्रयोग गर्न",
+        "skillArea": "LANGUAGE_STRUCTURE",
+        "order": 42,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "NEPALI",
+        "curriculumSubjectCode": "BAS2078-G5-NEPALI",
+        "sourcePage": "15-20",
+        "sourceSection": "Nepali > Grade-wise learning outcomes > Reading and writing",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-NEP-LO-043",
+        "title": "७.१ कुनै विषयमा निर्देशित लेखन (गद्य र पद्य) गर्न",
+        "skillArea": "CREATIVE_WRITING",
+        "order": 43,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "NEPALI",
+        "curriculumSubjectCode": "BAS2078-G5-NEPALI",
+        "sourcePage": "15-20",
+        "sourceSection": "Nepali > Grade-wise learning outcomes > Reading and writing",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-NEP-LO-044",
+        "title": "७.२ कुनै विषयमा अनुकरणात्मक लेखन गर्न",
+        "skillArea": "CREATIVE_WRITING",
+        "order": 44,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "NEPALI",
+        "curriculumSubjectCode": "BAS2078-G5-NEPALI",
+        "sourcePage": "15-20",
+        "sourceSection": "Nepali > Grade-wise learning outcomes > Reading and writing",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-NEP-LO-045",
+        "title": "७.३ कुनै विषयमा स्वतन्त्र लेखन गर्न",
+        "skillArea": "CREATIVE_WRITING",
+        "order": 45,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "NEPALI",
+        "curriculumSubjectCode": "BAS2078-G5-NEPALI",
+        "sourcePage": "15-20",
+        "sourceSection": "Nepali > Grade-wise learning outcomes > Reading and writing",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-NEP-LO-046",
+        "title": "७.४ पढेका पद्यांश गद्यमा रूपान्तरण गर्न",
+        "skillArea": "CREATIVE_WRITING",
+        "order": 46,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "NEPALI",
+        "curriculumSubjectCode": "BAS2078-G5-NEPALI",
+        "sourcePage": "15-20",
+        "sourceSection": "Nepali > Grade-wise learning outcomes > Reading and writing",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-NEP-LO-047",
+        "title": "७.५ निर्धारित घटना, विषयवस्तु र सन्दर्भका आधारमा समस्या, कारण र निष्कर्ष टिपोट गर्न",
+        "skillArea": "CREATIVE_WRITING",
+        "order": 47,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "NEPALI",
+        "curriculumSubjectCode": "BAS2078-G5-NEPALI",
+        "sourcePage": "15-20",
+        "sourceSection": "Nepali > Grade-wise learning outcomes > Reading and writing",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-NEP-LO-048",
+        "title": "७.६ मौखिक तथा लिखित अभिव्यक्तिमा निहित त्रुटि पहिचान गरी सच्याएर लेख्न",
+        "skillArea": "CREATIVE_WRITING",
+        "order": 48,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "NEPALI",
+        "curriculumSubjectCode": "BAS2078-G5-NEPALI",
+        "sourcePage": "15-20",
+        "sourceSection": "Nepali > Grade-wise learning outcomes > Reading and writing",
         "verificationStatus": "needs_review",
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
