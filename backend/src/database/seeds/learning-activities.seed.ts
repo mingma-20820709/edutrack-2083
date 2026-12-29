@@ -3554,7 +3554,7 @@ const gradeFourNepaliTeacherGuideRows: Array<{ day: number; pdfPage: number; pri
     ],
   },
   {
-    day: 1, pdfPage: 48, printedPage: 41, unitCode: 'BOOK', themeTitle: 'मलाई पुस्तक मन पर्छ',
+    day: 1, pdfPage: 37, printedPage: 35, unitCode: 'BOOK', themeTitle: 'मलाई पुस्तक मन पर्छ',
     outcomes: [
       { skillArea: 'speaking', indicator: 'Observe the pre-reading pictures and discuss them.' },
       { skillArea: 'reading', indicator: 'Read the specified essay paragraphs aloud.' },
@@ -3562,7 +3562,7 @@ const gradeFourNepaliTeacherGuideRows: Array<{ day: number; pdfPage: number; pri
     ],
   },
   {
-    day: 2, pdfPage: 49, printedPage: 42, unitCode: 'BOOK', themeTitle: 'मलाई पुस्तक मन पर्छ',
+    day: 2, pdfPage: 39, printedPage: 37, unitCode: 'BOOK', themeTitle: 'मलाई पुस्तक मन पर्छ',
     outcomes: [
       { skillArea: 'reading', indicator: 'Read the specified essay aloud within the given time.' },
       { skillArea: 'reading', indicator: 'Read the essay in pairs.' },
@@ -3570,66 +3570,66 @@ const gradeFourNepaliTeacherGuideRows: Array<{ day: number; pdfPage: number; pri
     ],
   },
   {
-    day: 3, pdfPage: 51, printedPage: 44, unitCode: 'BOOK', themeTitle: 'मलाई पुस्तक मन पर्छ',
+    day: 3, pdfPage: 40, printedPage: 38, unitCode: 'BOOK', themeTitle: 'मलाई पुस्तक मन पर्छ',
     outcomes: [
       { skillArea: 'reading', indicator: 'Read the essay silently and answer comprehension questions.' },
       { skillArea: 'writing', indicator: 'Note the main points of the essay.' },
     ],
   },
   {
-    day: 4, pdfPage: 52, printedPage: 45, unitCode: 'BOOK', themeTitle: 'मलाई पुस्तक मन पर्छ',
+    day: 4, pdfPage: 41, printedPage: 39, unitCode: 'BOOK', themeTitle: 'मलाई पुस्तक मन पर्छ',
     outcomes: [
       { skillArea: 'reading', indicator: 'Identify the structure of the essay and answer questions about its structure.' },
     ],
   },
   {
-    day: 5, pdfPage: 54, printedPage: 47, unitCode: 'BOOK', themeTitle: 'मलाई पुस्तक मन पर्छ',
+    day: 5, pdfPage: 42, printedPage: 40, unitCode: 'BOOK', themeTitle: 'मलाई पुस्तक मन पर्छ',
     outcomes: [
       { skillArea: 'vocabulary', indicator: 'Identify and use multiple-meaning words in context.' },
     ],
   },
   {
-    day: 6, pdfPage: 55, printedPage: 48, unitCode: 'BOOK', themeTitle: 'मलाई पुस्तक मन पर्छ',
+    day: 6, pdfPage: 43, printedPage: 41, unitCode: 'BOOK', themeTitle: 'मलाई पुस्तक मन पर्छ',
     outcomes: [
-      { skillArea: 'writing', indicator: 'Form new words by adding or removing letters or syllables.' },
+      { skillArea: 'writing', indicator: 'Form new words by adding or removing letters.' },
       { skillArea: 'writing', indicator: 'Write concise answers to questions based on the essay.' },
     ],
   },
   {
-    day: 7, pdfPage: 57, printedPage: 50, unitCode: 'BOOK', themeTitle: 'मलाई पुस्तक मन पर्छ',
+    day: 7, pdfPage: 44, printedPage: 42, unitCode: 'BOOK', themeTitle: 'मलाई पुस्तक मन पर्छ',
     outcomes: [
       { skillArea: 'writing', indicator: 'Construct questions based on the specified content.' },
       { skillArea: 'writing', indicator: 'Write a summary of the specified essay.' },
     ],
   },
   {
-    day: 8, pdfPage: 59, printedPage: 52, unitCode: 'BOOK', themeTitle: 'मलाई पुस्तक मन पर्छ',
+    day: 8, pdfPage: 45, printedPage: 43, unitCode: 'BOOK', themeTitle: 'मलाई पुस्तक मन पर्छ',
     outcomes: [
       { skillArea: 'writing', indicator: 'Compose a paragraph on a given topic.' },
     ],
   },
   {
-    day: 9, pdfPage: 60, printedPage: 53, unitCode: 'BOOK', themeTitle: 'मलाई पुस्तक मन पर्छ',
+    day: 9, pdfPage: 48, printedPage: 46, unitCode: 'BOOK', themeTitle: 'मलाई पुस्तक मन पर्छ',
     outcomes: [
       { skillArea: 'speaking', indicator: 'Deliver a welcome address with role-play.' },
       { skillArea: 'language_structure', indicator: 'Identify and use words containing the long-i vowel sign at the beginning, middle or end.' },
     ],
   },
   {
-    day: 10, pdfPage: 62, printedPage: 55, unitCode: 'BOOK', themeTitle: 'मलाई पुस्तक मन पर्छ',
+    day: 10, pdfPage: 49, printedPage: 47, unitCode: 'BOOK', themeTitle: 'मलाई पुस्तक मन पर्छ',
     outcomes: [
       { skillArea: 'language_structure', indicator: 'Identify and use verbs based on the specified questions.' },
     ],
   },
   {
-    day: 11, pdfPage: 64, printedPage: 57, unitCode: 'BOOK', themeTitle: 'मलाई पुस्तक मन पर्छ',
+    day: 11, pdfPage: 51, printedPage: 49, unitCode: 'BOOK', themeTitle: 'मलाई पुस्तक मन पर्छ',
     outcomes: [
       { skillArea: 'listening', indicator: 'Listen to the listening passage and answer oral questions.' },
       { skillArea: 'listening', indicator: 'Listen to a children’s programme and discuss its content.' },
     ],
   },
   {
-    day: 12, pdfPage: 66, printedPage: 59, unitCode: 'BOOK', themeTitle: 'मलाई पुस्तक मन पर्छ',
+    day: 12, pdfPage: 52, printedPage: 50, unitCode: 'BOOK', themeTitle: 'मलाई पुस्तक मन पर्छ',
     outcomes: [
       { skillArea: 'writing', indicator: 'Compose a paragraph on the specified topic.' },
     ],
