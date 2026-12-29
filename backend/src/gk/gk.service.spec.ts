@@ -136,10 +136,13 @@ describe('GkService', () => {
     knowledgeModel.findOne.mockResolvedValue(source);
     knowledgeModel.find.mockReturnValue({
       limit: vi.fn().mockReturnValue({
-        lean: vi.fn().mockResolvedValue(['Thimphu', 'Dhaka', 'New Delhi'].map((value) => ({
-          _id: new Types.ObjectId(),
-          attributes: [{ key: 'CAPITAL', valueType: 'TEXT', textValue: value }],
-        }))),
+        lean: vi.fn().mockResolvedValue([
+          { _id: new Types.ObjectId(), attributes: [{ key: 'CAPITAL', valueType: 'TEXT', semanticType: 'PERSON', textValue: 'Not a city' }] },
+          ...['Thimphu', 'Dhaka', 'New Delhi'].map((value) => ({
+            _id: new Types.ObjectId(),
+            attributes: [{ key: 'CAPITAL', valueType: 'TEXT', textValue: value }],
+          })),
+        ]),
       }),
     });
     const questionConstructor = vi.fn(function (this: any, payload: any) {
@@ -161,6 +164,7 @@ describe('GkService', () => {
     expect(generated.options.every((option: any) => option.knowledgeRecordId)).toBe(true);
     expect(new Set(generated.options.map((option: any) => String(option.knowledgeRecordId))).size).toBe(4);
     expect(new Set(generated.options.map((option: any) => option.text)).size).toBe(4);
+    expect(generated.options.some((option: any) => option.text === 'Not a city')).toBe(false);
   });
 
   it('generates bilingual questions only when all four facts have explicit Nepali values', async () => {
