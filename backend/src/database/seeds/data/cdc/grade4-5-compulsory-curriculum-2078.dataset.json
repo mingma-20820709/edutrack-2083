@@ -12,8 +12,8 @@
     ],
     "subject": "All compulsory curriculum subjects",
     "curriculumEdition": "2078 BS; First Edition 2079",
-    "completeness": "Grade 4–5 curriculum metadata, workloads, competencies and most subject learning outcomes are structured; Nepali Grade 4–5 reading/writing elaborations have been transcribed into a review tranche because some source-page footers identify older editions; Grade 5 textbook catalogue leads have been added without asserting curriculum-version alignment; detailed content, activities and assessment remain in progress.; Mathematics now has a grade-specific five-area/seventeen-unit hierarchy (44 content nodes across Grades 4 and 5), held at needs_review pending image-based page cross-check.; English now has explicit grade-wise Listening, Speaking, Reading and Writing skill-area parent nodes and 33 official grade-specific language-function child nodes, all source-verified from the clearly headed 2078 page 47; the 78 existing grade-wise English learning outcomes are now linked to their exact skill-area parent.; Science and Technology now has eight grade-specific learning-area parents for Grades 4 and 5; all 98 grade-wise outcomes are linked to the matching area and have normalized area keys, held at needs_review pending page/footer cross-check.; Grade 5 Mathematics Measurement sequence corrected to five units (Time, Distance, Capacity, Weight, Perimeter/Area/Volume); the separate Currency unit remains Grade 4 only.; CDC English assessment model now includes shared Grade 4–5 internal/external framework, prescribed component marks and task specifications for reading, writing, listening and speaking.; English teaching-facilitation structure now includes 10 shared pedagogical principles and 25 methods/techniques linked to both Grade 4 and Grade 5.; Mathematics now includes grade-wise practical/project task records (15 Grade 4 and 17 Grade 5 examples) and 12 shared curriculum teaching-method records; project rows remain needs_review because of mixed footer/edition labels.; Supplementary ERO 2025 Grade 5 NASA framework now includes four subject-framework roots, Grade 5 Mathematics five-domain working-hour/weight blueprint, cognitive-domain weightings, four achievement standards, 27 Mathematics criteria, English four-skill assessment domains and Science three-domain weightages. ERO records are clearly marked as supplementary assessment metadata, never CDC curriculum content.; ERO NASA Grade 5 Mathematics now includes all 30 source-listed assessment learning outcomes, kept separate from the CDC learning-outcome collection and linked to their assessment domains and applicable ERO criteria.; ERO Grade 5 English framework now includes nine general language competencies; 21 Grade 5 reading/writing assessment outcomes; nine reading criteria; six writing rubric constructs; three reading cognitive processes; four English reading proficiency standards; four writing proficiency standards; three stimulus contexts; and two assessment task types.",
-    "notes": "The complete 273-page First Edition 2079 compulsory-subject curriculum has now been inspected as a PDF copy whose cover and approval details match the official CDC catalogue record. The copy is hosted by a school website; the CDC catalogue record remains the official bibliographic source. The document contents identify six CDC-authored subject sections (Nepali, English, Mathematics, Science and Technology, Social Studies and Human Value Education, and Health/Physical/Creative Arts); the mother-tongue/local subject curriculum is developed by the local level. Table 4 prescribes 32 credit hours / 1,024 annual working hours across the grade band: Nepali 5/160, English 5/160, Mathematics 5/160, Science and Technology 5/160, Social Studies and Human Value Education 5/160, Health/Physical/Creative Arts 3/96, and Mother Tongue or Local Subject 4/128. These are credit-hour and annual-working-hour values; the source does not label the first column as weekly periods. The subject-level outcomes, detailed content sequence, activities, assessment and grade-specific differences are not yet fully transcribed. Keep dataset draft and do not apply. Subject-level competencies have now been transcribed from the Nepali (printed pp. 14–15), English (p. 45), Mathematics (p. 61), and Science and Technology (p. 22) sections: 9 Nepali, 9 English, 7 Mathematics and 7 Science and Technology statements. They are stage-level Grade 4–5 competencies, shared across both grade links, not duplicated as grade-specific outcomes. The remaining Social Studies/Human Value Education and Health/Physical/Creative Arts competency sections, all grade-wise learning outcomes, detailed content sequences, learning activities and assessment tables remain to be extracted. Additional extraction, 2026-12-29: 67 Nepali reading and writing elaborations have been transcribed from the Grade 4–5 table pages 15–20. The accessible PDF has conflicting 2075/2076 footer labels on these pages even though the surrounding volume is the 2078 compulsory curriculum; these 67 rows are all marked needs_review and must not be counted as verified until edition/page alignment is confirmed. Grade 5 bibliographic leads now include five subject-level textbook records and six edition records. The Grade 5 English catalogue entry (2023, edition 1, 200 pages), 2080 Nepali and Mathematics publication pages, the translated 2023 Science edition, and 2025 Science/Health-Physical-Creative-Arts catalogue listings are kept separate; none are linked to the 2078 curriculumVersion or curriculumSubject until exact edition compatibility is verified. The catalogue's only Grade 5 Social Studies category entry found is a 2075 title and is intentionally not added as a 2078 textbook. Additional curriculum-tree extraction (2026-12-29): the Mathematics Grade 4–5 content-area table on printed pages 62–65 yields five areas—Geometry, Arithmetic, Measurement, Statistics and Algebra—and 17 units (2, 5, 6, 2 and 2 respectively). These are now stored as separate Grade 4 and Grade 5 `CONTENT_AREA` and `UNIT` parent/child nodes (44 records). Their grade-specific outcomes remain in the learning-outcome collection. All 44 tree nodes are marked `needs_review` pending final page-image cross-check; no textbook chapter titles are inferred. English hierarchy tranche (2026-12-29): Grade 4 and Grade 5 each have four explicit skill-area nodes (Listening, Speaking, Reading and Writing), with all 78 existing English learning outcomes linked to the matching grade/skill parent. The separate language-function tables on printed page 47 provide 16 functions for Grade 4 and 17 for Grade 5; these are represented as two `CONTENT_AREA` roots and 33 `LANGUAGE_FUNCTION` child nodes. All 43 new nodes are `verified` from the CDC-hosted 2078 Grade 4–5 compulsory-curriculum PDF; the Grade 5 list intentionally differs from Grade 4 (for example, congratulating and thanking, apologising, and instructions). Science hierarchy tranche (2026-12-29): the Science and Technology chapter introduction explicitly names eight learning areas—Scientific Learning, Information and Communication Technology, Living and Environment, Classification of Living Beings, Life Process, Matter, Energy in Daily Life, and Earth and Space. Eight grade-specific parent nodes per the curriculum's Grade 4/5 outcome table have been added (16 total). All 98 existing Science outcomes now point to the corresponding parent; the previously blank area labels on 44 outcomes have been populated, and the prior `ENERGY` label is normalized to the curriculum's actual area title `DAILY_LIFE_ENERGY`. Because the accessible scan mixes inconsistent footer/page numbering, the 16 area nodes and the new parent-link metadata remain `needs_review` pending final page-image comparison; this does not change the pre-existing outcome verification state. English language-function elaboration tranche (2026-12-29): all 16 Grade 4 and 17 Grade 5 function nodes now carry grade-specific grammar topics, reading-task suggestions, writing-task suggestions and suggested working hours from the companion English elaboration matrix. Each grade's function-linked workload reconciles to 160 hours. Because the matrix pages carry inconsistent older footer labels in the accessible scan, only the function names from the clearly headed 2078 language-function table remain `verified`; matrix-derived metadata is explicitly marked `elaborationVerificationStatus: needs_review` and is not promoted to verified curriculum content. Mathematics grade-differentiated outcome tranche (2026-12-29): all 34 grade-specific unit nodes now carry the exact Grade 4 or Grade 5 expectation set from the curriculum's content-area/unit matrix on printed pages 62–65. This preserves where the grade-level progression differs (e.g., 7-digit vs 9-digit numbers, fraction identification vs conversion/operations, and bar-chart reading vs data-table/bar-chart construction). Empty cells are kept empty rather than filled by inference. Expectation metadata is `needs_review` pending independent page-image and catalogue-copy reconciliation. Grade-specific Mathematics tree correction (2026-12-29): the Grade 4 measurement sequence has six units (Time, Currency, Distance, Capacity, Weight, Perimeter/Area/Volume), while the Grade 5 sequence has five (Time, Distance, Capacity, Weight, Perimeter/Area/Volume). The Grade 5 tree no longer inherits Grade 4's separate Currency unit; Distance is 3.2, Capacity 3.3, Weight 3.4, and Perimeter/Area/Volume 3.5. Grade 5's four remaining unit codes/orders were realigned accordingly. The earlier duplicated sixth Grade 5 unit node was removed before dataset import; no already-imported database records are affected because this draft dataset has not been applied. Mathematics learning-facilitation and assessment tranche (2026-12-29): all 33 grade-specific unit nodes (17 Grade 4 and 16 Grade 5) now include concise activity suggestions and evidence/assessment ideas, paraphrased from the curriculum's detailed subject-matter sequence tables. This covers manipulatives, place-value work, fraction/decimal models, real-life measurement, bills/budgets, bar charts, algebra cards and balance models. Detailed page/footer labels in this portion of the PDF are inconsistent, so these activity and assessment fields are all marked needs_review; they are not asserted as verified official textbook chapter content. English assessment structure tranche (2026-12-29): the clear 2078-labelled English assessment section on printed pages 59–60 is now structured as 33 content nodes: one shared Grade 4–5 framework; internal/external assessment roots (50 marks each); six internal components (participation 4, reading 8, writing 8, listening 10, speaking 10, terminal tests 10); two external components (reading 25, writing 25); and explicit task-format children (including comprehension formats, story retell, mechanics, paragraph, description, letter/message/email, listen-and-act/draw/answer/follow, dictation, question-answer, picture description, read-aloud, self-description and interview). Internal components sum to 50; external components sum to 50; total assessment weight is 100. The framework links to both Grade 4 and Grade 5 English curriculum-subject records. All framework, component and task rows are verified against the 2078-labelled assessment pages; the task nodes represent suggested assessment formats, not extra assessment weight. English teaching-facilitation tranche (2026-12-29): a shared pedagogical framework now records 10 source-stated principles and 25 classroom methods/techniques from printed page 57, linked to both Grade 4 and Grade 5 English subject records. Principles include communicative and learner-centred practice, exposure, personalisation, content-language integration, classroom diversity, audiovisual/ICT support, warmth and learner autonomy. Method records include Q&A, games, demonstration, TPS, individual/pair/group work, flashcards, chants, role-play, drilling, storytelling, reading aloud, cued dialogue, audio/video, sentence starters, silent reading, dictation, copying, controlled/guided/free writing, quizzes and puzzles. All 36 records are verified against the clearly 2078-labelled English facilitation section. Mathematics projects and pedagogy tranche (2026-12-29): 32 grade-specific PROJECT nodes have been added from the CDC's Grade 4–5 practical/project table (15 Grade 4, 17 Grade 5), linked to the relevant area or unit nodes. Project rows are kept `needs_review` pending the source page-image/edition-footer check. The Grade 5 currency-note project is explicitly flagged because the project list includes it under Measurement although the grade-wise Grade 5 unit/outcome matrix has no separate Currency unit. A shared Mathematics pedagogy framework adds 12 verified teaching-method nodes from the curriculum's 2078-labelled facilitation-method table: inductive, problem solving, deductive, role play, model drawing, structured problem solving, collaborative learning, discussion/question-answer, exploration/research, storytelling/song, project method and game method. ERO Grade 5 NASA framework tranche (2026-12-29): the official 2025, 117-page Education Review Office framework is registered in the dataset as a separate supplementary source. It is not a CDC curriculum or textbook. Four Grade 5 subject framework roots are included for Nepali, English, Mathematics and Science and Technology. The Mathematics blueprint records five curriculum content domains and their 160 annual working hours/weightages: Geometry 25h/16%, Arithmetic 60h/38%, Measurement 35h/22%, Statistics 15h/9%, Algebra 25h/15%; four cognitive domains are recorded at Knowledge 16%, Understanding 24%, Application 40%, Higher Ability 20%. Four Mathematics proficiency standards (Below-basic, Basic, Proficient, Advanced) and all 27 criterion headings from the ERO criteria table are represented; criterion rows remain `needs_review` pending visual proofing. English has four assessment skill domains (Listening, Speaking, Reading, Writing). Science and Technology has three ERO assessment content domains: Physical Science and ICT 59%, Life Science 28%, Earth Science 13%. The framework links to Grade 5 curriculum-subject records but every ERO item is marked supplementary (`isCurriculumContent:false`) so it cannot be mistaken for CDC-authored learning content. The PDF text was inspectable, but the screenshot service could not render the ERO PDF pages during this session; table-derived criteria/domain detail remains in `needs_review` where visual verification is necessary. ERO Grade 5 Mathematics learning-outcome tranche (2026-12-29): all 30 national-assessment learning outcomes enumerated in the ERO 2025 Mathematics framework (printed pp. 46–48) are represented as `ASSESSMENT_LEARNING_OUTCOME` nodes: Geometry 5, Arithmetic 10, Measurement 7, Statistics 4, Algebra 4. Each outcome links to its ERO domain node and one or more of the 27 ERO criterion nodes. They are intentionally separate from the 59 CDC Mathematics `LEARNING_OUTCOME` records and marked `isCurriculumContent:false`; they are not additional CDC syllabus outcomes. All 30 remain `needs_review` pending visual page-image verification of the ERO PDF table. ERO Grade 5 English assessment tranche (2026-12-29): the official 2025 framework explicitly states that its NASA English test focuses on reading and writing, while the 2078 curriculum has four language skills. The dataset now separately records the nine general Grade 5 English competencies; 9 reading and 12 writing assessment learning outcomes; 9 reading criteria (L1.1–L4.3); six writing rubric constructs (subject matter, organization, coherence/cohesion, language correctness, vocabulary range and layout); three reading comprehension processes with approximate weights (literal 60%, reorganization 20%, inference 20%); four reading standards and four writing standards; three stimulus contexts (personal, local and global); and the two reading item formats (constructed-response short answer and selected-response MCQ). The reading stimulus guidance is also retained: use authentic, grade-appropriate texts not already in English textbooks, no longer than 150 words, with at least six questions per text and both response formats in as equal proportion as possible. These ERO nodes are supplementary (not CDC content) and marked needs_review pending page-image verification of the scanned tables."
+    "completeness": "Grade 4–5 curriculum metadata, workloads, competencies and most subject learning outcomes are structured; Nepali Grade 4–5 reading/writing elaborations have been transcribed into a review tranche because some source-page footers identify older editions; Grade 5 textbook catalogue leads have been added without asserting curriculum-version alignment; detailed content, activities and assessment remain in progress.; Mathematics now has a grade-specific five-area/seventeen-unit hierarchy (44 content nodes across Grades 4 and 5), held at needs_review pending image-based page cross-check.; English now has explicit grade-wise Listening, Speaking, Reading and Writing skill-area parent nodes and 33 official grade-specific language-function child nodes, all source-verified from the clearly headed 2078 page 47; the 78 existing grade-wise English learning outcomes are now linked to their exact skill-area parent.; Science and Technology now has eight grade-specific learning-area parents for Grades 4 and 5; all 98 grade-wise outcomes are linked to the matching area and have normalized area keys, held at needs_review pending page/footer cross-check.; Grade 5 Mathematics Measurement sequence corrected to five units (Time, Distance, Capacity, Weight, Perimeter/Area/Volume); the separate Currency unit remains Grade 4 only.; CDC English assessment model now includes shared Grade 4–5 internal/external framework, prescribed component marks and task specifications for reading, writing, listening and speaking.; English teaching-facilitation structure now includes 10 shared pedagogical principles and 25 methods/techniques linked to both Grade 4 and Grade 5.; Mathematics now includes grade-wise practical/project task records (15 Grade 4 and 17 Grade 5 examples) and 12 shared curriculum teaching-method records; project rows remain needs_review because of mixed footer/edition labels.; Supplementary ERO 2025 Grade 5 NASA framework now includes four subject-framework roots, Grade 5 Mathematics five-domain working-hour/weight blueprint, cognitive-domain weightings, four achievement standards, 27 Mathematics criteria, English four-skill assessment domains and Science three-domain weightages. ERO records are clearly marked as supplementary assessment metadata, never CDC curriculum content.; ERO NASA Grade 5 Mathematics now includes all 30 source-listed assessment learning outcomes, kept separate from the CDC learning-outcome collection and linked to their assessment domains and applicable ERO criteria.; ERO Grade 5 English framework now includes nine general language competencies; 21 Grade 5 reading/writing assessment outcomes; nine reading criteria; six writing rubric constructs; three reading cognitive processes; four English reading proficiency standards; four writing proficiency standards; three stimulus contexts; and two assessment task types.; ERO Grade 5 Science and Technology framework now includes seven science competencies, four cognitive levels/weights, four performance standards, a 50/50 selected/constructed response booklet structure, seven assessment dimensions and eleven contextual stimulus formats.",
+    "notes": "The complete 273-page First Edition 2079 compulsory-subject curriculum has now been inspected as a PDF copy whose cover and approval details match the official CDC catalogue record. The copy is hosted by a school website; the CDC catalogue record remains the official bibliographic source. The document contents identify six CDC-authored subject sections (Nepali, English, Mathematics, Science and Technology, Social Studies and Human Value Education, and Health/Physical/Creative Arts); the mother-tongue/local subject curriculum is developed by the local level. Table 4 prescribes 32 credit hours / 1,024 annual working hours across the grade band: Nepali 5/160, English 5/160, Mathematics 5/160, Science and Technology 5/160, Social Studies and Human Value Education 5/160, Health/Physical/Creative Arts 3/96, and Mother Tongue or Local Subject 4/128. These are credit-hour and annual-working-hour values; the source does not label the first column as weekly periods. The subject-level outcomes, detailed content sequence, activities, assessment and grade-specific differences are not yet fully transcribed. Keep dataset draft and do not apply. Subject-level competencies have now been transcribed from the Nepali (printed pp. 14–15), English (p. 45), Mathematics (p. 61), and Science and Technology (p. 22) sections: 9 Nepali, 9 English, 7 Mathematics and 7 Science and Technology statements. They are stage-level Grade 4–5 competencies, shared across both grade links, not duplicated as grade-specific outcomes. The remaining Social Studies/Human Value Education and Health/Physical/Creative Arts competency sections, all grade-wise learning outcomes, detailed content sequences, learning activities and assessment tables remain to be extracted. Additional extraction, 2026-12-29: 67 Nepali reading and writing elaborations have been transcribed from the Grade 4–5 table pages 15–20. The accessible PDF has conflicting 2075/2076 footer labels on these pages even though the surrounding volume is the 2078 compulsory curriculum; these 67 rows are all marked needs_review and must not be counted as verified until edition/page alignment is confirmed. Grade 5 bibliographic leads now include five subject-level textbook records and six edition records. The Grade 5 English catalogue entry (2023, edition 1, 200 pages), 2080 Nepali and Mathematics publication pages, the translated 2023 Science edition, and 2025 Science/Health-Physical-Creative-Arts catalogue listings are kept separate; none are linked to the 2078 curriculumVersion or curriculumSubject until exact edition compatibility is verified. The catalogue's only Grade 5 Social Studies category entry found is a 2075 title and is intentionally not added as a 2078 textbook. Additional curriculum-tree extraction (2026-12-29): the Mathematics Grade 4–5 content-area table on printed pages 62–65 yields five areas—Geometry, Arithmetic, Measurement, Statistics and Algebra—and 17 units (2, 5, 6, 2 and 2 respectively). These are now stored as separate Grade 4 and Grade 5 `CONTENT_AREA` and `UNIT` parent/child nodes (44 records). Their grade-specific outcomes remain in the learning-outcome collection. All 44 tree nodes are marked `needs_review` pending final page-image cross-check; no textbook chapter titles are inferred. English hierarchy tranche (2026-12-29): Grade 4 and Grade 5 each have four explicit skill-area nodes (Listening, Speaking, Reading and Writing), with all 78 existing English learning outcomes linked to the matching grade/skill parent. The separate language-function tables on printed page 47 provide 16 functions for Grade 4 and 17 for Grade 5; these are represented as two `CONTENT_AREA` roots and 33 `LANGUAGE_FUNCTION` child nodes. All 43 new nodes are `verified` from the CDC-hosted 2078 Grade 4–5 compulsory-curriculum PDF; the Grade 5 list intentionally differs from Grade 4 (for example, congratulating and thanking, apologising, and instructions). Science hierarchy tranche (2026-12-29): the Science and Technology chapter introduction explicitly names eight learning areas—Scientific Learning, Information and Communication Technology, Living and Environment, Classification of Living Beings, Life Process, Matter, Energy in Daily Life, and Earth and Space. Eight grade-specific parent nodes per the curriculum's Grade 4/5 outcome table have been added (16 total). All 98 existing Science outcomes now point to the corresponding parent; the previously blank area labels on 44 outcomes have been populated, and the prior `ENERGY` label is normalized to the curriculum's actual area title `DAILY_LIFE_ENERGY`. Because the accessible scan mixes inconsistent footer/page numbering, the 16 area nodes and the new parent-link metadata remain `needs_review` pending final page-image comparison; this does not change the pre-existing outcome verification state. English language-function elaboration tranche (2026-12-29): all 16 Grade 4 and 17 Grade 5 function nodes now carry grade-specific grammar topics, reading-task suggestions, writing-task suggestions and suggested working hours from the companion English elaboration matrix. Each grade's function-linked workload reconciles to 160 hours. Because the matrix pages carry inconsistent older footer labels in the accessible scan, only the function names from the clearly headed 2078 language-function table remain `verified`; matrix-derived metadata is explicitly marked `elaborationVerificationStatus: needs_review` and is not promoted to verified curriculum content. Mathematics grade-differentiated outcome tranche (2026-12-29): all 34 grade-specific unit nodes now carry the exact Grade 4 or Grade 5 expectation set from the curriculum's content-area/unit matrix on printed pages 62–65. This preserves where the grade-level progression differs (e.g., 7-digit vs 9-digit numbers, fraction identification vs conversion/operations, and bar-chart reading vs data-table/bar-chart construction). Empty cells are kept empty rather than filled by inference. Expectation metadata is `needs_review` pending independent page-image and catalogue-copy reconciliation. Grade-specific Mathematics tree correction (2026-12-29): the Grade 4 measurement sequence has six units (Time, Currency, Distance, Capacity, Weight, Perimeter/Area/Volume), while the Grade 5 sequence has five (Time, Distance, Capacity, Weight, Perimeter/Area/Volume). The Grade 5 tree no longer inherits Grade 4's separate Currency unit; Distance is 3.2, Capacity 3.3, Weight 3.4, and Perimeter/Area/Volume 3.5. Grade 5's four remaining unit codes/orders were realigned accordingly. The earlier duplicated sixth Grade 5 unit node was removed before dataset import; no already-imported database records are affected because this draft dataset has not been applied. Mathematics learning-facilitation and assessment tranche (2026-12-29): all 33 grade-specific unit nodes (17 Grade 4 and 16 Grade 5) now include concise activity suggestions and evidence/assessment ideas, paraphrased from the curriculum's detailed subject-matter sequence tables. This covers manipulatives, place-value work, fraction/decimal models, real-life measurement, bills/budgets, bar charts, algebra cards and balance models. Detailed page/footer labels in this portion of the PDF are inconsistent, so these activity and assessment fields are all marked needs_review; they are not asserted as verified official textbook chapter content. English assessment structure tranche (2026-12-29): the clear 2078-labelled English assessment section on printed pages 59–60 is now structured as 33 content nodes: one shared Grade 4–5 framework; internal/external assessment roots (50 marks each); six internal components (participation 4, reading 8, writing 8, listening 10, speaking 10, terminal tests 10); two external components (reading 25, writing 25); and explicit task-format children (including comprehension formats, story retell, mechanics, paragraph, description, letter/message/email, listen-and-act/draw/answer/follow, dictation, question-answer, picture description, read-aloud, self-description and interview). Internal components sum to 50; external components sum to 50; total assessment weight is 100. The framework links to both Grade 4 and Grade 5 English curriculum-subject records. All framework, component and task rows are verified against the 2078-labelled assessment pages; the task nodes represent suggested assessment formats, not extra assessment weight. English teaching-facilitation tranche (2026-12-29): a shared pedagogical framework now records 10 source-stated principles and 25 classroom methods/techniques from printed page 57, linked to both Grade 4 and Grade 5 English subject records. Principles include communicative and learner-centred practice, exposure, personalisation, content-language integration, classroom diversity, audiovisual/ICT support, warmth and learner autonomy. Method records include Q&A, games, demonstration, TPS, individual/pair/group work, flashcards, chants, role-play, drilling, storytelling, reading aloud, cued dialogue, audio/video, sentence starters, silent reading, dictation, copying, controlled/guided/free writing, quizzes and puzzles. All 36 records are verified against the clearly 2078-labelled English facilitation section. Mathematics projects and pedagogy tranche (2026-12-29): 32 grade-specific PROJECT nodes have been added from the CDC's Grade 4–5 practical/project table (15 Grade 4, 17 Grade 5), linked to the relevant area or unit nodes. Project rows are kept `needs_review` pending the source page-image/edition-footer check. The Grade 5 currency-note project is explicitly flagged because the project list includes it under Measurement although the grade-wise Grade 5 unit/outcome matrix has no separate Currency unit. A shared Mathematics pedagogy framework adds 12 verified teaching-method nodes from the curriculum's 2078-labelled facilitation-method table: inductive, problem solving, deductive, role play, model drawing, structured problem solving, collaborative learning, discussion/question-answer, exploration/research, storytelling/song, project method and game method. ERO Grade 5 NASA framework tranche (2026-12-29): the official 2025, 117-page Education Review Office framework is registered in the dataset as a separate supplementary source. It is not a CDC curriculum or textbook. Four Grade 5 subject framework roots are included for Nepali, English, Mathematics and Science and Technology. The Mathematics blueprint records five curriculum content domains and their 160 annual working hours/weightages: Geometry 25h/16%, Arithmetic 60h/38%, Measurement 35h/22%, Statistics 15h/9%, Algebra 25h/15%; four cognitive domains are recorded at Knowledge 16%, Understanding 24%, Application 40%, Higher Ability 20%. Four Mathematics proficiency standards (Below-basic, Basic, Proficient, Advanced) and all 27 criterion headings from the ERO criteria table are represented; criterion rows remain `needs_review` pending visual proofing. English has four assessment skill domains (Listening, Speaking, Reading, Writing). Science and Technology has three ERO assessment content domains: Physical Science and ICT 59%, Life Science 28%, Earth Science 13%. The framework links to Grade 5 curriculum-subject records but every ERO item is marked supplementary (`isCurriculumContent:false`) so it cannot be mistaken for CDC-authored learning content. The PDF text was inspectable, but the screenshot service could not render the ERO PDF pages during this session; table-derived criteria/domain detail remains in `needs_review` where visual verification is necessary. ERO Grade 5 Mathematics learning-outcome tranche (2026-12-29): all 30 national-assessment learning outcomes enumerated in the ERO 2025 Mathematics framework (printed pp. 46–48) are represented as `ASSESSMENT_LEARNING_OUTCOME` nodes: Geometry 5, Arithmetic 10, Measurement 7, Statistics 4, Algebra 4. Each outcome links to its ERO domain node and one or more of the 27 ERO criterion nodes. They are intentionally separate from the 59 CDC Mathematics `LEARNING_OUTCOME` records and marked `isCurriculumContent:false`; they are not additional CDC syllabus outcomes. All 30 remain `needs_review` pending visual page-image verification of the ERO PDF table. ERO Grade 5 English assessment tranche (2026-12-29): the official 2025 framework explicitly states that its NASA English test focuses on reading and writing, while the 2078 curriculum has four language skills. The dataset now separately records the nine general Grade 5 English competencies; 9 reading and 12 writing assessment learning outcomes; 9 reading criteria (L1.1–L4.3); six writing rubric constructs (subject matter, organization, coherence/cohesion, language correctness, vocabulary range and layout); three reading comprehension processes with approximate weights (literal 60%, reorganization 20%, inference 20%); four reading standards and four writing standards; three stimulus contexts (personal, local and global); and the two reading item formats (constructed-response short answer and selected-response MCQ). The reading stimulus guidance is also retained: use authentic, grade-appropriate texts not already in English textbooks, no longer than 150 words, with at least six questions per text and both response formats in as equal proportion as possible. These ERO nodes are supplementary (not CDC content) and marked needs_review pending page-image verification of the scanned tables. ERO Grade 5 Science and Technology assessment tranche (2026-12-29): the ERO framework's seven shared Grade 4–5 science competencies are represented as Grade 5 assessment competencies (scientific process; safe ICT use; organism classification/life processes; organism–environment balance; weather/natural hazards; matter/energy; Earth/celestial bodies). Its Grade 5 cognitive blueprint is recorded as remembering 20%, understanding 30%, applying 30% (familiar and unique situations), and higher ability 20%. Four ascending performance standards (below-basic, basic, proficient, advanced) are added. Test booklet structure is split into Section A selected response 50% and Section B constructed response 50%. Seven assessment dimensions and eleven contextual stimulus formats (real-world verbal examples, charts, tables, graphs, figures, pictures, scenes, layouts, drawings, newspaper cuttings and historical scripts) are represented. These are ERO assessment-framework records, not CDC syllabus or textbook records, and remain needs_review until page images are checked."
   },
   "sources": [
     {
@@ -10075,6 +10075,677 @@
         ],
         "frameworkOwner": "ERO",
         "description": "Multiple-choice questions. Each reading text should normally carry at least six questions, using both constructed-response and selected-response tasks in as equal a proportion as possible.",
+        "isCurriculumContent": false
+      },
+      {
+        "code": "ERO-NASA-2025-G5-SCIENCE-TECHNOLOGY-FRAMEWORK-COMPETENCY-01",
+        "title": "Understand scientific learning processes and apply science process skills.",
+        "nodeType": "ASSESSMENT_COMPETENCY",
+        "order": 1,
+        "parentCode": "ERO-NASA-2025-G5-SCIENCE-TECHNOLOGY-FRAMEWORK",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G5-SCIENCE-TECHNOLOGY",
+        "sourcePage": "76",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "ERO-NASA-G5-ASSESSMENT-FRAMEWORK-2025"
+        ],
+        "frameworkOwner": "ERO",
+        "isCurriculumContent": false,
+        "description": "Understand scientific learning processes and apply science process skills."
+      },
+      {
+        "code": "ERO-NASA-2025-G5-SCIENCE-TECHNOLOGY-FRAMEWORK-COMPETENCY-02",
+        "title": "Use information and communication technology in daily life and adopt appropriate precautionary measures.",
+        "nodeType": "ASSESSMENT_COMPETENCY",
+        "order": 2,
+        "parentCode": "ERO-NASA-2025-G5-SCIENCE-TECHNOLOGY-FRAMEWORK",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G5-SCIENCE-TECHNOLOGY",
+        "sourcePage": "76",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "ERO-NASA-G5-ASSESSMENT-FRAMEWORK-2025"
+        ],
+        "frameworkOwner": "ERO",
+        "isCurriculumContent": false,
+        "description": "Use information and communication technology in daily life and adopt appropriate precautionary measures."
+      },
+      {
+        "code": "ERO-NASA-2025-G5-SCIENCE-TECHNOLOGY-FRAMEWORK-COMPETENCY-03",
+        "title": "Demonstrate basic understanding of the classification and life processes of organisms.",
+        "nodeType": "ASSESSMENT_COMPETENCY",
+        "order": 3,
+        "parentCode": "ERO-NASA-2025-G5-SCIENCE-TECHNOLOGY-FRAMEWORK",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G5-SCIENCE-TECHNOLOGY",
+        "sourcePage": "76",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "ERO-NASA-G5-ASSESSMENT-FRAMEWORK-2025"
+        ],
+        "frameworkOwner": "ERO",
+        "isCurriculumContent": false,
+        "description": "Demonstrate basic understanding of the classification and life processes of organisms."
+      },
+      {
+        "code": "ERO-NASA-2025-G5-SCIENCE-TECHNOLOGY-FRAMEWORK-COMPETENCY-04",
+        "title": "Understand the interrelationship between living organisms and the environment and the importance of balance.",
+        "nodeType": "ASSESSMENT_COMPETENCY",
+        "order": 4,
+        "parentCode": "ERO-NASA-2025-G5-SCIENCE-TECHNOLOGY-FRAMEWORK",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G5-SCIENCE-TECHNOLOGY",
+        "sourcePage": "76",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "ERO-NASA-G5-ASSESSMENT-FRAMEWORK-2025"
+        ],
+        "frameworkOwner": "ERO",
+        "isCurriculumContent": false,
+        "description": "Understand the interrelationship between living organisms and the environment and the importance of balance."
+      },
+      {
+        "code": "ERO-NASA-2025-G5-SCIENCE-TECHNOLOGY-FRAMEWORK-COMPETENCY-05",
+        "title": "Demonstrate basic knowledge of weather and natural disasters and adopt suitable adaptation measures.",
+        "nodeType": "ASSESSMENT_COMPETENCY",
+        "order": 5,
+        "parentCode": "ERO-NASA-2025-G5-SCIENCE-TECHNOLOGY-FRAMEWORK",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G5-SCIENCE-TECHNOLOGY",
+        "sourcePage": "76",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "ERO-NASA-G5-ASSESSMENT-FRAMEWORK-2025"
+        ],
+        "frameworkOwner": "ERO",
+        "isCurriculumContent": false,
+        "description": "Demonstrate basic knowledge of weather and natural disasters and adopt suitable adaptation measures."
+      },
+      {
+        "code": "ERO-NASA-2025-G5-SCIENCE-TECHNOLOGY-FRAMEWORK-COMPETENCY-06",
+        "title": "Understand the basic properties of matter and energy and apply this knowledge in daily life.",
+        "nodeType": "ASSESSMENT_COMPETENCY",
+        "order": 6,
+        "parentCode": "ERO-NASA-2025-G5-SCIENCE-TECHNOLOGY-FRAMEWORK",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G5-SCIENCE-TECHNOLOGY",
+        "sourcePage": "76",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "ERO-NASA-G5-ASSESSMENT-FRAMEWORK-2025"
+        ],
+        "frameworkOwner": "ERO",
+        "isCurriculumContent": false,
+        "description": "Understand the basic properties of matter and energy and apply this knowledge in daily life."
+      },
+      {
+        "code": "ERO-NASA-2025-G5-SCIENCE-TECHNOLOGY-FRAMEWORK-COMPETENCY-07",
+        "title": "Demonstrate general understanding of Earth's structure and celestial bodies.",
+        "nodeType": "ASSESSMENT_COMPETENCY",
+        "order": 7,
+        "parentCode": "ERO-NASA-2025-G5-SCIENCE-TECHNOLOGY-FRAMEWORK",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G5-SCIENCE-TECHNOLOGY",
+        "sourcePage": "76",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "ERO-NASA-G5-ASSESSMENT-FRAMEWORK-2025"
+        ],
+        "frameworkOwner": "ERO",
+        "isCurriculumContent": false,
+        "description": "Demonstrate general understanding of Earth's structure and celestial bodies."
+      },
+      {
+        "code": "ERO-NASA-2025-G5-SCIENCE-TECHNOLOGY-FRAMEWORK-COGNITIVE-REMEMBERING",
+        "title": "Remembering",
+        "nodeType": "COGNITIVE_DOMAIN",
+        "order": 1,
+        "parentCode": "ERO-NASA-2025-G5-SCIENCE-TECHNOLOGY-FRAMEWORK",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G5-SCIENCE-TECHNOLOGY",
+        "sourcePage": "77-78",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "ERO-NASA-G5-ASSESSMENT-FRAMEWORK-2025"
+        ],
+        "frameworkOwner": "ERO",
+        "weightagePercent": 20,
+        "description": "Recall facts, information and identify relevant scientific concepts.",
+        "isCurriculumContent": false
+      },
+      {
+        "code": "ERO-NASA-2025-G5-SCIENCE-TECHNOLOGY-FRAMEWORK-COGNITIVE-UNDERSTANDING",
+        "title": "Understanding",
+        "nodeType": "COGNITIVE_DOMAIN",
+        "order": 2,
+        "parentCode": "ERO-NASA-2025-G5-SCIENCE-TECHNOLOGY-FRAMEWORK",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G5-SCIENCE-TECHNOLOGY",
+        "sourcePage": "77-78",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "ERO-NASA-G5-ASSESSMENT-FRAMEWORK-2025"
+        ],
+        "frameworkOwner": "ERO",
+        "weightagePercent": 30,
+        "description": "Explain and interpret scientific information and ideas.",
+        "isCurriculumContent": false
+      },
+      {
+        "code": "ERO-NASA-2025-G5-SCIENCE-TECHNOLOGY-FRAMEWORK-COGNITIVE-APPLICATION",
+        "title": "Applying",
+        "nodeType": "COGNITIVE_DOMAIN",
+        "order": 3,
+        "parentCode": "ERO-NASA-2025-G5-SCIENCE-TECHNOLOGY-FRAMEWORK",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G5-SCIENCE-TECHNOLOGY",
+        "sourcePage": "77-78",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "ERO-NASA-G5-ASSESSMENT-FRAMEWORK-2025"
+        ],
+        "frameworkOwner": "ERO",
+        "weightagePercent": 30,
+        "description": "Apply scientific knowledge and skills to practical situations, including familiar and unique contexts.",
+        "isCurriculumContent": false
+      },
+      {
+        "code": "ERO-NASA-2025-G5-SCIENCE-TECHNOLOGY-FRAMEWORK-COGNITIVE-HIGHER_ABILITY",
+        "title": "Higher ability",
+        "nodeType": "COGNITIVE_DOMAIN",
+        "order": 4,
+        "parentCode": "ERO-NASA-2025-G5-SCIENCE-TECHNOLOGY-FRAMEWORK",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G5-SCIENCE-TECHNOLOGY",
+        "sourcePage": "77-78",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "ERO-NASA-G5-ASSESSMENT-FRAMEWORK-2025"
+        ],
+        "frameworkOwner": "ERO",
+        "weightagePercent": 20,
+        "description": "Use critical thinking, solve problems, make judgements and reason through unfamiliar or multi-step situations.",
+        "isCurriculumContent": false
+      },
+      {
+        "code": "ERO-NASA-2025-G5-SCIENCE-TECHNOLOGY-FRAMEWORK-STANDARD-BELOW_BASIC",
+        "title": "Below-basic",
+        "nodeType": "PERFORMANCE_STANDARD",
+        "order": 1,
+        "parentCode": "ERO-NASA-2025-G5-SCIENCE-TECHNOLOGY-FRAMEWORK",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G5-SCIENCE-TECHNOLOGY",
+        "sourcePage": "79-80",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "ERO-NASA-G5-ASSESSMENT-FRAMEWORK-2025"
+        ],
+        "frameworkOwner": "ERO",
+        "description": "Performs significantly below grade-level expectations, but may show partial mastery of prerequisite knowledge and skills; additional support and guidance are generally needed.",
+        "isCurriculumContent": false
+      },
+      {
+        "code": "ERO-NASA-2025-G5-SCIENCE-TECHNOLOGY-FRAMEWORK-STANDARD-BASIC",
+        "title": "Basic",
+        "nodeType": "PERFORMANCE_STANDARD",
+        "order": 2,
+        "parentCode": "ERO-NASA-2025-G5-SCIENCE-TECHNOLOGY-FRAMEWORK",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G5-SCIENCE-TECHNOLOGY",
+        "sourcePage": "79-80",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "ERO-NASA-G5-ASSESSMENT-FRAMEWORK-2025"
+        ],
+        "frameworkOwner": "ERO",
+        "description": "Performs slightly below the grade-level standard but demonstrates adequate prerequisite knowledge and a basic understanding of the knowledge and skills specified by the curriculum.",
+        "isCurriculumContent": false
+      },
+      {
+        "code": "ERO-NASA-2025-G5-SCIENCE-TECHNOLOGY-FRAMEWORK-STANDARD-PROFICIENT",
+        "title": "Proficient",
+        "nodeType": "PERFORMANCE_STANDARD",
+        "order": 3,
+        "parentCode": "ERO-NASA-2025-G5-SCIENCE-TECHNOLOGY-FRAMEWORK",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G5-SCIENCE-TECHNOLOGY",
+        "sourcePage": "79-80",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "ERO-NASA-G5-ASSESSMENT-FRAMEWORK-2025"
+        ],
+        "frameworkOwner": "ERO",
+        "description": "Demonstrates the expected grade-level competencies and can apply science knowledge and skills to relevant tasks.",
+        "isCurriculumContent": false
+      },
+      {
+        "code": "ERO-NASA-2025-G5-SCIENCE-TECHNOLOGY-FRAMEWORK-STANDARD-ADVANCED",
+        "title": "Advanced",
+        "nodeType": "PERFORMANCE_STANDARD",
+        "order": 4,
+        "parentCode": "ERO-NASA-2025-G5-SCIENCE-TECHNOLOGY-FRAMEWORK",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G5-SCIENCE-TECHNOLOGY",
+        "sourcePage": "79-80",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "ERO-NASA-G5-ASSESSMENT-FRAMEWORK-2025"
+        ],
+        "frameworkOwner": "ERO",
+        "description": "Demonstrates higher-order understanding, applies and integrates concepts, and reasons through unfamiliar or complex situations.",
+        "isCurriculumContent": false
+      },
+      {
+        "code": "ERO-NASA-2025-G5-SCIENCE-TECHNOLOGY-FRAMEWORK-TEST-SECTION_A_SR",
+        "title": "Section A — Selected response (SR)",
+        "nodeType": "ASSESSMENT_TEST_SECTION",
+        "order": 1,
+        "parentCode": "ERO-NASA-2025-G5-SCIENCE-TECHNOLOGY-FRAMEWORK",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G5-SCIENCE-TECHNOLOGY",
+        "sourcePage": "78-79",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "ERO-NASA-G5-ASSESSMENT-FRAMEWORK-2025"
+        ],
+        "frameworkOwner": "ERO",
+        "weightagePercent": 50,
+        "description": "MCQs and selected-response items assessing conceptual understanding, content knowledge, procedures/calculations, real-life application and problem solving.",
+        "isCurriculumContent": false
+      },
+      {
+        "code": "ERO-NASA-2025-G5-SCIENCE-TECHNOLOGY-FRAMEWORK-TEST-SECTION_B_CR",
+        "title": "Section B — Constructed response (CR)",
+        "nodeType": "ASSESSMENT_TEST_SECTION",
+        "order": 2,
+        "parentCode": "ERO-NASA-2025-G5-SCIENCE-TECHNOLOGY-FRAMEWORK",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G5-SCIENCE-TECHNOLOGY",
+        "sourcePage": "78-79",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "ERO-NASA-G5-ASSESSMENT-FRAMEWORK-2025"
+        ],
+        "frameworkOwner": "ERO",
+        "weightagePercent": 50,
+        "description": "Constructed-response items, especially contextual real-life problems requiring learners to explain and demonstrate competencies.",
+        "isCurriculumContent": false
+      },
+      {
+        "code": "ERO-NASA-2025-G5-SCIENCE-TECHNOLOGY-FRAMEWORK-DIMENSION-KNOWLEDGE_UNDERSTANDING",
+        "title": "Knowledge and understanding",
+        "nodeType": "ASSESSMENT_EVIDENCE_DIMENSION",
+        "order": 1,
+        "parentCode": "ERO-NASA-2025-G5-SCIENCE-TECHNOLOGY-FRAMEWORK",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G5-SCIENCE-TECHNOLOGY",
+        "sourcePage": "78-79",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "ERO-NASA-G5-ASSESSMENT-FRAMEWORK-2025"
+        ],
+        "frameworkOwner": "ERO",
+        "description": "Assess knowledge and understanding of science content.",
+        "isCurriculumContent": false
+      },
+      {
+        "code": "ERO-NASA-2025-G5-SCIENCE-TECHNOLOGY-FRAMEWORK-DIMENSION-SKILL_ASSESSMENT",
+        "title": "Skill assessment",
+        "nodeType": "ASSESSMENT_EVIDENCE_DIMENSION",
+        "order": 2,
+        "parentCode": "ERO-NASA-2025-G5-SCIENCE-TECHNOLOGY-FRAMEWORK",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G5-SCIENCE-TECHNOLOGY",
+        "sourcePage": "78-79",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "ERO-NASA-G5-ASSESSMENT-FRAMEWORK-2025"
+        ],
+        "frameworkOwner": "ERO",
+        "description": "Assess mastery of specific scientific skills and competencies.",
+        "isCurriculumContent": false
+      },
+      {
+        "code": "ERO-NASA-2025-G5-SCIENCE-TECHNOLOGY-FRAMEWORK-DIMENSION-REAL_LIFE_CONTEXT",
+        "title": "Real-life context",
+        "nodeType": "ASSESSMENT_EVIDENCE_DIMENSION",
+        "order": 3,
+        "parentCode": "ERO-NASA-2025-G5-SCIENCE-TECHNOLOGY-FRAMEWORK",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G5-SCIENCE-TECHNOLOGY",
+        "sourcePage": "78-79",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "ERO-NASA-G5-ASSESSMENT-FRAMEWORK-2025"
+        ],
+        "frameworkOwner": "ERO",
+        "description": "Measure problem-solving in authentic situations.",
+        "isCurriculumContent": false
+      },
+      {
+        "code": "ERO-NASA-2025-G5-SCIENCE-TECHNOLOGY-FRAMEWORK-DIMENSION-PERFORMANCE_CRITERIA",
+        "title": "Performance criteria",
+        "nodeType": "ASSESSMENT_EVIDENCE_DIMENSION",
+        "order": 4,
+        "parentCode": "ERO-NASA-2025-G5-SCIENCE-TECHNOLOGY-FRAMEWORK",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G5-SCIENCE-TECHNOLOGY",
+        "sourcePage": "78-79",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "ERO-NASA-G5-ASSESSMENT-FRAMEWORK-2025"
+        ],
+        "frameworkOwner": "ERO",
+        "description": "Measure proficiency and advanced performance.",
+        "isCurriculumContent": false
+      },
+      {
+        "code": "ERO-NASA-2025-G5-SCIENCE-TECHNOLOGY-FRAMEWORK-DIMENSION-APPLICATION_INTEGRATION",
+        "title": "Application and integration",
+        "nodeType": "ASSESSMENT_EVIDENCE_DIMENSION",
+        "order": 5,
+        "parentCode": "ERO-NASA-2025-G5-SCIENCE-TECHNOLOGY-FRAMEWORK",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G5-SCIENCE-TECHNOLOGY",
+        "sourcePage": "78-79",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "ERO-NASA-G5-ASSESSMENT-FRAMEWORK-2025"
+        ],
+        "frameworkOwner": "ERO",
+        "description": "Assess integration across science content domains and other subjects.",
+        "isCurriculumContent": false
+      },
+      {
+        "code": "ERO-NASA-2025-G5-SCIENCE-TECHNOLOGY-FRAMEWORK-DIMENSION-HOLISTIC_ASSESSMENT",
+        "title": "Holistic assessment",
+        "nodeType": "ASSESSMENT_EVIDENCE_DIMENSION",
+        "order": 6,
+        "parentCode": "ERO-NASA-2025-G5-SCIENCE-TECHNOLOGY-FRAMEWORK",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G5-SCIENCE-TECHNOLOGY",
+        "sourcePage": "78-79",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "ERO-NASA-G5-ASSESSMENT-FRAMEWORK-2025"
+        ],
+        "frameworkOwner": "ERO",
+        "description": "Measure problem-solving, critical thinking, communication and analytical skills.",
+        "isCurriculumContent": false
+      },
+      {
+        "code": "ERO-NASA-2025-G5-SCIENCE-TECHNOLOGY-FRAMEWORK-DIMENSION-READINESS_SPECIFIC_SKILLS",
+        "title": "Readiness on specific skills",
+        "nodeType": "ASSESSMENT_EVIDENCE_DIMENSION",
+        "order": 7,
+        "parentCode": "ERO-NASA-2025-G5-SCIENCE-TECHNOLOGY-FRAMEWORK",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G5-SCIENCE-TECHNOLOGY",
+        "sourcePage": "78-79",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "ERO-NASA-G5-ASSESSMENT-FRAMEWORK-2025"
+        ],
+        "frameworkOwner": "ERO",
+        "description": "Measure relevant knowledge, skills, attitudes and values.",
+        "isCurriculumContent": false
+      },
+      {
+        "code": "ERO-NASA-2025-G5-SCIENCE-TECHNOLOGY-FRAMEWORK-STIMULUS-VERBAL_REAL_WORLD",
+        "title": "Real-world verbal examples",
+        "nodeType": "ASSESSMENT_STIMULUS_FORMAT",
+        "order": 1,
+        "parentCode": "ERO-NASA-2025-G5-SCIENCE-TECHNOLOGY-FRAMEWORK",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G5-SCIENCE-TECHNOLOGY",
+        "sourcePage": "78-79",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "ERO-NASA-G5-ASSESSMENT-FRAMEWORK-2025"
+        ],
+        "frameworkOwner": "ERO",
+        "description": "Authentic contextual stimulus type identified in the ERO Science and Technology test framework: real-world verbal examples.",
+        "isCurriculumContent": false
+      },
+      {
+        "code": "ERO-NASA-2025-G5-SCIENCE-TECHNOLOGY-FRAMEWORK-STIMULUS-CHARTS",
+        "title": "Charts",
+        "nodeType": "ASSESSMENT_STIMULUS_FORMAT",
+        "order": 2,
+        "parentCode": "ERO-NASA-2025-G5-SCIENCE-TECHNOLOGY-FRAMEWORK",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G5-SCIENCE-TECHNOLOGY",
+        "sourcePage": "78-79",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "ERO-NASA-G5-ASSESSMENT-FRAMEWORK-2025"
+        ],
+        "frameworkOwner": "ERO",
+        "description": "Authentic contextual stimulus type identified in the ERO Science and Technology test framework: charts.",
+        "isCurriculumContent": false
+      },
+      {
+        "code": "ERO-NASA-2025-G5-SCIENCE-TECHNOLOGY-FRAMEWORK-STIMULUS-TABLES",
+        "title": "Tables",
+        "nodeType": "ASSESSMENT_STIMULUS_FORMAT",
+        "order": 3,
+        "parentCode": "ERO-NASA-2025-G5-SCIENCE-TECHNOLOGY-FRAMEWORK",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G5-SCIENCE-TECHNOLOGY",
+        "sourcePage": "78-79",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "ERO-NASA-G5-ASSESSMENT-FRAMEWORK-2025"
+        ],
+        "frameworkOwner": "ERO",
+        "description": "Authentic contextual stimulus type identified in the ERO Science and Technology test framework: tables.",
+        "isCurriculumContent": false
+      },
+      {
+        "code": "ERO-NASA-2025-G5-SCIENCE-TECHNOLOGY-FRAMEWORK-STIMULUS-GRAPHS",
+        "title": "Graphs",
+        "nodeType": "ASSESSMENT_STIMULUS_FORMAT",
+        "order": 4,
+        "parentCode": "ERO-NASA-2025-G5-SCIENCE-TECHNOLOGY-FRAMEWORK",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G5-SCIENCE-TECHNOLOGY",
+        "sourcePage": "78-79",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "ERO-NASA-G5-ASSESSMENT-FRAMEWORK-2025"
+        ],
+        "frameworkOwner": "ERO",
+        "description": "Authentic contextual stimulus type identified in the ERO Science and Technology test framework: graphs.",
+        "isCurriculumContent": false
+      },
+      {
+        "code": "ERO-NASA-2025-G5-SCIENCE-TECHNOLOGY-FRAMEWORK-STIMULUS-FIGURES",
+        "title": "Figures",
+        "nodeType": "ASSESSMENT_STIMULUS_FORMAT",
+        "order": 5,
+        "parentCode": "ERO-NASA-2025-G5-SCIENCE-TECHNOLOGY-FRAMEWORK",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G5-SCIENCE-TECHNOLOGY",
+        "sourcePage": "78-79",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "ERO-NASA-G5-ASSESSMENT-FRAMEWORK-2025"
+        ],
+        "frameworkOwner": "ERO",
+        "description": "Authentic contextual stimulus type identified in the ERO Science and Technology test framework: figures.",
+        "isCurriculumContent": false
+      },
+      {
+        "code": "ERO-NASA-2025-G5-SCIENCE-TECHNOLOGY-FRAMEWORK-STIMULUS-PICTURES",
+        "title": "Pictures",
+        "nodeType": "ASSESSMENT_STIMULUS_FORMAT",
+        "order": 6,
+        "parentCode": "ERO-NASA-2025-G5-SCIENCE-TECHNOLOGY-FRAMEWORK",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G5-SCIENCE-TECHNOLOGY",
+        "sourcePage": "78-79",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "ERO-NASA-G5-ASSESSMENT-FRAMEWORK-2025"
+        ],
+        "frameworkOwner": "ERO",
+        "description": "Authentic contextual stimulus type identified in the ERO Science and Technology test framework: pictures.",
+        "isCurriculumContent": false
+      },
+      {
+        "code": "ERO-NASA-2025-G5-SCIENCE-TECHNOLOGY-FRAMEWORK-STIMULUS-SCENES",
+        "title": "Scenes",
+        "nodeType": "ASSESSMENT_STIMULUS_FORMAT",
+        "order": 7,
+        "parentCode": "ERO-NASA-2025-G5-SCIENCE-TECHNOLOGY-FRAMEWORK",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G5-SCIENCE-TECHNOLOGY",
+        "sourcePage": "78-79",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "ERO-NASA-G5-ASSESSMENT-FRAMEWORK-2025"
+        ],
+        "frameworkOwner": "ERO",
+        "description": "Authentic contextual stimulus type identified in the ERO Science and Technology test framework: scenes.",
+        "isCurriculumContent": false
+      },
+      {
+        "code": "ERO-NASA-2025-G5-SCIENCE-TECHNOLOGY-FRAMEWORK-STIMULUS-LAYOUTS",
+        "title": "Layouts",
+        "nodeType": "ASSESSMENT_STIMULUS_FORMAT",
+        "order": 8,
+        "parentCode": "ERO-NASA-2025-G5-SCIENCE-TECHNOLOGY-FRAMEWORK",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G5-SCIENCE-TECHNOLOGY",
+        "sourcePage": "78-79",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "ERO-NASA-G5-ASSESSMENT-FRAMEWORK-2025"
+        ],
+        "frameworkOwner": "ERO",
+        "description": "Authentic contextual stimulus type identified in the ERO Science and Technology test framework: layouts.",
+        "isCurriculumContent": false
+      },
+      {
+        "code": "ERO-NASA-2025-G5-SCIENCE-TECHNOLOGY-FRAMEWORK-STIMULUS-DRAWINGS",
+        "title": "Drawings",
+        "nodeType": "ASSESSMENT_STIMULUS_FORMAT",
+        "order": 9,
+        "parentCode": "ERO-NASA-2025-G5-SCIENCE-TECHNOLOGY-FRAMEWORK",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G5-SCIENCE-TECHNOLOGY",
+        "sourcePage": "78-79",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "ERO-NASA-G5-ASSESSMENT-FRAMEWORK-2025"
+        ],
+        "frameworkOwner": "ERO",
+        "description": "Authentic contextual stimulus type identified in the ERO Science and Technology test framework: drawings.",
+        "isCurriculumContent": false
+      },
+      {
+        "code": "ERO-NASA-2025-G5-SCIENCE-TECHNOLOGY-FRAMEWORK-STIMULUS-NEWSPAPER_CUTTINGS",
+        "title": "Newspaper cuttings",
+        "nodeType": "ASSESSMENT_STIMULUS_FORMAT",
+        "order": 10,
+        "parentCode": "ERO-NASA-2025-G5-SCIENCE-TECHNOLOGY-FRAMEWORK",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G5-SCIENCE-TECHNOLOGY",
+        "sourcePage": "78-79",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "ERO-NASA-G5-ASSESSMENT-FRAMEWORK-2025"
+        ],
+        "frameworkOwner": "ERO",
+        "description": "Authentic contextual stimulus type identified in the ERO Science and Technology test framework: newspaper cuttings.",
+        "isCurriculumContent": false
+      },
+      {
+        "code": "ERO-NASA-2025-G5-SCIENCE-TECHNOLOGY-FRAMEWORK-STIMULUS-HISTORICAL_SCRIPTS",
+        "title": "Historical scripts",
+        "nodeType": "ASSESSMENT_STIMULUS_FORMAT",
+        "order": 11,
+        "parentCode": "ERO-NASA-2025-G5-SCIENCE-TECHNOLOGY-FRAMEWORK",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G5-SCIENCE-TECHNOLOGY",
+        "sourcePage": "78-79",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "ERO-NASA-G5-ASSESSMENT-FRAMEWORK-2025"
+        ],
+        "frameworkOwner": "ERO",
+        "description": "Authentic contextual stimulus type identified in the ERO Science and Technology test framework: historical scripts.",
         "isCurriculumContent": false
       }
     ],
