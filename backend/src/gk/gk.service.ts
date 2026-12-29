@@ -385,6 +385,14 @@ export class GkService {
     if (role !== UserRole.PLATFORM_ADMIN) {
       filter.status = 'approved';
       filter.verificationStatus = 'verified';
+      // Keep expired facts in the archive for administrators, but do not expose
+      // them as current public knowledge. Historical retrieval can be added
+      // explicitly with an as-of date rather than silently mixing timelines.
+      const now = new Date();
+      filter.$and = [
+        { $or: [{ validFrom: { $exists: false } }, { validFrom: null }, { validFrom: { $lte: now } }] },
+        { $or: [{ validUntil: { $exists: false } }, { validUntil: null }, { validUntil: { $gte: now } }] },
+      ];
     } else {
       if (query.status) filter.status = query.status;
       if (query.verificationStatus) filter.verificationStatus = query.verificationStatus;
