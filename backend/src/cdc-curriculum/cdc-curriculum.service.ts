@@ -194,8 +194,11 @@ export class CdcCurriculumService {
     }
     const candidate = { ...existing, ...clean };
     await this.validateDraftReferences(collection, candidate, objectId);
+    const versionFilter = existing.updatedAt === undefined
+      ? { updatedAt: { $exists: false } }
+      : { updatedAt: existing.updatedAt };
     const result = await db.collection(collection).findOneAndUpdate(
-      { _id: objectId, verificationStatus: { $in: ['draft', 'needs_review'] } },
+      { _id: objectId, verificationStatus: { $in: ['draft', 'needs_review'] }, ...versionFilter },
       { $set: { ...clean, updatedAt: new Date() } },
       { returnDocument: 'after' },
     );
