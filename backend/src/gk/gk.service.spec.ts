@@ -99,6 +99,25 @@ describe('GkService', () => {
     expect(() => validate([{ key: 'IS_CAPITAL', valueType: 'BOOLEAN', booleanValue: false }])).not.toThrow();
   });
 
+  it('requires every linked GK knowledge record to be approved and verified', async () => {
+    const id = new Types.ObjectId();
+    knowledgeModel.find.mockReturnValue({
+      select: vi.fn().mockReturnValue({ lean: vi.fn().mockResolvedValue([{ _id: id }]) }),
+    });
+    const validate = (service as unknown as { assertApprovedKnowledgeRecords: (ids: string[]) => Promise<void> }).assertApprovedKnowledgeRecords.bind(service);
+    await expect(validate([String(id)])).resolves.toBeUndefined();
+    knowledgeModel.find.mockReturnValue({
+      select: vi.fn().mockReturnValue({ lean: vi.fn().mockResolvedValue([]) }),
+    });
+    await expect(validate([String(id)])).rejects.toBeInstanceOf(BadRequestException);
+  });
+
+  it('rejects duplicate knowledge record references on a GK question', async () => {
+    const id = new Types.ObjectId().toString();
+    const validate = (service as unknown as { assertApprovedKnowledgeRecords: (ids: string[]) => Promise<void> }).assertApprovedKnowledgeRecords.bind(service);
+    await expect(validate([id, id])).rejects.toBeInstanceOf(BadRequestException);
+  });
+
   it('accepts a valid category → topic → subtopic hierarchy', async () => {
     const categoryId = new Types.ObjectId();
     const topicId = new Types.ObjectId();
