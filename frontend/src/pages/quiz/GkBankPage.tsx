@@ -8,7 +8,7 @@ import { notifications } from '@mantine/notifications';
 import api from '../../lib/api';
 import { useAuth } from '../../lib/useAuth';
 
-type GkCategory = { _id: string; name: string; nameNepali?: string; slug: string; parentId?: string | null; knowledgeScope?: 'NEPAL' | 'WORLD' | 'IQ' };
+type GkCategory = { _id: string; name: string; nameNepali?: string; slug: string; parentId?: string | null; knowledgeScope?: 'NEPAL' | 'WORLD' | 'IQ' | 'IQ' };
 type GkOption = { text: string; textNepali?: string; isCorrect: boolean; knowledgeRecordId?: string | { _id: string; title: string; titleNepali?: string; sources?: Array<{ name: string; url?: string }> } };
 type GkQuestion = {
   _id: string; text: string; textNepali?: string; type: string; options: GkOption[];
@@ -36,7 +36,7 @@ export function GkBankPage() {
   const { user } = useAuth();
   const canManage = user?.role === 'platform_admin';
   const [categories, setCategories] = useState<GkCategory[]>([]);
-  const [scopeFilter, setScopeFilter] = useState<'NEPAL' | 'WORLD' | null>(null);
+  const [scopeFilter, setScopeFilter] = useState<'NEPAL' | 'WORLD' | 'IQ' | null>(null);
   const [questions, setQuestions] = useState<GkQuestion[]>([]);
   const [page, setPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
@@ -268,7 +268,7 @@ export function GkBankPage() {
         </Group>
         <Group align="end" mb="md" grow>
           <TextInput label="Search" placeholder="Search English or Nepali question..." leftSection={<IconSearch size={16} />} value={search} onChange={(event) => setSearch(event.currentTarget.value)} onKeyDown={(event) => { if (event.key === 'Enter') void loadQuestions(1); }} />
-          <Select label="GK scope" placeholder="All scopes" clearable value={scopeFilter} onChange={(value) => { setScopeFilter((value as 'NEPAL' | 'WORLD' | null) || null); setCategoryFilter(null); setTopicFilter(null); setSubtopicFilter(null); }} data={[{ value: 'NEPAL', label: 'Nepal GK / नेपाली सामान्य ज्ञान' }, { value: 'WORLD', label: 'World GK / विश्व सामान्य ज्ञान' }, { value: 'IQ', label: 'IQ & Reasoning / बौद्धिक क्षमता' }]} />
+          <Select label="GK scope" placeholder="All scopes" clearable value={scopeFilter} onChange={(value) => { setScopeFilter((value as 'NEPAL' | 'WORLD' | 'IQ' | null) || null); setCategoryFilter(null); setTopicFilter(null); setSubtopicFilter(null); }} data={[{ value: 'NEPAL', label: 'Nepal GK / नेपाली सामान्य ज्ञान' }, { value: 'WORLD', label: 'World GK / विश्व सामान्य ज्ञान' }, { value: 'IQ', label: 'IQ & Reasoning / बौद्धिक क्षमता' }]} />
           <Select label="Category" placeholder="All categories" clearable value={categoryFilter} onChange={(value) => { setCategoryFilter(value); setTopicFilter(null); setSubtopicFilter(null); }} data={parents.map((item) => ({ value: item._id, label: item.name }))} />
           <Select label="Topic" placeholder="All topics" clearable disabled={!categoryFilter} value={topicFilter} onChange={(value) => { setTopicFilter(value); setSubtopicFilter(null); }} data={filterTopics.map((item) => ({ value: item._id, label: item.name }))} />
           <Select label="Subtopic" placeholder="All subtopics" clearable disabled={!topicFilter} value={subtopicFilter} onChange={setSubtopicFilter} data={filterSubtopics.map((item) => ({ value: item._id, label: item.name }))} />
@@ -308,7 +308,7 @@ export function GkBankPage() {
             <Select label="Topic" clearable value={form.subcategoryId || null} onChange={(value) => setForm((old) => ({ ...old, subcategoryId: value || '', subtopicId: '' }))} data={children.map((item) => ({ value: item._id, label: item.name }))} />
             <Select label="Subtopic" clearable disabled={!form.subcategoryId} value={form.subtopicId || null} onChange={(value) => setForm((old) => ({ ...old, subtopicId: value || '' }))} data={subtopics.map((item) => ({ value: item._id, label: item.name }))} />
             <Select label="Question type" value={form.type} onChange={(value) => setForm((old) => ({ ...old, type: value || 'mcq' }))} data={[{ value: 'mcq', label: 'Single correct MCQ' }, { value: 'multiple_choice', label: 'Multiple correct' }, { value: 'true_false', label: 'True / False' }, { value: 'short_answer', label: 'Direct answer' }, { value: 'image_based', label: 'Image-based' }, { value: 'audio_based', label: 'Audio-based' }]} />
-            <Select label="Question format" value={form.questionFormat} onChange={(value) => setForm((old) => ({ ...old, questionFormat: (value || 'TEXT') as 'TEXT' | 'IMAGE', presentationType: value === 'IMAGE' && old.presentationType === 'text' ? 'image' : value === 'TEXT' ? 'text' : old.presentationType }))} data={[{ value: 'TEXT', label: 'Text-based' }, { value: 'IMAGE', label: 'Image / visual-based' }]} />
+            <Select label="Question format" value={form.questionFormat} onChange={(value) => setForm((old) => ({ ...old, questionFormat: (value || 'TEXT') as 'TEXT' | 'IMAGE', presentationType: value === 'IMAGE' && old.presentationType === 'text' ? 'image' : value === 'TEXT' ? 'text' : old.presentationType, mediaType: value === 'IMAGE' && !old.mediaType ? 'image' : value === 'TEXT' ? '' : old.mediaType }))} data={[{ value: 'TEXT', label: 'Text-based' }, { value: 'IMAGE', label: 'Image / visual-based' }]} />
             <Select label="Presentation type" value={form.presentationType} onChange={(value) => setForm((old) => ({ ...old, presentationType: value || 'text' }))} data={['text', 'image', 'audio', 'video', 'symbol', 'diagram', 'map', 'document', 'animation', 'equation'].map((value) => ({ value, label: value[0].toUpperCase() + value.slice(1) }))} />
             {(form.questionFormat === 'IMAGE' || form.presentationType !== 'text') && <TextInput label="Media URL" placeholder="Managed media URL" value={form.mediaUrl} onChange={(event) => setForm((old) => ({ ...old, mediaUrl: event.currentTarget.value }))} />}
             {(form.questionFormat === 'IMAGE' || form.presentationType !== 'text') && <Select label="Media asset type" value={form.mediaType || null} onChange={(value) => setForm((old) => ({ ...old, mediaType: value || '' }))} data={['image', 'audio', 'video', 'document', 'animation'].map((value) => ({ value, label: value }))} />}
