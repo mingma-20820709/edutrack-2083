@@ -21,9 +21,14 @@ export class GkQuestionOption {
   @Prop({ trim: true, maxlength: 500 })
   textNepali?: string;
 
+  @Prop({ type: Types.ObjectId, ref: 'GkKnowledgeRecord' })
+  knowledgeRecordId?: Types.ObjectId;
+
   @Prop({ default: false })
   isCorrect: boolean;
 }
+
+export const GkQuestionOptionSchema = SchemaFactory.createForClass(GkQuestionOption);
 
 @Schema({ timestamps: true, collection: 'gk_questions' })
 export class GkQuestion {
@@ -44,7 +49,7 @@ export class GkQuestion {
   @Prop({ type: String, required: true, enum: GK_QUESTION_TYPES })
   type: GkQuestionType;
 
-  @Prop({ type: [Object], default: [] })
+  @Prop({ type: [GkQuestionOptionSchema], default: [] })
   options: GkQuestionOption[];
 
   // Canonical fact records used to author this question; retained for audit and provenance.
