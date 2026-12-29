@@ -218,6 +218,23 @@
         "Internal assessment support"
       ],
       "notes": "The official CDC publication page identifies this 2082 BS handbook for Basic Level Grades 4-8 and lists its publication date as 12 Baisakh 2083. Search-indexed text from an externally hosted copy is explicitly marked 'पृष्ठ पोषण प्रति' (feedback copy) and describes language-skill and project-work facilitation. The official PDF has not yet been independently downloaded and visually inspected. Treat this as supplementary guidance, not as the 2078 curriculum, not as an adopted curriculum amendment, and not as evidence to verify the 32 held Grade 4-5 Mathematics PROJECT nodes or the 67 held Nepali learning outcomes."
+    },
+    {
+      "code": "CDC-G4-MATHEMATICS-TEXTBOOK-TRANSLATED-2022",
+      "title": "गणित कक्षा ४ (अनुवादित संस्करण २०२२)",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/content/130/maths-class-4/",
+      "documentUrl": "https://moecdc.gov.np/storage/gallery/1708926663.pdf",
+      "publicationYear": "2022",
+      "sourceType": "official_textbook_publication_page",
+      "verificationStatus": "catalog_verified",
+      "retrievedAt": "2026-12-29",
+      "coverage": [
+        "Grade 4 Mathematics textbook",
+        "English translated edition 2022",
+        "Official CDC publication page"
+      ],
+      "notes": "The official CDC publication page identifies the Grade 4 Mathematics translated edition (2022) and provides a 231-page PDF viewer. The CDC Library Grade Four catalogue separately lists 'My Mathematics - Grade 4 (English Translation)'. The PDF could not be independently opened and visually inspected in this pass, so title-page details, edition/curriculum-version alignment and all project/activity crosswalks remain unverified. This translated edition is kept distinct from the existing Nepali Grade 4 Mathematics textbook record (2079 BS); do not infer that it replaces that edition or use it to verify any 2078 curriculum project node until its PDF and exact task text are checked."
     }
   ],
   "collections": {
