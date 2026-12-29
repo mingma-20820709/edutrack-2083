@@ -980,3 +980,29 @@ Teaching/facilitation directions and assessment prompts were not added as learni
 **Unit 10 status:** 11/11 daily tables checked; 11/11 PDF page references corrected; 30/30 seeded outcomes reviewed. The overall Grade 4 Nepali teacher-guide array remains **434 normalized outcomes across 159 daily records**. No database import or staging/production write has been performed.
 
 Source: *Nepali Teacher Guide, Grade 4*, first edition 2080, Unit 10, printed pages 155-171, https://tejbinayak.edu.np/wp-content/uploads/2025/06/TG-Nepali-Grade-4.pdf.
+
+
+### Unit 11 — नारायणहिटी दरबार सङ्ग्रहालय: source-page and outcome-column audit
+
+The ten daily learning-outcome tables for Unit 11 were checked against the first-edition 2080 guide. The previous seed references pointed to later parts of the book. The verified table-start references are:
+
+| Day | PDF page index | Printed page |
+|---:|---:|---:|
+| 1 | 175 | 173 |
+| 2 | 177 | 175 |
+| 3 | 180 | 178 |
+| 4 | 182 | 180 |
+| 5 | 184 | 182 |
+| 6 | 186 | 184 |
+| 7 | 187 | 185 |
+| 8 | 190 | 188 |
+| 9 | 192 | 190 |
+| 10 | 193 | 191 |
+
+The review covered all 37 original seeded outcome statements. Day 2 was over-extracted: its learning-outcome column repeats the fluent-reading outcome under the timed-reading and expressive-reading content headings, then lists new-word meaning and sentence construction. The repeated reading statement is represented once in the normalized seed. Two extra statements—separate comprehension-question answering and cultural-topic description—were not separate learning outcomes in that Day 2 column and have been removed. The revised Day 2 now contains two distinct outcomes.
+
+Days 1 and 3-10 were checked against the learning-outcome columns and retained. The sequence covers lesson and picture comprehension, expressive and silent essay reading, vocabulary, essay structure, technical/terminological words, imaginative description, comprehension and question formulation, calendar information, main-idea notes and summaries, news/report writing, interrogative conversation, case markers, short-i/short-u forms, listening comprehension and museum-information collection/presentation. Facilitation procedures and assessment questions are not promoted into outcomes.
+
+**Unit 11 status:** 10/10 daily tables checked; 10/10 table-start page references corrected; 37 original seeded entries reviewed; two unsupported Day 2 statements removed and one duplicate reading outcome consolidated. Unit 11 now contributes **35 normalized outcomes across 10 days**. Overall Grade 4 Nepali teacher-guide seed totals are **432 outcomes across 159 lesson-day records**. These are seed-file records only; no database import or staging/production write has been performed.
+
+Source: *Nepali Teacher Guide, Grade 4*, first edition 2080, Unit 11, printed pages 173-192, https://tejbinayak.edu.np/wp-content/uploads/2025/06/TG-Nepali-Grade-4.pdf.
