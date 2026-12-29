@@ -164,8 +164,20 @@ export class LearningOutcome {
   @Prop({ required: true, trim: true })
   sourceVersion: string;
 
-  @Prop({ required: true, min: 1, max: 12 })
+  @Prop({ required: true, min: 0, max: 12 })
   grade: number;
+
+  @Prop({ required: true, enum: ['ECED', 'BASIC', 'SECONDARY'], default: 'BASIC' })
+  educationLevel: string;
+
+  @Prop({ required: true, trim: true })
+  sourceVersion: string;
+
+  @Prop({ trim: true })
+  outcomeText?: string;
+
+  @Prop({ trim: true })
+  outcomeTextNe?: string;
 
   @Prop({ required: true, trim: true })
   subjectCode: string;
@@ -371,3 +383,53 @@ export class AssessmentScale {
 }
 export const AssessmentScaleSchema = SchemaFactory.createForClass(AssessmentScale);
 skipSchoolTenant(AssessmentScaleSchema);
+
+/**
+ * A learning outcome can have multiple independently traceable indicators.
+ * The legacy LearningOutcome.indicator field is retained for compatibility
+ * while existing source records are migrated into this collection.
+ */
+@Schema({ timestamps: true, collection: 'cdc_learning_indicators' })
+export class LearningIndicator {
+  @Prop({ required: true, unique: true, trim: true, uppercase: true })
+  indicatorCode: string;
+
+  @Prop({ type: Types.ObjectId, ref: LearningOutcome.name, required: true, index: true })
+  outcomeId: Types.ObjectId;
+
+  @Prop({ type: Types.ObjectId, ref: CurriculumSource.name, required: true })
+  sourceId: Types.ObjectId;
+
+  @Prop({ required: true, trim: true })
+  sourceCode: string;
+
+  @Prop({ required: true, trim: true })
+  sourceVersion: string;
+
+  @Prop({ required: true, enum: ['ECED', 'BASIC', 'SECONDARY'] })
+  educationLevel: string;
+
+  @Prop({ required: true, min: 0, max: 12 })
+  grade: number;
+
+  @Prop({ required: true, min: 1 })
+  order: number;
+
+  @Prop({ required: true, trim: true })
+  statement: string;
+
+  @Prop({ trim: true })
+  statementNe?: string;
+
+  @Prop({ type: Object, required: true })
+  sourceLocation: { pdfPage?: number; printedPage?: number; section?: string; table?: string };
+
+  @Prop({ trim: true, default: 'pending_review' })
+  verificationStatus: string;
+
+  @Prop({ default: true })
+  isActive: boolean;
+}
+export const LearningIndicatorSchema = SchemaFactory.createForClass(LearningIndicator);
+skipSchoolTenant(LearningIndicatorSchema);
+LearningIndicatorSchema.index({ outcomeId: 1, order: 1 }, { unique: true });
