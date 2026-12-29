@@ -538,6 +538,7 @@ export class QuizzesService {
           dto.autoPickGk,
           questionLimit,
           questionTypeFilter,
+          linkedRound?.format,
         )
       : questionSource === 'shared_academic'
         ? await this.buildSharedAcademicQuizQuestions(
@@ -1033,6 +1034,7 @@ export class QuizzesService {
             undefined,
             quiz.roundQuestionLimit,
             this.questionTypesForFormat(quiz.questionFormat),
+            linkedRound?.format,
           )
         : quiz.questionSource === 'shared_academic'
           ? await this.buildSharedAcademicQuizQuestions(
