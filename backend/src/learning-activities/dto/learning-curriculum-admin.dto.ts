@@ -3,6 +3,7 @@ import { IsArray, IsIn, IsInt, IsMongoId, IsNotEmpty, IsObject, IsOptional, IsSt
 const levels = ['ECED', 'BASIC', 'SECONDARY'];
 
 export class CreateLearningOutcomeDto {
+  @IsString() @IsNotEmpty() outcomeCode: string;
   @IsMongoId() sourceId: string;
   @IsString() @IsNotEmpty() sourceCode: string;
   @IsString() @IsNotEmpty() sourceVersion: string;
