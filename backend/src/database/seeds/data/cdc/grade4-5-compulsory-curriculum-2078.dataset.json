@@ -6992,7 +6992,13 @@
         "issuingAgency": "Education Review Office, Government of Nepal",
         "publicationYear": "2025",
         "isCurriculumContent": false,
-        "description": "A national assessment framework and test blueprint for Grade 5 Nepali, English, Mathematics and Science and Technology. It assesses performance against curricular competencies and defines content domains, criteria, proficiency standards and assessment specifications. It is supplementary ERO assessment metadata, not CDC-issued curriculum content."
+        "description": "A national assessment framework and test blueprint for Grade 5 Nepali, English, Mathematics and Science and Technology. It assesses performance against curricular competencies and defines content domains, criteria, proficiency standards and assessment specifications. It is supplementary ERO assessment metadata, not CDC-issued curriculum content.",
+        "curriculumSubjectCodes": [
+          "BAS2078-G5-NEPALI",
+          "BAS2078-G5-ENGLISH",
+          "BAS2078-G5-MATHEMATICS",
+          "BAS2078-G5-SCIENCE-TECHNOLOGY"
+        ]
       },
       {
         "code": "ERO-NASA-2025-G5-NEPALI-FRAMEWORK",
