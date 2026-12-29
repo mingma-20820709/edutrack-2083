@@ -221,9 +221,6 @@ export class GkService {
     await this.assertApprovedKnowledgeRecords([...new Set([...(dto.knowledgeRecordIds ?? []), ...optionKnowledgeIds])]);
     this.assertValidityWindow(dto.validFrom, dto.validUntil);
     this.assertVerificationSource(dto.verificationStatus, dto.sourceName, dto.sourceUrl);
-    if (dto.status === 'approved' && dto.verificationStatus !== 'verified') {
-      throw new BadRequestException('A GK question must be source-verified before it can be published');
-    }
     this.assertQuestionAnswerConfiguration(dto.type, dto.options ?? []);
     if (dto.presentationType && dto.presentationType !== 'text' && !dto.mediaUrl?.trim()) {
       throw new BadRequestException('A media URL is required for non-text question presentation');
@@ -232,7 +229,7 @@ export class GkService {
     return new this.questionModel({
       ...dto,
       knowledgeRecordIds: (dto.knowledgeRecordIds ?? []).map((id) => new Types.ObjectId(id)),
-      verifiedAt: dto.verificationStatus === 'verified' ? (dto.verifiedAt ?? new Date()) : dto.verifiedAt,
+      verifiedAt: undefined,
       scope: 'global',
       categoryId: new Types.ObjectId(dto.categoryId),
       subcategoryId: dto.subcategoryId ? new Types.ObjectId(dto.subcategoryId) : undefined,
@@ -327,9 +324,6 @@ export class GkService {
       dto.sourceName ?? question.sourceName,
       dto.sourceUrl ?? question.sourceUrl,
     );
-    if (dto.status === 'approved' && nextVerificationStatus !== 'verified') {
-      throw new BadRequestException('A GK question must be source-verified before it can be published');
-    }
     const reviewSensitiveFields = [
       'text', 'textNepali', 'type', 'options', 'knowledgeRecordIds',
       'correctAnswer', 'correctAnswerNepali', 'explanation', 'explanationNepali',
