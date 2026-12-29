@@ -3444,25 +3444,25 @@ const gradeFourNepaliTeacherGuideRows: Array<{ day: number; pdfPage: number; pri
     ],
   },
   {
-    day: 7, pdfPage: 22, printedPage: 14,
+    day: 7, pdfPage: 17, printedPage: 15,
     outcomes: [
       { skillArea: 'language_structure', indicator: 'Identify and use nouns in response to a specified question.' },
     ],
   },
   {
-    day: 8, pdfPage: 23, printedPage: 15,
+    day: 8, pdfPage: 18, printedPage: 16,
     outcomes: [
       { skillArea: 'language_structure', indicator: 'Identify and use pronouns in response to a specified question.' },
     ],
   },
   {
-    day: 9, pdfPage: 25, printedPage: 17,
+    day: 9, pdfPage: 19, printedPage: 17,
     outcomes: [
       { skillArea: 'language_structure', indicator: 'Identify words containing the short-i vowel sign at the beginning or end of a word.' },
     ],
   },
   {
-    day: 10, pdfPage: 26, printedPage: 18,
+    day: 10, pdfPage: 20, printedPage: 18,
     outcomes: [
       { skillArea: 'listening', indicator: 'Respond orally to questions and discussion based on the listening text.' },
       { skillArea: 'writing', indicator: 'Write words or text from dictation.' },
@@ -3470,7 +3470,7 @@ const gradeFourNepaliTeacherGuideRows: Array<{ day: number; pdfPage: number; pri
     ],
   },
   {
-    day: 11, pdfPage: 28, printedPage: 20,
+    day: 11, pdfPage: 21, printedPage: 19,
     outcomes: [
       { skillArea: 'speaking', indicator: 'Present a prepared project clearly to classmates.' },
       { skillArea: 'speaking', indicator: 'Explain lessons learned from the crow, dog, ant and moon.' },
