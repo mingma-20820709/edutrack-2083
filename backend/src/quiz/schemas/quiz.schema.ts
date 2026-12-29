@@ -178,8 +178,11 @@ export class QuizQuestionItem {
   @Prop({ trim: true })
   mediaUrl?: string;
 
-  @Prop({ type: String, enum: ['image', 'audio', 'video'] })
-  mediaType?: 'image' | 'audio' | 'video';
+  @Prop({ type: String, enum: ['text', 'image', 'audio', 'video', 'symbol', 'diagram', 'map', 'document', 'animation', 'equation'], default: 'text' })
+  presentationType?: string;
+
+  @Prop({ type: String, enum: ['image', 'audio', 'video', 'document', 'animation'] })
+  mediaType?: 'image' | 'audio' | 'video' | 'document' | 'animation';
 
   @Prop({ trim: true })
   subject?: string;
