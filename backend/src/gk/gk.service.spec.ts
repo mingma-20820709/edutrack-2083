@@ -258,6 +258,14 @@ describe('GkService', () => {
     expect(extract({ valueType: 'BOOLEAN', booleanValue: false }, 'nepali')).toBe('होइन');
   });
 
+  it('infers only known semantic answer domains and respects explicit types', () => {
+    const resolve = (service as unknown as { knowledgeAttributeSemanticType: (attribute: any) => string | undefined }).knowledgeAttributeSemanticType.bind(service);
+    expect(resolve({ key: 'CAPITAL', valueType: 'TEXT' })).toBe('CITY');
+    expect(resolve({ key: 'PRIME_MINISTER', valueType: 'TEXT' })).toBe('PERSON');
+    expect(resolve({ key: 'UNCLASSIFIED_FACT', valueType: 'TEXT' })).toBeUndefined();
+    expect(resolve({ key: 'CAPITAL', valueType: 'TEXT', semanticType: 'PERSON' })).toBe('PERSON');
+  });
+
   it('normalizes fact answers before checking distractor uniqueness', () => {
     const normalize = (service as unknown as { normalizeKnowledgeAnswer: (value: string) => string }).normalizeKnowledgeAnswer.bind(service);
     expect(normalize('  KATHMANDU  ')).toBe(normalize('kathmandu'));
