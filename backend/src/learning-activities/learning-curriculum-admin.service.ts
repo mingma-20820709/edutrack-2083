@@ -48,7 +48,7 @@ export class LearningCurriculumAdminService {
 
   async updateOutcome(id: string, dto: UpdateLearningOutcomeDto) {
     if (!Types.ObjectId.isValid(id)) throw new BadRequestException('Invalid learning outcome id.');
-    const result = await this.outcomes.findByIdAndUpdate(id, dto, { new: true, runValidators: true }).exec();
+    const result = await this.outcomes.findByIdAndUpdate(id, { ...dto }, { new: true, runValidators: true }).exec();
     if (!result) throw new NotFoundException('Learning outcome not found.');
     return result;
   }
