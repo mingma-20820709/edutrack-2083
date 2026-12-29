@@ -1696,6 +1696,23 @@
       ],
       "retrievedAt": "2026-12-29",
       "notes": "Official ERO PDF opened and its searchable text inspected. It identifies Grade 5 competencies and learning outcomes, performance standards and test specifications for Nepali, English, Mathematics and Science and Technology. It is an ERO national-assessment framework, not a CDC curriculum or textbook; use as supplementary assessment evidence only and keep it separate from CDC's curriculum edition and workload."
+    },
+    {
+      "code": "CDC-G4-5-NEPALI-SPECIFICATION-GRID-2078",
+      "title": "Basic Level (Grade 4-5) Nepali Specification Grid 2078",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/content/306/basic-level--grade-4-5--nepali-specification-grid/",
+      "sourceType": "official_assessment_specification_grid_page",
+      "publicationDate": "2083-01-08 BS",
+      "verificationStatus": "catalog_verified",
+      "retrievedAt": "2026-12-29",
+      "coverage": [
+        "Grade 4 Nepali",
+        "Grade 5 Nepali",
+        "Curriculum 2078 assessment specification grid",
+        "Nepali assessment blueprint and sample questions"
+      ],
+      "notes": "Official CDC publication page identifies the Basic Level (Grade 4-5) Nepali Specification Grid 2078, published 8 Baisakh 2083. This is a high-priority source for reconciling the 67 Grade 4-5 Nepali reading, writing, vocabulary, language-structure and creative-writing outcomes currently held as needs_review. The linked PDF or CDC E-Library item (resource 11152) has not yet been retrieved and inspected; this page alone is catalogue evidence, not permission to verify or rewrite curriculum outcomes."
     }
   ]
 }
