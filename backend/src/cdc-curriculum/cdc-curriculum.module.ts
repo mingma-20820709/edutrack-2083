@@ -7,6 +7,9 @@ import {
   CdcCurriculumSubject, CdcCurriculumSubjectSchema,
   CdcCurriculumTopic, CdcCurriculumTopicSchema,
   CdcCurriculumUnit, CdcCurriculumUnitSchema,
+  CdcCurriculumDomain, CdcCurriculumDomainSchema,
+  CdcCurriculumCompetency, CdcCurriculumCompetencySchema,
+  CdcCurriculumTheme, CdcCurriculumThemeSchema,
 } from './schemas/cdc-curriculum.schema.js';
 
 @Module({
@@ -16,6 +19,9 @@ import {
       { name: CdcCurriculumUnit.name, schema: CdcCurriculumUnitSchema },
       { name: CdcCurriculumLesson.name, schema: CdcCurriculumLessonSchema },
       { name: CdcCurriculumTopic.name, schema: CdcCurriculumTopicSchema },
+      { name: CdcCurriculumDomain.name, schema: CdcCurriculumDomainSchema },
+      { name: CdcCurriculumCompetency.name, schema: CdcCurriculumCompetencySchema },
+      { name: CdcCurriculumTheme.name, schema: CdcCurriculumThemeSchema },
     ]),
   ],
   controllers: [CdcCurriculumController],
