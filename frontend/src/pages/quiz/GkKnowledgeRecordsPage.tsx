@@ -45,7 +45,12 @@ const emptyForm = {
   description: '',
   descriptionNepali: '',
   attributeKey: '',
+  attributeType: 'TEXT',
   attributeValue: '',
+  attributeEndValue: '',
+  attributeLatitude: '',
+  attributeLongitude: '',
+  attributeCountry: '',
   sourceName: '',
   sourceUrl: '',
 };
@@ -117,9 +122,55 @@ export function GkKnowledgeRecordsPage() {
       return;
     }
     setSaving(true);
-    const attributes = form.attributeKey.trim() && form.attributeValue.trim()
-      ? [{ key: form.attributeKey.trim(), valueType: 'TEXT', textValue: form.attributeValue.trim() }]
-      : [];
+    let attributes: Array<Record<string, unknown>> = [];
+    if (form.attributeKey.trim()) {
+      const key = form.attributeKey.trim();
+      switch (form.attributeType) {
+        case 'NUMBER':
+        case 'YEAR':
+          if (!form.attributeValue.trim() || !Number.isFinite(Number(form.attributeValue))) {
+            notifications.show({ title: 'Invalid numeric fact', message: 'Enter a valid number or year for this attribute.', color: 'yellow' });
+            return;
+          }
+          attributes = [{ key, valueType: form.attributeType, numberValue: Number(form.attributeValue) }];
+          break;
+        case 'DATE':
+          if (!form.attributeValue) {
+            notifications.show({ title: 'Date required', message: 'Choose a date for this attribute.', color: 'yellow' });
+            return;
+          }
+          attributes = [{ key, valueType: 'DATE', dateValue: form.attributeValue }];
+          break;
+        case 'DATE_RANGE':
+          if (!form.attributeValue || !form.attributeEndValue) {
+            notifications.show({ title: 'Date range required', message: 'Choose both start and end dates.', color: 'yellow' });
+            return;
+          }
+          attributes = [{ key, valueType: 'DATE_RANGE', dateRangeStart: form.attributeValue, dateRangeEnd: form.attributeEndValue }];
+          break;
+        case 'BOOLEAN':
+          if (!form.attributeValue) {
+            notifications.show({ title: 'Boolean value required', message: 'Choose Yes or No.', color: 'yellow' });
+            return;
+          }
+          attributes = [{ key, valueType: 'BOOLEAN', booleanValue: form.attributeValue === 'true' }];
+          break;
+        case 'LOCATION':
+          if (!form.attributeValue.trim()) {
+            notifications.show({ title: 'Location required', message: 'Enter the location name.', color: 'yellow' });
+            return;
+          }
+          attributes = [{
+            key, valueType: 'LOCATION', locationName: form.attributeValue.trim(),
+            locationCountry: form.attributeCountry.trim() || undefined,
+            latitude: form.attributeLatitude.trim() ? Number(form.attributeLatitude) : undefined,
+            longitude: form.attributeLongitude.trim() ? Number(form.attributeLongitude) : undefined,
+          }];
+          break;
+        default:
+          if (form.attributeValue.trim()) attributes = [{ key, valueType: 'TEXT', textValue: form.attributeValue.trim() }];
+      }
+    }
     try {
       await api.post('/gk/knowledge-records', {
         knowledgeScope: form.knowledgeScope,
@@ -228,9 +279,22 @@ export function GkKnowledgeRecordsPage() {
           <Textarea label="Description (English)" value={form.description} onChange={(event) => setForm((old) => ({ ...old, description: event.currentTarget.value }))} />
           <Textarea label="Description (Nepali)" value={form.descriptionNepali} onChange={(event) => setForm((old) => ({ ...old, descriptionNepali: event.currentTarget.value }))} />
           <Text fw={600} size="sm">Optional typed fact</Text>
-          <SimpleGrid cols={2}>
-            <TextInput label="Attribute key" placeholder="e.g. CAPITAL_OF" value={form.attributeKey} onChange={(event) => setForm((old) => ({ ...old, attributeKey: event.currentTarget.value }))} />
-            <TextInput label="Text value" value={form.attributeValue} onChange={(event) => setForm((old) => ({ ...old, attributeValue: event.currentTarget.value }))} />
+          <SimpleGrid cols={{ base: 1, sm: 2 }}>
+            <TextInput label="Attribute key" placeholder="e.g. DATE_OF_BIRTH, CAPITAL_OF" value={form.attributeKey} onChange={(event) => setForm((old) => ({ ...old, attributeKey: event.currentTarget.value }))} />
+            <Select label="Value type" value={form.attributeType} onChange={(value) => setForm((old) => ({ ...old, attributeType: value || 'TEXT', attributeValue: '', attributeEndValue: '' }))} data={[
+              { value: 'TEXT', label: 'Text' }, { value: 'NUMBER', label: 'Number' }, { value: 'YEAR', label: 'Year' },
+              { value: 'DATE', label: 'Date' }, { value: 'DATE_RANGE', label: 'Date range' },
+              { value: 'BOOLEAN', label: 'Yes / No' }, { value: 'LOCATION', label: 'Location' },
+            ]} />
+            {form.attributeType === 'BOOLEAN'
+              ? <Select label="Value" placeholder="Choose yes or no" value={form.attributeValue || null} onChange={(value) => setForm((old) => ({ ...old, attributeValue: value || '' }))} data={[{ value: 'true', label: 'Yes' }, { value: 'false', label: 'No' }]} />
+              : <TextInput label={form.attributeType === 'LOCATION' ? 'Location name' : form.attributeType === 'DATE' || form.attributeType === 'DATE_RANGE' ? 'Start / date value' : form.attributeType === 'NUMBER' || form.attributeType === 'YEAR' ? 'Numeric value' : 'Text value'} type={form.attributeType === 'DATE' || form.attributeType === 'DATE_RANGE' ? 'date' : form.attributeType === 'NUMBER' || form.attributeType === 'YEAR' ? 'number' : 'text'} value={form.attributeValue} onChange={(event) => setForm((old) => ({ ...old, attributeValue: event.currentTarget.value }))} />}
+            {form.attributeType === 'DATE_RANGE' && <TextInput label="End date" type="date" value={form.attributeEndValue} onChange={(event) => setForm((old) => ({ ...old, attributeEndValue: event.currentTarget.value }))} />}
+            {form.attributeType === 'LOCATION' && <>
+              <TextInput label="Country (optional)" value={form.attributeCountry} onChange={(event) => setForm((old) => ({ ...old, attributeCountry: event.currentTarget.value }))} />
+              <TextInput label="Latitude (optional)" type="number" value={form.attributeLatitude} onChange={(event) => setForm((old) => ({ ...old, attributeLatitude: event.currentTarget.value }))} />
+              <TextInput label="Longitude (optional)" type="number" value={form.attributeLongitude} onChange={(event) => setForm((old) => ({ ...old, attributeLongitude: event.currentTarget.value }))} />
+            </>}
           </SimpleGrid>
           <Text fw={600} size="sm">Source and verification</Text>
           <TextInput label="Source name" required value={form.sourceName} onChange={(event) => setForm((old) => ({ ...old, sourceName: event.currentTarget.value }))} placeholder="Official source, book, institution…" />
