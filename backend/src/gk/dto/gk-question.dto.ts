@@ -68,6 +68,7 @@ export class UpdateGkQuestionDto {
 }
 
 export class QueryGkQuestionsDto {
+  @IsOptional() @IsEnum(['NEPAL', 'WORLD']) knowledgeScope?: 'NEPAL' | 'WORLD';
   @IsOptional() @IsString() search?: string;
   @IsOptional() @IsMongoId() categoryId?: string;
   @IsOptional() @IsMongoId() subcategoryId?: string;
