@@ -820,3 +820,31 @@ The source learning-outcome column was compared with the seeded English renderin
 **Unit 5 status:** 9/9 daily tables checked; 9/9 PDF page references corrected; 19/19 seeded outcome entries reviewed; three Day 6 statements tightened. The total remains **440 normalized outcomes across 159 lesson-day records**. No database import or staging/production write has been performed.
 
 Source: *Nepali Teacher Guide, Grade 4*, first edition 2080, Unit 5, printed pages 65-76, https://tejbinayak.edu.np/wp-content/uploads/2025/06/TG-Nepali-Grade-4.pdf.
+
+
+### Unit 6 — भुटको परिणाम: source-page and outcome-column audit
+
+The twelve daily learning-outcome tables for Unit 6 were checked against the first-edition 2080 guide. The PDF-page references are recorded as physical PDF page indexes (zero-based, matching the guide's rendered page sequence) and the printed page shown in the footer.
+
+| Day | PDF page index | Printed page |
+|---:|---:|---:|
+| 1 | 80 | 78 |
+| 2 | 82 | 80 |
+| 3 | 84 | 82 |
+| 4 | 85 | 83 |
+| 5 | 87 | 85 |
+| 6 | 88 | 86 |
+| 7 | 89 | 87 |
+| 8 | 92 | 90 |
+| 9 | 93 | 91 |
+| 10 | 95 | 93 |
+| 11 | 98 | 96 |
+| 12 | 99 | 97 |
+
+The source-column comparison identified a day-allocation error around Days 4-5. Day 4's outcome column contains the two vocabulary outcomes: understand and use lesson words; identify, understand and use words associated with the social/community context. Three further outcomes previously placed under Day 4 actually belong to Day 5: identify paragraph/sentence structure, identify the story structure, and describe the character based on the text. These were moved to Day 5. Two statements previously assigned to Day 5 (oral and written answers to story questions) were removed because the PDF lists question-answering in the **content** column, not as separate learning outcomes. This applies the same source-column rule used in the earlier audits.
+
+The remaining seeded outcomes for Days 1-3 and 6-12 were checked against their daily tables and retained. Day 3's table begins on PDF page index 84 / printed page 82; the former seed reference was one page earlier and has been corrected.
+
+**Unit 6 status:** 12/12 daily tables checked; 12/12 page references verified; all seeded outcomes reviewed; two unsupported Day 5 entries removed and three outcomes reassigned from Day 4 to Day 5. Unit 6 now contributes 34 outcomes across 12 days. The overall seed contains **438 normalized outcomes across 159 lesson-day records**. No database import or staging/production write has been performed.
+
+Source: *Nepali Teacher Guide, Grade 4*, first edition 2080, Unit 6, printed pages 78-97, https://tejbinayak.edu.np/wp-content/uploads/2025/06/TG-Nepali-Grade-4.pdf.
