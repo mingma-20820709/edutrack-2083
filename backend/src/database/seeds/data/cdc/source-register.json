@@ -1554,6 +1554,19 @@
       "pagination": "40 pages",
       "verificationStatus": "verified",
       "notes": "Exact official 40-page CDC curriculum PDF opened and inspected. The title/workload page specifies five weekly periods and 160 annual working hours. Printed pages 2–4 provide seven grade-level competencies, the Grade 4/5 outcome matrix (20 Grade 4 and 22 Grade 5 outcomes) and seven subject areas. Printed pages 4–30 contain grade-wise detailed content, topics and suggested learning activities; printed pages 31–33 contain grade-specific project/practical tables; printed pages 34–35 define the 50% internal / 50% external framework and internal component weights. The current dataset is still a partial extraction; detailed per-section assessment prompts, every project/practical rubric and complete page-by-page cross-check remain outstanding."
+    },
+    {
+      "code": "CDC-CATALOG-G4-TEXTBOOKS",
+      "title": "CDC Library — Textbook Grade Four catalogue",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://lib.moecdc.gov.np/catalog/opac_css/index.php?id=14&lvl=etagere_see",
+      "sourceType": "official_textbook_catalogue",
+      "coverage": [
+        "Grade 4 textbooks: English, Mathematics, Nepali, Science and Technology, Social Studies and Human Value Education, Health/Physical/Creative Arts"
+      ],
+      "retrievedAt": "2026-12-29",
+      "verificationStatus": "catalog_verified",
+      "notes": "Official CDC Library Grade Four textbook shelf. Catalogue entries identify the listed Grade 4 titles and publication year 2079 BS. Used only for bibliographic textbook records; no unit, lesson or textbook content is inferred from the catalogue."
     }
   ]
 }
