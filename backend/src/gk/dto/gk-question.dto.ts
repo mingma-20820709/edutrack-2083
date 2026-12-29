@@ -35,7 +35,7 @@ export class CreateGkQuestionDto {
   @IsOptional() @IsEnum(GK_MEDIA_TYPES) mediaType?: typeof GK_MEDIA_TYPES[number];
   @IsOptional() @IsEnum(GK_QUESTION_STATUSES) status?: GkQuestionStatus;
   @IsOptional() @IsString() @MaxLength(160) sourceName?: string;
-  @IsOptional() @IsString() @MaxLength(1000) sourceUrl?: string;
+  @IsOptional() @IsString() @IsUrl({ protocols: ['http', 'https'], require_protocol: true }) @MaxLength(1000) sourceUrl?: string;
   @IsOptional() @Type(() => Date) @IsDate() sourcePublishedAt?: Date;
   @IsOptional() @IsEnum(VERIFICATION_STATES) verificationStatus?: typeof VERIFICATION_STATES[number];
   @IsOptional() @Type(() => Date) @IsDate() verifiedAt?: Date;
