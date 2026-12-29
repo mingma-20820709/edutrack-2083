@@ -32,7 +32,8 @@
     "seed:platform-admin": "npm run build && node --env-file=.env dist/database/seeds/platform-admin.seed.js",
     "audit:school-integration": "node --env-file=.env.school-test --import tsx src/database/seeds/school-integration-audit.ts",
     "seed:grade10-curriculum": "node --env-file=.env --import tsx src/database/seeds/grade10-curriculum.seed.ts",
-    "seed:cdc:master": "node --env-file=.env --import tsx src/database/seeds/cdc-master.seed.ts"
+    "seed:cdc:master": "node --env-file=.env --import tsx src/database/seeds/cdc-master.seed.ts",
+    "audit:cdc:master": "node --import tsx src/database/seeds/cdc-master.audit.ts"
   },
   "dependencies": {
     "@nestjs/common": "^12.0.1",
