@@ -184,6 +184,10 @@ export class QuizQuestionItem {
   @Prop({ type: String, enum: ['image', 'audio', 'video', 'document', 'animation'] })
   mediaType?: 'image' | 'audio' | 'video' | 'document' | 'animation';
 
+  // Immutable provenance references copied from the public GK question at selection time.
+  @Prop({ type: [{ type: Types.ObjectId, ref: 'GkKnowledgeRecord' }], default: [] })
+  knowledgeRecordIds?: Types.ObjectId[];
+
   @Prop({ trim: true })
   subject?: string;
 
