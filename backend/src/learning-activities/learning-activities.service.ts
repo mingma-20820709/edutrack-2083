@@ -1,14 +1,14 @@
 import { Injectable } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model } from 'mongoose';
-import { AssessmentMethod, AssessmentRubric, AssessmentScale, AssessmentScheme, CurriculumSource, LearningActivity, LearningOutcome, ActivityType } from './schemas/learning-activity.schema.js';
+import { AssessmentMethod, AssessmentRubric, AssessmentScale, AssessmentScheme, CurriculumSource, LearningActivity, LearningOutcome, LearningIndicator, ActivityType } from './schemas/learning-activity.schema.js';
 
 @Injectable()
 export class LearningActivitiesService {
   constructor(
     @InjectModel(CurriculumSource.name) private readonly sources: Model<CurriculumSource>,
     @InjectModel(LearningActivity.name) private readonly activities: Model<LearningActivity>,
-    @InjectModel(LearningOutcome.name) private readonly outcomes: Model<LearningOutcome>,
+    @InjectModel(LearningOutcome.name) private readonly outcomes: Model<LearningOutcome>,\n    @InjectModel(LearningIndicator.name) private readonly indicators: Model<LearningIndicator>,
     @InjectModel(AssessmentScheme.name) private readonly schemes: Model<AssessmentScheme>,
     @InjectModel(AssessmentRubric.name) private readonly rubrics: Model<AssessmentRubric>,
     @InjectModel(AssessmentMethod.name) private readonly methods: Model<AssessmentMethod>,
@@ -40,7 +40,7 @@ export class LearningActivitiesService {
       isActive: boolean; grade?: number; subjectCode?: string; themeTitle?: string;
       skillArea?: string; sourceCode?: string;
     } = { isActive: true };
-    if (filters.grade) query.grade = filters.grade;
+    if (filters.grade !== undefined) query.grade = filters.grade;
     if (filters.subjectCode) query.subjectCode = filters.subjectCode;
     if (filters.themeTitle) query.themeTitle = filters.themeTitle;
     if (filters.skillArea) query.skillArea = filters.skillArea;
@@ -48,7 +48,7 @@ export class LearningActivitiesService {
     return this.outcomes.find(query).sort({ grade: 1, subjectCode: 1, themeTitle: 1, skillArea: 1, outcomeCode: 1 }).lean().exec();
   }
 
-  listAssessmentSchemes(grade?: number, subjectCode?: string) {
+  listLearningIndicators(filters: { outcomeId?: string; grade?: number; sourceCode?: string }) {\n    const query: Record<string, unknown> = { isActive: true };\n    if (filters.outcomeId) query.outcomeId = filters.outcomeId;\n    if (filters.grade !== undefined) query.grade = filters.grade;\n    if (filters.sourceCode) query.sourceCode = filters.sourceCode;\n    return this.indicators.find(query).sort({ outcomeId: 1, order: 1 }).lean().exec();\n  }\n\n  listAssessmentSchemes(grade?: number, subjectCode?: string) {
     const query: { isActive: boolean; grades?: number; subjectCode?: string } = { isActive: true };
     if (grade) query.grades = grade;
     if (subjectCode) query.subjectCode = subjectCode;
