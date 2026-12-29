@@ -269,6 +269,40 @@
         "Grade 5 Mathematics classroom activities"
       ],
       "notes": "The official CDC publication page identifies the Grade 5 Mathematics teacher guide, and the official CDC teacher-guide category lists the Grade 5 Mathematics guide. The likely PDF path ending 1725358310.pdf is identified by a public index of CDC educational resources, but the PDF itself has not yet been independently opened or visually inspected in this pass. Only the official publication-page listing is catalog-verified. Do not use this guide to verify the 17 Grade 5 Mathematics PROJECT nodes or extract activity content until the PDF title page, edition and exact project/activity text are inspected. Treat it as teacher guidance, not a replacement for the 2078 curriculum."
+    },
+    {
+      "code": "CDC-G4-5-SOCIAL-STUDIES-SPECIFICATION-GRID",
+      "title": "विशिष्टीकरण तालिका (कक्षा ४-५) सामाजिक अध्ययन तथा मानव मूल्य शिक्षा",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://www.moecdc.gov.np/content/295/settlement-schedule--class-4-5--social-study-and/",
+      "sourceType": "official_assessment_specification_grid_page",
+      "publicationDate": "2082-05-09 BS",
+      "verificationStatus": "catalog_verified",
+      "retrievedAt": "2026-12-29",
+      "coverage": [
+        "Grade 4 Social Studies and Human Value Education",
+        "Grade 5 Social Studies and Human Value Education",
+        "Assessment specification grid",
+        "Assessment blueprint and model questions"
+      ],
+      "notes": "Official CDC publication page and CDC specification-grid category listing identify a Grade 4-5 Social Studies and Human Value Education specification grid, published 9 Bhadra 2082. The linked document has not yet been retrieved and inspected. This is assessment-specification evidence only; it does not replace the 2078 curriculum outcomes or resolve the source-footer discrepancy affecting Social Studies hierarchy nodes."
+    },
+    {
+      "code": "CDC-G4-5-HPE-SPECIFICATION-GRID",
+      "title": "विशिष्टीकरण तालिका (कक्षा ४ र ५) स्वास्थ्य, शारीरिक तथा सिर्जनात्मक कला",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/content/297/settlement-table--class-4-and-5--health-/",
+      "sourceType": "official_assessment_specification_grid_page",
+      "publicationDate": "2082-05-09 BS",
+      "verificationStatus": "catalog_verified",
+      "retrievedAt": "2026-12-29",
+      "coverage": [
+        "Grade 4 Health, Physical and Creative Arts",
+        "Grade 5 Health, Physical and Creative Arts",
+        "Assessment specification grid",
+        "Assessment blueprint and model questions"
+      ],
+      "notes": "Official CDC publication page and CDC specification-grid category listing identify a Grade 4-5 Health, Physical and Creative Arts specification grid, published 9 Bhadra 2082. The linked document has not yet been retrieved and inspected. This source is registered for assessment-framework cross-checking only; it does not replace the 2078 curriculum or authorize new curriculum outcomes."
     }
   ],
   "collections": {
