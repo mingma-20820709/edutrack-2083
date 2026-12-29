@@ -296,7 +296,7 @@ export class GkService {
     if (role === UserRole.PLATFORM_ADMIN && query.verificationStatus) filter.verificationStatus = query.verificationStatus;
     if (role !== UserRole.PLATFORM_ADMIN) {
       const now = new Date();
-      filter.$and = [
+      filter.$and = [...(Array.isArray(filter.$and) ? filter.$and : []),
         { $or: [{ validFrom: { $exists: false } }, { validFrom: null }, { validFrom: { $lte: now } }] },
         { $or: [{ validUntil: { $exists: false } }, { validUntil: null }, { validUntil: { $gte: now } }] },
       ];
