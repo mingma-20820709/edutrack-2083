@@ -130,7 +130,7 @@ export class GkQuestion {
   @Prop({ type: String, enum: GK_MEDIA_TYPES })
   mediaType?: (typeof GK_MEDIA_TYPES)[number];
 
-  @Prop({ type: String, enum: GK_QUESTION_STATUSES, default: 'approved' })
+  @Prop({ type: String, enum: GK_QUESTION_STATUSES, default: 'pending' })
   status: GkQuestionStatus;
 
   @Prop({ trim: true, maxlength: 80 })
