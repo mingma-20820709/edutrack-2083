@@ -1661,6 +1661,41 @@
         "Historical Grade 5 Social Studies and Creative Arts textbook",
         "Official CDC Library category shelf"
       ]
+    },
+    {
+      "code": "CDC-PUBLICATION-G5-SOCIAL-STUDIES-2080",
+      "title": "सामाजिक अध्ययन तथा मानव मूल्य शिक्षा कक्षा ५ (२०८०)",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/content/118/social-studies-and-human-aritiology-class-5/",
+      "sourceType": "official_textbook_publication_page",
+      "publicationYear": "2080 BS",
+      "verificationStatus": "catalog_verified",
+      "coverage": [
+        "Grade 5 Social Studies and Human Value Education textbook",
+        "Official CDC publication page"
+      ],
+      "retrievedAt": "2026-12-29",
+      "notes": "Official CDC publication page identifies a Grade 5 Social Studies and Human Value Education textbook for 2080 BS. The linked textbook PDF and exact compatibility with the Grade 4–5 compulsory curriculum 2078 still require inspection; no curriculum-version linkage is inferred."
+    },
+    {
+      "code": "ERO-NASA-G5-ASSESSMENT-FRAMEWORK-2025",
+      "title": "Assessment Framework — National Assessment of Student Achievement, Grade 5 (Nepali, English, Mathematics and Science and Technology), 2025",
+      "publisher": "Government of Nepal, Ministry of Education, Science and Technology; Education Review Office",
+      "url": "https://www.ero.gov.np/upload_file/files/post/1753260380_278405479_Assessmet%20framework%205%20_2025.pdf",
+      "sourceType": "national_assessment_framework_pdf",
+      "publicationYear": "2025",
+      "pagination": "117 pages",
+      "verificationStatus": "catalog_verified",
+      "coverage": [
+        "Grade 5 national assessment",
+        "Nepali",
+        "English",
+        "Mathematics",
+        "Science and Technology",
+        "Performance standards and test specifications"
+      ],
+      "retrievedAt": "2026-12-29",
+      "notes": "Official ERO PDF opened and its searchable text inspected. It identifies Grade 5 competencies and learning outcomes, performance standards and test specifications for Nepali, English, Mathematics and Science and Technology. It is an ERO national-assessment framework, not a CDC curriculum or textbook; use as supplementary assessment evidence only and keep it separate from CDC's curriculum edition and workload."
     }
   ]
 }
