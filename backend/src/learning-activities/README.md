@@ -1038,3 +1038,33 @@ Days 1-3 and 6-8 were reviewed and retained as semantically aligned with the cor
 **Unit 12 status:** 11/11 daily tables reviewed; 11/11 page references corrected; all day assignments checked; Days 4, 5, 9 and 10 corrected. These are seed-file records only; no database import or staging/production write has been performed.
 
 Source: *Nepali Teacher Guide, Grade 4*, first edition 2080, Unit 12, printed pages 194-212, https://tejbinayak.edu.np/wp-content/uploads/2025/06/TG-Nepali-Grade-4.pdf.
+
+
+### Unit 13 — घले गाउँ: source-page and outcome-column audit
+
+The ten daily learning-outcome tables for Unit 13 were checked against the rendered first-edition 2080 PDF pages. The corrected table-start references are:
+
+| Day | PDF page index | Printed page |
+|---:|---:|---:|
+| 1 | 217 | 215 |
+| 2 | 219 | 217 |
+| 3 | 221 | 219 |
+| 4 | 223 | 221 |
+| 5 | 225 | 223 |
+| 6 | 226 | 224 |
+| 7 | 229 | 227 |
+| 8 | 231 | 229 |
+| 9 | 232 | 230 |
+| 10 | 234 | 232 |
+
+A row-by-row comparison identified a shifted outcome set in Days 6-9:
+- **Day 6** covers travelogue comprehension, understanding and presenting its summary, constructing questions from a specified paragraph and identifying answers, and context-appropriate description. Four outcomes now replace the former reading/point-note/presentation set.
+- **Day 7** covers silent reading and noting main points, transcription of the specified paragraph, and picture interpretation/description. The prior summary-writing outcome was not a separate row in this day's learning-outcome column.
+- **Day 8** covers presenting one's own journey sequentially and writing a journey description. The wording was corrected from “describing one's own place” to the actual travel-description task.
+- **Day 9** contains only the two grammar outcomes: singular/plural agreement, and halant/ajanta forms. The two travel-description outcomes previously placed here have been moved to Day 8.
+
+Days 1-5 and Day 10 were compared with their source outcome columns and retained. The seeded Unit 13 outcome count changes from 34 to **33** after the day reallocation and removal of the unsupported Day 7 summary outcome. The full seed now contains **431 normalized outcomes across 159 lesson-day records**. No database import or staging/production write has been performed.
+
+**Unit 13 status:** 10/10 daily tables checked; 10/10 page references corrected; all Unit 13 outcome rows reviewed; Days 6-9 corrected.
+
+Source: *Nepali Teacher Guide, Grade 4*, first edition 2080, Unit 13, printed pages 214-232, https://tejbinayak.edu.np/wp-content/uploads/2025/06/TG-Nepali-Grade-4.pdf.
