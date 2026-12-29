@@ -30,6 +30,14 @@ export const CdcRecordSchema = new Schema({
   jurisdictionCode: nonEmptyString,
   jurisdictionName: nonEmptyString,
   curriculumTrack: { type: String, enum: ['general', 'technical_vocational', 'local', 'mother_tongue', 'sanskrit', 'gurukul', 'madarsa', 'gonpa', 'mundhum', 'special_education', 'eced', 'other'] },
+  hierarchyProfile: { type: String, enum: ['eced_developmental', 'integrated_primary', 'subject_based', 'technical_vocational'] },
+  stageKind: { type: String, enum: ['age_stage', 'grade', 'level', 'programme'] },
+  subjectKind: { type: String, enum: ['learning_area', 'subject', 'integrated_programme', 'optional_subject'] },
+  learningOutcomeType: { type: String, enum: ['competency', 'learning_outcome', 'indicator', 'performance_standard', 'assessment_outcome', 'skill_indicator'] },
+  publicationStatus: { type: String, enum: ['draft', 'in_review', 'approved', 'published', 'superseded'], default: 'draft' },
+  reviewNotes: { type: String, trim: true },
+  reviewedAt: Date,
+  reviewedBy: { type: Schema.Types.ObjectId, default: null },
   approvalStatus: { type: String, enum: ['approved', 'draft', 'test', 'pilot', 'superseded', 'historical', 'unknown'] },
   isNationallyApplicable: Boolean,
   languageCode: nonEmptyString,
@@ -68,3 +76,5 @@ CdcRecordSchema.index({ datasetCode: 1, datasetVersion: 1, gradeCode: 1, subject
 CdcRecordSchema.index({ curriculumScope: 1, jurisdictionCode: 1, curriculumVersionCode: 1 });
 CdcRecordSchema.index({ curriculumTrack: 1, programmeCode: 1, gradeCode: 1 });
 CdcRecordSchema.index({ datasetCode: 1, datasetVersion: 1, textbookCode: 1, parentCode: 1 });
+CdcRecordSchema.index({ curriculumVersionCode: 1, parentCode: 1, order: 1 });
+CdcRecordSchema.index({ curriculumVersionCode: 1, gradeCode: 1, subjectCode: 1, learningOutcomeType: 1 });
