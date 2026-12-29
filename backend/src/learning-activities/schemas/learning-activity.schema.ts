@@ -167,11 +167,11 @@ export class LearningOutcome {
   @Prop({ required: true, min: 0, max: 12 })
   grade: number;
 
-  @Prop({ required: true, enum: ['ECED', 'BASIC', 'SECONDARY'], default: 'BASIC' })
-  educationLevel: string;
+  @Prop({ enum: ['ECED', 'BASIC', 'SECONDARY'] })
+  educationLevel?: string;
 
-  @Prop({ required: true, trim: true })
-  sourceVersion: string;
+  @Prop({ trim: true })
+  sourceVersion?: string;
 
   @Prop({ trim: true })
   outcomeText?: string;
