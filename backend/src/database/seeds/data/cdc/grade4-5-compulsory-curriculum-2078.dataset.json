@@ -235,6 +235,23 @@
         "Official CDC publication page"
       ],
       "notes": "The official CDC publication page identifies the Grade 4 Mathematics translated edition (2022) and provides a 231-page PDF viewer. The CDC Library Grade Four catalogue separately lists 'My Mathematics - Grade 4 (English Translation)'. The PDF could not be independently opened and visually inspected in this pass, so title-page details, edition/curriculum-version alignment and all project/activity crosswalks remain unverified. This translated edition is kept distinct from the existing Nepali Grade 4 Mathematics textbook record (2079 BS); do not infer that it replaces that edition or use it to verify any 2078 curriculum project node until its PDF and exact task text are checked."
+    },
+    {
+      "code": "CDC-G4-MATH-TEACHER-GUIDE-2080",
+      "title": "शिक्षक निर्देशिका गणित कक्षा ४ (२०८०)",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://www.moecdc.gov.np/content/641/teacher-guide-mathematics-class-4/",
+      "documentUrl": "https://www.moecdc.gov.np/storage/gallery/1698905900.pdf",
+      "publicationYear": "2080 BS",
+      "sourceType": "official_teacher_guide_publication_page",
+      "verificationStatus": "catalog_verified",
+      "retrievedAt": "2026-12-29",
+      "coverage": [
+        "Grade 4 Mathematics teacher guide",
+        "Teaching and learning facilitation",
+        "Grade 4 Mathematics classroom activities"
+      ],
+      "notes": "The official CDC teacher-guide category lists 'शिक्षक निर्देशिका गणित कक्षा ४' with a publication date of 5 Baisakh 2083, and the official CDC detail page identifies the same title. A public index of CDC educational resources supplies the likely PDF path ending 1698905900.pdf and labels the guide 2080 BS; the official PDF itself could not be independently opened or visually inspected in this pass. Therefore only the publication-page listing is catalog-verified. Do not use the guide to verify the 15 Grade 4 Mathematics PROJECT nodes or extract activity content until the PDF title page, edition, and exact project/activity text are inspected. Treat it as teacher guidance, not a replacement for the 2078 curriculum."
     }
   ],
   "collections": {
