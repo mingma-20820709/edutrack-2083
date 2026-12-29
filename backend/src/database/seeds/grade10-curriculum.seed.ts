@@ -364,6 +364,26 @@ async function main() {
     totals: { subjects: subjectRows.length, units: unitRows.length, lessons: lessonRows.length, topics: topicRows.length },
   };
 
+  const expectedBySubject: Record<string, { units: number; lessons: number; topics: number }> = {
+    NEP: { units: 17, lessons: 17, topics: 68 },
+    ENG: { units: 18, lessons: 18, topics: 54 },
+    MATH: { units: 15, lessons: 15, topics: 49 },
+    SCI: { units: 19, lessons: 19, topics: 57 },
+    SOC: { units: 10, lessons: 74, topics: 222 },
+    COMP: { units: 5, lessons: 5, topics: 32 },
+    OMATH: { units: 8, lessons: 8, topics: 28 },
+    HPE: { units: 9, lessons: 9, topics: 27 },
+  };
+  for (const expected of Object.entries(expectedBySubject)) {
+    const actual = inventory.subjects.find((subject) => subject.subjectCode === expected[0]);
+    if (!actual || actual.units !== expected[1].units || actual.lessons !== expected[1].lessons || actual.topics !== expected[1].topics) {
+      throw new Error('Grade 10 subject inventory mismatch for ' + expected[0] + '.');
+    }
+  }
+  if (inventory.subjects.length !== Object.keys(expectedBySubject).length) {
+    throw new Error('Grade 10 subject code set does not match the expected CDC reference inventory.');
+  }
+
   if (mode === '--validate-only') {
     console.log(JSON.stringify({
       mode: 'validate-only',
