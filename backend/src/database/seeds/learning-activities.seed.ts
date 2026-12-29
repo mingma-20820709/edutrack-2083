@@ -3514,40 +3514,40 @@ const gradeFourNepaliTeacherGuideRows: Array<{ day: number; pdfPage: number; pri
     ],
   },
   {
-    day: 6, pdfPage: 37, printedPage: 30, unitCode: 'MURTI', themeTitle: 'सुनको मूर्ति',
+    day: 6, pdfPage: 29, printedPage: 28, unitCode: 'MURTI', themeTitle: 'सुनको मूर्ति',
     outcomes: [
       { skillArea: 'writing', indicator: 'Make an inference, develop an opinion and write a response based on the context.' },
       { skillArea: 'writing', indicator: 'Construct questions based on the specified story.' },
     ],
   },
   {
-    day: 7, pdfPage: 39, printedPage: 32, unitCode: 'MURTI', themeTitle: 'सुनको मूर्ति',
+    day: 7, pdfPage: 30, printedPage: 29, unitCode: 'MURTI', themeTitle: 'सुनको मूर्ति',
     outcomes: [
       { skillArea: 'speaking', indicator: 'Demonstrate respectful greetings and hospitality through role-play appropriate to the context.' },
     ],
   },
   {
-    day: 8, pdfPage: 40, printedPage: 33, unitCode: 'MURTI', themeTitle: 'सुनको मूर्ति',
+    day: 8, pdfPage: 31, printedPage: 30, unitCode: 'MURTI', themeTitle: 'सुनको मूर्ति',
     outcomes: [
       { skillArea: 'language_structure', indicator: 'Identify and use adjectives based on the specified questions.' },
     ],
   },
   {
-    day: 9, pdfPage: 41, printedPage: 34, unitCode: 'MURTI', themeTitle: 'सुनको मूर्ति',
+    day: 9, pdfPage: 33, printedPage: 32, unitCode: 'MURTI', themeTitle: 'सुनको मूर्ति',
     outcomes: [
       { skillArea: 'listening', indicator: 'Write dictated text after listening to the specified passage.' },
       { skillArea: 'language_structure', indicator: 'Identify and use words containing the short-u vowel sign.' },
     ],
   },
   {
-    day: 10, pdfPage: 44, printedPage: 37, unitCode: 'MURTI', themeTitle: 'सुनको मूर्ति',
+    day: 10, pdfPage: 34, printedPage: 33, unitCode: 'MURTI', themeTitle: 'सुनको मूर्ति',
     outcomes: [
       { skillArea: 'listening', indicator: 'Answer comprehension questions based on the listening passage.' },
       { skillArea: 'writing', indicator: 'Write a guided story using the specified prompts.' },
     ],
   },
   {
-    day: 11, pdfPage: 45, printedPage: 38, unitCode: 'MURTI', themeTitle: 'सुनको मूर्ति',
+    day: 11, pdfPage: 35, printedPage: 34, unitCode: 'MURTI', themeTitle: 'सुनको मूर्ति',
     outcomes: [
       { skillArea: 'writing', indicator: 'Write a story based on guided points.' },
       { skillArea: 'speaking', indicator: 'Tell a picture story and express ideas about the sequence of pictures.' },
