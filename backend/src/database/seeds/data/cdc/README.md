@@ -85,6 +85,8 @@ npm run seed:cdc:master -- --apply
 
 The default dataset is `src/database/seeds/data/cdc/master.dataset.json`. An alternate file can be supplied with `--dataset <path>`.
 
+Before preparing any import, run `npm run audit:cdc:master` from `backend/`. This read-only audit scans every populated `*.dataset.json` file, checks stable-code uniqueness, source attribution, parent/foreign-key links, grade/subject relationships, dataset status and record verification status, and reports aggregate collection/source counts. It does not connect to MongoDB or write data; the same audit is a required CI step.
+
 - Dry-run is non-writing.
 - Apply requires a dataset marked `verified` and every imported row marked `verified`.
 - Records are upserted by dataset/version/code.
