@@ -21,6 +21,13 @@ export class GkKnowledgeAttribute {
   @Prop({ type: String }) textValue?: string;
   @Prop({ type: Number }) numberValue?: number;
   @Prop({ type: Date }) dateValue?: Date;
+  @Prop({ type: Date }) dateRangeStart?: Date;
+  @Prop({ type: Date }) dateRangeEnd?: Date;
+  @Prop({ trim: true, maxlength: 300 }) locationName?: string;
+  @Prop({ trim: true, maxlength: 300 }) locationAddress?: string;
+  @Prop({ trim: true, maxlength: 120 }) locationCountry?: string;
+  @Prop({ type: Number, min: -90, max: 90 }) latitude?: number;
+  @Prop({ type: Number, min: -180, max: 180 }) longitude?: number;
   @Prop({ type: Boolean }) booleanValue?: boolean;
   @Prop({ type: Types.ObjectId, ref: 'GkKnowledgeRecord' }) recordValue?: Types.ObjectId;
   @Prop({ trim: true, maxlength: 300 }) displayValue?: string;
