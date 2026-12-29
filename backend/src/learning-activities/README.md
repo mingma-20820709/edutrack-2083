@@ -1130,3 +1130,10 @@ The review found several extraction and allocation issues:
 **First-pass source audit complete:** all **15/15 units (100%)** have a first-pass outcome-column and source-page audit. The full seed contains **426 normalized English outcomes across 159 daily records**. This completion measure means every current seeded daily table has been checked once against the guide; it is not a claim of certified literal translation or exhaustive source extraction. A second cross-unit quality pass, local build/tests and CI verification remain separate checks. No database import or staging/production write has been performed.
 
 Source: *Nepali Teacher Guide, Grade 4*, first edition 2080, Unit 15, printed pages 249-267, https://tejbinayak.edu.np/wp-content/uploads/2025/06/TG-Nepali-Grade-4.pdf.
+
+
+### Final cross-unit structural correction
+
+The full 159-record sequence was checked for day-number continuity and monotonically increasing PDF-page provenance within each unit. This review found that Unit 12 Day 11 had been stored after Unit 13 Day 10 rather than immediately after Unit 12 Day 10. The record itself and its source reference (PDF index 214 / printed page 212) were correct; it has now been moved into the Unit 12 sequence. No outcome wording or counts changed.
+
+The active seed verification note has also been reconciled to one current statement: **426 normalized outcomes / 159 daily records**, with no superseded 437-outcome provisional count. All 15 units now appear as ordered, consecutive day sequences in the seed array. No database import or staging/production write was performed.
