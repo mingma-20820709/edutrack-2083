@@ -163,6 +163,50 @@ describe('GkService', () => {
     expect(new Set(generated.options.map((option: any) => option.text)).size).toBe(4);
   });
 
+  it('generates bilingual questions only when all four facts have explicit Nepali values', async () => {
+    const sourceId = new Types.ObjectId();
+    const categoryId = new Types.ObjectId();
+    const source = {
+      _id: sourceId,
+      status: 'approved',
+      verificationStatus: 'verified',
+      attributes: [{ key: 'CAPITAL', valueType: 'TEXT', textValue: 'Kathmandu', displayValueNepali: 'काठमाडौं' }],
+      knowledgeScope: 'NEPAL',
+      categoryId,
+      recordType: 'COUNTRY',
+      title: 'Nepal',
+      titleNepali: 'नेपाल',
+      sources: [{ name: 'Official reference', url: 'https://example.org/source' }],
+    };
+    knowledgeModel.findOne.mockResolvedValue(source);
+    knowledgeModel.find.mockReturnValue({
+      limit: vi.fn().mockReturnValue({
+        lean: vi.fn().mockResolvedValue([
+          ['Thimphu', 'थिम्पु'], ['Dhaka', 'ढाका'], ['New Delhi', 'नयाँ दिल्ली'],
+        ].map(([textValue, displayValueNepali]) => ({
+          _id: new Types.ObjectId(),
+          attributes: [{ key: 'CAPITAL', valueType: 'TEXT', textValue, displayValueNepali }],
+        }))),
+      }),
+    });
+    const questionConstructor = vi.fn(function (this: any, payload: any) {
+      Object.assign(this, payload);
+      this.save = vi.fn().mockResolvedValue(this);
+    });
+    (service as any).questionModel = questionConstructor;
+
+    const generated = await service.generateQuestionFromKnowledge({
+      knowledgeRecordId: String(sourceId),
+      attributeKey: 'CAPITAL',
+      language: 'bilingual',
+    }, String(new Types.ObjectId()));
+
+    expect(generated.language).toBe('bilingual');
+    expect(generated.textNepali).toContain('नेपाल');
+    expect(generated.options).toHaveLength(4);
+    expect(generated.options.every((option: any) => option.textNepali)).toBe(true);
+  });
+
   it('refuses to generate an MCQ when three distinct verified distractors are unavailable', async () => {
     const sourceId = new Types.ObjectId();
     const categoryId = new Types.ObjectId();
