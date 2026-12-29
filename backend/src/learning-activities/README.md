@@ -1137,3 +1137,22 @@ Source: *Nepali Teacher Guide, Grade 4*, first edition 2080, Unit 15, printed pa
 The full 159-record sequence was checked for day-number continuity and monotonically increasing PDF-page provenance within each unit. This review found that Unit 12 Day 11 had been stored after Unit 13 Day 10 rather than immediately after Unit 12 Day 10. The record itself and its source reference (PDF index 214 / printed page 212) were correct; it has now been moved into the Unit 12 sequence. No outcome wording or counts changed.
 
 The active seed verification note has also been reconciled to one current statement: **426 normalized outcomes / 159 daily records**, with no superseded 437-outcome provisional count. All 15 units now appear as ordered, consecutive day sequences in the seed array. No database import or staging/production write was performed.
+
+
+### Grade 4 Nepali teacher-guide seed integrity checks
+
+The 15-unit Grade 4 Nepali teacher-guide extraction has a database-free validation command:
+
+```bash
+npm run validate:learning-activities
+```
+
+This command checks the fixed 2080 guide extraction before any database connection is opened. It verifies:
+- all 15 expected unit codes are present, with their expected number of daily tables;
+- day numbering is consecutive from Day 1 within each unit;
+- physical PDF page indexes and printed page numbers are valid and strictly increasing within each unit (the conversion is not assumed to use one fixed offset);
+- every daily record contains outcomes with non-empty skill-area and indicator values;
+- the same normalized outcome is not repeated within a single day; and
+- the extracted total remains 159 daily records and 426 outcomes.
+
+The same preflight validator runs automatically in the backend GitHub Actions workflow immediately after the backend build. It does not connect to MongoDB or write any data. The existing `--dry-run` and `--apply` modes continue to call the validator before previewing or writing.
