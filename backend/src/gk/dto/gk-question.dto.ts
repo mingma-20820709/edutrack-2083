@@ -42,6 +42,7 @@ export class CreateGkQuestionDto {
   @IsOptional() @Type(() => Date) @IsDate() validFrom?: Date;
   @IsOptional() @Type(() => Date) @IsDate() validUntil?: Date;
   @IsOptional() @IsArray() @IsString({ each: true }) tags?: string[];
+  @IsOptional() @IsString() @MaxLength(80) seedSource?: string;
   @IsOptional() @IsArray() @IsString({ each: true }) compatibleRoundFormats?: string[];
 }
 
@@ -75,6 +76,7 @@ export class UpdateGkQuestionDto {
   @IsOptional() @Type(() => Date) validFrom?: Date;
   @IsOptional() @Type(() => Date) validUntil?: Date;
   @IsOptional() @IsArray() @IsString({ each: true }) tags?: string[];
+  @IsOptional() @IsString() @MaxLength(80) seedSource?: string;
   @IsOptional() @IsArray() @IsString({ each: true }) compatibleRoundFormats?: string[];
 }
 
