@@ -47,6 +47,7 @@ export class UpdateGkQuestionDto {
   @IsOptional() @IsString() @IsNotEmpty() @MaxLength(1500) text?: string;
   @IsOptional() @IsString() @MaxLength(1500) textNepali?: string;
   @IsOptional() @IsEnum(GK_QUESTION_TYPES) type?: GkQuestionType;
+  @IsOptional() @IsEnum(['TEXT', 'IMAGE']) questionFormat?: 'TEXT' | 'IMAGE';
   @IsOptional() @IsArray() @ValidateNested({ each: true }) @Type(() => GkOptionDto) options?: GkOptionDto[];
   @IsOptional() @IsArray() @IsMongoId({ each: true }) knowledgeRecordIds?: string[];
   @IsOptional() @IsString() @IsNotEmpty() @MaxLength(1000) correctAnswer?: string;
