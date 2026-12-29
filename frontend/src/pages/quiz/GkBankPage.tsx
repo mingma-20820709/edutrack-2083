@@ -72,7 +72,7 @@ export function GkBankPage() {
     setLoading(true);
     try {
       const { data } = await api.get<PageResponse<GkQuestion>>('/gk/questions', {
-        params: { page: nextPage, limit: 15, search: search.trim() || undefined, categoryId: categoryFilter || undefined, subcategoryId: topicFilter || undefined, subtopicId: subtopicFilter || undefined, difficulty: difficultyFilter || undefined, verificationStatus: verificationFilter || undefined },
+        params: { page: nextPage, limit: 15, search: search.trim() || undefined, knowledgeScope: scopeFilter || undefined, categoryId: categoryFilter || undefined, subcategoryId: topicFilter || undefined, subtopicId: subtopicFilter || undefined, difficulty: difficultyFilter || undefined, verificationStatus: verificationFilter || undefined },
       });
       setQuestions(data.data);
       setPage(data.pagination.page);
@@ -83,7 +83,7 @@ export function GkBankPage() {
     } finally {
       setLoading(false);
     }
-  }, [search, categoryFilter, topicFilter, subtopicFilter, difficultyFilter, verificationFilter]);
+  }, [search, scopeFilter, categoryFilter, topicFilter, subtopicFilter, difficultyFilter, verificationFilter]);
 
   useEffect(() => { void loadCategories(); }, [loadCategories]);
   useEffect(() => { void loadQuestions(1); }, [loadQuestions]);
