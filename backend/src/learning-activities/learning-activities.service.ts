@@ -28,7 +28,7 @@ export class LearningActivitiesService {
       activityType?: ActivityType;
       sourceCode?: string;
     } = { isActive: true };
-    if (filters.grade) query.grades = filters.grade;
+    if (filters.grade !== undefined) query.grades = filters.grade;
     if (filters.subjectCode) query.subjectCode = filters.subjectCode;
     if (filters.activityType) query.activityType = filters.activityType as ActivityType;
     if (filters.sourceCode) query.sourceCode = filters.sourceCode;
@@ -59,7 +59,7 @@ export class LearningActivitiesService {
 
   listAssessmentSchemes(grade?: number, subjectCode?: string) {
     const query: { isActive: boolean; grades?: number; subjectCode?: string } = { isActive: true };
-    if (grade) query.grades = grade;
+    if (grade !== undefined) query.grades = grade;
     if (subjectCode) query.subjectCode = subjectCode;
     return this.schemes.find(query).sort({ schemeCode: 1 }).lean().exec();
   }
